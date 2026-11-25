@@ -32,6 +32,26 @@ opt-level = 3
 lto = true
 codegen-units = 1
 
+# The game's engine (scripts/build-wasm.sh). Measured 2026-11-25 (M6_CHECKLIST
+# note 28; docs/development/TEST_STRATEGY.md, "Engine download size"), raw
+# WASM against "s" in every crate (10.05 MB): "z" everywhere 8.93 MB with turns
+# 70% slower; "3" everywhere 11.89 MB with turns 40% faster. The crates that
+# run once (content load, save decode) or per view, not per simulated week,
+# are built "z": 9.23 MB at the same turn time. Worldgen stays "s" (new games
+# 5% slower for 24 KB). wasm32-unknown-unknown already aborts on panic, and
+# release gives fat LTO and one codegen unit.
 [profile.release-wasm]
 inherits = "release"
 opt-level = "s"
+
+[profile.release-wasm.package.mandate-content]
+opt-level = "z"
+
+[profile.release-wasm.package.mandate-save]
+opt-level = "z"
+
+[profile.release-wasm.package.mandate-protocol]
+opt-level = "z"
+
+[profile.release-wasm.package.mandate-wasm]
+opt-level = "z"
