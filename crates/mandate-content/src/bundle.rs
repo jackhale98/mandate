@@ -415,6 +415,23 @@ impl ContentBundle {
 
 /// Load and validate content. Returns the bundle and any warnings, or all errors.
 pub fn load(sources: &[Source]) -> Result<(ContentBundle, Vec<Issue>), Vec<Issue>> {
+    assemble(sources, validate_bundle)
+}
+
+/// `load` without the cross-reference checks of `validate_bundle`, for the
+/// embedded base pack in the shipped engine only: the same bundle, read the
+/// same way, minus checks that `content validate` and every test already
+/// ran on these exact bytes. Reading errors (a file that does not parse, a
+/// duplicate id) still fail. It keeps the validator out of the game's
+/// download (M6_CHECKLIST note 28); dev builds of the engine call `load`.
+pub fn load_trusted(sources: &[Source]) -> Result<(ContentBundle, Vec<Issue>), Vec<Issue>> {
+    assemble(sources, |_| Vec::new())
+}
+
+fn assemble(
+    sources: &[Source],
+    check: fn(&ContentBundle) -> Vec<Issue>,
+) -> Result<(ContentBundle, Vec<Issue>), Vec<Issue>> {
     let mut sorted: Vec<&Source> = sources.iter().collect();
     sorted.sort_by(|a, b| a.path.cmp(&b.path));
 
@@ -1143,7 +1160,7 @@ pub fn load(sources: &[Source]) -> Result<(ContentBundle, Vec<Issue>), Vec<Issue
         arcs,
         impact: impact.map(|(t, _)| t).unwrap_or_default(),
     };
-    issues.extend(validate_bundle(&bundle));
+    issues.extend(check(&bundle));
     if issues.iter().any(|i| i.severity == Severity::Error) {
         Err(issues)
     } else {
