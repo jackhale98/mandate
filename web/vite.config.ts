@@ -45,7 +45,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,wasm,png,svg,woff2}"],
-        maximumFileSizeToCacheInBytes: 14 * 1024 * 1024, // a size guard: the engine (WASM, names stripped) must be precached for offline play. 8.43 MB raw (2.02 MB gzipped) on 2026-11-24; 10.5 MB after industries, the impact estimate, the grader and the exchange scenes on 2026-11-25, so the guard went from 10 to 14 MiB and the size pass (M6_CHECKLIST, the WASM size item) is due before the tester checkpoint
+        // A size guard: the engine (WASM, names stripped) must be precached for offline play.
+        // 9.23 MB raw (2.26 MB gzipped) after the size pass of 2026-11-25 (M6_CHECKLIST note 28);
+        // the CI wasm job fails above the same budget, 9.25 MiB (docs/development/TEST_STRATEGY.md,
+        // "Engine download size"). Raise both together, and only with a reason.
+        maximumFileSizeToCacheInBytes: 9.25 * 1024 * 1024,
         clientsClaim: true, // the first install takes control at once (offline readiness); later updates still wait for the prompt
         navigateFallback: `${base}index.html`,
         // Prototype pages published beside the app (DEC-050) are never served the
