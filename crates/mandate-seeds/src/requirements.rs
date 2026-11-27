@@ -121,6 +121,16 @@ pub const ALL: &[Requirement] = &[
         holds: voices_close_unequally,
     },
     Requirement {
+        name: "proposal_at_the_desk_and_the_mine",
+        needs: "a small world with local knowledge where, six turns in, the town hall's desk has a proposal known past hearsay with a sponsor, and the mine's panel lists a proposal there",
+        holds: proposal_at_the_desk_and_the_mine,
+    },
+    Requirement {
+        name: "worries_noted_at_a_place",
+        needs: "a medium world where the first person the place panel lists to talk to (the chamber's, else the first diner's) answers topic.worries with something learned",
+        holds: worries_noted_at_a_place,
+    },
+    Requirement {
         name: "town_worry_readings_differ",
         needs: "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt",
         holds: town_worry_readings_differ,
@@ -638,4 +648,112 @@ fn town_worry_readings_differ(seed: u64) -> bool {
     };
     felt.first()
         .is_some_and(|x| x.name_key != c.concerns[first].name_key)
+}
+
+/// The first place of `kind` the Notebook's Places tab shows as a button
+/// with every neighbourhood open (`PlaceList`; the specs' `showPlaces`):
+/// the places that matter now, by the engine's rank, then each
+/// neighbourhood's places with something to do.
+fn first_listed(e: &Engine, kind: &str) -> Option<mandate_protocol::LocationDto> {
+    let v = mandate_protocol::town_places_view(e)?;
+    let all: Vec<&mandate_protocol::SpotView> =
+        v.neighborhoods.iter().flat_map(|h| &h.spots).collect();
+    let mut now: Vec<&mandate_protocol::SpotView> =
+        all.iter().copied().filter(|s| !s.now.is_empty()).collect();
+    now.sort_by_key(|s| s.rank);
+    let doing =
+        |s: &mandate_protocol::SpotView| s.actions.len() + s.services.len() + s.verbs.len() > 0;
+    let rest = all.iter().copied().filter(|s| s.now.is_empty() && doing(s));
+    now.into_iter()
+        .chain(rest)
+        .find(|s| s.location.kind_key == kind)
+        .map(|s| s.location.location)
+}
+
+/// Go to the first `kind` the Places tab lists and return whom its panel
+/// offers to talk to first (`PlacePanel`'s people; none in the chamber while
+/// its members are the whip list).
+fn first_to_talk_at(e: &mut Engine, kind: &str) -> Option<TalkTarget> {
+    let loc = first_listed(e, kind)?;
+    e.apply(Command::Player(PlayerCommand::MoveTo {
+        location: loc.to_sim(),
+    }))
+    .ok()?;
+    let v = mandate_protocol::place_panel_view(e, loc)?;
+    if v.here && v.services.iter().any(|s| s == "whip_exact") {
+        return None;
+    }
+    v.people.iter().find_map(|p| match (p.id, p.ambient_slot) {
+        (Some(id), _) => Some(TalkTarget::Person {
+            person: CharacterId(id),
+        }),
+        (None, Some(slot)) if v.here => Some(TalkTarget::Ambient { slot }),
+        _ => None,
+    })
+}
+
+fn worries_noted_at_a_place(seed: u64) -> bool {
+    let mut e = world(seed, WorldSize::Medium);
+    let to = match first_to_talk_at(&mut e, "council_chamber") {
+        Some(t) => Some(t),
+        None => first_to_talk_at(&mut e, "diner"),
+    };
+    let Some(to) = to else {
+        return false;
+    };
+    let Ok(r) = e.apply(Command::Player(PlayerCommand::Talk {
+        to,
+        topic: "topic.worries".into(),
+        about: None,
+        late_night: false,
+    })) else {
+        return false;
+    };
+    let Some(id) = r.result.and_then(|r| r.created) else {
+        return false;
+    };
+    e.state()
+        .player
+        .as_ref()
+        .and_then(|p| p.talk.exchange(talk::ExchangeId(id)))
+        .is_some_and(|x| !x.learned.is_empty())
+}
+
+fn proposal_at_the_desk_and_the_mine(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    for _ in 0..6 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    let Some(hall) = first_listed(&e, "town_hall") else {
+        return false;
+    };
+    if e.apply(Command::Player(PlayerCommand::MoveTo {
+        location: hall.to_sim(),
+    }))
+    .is_err()
+    {
+        return false;
+    }
+    let desk = mandate_protocol::office_view(&e).is_some_and(|o| {
+        o.proposals.iter().any(|p| {
+            p.level != mandate_protocol::KnowledgeLevelDto::Heard && !p.sponsors.is_empty()
+        })
+    });
+    let Some(mine) = first_listed(&e, "mine") else {
+        return false;
+    };
+    if !desk
+        || e.apply(Command::Player(PlayerCommand::MoveTo {
+            location: mine.to_sim(),
+        }))
+        .is_err()
+    {
+        return false;
+    }
+    mandate_protocol::place_panel_view(&e, mine).is_some_and(|v| !v.proposals_here.is_empty())
 }

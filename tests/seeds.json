@@ -63,6 +63,10 @@
     "seed": 18,
     "needs": "a small world where the campaign promise picker opens within six rounds of skips"
   },
+  "proposal_at_the_desk_and_the_mine": {
+    "seed": 20,
+    "needs": "a small world with local knowledge where, six turns in, the town hall's desk has a proposal known past hearsay with a sponsor, and the mine's panel lists a proposal there"
+  },
   "regional_capital_medium": {
     "seed": 7,
     "needs": "a medium world whose player's town has a regional assembly"
@@ -78,5 +82,9 @@
   "voices_close_unequally": {
     "seed": 36,
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
+  },
+  "worries_noted_at_a_place": {
+    "seed": 7321,
+    "needs": "a medium world where the first person the place panel lists to talk to (the chamber's, else the first diner's) answers topic.worries with something learned"
   }
 }

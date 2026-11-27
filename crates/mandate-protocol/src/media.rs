@@ -280,11 +280,18 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
         StorySource::Town { event } => {
             let e = st.events.get(*event)?;
             let v = event_view(e, engine);
+            // An arc's press beat is told in the log as a sentence about
+            // the story (`event-arc-press`, "The paper ran …"); the paper
+            // runs the beat's own headline.
+            let key = match v.args.get("headline_key") {
+                Some(h) if v.text_key == "event-arc-press" => h.clone(),
+                // A paper's headline, not the event log's line (`event-…`
+                // is second person and ends in a full stop; a headline is
+                // neither, so it reads in a column and retold in a quote).
+                _ => v.text_key.replacen("event-", "headline-", 1),
+            };
             args.extend(v.args);
-            // A paper's headline, not the event log's line (`event-…` is
-            // second person and ends in a full stop; a headline is neither,
-            // so it reads in a column and retold in a quote).
-            v.text_key.replacen("event-", "headline-", 1)
+            key
         }
         // A scene's result (DEC-112): the scene's own headline for how it
         // ended (`<text>-headline-<outcome>` beside `<text>-result-…`).

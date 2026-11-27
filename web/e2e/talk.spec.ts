@@ -168,7 +168,8 @@ test("talk from the Notebook's People: over a portrait; someone elsewhere is gon
 });
 
 test("talk to someone at a place, from the place panel's people: what was learned is a notebook toast", async ({ page, isMobile }) => {
-  await start(page, "7311");
+  // A world where the first person the panel offers answers on worries with something learned (tests/seeds.json).
+  await start(page, seedFor("worries_noted_at_a_place"));
   const pocket = await showPlaces(page);
   await pocket.getByTestId("spot-council_chamber").first().click();
   const place = page.getByTestId("place-panel");

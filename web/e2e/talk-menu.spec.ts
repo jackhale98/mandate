@@ -98,8 +98,12 @@ test("a conversation lists the likely subjects first, the rest behind Something 
     await page.keyboard.press("Enter");
   }
   await expect(page.getByTestId("talk-you")).toHaveText("What's on your mind?");
+  // The reply is in once the player's line has gone (until then the bubble
+  // can still hold the greeting, and the reply's pages are not up yet).
+  await expect(page.getByTestId("talk-you")).toHaveCount(0, { timeout: 15_000 });
   const bubble = page.getByTestId("talk-bubble");
   await expect(bubble.locator("p").first()).not.toBeEmpty({ timeout: 15_000 });
+  await expect(page.getByTestId("talk-reply-live")).not.toBeEmpty();
   for (let i = 0; i < 8; i++) {
     const cont = dlg.getByTestId("talk-continue");
     if ((await cont.count()) === 0) break;

@@ -2,6 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./csp";
 import { startRun, playTo } from "./midrun";
 import { showPlaces } from "./pocket";
+import { seedFor } from "./seeds";
 
 // The proposal sheet (DEC-092, F6): a run reaches an open proposal; the sheet
 // opens from the desk (the town hall's panel) and from the panel of a place
@@ -10,13 +11,12 @@ import { showPlaces } from "./pocket";
 // the sheet fits 390 and 360 px with no sideways scroll and 44 px targets.
 // `PROPOSAL_SHOT=<dir>` saves the 390 x 844 views.
 //
-// Seed 4 (small world): its first month opens "Close the gap" (public, so
-// heard from the start, and known once the player reads the budget papers at
-// the town hall) and a mine-safety proposal bound to the mine, as
-// `mandate-cli policies --seed 4 --months 2` lists them. A pinned seed:
-// if the world moves, pick another from that listing (no seed requirement
-// exists for it in tests/seeds.json yet).
-const SEED = "4";
+// The world (small, with local knowledge) is one where, six turns in, the
+// town hall's desk has a proposal known past hearsay with a sponsor, and the
+// mine's panel lists a proposal there (tests/seeds.json,
+// `proposal_at_the_desk_and_the_mine`; `mandate-cli policies --seed <seed>`
+// lists its proposals).
+const SEED = seedFor("proposal_at_the_desk_and_the_mine");
 
 /** The panel of a place, opened from the Notebook's place list. */
 async function openSpot(page: Page, kind: string): Promise<Locator> {
