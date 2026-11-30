@@ -23,16 +23,16 @@
       "kind": "ask",
       "label": {
         "args": {
-          "asker": "Neve Oak",
-          "asker_hood": "Orchardrow",
-          "asker_occupation": "organiser",
-          "asker_role_key": "occupation-organiser",
+          "asker": "Hedda Alder",
+          "asker_hood": "East Hill",
+          "asker_occupation": "shopkeeper",
+          "asker_role_key": "occupation-shopkeeper",
           "crisis_key": "ask-crisis-disaster_recovery",
           "days": "7",
           "history": "none",
-          "official": "Ruth Dellfield",
+          "official": "Bodil Lang",
           "official_role_key": "role-mayor",
-          "player": "Lio Oakfield",
+          "player": "Hector Achter",
           "town": "Belenwick"
         },
         "key": "ask-flood-shelter"
@@ -43,9 +43,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1045,
+          "id": 1210,
           "level": "detailed",
-          "name": "Ruth Dellfield",
+          "name": "Bodil Lang",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -53,7 +53,7 @@
         "place": {
           "kind_key": "town_hall",
           "location": {
-            "place": 120,
+            "place": 121,
             "type": "place"
           },
           "name": "",
@@ -74,7 +74,7 @@
         "to": {
           "kind_key": "town_hall",
           "location": {
-            "place": 120,
+            "place": 121,
             "type": "place"
           },
           "name": "",
@@ -108,11 +108,11 @@
         "args": {
           "crisis_key": "crisis-disaster_recovery",
           "hood": "East Hill",
-          "official": "Ruth Dellfield",
+          "official": "Bodil Lang",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Oak",
-          "organiser_role_key": "occupation-organiser",
-          "player": "Lio Oakfield",
+          "organiser": "Hedda Alder",
+          "organiser_role_key": "occupation-shopkeeper",
+          "player": "Hector Achter",
           "town": "Belenwick"
         },
         "key": "dilemma-flood-money"
@@ -154,21 +154,21 @@
       "label": {
         "args": {
           "above": "Ferreland",
-          "away": "336",
+          "away": "316",
           "clock_day": "5",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
           "hall": "Queens Cross",
-          "homes": "254",
+          "homes": "252",
           "hood": "East Hill",
           "month_key": "month-2",
-          "official": "Ruth Dellfield",
+          "official": "Bodil Lang",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Oak",
-          "organiser_role_key": "occupation-organiser",
+          "organiser": "Hedda Alder",
+          "organiser_role_key": "occupation-shopkeeper",
           "place": "Belenwick",
-          "player": "Lio Oakfield",
+          "player": "Hector Achter",
           "repaired": "0",
           "town": "Belenwick",
           "weeks": "1",
@@ -182,7 +182,7 @@
         "place": {
           "kind_key": "community_centre",
           "location": {
-            "place": 127,
+            "place": 128,
             "type": "place"
           },
           "name": "",
@@ -199,7 +199,7 @@
         "to": {
           "kind_key": "community_centre",
           "location": {
-            "place": 127,
+            "place": 128,
             "type": "place"
           },
           "name": "",
@@ -238,15 +238,15 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Neve Oak",
+      "name": "Hedda Alder",
       "person": {
         "ambient_slot": null,
-        "can_talk": true,
+        "can_talk": false,
         "has_news": true,
-        "id": 1407,
-        "level": "heard",
-        "name": "Neve Oak",
-        "role_key": "occupation-organiser",
+        "id": 1405,
+        "level": "known",
+        "name": "Hedda Alder",
+        "role_key": "occupation-shopkeeper",
         "rumoured": false,
         "tier": "named"
       },
@@ -256,7 +256,7 @@
       "at": {
         "kind_key": "community_centre",
         "location": {
-          "place": 127,
+          "place": 128,
           "type": "place"
         },
         "name": "",
@@ -271,14 +271,14 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Ruth Dellfield",
+      "name": "Bodil Lang",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1045,
+        "id": 1210,
         "level": "detailed",
-        "name": "Ruth Dellfield",
+        "name": "Bodil Lang",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -313,23 +313,23 @@
   "headline": {
     "args": {
       "above": "Ferreland",
-      "away": "336",
+      "away": "316",
       "clock_day": "5",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
       "hall": "Queens Cross",
       "headline_key": "headline-arc-flood-struck",
-      "homes": "254",
+      "homes": "252",
       "hood": "East Hill",
       "month_key": "month-2",
-      "official": "Ruth Dellfield",
+      "official": "Bodil Lang",
       "official_role_key": "role-mayor",
       "ok": "yes",
-      "organiser": "Neve Oak",
-      "organiser_role_key": "occupation-organiser",
+      "organiser": "Hedda Alder",
+      "organiser_role_key": "occupation-shopkeeper",
       "place": "Belenwick",
-      "player": "Lio Oakfield",
+      "player": "Hector Achter",
       "repaired": "0",
       "town": "Belenwick",
       "weeks": "1",
@@ -341,30 +341,30 @@
       "month": 2,
       "year": 2020
     },
-    "id": 2157,
+    "id": 2184,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -376,27 +376,27 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2157,
+      "id": 2184,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -408,7 +408,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2156,
+      "id": 2183,
       "text_key": "arc-flood-struck"
     }
   ],
@@ -416,7 +416,7 @@
   "lead": null,
   "level": "known",
   "stage": {
-    "event": 2156,
+    "event": 2183,
     "id": "struck",
     "since": {
       "day": 8,
@@ -427,21 +427,21 @@
     "text": {
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -453,21 +453,21 @@
   "title": {
     "args": {
       "above": "Ferreland",
-      "away": "336",
+      "away": "316",
       "clock_day": "5",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
       "hall": "Queens Cross",
-      "homes": "254",
+      "homes": "252",
       "hood": "East Hill",
       "month_key": "month-2",
-      "official": "Ruth Dellfield",
+      "official": "Bodil Lang",
       "official_role_key": "role-mayor",
-      "organiser": "Neve Oak",
-      "organiser_role_key": "occupation-organiser",
+      "organiser": "Hedda Alder",
+      "organiser_role_key": "occupation-shopkeeper",
       "place": "Belenwick",
-      "player": "Lio Oakfield",
+      "player": "Hector Achter",
       "repaired": "0",
       "town": "Belenwick",
       "weeks": "1",

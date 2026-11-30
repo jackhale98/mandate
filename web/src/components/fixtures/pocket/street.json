@@ -12,7 +12,7 @@
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,
-      "risk": 0.14829563711639515,
+      "risk": 0.18512262983867925,
       "shady": null,
       "slots": 1
     }
@@ -579,14 +579,6 @@
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.recovery",
-        "name_key": "concern-recovery",
-        "source": "town",
-        "top": false
-      },
-      {
-        "fit": null,
-        "fit_band": null,
         "id": "concern.young_leaving",
         "name_key": "concern-young-leaving",
         "source": "town",
@@ -595,8 +587,16 @@
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.development",
-        "name_key": "concern-development",
+        "id": "concern.recovery",
+        "name_key": "concern-recovery",
+        "source": "town",
+        "top": false
+      },
+      {
+        "fit": null,
+        "fit_band": null,
+        "id": "concern.taxes",
+        "name_key": "concern-taxes",
         "source": "town",
         "top": false
       }
@@ -609,7 +609,7 @@
       },
       "asset": "drain",
       "cue": "drain_new",
-      "event": 2191,
+      "event": 2223,
       "fixed_on": {
         "day": 8,
         "day_number": 737366,
@@ -657,7 +657,7 @@
       },
       "asset": "drain",
       "cue": "drain_flooded",
-      "event": 2186,
+      "event": 2218,
       "here": false,
       "id": 2,
       "kind": "fault.drain",
@@ -699,7 +699,7 @@
       },
       "asset": "road",
       "cue": "pothole",
-      "event": 2187,
+      "event": 2219,
       "here": false,
       "id": 3,
       "kind": "fault.pothole",
@@ -811,10 +811,9 @@
   "proposals_here": [
     {
       "args": {
-        "builders": "Dorian Nasher",
+        "builders": "Jonah Holliswood",
         "hazard_key": "hazard-text-flood",
-        "hood": "Belenwick",
-        "residents": "Ysolde Wrener"
+        "hood": "Belenwick"
       },
       "at": {
         "id": 7,
@@ -836,13 +835,12 @@
         "as_of": null,
         "lead": {
           "args": {
-            "builders": "Dorian Nasher",
+            "builders": "Jonah Holliswood",
             "centre_town": "Belenwick",
             "hazard_key": "hazard-text-flood",
             "hood": "Belenwick",
             "policy_key": "family-rebuild",
             "proposal": "0",
-            "residents": "Ysolde Wrener",
             "to_hood": "Belenwick",
             "to_hood_key": "ui-hood-centre"
           },
@@ -940,21 +938,6 @@
       "requires": "propose_ordinance",
       "sponsors": [
         {
-          "id": "residents",
-          "name_key": "sponsor-residents-version",
-          "person": {
-            "ambient_slot": null,
-            "can_talk": true,
-            "has_news": true,
-            "id": 1408,
-            "level": "known",
-            "name": "Ysolde Wrener",
-            "role_key": "occupation-clergy",
-            "rumoured": false,
-            "tier": "named"
-          }
-        },
-        {
           "id": "builders",
           "name_key": "sponsor-builders-version",
           "person": {
@@ -963,7 +946,7 @@
             "has_news": true,
             "id": 1410,
             "level": "heard",
-            "name": "Dorian Nasher",
+            "name": "Jonah Holliswood",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
