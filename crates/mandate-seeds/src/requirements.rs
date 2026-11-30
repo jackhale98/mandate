@@ -57,7 +57,7 @@ pub const ALL: &[Requirement] = &[
     },
     Requirement {
         name: "introduction_ask_offered_early",
-        needs: "an ask.introduce_me is offered within the first four turns (small world)",
+        needs: "an ask.introduce_me is offered within the first four turns (small world), and its official thinks well enough of the player to agree (the spec's \"Of course\" or \"Ten minutes\")",
         holds: introduction_ask_offered_early,
     },
     Requirement {
@@ -415,7 +415,23 @@ fn introduction_ask_offered_early(seed: u64) -> bool {
         }
         end_turn(&mut e);
     }
-    offered(&e, "ask.introduce_me")
+    // The official agrees above an opinion of -10 of the player (the ask's
+    // replies, `content/base/asks/asks.jsonc`).
+    let st = e.state();
+    let me = characters::player_character(st);
+    st.asks.asks.iter().any(|a| {
+        a.template.as_str() == "ask.introduce_me"
+            && a.status == AskStatus::Offered
+            && a.cast.iter().any(|c| {
+                c.role == "official"
+                    && match (c.actor, me) {
+                        (mandate_sim::narrative::Actor::Person { id }, Some(me)) => {
+                            characters::opinion(&st.politics, id, me) >= -10.0
+                        }
+                        _ => false,
+                    }
+            })
+    })
 }
 
 /// Turns the street-dressing spec (`web/e2e/fault-cues.spec.ts`) ends at most.

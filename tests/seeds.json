@@ -32,8 +32,8 @@
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "introduction_ask_offered_early": {
-    "seed": 62,
-    "needs": "an ask.introduce_me is offered within the first four turns (small world)"
+    "seed": 63,
+    "needs": "an ask.introduce_me is offered within the first four turns (small world), and its official thinks well enough of the player to agree (the spec's \"Of course\" or \"Ten minutes\")"
   },
   "law_decided_early_with_its_chain": {
     "seed": 2,
