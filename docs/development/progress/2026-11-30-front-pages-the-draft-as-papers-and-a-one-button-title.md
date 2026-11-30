@@ -17,6 +17,10 @@ Design: `docs/design/STAGED_ARCS.md` §6, §15 (rows 8 and 9 added); DEC-101 §3
 - **Names**: `worldgen::names::generate` redraws a pair that repeats a word ("Hill Hill", "Cross Cross", "Green Green"), from the same stream.
 - **A room draws whoever came to see the player there** for a verb (`people_at`): the new worlds had a talkable editor's colleague the news office did not list (`routines.rs` caught it).
 
+## Moved with the world (the names)
+
+Pins re-recorded (`repin.sh`: the spine proof, the shape fingerprint, the town geography, the fixtures; seeds `fresh_colleague_and_bill_before_council` 50→51, `introduction_ask_offered_early` 61→63, `player_race_for_the_executive_within_30_turns` 24→28, `town_worry_readings_differ` 4→14) and every view fixture written again. Four tests depended on one world: `worldgen/tests/arcs.rs` (the flood's every beat: seed 111→113; 111, 112, 114, 116 now miss the official's shelter ask), `worldgen/tests/ward_salience.rs` (the ward's platform share: 777→779; four of six worlds near it show no change), `introduction_ask_offered_early` (now also needs the official to agree, which `asks.spec.ts` reads) and `Notebook.test.tsx` (the heard-of row may be open already). The specs' quick start reads `Begin` exactly (`exact: true`), since "Begin a career" also holds the word.
+
 ## Measured
 
 Native release `lab audition --cost`, 16 small and 3 medium worlds, before (56e2295) and after:
