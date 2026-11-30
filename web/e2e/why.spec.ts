@@ -1,8 +1,11 @@
 import { expect, test } from "./csp";
 import type { Locator, Page } from "@playwright/test";
-import { pocketMenu, showPlaces } from "./pocket";
+import { pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // "Why?" (the causal spine's first player-facing surface): play to a real
 // outcome, tap its "Why?", and read what led to it. The panel is a sheet: it

@@ -62,6 +62,7 @@
       "actions": ["town_hall"],
       "fallback": "streets",
       "layout": { "slot": "community", "footprint": [[5, 3], [6, 4]], "place": ["largest_residential", "central"], "landmark": false, "art": { "kit": "kit.hall", "family": "civic" } },
+      "interior": "interior.community_centre",
     },
     {
       // Small towns without a paper: the press room at the town hall.
@@ -70,6 +71,7 @@
       "services": ["newspaper"],
       "fallback": "town_hall",
       "layout": { "slot": "commercial", "footprint": [[4, 3], [4, 4]], "place": ["near_square", "central"], "landmark": false, "art": { "kit": "kit.office", "family": "commercial" } },
+      "interior": "interior.news_office",
     },
     {
       "id": "place.party_office", "key": "party_office", "name_key": "place-party_office",
@@ -78,6 +80,7 @@
       "services": ["internal_polls"],
       "fallback": "town_hall",
       "layout": { "slot": "commercial", "footprint": [[3, 3], [4, 3]], "place": ["near_square", "central"], "landmark": false, "art": { "kit": "kit.office", "family": "commercial" } },
+      "interior": "interior.party_office",
     },
 
     // Where people talk: private meetings and overheard concerns.
@@ -101,6 +104,7 @@
       "actions": ["lobby", "trade_favor"],
       "services": ["overheard"],
       "layout": { "slot": "community", "footprint": [[4, 3], [5, 4]], "place": ["near_place:factory", "near_place:mine", "central"], "landmark": false, "art": { "kit": "kit.hall", "family": "civic" } },
+      "interior": "interior.union_hall",
     },
 
     // Places with purpose (DEC-079 note): `verbs` of the visit action

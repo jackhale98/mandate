@@ -455,6 +455,8 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     const v = viewRef.current;
     if (!walkTo || !ready || !v || walkTo.id <= walked.current) return;
     walked.current = walkTo.id;
+    // Taken: a street made again later (a new game, the town redressed) does not walk it again.
+    if (useGame.getState().streetWalk?.id === walkTo.id) useGame.setState({ streetWalk: null });
     if (sameLocation(walkTo.location, latest.current.here) || reducedMotion() || !v.goToLocation(walkTo.location, true)) arriveAt.current(walkTo.location);
   }, [walkTo, ready]);
 

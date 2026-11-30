@@ -19,6 +19,15 @@
    "strip": null,
    "h": 6
   },
+  "banner": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 24
+  },
   "bin": {
    "kind": "furniture",
    "foot": [
@@ -181,6 +190,15 @@
    "strip": "h",
    "h": 16
   },
+  "desk_phone": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 5
+  },
   "desk_side": {
    "kind": "furniture",
    "foot": [
@@ -270,6 +288,15 @@
    ],
    "strip": "h",
    "h": 16
+  },
+  "front_page": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 18
   },
   "jukebox": {
    "kind": "furniture",
@@ -397,6 +424,15 @@
    "strip": null,
    "h": 16
   },
+  "paper_bundles": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 14
+  },
   "papers": {
    "kind": "top",
    "foot": [
@@ -496,6 +532,15 @@
    "strip": null,
    "h": 8
   },
+  "stacked_chairs": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 20
+  },
   "stanchion": {
    "kind": "furniture",
    "foot": [
@@ -523,6 +568,15 @@
    "strip": null,
    "h": 6
   },
+  "tea_urn": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 12
+  },
   "tv": {
    "kind": "wall",
    "foot": [
@@ -531,6 +585,15 @@
    ],
    "strip": null,
    "h": 13
+  },
+  "typewriter": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 8
   },
   "waiting_bench": {
    "kind": "seat",

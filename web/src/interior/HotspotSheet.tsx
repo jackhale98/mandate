@@ -1,9 +1,13 @@
 // A hotspot's sheet (DEC-088): what the recipe puts at the counter, the
-// benches or a booth, filtered by what the engine's place view offers now,
-// through the forms and flows the place panel uses (DEC-079: the actions
-// cost and route as anywhere else). Services open the place panel, where
-// their figures are. Nothing here decides an outcome.
+// benches, a booth or the editor's desk, filtered by what the engine's place
+// view offers now (./offers), through the forms and flows the place panel
+// uses (DEC-079: the actions cost and route as anywhere else). The press,
+// fundraising, the bribe and the leak are had with someone here (DEC-114,
+// B5); an agenda hotspot also lists the place's visits, the decisions whose
+// scene is here and today's events here. Services open the place panel,
+// where their figures are. Nothing here decides an outcome.
 import { useRef } from "react";
+import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
 import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 import { useGame } from "../state/gameStore";
@@ -12,36 +16,54 @@ import { ChamberWhip } from "../components/Chamber";
 import { Catalog, MyBills } from "../components/Desk";
 import { DeskProposals } from "../components/proposal/ProposalList";
 import { Calendar } from "../components/CampaignCards";
+import { ActionForm, type FormAction } from "../components/ActionForm";
+import { capital } from "../components/DecisionSheet";
 import { useSheetClose } from "../components/useSheetClose";
+import { Verbs, WaitingHere } from "../screens/PlacePanel";
 import { actionKey } from "../places/labels";
+import { FORM_ACTIONS, hotspotOffers, TALK_VERBS, TALKED, type HotspotContext } from "./offers";
 
-/** What a hotspot offers now: its actions the place view lists (late ones only as late-night offers) and its services. */
-export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" | "services">): { actions: string[]; services: string[] } {
-  return {
-    actions: (h.actions ?? []).filter((a) => v.actions.some((o) => o.action === a && (!h.late || o.late_night))),
-    services: (h.services ?? []).filter((s) => v.services.includes(s)),
-  };
-}
-
-// Lobbying is a conversation (M6 note 29): a booth says so. The envelope is
-// had with whoever is offering, in the booth (DEC-114, B5).
-const FORMS = new Set<string>(["take_bribe"]);
-const TALKED = new Set<string>(["lobby", "trade_favor"]);
+export { hotspotOffers };
 
 /** A verb's offer here, its late variant first (the envelope is late). */
 const offerOf = (v: PlacePanelView, a: string) => v.actions.find((o) => o.action === a && o.late_night) ?? v.actions.find((o) => o.action === a);
 
-export function HotspotSheet({ hotspot, view, onClose }: { hotspot: HotspotDef; view: PlacePanelView; onClose: () => void }) {
+/** Today's events held here (the calendar, DEC-114 §5): being here in their part is attending. */
+function EventsHere({ events }: { events: readonly CalendarEventView[] }) {
+  const tr = useGame((s) => s.tr);
+  return (
+    <section className="card" data-testid="hotspot-events">
+      <h2>{tr.t("ui-interior-events")}</h2>
+      <ul className="plain-list">
+        {events.map((e) => {
+          const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : e.now ? tr.t("ui-cal-here-now") : null;
+          return (
+            <li key={e.id} data-testid={`hotspot-event-${e.id}`}>
+              <strong>{capital(tr.event(e.name.key, e.name.args))}</strong>
+              <span className="muted small">
+                {" "}
+                · {[e.part_key ? tr.t(e.part_key) : null, state].filter(Boolean).join(" · ")}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: HotspotDef; view: PlacePanelView; onClose: () => void; ctx: HotspotContext }) {
   const tr = useGame((s) => s.tr);
   const campaign = useGame((s) => s.campaign);
   const openPanel = useGame((s) => s.openPanel);
   const ref = useRef<HTMLElement>(null);
   const [closing, requestClose, sheetRef] = useSheetClose(onClose, ref);
-  const { actions, services } = hotspotOffers(hotspot, view);
+  const { actions, services, verbs, decisions, events } = hotspotOffers(hotspot, view, ctx);
   const has = (a: string) => actions.includes(a);
   // The player's bills at the stages this hotspot handles.
   const statuses = [...new Set([...(has("introduce") || has("withdraw") || has("draft") ? ["draft"] : []), ...(has("amend") || has("withdraw") ? ["under_consideration"] : [])])];
   const whip = has("vote");
+  const nothing = actions.length + services.length + verbs.length + decisions.length + events.length === 0;
   return (
     <>
       <div className={closing ? "sheet-scrim sheet-closing" : "sheet-scrim"} onClick={requestClose} aria-hidden="true" />
@@ -58,18 +80,29 @@ export function HotspotSheet({ hotspot, view, onClose }: { hotspot: HotspotDef; 
           </div>
         </div>
         <div className="sheet-body place-body">
-          {actions.length + services.length === 0 && <p className="muted">{tr.t("ui-interior-nothing")}</p>}
+          {nothing && <p className="muted">{tr.t("ui-interior-nothing")}</p>}
           {whip && <ChamberWhip />}
           {statuses.length > 0 && <MyBills statuses={statuses} testId="hotspot-bills" />}
           {has("draft") && <DeskProposals />}
           {has("draft") && <Catalog />}
           {has("file") && campaign && <Calendar c={campaign} />}
+          {/* Decisions whose scene is here and today's events here come first: they are why the player came. */}
+          {decisions.length > 0 && <WaitingHere v={{ decisions_here: decisions }} />}
+          {events.length > 0 && <EventsHere events={events} />}
           {actions
-            .filter((a) => FORMS.has(a) && !whip)
+            .filter((a) => TALK_VERBS.has(a) && !whip)
             .map((a) => (
               <section key={a} className="card" data-testid={`hotspot-action-${a}`}>
                 <h2>{tr.t(actionKey(a))}</h2>
-                <VerbTalk action={a} person={offerOf(view, a)?.with} to={view.location} here={view.here} topic={offerOf(view, a)?.topic ?? null} />
+                <VerbTalk action={a} person={offerOf(view, a)?.with} to={view.location} here={view.here} topic={offerOf(view, a)?.topic ?? null} onOpen={onClose} />
+              </section>
+            ))}
+          {actions
+            .filter((a) => FORM_ACTIONS.has(a))
+            .map((a) => (
+              <section key={a} className="card" data-testid={`hotspot-action-${a}`}>
+                <h2>{tr.t(actionKey(a))}</h2>
+                <ActionForm action={a as FormAction} hood={a === "canvass" || a === "town_hall" ? view.location.neighborhood : null} />
               </section>
             ))}
           {!whip && actions.some((a) => TALKED.has(a)) && (
@@ -77,6 +110,7 @@ export function HotspotSheet({ hotspot, view, onClose }: { hotspot: HotspotDef; 
               {tr.t("ui-lobby-by-talking")}
             </p>
           )}
+          {verbs.length > 0 && <Verbs v={{ verbs }} />}
           {services.map((s) => (
             <section key={s} className="card" data-testid={`hotspot-service-${s}`}>
               <h2>{tr.t(`service-${s}`)}</h2>

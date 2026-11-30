@@ -31,6 +31,7 @@ import { AskRow } from "./asks/Asks";
 import { BillRow } from "./notebook/Bills";
 import { Fold, Row, RowList, Section, When, shortDate, useFold } from "./notebook/rows";
 import { useScene } from "./exchange/sceneStore";
+import { enterable } from "../interior/recipes";
 
 const TRACKS = ["record", "viability", "standing", "health", "legal_jeopardy", "threat"] as const;
 /** Tracks where a high value is bad (shown with a "risk" bar plus the text label). */
@@ -308,11 +309,11 @@ function NextUp({ p }: { p: PocketView }) {
 
 const CAL_MARK = "🔔";
 
-/** One event of the fortnight (DEC-114 §5.5): its name, part and place, and "Go" (walk there, or open the place in quick mode). */
+/** One event of the fortnight (DEC-114 §5.5): its name, part and place, and "Go" (walk there and in, or open the place in quick mode). */
 function CalendarRow({ e }: { e: CalendarEventView }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
-  const visit = useGame((s) => s.visit);
+  const goInto = useGame((s) => s.goInto);
   const title = capital(tr.event(e.name.key, e.name.args));
   const where = placeName(tr, e.place);
   if (!e.today) {
@@ -323,7 +324,7 @@ function CalendarRow({ e }: { e: CalendarEventView }) {
   const line = tr.t("ui-cal-row", { part: e.part_key ? tr.t(e.part_key) : "", place: where });
   const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : e.now ? tr.t("ui-cal-here-now") : null;
   const sub = [line, state].filter(Boolean).join(" · ");
-  const go = () => void visit(e.place.location);
+  const go = () => void goInto(e.place.location, enterable);
   return (
     <Row
       mark={CAL_MARK}
@@ -475,6 +476,8 @@ function Today({ p }: { p: PocketView }) {
 /** The ⋯ menu (owner's answer 3): the maps, the story so far, skip ahead, Legacy, save and leave, step away from politics (M6 note 23), report a problem, privacy. */
 function MoreMenu() {
   const tr = useGame((s) => s.tr);
+  const quick = useGame((s) => s.quickMode);
+  const setQuickMode = useGame((s) => s.setQuickMode);
   const o = useGame((s) => s.office);
   const busy = useGame((s) => s.busy);
   const setView = useGame((s) => s.setView);
@@ -556,6 +559,10 @@ function MoreMenu() {
               {tr.t("ui-step-away")}
             </button>
           )}
+          {/* Quick mode (DEC-051, DEC-088): places open as panels, not rooms. */}
+          <button type="button" className="btn" aria-pressed={quick} title={tr.t("ui-quick-mode-hint")} onClick={act(() => setQuickMode(!quick))} data-testid="quick-mode">
+            {tr.t(quick ? "ui-quick-mode-on" : "ui-quick-mode-off")}
+          </button>
           <button type="button" className="btn" onClick={act(() => openReport("menu"))} data-testid="report-problem">
             {tr.t("ui-report")}
           </button>

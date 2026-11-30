@@ -18,7 +18,8 @@ import { streetPeople } from "../components/talk/streetPeople";
 import { placeName } from "../places/labels";
 import { castRoom, type CastPerson } from "./cast";
 import { isSeatHotspot, playerSeat, retargetHotspots } from "./seat";
-import { HotspotSheet, hotspotOffers } from "./HotspotSheet";
+import { HotspotSheet } from "./HotspotSheet";
+import { hotspotOffers, offersSomething, type HotspotContext } from "./offers";
 import { InteriorView, type Near, type RoomPerson } from "./interiorView";
 import { recipeFromView } from "./recipes";
 import { roomFor } from "./roomCache";
@@ -66,6 +67,9 @@ export function Interior() {
   const busy = useGame((s) => s.busy);
   const openTalk = useGame((s) => s.openTalk);
   const leaveInterior = useGame((s) => s.leaveInterior);
+  const openPanel = useGame((s) => s.openPanel);
+  const inCampaign = useGame((s) => s.campaign?.in_campaign ?? false);
+  const fortnight = useGame((s) => s.pocket?.fortnight);
   const modal = useGame((s) => s.townMapOpen || s.electionNight);
   const sheets = useGame((s) => [s.pocketOpen && "pocket", s.openPlace !== null && "place", s.character !== null && "character", s.decision !== null && "decision", s.story !== null && "story", s.talk !== null && "talk"].filter(Boolean).join(" "));
   const stageRef = useRef<HTMLDivElement>(null);
@@ -100,15 +104,14 @@ export function Interior() {
     [pack, recipeKey, inside?.place, inside?.townSeed],
   );
 
-  // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night).
-  const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && (() => {
-    const o = hotspotOffers(h, v);
-    return o.actions.length + o.services.length > 0;
-  })()) : []), [room, v, late]);
+  // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night); an agenda
+  // hotspot also carries the place's visits, scenes and today's events here (./offers).
+  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [] }), [inCampaign, fortnight]);
+  const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && offersSomething(hotspotOffers(h, v, ctx))) : []), [room, v, late, ctx]);
 
   // The player's own desk (the chamber): the one nearest the door along a clear aisle.
   const seat = useMemo(() => (room ? (playerSeat(room)?.seat ?? null) : null), [room]);
-  const voteSpot = room && v ? hotspots.find((h) => isSeatHotspot(room, h) && hotspotOffers(h, v).actions.includes("vote")) : undefined;
+  const voteSpot = room && v ? hotspots.find((h) => isSeatHotspot(room, h) && hotspotOffers(h, v, ctx).actions.includes("vote")) : undefined;
 
   // The people present on their spots (the engine says who; this says where).
   const people = useMemo((): RoomPerson[] => {
@@ -238,7 +241,7 @@ export function Interior() {
         };
       },
       onFrame: (fn) => v.addFrameListener(fn),
-      lookOf: (key) => (latest.current.people.some((p) => p.key === key && !p.extra) ? lookVariant(key) : null),
+      lookOf: (key) => (v.shows(key) ? lookVariant(key) : null),
       focus: () => v.focus(),
     };
     setTalkStage(stage);
@@ -275,6 +278,10 @@ export function Interior() {
             {tr.t("ui-interior-vote")}
           </button>
         )}
+        {/* Everything here as a list (DEC-051): the place's panel, over the room. */}
+        <button type="button" className="btn btn-sm interior-list" onClick={() => inside && void openPanel(inside.location)} disabled={busy} data-testid="interior-list">
+          {tr.t("ui-interior-list")}
+        </button>
         <button type="button" className="btn btn-sm interior-leave" onClick={() => leave()} data-testid="interior-leave">
           {tr.t("ui-interior-leave")}
         </button>
@@ -293,6 +300,7 @@ export function Interior() {
         <HotspotSheet
           hotspot={hot}
           view={v}
+          ctx={ctx}
           onClose={() => {
             setHot(null);
             viewRef.current?.focus();

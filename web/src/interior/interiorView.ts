@@ -137,6 +137,10 @@ export class InteriorView {
   private nearSig = "";
   /** The conversation framed in the room (dialogue mode): with whom, and how much of the view the box covers (CSS px). */
   private talk: { key: string; inset: number } | null = null;
+  /** People changed during a conversation: applied when it ends (play note 7). */
+  private queued: { people: RoomPerson[]; animate: boolean } | null = null;
+  /** People changed behind a sheet: who was on screen before, so they come and go once the room is seen again. */
+  private unseen: RoomPerson[] | null = null;
   private speaker: "player" | "person" | null = null;
   private bob = 0;
   private readonly frameListeners = new Set<() => void>();
@@ -208,15 +212,33 @@ export class InteriorView {
       this.held.clear();
       this.scene.steer(0, 0);
       this.stop();
-    } else this.wake();
+    } else {
+      // Seen again: whoever came or went while a sheet covered the room does so now, on screen (play note 7).
+      if (this.unseen) this.crowd.sync(this.unseen, this.people);
+      this.unseen = null;
+      this.wake();
+    }
   }
 
   /** The people present on their spots (and scenery staff). Their tiles block walking. */
   setPeople(people: readonly RoomPerson[], animate = false) {
-    // Time passed: newcomers walk in from the door and those gone walk out (never with reduced motion, nor
-    // behind a sheet, where nothing animates: they are simply there).
-    if (animate && !this.opts.reducedMotion && !this.pausedFlag) this.crowd.sync(this.people, people);
-    else this.crowd.clear();
+    // In a conversation everyone stays put (the one spoken to would walk off in frame): the change is made when
+    // it ends, and whoever's routine took them elsewhere then walks out of the door (play note 7).
+    if (this.talk) {
+      this.queued = { people: [...people], animate };
+      return;
+    }
+    this.queued = null;
+    // Time passed: newcomers walk in from the door and those gone walk out (never with reduced motion). Behind a
+    // sheet nothing animates: the change waits until the room is seen again, from who was on screen before.
+    if (animate && !this.opts.reducedMotion) {
+      if (!this.pausedFlag) this.crowd.sync(this.unseen ?? this.people, people);
+      else this.unseen ??= this.people;
+      if (!this.pausedFlag) this.unseen = null;
+    } else {
+      this.crowd.clear();
+      this.unseen = null;
+    }
     this.people = [...people];
     this.scene.setOccupied(people.map((p) => ({ x: p.x, y: p.y })));
     for (const [k, el] of this.tags) {
@@ -317,6 +339,11 @@ export class InteriorView {
   // The room is a talk stage (../components/talk/stage, registered by ./Interior): a conversation with
   // someone beside the player is framed here, above the dialogue box, with the speech bubbles on them.
 
+  /** Whether `key` is someone present as the room shows them now (in a conversation, as it began). */
+  shows(key: string): boolean {
+    return this.people.some((x) => x.key === key && !x.extra);
+  }
+
   /** Whether a conversation with `key` can be framed in the room now: they are here, beside the player, in sight. */
   canTalk(key: string): boolean {
     if (this.pausedFlag || this.destroyed || this.scene.moving) return false;
@@ -364,6 +391,9 @@ export class InteriorView {
     this.speaker = null;
     this.layer.style.visibility = "";
     this.layout();
+    // What changed while talking happens now: someone whose time here is up walks out (play note 7).
+    const q = this.queued;
+    if (q) this.setPeople(q.people, q.animate);
   }
 
   /** The person a conversation is framed on, or null. */

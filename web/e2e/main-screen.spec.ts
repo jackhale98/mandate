@@ -1,7 +1,10 @@
 import { expect, test } from "./csp";
 import type { Locator, Page } from "@playwright/test";
 import { useWideFont } from "./wide-font";
-import { officeFigures, openAgenda, openFold, openPeople, openPocket, showPlaces } from "./pocket";
+import { officeFigures, openAgenda, openFold, openPeople, openPocket, quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // DEC-088 main screen (owner, 2026-11-19): the street full screen with a slim
 // bar; the pocket is Today and the Notebook under one switch (DEC-113), the

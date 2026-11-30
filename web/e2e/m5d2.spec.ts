@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { pocketMenu, showPlaces } from "./pocket";
+import { pocketMenu, quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // M5d part 2: the storyteller is chosen at new game and shown in the run
 // metadata (DEC-033); the catalogue's sliders ask the engine for the cost

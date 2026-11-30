@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // Owner-reported street bugs (2026-11-19):
 // 1. "The player jumps to a different spot in the same area when somewhere is

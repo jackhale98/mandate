@@ -91,3 +91,18 @@ export async function openAgenda(page: Page) {
   await openFold(agenda);
   return agenda;
 }
+
+/**
+ * Quick mode on for this page (DEC-051, DEC-088): going to a place from the
+ * Places tab or an event's Go opens its panel instead of walking into its
+ * room (M6 note 6). Call before the page loads the game.
+ */
+export async function quickMode(page: Page) {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("mandate.quickMode", "1");
+    } catch {
+      // Storage blocked: the default (walking in) applies.
+    }
+  });
+}

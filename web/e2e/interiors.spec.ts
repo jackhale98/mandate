@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { showPlaces } from "./pocket";
+import { pocketMenu, showPlaces } from "./pocket";
 
 // Enterable places (DEC-088): in the street, the door of the town hall, the
 // council chamber or the diner (a tap, or Enter at it) leads inside: a short
@@ -8,7 +8,8 @@ import { showPlaces } from "./pocket";
 // engine says are here on the recipe's spots (scenery staff at the counter),
 // hotspots that offer what the place view offers now, talking through the
 // store's talk entry point, and out by the door to the street outside it.
-// The Places tab still opens the place's panel (DEC-051); the town map walks in like a tap on the door.
+// The Places tab and the town map walk in like a tap on the door (M6 note 6); in quick mode the Places tab
+// opens the place's panel (DEC-051), and the room's List button does too.
 // INTERIOR_SCREENS=<dir> also saves screenshots there.
 const SCREENS = process.env.INTERIOR_SCREENS ?? "";
 
@@ -136,7 +137,7 @@ const inside = (page: Page, recipe: string) => expect(page.locator(`[data-testid
 
 const people = (page: Page) => probe(page, (w) => w.__interior?.people ?? []);
 
-test("walk into the town hall, see the clerk, use a counter, talk to someone, walk out at the door; the Places tab opens the panel", async ({ page }, info) => {
+test("walk into the town hall, see the clerk, use a counter, talk to someone, walk out at the door; the Places tab walks in, or opens the panel in quick mode", async ({ page }, info) => {
   test.setTimeout(150_000);
   const errors = watchErrors(page);
   await start(page, "31337");
@@ -202,7 +203,15 @@ test("walk into the town hall, see the clerk, use a counter, talk to someone, wa
   expect(await probe(page, (w) => w.__townStreet?.view.scene.playerCell)).toBe(hall.front);
   await expect(page.getByTestId("where")).toContainText("Town hall");
 
-  // The Places tab goes to the same place and opens its panel (DEC-051: nothing only by walking).
+  // The Places tab goes to the same place and walks in (M6 note 6)...
+  await showPlaces(page);
+  await page.getByTestId("spot-town_hall").click();
+  await inside(page, "interior.town_hall");
+  await expect(page.getByTestId("place-panel")).toHaveCount(0);
+  await page.getByTestId("interior-leave").click();
+  await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
+  // ...and in quick mode opens its panel (DEC-051: nothing only by walking).
+  await (await pocketMenu(page)).getByTestId("quick-mode").click();
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();
   const panel = page.getByTestId("place-panel");
@@ -230,9 +239,9 @@ test("the diner: scenery staff, no late booth by day, an idle room sleeps; a pla
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).not.toContain("booth_back");
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 10_000 });
-  // A place with no recipe (the market, a party office...) opens its panel from the street, as before.
+  // A place with no recipe (the market, a school...) opens its panel from the street, as before.
   const kinds = await page.evaluate(() => (window as unknown as Probes).__townStreet?.view.map.buildings.filter((b) => b.place !== null).map((b) => b.kind) ?? []);
-  const plain = ["market", "party_office", "news_office", "union_hall", "community_centre"].find((k) => kinds.includes(k));
+  const plain = ["market", "school", "clinic", "hotel", "business_association"].find((k) => kinds.includes(k));
   if (plain) {
     await tapPlace(page, info, plain);
     await expect(page.getByTestId("place-panel").getByTestId("you-are-here-panel")).toBeVisible({ timeout: 60_000 });

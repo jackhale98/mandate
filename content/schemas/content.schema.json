@@ -11809,6 +11809,10 @@
           },
           "type": "array"
         },
+        "agenda": {
+          "description": "The place's agenda is had here: what its place view says is done\nthere besides its actions (visit verbs, an arc's visit beats among\nthem; decisions whose scene is here) and the calendar's events held\nthere. Presentation: the client lists them at this hotspot.",
+          "type": "boolean"
+        },
         "facing": {
           "$ref": "#/$defs/Facing"
         },

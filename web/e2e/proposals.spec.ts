@@ -1,8 +1,11 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./csp";
 import { startRun, playTo } from "./midrun";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // The proposal sheet (DEC-092, F6): a run reaches an open proposal; the sheet
 // opens from the desk (the town hall's panel) and from the panel of a place

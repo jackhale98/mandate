@@ -705,7 +705,7 @@ export function validateRecipe(r: InteriorRecipe): string[] {
     for (const h of arr.hotspots) {
       if (hids.has(h.id)) errs.push(`${tag} duplicate hotspot id ${h.id}`);
       hids.add(h.id);
-      if (!h.actions?.length && !h.services?.length) errs.push(`${tag} hotspot ${h.id} offers nothing`);
+      if (!h.actions?.length && !h.services?.length && !h.agenda) errs.push(`${tag} hotspot ${h.id} offers nothing`);
       if (!inside(h.x, h.y) || !inside(h.x + h.w - 1, h.y + h.h - 1)) errs.push(`${tag} hotspot ${h.id} outside the room`);
       check(`hotspot ${h.id}'s stand`, h.stand.x, h.stand.y);
       const touches = h.stand.x >= h.x - 1 && h.stand.x <= h.x + h.w && h.stand.y >= h.y - 1 && h.stand.y <= h.y + h.h;

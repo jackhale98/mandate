@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openAgenda, openPocket, showPlaces } from "./pocket";
+import { openAgenda, openPocket, quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // M5d (DEC-034, DEC-006, DEC-073): a shady choice shows its risk before it is
 // made; months later the story comes out, the newspaper runs it, and an

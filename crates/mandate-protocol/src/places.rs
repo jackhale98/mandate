@@ -587,7 +587,8 @@ pub struct PlacePanelView {
     pub people: Vec<crate::characters::PersonRefView>,
     /// How each of `people` is here, in the same order (DEC-088 interiors:
     /// the room puts people on its spots by this, never by office or name):
-    /// `presiding` (heads the body or office that sits here), `member` (sits
+    /// `presiding` (heads the body, office or organisation that sits here:
+    /// the editor at the paper, the steward at the union hall), `member` (sits
     /// in that body), `works` (works here), or `visitor`.
     pub here_as: Vec<String>,
     /// The interior the player walks into from the street (DEC-088), when
@@ -1355,8 +1356,16 @@ fn overheard(engine: &Engine, loc: Location) -> Option<OverheardView> {
 /// for the interior's spots. It follows `ambient::stored_at`, which places
 /// officials by the posts whose body or office works at a place kind
 /// (DEC-098): an office's holder there is `presiding`, a body's member there
-/// is a `member`; no office or body is named.
-fn here_as(st: &State, loc: Location, people: &[crate::characters::PersonRefView]) -> Vec<String> {
+/// is a `member`; no office or body is named. Someone who heads the
+/// organisation that is this place (an occupation with `leader`: the editor
+/// at the paper, the steward at the union hall) presides there too; anyone
+/// else whose workplace it is `works` there.
+fn here_as(
+    st: &State,
+    content: &mandate_content::ContentBundle,
+    loc: Location,
+    people: &[crate::characters::PersonRefView],
+) -> Vec<String> {
     use mandate_sim::world::Jurisdiction;
     let place = match loc {
         Location::Place { place } => st.world.places.get(place.index()).map(|p| (place, p)),
@@ -1388,10 +1397,15 @@ fn here_as(st: &State, loc: Location, people: &[crate::characters::PersonRefView
                     return "member";
                 }
             }
-            if c.named.as_deref().is_some_and(|n| n.place == Some(pid)) {
-                "works"
-            } else {
-                "visitor"
+            match c.named.as_deref() {
+                Some(n) if n.place == Some(pid) => {
+                    if content.occupation(&n.occupation).is_some_and(|o| o.leader) {
+                        "presiding"
+                    } else {
+                        "works"
+                    }
+                }
+                _ => "visitor",
             }
         })
         .map(String::from)
@@ -1449,7 +1463,7 @@ pub fn place_panel_view(engine: &Engine, loc: LocationDto) -> Option<PlacePanelV
         } else {
             None
         },
-        here_as: here_as(st, loc, &people),
+        here_as: here_as(st, content, loc, &people),
         interior: content
             .place_kind(places::kind_key(st, loc))
             .and_then(|k| k.interior.as_deref())

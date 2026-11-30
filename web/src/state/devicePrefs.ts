@@ -83,6 +83,20 @@ export function writePocketDocked(docked: boolean) {
   write(DOCK_KEY, docked ? "1" : "0");
 }
 
+const QUICK_KEY = "mandate.quickMode";
+
+/**
+ * Quick mode (DEC-051, DEC-088): going to a place opens its panel, never its
+ * room (off at first: a place with an interior is walked into on arrival).
+ */
+export function readQuickMode(): boolean {
+  return read(QUICK_KEY) === "1";
+}
+
+export function writeQuickMode(on: boolean) {
+  write(QUICK_KEY, on ? "1" : "0");
+}
+
 /** The map the overlay showed last on this device (the town at first). */
 export function readMapScope(): MapScope {
   return read(MAP_KEY) === "country" ? "country" : "town";

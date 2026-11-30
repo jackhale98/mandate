@@ -20,7 +20,6 @@ import { CountryMap } from "../components/CountryMap";
 import { MunicipalityPanel } from "../components/MunicipalityPanel";
 import type { MapScope } from "../state/gameStore";
 import { useTownLayout, type TownLayout } from "../components/useTownLayout";
-import type { WalkRequest } from "../components/TownStreet";
 
 // The walkable street: a chunk of its own (the hub renderer and the pixel-art provider).
 const TownStreet = lazy(() => import("../components/TownStreet"));
@@ -147,7 +146,9 @@ function TownScreen({ town }: { town: TownPlacesView }) {
   const layout = useTownLayout(town);
   const mapOpen = useGame((s) => s.townMapOpen);
   const setMapOpen = useGame((s) => s.setTownMapOpen);
-  const [walk, setWalk] = useState<WalkRequest | null>(null);
+  // A place to walk to: picked on the town map, or chosen in the Places tab (`goInto`).
+  const walk = useGame((s) => s.streetWalk);
+  const walkTo = useGame((s) => s.walkTo);
   return (
     <>
       <main id="town-main" className="town-screen" data-testid="town" aria-labelledby="town-heading">
@@ -173,7 +174,7 @@ function TownScreen({ town }: { town: TownPlacesView }) {
           layout={layout}
           onPick={(location) => {
             setMapOpen(false);
-            setWalk((w) => ({ location, id: (w?.id ?? 0) + 1 }));
+            walkTo(location);
           }}
         />
       )}

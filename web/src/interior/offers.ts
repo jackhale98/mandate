@@ -1,0 +1,52 @@
+// What a hotspot offers now (DEC-088): the recipe says what is done at the
+// counter, the desk or the lectern; the engine's place view says what the
+// place offers now, and the hotspot shows the overlap. An `agenda` hotspot
+// (the editor's desk, the meeting room's lectern) also carries what else the
+// view says is done at this place: its visit verbs (an arc's visit beats
+// among them), the decisions whose scene is here, and the calendar's events
+// held here today (the pocket's fortnight). Pure: no store, no DOM. Nothing
+// here decides an outcome; it only filters what the engine sent.
+import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
+import type { DecisionView } from "../engine/protocol/DecisionView";
+import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
+import type { VerbOfferView } from "../engine/protocol/VerbOfferView";
+import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
+import { sameLocation } from "../state/routing";
+
+/** The agenda verbs had in conversation (DEC-114, B5): a hotspot names whom with (`OfferView.with`). */
+export const TALK_VERBS: ReadonlySet<string> = new Set(["press", "fundraise", "take_bribe", "leak_file"]);
+/** Actions with a form of their own (the place panel's `ActionForm`). */
+export const FORM_ACTIONS: ReadonlySet<string> = new Set(["canvass", "town_hall", "rest", "advertise", "dip_funds"]);
+/** Lobbying is a conversation (M6 note 29): a hotspot says so. */
+export const TALKED: ReadonlySet<string> = new Set(["lobby", "trade_favor"]);
+
+export interface HotspotContext {
+  /** Advertising is only offered in a campaign (as in the place panel). */
+  inCampaign: boolean;
+  /** The pocket's fortnight: the events held where the player is today. */
+  events?: readonly CalendarEventView[];
+}
+
+export interface HotspotOffers {
+  actions: string[];
+  services: string[];
+  /** Agenda hotspots only. */
+  verbs: VerbOfferView[];
+  decisions: DecisionView[];
+  events: CalendarEventView[];
+}
+
+/** What a hotspot offers now: its actions the place view lists (late ones only as late-night offers), its services, and the place's agenda where it is had. */
+export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" | "services" | "verbs" | "decisions_here" | "location">, ctx: HotspotContext = { inCampaign: true }): HotspotOffers {
+  const agenda = h.agenda === true;
+  return {
+    actions: (h.actions ?? []).filter((a) => (a !== "advertise" || ctx.inCampaign) && v.actions.some((o) => o.action === a && (!h.late || o.late_night))),
+    services: (h.services ?? []).filter((s) => v.services.includes(s)),
+    verbs: agenda ? [...(v.verbs ?? [])] : [],
+    decisions: agenda ? [...(v.decisions_here ?? [])] : [],
+    events: agenda ? (ctx.events ?? []).filter((e) => e.today && sameLocation(e.place.location, v.location.location)) : [],
+  };
+}
+
+/** Whether a hotspot has anything to show now (one with nothing is not offered). */
+export const offersSomething = (o: HotspotOffers) => o.actions.length + o.services.length + o.verbs.length + o.decisions.length + o.events.length > 0;

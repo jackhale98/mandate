@@ -1,7 +1,10 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { openPocket, showPlaces } from "./pocket";
+import { openPocket, quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // The walkable town in the game (DEC-086, DEC-088, DEC-090): the game's main
 // screen is the walkable street, full screen (the hub renderer, pixel-art
@@ -90,8 +93,8 @@ const tapBuilding = async (page: Page, info: TestInfo, which: "home" | "nearest-
     const v = s.view;
     const W = v.map.width;
     const p = v.scene.playerCell;
-    // Places that open their panel at the door (the town hall, the chamber and the diner are walked into: e2e/interiors.spec.ts).
-    const active = ["party_office", "news_office", "market", "union_hall", "community_centre"];
+    // Places that open their panel at the door (the chamber, the town hall, the diner and round 9's four are walked into: e2e/interiors*.spec.ts).
+    const active = ["market", "business_association", "hotel", "school", "clinic"];
     const score = (x: Building) => {
       if (mode === "home") return x.home ? 0 : 1e9;
       if (x.place === null || !active.includes(x.kind) || x.front === p) return 1e9;

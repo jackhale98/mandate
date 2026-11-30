@@ -1,0 +1,3147 @@
+{
+  "community_centre": {
+    "location": {
+      "location": {
+        "type": "place",
+        "place": 143
+      },
+      "kind_key": "community_centre",
+      "name": "",
+      "neighborhood": 100,
+      "neighborhood_name": "Harbourgate"
+    },
+    "here": true,
+    "plant": null,
+    "actions": [
+      {
+        "action": "town_hall",
+        "late_night": false,
+        "slots": 1,
+        "health": 1.0,
+        "risk": 0.1339829731782575,
+        "shady": null
+      }
+    ],
+    "services": [],
+    "verbs": [],
+    "town_data": null,
+    "budget": null,
+    "internal_poll": null,
+    "overheard": null,
+    "newspaper": null,
+    "people": [
+      {
+        "id": 1328,
+        "ambient_slot": null,
+        "name": "Bodil Alderwell",
+        "role_key": "occupation-organiser",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      }
+    ],
+    "here_as": [
+      "works"
+    ],
+    "interior": {
+      "cast": {
+        "member": [
+          "public"
+        ],
+        "presiding": [
+          "head",
+          "public"
+        ],
+        "visitor": [
+          "public"
+        ],
+        "works": [
+          "head",
+          "worker",
+          "public"
+        ]
+      },
+      "choices": [
+        {
+          "id": "seating",
+          "options": [
+            {
+              "id": "rows",
+              "pieces": [
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 8
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 8
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 8
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "row1a",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 5,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row1b",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row1c",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row1d",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row2a",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row2b",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row1e",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row1f",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "row2c",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row2d",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row3a",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "facing": "up",
+                  "id": "row3b",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 8
+                },
+                {
+                  "facing": "up",
+                  "id": "row2e",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row2f",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "row3c",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "facing": "up",
+                  "id": "row3d",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 8
+                }
+              ]
+            },
+            {
+              "id": "long_rows",
+              "pieces": [
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 10,
+                  "y": 5
+                },
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 7
+                },
+                {
+                  "part": "chair_back",
+                  "x": 10,
+                  "y": 7
+                },
+                {
+                  "part": "cafe_table",
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "part": "cafe_table",
+                  "x": 10,
+                  "y": 9
+                },
+                {
+                  "dx": 6,
+                  "dy": -2,
+                  "part": "mug",
+                  "x": 2,
+                  "y": 9
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "row1a",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row1b",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row1c",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row1d",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row2a",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "facing": "up",
+                  "id": "row2b",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 7
+                },
+                {
+                  "facing": "up",
+                  "id": "row1e",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row1f",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row2c",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "facing": "up",
+                  "id": "row2d",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 7
+                },
+                {
+                  "facing": "up",
+                  "id": "row1g",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row1h",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 10,
+                  "y": 5
+                },
+                {
+                  "facing": "up",
+                  "id": "row2e",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "facing": "up",
+                  "id": "row2f",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 7
+                },
+                {
+                  "facing": "left",
+                  "id": "table1",
+                  "role": "public",
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "facing": "right",
+                  "id": "table2",
+                  "role": "public",
+                  "x": 9,
+                  "y": 9
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cols": 13,
+      "door": 6,
+      "extras": [
+        "worker"
+      ],
+      "floors": [
+        {
+          "value": {
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "planks"
+          },
+          "weight": 2.0
+        },
+        {
+          "ramps": [
+            "hair_blonde"
+          ],
+          "surface": "parquet"
+        },
+        {
+          "ramps": [
+            "cloth_green+1"
+          ],
+          "surface": "lino"
+        }
+      ],
+      "hotspots": [
+        {
+          "actions": [
+            "town_hall"
+          ],
+          "agenda": true,
+          "facing": "up",
+          "h": 1,
+          "id": "lectern",
+          "stand": {
+            "x": 7,
+            "y": 2
+          },
+          "w": 1,
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "id": "interior.community_centre",
+      "light": {
+        "ceiling": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 9
+          }
+        ],
+        "lamp": "warm",
+        "night": 0.72
+      },
+      "patches": [
+        {
+          "h": 2,
+          "kind": "dais",
+          "ramps": [
+            "@acc"
+          ],
+          "surface": "carpet",
+          "w": 7,
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "pieces": [
+        {
+          "dx": 8,
+          "part": "notice_board",
+          "wy": 16,
+          "x": 0
+        },
+        {
+          "part": "window_sash",
+          "wy": 17,
+          "x": 3
+        },
+        {
+          "dx": 8,
+          "part": "poster",
+          "wy": 15,
+          "x": 5
+        },
+        {
+          "part": "window_sash",
+          "wy": 17,
+          "x": 8
+        },
+        {
+          "part": "kitchen_pass",
+          "wy": 22,
+          "x": 11
+        },
+        {
+          "chance": 0.7,
+          "dx": 8,
+          "part": "clock",
+          "wy": 33,
+          "x": 6
+        },
+        {
+          "part": "chair_front",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "len": 3,
+          "part": "clerk_table",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "dx": 6,
+          "part": "water_jug",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "chance": 0.7,
+          "dx": 4,
+          "part": "papers",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "lectern",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "plant_tall",
+            "flag_stand"
+          ],
+          "x": 8,
+          "y": 0
+        },
+        {
+          "len": 3,
+          "part": "clerk_table",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "dx": 3,
+          "part": "tea_urn",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "dx": 6,
+          "part": "mug",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "dx": 3,
+          "part": "mug",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "stacked_chairs",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": [
+            "stacked_chairs",
+            "plant_small"
+          ],
+          "x": 0,
+          "y": 4
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "stacked_chairs",
+            "bin"
+          ],
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "doormat",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": [
+            "plant_tall",
+            "coat_stand"
+          ],
+          "x": 0,
+          "y": 10
+        },
+        {
+          "chance": 0.7,
+          "part": [
+            "coat_stand",
+            "plant_small"
+          ],
+          "x": 1,
+          "y": 10
+        },
+        {
+          "chance": 0.7,
+          "part": [
+            "plant_small",
+            "bin"
+          ],
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "place": "community_centre",
+      "roles": {
+        "acc": [
+          "cloth_green",
+          "cloth_navy",
+          "cloth_plum",
+          "cloth_teal"
+        ],
+        "acc2": [
+          "chalk",
+          "cloth_mustard+1",
+          "cloth_sky"
+        ],
+        "uph": [
+          "cloth_teal",
+          "cloth_mustard",
+          "cloth_red",
+          "cloth_sky"
+        ],
+        "wood": [
+          "hair_blonde",
+          "wood",
+          "hair_brown"
+        ]
+      },
+      "rows": 11,
+      "spots": [
+        {
+          "facing": "down",
+          "id": "top1",
+          "pose": "sit",
+          "role": "head",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "facing": "down",
+          "id": "top2",
+          "pose": "sit",
+          "role": "head",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "facing": "down",
+          "id": "top3",
+          "pose": "sit",
+          "role": "head",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "facing": "up",
+          "id": "tea",
+          "role": "worker",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "id": "notices",
+          "role": "public",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "id": "back1",
+          "role": "public",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "facing": "right",
+          "id": "back2",
+          "role": "public",
+          "x": 1,
+          "y": 7
+        }
+      ],
+      "version": 1,
+      "wall_h": 40,
+      "walls": [
+        {
+          "id": "cream_over_panels",
+          "lower": {
+            "h": 14,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "render"
+            ],
+            "surface": "plaster"
+          }
+        },
+        {
+          "id": "green_two_tone",
+          "lower": {
+            "h": 14,
+            "ramps": [
+              "foliage"
+            ],
+            "surface": "plaster"
+          },
+          "trim": "render",
+          "upper": {
+            "ramps": [
+              "grass+1"
+            ],
+            "surface": "plaster"
+          }
+        },
+        {
+          "id": "painted_brick",
+          "lower": {
+            "h": 12,
+            "ramps": [
+              "cloth_sky"
+            ],
+            "surface": "plaster"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "chalk",
+              "stone"
+            ],
+            "surface": "brick"
+          }
+        }
+      ]
+    },
+    "decisions_here": [],
+    "proposals_here": [],
+    "faults": []
+  },
+  "news_office": {
+    "location": {
+      "location": {
+        "type": "place",
+        "place": 145
+      },
+      "kind_key": "news_office",
+      "name": "The Mireenwick Chronicle",
+      "neighborhood": 98,
+      "neighborhood_name": "Mireenwick",
+      "neighborhood_key": "ui-hood-centre",
+      "neighborhood_args": {
+        "centre_town": "Mireenwick"
+      }
+    },
+    "here": true,
+    "plant": null,
+    "actions": [
+      {
+        "action": "press",
+        "late_night": false,
+        "slots": 1,
+        "health": 0.0,
+        "risk": 0.1699999928474426,
+        "shady": null,
+        "with": {
+          "id": 1329,
+          "ambient_slot": null,
+          "name": "Mara Yarrow",
+          "role_key": "occupation-editor",
+          "tier": "principal",
+          "level": "heard",
+          "rumoured": false,
+          "can_talk": true,
+          "has_news": true
+        },
+        "topic": "choice.press.general"
+      },
+      {
+        "action": "advertise",
+        "late_night": false,
+        "slots": 0,
+        "health": 0.0,
+        "risk": null,
+        "shady": null
+      },
+      {
+        "action": "leak_file",
+        "late_night": false,
+        "slots": 1,
+        "health": 0.0,
+        "risk": null,
+        "shady": {
+          "action": "leak_file",
+          "money": 0.0,
+          "health": 0.0,
+          "severity": "misconduct",
+          "risk": "low",
+          "unavailable_key": null
+        },
+        "with": {
+          "id": 1329,
+          "ambient_slot": null,
+          "name": "Mara Yarrow",
+          "role_key": "occupation-editor",
+          "tier": "principal",
+          "level": "heard",
+          "rumoured": false,
+          "can_talk": true,
+          "has_news": true
+        },
+        "topic": "choice.leak.file"
+      }
+    ],
+    "services": [
+      "newspaper"
+    ],
+    "verbs": [],
+    "town_data": null,
+    "budget": null,
+    "internal_poll": null,
+    "overheard": null,
+    "newspaper": {
+      "outlets": [
+        {
+          "id": 8,
+          "name_key": "outlet-local_paper",
+          "place": "The Mireenwick Chronicle",
+          "kind": "town",
+          "credibility": "high"
+        },
+        {
+          "id": 26,
+          "name_key": "outlet-regional_paper",
+          "place": "Ferrimark",
+          "kind": "region",
+          "credibility": "high"
+        },
+        {
+          "id": 32,
+          "name_key": "outlet-national_broadcaster",
+          "place": "",
+          "kind": "nation",
+          "credibility": "high"
+        },
+        {
+          "id": 33,
+          "name_key": "outlet-social",
+          "place": "",
+          "kind": "social",
+          "credibility": "low"
+        }
+      ],
+      "articles": []
+    },
+    "people": [
+      {
+        "id": 1329,
+        "ambient_slot": null,
+        "name": "Mara Yarrow",
+        "role_key": "occupation-editor",
+        "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      }
+    ],
+    "here_as": [
+      "presiding"
+    ],
+    "interior": {
+      "cast": {
+        "member": [
+          "public"
+        ],
+        "presiding": [
+          "head",
+          "worker",
+          "public"
+        ],
+        "visitor": [
+          "public"
+        ],
+        "works": [
+          "worker",
+          "public"
+        ]
+      },
+      "choices": [
+        {
+          "id": "desks",
+          "options": [
+            {
+              "id": "pod",
+              "pieces": [
+                {
+                  "part": "office_desk",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "part": "office_desk",
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "dx": 9,
+                  "dy": 2,
+                  "part": "monitor",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "chance": 0.7,
+                  "dx": 7,
+                  "dy": 2,
+                  "part": "papers",
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "dx": 3,
+                  "dy": 1,
+                  "part": "typewriter",
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "dx": 5,
+                  "dy": 1,
+                  "part": "desk_phone",
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "part": "chair_back",
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 5,
+                  "y": 4
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "desk1",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "desk2",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "desk3",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "desk4",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 5,
+                  "y": 4
+                }
+              ]
+            },
+            {
+              "id": "facing",
+              "pieces": [
+                {
+                  "len": 5,
+                  "part": "desk",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "part": "chair_front",
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "part": "chair_front",
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "part": "chair_front",
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "dx": 2,
+                  "part": "typewriter",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "dx": 2,
+                  "dy": 1,
+                  "part": "monitor",
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "dx": 4,
+                  "part": "papers",
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "dx": 6,
+                  "part": "desk_phone",
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "chance": 0.7,
+                  "dx": 5,
+                  "part": [
+                    "papers",
+                    "mug"
+                  ],
+                  "x": 4,
+                  "y": 3
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "down",
+                  "id": "desk1",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "facing": "up",
+                  "id": "desk2",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "facing": "down",
+                  "id": "desk3",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "facing": "up",
+                  "id": "desk4",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "facing": "down",
+                  "id": "desk5",
+                  "pose": "sit",
+                  "role": "worker",
+                  "x": 5,
+                  "y": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cols": 12,
+      "door": 3,
+      "extras": [
+        "worker"
+      ],
+      "floors": [
+        {
+          "ramps": [
+            "paving"
+          ],
+          "surface": "lino"
+        },
+        {
+          "ramps": [
+            "@wood"
+          ],
+          "surface": "planks"
+        },
+        {
+          "ramps": [
+            "paving+1"
+          ],
+          "surface": "stone_tiles"
+        }
+      ],
+      "hotspots": [
+        {
+          "actions": [
+            "press",
+            "leak_file"
+          ],
+          "agenda": true,
+          "facing": "up",
+          "h": 1,
+          "id": "editor_desk",
+          "stand": {
+            "x": 9,
+            "y": 2
+          },
+          "w": 2,
+          "x": 9,
+          "y": 1
+        },
+        {
+          "actions": [
+            "advertise"
+          ],
+          "facing": "up",
+          "h": 1,
+          "id": "front_desk",
+          "services": [
+            "newspaper"
+          ],
+          "stand": {
+            "x": 7,
+            "y": 6
+          },
+          "w": 3,
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "id": "interior.news_office",
+      "light": {
+        "ceiling": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ],
+        "lamp": "white",
+        "night": 0.7
+      },
+      "patches": [
+        {
+          "h": 2,
+          "kind": "rug",
+          "w": 3,
+          "x": 8,
+          "y": 2
+        }
+      ],
+      "pieces": [
+        {
+          "dx": 8,
+          "part": "notice_board",
+          "wy": 16,
+          "x": 0
+        },
+        {
+          "part": "front_page",
+          "wy": 18,
+          "x": 4
+        },
+        {
+          "part": "front_page",
+          "wy": 18,
+          "x": 5
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "front_page",
+            "poster"
+          ],
+          "wy": 18,
+          "x": 6
+        },
+        {
+          "dx": 8,
+          "part": "clock",
+          "wy": 11,
+          "x": 7
+        },
+        {
+          "part": "window_sash",
+          "wy": 17,
+          "x": 9
+        },
+        {
+          "part": "window_sash",
+          "wy": 17,
+          "x": 11
+        },
+        {
+          "part": "filing_cabinet",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": [
+            "filing_cabinet",
+            "paper_bundles"
+          ],
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "filing_cabinet",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": [
+            "plant_tall",
+            "filing_cabinet"
+          ],
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "office_desk",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "dx": 2,
+          "part": "typewriter",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "dx": 1,
+          "part": "papers",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "dx": 7,
+          "part": "desk_phone",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "chair_back",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "chance": 0.7,
+          "part": [
+            "bin",
+            "plant_small"
+          ],
+          "x": 11,
+          "y": 1
+        },
+        {
+          "len": 3,
+          "part": "counter",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "dx": 4,
+          "part": "desk_phone",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "dx": 4,
+          "part": "papers",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "chance": 0.6,
+          "dx": 6,
+          "part": [
+            "papers",
+            "mug"
+          ],
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "water_cooler",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": [
+            "plant_tall",
+            "coat_stand"
+          ],
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "paper_bundles",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "coat_stand",
+            "plant_small"
+          ],
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "doormat",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "news_rack",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "len": 2,
+          "part": "waiting_bench",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": [
+            "paper_bundles",
+            "plant_small"
+          ],
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "place": "news_office",
+      "roles": {
+        "acc": [
+          "cloth_navy",
+          "brick",
+          "cloth_teal"
+        ],
+        "acc2": [
+          "chalk",
+          "cloth_mustard",
+          "cloth_sky"
+        ],
+        "uph": [
+          "cloth_navy",
+          "cloth_green",
+          "brick",
+          "cloth_charcoal"
+        ],
+        "wood": [
+          "wood",
+          "hair_brown",
+          "hair_dark_brown"
+        ]
+      },
+      "rows": 9,
+      "spots": [
+        {
+          "facing": "down",
+          "id": "editor",
+          "pose": "sit",
+          "role": "head",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "facing": "down",
+          "id": "front",
+          "role": "worker",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "facing": "up",
+          "id": "caller",
+          "pose": "sit",
+          "role": "public",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "facing": "down",
+          "id": "waiting1",
+          "pose": "sit",
+          "role": "public",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "facing": "down",
+          "id": "waiting2",
+          "pose": "sit",
+          "role": "public",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "facing": "down",
+          "id": "rack",
+          "role": "public",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "facing": "right",
+          "id": "cooler",
+          "role": "public",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "version": 1,
+      "wall_h": 40,
+      "walls": [
+        {
+          "id": "cream_over_panels",
+          "lower": {
+            "h": 16,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "render"
+            ],
+            "surface": "plaster"
+          }
+        },
+        {
+          "id": "brick_over_panels",
+          "lower": {
+            "h": 14,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "brick",
+              "render"
+            ],
+            "surface": "brick"
+          }
+        },
+        {
+          "id": "grey_two_tone",
+          "lower": {
+            "h": 14,
+            "ramps": [
+              "slate"
+            ],
+            "surface": "plaster"
+          },
+          "trim": "render",
+          "upper": {
+            "ramps": [
+              "stone"
+            ],
+            "surface": "plaster"
+          }
+        }
+      ]
+    },
+    "decisions_here": [],
+    "proposals_here": [],
+    "faults": []
+  },
+  "party_office": {
+    "location": {
+      "location": {
+        "type": "place",
+        "place": 138
+      },
+      "kind_key": "party_office",
+      "name": "",
+      "neighborhood": 98,
+      "neighborhood_name": "Mireenwick",
+      "neighborhood_key": "ui-hood-centre",
+      "neighborhood_args": {
+        "centre_town": "Mireenwick"
+      }
+    },
+    "here": true,
+    "plant": null,
+    "actions": [
+      {
+        "action": "fundraise",
+        "late_night": false,
+        "slots": 1,
+        "health": 2.0,
+        "risk": null,
+        "shady": null,
+        "with": {
+          "id": 1324,
+          "ambient_slot": null,
+          "name": "Anouk Carr",
+          "role_key": "occupation-party_chair",
+          "tier": "principal",
+          "level": "heard",
+          "rumoured": false,
+          "can_talk": true,
+          "has_news": true
+        },
+        "topic": "choice.fundraise.day"
+      },
+      {
+        "action": "fundraise",
+        "late_night": true,
+        "slots": 0,
+        "health": 10.0,
+        "risk": null,
+        "shady": null,
+        "with": {
+          "id": 1324,
+          "ambient_slot": null,
+          "name": "Anouk Carr",
+          "role_key": "occupation-party_chair",
+          "tier": "principal",
+          "level": "heard",
+          "rumoured": false,
+          "can_talk": true,
+          "has_news": true
+        },
+        "topic": "choice.fundraise.late"
+      },
+      {
+        "action": "dip_funds",
+        "late_night": false,
+        "slots": 0,
+        "health": 0.0,
+        "risk": null,
+        "shady": {
+          "action": "dip_funds",
+          "money": -1200.0,
+          "health": 12.0,
+          "severity": "misconduct",
+          "risk": "real",
+          "unavailable_key": null
+        }
+      }
+    ],
+    "services": [
+      "internal_polls"
+    ],
+    "verbs": [],
+    "town_data": null,
+    "budget": null,
+    "internal_poll": {
+      "race": null,
+      "ward_awareness": 0.3064007834421864,
+      "ward_approval": 0.11793582676754559,
+      "margin": 0.03
+    },
+    "overheard": null,
+    "newspaper": null,
+    "people": [],
+    "here_as": [],
+    "interior": {
+      "cast": {
+        "member": [
+          "public"
+        ],
+        "presiding": [
+          "head",
+          "worker",
+          "public"
+        ],
+        "visitor": [
+          "public"
+        ],
+        "works": [
+          "worker",
+          "public"
+        ]
+      },
+      "choices": [
+        {
+          "id": "corner",
+          "options": [
+            {
+              "id": "tea",
+              "pieces": [
+                {
+                  "part": "cafe_table",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": -1,
+                  "part": "tea_urn",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "dx": 11,
+                  "dy": -2,
+                  "part": "mug",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "part": [
+                    "plant_tall",
+                    "paper_bundles"
+                  ],
+                  "x": 0,
+                  "y": 6
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "tea1",
+                  "role": "public",
+                  "x": 7,
+                  "y": 7
+                },
+                {
+                  "facing": "right",
+                  "id": "tea2",
+                  "role": "public",
+                  "x": 6,
+                  "y": 6
+                }
+              ]
+            },
+            {
+              "id": "leaflets",
+              "pieces": [
+                {
+                  "part": "paper_bundles",
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "part": "paper_bundles",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "len": 2,
+                  "part": "waiting_bench",
+                  "x": 0,
+                  "y": 7
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "down",
+                  "id": "tea1",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 0,
+                  "y": 7
+                },
+                {
+                  "facing": "down",
+                  "id": "tea2",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 1,
+                  "y": 7
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cols": 12,
+      "door": 9,
+      "extras": [
+        "worker"
+      ],
+      "floors": [
+        {
+          "ramps": [
+            "cloth_charcoal"
+          ],
+          "surface": "carpet"
+        },
+        {
+          "ramps": [
+            "@wood"
+          ],
+          "surface": "planks"
+        },
+        {
+          "ramps": [
+            "stone"
+          ],
+          "surface": "lino"
+        }
+      ],
+      "hotspots": [
+        {
+          "actions": [
+            "fundraise"
+          ],
+          "agenda": true,
+          "facing": "up",
+          "h": 1,
+          "id": "chairs_desk",
+          "stand": {
+            "x": 5,
+            "y": 2
+          },
+          "w": 2,
+          "x": 5,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "h": 1,
+          "id": "canvass_map",
+          "services": [
+            "internal_polls"
+          ],
+          "stand": {
+            "x": 1,
+            "y": 1
+          },
+          "w": 2,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "actions": [
+            "dip_funds"
+          ],
+          "facing": "up",
+          "h": 1,
+          "id": "accounts",
+          "stand": {
+            "x": 10,
+            "y": 1
+          },
+          "w": 2,
+          "x": 10,
+          "y": 0
+        }
+      ],
+      "id": "interior.party_office",
+      "light": {
+        "ceiling": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 7
+          }
+        ],
+        "lamp": "warm",
+        "night": 0.7
+      },
+      "patches": [
+        {
+          "h": 2,
+          "kind": "rug",
+          "w": 4,
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "pieces": [
+        {
+          "dx": 8,
+          "part": "notice_board",
+          "wy": 18,
+          "x": 0
+        },
+        {
+          "part": "poster",
+          "wy": 19,
+          "x": 3
+        },
+        {
+          "dx": 8,
+          "part": "banner",
+          "wy": 20,
+          "x": 5
+        },
+        {
+          "chance": 0.9,
+          "dx": 4,
+          "part": [
+            "poster",
+            "sconce"
+          ],
+          "wy": 19,
+          "x": 8
+        },
+        {
+          "dx": -4,
+          "part": "window_sash",
+          "wy": 18,
+          "x": 10
+        },
+        {
+          "part": "paper_bundles",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "paper_bundles",
+            "leaflet_stand"
+          ],
+          "x": 1,
+          "y": 0
+        },
+        {
+          "chance": 0.7,
+          "part": [
+            "plant_small",
+            "bin"
+          ],
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "office_desk",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "dx": 3,
+          "part": "desk_phone",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "dx": 1,
+          "part": "papers",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "dx": 6,
+          "part": "banker_lamp",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "chair_back",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "mirror": true,
+          "part": "flag_stand",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "filing_cabinet",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "filing_cabinet",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "len": 4,
+          "part": "clerk_table",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "dx": 4,
+          "part": "desk_phone",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "dx": 5,
+          "part": "desk_phone",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "dx": 4,
+          "part": "desk_phone",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "dx": 3,
+          "part": "papers",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "chair_front",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "chair_front",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "chair_front",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "chair_back",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "chair_back",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "leaflet_stand",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "water_cooler",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "paper_bundles",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": [
+            "paper_bundles",
+            "plant_small"
+          ],
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "doormat",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": [
+            "coat_stand",
+            "plant_tall"
+          ],
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "place": "party_office",
+      "roles": {
+        "acc": [
+          {
+            "value": "party_blue",
+            "weight": 2.0
+          },
+          {
+            "value": "cloth_red",
+            "weight": 2.0
+          },
+          "party_green",
+          "cloth_mustard",
+          "cloth_plum"
+        ],
+        "acc2": [
+          "chalk",
+          "cloth_mustard+1",
+          "lamp"
+        ],
+        "uph": [
+          "cloth_navy",
+          "cloth_charcoal",
+          "cloth_teal"
+        ],
+        "wood": [
+          "hair_brown",
+          "wood",
+          "hair_auburn"
+        ]
+      },
+      "rows": 9,
+      "spots": [
+        {
+          "facing": "down",
+          "id": "chair",
+          "pose": "sit",
+          "role": "head",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "facing": "down",
+          "id": "phones1",
+          "pose": "sit",
+          "role": "worker",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "facing": "up",
+          "id": "phones2",
+          "pose": "sit",
+          "role": "worker",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "facing": "down",
+          "id": "phones3",
+          "pose": "sit",
+          "role": "worker",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "facing": "down",
+          "id": "phones4",
+          "pose": "sit",
+          "role": "worker",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "facing": "up",
+          "id": "phones5",
+          "pose": "sit",
+          "role": "worker",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "facing": "up",
+          "id": "visitor",
+          "pose": "sit",
+          "role": "public",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "facing": "up",
+          "id": "map",
+          "role": "public",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "facing": "left",
+          "id": "flag",
+          "role": "public",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "facing": "up",
+          "id": "files",
+          "role": "public",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "facing": "left",
+          "id": "middle1",
+          "role": "public",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "facing": "up",
+          "id": "middle2",
+          "role": "public",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "facing": "right",
+          "id": "middle3",
+          "role": "public",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "version": 1,
+      "wall_h": 44,
+      "walls": [
+        {
+          "id": "cream_over_panels",
+          "lower": {
+            "h": 18,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "render"
+            ],
+            "surface": "plaster"
+          }
+        },
+        {
+          "id": "stripes_over_panels",
+          "lower": {
+            "h": 18,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "stone",
+              "@acc2"
+            ],
+            "surface": "stripes"
+          }
+        },
+        {
+          "id": "white_over_colour",
+          "lower": {
+            "h": 16,
+            "ramps": [
+              "@acc"
+            ],
+            "surface": "plaster"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "chalk"
+            ],
+            "surface": "plaster"
+          }
+        }
+      ]
+    },
+    "decisions_here": [],
+    "proposals_here": [],
+    "faults": []
+  },
+  "union_hall": {
+    "location": {
+      "location": {
+        "type": "place",
+        "place": 147
+      },
+      "kind_key": "union_hall",
+      "name": "",
+      "neighborhood": 99,
+      "neighborhood_name": "Quarryrow"
+    },
+    "here": true,
+    "plant": null,
+    "actions": [
+      {
+        "action": "lobby",
+        "late_night": false,
+        "slots": 1,
+        "health": 0.0,
+        "risk": null,
+        "shady": null
+      },
+      {
+        "action": "trade_favor",
+        "late_night": false,
+        "slots": 1,
+        "health": 0.0,
+        "risk": null,
+        "shady": null
+      }
+    ],
+    "services": [
+      "overheard"
+    ],
+    "verbs": [],
+    "town_data": null,
+    "budget": null,
+    "internal_poll": null,
+    "overheard": {
+      "neighborhood": 99,
+      "neighborhood_name": "Quarryrow",
+      "lines": [
+        {
+          "id": "overheard.broker.say_so",
+          "key": "heard-broker-say-so",
+          "args": {
+            "broker": "Wilma Hale",
+            "hood": "Quarryrow",
+            "town": "Mireenwick"
+          }
+        },
+        {
+          "id": "overheard.housing.cranes",
+          "key": "heard-housing-cranes",
+          "args": {
+            "hood": "Quarryrow",
+            "town": "Mireenwick"
+          }
+        },
+        {
+          "id": "overheard.taxes.pension",
+          "key": "heard-taxes-pension",
+          "args": {
+            "hood": "Quarryrow",
+            "town": "Mireenwick"
+          }
+        }
+      ]
+    },
+    "newspaper": null,
+    "people": [
+      {
+        "id": 1331,
+        "ambient_slot": null,
+        "name": "Cosmo Stone",
+        "role_key": "occupation-union_steward",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1626,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-shop_steward",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      }
+    ],
+    "here_as": [
+      "presiding",
+      "visitor"
+    ],
+    "interior": {
+      "cast": {
+        "member": [
+          "public"
+        ],
+        "presiding": [
+          "head",
+          "worker",
+          "public"
+        ],
+        "visitor": [
+          "public"
+        ],
+        "works": [
+          "worker",
+          "public"
+        ]
+      },
+      "choices": [
+        {
+          "id": "benches",
+          "options": [
+            {
+              "id": "benches",
+              "pieces": [
+                {
+                  "len": 4,
+                  "part": "pew",
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "len": 4,
+                  "part": "pew",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "len": 4,
+                  "part": "pew",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "len": 4,
+                  "part": "pew",
+                  "x": 7,
+                  "y": 6
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "bench1",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench2",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench3",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench4",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench5",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench6",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench7",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench8",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 10,
+                  "y": 6
+                }
+              ]
+            },
+            {
+              "id": "chairs",
+              "pieces": [
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "part": "chair_back",
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "part": "chair_back",
+                  "x": 9,
+                  "y": 6
+                }
+              ],
+              "spots": [
+                {
+                  "facing": "up",
+                  "id": "bench1",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench2",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench3",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench4",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "facing": "up",
+                  "id": "bench5",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench6",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench7",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "facing": "up",
+                  "id": "bench8",
+                  "pose": "sit",
+                  "role": "public",
+                  "x": 9,
+                  "y": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cols": 12,
+      "door": 5,
+      "extras": [
+        "worker"
+      ],
+      "floors": [
+        {
+          "ramps": [
+            "@wood"
+          ],
+          "surface": "planks"
+        },
+        {
+          "ramps": [
+            "hair_brown"
+          ],
+          "surface": "parquet"
+        },
+        {
+          "ramps": [
+            "stone"
+          ],
+          "surface": "stone_tiles"
+        }
+      ],
+      "hotspots": [
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "agenda": true,
+          "facing": "up",
+          "h": 1,
+          "id": "stewards_table",
+          "stand": {
+            "x": 5,
+            "y": 2
+          },
+          "w": 3,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "h": 1,
+          "id": "tea_urn",
+          "services": [
+            "overheard"
+          ],
+          "stand": {
+            "x": 10,
+            "y": 1
+          },
+          "w": 2,
+          "x": 10,
+          "y": 0
+        }
+      ],
+      "id": "interior.union_hall",
+      "light": {
+        "ceiling": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 8
+          }
+        ],
+        "lamp": "warm",
+        "night": 0.7
+      },
+      "patches": [
+        {
+          "h": 2,
+          "kind": "dais",
+          "ramps": [
+            "@acc"
+          ],
+          "surface": "carpet",
+          "w": 6,
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "pieces": [
+        {
+          "dx": 8,
+          "part": "notice_board",
+          "wy": 18,
+          "x": 0
+        },
+        {
+          "part": "portrait",
+          "wy": 18,
+          "x": 3
+        },
+        {
+          "dx": 8,
+          "part": "banner",
+          "wy": 20,
+          "x": 5
+        },
+        {
+          "dx": 8,
+          "part": "portrait",
+          "wy": 18,
+          "x": 8
+        },
+        {
+          "dx": 8,
+          "part": "window_sash",
+          "wy": 18,
+          "x": 10
+        },
+        {
+          "part": "sconce",
+          "wy": 22,
+          "x": 4
+        },
+        {
+          "part": "sconce",
+          "wy": 22,
+          "x": 7
+        },
+        {
+          "part": "stacked_chairs",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "stacked_chairs",
+            "filing_cabinet"
+          ],
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "chair_front",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "len": 3,
+          "part": "clerk_table",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "dx": 6,
+          "part": "water_jug",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "dx": 6,
+          "part": "papers",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "chance": 0.7,
+          "dx": 6,
+          "part": [
+            "papers",
+            "mug"
+          ],
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "flag_stand",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "chance": 0.8,
+          "mirror": true,
+          "part": [
+            "plant_tall",
+            "flag_stand"
+          ],
+          "x": 8,
+          "y": 0
+        },
+        {
+          "len": 2,
+          "part": "desk",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "dx": 4,
+          "part": "tea_urn",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "dx": 2,
+          "part": "mug",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "chance": 0.7,
+          "dx": 8,
+          "part": "mug",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "doormat",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "chance": 0.8,
+          "part": [
+            "coat_stand",
+            "plant_small"
+          ],
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": [
+            "plant_tall",
+            "stacked_chairs"
+          ],
+          "x": 0,
+          "y": 9
+        },
+        {
+          "chance": 0.7,
+          "part": [
+            "bin",
+            "plant_small"
+          ],
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "place": "union_hall",
+      "roles": {
+        "acc": [
+          {
+            "value": "cloth_red",
+            "weight": 3.0
+          },
+          "brick",
+          "cloth_navy",
+          "party_green",
+          "cloth_plum"
+        ],
+        "acc2": [
+          "cloth_mustard",
+          "lamp",
+          "chalk"
+        ],
+        "uph": [
+          "cloth_red",
+          "cloth_navy",
+          "cloth_green",
+          "brick"
+        ],
+        "wood": [
+          "hair_dark_brown",
+          "wood",
+          "hair_auburn"
+        ]
+      },
+      "rows": 10,
+      "spots": [
+        {
+          "facing": "down",
+          "id": "steward",
+          "pose": "sit",
+          "role": "head",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "facing": "down",
+          "id": "secretary",
+          "pose": "sit",
+          "role": "worker",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "facing": "up",
+          "id": "urn",
+          "role": "public",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "id": "notices",
+          "role": "public",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "id": "back1",
+          "role": "public",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "facing": "up",
+          "id": "back2",
+          "role": "public",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "version": 1,
+      "wall_h": 44,
+      "walls": [
+        {
+          "id": "brick_over_panels",
+          "lower": {
+            "h": 16,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "brick",
+              "render"
+            ],
+            "surface": "brick"
+          }
+        },
+        {
+          "id": "cream_over_panels",
+          "lower": {
+            "h": 18,
+            "ramps": [
+              "@wood"
+            ],
+            "surface": "panelling"
+          },
+          "trim": "@wood",
+          "upper": {
+            "ramps": [
+              "render"
+            ],
+            "surface": "plaster"
+          }
+        },
+        {
+          "id": "green_two_tone",
+          "lower": {
+            "h": 14,
+            "ramps": [
+              "cloth_green"
+            ],
+            "surface": "plaster"
+          },
+          "trim": "stone",
+          "upper": {
+            "ramps": [
+              "cloth_green+1"
+            ],
+            "surface": "plaster"
+          }
+        }
+      ]
+    },
+    "decisions_here": [],
+    "proposals_here": [],
+    "faults": []
+  }
+}
