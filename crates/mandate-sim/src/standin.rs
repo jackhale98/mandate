@@ -1057,11 +1057,7 @@ pub struct Race {
 }
 
 impl Race {
-    pub fn of(
-        state: &State,
-        content: &ContentBundle,
-        post: Option<Post>,
-    ) -> Result<Race, String> {
+    pub fn of(state: &State, content: &ContentBundle, post: Option<Post>) -> Result<Race, String> {
         let c = content
             .constitutions
             .get(&state.meta.constitution)

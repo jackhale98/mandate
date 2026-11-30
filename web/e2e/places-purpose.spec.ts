@@ -11,7 +11,7 @@ const SEED = "2";
 test("walk to the factory, tour the works, and see what was learned", async ({ page }) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(SEED);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 

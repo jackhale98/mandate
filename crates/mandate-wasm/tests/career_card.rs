@@ -529,7 +529,10 @@ fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
         assert!(messages <= plays, "more messages than plays");
     }
     assert_eq!(messages, plays);
-    assert_eq!(log_of(&b)["ratings"].as_array().unwrap(), &vec![direct.clone()]);
+    assert_eq!(
+        log_of(&b)["ratings"].as_array().unwrap(),
+        &vec![direct.clone()]
+    );
     // The state was only read.
     assert_eq!(
         b.engine().unwrap().state_hash(),
@@ -545,13 +548,20 @@ fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
     let mut c = Session::new().unwrap();
     c.import_save(&bytes).unwrap();
     command(&mut c, CommandDto::StepAway);
-    assert_eq!(log_of(&c)["ratings"].as_array().unwrap(), &vec![direct.clone()]);
+    assert_eq!(
+        log_of(&c)["ratings"].as_array().unwrap(),
+        &vec![direct.clone()]
+    );
 
     // And the card is the same as the one the race rated as it opened gives.
     command(&mut a, CommandDto::StepAway);
     command(&mut b, CommandDto::StepAway);
     let card_a = card(&mut a).unwrap();
-    assert!(card_a.races.iter().any(|r| r.rating.is_some()), "{:?}", card_a.races);
+    assert!(
+        card_a.races.iter().any(|r| r.rating.is_some()),
+        "{:?}",
+        card_a.races
+    );
     let card_b = card(&mut b).unwrap();
     let card_c = card(&mut c).unwrap();
     assert_eq!(card_b.races, card_a.races);

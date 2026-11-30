@@ -1189,7 +1189,12 @@ mod tests {
         // Without a second pass and unbuilt, a third template still fills
         // the draft, after the others.
         let mut more = all.clone();
-        more.push(scored(cand(5, "arc.flood", 4, true, 1.0), 0.95, false, false));
+        more.push(scored(
+            cand(5, "arc.flood", 4, true, 1.0),
+            0.95,
+            false,
+            false,
+        ));
         assert_eq!(choose(&more, &p), vec![0, 3, 4]);
     }
 

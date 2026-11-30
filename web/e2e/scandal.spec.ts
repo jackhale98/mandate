@@ -25,7 +25,7 @@ test("a shady choice comes out later, makes the paper, and draws an investigatio
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("37");
   await page.getByText("Small", { exact: true }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 
   // The envelope, from the agenda (DEC-114, B5): whoever is offering, in the

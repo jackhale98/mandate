@@ -24,7 +24,7 @@ const stats = (page: Page) =>
 const start = async (page: Page) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 60_000 });
 };
 

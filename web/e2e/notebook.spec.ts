@@ -15,7 +15,7 @@ const start = async (page: Page, seed: string, local = false) => {
   await expect(page.getByTestId("local-knowledge")).toContainText("You grew up here");
   if (local) await toggle.check();
   await page.getByPlaceholder("e.g. 20260").fill(seed);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });

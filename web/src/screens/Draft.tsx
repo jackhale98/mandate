@@ -154,7 +154,7 @@ export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; bus
   const show = useCallback(
     (i: number) => {
       const el = list.current?.children[i] as HTMLElement | undefined;
-      el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest", inline: "start" });
+      el?.scrollIntoView?.({ behavior: reduced ? "auto" : "smooth", block: "nearest", inline: "start" });
       setCurrent(i);
     },
     [reduced],

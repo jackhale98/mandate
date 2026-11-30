@@ -12,7 +12,7 @@ test("a dilemma is opened from the pocket, answered, and explained", async ({
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("777");
   await page.getByText("Small", { exact: true }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   // Play until the director spotlights a decision (a few turns): the bar's count rises and "Needs you" lists it.
   // The pocket asks for its rows when it opens: wait for them before counting

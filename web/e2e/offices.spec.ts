@@ -15,7 +15,7 @@ test("vote, see the signer's lean, file for the executive office and see its rac
   // A world that reaches the player's race within 30 turns (tests/seeds.json,
   // found again by `mandate-cli seeds refresh` when the world changes).
   await page.getByPlaceholder("e.g. 20260").fill(seedFor("player_race_for_the_executive_within_30_turns"));
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 
   // The chamber: the whip names the body, the signer's lean names the office.

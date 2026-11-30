@@ -21,7 +21,7 @@ const KIND = { districts: "boundaries", people: "markers", worries: "shaded" } a
 const start = async (page: Page, seed: string) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seed);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
@@ -304,7 +304,7 @@ test("screenshots of each layer", async ({ browser, baseURL }, info) => {
   await local.page.goto("./");
   await local.page.getByPlaceholder("e.g. 20260").fill(seed);
   await local.page.getByTestId("local-knowledge-toggle").check();
-  await local.page.getByRole("button", { name: "Begin" }).click();
+  await local.page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(local.page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
   await expect(local.page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await openMap(local.page);

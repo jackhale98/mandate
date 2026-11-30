@@ -64,7 +64,7 @@ const shot = async (page: Page, info: TestInfo, name: string) => {
 const start = async (page: Page, seed: string) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seed);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The street is the main screen: no click needed to walk.

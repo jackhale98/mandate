@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { englishTranslator } from "../i18n/englishLocale";
 import type { SaveMetaDto } from "../engine/protocol/SaveMetaDto";
 import type { RunSummary } from "../persistence/saveStore";
@@ -14,32 +14,66 @@ const zeno = { name: "Zeno Dell", roleKey: "role-private", home: "Larkowick" };
 
 function setup(runs: RunSummary[]) {
   const fillRunNames = vi.fn(() => Promise.resolve());
-  useGame.setState({ tr: englishTranslator(), runs, busy: false, scenarios: [], storytellers: [], progress: null, fillRunNames });
-  return { fillRunNames };
+  const draftGame = vi.fn(() => Promise.resolve());
+  const newGame = vi.fn(() => Promise.resolve());
+  const storytellers = [
+    { id: "teller.a", name_key: "ui-mode-ironman", desc_key: "ui-mode-ironman-help", default: false },
+    { id: "teller.b", name_key: "ui-mode-story", desc_key: "ui-mode-story-help", default: true },
+  ] as ReturnType<typeof useGame.getState>["storytellers"];
+  useGame.setState({ tr: englishTranslator(), runs, busy: false, scenarios: [], storytellers, progress: null, fillRunNames, draftGame, newGame });
+  return { fillRunNames, draftGame, newGame };
 }
 
+const tr = englishTranslator();
+
 describe("the title screen", () => {
-  it("with no saves, the new-career form is all there is, with the draft as the primary action and Begin as the quick start", () => {
-    setup([]);
+  it("opens with the landing page's masthead and one button, Begin a career; the setup is folded, with sensible defaults", () => {
+    const { draftGame } = setup([]);
     render(<Title />);
-    expect(screen.getByRole("heading", { name: "New career" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Choose an opening" }).className).toContain("btn-primary");
-    expect(screen.getByRole("button", { name: "Begin" }).className).not.toContain("btn-primary");
-    expect(screen.getByText("No runs yet.")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(tr.t("app-title"));
+    expect(screen.getByRole("heading", { level: 2, name: tr.t("ui-front-headline") })).toBeTruthy();
+    const begin = screen.getByRole("button", { name: tr.t("ui-draft-start") });
+    // Folded: everything else is under "Set up your country", closed for a person.
+    const fold = screen.getByTestId("setup") as HTMLDetailsElement;
+    expect(fold.open).toBe(false);
+    expect(within(fold).getByText(tr.t("ui-setup"))).toBeTruthy();
+    expect(fold.contains(begin)).toBe(false);
+    // Beside the runs' own (importing one) and the footer's, it is the only button.
+    const outside = screen.getAllByRole("button").filter((b) => !fold.contains(b) && !b.closest("footer") && !b.closest("[aria-labelledby='runs']"));
+    expect(outside).toEqual([begin]);
+    // The quick start and the seed field are in the fold, as the browser tests use them.
+    expect(fold.contains(screen.getByRole("button", { name: tr.t("ui-start") }))).toBe(true);
+    expect(fold.contains(screen.getByPlaceholderText("e.g. 20260"))).toBe(true);
+    expect(screen.getByText(tr.t("ui-no-runs"))).toBeTruthy();
+    // Begin a career: the draft, with the fold's defaults (the default storyteller, no seed).
+    fireEvent.click(begin);
+    expect(draftGame).toHaveBeenCalledTimes(1);
+    expect(draftGame).toHaveBeenCalledWith({ size: "medium", mode: "ironman", scenario: null, storyteller: "teller.b", localKnowledge: false });
   });
 
-  it("with saves, the saved runs come first and the new career below; Continue on the latest run is the primary action", () => {
+  it("the fold's choices go with Begin a career; Begin in the fold starts at once", () => {
+    const { draftGame, newGame } = setup([]);
+    render(<Title />);
+    fireEvent.click(screen.getByText(tr.t("ui-size-small")));
+    fireEvent.change(screen.getByPlaceholderText("e.g. 20260"), { target: { value: "42" } });
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-draft-start") }));
+    expect(draftGame).toHaveBeenLastCalledWith(expect.objectContaining({ size: "small", seed: "42" }));
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-start") }));
+    expect(newGame).toHaveBeenLastCalledWith(expect.objectContaining({ size: "small", seed: "42" }));
+  });
+
+  it("with saves, the runs stay in view above the fold; Continue on the latest run is the primary action", () => {
     setup([run("b", 2, { player: zeno }), run("a", 1)]);
     render(<Title />);
-    const heads = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    // Then starting from a world code (M6 note 23).
-    expect(heads).toEqual(["Your runs", "New career", "Start from a code"]);
+    const fold = screen.getByTestId("setup");
+    const runs = screen.getByRole("heading", { name: tr.t("ui-saved-runs") });
+    expect(fold.contains(runs)).toBe(false);
+    expect(runs.compareDocumentPosition(fold) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const rows = screen.getAllByTestId("run-row");
-    const buttons = rows.map((r) => within(r).getByRole("button", { name: "Continue" }));
+    const buttons = rows.map((r) => within(r).getByRole("button", { name: tr.t("ui-continue") }));
     expect(buttons[0]?.className).toContain("btn-primary");
     expect(buttons[1]?.className).not.toContain("btn-primary");
-    expect(screen.getByRole("button", { name: "Begin" }).className).not.toContain("btn-primary");
-    expect(screen.getByRole("button", { name: "Choose an opening" }).className).not.toContain("btn-primary");
+    expect(screen.getByRole("button", { name: tr.t("ui-start") }).className).not.toContain("btn-primary");
   });
 
   it("a row says whose run it is, in the pocket header's form; a run without names shows as before and asks for them", () => {

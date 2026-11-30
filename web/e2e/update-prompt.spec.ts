@@ -129,7 +129,7 @@ test.describe("the update prompt", () => {
 
       // Start a run, open the pocket (the bar must sit above it), then deploy B and ask for an update check.
       await page.getByPlaceholder("e.g. 20260").fill("4242");
-      await page.getByRole("button", { name: "Begin" }).click();
+      await page.getByRole("button", { name: "Begin", exact: true }).click();
       await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
       await page.getByTestId("pocket-button").click();
       await expect(page.getByTestId("pocket")).toBeVisible();

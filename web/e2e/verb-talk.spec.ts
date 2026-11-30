@@ -14,7 +14,7 @@ test("the press is an interview: whom with, the odds and costs shown, the result
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByText("Small", { exact: true }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
 
   const agenda = await openAgenda(page);

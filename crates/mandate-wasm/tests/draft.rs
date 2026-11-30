@@ -223,7 +223,8 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
                     && a.score.as_ref().is_some_and(|x| x.escalates)
             }) {
                 assert!(
-                    d.offered().any(|o| o.candidate.template == a.candidate.template),
+                    d.offered()
+                        .any(|o| o.candidate.template == a.candidate.template),
                     "seed {seed}: a last resort drafted before {}",
                     a.candidate.template
                 );
@@ -263,7 +264,12 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
             assert!(!o.cast.is_empty(), "seed {seed}: nobody in the story");
             for c in &o.cast {
                 assert!(!c.name.is_empty() && !c.role_key.is_empty());
-                assert_eq!(o.args.get(&c.role), Some(&c.name), "seed {seed}: {}", c.role);
+                assert_eq!(
+                    o.args.get(&c.role),
+                    Some(&c.name),
+                    "seed {seed}: {}",
+                    c.role
+                );
             }
         }
         let json = serde_json::to_string(&v).unwrap();
@@ -338,10 +344,18 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
         let n = templates.len();
         templates.sort_unstable();
         templates.dedup();
-        assert_eq!(templates.len(), n, "seed {seed} ({size:?}): a template twice");
+        assert_eq!(
+            templates.len(),
+            n,
+            "seed {seed} ({size:?}): a template twice"
+        );
         assert!(n >= 2, "seed {seed} ({size:?}): {n} openings");
         if n < 3 {
-            let kept: Vec<&str> = d.auditioned.iter().map(|a| a.candidate.template.as_str()).collect();
+            let kept: Vec<&str> = d
+                .auditioned
+                .iter()
+                .map(|a| a.candidate.template.as_str())
+                .collect();
             assert!(
                 kept.iter().all(|t| templates.contains(t)),
                 "seed {seed} ({size:?}): a third template was kept and not drafted"

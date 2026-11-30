@@ -25,7 +25,7 @@ test("after a saved game the title screen lists it first, with the player's name
   await expect(page.getByRole("heading", { name: "Your runs" })).toBeVisible();
   await expect(page.getByTestId("run-row")).toHaveCount(0);
   await page.getByPlaceholder("e.g. 20260").fill("5151");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.getByText("Turn 1")).toBeVisible();
@@ -41,7 +41,7 @@ test("after a saved game the title screen lists it first, with the player's name
   expect((runsHead?.y ?? 1e9) < (newHead?.y ?? 0)).toBe(true);
   await expect(rows.first().getByTestId("run-who")).toHaveText(who);
   await expect(rows.first().getByRole("button", { name: "Continue" })).toHaveClass(/btn-primary/);
-  await expect(page.getByRole("button", { name: "Begin" })).not.toHaveClass(/btn-primary/);
+  await expect(page.getByRole("button", { name: "Begin", exact: true })).not.toHaveClass(/btn-primary/);
 
   // A run from a file has no names in the index: it gains them from the save itself.
   const download = page.waitForEvent("download");

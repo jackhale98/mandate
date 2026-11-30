@@ -13,7 +13,7 @@ test("a draft says what it will do, and the lines fit a phone", async ({ page })
   await useWideFont(page);
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seedFor("fresh_colleague_and_bill_before_council"));
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();

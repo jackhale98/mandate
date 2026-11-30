@@ -23,7 +23,7 @@ test("town timings", async ({ page, context }, info) => {
   const fixtures = JSON.parse(readFileSync(path.join(process.cwd(), "src/hub/fixtures/towns-v2.json"), "utf8")) as Fixture[];
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   // The town map (an overlay over the street, DEC-088) carries the bench probe.
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await page.getByTestId("town-map-button").click();
