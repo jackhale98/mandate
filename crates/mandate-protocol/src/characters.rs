@@ -680,7 +680,21 @@ pub fn people_at(engine: &Engine, loc: Location) -> Vec<PersonRefView> {
     let max = content.characters.ambient.max_listed as usize;
     // A passer-by can be talked to (after meeting them) where the player is.
     let here = st.player.as_ref().is_some_and(|p| p.location == loc);
-    let mut out: Vec<PersonRefView> = ambient::stored_at(st, content, loc)
+    let mut ids = ambient::stored_at(st, content, loc);
+    // In a room, also whoever has come to see the player there for a verb
+    // done there (DEC-114, B5: `sees_player`), whatever their day says: they
+    // can be talked to here, so the room draws them too.
+    if here && matches!(loc, Location::Place { .. }) {
+        use mandate_sim::actions::verbs::{self, Verb};
+        for v in Verb::ALL {
+            for id in verbs::partners(st, content, v) {
+                if !ids.contains(&id) && verbs::sees_player(st, content, id) {
+                    ids.push(id);
+                }
+            }
+        }
+    }
+    let mut out: Vec<PersonRefView> = ids
         .into_iter()
         .filter_map(|id| person_ref_known(engine, &gate, id))
         .collect();

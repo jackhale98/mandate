@@ -897,6 +897,9 @@ impl Audition {
     }
 }
 
+/// Candidates by their place in the audition, with their scores, best first.
+type Ranked<'a> = Vec<(usize, &'a Score)>;
+
 /// The draft (§6.6): three templates, never two of one (owner,
 /// 2026-11-30). First the best by score among the candidates played by
 /// all three stand-ins that escalate (and meet the floors, if they are
@@ -919,7 +922,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
         .filter(|(_, s)| s.escalates && (!params.enforce_floors || s.floors.met()))
         .collect();
     eligible.sort_by(|x, y| y.1.total.total_cmp(&x.1.total).then(x.0.cmp(&y.0)));
-    let (first, rest): (Vec<(usize, &Score)>, Vec<(usize, &Score)>) = eligible
+    let (first, rest): (Ranked, Ranked) = eligible
         .into_iter()
         .partition(|(i, _)| !all[*i].candidate.last_resort);
     let mut out = draft_of(all, &first, params.draft);
@@ -938,7 +941,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     }
     // Nothing better fills the draft: the last resorts, by the same rule.
     if out.len() < params.draft {
-        let mut more: Vec<(usize, &Score)> = rest
+        let more: Ranked = rest
             .into_iter()
             .filter(|(i, _)| {
                 !out.iter()
