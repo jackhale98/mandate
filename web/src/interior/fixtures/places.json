@@ -1789,8 +1789,70 @@
     },
     "overheard": null,
     "newspaper": null,
-    "people": [],
-    "here_as": [],
+    "people": [
+      {
+        "id": 1324,
+        "ambient_slot": null,
+        "name": "Anouk Carr",
+        "role_key": "occupation-party_chair",
+        "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1330,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-business_leader",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1332,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1333,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1334,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      }
+    ],
+    "here_as": [
+      "presiding",
+      "visitor",
+      "visitor",
+      "visitor",
+      "visitor"
+    ],
     "interior": {
       "cast": {
         "member": [
