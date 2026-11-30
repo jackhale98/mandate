@@ -31,7 +31,7 @@ function line(over: Partial<ImpactLine>): ImpactLine {
 function impact(over: Partial<ImpactView>): ImpactView {
   return {
     at: { kind: "municipality", tier: "local", id: 3, name: "Iverland", name_key: "jurisdiction-municipality" },
-    cost: { yearly: 12_600_000, budget_pct: 9.3, paid_from: "squeeze", funded_first_pct: 24, funded_later_pct: 88, borrowed_pct: 0, key: "impact-cost", paid_key: "impact-paid-squeeze" },
+    cost: { yearly: 12_600_000, budget_pct: 9.3, paid_from: "squeeze", funded_first_pct: 24, funded_later_pct: 88, borrowed_pct: 0, key: "impact-cost", paid_key: "impact-paid-squeeze", raised: 0 },
     lines: [
       line({ outcome: "target", form: "exact", lo: 580, hi: null, key: "impact-target-homes-started", args: { direction: "up" } }),
       line({}),
@@ -91,7 +91,7 @@ describe("ImpactLines", () => {
     render(
       <ImpactLines
         impact={impact({
-          cost: { yearly: 0, budget_pct: 0, paid_from: "levy", funded_first_pct: 100, funded_later_pct: 100, borrowed_pct: 0, key: "impact-cost-none", paid_key: null },
+          cost: { yearly: 0, budget_pct: 0, paid_from: "levy", funded_first_pct: 100, funded_later_pct: 100, borrowed_pct: 0, key: "impact-cost-none", paid_key: null, raised: 0 },
           lines: [
             line({ outcome: "target", form: "exact", lo: 120, hi: null, key: "impact-target-jobs-supported", args: { direction: "up", sector_key: "sector-retail" } }),
             line({ outcome: "sector_jobs", key: "impact-sector-jobs-up", form: "words", lo: null, hi: null, args: { group: "all", sector_key: "sector-retail" } }),

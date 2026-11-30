@@ -64,8 +64,20 @@ export function priceText(tr: Tr, p: PriceView): string {
   return tr.t(p.key, args);
 }
 
-function costLine(tr: Tr, cost: number, share: number, months: number): string {
-  const parts = [tr.t("ui-proposal-cost", { amount: formatMoney(cost) })];
+/**
+ * The yearly money, as the engine's preview has it: when its estimate says the bill raises money (a tax rise,
+ * a fee), what it raises, and what it costs to run beside it if anything; otherwise what it costs.
+ */
+export function moneyLine(tr: Tr, cost: number, raised: number | undefined): string {
+  if (raised !== undefined && raised > 0) {
+    const r = tr.t("ui-proposal-raises", { amount: formatMoney(raised) });
+    return cost > 0 ? `${r} · ${tr.t("ui-proposal-runs", { amount: formatMoney(cost) })}` : r;
+  }
+  return tr.t("ui-proposal-cost", { amount: formatMoney(cost) });
+}
+
+function costLine(tr: Tr, cost: number, raised: number | undefined, share: number, months: number): string {
+  const parts = [moneyLine(tr, cost, raised)];
   if (share > 0) parts.push(tr.t("ui-proposal-share", { pct: (share * 100).toFixed(1) }));
   parts.push(tr.t("ui-impl-months", { n: months }));
   return parts.join(" · ");
@@ -107,7 +119,7 @@ function Option({ o, axis, name, busy, onPick }: { o: OptionPreviewView; axis: A
             {/* An option that cannot be combined is no package: no figures for it. */}
             {o.available && (
               <span className="num" data-testid="option-cost">
-                {tr.t("ui-proposal-cost", { amount: formatMoney(o.est_annual_cost) })}
+                {moneyLine(tr, o.est_annual_cost, o.impact?.cost.raised)}
               </span>
             )}
           </span>
@@ -200,7 +212,7 @@ function Package({ v, stale }: { v: PolicyPreviewView; stale: boolean }) {
     <section className="pp-sec pp-package" data-testid="proposal-package" aria-busy={stale}>
       <h3 className="sub">{tr.t("ui-proposal-package")}</h3>
       <p className="small" data-testid="proposal-cost" aria-live="polite">
-        <strong>{costLine(tr, v.est_annual_cost, v.budget_share, fam.months)}</strong>
+        <strong>{costLine(tr, v.est_annual_cost, v.impact?.cost.raised, v.budget_share, fam.months)}</strong>
         {stale && <span className="muted"> · {tr.t("ui-preview-updating")}</span>}
       </p>
       <p className="small" data-testid="proposal-support">

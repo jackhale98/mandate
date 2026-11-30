@@ -215,16 +215,19 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
             assert!(a.score.as_ref().is_some_and(|x| x.escalates));
         }
         // A last resort (the budget round) is offered only once every
-        // other opening that qualified is (the owner's rule, 2026-11-26).
+        // other template that qualified is (the owner's rule, 2026-11-26).
         if d.offered().any(|a| a.candidate.last_resort) {
-            let qualified = d
-                .auditioned
-                .iter()
-                .filter(|a| !a.candidate.last_resort && a.second_pass())
-                .filter(|a| a.score.as_ref().is_some_and(|x| x.escalates))
-                .count();
-            let offered = d.offered().filter(|a| !a.candidate.last_resort).count();
-            assert_eq!(offered, qualified, "seed {seed}: a last resort drafted before another");
+            for a in d.auditioned.iter().filter(|a| {
+                !a.candidate.last_resort
+                    && a.second_pass()
+                    && a.score.as_ref().is_some_and(|x| x.escalates)
+            }) {
+                assert!(
+                    d.offered().any(|o| o.candidate.template == a.candidate.template),
+                    "seed {seed}: a last resort drafted before {}",
+                    a.candidate.template
+                );
+            }
         }
         // The view is the draft's candidates, each with its line, and
         // names no score.
@@ -317,6 +320,8 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
         .collect();
     let mut openings = 0;
     let mut empty = Vec::new();
+    let mut sizes = [0u32; 4];
+    let mut mix: std::collections::BTreeMap<String, u32> = Default::default();
     for (seed, size) in worlds {
         let mut s = session_sized(seed, size);
         let d = {
@@ -325,6 +330,26 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
         };
         if d.openings.is_empty() {
             empty.push(seed);
+        }
+        // Three openings of three templates (owner, 2026-11-30); never one
+        // template twice. Two only where the forward scan found no third
+        // template in 36 months (counted below).
+        let mut templates: Vec<&str> = d.offered().map(|a| a.candidate.template.as_str()).collect();
+        let n = templates.len();
+        templates.sort_unstable();
+        templates.dedup();
+        assert_eq!(templates.len(), n, "seed {seed} ({size:?}): a template twice");
+        assert!(n >= 2, "seed {seed} ({size:?}): {n} openings");
+        if n < 3 {
+            let kept: Vec<&str> = d.auditioned.iter().map(|a| a.candidate.template.as_str()).collect();
+            assert!(
+                kept.iter().all(|t| templates.contains(t)),
+                "seed {seed} ({size:?}): a third template was kept and not drafted"
+            );
+        }
+        sizes[n.min(3)] += 1;
+        for t in &templates {
+            *mix.entry(t.to_string()).or_insert(0) += 1;
         }
         let base = s.engine().unwrap();
         for (i, a) in d.offered().enumerate() {
@@ -372,7 +397,12 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
             );
         }
     }
-    eprintln!("{openings} openings drafted; worlds with none: {empty:?}");
+    eprintln!(
+        "{openings} openings drafted; worlds with none: {empty:?}; drafts of three {}, of two {}; {mix:?}",
+        sizes[3], sizes[2]
+    );
+    // Never fewer than two: 17 of 19 worlds draft three (2026-11-30).
+    assert!(sizes[3] >= 15, "{sizes:?}");
     assert!(openings >= 16, "only {openings} openings in 19 worlds");
 }
 

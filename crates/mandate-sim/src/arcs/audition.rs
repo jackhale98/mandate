@@ -367,6 +367,17 @@ fn by_prior(a: &Candidate, b: &Candidate) -> std::cmp::Ordering {
         .then_with(|| a.index.cmp(&b.index))
 }
 
+/// How many templates among candidates.
+fn templates<'a>(cs: impl Iterator<Item = &'a Candidate>) -> usize {
+    let mut seen: Vec<&str> = Vec::new();
+    for c in cs {
+        if !seen.contains(&c.template.as_str()) {
+            seen.push(&c.template);
+        }
+    }
+    seen.len()
+}
+
 /// The first `k` by the prior: no two in one town, at most two of one
 /// template.
 pub fn keep(all: Vec<Candidate>, k: usize) -> Vec<Candidate> {
@@ -378,28 +389,40 @@ pub fn keep(all: Vec<Candidate>, k: usize) -> Vec<Candidate> {
 
 /// [`keep`], taking only the candidates `accept` gives something for (the
 /// arrival, when the frame gives a beat on turn 1), in the prior's order:
-/// it is asked of a candidate only when that one would be kept.
+/// it is asked of a candidate only when that one would be kept (and once).
+/// The best of each template is kept first, so that K holds as many
+/// templates as the world offers (a draft is three templates, owner
+/// 2026-11-30); then the rest by the prior. Kept in the prior's order.
 pub fn keep_with<T>(
     mut all: Vec<Candidate>,
     k: usize,
     mut accept: impl FnMut(&Candidate) -> Option<T>,
 ) -> Vec<(Candidate, T)> {
     all.sort_by(by_prior);
-    let mut kept: Vec<(Candidate, T)> = Vec::new();
-    for c in all {
-        if kept.len() >= k {
-            break;
-        }
-        let same_town = kept.iter().any(|x| x.0.town == c.town);
-        let same_template = kept.iter().filter(|x| x.0.template == c.template).count();
-        if !same_town
-            && same_template < 2
-            && let Some(t) = accept(&c)
-        {
-            kept.push((c, t));
+    let mut kept: Vec<(usize, Candidate, T)> = Vec::new();
+    let mut tried = vec![false; all.len()];
+    for pass in 0..2 {
+        for (i, c) in all.iter().enumerate() {
+            if kept.len() >= k {
+                break;
+            }
+            if tried[i] {
+                continue;
+            }
+            let same_town = kept.iter().any(|x| x.1.town == c.town);
+            let same_template = kept.iter().filter(|x| x.1.template == c.template).count();
+            let room = if pass == 0 { 1 } else { 2 };
+            if same_town || same_template >= room {
+                continue;
+            }
+            tried[i] = true;
+            if let Some(t) = accept(c) {
+                kept.push((i, c.clone(), t));
+            }
         }
     }
-    kept
+    kept.sort_by_key(|x| x.0);
+    kept.into_iter().map(|(_, c, t)| (c, t)).collect()
 }
 
 /// How the player arrives into a candidate's opening (DEC-101 §2): applied
@@ -671,22 +694,47 @@ impl Audition {
     ) -> Result<Self, String> {
         let mut base: Option<Engine> = None;
         let mut months_ahead = 0;
+        // The month with the most templates kept so far, should no month
+        // reach the draft's: (templates, months, found, kept, its world;
+        // `None`: the world as given).
+        type Best = (usize, u32, usize, Vec<(Candidate, Arrival)>, Option<State>);
+        let mut best: Option<Best> = None;
+        let mut chosen: Option<Option<State>> = None;
         let (found, kept) = loop {
             let st = base.as_ref().map_or(state, |e| e.state());
             let found = scan(st, content, &params.recent);
             let n = found.len();
-            // The frames are tried only once enough candidates are found
-            // to fill a draft (a frame costs a copy of the world and a day).
-            let enough = keep(found.clone(), params.candidates).len() >= params.draft;
-            let kept = if enough || months_ahead >= params.scan_months {
+            // The frames are tried only once enough templates are found to
+            // fill a draft, or more than any month before (a frame costs a
+            // copy of the world and a day): a draft is three templates,
+            // never one twice (owner, 2026-11-30).
+            let could = templates(keep(found.clone(), params.candidates).iter());
+            let have = best.as_ref().map_or(0, |b| b.0);
+            let kept = if could >= params.draft || could > have {
                 keep_with(found, params.candidates, |c| {
                     arrival(st, content, c, &Framed)
                 })
             } else {
                 Vec::new()
             };
-            if kept.len() >= params.draft || months_ahead >= params.scan_months {
+            let got = templates(kept.iter().map(|k| &k.0));
+            if got >= params.draft {
                 break (n, kept);
+            }
+            if got > have {
+                let world = base.as_ref().map(|e| e.state().clone());
+                best = Some((got, months_ahead, n, kept, world));
+            }
+            if months_ahead >= params.scan_months {
+                // No month had enough: the one with the most, the earliest.
+                match best.take() {
+                    Some((_, m, n, kept, world)) => {
+                        months_ahead = m;
+                        chosen = Some(world);
+                        break (n, kept);
+                    }
+                    None => break (n, Vec::new()),
+                }
             }
             let e = match base.as_mut() {
                 Some(e) => e,
@@ -705,7 +753,11 @@ impl Audition {
         let kept_n = kept.len();
         Ok(Audition {
             content: content.clone(),
-            base: base.map_or_else(|| state.clone(), |e| e.state().clone()),
+            base: match chosen {
+                Some(Some(world)) => world,
+                Some(None) => state.clone(),
+                None => base.map_or_else(|| state.clone(), |e| e.state().clone()),
+            },
             params,
             months_ahead,
             found,
@@ -781,7 +833,8 @@ impl Audition {
     }
 
     /// The second pass: engaged and contrarian for the best by E × V × P
-    /// on the passive run (ties to the prior's order).
+    /// on the passive run (ties to the prior's order), the best of each
+    /// template first, so the draft can be three templates.
     fn plan_second(&mut self) {
         self.second_planned = true;
         let mut order: Vec<(usize, f64)> = self
@@ -795,7 +848,22 @@ impl Audition {
             })
             .collect();
         order.sort_by(|x, y| y.1.total_cmp(&x.1).then(x.0.cmp(&y.0)));
-        for (i, _) in order.into_iter().take(self.params.second_pass) {
+        let mut picked: Vec<usize> = Vec::new();
+        for (i, _) in &order {
+            let t = &self.auditioned[*i].candidate.template;
+            if !picked
+                .iter()
+                .any(|j| self.auditioned[*j].candidate.template == *t)
+            {
+                picked.push(*i);
+            }
+        }
+        for (i, _) in &order {
+            if !picked.contains(i) {
+                picked.push(*i);
+            }
+        }
+        for i in picked.into_iter().take(self.params.second_pass) {
             self.queue.push_back((i, Kind::Engaged));
             self.queue.push_back((i, Kind::Contrarian));
             self.planned += 2;
@@ -829,14 +897,19 @@ impl Audition {
     }
 }
 
-/// The draft (§6.6): the best by score among the candidates played by all
-/// three stand-ins that escalate (and meet the floors, if they are
-/// enforced), no two of one template while other templates qualify (then
-/// the best of the rest); then, if none of them is non-material and one
-/// qualifies, the best such takes the last place. A candidate whose frame
-/// is a last resort (`frame.last_resort`: the budget round) is drafted only
-/// when the others cannot fill the draft (owner, 2026-11-26: "only when
-/// nothing better qualifies"), and never takes the standing arc's place.
+/// The draft (§6.6): three templates, never two of one (owner,
+/// 2026-11-30). First the best by score among the candidates played by
+/// all three stand-ins that escalate (and meet the floors, if they are
+/// enforced), one of a template; then, if none of them is non-material and
+/// one qualifies, the best such takes the last place. A candidate whose
+/// frame is a last resort (`frame.last_resort`: the budget round) is
+/// drafted only when the others cannot fill the draft (owner, 2026-11-26:
+/// "only when nothing better qualifies"), and never takes the standing
+/// arc's place. The scan has already looked further for templates (more
+/// months, K kept a template at a time); if the draft is still short, the
+/// rule is relaxed last: the best of the other templates kept, those with
+/// a second pass first, whether or not their passive fork built, the last
+/// resorts after the rest.
 pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     let mut eligible: Vec<(usize, &Score)> = all
         .iter()
@@ -865,15 +938,44 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     }
     // Nothing better fills the draft: the last resorts, by the same rule.
     if out.len() < params.draft {
-        let more = draft_of(all, &rest, params.draft - out.len());
-        out.extend(more);
+        let mut more: Vec<(usize, &Score)> = rest
+            .into_iter()
+            .filter(|(i, _)| {
+                !out.iter()
+                    .any(|j| all[*j].candidate.template == all[*i].candidate.template)
+            })
+            .collect();
+        out.extend(draft_of(all, &more, params.draft - out.len()));
+    }
+    // Still short: the other templates kept, relaxed.
+    if out.len() < params.draft {
+        let mut rest: Vec<usize> = (0..all.len())
+            .filter(|i| all[*i].error.is_none() && !out.contains(i))
+            .collect();
+        let total = |i: usize| all[i].score.as_ref().map_or(0.0, |s| s.total);
+        rest.sort_by(|x, y| {
+            let (a, b) = (&all[*x], &all[*y]);
+            a.candidate
+                .last_resort
+                .cmp(&b.candidate.last_resort)
+                .then(b.second_pass().cmp(&a.second_pass()))
+                .then(total(*y).total_cmp(&total(*x)))
+                .then(x.cmp(y))
+        });
+        for i in rest {
+            if out.len() >= params.draft {
+                break;
+            }
+            let t = &all[i].candidate.template;
+            if !out.iter().any(|j| all[*j].candidate.template == *t) {
+                out.push(i);
+            }
+        }
     }
     out
 }
 
-/// Up to `n` of `ranked` (best first): one of a template while other
-/// templates qualify, then the best of the rest (each in its own town, as
-/// every candidate kept is).
+/// Up to `n` of `ranked` (best first), one of a template.
 fn draft_of(all: &[Auditioned], ranked: &[(usize, &Score)], n: usize) -> Vec<usize> {
     let mut out: Vec<usize> = Vec::new();
     for (i, _) in ranked {
@@ -882,14 +984,6 @@ fn draft_of(all: &[Auditioned], ranked: &[(usize, &Score)], n: usize) -> Vec<usi
         }
         let t = &all[*i].candidate.template;
         if !out.iter().any(|j| all[*j].candidate.template == *t) {
-            out.push(*i);
-        }
-    }
-    for (i, _) in ranked {
-        if out.len() >= n {
-            break;
-        }
-        if !out.contains(i) {
             out.push(*i);
         }
     }
@@ -1055,11 +1149,17 @@ mod tests {
             scored(cand(4, "arc.plant", 2, true, 1.0), 0.4, true, true),
             last(5, 0.95),
         ];
-        // Best by score is the budget round, but three others qualify: a
-        // second zoning fight comes before it.
-        assert_eq!(choose(&all, &p), vec![1, 3, 2]);
-        // Two others: the best budget round takes the third place.
-        assert_eq!(choose(&all[..3], &p), vec![1, 2, 0]);
+        // Best by score is the budget round, but two other templates
+        // qualify: they come first, and the budget round fills the third
+        // place (a second zoning fight never does).
+        assert_eq!(choose(&all, &p), vec![1, 3, 0]);
+        // One other template: it and the best budget round, no repeat.
+        assert_eq!(choose(&all[..3], &p), vec![1, 0]);
+        // A third template that never built is taken only once the rest
+        // are: relaxed last.
+        let mut idle = all[..3].to_vec();
+        idle.push(scored(cand(9, "arc.flood", 4, true, 1.0), 0.9, false, true));
+        assert_eq!(choose(&idle, &p), vec![1, 0, 3]);
         // Without the flag it would lead the draft by its score.
         let mut plain = all.clone();
         plain[0].candidate.last_resort = false;
@@ -1069,8 +1169,28 @@ mod tests {
         with_rival.push(scored(cand(6, "arc.flood", 4, true, 1.0), 0.3, true, true));
         with_rival.push(scored(cand(7, "arc.rival", 3, false, 1.0), 0.1, true, true));
         assert_eq!(choose(&with_rival, &p), vec![1, 3, 6]);
-        // Only last resorts: one of a template, then the rest.
-        assert_eq!(choose(&[last(1, 0.5), last(2, 0.7)], &p), vec![1, 0]);
+        // Only last resorts of one template: one of them, never a repeat.
+        assert_eq!(choose(&[last(1, 0.5), last(2, 0.7)], &p), vec![1]);
+    }
+
+    /// The owner's rule (2026-11-30): never two of one template; a draft of
+    /// two rather than a repeat.
+    #[test]
+    fn a_draft_never_repeats_a_template() {
+        let p = Params::for_size(SizeClass::Small);
+        let all = vec![
+            scored(cand(1, "arc.zoning", 1, true, 1.0), 0.9, true, true),
+            scored(cand(2, "arc.zoning", 1, true, 1.0), 0.8, true, true),
+            scored(cand(3, "arc.zoning", 1, true, 1.0), 0.7, true, true),
+            scored(cand(4, "arc.plant", 2, true, 1.0), 0.1, true, true),
+        ];
+        assert_eq!(choose(&all, &p), vec![0, 3]);
+        assert_eq!(choose(&all[..3], &p), vec![0]);
+        // Without a second pass and unbuilt, a third template still fills
+        // the draft, after the others.
+        let mut more = all.clone();
+        more.push(scored(cand(5, "arc.flood", 4, true, 1.0), 0.95, false, false));
+        assert_eq!(choose(&more, &p), vec![0, 3, 4]);
     }
 
     #[test]

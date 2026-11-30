@@ -386,6 +386,10 @@ pub struct Cost {
     /// Yearly cost in full, and the yearly income it brings (nominal).
     pub yearly: f64,
     pub revenue: f64,
+    /// The yearly property tax a change of the local rate brings in, in
+    /// full (nominal; below zero for a cut): the rate's change on the
+    /// town's homes at today's prices, as finance levies it.
+    pub levy: f64,
     /// The cost as a share of the jurisdiction's budget.
     pub budget_share: f64,
     pub borrow_share: f64,
@@ -494,9 +498,20 @@ pub fn project(
     } else {
         PaidFrom::Rates
     };
+    let levy: f64 = t
+        .mechanisms
+        .iter()
+        .map(|m| match m {
+            MechanismDef::LocalTaxRate { param } => {
+                tax_delta(p.param(param), p.pilot_scale()) * x.home_price * x.stock
+            }
+            _ => 0.0,
+        })
+        .sum();
     let cost = Cost {
         yearly,
         revenue,
+        levy,
         budget_share: if x.budget > 0.0 {
             yearly / x.budget
         } else {

@@ -32,4 +32,10 @@ key: string,
  * `impact-paid-<paid_from>` (with `funded`, `borrowed`); none for a
  * bill that costs nothing.
  */
-paid_key: string | null, };
+paid_key: string | null, 
+/**
+ * The money it brings in a year, in full (nominal): its fees and
+ * levies, and the property tax a change of the rate brings (below
+ * zero for a cut). Above zero, the bill raises money.
+ */
+raised: number, };

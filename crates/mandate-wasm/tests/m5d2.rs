@@ -99,6 +99,27 @@ fn new_game(s: &mut Session, seed: u64, storyteller: Option<&str>) -> OverviewVi
     }
 }
 
+/// A tax rise raises money, and the preview says so (the proposal sheet
+/// labels it as money raised, not as a cost): the property tax a change of
+/// the rate brings in a year, above zero for a rise, below for a cut, none
+/// for a bill that levies nothing; its cost is still its cost.
+#[test]
+fn the_preview_says_what_a_tax_rise_raises() {
+    let mut s = Session::new().unwrap();
+    new_game(&mut s, 42, None);
+    let raised = |p: &PolicyPreviewView| p.impact.as_ref().expect("an estimate").cost.raised;
+    let rise = preview(&mut s, "policy.property_tax", &[("points", 0.1)]);
+    let more = preview(&mut s, "policy.property_tax", &[("points", 0.2)]);
+    let cut = preview(&mut s, "policy.property_tax", &[("points", -0.1)]);
+    assert!(raised(&rise) > 0.0, "{:?}", rise.impact);
+    assert!((raised(&more) - 2.0 * raised(&rise)).abs() < 1e-6 * raised(&more));
+    assert!(raised(&cut) < 0.0);
+    assert_eq!(rise.est_annual_cost, 0.0);
+    let transit = preview(&mut s, "policy.transit_frequency", &[]);
+    assert_eq!(raised(&transit), 0.0);
+    assert!(transit.est_annual_cost > 0.0);
+}
+
 /// The preview query: the engine's cost follows the sliders, matches the
 /// catalogue at the defaults, and reads parameters as a draft would.
 #[test]
