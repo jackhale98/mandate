@@ -22,6 +22,7 @@ Numbers are tuned once, at the end of M6, before the tester checkpoint (owner, 2
 | Services laws after the laws fix | worth passing | +1.2 to +1.5 approval (+2.9 to +3.1 before) | 2026-11-24 | none |
 | `audit gate`, policy part | stable | passes at services weight 1.2; 1.25–1.4 each failed one check at 3 seeds | 2026-11-24 | enforced; noisy |
 | Templates that lower approval at five years | none without a stated cost | 4 remain: property tax, fiscal bridge, tech incubator, flood defences | 2026-11-24 | reported |
+| `ladder_learned`: the explorer beats the rote mixed player by + 1.0 point | ≥ 0.01 | explorer less mixed 0.0028 at 16 seeds (0.025–0.029 before F4 and the first new worries; each alone passed) | 2026-11-30 (F4 with DEC-106) | was enforced; report-only (owner, rule 11), dated note in `bots/gates.rs`; back in `ENFORCED` after the pass |
 | `good_styles_vary_b`: no style among the best in more than 0.6 of worlds | ≤ 0.6 | `explorer_coalition` 10 of 16 (0.625); 16 of 32 passes | 2026-11-25 (arcs A2) | was enforced; report-only, dated note in `bots/gates.rs` |
 | The budget round's reach (`budget_round.rs` band) | carried ≥ 5, spent ≥ 5, favour owed ≥ 4 of 8 seeds | 6, 5, 3 (7, 7, 6 before the laws fix) | 2026-11-25 (arcs A2) | bars lowered to 4, 3, 2 |
 | Closures with no recovery in ten years (industries) | few | 5.9% of closures (2.0% before industries) | 2026-11-25 (industries I1) | `audit stuck`, reported |

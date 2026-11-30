@@ -56,11 +56,20 @@ pub const GATES: [&str; 10] = [
 /// backing (money and door-knocking for the candidate they regard most)
 /// reaches a player who does nothing; the vote pull was not measured on
 /// its own. Still computed and printed (`idle_cap`, the ladder's detail).
-pub const ENFORCED: [&str; 6] = [
+///
+/// 2026-11-30, the policy families' first pack (F4) with the first new
+/// worries (DEC-106), owner-approved under rule 11: `ladder_learned` is
+/// report-only until the tuning pass at the end of M6, which puts it back
+/// in this list at its threshold (`LEARNED_MARGIN`, + 1.0 point). Measured
+/// at 16 seeds, explorer less mixed: 0.025 to 0.029 before either; each
+/// alone passed; both together 0.0028 (CI run on 699877e). F4 trimmed the
+/// one-tap policies (every share fell), and seven new worries spread what
+/// a town cares about, so knowing its first worry pays less. Still
+/// computed and printed (`ladder_learned`, the ladder's detail).
+pub const ENFORCED: [&str; 5] = [
     "effort_matters",
     "exploring_alone_never_wins",
     "ladder_rote",
-    "ladder_learned",
     "corrupt_not_dominant",
     "proxy_not_optimal",
 ];
