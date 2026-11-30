@@ -230,6 +230,8 @@ interface GameState {
   draftProgress: { done: number; total: number } | null;
   /** The choices the draft's world was made with (another draft rerolls the seed only). */
   draftOpts: NewGameOpts | null;
+  /** The draft's world seed (the engine's, from its overview): its towns' layouts are drawn from it. */
+  draftSeed: string | null;
   run: ActiveRun | null;
   runs: RunSummary[];
   /** Starting worlds from the content registry (title screen). */
@@ -400,6 +402,26 @@ let passageCount = 0;
 let interiorCount = 0;
 
 export const useGame = create<GameState>((set, get) => {
+  /**
+   * Work the engine keeps off the start of a game (the rating of a race open as play begins, for the career
+   * card): asked for once the town shows, one play a message, while the same run is on screen. A command sent
+   * meanwhile waits for at most one play, and the engine finishes the rest before applying it.
+   */
+  function idleWork() {
+    const runId = get().run?.runId;
+    void (async () => {
+      try {
+        for (;;) {
+          if (!runId || get().run?.runId !== runId || get().screen !== "game") return;
+          const b = await engine().request({ kind: "query", payload: { type: "idle_work" } });
+          if (!expectKind(b, "idle_work").more) return;
+        }
+      } catch {
+        // Idle work is never in the player's way: a failure leaves it to the next command.
+      }
+    })();
+  }
+
   /** Persist the running game as the run's next revision (Ironman: every turn). */
   async function persist(status: "active" | "ended" = "active") {
     const run = get().run;
@@ -491,6 +513,7 @@ export const useGame = create<GameState>((set, get) => {
     draft: null,
     draftProgress: null,
     draftOpts: null,
+    draftSeed: null,
     run: null,
     runs: [],
     scenarios: [],
@@ -552,6 +575,7 @@ export const useGame = create<GameState>((set, get) => {
         set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
         await persist();
         await get().refreshDesk();
+        idleWork();
       } catch (e) {
         set({ error: errText(e) });
       } finally {
@@ -562,16 +586,18 @@ export const useGame = create<GameState>((set, get) => {
 
     async draftGame(opts) {
       const { seed, size, scenario, storyteller, localKnowledge } = opts;
-      set({ busy: true, error: null, map: null, draft: null, draftProgress: null, draftOpts: opts, progress: { stage: "progress-terrain", fraction: 0 } });
+      // The presses roll from the first moment: the world is made under them, then auditioned.
+      set({ busy: true, error: null, map: null, screen: "draft", draft: null, draftProgress: null, draftOpts: opts, draftSeed: null, progress: { stage: "progress-terrain", fraction: 0 } });
       const off = engine().onProgress((stage, fraction) => set({ progress: { stage, fraction } }));
       try {
         const body = await engine().request({
           kind: "new_game",
           payload: { seed: seed ?? randomSeed(), size, scenario, storyteller: storyteller ?? null, local_knowledge: localKnowledge ?? false, recent_openings: readRecentOpenings() },
         });
-        expectKind(body, "game_started");
+        const started = expectKind(body, "game_started");
         off();
-        set({ screen: "draft", busy: false, progress: null, draftProgress: { done: 0, total: 0 } });
+        if (get().screen !== "draft" || get().draftOpts !== opts) return;
+        set({ busy: false, progress: null, draftSeed: started.seed, draftProgress: { done: 0, total: 0 } });
         // One fork a message (the worker stays free between them), until the draft is made.
         for (;;) {
           if (get().screen !== "draft" || get().draftOpts !== opts) return;
@@ -600,9 +626,10 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const overview = expectKind(await engine().request({ kind: "choose_opening", payload: { index } }), "game_started");
         rememberOpening(chosen.tag);
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null });
+        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
         await persist();
         await get().refreshDesk();
+        idleWork();
       } catch (e) {
         set({ error: errText(e) });
       } finally {
@@ -618,7 +645,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     leaveDraft() {
-      set({ screen: "title", draft: null, draftProgress: null, draftOpts: null });
+      set({ screen: "title", draft: null, draftProgress: null, draftOpts: null, draftSeed: null, busy: false, progress: null });
     },
 
     async loadCampaign() {
@@ -1295,6 +1322,7 @@ export const useGame = create<GameState>((set, get) => {
         const overview = await engine().importSave(rec.bytes);
         set({ overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
         await get().refreshDesk();
+        idleWork();
       } catch (e) {
         set({ error: errText(e) });
       } finally {

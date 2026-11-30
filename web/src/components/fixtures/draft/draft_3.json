@@ -44,6 +44,28 @@
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-plant",
+      "standfirst_key": "pitch-plant-standfirst",
+      "paper": {
+        "id": 11,
+        "name_key": "outlet-local_paper",
+        "place": "The Caladale Herald",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1621,
+          "name": "Bianca Pryce",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "owner",
+          "id": 1351,
+          "name": "Joss Rook",
+          "role_key": "occupation-plant_manager"
+        }
+      ],
       "tag": {
         "template": "arc.plant_closure",
         "matter": "sector.retail",
@@ -91,6 +113,40 @@
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 23,
+        "name_key": "outlet-local_paper",
+        "place": "The Ashgate Chronicle",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1477,
+          "name": "Lorcan Abbotson",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "organiser",
+          "id": 1473,
+          "name": "Zia Sallow",
+          "role_key": "occupation-nurse"
+        },
+        {
+          "role": "neighbour",
+          "id": 1471,
+          "name": "Mina Pryceer",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 192,
+          "name": "Dagny Birch",
+          "role_key": "role-councillor"
+        }
+      ],
       "tag": {
         "template": "arc.zoning",
         "matter": "sector.retail",
@@ -138,6 +194,40 @@
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 20,
+        "name_key": "outlet-local_paper",
+        "place": "The Thornridge Post",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1445,
+          "name": "Benno Thorne",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "organiser",
+          "id": 1441,
+          "name": "Kai Quiller",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1442,
+          "name": "Arlo Kell",
+          "role_key": "occupation-clergy"
+        },
+        {
+          "role": "member",
+          "id": 1185,
+          "name": "Imre Hale",
+          "role_key": "role-councillor"
+        }
+      ],
       "tag": {
         "template": "arc.zoning",
         "matter": "sector.retail",

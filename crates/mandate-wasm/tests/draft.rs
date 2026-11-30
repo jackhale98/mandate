@@ -214,6 +214,18 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
             );
             assert!(a.score.as_ref().is_some_and(|x| x.escalates));
         }
+        // A last resort (the budget round) is offered only once every
+        // other opening that qualified is (the owner's rule, 2026-11-26).
+        if d.offered().any(|a| a.candidate.last_resort) {
+            let qualified = d
+                .auditioned
+                .iter()
+                .filter(|a| !a.candidate.last_resort && a.second_pass())
+                .filter(|a| a.score.as_ref().is_some_and(|x| x.escalates))
+                .count();
+            let offered = d.offered().filter(|a| !a.candidate.last_resort).count();
+            assert_eq!(offered, qualified, "seed {seed}: a last resort drafted before another");
+        }
         // The view is the draft's candidates, each with its line, and
         // names no score.
         let v = draft(&mut s);
@@ -235,6 +247,21 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
             );
             assert!(o.post.is_some(), "seed {seed}: an opening without a seat");
             assert!(o.args.contains_key("place"));
+            // The front page: its standfirst, the paper the town reads (its
+            // own, else its region's) and the people in the story, named as
+            // the line names them.
+            assert!(
+                o.standfirst_key
+                    .as_deref()
+                    .is_some_and(|k| k.starts_with("pitch-"))
+            );
+            let paper = o.paper.as_ref().expect("a paper covers every town");
+            assert!(!paper.place.is_empty() && paper.kind != "social");
+            assert!(!o.cast.is_empty(), "seed {seed}: nobody in the story");
+            for c in &o.cast {
+                assert!(!c.name.is_empty() && !c.role_key.is_empty());
+                assert_eq!(o.args.get(&c.role), Some(&c.name), "seed {seed}: {}", c.role);
+            }
         }
         let json = serde_json::to_string(&v).unwrap();
         for word in [

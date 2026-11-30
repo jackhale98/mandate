@@ -1,0 +1,149 @@
+/* The title page and the draft as front pages: the landing page's broadsheet
+   (web/landing/src/styles.css: the nameplate, the double rule, Georgia for
+   headings and the system font in small capitals for labels), in the app's
+   own tokens, so the night and morning editions follow the app's theme. */
+
+.front { --rule: var(--border); --ink: var(--text); --ink-2: var(--muted); --newsprint: var(--surface); }
+.front-label, .front-kicker, .front-strip, .front-dateline, .paper-dateline, .paper-kicker, .paper-tags, .paper-seat,
+.paper-person-name, .paper-person-role, .paper-photo figcaption, .presses-stage {
+  font-family: var(--font);
+}
+.front-kicker, .paper-kicker {
+  margin: 0;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---- The masthead ---- */
+.front-mast { text-align: center; }
+.front-strip {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  margin: 0; padding: 8px 0;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+.front-nameplate { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 2vw, 16px); padding: 16px 0 10px; }
+.front-nameplate .logo-mark { width: clamp(40px, 10vw, 64px); height: auto; margin-bottom: 0.1em; }
+.front-wordmark { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(3.2rem, 17vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; }
+.front-dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  margin: 0; padding: 7px 0;
+  border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ---- The lead: one button ---- */
+.front-lead { padding: 8px 0 4px; display: flex; flex-direction: column; gap: 10px; }
+.front-lead h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 8vw, 2.9rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.front-deck { margin: 0; font-family: var(--font-display); font-size: 1.12rem; font-style: italic; color: var(--ink-2); }
+.front-cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 56px; margin-top: 6px; padding: 0 22px;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 3px;
+  font: 700 1.15rem/1.2 var(--font); cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.front-cta:disabled { opacity: 0.6; cursor: default; }
+.front-cta:focus-visible { outline: 3px solid var(--info); outline-offset: 4px; }
+@media (min-width: 600px) { .front-cta { width: auto; align-self: flex-start; } }
+
+/* ---- Set up your country: the fold ---- */
+.front-setup { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.front-setup > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 4px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-size: 1.2rem;
+}
+.front-setup > summary::-webkit-details-marker { display: none; }
+.front-setup > summary::after { content: "+"; font: 700 1.3rem var(--font); color: var(--accent); }
+.front-setup[open] > summary::after { content: "\2212"; }
+.front-setup > summary:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.front-setup .hint { margin-top: 0; }
+.front-setup > .card { margin-bottom: 12px; }
+
+/* ---- The draft: the presses and the papers ---- */
+.title.press { max-width: 1200px; }
+.press-head { padding: 8px 0 0; border-bottom: 4px double var(--ink); padding-bottom: 10px; }
+.press-head h1 { margin: 2px 0 4px; font-family: var(--font-display); font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1.05; }
+.press-head p { margin: 0; }
+.press-date { margin: 0; }
+
+.papers {
+  list-style: none; margin: 0; padding: 4px 2px 10px;
+  display: flex; gap: 12px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 2px;
+  scrollbar-width: none;
+}
+.papers::-webkit-scrollbar { display: none; }
+.papers:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.papers > .paper { flex: 0 0 85%; scroll-snap-align: start; min-width: 0; }
+.papers-1 > .paper { flex-basis: 100%; }
+
+.paper {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px 14px;
+  background: var(--newsprint); color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--rule);
+  font-family: var(--font-display);
+}
+.paper-mast { text-align: center; }
+.paper-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.45rem, 6.6vw, 1.9rem); line-height: 1.05; overflow-wrap: anywhere; }
+.paper-dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px;
+  margin: 6px 0 0; padding: 4px 0;
+  border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+  font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.paper-kicker::first-letter { text-transform: uppercase; }
+.paper-headline { margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem, 6vw, 1.6rem); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
+.paper-standfirst { margin: 0; font-size: 1rem; line-height: 1.42; overflow-wrap: anywhere; }
+.paper-photo { margin: 0; border: 1px solid var(--ink); background: var(--surface-2); }
+.paper-canvas { display: block; width: 100%; aspect-ratio: 16 / 10; image-rendering: pixelated; background: var(--surface-2); }
+.paper-photo[data-drawn="0"] .paper-canvas { background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--newsprint) 8px 16px); }
+.paper-photo figcaption { padding: 4px 6px; font-size: 0.7rem; color: var(--ink-2); border-top: 1px solid var(--ink); }
+.paper-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.paper-person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
+.portrait.paper-face { --p: 3px; --n: 2px; border-width: 2px; margin-bottom: 2px; }
+.paper-person-name { font-size: 0.74rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.paper-person-role { font-size: 0.68rem; color: var(--ink-2); line-height: 1.2; overflow-wrap: anywhere; }
+.paper-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.paper-tags li + li::before { content: "\00b7"; padding: 0 6px; }
+.paper-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--ink); }
+.paper-seat { margin: 0; font-size: 0.92rem; font-weight: 700; }
+
+.paper-dots { display: flex; justify-content: center; gap: 0; margin-top: -4px; }
+.paper-dot { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.paper-dot span { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink-2); }
+.paper-dot[aria-current="true"] span { background: var(--accent); border-color: var(--accent); }
+.paper-dot:focus-visible { outline: 3px solid var(--info); outline-offset: -4px; }
+
+/* The presses: blank sheets land as the forks are played. */
+.presses { display: flex; flex-direction: column; gap: 10px; }
+.presses-stage { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.presses progress { width: 100%; }
+.papers-proof { overflow: hidden; }
+.paper.proof { min-height: 360px; gap: 10px; opacity: 0.12; transform: translateY(-18px) rotate(-1.2deg); transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.paper.proof.landed { opacity: 1; transform: none; }
+.paper.proof:nth-child(2).landed { transform: rotate(0.6deg); }
+.proof-mast, .proof-rule, .proof-head, .proof-photo, .proof-line { display: block; background: var(--rule); }
+.proof-mast { height: 26px; width: 70%; margin: 0 auto; }
+.proof-rule { height: 4px; background: none; border-top: 3px double var(--ink); }
+.proof-head { height: 20px; }
+.proof-head.short { width: 60%; }
+.proof-photo { aspect-ratio: 16 / 10; background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--newsprint) 8px 16px); border: 1px solid var(--rule); }
+.proof-line { height: 9px; }
+.proof-line.short { width: 45%; }
+@media (prefers-reduced-motion: reduce) {
+  .paper.proof, .paper.proof.landed { transition: none; transform: none; }
+}
+
+/* A desktop: the papers side by side, no carousel. */
+@media (min-width: 900px) {
+  .papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; gap: 20px; }
+  .papers-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .papers-1 { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .papers > .paper { flex: none; }
+  .paper-dots { display: none; }
+}

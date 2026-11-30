@@ -16,7 +16,7 @@ import { dressTown, type TownState } from "./layoutV2/dress";
 import type { TownPlan } from "./layoutV2/plan";
 import { recipeFromView } from "./layoutV2/registry";
 import { geoFromEngine, stateFromEngine } from "./townGeoAdapter";
-import { townInputFromView } from "./townInput";
+import { townInputFromMunicipality, townInputFromView } from "./townInput";
 import { townSeed, type TownMap } from "./townLayout";
 import { IdbPlanStore, TownPlanCache, type PlanResult } from "./townPlanCache";
 import { TOWN_GENERATOR, planInWorker, townJobs } from "./townWorkerClient";
@@ -72,6 +72,23 @@ export async function planPlayerTown(runSeed: string, municipality: number, town
   const input = townInputFromView(town);
   const geo = geoFromEngine(geoView, input);
   return townPlans().get({ runSeed, town: municipality, contentHash: view.content_hash, geo, seed: townSeed(runSeed, town.municipality), recipe: recipeFromView(view) });
+}
+
+/**
+ * The dressed map of any town, as a visitor finds it (the draft's front pages): its places from the
+ * `municipality` view, its state this month, nobody's home. Cached like the player's town's plan.
+ */
+export async function dressedAnyTown(runSeed: string, id: number): Promise<TownMap> {
+  const [geoView, view, muni, state] = await Promise.all([
+    geography(runSeed, id),
+    layoutContent(),
+    ask({ type: "municipality", id }).then((b) => expectKind(b, "municipality")),
+    townState(id),
+  ]);
+  const input = townInputFromMunicipality(muni);
+  const geo = geoFromEngine(geoView, input);
+  const r = await townPlans().get({ runSeed, town: id, contentHash: view.content_hash, geo, seed: townSeed(runSeed, muni.name), recipe: recipeFromView(view) });
+  return dressedTown(r.plan, dressStateOf(state, null));
 }
 
 const coarse = (v: number, step: number) => Math.round(v / step) * step;

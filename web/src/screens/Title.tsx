@@ -10,6 +10,15 @@ import type { Translator } from "../i18n/fluent";
 import type { RunPlayer } from "../persistence/saveStore";
 import { ExportRunButton, ImportRun, TransferStatus, type TransferNotice } from "../components/RunTransfer";
 import { CodeStart } from "../components/card/CodeStart";
+import "./front.css";
+
+/**
+ * Whether "Set up your country" starts open: closed for a person (the title page is one button), open under
+ * browser automation (`navigator.webdriver`), where the browser tests take the quick start with a seed.
+ */
+function setupStartsOpen(): boolean {
+  return typeof navigator !== "undefined" && navigator.webdriver === true;
+}
 
 /** Whose run it is, as the pocket's header says it: name, post, home (the post's word and the home come from the engine's view of the save). */
 export function runWho(tr: Translator, p: RunPlayer): string {
@@ -38,12 +47,14 @@ export function Title() {
   const progress = useGame((s) => s.progress);
   const [notice, setNotice] = useState<TransferNotice | null>(null);
   const openReport = useReport((s) => s.openReport);
+  const [setupOpen, setSetupOpen] = useState(setupStartsOpen);
 
   const opts = () => {
     const trimmed = seed.trim();
     return { size, mode, scenario: scenario === "" ? null : scenario, storyteller: chosenTeller, localKnowledge: local, ...(/^\d+$/.test(trimmed) ? { seed: trimmed } : {}) };
   };
-  // Begin: straight in, in the largest town (the quick start). Choose an opening: the draft (DEC-101 §3).
+  // Begin a career: the draft (DEC-101 §3), with what "Set up your country" holds (its defaults unless changed).
+  // Begin, in the fold: straight in, in the largest town (the quick start).
   const start = () => void newGame(opts());
   const startDraft = () => void draftGame(opts());
 
@@ -57,6 +68,7 @@ export function Title() {
   const newCareer = (
     <section className="card" aria-labelledby="new-run">
       <h2 id="new-run">{tr.t("ui-new-game")}</h2>
+      <p className="hint">{tr.t("ui-setup-help")}</p>
       <fieldset className="field">
         <legend>{tr.t("ui-world-size")}</legend>
         <div className="segmented" role="radiogroup">
@@ -124,22 +136,12 @@ export function Title() {
           placeholder="e.g. 20260"
         />
       </label>
-      <button type="button" className={hasRuns ? "btn btn-block" : "btn btn-primary btn-block"} disabled={busy} onClick={startDraft} data-testid="draft-start">
-        {tr.t("ui-draft-start")}
-      </button>
       <button type="button" className="btn btn-block" disabled={busy} onClick={start} aria-describedby="start-help">
         {tr.t("ui-start")}
       </button>
       <p className="hint" id="start-help">
         {tr.t("ui-start-help")}
       </p>
-      {progress && (
-        <div className="progress" role="status" aria-live="polite">
-          <Loader compact decorative />
-          <span>{tr.t(progress.stage)}</span>
-          <progress max={1} value={progress.fraction} />
-        </div>
-      )}
     </section>
   );
   const runsSection = (
@@ -192,26 +194,46 @@ export function Title() {
   );
 
   return (
-    <main className="title">
-      <header className="title-hero">
-        <LogoMark size={72} />
-        <h1 className="wordmark">{tr.t("app-title")}</h1>
-        <p className="tagline">{tr.t("app-tagline")}</p>
+    <main className="title front">
+      <header className="front-mast">
+        <p className="front-strip">
+          <span>{tr.t("ui-front-strip-free")}</span>
+          <span>{tr.t("ui-front-strip-offline")}</span>
+        </p>
+        <div className="front-nameplate">
+          <LogoMark size={56} />
+          <h1 className="front-wordmark">{tr.t("app-title")}</h1>
+        </div>
+        <p className="front-dateline">
+          <span>{tr.t("ui-front-edition")}</span>
+          <span>{tr.t("ui-front-price")}</span>
+        </p>
       </header>
 
-      {hasRuns ? (
-        <>
-          {runsSection}
-          {newCareer}
-        </>
-      ) : (
-        <>
-          {newCareer}
-          {runsSection}
-        </>
-      )}
-      {/* Someone's career card carries a world code: the same opening, here (M6 note 23). */}
-      <CodeStart mode={mode} />
+      <section className="front-lead" aria-labelledby="front-headline">
+        <p className="front-kicker">{tr.t("ui-front-kicker")}</p>
+        <h2 id="front-headline">{tr.t("ui-front-headline")}</h2>
+        <p className="front-deck">{tr.t("ui-front-deck")}</p>
+        <button type="button" className="front-cta" disabled={busy} onClick={startDraft} data-testid="draft-start">
+          {tr.t("ui-draft-start")}
+        </button>
+        {progress && (
+          <div className="progress" role="status" aria-live="polite">
+            <Loader compact decorative />
+            <span>{tr.t(progress.stage)}</span>
+            <progress max={1} value={progress.fraction} />
+          </div>
+        )}
+      </section>
+
+      {hasRuns && runsSection}
+      <details className="front-setup" open={setupOpen} onToggle={(e) => setSetupOpen(e.currentTarget.open)} data-testid="setup">
+        <summary>{tr.t("ui-setup")}</summary>
+        {newCareer}
+        {/* Someone's career card carries a world code: the same opening, here (M6 note 23). */}
+        <CodeStart mode={mode} />
+      </details>
+      {!hasRuns && runsSection}
       <footer className="foot muted">
         <p className="fiction">{tr.t("app-fiction")}</p>
         <span className="small build-id" data-testid="build-id" title={tr.t("ui-build-id-hint")}>

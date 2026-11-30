@@ -1,9 +1,23 @@
+// The draft as front pages (DEC-101 §3; STAGED_ARCS §6.6, §15; the owner's
+// queue of 2026-11-26): each opening is its town's own paper on the day play
+// would begin. Its masthead (the town's paper and the date), the matter's
+// line as the headline and its standfirst, a still of the town's centre drawn
+// from its real layout, the people in the story, and "Your seat" at the foot.
+// On a phone the papers are a carousel (scroll-snap, a sliver of the next
+// showing, dots, no auto-rotate; swipe, the keyboard and a screen reader all
+// work: it is a list); on a desktop they lie side by side. While the engine
+// auditions the world the presses roll and blank sheets land as its forks are
+// played. Everything shown comes from the engine's `DraftView`; the screen
+// computes nothing.
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGame } from "../state/gameStore";
-import { Loader } from "../components/Brand";
 import { formatDate } from "../i18n/format";
 import type { Translator } from "../i18n/fluent";
 import type { DraftView } from "../engine/protocol/DraftView";
 import type { OpeningView } from "../engine/protocol/OpeningView";
+import { Portrait } from "../components/portrait/Portrait";
+import { lookVariant } from "../components/portrait/look";
+import "./front.css";
 
 /**
  * The words of an opening's tag (what the next draft is varied against): the
@@ -17,100 +31,245 @@ export function tagWords(tr: Translator, o: OpeningView): string[] {
 }
 
 /** The seat the player would hold, in the post's own words (its role word, and its district when it has one). */
-function seatLine(tr: Translator, o: OpeningView): string | null {
+export function seatLine(tr: Translator, o: OpeningView): string | null {
   if (!o.post) return null;
   const role = tr.t(o.post.role_key);
   return o.post.constituency_number !== null ? tr.t("ui-draft-seat-district", { role, n: String(o.post.constituency_number) }) : tr.t("ui-draft-seat", { role });
 }
 
-/** One opening: a real town and a real situation, with its line (built from facts on the day play begins). */
-function OpeningCard({ o, index, onChoose, busy }: { o: OpeningView; index: number; onChoose: (i: number) => void; busy: boolean }) {
+/** The paper's name: the engine's outlet for the town (its own, else its region's). */
+export function paperName(tr: Translator, o: OpeningView): string {
+  return o.paper ? tr.t(o.paper.name_key, { outlet_place: o.paper.place }) : tr.t("ui-paper-fallback", { town: o.town_name });
+}
+
+/** The town's centre, drawn once the paper is on screen (the renderer is a chunk of its own). */
+function TownPrint({ town, name }: { town: number; name: string }) {
+  const tr = useGame((s) => s.tr);
+  const seed = useGame((s) => s.draftSeed);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    const c = canvas.current;
+    // Unit tests have no canvas to draw on.
+    if (!c || seed === null || import.meta.env.MODE === "test") return;
+    let live = true;
+    setDrawn(false);
+    void import("./draft/townPrintDraw")
+      .then(({ printTown }) => (live ? printTown(c, seed, town) : undefined))
+      .then(() => live && setDrawn(true))
+      .catch(() => {
+        // No picture (the worker failed): the paper runs without one.
+      });
+    return () => {
+      live = false;
+    };
+  }, [seed, town]);
+  return (
+    <figure className="paper-photo" data-testid="paper-photo" data-drawn={drawn ? "1" : "0"}>
+      <canvas ref={canvas} className="paper-canvas" role="img" aria-label={tr.t("ui-paper-photo", { town: name })} />
+      <figcaption>{tr.t("ui-paper-photo", { town: name })}</figcaption>
+    </figure>
+  );
+}
+
+/** One opening as its town's front page. */
+function FrontPage({ o, index, count, opens, onChoose, busy }: { o: OpeningView; index: number; count: number; opens: string; onChoose: (i: number) => void; busy: boolean }) {
   const tr = useGame((s) => s.tr);
   const seat = seatLine(tr, o);
+  const head = `paper-${index}-head`;
   return (
-    <li className="card draft-opening" data-testid="draft-opening" data-template={o.template} data-town={o.town}>
-      <header className="draft-head">
-        <h2 className="draft-town">{o.town_name}</h2>
-        <span className="draft-title muted">{tr.event(o.title_key, o.args)}</span>
+    <li className="paper" data-testid="draft-opening" data-template={o.template} data-town={o.town} aria-labelledby={head} aria-posinset={index + 1} aria-setsize={count}>
+      <header className="paper-mast">
+        <p className="paper-name" data-testid="paper-name">
+          {paperName(tr, o)}
+        </p>
+        <p className="paper-dateline">
+          <span>{opens}</span>
+          <span data-testid="paper-town">{o.town_name}</span>
+        </p>
       </header>
-      {o.pitch_key && (
-        <p className="draft-pitch" data-testid="draft-pitch">
-          {tr.event(o.pitch_key, o.args)}
+      <p className="paper-kicker">{tr.event(o.title_key, o.args)}</p>
+      <h2 className="paper-headline" id={head} data-testid="draft-pitch">
+        {o.pitch_key ? tr.event(o.pitch_key, o.args) : tr.event(o.title_key, o.args)}
+      </h2>
+      {o.standfirst_key && (
+        <p className="paper-standfirst" data-testid="draft-standfirst">
+          {tr.event(o.standfirst_key, o.args)}
         </p>
       )}
-      {seat && (
-        <p className="draft-seat small" data-testid="draft-seat">
-          {seat}
-        </p>
+      <TownPrint town={o.town} name={o.town_name} />
+      {o.cast.length > 0 && (
+        <ul className="paper-cast" aria-label={tr.t("ui-paper-cast")} data-testid="paper-cast">
+          {o.cast.map((c) => (
+            <li key={`${c.role}-${c.id}`} className="paper-person">
+              <Portrait variant={lookVariant(`c${c.id}`)} className="paper-face" />
+              <span className="paper-person-name">{c.name}</span>
+              <span className="paper-person-role">{tr.t(c.role_key)}</span>
+            </li>
+          ))}
+        </ul>
       )}
-      <ul className="draft-tags" aria-label={tr.t("ui-draft-tags")}>
+      <ul className="paper-tags" aria-label={tr.t("ui-draft-tags")}>
         {tagWords(tr, o).map((w) => (
-          <li key={w} className="chip">
-            {w}
-          </li>
+          <li key={w}>{w}</li>
         ))}
       </ul>
-      <button type="button" className={index === 0 ? "btn btn-primary btn-block" : "btn btn-block"} disabled={busy} onClick={() => onChoose(index)} data-testid="draft-choose">
-        {tr.t("ui-draft-choose", { town: o.town_name })}
-      </button>
+      <footer className="paper-foot">
+        {seat && (
+          <p className="paper-seat" data-testid="draft-seat">
+            {tr.t("ui-paper-seat", { seat })}
+          </p>
+        )}
+        <button type="button" className={index === 0 ? "btn btn-primary btn-block" : "btn btn-block"} disabled={busy} onClick={() => onChoose(index)} data-testid="draft-choose">
+          {tr.t("ui-draft-choose", { town: o.town_name })}
+        </button>
+      </footer>
     </li>
   );
 }
 
-/** The openings once the audition is done. */
+/** Which paper is in view in a scroller: the one whose left edge is nearest the scroll position. Presentation only. */
+function inView(list: HTMLElement): number {
+  const items = Array.from(list.children) as HTMLElement[];
+  const first = items[0]?.offsetLeft ?? 0;
+  let best = 0;
+  let gap = Infinity;
+  items.forEach((el, i) => {
+    const d = Math.abs(el.offsetLeft - first - list.scrollLeft);
+    if (d < gap) {
+      gap = d;
+      best = i;
+    }
+  });
+  return best;
+}
+
+/** The openings once the audition is done: the front pages, best first. */
 export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; busy: boolean; onChoose: (i: number) => void }) {
   const tr = useGame((s) => s.tr);
-  if (draft.openings.length === 0) return <p className="muted" data-testid="draft-none">{tr.t("ui-draft-none")}</p>;
+  const list = useRef<HTMLOListElement>(null);
+  const [current, setCurrent] = useState(0);
+  const count = draft.openings.length;
+  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  const show = useCallback(
+    (i: number) => {
+      const el = list.current?.children[i] as HTMLElement | undefined;
+      el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest", inline: "start" });
+      setCurrent(i);
+    },
+    [reduced],
+  );
+  if (count === 0) return <p className="muted" data-testid="draft-none">{tr.t("ui-draft-none")}</p>;
+  const opens = formatDate(tr, draft.opens);
   return (
     <>
-      <p className="muted small" data-testid="draft-date">
-        {tr.t("ui-draft-opens", { date: formatDate(tr, draft.opens) })}
+      <p className="muted small press-date" data-testid="draft-date">
+        {tr.t("ui-draft-opens", { date: opens })}
       </p>
-      <ol className="draft-list" data-testid="draft-list">
+      <ol
+        ref={list}
+        className={`papers papers-${count}`}
+        data-testid="draft-list"
+        aria-label={tr.t("ui-papers")}
+        tabIndex={0}
+        onScroll={(e) => setCurrent(inView(e.currentTarget))}
+        onKeyDown={(e) => {
+          // Left and right turn the page (the browser's own scroll keys still work).
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "ArrowRight" && current < count - 1) {
+            e.preventDefault();
+            show(current + 1);
+          } else if (e.key === "ArrowLeft" && current > 0) {
+            e.preventDefault();
+            show(current - 1);
+          }
+        }}
+      >
         {draft.openings.map((o, i) => (
-          <OpeningCard key={`${o.town}-${o.template}`} o={o} index={i} onChoose={onChoose} busy={busy} />
+          <FrontPage key={`${o.town}-${o.template}`} o={o} index={i} count={count} opens={opens} onChoose={onChoose} busy={busy} />
         ))}
       </ol>
+      {count > 1 && (
+        <div className="paper-dots" role="group" aria-label={tr.t("ui-paper-dots")} data-testid="paper-dots">
+          {draft.openings.map((o, i) => (
+            <button
+              key={`${o.town}-${o.template}`}
+              type="button"
+              className="paper-dot"
+              aria-label={tr.t("ui-paper-dot", { n: i + 1, count, town: o.town_name })}
+              aria-current={i === current ? "true" : undefined}
+              onClick={() => show(i)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }
 
+/** How many sheets have come off the press: one for each quarter of the forks played (none while the world is made). */
+function landed(progress: { done: number; total: number } | null): number {
+  if (!progress || progress.total === 0) return 0;
+  return Math.min(3, Math.floor((progress.done / progress.total) * 4));
+}
+
+/** The audition's wait: the presses rolling, blank sheets landing as the engine plays its forks. */
+function Presses() {
+  const tr = useGame((s) => s.tr);
+  const progress = useGame((s) => s.draftProgress);
+  const making = useGame((s) => s.progress);
+  const n = landed(progress);
+  return (
+    <section className="presses" role="status" aria-live="polite" data-testid="draft-progress">
+      <p className="presses-stage">{making ? tr.t(making.stage) : tr.t("progress-draft")}</p>
+      {making ? <progress max={1} value={making.fraction} /> : <progress max={Math.max(1, progress?.total ?? 1)} value={progress?.done ?? 0} />}
+      <ol className="papers papers-3 papers-proof" aria-hidden="true" data-testid="press-sheets">
+        {[0, 1, 2].map((i) => (
+          <li key={i} className={i < n ? "paper proof landed" : "paper proof"} data-landed={i < n ? "1" : "0"}>
+            <span className="proof-mast" />
+            <span className="proof-rule" />
+            <span className="proof-head" />
+            <span className="proof-head short" />
+            <span className="proof-photo" />
+            <span className="proof-line" />
+            <span className="proof-line" />
+            <span className="proof-line short" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 /**
- * The draft (DEC-101 §3; STAGED_ARCS §6.6): the new world's openings, best first, each a town, the seat the player
- * would hold, the situation's line and its tag. The engine auditions them one fork a message, so the screen shows
- * progress while it works; it computes nothing itself.
+ * The draft (DEC-101 §3; STAGED_ARCS §6.6): the new world's openings, best first, each its town's front page.
+ * The engine auditions them one fork a message, so the presses roll while it works; it computes nothing itself.
  */
 export function Draft() {
   const tr = useGame((s) => s.tr);
   const draft = useGame((s) => s.draft);
-  const progress = useGame((s) => s.draftProgress);
   const busy = useGame((s) => s.busy);
   const choose = useGame((s) => s.chooseOpening);
   const reroll = useGame((s) => s.rerollDraft);
   const leave = useGame((s) => s.leaveDraft);
   const working = draft === null;
   return (
-    <main className="title draft" data-testid="draft">
-      <header className="draft-hero">
-        <h1>{tr.t("ui-draft-heading")}</h1>
-        <p className="muted">{tr.t("ui-draft-intro")}</p>
+    <main className="title front press" data-testid="draft">
+      <header className="press-head">
+        <p className="front-kicker">{tr.t(working ? "ui-press-world" : "ui-papers")}</p>
+        <h1>{tr.t(working ? "ui-press-rolling" : "ui-draft-heading")}</h1>
+        <p className="muted">{tr.t(working ? "ui-press-intro" : "ui-draft-intro")}</p>
       </header>
-      {working ? (
-        <section className="card draft-working" role="status" aria-live="polite" data-testid="draft-progress">
-          <Loader compact decorative />
-          <span>{tr.t("progress-draft")}</span>
-          <progress max={Math.max(1, progress?.total ?? 1)} value={progress?.done ?? 0} />
-        </section>
-      ) : (
-        <DraftOpenings draft={draft} busy={busy} onChoose={(i) => void choose(i)} />
-      )}
+      {working ? <Presses /> : <DraftOpenings draft={draft} busy={busy} onChoose={(i) => void choose(i)} />}
       <div className="draft-actions">
         {!working && draft.openings.length > 0 && (
           <button type="button" className="btn" disabled={busy} onClick={() => void choose(0)} data-testid="draft-surprise">
             {tr.t("ui-draft-surprise")}
           </button>
         )}
-        <button type="button" className="btn" disabled={busy && !working} onClick={() => void reroll()} data-testid="draft-reroll">
+        <button type="button" className="btn" disabled={busy} onClick={() => void reroll()} data-testid="draft-reroll">
           {tr.t("ui-draft-reroll")}
         </button>
         <button type="button" className="btn btn-ghost" onClick={leave} data-testid="draft-back">
