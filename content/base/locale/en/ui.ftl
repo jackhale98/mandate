@@ -359,6 +359,19 @@ interior-hotspot-booth_mid = A quiet booth
 interior-hotspot-booth_front = The front booth
 interior-hotspot-booth_back = The back booth
 interior-hotspot-counter = The counter
+interior-hotspot-editor_desk = The editor's desk
+interior-hotspot-front_desk = The front desk
+interior-hotspot-chairs_desk = The chair's desk
+interior-hotspot-canvass_map = The canvass map
+interior-hotspot-accounts = The accounts
+interior-hotspot-lectern = The meeting room
+interior-hotspot-stewards_table = The steward's table
+interior-hotspot-tea_urn = The tea urn
+ui-interior-list = List
+ui-interior-events = On here today
+ui-quick-mode-off = Quick mode: off
+ui-quick-mode-on = Quick mode: on
+ui-quick-mode-hint = In quick mode, going to a place opens its panel instead of walking into the building.
 
 ## Daily routines (S1, DEC-031): parts of the day, and where people were seen
 day-part-morning = in the morning

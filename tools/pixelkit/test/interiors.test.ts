@@ -25,8 +25,8 @@ describe("interior recipes", () => {
   it("are valid for every option combination", () => {
     for (const r of RECIPES) assert.deepEqual(validateRecipe(r), [], r.id);
   });
-  it("cover the three M6 places, each once per version, and are plain data (JSON round-trip)", () => {
-    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["council_chamber", "diner", "town_hall"]);
+  it("cover the seven places (the three of M6, round 9's four), each once per version, and are plain data (JSON round-trip)", () => {
+    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["community_centre", "council_chamber", "diner", "news_office", "party_office", "town_hall", "union_hall"]);
     for (const r of RECIPES) assert.deepEqual(JSON.parse(JSON.stringify(r)), r, r.id);
   });
   it("come from the game's content (content/base/interiors.jsonc), the highest version per place", () => {
@@ -50,6 +50,30 @@ describe("interior recipes", () => {
     for (const a of ["draft", "file", "withdraw"]) assert.ok(offered(TOWN_HALL).has(a), a);
     for (const a of ["lobby", "trade_favor", "take_bribe"]) assert.ok(offered(DINER).has(a), a);
     assert.ok(DINER.hotspots.some((x) => x.actions?.includes("take_bribe") && x.late));
+  });
+  it("give round 9's places their verbs: the press and the leak at the editor's desk, fundraising at the chair's, the public meeting at the lectern, the steward's table; each with the place's agenda", () => {
+    const at = (place: string, id: string) => recipeFor(RECIPES, place)?.hotspots.find((x) => x.id === id);
+    assert.deepEqual(at("news_office", "editor_desk")?.actions, ["press", "leak_file"]);
+    assert.deepEqual(at("news_office", "front_desk")?.services, ["newspaper"]);
+    assert.deepEqual(at("party_office", "chairs_desk")?.actions, ["fundraise"]);
+    assert.deepEqual(at("party_office", "accounts")?.actions, ["dip_funds"]);
+    assert.deepEqual(at("party_office", "canvass_map")?.services, ["internal_polls"]);
+    assert.deepEqual(at("community_centre", "lectern")?.actions, ["town_hall"]);
+    assert.deepEqual(at("union_hall", "stewards_table")?.actions, ["lobby", "trade_favor"]);
+    assert.deepEqual(at("union_hall", "tea_urn")?.services, ["overheard"]);
+    for (const [place, id] of [["news_office", "editor_desk"], ["party_office", "chairs_desk"], ["community_centre", "lectern"], ["union_hall", "stewards_table"]] as const) assert.equal(at(place, id)?.agenda, true, `${place} ${id}`);
+    // Whoever heads the place (the place view's `presiding`) has the head's spot.
+    for (const place of ["news_office", "party_office", "union_hall"]) {
+      const r = recipeFor(RECIPES, place) as InteriorRecipe;
+      assert.equal(r.cast.presiding?.[0], "head", place);
+      assert.ok(r.spots.some((x) => x.role === "head"), place);
+    }
+  });
+  it("catch a hotspot that offers nothing (no actions, services or agenda)", () => {
+    const empty: InteriorRecipe = { ...DINER, hotspots: [...DINER.hotspots, { id: "idle", x: 5, y: 3, w: 1, h: 1, stand: { x: 5, y: 4 }, facing: "up" }] };
+    assert.match(validateRecipe(empty).join("\n"), /hotspot idle offers nothing/);
+    const agenda: InteriorRecipe = { ...DINER, hotspots: [...DINER.hotspots, { id: "idle", agenda: true, x: 5, y: 3, w: 1, h: 1, stand: { x: 5, y: 4 }, facing: "up" }] };
+    assert.doesNotMatch(validateRecipe(agenda).join("\n"), /offers nothing/);
   });
   it("catch broken recipes: unknown parts, overlaps, spots off the floor or out of reach, sitting without a seat", () => {
     const broken: InteriorRecipe = {
@@ -172,8 +196,8 @@ describe("interior palette", () => {
     }
     for (const sf of SURFACES) assert.ok(colourCount(surfaceSlots(sf.id)) <= 6, sf.id);
   });
-  it("draws every part (30–60 interior parts, as round 7 asks) and every part parses at its strip lengths", () => {
-    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 70, `${PARTS.length} parts`);
+  it("draws every part (30–60 interior parts, as round 7 asks, plus round 9's seven for four rooms: 75 at most) and every part parses at its strip lengths", () => {
+    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 75, `${PARTS.length} parts`);
     for (const p of PARTS) for (const len of p.strip ? [1, 2, 5] : [1]) assert.ok(partSlots(p.id, len).px.some((v) => v !== 0), p.id);
   });
 });
@@ -193,6 +217,22 @@ describe("interior goldens", () => {
     "interior.diner@1 23": "2855748c",
     "interior.diner@1 47": "9f2bb95d",
     "interior.diner@1 90": "49519df",
+    "interior.news_office@1 11": "add9e22e",
+    "interior.news_office@1 23": "1d717d63",
+    "interior.news_office@1 47": "db1aaec4",
+    "interior.news_office@1 90": "ac6e0c32",
+    "interior.party_office@1 11": "d26d804d",
+    "interior.party_office@1 23": "d3d6a098",
+    "interior.party_office@1 47": "1efb01ed",
+    "interior.party_office@1 90": "102c5561",
+    "interior.community_centre@1 11": "941da617",
+    "interior.community_centre@1 23": "cc01886",
+    "interior.community_centre@1 47": "fc04682c",
+    "interior.community_centre@1 90": "357e64ad",
+    "interior.union_hall@1 11": "24cc7da6",
+    "interior.union_hall@1 23": "6400e631",
+    "interior.union_hall@1 47": "44572679",
+    "interior.union_hall@1 90": "60b602e",
   };
   it("match the pinned rooms", () => {
     assert.equal(PACK_VERSION, "mandate-p0.9");

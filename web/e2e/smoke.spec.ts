@@ -1,6 +1,9 @@
 import { expect, test } from "./csp";
 import type { Page } from "@playwright/test";
-import { openAgenda, openPocket, pocketMenu, showPlaces } from "./pocket";
+import { openAgenda, openPocket, pocketMenu, quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // The town is the main screen (DEC-088: its street, full screen); the pocket
 // (a drawer from the bottom bar: Today and the Notebook, DEC-113) holds the agenda, the town card,

@@ -35,7 +35,7 @@ export const HERE_AS: readonly HereAs[] = ["presiding", "member", "works", "visi
 /** Where a person present stands or sits. The engine's place view says who is there; the UI puts them on spots by role. */
 export interface SpotDef {
   id: string;
-  /** Who goes here: "chair", "clerk", "member", "official", "player", "staff", "owner", "cook", "waiter", "patron", "public". */
+  /** Who goes here: "chair", "clerk", "member", "official", "player", "staff", "owner", "cook", "waiter", "patron", "head", "worker", "public". */
   role: string;
   x: number;
   y: number;
@@ -59,6 +59,13 @@ export interface HotspotDef {
   facing: Facing;
   /** Only offered late at night (places.jsonc `late_night`). */
   late?: boolean;
+  /**
+   * The place's agenda is had here (round 9): what the place view says is
+   * done at this place besides its actions (its visit verbs, an arc's visit
+   * beats among them; the decisions whose scene is here) and the calendar's
+   * events held here today. The editor's desk, the meeting room's lectern.
+   */
+  agenda?: boolean;
 }
 
 /** One placed part. Floor parts take tiles; wall parts take a column and a height on the wall. */

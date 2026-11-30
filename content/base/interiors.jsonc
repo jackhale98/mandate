@@ -30,6 +30,12 @@
 // - `hotspots`: a rectangle of tiles, the actions and services offered there
 //   (from this place kind's `actions`, `late_night` and `services`), and the
 //   tile the player stands on to use them; `late` ones only late at night.
+//   `agenda`: the place's agenda is had there too (its visit verbs, an
+//   arc's visit beats among them; the decisions whose scene is here; the
+//   calendar's events held here today), as the place view and pocket say.
+// - spot roles: chair, clerk, member, official, player, staff, public,
+//   owner, cook, waiter, patron; `head` (whoever heads the place: the
+//   view's `presiding`) and `worker`.
 //
 // `content validate` checks the tile rules (parts known to the art pack,
 // footprints inside the room and apart, wall parts on the wall face, every
@@ -490,6 +496,514 @@
       ],
       "cast": { "presiding": ["patron"], "member": ["patron"], "works": ["owner", "waiter", "cook"], "visitor": ["patron"] },
       "extras": ["cook", "waiter"],
+    },
+    // The news office (round 9): the local paper's newsroom. The editor's
+    // desk in the corner under the windows, where the press and the leak are
+    // had with the editor (DEC-114, B5); the reporters' desks; a wall of
+    // framed front pages; the front desk by the door, where the paper is
+    // sold and advertising taken; bundles of today's paper.
+    {
+      "id": "interior.news_office", "version": 1, "place": "news_office", "cols": 12, "rows": 9, "wall_h": 40, "door": 3,
+      "light": { "lamp": "white", "night": 0.7, "ceiling": [{ "x": 3, "y": 2 }, { "x": 9, "y": 3 }, { "x": 4, "y": 6 }, { "x": 9, "y": 7 }] },
+      "floors": [
+        { "surface": "lino", "ramps": ["paving"] },
+        { "surface": "planks", "ramps": ["@wood"] },
+        { "surface": "stone_tiles", "ramps": ["paving+1"] },
+      ],
+      "walls": [
+        { "id": "cream_over_panels", "upper": { "surface": "plaster", "ramps": ["render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 16 }, "trim": "@wood" },
+        { "id": "brick_over_panels", "upper": { "surface": "brick", "ramps": ["brick", "render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 14 }, "trim": "@wood" },
+        { "id": "grey_two_tone", "upper": { "surface": "plaster", "ramps": ["stone"] }, "lower": { "surface": "plaster", "ramps": ["slate"], "h": 14 }, "trim": "render" },
+      ],
+      "roles": {
+        "wood": ["wood", "hair_brown", "hair_dark_brown"],
+        "uph": ["cloth_navy", "cloth_green", "brick", "cloth_charcoal"],
+        "acc": ["cloth_navy", "brick", "cloth_teal"],
+        "acc2": ["chalk", "cloth_mustard", "cloth_sky"],
+      },
+      "pieces": [
+        { "part": "notice_board", "x": 0, "dx": 8, "wy": 16 },
+        { "part": "front_page", "x": 4, "wy": 18 },
+        { "part": "front_page", "x": 5, "wy": 18 },
+        { "part": ["front_page", "poster"], "x": 6, "wy": 18, "chance": 0.8 },
+        { "part": "clock", "x": 7, "dx": 8, "wy": 11 },
+        { "part": "window_sash", "x": 9, "wy": 17 },
+        { "part": "window_sash", "x": 11, "wy": 17 },
+        { "part": "filing_cabinet", "x": 0, "y": 0 },
+        { "part": ["filing_cabinet", "paper_bundles"], "x": 1, "y": 0 },
+        { "part": "filing_cabinet", "x": 7, "y": 0 },
+        { "part": ["plant_tall", "filing_cabinet"], "x": 11, "y": 0 },
+        // The editor's desk: the editor faces the room.
+        { "part": "chair_front", "x": 10, "y": 0 },
+        { "part": "office_desk", "x": 9, "y": 1 },
+        { "part": "typewriter", "x": 9, "y": 1, "dx": 2 },
+        { "part": "papers", "x": 10, "y": 1, "dx": 1 },
+        { "part": "desk_phone", "x": 10, "y": 1, "dx": 7 },
+        { "part": "chair_back", "x": 10, "y": 2 },
+        { "part": ["bin", "plant_small"], "x": 11, "y": 1, "chance": 0.7 },
+        // The front desk: the paper, and advertising.
+        { "part": "counter", "x": 6, "y": 5, "len": 3 },
+        { "part": "desk_phone", "x": 6, "y": 5, "dx": 4 },
+        { "part": "papers", "x": 8, "y": 5, "dx": 4 },
+        { "part": ["papers", "mug"], "x": 7, "y": 5, "dx": 6, "chance": 0.6 },
+        { "part": "water_cooler", "x": 11, "y": 5 },
+        { "part": ["plant_tall", "coat_stand"], "x": 0, "y": 6 },
+        { "part": "paper_bundles", "x": 0, "y": 8 },
+        { "part": ["coat_stand", "plant_small"], "x": 1, "y": 8, "chance": 0.8 },
+        { "part": "doormat", "x": 3, "y": 8 },
+        { "part": "news_rack", "x": 6, "y": 8 },
+        { "part": "waiting_bench", "x": 8, "y": 8, "len": 2 },
+        { "part": ["paper_bundles", "plant_small"], "x": 11, "y": 8 },
+      ],
+      "patches": [
+        { "kind": "rug", "x": 8, "y": 2, "w": 3, "h": 2 },
+      ],
+      "choices": [
+        {
+          "id": "desks",
+          "options": [
+            {
+              // Two desks in a row, the reporters facing the wall of front pages.
+              "id": "pod",
+              "pieces": [
+                { "part": "office_desk", "x": 1, "y": 3 },
+                { "part": "office_desk", "x": 4, "y": 3 },
+                { "part": "monitor", "x": 1, "y": 3, "dx": 9, "dy": 2 },
+                { "part": "papers", "x": 2, "y": 3, "dx": 7, "dy": 2, "chance": 0.7 },
+                { "part": "typewriter", "x": 4, "y": 3, "dx": 3, "dy": 1 },
+                { "part": "desk_phone", "x": 5, "y": 3, "dx": 5, "dy": 1 },
+                { "part": "chair_back", "x": 1, "y": 4 },
+                { "part": "chair_back", "x": 2, "y": 4 },
+                { "part": "chair_back", "x": 4, "y": 4 },
+                { "part": "chair_back", "x": 5, "y": 4 },
+              ],
+              "spots": [
+                { "id": "desk1", "role": "worker", "x": 2, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "desk2", "role": "worker", "x": 4, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "desk3", "role": "worker", "x": 1, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "desk4", "role": "worker", "x": 5, "y": 4, "facing": "up", "pose": "sit" },
+              ],
+            },
+            {
+              // One long desk, reporters on both sides.
+              "id": "facing",
+              "pieces": [
+                { "part": "desk", "x": 1, "y": 3, "len": 5 },
+                { "part": "chair_front", "x": 1, "y": 2 },
+                { "part": "chair_front", "x": 3, "y": 2 },
+                { "part": "chair_front", "x": 5, "y": 2 },
+                { "part": "chair_back", "x": 2, "y": 4 },
+                { "part": "chair_back", "x": 4, "y": 4 },
+                { "part": "typewriter", "x": 1, "y": 3, "dx": 2 },
+                { "part": "monitor", "x": 3, "y": 3, "dx": 2, "dy": 1 },
+                { "part": "papers", "x": 5, "y": 3, "dx": 4 },
+                { "part": "desk_phone", "x": 2, "y": 3, "dx": 6 },
+                { "part": ["papers", "mug"], "x": 4, "y": 3, "dx": 5, "chance": 0.7 },
+              ],
+              "spots": [
+                { "id": "desk1", "role": "worker", "x": 3, "y": 2, "facing": "down", "pose": "sit" },
+                { "id": "desk2", "role": "worker", "x": 2, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "desk3", "role": "worker", "x": 1, "y": 2, "facing": "down", "pose": "sit" },
+                { "id": "desk4", "role": "worker", "x": 4, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "desk5", "role": "worker", "x": 5, "y": 2, "facing": "down", "pose": "sit" },
+              ],
+            },
+          ],
+        },
+      ],
+      "spots": [
+        { "id": "editor", "role": "head", "x": 10, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "front", "role": "worker", "x": 7, "y": 4, "facing": "down" },
+        { "id": "caller", "role": "public", "x": 10, "y": 2, "facing": "up", "pose": "sit" },
+        { "id": "waiting1", "role": "public", "x": 8, "y": 8, "facing": "down", "pose": "sit" },
+        { "id": "waiting2", "role": "public", "x": 9, "y": 8, "facing": "down", "pose": "sit" },
+        { "id": "rack", "role": "public", "x": 5, "y": 7, "facing": "down" },
+        { "id": "cooler", "role": "public", "x": 10, "y": 5, "facing": "right" },
+      ],
+      "hotspots": [
+        { "id": "editor_desk", "actions": ["press", "leak_file"], "agenda": true, "x": 9, "y": 1, "w": 2, "h": 1, "stand": { "x": 9, "y": 2 }, "facing": "up" },
+        { "id": "front_desk", "actions": ["advertise"], "services": ["newspaper"], "x": 6, "y": 5, "w": 3, "h": 1, "stand": { "x": 7, "y": 6 }, "facing": "up" },
+      ],
+      "cast": { "presiding": ["head", "worker", "public"], "member": ["public"], "works": ["worker", "public"], "visitor": ["public"] },
+      "extras": ["worker"],
+    },
+    // The party office (round 9): the local party's rooms. The chair's desk
+    // under the party's banner, where fundraising is had with the chair and
+    // the party's scenes happen; the phone bank with its volunteers; the
+    // canvass map, where the internal polls are read; the cabinet with the
+    // accounts (the shady dip into the funds).
+    {
+      "id": "interior.party_office", "version": 1, "place": "party_office", "cols": 12, "rows": 9, "wall_h": 44, "door": 9,
+      "light": { "lamp": "warm", "night": 0.7, "ceiling": [{ "x": 5, "y": 2 }, { "x": 2, "y": 5 }, { "x": 9, "y": 4 }, { "x": 6, "y": 7 }] },
+      "floors": [
+        { "surface": "carpet", "ramps": ["cloth_charcoal"] },
+        { "surface": "planks", "ramps": ["@wood"] },
+        { "surface": "lino", "ramps": ["stone"] },
+      ],
+      "walls": [
+        { "id": "cream_over_panels", "upper": { "surface": "plaster", "ramps": ["render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 18 }, "trim": "@wood" },
+        { "id": "stripes_over_panels", "upper": { "surface": "stripes", "ramps": ["stone", "@acc2"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 18 }, "trim": "@wood" },
+        { "id": "white_over_colour", "upper": { "surface": "plaster", "ramps": ["chalk"] }, "lower": { "surface": "plaster", "ramps": ["@acc"], "h": 16 }, "trim": "@wood" },
+      ],
+      "roles": {
+        "wood": ["hair_brown", "wood", "hair_auburn"],
+        "uph": ["cloth_navy", "cloth_charcoal", "cloth_teal"],
+        "acc": [{ "value": "party_blue", "weight": 2 }, { "value": "cloth_red", "weight": 2 }, "party_green", "cloth_mustard", "cloth_plum"],
+        "acc2": ["chalk", "cloth_mustard+1", "lamp"],
+      },
+      "pieces": [
+        { "part": "notice_board", "x": 0, "dx": 8, "wy": 18 },
+        { "part": "poster", "x": 3, "wy": 19 },
+        { "part": "banner", "x": 5, "dx": 8, "wy": 20 },
+        { "part": ["poster", "sconce"], "x": 8, "dx": 4, "wy": 19, "chance": 0.9 },
+        { "part": "window_sash", "x": 10, "dx": -4, "wy": 18 },
+        { "part": "paper_bundles", "x": 0, "y": 0 },
+        { "part": ["paper_bundles", "leaflet_stand"], "x": 1, "y": 0, "chance": 0.8 },
+        { "part": ["plant_small", "bin"], "x": 4, "y": 0, "chance": 0.7 },
+        // The chair's desk, under the banner.
+        { "part": "chair_front", "x": 6, "y": 0 },
+        { "part": "office_desk", "x": 5, "y": 1 },
+        { "part": "desk_phone", "x": 5, "y": 1, "dx": 3 },
+        { "part": "papers", "x": 6, "y": 1, "dx": 1 },
+        { "part": "banker_lamp", "x": 6, "y": 1, "dx": 6 },
+        { "part": "chair_back", "x": 6, "y": 2 },
+        { "part": "flag_stand", "x": 8, "y": 0, "mirror": true },
+        // The accounts.
+        { "part": "filing_cabinet", "x": 10, "y": 0 },
+        { "part": "filing_cabinet", "x": 11, "y": 0 },
+        // The phone bank.
+        { "part": "clerk_table", "x": 1, "y": 4, "len": 4 },
+        { "part": "desk_phone", "x": 1, "y": 4, "dx": 4 },
+        { "part": "desk_phone", "x": 2, "y": 4, "dx": 5 },
+        { "part": "desk_phone", "x": 3, "y": 4, "dx": 4 },
+        { "part": "papers", "x": 4, "y": 4, "dx": 3 },
+        { "part": "chair_front", "x": 1, "y": 3 },
+        { "part": "chair_front", "x": 2, "y": 3 },
+        { "part": "chair_front", "x": 3, "y": 3 },
+        { "part": "chair_back", "x": 1, "y": 5 },
+        { "part": "chair_back", "x": 2, "y": 5 },
+        { "part": "leaflet_stand", "x": 11, "y": 4 },
+        { "part": "water_cooler", "x": 11, "y": 6 },
+        { "part": "paper_bundles", "x": 0, "y": 8 },
+        { "part": ["paper_bundles", "plant_small"], "x": 1, "y": 8 },
+        { "part": "doormat", "x": 9, "y": 8 },
+        { "part": ["coat_stand", "plant_tall"], "x": 11, "y": 8 },
+      ],
+      "patches": [
+        { "kind": "rug", "x": 4, "y": 1, "w": 4, "h": 2 },
+      ],
+      "choices": [
+        {
+          "id": "corner",
+          "options": [
+            {
+              // The kettle corner: tea, and somewhere to stand with it.
+              "id": "tea",
+              "pieces": [
+                { "part": "cafe_table", "x": 7, "y": 6 },
+                { "part": "tea_urn", "x": 7, "y": 6, "dx": 3, "dy": -1 },
+                { "part": "mug", "x": 7, "y": 6, "dx": 11, "dy": -2 },
+                { "part": ["plant_tall", "paper_bundles"], "x": 0, "y": 6 },
+              ],
+              "spots": [
+                { "id": "tea1", "role": "public", "x": 7, "y": 7, "facing": "up" },
+                { "id": "tea2", "role": "public", "x": 6, "y": 6, "facing": "right" },
+              ],
+            },
+            {
+              // Leaflets piled up for the next round, and a bench to wait on.
+              "id": "leaflets",
+              "pieces": [
+                { "part": "paper_bundles", "x": 6, "y": 6 },
+                { "part": "paper_bundles", "x": 7, "y": 6 },
+                { "part": "waiting_bench", "x": 0, "y": 7, "len": 2 },
+              ],
+              "spots": [
+                { "id": "tea1", "role": "public", "x": 0, "y": 7, "facing": "down", "pose": "sit" },
+                { "id": "tea2", "role": "public", "x": 1, "y": 7, "facing": "down", "pose": "sit" },
+              ],
+            },
+          ],
+        },
+      ],
+      "spots": [
+        { "id": "chair", "role": "head", "x": 6, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "phones1", "role": "worker", "x": 2, "y": 3, "facing": "down", "pose": "sit" },
+        { "id": "phones2", "role": "worker", "x": 1, "y": 5, "facing": "up", "pose": "sit" },
+        { "id": "phones3", "role": "worker", "x": 3, "y": 3, "facing": "down", "pose": "sit" },
+        { "id": "phones4", "role": "worker", "x": 1, "y": 3, "facing": "down", "pose": "sit" },
+        { "id": "phones5", "role": "worker", "x": 2, "y": 5, "facing": "up", "pose": "sit" },
+        { "id": "visitor", "role": "public", "x": 6, "y": 2, "facing": "up", "pose": "sit" },
+        { "id": "map", "role": "public", "x": 2, "y": 1, "facing": "up" },
+        { "id": "flag", "role": "public", "x": 8, "y": 2, "facing": "left" },
+        { "id": "files", "role": "public", "x": 10, "y": 3, "facing": "up" },
+        { "id": "middle1", "role": "public", "x": 8, "y": 4, "facing": "left" },
+        { "id": "middle2", "role": "public", "x": 4, "y": 6, "facing": "up" },
+        { "id": "middle3", "role": "public", "x": 3, "y": 7, "facing": "right" },
+      ],
+      "hotspots": [
+        { "id": "chairs_desk", "actions": ["fundraise"], "agenda": true, "x": 5, "y": 1, "w": 2, "h": 1, "stand": { "x": 5, "y": 2 }, "facing": "up" },
+        { "id": "canvass_map", "services": ["internal_polls"], "x": 0, "y": 0, "w": 2, "h": 1, "stand": { "x": 1, "y": 1 }, "facing": "up" },
+        { "id": "accounts", "actions": ["dip_funds"], "x": 10, "y": 0, "w": 2, "h": 1, "stand": { "x": 10, "y": 1 }, "facing": "up" },
+      ],
+      "cast": { "presiding": ["head", "worker", "public"], "member": ["public"], "works": ["worker", "public"], "visitor": ["public"] },
+      "extras": ["worker"],
+    },
+    // The community centre (round 9): a hall with a low stage, the top table
+    // and the lectern on it, rows of chairs facing them, the tea table under
+    // the hatch, stacked chairs and the notice board. Public meetings are
+    // held from the lectern; meeting nights, debates and an arc's hall
+    // meeting are had here.
+    {
+      "id": "interior.community_centre", "version": 1, "place": "community_centre", "cols": 13, "rows": 11, "wall_h": 40, "door": 6,
+      "light": { "lamp": "warm", "night": 0.72, "ceiling": [{ "x": 5, "y": 2 }, { "x": 3, "y": 6 }, { "x": 9, "y": 6 }, { "x": 6, "y": 9 }] },
+      "floors": [
+        { "value": { "surface": "planks", "ramps": ["@wood"] }, "weight": 2 },
+        { "surface": "parquet", "ramps": ["hair_blonde"] },
+        { "surface": "lino", "ramps": ["cloth_green+1"] },
+      ],
+      "walls": [
+        { "id": "cream_over_panels", "upper": { "surface": "plaster", "ramps": ["render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 14 }, "trim": "@wood" },
+        { "id": "green_two_tone", "upper": { "surface": "plaster", "ramps": ["grass+1"] }, "lower": { "surface": "plaster", "ramps": ["foliage"], "h": 14 }, "trim": "render" },
+        { "id": "painted_brick", "upper": { "surface": "brick", "ramps": ["chalk", "stone"] }, "lower": { "surface": "plaster", "ramps": ["cloth_sky"], "h": 12 }, "trim": "@wood" },
+      ],
+      "roles": {
+        "wood": ["hair_blonde", "wood", "hair_brown"],
+        "uph": ["cloth_teal", "cloth_mustard", "cloth_red", "cloth_sky"],
+        "acc": ["cloth_green", "cloth_navy", "cloth_plum", "cloth_teal"],
+        "acc2": ["chalk", "cloth_mustard+1", "cloth_sky"],
+      },
+      "pieces": [
+        { "part": "notice_board", "x": 0, "dx": 8, "wy": 16 },
+        { "part": "window_sash", "x": 3, "wy": 17 },
+        { "part": "poster", "x": 5, "dx": 8, "wy": 15 },
+        { "part": "window_sash", "x": 8, "wy": 17 },
+        { "part": "kitchen_pass", "x": 11, "wy": 22 },
+        { "part": "clock", "x": 6, "dx": 8, "wy": 33, "chance": 0.7 },
+        // The stage: the top table and the lectern.
+        { "part": "chair_front", "x": 3, "y": 0 },
+        { "part": "chair_front", "x": 4, "y": 0 },
+        { "part": "chair_front", "x": 5, "y": 0 },
+        { "part": "clerk_table", "x": 3, "y": 1, "len": 3 },
+        { "part": "water_jug", "x": 4, "y": 1, "dx": 6 },
+        { "part": "papers", "x": 3, "y": 1, "dx": 4, "chance": 0.7 },
+        { "part": "lectern", "x": 7, "y": 1 },
+        { "part": ["plant_tall", "flag_stand"], "x": 8, "y": 0, "chance": 0.8 },
+        // The tea table under the hatch.
+        { "part": "clerk_table", "x": 10, "y": 0, "len": 3 },
+        { "part": "tea_urn", "x": 11, "y": 0, "dx": 3 },
+        { "part": "mug", "x": 10, "y": 0, "dx": 6 },
+        { "part": "mug", "x": 12, "y": 0, "dx": 3 },
+        { "part": "stacked_chairs", "x": 0, "y": 3 },
+        { "part": ["stacked_chairs", "plant_small"], "x": 0, "y": 4 },
+        { "part": ["stacked_chairs", "bin"], "x": 12, "y": 4, "chance": 0.8 },
+        { "part": "doormat", "x": 6, "y": 10 },
+        { "part": ["plant_tall", "coat_stand"], "x": 0, "y": 10 },
+        { "part": ["coat_stand", "plant_small"], "x": 1, "y": 10, "chance": 0.7 },
+        { "part": ["plant_small", "bin"], "x": 12, "y": 10, "chance": 0.7 },
+      ],
+      "patches": [
+        { "kind": "dais", "x": 2, "y": 0, "w": 7, "h": 2, "surface": "carpet", "ramps": ["@acc"] },
+      ],
+      "choices": [
+        {
+          "id": "seating",
+          "options": [
+            {
+              // Three short rows each side of the aisle.
+              "id": "rows",
+              "pieces": [
+                { "part": "chair_back", "x": 3, "y": 4 }, { "part": "chair_back", "x": 4, "y": 4 }, { "part": "chair_back", "x": 5, "y": 4 },
+                { "part": "chair_back", "x": 7, "y": 4 }, { "part": "chair_back", "x": 8, "y": 4 }, { "part": "chair_back", "x": 9, "y": 4 },
+                { "part": "chair_back", "x": 3, "y": 6 }, { "part": "chair_back", "x": 4, "y": 6 }, { "part": "chair_back", "x": 5, "y": 6 },
+                { "part": "chair_back", "x": 7, "y": 6 }, { "part": "chair_back", "x": 8, "y": 6 }, { "part": "chair_back", "x": 9, "y": 6 },
+                { "part": "chair_back", "x": 3, "y": 8 }, { "part": "chair_back", "x": 4, "y": 8 }, { "part": "chair_back", "x": 5, "y": 8 },
+                { "part": "chair_back", "x": 7, "y": 8 }, { "part": "chair_back", "x": 8, "y": 8 }, { "part": "chair_back", "x": 9, "y": 8 },
+              ],
+              "spots": [
+                { "id": "row1a", "role": "public", "x": 5, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row1b", "role": "public", "x": 7, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row1c", "role": "public", "x": 4, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row1d", "role": "public", "x": 8, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row2a", "role": "public", "x": 5, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row2b", "role": "public", "x": 7, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row1e", "role": "public", "x": 3, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row1f", "role": "public", "x": 9, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "row2c", "role": "public", "x": 4, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row2d", "role": "public", "x": 8, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row3a", "role": "public", "x": 5, "y": 8, "facing": "up", "pose": "sit" },
+                { "id": "row3b", "role": "public", "x": 7, "y": 8, "facing": "up", "pose": "sit" },
+                { "id": "row2e", "role": "public", "x": 3, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row2f", "role": "public", "x": 9, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "row3c", "role": "public", "x": 4, "y": 8, "facing": "up", "pose": "sit" },
+                { "id": "row3d", "role": "public", "x": 8, "y": 8, "facing": "up", "pose": "sit" },
+              ],
+            },
+            {
+              // Two long rows each side, the back of the hall left for tables.
+              "id": "long_rows",
+              "pieces": [
+                { "part": "chair_back", "x": 2, "y": 5 }, { "part": "chair_back", "x": 3, "y": 5 }, { "part": "chair_back", "x": 4, "y": 5 }, { "part": "chair_back", "x": 5, "y": 5 },
+                { "part": "chair_back", "x": 7, "y": 5 }, { "part": "chair_back", "x": 8, "y": 5 }, { "part": "chair_back", "x": 9, "y": 5 }, { "part": "chair_back", "x": 10, "y": 5 },
+                { "part": "chair_back", "x": 2, "y": 7 }, { "part": "chair_back", "x": 3, "y": 7 }, { "part": "chair_back", "x": 4, "y": 7 }, { "part": "chair_back", "x": 5, "y": 7 },
+                { "part": "chair_back", "x": 7, "y": 7 }, { "part": "chair_back", "x": 8, "y": 7 }, { "part": "chair_back", "x": 9, "y": 7 }, { "part": "chair_back", "x": 10, "y": 7 },
+                { "part": "cafe_table", "x": 2, "y": 9 },
+                { "part": "cafe_table", "x": 10, "y": 9 },
+                { "part": "mug", "x": 2, "y": 9, "dx": 6, "dy": -2 },
+              ],
+              "spots": [
+                { "id": "row1a", "role": "public", "x": 5, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row1b", "role": "public", "x": 7, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row1c", "role": "public", "x": 4, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row1d", "role": "public", "x": 8, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row2a", "role": "public", "x": 5, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "row2b", "role": "public", "x": 7, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "row1e", "role": "public", "x": 3, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row1f", "role": "public", "x": 9, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row2c", "role": "public", "x": 4, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "row2d", "role": "public", "x": 8, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "row1g", "role": "public", "x": 2, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row1h", "role": "public", "x": 10, "y": 5, "facing": "up", "pose": "sit" },
+                { "id": "row2e", "role": "public", "x": 3, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "row2f", "role": "public", "x": 9, "y": 7, "facing": "up", "pose": "sit" },
+                { "id": "table1", "role": "public", "x": 3, "y": 9, "facing": "left" },
+                { "id": "table2", "role": "public", "x": 9, "y": 9, "facing": "right" },
+              ],
+            },
+          ],
+        },
+      ],
+      "spots": [
+        { "id": "top1", "role": "head", "x": 4, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "top2", "role": "head", "x": 3, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "top3", "role": "head", "x": 5, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "tea", "role": "worker", "x": 11, "y": 1, "facing": "up" },
+        { "id": "notices", "role": "public", "x": 1, "y": 1, "facing": "up" },
+        { "id": "back1", "role": "public", "x": 11, "y": 8, "facing": "up" },
+        { "id": "back2", "role": "public", "x": 1, "y": 7, "facing": "right" },
+      ],
+      "hotspots": [
+        { "id": "lectern", "actions": ["town_hall"], "agenda": true, "x": 7, "y": 1, "w": 1, "h": 1, "stand": { "x": 7, "y": 2 }, "facing": "up" },
+      ],
+      "cast": { "presiding": ["head", "public"], "member": ["public"], "works": ["head", "worker", "public"], "visitor": ["public"] },
+      "extras": ["worker"],
+    },
+    // The union hall (round 9): the branch's banner over the steward's
+    // table on its platform, the members' benches, the honours and the
+    // notices, the tea urn where the talk is overheard. The steward's
+    // table is where the steward is lobbied and the plant's arc is had.
+    {
+      "id": "interior.union_hall", "version": 1, "place": "union_hall", "cols": 12, "rows": 10, "wall_h": 44, "door": 5,
+      "light": { "lamp": "warm", "night": 0.7, "ceiling": [{ "x": 5, "y": 2 }, { "x": 2, "y": 6 }, { "x": 9, "y": 6 }, { "x": 5, "y": 8 }] },
+      "floors": [
+        { "surface": "planks", "ramps": ["@wood"] },
+        { "surface": "parquet", "ramps": ["hair_brown"] },
+        { "surface": "stone_tiles", "ramps": ["stone"] },
+      ],
+      "walls": [
+        { "id": "brick_over_panels", "upper": { "surface": "brick", "ramps": ["brick", "render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 16 }, "trim": "@wood" },
+        { "id": "cream_over_panels", "upper": { "surface": "plaster", "ramps": ["render"] }, "lower": { "surface": "panelling", "ramps": ["@wood"], "h": 18 }, "trim": "@wood" },
+        { "id": "green_two_tone", "upper": { "surface": "plaster", "ramps": ["cloth_green+1"] }, "lower": { "surface": "plaster", "ramps": ["cloth_green"], "h": 14 }, "trim": "stone" },
+      ],
+      "roles": {
+        "wood": ["hair_dark_brown", "wood", "hair_auburn"],
+        "uph": ["cloth_red", "cloth_navy", "cloth_green", "brick"],
+        "acc": [{ "value": "cloth_red", "weight": 3 }, "brick", "cloth_navy", "party_green", "cloth_plum"],
+        "acc2": ["cloth_mustard", "lamp", "chalk"],
+      },
+      "pieces": [
+        { "part": "notice_board", "x": 0, "dx": 8, "wy": 18 },
+        { "part": "portrait", "x": 3, "wy": 18 },
+        { "part": "banner", "x": 5, "dx": 8, "wy": 20 },
+        { "part": "portrait", "x": 8, "dx": 8, "wy": 18 },
+        { "part": "window_sash", "x": 10, "dx": 8, "wy": 18 },
+        { "part": "sconce", "x": 4, "wy": 22 },
+        { "part": "sconce", "x": 7, "wy": 22 },
+        { "part": "stacked_chairs", "x": 0, "y": 0 },
+        { "part": ["stacked_chairs", "filing_cabinet"], "x": 1, "y": 0, "chance": 0.8 },
+        // The steward's table on the platform.
+        { "part": "chair_front", "x": 5, "y": 0 },
+        { "part": "chair_front", "x": 6, "y": 0 },
+        { "part": "clerk_table", "x": 4, "y": 1, "len": 3 },
+        { "part": "water_jug", "x": 4, "y": 1, "dx": 6 },
+        { "part": "papers", "x": 5, "y": 1, "dx": 6 },
+        { "part": ["papers", "mug"], "x": 6, "y": 1, "dx": 6, "chance": 0.7 },
+        { "part": "flag_stand", "x": 3, "y": 0 },
+        { "part": ["plant_tall", "flag_stand"], "x": 8, "y": 0, "mirror": true, "chance": 0.8 },
+        // The tea urn.
+        { "part": "desk", "x": 10, "y": 0, "len": 2 },
+        { "part": "tea_urn", "x": 10, "y": 0, "dx": 4 },
+        { "part": "mug", "x": 11, "y": 0, "dx": 2 },
+        { "part": "mug", "x": 11, "y": 0, "dx": 8, "chance": 0.7 },
+        { "part": "doormat", "x": 5, "y": 9 },
+        { "part": ["coat_stand", "plant_small"], "x": 4, "y": 9, "chance": 0.8 },
+        { "part": ["plant_tall", "stacked_chairs"], "x": 0, "y": 9 },
+        { "part": ["bin", "plant_small"], "x": 11, "y": 9, "chance": 0.7 },
+      ],
+      "patches": [
+        { "kind": "dais", "x": 3, "y": 0, "w": 6, "h": 2, "surface": "carpet", "ramps": ["@acc"] },
+      ],
+      "choices": [
+        {
+          "id": "benches",
+          "options": [
+            {
+              // Benches, two rows each side of the aisle.
+              "id": "benches",
+              "pieces": [
+                { "part": "pew", "x": 1, "y": 4, "len": 4 },
+                { "part": "pew", "x": 7, "y": 4, "len": 4 },
+                { "part": "pew", "x": 1, "y": 6, "len": 4 },
+                { "part": "pew", "x": 7, "y": 6, "len": 4 },
+              ],
+              "spots": [
+                { "id": "bench1", "role": "public", "x": 4, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench2", "role": "public", "x": 7, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench3", "role": "public", "x": 2, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench4", "role": "public", "x": 9, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench5", "role": "public", "x": 3, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench6", "role": "public", "x": 8, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench7", "role": "public", "x": 1, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench8", "role": "public", "x": 10, "y": 6, "facing": "up", "pose": "sit" },
+              ],
+            },
+            {
+              // Chairs set out in rows for a branch meeting.
+              "id": "chairs",
+              "pieces": [
+                { "part": "chair_back", "x": 2, "y": 4 }, { "part": "chair_back", "x": 3, "y": 4 }, { "part": "chair_back", "x": 4, "y": 4 },
+                { "part": "chair_back", "x": 7, "y": 4 }, { "part": "chair_back", "x": 8, "y": 4 }, { "part": "chair_back", "x": 9, "y": 4 },
+                { "part": "chair_back", "x": 2, "y": 6 }, { "part": "chair_back", "x": 3, "y": 6 }, { "part": "chair_back", "x": 4, "y": 6 },
+                { "part": "chair_back", "x": 7, "y": 6 }, { "part": "chair_back", "x": 8, "y": 6 }, { "part": "chair_back", "x": 9, "y": 6 },
+              ],
+              "spots": [
+                { "id": "bench1", "role": "public", "x": 4, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench2", "role": "public", "x": 7, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench3", "role": "public", "x": 2, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench4", "role": "public", "x": 9, "y": 4, "facing": "up", "pose": "sit" },
+                { "id": "bench5", "role": "public", "x": 3, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench6", "role": "public", "x": 8, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench7", "role": "public", "x": 2, "y": 6, "facing": "up", "pose": "sit" },
+                { "id": "bench8", "role": "public", "x": 9, "y": 6, "facing": "up", "pose": "sit" },
+              ],
+            },
+          ],
+        },
+      ],
+      "spots": [
+        { "id": "steward", "role": "head", "x": 5, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "secretary", "role": "worker", "x": 6, "y": 0, "facing": "down", "pose": "sit" },
+        { "id": "urn", "role": "public", "x": 11, "y": 1, "facing": "up" },
+        { "id": "notices", "role": "public", "x": 1, "y": 1, "facing": "up" },
+        { "id": "back1", "role": "public", "x": 2, "y": 8, "facing": "up" },
+        { "id": "back2", "role": "public", "x": 9, "y": 8, "facing": "up" },
+      ],
+      "hotspots": [
+        { "id": "stewards_table", "actions": ["lobby", "trade_favor"], "agenda": true, "x": 4, "y": 1, "w": 3, "h": 1, "stand": { "x": 5, "y": 2 }, "facing": "up" },
+        { "id": "tea_urn", "services": ["overheard"], "x": 10, "y": 0, "w": 2, "h": 1, "stand": { "x": 10, "y": 1 }, "facing": "up" },
+      ],
+      "cast": { "presiding": ["head", "worker", "public"], "member": ["public"], "works": ["worker", "public"], "visitor": ["public"] },
+      "extras": ["worker"],
     },
   ],
 }

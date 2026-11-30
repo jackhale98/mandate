@@ -3,22 +3,25 @@
 // places that matter now come first, with the engine's reasons and in its
 // order (`SpotView.now`, `rank`); then each neighbourhood is a row with its
 // kind, ward and worry, opening to its places (the one the player is in is
-// open). Choosing a place sends the same command as arriving on foot (`visit`:
-// go there, free, and open its panel). This is quick mode's home.
+// open). Choosing a place goes there as on foot: a place with a room is walked
+// to in the street and entered on arrival (M6 note 6, `goInto`); others, and
+// every place in quick mode, open their panel (`visit`). This is quick mode's
+// home.
 import type { SpotView } from "../engine/protocol/SpotView";
 import type { TownHoodView } from "../engine/protocol/TownHoodView";
 import { hoodLabel, placeIcon, placeName } from "../places/labels";
 import { useGame } from "../state/gameStore";
+import { enterable } from "../interior/recipes";
 import { districtLabel } from "./posts";
 import { Fold, Row, RowList, Section } from "./notebook/rows";
 import { reasonText } from "./notebook/People";
 import { itemFacts, itemTitle, type NotebookItem } from "./notebook/notebookModel";
 
-/** One place: the whole row goes there (the same `visit` as walking in). */
+/** One place: the whole row goes there (walked to and entered, or its panel in quick mode). */
 export function Spot({ s }: { s: SpotView }) {
   const tr = useGame((st) => st.tr);
   const busy = useGame((st) => st.busy);
-  const visit = useGame((st) => st.visit);
+  const goInto = useGame((st) => st.goInto);
   const name = placeName(tr, s.location);
   const kind = s.location.name && s.location.kind_key !== "streets" ? tr.t(`place-${s.location.kind_key}`) : null;
   // A short summary of what you can do and learn here (withdrawing a bill is a footnote).
@@ -36,7 +39,7 @@ export function Spot({ s }: { s: SpotView }) {
           tabIndex={-1}
           aria-current={s.here ? "location" : undefined}
           disabled={busy}
-          onClick={() => void visit(s.location.location)}
+          onClick={() => void goInto(s.location.location, enterable)}
           data-testid={`spot-${s.location.kind_key}`}
         >
           <span className="rw-l1">

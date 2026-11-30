@@ -1,6 +1,7 @@
-// Interior parts (DEC-088, P1-7 "Interiors"; art round 7): floors, walls,
-// windows, doors, furniture and fixtures for the council chamber, the town
-// hall's front office and the diner, drawn by hand as text grids (D5; no
+// Interior parts (DEC-088, P1-7 "Interiors"; art round 7, round 9): floors,
+// walls, windows, doors, furniture and fixtures for the council chamber, the
+// town hall's front office and the diner, then the news office, the party
+// office, the community centre and the union hall, drawn by hand as text grids (D5; no
 // commissioned artist, DEC-084 note). Same scale and view as the street:
 // 16 px floor tiles, people 16×24, three-quarter top-down (the floor from
 // above, the back wall's face, no side-wall faces). Furniture is a prop: it
@@ -2196,6 +2197,156 @@ export const PARTS: readonly PartDef[] = [
       ..BBBb.
       .bbbbbb
       ...b...`,
+  },
+  // ---- round 9: the news office, the party office, the community centre, the union hall
+  {
+    id: "front_page",
+    kind: "wall",
+    desc: "a framed front page: the masthead, a headline, a photo and columns (no text: bars)",
+    grid: `
+      DDDDDDDDDDDDDD
+      DccccccccccccD
+      DcOOOOOOOOOOcD
+      DcccccccccccCD
+      DcCCCCCCCCCCcD
+      DcooooooooooCD
+      DcoooooocccccD
+      DccccccccccccD
+      DcSSSSscCCCCcD
+      DcSsssSccccccD
+      DcSsSsScCCCCcD
+      DcSSSSSccccccD
+      DccccccccCCCcD
+      DcCCCCCcCCCCcD
+      DccccccccccccD
+      DcCCCCcCCCCCcD
+      DccccccccccccD
+      DDDDDDDDDDDDDD`,
+  },
+  {
+    id: "banner",
+    kind: "wall",
+    desc: "a branch banner on a brass pole: the cloth in the room's colour, a star in a ring, two lettering bars, a fringe",
+    grid: `
+      bhBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBhb
+      ..AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+      ..ArrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrA..
+      ..AaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA..
+      ..AaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaA..
+      ..AaaaEEEEEEEEEEEEEEEEEEEEEEEEEEEEaaaA..
+      ..AaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaaaaeeeeeeaaaaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaaeeeeeeeeeeaaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaeeeeeeeeeeeeaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaeeeeeaaeeeeeaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaeeeaaaaaaeeeaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaeeeeaaaaeeeeaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaeeeeaeeaeeeeaaaaaaaaaaaA..
+      ..AaaaaaaaaaaafeeeeeeeeeefaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaaffeeeeeeffaaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaaaaffffffaaaaaaaaaaaaaaA..
+      ..AaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA..
+      ..AaaaaaaeeeeeeeeeeeeeeeeeeeeeeaaaaaaA..
+      ..AaaaaaaEEEEEEEEEEEEEEEEEEEEEEaaaaaaA..
+      ..AaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA..
+      ..AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+      ..BbBbBbBbBbBbBbBbBbBbBbBbBbBbBbBbBbBb..
+      ..b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b...`,
+  },
+  {
+    id: "paper_bundles",
+    kind: "furniture",
+    foot: [1, 1],
+    desc: "today's paper in tied bundles, three high, and a short pile beside them",
+    grid: `
+      ..ccccccccc.....
+      .cccccRccccC....
+      .CcCcCRcCcCC....
+      .CCCCCRCCCCC....
+      .ccccccccccC....
+      .cccccRccccC....
+      .CcCcCRcCcCC....
+      .CCCCCRCCCCC....
+      .ccccccccccC....
+      .cccccRccccC.cc.
+      .CcCcCRcCcCCcccC
+      .CCCCCRCCCCCCRCC
+      .CcCcCRcCcCCcRcC
+      .CCCCCRCCCCCCRCC`,
+  },
+  {
+    id: "stacked_chairs",
+    kind: "furniture",
+    foot: [1, 1],
+    desc: "a stack of plastic chairs against the wall, ready for a meeting",
+    grid: `
+      ...UuuuuuuuuU...
+      ...UuvvvvvvuU...
+      ...UuuuuuuuuU...
+      ...UuuuuuuuuU...
+      ...UUUUUUUUUU...
+      ..UuuuuuuuuuuU..
+      ..UUUUUUUUUUUU..
+      ..UvvvvvvvvvvU..
+      ..UUUUUUUUUUUU..
+      ..UvvvvvvvvvvU..
+      ..UUUUUUUUUUUU..
+      ..UvvvvvvvvvvU..
+      ..UUUUUUUUUUUU..
+      ..UvvvvvvvvvvU..
+      ..UUUUUUUUUUUU..
+      ..M.M......M.M..
+      ..M.M......M.M..
+      ..M.M......M.M..
+      ..M.M......M.M..
+      .MM.MM....MM.MM.`,
+  },
+  {
+    id: "typewriter",
+    kind: "top",
+    rest: 2,
+    desc: "a typewriter with a sheet in it",
+    grid: `
+      ...cccccc...
+      ...cCCCCc...
+      ..IIIIIIII..
+      .OIiiiiiiIO.
+      OoooooooooOO
+      OoIoIoIoIooO
+      OoooooooooOO
+      .OOOOOOOOOO.`,
+  },
+  {
+    id: "desk_phone",
+    kind: "top",
+    rest: 2,
+    desc: "a desk telephone, the handset on its cradle",
+    grid: `
+      .OOOOOOO.
+      OO.....OO
+      ..oOOOo..
+      .oOcOcOo.
+      .ooooooo.`,
+  },
+  {
+    id: "tea_urn",
+    kind: "top",
+    rest: 2,
+    lit: "x",
+    desc: "a steel tea urn with its tap and a red light",
+    grid: `
+      ...nnnn...
+      ..NNNNNn..
+      ..nnnnnM..
+      .NnnnnnnM.
+      .NnnxnnnM.
+      .NnnnnnnM.
+      .NnnnnnnMb
+      .NnnnnnnMB
+      .NnnnnnnMb
+      .NnnnnnnM.
+      ..MMMMMM..
+      ..M....M..`,
   },
   // ---- floor decals (no outline; walkable)
   {

@@ -25,7 +25,7 @@ pub const HERE_AS: &[&str] = &["presiding", "member", "works", "visitor"];
 /// Spot roles the client knows how to dress and place.
 pub const SPOT_ROLES: &[&str] = &[
     "chair", "clerk", "member", "official", "player", "staff", "public", "owner", "cook", "waiter",
-    "patron",
+    "patron", "head", "worker",
 ];
 
 /// The variable material roles a recipe picks ramps for (`@wood` refers to one).
@@ -249,6 +249,12 @@ pub struct HotspotDef {
     /// Only offered late at night.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub late: bool,
+    /// The place's agenda is had here: what its place view says is done
+    /// there besides its actions (visit verbs, an arc's visit beats among
+    /// them; decisions whose scene is here) and the calendar's events held
+    /// there. Presentation: the client lists them at this hotspot.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub agenda: bool,
 }
 
 /// One arrangement of a part of the room.
@@ -619,7 +625,7 @@ fn tile_rules(r: &InteriorRecipe, cat: &Catalog, issues: &mut Vec<Issue>) {
             if !hids.insert(h.id.as_str()) {
                 errs.insert(format!("{tag} duplicate hotspot id {}", h.id));
             }
-            if h.actions.is_empty() && h.services.is_empty() {
+            if h.actions.is_empty() && h.services.is_empty() && !h.agenda {
                 errs.insert(format!("{tag} hotspot {} offers nothing", h.id));
             }
             if h.w < 1 || h.h < 1 || !inside(h.x, h.y) || !inside(h.x + h.w - 1, h.y + h.h - 1) {

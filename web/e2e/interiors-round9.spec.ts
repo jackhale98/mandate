@@ -1,0 +1,289 @@
+import { mkdirSync } from "node:fs";
+import { expect, test } from "./csp";
+import type { Page, TestInfo } from "@playwright/test";
+import { pocketMenu, showPlaces } from "./pocket";
+
+// Round 9's interiors (DEC-088): the news office, the party office, the
+// community centre and the union hall. Walked to (a tap on the building, the
+// town map, the Places tab: M6 note 6), each is entered on arrival and shows
+// its hotspots; a verb from a hotspot works (the press at the editor's desk,
+// fundraising with the chair, the public meeting at the lectern, the talk at
+// the tea urn); quick mode keeps the panel. Someone whose time here runs out
+// during a conversation stays for it and walks out after (M6 note 7).
+// INTERIOR_SCREENS=<dir> saves the phone screenshots (390×844).
+const SCREENS = process.env.INTERIOR_SCREENS ?? "";
+const KINDS = ["news_office", "party_office", "community_centre", "union_hall"] as const;
+
+interface RoomPerson {
+  key: string;
+  spot: string | null;
+  role: string;
+  extra: boolean;
+  label: string | null;
+  x: number;
+  y: number;
+}
+interface Probes {
+  __townStreet?: {
+    view: {
+      map: { buildings: { index: number; x: number; y: number; w: number; h: number; front: number; place: number | null; kind: string }[] };
+      centreOn(x: number, y: number): void;
+      toScreen(x: number, y: number): { x: number; y: number };
+    };
+  } | null;
+  __interior?: {
+    view: {
+      talking: string | null;
+      shows(key: string): boolean;
+      room: { door: { x: number; y: number } };
+      crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
+      setPeople(people: RoomPerson[], animate?: boolean): void;
+      tileToScreen(t: { x: number; y: number }): { x: number; y: number };
+    };
+    recipe: string;
+    people: RoomPerson[];
+    hotspots: string[];
+  } | null;
+}
+const probe = <T>(page: Page, f: (w: Probes) => T) => page.evaluate(`(${f.toString()})(window)`) as Promise<T>;
+
+const watchErrors = (page: Page) => {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  return errors;
+};
+
+/** A new game in a town with all four places (the first of a few seeds that has them: worlds move with worldgen). */
+async function start(page: Page) {
+  for (const seed of ["4242", "20260", "7", "11", "13"]) {
+    await page.goto("./");
+    await page.getByPlaceholder("e.g. 20260").fill(seed);
+    await page.getByRole("button", { name: "Begin" }).click();
+    await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
+    await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
+    const kinds = await probe(page, (w) => w.__townStreet?.view.map.buildings.filter((b) => b.place !== null).map((b) => b.kind) ?? []);
+    if (KINDS.every((k) => kinds.includes(k))) return seed;
+  }
+  throw new Error("no seed with all four places");
+}
+
+/** Look at a place's building and tap it (a finger on phones, the mouse on desktop): the player walks to its door and goes in. */
+async function tapPlace(page: Page, info: TestInfo, kind: string) {
+  const target = await page.evaluate((k) => {
+    const v = (window as unknown as Probes).__townStreet?.view;
+    const b = v?.map.buildings.find((x) => x.kind === k && x.place !== null);
+    if (!v || !b) return null;
+    v.centreOn(b.x + b.w / 2, b.y + b.h / 2);
+    return v.toScreen(b.x + b.w / 2, b.y + b.h / 2);
+  }, kind);
+  expect(target, kind).not.toBeNull();
+  const box = await page.locator(".town-street-stage").boundingBox();
+  if (!box || !target) throw new Error("no street");
+  if (info.project.name === "phone") await page.touchscreen.tap(box.x + target.x, box.y + target.y);
+  else await page.mouse.click(box.x + target.x, box.y + target.y);
+}
+
+/** Tap a tile of the room (its centre). */
+async function tapTile(page: Page, info: TestInfo, t: { x: number; y: number }) {
+  const at = await page.evaluate((tile) => (window as unknown as Probes).__interior?.view.tileToScreen(tile), t);
+  const stage = await page.locator(".interior-stage").boundingBox();
+  if (!at || !stage) throw new Error("no room");
+  if (info.project.name === "phone") await page.touchscreen.tap(stage.x + at.x, stage.y + at.y);
+  else await page.mouse.click(stage.x + at.x, stage.y + at.y);
+}
+
+const inside = (page: Page, kind: string) => expect(page.locator(`[data-testid='interior'][data-recipe='interior.${kind}'][data-ready='1']`)).toBeVisible({ timeout: 60_000 });
+
+/** Open a hotspot's sheet by a tap on its tile (the player walks to its stand). */
+async function useHotspot(page: Page, info: TestInfo, id: string, tile: { x: number; y: number }) {
+  await expect.poll(() => probe(page, (w) => w.__interior?.hotspots ?? [])).toContain(id);
+  await tapTile(page, info, tile);
+  const sheet = page.getByTestId("interior-hotspot");
+  await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 15_000 });
+  return sheet;
+}
+
+async function leave(page: Page) {
+  await page.getByTestId("interior-leave").click();
+  await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
+}
+
+async function shot(page: Page, info: TestInfo, name: string) {
+  if (!SCREENS || info.project.name !== "phone") return;
+  mkdirSync(SCREENS, { recursive: true });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${SCREENS}/${name}.png` });
+}
+
+/** A conversation had with someone at a hotspot (the verb's choice), to its outcome. */
+async function haveIt(page: Page, sheet: ReturnType<Page["getByTestId"]>, action: string, choice: string) {
+  const card = sheet.getByTestId(`hotspot-action-${action}`);
+  await expect(card.getByTestId("verb-talk-with")).toBeVisible();
+  const open = card.getByTestId("verb-talk-open");
+  await open.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await open.click();
+  const box = page.getByTestId("talk-panel");
+  await expect(box).toBeVisible({ timeout: 15_000 });
+  // The verb's choice is offered (with its costs) before it is chosen.
+  const topic = box.locator(`[data-testid^='talk-topic-${choice}']`).first();
+  await expect(topic).toBeVisible();
+  await topic.getByRole("button").first().click();
+  await expect(box.getByTestId("talk-outcome")).toBeVisible({ timeout: 15_000 });
+  await page.keyboard.press("Escape");
+  await expect(box).toHaveCount(0, { timeout: 10_000 });
+}
+
+test("the news office and the party office: walked into, their hotspots, the press at the editor's desk, fundraising with the chair", async ({ page }, info) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
+  const errors = watchErrors(page);
+  await start(page);
+
+  // The news office, by a tap on its building.
+  await tapPlace(page, info, "news_office");
+  await inside(page, "news_office");
+  await expect(page.getByTestId("place-panel")).toHaveCount(0);
+  expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toContain("editor_desk");
+  // Whoever heads the paper (the engine says presiding) sits at the editor's desk; the reporters' desks are staffed.
+  const ps = await probe(page, (w) => w.__interior?.people ?? []);
+  const head = ps.find((p) => p.spot === "editor");
+  if (head) expect(head.extra).toBe(false);
+  expect(ps.some((p) => p.role === "worker")).toBe(true);
+  await shot(page, info, "news_office");
+  const desk = await useHotspot(page, info, "editor_desk", { x: 9, y: 1 });
+  await expect(desk.getByTestId("hotspot-action-leak_file")).toBeVisible();
+  await shot(page, info, "news_office-editor-desk");
+  await haveIt(page, desk, "press", "choice.press.");
+  await leave(page);
+
+  // The party office, by a tap on its building: fundraising with the chair.
+  await tapPlace(page, info, "party_office");
+  await inside(page, "party_office");
+  expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["chairs_desk", "canvass_map", "accounts"]));
+  await shot(page, info, "party_office");
+  const chair = await useHotspot(page, info, "chairs_desk", { x: 5, y: 1 });
+  await haveIt(page, chair, "fundraise", "choice.fundraise.day");
+  // The accounts: the dip into the funds, with its risk shown before it is chosen.
+  const books = await useHotspot(page, info, "accounts", { x: 10, y: 0 });
+  await expect(books.getByTestId("form-dip_funds").getByTestId("risk-line")).toBeVisible();
+  await books.getByRole("button", { name: "Close" }).click();
+  await leave(page);
+  expect(errors).toEqual([]);
+});
+
+test("the community centre by the town map and the union hall by the Places tab: entered on arrival; the public meeting at the lectern, the talk at the tea urn", async ({ page }, info) => {
+  test.setTimeout(240_000);
+  if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
+  const errors = watchErrors(page);
+  await start(page);
+
+  // The town map: the community centre, walked to and entered on arrival (note 6), not its menu.
+  await page.getByTestId("town-map-button").click();
+  await expect(page.getByTestId("town-map-overlay")).toBeVisible();
+  const hit = page.getByTestId("map-community_centre").first();
+  await hit.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("town-map-overlay")).toHaveCount(0);
+  await inside(page, "community_centre");
+  await expect(page.getByTestId("place-panel")).toHaveCount(0);
+  await shot(page, info, "community_centre");
+  // The lectern: the meeting room, where a public meeting is held (and today's events here are listed).
+  const lectern = await useHotspot(page, info, "lectern", { x: 7, y: 1 });
+  const form = lectern.getByTestId("hotspot-action-town_hall").getByTestId("form-town_hall");
+  await expect(form.getByTestId("tradeoff")).toBeVisible();
+  await form.getByRole("button").last().click();
+  // The meeting is held (the engine's outcome, as anywhere else), and the player is still inside.
+  await expect(page.getByTestId("toast")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId("interior")).toBeVisible();
+  await lectern.getByRole("button", { name: "Close" }).click();
+  await expect(lectern).toHaveCount(0);
+  await leave(page);
+
+  // The Places tab: the union hall is walked to and entered (note 6).
+  await showPlaces(page);
+  await page.getByTestId("spot-union_hall").first().click();
+  await inside(page, "union_hall");
+  await expect(page.getByTestId("place-panel")).toHaveCount(0);
+  expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["stewards_table", "tea_urn"]));
+  await shot(page, info, "union_hall");
+  const table = await useHotspot(page, info, "stewards_table", { x: 5, y: 1 });
+  await expect(table.getByTestId("hotspot-lobby-talk")).toBeVisible();
+  await table.getByRole("button", { name: "Close" }).click();
+  await expect(table).toHaveCount(0);
+  // The tea urn: what people are saying, read in the place's panel over the room.
+  const urn = await useHotspot(page, info, "tea_urn", { x: 10, y: 0 });
+  await urn.getByTestId("hotspot-service-overheard").getByRole("button").click();
+  await expect(page.getByTestId("place-panel").getByTestId("overheard")).toBeVisible({ timeout: 15_000 });
+  expect(errors).toEqual([]);
+});
+
+test("quick mode keeps the panel: the Places tab opens it, and the room's List button does too", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await start(page);
+  // In the room, the List button opens the place's panel over it (DEC-051).
+  await showPlaces(page);
+  await page.getByTestId("spot-news_office").first().click();
+  await inside(page, "news_office");
+  await page.getByTestId("interior-list").click();
+  await expect(page.getByTestId("place-panel").getByTestId("you-are-here-panel")).toBeVisible({ timeout: 15_000 });
+  await page.getByTestId("place-panel").getByRole("button", { name: "Close" }).click();
+  await leave(page);
+  // Quick mode on (the ⋯ menu): the Places tab opens the panel, no room.
+  const menu = await pocketMenu(page);
+  await menu.getByTestId("quick-mode").click();
+  await showPlaces(page);
+  await page.getByTestId("spot-party_office").first().click();
+  await expect(page.getByTestId("place-panel").getByRole("heading", { name: /Party office|office/i })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId("interior")).toHaveCount(0);
+  // Remembered on this device.
+  expect(await page.evaluate(() => localStorage.getItem("mandate.quickMode"))).toBe("1");
+});
+
+test("leaving a conversation: someone whose time here ran out stays for it, then walks out of the door", async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = watchErrors(page);
+  await start(page);
+  await showPlaces(page);
+  await page.getByTestId("spot-news_office").first().click();
+  await inside(page, "news_office");
+  // Someone the engine says is here, to talk to.
+  const someone = (await probe(page, (w) => w.__interior?.people ?? [])).find((p) => !p.extra && p.label);
+  expect(someone, "someone at the paper").toBeDefined();
+  if (!someone) return;
+  // Their name tag (a seated editor's tile is under their desk): the player walks up to them and they talk.
+  await page.locator(`.interior-stage [data-person='${someone.key}']`).click();
+  const talk = page.getByTestId("talk-panel");
+  await expect(talk).toBeVisible({ timeout: 15_000 });
+  await expect.poll(() => probe(page, (w) => w.__interior?.view.talking ?? null)).toBe(someone.key);
+  // The engine's next view while they talk (as after a half slot): their routine has taken them elsewhere.
+  await page.evaluate((key) => {
+    const i = (window as unknown as Probes).__interior;
+    i?.view.setPeople(i.people.filter((p) => p.key !== key), true);
+  }, someone.key);
+  // They stay for the conversation: still shown, nobody walking.
+  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.shows(key) ?? false, someone.key)).toBe(true);
+  expect(await probe(page, (w) => w.__interior?.view.crowd.walkers.size ?? -1)).toBe(0);
+  // The conversation ends: they walk towards the door and out.
+  await page.keyboard.press("Escape");
+  await expect(talk).toHaveCount(0);
+  const walker = () => page.evaluate((key) => {
+    const w = [...((window as unknown as Probes).__interior?.view.crowd.walkers.values() ?? [])].find((x) => x.key === key);
+    return w ? { leaving: w.leaving, x: w.x, y: w.y } : null;
+  }, someone.key);
+  await expect.poll(async () => (await walker())?.leaving ?? false, { timeout: 5_000 }).toBe(true);
+  const door = await probe(page, (w) => w.__interior?.view.room.door ?? { x: 0, y: 0 });
+  const d0 = Math.abs(someone.x - door.x) + Math.abs(someone.y - door.y);
+  await expect.poll(async () => {
+    const w = await walker();
+    return w ? Math.abs(w.x - door.x) + Math.abs(w.y - door.y) : 0;
+  }).toBeLessThan(d0);
+  await expect.poll(walker, { timeout: 20_000 }).toBeNull();
+  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.shows(key) ?? true, someone.key)).toBe(false);
+  expect(errors).toEqual([]);
+});

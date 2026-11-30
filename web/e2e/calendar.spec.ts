@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { startRun } from "./midrun";
-import { openPocket } from "./pocket";
+import { openPocket, quickMode } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // The town calendar (B1, DEC-114): one date per turn, and going to an event
 // from Today. The bar shows the day played with its weekday; Today's "This

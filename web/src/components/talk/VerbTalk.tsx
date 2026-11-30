@@ -13,15 +13,17 @@ import { personName } from "../Knowing";
 import { useTalkFocus } from "./focus";
 
 /** The agenda verbs had in conversation (action keys). */
-export const TALK_VERBS: ReadonlySet<string> = new Set(["press", "fundraise", "take_bribe", "leak_file"]);
+export { TALK_VERBS } from "../../interior/offers";
 
-export function VerbTalk({ action, person, to, here, topic }: { action: string; person: PersonRefView | null | undefined; to: LocationView | null; here: boolean; topic: string | null | undefined }) {
+export function VerbTalk({ action, person, to, here, topic, onOpen }: { action: string; person: PersonRefView | null | undefined; to: LocationView | null; here: boolean; topic: string | null | undefined; onOpen?: () => void }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
   const shady = useGame((s) => s.office?.player.shady.find((x) => x.action === action));
   const who = person && person.id !== null ? person : null;
   const open = async () => {
     if (!who || who.id === null) return;
+    // The sheet it was opened from gives way (in a room, the conversation is had there).
+    onOpen?.();
     const g = useGame.getState();
     useTalkFocus.getState().setTopic(topic ?? null);
     // Where it is done: go there first (moving is free, DEC-079).

@@ -53,10 +53,22 @@ fn base_recipes_load_and_places_name_them() {
         [
             "interior.council_chamber@1",
             "interior.town_hall@2",
-            "interior.diner@1"
+            "interior.diner@1",
+            "interior.news_office@1",
+            "interior.party_office@1",
+            "interior.community_centre@1",
+            "interior.union_hall@1",
         ]
     );
-    for key in ["council_chamber", "town_hall", "diner"] {
+    for key in [
+        "council_chamber",
+        "town_hall",
+        "diner",
+        "news_office",
+        "party_office",
+        "community_centre",
+        "union_hall",
+    ] {
         let kind = b.place_kind(key).unwrap();
         assert_eq!(
             kind.interior.as_deref(),
@@ -116,6 +128,21 @@ fn a_hotspot_action_the_place_does_not_offer_is_refused() {
         e.contains("hotspot counter: `budget_papers` is not a service of diner"),
         "{e}"
     );
+}
+
+#[test]
+fn a_hotspot_offers_actions_services_or_the_agenda() {
+    // The editor's desk without its actions still has the place's agenda.
+    let ok = errors(&with_change(
+        r#"{ "id": "editor_desk", "actions": ["press", "leak_file"], "agenda": true,"#,
+        r#"{ "id": "editor_desk", "agenda": true,"#,
+    ));
+    assert!(!ok.contains("offers nothing"), "{ok}");
+    let e = errors(&with_change(
+        r#"{ "id": "editor_desk", "actions": ["press", "leak_file"], "agenda": true,"#,
+        r#"{ "id": "editor_desk","#,
+    ));
+    assert!(e.contains("hotspot editor_desk offers nothing"), "{e}");
 }
 
 #[test]

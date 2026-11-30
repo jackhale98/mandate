@@ -1,6 +1,9 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./csp";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // Lobbying is a conversation (M6 note 29). The chamber's whip list is the
 // count (for, against, undecided, and why as far as the player knows); each

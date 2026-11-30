@@ -46,7 +46,7 @@ import { EMPTY_TRANSLATOR, Translator } from "../i18n/fluent";
 import { saveStore } from "../persistence/indexedDbStore";
 import { deviceId, randomHex, type RunSummary } from "../persistence/saveStore";
 import { noteCommand, recordError } from "./reportStore";
-import { isWide, placeTab, readFolds, readMapScope, readNotebookTab, readPocketDocked, readPocketTab, readRecentOpenings, rememberOpening, writeFolds, writeMapScope, writeNotebookTab, writePocketDocked, writePocketTab, type MapScope, type NotebookTab, type PocketSide, type PocketTab } from "./devicePrefs";
+import { isWide, placeTab, readFolds, readMapScope, readNotebookTab, readPocketDocked, readPocketTab, readQuickMode, readRecentOpenings, rememberOpening, writeFolds, writeMapScope, writeNotebookTab, writePocketDocked, writePocketTab, writeQuickMode, type MapScope, type NotebookTab, type PocketSide, type PocketTab } from "./devicePrefs";
 import type { DraftView } from "../engine/protocol/DraftView";
 import type { CareerCardView } from "../engine/protocol/CareerCardView";
 import type { WorldCodeCheckView } from "../engine/protocol/WorldCodeCheckView";
@@ -203,6 +203,10 @@ interface GameState {
   notebookTab: NotebookTab;
   /** Wide screens: the pocket stays open beside the town (remembered per device). */
   pocketDocked: boolean;
+  /** Quick mode (DEC-051, DEC-088): going to a place opens its panel, not its room. Remembered on this device. */
+  quickMode: boolean;
+  /** A place to walk to in the street (the town map, the Places tab): a new `id` is a new request. */
+  streetWalk: { location: LocationDto; id: number } | null;
   /** Bumped to move the keyboard into the pocket's open tab (the "Skip to Places" link). */
   pocketFocus: number;
   /** The map overlay over the street, full screen: the town map (DEC-086) or the country's. */
@@ -360,6 +364,16 @@ interface GameState {
   setFold(key: string, open: boolean): void;
   setNotebookQuery(q: string | null): void;
   setPocketDocked(docked: boolean): void;
+  setQuickMode(on: boolean): void;
+  /** Walk to a place in the street (free); arriving enters its room when it has one, else opens its panel (`walkIn`). */
+  walkTo(location: LocationDto): void;
+  /**
+   * Go to a place from a list (the Places tab, an event's "Go"; M6 note 6): a
+   * place with a room the client can draw (`canEnter`) is walked to in the
+   * street and entered on arrival; in quick mode, without the street, or for
+   * a place with no room, as `visit` (go there, open its panel).
+   */
+  goInto(location: LocationDto, canEnter: (interior: unknown) => string | null): Promise<void>;
   setTownMapOpen(open: boolean): void;
   setMapScope(scope: MapScope): void;
   /** Open the map overlay (over the town, from any view) on a map. */
@@ -398,6 +412,7 @@ export const STREET_WALK_MAX_MS = 4_000;
 const pocketAfterMove = (s: { pocketOpen: boolean; pocketDocked: boolean }) => ({ pocketOpen: s.pocketOpen && s.pocketDocked && isWide(), arc: null });
 let passageCount = 0;
 let interiorCount = 0;
+let walkCount = 0;
 
 export const useGame = create<GameState>((set, get) => {
   /** Persist the running game as the run's next revision (Ironman: every turn). */
@@ -476,6 +491,8 @@ export const useGame = create<GameState>((set, get) => {
     pocketTab: readPocketTab(),
     notebookTab: readNotebookTab(),
     pocketDocked: readPocketDocked(),
+    quickMode: readQuickMode(),
+    streetWalk: null,
     pocketFocus: 0,
     townMapOpen: false,
     mapScope: readMapScope(),
@@ -754,6 +771,35 @@ export const useGame = create<GameState>((set, get) => {
       set({ ...pocketAfterMove(get()), view: "town" });
       if (!here || !sameLocation(here, location)) await get().command({ type: "move_to", location });
       await get().openPanel(location);
+    },
+
+    setQuickMode(on) {
+      writeQuickMode(on);
+      set({ quickMode: on });
+    },
+
+    walkTo(location) {
+      set({ streetWalk: { location, id: ++walkCount } });
+    },
+
+    async goInto(location, canEnter) {
+      const s = get();
+      if (s.quickMode || !s.streetWalks || location.type !== "place") return s.visit(location);
+      // Already inside: nothing to walk.
+      if (s.interior && sameLocation(s.interior.location, location)) {
+        set({ ...pocketAfterMove(s), view: "town", openPlace: null, place: null });
+        return;
+      }
+      try {
+        const v = expectKind(await engine().request({ kind: "query", payload: { type: "place", location } }), "place");
+        if (!canEnter(v.interior)) return get().visit(location);
+      } catch (e) {
+        set({ error: errText(e) });
+        return;
+      }
+      // Out of any room, the sheets down, and walk: the street's arrival goes in (`walkIn`).
+      set({ ...pocketAfterMove(get()), view: "town", openPlace: null, place: null, interior: null, interiorPlace: null });
+      get().walkTo(location);
     },
 
     async walkIn(location, townSeed, canEnter) {

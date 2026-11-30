@@ -30,6 +30,19 @@ the back wall's face, no side-wall faces).
 | `interiors.ts` | The composer, the recipe validator, placeholder people, the grade (`interiorGrade`, `gradeRoom`, `gradeImage`: shared by the reference renderer and the game) and the reference renderer |
 | `interiorsSheets.ts` | Review sheets (each room at four seeds by day and evening, 1×, 3×, through the day, debug, parts) |
 
+**Round 9** (owner, 2026-11-26) adds four rooms: the news office (the
+editor's desk, the reporters' desks, a wall of front pages, the front desk),
+the party office (the chair's desk under the party's banner, the phone bank,
+the canvass map, the accounts), the community centre (a stage with the top
+table and the lectern, rows of chairs, the tea table under the hatch) and the
+union hall (the branch banner over the steward's table, benches, the tea
+urn), and seven parts for them: `front_page`, `banner`, `paper_bundles`,
+`stacked_chairs`, `typewriter`, `desk_phone`, `tea_urn`. No palette colour
+was added; the existing rooms are unchanged (`PACK_VERSION` stays). Two spot
+roles came with them: `head` (whoever heads the place: the view's
+`presiding`) and `worker`. A hotspot may carry the place's `agenda` (its
+visits, the scenes and today's events there) as well as actions and services.
+
 **Parts** are drawn in *roles*, not colours: `wood`, `uph` (upholstery),
 `acc`, `acc2`, `wall` and `trim` vary by room and seed; steel, brass, paper,
 stone, leaves and the rest are fixed ramps. The legend is at the top of

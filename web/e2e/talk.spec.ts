@@ -1,7 +1,10 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { officeFigures, openPeople, showPlaces } from "./pocket";
+import { officeFigures, openPeople, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // Talking to people (DEC-093) in dialogue mode, and canvassing on a worry
 // (DEC-091). A conversation is a dialogue box at the bottom of the screen:

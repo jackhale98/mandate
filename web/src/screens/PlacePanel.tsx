@@ -27,7 +27,7 @@ import { DoorsHere } from "../components/doors/Doors";
 import { DeskProposals, ProposalsHere } from "../components/proposal/ProposalList";
 
 /** Decisions whose scene happens here (DEC-079: here, the conversation). */
-function WaitingHere({ v }: { v: PlacePanelView }) {
+export function WaitingHere({ v }: { v: Pick<PlacePanelView, "decisions_here"> }) {
   const tr = useGame((s) => s.tr);
   const openDecision = useGame((s) => s.openDecision);
   return (
@@ -331,7 +331,7 @@ function Actions({ v, skip }: { v: PlacePanelView; skip: Set<string> }) {
 }
 
 /** The place's verbs (places with purpose): each with its cost, whether it can be done now, and its risk (the engine's odds). */
-function Verbs({ v }: { v: PlacePanelView }) {
+export function Verbs({ v }: { v: Pick<PlacePanelView, "verbs"> }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);

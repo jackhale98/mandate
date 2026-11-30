@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // R2 (DEC-098): offices and bodies come from the constitution. Vote on a
 // colleague's bill in the chamber and see how the office that signs it

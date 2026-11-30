@@ -1,7 +1,10 @@
 import { expect, test } from "./csp";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
+
+// This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 // What a bill does (DEC-111): a draft's card states the engine's estimate in
 // sentences (what it does, what it costs, who gains and loses, when and how
