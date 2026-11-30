@@ -165,7 +165,7 @@ test("the landing page never creates the game's database, and offers to continue
   // Start a run in the game, then come back.
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await (await pocketMenu(page)).getByRole("button", { name: "Save & quit" }).click();
   await expect(page.getByRole("button", { name: "Continue" }).first()).toBeVisible();

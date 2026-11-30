@@ -19,7 +19,7 @@ test("storyteller at new game, and sliders that move the engine's estimate", asy
   await picker.getByText("Steady", { exact: true }).click();
   await expect(picker).toContainText("Fewer crises");
   await page.getByPlaceholder("e.g. 20260").fill("31337");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 
   await showPlaces(page);
@@ -48,7 +48,7 @@ test("storyteller at new game, and sliders that move the engine's estimate", asy
 test("overheard talk is grounded and rendered", async ({ page }, info) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   let found = false;

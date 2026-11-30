@@ -69,6 +69,10 @@ pub struct CostView {
     /// `impact-paid-<paid_from>` (with `funded`, `borrowed`); none for a
     /// bill that costs nothing.
     pub paid_key: Option<String>,
+    /// The money it brings in a year, in full (nominal): its fees and
+    /// levies, and the property tax a change of the rate brings (below
+    /// zero for a cut). Above zero, the bill raises money.
+    pub raised: f64,
 }
 
 /// A group that gains or loses by the bill.
@@ -336,6 +340,7 @@ pub fn impact_view(
         }
         .into(),
         paid_key: (c.yearly > 0.0).then(|| format!("impact-paid-{}", c.paid_from.key())),
+        raised: c.revenue + c.levy,
     };
 
     let mut groups: Vec<GroupImpact> = Vec::new();

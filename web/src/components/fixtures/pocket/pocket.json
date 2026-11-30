@@ -4,21 +4,21 @@
     {
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -52,21 +52,21 @@
       "stage": {
         "args": {
           "above": "Ferreland",
-          "away": "336",
+          "away": "316",
           "clock_day": "5",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
           "hall": "Queens Cross",
-          "homes": "254",
+          "homes": "252",
           "hood": "East Hill",
           "month_key": "month-2",
-          "official": "Ruth Dellfield",
+          "official": "Bodil Lang",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Oak",
-          "organiser_role_key": "occupation-organiser",
+          "organiser": "Hedda Alder",
+          "organiser_role_key": "occupation-shopkeeper",
           "place": "Belenwick",
-          "player": "Lio Oakfield",
+          "player": "Hector Achter",
           "repaired": "0",
           "town": "Belenwick",
           "weeks": "1",
@@ -80,14 +80,14 @@
   "asks": [
     {
       "args": {
-        "asker": "Mara Uedawood",
-        "asker_hood": "Queens Cross",
-        "asker_occupation": "editor",
-        "asker_role_key": "occupation-editor",
+        "asker": "Jonah Holliswood",
+        "asker_hood": "East Hill",
+        "asker_occupation": "business_leader",
+        "asker_role_key": "occupation-business_leader",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
         "history": "none",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "asker": {
@@ -95,29 +95,29 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1409,
-          "level": "detailed",
-          "name": "Mara Uedawood",
-          "role_key": "occupation-editor",
+          "id": 1410,
+          "level": "heard",
+          "name": "Jonah Holliswood",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
         },
         "type": "person"
       },
-      "big": false,
+      "big": true,
       "break_lines": [
         {
           "args": {
-            "delta": "−10",
-            "name": "Mara Uedawood"
+            "delta": "−12",
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "cost"
         },
         {
           "args": {
-            "delta": "−0.4",
-            "who_key": "effect-who-town"
+            "delta": "−0.6",
+            "who_key": "effect-who-ward"
           },
           "key": "effect-approval",
           "tone": "cost"
@@ -128,33 +128,33 @@
         {
           "args": {
             "delta": "−3",
-            "name": "Mara Uedawood"
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "cost"
         }
       ],
-      "detail_key": "ask-say-something-detail",
+      "detail_key": "ask-draft-answer-detail",
       "due": {
-        "day": 15,
-        "day_number": 737345,
-        "month": 2,
+        "day": 14,
+        "day_number": 737403,
+        "month": 4,
         "year": 2020
       },
       "due_this_turn": true,
       "history": "none",
       "how": {
-        "action": "press",
+        "action": "introduce",
         "here": false,
         "late_night": false,
         "neighborhood": null,
         "to": {
-          "kind_key": "news_office",
+          "kind_key": "council_chamber",
           "location": {
-            "place": 129,
+            "place": 122,
             "type": "place"
           },
-          "name": "The Belenwick Post",
+          "name": "",
           "neighborhood": 90,
           "neighborhood_args": {
             "centre_town": "Belenwick"
@@ -167,25 +167,25 @@
       "keep_lines": [
         {
           "args": {
-            "delta": "+6",
-            "name": "Mara Uedawood"
+            "delta": "+12",
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "gain"
         },
         {
           "args": {
-            "delta": "+0.4",
-            "who_key": "effect-who-town"
+            "delta": "+0.6",
+            "who_key": "effect-who-ward"
           },
           "key": "effect-approval",
           "tone": "gain"
         }
       ],
-      "need_key": "ask-say-something-need",
+      "need_key": "ask-draft-answer-need",
       "needs": [
         {
-          "kind": "statement",
+          "kind": "introduce",
           "progress": null,
           "state": "current",
           "watch": false
@@ -211,33 +211,33 @@
         "year": 2020
       },
       "status": "offered",
-      "template": "ask.say_something",
-      "title_key": "ask-say-something",
+      "template": "ask.draft_answer",
+      "title_key": "ask-draft-answer",
       "unanswered": false
     },
     {
       "args": {
-        "asker": "Neve Oak",
-        "asker_hood": "Orchardrow",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Hedda Alder",
+        "asker_hood": "East Hill",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "7",
         "history": "none",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": true,
-          "id": 1407,
-          "level": "heard",
-          "name": "Neve Oak",
-          "role_key": "occupation-organiser",
+          "id": 1405,
+          "level": "known",
+          "name": "Hedda Alder",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
         },
@@ -248,7 +248,7 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Neve Oak"
+            "name": "Hedda Alder"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -259,7 +259,7 @@
         {
           "args": {
             "delta": "−4",
-            "name": "Neve Oak"
+            "name": "Hedda Alder"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -282,7 +282,7 @@
         "to": {
           "kind_key": "town_hall",
           "location": {
-            "place": 120,
+            "place": 121,
             "type": "place"
           },
           "name": "",
@@ -299,7 +299,7 @@
         {
           "args": {
             "delta": "+10",
-            "name": "Neve Oak"
+            "name": "Hedda Alder"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -307,7 +307,7 @@
         {
           "args": {
             "delta": "+1",
-            "hood": "Orchardrow"
+            "hood": "East Hill"
           },
           "key": "effect-approval-hood",
           "tone": "gain"
@@ -334,9 +334,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1045,
+        "id": 1210,
         "level": "detailed",
-        "name": "Ruth Dellfield",
+        "name": "Bodil Lang",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -361,14 +361,14 @@
   "asks_recent": [
     {
       "args": {
-        "asker": "Neve Oak",
-        "asker_hood": "Orchardrow",
+        "asker": "Bram Wade",
+        "asker_hood": "Queens Cross",
         "asker_occupation": "organiser",
         "asker_role_key": "occupation-organiser",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "2",
         "history": "none",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "asker": {
@@ -378,7 +378,7 @@
           "has_news": true,
           "id": 1407,
           "level": "heard",
-          "name": "Neve Oak",
+          "name": "Bram Wade",
           "role_key": "occupation-organiser",
           "rumoured": false,
           "tier": "named"
@@ -390,7 +390,7 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Neve Oak"
+            "name": "Bram Wade"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -398,7 +398,7 @@
         {
           "args": {
             "delta": "−0.6",
-            "hood": "Orchardrow"
+            "hood": "Queens Cross"
           },
           "key": "effect-approval-hood",
           "tone": "cost"
@@ -414,7 +414,7 @@
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 2124,
+      "event": 2148,
       "history": "none",
       "how": null,
       "id": 0,
@@ -422,7 +422,7 @@
         {
           "args": {
             "delta": "+8",
-            "name": "Neve Oak"
+            "name": "Bram Wade"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -430,7 +430,7 @@
         {
           "args": {
             "delta": "+1",
-            "hood": "Orchardrow"
+            "hood": "Queens Cross"
           },
           "key": "effect-approval-hood",
           "tone": "gain"
@@ -485,11 +485,11 @@
       "args": {
         "crisis_key": "crisis-disaster_recovery",
         "hood": "East Hill",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Lio Oakfield",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "days_left": 10,
@@ -524,7 +524,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Neve Oak"
+                "name": "Hedda Alder"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -557,7 +557,7 @@
             {
               "args": {
                 "delta": "+3",
-                "name": "Neve Oak"
+                "name": "Hedda Alder"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -580,7 +580,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Neve Oak"
+                "name": "Hedda Alder"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -612,12 +612,12 @@
       "people": [
         {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": true,
-          "id": 1407,
-          "level": "heard",
-          "name": "Neve Oak",
-          "role_key": "occupation-organiser",
+          "id": 1405,
+          "level": "known",
+          "name": "Hedda Alder",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
         },
@@ -625,9 +625,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1045,
+          "id": 1210,
           "level": "detailed",
-          "name": "Ruth Dellfield",
+          "name": "Bodil Lang",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -694,7 +694,7 @@
       "place": {
         "kind_key": "market",
         "location": {
-          "place": 124,
+          "place": 125,
           "type": "place"
         },
         "name": "",
@@ -719,13 +719,13 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.65,
-    "monthly_rent": 970.0,
+    "gov_approval": 0.55,
+    "monthly_rent": 850.0,
     "top_concern_keys": [
-      "concern-recovery",
-      "concern-development"
+      "concern-young-leaving",
+      "concern-recovery"
     ],
-    "unemployment": 0.03
+    "unemployment": 0.04
   },
   "in_campaign": false,
   "late_night_available": true,
@@ -744,28 +744,28 @@
   "location": {
     "kind_key": "community_centre",
     "location": {
-      "place": 127,
+      "place": 128,
       "type": "place"
     },
     "name": "",
     "neighborhood": 94,
     "neighborhood_name": "Queens Cross"
   },
-  "mandate": 83.80351257324219,
+  "mandate": 57.09947204589844,
   "money": 5000.0,
   "needs_count": 3,
   "needs_you": [
     {
       "arc": null,
       "args": {
-        "asker": "Mara Uedawood",
-        "asker_hood": "Queens Cross",
-        "asker_occupation": "editor",
-        "asker_role_key": "occupation-editor",
+        "asker": "Jonah Holliswood",
+        "asker_hood": "East Hill",
+        "asker_occupation": "business_leader",
+        "asker_role_key": "occupation-business_leader",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
         "history": "none",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "days_left": 3,
@@ -780,21 +780,21 @@
         "id": 1,
         "type": "ask"
       },
-      "title_key": "ask-say-something"
+      "title_key": "ask-draft-answer"
     },
     {
       "arc": 0,
       "args": {
-        "asker": "Neve Oak",
-        "asker_hood": "Orchardrow",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Hedda Alder",
+        "asker_hood": "East Hill",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "7",
         "history": "none",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "days_left": 7,
@@ -816,11 +816,11 @@
       "args": {
         "crisis_key": "crisis-disaster_recovery",
         "hood": "East Hill",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Lio Oakfield",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Hector Achter",
         "town": "Belenwick"
       },
       "days_left": 10,
@@ -843,23 +843,23 @@
       "about_you": false,
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -871,16 +871,16 @@
         "month": 2,
         "year": 2020
       },
-      "event": 2157,
+      "event": 2184,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 13,
+      "id": 15,
       "outlet": {
         "credibility": "medium",
         "id": 7,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Belenwick Post"
+        "place": "The Belenwick Herald"
       }
     },
     {
@@ -896,16 +896,42 @@
         "month": 2,
         "year": 2020
       },
-      "event": 2146,
+      "event": 2172,
       "framing": "straight",
       "headline_key": "headline-disaster",
+      "id": 9,
+      "outlet": {
+        "credibility": "medium",
+        "id": 7,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Belenwick Herald"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "no": "0",
+        "policy_key": "policy-small-business",
+        "town": "Belenwick",
+        "yes": "1"
+      },
+      "date": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 2153,
+      "framing": "straight",
+      "headline_key": "headline-policy-enacted",
       "id": 8,
       "outlet": {
         "credibility": "medium",
         "id": 7,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Belenwick Post"
+        "place": "The Belenwick Herald"
       }
     }
   ],
@@ -933,21 +959,21 @@
     "title": {
       "args": {
         "above": "Ferreland",
-        "away": "336",
+        "away": "316",
         "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Queens Cross",
-        "homes": "254",
+        "homes": "252",
         "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Ruth Dellfield",
+        "official": "Bodil Lang",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Oak",
-        "organiser_role_key": "occupation-organiser",
+        "organiser": "Hedda Alder",
+        "organiser_role_key": "occupation-shopkeeper",
         "place": "Belenwick",
-        "player": "Lio Oakfield",
+        "player": "Hector Achter",
         "repaired": "0",
         "town": "Belenwick",
         "weeks": "1",
@@ -1152,7 +1178,7 @@
       "to": {
         "kind_key": "community_centre",
         "location": {
-          "place": 127,
+          "place": 128,
           "type": "place"
         },
         "name": "",
@@ -1200,10 +1226,10 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 129,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Belenwick Post",
+        "name": "The Belenwick Herald",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1220,7 +1246,7 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 122,
+          "place": 123,
           "type": "place"
         },
         "name": "",
@@ -1240,7 +1266,7 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 122,
+          "place": 123,
           "type": "place"
         },
         "name": "",
@@ -1260,7 +1286,7 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 121,
+          "place": 122,
           "type": "place"
         },
         "name": "",
@@ -1280,10 +1306,10 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 123,
+          "place": 124,
           "type": "place"
         },
-        "name": "Cora's",
+        "name": "Aldo's",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1300,7 +1326,7 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 121,
+          "place": 122,
           "type": "place"
         },
         "name": "",
@@ -1320,10 +1346,10 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 123,
+          "place": 124,
           "type": "place"
         },
-        "name": "Cora's",
+        "name": "Aldo's",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1340,10 +1366,10 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 129,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Belenwick Post",
+        "name": "The Belenwick Herald",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1375,7 +1401,7 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 121,
+          "place": 122,
           "type": "place"
         },
         "name": "",
@@ -1395,7 +1421,7 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 121,
+          "place": 122,
           "type": "place"
         },
         "name": "",
@@ -1415,7 +1441,7 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 121,
+          "place": 122,
           "type": "place"
         },
         "name": "",
@@ -1435,7 +1461,7 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 120,
+          "place": 121,
           "type": "place"
         },
         "name": "",
@@ -1455,7 +1481,7 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 120,
+          "place": 121,
           "type": "place"
         },
         "name": "",
@@ -1475,7 +1501,7 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 120,
+          "place": 121,
           "type": "place"
         },
         "name": "",
@@ -1495,10 +1521,10 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 123,
+          "place": 124,
           "type": "place"
         },
-        "name": "Cora's",
+        "name": "Aldo's",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1515,10 +1541,10 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 123,
+          "place": 124,
           "type": "place"
         },
-        "name": "Cora's",
+        "name": "Aldo's",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1535,7 +1561,7 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 122,
+          "place": 123,
           "type": "place"
         },
         "name": "",
@@ -1555,10 +1581,10 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 129,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Belenwick Post",
+        "name": "The Belenwick Herald",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1575,7 +1601,7 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 120,
+          "place": 121,
           "type": "place"
         },
         "name": "",
@@ -1596,7 +1622,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.33625411987305
+    "viability": 60.33626174926758
   },
   "turn": 3,
   "turn_days": 14,
@@ -1609,9 +1635,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1409,
-        "level": "detailed",
-        "name": "Mara Uedawood",
+        "id": 1408,
+        "level": "known",
+        "name": "Mina Wade",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -1619,10 +1645,10 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 129,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Belenwick Post",
+        "name": "The Belenwick Herald",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1640,9 +1666,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1402,
-        "level": "known",
-        "name": "Liv Mercer",
+        "id": 1403,
+        "level": "detailed",
+        "name": "Wilma Carr",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1650,7 +1676,7 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 122,
+          "place": 123,
           "type": "place"
         },
         "name": "",
@@ -1671,9 +1697,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1402,
-        "level": "known",
-        "name": "Liv Mercer",
+        "id": 1403,
+        "level": "detailed",
+        "name": "Wilma Carr",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1681,7 +1707,7 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 122,
+          "place": 123,
           "type": "place"
         },
         "name": "",
@@ -1704,7 +1730,7 @@
         "has_news": true,
         "id": 1410,
         "level": "heard",
-        "name": "Dorian Nasher",
+        "name": "Jonah Holliswood",
         "role_key": "occupation-business_leader",
         "rumoured": false,
         "tier": "principal"
@@ -1712,10 +1738,10 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 123,
+          "place": 124,
           "type": "place"
         },
-        "name": "Cora's",
+        "name": "Aldo's",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"
@@ -1733,9 +1759,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1409,
-        "level": "detailed",
-        "name": "Mara Uedawood",
+        "id": 1408,
+        "level": "known",
+        "name": "Mina Wade",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -1743,10 +1769,10 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 129,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Belenwick Post",
+        "name": "The Belenwick Herald",
         "neighborhood": 90,
         "neighborhood_args": {
           "centre_town": "Belenwick"

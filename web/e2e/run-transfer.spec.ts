@@ -48,7 +48,7 @@ test("export, import on a cleared browser, continue with the identical state", a
   await page.addInitScript(noShare);
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("5151");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await endTurn(page, 1);
   const hash = await stateHash(page);

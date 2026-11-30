@@ -60,6 +60,9 @@ pub struct Arrival {
     pub first_beat: bool,
     /// The pitch's arguments: the run's text arguments now.
     pub args: Args,
+    /// The run's people, by role, in the template's order (the draft's
+    /// portraits).
+    pub cast: Vec<(String, crate::characters::CharacterId)>,
 }
 
 /// Advance the world `months` steps of [`SCAN_STEP_DAYS`], as the
@@ -154,6 +157,17 @@ pub fn arrive(
         first_beat: run.is_some_and(|r| first_beat(st, &content, r)),
         args: run
             .map(|r| pitch_args(st, &content, def, r))
+            .unwrap_or_default(),
+        cast: run
+            .map(|r| {
+                r.cast
+                    .iter()
+                    .filter_map(|x| match x.actor {
+                        ArcActor::Person { id } => Some((x.role.clone(), id)),
+                        _ => None,
+                    })
+                    .collect()
+            })
             .unwrap_or_default(),
     })
 }

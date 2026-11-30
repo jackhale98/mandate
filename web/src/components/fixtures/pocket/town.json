@@ -25,22 +25,22 @@
       "id": "sector.retail",
       "name_key": "sector-retail"
     },
-    "industry_share": 0.30000000000000004,
+    "industry_share": 0.25,
     "priorities": [
+      {
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
+        "weight": 0.8
+      },
       {
         "id": "concern.recovery",
         "name_key": "concern-recovery",
         "weight": 0.7000000000000001
       },
       {
-        "id": "concern.development",
-        "name_key": "concern-development",
-        "weight": 0.5
-      },
-      {
-        "id": "concern.young_leaving",
-        "name_key": "concern-young-leaving",
-        "weight": 0.5
+        "id": "concern.taxes",
+        "name_key": "concern-taxes",
+        "weight": 0.4
       }
     ],
     "priorities_knowledge": {
@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": true,
-      "id": 1212,
-      "level": "detailed",
-      "name": "Reuben Moreauer",
-      "role_key": "occupation-farmhand",
+      "id": 1041,
+      "level": "known",
+      "name": "Ruth Dellfield",
+      "role_key": "occupation-teacher",
       "rumoured": false,
       "tier": "named"
     },
@@ -64,7 +64,7 @@
   },
   "home_neighborhood": 94,
   "location": {
-    "place": 127,
+    "place": 128,
     "type": "place"
   },
   "municipality": "Belenwick",
@@ -125,7 +125,7 @@
           "location": {
             "kind_key": "town_hall",
             "location": {
-              "place": 120,
+              "place": 121,
               "type": "place"
             },
             "name": "",
@@ -158,7 +158,7 @@
           "location": {
             "kind_key": "council_chamber",
             "location": {
-              "place": 121,
+              "place": 122,
               "type": "place"
             },
             "name": "",
@@ -188,7 +188,7 @@
           "location": {
             "kind_key": "party_office",
             "location": {
-              "place": 122,
+              "place": 123,
               "type": "place"
             },
             "name": "",
@@ -220,10 +220,10 @@
           "location": {
             "kind_key": "diner",
             "location": {
-              "place": 123,
+              "place": 124,
               "type": "place"
             },
-            "name": "Cora's",
+            "name": "Aldo's",
             "neighborhood": 90,
             "neighborhood_args": {
               "centre_town": "Belenwick"
@@ -248,7 +248,7 @@
           "location": {
             "kind_key": "market",
             "location": {
-              "place": 124,
+              "place": 125,
               "type": "place"
             },
             "name": "",
@@ -275,7 +275,7 @@
           "location": {
             "kind_key": "clinic",
             "location": {
-              "place": 126,
+              "place": 127,
               "type": "place"
             },
             "name": "",
@@ -301,7 +301,7 @@
           "location": {
             "kind_key": "park",
             "location": {
-              "place": 128,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -330,10 +330,10 @@
           "location": {
             "kind_key": "news_office",
             "location": {
-              "place": 129,
+              "place": 130,
               "type": "place"
             },
-            "name": "The Belenwick Post",
+            "name": "The Belenwick Herald",
             "neighborhood": 90,
             "neighborhood_args": {
               "centre_town": "Belenwick"
@@ -359,7 +359,7 @@
           "location": {
             "kind_key": "business_association",
             "location": {
-              "place": 130,
+              "place": 131,
               "type": "place"
             },
             "name": "",
@@ -430,11 +430,11 @@
                 "args": {
                   "crisis_key": "crisis-disaster_recovery",
                   "hood": "East Hill",
-                  "official": "Ruth Dellfield",
+                  "official": "Bodil Lang",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Oak",
-                  "organiser_role_key": "occupation-organiser",
-                  "player": "Lio Oakfield",
+                  "organiser": "Hedda Alder",
+                  "organiser_role_key": "occupation-shopkeeper",
+                  "player": "Hector Achter",
                   "town": "Belenwick"
                 },
                 "key": "dilemma-flood-money"
@@ -495,7 +495,7 @@
           "location": {
             "kind_key": "union_hall",
             "location": {
-              "place": 131,
+              "place": 132,
               "type": "place"
             },
             "name": "",
@@ -516,7 +516,7 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 132,
+              "place": 133,
               "type": "place"
             },
             "name": "",
@@ -638,7 +638,7 @@
           "location": {
             "kind_key": "school",
             "location": {
-              "place": 125,
+              "place": 126,
               "type": "place"
             },
             "name": "",
@@ -662,7 +662,7 @@
           "location": {
             "kind_key": "community_centre",
             "location": {
-              "place": 127,
+              "place": 128,
               "type": "place"
             },
             "name": "",
@@ -688,21 +688,21 @@
               "title": {
                 "args": {
                   "above": "Ferreland",
-                  "away": "336",
+                  "away": "316",
                   "clock_day": "5",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
                   "hall": "Queens Cross",
-                  "homes": "254",
+                  "homes": "252",
                   "hood": "East Hill",
                   "month_key": "month-2",
-                  "official": "Ruth Dellfield",
+                  "official": "Bodil Lang",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Oak",
-                  "organiser_role_key": "occupation-organiser",
+                  "organiser": "Hedda Alder",
+                  "organiser_role_key": "occupation-shopkeeper",
                   "place": "Belenwick",
-                  "player": "Lio Oakfield",
+                  "player": "Hector Achter",
                   "repaired": "0",
                   "town": "Belenwick",
                   "weeks": "1",
@@ -731,7 +731,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-recovery",
+      "top_concern_key": "concern-young-leaving",
       "ward_number": 4
     },
     {

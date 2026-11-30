@@ -58,7 +58,7 @@ test.describe("street zoom on a phone at DPR 3", () => {
     test.setTimeout(120_000);
     await page.goto("./");
     await page.getByPlaceholder("e.g. 20260").fill("4242");
-    await page.getByRole("button", { name: "Begin" }).click();
+    await page.getByRole("button", { name: "Begin", exact: true }).click();
     await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
     const stage = page.locator(".town-street-stage[data-ready='1']");
     await expect(stage).toBeVisible({ timeout: 30_000 });
@@ -130,7 +130,7 @@ for (const [dpr, step, states] of [
       test.setTimeout(120_000);
       await page.goto("./");
       await page.getByPlaceholder("e.g. 20260").fill("4242");
-      await page.getByRole("button", { name: "Begin" }).click();
+      await page.getByRole("button", { name: "Begin", exact: true }).click();
       await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
       const stage = page.locator(".town-street-stage[data-ready='1']");
       await expect(stage).toBeVisible({ timeout: 30_000 });

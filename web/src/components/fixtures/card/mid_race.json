@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 576
+          "margin_pm": 321
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 28
+          "margin_pm": 63
         },
         {
           "factor": "campaign",
           "key": "factor-campaign",
-          "margin_pm": 18
+          "margin_pm": 39
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 477
+            "margin_pm": 394
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 261
+            "margin_pm": 260
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 47
+            "margin_pm": 66
           }
         ]
       },
@@ -144,9 +144,9 @@
           "clock_day": "9",
           "clock_month_key": "month-8",
           "day": "26",
-          "gap": "10",
+          "gap": "5",
           "hall": "Norton",
-          "hood": "Foundryside",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -168,9 +168,9 @@
           "clock_day": "9",
           "clock_month_key": "month-8",
           "day": "26",
-          "gap": "10",
+          "gap": "5",
           "hall": "Norton",
-          "hood": "Foundryside",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -196,24 +196,24 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Kerstin Everwell",
+          "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Flora Achter",
+          "backer": "Ilse Leach",
           "backer_role_key": "occupation-union_steward",
-          "chair": "Hector Birchby",
+          "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
           "day": "13",
-          "hall": "Foundryside",
+          "hall": "Churchwood",
           "month_key": "month-9",
-          "paper": "The Norton Post",
+          "paper": "The Norton Herald",
           "place": "Norton",
           "player": "Aurel Achter",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "year": "2020"
         }
@@ -221,24 +221,24 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Kerstin Everwell",
+          "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Flora Achter",
+          "backer": "Ilse Leach",
           "backer_role_key": "occupation-union_steward",
-          "chair": "Hector Birchby",
+          "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
           "day": "13",
-          "hall": "Foundryside",
+          "hall": "Churchwood",
           "month_key": "month-9",
-          "paper": "The Norton Post",
+          "paper": "The Norton Herald",
           "place": "Norton",
           "player": "Aurel Achter",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "year": "2020"
         }
@@ -326,6 +326,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.MAC31.818",
-  "build": "0.1.0 · 09a6856a"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.G262J.IPF",
+  "build": "0.1.0 · 0826f067"
 }

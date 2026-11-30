@@ -32,6 +32,7 @@
                 "key": "impact-cost",
                 "paid_from": "rates",
                 "paid_key": "impact-paid-rates",
+                "raised": 0.0,
                 "yearly": 448995.76128300064
               },
               "groups": [
@@ -657,6 +658,7 @@
                 "key": "impact-cost",
                 "paid_from": "rates",
                 "paid_key": "impact-paid-rates",
+                "raised": 0.0,
                 "yearly": 1795983.0451320026
               },
               "groups": [
@@ -1282,6 +1284,7 @@
                 "key": "impact-cost",
                 "paid_from": "rates",
                 "paid_key": "impact-paid-rates",
+                "raised": 0.0,
                 "yearly": 1795983.0451320026
               },
               "groups": [
@@ -1900,6 +1903,7 @@
                 "key": "impact-cost",
                 "paid_from": "rates",
                 "paid_key": "impact-paid-rates",
+                "raised": 0.0,
                 "yearly": 1795983.0451320026
               },
               "groups": [
@@ -2751,6 +2755,7 @@
       "key": "impact-cost",
       "paid_from": "rates",
       "paid_key": "impact-paid-rates",
+      "raised": 0.0,
       "yearly": 1795983.0451320026
     },
     "groups": [

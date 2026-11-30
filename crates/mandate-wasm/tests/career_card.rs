@@ -463,3 +463,109 @@ fn stepping_away_mid_race_and_mid_scene() {
     assert_eq!(card(&mut b).as_ref(), Some(&c));
     fixture("mid_race", &c);
 }
+
+/// The ratings of the races open as play begins are kept off the start's
+/// path: rated in the first idle moments (`QueryDto::IdleWork`, one play a
+/// message), or all at once before the next command, on the world as it
+/// stood. Either way the rating, and so the card, is the one the old path
+/// made: the race rated on that world as the game began. A world where a
+/// race is open as play begins is a save loaded in the campaign whose run
+/// file has no rating of it yet.
+#[test]
+fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
+    // No race is open as a new world begins: nothing is left to do.
+    let mut fresh = new_game(SEED);
+    match send(&mut fresh, 2, RequestBody::Query(QueryDto::IdleWork)) {
+        ResponseBody::IdleWork(w) => assert!(!w.more),
+        b => panic!("{b:?}"),
+    }
+
+    // Into the campaign: the race is rated as it opens (after the command).
+    let mut a = new_game(SCENE_SEED);
+    let mut turns = 0;
+    while mandate_sim::career::races_open(a.engine().unwrap().state()).is_empty() {
+        turns += 1;
+        assert!(turns < 80, "no race opened in eighty turns");
+        command(&mut a, CommandDto::EndTurn);
+    }
+    let rated: Vec<serde_json::Value> = log_of(&a)["ratings"].as_array().unwrap().clone();
+    assert_eq!(rated.len(), 1, "the race is rated as it opens");
+
+    // The same world saved without the rating: what a start in a campaign is.
+    let (state, log, _) = mandate_save::decode_with_log(&save_of(&a)).unwrap();
+    let mut log = log.unwrap();
+    log.ratings.clear();
+    let req = mandate_save::SaveRequest {
+        run_id: "ef".repeat(16),
+        revision: 1,
+        parent_revision: None,
+        device_id: "d".into(),
+        saved_at: "2026-11-30T00:00:00Z".into(),
+        protocol_version: PROTOCOL_VERSION,
+        run_mode: mandate_save::RunMode::Ironman,
+    };
+    let (bytes, _) = mandate_save::encode_with_log(&state, Some(&log), &req).unwrap();
+    // The old path, by hand: the race rated on that world.
+    let content = a.engine().unwrap().content_arc();
+    let (post, _) = mandate_sim::career::races_open(&state)[0];
+    let direct = mandate_sim::career::rate_race(&state, &content, Some(post)).unwrap();
+    let direct = serde_json::to_value(&direct).unwrap();
+    assert_eq!(rated[0], direct, "the rating as the race opened");
+
+    // Loaded: nothing is rated until the client is idle.
+    let mut b = Session::new().unwrap();
+    b.import_save(&bytes).unwrap();
+    assert_eq!(log_of(&b)["ratings"].as_array().map_or(0, Vec::len), 0);
+    // One play a message, as many messages as the content's plays.
+    let plays = b.content().act_flow.legacy.rating_plays.max(1);
+    let mut messages = 0;
+    loop {
+        messages += 1;
+        match send(&mut b, 3, RequestBody::Query(QueryDto::IdleWork)) {
+            ResponseBody::IdleWork(w) if w.more => {}
+            ResponseBody::IdleWork(_) => break,
+            x => panic!("{x:?}"),
+        }
+        assert!(messages <= plays, "more messages than plays");
+    }
+    assert_eq!(messages, plays);
+    assert_eq!(
+        log_of(&b)["ratings"].as_array().unwrap(),
+        &vec![direct.clone()]
+    );
+    // The state was only read.
+    assert_eq!(
+        b.engine().unwrap().state_hash(),
+        Session::new()
+            .map(|mut c| {
+                c.import_save(&bytes).unwrap();
+                c.engine().unwrap().state_hash()
+            })
+            .unwrap()
+    );
+
+    // Not idle at all: the next command rates it first, on the same world.
+    let mut c = Session::new().unwrap();
+    c.import_save(&bytes).unwrap();
+    command(&mut c, CommandDto::StepAway);
+    assert_eq!(
+        log_of(&c)["ratings"].as_array().unwrap(),
+        &vec![direct.clone()]
+    );
+
+    // And the card is the same as the one the race rated as it opened gives.
+    command(&mut a, CommandDto::StepAway);
+    command(&mut b, CommandDto::StepAway);
+    let card_a = card(&mut a).unwrap();
+    assert!(
+        card_a.races.iter().any(|r| r.rating.is_some()),
+        "{:?}",
+        card_a.races
+    );
+    let card_b = card(&mut b).unwrap();
+    let card_c = card(&mut c).unwrap();
+    assert_eq!(card_b.races, card_a.races);
+    assert_eq!(card_c.races, card_a.races);
+    assert_eq!(card_b.figure, card_a.figure);
+    assert_eq!(card_c.figure, card_a.figure);
+}

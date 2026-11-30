@@ -1,79 +1,28 @@
 {
   "openings": [
     {
-      "town": 11,
-      "town_name": "Caladale",
-      "town_class": "town",
-      "template": "arc.plant_closure",
-      "title_key": "arc-plant",
-      "args": {
-        "closes_day": "1",
-        "closes_month_key": "month-8",
-        "closes_year": "2020",
-        "day": "1",
-        "hall": "Greengate",
-        "hood": "Greengate",
-        "industry_key": "industry-vehicles",
-        "jobs": "34",
-        "month_key": "month-3",
-        "owner": "Joss Rook",
-        "place": "Caladale",
-        "plant_key": "plant-name-hood",
-        "product_key": "product-motor_vehicles",
-        "site": "Greengate",
-        "stem": "Greengate",
-        "steward": "Bianca Pryce",
-        "town": "Caladale",
-        "weeks": "0",
-        "works_key": "works-motor_works",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 11,
-          "name": "Caladale",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 6,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-plant",
-      "tag": {
-        "template": "arc.plant_closure",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      }
-    },
-    {
       "town": 23,
       "town_name": "Ashgate",
       "town_class": "town",
       "template": "arc.zoning",
       "title_key": "arc-zoning",
       "args": {
-        "clock_day": "12",
-        "clock_month_key": "month-4",
+        "clock_day": "27",
+        "clock_month_key": "month-8",
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
-        "day": "3",
-        "developer": "Lorcan Abbotson",
-        "hall": "Quarryheath",
-        "hood": "Greenheath",
-        "member": "Dagny Birch",
-        "month_key": "month-3",
-        "neighbour": "Mina Pryceer",
-        "organiser": "Zia Sallow",
+        "day": "21",
+        "developer": "Tariq Wexlerley",
+        "hall": "Foundry Cross",
+        "hood": "Quarryheath",
+        "member": "Ines Harrowley",
+        "month_key": "month-7",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
         "place": "Ashgate",
         "town": "Ashgate",
         "weeks": "0",
-        "year": "2020"
+        "year": "2022"
       },
       "live": false,
       "post": {
@@ -86,11 +35,45 @@
           "name": "Ashgate",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 23,
+        "name_key": "outlet-local_paper",
+        "place": "The Ashgate Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1471,
+          "name": "Tariq Wexlerley",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "organiser",
+          "id": 1468,
+          "name": "Elan Janssen",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1465,
+          "name": "Bram Holliser",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 1176,
+          "name": "Ines Harrowley",
+          "role_key": "role-councillor"
+        }
+      ],
       "tag": {
         "template": "arc.zoning",
         "matter": "sector.retail",
@@ -99,28 +82,32 @@
       }
     },
     {
-      "town": 20,
-      "town_name": "Thornridge",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "town": 2,
+      "town_name": "Fenimoor",
+      "town_class": "city",
+      "template": "arc.plant_closure",
+      "title_key": "arc-plant",
       "args": {
-        "clock_day": "12",
-        "clock_month_key": "month-4",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "3",
-        "developer": "Benno Thorne",
-        "hall": "Castle Quarter",
-        "hood": "Castle Green",
-        "member": "Imre Hale",
-        "month_key": "month-3",
-        "neighbour": "Arlo Kell",
-        "organiser": "Kai Quiller",
-        "place": "Thornridge",
-        "town": "Thornridge",
-        "weeks": "0",
-        "year": "2020"
+        "closes_day": "1",
+        "closes_month_key": "month-3",
+        "closes_year": "2023",
+        "day": "1",
+        "hall": "Queensrow",
+        "hood": "Queensrow",
+        "industry_key": "industry-vehicles",
+        "jobs": "107",
+        "month_key": "month-7",
+        "owner": "Wren Alder",
+        "place": "Fenimoor",
+        "plant_key": "plant-name-word",
+        "product_key": "product-motor_vehicles",
+        "site": "Queensrow",
+        "stem": "Beacon",
+        "steward": "Senna Bakrson",
+        "town": "Fenimoor",
+        "weeks": "2",
+        "works_key": "works-motor_works",
+        "year": "2022"
       },
       "live": false,
       "post": {
@@ -129,29 +116,114 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 20,
-          "name": "Thornridge",
+          "id": 2,
+          "name": "Fenimoor",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 6,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
+      "pitch_key": "pitch-plant",
+      "standfirst_key": "pitch-plant-standfirst",
+      "paper": {
+        "id": 2,
+        "name_key": "outlet-local_paper",
+        "place": "The Fenimoor Gazette",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1555,
+          "name": "Senna Bakrson",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "owner",
+          "id": 1236,
+          "name": "Wren Alder",
+          "role_key": "occupation-plant_manager"
+        }
+      ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.plant_closure",
+        "matter": "sector.knowledge",
+        "post": "councillor",
+        "town_class": "city"
+      }
+    },
+    {
+      "town": 8,
+      "town_name": "Belenmouth",
+      "town_class": "town",
+      "template": "arc.budget_round",
+      "title_key": "arc-budget",
+      "args": {
+        "backers": "2",
+        "books": "over",
+        "clock_day": "21",
+        "clock_month_key": "month-10",
+        "day": "1",
+        "gap": "5",
+        "hall": "Belenmouth",
+        "hood": "Bridgefield",
+        "member": "Veda Haleley",
+        "members": "6",
+        "month_key": "month-5",
+        "place": "Belenmouth",
+        "proposer": "Damaris Tamsinfield",
+        "town": "Belenmouth",
+        "weeks": "11",
+        "year": "2022"
+      },
+      "live": true,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 8,
+          "name": "Belenmouth",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 4,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-budget",
+      "standfirst_key": "pitch-budget-standfirst",
+      "paper": {
+        "id": 8,
+        "name_key": "outlet-local_paper",
+        "place": "The Belenmouth Post",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "proposer",
+          "id": 776,
+          "name": "Damaris Tamsinfield",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.budget_round",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       }
     }
   ],
-  "months_ahead": 2,
+  "months_ahead": 31,
   "scan_step_days": 30,
   "opens": {
-    "day_number": 737361,
-    "year": 2020,
-    "month": 3,
-    "day": 3
+    "day_number": 738231,
+    "year": 2022,
+    "month": 7,
+    "day": 21
   }
 }

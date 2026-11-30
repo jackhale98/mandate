@@ -181,7 +181,9 @@ describe("the Notebook", () => {
       (r) => r.note?.key === "know-person-name-only",
     );
     expect(heard).toBeGreaterThanOrEqual(0);
-    fireEvent.click(within(at(heard)).getAllByRole("button")[0] as HTMLElement);
+    // Opened, if the engine's order did not open it already (who matters now is open).
+    const toggle = within(at(heard)).getAllByRole("button")[0] as HTMLElement;
+    if (toggle.getAttribute("aria-expanded") !== "true") fireEvent.click(toggle);
     expect(within(at(heard)).getByTestId("person-note").textContent).toBe(
       "You only know the name.",
     );

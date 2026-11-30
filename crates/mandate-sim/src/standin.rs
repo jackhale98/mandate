@@ -1037,29 +1037,62 @@ pub fn rate(
     lucks: &[u64],
     turn: &mut dyn FnMut(&mut Engine),
 ) -> Result<Rating, String> {
-    let c = content
-        .constitutions
-        .get(&state.meta.constitution)
-        .ok_or("no constitution")?;
-    let me = state.player.as_ref().ok_or("no player")?.politician;
-    let held = crate::player::posts(state);
-    let post = post
-        .or_else(|| crate::skip::election_post(state, content))
-        .ok_or("no post to run for")?;
-    let (cal, term) =
-        crate::politics::elections::calendar_for(c, post).ok_or("the post is not elected")?;
-    let start = state.calendar.date;
-    // The race in progress, if the player is already in it; else the next.
-    let day = state
-        .politics
-        .elections
-        .races
-        .iter()
-        .find(|r| r.seat == post)
-        .map(|r| r.election_day)
-        .unwrap_or_else(|| crate::politics::elections::next_election_day(cal, term, start));
+    let race = Race::of(state, content, post)?;
     let mut plays = Vec::new();
     for &luck in lucks {
+        plays.push(race.play(state, content, luck, turn)?);
+    }
+    Ok(race.rating(plays))
+}
+
+/// A race to rate, read from the state it is rated on: the post and the
+/// day of its result. [`rate`] is [`Race::of`], a [`Race::play`] per luck
+/// and [`Race::rating`]; a caller may spread the plays over several calls
+/// (the career card rates the start's race one play a worker message), on
+/// the same `state`, for the same rating.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Race {
+    pub post: Post,
+    pub day: mandate_core::SimDate,
+}
+
+impl Race {
+    pub fn of(state: &State, content: &ContentBundle, post: Option<Post>) -> Result<Race, String> {
+        let c = content
+            .constitutions
+            .get(&state.meta.constitution)
+            .ok_or("no constitution")?;
+        state.player.as_ref().ok_or("no player")?;
+        let post = post
+            .or_else(|| crate::skip::election_post(state, content))
+            .ok_or("no post to run for")?;
+        let (cal, term) =
+            crate::politics::elections::calendar_for(c, post).ok_or("the post is not elected")?;
+        let start = state.calendar.date;
+        // The race in progress, if the player is already in it; else the next.
+        let day = state
+            .politics
+            .elections
+            .races
+            .iter()
+            .find(|r| r.seat == post)
+            .map(|r| r.election_day)
+            .unwrap_or_else(|| crate::politics::elections::next_election_day(cal, term, start));
+        Ok(Race { post, day })
+    }
+
+    /// One play of the race under `luck`, on a fork of `state` (only read).
+    pub fn play(
+        &self,
+        state: &State,
+        content: &Arc<ContentBundle>,
+        luck: u64,
+        turn: &mut dyn FnMut(&mut Engine),
+    ) -> Result<RacePlayed, String> {
+        let (post, day) = (self.post, self.day);
+        let me = state.player.as_ref().ok_or("no player")?.politician;
+        let held = crate::player::posts(state);
+        let start = state.calendar.date;
         let mut e =
             Engine::from_state(state.clone(), content.clone()).map_err(|x| x.to_string())?;
         e.setup(|st| reluck(st, luck));
@@ -1120,51 +1153,55 @@ pub fn rate(
             }
             _ => Vec::new(),
         };
-        plays.push(RacePlayed {
+        Ok(RacePlayed {
             luck,
             on_ballot: mine.is_some(),
             won,
             share,
             factors,
             state_hash: e.state_hash(),
-        });
+        })
     }
-    let runs = plays.len() as u32;
-    let wins = plays.iter().filter(|p| p.won).count() as u32;
-    let on_ballot = plays.iter().filter(|p| p.on_ballot).count() as u32;
-    let mut sums: BTreeMap<String, (f64, u32)> = BTreeMap::new();
-    for p in &plays {
-        for (f, m) in &p.factors {
-            let e = sums.entry(f.clone()).or_default();
-            e.0 += m;
-            e.1 += 1;
+
+    /// The rating of the plays made.
+    pub fn rating(&self, plays: Vec<RacePlayed>) -> Rating {
+        let runs = plays.len() as u32;
+        let wins = plays.iter().filter(|p| p.won).count() as u32;
+        let on_ballot = plays.iter().filter(|p| p.on_ballot).count() as u32;
+        let mut sums: BTreeMap<String, (f64, u32)> = BTreeMap::new();
+        for p in &plays {
+            for (f, m) in &p.factors {
+                let e = sums.entry(f.clone()).or_default();
+                e.0 += m;
+                e.1 += 1;
+            }
+        }
+        let mut facts: Vec<Fact> = sums
+            .into_iter()
+            .map(|(factor, (sum, n))| Fact {
+                key: format!("factor-{factor}"),
+                factor,
+                margin: sum / n.max(1) as f64,
+            })
+            .collect();
+        facts.sort_by(|a, b| {
+            b.margin
+                .abs()
+                .total_cmp(&a.margin.abs())
+                .then(a.factor.cmp(&b.factor))
+        });
+        facts.truncate(FACTS);
+        Rating {
+            post: self.post,
+            runs,
+            wins,
+            on_ballot,
+            win_rate: wins as f64 / runs.max(1) as f64,
+            mean_share: plays.iter().map(|p| p.share).sum::<f64>() / runs.max(1) as f64,
+            facts,
+            plays,
         }
     }
-    let mut facts: Vec<Fact> = sums
-        .into_iter()
-        .map(|(factor, (sum, n))| Fact {
-            key: format!("factor-{factor}"),
-            factor,
-            margin: sum / n.max(1) as f64,
-        })
-        .collect();
-    facts.sort_by(|a, b| {
-        b.margin
-            .abs()
-            .total_cmp(&a.margin.abs())
-            .then(a.factor.cmp(&b.factor))
-    });
-    facts.truncate(FACTS);
-    Ok(Rating {
-        post,
-        runs,
-        wins,
-        on_ballot,
-        win_rate: wins as f64 / runs.max(1) as f64,
-        mean_share: plays.iter().map(|p| p.share).sum::<f64>() / runs.max(1) as f64,
-        facts,
-        plays,
-    })
 }
 
 /// [`rate`] with a stand-in playing the race.

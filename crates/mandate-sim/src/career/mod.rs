@@ -104,26 +104,85 @@ pub fn rate_race(
     content: &Arc<ContentBundle>,
     post: Option<Post>,
 ) -> Result<RaceRating, String> {
-    let plays = u64::from(content.act_flow.legacy.rating_plays.max(1));
-    let lucks: Vec<u64> = (0..plays).collect();
-    let r = standin::rate_standin(state, content, post, &lucks, Kind::Engaged)?;
-    let day = election_day(state, content, r.post).ok_or("the post is not elected")?;
-    Ok(RaceRating {
-        post: r.post,
-        election_day: day,
-        rated_on: state.calendar.date,
-        plays: r.runs,
-        wins: r.wins,
-        on_ballot: r.on_ballot,
-        facts: r
-            .facts
-            .iter()
-            .map(|f| RatingFact {
-                factor: f.factor.clone(),
-                margin_pm: (f.margin * 1000.0).round() as i32,
-            })
-            .collect(),
-    })
+    let mut r = RaceRater::begin(state, content, post)?;
+    while !r.done() {
+        r.step(state, content)?;
+    }
+    r.finish(state, content)
+}
+
+/// [`rate_race`] one play at a time (the host rates the races open as play
+/// begins in the first idle moments, one play a worker message). Every
+/// step must be given the same `state` as `begin`: the rating is then the
+/// one [`rate_race`] gives.
+#[derive(Clone, Debug)]
+pub struct RaceRater {
+    race: standin::Race,
+    lucks: Vec<u64>,
+    plays: Vec<standin::RacePlayed>,
+}
+
+impl RaceRater {
+    pub fn begin(
+        state: &State,
+        content: &Arc<ContentBundle>,
+        post: Option<Post>,
+    ) -> Result<RaceRater, String> {
+        let plays = u64::from(content.act_flow.legacy.rating_plays.max(1));
+        Ok(RaceRater {
+            race: standin::Race::of(state, content, post)?,
+            lucks: (0..plays).collect(),
+            plays: Vec::new(),
+        })
+    }
+
+    /// Plays made, of those to make.
+    pub fn progress(&self) -> (usize, usize) {
+        (self.plays.len(), self.lucks.len())
+    }
+
+    pub fn done(&self) -> bool {
+        self.plays.len() >= self.lucks.len()
+    }
+
+    /// Play the next luck (nothing once done).
+    pub fn step(&mut self, state: &State, content: &Arc<ContentBundle>) -> Result<(), String> {
+        let Some(&luck) = self.lucks.get(self.plays.len()) else {
+            return Ok(());
+        };
+        let p = self.race.play(state, content, luck, &mut |e| {
+            if let Some(seat) = standin::Seat::of_player(e.state(), e.content()) {
+                standin::play_turn(e, Kind::Engaged, seat);
+            }
+        })?;
+        self.plays.push(p);
+        Ok(())
+    }
+
+    /// The rating, once every play is made.
+    pub fn finish(self, state: &State, content: &ContentBundle) -> Result<RaceRating, String> {
+        if !self.done() {
+            return Err("the race is not played out".into());
+        }
+        let r = self.race.rating(self.plays);
+        let day = election_day(state, content, r.post).ok_or("the post is not elected")?;
+        Ok(RaceRating {
+            post: r.post,
+            election_day: day,
+            rated_on: state.calendar.date,
+            plays: r.runs,
+            wins: r.wins,
+            on_ballot: r.on_ballot,
+            facts: r
+                .facts
+                .iter()
+                .map(|f| RatingFact {
+                    factor: f.factor.clone(),
+                    margin_pm: (f.margin * 1000.0).round() as i32,
+                })
+                .collect(),
+        })
+    }
 }
 
 /// The election day `standin::rate` plays a race to: the open race's, else

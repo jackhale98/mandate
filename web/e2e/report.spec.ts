@@ -58,7 +58,7 @@ test("report a problem: the file holds the run, and it replays to the same hashe
   await page.addInitScript(noShare);
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("7311");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 

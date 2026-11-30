@@ -6,26 +6,26 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Kerstin Everwell",
+      "ally": "Kalinda Kemp",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Flora Achter",
+      "backer": "Ilse Leach",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Hector Birchby",
+      "chair": "Ulric Dunmoreby",
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
       "day": "13",
-      "hall": "Foundryside",
+      "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
-      "paper": "The Norton Post",
+      "paper": "The Norton Herald",
       "place": "Norton",
       "player": "Aurel Achter",
       "rival": "Rolf Wareer",
       "rival_role_key": "role-candidate",
-      "second": "Flora Achter",
+      "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "weeks": "3",
       "year": "2020"
     }
@@ -33,26 +33,26 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Kerstin Everwell",
+      "ally": "Kalinda Kemp",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Flora Achter",
+      "backer": "Ilse Leach",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Hector Birchby",
+      "chair": "Ulric Dunmoreby",
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
       "day": "13",
-      "hall": "Foundryside",
+      "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
-      "paper": "The Norton Post",
+      "paper": "The Norton Herald",
       "place": "Norton",
       "player": "Aurel Achter",
       "rival": "Rolf Wareer",
       "rival_role_key": "role-candidate",
-      "second": "Flora Achter",
+      "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "weeks": "3",
       "year": "2020"
     }
@@ -60,63 +60,63 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Kerstin Everwell",
+      "ally": "Kalinda Kemp",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Flora Achter",
+      "backer": "Ilse Leach",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Hector Birchby",
+      "chair": "Ulric Dunmoreby",
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
       "day": "13",
-      "hall": "Foundryside",
+      "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
-      "paper": "The Norton Post",
+      "paper": "The Norton Herald",
       "place": "Norton",
       "player": "Aurel Achter",
       "rival": "Rolf Wareer",
       "rival_role_key": "role-candidate",
-      "second": "Flora Achter",
+      "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "weeks": "3",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Kerstin Everwell",
+    "ally": "Kalinda Kemp",
     "ally_role_key": "occupation-party_chair",
-    "backer": "Flora Achter",
+    "backer": "Ilse Leach",
     "backer_role_key": "occupation-union_steward",
-    "chair": "Hector Birchby",
+    "chair": "Ulric Dunmoreby",
     "chair_role_key": "occupation-editor",
     "clock_day": "23",
     "clock_month_key": "month-10",
     "day": "13",
-    "hall": "Foundryside",
+    "hall": "Churchwood",
     "month_key": "month-9",
     "other": "Rolf Wareer",
-    "paper": "The Norton Post",
+    "paper": "The Norton Herald",
     "place": "Norton",
     "player": "Aurel Achter",
     "rival": "Rolf Wareer",
     "rival_role_key": "role-candidate",
-    "second": "Flora Achter",
+    "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Norton",
     "weeks": "3",
     "year": "2020"
   },
   "place": {
     "location": {
       "type": "place",
-      "place": 139
+      "place": 138
     },
     "kind_key": "community_centre",
     "name": "",
     "neighborhood": 98,
-    "neighborhood_name": "Foundryside"
+    "neighborhood_name": "Churchwood"
   },
   "route": {
     "action": "visit",
@@ -125,12 +125,12 @@
     "to": {
       "location": {
         "type": "place",
-        "place": 139
+        "place": 138
       },
       "kind_key": "community_centre",
       "name": "",
       "neighborhood": 98,
-      "neighborhood_name": "Foundryside"
+      "neighborhood_name": "Churchwood"
     },
     "here": true
   },
@@ -145,7 +145,7 @@
   },
   "days_left": 14,
   "other": {
-    "id": 757,
+    "id": 758,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -156,9 +156,9 @@
     "has_news": true
   },
   "chair": {
-    "id": 1259,
+    "id": 1269,
     "ambient_slot": null,
-    "name": "Hector Birchby",
+    "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
     "level": "unknown",
@@ -167,9 +167,9 @@
     "has_news": true
   },
   "second": {
-    "id": 1262,
+    "id": 1271,
     "ambient_slot": null,
-    "name": "Flora Achter",
+    "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
     "level": "unknown",
@@ -184,7 +184,7 @@
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Crosswood"
+          "name": "Foundrytown"
         }
       },
       "short": {
@@ -204,7 +204,7 @@
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Crosswood"
+          "name": "Foundrytown"
         }
       },
       "short": {
@@ -224,7 +224,7 @@
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Crosswood"
+          "name": "Foundrytown"
         }
       },
       "short": {
@@ -243,7 +243,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 757,
+      "id": 758,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -258,27 +258,27 @@
     "text": {
       "key": "exchange-debate-prompt-top_worry-3",
       "args": {
-        "ally": "Kerstin Everwell",
+        "ally": "Kalinda Kemp",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Flora Achter",
+        "backer": "Ilse Leach",
         "backer_role_key": "occupation-union_steward",
-        "chair": "Hector Birchby",
+        "chair": "Ulric Dunmoreby",
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
         "day": "13",
-        "hall": "Foundryside",
+        "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
-        "paper": "The Norton Post",
+        "paper": "The Norton Herald",
         "place": "Norton",
         "player": "Aurel Achter",
         "rival": "Rolf Wareer",
         "rival_role_key": "role-candidate",
-        "second": "Flora Achter",
+        "second": "Ilse Leach",
         "size": "30",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Norton",
         "weeks": "3",
         "worry_key": "talk-concern-young-leaving",
         "year": "2020"
@@ -315,160 +315,32 @@
   },
   "options": [
     {
-      "id": "promise:promise.no_tax_rise",
-      "kind": "promise",
-      "label": {
-        "key": "exchange-label-promise",
-        "args": {
-          "ally": "Kerstin Everwell",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Flora Achter",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Hector Birchby",
-          "chair_role_key": "occupation-editor",
-          "clock_day": "23",
-          "clock_month_key": "month-10",
-          "day": "13",
-          "hall": "Foundryside",
-          "month_key": "month-9",
-          "other": "Rolf Wareer",
-          "paper": "The Norton Post",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "promise_key": "promise-no-tax-rise",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "second": "Flora Achter",
-          "town": "Norton",
-          "ward": "Foundryside",
-          "weeks": "3",
-          "worry_key": "talk-concern-taxes",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "promise_key": "promise-no-tax-rise",
-        "worry_key": "talk-concern-taxes"
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.100.c0",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.100.c0",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        }
-      ],
-      "notes": [
-        {
-          "key": "exchange-cost-promise",
-          "args": {
-            "ally": "Kerstin Everwell",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Flora Achter",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Hector Birchby",
-            "chair_role_key": "occupation-editor",
-            "clock_day": "23",
-            "clock_month_key": "month-10",
-            "day": "13",
-            "hall": "Foundryside",
-            "month_key": "month-9",
-            "n": "2",
-            "of": "3",
-            "other": "Rolf Wareer",
-            "paper": "The Norton Post",
-            "place": "Norton",
-            "player": "Aurel Achter",
-            "rival": "Rolf Wareer",
-            "rival_role_key": "role-candidate",
-            "second": "Flora Achter",
-            "town": "Norton",
-            "ward": "Foundryside",
-            "weeks": "3",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
-    {
       "id": "promise:promise.town_halls",
       "kind": "promise",
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Kerstin Everwell",
+          "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Flora Achter",
+          "backer": "Ilse Leach",
           "backer_role_key": "occupation-union_steward",
-          "chair": "Hector Birchby",
+          "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
           "day": "13",
-          "hall": "Foundryside",
+          "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
-          "paper": "The Norton Post",
+          "paper": "The Norton Herald",
           "place": "Norton",
           "player": "Aurel Achter",
           "promise_key": "promise-town-halls",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
-          "second": "Flora Achter",
+          "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "worry_key": "",
           "year": "2020"
@@ -540,28 +412,28 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Kerstin Everwell",
+            "ally": "Kalinda Kemp",
             "ally_role_key": "occupation-party_chair",
-            "backer": "Flora Achter",
+            "backer": "Ilse Leach",
             "backer_role_key": "occupation-union_steward",
-            "chair": "Hector Birchby",
+            "chair": "Ulric Dunmoreby",
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
             "day": "13",
-            "hall": "Foundryside",
+            "hall": "Churchwood",
             "month_key": "month-9",
             "n": "2",
             "of": "3",
             "other": "Rolf Wareer",
-            "paper": "The Norton Post",
+            "paper": "The Norton Herald",
             "place": "Norton",
             "player": "Aurel Achter",
             "rival": "Rolf Wareer",
             "rival_role_key": "role-candidate",
-            "second": "Flora Achter",
+            "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Norton",
             "weeks": "3",
             "year": "2020"
           }
@@ -576,26 +448,26 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Kerstin Everwell",
+          "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Flora Achter",
+          "backer": "Ilse Leach",
           "backer_role_key": "occupation-union_steward",
-          "chair": "Hector Birchby",
+          "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
           "day": "13",
-          "hall": "Foundryside",
+          "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
-          "paper": "The Norton Post",
+          "paper": "The Norton Herald",
           "place": "Norton",
           "player": "Aurel Achter",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
-          "second": "Flora Achter",
+          "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "year": "2020"
         }
@@ -669,27 +541,27 @@
     "text": {
       "key": "exchange-locked-heard",
       "args": {
-        "ally": "Kerstin Everwell",
+        "ally": "Kalinda Kemp",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Flora Achter",
+        "backer": "Ilse Leach",
         "backer_role_key": "occupation-union_steward",
-        "chair": "Hector Birchby",
+        "chair": "Ulric Dunmoreby",
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
         "day": "13",
-        "group": "Crosswood",
-        "hall": "Foundryside",
+        "group": "Foundrytown",
+        "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
-        "paper": "The Norton Post",
+        "paper": "The Norton Herald",
         "place": "Norton",
         "player": "Aurel Achter",
         "rival": "Rolf Wareer",
         "rival_role_key": "role-candidate",
-        "second": "Flora Achter",
+        "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Norton",
         "weeks": "3",
         "year": "2020"
       }
@@ -698,12 +570,12 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-failed_law-3",
+      "prompt_key": "exchange-debate-prompt-thin_record-3",
       "said_key": "exchange-debate-say-promise-1",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-badly",
+      "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
@@ -722,7 +594,7 @@
           "points": null
         }
       ],
-      "event": 2419
+      "event": 2401
     }
   ],
   "result": null

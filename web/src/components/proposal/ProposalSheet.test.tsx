@@ -22,7 +22,7 @@ import { formatMoney } from "../../i18n/format";
 import { useGame } from "../../state/gameStore";
 import { BillCard, impactLine } from "../BillCard";
 import { DeskProposals, ProposalsHere } from "./ProposalList";
-import { ProposalSheet, priceText, proposalTitle } from "./ProposalSheet";
+import { ProposalSheet, moneyLine, priceText, proposalTitle } from "./ProposalSheet";
 import { useProposal } from "./proposalStore";
 
 const request = vi.fn();
@@ -252,5 +252,24 @@ describe("the proposal sheet", () => {
       fireEvent.click(within(card).getByTestId("bill-amend-proposal"));
     });
     expect(await screen.findByTestId("proposal-amending")).toBeInTheDocument();
+  });
+});
+
+describe("the yearly money", () => {
+  it("is a cost unless the preview says the bill raises money; then it is money raised, with what it costs to run beside it", () => {
+    const cost = preview.est_annual_cost;
+    const shown = tr.t("ui-proposal-cost", { amount: formatMoney(cost) });
+    // The fixture's package raises nothing: its figure is a cost, as before.
+    expect(preview.impact?.cost.raised ?? 0).toBeLessThanOrEqual(0);
+    expect(moneyLine(tr, cost, preview.impact?.cost.raised)).toBe(shown);
+    expect(moneyLine(tr, cost, undefined)).toBe(shown);
+    // A tax rise: the preview's money raised, labelled as raised.
+    const raised = cost * 3 + 1;
+    const line = moneyLine(tr, cost, raised);
+    expect(line.startsWith(tr.t("ui-proposal-raises", { amount: formatMoney(raised) }))).toBe(true);
+    expect(line).toContain(tr.t("ui-proposal-runs", { amount: formatMoney(cost) }));
+    expect(moneyLine(tr, 0, raised)).toBe(tr.t("ui-proposal-raises", { amount: formatMoney(raised) }));
+    // A cut raises nothing: its cost is shown as a cost.
+    expect(moneyLine(tr, cost, -raised)).toBe(shown);
   });
 });

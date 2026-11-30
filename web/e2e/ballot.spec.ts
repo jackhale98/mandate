@@ -13,7 +13,7 @@ test("election night when the player was on no ballot", async ({ page }, info) =
   if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4040");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").first().click();

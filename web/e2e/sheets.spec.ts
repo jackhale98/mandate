@@ -6,7 +6,7 @@ import { openAgenda, openPocket, pocketMenu } from "./pocket";
 const start = async (page: Page, seed: string) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seed);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 };
 

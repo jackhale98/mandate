@@ -17,7 +17,7 @@ const raw = /⟦|\{\s*\$|\b[a-z]+(-[a-z]+){2,}\b/;
 const toChamberWithBill = async (page: Page) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("31337");
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();

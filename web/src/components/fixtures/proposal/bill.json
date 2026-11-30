@@ -42,6 +42,7 @@
       "key": "impact-cost",
       "paid_from": "rates",
       "paid_key": "impact-paid-rates",
+      "raised": 0.0,
       "yearly": 1795983.0451320026
     },
     "groups": [
