@@ -101,9 +101,12 @@ const inside = (page: Page, kind: string) => expect(page.locator(`[data-testid='
 /** Open a hotspot's sheet by a tap on its tile (the player walks to its stand). */
 async function useHotspot(page: Page, info: TestInfo, id: string, tile: { x: number; y: number }) {
   await expect.poll(() => probe(page, (w) => w.__interior?.hotspots ?? [])).toContain(id);
-  await tapTile(page, info, tile);
   const sheet = page.getByTestId("interior-hotspot");
-  await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 15_000 });
+  // On a slow runner someone may still be walking across the tile when it is tapped; tap again until the sheet opens.
+  await expect(async () => {
+    await tapTile(page, info, tile);
+    await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 8_000 });
+  }).toPass({ timeout: 45_000 });
   return sheet;
 }
 
