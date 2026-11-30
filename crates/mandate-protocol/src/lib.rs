@@ -509,6 +509,13 @@ pub enum QueryDto {
     DraftStep,
     /// The promises the player could make now (campaigning only).
     PromiseMenu,
+    /// Work kept off the start of a game, done in its first idle moments:
+    /// one play of the rating of a race open as play began (the career
+    /// card, M6 note 23), rated on the world as play began. The client
+    /// sends it once the town shows, until `IdleWork.more` is false; a
+    /// command sent first finishes it before it is applied, so the rating
+    /// is the same either way. The state is only read.
+    IdleWork,
     /// The career card (M6 note 23), once the act is over (`None` before):
     /// the run's facts, ratings and world code. The first time, the
     /// opening is rated on the world as play began, rebuilt from the run
@@ -637,6 +644,7 @@ pub enum ResponseBody {
     ArcExchange(ArcSceneView),
     Draft(DraftView),
     DraftProgress(DraftProgressView),
+    IdleWork(IdleWorkView),
     /// `None` while the act runs.
     CareerCard(Option<CareerCardView>),
     WorldCode(WorldCodeCheckView),

@@ -137,6 +137,14 @@ pub struct CardFigureView {
     pub over_pm: i32,
 }
 
+/// The answer to `QueryDto::IdleWork`: whether more is left to do (the
+/// client asks again while it is).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct IdleWorkView {
+    pub more: bool,
+}
+
 /// The career card (M6 note 23).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]

@@ -128,8 +128,18 @@ pub struct FrameDef {
     pub post: Option<FramePost>,
     /// The draft's line (`pitch-*`), with the arc's text arguments as
     /// they stand on the day play would begin (its cast, `place`, `town`,
-    /// the dates and its `facts`).
+    /// the dates and its `facts`). The draft's front page runs it as the
+    /// headline.
     pub pitch_key: String,
+    /// The paragraph under the headline (`pitch-*`), with the same
+    /// arguments as the line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub standfirst_key: Option<String>,
+    /// Drafted only when nothing else qualifies: the audition fills the
+    /// draft with every other opening first (owner, 2026-11-26: the
+    /// budget round, which a calm town has every year).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub last_resort: bool,
 }
 
 /// The seat a frame puts the player in.
@@ -1879,6 +1889,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             }
             // Built from facts, without the cast's role words.
             ck.key(&f.pitch_key, &[], issues);
+            if let Some(k) = &f.standfirst_key {
+                if !k.starts_with("pitch-") {
+                    err(issues, "a frame's standfirst is a `pitch-*` key".into());
+                }
+                ck.key(k, &[], issues);
+            }
             if let Some(p) = &f.post {
                 ck.role("frame", &p.seat_for, RoleKind::Area, issues);
             }

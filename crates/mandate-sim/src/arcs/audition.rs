@@ -196,6 +196,9 @@ pub struct Candidate {
     pub opening: Opening,
     /// A matter of the world's, not a standing arc of the calendar's.
     pub material: bool,
+    /// Its frame says it is drafted only when nothing else qualifies
+    /// (`frame.last_resort`).
+    pub last_resort: bool,
     /// Variety against [`Params::recent`] (§6.5's N), read with the scan.
     pub variety: f64,
     /// The heat it opens at: a live run's, else the template's start or
@@ -314,6 +317,7 @@ pub fn scan(state: &State, content: &ContentBundle, recent: &[Opening]) -> Vec<C
                 heat,
                 opening,
                 material: def.standing.is_none(),
+                last_resort: def.frame.as_ref().is_some_and(|f| f.last_resort),
                 luck: luck(state, town, index),
             });
         }
@@ -829,7 +833,10 @@ impl Audition {
 /// three stand-ins that escalate (and meet the floors, if they are
 /// enforced), no two of one template while other templates qualify (then
 /// the best of the rest); then, if none of them is non-material and one
-/// qualifies, the best such takes the last place.
+/// qualifies, the best such takes the last place. A candidate whose frame
+/// is a last resort (`frame.last_resort`: the budget round) is drafted only
+/// when the others cannot fill the draft (owner, 2026-11-26: "only when
+/// nothing better qualifies"), and never takes the standing arc's place.
 pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     let mut eligible: Vec<(usize, &Score)> = all
         .iter()
@@ -839,30 +846,14 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
         .filter(|(_, s)| s.escalates && (!params.enforce_floors || s.floors.met()))
         .collect();
     eligible.sort_by(|x, y| y.1.total.total_cmp(&x.1.total).then(x.0.cmp(&y.0)));
-    let mut out: Vec<usize> = Vec::new();
-    for (i, _) in &eligible {
-        if out.len() >= params.draft {
-            break;
-        }
-        let t = &all[*i].candidate.template;
-        if !out.iter().any(|j| all[*j].candidate.template == *t) {
-            out.push(*i);
-        }
-    }
-    // Too few templates qualify: the best of the rest fill the draft (each
-    // in its own town, as every candidate kept is).
-    for (i, _) in &eligible {
-        if out.len() >= params.draft {
-            break;
-        }
-        if !out.contains(i) {
-            out.push(*i);
-        }
-    }
+    let (first, rest): (Vec<(usize, &Score)>, Vec<(usize, &Score)>) = eligible
+        .into_iter()
+        .partition(|(i, _)| !all[*i].candidate.last_resort);
+    let mut out = draft_of(all, &first, params.draft);
     let has_standing = out.iter().any(|i| !all[*i].candidate.material);
     if !has_standing
         && out.len() == params.draft
-        && let Some((i, _)) = eligible.iter().find(|(i, _)| {
+        && let Some((i, _)) = first.iter().find(|(i, _)| {
             !all[*i].candidate.material
                 && !out[..out.len() - 1]
                     .iter()
@@ -871,6 +862,36 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     {
         let last = out.len() - 1;
         out[last] = *i;
+    }
+    // Nothing better fills the draft: the last resorts, by the same rule.
+    if out.len() < params.draft {
+        let more = draft_of(all, &rest, params.draft - out.len());
+        out.extend(more);
+    }
+    out
+}
+
+/// Up to `n` of `ranked` (best first): one of a template while other
+/// templates qualify, then the best of the rest (each in its own town, as
+/// every candidate kept is).
+fn draft_of(all: &[Auditioned], ranked: &[(usize, &Score)], n: usize) -> Vec<usize> {
+    let mut out: Vec<usize> = Vec::new();
+    for (i, _) in ranked {
+        if out.len() >= n {
+            break;
+        }
+        let t = &all[*i].candidate.template;
+        if !out.iter().any(|j| all[*j].candidate.template == *t) {
+            out.push(*i);
+        }
+    }
+    for (i, _) in ranked {
+        if out.len() >= n {
+            break;
+        }
+        if !out.contains(i) {
+            out.push(*i);
+        }
     }
     out
 }
@@ -929,6 +950,7 @@ mod tests {
                 town_class: "town".into(),
             },
             material,
+            last_resort: false,
             variety,
             heat: if material { 0.3 } else { 0.2 },
             luck: 1,
@@ -987,6 +1009,7 @@ mod tests {
                 post: None,
                 first_beat: true,
                 args: Args::new(),
+                cast: Vec::new(),
             },
             forks,
             score: Some(s),
@@ -1011,6 +1034,43 @@ mod tests {
         assert_eq!(choose(&all, &p), vec![0, 2, 5]);
         // Without a standing arc that qualifies, the best three.
         assert_eq!(choose(&all[..5], &p), vec![0, 2, 4]);
+    }
+
+    /// The owner's rule (2026-11-26): the budget round only when nothing
+    /// better qualifies. A last resort never outranks another opening, nor
+    /// takes the standing arc's place; it fills the draft when the others
+    /// cannot, and then by its own score.
+    #[test]
+    fn a_last_resort_is_drafted_only_when_nothing_better_qualifies() {
+        let p = Params::for_size(SizeClass::Small);
+        let last = |town, total| {
+            let mut c = cand(town, "arc.budget", 0, false, 1.0);
+            c.last_resort = true;
+            scored(c, total, true, true)
+        };
+        let all = vec![
+            last(1, 0.99),
+            scored(cand(2, "arc.zoning", 1, true, 1.0), 0.6, true, true),
+            scored(cand(3, "arc.zoning", 1, true, 1.0), 0.5, true, true),
+            scored(cand(4, "arc.plant", 2, true, 1.0), 0.4, true, true),
+            last(5, 0.95),
+        ];
+        // Best by score is the budget round, but three others qualify: a
+        // second zoning fight comes before it.
+        assert_eq!(choose(&all, &p), vec![1, 3, 2]);
+        // Two others: the best budget round takes the third place.
+        assert_eq!(choose(&all[..3], &p), vec![1, 2, 0]);
+        // Without the flag it would lead the draft by its score.
+        let mut plain = all.clone();
+        plain[0].candidate.last_resort = false;
+        assert_eq!(choose(&plain, &p), vec![0, 1, 3]);
+        // A standing arc that is no last resort still takes the last place.
+        let mut with_rival = all.clone();
+        with_rival.push(scored(cand(6, "arc.flood", 4, true, 1.0), 0.3, true, true));
+        with_rival.push(scored(cand(7, "arc.rival", 3, false, 1.0), 0.1, true, true));
+        assert_eq!(choose(&with_rival, &p), vec![1, 3, 6]);
+        // Only last resorts: one of a template, then the rest.
+        assert_eq!(choose(&[last(1, 0.5), last(2, 0.7)], &p), vec![1, 0]);
     }
 
     #[test]

@@ -8,7 +8,7 @@ use mandate_save::{DraftLog, NewGameSetup, RunLog, RunMode, SaveRequest};
 use mandate_sim::arcs::audition::{Audition, Draft};
 use mandate_sim::arcs::opening::{self, OpeningChoice};
 use mandate_sim::career::code::{WorldCode, this_build};
-use mandate_sim::career::{self, RaceRating};
+use mandate_sim::career::{self, RaceRater, RaceRating};
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate_with_progress, rebuild_terrain};
 use serde::{Deserialize, Serialize};
@@ -34,6 +34,22 @@ pub struct Session {
     unratable: Vec<(mandate_sim::politics::Post, mandate_core::SimDate)>,
     /// The opening could not be rated (its world could not be rebuilt).
     opening_unratable: bool,
+    /// The races open as play began (or as a save was loaded), still to
+    /// rate on that world: done in the first idle moments
+    /// (`QueryDto::IdleWork`), one play a message, or all at once before
+    /// the next command is applied, so the input is the same either way.
+    start_ratings: Option<StartRatings>,
+}
+
+/// The races open as play began, rated off the start's path.
+struct StartRatings {
+    /// Still to begin.
+    queue: Vec<(mandate_sim::politics::Post, mandate_core::SimDate)>,
+    /// Under way.
+    current: Option<(
+        (mandate_sim::politics::Post, mandate_core::SimDate),
+        RaceRater,
+    )>,
 }
 
 /// The audition of a new game.
@@ -133,6 +149,7 @@ impl Session {
             draft: None,
             unratable: Vec::new(),
             opening_unratable: false,
+            start_ratings: None,
         })
     }
 
@@ -248,6 +265,9 @@ impl Session {
                     CommandDto::StepAway => Command::StepAway,
                     other => Command::Player(player_command(self.engine.as_ref(), other)?),
                 };
+                // What the start left to rate is rated on the world before
+                // this command changes it.
+                self.finish_start_ratings();
                 let engine = self
                     .engine
                     .as_mut()
@@ -419,6 +439,9 @@ impl Session {
                         }))
                     }
                 }
+                QueryDto::IdleWork => Ok(ResponseBody::IdleWork(IdleWorkView {
+                    more: self.idle_step(),
+                })),
                 QueryDto::CareerCard => self.career_card().map(ResponseBody::CareerCard),
                 QueryDto::WorldCode { code } => Ok(ResponseBody::WorldCode(world_code_view(
                     &self.content,
@@ -572,26 +595,104 @@ impl Session {
         log.draft = Some(scores);
         let view = overview(engine);
         self.reset_ratings();
-        if let Some(engine) = self.engine.as_ref() {
-            rate_open_races(engine, &mut log, &mut self.unratable);
-        }
         self.log = Some(log);
         self.draft = None;
+        self.queue_start_ratings();
         Ok(ResponseBody::GameStarted(view))
     }
 
     /// A new game's engine and run log: the races open as play begins are
-    /// rated (a run can begin in a campaign).
-    fn begin(&mut self, engine: Engine, mut log: RunLog) {
+    /// rated (a run can begin in a campaign), in the first idle moments
+    /// after it (`QueryDto::IdleWork`), not on the start's path.
+    fn begin(&mut self, engine: Engine, log: RunLog) {
         self.reset_ratings();
-        rate_open_races(&engine, &mut log, &mut self.unratable);
         self.engine = Some(engine);
         self.log = Some(log);
+        self.queue_start_ratings();
     }
 
     fn reset_ratings(&mut self) {
         self.unratable.clear();
         self.opening_unratable = false;
+        self.start_ratings = None;
+    }
+
+    /// The races the player stands in as the game stands that the run log
+    /// has no rating of, to rate on this world before any command.
+    fn queue_start_ratings(&mut self) {
+        self.start_ratings = None;
+        let (Some(engine), Some(log)) = (self.engine.as_ref(), self.log.as_ref()) else {
+            return;
+        };
+        let st = engine.state();
+        if st.act.over() {
+            return;
+        }
+        let queue: Vec<_> = career::races_open(st)
+            .into_iter()
+            .filter(|(post, day)| !log.ratings.iter().any(|r| r.is(*post, *day)))
+            .collect();
+        if !queue.is_empty() {
+            self.start_ratings = Some(StartRatings {
+                queue,
+                current: None,
+            });
+        }
+    }
+
+    /// One play of the start's ratings; whether more is left.
+    fn idle_step(&mut self) -> bool {
+        if self.start_ratings.is_none() {
+            return false;
+        }
+        let (Some(engine), Some(log), Some(work)) = (
+            self.engine.as_ref(),
+            self.log.as_mut(),
+            self.start_ratings.as_mut(),
+        ) else {
+            return false;
+        };
+        let st = engine.state();
+        let content = engine.content_arc();
+        loop {
+            let (race, mut rater) = match work.current.take() {
+                Some(x) => x,
+                None => {
+                    if work.queue.is_empty() {
+                        break;
+                    }
+                    let race = work.queue.remove(0);
+                    match RaceRater::begin(st, &content, Some(race.0)) {
+                        Ok(r) => (race, r),
+                        Err(_) => {
+                            self.unratable.push(race);
+                            continue;
+                        }
+                    }
+                }
+            };
+            if rater.step(st, &content).is_err() {
+                self.unratable.push(race);
+            } else if rater.done() {
+                match rater.finish(st, &content) {
+                    Ok(r) => log.ratings.push(r),
+                    Err(_) => self.unratable.push(race),
+                }
+            } else {
+                work.current = Some((race, rater));
+            }
+            break;
+        }
+        let more = work.current.is_some() || !work.queue.is_empty();
+        if !more {
+            self.start_ratings = None;
+        }
+        more
+    }
+
+    /// Everything the start left to rate, now.
+    fn finish_start_ratings(&mut self) {
+        while self.start_ratings.is_some() && self.idle_step() {}
     }
 
     /// Start a new game from a world code (`RequestBody::StartFromCode`):
@@ -628,6 +729,7 @@ impl Session {
     /// The first time, the opening is rated on the world as play began,
     /// rebuilt from the run file, and the rating kept in it.
     fn career_card(&mut self) -> Result<Option<CareerCardView>, ProtocolError> {
+        self.finish_start_ratings();
         let engine = self
             .engine
             .as_ref()
@@ -794,10 +896,12 @@ impl Session {
             },
             None => RunLog::unreplayable(&engine, "the run began before run logs were kept"),
         });
-        self.unratable.clear();
-        self.opening_unratable = false;
+        self.reset_ratings();
         let view = overview(&engine);
         self.engine = Some(engine);
+        // A save made before the start's races were rated: rated on the
+        // world as it was saved, in the first idle moments.
+        self.queue_start_ratings();
         Ok(view)
     }
 }

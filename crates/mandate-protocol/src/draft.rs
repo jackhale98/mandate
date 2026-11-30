@@ -9,7 +9,7 @@
 //! is shown: "nothing from a fork is shown or kept, except the scores in
 //! the run log for the lab" (§6.6).
 
-use crate::{DateView, PostDto, post_dto};
+use crate::{DateView, OutletView, PostDto, outlet_view, post_dto};
 use mandate_sim::Engine;
 use mandate_sim::arcs::audition::{self, Auditioned, Draft, Params, SCAN_STEP_DAYS};
 use mandate_sim::arcs::score::Opening;
@@ -70,9 +70,48 @@ pub struct OpeningView {
     pub live: bool,
     /// The seat the player would hold.
     pub post: Option<PostDto>,
-    /// The frame's line (`pitch-*`).
+    /// The frame's line (`pitch-*`): the front page's headline.
     pub pitch_key: Option<String>,
+    /// The paragraph under it (`pitch-*`, the same arguments), if the
+    /// frame has one.
+    pub standfirst_key: Option<String>,
+    /// The town's own paper (its newspaper office's outlet), else the
+    /// regional paper that covers it: the front page's masthead.
+    pub paper: Option<OutletView>,
+    /// The run's people as play would begin, by role in the template's
+    /// order (the front page's portraits).
+    pub cast: Vec<OpeningCastView>,
     pub tag: OpeningTagDto,
+}
+
+/// Someone in an opening's matter, named in full (the line names them).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct OpeningCastView {
+    /// The role in the arc (the argument the line names them by).
+    pub role: String,
+    /// The character's id (the client's look for their portrait).
+    pub id: u32,
+    pub name: String,
+    /// Their own role word (`role-councillor`, an occupation's name key).
+    pub role_key: String,
+}
+
+/// The paper a town reads: its own, else its region's.
+fn paper_of(engine: &Engine, town: u32) -> Option<OutletView> {
+    use mandate_sim::media::Scope;
+    let st = engine.state();
+    let outlets = st.media.outlets.iter().filter(|o| !o.social);
+    let own = outlets
+        .clone()
+        .find(|o| matches!(o.scope, Scope::Town { municipality } if municipality == town));
+    let region = || {
+        outlets
+            .clone()
+            .find(|o| matches!(o.scope, Scope::Region { .. }) && o.covers(&st.world, town))
+    };
+    own.or_else(region)
+        .map(|o| outlet_view(engine.content(), o))
 }
 
 /// The draft: best first. It may hold fewer than three (fewer situations
@@ -105,6 +144,10 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
     let m = world.municipalities.get(c.town.index());
     let mut args = c.args.clone();
     args.extend(a.arrival.args.clone());
+    let frame = engine
+        .content()
+        .arc(&c.template)
+        .and_then(|d| d.frame.as_ref());
     OpeningView {
         town: c.town.0,
         town_name: m.map(|m| m.name.clone()).unwrap_or_default(),
@@ -114,11 +157,23 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         args,
         live: matches!(c.situation, audition::Situation::Live { .. }),
         post: a.arrival.post.or(c.post).map(|p| post_dto(engine, p)),
-        pitch_key: engine
-            .content()
-            .arc(&c.template)
-            .and_then(|d| d.frame.as_ref())
-            .map(|f| f.pitch_key.clone()),
+        pitch_key: frame.map(|f| f.pitch_key.clone()),
+        standfirst_key: frame.and_then(|f| f.standfirst_key.clone()),
+        paper: paper_of(engine, c.town.0),
+        cast: a
+            .arrival
+            .cast
+            .iter()
+            .filter_map(|(role, id)| {
+                let p = crate::person_ref(engine, *id)?;
+                Some(OpeningCastView {
+                    role: role.clone(),
+                    id: id.0,
+                    name: p.name,
+                    role_key: p.role_key,
+                })
+            })
+            .collect(),
         tag: OpeningTagDto::of(&c.opening),
     }
 }

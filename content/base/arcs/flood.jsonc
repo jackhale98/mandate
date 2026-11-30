@@ -39,7 +39,7 @@
       "sides": { "ally": "organiser", "opponent": "official" },
       "heat": { "start": 0.3, "floor": { "indicator": "recent_disaster", "scale": 0.4 } },
       // The draft: the seat the player arrives in, and its line (A8).
-      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-flood" },
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-flood", "standfirst_key": "pitch-flood-standfirst" },
       "answers": ["policy.rebuild_fund", "policy.flood_defenses", "family.rebuild", "family.flood_wall", "policy.hardship_fund"],
       "stages": [
         // The first weeks: the hall, a second roof, and who pays.

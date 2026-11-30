@@ -370,12 +370,20 @@ ask-zoning-street-need = Say in public where you stand on homes
 ask-zoning-street-kept = You said it in public. { $asker } cut it out of the paper and pinned it up in the shop window.
 ask-zoning-street-broken = You said nothing in public. { $asker } took that as an answer.
 
-## The draft's lines (`pitch-*`, DEC-101 §3; task A8): one or two sentences
-## built from facts on the day play would begin, present tense. The seat the
-## player would hold is shown beside the line, not in it.
-pitch-flood = The water came through { $hood } on { $day } { $month }. { $homes } homes are damaged, and { $away } people are sleeping somewhere else.
-pitch-plant = { $plant } has been on short weeks since { $month } { $year }, and nobody has said for how long.
-pitch-budget = The estimates for next year's budget in { $place } are out, and every line of them has someone behind it.
-pitch-favour = You owe { $creditor } a favour, and { $creditor } has not forgotten it.
-pitch-rival = The campaign in { $place } is open, and { $rival } wants your seat.
-pitch-zoning = { $developer } has plans for new homes in { $hood }. The rules there say two storeys, and the drawings say more.
+## The draft's front pages (`pitch-*`, DEC-101 §3; tasks A8 and the front
+## pages): each opening is its town's paper on the day play would begin. The
+## line is the headline (short, present tense, no full stop) and
+## `-standfirst` the paragraph under it, both built from facts on that day.
+## The seat the player would hold is shown at the foot, not in them.
+pitch-flood = Water through { $hood }: { $homes } homes damaged
+pitch-flood-standfirst = The river came up on { $day } { $month }. { $away } people are sleeping somewhere else, and { $organiser } wants to know who will pay to put it right.
+pitch-plant = Closure notice at { $plant }: { $jobs } jobs at stake
+pitch-plant-standfirst = The works shuts on { $closes_day } { $closes_month } unless the orders come back. { $steward } speaks for the floor; { $owner } is saying very little.
+pitch-budget = Budget estimates out in { $place }
+pitch-budget-standfirst = Every line of next year's spending has someone behind it, and { $proposer } wants it through as written.
+pitch-favour = { $creditor } has not forgotten the favour
+pitch-favour-standfirst = You owe { $creditor } one, and sooner or later it will be asked for as a vote.
+pitch-rival = { $rival } comes for the seat
+pitch-rival-standfirst = The campaign in { $place } is open, and { $rival } turns up wherever you go.
+pitch-zoning = { $developer } plans to build higher in { $hood }
+pitch-zoning-standfirst = The rules there say two storeys, and the drawings say more. Housing is what the street talks about, and not everyone wants it here.
