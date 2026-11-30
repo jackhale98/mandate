@@ -21,13 +21,20 @@ Design: `docs/design/STAGED_ARCS.md` §6, §15 (rows 8 and 9 added); DEC-101 §3
 
 Native release `lab audition --cost`, 16 small and 3 medium worlds, before (56e2295) and after:
 
-MEASURED_TABLE
+| native release, this machine | months ahead (median, max) | audition, mean (max) | the scan, one message (max) | drafts of three / two | a template twice |
+|---|---|---|---|---|---|
+| before (56e2295), 16 small | 4, 6 | 0.77 s (1.01) | 0.22 s | 16 / 0 | 15 of 16 |
+| after, 16 small | 6, 31 | 1.05 s (1.42) | 0.50 s | 15 / 1 | none |
+| before, 3 medium | 0, 2 | 1.24 s (1.52) | 0.24 s | 3 / 0 | 3 of 3 |
+| after, 3 medium | 4, 10 | 1.82 s (2.29) | 1.02 s | 3 / 0 | none |
+
+Template mix after (19 drafts): zoning 19, plant 17, budget round 17, rival 2, flood 1; the budget round was needed in 17 (no other third template qualified). Before: zoning 29, budget round 17, plant 11. Widening costs about 40% more (more months scanned, a frame per candidate each month, one more fork): in Node WASM (about ×3.5 on this machine) a small world's audition would be about 3.7 to 5 s against A8's 2.8 to 3.5 s, a medium world's about 6.5 to 8 s against 4.9 to 5.8 s. The world (the names) changed between the two runs: the "before" worlds are the old ones.
 
 The worlds open further on, since a third template is waited for: before, 18 of 19 drafts repeated a template.
 
 ## Not done, and open
 
-- The scan (and its frames) is one worker message; with the longer look it takes up to SCAN_MAX. It could step a month a message.
+- The scan (and its frames) is one worker message; with the longer look it takes up to 0.5 s native in a small world and 1 s in a medium one (before, 0.24 s). It could step a month a message.
 - One small world in 19 has only two templates within 36 months (zoning and the budget round): it drafts two papers. The owner asked for three always; nothing else is raised there in three years.
 - No race is open as play begins in any of 16 small, 8 medium and 8 large worlds probed, nor in 36 drafted openings: the start-up cost the brief names was not found in today's worlds; the work is off the path for the worlds where it is.
 - The career card does not yet share the papers' style (the queue's last clause).
