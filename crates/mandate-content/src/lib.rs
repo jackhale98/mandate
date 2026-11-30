@@ -29,7 +29,7 @@ pub mod visits;
 #[cfg(feature = "embedded")]
 pub mod embedded;
 
-pub use bundle::{ContentBundle, Source, load};
+pub use bundle::{ContentBundle, Source, load, load_trusted};
 pub use condition::{Condition, HeardSubject, WaterFeature};
 pub use media::*;
 pub use narrative::*;

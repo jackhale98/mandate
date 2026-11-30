@@ -1079,7 +1079,9 @@ impl ExchangeParams {
                 .get_mut(part)
                 .ok_or_else(|| format!("`{path}` names no constant"))?;
         }
-        serde_json::from_value(root).map_err(|e| format!("`{path}`: {e}"))
+        // From text, as the pack reads it, not `from_value`: one compiled
+        // reader per type (the engine's download size, M6_CHECKLIST note 28).
+        serde_json::from_str(&root.to_string()).map_err(|e| format!("`{path}`: {e}"))
     }
 
     /// The worries the table names that the pack does not have: no error

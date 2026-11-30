@@ -201,10 +201,19 @@ pub fn decode_with_log(bytes: &[u8]) -> Result<(State, Option<RunLog>, SaveMeta)
     if StableHash::of_bytes(&payload).hex() != meta.payload_hash {
         return Err(SaveError::Integrity);
     }
-    let value: serde_json::Value =
-        serde_json::from_slice(&payload).map_err(|e| SaveError::Data(e.to_string()))?;
-    let value = migrate(version, value)?;
-    let p: Payload = serde_json::from_value(value).map_err(|e| SaveError::Data(e.to_string()))?;
+    let text = std::str::from_utf8(&payload).map_err(|e| SaveError::Data(e.to_string()))?;
+    // The state is read from text, never with `from_value`: the content is
+    // parsed from text too, so the types the two share are compiled once
+    // (the engine's download size, M6_CHECKLIST note 28). A migrated save
+    // is written back to text first; numbers round-trip exactly.
+    let p: Payload = if version == SAVE_FORMAT_VERSION {
+        serde_json::from_str(text)
+    } else {
+        let value: serde_json::Value =
+            serde_json::from_str(text).map_err(|e| SaveError::Data(e.to_string()))?;
+        serde_json::from_str(&migrate(version, value)?.to_string())
+    }
+    .map_err(|e| SaveError::Data(e.to_string()))?;
     Ok((p.state, p.log, meta))
 }
 
@@ -529,11 +538,12 @@ fn knowledge_ledger(mut value: serde_json::Value) -> Result<serde_json::Value, S
 /// and every neighbourhood hit as hard as its town's average.
 fn hazard_exposure(mut value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     use serde_json::Value;
-    let world: mandate_sim::world::World = serde_json::from_value(
-        value
+    // From text, not `from_value` (see `decode_with_log`).
+    let world: mandate_sim::world::World = serde_json::from_str(
+        &value
             .pointer("/state/world")
-            .cloned()
-            .ok_or(SaveError::Malformed)?,
+            .ok_or(SaveError::Malformed)?
+            .to_string(),
     )
     .map_err(|e| SaveError::Data(e.to_string()))?;
     let exposure = mandate_sim::environment::exposure::from_profile(&world);

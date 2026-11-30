@@ -16,3 +16,7 @@ wasm-bindgen "$WASM" --out-dir "$NODE_OUT" --target nodejs
 # Keep only what the app imports.
 rm -f web/src/engine/pkg/package.json
 ls -la web/src/engine/pkg
+# The size the app precaches and downloads; CI holds it to a budget
+# (docs/development/TEST_STRATEGY.md, "Engine download size").
+WEB_WASM=web/src/engine/pkg/mandate_wasm_bg.wasm
+echo "engine: $(wc -c < "$WEB_WASM") bytes raw, $(gzip -9c "$WEB_WASM" | wc -c) bytes gzipped"

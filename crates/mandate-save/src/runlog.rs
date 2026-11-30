@@ -423,18 +423,17 @@ pub fn command_json(c: &Command) -> serde_json::Value {
     }
 }
 
-/// Read a command written by `command_json`.
+/// Read a command written by `command_json`. From text, not `from_value`:
+/// the engine reads commands from text already, so each command type is
+/// compiled once (the engine's download size, M6_CHECKLIST note 28).
 pub fn command_from_json(v: serde_json::Value) -> Result<Command, String> {
     if v.get("type").and_then(serde_json::Value::as_str) == Some("player") {
-        let p = v
-            .get("player")
-            .cloned()
-            .ok_or("a player command without `player`")?;
-        return serde_json::from_value(p)
+        let p = v.get("player").ok_or("a player command without `player`")?;
+        return serde_json::from_str(&p.to_string())
             .map(Command::Player)
             .map_err(|e| e.to_string());
     }
-    serde_json::from_value(v).map_err(|e| e.to_string())
+    serde_json::from_str(&v.to_string()).map_err(|e| e.to_string())
 }
 
 /// A command for a log entry, for display.

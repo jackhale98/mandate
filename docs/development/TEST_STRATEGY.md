@@ -194,3 +194,21 @@ Output is JSON; the exit status is non-zero when anything differs.
 When the bug is found, keep the report (or a smaller one that shows it) as a replay fixture (§1, "Replay regression"). `web/e2e/report.spec.ts` plays a few turns, saves a report, replays it through the WASM build (and natively with `MANDATE_CLI=<path to mandate-cli>`), and checks that a tampered command is found at its turn; `mandate-cli`'s `replay` tests and `mandate-save/tests/runlog.rs` do the same natively.
 
 **The designer page's browser test is opt-in.** Run it with `MANDATE_DEV_E2E=1 npx playwright test e2e/designer.spec.ts`. CI skips it, because spawning Vite's dev server is unreliable on runners. The engine's explanations (`crates/mandate-cli/tests/explain.rs`) and the tree view (web unit tests) are covered in CI.
+
+## Engine download size
+The game downloads and precaches one WASM engine (`web/src/engine/pkg/mandate_wasm_bg.wasm`, names stripped). **Budget: 9.25 MiB (9,699,328 bytes) raw**, enforced twice with the same number: the CI wasm job's "Engine size budget" step fails above it and prints raw and gzipped sizes (also in the job summary), and `maximumFileSizeToCacheInBytes` in `web/vite.config.ts` stops precaching anything larger. `scripts/build-wasm.sh` prints both sizes on every build. Raise the budget and the guard together, in a commit that says what grew and why it must ship.
+
+Measured 2026-11-25 (M6_CHECKLIST note 28), gzip at level 9, turn time = one `end_turn` for seed 777, medium, 60 turns, in node:
+
+| Build | Raw | Gzipped | Turn | Note |
+|---|---|---|---|---|
+| Before (all `s`) | 10,583,418 | 2,547,691 | 115 ms | engine start 170 ms |
+| Validator out of the game, saves read from text | 10,049,533 | 2,392,087 | 115 ms | engine start 13 ms |
+| `z` everywhere (rejected) | 8,932,204 | 2,070,612 | 225 ms | new game 4.2 s against 2.4 s |
+| `3` everywhere (rejected) | 11,888,016 | 3,242,129 | 70 ms | |
+| `wasm-opt -Os` after bindgen (rejected) | 9,226,659 | 2,581,956 | 113 ms | gzipped grows; a build tool more |
+| **Shipped:** content, save, protocol, wasm at `z`; sim, core, worldgen at `s` | **9,229,854** | **2,242,303** | 117 ms | views +4%, save load 410 to 305 ms |
+
+What the size is made of (twiggy on a build that keeps names): serde deserialisation is about half of the code (4.4 MB: content read from the embedded JSONC, saves, commands; internally tagged enums add a second, format-independent copy for the types under them), the embedded pack's text is 1.2 MB of data, stable sorts about 0.6 MB (one driftsort per element type and comparator), serialisation 0.4 MB, the simulation itself under 1 MB. No lab, grader, audit, calibration, doctor or bot code reaches the game's build: those live in `mandate-cli`, `mandate_sim::explain` is behind `explain` and the dev queries behind `dev-tools`. The shipped engine loads the embedded pack with `mandate_content::load_trusted` (no `validate_bundle`; `content validate` and the tests check those bytes); a `dev-tools` build validates.
+
+To see what grew: `cargo install twiggy`, build with `scripts/build-wasm.sh`, run `wasm-bindgen` on the cargo output without `--remove-name-section`, then `twiggy top -n 40` and `twiggy dominators -d 6 -r 20` on it, and compare with the figures above. A new serde entry point (`from_value`, `from_slice`, a second reader for a type already read from text) or a new tagged enum is the usual cause.

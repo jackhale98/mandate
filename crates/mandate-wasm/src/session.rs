@@ -133,7 +133,14 @@ impl Session {
     /// Load the embedded content pack.
     pub fn new() -> Result<Self, String> {
         let sources = mandate_content::embedded::sources();
-        let (content, _warnings) = mandate_content::load(&sources).map_err(|issues| {
+        // The shipped engine skips the validator: the embedded pack is the
+        // one `content validate` and the tests checked (note 28). A
+        // `dev-tools` build, for editing the pack, still validates it.
+        #[cfg(feature = "dev-tools")]
+        let loaded = mandate_content::load(&sources);
+        #[cfg(not(feature = "dev-tools"))]
+        let loaded = mandate_content::load_trusted(&sources);
+        let (content, _warnings) = loaded.map_err(|issues| {
             issues
                 .iter()
                 .map(|i| i.to_string())
