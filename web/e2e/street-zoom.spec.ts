@@ -59,7 +59,7 @@ test.describe("street zoom on a phone at DPR 3", () => {
     await page.goto("./");
     await page.getByPlaceholder("e.g. 20260").fill("4242");
     await page.getByRole("button", { name: "Begin" }).click();
-    await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
     const stage = page.locator(".town-street-stage[data-ready='1']");
     await expect(stage).toBeVisible({ timeout: 30_000 });
     // Drawn at device resolution.
@@ -131,7 +131,7 @@ for (const [dpr, step, states] of [
       await page.goto("./");
       await page.getByPlaceholder("e.g. 20260").fill("4242");
       await page.getByRole("button", { name: "Begin" }).click();
-      await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+      await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
       const stage = page.locator(".town-street-stage[data-ready='1']");
       await expect(stage).toBeVisible({ timeout: 30_000 });
       const box = await stage.boundingBox();

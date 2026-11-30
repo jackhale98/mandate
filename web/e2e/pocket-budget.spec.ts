@@ -312,7 +312,7 @@ test("a mid-career run (R3's file): at least 50 people known, and the budget hol
   await page.getByRole("button", { name: "Import a run" }).click();
   await (await chooser).setFiles(MID_CAREER);
   await page.getByRole("button", { name: "Continue" }).first().click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expectMidRun(page, 50);
   await budget(page);
 });

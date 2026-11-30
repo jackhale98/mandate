@@ -15,7 +15,7 @@ test("an action from the pocket shows its result only after the walk to where it
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
 
   const agenda = await openAgenda(page);

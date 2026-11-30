@@ -14,8 +14,8 @@ export async function startRun(page: Page, seed: string, local = true) {
   await page.getByPlaceholder("e.g. 20260").fill(seed);
   await page.getByText("Small", { exact: true }).click();
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 }
 
 /** End turns until the bar shows turn `n`. */

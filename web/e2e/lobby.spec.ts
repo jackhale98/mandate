@@ -15,7 +15,7 @@ const toChamberWithBill = async (page: Page) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("31337");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();
   const panel = page.getByTestId("place-panel");

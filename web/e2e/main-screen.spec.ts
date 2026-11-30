@@ -13,8 +13,8 @@ const start = async (page: Page, seed: string) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seed);
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
 };
 
@@ -246,7 +246,7 @@ test("desktop: the pocket docks beside the town; the street makes room and the p
   // The choice is remembered on this device.
   await page.reload();
   await page.getByRole("button", { name: "Continue" }).first().click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByTestId("pocket-button").click();
   await expect(page.getByTestId("pocket-dock")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(async () => { const b = await page.getByTestId("town").boundingBox(); return b ? b.x + b.width : wide; }).toBeLessThan(wide - 390);

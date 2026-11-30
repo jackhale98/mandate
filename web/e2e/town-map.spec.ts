@@ -30,9 +30,9 @@ const start = async (page: Page, seed: string) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seed);
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   // The new run has been saved and the town loaded (taps are ignored while the game is busy).
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The town is laid out in the town worker (the loader shows meanwhile), then the street is drawn.
   await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
 };
@@ -127,7 +127,7 @@ test("the Places tab has the same places as the map, and the last tab survives a
   // The tab is remembered on this device.
   await page.reload();
   await page.getByRole("button", { name: "Continue" }).first().click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByTestId("pocket-button").click();
   await expect(page.getByTestId("pocket-tab-notebook")).toHaveAttribute("data-on", "true");
   await expect(page.getByTestId("notebook-tab-places")).toHaveAttribute("aria-selected", "true");

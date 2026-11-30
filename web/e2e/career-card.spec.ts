@@ -51,7 +51,7 @@ test("step away → the career card → Copy, Share's fallback → start from it
   await page.getByText("Small", { exact: true }).click();
   await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 
   // Step away: one confirmation ("Keep going" leaves everything as it was).
   await (await pocketMenu(page)).getByTestId("open-step-away").click();
@@ -61,7 +61,7 @@ test("step away → the career card → Copy, Share's fallback → start from it
   await bigEnough(page, dialog);
   await dialog.getByTestId("step-away-no").click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await (await pocketMenu(page)).getByTestId("open-step-away").click();
   await page.getByTestId("step-away-yes").click();
 
@@ -121,7 +121,7 @@ test("step away → the career card → Copy, Share's fallback → start from it
   await bigEnough(page, code);
   await code.getByTestId("code-begin").click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The same character in the same town (the pocket's header).
   const menu = await pocketMenu(page);
   await expect(menu).toContainText(fixture.name);

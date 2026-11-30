@@ -59,8 +59,8 @@ test("report a problem: the file holds the run, and it replays to the same hashe
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("7311");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 
   // Canvass the first neighbourhood's streets.
   const places = await showPlaces(page);

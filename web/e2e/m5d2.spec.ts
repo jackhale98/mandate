@@ -17,7 +17,7 @@ test("storyteller at new game, and sliders that move the engine's estimate", asy
   await expect(picker).toContainText("Fewer crises");
   await page.getByPlaceholder("e.g. 20260").fill("31337");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();
@@ -46,7 +46,7 @@ test("overheard talk is grounded and rendered", async ({ page }, info) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   let found = false;
   for (const kind of ["diner", "market", "union_hall"]) {

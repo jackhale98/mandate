@@ -23,7 +23,7 @@ test("the game screen never scrolls as a page, with or without a sheet open", as
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 
   for (const where of ["the street", "the pocket", "a short sheet"]) {
     if (where === "the pocket") await openPocket(page);

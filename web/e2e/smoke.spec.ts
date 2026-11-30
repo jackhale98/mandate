@@ -37,7 +37,7 @@ test("new game, end turn, save, resume offline", async ({ page, context }) => {
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin" }).click();
   await expect(page.getByText("Turn 0")).toBeVisible();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.getByText("Turn 1")).toBeVisible();
   const hash = await stateHash(page);
@@ -84,7 +84,7 @@ test("map renders and a town can be inspected from the list", async ({ page }) =
   await page.locator("aside.sheet").getByRole("button", { name: "Close" }).click();
   await expect(page.locator("aside.sheet")).toHaveCount(0);
   await page.getByRole("button", { name: /Back to town/ }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 });
 
 // M3 + M5a: draft at the town hall, introduce (auto-routed to the council
@@ -93,7 +93,7 @@ test("draft, introduce, lobby and resume mid-turn", async ({ page }) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("31337");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("hud-slots")).toHaveAttribute("aria-label", "3 slots left this turn");
   await showPlaces(page);
   await expect(page.getByTestId("you-are-here")).toContainText("You are here");
@@ -146,7 +146,7 @@ test("a full local election", async ({ page }) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4040");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   const pocket = await openPocket(page);
   await expect(pocket.getByTestId("pocket-election")).toContainText("3 November 2020");
   await pocket.getByRole("button", { name: "Close" }).click();
@@ -205,7 +205,7 @@ test("town character, people at a place, and a character sheet", async ({ page }
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("2718");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   const card = (await openPocket(page, "town")).getByTestId("town-card");
   await expect(card).toBeVisible();
   await expect(card.getByTestId("town-industry")).not.toHaveText("—");

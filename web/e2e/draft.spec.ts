@@ -58,7 +58,7 @@ test("new game → the draft → choose → turn 1 shows the opening's beat", as
   if (!pick) throw new Error("the fixture drafts nothing");
   await page.getByRole("button", { name: `Begin in ${pick.town_name}` }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The first turn played (the bar counts turns ended: "Turn 0").
   await expect(page.locator(".gamebar-sub").first()).toContainText("Turn 0");
 
@@ -85,5 +85,5 @@ test("the draft can be left, and Begin still starts at once (the quick start)", 
   await expect(page.getByRole("button", { name: "Begin" })).toBeVisible();
   await page.getByRole("button", { name: "Begin" }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 });

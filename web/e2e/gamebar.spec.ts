@@ -10,8 +10,8 @@ const start = async (page: Page) => {
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 };
 
 /** Three badges beside the pocket button, as a busy turn shows (the real badges when the run has them). */

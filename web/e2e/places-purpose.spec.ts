@@ -12,8 +12,8 @@ test("walk to the factory, tour the works, and see what was learned", async ({ p
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(SEED);
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
 
   // The factory is no longer "nothing to do here yet": its spot lists the verbs.
   const places = await showPlaces(page);

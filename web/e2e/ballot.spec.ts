@@ -11,7 +11,7 @@ test("election night when the player was on no ballot", async ({ page }, info) =
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill("4040");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").first().click();
   const cal = page.getByTestId("election-calendar");

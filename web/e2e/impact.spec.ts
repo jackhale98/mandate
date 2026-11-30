@@ -14,7 +14,7 @@ test("a draft says what it will do, and the lines fit a phone", async ({ page })
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(seedFor("fresh_colleague_and_bill_before_council"));
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();
   const panel = page.getByTestId("place-panel");

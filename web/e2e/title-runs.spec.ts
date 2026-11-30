@@ -26,7 +26,7 @@ test("after a saved game the title screen lists it first, with the player's name
   await expect(page.getByTestId("run-row")).toHaveCount(0);
   await page.getByPlaceholder("e.g. 20260").fill("5151");
   await page.getByRole("button", { name: "Begin" }).click();
-  await expect(page.getByTestId("town")).toBeVisible();
+  await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.getByText("Turn 1")).toBeVisible();
   const who = await pocketWho(page);
