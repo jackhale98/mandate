@@ -286,9 +286,11 @@
       ],
       "trigger": {
         "any": [
-          { "type": "concern", "concern": "concern.services", "top": 3 },
-          { "type": "hood_concern", "slot": "hood", "concern": "concern.services", "top": 3 },
-          { "type": "indicator", "indicator": "service_shortfall", "min": 0.05 },
+          // The clinic's worry is schools and health (DEC-106): the
+          // services worry leaves the Health line out.
+          { "type": "concern", "concern": "concern.schools_health", "top": 3 },
+          { "type": "hood_concern", "slot": "hood", "concern": "concern.schools_health", "top": 3 },
+          { "type": "indicator", "indicator": "care_shortfall", "min": 0.05 },
         ],
         "reason_key": "reason-clinic-hours",
       },
