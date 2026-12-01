@@ -4,6 +4,12 @@
 // visit beat is begun) and asks the engine for the view again. What it keeps
 // of its own is what it showed: the prompt each round was put with and the
 // line the player chose, so the reaction can be said with the same words.
+//
+// The plain list (quick mode's form of a scene, §7.3) follows the device's
+// Settings: with quick mode on, or less motion asked for (by the device or by
+// Settings), a scene opens as the plain list. The scene's own switch overrides
+// that for the scene it is flipped in, for the visit. Presentation only, kept
+// on this device; nothing reaches the engine.
 import { create } from "zustand";
 import { engine, expectKind } from "../../engine/client";
 import type { ArcSceneView } from "../../engine/protocol/ArcSceneView";
@@ -11,6 +17,7 @@ import type { CommandDto } from "../../engine/protocol/CommandDto";
 import type { SceneOptionView } from "../../engine/protocol/SceneOptionView";
 import type { TextView } from "../../engine/protocol/TextView";
 import { useGame } from "../../state/gameStore";
+import { type MotionPref, systemReducedMotion, useSettings } from "../../state/settings";
 
 /** What was on screen when a round was answered. */
 export interface Said {
@@ -18,22 +25,20 @@ export interface Said {
   option: SceneOptionView;
 }
 
-const PLAIN_KEY = "mandate.scene.plain";
+/** A scene's own key: its run and its beat. */
+export const sceneKey = (o: { arc: number; beat: string }) => `${o.arc}:${o.beat}`;
 
-function readPlain(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(PLAIN_KEY) === "1";
-  } catch {
-    return false;
-  }
+/** How a scene opens unless its own switch says otherwise: the plain list in quick mode or with less motion. */
+export function plainByDefault(quickMode: boolean, motion: MotionPref): boolean {
+  return quickMode || (motion === "system" ? systemReducedMotion() : motion === "reduce");
 }
 
 interface SceneState {
   /** The scene open, by its run and `<stage>.<beat>`. */
   open: { arc: number; beat: string } | null;
   view: ArcSceneView | null;
-  /** Quick mode: the scene as a plain list (§7.3). Remembered on this device. */
-  plain: boolean;
+  /** The scenes whose own switch was flipped this visit (by `sceneKey`): true for the plain list, false for the stage. */
+  plainFor: Record<string, boolean>;
   /** Each round answered, as it was shown (by round number). */
   said: Record<number, Said>;
   /** Open a scene (from Today or the arc's sheet): the sheets over it give way. */
@@ -45,6 +50,7 @@ interface SceneState {
   /** Walk out: the rounds left are forfeited. */
   leave(): Promise<void>;
   close(): void;
+  /** The open scene's own switch: overrides the Settings for that scene. */
   setPlain(plain: boolean): void;
 }
 
@@ -68,7 +74,7 @@ export const useScene = create<SceneState>((set, get) => {
   return {
     open: null,
     view: null,
-    plain: readPlain(),
+    plainFor: {},
     said: {},
 
     async openScene(arc, beat) {
@@ -116,12 +122,16 @@ export const useScene = create<SceneState>((set, get) => {
     },
 
     setPlain(plain) {
-      try {
-        globalThis.localStorage?.setItem(PLAIN_KEY, plain ? "1" : "0");
-      } catch {
-        // A private window: the choice lasts the session.
-      }
-      set({ plain });
+      const o = get().open;
+      if (o) set({ plainFor: { ...get().plainFor, [sceneKey(o)]: plain } });
     },
   };
 });
+
+/** Whether the open scene shows as the plain list: its own switch if flipped, else the Settings (quick mode, motion). */
+export function usePlain(): boolean {
+  const quick = useGame((s) => s.quickMode);
+  const motion = useSettings((s) => s.motion);
+  const own = useScene((s) => (s.open ? s.plainFor[sceneKey(s.open)] : undefined));
+  return own ?? plainByDefault(quick, motion);
+}

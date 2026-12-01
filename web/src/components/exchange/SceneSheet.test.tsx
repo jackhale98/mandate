@@ -11,16 +11,19 @@ import type { ArcSceneView } from "../../engine/protocol/ArcSceneView";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { useGame } from "../../state/gameStore";
 import { SceneSheet } from "./SceneSheet";
-import { useScene } from "./sceneStore";
+import { useSettings } from "../../state/settings";
+import { sceneKey, useScene } from "./sceneStore";
 import { arrows } from "./sceneText";
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../fixtures/exchange");
 const load = (name: string) => JSON.parse(readFileSync(path.join(dir, `${name}.json`), "utf8")) as ArcSceneView;
 
-function setup(v: ArcSceneView, plain = false) {
+/** The scene on screen; `plain` is the scene's own switch ("settings": left unflipped, the Settings decide). */
+function setup(v: ArcSceneView, plain: boolean | "settings" = false) {
   const calls = { begin: vi.fn(() => Promise.resolve()), say: vi.fn(() => Promise.resolve()), leave: vi.fn(() => Promise.resolve()), close: vi.fn() };
   useGame.setState({ tr: englishTranslator(), busy: false });
-  useScene.setState({ open: { arc: v.arc, beat: v.beat }, view: v, plain, said: {}, ...calls });
+  const plainFor = plain === "settings" ? {} : { [sceneKey(v)]: plain };
+  useScene.setState({ open: { arc: v.arc, beat: v.beat }, view: v, plainFor, said: {}, ...calls });
   render(<SceneSheet />);
   return calls;
 }
@@ -137,5 +140,41 @@ describe("the scene's screen", () => {
     expect(screen.getByTestId("scene-prompt").textContent).toContain(v.other?.name ?? "");
     // Tags are written out.
     expect(scene.textContent).toMatch(/Lands|Costs you|Barely moves|Not known how/);
+  });
+
+  describe("the plain list follows the device's Settings", () => {
+    afterEach(() => {
+      useGame.setState({ quickMode: false });
+      useSettings.setState({ motion: "system" });
+    });
+
+    it("opens as the plain list in quick mode or with reduced motion, staged otherwise", () => {
+      const v = load("round");
+      useGame.setState({ quickMode: false });
+      useSettings.setState({ motion: "full" });
+      setup(v, "settings");
+      expect(screen.getByTestId("scene").dataset.mode).toBe("stage");
+      act(() => useGame.setState({ quickMode: true }));
+      expect(screen.getByTestId("scene").dataset.mode).toBe("plain");
+      act(() => {
+        useGame.setState({ quickMode: false });
+        useSettings.setState({ motion: "reduce" });
+      });
+      expect(screen.getByTestId("scene").dataset.mode).toBe("plain");
+    });
+
+    it("the scene's own switch overrides the Settings for that scene only", () => {
+      const v = load("round");
+      useSettings.setState({ motion: "reduce" });
+      setup(v, "settings");
+      const scene = screen.getByTestId("scene");
+      expect(scene.dataset.mode).toBe("plain");
+      fireEvent.click(screen.getByTestId("scene-plain-toggle"));
+      expect(screen.getByTestId("scene").dataset.mode).toBe("stage");
+      expect(useScene.getState().plainFor).toEqual({ [sceneKey(v)]: false });
+      // Another scene still follows the Settings.
+      act(() => useScene.setState({ open: { arc: v.arc + 1, beat: v.beat } }));
+      expect(screen.getByTestId("scene").dataset.mode).toBe("plain");
+    });
   });
 });
