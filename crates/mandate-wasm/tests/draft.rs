@@ -442,7 +442,7 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
         "{openings} openings drafted; worlds with none: {empty:?}; drafts of three {}, of two {}; {mix:?}",
         sizes[3], sizes[2]
     );
-    // Never fewer than two: 17 of 19 worlds draft three (2026-11-30).
+    // Never fewer than two: 19 of 19 worlds draft three since arcs batch 1 (2026-12-01; 17 of 19 on 2026-11-30).
     assert!(sizes[3] >= 15, "{sizes:?}");
     assert!(openings >= 16, "only {openings} openings in 19 worlds");
 }

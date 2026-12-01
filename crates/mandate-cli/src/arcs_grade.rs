@@ -120,6 +120,21 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "deferred",
         "needs the call to come (a creditor's bill that a yes would cost the player: in 1 of 16 worlds on 2026-11-25) and the creditor to agree to wait (opinion 20, trust 0.6 or a kept promise remembered); the lab plants the debt (`Intervention::Favour`), not the bill",
     ),
+    (
+        "arc.institution",
+        "spared",
+        "reached by the world, not a player: the town's finances recover to `rates_up` while the hall is on the list (2026-12-01, arcs batch 1)",
+    ),
+    (
+        "arc.developer",
+        "public_homes",
+        "reached by the world, not a player: an affordable-housing law comes into force while the application is open (2026-12-01, arcs batch 1)",
+    ),
+    (
+        "arc.newcomers",
+        "eased",
+        "reached by the world, not a player: vacancy recovers to 4.5% while the wait lasts (2026-12-01, arcs batch 1)",
+    ),
 ];
 
 /// The listed reason a stage or exit of a template goes unvisited.
