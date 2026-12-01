@@ -48,6 +48,7 @@ talk-place-tech_campus = the tech campus
 talk-place-regional_assembly = the regional assembly
 talk-place-parliament = parliament
 talk-place-executive_residence = the executive residence
+talk-place-club = the ground
 
 # Posts and bodies, as talk names them mid-sentence (from the constitution's
 # name keys: $office and an office's $post, talk-<office name key>; a seat's

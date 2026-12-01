@@ -1,0 +1,222 @@
+// The team (STAGED_ARCS §8 item 10): the town's club plays on a rented
+// pitch at the park, its gate falls as the young leave for work elsewhere,
+// and it will fold, or move to a bigger town that has a ground for it,
+// unless it gets a ground of its own. Almost nothing material is at stake;
+// what moves is who saw the player at a match, and who remembers which
+// side they were on.
+//
+// Raised by the town's people: a club with a crowd worth having and no
+// ground of its own (`club`: the place registry's `club` kind's
+// `attendance`, a share of the town's adults by age and class), in a town
+// losing its young (`indicator`, `young_leaving`: more 18–29s left over
+// the year than came). Never by a player's choice.
+//
+// Transitions read; beats write. The edges read the run's marks, the room's
+// arithmetic on the day (`body_support`: a ground in the budget only if
+// the members who approve it go along) and the clock. What the player can
+// push on is real: a ground opens in the town (`open`, the world applies
+// it) with a line in the next budget (`budget`, finance applies); being
+// seen at the pitch, or on the wrong side, moves recognition in the
+// district (`awareness`, the population applies), and the fans remember.
+//
+// Roles bind through live state and powers (DEC-098): the pitch the club
+// rents (the town's park), its district, a supporter who runs the club's
+// books (ally), whoever chairs it and has had an offer (opponent: a
+// business owner), a holder of the power to approve the budget (of the
+// player's party first), and another town of the region (the bigger one).
+//
+// Marks: `seen` (watched a match), `asked` (the supporter said what the
+// club needs), `lined` (a ground put in the budget, the room agreeing),
+// `backed`, `shared`, `let_go` (the player's answer), `courted` (the chair
+// went to the other town).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      // A kind of its own: the paper is about the town's own life (a club,
+      // its crowd, a Saturday afternoon), not its homes, its works, its
+      // money, its land and water, or the player's standing.
+      "id": "arc.team", "title_key": "arc-team", "kind": "town_life", "themes": ["scheme"],
+      // A town's matter: its club, its crowd and its young are a town's.
+      "tiers": ["local"], "cooldown_days": 1825,
+      "raise": [
+        { "type": "club", "ground": false, "min_crowd": 500, "max_crowd": 5000 },
+        { "type": "indicator", "indicator": "young_leaving", "min": 0.005 } ],
+      "roles": [
+        { "id": "pitch", "cast": { "type": "place", "kinds": ["park"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "pitch" } },
+        { "id": "fan", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.shopkeeper", "occupation.diner_owner", "occupation.teacher", "occupation.union_steward", "occupation.shop_steward", "occupation.resident", "occupation.park_keeper"] } },
+        { "id": "chair", "cast": { "type": "occupation",
+            "occupations": ["occupation.business_leader", "occupation.hotel_manager", "occupation.tech_founder"] } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_budget", "party": "same" } },
+        { "id": "other", "cast": { "type": "jurisdiction", "pick": "sibling" } },
+      ],
+      "facts": [
+        { "type": "club", "ground": false },
+        { "type": "body_support", "power": "approve_budget" } ],
+      "sides": { "ally": "fan", "opponent": "chair" },
+      "heat": { "start": 0.15, "floor": { "indicator": "young_leaving", "scale": 8.0 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "picture": { "role": "pitch", "caption_key": "pitch-team-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-team", "standfirst_key": "pitch-team-standfirst" },
+      "stages": [
+        // The gate is falling: the club's books do not cover the rent on
+        // the pitch, and the chair has been talking to another town.
+        { "id": "gate", "key": "arc-team-gate", "rise": 0.03, "clock": { "days": [42, 56] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-team-gate" },
+            { "id": "talk", "type": "heard", "line": "overheard.team.gate" },
+            // Being seen at a match: little cost, and the whole district
+            // notices.
+            { "id": "match", "type": "visit", "at": "pitch", "time": "half", "sets": "seen", "relief": 0.03,
+              "verb_key": "visit-arc-team-match", "outcome_key": "outcome-arc-team-match",
+              "effects": [
+                { "type": "awareness", "area": "hood", "delta": 0.08 },
+                { "type": "opinion", "role": "fan", "delta": 5 } ] },
+            // What the club needs, to someone who came to a match or whom
+            // the supporter thinks well of.
+            { "id": "books", "type": "talk", "with": "fan",
+              "choice": { "label_key": "talk-arc-team-books", "say_key": "talk-arc-team-books-say",
+                "replies": [
+                  { "key": "talk-arc-team-books-yes", "agrees": true, "sets": "asked",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "seen" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ] },
+                  { "key": "talk-arc-team-books-no" } ] } },
+            // A ground in the budget: only if the room goes along.
+            { "id": "line", "type": "talk", "with": "member",
+              "choice": { "label_key": "talk-arc-team-line", "say_key": "talk-arc-team-line-say",
+                "replies": [
+                  { "key": "talk-arc-team-line-yes", "agrees": true, "sets": "lined",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.01, "category": "social" } ] },
+                  { "key": "talk-arc-team-line-no" } ] } },
+            // With nobody from the town at the pitch, the chair goes to see
+            // the other town.
+            { "id": "courted", "type": "move", "actor": "chair", "weight": 0.35, "sets": "courted",
+              "line_key": "skip-item-arc-team-courted",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "seen", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [ { "to": "season", "clock_within_days": 0 } ] },
+
+        // The turn: the last home match of the season, and the town has to
+        // say where it stands before the chair signs anything.
+        { "id": "season", "key": "arc-team-season", "climax": true, "rise": 0.03, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.team_ground", "weight": "climax",
+              "on": {
+                "ground": { "sets": "backed", "heat": -0.1, "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.01, "category": "social" } ] },
+                "share": { "sets": "shared", "heat": -0.05 },
+                "let_go": { "sets": "let_go", "heat": 0.05 },
+                "lapse": { "heat": 0.05 } } },
+            { "id": "line", "type": "talk", "with": "member",
+              "when": [ { "type": "arc_mark", "mark": "lined", "is": false } ],
+              "choice": { "label_key": "talk-arc-team-line", "say_key": "talk-arc-team-line-say",
+                "replies": [
+                  { "key": "talk-arc-team-line-yes", "agrees": true, "sets": "lined",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.01, "category": "social" } ] },
+                  { "key": "talk-arc-team-line-no" } ] } },
+            { "id": "match", "type": "visit", "at": "pitch", "time": "half", "sets": "seen", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "seen", "is": false } ],
+              "verb_key": "visit-arc-team-match", "outcome_key": "outcome-arc-team-match",
+              "effects": [
+                { "type": "awareness", "area": "hood", "delta": 0.08 },
+                { "type": "opinion", "role": "fan", "delta": 5 } ] },
+          ],
+          "next": [
+            { "to": "home", "when": [ { "type": "arc_mark", "mark": "lined" } ] },
+            { "to": "home", "when": [ { "type": "arc_mark", "mark": "backed" },
+                { "type": "body_support", "power": "approve_budget", "min": 0.5 } ] },
+            // Backed without the room: the school lends its field for now.
+            { "to": "lodgers", "when": [ { "type": "any", "of": [
+                { "type": "arc_mark", "mark": "backed" }, { "type": "arc_mark", "mark": "shared" } ] } ] },
+            { "to": "moved", "when": [ { "type": "any", "of": [
+                { "type": "arc_mark", "mark": "courted" }, { "type": "arc_mark", "mark": "let_go" } ] } ],
+              "clock_within_days": 0 },
+            { "to": "folded", "clock_within_days": 0 } ] },
+
+        // A ground of its own on the edge of town, in next year's budget.
+        { "id": "home", "key": "arc-team-home",
+          "exit": { "headline_key": "headline-arc-team-home", "legacy_key": "legacy-arc-team-home", "effects": [
+            { "type": "open", "kind": "club", "at": "hood" },
+            { "type": "approval", "area": "hood", "delta": 0.02, "classes": [0, 1] },
+            { "type": "awareness", "area": "hood", "delta": 0.1 },
+            { "type": "record", "delta": 0.02 },
+            { "type": "opinion", "role": "fan", "delta": 10, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "asked" } ], "type": "opinion", "role": "fan", "delta": 2 },
+            { "type": "opinion", "role": "chair", "delta": 4 } ] } },
+        // The school lends its field: the club stays, for now.
+        { "id": "lodgers", "key": "arc-team-lodgers",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005, "classes": [0, 1] },
+            { "type": "awareness", "area": "hood", "delta": 0.03 },
+            { "type": "opinion", "role": "fan", "delta": 3 } ] } },
+        // The club moves to the other town, which gives it a ground.
+        { "id": "moved", "key": "arc-team-moved",
+          "exit": { "headline_key": "headline-arc-team-moved", "effects": [
+            { "type": "open", "kind": "club", "at": "other" },
+            { "type": "approval", "area": "hood", "delta": -0.02, "classes": [0, 1] },
+            // Seen on the wrong side: everyone knows the name now.
+            { "when": [ { "type": "arc_mark", "mark": "let_go" } ], "type": "awareness", "area": "hood", "delta": 0.08 },
+            { "when": [ { "type": "arc_mark", "mark": "let_go" } ], "type": "approval", "area": "hood", "delta": -0.03, "classes": [0, 1] },
+            { "when": [ { "type": "arc_mark", "mark": "let_go" } ], "type": "opinion", "role": "fan", "delta": -12, "memory": "stood_against_me" },
+            { "unless": [ { "type": "arc_mark", "mark": "seen" } ], "type": "opinion", "role": "fan", "delta": -6, "memory": "ignored_me" },
+            { "type": "opinion", "role": "chair", "delta": 4 } ] } },
+        // The club folds: no ground, no crowd to pay for one.
+        { "id": "folded", "key": "arc-team-folded",
+          "exit": { "headline_key": "headline-arc-team-folded", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.02, "classes": [0, 1] },
+            { "when": [ { "type": "arc_mark", "mark": "let_go" } ], "type": "awareness", "area": "hood", "delta": 0.06 },
+            { "when": [ { "type": "arc_mark", "mark": "let_go" } ], "type": "opinion", "role": "fan", "delta": -12, "memory": "stood_against_me" },
+            { "unless": [ { "type": "arc_mark", "mark": "seen" } ], "type": "opinion", "role": "fan", "delta": -8, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  // Where the town stands on the club's ground.
+  "dilemmas": [
+    {
+      "id": "dilemma.team_ground", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-team-ground", "situation_key": "dilemma-team-ground-situation",
+      "roles": [
+        { "id": "fan", "cast": { "type": "occupation", "occupations": ["occupation.shopkeeper", "occupation.diner_owner", "occupation.teacher", "occupation.union_steward", "occupation.shop_steward", "occupation.resident", "occupation.park_keeper"] } },
+        { "id": "chair", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.hotel_manager", "occupation.tech_founder"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.team_ground",
+      "options": [
+        { "id": "ground", "label_key": "dilemma-team-ground-ground", "aftermath_key": "dilemma-team-ground-ground-after",
+          "effects": [
+            { "type": "opinion", "role": "fan", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "chair", "delta": -2 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "share", "label_key": "dilemma-team-ground-share", "aftermath_key": "dilemma-team-ground-share-after",
+          "effects": [
+            { "type": "opinion", "role": "fan", "delta": 3 },
+            { "type": "opinion", "role": "chair", "delta": -1 } ] },
+        { "id": "let_go", "label_key": "dilemma-team-ground-let-go", "aftermath_key": "dilemma-team-ground-let-go-after",
+          "effects": [
+            { "type": "opinion", "role": "fan", "delta": -10, "memory": "stood_against_me" },
+            { "type": "opinion", "role": "chair", "delta": 6 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-team-ground-lapse", "aftermath_key": "dilemma-team-ground-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "fan", "delta": -4, "memory": "ignored_me" },
+            { "type": "opinion", "role": "chair", "delta": 2 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.team_ground", "place": { "type": "kind", "kind": "park" },
+      "beats": [ { "speaker": "fan", "line": "scene-team-ground-fan" } ] },
+  ],
+
+  // Heard in the district while the club's future is open.
+  "overheard": [
+    { "id": "overheard.team.gate", "key": "heard-team-gate", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.team", "stages": ["gate", "season"], "here": "hood" } ] },
+  ],
+}

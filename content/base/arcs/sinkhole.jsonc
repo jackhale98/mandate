@@ -1,0 +1,207 @@
+// The sinkhole (STAGED_ARCS §8 item 9): a street over the old workings of
+// a closed mine or quarry drops in the night. There is no warning stage:
+// the ground gives way, and the arc is the trail back to the works whose
+// galleries ran under the street, and whether the street is moved.
+//
+// Raised by the environment: subsidence (`disaster`, `subsidence`) is a
+// hazard keyed to a town's extraction history (its closed works dug into
+// the ground, `environment::workings`), not to its terrain. It falls on
+// the district over the most recently closed works and nowhere else, and
+// those whose homes went stay elsewhere for a while (`displaced`).
+//
+// Transitions read; beats write. The edges read the run's marks, its heat
+// and the clock. What the player can push on is real: repairs in the
+// district run faster (`recovery`, the environment applies) when the street
+// is filled or rebuilt, and moving it costs the town a line in its next
+// budget (`budget`, finance applies) unless the trail reached the works'
+// owners first; left as it is, those still away leave for good
+// (`displacement`).
+//
+// Roles bind through live state (DEC-098): the district the ground gave
+// way in, the closed works over whose galleries it lies (`workings`), a
+// resident out of their home there (ally), someone who worked the seam
+// and knows where the galleries ran, whoever proposes the budget
+// (opponent: the hole filled and the street open, cheaply), and the tier
+// above (which keeps the old plans).
+//
+// Marks: `at_cordon` (an afternoon at the cordon), `heard` (the resident
+// said what the street needs), `traced` (the old hand said where the
+// galleries ran and whose they were), `moved`, `filled` (the player's
+// answer), `letters` (the street wrote to the paper).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.sinkhole", "title_key": "arc-sinkhole", "kind": "hazard", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the ground and the works are a town's.
+      "tiers": ["local"], "cooldown_days": 1095,
+      "raise": [ { "type": "disaster", "hazard": "subsidence", "within_months": 1 } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_exposed", "hazard": "subsidence" } },
+        { "id": "works", "cast": { "type": "workings" } },
+        { "id": "resident", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.resident", "occupation.teacher", "occupation.nurse", "occupation.shopkeeper", "occupation.organiser", "occupation.clergy"] } },
+        { "id": "hand", "optional": true, "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.retiree", "occupation.union_steward", "occupation.shop_steward", "occupation.farmhand"] } },
+        { "id": "official", "optional": true, "cast": { "type": "post", "power": "propose_budget" } },
+        { "id": "above", "cast": { "type": "jurisdiction", "pick": "parent" } },
+      ],
+      // A street that sent nobody from their home is no story.
+      "given": [ { "type": "displaced", "slot": "hood", "min": 0.001 } ],
+      "facts": [
+        { "type": "plant", "slot": "works", "status": ["closed"] },
+        { "type": "displaced", "slot": "hood" } ],
+      "sides": { "ally": "resident", "opponent": "official" },
+      "heat": { "start": 0.3, "floor": { "indicator": "recent_disaster", "scale": 0.4 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "picture": { "role": "hood", "caption_key": "pitch-sinkhole-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-sinkhole", "standfirst_key": "pitch-sinkhole-standfirst" },
+      "stages": [
+        // The night it went: a cordon, a hole where a road was, and the
+        // question of whose ground it is. Asking now is cheap.
+        { "id": "dropped", "key": "arc-sinkhole-dropped", "rise": 0.03, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-sinkhole-dropped" },
+            { "id": "talk", "type": "heard", "line": "overheard.sinkhole.dropped" },
+            { "id": "cordon", "type": "visit", "at": "hood", "time": "half", "sets": "at_cordon", "relief": 0.05,
+              "verb_key": "visit-arc-sinkhole-cordon", "outcome_key": "outcome-arc-sinkhole-cordon",
+              "effects": [
+                { "type": "opinion", "role": "resident", "delta": 6 },
+                { "type": "awareness", "area": "hood", "delta": 0.04 },
+                { "type": "learn", "role": "hood", "level": "known" } ] },
+            // What the street needs, to anyone who asks.
+            { "id": "street", "type": "talk", "with": "resident", "sets": "heard",
+              "effects": [ { "type": "opinion", "role": "resident", "delta": 3 } ],
+              "choice": { "label_key": "talk-arc-sinkhole-street", "say_key": "talk-arc-sinkhole-street-say",
+                "replies": [ { "key": "talk-arc-sinkhole-street-yes", "agrees": true } ] } },
+            // Where the galleries ran and whose they were, to someone who
+            // came to the cordon or whom the old hand thinks well of.
+            { "id": "galleries", "type": "talk", "with": "hand",
+              "choice": { "label_key": "talk-arc-sinkhole-galleries", "say_key": "talk-arc-sinkhole-galleries-say",
+                "replies": [
+                  { "key": "talk-arc-sinkhole-galleries-yes", "agrees": true, "sets": "traced",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "at_cordon" },
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hand", "level": "detailed" } ] },
+                  { "key": "talk-arc-sinkhole-galleries-no" } ] } },
+            // With nobody from the town at the cordon, the street writes to
+            // the paper.
+            { "id": "letters", "type": "move", "actor": "resident", "weight": 0.4, "sets": "letters",
+              "line_key": "skip-item-arc-sinkhole-letters",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "at_cordon", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [ { "to": "street", "clock_within_days": 0 } ] },
+
+        // The turn: the hole is shored for now, and the street wants to
+        // know whether it is coming back. Moving it costs the town, unless
+        // the trail reached the works' owners; filling it is cheap.
+        { "id": "street", "key": "arc-sinkhole-street", "climax": true, "rise": 0.03, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "choose", "type": "decision", "dilemma": "dilemma.sinkhole_street", "weight": "climax",
+              "on": {
+                "move": { "sets": "moved", "heat": -0.2 },
+                "fill": { "sets": "filled", "heat": -0.05 },
+                "lapse": { "heat": 0.1 } } },
+            { "id": "galleries", "type": "talk", "with": "hand",
+              "when": [ { "type": "arc_mark", "mark": "traced", "is": false } ],
+              "choice": { "label_key": "talk-arc-sinkhole-galleries", "say_key": "talk-arc-sinkhole-galleries-say",
+                "replies": [
+                  { "key": "talk-arc-sinkhole-galleries-yes", "agrees": true, "sets": "traced",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "at_cordon" },
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hand", "level": "detailed" } ] },
+                  { "key": "talk-arc-sinkhole-galleries-no" } ] } },
+            { "id": "cordon", "type": "visit", "at": "hood", "time": "half", "sets": "at_cordon", "relief": 0.05,
+              "when": [ { "type": "arc_mark", "mark": "at_cordon", "is": false } ],
+              "verb_key": "visit-arc-sinkhole-cordon", "outcome_key": "outcome-arc-sinkhole-cordon",
+              "effects": [
+                { "type": "opinion", "role": "resident", "delta": 6 },
+                { "type": "awareness", "area": "hood", "delta": 0.04 } ] },
+          ],
+          "next": [
+            { "to": "settled", "when": [ { "type": "arc_mark", "mark": "moved" }, { "type": "arc_mark", "mark": "traced" } ] },
+            { "to": "moved", "when": [ { "type": "arc_mark", "mark": "moved" } ] },
+            { "to": "filled", "when": [ { "type": "arc_mark", "mark": "filled" } ] },
+            { "to": "condemned", "clock_within_days": 0 } ] },
+
+        // The street is rebuilt on firm ground, and the works' owners pay:
+        // the old plans put the galleries under their lease.
+        { "id": "settled", "key": "arc-sinkhole-settled",
+          "exit": { "headline_key": "headline-arc-sinkhole-settled", "legacy_key": "legacy-arc-sinkhole-settled", "effects": [
+            { "type": "recovery", "area": "hood", "repair": 2.5, "months": 12 },
+            { "type": "approval", "area": "hood", "delta": 0.03 },
+            { "type": "record", "delta": 0.05 },
+            { "type": "opinion", "role": "resident", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "hand", "delta": 4 } ] } },
+        // The street is rebuilt on firm ground, on the town's money.
+        { "id": "moved", "key": "arc-sinkhole-moved",
+          "exit": { "headline_key": "headline-arc-sinkhole-moved", "legacy_key": "legacy-arc-sinkhole-moved", "effects": [
+            { "type": "recovery", "area": "hood", "repair": 2.5, "months": 12 },
+            { "type": "budget", "factor": 1.02, "category": "housing" },
+            { "type": "approval", "area": "hood", "delta": 0.02 },
+            { "type": "record", "delta": 0.03 },
+            { "type": "opinion", "role": "resident", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "heard" } ], "type": "opinion", "role": "resident", "delta": 2 },
+            { "type": "opinion", "role": "official", "delta": -4 } ] } },
+        // Filled and shored where it is: the street goes home, over the
+        // same galleries.
+        { "id": "filled", "key": "arc-sinkhole-filled",
+          "exit": { "effects": [
+            { "type": "recovery", "area": "hood", "repair": 1.5, "months": 6 },
+            { "type": "approval", "area": "hood", "delta": -0.005 },
+            { "type": "standing", "delta": 1 },
+            { "unless": [ { "type": "arc_mark", "mark": "at_cordon" } ], "type": "opinion", "role": "resident", "delta": -4 },
+            { "type": "opinion", "role": "official", "delta": 4 } ] } },
+        // Nothing was decided: the street stays fenced, and those still
+        // away find homes somewhere else.
+        { "id": "condemned", "key": "arc-sinkhole-condemned",
+          "exit": { "headline_key": "headline-arc-sinkhole-condemned", "effects": [
+            { "type": "displacement", "area": "hood", "of": "still_away" },
+            { "type": "approval", "area": "hood", "delta": -0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "letters" } ], "type": "awareness", "area": "hood", "delta": -0.04 },
+            { "unless": [ { "type": "arc_mark", "mark": "at_cordon" } ], "type": "opinion", "role": "resident", "delta": -10, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // Whether the street comes back where it was.
+    {
+      "id": "dilemma.sinkhole_street", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-sinkhole-street", "situation_key": "dilemma-sinkhole-street-situation",
+      "roles": [
+        { "id": "resident", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.teacher", "occupation.nurse", "occupation.shopkeeper", "occupation.organiser", "occupation.clergy"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.sinkhole_street",
+      "options": [
+        { "id": "move", "label_key": "dilemma-sinkhole-street-move", "aftermath_key": "dilemma-sinkhole-street-move-after",
+          "effects": [
+            { "type": "opinion", "role": "resident", "delta": 10, "memory": "stood_with_me" },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "fill", "label_key": "dilemma-sinkhole-street-fill", "aftermath_key": "dilemma-sinkhole-street-fill-after",
+          "effects": [
+            { "type": "opinion", "role": "resident", "delta": -3 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-sinkhole-street-lapse", "aftermath_key": "dilemma-sinkhole-street-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "resident", "delta": -8, "memory": "ignored_me" },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.sinkhole_street", "place": { "type": "kind", "kind": "streets" },
+      "beats": [ { "speaker": "resident", "line": "scene-sinkhole-street-resident" } ] },
+  ],
+
+  // Heard in the district while the street is fenced.
+  "overheard": [
+    { "id": "overheard.sinkhole.dropped", "key": "heard-sinkhole-dropped", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.sinkhole", "stages": ["dropped", "street"], "here": "hood" } ] },
+  ],
+}

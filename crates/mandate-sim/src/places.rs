@@ -476,3 +476,58 @@ pub fn registry_issues(content: &ContentBundle) -> Vec<String> {
         })
         .collect()
 }
+
+/// A town's club crowd (STAGED_ARCS §8 item 10): the adults who would come
+/// to a match, by the place registry's `club` kind's `attendance`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Crowd {
+    pub town: crate::world::MunicipalityId,
+    /// People at a match.
+    pub crowd: f64,
+    /// As a share of the town's adults.
+    pub share: f64,
+}
+
+/// The registry key of a club's ground.
+pub const CLUB: &str = "club";
+
+/// A town's crowd: its adults, each age band and income class at its
+/// weight, × the share who come. `None` without a `club` kind with
+/// `attendance`, or a town with no adults. A reading, never stored.
+pub fn crowd(
+    world: &crate::world::World,
+    pop: &crate::population::PopulationState,
+    content: &ContentBundle,
+    m: crate::world::MunicipalityId,
+) -> Option<Crowd> {
+    use crate::population::{AGE_BANDS, CLASSES};
+    let a = content.place_kind(CLUB)?.attendance.as_ref()?;
+    let groups = pop.municipality_groups(world, m);
+    let adults: f64 = groups.iter().sum();
+    if adults <= 0.0 {
+        return None;
+    }
+    let mut crowd = 0.0;
+    for age in 0..AGE_BANDS {
+        for class in 0..CLASSES {
+            let n = groups[age * CLASSES + class];
+            crowd += n
+                * a.ages.get(age).copied().unwrap_or(0.0)
+                * a.classes.get(class).copied().unwrap_or(0.0);
+        }
+    }
+    let crowd = (crowd * a.share).max(0.0);
+    Some(Crowd {
+        town: m,
+        crowd,
+        share: crowd / adults,
+    })
+}
+
+/// Whether a town has a club ground open.
+pub fn has_ground(world: &crate::world::World, m: crate::world::MunicipalityId) -> bool {
+    world
+        .places
+        .iter()
+        .any(|p| p.municipality == m && p.is_open() && p.kind == crate::world::PlaceKind::Club)
+}

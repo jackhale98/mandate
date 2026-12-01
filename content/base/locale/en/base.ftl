@@ -211,6 +211,7 @@ place-tech_campus = Tech campus
 place-regional_assembly = Regional assembly
 place-parliament = Parliament
 place-executive_residence = Executive residence
+place-club = Club ground
 place-home = Home
 place-streets = Streets
 
@@ -266,6 +267,7 @@ hazard-drought = Drought
 hazard-wildfire = Wildfire
 hazard-storm = A storm
 hazard-earthquake = An earthquake
+hazard-subsidence = A sinkhole
 
 event-history-began = Recorded history begins in { $year }.
 event-global-recession = A global recession begins (demand down { $depth }%).

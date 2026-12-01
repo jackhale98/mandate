@@ -117,4 +117,20 @@ pub struct PlaceKindDef {
     /// place panel.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub interior: Option<String>,
+    /// Who comes to its own occasions (a club's matches): what the `club`
+    /// condition reads as a town's crowd.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attendance: Option<AttendanceDef>,
+}
+
+/// Who comes to a place's own occasions (STAGED_ARCS §8 item 10, a club's
+/// matches): `share` of a town's adults, × a weight by age band (18–29,
+/// 30–44, 45–64, 65 and over) and by income class (low, middle, high).
+/// A reading of the town's people, never stored.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AttendanceDef {
+    pub share: f64,
+    pub ages: [f64; 4],
+    pub classes: [f64; 3],
 }

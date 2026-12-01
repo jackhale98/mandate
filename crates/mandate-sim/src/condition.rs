@@ -395,6 +395,10 @@ fn plant_holds(
         _ => plants::facts(econ, world, v.content(), p.id).map_or(0, |f| f.jobs),
     };
     args.insert("jobs".into(), jobs.to_string());
+    args.insert("founded".into(), p.founded.to_string());
+    if let PlantStatus::Closed { since, .. } = p.status {
+        args.insert("closed_year".into(), since.calendar().year.to_string());
+    }
     if let PlantStatus::Threatened { closes_on, .. } = p.status {
         let c = closes_on.calendar();
         args.insert("closes_day".into(), c.day.to_string());
@@ -497,6 +501,47 @@ fn works_opened_holds(cx: &Ctx<'_>, slot: &str, args: &mut Args) -> bool {
     args.insert(
         "opened_jobs".into(),
         (p.capacity.round().max(0.0) as u64).to_string(),
+    );
+    true
+}
+
+/// `club`: a town's crowd (the adults who would come to a match), within
+/// its bounds, as a number and as a share of its adults, with or without
+/// a ground of its own; the jurisdiction's largest crowd that holds.
+fn club_holds(
+    cx: &Ctx<'_>,
+    crowd: [Option<f64>; 2],
+    share: [Option<f64>; 2],
+    ground: Option<bool>,
+    args: &mut Args,
+) -> bool {
+    let Some(at) = cx.at else { return false };
+    let r = cx.v.r;
+    let Some(pop) = r.population_opt() else {
+        return false;
+    };
+    let best = r
+        .world
+        .municipalities
+        .iter()
+        .filter(|m| match at {
+            Jurisdiction::Municipality { id } => id == m.id,
+            Jurisdiction::Region { id } => m.region == id,
+            Jurisdiction::Nation => true,
+        })
+        .filter(|m| ground.is_none_or(|g| crate::places::has_ground(r.world, m.id) == g))
+        .filter_map(|m| crate::places::crowd(r.world, pop, r.content, m.id))
+        .filter(|c| in_range(c.crowd, crowd[0], crowd[1]) && in_range(c.share, share[0], share[1]))
+        .fold(None, |b: Option<crate::places::Crowd>, x| match b {
+            Some(b) if b.crowd >= x.crowd => Some(b),
+            _ => Some(x),
+        });
+    let Some(c) = best else { return false };
+    let tens = (c.crowd / 10.0).round().max(0.0) as u64 * 10;
+    args.insert("crowd".into(), tens.to_string());
+    args.insert(
+        "crowd_share".into(),
+        ((c.share * 100.0).round().max(0.0) as u64).to_string(),
     );
     true
 }
@@ -1143,6 +1188,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                 mandate_content::HazardKey::Flood => e.flood,
                 mandate_content::HazardKey::Storm => e.storm,
                 mandate_content::HazardKey::Wildfire => e.wildfire,
+                mandate_content::HazardKey::Subsidence => 0,
             } as f64
                 / 1000.0;
             x >= *min
@@ -1401,6 +1447,19 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
         } => plant_holds(cx, slot.as_deref(), status, *closes_within_days, args),
         C::Investment { slot, min, max } => investment_holds(cx, slot.as_deref(), *min, *max, args),
         C::WorksOpened { slot } => works_opened_holds(cx, slot, args),
+        C::Club {
+            min_crowd,
+            max_crowd,
+            min_share,
+            max_share,
+            ground,
+        } => club_holds(
+            cx,
+            [*min_crowd, *max_crowd],
+            [*min_share, *max_share],
+            *ground,
+            args,
+        ),
         C::SponsorsBill { slot } => {
             let Some(p) = cx.person(slot) else {
                 return false;

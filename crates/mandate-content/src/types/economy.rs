@@ -639,6 +639,10 @@ pub struct HazardParams {
     pub return_rate: f64,
     /// Monthly share of a neighbourhood's damaged homes repaired.
     pub repair_rate: f64,
+    /// The ground over old workings (`subsidence`): where a town's
+    /// extraction history lies under its streets.
+    #[serde(default)]
+    pub subsidence: SubsidenceParams,
 }
 
 impl Default for HazardParams {
@@ -650,6 +654,37 @@ impl Default for HazardParams {
             temporary_share: 0.75,
             return_rate: 0.12,
             repair_rate: 0.08,
+            subsidence: SubsidenceParams::default(),
+        }
+    }
+}
+
+/// Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed
+/// to a town's extraction history, not to its terrain. A town's workings
+/// are its extraction works (mines, quarries): each closed one counts
+/// whole (the pumps stopped and the galleries fill), each open one
+/// `open`, at most `max_workings` in all. A street drops with no warning:
+/// the monthly chance is `chance` × the workings, drawn by key (never from
+/// the environment's sequence, so no other strike moves), and it takes
+/// `damage` × its severity of the homes of the district over the workings
+/// (the most recently closed works'), none elsewhere.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SubsidenceParams {
+    pub chance: f64,
+    pub open: f64,
+    pub max_workings: f64,
+    pub damage: f64,
+}
+
+impl Default for SubsidenceParams {
+    /// No subsidence: a pack that names none has none.
+    fn default() -> Self {
+        SubsidenceParams {
+            chance: 0.0,
+            open: 0.0,
+            max_workings: 0.0,
+            damage: 0.0,
         }
     }
 }

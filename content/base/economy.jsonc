@@ -141,6 +141,12 @@
       "temporary_share": 0.75,  // adults staying elsewhere for a while per unit of damage
       "return_rate": 0.12,      // monthly share of them who come home (half in about 5 months)
       "repair_rate": 0.08,      // monthly share of damaged homes repaired
+      // The ground over old workings (STAGED_ARCS §8 item 9, the sinkhole):
+      // a monthly chance per closed works dug into the ground (a mine, a
+      // quarry; open ones count `open`), at most `max_workings` in all;
+      // a strike takes `damage` × its severity of the homes of the
+      // district over the most recently closed one, and nowhere else.
+      "subsidence": { "chance": 0.01, "open": 0.0, "max_workings": 2.0, "damage": 0.05 },
     },
     // Each tier's treasury splits its discretionary budget across the
     // budget categories at the start (DEC-098: data, not code), in order:

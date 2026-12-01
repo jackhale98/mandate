@@ -47,6 +47,9 @@ pub enum HazardKind {
     Wildfire,
     Storm,
     Earthquake,
+    /// The ground over old workings gives way (a sinkhole): keyed to a
+    /// town's extraction history, not its terrain (`workings`).
+    Subsidence,
 }
 
 /// A hazard the director held back (DEC-033 B: timing only). It strikes at
@@ -343,6 +346,9 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             ),
             (HazardKind::Earthquake, 0.0003 * g.seismic),
         ];
+        // The ground over old workings: a keyed draw (never this
+        // system's sequence, so no other strike moves), after the rest.
+        let subsided = subsidence_roll(r, m as u32);
         for (kind, p) in checks {
             // The same sequential stream as ever (re-borrowed per check).
             let rng = out.rng.get(Stream::Environment);
@@ -393,6 +399,45 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             }
             strike(env, r, out, m as u32, kind, severity, &mods, None);
         }
+        if let Some(severity) = subsided {
+            let kind = HazardKind::Subsidence;
+            match director_lever(r, m as u32) {
+                Lever::Hold => {
+                    let hold = out.events.record(
+                        r.date,
+                        EventKind::DirectorIntervention {
+                            lever: "hazard_held".into(),
+                            municipality: m as u32,
+                        },
+                        [
+                            Cause::Exogenous(Shock::Hazard),
+                            Cause::Process(Process::Director),
+                        ],
+                    );
+                    env.deferred.push(DeferredHazard {
+                        municipality: m as u32,
+                        kind,
+                        severity,
+                        drawn: r.date,
+                        hold_event: Some(hold),
+                    });
+                }
+                Lever::Miss => {
+                    out.events.record(
+                        r.date,
+                        EventKind::DirectorIntervention {
+                            lever: "hazard_averted".into(),
+                            municipality: m as u32,
+                        },
+                        [
+                            Cause::Exogenous(Shock::Hazard),
+                            Cause::Process(Process::Director),
+                        ],
+                    );
+                }
+                Lever::None => strike(env, r, out, m as u32, kind, severity, &mods, None),
+            }
+        }
     }
     // Held hazards strike once the hold lifts, or at the latest after the
     // longest deferral the director may impose.
@@ -442,6 +487,102 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             Some(late),
         );
     }
+}
+
+/// Keyed-draw tag of the subsidence roll (DEC-041).
+const KEY_SUBSIDENCE: u64 = 0x5B51;
+
+/// A town's old workings (its extraction history), as the environment
+/// reads them for subsidence: its works dug into the ground (plants at a
+/// place of a kind the registry drives by extraction).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Workings {
+    /// Each closed extraction works counts whole, each open one
+    /// `subsidence.open`, at most `subsidence.max_workings`.
+    pub weight: f64,
+    /// The works the ground gives way over: the most recently closed
+    /// extraction works, else the largest open one.
+    pub plant: crate::economy::plants::PlantId,
+    pub place: crate::world::PlaceId,
+    /// Its district: where a sinkhole falls.
+    pub hood: NeighborhoodId,
+}
+
+/// A town's old workings, or `None` where it has no extraction works.
+pub fn workings(
+    world: &World,
+    econ: &crate::economy::EconomyState,
+    content: &ContentBundle,
+    m: crate::world::MunicipalityId,
+) -> Option<Workings> {
+    let p = &content.economy.hazards.subsidence;
+    let mut weight = 0.0;
+    // (closed, when it closed or its size, id) of the works it falls over.
+    let mut over: Option<((bool, i64, u32), Workings)> = None;
+    for pl in crate::economy::plants::of_town(econ, m) {
+        let Some(place) = world.places.get(pl.place.index()) else {
+            continue;
+        };
+        // Works dug into the ground: a plant at a place whose kind the
+        // registry drives by extraction (a mine or a quarry; a fishing
+        // quay is a port).
+        let dug = content
+            .place_kind(place.kind.key())
+            .is_some_and(|k| k.drivers.contains(&SectorDriver::Extraction));
+        if !dug {
+            continue;
+        }
+        let key = match pl.status {
+            crate::economy::plants::PlantStatus::Closed { since, .. } => {
+                weight += 1.0;
+                (true, i64::from(since.0), pl.id.0)
+            }
+            _ => {
+                weight += p.open.max(0.0);
+                (false, pl.capacity.round() as i64, pl.id.0)
+            }
+        };
+        if over.is_none_or(|(k, _)| key > k) {
+            over = Some((
+                key,
+                Workings {
+                    weight: 0.0,
+                    plant: pl.id,
+                    place: pl.place,
+                    hood: place.neighborhood,
+                },
+            ));
+        }
+    }
+    over.map(|(_, w)| Workings {
+        weight: weight.min(p.max_workings.max(0.0)),
+        ..w
+    })
+}
+
+/// This month's subsidence in a town, if any: its severity. A keyed draw
+/// at `subsidence.chance` × its workings.
+fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
+    let p = &r.content.economy.hazards.subsidence;
+    if p.chance <= 0.0 {
+        return None;
+    }
+    let w = workings(
+        r.world,
+        r.economy(),
+        r.content,
+        crate::world::MunicipalityId(m),
+    )?
+    .weight;
+    if w <= 0.0 {
+        return None;
+    }
+    let mut k = mandate_core::rng::keyed(
+        r.meta.seed,
+        Stream::Environment,
+        &[KEY_SUBSIDENCE, r.date.0 as u64, m as u64],
+    );
+    k.chance(p.chance * w).then(|| k.range_f64(0.3, 1.0))
 }
 
 enum Lever {
@@ -578,6 +719,32 @@ fn strike(
                 6,
                 cause,
             );
+        }
+        HazardKind::Subsidence => {
+            // A street over the workings drops: the district over them
+            // takes it all, and nobody leaves the town at once (those
+            // whose homes went stay elsewhere for a while).
+            let Some(hood) = workings(
+                r.world,
+                r.economy(),
+                r.content,
+                crate::world::MunicipalityId(municipality),
+            )
+            .map(|w| w.hood) else {
+                return;
+            };
+            let params = &r.content.economy.hazards;
+            let damage = (severity * params.subsidence.damage)
+                .clamp(0.0, params.max_hood_damage.clamp(0.0, 1.0));
+            let town = fall_on(env, r, out, municipality, hood, kind, damage, cause);
+            out.effects.push(
+                Effect::HousingDamage {
+                    municipality,
+                    fraction: town,
+                },
+                cause,
+            );
+            bill(out.effects, municipality, town, cause);
         }
         HazardKind::Drought => {
             // Felt evenly across the town.
@@ -747,6 +914,63 @@ fn fall(
         );
     }
     town
+}
+
+/// A strike that falls on one neighbourhood of a town (subsidence over its
+/// workings): `damage` of its homes, felt there `1 / its share` times as
+/// hard as the town's average (at most `max_relative`) and nowhere else;
+/// nobody leaves for good. Returns the town's damage, a share of its homes.
+#[allow(clippy::too_many_arguments)]
+fn fall_on(
+    env: &mut EnvironmentState,
+    r: &Reads<'_>,
+    out: &mut Outs<'_>,
+    municipality: u32,
+    hood: NeighborhoodId,
+    kind: HazardKind,
+    damage: f64,
+    cause: Cause,
+) -> f64 {
+    let params = &r.content.economy.hazards;
+    let pop = r.population();
+    let Some(mu) = r.world.municipalities.get(municipality as usize) else {
+        return 0.0;
+    };
+    let total: u64 = mu
+        .neighborhoods
+        .iter()
+        .map(|h| pop.hood_total(h.index()))
+        .sum();
+    let share = if total > 0 {
+        pop.hood_total(hood.index()) as f64 / total as f64
+    } else {
+        1.0 / mu.neighborhoods.len().max(1) as f64
+    };
+    if share <= 0.0 {
+        return 0.0;
+    }
+    env.record_damage(hood.0, kind, r.date, damage);
+    for h in &mu.neighborhoods {
+        let here = *h == hood;
+        out.effects.push(
+            Effect::HoodDisaster {
+                neighborhood: h.0,
+                relative: if here {
+                    (1.0 / share).min(params.max_relative.max(1.0))
+                } else {
+                    0.0
+                },
+                leave: 0.0,
+                temporary: if here {
+                    damage * params.temporary_share.clamp(0.0, 1.0)
+                } else {
+                    0.0
+                },
+            },
+            cause,
+        );
+    }
+    share * damage
 }
 
 /// Shock every sector with a driver in a municipality (economy applies).
