@@ -291,7 +291,8 @@ test("the news office and the party office: walked into, their hotspots, the pre
   await expectLegibleLabels(page);
   // Two kinds of icon: the "!" for those with something for the player, a plain dot for everyone else.
   await expectIconKinds(page);
-  // Both side by side (the engine's "!" may mark everyone the player knows at the start of a game).
+  // Both side by side, set by hand: the engine's "!" is rare (someone with something for the player), so at
+  // the start of a game a room usually shows dots only.
   await page.evaluate(() => {
     const i = (window as unknown as Probes).__interior;
     i?.view.setPeople(i.people.map((p, n) => ({ ...p, marker: n % 3 === 0 ? "news" : "talk" })));
