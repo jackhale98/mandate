@@ -102,11 +102,15 @@ const inside = (page: Page, kind: string) => expect(page.locator(`[data-testid='
 async function useHotspot(page: Page, info: TestInfo, id: string, tile: { x: number; y: number }) {
   await expect.poll(() => probe(page, (w) => w.__interior?.hotspots ?? [])).toContain(id);
   const sheet = page.getByTestId("interior-hotspot");
-  // On a slow runner someone may still be walking across the tile when it is tapped; tap again until the sheet opens.
-  await expect(async () => {
-    await tapTile(page, info, tile);
+  await tapTile(page, info, tile);
+  try {
     await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 8_000 });
-  }).toPass({ timeout: 45_000 });
+  } catch {
+    // A person's name tag can lie over the tile (its width follows the font, so it differs between machines):
+    // then the tap is theirs. The hotspot's own marker is the player's sure way in; if anything covers it, this fails and names it.
+    await page.locator(`.interior-spot-tag[data-hotspot='${id}']`).click({ timeout: 10_000 });
+    await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 15_000 });
+  }
   return sheet;
 }
 
