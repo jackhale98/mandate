@@ -31,7 +31,9 @@ borrowed_pct: number,
 key: string, 
 /**
  * `impact-paid-<paid_from>` (with `funded`, `borrowed`); none for a
- * bill that costs nothing.
+ * bill that costs nothing, and none where this year's budget has no
+ * room for it (`room.key` is `impact-room-none`): the room's line then
+ * says how it is paid.
  */
 paid_key: string | null, 
 /**
