@@ -200,7 +200,13 @@ fn subsidence_falls_only_over_workings_and_by_a_keyed_draw() {
     let c = std::sync::Arc::new(b);
     let mut e = world(&c, SINKHOLE_SEED);
     let start = e.state().environment.disasters_total;
-    let towns: Vec<_> = e.state().world.municipalities.iter().map(|m| m.id).collect();
+    let towns: Vec<_> = e
+        .state()
+        .world
+        .municipalities
+        .iter()
+        .map(|m| m.id)
+        .collect();
     let over = |e: &Engine, m| {
         let st = e.state();
         environment::workings(&st.world, &st.economy, &c, m).filter(|w| w.weight > 0.0)
@@ -249,9 +255,15 @@ fn subsidence_falls_only_over_workings_and_by_a_keyed_draw() {
     twin.setup(|st| st.environment.deferred.retain(|h| h.municipality != bare.0));
     months(&mut e, 1);
     months(&mut twin, 1);
-    assert!(e.state().environment.deferred.is_empty() || {
-        e.state().environment.deferred.iter().all(|h| h.municipality != bare.0)
-    });
+    assert!(
+        e.state().environment.deferred.is_empty() || {
+            e.state()
+                .environment
+                .deferred
+                .iter()
+                .all(|h| h.municipality != bare.0)
+        }
+    );
     let (a, b) = (&e.state().environment, &twin.state().environment);
     assert_eq!(a.disasters_total, b.disasters_total);
     assert_eq!(a.hood_damage, b.hood_damage);

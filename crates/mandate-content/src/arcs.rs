@@ -1199,7 +1199,9 @@ impl Checker<'_> {
                     !(-1.0..=1.0).contains(delta) || classes.iter().any(|c| *c > 2)
                 }
                 ArcEffect::Open { kind, .. } => {
-                    if self.b.place_kind(kind).is_none() || crate::types::PSEUDO_PLACES.contains(&kind.as_str()) {
+                    if self.b.place_kind(kind).is_none()
+                        || crate::types::PSEUDO_PLACES.contains(&kind.as_str())
+                    {
                         self.err(issues, format!("{at}: `open` names no place kind `{kind}`"));
                     }
                     false

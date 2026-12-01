@@ -547,11 +547,9 @@ fn apply_world(state: &mut State, effects: &mut EffectQueue, date: SimDate) {
                 }
             }
             Effect::PlaceOpen { kind, neighborhood } => {
-                state.world.open_place_once(
-                    kind,
-                    crate::world::NeighborhoodId(neighborhood),
-                    date,
-                );
+                state
+                    .world
+                    .open_place_once(kind, crate::world::NeighborhoodId(neighborhood), date);
             }
             _ => {}
         }

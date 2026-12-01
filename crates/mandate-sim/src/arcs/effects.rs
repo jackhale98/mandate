@@ -400,11 +400,9 @@ pub fn apply_now(
             Effect::PlaceOpen { kind, neighborhood } => {
                 state.events.note_effect(&cause);
                 let date = state.calendar.date;
-                state.world.open_place_once(
-                    kind,
-                    crate::world::NeighborhoodId(neighborhood),
-                    date,
-                );
+                state
+                    .world
+                    .open_place_once(kind, crate::world::NeighborhoodId(neighborhood), date);
             }
             Effect::Surface { hidden, by } => {
                 state.events.note_effect(&cause);

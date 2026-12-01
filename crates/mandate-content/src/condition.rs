@@ -2051,13 +2051,27 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             ..
         } => {
             if min_crowd.is_some() || max_crowd.is_some() {
-                range(owner, "club crowd", min_crowd, max_crowd, 0.0, 1.0e6, issues);
+                range(
+                    owner,
+                    "club crowd",
+                    min_crowd,
+                    max_crowd,
+                    0.0,
+                    1.0e6,
+                    issues,
+                );
             }
             if min_share.is_some() || max_share.is_some() {
                 range(owner, "club share", min_share, max_share, 0.0, 1.0, issues);
             }
-            if b.place_kind("club").and_then(|k| k.attendance.as_ref()).is_none() {
-                err(issues, "a `club` condition needs a `club` place kind with `attendance`".into());
+            if b.place_kind("club")
+                .and_then(|k| k.attendance.as_ref())
+                .is_none()
+            {
+                err(
+                    issues,
+                    "a `club` condition needs a `club` place kind with `attendance`".into(),
+                );
             }
         }
         C::Any { of } => {

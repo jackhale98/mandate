@@ -1200,7 +1200,15 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             assert_eq!(tens, (crowd / 10.0).round() as u64 * 10);
             assert!(a.contains_key("crowd_share"));
             assert!(!held(&w3.e, r#"{ "type": "club", "ground": true }"#, None, None).0);
-            assert!(!held(&w3.e, r#"{ "type": "club", "min_crowd": 1000000 }"#, None, None).0);
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "club", "min_crowd": 1000000 }"#,
+                    None,
+                    None
+                )
+                .0
+            );
             let date = st.calendar.date;
             w3.e.setup(|st| {
                 let club = mandate_sim::world::PlaceKind::Club;
