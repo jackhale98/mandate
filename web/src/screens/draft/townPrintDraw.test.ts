@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import type { TownMap } from "../../hub/townLayout";
-import { focusCell } from "./townPrintDraw";
+import { focusCell, focusPoint } from "./townPrintDraw";
 
-// Only what focusCell reads: buildings (place, kind, front, district, state), districts, start.
+// Only what focusCell and focusPoint read: buildings (place, kind, footprint, front, district, state), districts, width, start.
 const map = {
+  width: 10,
   start: 1,
   buildings: [
-    { place: 7, kind: "town_hall", front: 10, district: 0 },
-    { place: 9, kind: "plant", front: 20, district: 1 },
-    { place: null, kind: "house", front: 30, district: 1, state: "construction" },
-    { place: null, kind: "house", front: 40, district: 2 },
+    { place: 7, kind: "town_hall", x: 0, y: 0, w: 9, h: 5, front: 10, district: 0 },
+    // A works 6 wide and 4 deep at (2, 10): its door on the bottom row (13). Its `front` is a stand-in id for focusCell.
+    { place: 9, kind: "plant", x: 2, y: 10, w: 6, h: 4, front: 20, district: 1 },
+    { place: null, kind: "house", x: 4, y: 3, w: 2, h: 2, front: 30, district: 1, state: "construction" },
+    { place: null, kind: "house", x: 6, y: 6, w: 3, h: 2, front: 40, district: 2 },
   ],
   districts: [
     { index: 0, id: 100, street: 11 },
@@ -30,5 +32,23 @@ describe("the front page's picture", () => {
     expect(focusCell(map, null)).toEqual({ cell: 10, pictured: false });
     expect(focusCell(map, { kind: "place", id: 55 })).toEqual({ cell: 10, pictured: false });
     expect(focusCell(map, { kind: "hood", id: 999 })).toEqual({ cell: 10, pictured: false });
+  });
+});
+
+describe("the picture's camera", () => {
+  it("centres on the building itself (footprint and roof row), not the pavement before its door", () => {
+    // Columns 2–7: x 5. The roof row (9) to the footprint's bottom row (13): y 11.5, half the
+    // building's height above the door row's middle (13.5) and three rows above its front's (14.5).
+    expect(focusPoint(map, { kind: "place", id: 9 })).toEqual({ x: 5, y: 11.5, pictured: true });
+  });
+  it("centres on a neighbourhood's plot, else the middle of its street cell", () => {
+    expect(focusPoint(map, { kind: "hood", id: 101 })).toEqual({ x: 5, y: 3.5, pictured: true });
+    expect(focusPoint(map, { kind: "hood", id: 102 })).toEqual({ x: 1.5, y: 4.5, pictured: true });
+  });
+  it("centres on the town hall's building when the story has no spot, else where a visitor starts", () => {
+    expect(focusPoint(map, null)).toEqual({ x: 4.5, y: 2, pictured: false });
+    expect(focusPoint(map, { kind: "place", id: 55 })).toEqual({ x: 4.5, y: 2, pictured: false });
+    const noHall = { ...map, buildings: map.buildings.filter((b) => b.kind !== "town_hall") } as TownMap;
+    expect(focusPoint(noHall, null)).toEqual({ x: 1.5, y: 0.5, pictured: false });
   });
 });

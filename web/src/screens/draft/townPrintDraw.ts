@@ -1,5 +1,6 @@
 // The town on a front page: one still frame of the street renderer (DEC-080)
-// in the pixel-art pack (DEC-084), at noon, centred on where the story is (else the town hall), from
+// in the pixel-art pack (DEC-084), at noon, centred on where the story is (the
+// building itself, else a street; else the town hall), from
 // the town's real generated layout (layout v2, dressed for this month: the
 // same pipeline the walkable town draws). Loaded on demand, like the street.
 // Presentation only: the engine's views say what the town contains.
@@ -7,7 +8,7 @@ import { dressedAnyTown } from "../../hub/gameTown";
 import { PixelkitArt } from "../../hub/render/pixelkitArt";
 import { TownRenderer } from "../../hub/render/townRenderer";
 import { artPack } from "../../hub/townWorkerClient";
-import type { TownMap } from "../../hub/townLayout";
+import { ROOF_ROWS, type TownBuilding, type TownMap } from "../../hub/townLayout";
 
 /** CSS px per art px: a few streets of the centre in a paper's column. */
 export const PRINT_ZOOM = 1;
@@ -19,27 +20,49 @@ export type PrintFocus = { kind: "place"; id: number } | { kind: "hood"; id: num
 /** The plots a neighbourhood's story is most likely about: building, set aside, boarded. */
 const PLOT_WORDS: ReadonlySet<string> = new Set(["construction", "reserved", "boarded", "derelict"]);
 
+/** The building the picture shows and its door's front cell, or a street cell; whether it is the story's own spot. */
+type Focus = { building: TownBuilding | null; cell: number; pictured: boolean };
+
+function focusOf(map: TownMap, focus: PrintFocus): Focus {
+  if (focus?.kind === "place") {
+    const b = map.buildings.find((x) => x.place === focus.id && x.front >= 0);
+    if (b) return { building: b, cell: b.front, pictured: true };
+  } else if (focus?.kind === "hood") {
+    const d = map.districts.find((x) => x.id === focus.id);
+    if (d) {
+      const plot = map.buildings.find((x) => x.district === d.index && x.front >= 0 && x.state !== undefined && PLOT_WORDS.has(x.state));
+      if (plot) return { building: plot, cell: plot.front, pictured: true };
+      if (d.street >= 0) return { building: null, cell: d.street, pictured: true };
+    }
+  }
+  const hall = map.buildings.find((b) => b.kind === "town_hall" && b.front >= 0);
+  return hall ? { building: hall, cell: hall.front, pictured: false } : { building: null, cell: map.start, pictured: false };
+}
+
 /**
- * The cell to centre on: the story's place at its door; else in its
- * neighbourhood, a plot being built on or boarded up, else its streets;
+ * The cell the story is reached at: the story's place at its door; else in
+ * its neighbourhood, a plot being built on or boarded up, else its streets;
  * else (or when the layout has no such building) the town hall's front,
  * else where a visitor starts. `pictured` says whether the story's own
  * spot was found.
  */
 export function focusCell(map: TownMap, focus: PrintFocus): { cell: number; pictured: boolean } {
-  if (focus?.kind === "place") {
-    const b = map.buildings.find((x) => x.place === focus.id && x.front >= 0);
-    if (b) return { cell: b.front, pictured: true };
-  } else if (focus?.kind === "hood") {
-    const d = map.districts.find((x) => x.id === focus.id);
-    if (d) {
-      const plot = map.buildings.find((x) => x.district === d.index && x.front >= 0 && x.state !== undefined && PLOT_WORDS.has(x.state));
-      if (plot) return { cell: plot.front, pictured: true };
-      if (d.street >= 0) return { cell: d.street, pictured: true };
-    }
-  }
-  const hall = map.buildings.find((b) => b.kind === "town_hall");
-  return { cell: hall && hall.front >= 0 ? hall.front : map.start, pictured: false };
+  const f = focusOf(map, focus);
+  return { cell: f.cell, pictured: f.pictured };
+}
+
+/**
+ * Where the camera looks, in tiles (fractional): the middle of the
+ * building the picture shows (its footprint with the roof row drawn above
+ * it), so the building, not the pavement before its door, is in the middle
+ * of the picture; a street (a neighbourhood with no plot to show, or where
+ * a visitor starts) at the middle of its cell.
+ */
+export function focusPoint(map: TownMap, focus: PrintFocus): { x: number; y: number; pictured: boolean } {
+  const f = focusOf(map, focus);
+  const b = f.building;
+  if (b) return { x: b.x + b.w / 2, y: b.y - ROOF_ROWS + (b.h + ROOF_ROWS) / 2, pictured: f.pictured };
+  return { x: (f.cell % map.width) + 0.5, y: Math.floor(f.cell / map.width) + 0.5, pictured: f.pictured };
 }
 
 /**
@@ -61,13 +84,13 @@ export async function printTown(canvas: HTMLCanvasElement, runSeed: string, id: 
   if (!ctx) throw new Error("no 2d context");
   ctx.imageSmoothingEnabled = false;
   const r = new TownRenderer(ctx, map, art, { reducedMotion: true });
-  const { cell, pictured } = focusCell(map, focus);
+  const { x, y, pictured } = focusPoint(map, focus);
   const T = art.tile;
   r.draw({
     width: w,
     height: h,
-    camX: ((cell % map.width) + 0.5) * T,
-    camY: (Math.floor(cell / map.width) + 0.5) * T,
+    camX: x * T,
+    camY: y * T,
     zoom: PRINT_ZOOM * dpr,
     minutes: NOON,
     walkers: [],

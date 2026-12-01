@@ -52,8 +52,8 @@ paper: OutletView | null,
  */
 cast: Array<OpeningCastView>, tag: OpeningTagDto, 
 /**
- * What the front page pictures (the arc frame's `picture`): a place,
- * pictured at its door, or a neighbourhood. None: the town's centre.
+ * What the front page pictures (the arc frame's `picture`): a place
+ * (its building), or a neighbourhood. None: the town's centre.
  */
 picture: OpeningPictureDto | null, 
 /**
