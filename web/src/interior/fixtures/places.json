@@ -8,7 +8,7 @@
       "kind_key": "community_centre",
       "name": "",
       "neighborhood": 100,
-      "neighborhood_name": "Harbourgate"
+      "neighborhood_name": "Foundrytown"
     },
     "here": true,
     "plant": null,
@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.16540019920121454,
+        "risk": 0.1797801893932201,
         "shady": null
       }
     ],
@@ -29,8 +29,22 @@
     "internal_poll": null,
     "overheard": null,
     "newspaper": null,
-    "people": [],
-    "here_as": [],
+    "people": [
+      {
+        "id": 1351,
+        "ambient_slot": null,
+        "name": "Odile Zellerfield",
+        "role_key": "occupation-organiser",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      }
+    ],
+    "here_as": [
+      "works"
+    ],
     "interior": {
       "cast": {
         "member": [
@@ -902,12 +916,12 @@
         "place": 145
       },
       "kind_key": "news_office",
-      "name": "The Mireenwick Chronicle",
+      "name": "The Pellholm Herald",
       "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -921,9 +935,9 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1308,
+          "id": 1353,
           "ambient_slot": null,
-          "name": "Mara Wade",
+          "name": "Tess Barrow",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -956,9 +970,9 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1308,
+          "id": 1353,
           "ambient_slot": null,
-          "name": "Mara Wade",
+          "name": "Tess Barrow",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -982,26 +996,26 @@
         {
           "id": 8,
           "name_key": "outlet-local_paper",
-          "place": "The Mireenwick Chronicle",
+          "place": "The Pellholm Herald",
           "kind": "town",
-          "credibility": "high"
+          "credibility": "medium"
         },
         {
-          "id": 26,
+          "id": 27,
           "name_key": "outlet-regional_paper",
-          "place": "Ferrimark",
+          "place": "Valevale",
           "kind": "region",
           "credibility": "high"
         },
         {
-          "id": 32,
+          "id": 31,
           "name_key": "outlet-national_broadcaster",
           "place": "",
           "kind": "nation",
           "credibility": "high"
         },
         {
-          "id": 33,
+          "id": 32,
           "name_key": "outlet-social",
           "place": "",
           "kind": "social",
@@ -1012,11 +1026,22 @@
     },
     "people": [
       {
-        "id": 1308,
+        "id": 1353,
         "ambient_slot": null,
-        "name": "Mara Wade",
+        "name": "Tess Barrow",
         "role_key": "occupation-editor",
         "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": true
+      },
+      {
+        "id": 1354,
+        "ambient_slot": null,
+        "name": "Felix Grayer",
+        "role_key": "occupation-journalist",
+        "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
@@ -1024,7 +1049,8 @@
       }
     ],
     "here_as": [
-      "presiding"
+      "presiding",
+      "works"
     ],
     "interior": {
       "cast": {
@@ -1696,10 +1722,10 @@
       "kind_key": "party_office",
       "name": "",
       "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -1713,9 +1739,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1303,
+          "id": 1347,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1733,9 +1759,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1303,
+          "id": 1347,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1769,17 +1795,17 @@
     "budget": null,
     "internal_poll": {
       "race": null,
-      "ward_awareness": 0.3064007834421864,
-      "ward_approval": 0.11793582676754559,
+      "ward_awareness": 0.30738265263358905,
+      "ward_approval": 0.10141483028640427,
       "margin": 0.03
     },
     "overheard": null,
     "newspaper": null,
     "people": [
       {
-        "id": 1303,
+        "id": 1347,
         "ambient_slot": null,
-        "name": "Anouk Carr",
+        "name": "Nico Leachson",
         "role_key": "occupation-party_chair",
         "tier": "principal",
         "level": "heard",
@@ -1788,7 +1814,7 @@
         "has_news": true
       },
       {
-        "id": 1309,
+        "id": 1355,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1799,7 +1825,7 @@
         "has_news": true
       },
       {
-        "id": 1311,
+        "id": 1357,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1810,22 +1836,11 @@
         "has_news": true
       },
       {
-        "id": 1312,
+        "id": 1656,
         "ambient_slot": null,
         "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": true
-      },
-      {
-        "id": 1313,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
+        "role_key": "occupation-hotel_manager",
+        "tier": "named",
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
@@ -1834,7 +1849,6 @@
     ],
     "here_as": [
       "presiding",
-      "visitor",
       "visitor",
       "visitor",
       "visitor"
@@ -2456,7 +2470,7 @@
       "kind_key": "union_hall",
       "name": "",
       "neighborhood": 99,
-      "neighborhood_name": "Quarryrow"
+      "neighborhood_name": "Castle Hill"
     },
     "here": true,
     "plant": null,
@@ -2487,32 +2501,32 @@
     "internal_poll": null,
     "overheard": {
       "neighborhood": 99,
-      "neighborhood_name": "Quarryrow",
+      "neighborhood_name": "Castle Hill",
       "lines": [
         {
-          "id": "overheard.broker.say_so",
-          "key": "heard-broker-say-so",
+          "id": "overheard.upkeep.pavement",
+          "key": "heard-upkeep-pavement",
           "args": {
-            "broker": "Wilma Hale",
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
-          }
-        },
-        {
-          "id": "overheard.housing.cranes",
-          "key": "heard-housing-cranes",
-          "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         },
         {
           "id": "overheard.environment.industry",
           "key": "heard-environment-industry",
           "args": {
-            "hood": "Quarryrow",
+            "hood": "Castle Hill",
             "industry_key": "talk-sector-retail",
-            "town": "Mireenwick"
+            "town": "Pellholm"
+          }
+        },
+        {
+          "id": "overheard.jobs.industry",
+          "key": "heard-jobs-industry",
+          "args": {
+            "hood": "Castle Hill",
+            "industry_key": "talk-sector-retail",
+            "town": "Pellholm"
           }
         }
       ]
@@ -2520,9 +2534,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1310,
+        "id": 1356,
         "ambient_slot": null,
-        "name": "Cosmo Stone",
+        "name": "Keir Quinter",
         "role_key": "occupation-union_steward",
         "tier": "principal",
         "level": "known",
@@ -2531,7 +2545,7 @@
         "has_news": true
       },
       {
-        "id": 1603,
+        "id": 1655,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",

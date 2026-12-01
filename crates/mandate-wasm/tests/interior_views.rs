@@ -51,20 +51,16 @@ fn places(e: &Engine) -> BTreeMap<&'static str, Location> {
     out
 }
 
-#[test]
-fn round_nine_places_carry_their_rooms_and_heads_preside() {
-    // The first world whose player's town has all four (the names and seeds
-    // move with worldgen; only having the four matters).
-    let mut e = (1..80u64)
-        .map(game)
-        .find(|e| places(e).len() == KINDS.len())
-        .expect("a town with a paper, a party office, a community centre and a union hall");
-    let at = places(&e);
+/// The views of the four places, each taken with the player there.
+fn views_of(
+    e: &mut Engine,
+    at: &BTreeMap<&'static str, Location>,
+) -> BTreeMap<&'static str, PlacePanelView> {
     let mut views = BTreeMap::new();
-    for (kind, loc) in &at {
+    for (kind, loc) in at {
         e.apply(Command::Player(PlayerCommand::MoveTo { location: *loc }))
             .unwrap();
-        let v = place_panel_view(&e, LocationDto::of(*loc)).unwrap();
+        let v = place_panel_view(e, LocationDto::of(*loc)).unwrap();
         assert!(v.here, "{kind}");
         let recipe = v
             .interior
@@ -74,6 +70,40 @@ fn round_nine_places_carry_their_rooms_and_heads_preside() {
         assert_eq!(v.here_as.len(), v.people.len());
         views.insert(*kind, v);
     }
+    views
+}
+
+/// What the room tests (`web/src/interior/offers.test.ts`) seat: the head
+/// at the paper and at the union hall, and someone at work (the organiser)
+/// first in the community centre. Who is in on the first morning follows
+/// their routines, so a world is chosen where they are.
+fn seats_the_room_tests(views: &BTreeMap<&'static str, PlacePanelView>) -> bool {
+    let presides = |k: &str| views[k].here_as.iter().any(|h| h == "presiding");
+    presides("news_office")
+        && presides("union_hall")
+        && views["community_centre"]
+            .here_as
+            .first()
+            .is_some_and(|h| h == "works")
+}
+
+#[test]
+fn round_nine_places_carry_their_rooms_and_heads_preside() {
+    // The first world whose player's town has all four, with the people
+    // the room tests seat in on the first morning (the names and seeds move
+    // with worldgen and routines; only that matters).
+    let (e, at, views) = (1..80u64)
+        .filter_map(|seed| {
+            let mut e = game(seed);
+            let at = places(&e);
+            if at.len() != KINDS.len() {
+                return None;
+            }
+            let views = views_of(&mut e, &at);
+            seats_the_room_tests(&views).then_some((e, at, views))
+        })
+        .next()
+        .expect("a town with a paper, a party office, a community centre and a union hall, their people in");
     // The heads: wherever someone presides at these places, they are the
     // leader whose own workplace it is; their staff work there.
     let st = e.state();
