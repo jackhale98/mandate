@@ -135,6 +135,11 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "eased",
         "reached by the world, not a player: vacancy recovers to 4.5% while the wait lasts (2026-12-01, arcs batch 1)",
     ),
+    (
+        "arc.buyer",
+        "elsewhere",
+        "reached by the world: another town of the region must have a works waiting for a firm. The grader's one world that raises the buyer at home (seed 10) has none in its region; in openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs) (2026-12-01, arcs batch 2)",
+    ),
 ];
 
 /// The listed reason a stage or exit of a template goes unvisited.

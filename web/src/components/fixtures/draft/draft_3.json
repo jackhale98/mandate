@@ -7,8 +7,8 @@
       "template": "arc.zoning",
       "title_key": "arc-zoning",
       "args": {
-        "clock_day": "31",
-        "clock_month_key": "month-5",
+        "clock_day": "11",
+        "clock_month_key": "month-2",
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
         "day": "2",
@@ -16,7 +16,7 @@
         "hall": "Foundry Cross",
         "hood": "Quarryheath",
         "member": "Ines Harrowley",
-        "month_key": "month-5",
+        "month_key": "month-1",
         "neighbour": "Bram Holliser",
         "organiser": "Elan Janssen",
         "place": "Ashgate",
@@ -89,8 +89,8 @@
       "title_key": "arc-institution",
       "args": {
         "backers": "6",
-        "clock_day": "19",
-        "clock_month_key": "month-6",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
         "cut": "5",
         "day": "1",
         "debt": "0",
@@ -107,7 +107,7 @@
         "spread": "0",
         "step": "services_cut",
         "town": "Fenaton",
-        "weeks": "17",
+        "weeks": "0",
         "year": "2020"
       },
       "live": false,
@@ -162,81 +162,93 @@
       }
     },
     {
-      "town": 8,
-      "town_name": "Belenmouth",
-      "town_class": "town",
-      "template": "arc.budget_round",
-      "title_key": "arc-budget",
+      "town": 7,
+      "town_name": "Yarby",
+      "town_class": "city",
+      "template": "arc.buyer",
+      "title_key": "arc-buyer",
       "args": {
-        "backers": "3",
-        "books": "over",
-        "clock_day": "29",
-        "clock_month_key": "month-8",
-        "day": "26",
-        "gap": "5",
-        "hall": "Belenmouth",
-        "hood": "Orchardend",
-        "member": "Gwen Rookwood",
-        "members": "6",
-        "month_key": "month-4",
-        "place": "Belenmouth",
-        "proposer": "Pia Nash",
-        "town": "Belenmouth",
+        "clock_day": "16",
+        "clock_month_key": "month-2",
+        "day": "2",
+        "hood": "Bridge Cross",
+        "industry_key": "industry-metals",
+        "invest_jobs": "67",
+        "invest_share": "45",
+        "jobs": "2053",
+        "manager": "Ewan Dace",
+        "month_key": "month-1",
+        "place": "Yarby",
+        "plant_key": "plant-name-family",
+        "product_key": "product-steel",
+        "ratepayer": "Jalen Prycewell",
+        "rival": "Wexaford",
+        "site": "Bridge Cross",
+        "stem": "Varga",
+        "steward": "Mirela Black",
+        "town": "Yarby",
         "weeks": "0",
+        "works_key": "works-steelworks",
         "year": "2020"
       },
-      "live": true,
+      "live": false,
       "post": {
         "kind": "seat",
         "id": "council",
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 8,
-          "name": "Belenmouth",
+          "id": 7,
+          "name": "Yarby",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 8,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-budget",
-      "standfirst_key": "pitch-budget-standfirst",
+      "pitch_key": "pitch-buyer",
+      "standfirst_key": "pitch-buyer-standfirst",
       "paper": {
-        "id": 8,
+        "id": 7,
         "name_key": "outlet-local_paper",
-        "place": "The Belenmouth Post",
+        "place": "The Yarby Ledger",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "proposer",
-          "id": 1104,
-          "name": "Pia Nash",
-          "role_key": "role-mayor"
+          "role": "steward",
+          "id": 1292,
+          "name": "Mirela Black",
+          "role_key": "occupation-union_steward"
         },
         {
-          "role": "member",
-          "id": 1106,
-          "name": "Gwen Rookwood",
-          "role_key": "role-councillor"
+          "role": "manager",
+          "id": 1293,
+          "name": "Ewan Dace",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "ratepayer",
+          "id": 1286,
+          "name": "Jalen Prycewell",
+          "role_key": "occupation-shopkeeper"
         }
       ],
       "tag": {
-        "template": "arc.budget_round",
-        "matter": "sector.retail",
+        "template": "arc.buyer",
+        "matter": "sector.knowledge",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "city"
       }
     }
   ],
-  "months_ahead": 4,
+  "months_ahead": 0,
   "scan_step_days": 30,
   "opens": {
-    "day_number": 737421,
+    "day_number": 737301,
     "year": 2020,
-    "month": 5,
+    "month": 1,
     "day": 2
   }
 }

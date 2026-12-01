@@ -201,6 +201,30 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     });
                 }
             }
+            // A firm's investment brought forward to the works waiting in
+            // a town (a place role: its town; a town cast as a
+            // jurisdiction). The economy applies it monthly, where a works
+            // still waits, and its own rule decides what opens.
+            ArcEffect::Invest { at, share } => {
+                let town = match run.actor(at) {
+                    Some(super::ArcActor::Place { id }) => r
+                        .world
+                        .places
+                        .get(id.index())
+                        .and_then(|p| r.world.neighborhoods.get(p.neighborhood.index()))
+                        .map(|n| n.municipality),
+                    Some(super::ArcActor::Jurisdiction {
+                        at: crate::world::Jurisdiction::Municipality { id },
+                    }) => Some(id),
+                    _ => None,
+                };
+                if let Some(m) = town {
+                    out.requests.push(Effect::Investment {
+                        municipality: m.0,
+                        share: *share,
+                    });
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
@@ -241,7 +265,10 @@ fn still_away(v: &View<'_>, area: Area) -> Vec<Effect> {
 /// A request whose applier runs monthly: it would wait outside the state
 /// between advances, so the arcs domain holds it until the month turns.
 pub fn monthly(e: &Effect) -> bool {
-    matches!(e, Effect::Displacement { .. } | Effect::PlantRelief { .. })
+    matches!(
+        e,
+        Effect::Displacement { .. } | Effect::PlantRelief { .. } | Effect::Investment { .. }
+    )
 }
 
 /// Post requests from inside the scheduler, each with its cause. Those for

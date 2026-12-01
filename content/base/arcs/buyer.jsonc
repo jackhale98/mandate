@@ -1,0 +1,246 @@
+// The buyer (STAGED_ARCS §8 item 12): the closure's mirror. A firm looks
+// at a works that closed in a town the player is watching, and another
+// town of the region has an empty works of its own to offer it. What the
+// town gives away to win it is a law with a cost.
+//
+// Raised by the economy's own investment (DEC-110 §3): idle labour draws
+// investment, and while a closed works waits, part of it gathers toward
+// that works (`MuniEcon::prospect`); a works opens when the pool is the
+// smallest plant the town's class opens. A quarter of that gathered
+// (`investment`) is a firm looking. The lab plants the closure
+// (`plant`: a fall in demand for a plant's industry).
+//
+// Transitions read; beats write. The edges read the economy: a works open
+// again at the site (`plant`), a works opened in the other town since the
+// run was raised (`works_opened`), and the clock. Nothing a player picks
+// opens a works. What the player can push on is real: a grant for the
+// town's firms (`policy.small_business_grants`, a law with a cost: its
+// money is the town's) is the town's offer; with it in force, the works'
+// old manager puts it to the firm, and the firm's investment is brought
+// forward to the works (`invest`, applied by the economy). Whether that is
+// enough to open it, and what opens, is the economy's rule. Left alone, the
+// firm goes back to the other town, and its investment goes there; if a
+// works waits there, it opens there.
+//
+// Roles bind through live state (DEC-098): the works waiting for a firm
+// (`works`), its district, a steward or organiser from the old floor, the
+// works' old manager (who shows the firm round), a shopkeeper or long
+// resident who would rather the town kept its money, and another town of
+// the region (`jurisdiction`, `sibling`: one with a works waiting first).
+//
+// Marks: `walked` (past the works with the manager), `terms` (the manager
+// said what the firm wants), `heard_out` (the ratepayer's case heard),
+// `put_forward` (the steward's ask kept: a grant bill introduced),
+// `backed`, `refused` (the player's stand on the offer), `offered` (the
+// town's offer went to the firm: its investment brought forward here),
+// `courted` (the firm went back to the other town: its investment there).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.buyer", "title_key": "arc-buyer", "themes": ["scheme"],
+      // A town's matter: `law_in_force` reads a town, and the other town
+      // is a town of the region.
+      "tiers": ["local"], "cooldown_days": 730,
+      "raise": [
+        { "type": "plant", "status": ["closed"] },
+        { "type": "investment", "min": 0.25 } ],
+      "roles": [
+        { "id": "site", "cast": { "type": "works" } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "site" } },
+        { "id": "steward", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] } },
+        { "id": "manager", "cast": { "type": "occupation", "at": "site", "near": "hood",
+            "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+        { "id": "ratepayer", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.shopkeeper", "occupation.retiree", "occupation.resident"] } },
+        { "id": "rival", "cast": { "type": "jurisdiction", "pick": "sibling" } },
+      ],
+      "facts": [
+        { "type": "plant", "slot": "site" },
+        { "type": "investment", "slot": "site" },
+        { "type": "works_opened", "slot": "rival" } ],
+      "sides": { "ally": "steward", "opponent": "ratepayer" },
+      "heat": { "start": 0.1, "floor": { "indicator": "job_loss", "scale": 3.0 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-buyer", "standfirst_key": "pitch-buyer-standfirst" },
+      "answers": ["policy.small_business_grants"],
+      "stages": [
+        // The break: a firm has been round the works. Asking now is cheap:
+        // walk past it with the old manager, hear what the firm wants and
+        // what the ratepayers fear; the steward wants the town's offer put.
+        { "id": "looking", "key": "arc-buyer-looking", "rise": 0.02, "clock": { "days": [42, 56] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-buyer-looking" },
+            { "id": "talk", "type": "heard", "line": "overheard.buyer.looking" },
+            { "id": "walk", "type": "visit", "at": "hood", "time": "half", "sets": "walked",
+              "verb_key": "visit-arc-buyer-walk", "outcome_key": "outcome-arc-buyer-walk",
+              "effects": [
+                { "type": "learn", "role": "manager", "level": "known" },
+                { "type": "opinion", "role": "steward", "delta": 4 } ] },
+            // What the firm wants, to someone who has been round or whom
+            // the manager thinks well of.
+            { "id": "terms", "type": "talk", "with": "manager",
+              "choice": { "label_key": "talk-arc-buyer-terms", "say_key": "talk-arc-buyer-terms-say",
+                "replies": [
+                  { "key": "talk-arc-buyer-terms-yes", "agrees": true, "sets": "terms",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-buyer-terms-no" } ] } },
+            // The ratepayer's case, to anyone who asks.
+            { "id": "cost", "type": "talk", "with": "ratepayer", "sets": "heard_out",
+              "effects": [ { "type": "opinion", "role": "ratepayer", "delta": 4 } ],
+              "choice": { "label_key": "talk-arc-buyer-cost", "say_key": "talk-arc-buyer-cost-say",
+                "replies": [ { "key": "talk-arc-buyer-cost-yes", "agrees": true } ] } },
+            // The steward wants the town's offer on the table, as a bill.
+            { "id": "offer", "type": "ask", "template": "ask.buyer_grant", "asker": "steward", "sets": "put_forward" },
+          ],
+          "next": [
+            { "to": "bought", "when": [ { "type": "plant", "slot": "site", "status": ["running", "short_time", "threatened"] } ] },
+            { "to": "elsewhere", "when": [ { "type": "works_opened", "slot": "rival" } ] },
+            { "to": "bidding", "clock_within_days": 0 } ] },
+
+        // The turn: the other town has made the firm an offer. Where the
+        // player stands on what the town gives away, and whether the
+        // town's offer reaches the firm before it goes back to the other.
+        { "id": "bidding", "key": "arc-buyer-bidding", "climax": true, "rise": 0.03, "clock": { "days": [56, 84] },
+          "beats": [
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.buyer_offer", "weight": "climax",
+              "on": {
+                "grant": { "sets": "backed" },
+                "nothing": { "sets": "refused", "heat": 0.05 },
+                "lapse": { "heat": 0.05 } } },
+            { "id": "offer", "type": "ask", "template": "ask.buyer_grant", "asker": "steward", "sets": "put_forward",
+              "when": [ { "type": "arc_mark", "mark": "put_forward", "is": false } ] },
+            // With a grant in force, the manager puts the town's offer to
+            // the firm: its investment is brought forward to the works,
+            // and the economy decides what opens.
+            { "id": "case", "type": "talk", "with": "manager",
+              "choice": { "label_key": "talk-arc-buyer-case", "say_key": "talk-arc-buyer-case-say",
+                "replies": [
+                  { "key": "talk-arc-buyer-case-yes", "agrees": true, "sets": "offered",
+                    "when": [ { "type": "law_in_force", "templates": ["policy.small_business_grants"] } ],
+                    "effects": [ { "type": "invest", "at": "site", "share": 0.75 } ] },
+                  { "key": "talk-arc-buyer-case-no" } ] } },
+            // No offer put to the firm (none made, a bill that failed, or a
+            // grant nobody took to them): the firm goes back to the other
+            // town, and its investment with it.
+            { "id": "courted", "type": "move", "actor": "manager", "weight": 0.35, "sets": "courted",
+              "line_key": "skip-item-arc-buyer-courted",
+              "when": [
+                { "type": "arc_days", "min": 14 },
+                { "type": "arc_mark", "mark": "offered", "is": false },
+                { "type": "any", "of": [
+                  { "type": "arc_mark", "mark": "put_forward", "is": false },
+                  { "type": "arc_days", "min": 49 } ] } ],
+              "effects": [
+                { "type": "heat", "delta": 0.1 },
+                { "type": "invest", "at": "rival", "share": 0.75 } ] },
+          ],
+          "next": [
+            { "to": "bought", "when": [ { "type": "plant", "slot": "site", "status": ["running", "short_time", "threatened"] } ] },
+            { "to": "elsewhere", "when": [ { "type": "works_opened", "slot": "rival" } ] },
+            { "to": "signing", "when": [ { "type": "any", "of": [
+              { "type": "arc_mark", "mark": "offered" }, { "type": "arc_mark", "mark": "courted" } ] } ] },
+            { "to": "gone", "clock_within_days": 0 } ] },
+
+        // The firm has chosen; the papers are drawn up, and the economy
+        // opens a works where its investment went, or does not.
+        { "id": "signing", "key": "arc-buyer-signing",
+          "beats": [
+            { "id": "papers", "type": "talk", "with": "manager",
+              "effects": [ { "type": "learn", "role": "manager", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-buyer-papers", "say_key": "talk-arc-buyer-papers-say",
+                "replies": [ { "key": "talk-arc-buyer-papers-yes", "agrees": true } ] } } ],
+          "next": [
+            { "to": "bought", "when": [ { "type": "plant", "slot": "site", "status": ["running", "short_time", "threatened"] } ] },
+            { "to": "elsewhere", "when": [ { "type": "works_opened", "slot": "rival" } ] },
+            { "to": "gone", "after_days": 70 } ] },
+
+        // A works is open at the site again: a firm took it.
+        { "id": "bought", "key": "arc-buyer-bought",
+          "exit": { "headline_key": "headline-arc-buyer-bought", "legacy_key": "legacy-arc-buyer-bought", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "offered" } ], "type": "record", "delta": 0.05 },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "steward", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "offered" } ], "type": "favour", "role": "manager", "owed_to_player": true },
+            { "when": [ { "type": "arc_mark", "mark": "terms" } ], "type": "opinion", "role": "manager", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "ratepayer", "delta": -4 },
+            { "when": [ { "type": "arc_mark", "mark": "heard_out" } ], "type": "opinion", "role": "ratepayer", "delta": 2 } ] } },
+        // The firm chose the other town, and a works opened there.
+        { "id": "elsewhere", "key": "arc-buyer-elsewhere",
+          "exit": { "headline_key": "headline-arc-buyer-elsewhere", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.02, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "steward", "delta": -8, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "steward", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "refused" } ], "type": "opinion", "role": "ratepayer", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "manager", "delta": 2 } ] } },
+        // The firm went, and nothing opened where its money went either.
+        { "id": "gone", "key": "arc-buyer-gone",
+          "exit": { "headline_key": "headline-arc-buyer-gone", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "steward", "delta": -4 },
+            { "when": [ { "type": "arc_mark", "mark": "refused" } ], "type": "opinion", "role": "ratepayer", "delta": 4 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // What the town gives away: where the player stands on the offer.
+    {
+      "id": "dilemma.buyer_offer", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-buyer-offer", "situation_key": "dilemma-buyer-offer-situation",
+      "roles": [
+        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] } },
+        { "id": "ratepayer", "cast": { "type": "occupation", "occupations": ["occupation.shopkeeper", "occupation.retiree", "occupation.resident"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.buyer_offer",
+      "options": [
+        { "id": "grant", "label_key": "dilemma-buyer-offer-grant", "aftermath_key": "dilemma-buyer-offer-grant-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": 6 },
+            { "type": "opinion", "role": "ratepayer", "delta": -6 } ] },
+        { "id": "nothing", "label_key": "dilemma-buyer-offer-nothing", "aftermath_key": "dilemma-buyer-offer-nothing-after",
+          "effects": [
+            { "type": "opinion", "role": "ratepayer", "delta": 6 },
+            { "type": "opinion", "role": "steward", "delta": -6 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-buyer-offer-lapse", "aftermath_key": "dilemma-buyer-offer-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -2 },
+            { "type": "opinion", "role": "ratepayer", "delta": -2 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.buyer_offer", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "steward", "line": "scene-buyer-offer-steward" } ] },
+  ],
+
+  // The arc's ask: offered only by a run, from its cast.
+  "asks": [
+    // The steward wants the town's offer on the table: a grant, by a bill
+    // with the player's name on it.
+    { "id": "ask.buyer_grant", "name_key": "ask-buyer-grant", "from": ["arc"],
+      "asker": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] },
+      "needs": [ { "type": "introduce", "bills": { "type": "templates", "templates": ["policy.small_business_grants"] } } ],
+      "deadline_days": [28, 42], "cooldown_days": 0, "big": true, "public": true,
+      "keep": [
+        { "type": "opinion", "role": "asker", "delta": 10, "memory": "kept_promise" },
+        { "type": "approval", "neighborhood": "asker_hood", "classes": [0], "delta": 0.01 } ],
+      "break": [ { "type": "opinion", "role": "asker", "delta": -10, "memory": "broke_promise" } ],
+      "decline": [ { "type": "opinion", "role": "asker", "delta": -4 } ],
+      "detail_key": "ask-buyer-grant-detail", "need_key": "ask-buyer-grant-need",
+      "kept_key": "ask-buyer-grant-kept", "broken_key": "ask-buyer-grant-broken" },
+  ],
+
+  // Heard in the works' district while the firm looks.
+  "overheard": [
+    { "id": "overheard.buyer.looking", "key": "heard-buyer-looking", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.buyer", "stages": ["looking", "bidding"], "here": "hood" } ] },
+  ],
+}

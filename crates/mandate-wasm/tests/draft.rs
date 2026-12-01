@@ -28,6 +28,38 @@ use std::path::{Path, PathBuf};
 
 /// The world the fixture pins (small; its draft holds openings).
 const SEED: u64 = 3;
+/// A small world whose draft is found by advancing it (the scan looks
+/// ahead before a draft holds three templates). Seed 3 did until arcs
+/// batch 2 (2026-12-01), whose buyer and water fill its draft as the
+/// world is generated; seed 13 drafts three months on (16 small worlds
+/// probed: the only one that still looks ahead).
+const AHEAD: u64 = 13;
+
+/// Step a world's audition a message at a time: the draft, the furthest
+/// month the scan reached, and the messages taken.
+fn step_draft(s: &mut Session) -> (DraftView, u32, u32) {
+    let mut steps = 0;
+    let mut months = 0;
+    let mut scanned = false;
+    let stepped = loop {
+        steps += 1;
+        match send(s, 4, RequestBody::Query(QueryDto::DraftStep)) {
+            ResponseBody::DraftProgress(p) => {
+                assert!(p.done <= p.total, "{p:?}");
+                assert!(!(scanned && p.scanning), "the scan came back: {p:?}");
+                scanned |= !p.scanning;
+                if p.scanning {
+                    assert!(p.months >= months, "{p:?}");
+                    months = p.months;
+                }
+            }
+            ResponseBody::Draft(d) => break d,
+            b => panic!("draft step: {b:?}"),
+        }
+        assert!(steps < 1_000, "the audition never ends");
+    };
+    (stepped, months, steps)
+}
 
 fn req(id: u32, body: RequestBody) -> String {
     serde_json::to_string(&Request {
@@ -145,31 +177,13 @@ fn an_audition_leaves_the_game_and_every_view_as_they_were() {
 
 #[test]
 fn the_same_seed_gives_the_same_draft_made_once_and_the_fixture_is_the_engines() {
-    let mut s = session(SEED);
     // A slice a message (a month of the forward scan, a frame, a third of
     // a fork): progress, the scan's months never going back, then the
-    // draft.
-    let mut steps = 0;
-    let mut months = 0;
-    let mut scanned = false;
-    let stepped = loop {
-        steps += 1;
-        match send(&mut s, 4, RequestBody::Query(QueryDto::DraftStep)) {
-            ResponseBody::DraftProgress(p) => {
-                assert!(p.done <= p.total, "{p:?}");
-                assert!(!(scanned && p.scanning), "the scan came back: {p:?}");
-                scanned |= !p.scanning;
-                if p.scanning {
-                    assert!(p.months >= months, "{p:?}");
-                    months = p.months;
-                }
-            }
-            ResponseBody::Draft(d) => break d,
-            b => panic!("draft step: {b:?}"),
-        }
-        assert!(steps < 1_000, "the audition never ends");
-    };
-    assert!(months > 0, "seed {SEED}: the scan never looked ahead");
+    // draft; in a world that looks ahead, the scan's months too.
+    let (_, months, _) = step_draft(&mut session(AHEAD));
+    assert!(months > 0, "seed {AHEAD}: the scan never looked ahead");
+    let mut s = session(SEED);
+    let (stepped, _, steps) = step_draft(&mut s);
     assert!(steps > 3, "the audition took {steps} messages");
     // A second query reads the draft made (one message, no fork played).
     let a = draft(&mut s);
@@ -308,11 +322,11 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
 /// state's hash.
 #[test]
 fn the_world_a_draft_opens_on_is_the_games_own_future() {
-    let mut s = session(SEED);
+    let mut s = session(AHEAD);
     let e = s.engine().unwrap();
     let content = e.content_arc();
     let d = audition::audition(e.state(), &content, Params::for_state(e.state())).unwrap();
-    assert!(d.months_ahead > 0, "seed {SEED} drafts as play begins");
+    assert!(d.months_ahead > 0, "seed {AHEAD} drafts as play begins");
     for i in 0..d.months_ahead {
         send(
             &mut s,

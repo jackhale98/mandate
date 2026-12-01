@@ -573,3 +573,127 @@ pitch-developer = Flats planned for a plot in { $hood }
 pitch-developer-standfirst = Only { $vacancy } homes in a hundred stand empty in { $place }. { $developer } has the plot; { $neighbour } has the neighbours.
 pitch-newcomers = { $place } grows faster than its homes
 pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what will be done.
+
+## The buyer (arc.buyer): a firm looks at a works that closed, and another
+## town of the region has an empty works to offer it. Arguments: `$plant` (the
+## works' name, as a noun with its article, never opening a sentence; once a
+## works opens there, the new one's), `$jobs` (the jobs that went with it; once
+## open, the new works'), `$invest_jobs` (the jobs the investment gathered
+## toward it would make), `$steward`, `$manager`, `$ratepayer`, `$hood` (its
+## district), `$site` (the district's name), `$rival` (the other town),
+## `$opened_jobs` (the jobs a works opened there brought).
+arc-buyer = the buyer for { $plant }
+arc-buyer-looking = A firm has been round { $plant }, shut with { $jobs } jobs. { $manager } showed them the floor; nobody has said who they are.
+arc-buyer-bidding = { $rival } has an empty works too, and has made the firm an offer. The firm decides by { $clock_day } { $clock_month }.
+arc-buyer-signing = The firm has made its choice, and the papers are being drawn up. Nobody in { $hood } has seen them.
+arc-buyer-bought = The gates in { $hood } are open again: { $plant } has taken the old works, with { $jobs } jobs to start.
+arc-buyer-elsewhere = The firm chose { $rival }, and { $opened_jobs } jobs went with it. The old works in { $hood } stays boarded.
+arc-buyer-gone = The firm that looked round the old works in { $hood } has gone, and nobody else has come.
+
+headline-arc-buyer-looking = A buyer looks round the old works in { $hood }
+headline-arc-buyer-bought = Works in { $hood } reopens: { $jobs } jobs
+headline-arc-buyer-elsewhere = Firm picks { $rival } over { $place }
+headline-arc-buyer-gone = Buyer walks away from the old works in { $hood }
+
+heard-buyer-looking = "Cars at the old works again, and men in good coats. If it's a buyer, I hope someone's offered them a reason to stay."
+
+visit-arc-buyer-walk = Walk past the old works with its manager
+outcome-arc-buyer-walk = { $manager } walked you along the fence of { $plant } and pointed out what still works and what the damp has had.
+
+talk-arc-buyer-terms = Ask what the firm wants
+talk-arc-buyer-terms-say = "The people who came round { $plant }. What would they need to stay?"
+talk-arc-buyer-terms-yes = "Help with the start, in writing. { $rival } is offering the same and more. A grant for local firms would put us in the running."
+talk-arc-buyer-terms-no = "They asked me not to talk about it. Come and see the place first."
+
+talk-arc-buyer-cost = Hear the case against paying a firm to come
+talk-arc-buyer-cost-say = "If public money goes on the table for this firm, what does that cost you?"
+talk-arc-buyer-cost-yes = "My rates pay for it, and the next firm will want the same. If they need paying to come, they'll want paying to stay."
+
+talk-arc-buyer-case = Ask the manager to put an offer to the firm
+talk-arc-buyer-case-say = "There's a grant for local firms now. Will you put it to them as our offer?"
+talk-arc-buyer-case-yes = "With that in writing, I'll ring them today. It's their money and their call, but they'll read it."
+talk-arc-buyer-case-no = "Put what to them? Until the members vote something through, I have nothing to send."
+
+talk-arc-buyer-papers = Ask how the firm's papers stand
+talk-arc-buyer-papers-say = "Has the firm signed? Where?"
+talk-arc-buyer-papers-yes = "Their lawyers have the papers. They'll say where when the money moves, and not a day before."
+
+skip-item-arc-buyer-courted = { $manager } says the firm has gone back to { $rival } to talk terms.
+
+legacy-arc-buyer-bought = Saw the old works in { $hood } open again under a new owner.
+
+scene-buyer-offer-steward = "Everyone on that floor lost their job when it shut. If a grant gets the gates open again, vote for the grant."
+
+dilemma-buyer-offer = what the town offers
+dilemma-buyer-offer-situation = A firm wants help to take the old works, and another town is offering it. { $steward } ({ $steward_role }) wants a grant on the table; { $ratepayer } ({ $ratepayer_role }) says the town cannot pay firms to come.
+dilemma-buyer-offer-grant = Back a grant for local firms, tied to the jobs
+dilemma-buyer-offer-grant-after = You backed a grant to bring the works back. { $steward } thanked you; { $ratepayer } asked who pays.
+dilemma-buyer-offer-nothing = Say the town will not pay a firm to come
+dilemma-buyer-offer-nothing-after = You said the town would not pay. { $ratepayer } agreed in public; { $steward } did not.
+dilemma-buyer-offer-lapse = Keep out of it
+dilemma-buyer-offer-lapse-after = You said nothing about the works. Both sides noticed.
+
+## The grant (the buyer's ask, from the steward)
+ask-buyer-grant = A grant for the works
+ask-buyer-grant-detail = { $asker } ({ $asker_role }) says the firm will go where it is wanted. They want a grant for local firms put forward by you, before the other town wins it.
+ask-buyer-grant-need = Put forward a bill for grants to local firms
+ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old floor.
+ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
+
+pitch-buyer = A buyer looks at the old works in { $hood }
+pitch-buyer-standfirst = { $plant } shut with { $jobs } jobs, and a firm has been round it. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
+
+## The water (arc.water): the brook below a works runs a colour it should not,
+## and the inspection that would prove it stops part of the line. Arguments:
+## `$plant` (the works' name, as a noun with its article, never opening a
+## sentence), `$jobs` (its jobs), `$doctor`, `$manager`, `$steward` (optional),
+## `$hood` (the district below it), `$site` (the district's name).
+arc-water = the brook below { $plant }
+arc-water-colour = The brook below { $plant } has run a colour since { $month }, and { $hood } has noticed. Nobody at the works has said a word.
+arc-water-report = { $doctor } has the clinic's figures for { $hood }. An inspection would prove it, and stop part of the line at { $plant } while it does.
+arc-water-cleaner = The inspectors went into { $plant }. Part of the line stopped while the outfall was fixed, and the brook in { $hood } is clearing.
+arc-water-exposed = The clinic's figures for { $hood } are in the paper, and so is what was done about them.
+arc-water-muddied = Nothing was proved about the brook in { $hood }, and nothing was done. It still runs a colour after rain.
+
+headline-arc-water-colour = The brook below { $plant } changes colour
+headline-arc-water-cleaner = Inspectors at { $plant }: outfall to be fixed
+headline-arc-water-exposed = Clinic figures link coughs in { $hood } to the works
+
+heard-water-colour = "Brown after rain, and a smell off it in the mornings. The kids aren't let near it now. The works says it's all within the licence."
+
+visit-arc-water-brook = Walk the brook below the works
+outcome-arc-water-brook = You walked the brook below { $plant } with the outfall in sight. The stones are stained a hand's height up the bank.
+
+talk-arc-water-clinic = Ask what the clinic is seeing
+talk-arc-water-clinic-say = "Is the clinic seeing anything from { $hood } it didn't see last year?"
+talk-arc-water-clinic-yes = "Coughs, and rashes on children who paddle in the brook. Twice what we had. I've written it down, and I'd like someone to act on it."
+talk-arc-water-clinic-no = "I'd rather not talk about patients with a politician. Go and look at the brook first."
+
+talk-arc-water-outfall = Ask the manager what the outfall carries
+talk-arc-water-outfall-say = "What comes out of the outfall below the works?"
+talk-arc-water-outfall-yes = "Between us? More than it should after rain. Fixing it means stopping part of the line, and that's wages."
+talk-arc-water-outfall-no = "Everything we put out is within the licence. You're welcome to read it."
+
+talk-arc-water-floor = Ask what an inspection would cost the floor
+talk-arc-water-floor-say = "If inspectors go in, what does it cost the people on the line?"
+talk-arc-water-floor-yes = "Short weeks while they fix it, maybe. Most of us live downstream. We'd rather the weeks than the water."
+
+skip-item-arc-water-paper = { $doctor } took the clinic's figures for { $hood } to the paper.
+
+legacy-arc-water-cleaner = Sent the inspectors into { $plant } when the brook ran a colour.
+
+scene-water-inspection-doctor = "These are this year's figures from below the works, and these are last year's. Read them, then tell me what you'll do."
+
+dilemma-water-inspection = the clinic's figures
+dilemma-water-inspection-situation = { $doctor } ({ $doctor_role }) has the clinic's figures from the district below the works and wants an inspection. { $manager } ({ $manager_role }) says the outfall is within its licence, and an inspection would stop the line.
+dilemma-water-inspection-inspect = Call in the inspectors
+dilemma-water-inspection-inspect-after = You called in the inspectors. { $doctor } thanked you; { $manager } is counting the weeks the line will stand.
+dilemma-water-inspection-word = Have a quiet word with the manager first
+dilemma-water-inspection-word-after = You asked { $manager } to see to it quietly. { $manager } said they would; { $doctor } has heard that before.
+dilemma-water-inspection-bury = Put the figures in a drawer
+dilemma-water-inspection-bury-after = The figures went in a drawer. { $manager } is grateful; somewhere there is a copy.
+dilemma-water-inspection-lapse = Wait for more data
+dilemma-water-inspection-lapse-after = You said you would wait for more data. { $doctor } stopped waiting for you.
+
+pitch-water = The brook in { $hood } runs a colour
+pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. { $plant } has { $jobs } jobs on the line and says its outfall is within the licence.

@@ -404,6 +404,103 @@ fn plant_holds(
     true
 }
 
+/// The towns an arc's role names (a place: its town; a town cast as a
+/// jurisdiction), or, without a role, the jurisdiction's towns.
+fn towns_of(cx: &Ctx<'_>, slot: Option<&str>) -> Vec<MunicipalityId> {
+    use crate::arcs::ArcActor;
+    let world = cx.v.r.world;
+    match slot {
+        Some(role) => match cx.arc.and_then(|r| r.actor(role)) {
+            Some(ArcActor::Place { id }) => world
+                .places
+                .get(id.index())
+                .and_then(|p| world.neighborhoods.get(p.neighborhood.index()))
+                .map(|n| n.municipality)
+                .into_iter()
+                .collect(),
+            Some(ArcActor::Jurisdiction {
+                at: Jurisdiction::Municipality { id },
+            }) => vec![id],
+            _ => Vec::new(),
+        },
+        None => match cx.at {
+            Some(at) => world
+                .municipalities
+                .iter()
+                .filter(|m| match at {
+                    Jurisdiction::Municipality { id } => m.id == id,
+                    Jurisdiction::Region { id } => m.region == id,
+                    Jurisdiction::Nation => true,
+                })
+                .map(|m| m.id)
+                .collect(),
+            None => Vec::new(),
+        },
+    }
+}
+
+/// `investment`: the pool gathered toward a works waiting for a firm, as
+/// a share of the smallest plant the town's class opens (the town gathered
+/// furthest, of those the slot or the jurisdiction names).
+fn investment_holds(
+    cx: &Ctx<'_>,
+    slot: Option<&str>,
+    min: Option<f64>,
+    max: Option<f64>,
+    args: &mut Args,
+) -> bool {
+    use crate::economy::plants;
+    let r = cx.v.r;
+    let econ = r.economy();
+    let best = towns_of(cx, slot)
+        .into_iter()
+        .filter_map(|m| plants::pool_share(econ, r.content, r.world, m).map(|x| (m, x)))
+        .fold(None, |b: Option<(MunicipalityId, f64)>, x| match b {
+            Some(b) if b.1 >= x.1 => Some(b),
+            _ => Some(x),
+        });
+    let Some((m, share)) = best else {
+        return false;
+    };
+    if !in_range(share, min, max) {
+        return false;
+    }
+    let jobs = econ.munis.get(m.index()).map_or(0.0, |x| x.prospect);
+    args.insert(
+        "invest_jobs".into(),
+        (jobs.round().max(0.0) as u64).to_string(),
+    );
+    args.insert(
+        "invest_share".into(),
+        ((share * 100.0).round().max(0.0) as u64).to_string(),
+    );
+    true
+}
+
+/// `works_opened`: a plant opened in the town cast in the slot since the
+/// run was raised (a plant's id at or above the run's reading of it).
+fn works_opened_holds(cx: &Ctx<'_>, slot: &str, args: &mut Args) -> bool {
+    let Some(run) = cx.arc else { return false };
+    let Some(from) = run.base(&format!("{slot}.plants")) else {
+        return false;
+    };
+    let towns = towns_of(cx, Some(slot));
+    let econ = cx.v.r.economy();
+    let Some(p) = econ
+        .plants
+        .iter()
+        .skip(from as usize)
+        .find(|p| towns.contains(&p.municipality))
+    else {
+        return false;
+    };
+    args.insert(
+        "opened_jobs".into(),
+        (p.capacity.round().max(0.0) as u64).to_string(),
+    );
+    true
+}
+
 /// Do all conditions hold? Collects their arguments.
 pub fn all_hold(cx: &Ctx<'_>, cs: &[Condition], args: &mut Args) -> bool {
     cs.iter().all(|c| holds(cx, c, args))
@@ -1302,6 +1399,8 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             status,
             closes_within_days,
         } => plant_holds(cx, slot.as_deref(), status, *closes_within_days, args),
+        C::Investment { slot, min, max } => investment_holds(cx, slot.as_deref(), *min, *max, args),
+        C::WorksOpened { slot } => works_opened_holds(cx, slot, args),
         C::SponsorsBill { slot } => {
             let Some(p) = cx.person(slot) else {
                 return false;
