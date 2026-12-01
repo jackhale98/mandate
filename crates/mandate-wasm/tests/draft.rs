@@ -32,7 +32,9 @@ const SEED: u64 = 3;
 /// ahead before a draft holds three templates). Seed 3 did until arcs
 /// batch 2 (2026-12-01), whose buyer and water fill its draft as the
 /// world is generated; seed 13 drafts three months on (16 small worlds
-/// probed: the only one that still looks ahead).
+/// probed: the only one that still looks ahead). Since draft variety
+/// (2026-12-01: three kinds, not three templates) seed 13 drafts four
+/// months on and seed 5 two; 13 is kept.
 const AHEAD: u64 = 13;
 
 /// Step a world's audition a message at a time: the draft, the furthest
