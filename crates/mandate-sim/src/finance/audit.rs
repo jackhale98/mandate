@@ -97,7 +97,12 @@ pub fn theft_fact<'a>(
     content: &mandate_content::ContentBundle,
     case: &Shortfall,
 ) -> Option<&'a crate::narrative::HiddenFact> {
-    let kind = &content.media.npc_acts.get(&content.economy.fiscal.audit.act)?.hidden.kind;
+    let kind = &content
+        .media
+        .npc_acts
+        .get(&content.economy.fiscal.audit.act)?
+        .hidden
+        .kind;
     let who = case.signed?;
     n.hidden
         .iter()
@@ -186,12 +191,9 @@ fn make(r: &Reads<'_>, t: &Treasury, at: Jurisdiction, theft: Option<bool>) -> O
         (_, None) => false,
         (Some(x), Some(_)) => x,
         (None, Some(p)) => {
-            let integrity = r
-                .politics()
-                .get(p)
-                .map_or(0.5, |x| f64::from(x.integrity));
-            let chance = a.theft
-                * mandate_core::math::pow((1.0 - integrity).max(0.0), a.integrity_power);
+            let integrity = r.politics().get(p).map_or(0.5, |x| f64::from(x.integrity));
+            let chance =
+                a.theft * mandate_core::math::pow((1.0 - integrity).max(0.0), a.integrity_power);
             keyed(seed, &[KEY_THEFT, k0, k1, day]).chance(chance)
         }
     };
@@ -297,7 +299,11 @@ fn record(
     if let EventKind::Fiscal { size_pct, .. } = &mut kind {
         *size_pct = pct_of(share);
     }
-    let ev = events.record(date, kind, Causes::from(cause).and_event(prior, Link::Continues));
+    let ev = events.record(
+        date,
+        kind,
+        Causes::from(cause).and_event(prior, Link::Continues),
+    );
     fin.cases[i].event = Some(ev);
     Some(ev)
 }
@@ -451,7 +457,10 @@ pub fn plant(
         x
     };
     if let Some(subject) = hide
-        && let Some(def) = content.media.npc_acts.get(&content.economy.fiscal.audit.act)
+        && let Some(def) = content
+            .media
+            .npc_acts
+            .get(&content.economy.fiscal.audit.act)
     {
         let cause = crate::spine::actor(&state.politics, subject);
         crate::media::hide(state, content, &def.hidden, subject, Vec::new(), cause);

@@ -850,17 +850,20 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 None => put(slot, "no politician cast (never holds)".into()),
                 Some(p) => {
                     let media = v.r.media();
-                    let facts: Vec<&crate::narrative::HiddenFact> = v
-                        .r
-                        .narrative()
-                        .hidden
-                        .iter()
-                        .filter(|h| h.subject == Some(p) && &h.kind == kind)
-                        .collect();
+                    let facts: Vec<&crate::narrative::HiddenFact> =
+                        v.r.narrative()
+                            .hidden
+                            .iter()
+                            .filter(|h| h.subject == Some(p) && &h.kind == kind)
+                            .collect();
                     put("facts of the kind", facts.len().to_string());
                     put(
                         "out",
-                        facts.iter().filter(|h| media.is_out(h.id)).count().to_string(),
+                        facts
+                            .iter()
+                            .filter(|h| media.is_out(h.id))
+                            .count()
+                            .to_string(),
                     );
                 }
             }

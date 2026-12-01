@@ -660,7 +660,9 @@ impl Game {
             }
             Intervention::Shortfall { town, theft } => {
                 town_ok(*town)?;
-                let at = mandate_sim::world::Jurisdiction::town(mandate_sim::world::MunicipalityId(*town));
+                let at = mandate_sim::world::Jurisdiction::town(
+                    mandate_sim::world::MunicipalityId(*town),
+                );
                 let content = self.content.clone();
                 self.e.setup(|st| {
                     mandate_sim::finance::audit::plant(st, &content, at, *theft);

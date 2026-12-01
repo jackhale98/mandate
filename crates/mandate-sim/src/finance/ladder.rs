@@ -425,7 +425,11 @@ pub(super) fn change(
                 if let EventKind::Fiscal { size_pct, .. } = &mut kind {
                     *size_pct = pct(share).max(1);
                 }
-                let prior = fin.cases.iter().find(|c| c.id == case).and_then(|c| c.event);
+                let prior = fin
+                    .cases
+                    .iter()
+                    .find(|c| c.id == case)
+                    .and_then(|c| c.event);
                 let ev = out.events.record(
                     r.date,
                     kind,

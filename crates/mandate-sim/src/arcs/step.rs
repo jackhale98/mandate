@@ -852,10 +852,14 @@ fn root_event(
     // A case in the accounts (`finance::audit`): the day it was found, the
     // case's own latest news (none while nobody has found it).
     if all.iter().any(|c| matches!(c, Condition::Case { .. }))
-        && let Some(e) = log.iter().rev().take_while(|e| e.date.days_until(today) <= 730).find(|e| {
-            matches!(&e.kind, EventKind::Fiscal { at: x, news, .. }
+        && let Some(e) = log
+            .iter()
+            .rev()
+            .take_while(|e| e.date.days_until(today) <= 730)
+            .find(|e| {
+                matches!(&e.kind, EventKind::Fiscal { at: x, news, .. }
                 if *x == at && matches!(news, crate::finance::FiscalNews::Missing))
-        })
+            })
     {
         return Some((e.id, e.date));
     }

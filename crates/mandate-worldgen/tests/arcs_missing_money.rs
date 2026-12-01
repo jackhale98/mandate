@@ -181,7 +181,12 @@ fn an_error_is_owned_by_an_engaged_player_and_blamed_on_a_passive_one() {
         })
         .unwrap();
     let op = |e: &Engine| mandate_sim::characters::opinion(&e.state().politics, suspect, me);
-    assert!(op(&engaged) > op(&passive), "{} vs {}", op(&engaged), op(&passive));
+    assert!(
+        op(&engaged) > op(&passive),
+        "{} vs {}",
+        op(&engaged),
+        op(&passive)
+    );
 }
 
 /// From the find (no signs to act on early), the turn's decision decides:
@@ -195,7 +200,9 @@ fn from_the_find_the_turn_decides_and_a_file_kept_quiet_leaks_or_is_buried() {
     let (t_e, t, _) = played(true, true, contrarian);
     let (x_e, x, _) = played(false, true, contrarian);
     let (_, ge, _) = played(false, true, Policy::BEST);
-    println!("from the find, seed {SEED}: theft passive {p}, engaged {g}, contrarian {t}; error engaged {ge}, contrarian {x}");
+    println!(
+        "from the find, seed {SEED}: theft passive {p}, engaged {g}, contrarian {t}; error engaged {ge}, contrarian {x}"
+    );
     assert_eq!(p, "blamed");
     assert_eq!(g, "named");
     assert_eq!(ge, "owned");

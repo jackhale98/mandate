@@ -1587,11 +1587,14 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             r#"{ "type": "case", "found": false, "finding": "pending" }"#
         ));
         assert!(!has(&w4.e, r#"{ "type": "case", "finding": "theft" }"#));
-        assert!(has(&w4.e, &format!(
-            r#"{{ "type": "case", "min": {}, "max": {} }}"#,
-            case.share - 1e-9,
-            case.share + 1e-9
-        )));
+        assert!(has(
+            &w4.e,
+            &format!(
+                r#"{{ "type": "case", "min": {}, "max": {} }}"#,
+                case.share - 1e-9,
+                case.share + 1e-9
+            )
+        ));
         assert!(!has(&w4.e, r#"{ "type": "case", "min": 0.5 }"#));
         // An inquiry finds it, and is called.
         w4.e.setup(|st| {
@@ -1634,23 +1637,45 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             actor: Actor::Person { id: who },
         }];
         let fact = |e: &Engine, s: &str| held(e, s, &cast);
-        let (ok, a) = fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "theft" }"#);
+        let (ok, a) = fact(
+            &w4.e,
+            r#"{ "type": "hidden_fact", "slot": "who", "kind": "theft" }"#,
+        );
         assert!(ok && a["fact_key"] == "fact-theft", "{a:?}");
         let theft = |e: &Engine, more: &str| {
-            fact(e, &format!(
-                r#"{{ "type": "hidden_fact", "slot": "who", "kind": "theft"{more} }}"#
-            ))
+            fact(
+                e,
+                &format!(r#"{{ "type": "hidden_fact", "slot": "who", "kind": "theft"{more} }}"#),
+            )
             .0
         };
         assert!(theft(&w4.e, r#", "out": false"#));
         assert!(!theft(&w4.e, r#", "out": true"#));
         assert!(!theft(&w4.e, r#", "is": false"#));
-        assert!(!fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe" }"#).0);
         assert!(
-            fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe", "is": false }"#).0
+            !fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe" }"#
+            )
+            .0
         );
-        assert!(!fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "nobody", "kind": "theft" }"#).0);
-        let h = audit::theft_fact(&st.narrative, &content, &case).unwrap().id;
+        assert!(
+            fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe", "is": false }"#
+            )
+            .0
+        );
+        assert!(
+            !fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "nobody", "kind": "theft" }"#
+            )
+            .0
+        );
+        let h = audit::theft_fact(&st.narrative, &content, &case)
+            .unwrap()
+            .id;
         w4.e.setup(|st| {
             st.media.discovered.insert(h);
         });

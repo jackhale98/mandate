@@ -780,15 +780,7 @@ pub fn effects(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     }) {
         match q.effect {
             Effect::Inquiry { at } => {
-                audit::inquire(
-                    fin,
-                    out.events,
-                    r.content,
-                    r.meta.seed,
-                    r.date,
-                    at,
-                    q.cause,
-                );
+                audit::inquire(fin, out.events, r.content, r.meta.seed, r.date, at, q.cause);
             }
             Effect::Budget {
                 at,
