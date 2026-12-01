@@ -405,22 +405,28 @@ fn a_shock_finishes_a_fragile_town_never_a_sound_one() {
     let f = &c.economy.fiscal;
     let line = mandate_sim::finance::hole_line(&c);
     assert!(f.shock_cap < line);
+    // A town whose history never reached the hole, so the hole is news
+    // when the flood tips it in (the ladder says a step once, until the
+    // town is sound again): the first such world from seed 3.
+    let seed = (3..40u64)
+        .find(|s| treasury(&world(&c, *s)).strain.peak < Step::Hole)
+        .expect("a town that has never been in the hole");
     // Sound: no debt, no cash to speak of.
-    let mut e = world(&c, 3);
+    let mut e = world(&c, seed);
     indebted(&mut e, 0.0);
     let (after, _, _) = flood(&mut e).expect("a bill for the flood");
     assert!(after < line, "a sound town broke in one blow: {after}");
     assert!(treasury(&e).strain.step < Step::Hole);
     // Fragile: past the watch line already, with the bills behind it.
-    let mut e = world(&c, 3);
+    let mut e = world(&c, seed);
     let laws = overspend(&mut e);
     indebted(&mut e, line - 0.05);
     let (_, shock, _) = flood(&mut e).expect("a bill for the flood");
     assert!(play_until(&mut e, 1, |e| treasury(e).strain.step >= Step::Hole));
     let hole = fiscal(&e)
         .into_iter()
-        .find(|x| x.1 == FiscalNews::Step && x.2 == Step::Hole)
-        .expect("the hole was news");
+        .find(|x| x.0.0 > shock.0 && x.1 == FiscalNews::Step && x.2 == Step::Hole)
+        .expect("the hole was news after the flood");
     assert!(hole.3, "the hole reads as tipped by the flood");
     assert!(hole.4.contains(&Cause::caused_by(shock)), "{:?}", hole.4);
     // The shock itself names the flood.
