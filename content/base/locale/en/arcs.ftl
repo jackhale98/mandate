@@ -404,7 +404,7 @@ headline-arc-institution-restored = Reprieve for the hall in { $site }: the mone
 headline-arc-institution-volunteers = Volunteers take over the hall in { $site }
 headline-arc-institution-closed = Doors shut at the hall in { $site } after the cuts
 
-heard-institution-list = "They want to shut the hall in { $site } to save less than they spend on one roundabout. Where are we meant to go on a Tuesday?"
+heard-institution-list = "They want to shut the hall in { $hood } to save less than they spend on one roundabout. Where are we meant to go on a Tuesday?"
 
 visit-arc-institution-afternoon = Spend an afternoon there
 outcome-arc-institution-afternoon = You spent an afternoon at the hall in { $site }. { $regular } showed you who comes, and when, and where they will go instead.
@@ -421,7 +421,7 @@ talk-arc-institution-line-say = "Put the money for the hall in { $site } back in
 talk-arc-institution-line-yes = "The numbers are there if we move the line. I'll put it, if you second it."
 talk-arc-institution-line-no = "I've counted. It won't carry, and I'm not putting a line to be voted down in public."
 
-skip-item-arc-institution-petition = { $regular } got up a petition at the hall in { $site } to keep it open. The pages filled in a week.
+skip-item-arc-institution-petition = { $regular } got up a petition to keep the hall in { $site } open. It filled in a week.
 skip-item-arc-institution-thin = The rota at the hall in { $site } has gaps. { $regular } covered two of them and said so.
 
 legacy-arc-institution-restored = Put the money for the hall in { $site } back in the budget.
