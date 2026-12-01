@@ -32,7 +32,7 @@
     "needs": "a planted flood raises the arc, still running at month 3, and the idle game lets it exit by month 12"
   },
   "fresh_colleague_and_bill_before_council": {
-    "seed": 51,
+    "seed": 53,
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "introduction_ask_offered_early": {
