@@ -270,7 +270,7 @@
             { "type": "opinion", "role": "suspect", "delta": 3 },
             { "type": "opinion", "role": "auditor", "delta": -1 } ] },
         { "id": "lapse", "default": true, "label_key": "dilemma-missing-money-early-lapse", "aftermath_key": "dilemma-missing-money-early-lapse-after",
-          "effects": [ { "type": "health", "delta": 1 } ] },
+          "effects": [ { "type": "opinion", "role": "auditor", "delta": -2 }, { "type": "health", "delta": 1 } ] },
       ],
     },
     {
