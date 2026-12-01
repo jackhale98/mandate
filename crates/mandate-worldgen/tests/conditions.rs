@@ -1185,7 +1185,34 @@ fn every_variant_evaluates_in_a_synthetic_state() {
                 "never without a run"
             );
         }
+        // `club` (arcs batch 3): the crowd a town's club would draw (the
+        // registry's `club` kind's `attendance`), with or without a ground
+        // of its own; a ground opened in the town flips `ground`.
+        {
+            let st = w3.e.state();
+            let crowd = mandate_sim::places::crowd(&st.world, &st.population, &content, town)
+                .unwrap()
+                .crowd;
+            assert!(crowd > 0.0);
+            let (ok, a) = held(&w3.e, r#"{ "type": "club", "ground": false }"#, None, None);
+            assert!(ok, "no town has a ground as play begins");
+            let tens: u64 = a["crowd"].parse().unwrap();
+            assert_eq!(tens, (crowd / 10.0).round() as u64 * 10);
+            assert!(a.contains_key("crowd_share"));
+            assert!(!held(&w3.e, r#"{ "type": "club", "ground": true }"#, None, None).0);
+            assert!(!held(&w3.e, r#"{ "type": "club", "min_crowd": 1000000 }"#, None, None).0);
+            let date = st.calendar.date;
+            w3.e.setup(|st| {
+                let club = mandate_sim::world::PlaceKind::Club;
+                assert!(st.world.open_place_once(club, hood, date).is_some());
+                // Once: a town with a ground opens no second one.
+                assert!(st.world.open_place_once(club, hood, date).is_none());
+            });
+            assert!(held(&w3.e, r#"{ "type": "club", "ground": true }"#, None, None).0);
+            assert!(!held(&w3.e, r#"{ "type": "club", "ground": false }"#, None, None).0);
+        }
         for k in [
+            "club",
             "investment",
             "works_opened",
             "arc",

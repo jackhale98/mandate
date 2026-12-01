@@ -40,8 +40,8 @@
       // A town's matter: its club, its crowd and its young are a town's.
       "tiers": ["local"], "cooldown_days": 1825,
       "raise": [
-        { "type": "club", "ground": false, "min_crowd": 500, "max_crowd": 5000 },
-        { "type": "indicator", "indicator": "young_leaving", "min": 0.005 } ],
+        { "type": "club", "ground": false, "min_crowd": 500, "max_crowd": 6000 },
+        { "type": "indicator", "indicator": "young_leaving", "min": 0.0 } ],
       "roles": [
         { "id": "pitch", "cast": { "type": "place", "kinds": ["park"] } },
         { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "pitch" } },
@@ -92,10 +92,12 @@
                     "effects": [ { "type": "budget", "factor": 1.01, "category": "social" } ] },
                   { "key": "talk-arc-team-line-no" } ] } },
             // With nobody from the town at the pitch, the chair goes to see
-            // the other town.
+            // the other town: only a club with a crowd worth a ground has
+            // an offer to take (a smaller one folds).
             { "id": "courted", "type": "move", "actor": "chair", "weight": 0.35, "sets": "courted",
               "line_key": "skip-item-arc-team-courted",
-              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "seen", "is": false } ],
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "seen", "is": false },
+                { "type": "club", "ground": false, "min_crowd": 1500 } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
           ],
           "next": [ { "to": "season", "clock_within_days": 0 } ] },
@@ -127,14 +129,17 @@
                 { "type": "opinion", "role": "fan", "delta": 5 } ] },
           ],
           "next": [
-            { "to": "home", "when": [ { "type": "arc_mark", "mark": "lined" } ] },
+            { "to": "home", "when": [ { "type": "arc_mark", "mark": "lined" }, { "type": "arc_mark", "mark": "let_go", "is": false } ] },
             { "to": "home", "when": [ { "type": "arc_mark", "mark": "backed" },
                 { "type": "body_support", "power": "approve_budget", "min": 0.5 } ] },
             // Backed without the room: the school lends its field for now.
             { "to": "lodgers", "when": [ { "type": "any", "of": [
                 { "type": "arc_mark", "mark": "backed" }, { "type": "arc_mark", "mark": "shared" } ] } ] },
+            // Let go, or courted: it moves if its crowd is worth a ground
+            // to the other town, and folds if not.
             { "to": "moved", "when": [ { "type": "any", "of": [
-                { "type": "arc_mark", "mark": "courted" }, { "type": "arc_mark", "mark": "let_go" } ] } ],
+                { "type": "arc_mark", "mark": "courted" }, { "type": "arc_mark", "mark": "let_go" } ] },
+                { "type": "club", "ground": false, "min_crowd": 1500 } ],
               "clock_within_days": 0 },
             { "to": "folded", "clock_within_days": 0 } ] },
 

@@ -66,6 +66,7 @@
               "verb_key": "visit-arc-sinkhole-cordon", "outcome_key": "outcome-arc-sinkhole-cordon",
               "effects": [
                 { "type": "opinion", "role": "resident", "delta": 6 },
+                { "type": "opinion", "role": "hand", "delta": 3 },
                 { "type": "awareness", "area": "hood", "delta": 0.04 },
                 { "type": "learn", "role": "hood", "level": "known" } ] },
             // What the street needs, to anyone who asks.
@@ -73,16 +74,15 @@
               "effects": [ { "type": "opinion", "role": "resident", "delta": 3 } ],
               "choice": { "label_key": "talk-arc-sinkhole-street", "say_key": "talk-arc-sinkhole-street-say",
                 "replies": [ { "key": "talk-arc-sinkhole-street-yes", "agrees": true } ] } },
-            // Where the galleries ran and whose they were, to someone who
-            // came to the cordon or whom the old hand thinks well of.
+            // Where the galleries ran and whose they were, to someone the
+            // old hand thinks well of or trusts (the cordon helps).
             { "id": "galleries", "type": "talk", "with": "hand",
               "choice": { "label_key": "talk-arc-sinkhole-galleries", "say_key": "talk-arc-sinkhole-galleries-say",
                 "replies": [
                   { "key": "talk-arc-sinkhole-galleries-yes", "agrees": true, "sets": "traced",
                     "when": [ { "type": "any", "of": [
-                      { "type": "arc_mark", "mark": "at_cordon" },
-                      { "type": "trust", "slot": "speaker", "min": 0.5 },
-                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                      { "type": "trust", "slot": "speaker", "min": 0.55 },
+                      { "type": "opinion", "slot": "speaker", "min": 8 } ] } ],
                     "effects": [ { "type": "learn", "role": "hand", "level": "detailed" } ] },
                   { "key": "talk-arc-sinkhole-galleries-no" } ] } },
             // With nobody from the town at the cordon, the street writes to
@@ -110,9 +110,8 @@
                 "replies": [
                   { "key": "talk-arc-sinkhole-galleries-yes", "agrees": true, "sets": "traced",
                     "when": [ { "type": "any", "of": [
-                      { "type": "arc_mark", "mark": "at_cordon" },
-                      { "type": "trust", "slot": "speaker", "min": 0.5 },
-                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                      { "type": "trust", "slot": "speaker", "min": 0.55 },
+                      { "type": "opinion", "slot": "speaker", "min": 8 } ] } ],
                     "effects": [ { "type": "learn", "role": "hand", "level": "detailed" } ] },
                   { "key": "talk-arc-sinkhole-galleries-no" } ] } },
             { "id": "cordon", "type": "visit", "at": "hood", "time": "half", "sets": "at_cordon", "relief": 0.05,

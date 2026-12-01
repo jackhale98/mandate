@@ -450,8 +450,10 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
         due
     };
     for h in due {
-        // A thinner profile thins late strikes too.
-        if missed(r, h.municipality) {
+        // A thinner profile thins late strikes too; and the ground gives
+        // way only over old workings (a works may have reopened since).
+        let bare = h.kind == HazardKind::Subsidence && gives_way(r, h.municipality).is_none();
+        if bare || missed(r, h.municipality) {
             out.events.record(
                 r.date,
                 EventKind::DirectorIntervention {
@@ -560,6 +562,20 @@ pub fn workings(
     })
 }
 
+/// Where the ground over a town's old workings gives way: the district
+/// over the works, where its workings weigh anything (a closed works, or
+/// open ones where `subsidence.open` counts them).
+fn gives_way(r: &Reads<'_>, m: u32) -> Option<NeighborhoodId> {
+    workings(
+        r.world,
+        r.economy(),
+        r.content,
+        crate::world::MunicipalityId(m),
+    )
+    .filter(|w| w.weight > 0.0)
+    .map(|w| w.hood)
+}
+
 /// This month's subsidence in a town, if any: its severity. A keyed draw
 /// at `subsidence.chance` × its workings.
 fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
@@ -657,6 +673,15 @@ fn strike(
     mods: &crate::policy::PolicyMods,
     late: Option<crate::events::EventId>,
 ) {
+    // The ground gives way only over old workings (a planted strike may
+    // name a town with none): nothing happens elsewhere.
+    let over = match kind {
+        HazardKind::Subsidence => match gives_way(r, municipality) {
+            Some(h) => Some(h),
+            None => return,
+        },
+        _ => None,
+    };
     env.disasters_total += 1;
     let ev = out.events.record(
         r.date,
@@ -724,15 +749,7 @@ fn strike(
             // A street over the workings drops: the district over them
             // takes it all, and nobody leaves the town at once (those
             // whose homes went stay elsewhere for a while).
-            let Some(hood) = workings(
-                r.world,
-                r.economy(),
-                r.content,
-                crate::world::MunicipalityId(municipality),
-            )
-            .map(|w| w.hood) else {
-                return;
-            };
+            let Some(hood) = over else { return };
             let params = &r.content.economy.hazards;
             let damage = (severity * params.subsidence.damage)
                 .clamp(0.0, params.max_hood_damage.clamp(0.0, 1.0));
