@@ -219,6 +219,13 @@ pub enum Effect {
         category: Option<usize>,
         factor: f64,
     },
+    /// A change to a jurisdiction's treasury (finance applies, DEC-115): a
+    /// disaster's bill, an asset sold, a bailout with strings. Finance
+    /// prices it (`economy.fiscal`, the storyteller's `shock_scale`).
+    Treasury {
+        at: crate::world::Jurisdiction,
+        change: crate::finance::TreasuryChange,
+    },
     /// Move a fault up its repair queue (the upkeep domain applies;
     /// DEC-114): casework, never money.
     Expedite { fault: u32 },

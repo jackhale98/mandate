@@ -424,6 +424,43 @@ pub enum EventKind {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         other: Option<u32>,
     },
+    /// A treasury's news (DEC-115): what a budget year took to close a gap,
+    /// the fiscal ladder's next step, a disaster's bill, an asset sold, a
+    /// bailout, or the tier above taking it over. Its causes name the
+    /// programmes that took the money (their bills' latest events).
+    Fiscal {
+        at: crate::world::Jurisdiction,
+        news: crate::finance::FiscalNews,
+        /// The step it stood on after.
+        step: mandate_content::FiscalStep,
+        /// Its debt over a year's budget, in whole per cent.
+        debt_pct: u32,
+        /// The local rate raised by and services cut by (per cent), and
+        /// the share of the budget left to be borrowed.
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        rate_pct: u32,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        cut_pct: u32,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        gap_pct: u32,
+        /// A shock's bill, an asset's price or a bailout, in per cent of
+        /// the budget.
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        size_pct: u32,
+        /// Luck finished what spending began (DEC-115 §3): a shock found
+        /// the treasury already past `fiscal.watch`, and this step followed
+        /// within a year.
+        #[serde(default, skip_serializing_if = "is_false")]
+        tipped: bool,
+        /// Politicians who lost their posts the day the tier above stepped
+        /// in.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        removed: Vec<u32>,
+    },
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 /// How long an event is kept in full detail.

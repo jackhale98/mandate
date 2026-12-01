@@ -6066,6 +6066,54 @@
         },
         {
           "additionalProperties": false,
+          "description": "The jurisdiction's treasury on the fiscal ladder (DEC-115): its step\nat least `from` and at most `to` (either may be left out), and its\ndebt over its yearly budget within [min, max]. Gives `$step` (the\nstep's key), `$debt` (the debt in whole per cent of a year's\nbudget), `$spread` (what lenders charge over the tier's own, in\nhundredths of a point), `$rate` and `$cut` (what the last budget\nyear raised the rates and cut services by, in per cent) and\n`$laws` (the programmes that took the money).",
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FiscalStep"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FiscalStep"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "const": "fiscal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "One party holds (or, `is: false`, none holds) more than half of the\nposts for the jurisdiction whose constitution lists this power; with\n`share`, at least that share of them (0.6: a majority with a seat\nto spare in a body of seven).",
           "properties": {
             "is": {
@@ -8169,6 +8217,34 @@
           "maxItems": 5,
           "minItems": 5,
           "type": "array"
+        },
+        "fiscal": {
+          "$ref": "#/$defs/FiscalParams",
+          "default": {
+            "administered_debt": 0.5,
+            "administered_hold": 0.85,
+            "administered_programmes": 0.1,
+            "bailout": 0.5,
+            "bailout_hold": 0.9,
+            "contingency": 0.03,
+            "cut_step": 0.05,
+            "drawdown": 0.5,
+            "insolvent": 1.0,
+            "lenders": 0.002,
+            "paydown": 0.05,
+            "programme_cap": 0.5,
+            "rate_cap": 0.025,
+            "rate_share": 0.5,
+            "rate_step": 0.03,
+            "reserve": 0.03,
+            "reserve_cap": 0.15,
+            "sale": 0.1,
+            "service_floor": 0.9,
+            "shock_cap": 0.3,
+            "shock_per_damage": 10.0,
+            "watch": 0.2
+          },
+          "description": "How a treasury pays for more than it takes, and how it breaks\n(DEC-115): the budget year's rules and the fiscal ladder\n(`finance::new_budget_year`, `finance::Step`). Placeholders until\nthe M6 tuning pass."
         },
         "hazards": {
           "$ref": "#/$defs/HazardParams",
@@ -10583,6 +10659,188 @@
       ],
       "description": "One generator parameter."
     },
+    "FiscalParams": {
+      "additionalProperties": false,
+      "description": "How a treasury pays for more than it takes, and how it breaks (DEC-115;\n`finance`). Shares are of the treasury's yearly discretionary budget\nunless said otherwise. Every number is a placeholder until the M6\ntuning pass (`docs/development/TUNING_QUEUE.md`).",
+      "properties": {
+        "administered_debt": {
+          "format": "double",
+          "type": "number"
+        },
+        "administered_hold": {
+          "description": "An administered treasury's next budget is held at this × what the\nrule would set, and the tier above takes over `administered_debt`\nof its debt the day it steps in.",
+          "format": "double",
+          "type": "number"
+        },
+        "administered_programmes": {
+          "description": "An administrator funds the programmes only as far as this share of\nthe budget (pro rata beyond it), and sets the budget to what\nrevenue leaves after the debt's paydown: the books balance.",
+          "format": "double",
+          "type": "number"
+        },
+        "bailout": {
+          "description": "A bailout: the tier above takes over this share of the debt, and\nthe strings hold the town's next budget at `bailout_hold` × what\nthe rule would set.",
+          "format": "double",
+          "type": "number"
+        },
+        "bailout_hold": {
+          "format": "double",
+          "type": "number"
+        },
+        "contingency": {
+          "description": "Room for a new law until the next budget, beyond what last year\nleft: this share of the budget (`finance::room`).",
+          "format": "double",
+          "type": "number"
+        },
+        "cut_step": {
+          "description": "The most a budget year cuts services, against the year before.",
+          "format": "double",
+          "type": "number"
+        },
+        "drawdown": {
+          "description": "The share of the cash beyond `reserve_cap` a budget plans to spend\nin a year before it cuts services or raises the rate.",
+          "format": "double",
+          "type": "number"
+        },
+        "insolvent": {
+          "description": "Debt over the budget at which lenders stop lending: the treasury\ncannot pay, and the tier above the constitution names takes it\nover (`Step::Administered`).",
+          "format": "double",
+          "type": "number"
+        },
+        "lenders": {
+          "description": "Spread over the tier's own, in rate points (0.005: half a point),\nfrom which lenders are charging more (`Step::Lenders`).",
+          "format": "double",
+          "type": "number"
+        },
+        "paydown": {
+          "description": "The share of its debt a sub-national treasury plans to repay each\nyear (its budget is set after it).",
+          "format": "double",
+          "type": "number"
+        },
+        "programme_cap": {
+          "description": "The share of the budget a town's programmes may take from a budget\nyear on; beyond it every programme is funded pro rata\n(`finance::capped_share`).",
+          "format": "double",
+          "type": "number"
+        },
+        "rate_cap": {
+          "format": "double",
+          "type": "number"
+        },
+        "rate_share": {
+          "description": "A shortfall raises the local rate by this share of it, at most\n`rate_step` a year (× the rate), never above `rate_cap`.",
+          "format": "double",
+          "type": "number"
+        },
+        "rate_step": {
+          "format": "double",
+          "type": "number"
+        },
+        "reserve": {
+          "description": "Cash kept back before surplus repays debt.",
+          "format": "double",
+          "type": "number"
+        },
+        "reserve_cap": {
+          "description": "Cash in hand beyond this share of the budget, with no debt, is\nhanded back through the local rate at the budget year (by\n`rate_share` of it against revenue, at most `rate_step`): a reserve\nsoftens a hard year, and no more. 0: kept.",
+          "format": "double",
+          "type": "number"
+        },
+        "sale": {
+          "description": "Selling an asset: the proceeds, as a share of the budget, repay\ndebt at once.",
+          "format": "double",
+          "type": "number"
+        },
+        "service_floor": {
+          "description": "Services are never cut below this share of what the rule would set\nfor them (what a town must still provide): past it, and past the\nrate's rise, the gap is borrowed.",
+          "format": "double",
+          "type": "number"
+        },
+        "shock_cap": {
+          "description": "The most one shock adds to a treasury's debt, as a share of its\nbudget, after the storyteller's scale. Below the fiscal hole's\nthreshold, so luck never breaks a town from full health in one blow\n(DEC-115 §3–4; validation checks it).",
+          "format": "double",
+          "type": "number"
+        },
+        "shock_per_damage": {
+          "description": "A disaster's bill to the treasury of the struck town: this share\nof its budget per unit of its homes damaged (0.02: a severe flood\nwith no wall), × the storyteller's `shock_scale`.",
+          "format": "double",
+          "type": "number"
+        },
+        "watch": {
+          "description": "Debt over the budget from which borrowing is a warning\n(`Step::Borrowing`).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "contingency",
+        "programme_cap",
+        "reserve",
+        "reserve_cap",
+        "drawdown",
+        "paydown",
+        "cut_step",
+        "service_floor",
+        "rate_share",
+        "rate_step",
+        "rate_cap",
+        "watch",
+        "lenders",
+        "insolvent",
+        "shock_per_damage",
+        "shock_cap",
+        "sale",
+        "bailout",
+        "bailout_hold",
+        "administered_hold",
+        "administered_debt",
+        "administered_programmes"
+      ],
+      "type": "object"
+    },
+    "FiscalStep": {
+      "description": "The fiscal ladder (DEC-115 §2): how far a treasury has gone in paying\nfor more than it takes, each step shown before the next. A treasury is\non the highest step whose reading holds now (`finance::step_of`); every\nstep but the last can be climbed down at a price.",
+      "oneOf": [
+        {
+          "const": "sound",
+          "description": "Nothing owed beyond what it plans to repay.",
+          "type": "string"
+        },
+        {
+          "const": "underfunded",
+          "description": "A law it passed is funded at less than its cost.",
+          "type": "string"
+        },
+        {
+          "const": "rates_up",
+          "description": "The last budget year raised the rates to close a gap.",
+          "type": "string"
+        },
+        {
+          "const": "services_cut",
+          "description": "The last budget year cut services.",
+          "type": "string"
+        },
+        {
+          "const": "borrowing",
+          "description": "Its debt is past `fiscal.watch` of a year's budget and rising.",
+          "type": "string"
+        },
+        {
+          "const": "lenders",
+          "description": "Lenders charge it `fiscal.lenders` or more over its tier's spread.",
+          "type": "string"
+        },
+        {
+          "const": "hole",
+          "description": "The fiscal hole: its debt past the crisis registry's line.",
+          "type": "string"
+        },
+        {
+          "const": "administered",
+          "description": "It could not pay: the tier above took it over.",
+          "type": "string"
+        }
+      ]
+    },
     "FitParams": {
       "additionalProperties": false,
       "description": "How much a group cares about a subject, by the worry's rank there.",
@@ -10883,6 +11141,23 @@
           "required": [
             "type",
             "factor"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A lever on the treasury of the arc's jurisdiction (DEC-115): an\nasset sold, or a bailout with strings (finance applies, at the\nprice `economy.fiscal` sets).",
+          "properties": {
+            "act": {
+              "$ref": "#/$defs/TreasuryAct"
+            },
+            "type": {
+              "const": "treasury",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "act"
           ],
           "type": "object"
         },
@@ -12863,6 +13138,30 @@
         "works_words",
         "new_plant_margin",
         "pool_share"
+      ],
+      "type": "object"
+    },
+    "InsolvencyDef": {
+      "additionalProperties": false,
+      "description": "A treasury that cannot pay is taken over by a tier above (DEC-115,\nDEC-098: by constitution ids, never an office's name in code).",
+      "properties": {
+        "administrator": {
+          "description": "The post of that tier that sends the administrator (an office's or\na body's id): the role word the text names.",
+          "type": "string"
+        },
+        "by": {
+          "$ref": "#/$defs/TierKey",
+          "description": "The tier that steps in (a tier above this one)."
+        },
+        "removes": {
+          "$ref": "#/$defs/Power",
+          "description": "Holders of posts of this tier with this power lose them the day the\ntier above steps in (the executive that ran the books)."
+        }
+      },
+      "required": [
+        "by",
+        "administrator",
+        "removes"
       ],
       "type": "object"
     },
@@ -17042,6 +17341,11 @@
           "const": "removed_from_office",
           "description": "A sentence removed them from office.",
           "type": "string"
+        },
+        {
+          "const": "administered",
+          "description": "Their jurisdiction could not pay, and the tier above took it over\nand removed them from the post that ran its books (DEC-115).",
+          "type": "string"
         }
       ]
     },
@@ -20005,6 +20309,12 @@
           "format": "double",
           "type": "number"
         },
+        "shock_scale": {
+          "default": 1.0,
+          "description": "How hard a shock lands on a treasury (DEC-115 §4): a disaster's\nbill × this, never past `economy.fiscal.shock_cap`. Steady rarely\nlets luck tip a town; Unfiltered lets it hurt a careful one.",
+          "format": "double",
+          "type": "number"
+        },
         "tension_curve": {
           "description": "Pace decisions along the chapter's tension curve (otherwise spotlight\nwhatever is ready, within the budgets).",
           "type": "boolean"
@@ -21150,6 +21460,17 @@
           "default": null,
           "description": "When this tier's elections happen (its elected bodies and offices,\nunless one has its own `calendar`)."
         },
+        "insolvency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InsolvencyDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who takes over a treasury of this tier that cannot pay (DEC-115):\nnone, and it borrows whatever it owes."
+        },
         "offices": {
           "items": {
             "$ref": "#/$defs/OfficeDef"
@@ -21737,6 +22058,21 @@
         }
       },
       "type": "object"
+    },
+    "TreasuryAct": {
+      "description": "A lever on a treasury in trouble (DEC-115 §2), each at a price, priced\nby `economy.fiscal` and applied by finance.",
+      "oneOf": [
+        {
+          "const": "sale",
+          "description": "Sell an asset: `fiscal.sale` of the budget repays debt at once.",
+          "type": "string"
+        },
+        {
+          "const": "bailout",
+          "description": "A bailout with strings: the tier above takes over `fiscal.bailout`\nof the debt, and the next budget is held at `fiscal.bailout_hold`.",
+          "type": "string"
+        }
+      ]
     },
     "TreasuryShares": {
       "additionalProperties": false,

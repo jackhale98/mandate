@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 13,
+      "id": 14,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -13,15 +13,16 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "7",
         "history": "none",
-        "player": "Saul Pikewell",
+        "player": "Fiora Quintwood",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1306,
+          "id": 1298,
           "ambient_slot": null,
           "name": "Ada Dace",
           "role_key": "occupation-party_chair",
@@ -137,7 +138,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -149,15 +150,16 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "25",
         "history": "none",
-        "player": "Saul Pikewell",
+        "player": "Fiora Quintwood",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1306,
+          "id": 1298,
           "ambient_slot": null,
           "name": "Ada Dace",
           "role_key": "occupation-party_chair",
@@ -261,7 +263,7 @@
   ],
   "asks_recent": [
     {
-      "id": 11,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -273,15 +275,16 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "20",
         "history": "none",
-        "player": "Saul Pikewell",
+        "player": "Fiora Quintwood",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1306,
+          "id": 1298,
           "ambient_slot": null,
           "name": "Ada Dace",
           "role_key": "occupation-party_chair",
@@ -373,26 +376,35 @@
   "menu": {
     "options": [
       {
-        "template": "promise.no_tax_rise",
-        "answer": null,
-        "concern": "concern.taxes",
-        "title_key": "promise-no-tax-rise",
-        "detail_key": "promise-no-tax-rise-detail",
-        "need_key": "promise-no-tax-rise-need",
+        "template": "promise.answer_crisis",
+        "answer": "policy.property_tax",
+        "concern": "concern.services",
+        "title_key": "promise-answer-crisis",
+        "detail_key": "promise-answer-crisis-detail",
+        "need_key": "promise-answer-crisis-need",
         "args": {
+          "answer_key": "policy-property-tax",
           "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "3",
-          "player": "Saul Pikewell",
+          "number": "4",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
-        "due_key": "ui-promise-due-budget-year",
+        "due_key": "ui-promise-due-term",
         "keep_lines": [
           {
             "key": "effect-approval",
             "args": {
               "delta": "+2",
               "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "+1"
             },
             "tone": "gain"
           }
@@ -424,10 +436,11 @@
         "need_key": "promise-town-halls-need",
         "args": {
           "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
-          "number": "3",
-          "player": "Saul Pikewell",
+          "number": "4",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-days",
@@ -468,9 +481,10 @@
         "need_key": "promise-clean-politics-need",
         "args": {
           "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "3",
-          "player": "Saul Pikewell",
+          "number": "4",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -508,20 +522,21 @@
     "voters": {
       "type": "constituency",
       "name_key": "ask-constituency",
-      "number": 3
+      "number": 4
     },
     "voters_args": {
       "constituency_key": "ask-constituency",
+      "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
-      "number": "3",
-      "player": "Saul Pikewell",
+      "number": "4",
+      "player": "Fiora Quintwood",
       "town": "Vellenbridge"
     }
   },
   "asks": {
     "open": [
       {
-        "id": 13,
+        "id": 14,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -533,15 +548,16 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "7",
           "history": "none",
-          "player": "Saul Pikewell",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1306,
+            "id": 1298,
             "ambient_slot": null,
             "name": "Ada Dace",
             "role_key": "occupation-party_chair",
@@ -657,7 +673,7 @@
         ]
       },
       {
-        "id": 12,
+        "id": 13,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -669,15 +685,16 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "25",
           "history": "none",
-          "player": "Saul Pikewell",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1306,
+            "id": 1298,
             "ambient_slot": null,
             "name": "Ada Dace",
             "role_key": "occupation-party_chair",
@@ -781,7 +798,7 @@
     ],
     "recent": [
       {
-        "id": 11,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -793,15 +810,16 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "20",
           "history": "none",
-          "player": "Saul Pikewell",
+          "player": "Fiora Quintwood",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1306,
+            "id": 1298,
             "ambient_slot": null,
             "name": "Ada Dace",
             "role_key": "occupation-party_chair",
@@ -891,13 +909,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 11,
+      "offered": 12,
       "accepted": 0,
-      "declined": 10,
-      "lapsed": 10,
+      "declined": 12,
+      "lapsed": 12,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 0,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

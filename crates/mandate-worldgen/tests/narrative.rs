@@ -488,6 +488,19 @@ fn endogenous(e: &Engine) -> serde_json::Value {
     }
     let mut economy = serde_json::to_value(&st.economy).unwrap();
     economy["global"]["recession"]["event"] = serde_json::Value::Null;
+    // A treasury's strain names the log's events too (its latest step, its
+    // last shock: DEC-115); the day and the debt before a shock stay.
+    let mut finance = serde_json::to_value(&st.finance).unwrap();
+    for tier in ["local", "regional"] {
+        for t in finance[tier].as_array_mut().unwrap() {
+            if let Some(s) = t.get_mut("strain") {
+                s["event"] = serde_json::Value::Null;
+                if let Some(shock) = s.get_mut("shock").and_then(|x| x.as_array_mut()) {
+                    shock[0] = serde_json::Value::Null;
+                }
+            }
+        }
+    }
     // What the player knows (DEC-091) is what the spotlight shows them, not
     // an outcome: a decision that opens names its cast (`heard`). Nothing
     // reads the ledger for outcomes (K3); K4's terms must keep this so.
@@ -534,7 +547,7 @@ fn endogenous(e: &Engine) -> serde_json::Value {
         "policy": policy,
         "population": st.population,
         "economy": economy,
-        "finance": st.finance,
+        "finance": finance,
         "environment": st.environment,
         "player": player,
     })

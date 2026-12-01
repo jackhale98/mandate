@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 576
+          "margin_pm": 473
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 28
+          "margin_pm": 48
         },
         {
           "factor": "campaign",
           "key": "factor-campaign",
-          "margin_pm": 18
+          "margin_pm": 29
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 477
+            "margin_pm": 411
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 261
+            "margin_pm": 274
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 47
+            "margin_pm": 67
           }
         ]
       },
@@ -144,9 +144,9 @@
           "clock_day": "9",
           "clock_month_key": "month-8",
           "day": "26",
-          "gap": "10",
+          "gap": "2",
           "hall": "Norton",
-          "hood": "Foundryside",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -168,9 +168,9 @@
           "clock_day": "9",
           "clock_month_key": "month-8",
           "day": "26",
-          "gap": "10",
+          "gap": "2",
           "hall": "Norton",
-          "hood": "Foundryside",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -213,7 +213,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "year": "2020"
         }
@@ -238,7 +238,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "weeks": "3",
           "year": "2020"
         }
@@ -326,6 +326,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.W540W.MRL",
-  "build": "0.1.0 · 9648f232"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.0R1LJ.7CL",
+  "build": "0.1.0 · 503aa02b"
 }

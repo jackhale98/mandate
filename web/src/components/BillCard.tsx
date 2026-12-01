@@ -23,7 +23,8 @@ export function SupportBars({ s }: { s: SupportView }) {
   if (s.overall === null) {
     return (
       <p className="small" data-testid="support-band">
-        {tr.t(`support-band-${s.band}`)} · <span className="muted">{tr.t("knowledge-support-unknown")}</span>
+        {tr.t(`support-band-${s.band}`)} ·{" "}
+        <span className="muted">{tr.t("knowledge-support-unknown")}</span>
       </p>
     );
   }
@@ -43,7 +44,14 @@ export function SupportBars({ s }: { s: SupportView }) {
           <li key={k}>
             <span>{tr.t(k)}</span>
             <span className="dv-track" aria-hidden="true">
-              <span className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"} style={pct >= 0 ? { left: "50%", width: `${pct / 2}%` } : { right: "50%", width: `${-pct / 2}%` }} />
+              <span
+                className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"}
+                style={
+                  pct >= 0
+                    ? { left: "50%", width: `${pct / 2}%` }
+                    : { right: "50%", width: `${-pct / 2}%` }
+                }
+              />
             </span>
             <span className="num">{pct > 0 ? `+${pct}` : pct}</span>
           </li>
@@ -61,20 +69,40 @@ function impactSize(v: number | null, unit: string): string {
   return new Intl.NumberFormat("en", { maximumSignificantDigits: 2 }).format(v);
 }
 
-export function impactLine(tr: ReturnType<typeof useGame.getState>["tr"], l: ImpactLine): string {
-  return tr.event(l.key, { ...l.args, form: l.form, lo: impactSize(l.lo, l.unit), hi: impactSize(l.hi, l.unit) });
+export function impactLine(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  l: ImpactLine,
+): string {
+  return tr.event(l.key, {
+    ...l.args,
+    form: l.form,
+    lo: impactSize(l.lo, l.unit),
+    hi: impactSize(l.hi, l.unit),
+  });
 }
 
 /** What a bill does (DEC-111): the engine's estimate in its own sentences. What it does, what it costs, who gains and
  *  loses, when and how sure. The engine chooses the lines (`lead`) and the horizon; this only renders them. */
-export function ImpactLines({ impact }: { impact: ImpactView | null | undefined }) {
+export function ImpactLines({
+  impact,
+}: {
+  impact: ImpactView | null | undefined;
+}) {
   const tr = useGame((s) => s.tr);
   if (!impact) return null;
   const lead = impact.lines.filter((l) => l.lead);
   const c = impact.cost;
-  const when = [...impact.when.map((w) => tr.event(w.key, w.args)), tr.t(`impact-sure-${impact.sureness}`), tr.event(impact.source.key, impact.source.args)];
+  const when = [
+    ...impact.when.map((w) => tr.event(w.key, w.args)),
+    tr.t(`impact-sure-${impact.sureness}`),
+    tr.event(impact.source.key, impact.source.args),
+  ];
   return (
-    <section className="impact" data-testid="impact" aria-label={tr.t("impact-heading")}>
+    <section
+      className="impact"
+      data-testid="impact"
+      aria-label={tr.t("impact-heading")}
+    >
       <h4 className="sub">{tr.t("impact-heading")}</h4>
       {lead.length > 0 && (
         <>
@@ -91,8 +119,36 @@ export function ImpactLines({ impact }: { impact: ImpactView | null | undefined 
       )}
       <p className="small" data-testid="impact-cost">
         {tr.t(c.key, { amount: formatMoney(c.yearly), share: c.budget_pct })}
-        {c.paid_key && <> {tr.t(c.paid_key, { funded: c.funded_later_pct, borrowed: c.borrowed_pct })}</>}
+        {c.paid_key && (
+          <>
+            {" "}
+            {tr.t(c.paid_key, {
+              funded: c.funded_later_pct,
+              borrowed: c.borrowed_pct,
+            })}
+          </>
+        )}
       </p>
+      {c.room && (
+        // This year's budget against the bill (DEC-115): the engine's figures, formatted here.
+        <p className="small" data-testid="impact-room">
+          {tr.t(c.room.key, {
+            funded: c.room.funded_pct,
+            part: formatMoney(c.room.funded),
+            amount: formatMoney(c.room.needs),
+          })}
+          {c.room.gap_key && (
+            <>
+              {" "}
+              {tr.t(c.room.gap_key, {
+                paid_by: c.room.paid_by ?? "",
+                later: c.room.later_pct,
+                gap: formatMoney(c.room.unfunded),
+              })}
+            </>
+          )}
+        </p>
+      )}
       {impact.groups.length > 0 && (
         <p className="small" data-testid="impact-groups">
           {impact.groups.map((g) => tr.t(g.key)).join(" ")}
@@ -105,18 +161,35 @@ export function ImpactLines({ impact }: { impact: ImpactView | null | undefined 
   );
 }
 
-function clauseLabel(tr: ReturnType<typeof useGame.getState>["tr"], c: ClauseDto, town: TownView): string {
+function clauseLabel(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  c: ClauseDto,
+  town: TownView,
+): string {
   switch (c.type) {
     case "earmark":
-      return tr.t("ui-earmark", { n: town.wards.find((w) => w.id === c.ward)?.name ?? "?" });
+      return tr.t("ui-earmark", {
+        n: town.wards.find((w) => w.id === c.ward)?.name ?? "?",
+      });
     case "sunset":
       return tr.t("ui-sunset", { years: c.years });
     case "pilot":
-      return tr.t("ui-pilot", { place: town.neighborhoods.find((h) => h.id === c.neighborhood)?.name ?? "?" });
+      return tr.t("ui-pilot", {
+        place:
+          town.neighborhoods.find((h) => h.id === c.neighborhood)?.name ?? "?",
+      });
   }
 }
 
-export function BillCard({ bill, template, town }: { bill: BillView; template: TemplateView | undefined; town: TownView }) {
+export function BillCard({
+  bill,
+  template,
+  town,
+}: {
+  bill: BillView;
+  template: TemplateView | undefined;
+  town: TownView;
+}) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);
@@ -125,24 +198,43 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
   const [params, setParams] = useState<ParamValue[]>(bill.params);
   const [clauses, setClauses] = useState<ClauseDto[]>(bill.clauses);
   const mine = bill.sponsor_is_player;
-  const editable = mine && (bill.status === "draft" || bill.status === "under_consideration");
+  const editable =
+    mine && (bill.status === "draft" || bill.status === "under_consideration");
   const pending = bill.status === "under_consideration";
 
-  const status = bill.status === "ended" && bill.end_reason ? tr.t(`end-${bill.end_reason}`) : tr.t(`status-${bill.status}`);
+  const status =
+    bill.status === "ended" && bill.end_reason
+      ? tr.t(`end-${bill.end_reason}`)
+      : tr.t(`status-${bill.status}`);
   const hasClause = (t: ClauseDto["type"]) => clauses.some((c) => c.type === t);
   // A bill drafted from a proposal (DEC-092): its name takes the proposal's arguments, and it is amended on the proposal's sheet.
   const fam = bill.family;
   const name = fam ? tr.event(bill.name_key, fam.args) : tr.t(bill.name_key);
   const amendOnSheet = (e: { currentTarget: HTMLElement }) => {
     if (!fam) return;
-    void useProposal.getState().openProposal({ proposal: fam.proposal, family: bill.template, bill: bill.id, choices: fam.choices, params: bill.params }, { opener: e.currentTarget });
+    void useProposal
+      .getState()
+      .openProposal(
+        {
+          proposal: fam.proposal,
+          family: bill.template,
+          bill: bill.id,
+          choices: fam.choices,
+          params: bill.params,
+        },
+        { opener: e.currentTarget },
+      );
   };
 
   return (
     <article className="bill" data-testid={`bill-${bill.id}`}>
       <div className="card-head">
-        <h3 className="bill-title">{fam ? name.charAt(0).toUpperCase() + name.slice(1) : name}</h3>
-        <span className={bill.status === "ended" ? "chip chip-muted" : "chip"}>{status}</span>
+        <h3 className="bill-title">
+          {fam ? name.charAt(0).toUpperCase() + name.slice(1) : name}
+        </h3>
+        <span className={bill.status === "ended" ? "chip chip-muted" : "chip"}>
+          {status}
+        </span>
       </div>
       <p className="muted small">
         {tr.t("ui-est-cost", { amount: formatMoney(bill.est_annual_cost) })}
@@ -150,26 +242,56 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
       </p>
       {pending && bill.next_vote && bill.next_stage_key && (
         <p className="small">
-          {tr.t("ui-next-vote", { stage: tr.t(bill.next_stage_key), date: formatDate(tr, bill.next_vote) })}
+          {tr.t("ui-next-vote", {
+            stage: tr.t(bill.next_stage_key),
+            date: formatDate(tr, bill.next_vote),
+          })}
           <br />
-          <strong>{bill.whip_exact ? tr.t("ui-whip", { yes: bill.expected_yes.toFixed(1), seats: bill.seats, needed: bill.needed }) : tr.t("ui-whip-about", { yes: bill.expected_yes, seats: bill.seats, needed: bill.needed })}</strong>
-          {bill.signer && <span data-testid="signer-lean"> · {signerText(tr, bill.signer)}</span>}
+          <strong>
+            {bill.whip_exact
+              ? tr.t("ui-whip", {
+                  yes: bill.expected_yes.toFixed(1),
+                  seats: bill.seats,
+                  needed: bill.needed,
+                })
+              : tr.t("ui-whip-about", {
+                  yes: bill.expected_yes,
+                  seats: bill.seats,
+                  needed: bill.needed,
+                })}
+          </strong>
+          {bill.signer && (
+            <span data-testid="signer-lean">
+              {" "}
+              · {signerText(tr, bill.signer)}
+            </span>
+          )}
         </p>
       )}
       <ImpactLines impact={bill.impact} />
       {(bill.status === "enacted" || bill.status === "in_effect") && (
         <ul className="meters">
           <li>
-            <span>{tr.t("ui-funded", { pct: Math.round(bill.funded_pct) })}</span>
+            <span>
+              {tr.t("ui-funded", { pct: Math.round(bill.funded_pct) })}
+            </span>
             <span className="meter" aria-hidden="true">
-              <span className="meter-fill" style={{ width: `${Math.min(100, bill.funded_pct)}%` }} />
+              <span
+                className="meter-fill"
+                style={{ width: `${Math.min(100, bill.funded_pct)}%` }}
+              />
             </span>
             <span className="num">{Math.round(bill.funded_pct)}%</span>
           </li>
           <li>
-            <span>{tr.t("ui-progress", { pct: Math.round(bill.progress * 100) })}</span>
+            <span>
+              {tr.t("ui-progress", { pct: Math.round(bill.progress * 100) })}
+            </span>
             <span className="meter" aria-hidden="true">
-              <span className="meter-fill" style={{ width: `${Math.round(bill.progress * 100)}%` }} />
+              <span
+                className="meter-fill"
+                style={{ width: `${Math.round(bill.progress * 100)}%` }}
+              />
             </span>
             <span className="num">{Math.round(bill.progress * 100)}%</span>
           </li>
@@ -186,28 +308,57 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
       )}
 
       <div className="bill-actions">
-        <button type="button" className="btn btn-sm btn-ghost" aria-expanded={why} onClick={() => setWhy(!why)}>
+        <button
+          type="button"
+          className="btn btn-sm btn-ghost"
+          aria-expanded={why}
+          onClick={() => setWhy(!why)}
+        >
           {tr.t("ui-why")}
         </button>
         {/* How it came to pass, fail or lapse (the causal chain); "Why?" above is the bill's support and trade-offs. */}
         <WhyButton event={bill.outcome_event} label="ui-why-led" about={name} />
         {editable && fam && (
-          <button type="button" className="btn btn-sm btn-ghost" onClick={amendOnSheet} data-testid="bill-amend-proposal">
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={amendOnSheet}
+            data-testid="bill-amend-proposal"
+          >
             {tr.t("ui-amend-open")}
           </button>
         )}
         {editable && !fam && (
-          <button type="button" className="btn btn-sm btn-ghost" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            aria-expanded={editing}
+            onClick={() => setEditing(!editing)}
+          >
             {tr.t("ui-amend-open")}
           </button>
         )}
         {mine && bill.status === "draft" && (
-          <button type="button" className="btn btn-sm btn-primary" disabled={busy} onClick={() => void perform({ type: "introduce_policy", policy: bill.id })}>
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            disabled={busy}
+            onClick={() =>
+              void perform({ type: "introduce_policy", policy: bill.id })
+            }
+          >
             {tr.t("ui-introduce")}
           </button>
         )}
         {editable && (
-          <button type="button" className="btn btn-sm btn-ghost" disabled={busy} onClick={() => void perform({ type: "withdraw_policy", policy: bill.id })}>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            disabled={busy}
+            onClick={() =>
+              void perform({ type: "withdraw_policy", policy: bill.id })
+            }
+          >
             {tr.t("ui-withdraw")}
           </button>
         )}
@@ -215,13 +366,30 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
 
       {editing && template && (
         <div className="bill-edit">
-          <ParamSliders defs={template.params} values={params} onChange={setParams} />
+          <ParamSliders
+            defs={template.params}
+            values={params}
+            onChange={setParams}
+          />
           <h4 className="sub">{tr.t("ui-clauses")}</h4>
           <ul className="clause-list">
             {clauses.map((c, i) => (
               <li key={i}>
                 {c.type === "earmark" ? (
-                  <select className="input" aria-label={tr.t("ui-add-earmark")} value={c.ward} onChange={(e) => setClauses(clauses.map((x, j) => (j === i ? { type: "earmark", ward: Number(e.target.value) } : x)))}>
+                  <select
+                    className="input"
+                    aria-label={tr.t("ui-add-earmark")}
+                    value={c.ward}
+                    onChange={(e) =>
+                      setClauses(
+                        clauses.map((x, j) =>
+                          j === i
+                            ? { type: "earmark", ward: Number(e.target.value) }
+                            : x,
+                        ),
+                      )
+                    }
+                  >
                     {town.wards.map((w) => (
                       <option key={w.id} value={w.id}>
                         {tr.t("ui-ward", { n: w.name })}
@@ -229,7 +397,23 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
                     ))}
                   </select>
                 ) : c.type === "pilot" ? (
-                  <select className="input" aria-label={tr.t("ui-add-pilot")} value={c.neighborhood} onChange={(e) => setClauses(clauses.map((x, j) => (j === i ? { type: "pilot", neighborhood: Number(e.target.value) } : x)))}>
+                  <select
+                    className="input"
+                    aria-label={tr.t("ui-add-pilot")}
+                    value={c.neighborhood}
+                    onChange={(e) =>
+                      setClauses(
+                        clauses.map((x, j) =>
+                          j === i
+                            ? {
+                                type: "pilot",
+                                neighborhood: Number(e.target.value),
+                              }
+                            : x,
+                        ),
+                      )
+                    }
+                  >
                     {town.neighborhoods.map((h) => (
                       <option key={h.id} value={h.id}>
                         {h.name}
@@ -237,7 +421,20 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
                     ))}
                   </select>
                 ) : (
-                  <select className="input" aria-label={tr.t("ui-add-sunset")} value={c.years} onChange={(e) => setClauses(clauses.map((x, j) => (j === i ? { type: "sunset", years: Number(e.target.value) } : x)))}>
+                  <select
+                    className="input"
+                    aria-label={tr.t("ui-add-sunset")}
+                    value={c.years}
+                    onChange={(e) =>
+                      setClauses(
+                        clauses.map((x, j) =>
+                          j === i
+                            ? { type: "sunset", years: Number(e.target.value) }
+                            : x,
+                        ),
+                      )
+                    }
+                  >
                     {[2, 3, 4, 5, 8, 10].map((y) => (
                       <option key={y} value={y}>
                         {tr.t("ui-sunset", { years: y })}
@@ -245,7 +442,11 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
                     ))}
                   </select>
                 )}
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => setClauses(clauses.filter((_, j) => j !== i))}>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => setClauses(clauses.filter((_, j) => j !== i))}
+                >
                   {tr.t("ui-remove")}
                 </button>
               </li>
@@ -253,17 +454,44 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
           </ul>
           <div className="bill-actions">
             {town.wards.length > 0 && !hasClause("earmark") && (
-              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setClauses([...clauses, { type: "earmark", ward: town.wards[0]?.id ?? 0 }])}>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() =>
+                  setClauses([
+                    ...clauses,
+                    { type: "earmark", ward: town.wards[0]?.id ?? 0 },
+                  ])
+                }
+              >
                 {tr.t("ui-add-earmark")}
               </button>
             )}
             {!hasClause("sunset") && (
-              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setClauses([...clauses, { type: "sunset", years: 4 }])}>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() =>
+                  setClauses([...clauses, { type: "sunset", years: 4 }])
+                }
+              >
                 {tr.t("ui-add-sunset")}
               </button>
             )}
             {town.neighborhoods.length > 0 && !hasClause("pilot") && (
-              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setClauses([...clauses, { type: "pilot", neighborhood: town.neighborhoods[0]?.id ?? 0 }])}>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() =>
+                  setClauses([
+                    ...clauses,
+                    {
+                      type: "pilot",
+                      neighborhood: town.neighborhoods[0]?.id ?? 0,
+                    },
+                  ])
+                }
+              >
                 {tr.t("ui-add-pilot")}
               </button>
             )}
@@ -274,7 +502,12 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
             className="btn btn-primary btn-block"
             disabled={busy}
             onClick={() => {
-              void perform({ type: "amend_policy", policy: bill.id, params, clauses }).then(() => setEditing(false));
+              void perform({
+                type: "amend_policy",
+                policy: bill.id,
+                params,
+                clauses,
+              }).then(() => setEditing(false));
             }}
           >
             {tr.t("ui-amend")}
@@ -304,7 +537,11 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
                 {bill.ledger.map((l) => (
                   <div key={l.key}>
                     <dt>{tr.t(`ledger-${l.key}`)}</dt>
-                    <dd className="num">{Math.abs(l.value) >= 100 ? formatMoney(l.value) : l.value.toFixed(1)}</dd>
+                    <dd className="num">
+                      {Math.abs(l.value) >= 100
+                        ? formatMoney(l.value)
+                        : l.value.toFixed(1)}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -317,7 +554,17 @@ export function BillCard({ bill, template, town }: { bill: BillView; template: T
                 {bill.votes.map((v, i) => (
                   <li key={i}>
                     {formatDate(tr, v.date)}:{" "}
-                    {tr.t("ui-vote-record", { yes: v.yes, no: v.no, result: tr.t(v.veto ? "ui-vetoed" : v.passed ? "ui-passed" : "ui-failed") })}
+                    {tr.t("ui-vote-record", {
+                      yes: v.yes,
+                      no: v.no,
+                      result: tr.t(
+                        v.veto
+                          ? "ui-vetoed"
+                          : v.passed
+                            ? "ui-passed"
+                            : "ui-failed",
+                      ),
+                    })}
                   </li>
                 ))}
               </ul>

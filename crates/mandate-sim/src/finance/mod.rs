@@ -12,6 +12,10 @@ use mandate_content::EconomyParams;
 use mandate_core::Money;
 use serde::{Deserialize, Serialize};
 
+mod ladder;
+pub use ladder::{TreasuryChange, extra_spread, hole_line, step_of};
+use ladder::{budget_news, culprits_of, ladder};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Category {
     Administration,
@@ -95,6 +99,97 @@ pub struct Treasury {
     /// treasury nobody voted on hashes as it did.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub voted: Vec<BudgetVote>,
+    /// Where it stands on the fiscal ladder and what its last budget year
+    /// did to close a gap (DEC-115). Not written while untouched.
+    #[serde(default, skip_serializing_if = "Strain::is_clear")]
+    pub strain: Strain,
+}
+
+/// The fiscal ladder's steps (DEC-115 §2; content's, so conditions read
+/// them).
+pub type Step = mandate_content::FiscalStep;
+
+/// A treasury's strain (DEC-115): the step of the fiscal ladder it stands
+/// on, what its last budget year did, the programmes that took the money,
+/// and whether the tier above has taken it over. Finance's own record; the
+/// steps are read from it by conditions and views, never recomputed there.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Strain {
+    #[serde(default)]
+    pub step: Step,
+    /// The highest step since it was last sound: a step is news (an event)
+    /// only the first time it is reached on the way down.
+    #[serde(default)]
+    pub peak: Step,
+    /// What the last budget year did to close its gap: the local rate
+    /// raised by (a share of the rate), services cut by (a share of the
+    /// year before's budget), and what it left to be borrowed (a share of
+    /// the new budget).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub rate_rise: f64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub cut: f64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub gap: f64,
+    /// The programmes that took the money at the last budget year (policy
+    /// instance ids, costliest first, at most [`CULPRITS`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub culprits: Vec<u32>,
+    /// The latest shock's event and day (a disaster's bill), and the debt
+    /// over the budget just before it: what luck found.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shock: Option<(crate::events::EventId, mandate_core::SimDate, f64)>,
+    /// The latest event of the ladder (the next one continues it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event: Option<crate::events::EventId>,
+    /// The day the tier above took it over.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub administered: Option<mandate_core::SimDate>,
+    /// The next budget is held at this × what the rule sets (a bailout's
+    /// strings); 0: no hold.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub hold: f64,
+}
+
+impl Strain {
+    pub fn is_clear(&self) -> bool {
+        *self == Strain::default()
+    }
+}
+
+/// The programmes a strain names, at most.
+pub const CULPRITS: usize = 3;
+
+/// What a treasury's news is (an [`EventKind::Fiscal`] event).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FiscalNews {
+    /// The budget year turned: rates raised, services cut, a gap left to
+    /// borrowing (any of them).
+    Budget,
+    /// The ladder's next step was reached.
+    Step,
+    /// A disaster's bill.
+    Shock,
+    /// An asset sold.
+    Sale,
+    /// A bailout from the tier above, with strings.
+    Bailout,
+    /// It could not pay: the tier above took it over.
+    Administered,
+}
+
+impl FiscalNews {
+    pub fn key(self) -> &'static str {
+        match self {
+            FiscalNews::Budget => "budget",
+            FiscalNews::Step => "step",
+            FiscalNews::Shock => "shock",
+            FiscalNews::Sale => "sale",
+            FiscalNews::Bailout => "bailout",
+            FiscalNews::Administered => "administered",
+        }
+    }
 }
 
 impl Treasury {
@@ -123,6 +218,7 @@ impl Treasury {
             interest_ytd: Money::ZERO,
             last_year: YearSummary::default(),
             voted: Vec::new(),
+            strain: Strain::default(),
         }
     }
 
@@ -138,6 +234,12 @@ impl Treasury {
     fn spend(&mut self, cat: Category, amount: Money) {
         self.spending_ytd[cat as usize] += amount;
         self.cash -= amount;
+    }
+
+    /// Debt over a year's discretionary budget: the crisis registry's
+    /// budget stress (`concerns`), and the ladder's measure (DEC-115).
+    pub fn stress(&self) -> f64 {
+        self.debt.units() as f64 / (self.budget_total().units() as f64).max(1.0)
     }
 
     /// Borrow to cover negative cash; repay debt from surplus cash.
@@ -372,7 +474,7 @@ pub fn init(
 }
 
 /// Monthly accrual of revenues, spending, entitlements, interest, and debt.
-pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, _out: &mut Outs<'_>) {
+pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let world = r.world;
     let econ = r.economy();
     let e = &r.content.economy;
@@ -470,7 +572,7 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 .sum();
             // A borrowed share needs no room in the budget.
             let needs = cost * (1.0 - borrow);
-            let share = first_share(room(treasury), existing, needs);
+            let share = first_share(room(treasury, &e.fiscal), existing, needs);
             fin.appropriations.insert(
                 p.id.0,
                 Appropriation {
@@ -524,18 +626,20 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         let reserve = if t.tier == TierKind::National {
             reserve_n
         } else {
-            t.budget_total().scale(0.03)
+            t.budget_total().scale(e.fiscal.reserve)
         };
         t.settle(reserve);
     }
+    ladder(fin, r, out);
 }
 
 /// The room a treasury has for a new law until its next budget: what last
-/// year's revenue left after interest and the budget, plus a 3% contingency.
-pub fn room(t: &Treasury) -> f64 {
+/// year's revenue left after interest and the budget, plus a contingency
+/// (`fiscal.contingency` of the budget).
+pub fn room(t: &Treasury, f: &mandate_content::FiscalParams) -> f64 {
     let budget = t.budget_total().units() as f64;
     (t.last_year.revenue.units() as f64 - t.last_year.interest.units() as f64 - budget).max(0.0)
-        + budget * 0.03
+        + budget * f.contingency
 }
 
 /// The share of a new law's cost funded until the next budget year (the
@@ -552,13 +656,14 @@ pub fn first_share(room: f64, existing: f64, needs: f64) -> f64 {
 }
 
 /// The share every programme of a jurisdiction is funded at from a budget
-/// year on: programmes may take a quarter of the `budget`; beyond that all
-/// are pro-rated. `full` is their yearly cost from the budget in full.
-pub fn capped_share(budget: f64, full: f64) -> f64 {
+/// year on: programmes may take `cap` of the `budget`
+/// (`fiscal.programme_cap`); beyond that all are pro-rated. `full` is
+/// their yearly cost from the budget in full.
+pub fn capped_share(cap: f64, budget: f64, full: f64) -> f64 {
     if full <= 0.0 {
         1.0
     } else {
-        clamp(0.25 * budget / full, 0.0, 1.0)
+        clamp(cap * budget / full, 0.0, 1.0)
     }
 }
 
@@ -630,16 +735,19 @@ pub fn vote_budget(
     });
 }
 
-/// Finance domain, daily: changes to the next budget other domains asked for.
-pub fn effects(fin: &mut FinanceState, _r: &Reads<'_>, out: &mut Outs<'_>) {
-    for q in out.take(|e| matches!(e, crate::scheduler::Effect::Budget { .. })) {
-        if let crate::scheduler::Effect::Budget {
-            at,
-            category,
-            factor,
-        } = q.effect
-        {
-            vote_budget(fin, at, category, factor);
+/// Finance domain, daily: changes to the next budget, and to a treasury
+/// (a disaster's bill, an asset sold, a bailout), other domains asked for.
+pub fn effects(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    use crate::scheduler::Effect;
+    for q in out.take(|e| matches!(e, Effect::Budget { .. } | Effect::Treasury { .. })) {
+        match q.effect {
+            Effect::Budget {
+                at,
+                category,
+                factor,
+            } => vote_budget(fin, at, category, factor),
+            Effect::Treasury { at, change } => ladder::change(fin, r, out, at, change, q.cause),
+            _ => {}
         }
     }
 }
@@ -682,9 +790,11 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
     // Real public services held constant: index to prices × productivity.
     let wage_index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
     let pop_index = (r.population().total() as f64 / fin.base_population.max(1.0)).max(0.1);
+    let f = &r.content.economy.fiscal;
     // The new budget adopts every enacted programme (DEC-024: appropriation is
-    // yearly). Programmes may take up to a quarter of a town's budget; beyond
-    // that all are pro-rated. Baseline services make room below.
+    // yearly). Programmes may take `fiscal.programme_cap` of a town's
+    // budget; beyond that all are pro-rated. Baseline services make room
+    // below.
     for m in 0..fin.local.len() {
         let budget = fin.local[m].budget_total().units() as f64;
         let full: f64 = fin
@@ -693,7 +803,14 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
             .filter(|a| a.municipality as usize == m)
             .map(|a| a.annual_cost * (1.0 - a.borrow_share))
             .sum();
-        let share = capped_share(budget, full);
+        // An administrator funds the programmes only as far as
+        // `fiscal.administered_programmes` of the budget.
+        let cap = if fin.local[m].strain.administered.is_some() {
+            f.administered_programmes
+        } else {
+            f.programme_cap
+        };
+        let share = capped_share(cap, budget, full);
         for a in fin
             .appropriations
             .values_mut()
@@ -704,6 +821,11 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
     }
     let programme_cost_by_idx: std::collections::BTreeMap<usize, f64> = (0..fin.local.len())
         .map(|m| (m, fin.programmes_cost(m as u32)))
+        .collect();
+    // The programmes that take the money, costliest first (DEC-115: "Why?"
+    // on a cut, a rate rise or new borrowing names them).
+    let culprits: Vec<Vec<u32>> = (0..fin.local.len())
+        .map(|m| culprits_of(fin, m as u32))
         .collect();
     let mut national_gap: Option<f64> = None;
     let mut local_short: Vec<(TierKind, usize, f64)> = Vec::new();
@@ -776,25 +898,62 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
         }
         if matches!(t.tier, TierKind::Local | TierKind::Regional) {
             // Balanced-budget baseline: spend no more than revenue after
-            // interest and a 5% debt paydown; shortfalls raise local taxes.
+            // interest and a planned debt paydown (`fiscal.paydown`);
+            // shortfalls raise local taxes, cut services by at most
+            // `fiscal.cut_step`, and leave the rest to be borrowed.
             let programmes = if t.tier == TierKind::Local {
                 Money::from_units(programme_cost_by_idx.get(&idx).copied().unwrap_or(0.0) as i64)
             } else {
                 Money::ZERO
             };
+            // Cash in hand beyond the reserve (`fiscal.reserve_cap`) is
+            // planned to be spent down (`fiscal.drawdown` of it a year): a
+            // reserve softens a gap before rates or services give way.
+            let spare = (t.cash - current.scale(f.reserve_cap)).max(Money::ZERO);
             // Funded programmes crowd out baseline services (a real tradeoff).
-            let cap = revenue
-                - t.interest_ytd
-                - t.debt.scale(0.05)
-                - pass_through_estimate(t)
+            let cap = revenue - t.interest_ytd - t.debt.scale(f.paydown) - pass_through_estimate(t)
+                + spare.scale(f.drawdown)
                 - programmes;
+            t.strain.rate_rise = 0.0;
+            t.strain.cut = 0.0;
+            t.strain.gap = 0.0;
+            t.strain.culprits = if t.tier == TierKind::Local {
+                culprits.get(idx).cloned().unwrap_or_default()
+            } else {
+                Vec::new()
+            };
             if cap < goal {
                 local_short.push((
                     t.tier,
                     idx,
                     (goal - cap).units() as f64 / goal.units().max(1) as f64,
                 ));
-                goal = cap.max(current.scale(0.95));
+                // Services fall at most `cut_step` a year, and never below
+                // `service_floor` of what they should be (what a town
+                // must still provide): past both, the gap is borrowed.
+                goal = cap
+                    .max(current.scale(1.0 - f.cut_step))
+                    .max(goal.scale(f.service_floor));
+                if goal < current && current.0 > 0 {
+                    t.strain.cut = (current - goal).units() as f64 / current.units() as f64;
+                }
+                if goal > cap && goal.0 > 0 {
+                    t.strain.gap =
+                        (goal - cap.max(Money::ZERO)).units() as f64 / goal.units() as f64;
+                }
+            }
+            // A bailout's strings, or an administrator: the budget is held
+            // under what the rule would set.
+            if t.strain.hold > 0.0 {
+                goal = goal.scale(t.strain.hold);
+                t.strain.hold = 0.0;
+            }
+            // An administrator balances the books: no floor and no step, the
+            // budget at what revenue leaves after the debt's paydown, and
+            // held under that.
+            if t.strain.administered.is_some() {
+                goal = goal.min(cap.max(Money::ZERO)).scale(f.administered_hold);
+                t.strain.gap = 0.0;
             }
         }
         if current.0 > 0 {
@@ -823,21 +982,56 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
         }
     }
     for (tier, i, short) in local_short {
-        let bump = 1.0 + clamp(short * 0.5, 0.0, 0.08);
-        match tier {
-            TierKind::Local => {
-                if let Some(rate) = fin.taxes.property.get_mut(i) {
-                    *rate = clamp(*rate * bump, 0.002, 0.025);
-                }
-            }
-            TierKind::Regional => {
-                if let Some(rate) = fin.taxes.sales.get_mut(i) {
-                    *rate = clamp(*rate * bump, 0.01, 0.15);
-                }
-            }
-            TierKind::National => {}
+        let bump = 1.0 + clamp(short * f.rate_share, 0.0, f.rate_step);
+        let rose = match tier {
+            TierKind::Local => fin.taxes.property.get_mut(i).map(|rate| {
+                let was = *rate;
+                *rate = clamp(*rate * bump, 0.002, f.rate_cap.max(0.002));
+                *rate / was.max(1e-9) - 1.0
+            }),
+            TierKind::Regional => fin.taxes.sales.get_mut(i).map(|rate| {
+                let was = *rate;
+                *rate = clamp(*rate * bump, 0.01, 0.15);
+                *rate / was.max(1e-9) - 1.0
+            }),
+            TierKind::National => None,
+        };
+        let t = match tier {
+            TierKind::Local => fin.local.get_mut(i),
+            TierKind::Regional => fin.regional.get_mut(i),
+            TierKind::National => None,
+        };
+        if let (Some(t), Some(rose)) = (t, rose) {
+            t.strain.rate_rise = rose.max(0.0);
         }
     }
+    // A town with more cash in hand than `fiscal.reserve_cap` of its budget
+    // and no debt hands the surplus back through its rate (the same rule as
+    // a rise, the other way): a balanced-budget town does not hoard, so a
+    // reserve softens a hard year and no more (DEC-115 §3).
+    for (i, t) in fin.local.iter().enumerate() {
+        let budget = t.budget_total();
+        let spare = t.cash - budget.scale(f.reserve_cap);
+        if f.reserve_cap <= 0.0 || t.debt.0 > 0 || spare.0 <= 0 || t.strain.rate_rise > 0.0 {
+            continue;
+        }
+        let revenue = t.last_year.revenue.units() as f64;
+        if revenue <= 0.0 {
+            continue;
+        }
+        let cut = clamp(
+            spare.units() as f64 / revenue * f.rate_share,
+            0.0,
+            f.rate_step,
+        );
+        if let Some(rate) = fin.taxes.property.get_mut(i) {
+            *rate = clamp(*rate * (1.0 - cut), 0.002, f.rate_cap.max(0.002));
+        }
+    }
+    // The year's news, town by town and region by region: what closing the
+    // gap took, and whom it took it for.
+    budget_news(fin, r, out);
+    ladder(fin, r, out);
     if let Some(n) = &fin.national {
         let debt_ratio = if gdp > 0.0 {
             n.debt.units() as f64 / gdp

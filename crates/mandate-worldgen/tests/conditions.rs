@@ -1199,6 +1199,29 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             let (ok, a) = at_any(&w3.e, r#"{ "type": "budget_balance" }"#, j);
             assert!(ok && a.contains_key("books"), "{j:?}: {a:?}");
         }
+        // `fiscal` (DEC-115): the treasury's step on the ladder and its
+        // debt over its budget, any tier; bounds on either.
+        w3.e.setup(|st| {
+            let t = &mut st.finance.local[town.index()];
+            t.debt = t.budget_total().scale(0.5);
+            t.strain.step = mandate_content::FiscalStep::Hole;
+        });
+        let (ok, a) = at_any(&w3.e, r#"{ "type": "fiscal", "from": "borrowing" }"#, at);
+        assert!(ok && a["step"] == "hole" && a["debt"] == "50", "{a:?}");
+        assert!(!at_any(&w3.e, r#"{ "type": "fiscal", "to": "lenders" }"#, at).0);
+        assert!(!at_any(&w3.e, r#"{ "type": "fiscal", "max": 0.4 }"#, at).0);
+        assert!(
+            at_any(
+                &w3.e,
+                r#"{ "type": "fiscal", "min": 0.4, "to": "hole" }"#,
+                at
+            )
+            .0
+        );
+        for j in [Jurisdiction::Region { id: region }, Jurisdiction::Nation] {
+            let (ok, a) = at_any(&w3.e, r#"{ "type": "fiscal" }"#, j);
+            assert!(ok && a.contains_key("step"), "{j:?}: {a:?}");
+        }
         // `body_majority`: one party with more than half (or a share) of
         // the posts that list the power, read from the bodies as seated.
         // (A member who cannot use the power now, one in custody say, is
@@ -1430,6 +1453,7 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             "proposal",
             "budget_year",
             "budget_balance",
+            "fiscal",
             "body_majority",
             "body_support",
             "last_race",

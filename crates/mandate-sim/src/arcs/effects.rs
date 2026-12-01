@@ -130,6 +130,10 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                 category: category.map(crate::policy::category_index),
                 factor: *factor,
             }),
+            ArcEffect::Treasury { act } => out.requests.push(Effect::Treasury {
+                at: run.at,
+                change: crate::finance::TreasuryChange::Act { act: *act },
+            }),
             ArcEffect::Heat { delta } => out.heat += *delta,
             // A cast person, or the worries of a cast area (each of its
             // neighbourhoods): what a beat teaches.
@@ -303,7 +307,11 @@ pub fn apply_now(
                     cause,
                 );
             }
-            e if monthly(&e) => state.arcs.deferred.push(Request { effect: e, cause }),
+            // A treasury's lever is applied by finance inside the scheduler
+            // (it records the treasury's news): held to the month's turn.
+            e if monthly(&e) || matches!(e, Effect::Treasury { .. }) => {
+                state.arcs.deferred.push(Request { effect: e, cause })
+            }
             e => rest.push(Request { effect: e, cause }),
         }
     }

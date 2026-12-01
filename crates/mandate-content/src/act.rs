@@ -411,6 +411,9 @@ pub enum PlayerEventKey {
     /// A sentence removed them from office.
     RemovedFromOffice,
     Imprisoned,
+    /// Their jurisdiction could not pay, and the tier above took it over
+    /// and removed them from the post that ran its books (DEC-115).
+    Administered,
 }
 
 /// When an act ends (DEC-006; DEC-098 note). Posts are read through the

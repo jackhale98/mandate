@@ -1,0 +1,419 @@
+//! The fiscal ladder (DEC-115): a treasury that pays for more than it takes
+//! goes down it a step at a time, each step news the player can see and ask
+//! "Why?" about: a law funded below its cost, the rates raised, services
+//! cut, debt rising, lenders charging more, the fiscal hole, and at the end
+//! the tier above taking it over. Every step but the last can be climbed
+//! back at a price (a cut, a rate rise, an asset sold, a bailout with
+//! strings: `Effect::Treasury` and the budget's own votes).
+//!
+//! Luck tips, never topples (§3): a disaster sends the struck town a bill
+//! (`TreasuryChange::Shock`), scaled by the storyteller and never more than
+//! `fiscal.shock_cap` of its budget, which validation keeps under the fiscal
+//! hole's line. A shock can finish a town its spending made fragile; one
+//! with reserves has a hard year.
+//!
+//! Finance writes its own domain only: the posts the tier above empties are
+//! `Effect::Removal` requests (politics applies them).
+
+use super::*;
+use crate::spine::{Causes, Link, Thread};
+use crate::world::{Jurisdiction, RegionId};
+use mandate_content::{ContentBundle, FiscalParams, Indicator, TreasuryAct};
+
+/// What another domain asks of a treasury (`Effect::Treasury`).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", tag = "type")]
+pub enum TreasuryChange {
+    /// A disaster's bill: `damage` is the share of the town's homes it
+    /// damaged (after any wall).
+    Shock { damage: f64 },
+    /// A lever (DEC-115 §2), priced by `economy.fiscal`.
+    Act { act: TreasuryAct },
+}
+
+/// The programmes of a town that take the most from its budget, costliest
+/// first ([`CULPRITS`] at most): the bills "Why?" names.
+pub(super) fn culprits_of(fin: &FinanceState, m: u32) -> Vec<u32> {
+    let mut v: Vec<(f64, u32)> = fin
+        .appropriations
+        .iter()
+        .filter(|(_, a)| a.municipality == m)
+        .map(|(id, a)| (a.annual_cost * (1.0 - a.borrow_share), *id))
+        .filter(|(c, _)| *c > 0.0)
+        .collect();
+    v.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    v.into_iter().take(CULPRITS).map(|x| x.1).collect()
+}
+
+/// The fiscal hole's line: the crisis registry's `begin` for budget stress,
+/// so the crisis and the ladder's step are one number.
+pub fn hole_line(content: &ContentBundle) -> f64 {
+    content
+        .crises
+        .iter()
+        .find(|c| c.indicator == Indicator::BudgetStress)
+        .map_or(f64::INFINITY, |c| c.begin)
+}
+
+/// A treasury's jurisdiction by its tier and index.
+fn at_of(tier: TierKind, i: usize) -> Jurisdiction {
+    match tier {
+        TierKind::Local => Jurisdiction::town(crate::world::MunicipalityId(i as u32)),
+        TierKind::Regional => Jurisdiction::Region {
+            id: RegionId(i as u32),
+        },
+        TierKind::National => Jurisdiction::Nation,
+    }
+}
+
+/// A jurisdiction's treasury, to change it.
+pub(super) fn treasury_mut(fin: &mut FinanceState, at: Jurisdiction) -> Option<&mut Treasury> {
+    match at {
+        Jurisdiction::Municipality { id } => fin.local.get_mut(id.index()),
+        Jurisdiction::Region { id } => fin.regional.get_mut(id.index()),
+        Jurisdiction::Nation => fin.national.as_mut(),
+    }
+}
+
+/// What lenders charge a treasury over its tier's own spread.
+pub fn extra_spread(b: &mandate_content::BorrowingParams, t: &Treasury) -> f64 {
+    let i = match t.tier {
+        TierKind::Local => 0,
+        TierKind::Regional => 1,
+        TierKind::National => 2,
+    };
+    (spread(b, t) - b.spreads[i]).max(0.0)
+}
+
+/// The step a treasury stands on now: the highest whose reading holds.
+pub fn step_of(
+    fin: &FinanceState,
+    t: &Treasury,
+    at: Jurisdiction,
+    content: &ContentBundle,
+) -> Step {
+    let e = &content.economy;
+    let f = &e.fiscal;
+    if t.strain.administered.is_some() {
+        return Step::Administered;
+    }
+    let stress = t.stress();
+    let rising = t.debt > t.last_year.debt || t.strain.gap > 0.0;
+    if stress >= hole_line(content) {
+        Step::Hole
+    } else if extra_spread(&e.borrowing, t) >= f.lenders && t.debt.0 > 0 {
+        Step::Lenders
+    } else if stress >= f.watch && rising {
+        Step::Borrowing
+    } else if t.strain.cut > 0.0 {
+        Step::ServicesCut
+    } else if t.strain.rate_rise > 0.0 {
+        Step::RatesUp
+    } else if at.municipality().is_some_and(|m| {
+        fin.appropriations
+            .values()
+            .any(|a| a.municipality == m.0 && a.funded_share < 0.995 && a.annual_cost > 0.0)
+    }) {
+        Step::Underfunded
+    } else {
+        Step::Sound
+    }
+}
+
+fn pct(x: f64) -> u32 {
+    mandate_core::math::round_half_away((x * 100.0).max(0.0)) as u32
+}
+
+/// What a treasury's news names as its causes: the bills of the programmes
+/// that took the money, its last step, and a shock within the year.
+fn causes(out: &Outs<'_>, t: &Treasury, base: Cause, today: mandate_core::SimDate) -> Causes {
+    let mut c = Causes::from(base);
+    for id in &t.strain.culprits {
+        c = c.and_event(out.events.head(Thread::Bill(*id)), Link::Caused);
+    }
+    c = c.and_event(t.strain.event, Link::Continues);
+    if let Some((shock, on, _)) = t.strain.shock
+        && on.days_until(today) <= mandate_core::time::DAYS_PER_YEAR
+    {
+        c = c.and(Cause::caused_by(shock));
+    }
+    c
+}
+
+/// A shock within the year found the treasury already past the watch line:
+/// luck finished what spending began.
+fn tipped(t: &Treasury, f: &FiscalParams, today: mandate_core::SimDate) -> bool {
+    t.strain.shock.is_some_and(|(_, on, before)| {
+        on.days_until(today) <= mandate_core::time::DAYS_PER_YEAR && before >= f.watch
+    })
+}
+
+/// A treasury's news, as an event (the shape every kind shares).
+fn news(t: &Treasury, at: Jurisdiction, news: FiscalNews, step: Step) -> EventKind {
+    EventKind::Fiscal {
+        at,
+        news,
+        step,
+        debt_pct: pct(t.stress()),
+        rate_pct: 0,
+        cut_pct: 0,
+        gap_pct: 0,
+        size_pct: 0,
+        tipped: false,
+        removed: Vec::new(),
+    }
+}
+
+/// The sub-national treasuries, by tier and index.
+fn subnational(fin: &FinanceState) -> Vec<(TierKind, usize)> {
+    (0..fin.local.len())
+        .map(|i| (TierKind::Local, i))
+        .chain((0..fin.regional.len()).map(|i| (TierKind::Regional, i)))
+        .collect()
+}
+
+/// The year's news (as the budget year turns): what closing each
+/// treasury's gap took, caused by the programmes that took the money.
+pub(super) fn budget_news(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    for (tier, i) in subnational(fin) {
+        let at = at_of(tier, i);
+        let Some(t) = treasury_mut(fin, at) else {
+            continue;
+        };
+        let s = &t.strain;
+        if s.rate_rise < 0.0005 && s.cut < 0.0005 && s.gap < 0.0005 {
+            continue;
+        }
+        let mut kind = news(t, at, FiscalNews::Budget, t.strain.step);
+        if let EventKind::Fiscal {
+            rate_pct,
+            cut_pct,
+            gap_pct,
+            ..
+        } = &mut kind
+        {
+            *rate_pct = pct(t.strain.rate_rise).max(1);
+            if t.strain.rate_rise < 0.0005 {
+                *rate_pct = 0;
+            }
+            *cut_pct = pct(t.strain.cut);
+            *gap_pct = pct(t.strain.gap);
+        }
+        let c = causes(out, t, Cause::Process(Process::Budget), r.date);
+        let ev = out.events.record(r.date, kind, c);
+        t.strain.event = Some(ev);
+    }
+}
+
+/// Who holds a post at `at` whose constitution powers include `power`.
+fn holders(r: &Reads<'_>, at: Jurisdiction, power: mandate_content::Power) -> Vec<u32> {
+    let Some(c) = r.content.constitutions.get(&r.meta.constitution) else {
+        return Vec::new();
+    };
+    let pol = r.politics();
+    let mut out: Vec<u32> = Vec::new();
+    for id in crate::politics::officials_at(pol, at) {
+        if crate::politics::holds_power_at(pol, c, id, power, at) && !out.contains(&id.0) {
+            out.push(id.0);
+        }
+    }
+    out
+}
+
+/// The jurisdiction of the tier `by` above `at` (its region, its nation).
+fn above(r: &Reads<'_>, at: Jurisdiction, by: mandate_content::TierKey) -> Option<Jurisdiction> {
+    let mut j = at;
+    for _ in 0..3 {
+        j = j.parent(r.world)?;
+        if j.tier() == by {
+            return Some(j);
+        }
+    }
+    None
+}
+
+/// Each sub-national treasury's step now, and its news when it reaches a
+/// step it has not stood on since it was last sound; a treasury past
+/// `fiscal.insolvent` is taken over by the tier above the constitution
+/// names, and the holders of the post that ran its books lose it.
+pub(super) fn ladder(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    let f = &r.content.economy.fiscal;
+    let constitution = r.content.constitutions.get(&r.meta.constitution);
+    for (tier, i) in subnational(fin) {
+        let at = at_of(tier, i);
+        // An administrator stays until the debt is back under the watch
+        // line; the town's own posts are filled again as ever.
+        if let Some(t) = treasury_mut(fin, at)
+            && t.strain.administered.is_some()
+            && t.stress() < f.watch
+        {
+            t.strain.administered = None;
+        }
+        let Some(t) = super::treasury(fin, at) else {
+            continue;
+        };
+        let mut step = step_of(fin, t, at, r.content);
+        let insolvency = constitution
+            .and_then(|c| c.tier(at.tier()))
+            .and_then(|x| x.insolvency.as_ref());
+        if step != Step::Administered
+            && t.stress() >= f.insolvent
+            && let Some(def) = insolvency
+            && let Some(up) = above(r, at, def.by)
+        {
+            administer(fin, r, out, at, up, def.removes);
+            step = Step::Administered;
+        }
+        let today = r.date;
+        let Some(t) = treasury_mut(fin, at) else {
+            continue;
+        };
+        if step > t.strain.peak && step != Step::Administered {
+            let mut kind = news(t, at, FiscalNews::Step, step);
+            if let EventKind::Fiscal { tipped: x, .. } = &mut kind {
+                *x = step >= Step::Hole && tipped(t, f, today);
+            }
+            let c = causes(out, t, Cause::Process(Process::Budget), today);
+            let ev = out.events.record(today, kind, c);
+            if step >= Step::Hole {
+                out.events.pin(ev);
+            }
+            t.strain.event = Some(ev);
+        }
+        if step == Step::Sound {
+            t.strain.peak = Step::Sound;
+        } else {
+            t.strain.peak = t.strain.peak.max(step);
+        }
+        t.strain.step = step;
+    }
+}
+
+/// The tier above takes a treasury over (DEC-115): it takes on
+/// `fiscal.administered_debt` of the debt, holds the budget, and the
+/// holders of posts with the power the constitution names lose them.
+fn administer(
+    fin: &mut FinanceState,
+    r: &Reads<'_>,
+    out: &mut Outs<'_>,
+    at: Jurisdiction,
+    up: Jurisdiction,
+    removes: mandate_content::Power,
+) {
+    let f = &r.content.economy.fiscal;
+    let removed = holders(r, at, removes);
+    let Some(t) = treasury_mut(fin, at) else {
+        return;
+    };
+    let moved = t.debt.scale(f.administered_debt);
+    let mut kind = news(t, at, FiscalNews::Administered, Step::Administered);
+    if let EventKind::Fiscal {
+        size_pct,
+        tipped: x,
+        removed: who,
+        ..
+    } = &mut kind
+    {
+        *size_pct = pct(moved.units() as f64 / (t.budget_total().units() as f64).max(1.0));
+        *x = tipped(t, f, r.date);
+        *who = removed.clone();
+    }
+    let c = causes(out, t, Cause::Process(Process::Budget), r.date);
+    let ev = out.events.record(r.date, kind, c);
+    out.events.pin(ev);
+    t.debt -= moved;
+    t.strain.administered = Some(r.date);
+    t.strain.event = Some(ev);
+    t.strain.peak = Step::Administered;
+    if let Some(p) = treasury_mut(fin, up) {
+        p.debt += moved;
+    }
+    for p in removed {
+        out.effects.push(
+            crate::scheduler::Effect::Removal {
+                politician: crate::politics::PoliticianId(p),
+                barred: false,
+            },
+            Cause::caused_by(ev),
+        );
+    }
+}
+
+/// Apply a change another domain asked for (`Effect::Treasury`), at its
+/// price, with its cause.
+pub(super) fn change(
+    fin: &mut FinanceState,
+    r: &Reads<'_>,
+    out: &mut Outs<'_>,
+    at: Jurisdiction,
+    what: TreasuryChange,
+    cause: Cause,
+) {
+    let f = &r.content.economy.fiscal;
+    let scale = r
+        .narrative()
+        .profile(r.content)
+        .map_or(1.0, |p| p.shock_scale)
+        .max(0.0);
+    let up = at.parent(r.world);
+    let Some(t) = treasury_mut(fin, at) else {
+        return;
+    };
+    let budget = t.budget_total();
+    let share_of = |m: Money| m.units() as f64 / (budget.units() as f64).max(1.0);
+    let step = t.strain.step;
+    match what {
+        TreasuryChange::Shock { damage } => {
+            let share = (f.shock_per_damage * damage.max(0.0) * scale).min(f.shock_cap);
+            let bill = budget.scale(share);
+            if bill.0 <= 0 {
+                return;
+            }
+            let before = t.stress();
+            t.spend(Category::Infrastructure, bill);
+            let mut kind = news(t, at, FiscalNews::Shock, step);
+            if let EventKind::Fiscal {
+                size_pct,
+                tipped: x,
+                ..
+            } = &mut kind
+            {
+                *size_pct = pct(share);
+                *x = before >= f.watch;
+            }
+            let ev = out.events.record(r.date, kind, cause);
+            t.strain.shock = Some((ev, r.date, before));
+        }
+        TreasuryChange::Act {
+            act: TreasuryAct::Sale,
+        } => {
+            let price = budget.scale(f.sale);
+            let pay = price.min(t.debt).max(Money::ZERO);
+            t.debt -= pay;
+            t.cash += price - pay;
+            let mut kind = news(t, at, FiscalNews::Sale, step);
+            if let EventKind::Fiscal { size_pct, .. } = &mut kind {
+                *size_pct = pct(share_of(price));
+            }
+            let ev = out.events.record(r.date, kind, cause);
+            t.strain.event = Some(ev);
+        }
+        TreasuryChange::Act {
+            act: TreasuryAct::Bailout,
+        } => {
+            let Some(up) = up else { return };
+            let moved = t.debt.scale(f.bailout);
+            t.debt -= moved;
+            t.strain.hold = f.bailout_hold;
+            let mut kind = news(t, at, FiscalNews::Bailout, step);
+            if let EventKind::Fiscal { size_pct, .. } = &mut kind {
+                *size_pct = pct(share_of(moved));
+            }
+            let ev = out.events.record(r.date, kind, cause);
+            t.strain.event = Some(ev);
+            if let Some(p) = treasury_mut(fin, up) {
+                p.debt += moved;
+            }
+        }
+    }
+}

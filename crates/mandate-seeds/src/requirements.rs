@@ -135,7 +135,36 @@ pub const ALL: &[Requirement] = &[
         needs: "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt",
         holds: town_worry_readings_differ,
     },
+    Requirement {
+        name: "fiscal_arc_early",
+        needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
+        holds: fiscal_arc_early,
+    },
 ];
+
+fn fiscal_arc_early(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    let live = |e: &Engine| {
+        let at = Jurisdiction::town(town(e));
+        e.state()
+            .arcs
+            .runs
+            .iter()
+            .any(|r| r.template == "arc.fiscal_hole" && r.at == at)
+    };
+    for _ in 0..4 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+        if live(&e) {
+            return true;
+        }
+    }
+    false
+}
 
 // ---- shared setup -------------------------------------------------------
 

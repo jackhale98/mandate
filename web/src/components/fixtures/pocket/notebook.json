@@ -2,16 +2,16 @@
   "gaps": [
     {
       "args": {
-        "centre_town": "Belenwick",
-        "hood": "Belenwick",
+        "centre_town": "Pelldale",
+        "hood": "Pelldale",
         "hood_key": "ui-hood-centre"
       },
       "lead": {
         "args": {
-          "centre_town": "Belenwick",
-          "hood": "Belenwick",
+          "centre_town": "Pelldale",
+          "hood": "Pelldale",
           "hood_key": "ui-hood-centre",
-          "to_hood": "Belenwick",
+          "to_hood": "Pelldale",
           "to_hood_key": "ui-hood-centre"
         },
         "key": "lead-notebook-canvass",
@@ -20,20 +20,20 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 90,
+          "neighborhood": 81,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 90,
+              "neighborhood": 81,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 90,
+            "neighborhood": 81,
             "neighborhood_args": {
-              "centre_town": "Belenwick"
+              "centre_town": "Pelldale"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Belenwick"
+            "neighborhood_name": "Pelldale"
           }
         },
         "since": {
@@ -43,39 +43,39 @@
           "year": 2020
         },
         "subject": {
-          "hood": 90,
+          "hood": 81,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 90,
+            "neighborhood": 81,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 90,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Belenwick"
+            "centre_town": "Pelldale"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Belenwick"
+          "neighborhood_name": "Pelldale"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 90,
+        "hood": 81,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "East Hill"
+        "hood": "Wharf Hill"
       },
       "lead": {
         "args": {
-          "hood": "East Hill",
-          "to_hood": "East Hill"
+          "hood": "Wharf Hill",
+          "to_hood": "Wharf Hill"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -83,16 +83,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 91,
+          "neighborhood": 82,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 91,
+              "neighborhood": 82,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 91,
-            "neighborhood_name": "East Hill"
+            "neighborhood": 82,
+            "neighborhood_name": "Wharf Hill"
           }
         },
         "since": {
@@ -102,35 +102,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 91,
+          "hood": 82,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 91,
+            "neighborhood": 82,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 91,
-          "neighborhood_name": "East Hill"
+          "neighborhood": 82,
+          "neighborhood_name": "Wharf Hill"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 91,
+        "hood": 82,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Castle Green"
+        "hood": "Foundry Quarter"
       },
       "lead": {
         "args": {
-          "hood": "Castle Green",
-          "to_hood": "Castle Green"
+          "hood": "Foundry Quarter",
+          "to_hood": "Foundry Quarter"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -138,16 +138,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 92,
+          "neighborhood": 83,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 92,
+              "neighborhood": 83,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 92,
-            "neighborhood_name": "Castle Green"
+            "neighborhood": 83,
+            "neighborhood_name": "Foundry Quarter"
           }
         },
         "since": {
@@ -157,35 +157,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 92,
+          "hood": 83,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 92,
+            "neighborhood": 83,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 92,
-          "neighborhood_name": "Castle Green"
+          "neighborhood": 83,
+          "neighborhood_name": "Foundry Quarter"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 92,
+        "hood": 83,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Westwood"
+        "hood": "Upperend"
       },
       "lead": {
         "args": {
-          "hood": "Westwood",
-          "to_hood": "Westwood"
+          "hood": "Upperend",
+          "to_hood": "Upperend"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -193,16 +193,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 93,
+          "neighborhood": 84,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 93,
+              "neighborhood": 84,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 93,
-            "neighborhood_name": "Westwood"
+            "neighborhood": 84,
+            "neighborhood_name": "Upperend"
           }
         },
         "since": {
@@ -212,35 +212,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 93,
+          "hood": 84,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 93,
+            "neighborhood": 84,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 93,
-          "neighborhood_name": "Westwood"
+          "neighborhood": 84,
+          "neighborhood_name": "Upperend"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 93,
+        "hood": 84,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Orchardrow"
+        "hood": "Westheath"
       },
       "lead": {
         "args": {
-          "hood": "Orchardrow",
-          "to_hood": "Orchardrow"
+          "hood": "Westheath",
+          "to_hood": "Westheath"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -248,16 +248,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 95,
+          "neighborhood": 85,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 95,
+              "neighborhood": 85,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 95,
-            "neighborhood_name": "Orchardrow"
+            "neighborhood": 85,
+            "neighborhood_name": "Westheath"
           }
         },
         "since": {
@@ -267,35 +267,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 95,
+          "hood": 85,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 95,
+            "neighborhood": 85,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 95,
-          "neighborhood_name": "Orchardrow"
+          "neighborhood": 85,
+          "neighborhood_name": "Westheath"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 95,
+        "hood": 85,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Greentown"
+        "hood": "Abbeyvale"
       },
       "lead": {
         "args": {
-          "hood": "Greentown",
-          "to_hood": "Greentown"
+          "hood": "Abbeyvale",
+          "to_hood": "Abbeyvale"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -303,16 +303,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 96,
+          "neighborhood": 87,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 96,
+              "neighborhood": 87,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 96,
-            "neighborhood_name": "Greentown"
+            "neighborhood": 87,
+            "neighborhood_name": "Abbeyvale"
           }
         },
         "since": {
@@ -322,35 +322,90 @@
           "year": 2020
         },
         "subject": {
-          "hood": 96,
+          "hood": 87,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 96,
+            "neighborhood": 87,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 96,
-          "neighborhood_name": "Greentown"
+          "neighborhood": 87,
+          "neighborhood_name": "Abbeyvale"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 96,
+        "hood": 87,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "town": "Belenwick"
+        "hood": "Northtown"
+      },
+      "lead": {
+        "args": {
+          "hood": "Northtown",
+          "to_hood": "Northtown"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 88,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 88,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 88,
+            "neighborhood_name": "Northtown"
+          }
+        },
+        "since": {
+          "day": 12,
+          "day_number": 737342,
+          "month": 2,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 88,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 88,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 88,
+          "neighborhood_name": "Northtown"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 88,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "town": "Pelldale"
       },
       "lead": {
         "args": {
           "to_kind_key": "place-diner",
-          "town": "Belenwick"
+          "town": "Pelldale"
         },
         "key": "lead-ask-diner",
         "level": "heard",
@@ -358,20 +413,20 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 90,
+          "neighborhood": 81,
           "to": {
             "kind_key": "diner",
             "location": {
-              "place": 123,
+              "place": 103,
               "type": "place"
             },
-            "name": "Cora's",
-            "neighborhood": 90,
+            "name": "Veda's",
+            "neighborhood": 81,
             "neighborhood_args": {
-              "centre_town": "Belenwick"
+              "centre_town": "Pelldale"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Belenwick"
+            "neighborhood_name": "Pelldale"
           }
         },
         "since": {
@@ -381,42 +436,42 @@
           "year": 2020
         },
         "subject": {
-          "town": 7,
+          "town": 6,
           "type": "broker"
         },
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 123,
+            "place": 103,
             "type": "place"
           },
-          "name": "Cora's",
-          "neighborhood": 90,
+          "name": "Veda's",
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Belenwick"
+            "centre_town": "Pelldale"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Belenwick"
+          "neighborhood_name": "Pelldale"
         }
       },
       "section": "power",
       "subject": {
-        "town": 7,
+        "town": 6,
         "type": "broker"
       },
       "title_key": "notebook-broker"
     },
     {
       "args": {
-        "rival": "Reuben Moreauer",
-        "town": "Belenwick"
+        "rival": "Mirela Wexler",
+        "town": "Pelldale"
       },
       "lead": {
         "args": {
-          "rival": "Reuben Moreauer",
+          "rival": "Mirela Wexler",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office",
-          "town": "Belenwick"
+          "town": "Pelldale"
         },
         "key": "lead-notebook-rival",
         "level": "heard",
@@ -424,20 +479,20 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 90,
+          "neighborhood": 81,
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 122,
+              "place": 102,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 90,
+            "neighborhood": 81,
             "neighborhood_args": {
-              "centre_town": "Belenwick"
+              "centre_town": "Pelldale"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Belenwick"
+            "neighborhood_name": "Pelldale"
           }
         },
         "since": {
@@ -447,196 +502,41 @@
           "year": 2020
         },
         "subject": {
-          "town": 7,
+          "town": 6,
           "type": "rival_plans"
         },
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 122,
+            "place": 102,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 90,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Belenwick"
+            "centre_town": "Pelldale"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Belenwick"
+          "neighborhood_name": "Pelldale"
         }
       },
       "section": "rival",
       "subject": {
-        "town": 7,
+        "town": 6,
         "type": "rival_plans"
       },
       "title_key": "notebook-rival-plans"
     }
   ],
-  "leads": [
-    {
-      "args": {
-        "builders": "Dorian Nasher",
-        "hood": "Castle Green",
-        "policy_key": "family-park",
-        "proposal": "2",
-        "to_hood": "Castle Green"
-      },
-      "key": "lead-park",
-      "level": "known",
-      "route": {
-        "action": "go",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 92,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 92,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 92,
-          "neighborhood_name": "Castle Green"
-        }
-      },
-      "since": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "subject": {
-        "proposal": 2,
-        "type": "proposal"
-      },
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 92,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 92,
-        "neighborhood_name": "Castle Green"
-      }
-    },
-    {
-      "args": {
-        "builders": "Dorian Nasher",
-        "hazard_key": "hazard-text-flood",
-        "hood": "East Hill",
-        "policy_key": "family-flood-wall",
-        "proposal": "1",
-        "to_hood": "East Hill"
-      },
-      "key": "lead-flood-wall",
-      "level": "known",
-      "route": {
-        "action": "go",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 91,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 91,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 91,
-          "neighborhood_name": "East Hill"
-        }
-      },
-      "since": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "subject": {
-        "proposal": 1,
-        "type": "proposal"
-      },
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 91,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 91,
-        "neighborhood_name": "East Hill"
-      }
-    },
-    {
-      "args": {
-        "builders": "Dorian Nasher",
-        "centre_town": "Belenwick",
-        "hazard_key": "hazard-text-flood",
-        "hood": "Belenwick",
-        "policy_key": "family-rebuild",
-        "proposal": "0",
-        "residents": "Ysolde Wrener",
-        "to_hood": "Belenwick",
-        "to_hood_key": "ui-hood-centre"
-      },
-      "key": "lead-rebuild",
-      "level": "known",
-      "route": {
-        "action": "go",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 90,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 90,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 90,
-          "neighborhood_args": {
-            "centre_town": "Belenwick"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Belenwick"
-        }
-      },
-      "since": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "subject": {
-        "proposal": 0,
-        "type": "proposal"
-      },
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 90,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 90,
-        "neighborhood_args": {
-          "centre_town": "Belenwick"
-        },
-        "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
-      }
-    }
-  ],
+  "leads": [],
   "origin": "profile",
   "sections": [
     {
       "entries": [
         {
           "args": {
-            "name": "Enzo Galloway",
-            "role_key": "occupation-shop_steward"
+            "name": "Reuben North",
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -658,15 +558,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 84,
+            "person": 77,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Jory Ormeley",
-            "role_key": "occupation-clergy"
+            "name": "Lena Okaforfield",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -700,16 +600,16 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 85,
+            "person": 78,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-social_liberalism",
-            "name": "Viggo Rook",
-            "role_key": "occupation-head_teacher"
+            "cares_key": "issue-tax_tolerance",
+            "name": "Effie Bakr",
+            "role_key": "occupation-hotel_manager"
           },
           "as_of": null,
           "history": [
@@ -755,15 +655,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 86,
+            "person": 79,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Milo Tallis",
-            "role_key": "occupation-teacher"
+            "name": "Ulla Calderfield",
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -785,14 +685,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 87,
+            "person": 80,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Effie Quarryley",
+            "name": "Kit Hartson",
             "role_key": "occupation-shop_steward"
           },
           "as_of": null,
@@ -827,7 +727,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 88,
+            "person": 81,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -835,7 +735,91 @@
         {
           "args": {
             "cares_key": "issue-reform_appetite",
-            "name": "Dov Wade",
+            "name": "Ulric Petrover",
+            "role_key": "occupation-nurse"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 82,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Wilma Blackfield",
+            "role_key": "occupation-park_keeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 83,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Wilma Lindqvist",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -863,6 +847,49 @@
                 "month": 2,
                 "year": 2020
               }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 84,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-law_and_order",
+            "name": "Petra Mercer",
+            "role_key": "occupation-tech_founder"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             },
             {
               "args": {},
@@ -882,14 +909,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 89,
+            "person": 323,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Gil Ferrante",
+            "name": "Cyril Castellson",
             "role_key": "role-councillor"
           },
           "as_of": null,
@@ -928,15 +955,15 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "person": 90,
+            "person": 324,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Emeric Bircher",
-            "role_key": "occupation-retiree"
+            "name": "Pavel Quintfield",
+            "role_key": "occupation-journalist"
           },
           "as_of": null,
           "history": [
@@ -970,265 +997,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 91,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "cares_key": "issue-tax_tolerance",
-            "name": "Nadia Mercerwood",
-            "role_key": "occupation-shopkeeper"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 352,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Rosa Haddad",
-            "role_key": "occupation-hotel_manager"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 353,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Hal Nash",
-            "role_key": "role-councillor"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
-              "exchange": null,
-              "key": "learned-start",
-              "level": "heard",
-              "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
-                "year": 2020
-              }
-            },
-            {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
-              "exchange": null,
-              "key": "learned-start",
-              "level": "known",
-              "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "known",
-          "new_this_turn": false,
-          "stale": false,
-          "subject": {
-            "person": 354,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "cares_key": "issue-environment",
-            "name": "Nell Beckfield",
-            "role_key": "occupation-park_keeper"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 355,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Silas Brackenwell",
-            "role_key": "occupation-hotel_manager"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 356,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Rosa Nashwell",
-            "role_key": "occupation-head_teacher"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "known",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 357,
+            "person": 325,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1236,7 +1005,7 @@
         {
           "args": {
             "cares_key": "issue-social_liberalism",
-            "name": "Otto Tullwell",
+            "name": "Bram Bakrer",
             "role_key": "occupation-teacher"
           },
           "as_of": null,
@@ -1283,15 +1052,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 358,
+            "person": 326,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Anouk Gallowaywell",
-            "role_key": "occupation-head_teacher"
+            "name": "Rune Wrenley",
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -1313,14 +1082,57 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 359,
+            "person": 327,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Bodil Sedge",
+            "name": "Birgit Wexler",
+            "role_key": "occupation-shopkeeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 328,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-social_liberalism",
+            "name": "Vic Ibarrafield",
             "role_key": "role-councillor"
           },
           "as_of": null,
@@ -1352,14 +1164,98 @@
                 "month": 1,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 329,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Kai Petrov",
+            "role_key": "occupation-software_engineer"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 330,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Wilma Sallow",
+            "role_key": "occupation-park_keeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
           "level": "known",
-          "new_this_turn": false,
+          "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 360,
+            "person": 331,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1367,7 +1263,7 @@
         {
           "args": {
             "cares_key": "issue-redistribution",
-            "name": "Ysolde Garrowley",
+            "name": "Teo Barrow",
             "role_key": "occupation-shop_steward"
           },
           "as_of": null,
@@ -1414,14 +1310,268 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 361,
+            "person": 332,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Ilka Yateser",
+            "name": "Quin Hart",
+            "role_key": "occupation-farmhand"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 333,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Nadia Bracken",
+            "role_key": "occupation-dean"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 334,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Greta Dorne",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 335,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Elan Lindqvistwell",
+            "role_key": "occupation-shopkeeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 336,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Karim Keller",
+            "role_key": "occupation-head_teacher"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 337,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-tradition",
+            "name": "Wilma Garrow",
+            "role_key": "occupation-clergy"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 338,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Liv Ash",
             "role_key": "role-councillor"
           },
           "as_of": null,
@@ -1460,15 +1610,15 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "person": 362,
+            "person": 339,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Tobias Quill",
-            "role_key": "occupation-teacher"
+            "name": "Dorian Thorne",
+            "role_key": "occupation-farmhand"
           },
           "as_of": null,
           "history": [
@@ -1502,7 +1652,265 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 363,
+            "person": 340,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-tradition",
+            "name": "Elsa Shaw",
+            "role_key": "role-councillor"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 341,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Flora Haddadson",
+            "role_key": "occupation-journalist"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 342,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Farah Stone",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 637,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Toma Cobb",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 638,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Bianca Yarrower",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 639,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Odile West",
+            "role_key": "occupation-student"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 640,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1510,7 +1918,7 @@
         {
           "args": {
             "cares_key": "issue-localism",
-            "name": "Elsa Whit",
+            "name": "Elio Larkwood",
             "role_key": "occupation-farmhand"
           },
           "as_of": null,
@@ -1554,36 +1962,6 @@
           ],
           "lead": null,
           "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 364,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Rhea Asher",
-            "role_key": "occupation-shop_steward"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -1594,7 +1972,7 @@
         },
         {
           "args": {
-            "name": "Sana Ardenby",
+            "name": "Orla Thatchby",
             "role_key": "occupation-park_keeper"
           },
           "as_of": null,
@@ -1610,22 +1988,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -1636,9 +2002,8 @@
         },
         {
           "args": {
-            "cares_key": "issue-tax_tolerance",
-            "name": "Wim Zeller",
-            "role_key": "occupation-shopkeeper"
+            "name": "Aurel Reedley",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -1665,22 +2030,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -1691,97 +2044,9 @@
         },
         {
           "args": {
-            "name": "Kalinda Alder",
-            "role_key": "role-councillor"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
-              "exchange": null,
-              "key": "learned-start",
-              "level": "heard",
-              "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
-                "year": 2020
-              }
-            },
-            {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
-              "exchange": null,
-              "key": "learned-start",
-              "level": "known",
-              "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "known",
-          "new_this_turn": false,
-          "stale": false,
-          "subject": {
-            "person": 644,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Cosmo Achterer",
-            "role_key": "occupation-farmhand"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "known",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 645,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "cares_key": "issue-social_liberalism",
-            "name": "Damaris Novak",
-            "role_key": "occupation-teacher"
+            "cares_key": "issue-redistribution",
+            "name": "Senna Fairwell",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -1827,15 +2092,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 646,
+            "person": 644,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Ines Black",
-            "role_key": "occupation-clergy"
+            "name": "Noor Pryce",
+            "role_key": "occupation-head_teacher"
           },
           "as_of": null,
           "history": [
@@ -1864,8 +2129,8 @@
         },
         {
           "args": {
-            "name": "Liv Calder",
-            "role_key": "occupation-park_keeper"
+            "name": "Mara Carr",
+            "role_key": "occupation-head_teacher"
           },
           "as_of": null,
           "history": [
@@ -1906,37 +2171,33 @@
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Oona Wrenson",
-            "role_key": "role-councillor"
+            "cares_key": "issue-redistribution",
+            "name": "Maud Graywood",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
             {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
+              "args": {},
               "exchange": null,
-              "key": "learned-start",
+              "key": "learned-lab",
               "level": "heard",
               "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
                 "year": 2020
               }
             },
             {
-              "args": {
-                "profile": "start.sitting_councillor"
-              },
+              "args": {},
               "exchange": null,
-              "key": "learned-start",
+              "key": "learned-lab",
               "level": "known",
               "on": {
-                "day": 1,
-                "day_number": 737300,
-                "month": 1,
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
                 "year": 2020
               }
             },
@@ -1965,8 +2226,8 @@
         },
         {
           "args": {
-            "name": "Ulric Pryce",
-            "role_key": "occupation-dean"
+            "name": "Sofi Harrowby",
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -1995,8 +2256,8 @@
         },
         {
           "args": {
-            "name": "Hector Achter",
-            "role_key": "occupation-hotel_manager"
+            "name": "Valen Uedaer",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -2038,7 +2299,7 @@
         {
           "args": {
             "cares_key": "issue-reform_appetite",
-            "name": "Rosa Brookwell",
+            "name": "Silas Tamsin",
             "role_key": "occupation-head_teacher"
           },
           "as_of": null,
@@ -2092,8 +2353,8 @@
         },
         {
           "args": {
-            "name": "Olek Wexler",
-            "role_key": "occupation-clergy"
+            "name": "Cosmo Alderley",
+            "role_key": "occupation-head_teacher"
           },
           "as_of": null,
           "history": [
@@ -2122,8 +2383,8 @@
         },
         {
           "args": {
-            "name": "Leif Teague",
-            "role_key": "occupation-head_teacher"
+            "name": "Quin Haddadley",
+            "role_key": "occupation-gp"
           },
           "as_of": null,
           "history": [
@@ -2164,9 +2425,9 @@
         },
         {
           "args": {
-            "cares_key": "issue-reform_appetite",
-            "name": "Marek Alderson",
-            "role_key": "occupation-journalist"
+            "cares_key": "issue-social_liberalism",
+            "name": "Ysolde Lowe",
+            "role_key": "occupation-dean"
           },
           "as_of": null,
           "history": [
@@ -2212,15 +2473,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1042,
+            "person": 868,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Sabine Gallowayby",
-            "role_key": "occupation-park_keeper"
+            "name": "Ilse West",
+            "role_key": "occupation-student"
           },
           "as_of": null,
           "history": [
@@ -2242,14 +2503,268 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1043,
+            "person": 869,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Senna Beckwood",
+            "name": "Silas Kell",
+            "role_key": "occupation-teacher"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 870,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-social_liberalism",
+            "name": "Yusuf Dell",
+            "role_key": "occupation-teacher"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 871,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Sunniva Rookwood",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 872,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Ivo Sallowby",
+            "role_key": "occupation-harbourmaster"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 873,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-social_liberalism",
+            "name": "Valen Gallowaywood",
+            "role_key": "occupation-software_engineer"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 874,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Leif Achter",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 875,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Nico Pikeson",
             "role_key": "occupation-shop_steward"
           },
           "as_of": null,
@@ -2284,7 +2799,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1044,
+            "person": 1049,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2292,7 +2807,218 @@
         {
           "args": {
             "cares_key": "issue-law_and_order",
-            "name": "Ruth Dellfield",
+            "name": "Dal Moreaufield",
+            "role_key": "occupation-tech_founder"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1050,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Ruth Whit",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1051,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Basil North",
+            "role_key": "occupation-farmhand"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1052,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Alba Shaw",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1053,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Mara Hale",
+            "role_key": "occupation-hotel_manager"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1054,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Vic Alder",
             "role_key": "role-mayor"
           },
           "as_of": null,
@@ -2324,160 +3050,52 @@
                 "month": 1,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 1045,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Liv Sotofield",
-            "role_key": "occupation-shop_steward"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 1209,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Silas Cobbson",
-            "role_key": "occupation-dean"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
           "level": "known",
-          "new_this_turn": true,
+          "new_this_turn": false,
+          "seen": {
+            "args": {
+              "kind_key": "place-town_hall",
+              "part_key": "day-part-morning",
+              "place_key": "talk-place-town_hall"
+            },
+            "at": {
+              "kind_key": "town_hall",
+              "location": {
+                "place": 100,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 81,
+              "neighborhood_args": {
+                "centre_town": "Pelldale"
+              },
+              "neighborhood_key": "ui-hood-centre",
+              "neighborhood_name": "Pelldale"
+            },
+            "key": "seen-last",
+            "on": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "part": "morning",
+            "part_key": "day-part-morning"
+          },
           "stale": false,
           "subject": {
-            "person": 1210,
+            "person": 1219,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-localism",
-            "name": "Reuben Moreauer",
-            "role_key": "occupation-farmhand"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 1212,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Xan Fair",
+            "cares_key": "issue-tradition",
+            "name": "Leda Quarry",
             "role_key": "occupation-clergy"
           },
           "as_of": null,
@@ -2493,6 +3111,60 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1220,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Maeve Alderley",
+            "role_key": "occupation-park_keeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
@@ -2500,15 +3172,162 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1213,
+            "person": 1221,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Liv Mercer",
-            "role_key": "occupation-party_chair"
+            "name": "Wilma Langfield",
+            "role_key": "role-councillor"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "person": 1222,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Tobias Garrower",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1223,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Nico Kempby",
+            "role_key": "role-councillor"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "person": 1224,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Tam Pikeby",
+            "role_key": "occupation-teacher"
           },
           "as_of": null,
           "history": [
@@ -2542,15 +3361,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1402,
+            "person": 1225,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-environment",
-            "name": "Elsa Yatesson",
+            "cares_key": "issue-law_and_order",
+            "name": "Mirela Wexler",
             "role_key": "occupation-diner_owner"
           },
           "as_of": null,
@@ -2597,15 +3416,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1403,
+            "person": 1226,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Dal Sedge",
-            "role_key": "occupation-shopkeeper"
+            "name": "Edda Tull",
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -2627,14 +3446,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1404,
+            "person": 1228,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Dal Wrenson",
+            "name": "Zia Moreauson",
             "role_key": "occupation-teacher"
           },
           "as_of": null,
@@ -2669,16 +3488,16 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1405,
+            "person": 1229,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-redistribution",
-            "name": "Osric Grayby",
-            "role_key": "occupation-nurse"
+            "cares_key": "issue-social_liberalism",
+            "name": "Selma Haddadwell",
+            "role_key": "occupation-party_chair"
           },
           "as_of": null,
           "history": [
@@ -2724,15 +3543,45 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1406,
+            "person": 1432,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Neve Oak",
-            "role_key": "occupation-organiser"
+            "name": "Kit Janssen",
+            "role_key": "occupation-diner_owner"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1433,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Marek Ash",
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -2747,69 +3596,6 @@
               "on": {
                 "day": 9,
                 "day_number": 737339,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": true,
-          "note": {
-            "args": {},
-            "key": "know-person-name-only"
-          },
-          "seen": {
-            "args": {
-              "kind_key": "place-community_centre",
-              "part_key": "day-part-morning",
-              "place_key": "talk-place-community_centre"
-            },
-            "at": {
-              "kind_key": "community_centre",
-              "location": {
-                "place": 127,
-                "type": "place"
-              },
-              "name": "",
-              "neighborhood": 94,
-              "neighborhood_name": "Queens Cross"
-            },
-            "key": "seen-last",
-            "on": {
-              "day": 12,
-              "day_number": 737342,
-              "month": 2,
-              "year": 2020
-            },
-            "part": "morning",
-            "part_key": "day-part-morning"
-          },
-          "stale": false,
-          "subject": {
-            "person": 1407,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Ysolde Wrener",
-            "role_key": "occupation-clergy"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "kind_key": "place-community_centre",
-                "place": ""
-              },
-              "exchange": null,
-              "key": "learned-visit",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
                 "month": 2,
                 "year": 2020
               }
@@ -2830,43 +3616,101 @@
           "lead": null,
           "level": "known",
           "new_this_turn": true,
-          "seen": {
-            "args": {
-              "kind_key": "place-community_centre",
-              "part_key": "day-part-morning",
-              "place_key": "talk-place-community_centre"
-            },
-            "at": {
-              "kind_key": "community_centre",
-              "location": {
-                "place": 127,
-                "type": "place"
-              },
-              "name": "",
-              "neighborhood": 94,
-              "neighborhood_name": "Queens Cross"
-            },
-            "key": "seen-last",
-            "on": {
-              "day": 12,
-              "day_number": 737342,
-              "month": 2,
-              "year": 2020
-            },
-            "part": "morning",
-            "part_key": "day-part-morning"
-          },
           "stale": false,
           "subject": {
-            "person": 1408,
+            "person": 1434,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-localism",
-            "name": "Mara Uedawood",
+            "cares_key": "issue-environment",
+            "name": "Ulla Petrov",
+            "role_key": "occupation-teacher"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1435,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Senna Nashley",
+            "role_key": "occupation-organiser"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1436,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Sunniva Ash",
             "role_key": "occupation-editor"
           },
           "as_of": null,
@@ -2894,6 +3738,49 @@
                 "month": 2,
                 "year": 2020
               }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1437,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Kasia Galloway",
+            "role_key": "occupation-business_leader"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             },
             {
               "args": {},
@@ -2913,15 +3800,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1409,
+            "person": 1438,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Dorian Nasher",
-            "role_key": "occupation-business_leader"
+            "name": "Effie Wren",
+            "role_key": "occupation-union_steward"
           },
           "as_of": null,
           "history": [
@@ -2943,15 +3830,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1410,
+            "person": 1439,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Leda Achter",
-            "role_key": "occupation-union_steward"
+            "name": "Dorian Elm",
+            "role_key": "occupation-plant_manager"
           },
           "as_of": null,
           "history": [
@@ -2985,16 +3872,16 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1411,
+            "person": 1440,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-localism",
-            "name": "Lucan West",
-            "role_key": "occupation-head_teacher"
+            "cares_key": "issue-tradition",
+            "name": "Bram Yarrow",
+            "role_key": "occupation-plant_manager"
           },
           "as_of": null,
           "history": [
@@ -3040,15 +3927,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1702,
+            "person": 1441,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Linus Reed",
-            "role_key": "occupation-gp"
+            "name": "Goran Castellson",
+            "role_key": "occupation-head_teacher"
           },
           "as_of": null,
           "history": [
@@ -3070,14 +3957,57 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1703,
+            "person": 1728,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Flora Wren",
+            "name": "Vic Alderfield",
+            "role_key": "occupation-gp"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1729,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-tradition",
+            "name": "Orla Marsh",
             "role_key": "occupation-park_keeper"
           },
           "as_of": null,
@@ -3105,22 +4035,63 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1704,
+            "person": 1730,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-reform_appetite",
-            "name": "Edda Petrovfield",
+            "name": "Ines Beckfield",
+            "role_key": "occupation-shop_steward"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1731,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Petra Ibarrafield",
             "role_key": "occupation-shop_steward"
           },
           "as_of": null,
@@ -3148,26 +4119,14 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1705,
+            "person": 1732,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3179,10 +4138,10 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-development",
+            "concern2_key": "concern-upkeep",
             "concern3_key": "concern-young-leaving",
             "concern_key": "concern-recovery",
-            "town": "Belenwick"
+            "town": "Pelldale"
           },
           "as_of": null,
           "history": [
@@ -3220,17 +4179,17 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "town": 7,
+            "town": 6,
             "type": "town_concerns"
           },
           "title_key": "notebook-town-concerns"
         },
         {
           "args": {
-            "concern2_key": "concern-development",
-            "concern3_key": "concern-young-leaving",
-            "concern_key": "concern-recovery",
-            "hood": "Queens Cross"
+            "concern2_key": "concern-young-leaving",
+            "concern3_key": "concern-housing",
+            "concern_key": "concern-upkeep",
+            "hood": "Orchardheath"
           },
           "as_of": null,
           "history": [
@@ -3268,7 +4227,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "hood": 94,
+            "hood": 86,
             "type": "hood_concerns"
           },
           "title_key": "notebook-hood-concerns"
@@ -3280,12 +4239,11 @@
       "entries": [
         {
           "args": {
-            "builders": "Dorian Nasher",
+            "builders": "Kasia Galloway",
             "hazard_key": "hazard-text-flood",
-            "hood": "Belenwick",
+            "hood": "Pelldale",
             "policy_key": "family-rebuild",
-            "proposal": "0",
-            "residents": "Ysolde Wrener"
+            "proposal": "0"
           },
           "as_of": null,
           "history": [
@@ -3302,72 +4260,115 @@
                 "month": 2,
                 "year": 2020
               }
-            }
-          ],
-          "lead": {
-            "args": {
-              "builders": "Dorian Nasher",
-              "centre_town": "Belenwick",
-              "hazard_key": "hazard-text-flood",
-              "hood": "Belenwick",
-              "policy_key": "family-rebuild",
-              "proposal": "0",
-              "residents": "Ysolde Wrener",
-              "to_hood": "Belenwick",
-              "to_hood_key": "ui-hood-centre"
             },
-            "key": "lead-rebuild",
-            "level": "known",
-            "route": {
-              "action": "go",
-              "here": false,
-              "late_night": false,
-              "neighborhood": 90,
-              "to": {
-                "kind_key": "streets",
-                "location": {
-                  "neighborhood": 90,
-                  "type": "street"
-                },
-                "name": "",
-                "neighborhood": 90,
-                "neighborhood_args": {
-                  "centre_town": "Belenwick"
-                },
-                "neighborhood_key": "ui-hood-centre",
-                "neighborhood_name": "Belenwick"
+            {
+              "args": {
+                "kind_key": "place-town_hall",
+                "place": "",
+                "service_key": "service-town_data_detailed"
+              },
+              "exchange": null,
+              "key": "learned-service",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
               }
             },
-            "since": {
-              "day": 1,
-              "day_number": 737331,
-              "month": 2,
-              "year": 2020
-            },
-            "subject": {
-              "proposal": 0,
-              "type": "proposal"
-            },
-            "to": {
-              "kind_key": "streets",
-              "location": {
-                "neighborhood": 90,
-                "type": "street"
+            {
+              "args": {
+                "kind_key": "place-town_hall",
+                "place": "",
+                "service_key": "service-town_data_detailed"
               },
-              "name": "",
-              "neighborhood": 90,
-              "neighborhood_args": {
-                "centre_town": "Belenwick"
-              },
-              "neighborhood_key": "ui-hood-centre",
-              "neighborhood_name": "Belenwick"
+              "exchange": null,
+              "key": "learned-service",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
-          },
-          "level": "heard",
+          ],
+          "lead": null,
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
             "proposal": 0,
+            "type": "proposal"
+          },
+          "title_key": "notebook-proposal"
+        },
+        {
+          "args": {
+            "builders": "Kasia Galloway",
+            "hazard_key": "hazard-text-flood",
+            "hood": "Pelldale",
+            "policy_key": "family-flood-wall",
+            "proposal": "1"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "kind_key": "place-town_hall",
+                "place": "",
+                "service_key": "service-town_data_detailed"
+              },
+              "exchange": null,
+              "key": "learned-service",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "kind_key": "place-town_hall",
+                "place": "",
+                "service_key": "service-town_data_detailed"
+              },
+              "exchange": null,
+              "key": "learned-service",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "kind_key": "place-town_hall",
+                "place": "",
+                "service_key": "service-town_data_detailed"
+              },
+              "exchange": null,
+              "key": "learned-service",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "proposal": 1,
             "type": "proposal"
           },
           "title_key": "notebook-proposal"
@@ -3423,7 +4424,7 @@
               "template": "policy.affordable_housing",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3432,7 +4433,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-hardship",
-            "support": "0"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -3474,7 +4475,7 @@
               "template": "policy.hardship_fund",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3483,7 +4484,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-parks",
-            "support": "0"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -3525,16 +4526,16 @@
               "template": "policy.parks",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
         },
         {
           "args": {
-            "band_key": "support-band-unpopular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-police",
-            "support": "-20"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
@@ -3576,7 +4577,7 @@
               "template": "policy.police_staffing",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3627,7 +4628,7 @@
               "template": "policy.property_tax",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3636,7 +4637,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-small-business",
-            "support": "10"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
@@ -3678,7 +4679,7 @@
               "template": "policy.small_business_grants",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3729,7 +4730,7 @@
               "template": "policy.transit_frequency",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3738,7 +4739,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-upzoning",
-            "support": "10"
+            "support": "0"
           },
           "as_of": null,
           "history": [
@@ -3780,7 +4781,7 @@
               "template": "policy.upzoning",
               "type": "template"
             },
-            "town": 7,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -3789,5 +4790,5 @@
       "key": "support"
     }
   ],
-  "zone": "Belenwick"
+  "zone": "Pelldale"
 }

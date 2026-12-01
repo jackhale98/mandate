@@ -459,12 +459,12 @@
     },
     {
       "args": {
-        "rival": "Selma Rookley",
+        "rival": "Oona Harrow",
         "town": "Halobridge"
       },
       "lead": {
         "args": {
-          "rival": "Selma Rookley",
+          "rival": "Oona Harrow",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office",
           "town": "Halobridge"
@@ -1153,7 +1153,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1400,
+            "person": 1411,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1165,7 +1165,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-development",
+            "concern_key": "concern-housing",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1188,7 +1188,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-development",
+              "concern_key": "concern-housing",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },

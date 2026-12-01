@@ -563,6 +563,24 @@ pub enum Condition {
         #[serde(default)]
         max: Option<f64>,
     },
+    /// The jurisdiction's treasury on the fiscal ladder (DEC-115): its step
+    /// at least `from` and at most `to` (either may be left out), and its
+    /// debt over its yearly budget within [min, max]. Gives `$step` (the
+    /// step's key), `$debt` (the debt in whole per cent of a year's
+    /// budget), `$spread` (what lenders charge over the tier's own, in
+    /// hundredths of a point), `$rate` and `$cut` (what the last budget
+    /// year raised the rates and cut services by, in per cent) and
+    /// `$laws` (the programmes that took the money).
+    Fiscal {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        from: Option<crate::types::FiscalStep>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        to: Option<crate::types::FiscalStep>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f64>,
+    },
     /// One party holds (or, `is: false`, none holds) more than half of the
     /// posts for the jurisdiction whose constitution lists this power; with
     /// `share`, at least that share of them (0.6: a majority with a seat
@@ -872,6 +890,7 @@ impl Condition {
             C::ArcLastTurn { .. } => "arc_last_turn",
             C::BudgetYear { .. } => "budget_year",
             C::BudgetBalance { .. } => "budget_balance",
+            C::Fiscal { .. } => "fiscal",
             C::BodyMajority { .. } => "body_majority",
             C::BodySupport { .. } => "body_support",
             C::LastRace { .. } => "last_race",
@@ -1091,6 +1110,7 @@ impl Condition {
             C::Displaced { .. } => set(&["away"]),
             C::Recovered { .. } => set(&["homes", "repaired"]),
             C::BudgetBalance { .. } => set(&["books", "gap"]),
+            C::Fiscal { .. } => set(&["step", "debt", "spread", "rate", "cut", "laws"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -1864,6 +1884,16 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         C::BudgetBalance { min, max } => {
             if min.is_some() || max.is_some() {
                 range(owner, "budget_balance", min, max, -10.0, 10.0, issues);
+            }
+        }
+        C::Fiscal { from, to, min, max } => {
+            if min.is_some() || max.is_some() {
+                range(owner, "fiscal", min, max, 0.0, 100.0, issues);
+            }
+            if let (Some(a), Some(b)) = (from, to)
+                && a > b
+            {
+                err(issues, "fiscal: `from` is a step at or below `to`".into());
             }
         }
         C::BodySupport {

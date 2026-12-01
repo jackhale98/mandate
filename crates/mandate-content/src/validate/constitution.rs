@@ -139,6 +139,49 @@ pub(super) fn validate_posts(
             }
         }
     }
+    // Who takes over a treasury that cannot pay (DEC-115): a tier above,
+    // one of its posts, and a power of this tier someone holds.
+    for t in &c.tiers {
+        let Some(x) = &t.insolvency else { continue };
+        if x.by <= t.tier {
+            err(
+                issues,
+                format!(
+                    "{:?} tier: insolvency is taken over by a tier above",
+                    t.tier
+                ),
+            );
+        }
+        match c.tier(x.by) {
+            None => err(
+                issues,
+                format!(
+                    "{:?} tier: insolvency names a tier the constitution lacks",
+                    t.tier
+                ),
+            ),
+            Some(above) => {
+                if !above.posts().any(|p| p.id() == x.administrator) {
+                    err(
+                        issues,
+                        format!(
+                            "{:?} tier: the administrator `{}` is not a post of the {:?} tier",
+                            t.tier, x.administrator, x.by
+                        ),
+                    );
+                }
+            }
+        }
+        if !t.posts().any(|p| p.powers().contains(&x.removes)) {
+            err(
+                issues,
+                format!(
+                    "{:?} tier: no post holds `{:?}`, the power insolvency removes",
+                    t.tier, x.removes
+                ),
+            );
+        }
+    }
     // Role words are distinct from ids of other posts (an office's id is its
     // own word).
     for t in &c.tiers {
