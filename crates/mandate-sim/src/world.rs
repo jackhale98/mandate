@@ -426,10 +426,13 @@ pub enum PlaceKind {
     RegionalAssembly,
     Parliament,
     ExecutiveResidence,
+    /// A club's ground (STAGED_ARCS §8 item 10): never generated with a
+    /// town; it opens during a run where a town gives its club a ground.
+    Club,
 }
 
 impl PlaceKind {
-    pub const ALL: [PlaceKind; 23] = [
+    pub const ALL: [PlaceKind; 24] = [
         PlaceKind::TownHall,
         PlaceKind::CouncilChamber,
         PlaceKind::Diner,
@@ -453,6 +456,7 @@ impl PlaceKind {
         PlaceKind::RegionalAssembly,
         PlaceKind::Parliament,
         PlaceKind::ExecutiveResidence,
+        PlaceKind::Club,
     ];
 
     /// Snake-case key: the place-kind registry key (DEC-079) and Fluent suffix.
@@ -481,6 +485,7 @@ impl PlaceKind {
             PlaceKind::RegionalAssembly => "regional_assembly",
             PlaceKind::Parliament => "parliament",
             PlaceKind::ExecutiveResidence => "executive_residence",
+            PlaceKind::Club => "club",
         }
     }
 
@@ -601,6 +606,26 @@ impl World {
             opened: Some(date),
         });
         Some(id)
+    }
+
+    /// Open a place of a kind in a neighbourhood (`open_place`, unnamed)
+    /// unless its town has one of the kind open already: a club given a
+    /// ground. Returns the new place.
+    pub fn open_place_once(
+        &mut self,
+        kind: PlaceKind,
+        neighborhood: NeighborhoodId,
+        date: SimDate,
+    ) -> Option<PlaceId> {
+        let m = self.neighborhoods.get(neighborhood.index())?.municipality;
+        if self
+            .places
+            .iter()
+            .any(|p| p.municipality == m && p.kind == kind && p.is_open())
+        {
+            return None;
+        }
+        self.open_place(kind, neighborhood, String::new(), date)
     }
 
     /// Neighbourhood indices of a region.

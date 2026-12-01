@@ -1700,6 +1700,12 @@ fn mechanism(
             sector(s, issues)
         }
         M::HazardProtection {
+            hazard: crate::types::HazardRef::Key(k),
+            ..
+        } if !k.protectable() => {
+            err(issues, format!("no law protects against {k:?}"));
+        }
+        M::HazardProtection {
             hazard: crate::types::HazardRef::Slot(s),
             ..
         } => {

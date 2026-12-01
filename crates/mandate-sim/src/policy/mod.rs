@@ -319,11 +319,14 @@ impl PolicyMods {
             HazardKey::Flood => 0,
             HazardKey::Storm => 1,
             HazardKey::Wildfire => 2,
+            // No law protects against the ground giving way.
+            HazardKey::Subsidence => return 0.0,
         };
         let town = match hazard {
             HazardKey::Flood => self.flood_protection,
             HazardKey::Storm => self.storm_protection,
             HazardKey::Wildfire => self.wildfire_protection,
+            HazardKey::Subsidence => 0.0,
         };
         match self.hood_protection.get(&hood) {
             Some(v) => (town + v[i]).min(0.9),
@@ -461,11 +464,14 @@ pub fn mods_for(
                 } => {
                     let v = impact::linear(*per_unit, p.param(param), k);
                     match (hazard.key(), area) {
+                        // Nothing protects against subsidence (refused
+                        // by validation).
+                        (Some(HazardKey::Subsidence), _) => {}
                         (Some(h), Some(hoods)) => {
                             let i = match h {
                                 HazardKey::Flood => 0,
                                 HazardKey::Storm => 1,
-                                HazardKey::Wildfire => 2,
+                                HazardKey::Wildfire | HazardKey::Subsidence => 2,
                             };
                             for x in hoods {
                                 out.hood_protection.entry(x.0).or_default()[i] += v;

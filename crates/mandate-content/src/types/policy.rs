@@ -60,6 +60,18 @@ pub enum HazardKey {
     Flood,
     Storm,
     Wildfire,
+    /// The ground over old workings giving way (a closed mine's or
+    /// quarry's galleries under the streets): it strikes where a town's
+    /// extraction history lies, and no law protects against it (a
+    /// `hazard_protection` naming it is refused).
+    Subsidence,
+}
+
+impl HazardKey {
+    /// Whether a law can protect against it (`hazard_protection`).
+    pub fn protectable(self) -> bool {
+        !matches!(self, HazardKey::Subsidence)
+    }
 }
 
 /// A hazard a mechanism names: a hazard, or (in a policy family) `@slot`,

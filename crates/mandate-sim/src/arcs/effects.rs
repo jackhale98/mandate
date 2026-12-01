@@ -246,11 +246,66 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     out.requests.push(Effect::Surface { hidden: h.id, by });
                 }
             }
+            // Being seen (or seen on the wrong side) in an area.
+            ArcEffect::Awareness {
+                area,
+                delta,
+                classes,
+            } => {
+                if v.player().is_some()
+                    && let Some(scope) = run.area(area)
+                {
+                    out.requests.push(Effect::Awareness {
+                        scope,
+                        delta: *delta,
+                        classes: classes.clone(),
+                        communities: Vec::new(),
+                    });
+                }
+            }
+            // A place of a kind opens (the world applies it as the day
+            // ends): in a cast area, a cast place's district, or a town
+            // cast as a jurisdiction.
+            ArcEffect::Open { kind, at } => {
+                let Some(kind) = crate::world::PlaceKind::from_key(kind) else {
+                    continue;
+                };
+                let hood = match run.actor(at) {
+                    Some(super::ArcActor::Area { area }) => {
+                        area.hoods(r.world).first().map(|h| *h as u32)
+                    }
+                    Some(super::ArcActor::Place { id }) => {
+                        r.world.places.get(id.index()).map(|p| p.neighborhood.0)
+                    }
+                    Some(super::ArcActor::Jurisdiction {
+                        at: crate::world::Jurisdiction::Municipality { id },
+                    }) => ground_hood(r.world, id),
+                    _ => None,
+                };
+                if let Some(neighborhood) = hood {
+                    out.requests.push(Effect::PlaceOpen { kind, neighborhood });
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
     }
     out
+}
+
+/// Where a town puts a new ground: its suburb, else its first district.
+fn ground_hood(world: &crate::world::World, m: crate::world::MunicipalityId) -> Option<u32> {
+    let hoods = &world.municipalities.get(m.index())?.neighborhoods;
+    hoods
+        .iter()
+        .find(|h| {
+            world
+                .neighborhoods
+                .get(h.index())
+                .is_some_and(|n| n.kind == crate::world::NeighborhoodKind::Suburb)
+        })
+        .or(hoods.first())
+        .map(|h| h.0)
 }
 
 /// Those still staying away from an area leave for good: a share of each
@@ -362,6 +417,13 @@ pub fn apply_now(
                     let date = state.calendar.date;
                     state.world.close_place(id, date);
                 }
+            }
+            Effect::PlaceOpen { kind, neighborhood } => {
+                state.events.note_effect(&cause);
+                let date = state.calendar.date;
+                state
+                    .world
+                    .open_place_once(kind, crate::world::NeighborhoodId(neighborhood), date);
             }
             Effect::Surface { hidden, by } => {
                 state.events.note_effect(&cause);

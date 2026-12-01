@@ -282,6 +282,11 @@ pub enum ArcCast {
     /// recently closed), in the town gathered furthest toward its works.
     /// Bound to the plant's place.
     Works,
+    /// The old workings under a town (STAGED_ARCS §8 item 9): the
+    /// extraction works over whose galleries the ground gives way (the
+    /// environment's `workings`: the most recently closed one, else the
+    /// largest open one). Bound to the plant's place.
+    Workings,
     /// Whoever holds a post there whose constitution lists this power (not
     /// the player; an office before a seat). `party` is a preference,
     /// never a filter: one of the player's party first (`same`: whoever
@@ -624,6 +629,22 @@ pub enum ArcEffect {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         by: Option<String>,
     },
+    /// Recognition of the player in an area role, by income class (empty:
+    /// all): a gain is × the room left, a loss is taken whole (the
+    /// population applies it, as it does a room's). Being seen, or seen
+    /// on the wrong side.
+    Awareness {
+        area: String,
+        delta: f64,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<u8>,
+    },
+    /// A place of this registry kind opens (a club given a ground): in the
+    /// area cast in `at`, the district of the place cast there, or a town
+    /// cast as a jurisdiction (its suburb, else its first district). The
+    /// world applies it as the day ends; nothing opens where the town has
+    /// one of the kind open already.
+    Open { kind: String, at: String },
 }
 
 impl ArcEffect {
@@ -648,6 +669,8 @@ impl ArcEffect {
             | ArcEffect::GovApproval { area, .. } => vec![(area.as_str(), RoleKind::Area)],
             ArcEffect::PlaceState { place, .. } => vec![(place.as_str(), RoleKind::Spot)],
             ArcEffect::Invest { at, .. } => vec![(at.as_str(), RoleKind::Site)],
+            ArcEffect::Awareness { area, .. } => vec![(area.as_str(), RoleKind::Area)],
+            ArcEffect::Open { at, .. } => vec![(at.as_str(), RoleKind::Where)],
             ArcEffect::Learn { role, .. } => vec![(role.as_str(), RoleKind::Known)],
             ArcEffect::Record { .. }
             | ArcEffect::Standing { .. }
@@ -691,6 +714,8 @@ impl ArcEffect {
             ArcEffect::Invest { .. } => "invest",
             ArcEffect::Inquiry => "inquiry",
             ArcEffect::Expose { .. } => "expose",
+            ArcEffect::Awareness { .. } => "awareness",
+            ArcEffect::Open { .. } => "open",
         }
     }
 }
@@ -708,6 +733,8 @@ pub enum RoleKind {
     Known,
     /// A place or a jurisdiction (a works, or a town: where a firm may go).
     Site,
+    /// An area, a place or a jurisdiction (where something may open).
+    Where,
     /// Whatever raised the arc.
     Subject,
 }
@@ -725,7 +752,8 @@ impl ArcCast {
             ArcCast::Place { .. }
             | ArcCast::Workplace { .. }
             | ArcCast::Plant { .. }
-            | ArcCast::Works => RoleKind::Place,
+            | ArcCast::Works
+            | ArcCast::Workings => RoleKind::Place,
             ArcCast::Jurisdiction { .. } => RoleKind::Jurisdiction,
             ArcCast::Subject => RoleKind::Subject,
         }
@@ -738,6 +766,11 @@ impl RoleKind {
             || (self == RoleKind::Spot && matches!(got, RoleKind::Place | RoleKind::Area))
             || (self == RoleKind::Known && matches!(got, RoleKind::Person | RoleKind::Area))
             || (self == RoleKind::Site && matches!(got, RoleKind::Place | RoleKind::Jurisdiction))
+            || (self == RoleKind::Where
+                && matches!(
+                    got,
+                    RoleKind::Area | RoleKind::Place | RoleKind::Jurisdiction
+                ))
     }
 
     fn word(self) -> &'static str {
@@ -749,6 +782,7 @@ impl RoleKind {
             RoleKind::Spot => "a place or an area",
             RoleKind::Known => "a person or an area",
             RoleKind::Site => "a place or a jurisdiction",
+            RoleKind::Where => "an area, a place or a jurisdiction",
             RoleKind::Subject => "the subject",
         }
     }
@@ -1190,6 +1224,17 @@ impl Checker<'_> {
                 }
                 ArcEffect::Invest { share, .. } => {
                     !(share.is_finite() && *share > 0.0 && *share <= 1.0)
+                }
+                ArcEffect::Awareness { delta, classes, .. } => {
+                    !(-1.0..=1.0).contains(delta) || classes.iter().any(|c| *c > 2)
+                }
+                ArcEffect::Open { kind, .. } => {
+                    if self.b.place_kind(kind).is_none()
+                        || crate::types::PSEUDO_PLACES.contains(&kind.as_str())
+                    {
+                        self.err(issues, format!("{at}: `open` names no place kind `{kind}`"));
+                    }
+                    false
                 }
                 ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
@@ -1949,6 +1994,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 | ArcCast::Plant { .. }
                 | ArcCast::Works
                 | ArcCast::Suspect
+                | ArcCast::Workings
                 | ArcCast::Subject => {}
             }
             roles.push(&r.id);

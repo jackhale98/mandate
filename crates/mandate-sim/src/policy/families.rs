@@ -384,6 +384,8 @@ impl<'a> Binder<'a> {
             HazardKey::Flood => e.flood,
             HazardKey::Storm => e.storm,
             HazardKey::Wildfire => e.wildfire,
+            // Where the workings lie, not a lie of the land.
+            HazardKey::Subsidence => 0,
         }) as f64
             / 1000.0
     }
@@ -761,6 +763,7 @@ fn geo_of(g: &crate::world::GeoProfile, h: HazardKey) -> f64 {
         HazardKey::Flood => g.flood,
         HazardKey::Storm => g.storm,
         HazardKey::Wildfire => g.wildfire,
+        HazardKey::Subsidence => 0.0,
     }
 }
 
@@ -825,6 +828,7 @@ pub fn hazard_word(h: HazardKey) -> &'static str {
         HazardKey::Flood => "flood",
         HazardKey::Storm => "storm",
         HazardKey::Wildfire => "wildfire",
+        HazardKey::Subsidence => "subsidence",
     }
 }
 

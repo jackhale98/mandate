@@ -685,8 +685,9 @@ pub enum Condition {
     /// else the last that closed there); without, any plant in the
     /// jurisdiction's towns. With `closes_within_days`, under notice with
     /// its date at most that many days off. `$plant_key`, `$stem`,
-    /// `$works_key`, `$product_key`, `$jobs`; under notice also
-    /// `$closes_day`, `$closes_month_key`, `$closes_year` (the date).
+    /// `$works_key`, `$product_key`, `$jobs`, `$founded` (the year);
+    /// closed, `$closed_year`; under notice also `$closes_day`,
+    /// `$closes_month_key`, `$closes_year` (the date).
     Plant {
         #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
         slot: Option<String>,
@@ -719,6 +720,28 @@ pub enum Condition {
     WorksOpened {
         #[serde(alias = "role")]
         slot: String,
+    },
+    // --- A town's club (STAGED_ARCS §8 item 10; tier-generic) ----------------------
+    /// A town's club and its crowd: the adults of a town who would come to
+    /// a match (the place registry's `club` kind's `attendance`), at least
+    /// `min_crowd` and at most `max_crowd`, as a share of its adults
+    /// within [`min_share`, `max_share`]; with `ground`, whether the town
+    /// has a club ground open (`false`: the club has none of its own). In
+    /// the jurisdiction's towns, the largest crowd that holds first. Never
+    /// holds without a `club` kind with `attendance`. Gives `$crowd`
+    /// (people at a match, to the nearest ten) and `$crowd_share` (per
+    /// hundred adults).
+    Club {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_crowd: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_crowd: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_share: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_share: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        ground: Option<bool>,
     },
     // --- Policy families (DEC-092; tier-generic) -----------------------------------
     /// An open proposal of this policy family is on the table in the
@@ -1008,6 +1031,7 @@ impl Condition {
             C::Plant { .. } => "plant",
             C::Investment { .. } => "investment",
             C::WorksOpened { .. } => "works_opened",
+            C::Club { .. } => "club",
             C::Proposal { .. } => "proposal",
             C::Any { .. } => "any",
         }
@@ -1233,6 +1257,7 @@ impl Condition {
             C::Housing { .. } => set(&["vacancy", "empty", "arrivals"]),
             C::Investment { .. } => set(&["invest_jobs", "invest_share"]),
             C::WorksOpened { .. } => set(&["opened_jobs"]),
+            C::Club { .. } => set(&["crowd", "crowd_share"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -1240,6 +1265,8 @@ impl Condition {
                 "works_key",
                 "product_key",
                 "jobs",
+                "founded",
+                "closed_year",
                 "closes_day",
                 "closes_month_key",
                 "closes_year",
@@ -2093,6 +2120,37 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             }
         }
         C::WorksOpened { .. } => {}
+        C::Club {
+            min_crowd,
+            max_crowd,
+            min_share,
+            max_share,
+            ..
+        } => {
+            if min_crowd.is_some() || max_crowd.is_some() {
+                range(
+                    owner,
+                    "club crowd",
+                    min_crowd,
+                    max_crowd,
+                    0.0,
+                    1.0e6,
+                    issues,
+                );
+            }
+            if min_share.is_some() || max_share.is_some() {
+                range(owner, "club share", min_share, max_share, 0.0, 1.0, issues);
+            }
+            if b.place_kind("club")
+                .and_then(|k| k.attendance.as_ref())
+                .is_none()
+            {
+                err(
+                    issues,
+                    "a `club` condition needs a `club` place kind with `attendance`".into(),
+                );
+            }
+        }
         C::Any { of } => {
             if of.is_empty() {
                 err(issues, "an `any` condition needs alternatives".into());

@@ -791,7 +791,8 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
         | C::Case { .. }
         | C::Housing { .. }
         | C::Investment { .. }
-        | C::WorksOpened { .. } => {
+        | C::WorksOpened { .. }
+        | C::Club { .. } => {
             let mut a = condition::Args::new();
             let unbounded = match c {
                 C::BudgetBalance { .. } => C::BudgetBalance {
@@ -823,6 +824,13 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     slot: slot.clone(),
                     min: None,
                     max: None,
+                },
+                C::Club { ground, .. } => C::Club {
+                    min_crowd: None,
+                    max_crowd: None,
+                    min_share: None,
+                    max_share: None,
+                    ground: *ground,
                 },
                 C::BodySupport { power, opinion, .. } => C::BodySupport {
                     power: *power,

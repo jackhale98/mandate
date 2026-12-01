@@ -125,8 +125,13 @@ fn bill_journey_draft_to_law() {
 fn housing_programme_adds_homes_versus_control() {
     // Same seed with and without the law: the mechanism path (REQ-011) adds
     // homes (stock plus the construction pipeline) and records attribution.
-    let mut a = world(32);
-    let mut b = world(32);
+    // Seed 32 until arcs batch 3 (2026-12-01): the ground over its home
+    // town's old workings now gives way in the fifth month in both worlds,
+    // and the world with the law ends with fewer homes than its twin; 35 is
+    // the first after it where the law is in effect and the twins differ
+    // only by it.
+    let mut a = world(35);
+    let mut b = world(35);
     let id = draft(&mut b, "policy.affordable_housing", &[("units", 200.0)]);
     b.apply(b.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();

@@ -204,5 +204,17 @@
       "verbs": ["verb.be_seen"],
       "layout": { "slot": "civic", "footprint": [[7, 4], [9, 5]], "place": ["near_square", "high_ground", "quiet"], "signature": "portico", "with": ["flag"], "landmark": true, "art": { "kit": "kit.residence", "family": "civic" } },
     },
+    {
+      // A club's ground (STAGED_ARCS §8 item 10, the team): never generated
+      // with a town; it opens during a run where a town gives its club a
+      // ground. `attendance` is who comes to a match: a share of the town's
+      // adults, weighted by age band (18–29, 30–44, 45–64, 65+) and income
+      // class (low, middle, high); the `club` condition reads it. It is
+      // drawn as a park lodge until it has art of its own (a follow-up).
+      "id": "place.club", "key": "club", "name_key": "place-club",
+      "verbs": ["verb.be_seen"],
+      "attendance": { "share": 0.03, "ages": [1.5, 1.1, 0.9, 0.5], "classes": [1.25, 1.0, 0.6] },
+      "layout": { "slot": "green", "footprint": [[5, 3], [6, 4]], "place": ["edge", "quiet"], "landmark": false, "art": { "kit": "kit.park_lodge", "family": "civic" } },
+    },
   ],
 }

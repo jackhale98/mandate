@@ -7,6 +7,7 @@
 hazard-text-flood = flooding
 hazard-text-storm = storm surges
 hazard-text-wildfire = wildfire
+hazard-text-subsidence = the ground giving way over old workings
 axis-paid-by = Paid for by
 opt-pay-budget = This year's budget
 opt-pay-budget-desc = No new tax or debt, but other programmes get less.

@@ -58,6 +58,7 @@ pub fn hazard_kind(h: HazardKey) -> crate::environment::HazardKind {
         HazardKey::Flood => HazardKind::Flood,
         HazardKey::Storm => HazardKind::Storm,
         HazardKey::Wildfire => HazardKind::Wildfire,
+        HazardKey::Subsidence => HazardKind::Subsidence,
     }
 }
 
@@ -561,6 +562,17 @@ fn candidates(
             .filter(|c| Some(*c) != me)
             .map(|id| ArcActor::Person { id })
             .into_iter()
+            .collect(),
+        // The works over whose old workings the ground gives way, in each
+        // town of the jurisdiction (the environment's own reading).
+        ArcCast::Workings => world
+            .municipalities
+            .iter()
+            .filter(|m| town_in(world, at, m.id.0))
+            .filter_map(|m| {
+                crate::environment::workings(world, r.economy(), r.content, m.id, v.play_began())
+            })
+            .map(|w| ArcActor::Place { id: w.place })
             .collect(),
         // Not yet (`mandate_content::arcs::not_yet`): never raised.
         ArcCast::Subject => Vec::new(),

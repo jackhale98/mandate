@@ -2610,6 +2610,33 @@
         ]
       },
       "name_key": "place-executive_residence"
+    },
+    {
+      "id": "place.club",
+      "key": "club",
+      "layout": {
+        "art": {
+          "family": "civic",
+          "kit": "kit.park_lodge"
+        },
+        "footprint": [
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "landmark": false,
+        "place": [
+          "edge",
+          "quiet"
+        ],
+        "slot": "green"
+      },
+      "name_key": "place-club"
     }
   ]
 }

@@ -64,6 +64,13 @@ pub enum Effect {
     /// its id and its plot. The world is no system's domain, so the
     /// scheduler applies this as the day ends.
     PlaceStatus { place: u32, open: bool },
+    /// A place of a kind opens in a neighbourhood (a club given a ground):
+    /// the world adds it with the next id as the day ends, unless its town
+    /// has one of the kind open already.
+    PlaceOpen {
+        kind: crate::world::PlaceKind,
+        neighborhood: u32,
+    },
     /// Relief on one plant's margin for some months (the economy applies;
     /// DEC-110): how anything outside the economy pushes on a plant's
     /// review.
@@ -537,22 +544,27 @@ impl Schedule {
 /// they stand. No system writes the world, so the requests are applied
 /// here, as the day ends, in the order they were made.
 fn apply_world(state: &mut State, effects: &mut EffectQueue, date: SimDate) {
-    if !effects
-        .pending
-        .iter()
-        .any(|r| matches!(r.effect, Effect::PlaceStatus { .. }))
-    {
+    let world = |e: &Effect| matches!(e, Effect::PlaceStatus { .. } | Effect::PlaceOpen { .. });
+    if !effects.pending.iter().any(|r| world(&r.effect)) {
         return;
     }
-    for r in effects.take(|e| matches!(e, Effect::PlaceStatus { .. })) {
+    for r in effects.take(world) {
         state.events.note_effect(&r.cause);
-        if let Effect::PlaceStatus { place, open } = r.effect {
-            let id = crate::world::PlaceId(place);
-            if open {
-                state.world.reopen_place(id);
-            } else {
-                state.world.close_place(id, date);
+        match r.effect {
+            Effect::PlaceStatus { place, open } => {
+                let id = crate::world::PlaceId(place);
+                if open {
+                    state.world.reopen_place(id);
+                } else {
+                    state.world.close_place(id, date);
+                }
             }
+            Effect::PlaceOpen { kind, neighborhood } => {
+                state
+                    .world
+                    .open_place_once(kind, crate::world::NeighborhoodId(neighborhood), date);
+            }
+            _ => {}
         }
     }
 }

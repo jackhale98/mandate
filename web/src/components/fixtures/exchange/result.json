@@ -1,5 +1,5 @@
 {
-  "arc": 1,
+  "arc": 2,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
@@ -195,7 +195,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -9,
+        "points": -10,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -219,7 +219,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -9,
+        "points": -10,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -243,7 +243,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": -3,
+        "points": -4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -259,8 +259,8 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-3",
-      "said_key": "exchange-debate-say-promise-1",
+      "prompt_key": "exchange-debate-prompt-thin_record-1",
+      "said_key": "exchange-debate-say-promise-2",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
@@ -283,12 +283,12 @@
           "points": -4
         }
       ],
-      "event": 3090
+      "event": 3104
     },
     {
       "round": 2,
       "prompt_key": "exchange-debate-prompt-top_worry-3",
-      "said_key": "exchange-debate-say-heard-2",
+      "said_key": "exchange-debate-say-heard-1",
       "option": "heard:hood.100.c2",
       "kind": "heard",
       "reply_key": null,
@@ -308,10 +308,10 @@
         {
           "group": "hood.100.c2",
           "steps": 0,
-          "points": 1
+          "points": 0
         }
       ],
-      "event": 3092
+      "event": 3106
     },
     {
       "round": 3,
@@ -339,7 +339,7 @@
           "points": -4
         }
       ],
-      "event": 3093
+      "event": 3107
     }
   ],
   "result": {
@@ -409,7 +409,7 @@
         },
         "after": {
           "step": -1,
-          "points": -9,
+          "points": -10,
           "key": "exchange-lean-against-1"
         },
         "steps": -2,
@@ -425,7 +425,7 @@
         },
         "after": {
           "step": -1,
-          "points": -9,
+          "points": -10,
           "key": "exchange-lean-against-1"
         },
         "steps": -2,
@@ -441,11 +441,11 @@
         },
         "after": {
           "step": 0,
-          "points": -3,
+          "points": -4,
           "key": "exchange-lean-even"
         },
         "steps": -1,
-        "points": -7,
+        "points": -8,
         "moved_key": "exchange-moved-against"
       }
     ],
@@ -471,6 +471,6 @@
         }
       }
     ],
-    "event": 3094
+    "event": 3108
   }
 }
