@@ -83,8 +83,8 @@ pub struct OpeningView {
     /// order (the front page's portraits).
     pub cast: Vec<OpeningCastView>,
     pub tag: OpeningTagDto,
-    /// What the front page pictures (the arc frame's `picture`): a place,
-    /// pictured at its door, or a neighbourhood. None: the town's centre.
+    /// What the front page pictures (the arc frame's `picture`): a place
+    /// (its building), or a neighbourhood. None: the town's centre.
     pub picture: Option<OpeningPictureDto>,
     /// The picture's caption (`pitch-*`, the line's arguments), with it.
     pub picture_caption_key: Option<String>,

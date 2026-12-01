@@ -275,7 +275,35 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
             .map(|a| (a.candidate.town.0, a.candidate.template.clone()))
             .collect();
         assert_eq!(views, chosen);
+        let e = s.engine().unwrap();
+        let w = &e.state().world;
         for o in &v.openings {
+            // The front page's picture, where the frame names one: somewhere
+            // in the opening's own town (a place of it or a neighbourhood),
+            // which the client finds in the town's layout, made from the
+            // same places (`web/src/screens/draft/townPrintDraw.ts`), with
+            // its caption.
+            let framed = content
+                .arc(&o.template)
+                .and_then(|d| d.frame.as_ref())
+                .is_some_and(|f| f.picture.is_some());
+            assert_eq!(o.picture.is_some(), framed, "seed {seed}: {}", o.template);
+            assert_eq!(o.picture_caption_key.is_some(), o.picture.is_some());
+            let town = match o.picture {
+                Some(OpeningPictureDto::Place { id }) => {
+                    w.places.get(id as usize).map(|p| p.municipality.0)
+                }
+                Some(OpeningPictureDto::Hood { id }) => {
+                    w.neighborhoods.get(id as usize).map(|h| h.municipality.0)
+                }
+                None => Some(o.town),
+            };
+            assert_eq!(
+                town,
+                Some(o.town),
+                "seed {seed}: {} pictures another town",
+                o.template
+            );
             assert!(
                 o.pitch_key
                     .as_deref()
