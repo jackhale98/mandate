@@ -21,7 +21,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.flood", "title_key": "arc-flood", "themes": ["crisis"], "rank": "crisis",
+      "id": "arc.flood", "title_key": "arc-flood", "kind": "hazard", "themes": ["crisis"], "rank": "crisis",
       // A town's matter until `disaster` and `law_in_force` read a region.
       "tiers": ["local"], "cooldown_days": 0,
       "raise": [ { "type": "disaster", "hazard": "flood", "within_months": 1 } ],

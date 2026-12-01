@@ -32,7 +32,9 @@ const SEED: u64 = 3;
 /// ahead before a draft holds three templates). Seed 3 did until arcs
 /// batch 2 (2026-12-01), whose buyer and water fill its draft as the
 /// world is generated; seed 13 drafts three months on (16 small worlds
-/// probed: the only one that still looks ahead).
+/// probed: the only one that still looks ahead). Since draft variety
+/// (2026-12-01: three kinds, not three templates) seed 13 drafts four
+/// months on and seed 5 two; 13 is kept.
 const AHEAD: u64 = 13;
 
 /// Step a world's audition a message at a time: the draft, the furthest
@@ -358,6 +360,8 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
     let mut empty = Vec::new();
     let mut sizes = [0u32; 4];
     let mut mix: std::collections::BTreeMap<String, u32> = Default::default();
+    let mut kinds_mix: std::collections::BTreeMap<String, u32> = Default::default();
+    let mut repeats = Vec::new();
     for (seed, size) in worlds {
         let mut s = session_sized(seed, size);
         let d = {
@@ -391,9 +395,45 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
                 "seed {seed} ({size:?}): a third template was kept and not drafted"
             );
         }
+        // Three different openings (owner, 2026-12-01): never two of one
+        // kind (two papers about building homes) while the candidates kept
+        // hold a third kind; the scan looks further for one before it
+        // settles for a kind twice (counted below).
+        let mut kinds: Vec<&str> = d.offered().map(|a| a.candidate.kind.as_str()).collect();
+        kinds.sort_unstable();
+        kinds.dedup();
+        if kinds.len() < n {
+            let mut kept: Vec<&str> = d
+                .auditioned
+                .iter()
+                .map(|a| a.candidate.kind.as_str())
+                .collect();
+            kept.sort_unstable();
+            kept.dedup();
+            assert!(
+                kept.len() < 3,
+                "seed {seed} ({size:?}): a kind twice in {:?} with {kept:?} kept",
+                d.offered()
+                    .map(|a| a.candidate.template.as_str())
+                    .collect::<Vec<_>>()
+            );
+            assert!(
+                kept.iter().all(|k| kinds.contains(k)),
+                "seed {seed} ({size:?}): a kind was kept and not drafted"
+            );
+            repeats.push(seed);
+        }
+        assert_eq!(
+            audition::kinds_repeated(&d),
+            n - kinds.len(),
+            "seed {seed} ({size:?})"
+        );
         sizes[n.min(3)] += 1;
         for t in &templates {
             *mix.entry(t.to_string()).or_insert(0) += 1;
+        }
+        for k in &kinds {
+            *kinds_mix.entry(k.to_string()).or_insert(0) += 1;
         }
         let base = s.engine().unwrap();
         let mut first_opened = None;
@@ -453,7 +493,7 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
         }
     }
     eprintln!(
-        "{openings} openings drafted; worlds with none: {empty:?}; drafts of three {}, of two {}; {mix:?}",
+        "{openings} openings drafted; worlds with none: {empty:?}; drafts of three {}, of two {}; {mix:?}; kinds {kinds_mix:?}; a kind twice in {repeats:?}",
         sizes[3], sizes[2]
     );
     // Never fewer than two: 19 of 19 worlds draft three since arcs batch 1 (2026-12-01; 17 of 19 on 2026-11-30).
@@ -464,7 +504,10 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
 /// The forward scan as it was written before it was sliced (2026-11-30):
 /// one loop, in one worker message. Kept here as the reference the slices
 /// are held to: months ahead, candidates found, those kept with their
-/// arrivals, and the hash of the world the forks are taken from.
+/// arrivals, and the hash of the world the forks are taken from. Since
+/// draft variety (2026-12-01) a month is enough when it holds three kinds,
+/// and the best month is the one with the most kinds, then templates
+/// (each counted up to the draft's size).
 type Kept = Vec<(audition::Candidate, opening::Arrival)>;
 
 fn one_shot_scan(
@@ -473,35 +516,42 @@ fn one_shot_scan(
     params: &Params,
 ) -> (u32, usize, Kept, String) {
     use mandate_sim::state::State;
-    fn templates<'a>(cs: impl Iterator<Item = &'a audition::Candidate>) -> usize {
-        let mut seen: Vec<&str> = Vec::new();
+    fn mix<'a>(cs: impl Iterator<Item = &'a audition::Candidate>, n: usize) -> (usize, usize) {
+        let mut kinds: Vec<&str> = Vec::new();
+        let mut templates: Vec<&str> = Vec::new();
         for c in cs {
-            if !seen.contains(&c.template.as_str()) {
-                seen.push(&c.template);
+            if !kinds.contains(&c.kind.as_str()) {
+                kinds.push(&c.kind);
+            }
+            if !templates.contains(&c.template.as_str()) {
+                templates.push(&c.template);
             }
         }
-        seen.len()
+        (kinds.len().min(n), templates.len().min(n))
     }
     let mut base: Option<Engine> = None;
     let mut months_ahead = 0;
-    type Best = (usize, u32, usize, Kept, Option<State>);
+    type Best = ((usize, usize), u32, usize, Kept, Option<State>);
     let mut best: Option<Best> = None;
     let mut chosen: Option<Option<State>> = None;
     let (found, kept) = loop {
         let st = base.as_ref().map_or(state, |e| e.state());
         let found = audition::scan(st, content, &params.recent);
         let n = found.len();
-        let could = templates(audition::keep(found.clone(), params.candidates).iter());
-        let have = best.as_ref().map_or(0, |b| b.0);
-        let kept = if could >= params.draft || could > have {
+        let could = mix(
+            audition::keep(found.clone(), params.candidates).iter(),
+            params.draft,
+        );
+        let have = best.as_ref().map_or((0, 0), |b| b.0);
+        let kept = if could.0 >= params.draft || could > have {
             audition::keep_with(found, params.candidates, |c| {
                 audition::arrival(st, content, c, &audition::Framed)
             })
         } else {
             Vec::new()
         };
-        let got = templates(kept.iter().map(|k| &k.0));
-        if got >= params.draft {
+        let got = mix(kept.iter().map(|k| &k.0), params.draft);
+        if got.0 >= params.draft {
             break (n, kept);
         }
         if got > have {

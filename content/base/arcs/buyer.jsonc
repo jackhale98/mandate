@@ -38,7 +38,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.buyer", "title_key": "arc-buyer", "themes": ["scheme"],
+      "id": "arc.buyer", "title_key": "arc-buyer", "kind": "works", "themes": ["scheme"],
       // A town's matter: `law_in_force` reads a town, and the other town
       // is a town of the region.
       "tiers": ["local"], "cooldown_days": 730,

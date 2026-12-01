@@ -1065,6 +1065,13 @@
         "id": {
           "type": "string"
         },
+        "kind": {
+          "description": "What the story is about, as the opening draft tells papers apart\n(STAGED_ARCS §6.6): `housing`, `works`, `budget`, `hazard`,\n`politics`. A draft never carries two openings of one kind while\nenough kinds qualify. A plain id (lowercase, `_`); omitted, the arc\nis a kind of its own (the doctor warns of a framed arc without one).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "min_career_days": {
           "default": 0,
           "description": "Days since play began before it may be raised.",

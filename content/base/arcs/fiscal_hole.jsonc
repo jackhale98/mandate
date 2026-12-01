@@ -27,7 +27,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.fiscal_hole", "title_key": "arc-fiscal", "themes": ["crisis"], "rank": "crisis",
+      "id": "arc.fiscal_hole", "title_key": "arc-fiscal", "kind": "budget", "themes": ["crisis"], "rank": "crisis",
       "tiers": ["local"], "cooldown_days": 365,
       "raise": [ { "type": "fiscal", "from": "borrowing" } ],
       "roles": [

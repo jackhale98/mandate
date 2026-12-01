@@ -48,7 +48,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.budget_round", "title_key": "arc-budget", "themes": ["budget"], "standing": "session",
+      "id": "arc.budget_round", "title_key": "arc-budget", "kind": "budget", "themes": ["budget"], "standing": "session",
       "tiers": ["local"], "cooldown_days": 200,
       "raise": [ { "type": "budget_year", "min": 110, "max": 250 } ],
       "roles": [

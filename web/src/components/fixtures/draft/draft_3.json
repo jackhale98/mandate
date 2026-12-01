@@ -1,87 +1,6 @@
 {
   "openings": [
     {
-      "town": 23,
-      "town_name": "Ashgate",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
-      "args": {
-        "clock_day": "11",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Tariq Wexlerley",
-        "hall": "Foundry Cross",
-        "hood": "Quarryheath",
-        "member": "Ines Harrowley",
-        "month_key": "month-1",
-        "neighbour": "Bram Holliser",
-        "organiser": "Elan Janssen",
-        "place": "Ashgate",
-        "town": "Ashgate",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 23,
-          "name": "Ashgate",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 2,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
-      "paper": {
-        "id": 23,
-        "name_key": "outlet-local_paper",
-        "place": "The Ashgate Ledger",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1473,
-          "name": "Tariq Wexlerley",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1470,
-          "name": "Elan Janssen",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "neighbour",
-          "id": 1467,
-          "name": "Bram Holliser",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "member",
-          "id": 1178,
-          "name": "Ines Harrowley",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.zoning",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      }
-    },
-    {
       "town": 4,
       "town_name": "Fenaton",
       "town_class": "city",
@@ -157,6 +76,86 @@
       "tag": {
         "template": "arc.institution",
         "matter": "sector.knowledge",
+        "post": "councillor",
+        "town_class": "city"
+      }
+    },
+    {
+      "town": 1,
+      "town_name": "Pellenwick",
+      "town_class": "city",
+      "template": "arc.water",
+      "title_key": "arc-water",
+      "args": {
+        "clock_day": "8",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-environment",
+        "concern_talk_key": "talk-concern-environment",
+        "day": "1",
+        "doctor": "Abel Wexler",
+        "hood": "Lowerrow",
+        "industry_key": "industry-food_processing",
+        "jobs": "17282",
+        "manager": "Una Rasku",
+        "month_key": "month-10",
+        "place": "Pellenwick",
+        "plant_key": "plant-name-word",
+        "product_key": "product-flour",
+        "site": "Lowerrow",
+        "stem": "Albion",
+        "steward": "Edda Wareson",
+        "town": "Pellenwick",
+        "weeks": "65",
+        "works_key": "works-flour_mill",
+        "year": "2018"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 1,
+          "name": "Pellenwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 11,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-water",
+      "standfirst_key": "pitch-water-standfirst",
+      "paper": {
+        "id": 1,
+        "name_key": "outlet-local_paper",
+        "place": "The Pellenwick Courier",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "doctor",
+          "id": 1548,
+          "name": "Abel Wexler",
+          "role_key": "occupation-gp"
+        },
+        {
+          "role": "manager",
+          "id": 1227,
+          "name": "Una Rasku",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "steward",
+          "id": 1550,
+          "name": "Edda Wareson",
+          "role_key": "occupation-shop_steward"
+        }
+      ],
+      "tag": {
+        "template": "arc.water",
+        "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "city"
       }

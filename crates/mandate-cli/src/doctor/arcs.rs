@@ -17,7 +17,9 @@
 //!   follow-up;
 //! - `arc-names-office`: text that names an office or a body, instead of
 //!   the role word the constitution gives it;
-//! - `arc-role-uncast`: text given to a stage that names an optional role.
+//! - `arc-role-uncast`: text given to a stage that names an optional role;
+//! - `arc-no-kind`: an arc the draft may offer (it has a `frame`) with no
+//!   `kind` to tell its paper from the others by.
 //!
 //! The design's `arc-no-drift` (a stage with no way out when nobody acts)
 //! is not here: validation's `arc-stuck` refuses any stage whose last edge
@@ -322,6 +324,16 @@ pub(super) fn static_checks(b: &ContentBundle, out: &mut Out) {
     let posts = post_words(b, en);
     for def in &b.arcs {
         let item = def.id.as_str();
+        // An opening the draft offers is told apart from the others by
+        // its kind (STAGED_ARCS §6.6): without one it is a kind of its own.
+        if def.frame.is_some() && def.kind.is_none() {
+            out.add(
+                Sev::Warn,
+                "arc-no-kind",
+                item,
+                "a framed arc names no `kind`: the draft takes it for a story of its own, and may offer it beside another of the same kind",
+            );
+        }
         let m = marks(b, def);
         // --- The graph, as a player who does nothing meets it.
         let mut reached: BTreeSet<&str> = BTreeSet::new();
@@ -652,7 +664,8 @@ mod tests {
     /// - `b` shows and offers the player nothing;
     /// - `b`'s edge to `y` asks for heat 0.9, and the run can have 0.24;
     /// - exit `x` changes an opinion and nothing else;
-    /// - its title names an office, and stage `b`'s text an optional role.
+    /// - its title names an office, and stage `b`'s text an optional role;
+    /// - it has a frame and no kind.
     fn planted_arc() -> Vec<Source> {
         let mut s = base_sources();
         s.push(Source {
@@ -668,6 +681,7 @@ mod tests {
         { "id": "official", "cast": { "type": "post", "power": "propose_budget" }, "optional": true }
       ],
       "heat": { "start": 0.2 },
+      "frame": { "pitch_key": "pitch-planted" },
       "stages": [
         { "id": "a", "key": "arc-planted-a",
           "beats": [ { "id": "seen", "type": "visit", "at": "hood", "verb_key": "visit-arc-planted", "outcome_key": "outcome-arc-planted", "sets": "seen" } ],
@@ -696,6 +710,7 @@ mod tests {
                    arc-planted-c = The water stands.\n\
                    arc-planted-x = It ended one way.\n\
                    arc-planted-y = It ended another.\n\
+                   pitch-planted = The water stands\n\
                    visit-arc-planted = Look at the water\n\
                    outcome-arc-planted = You looked at the water.\n"
                 .into(),
@@ -727,6 +742,7 @@ mod tests {
             ("arc-exit-flavour", "exit `x`"),
             ("arc-names-office", "mayor"),
             ("arc-role-uncast", "$official"),
+            ("arc-no-kind", "names no `kind`"),
         ] {
             assert!(
                 found(check, text),

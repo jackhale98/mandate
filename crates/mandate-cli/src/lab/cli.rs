@@ -33,7 +33,7 @@ pub struct LabCmd {
     /// careers, DEC-100 item 1: `--careers`, `--seeds`, `--years`) or
     /// `audition` (the opening draft, DEC-101 §5: `--seed`, `--size`,
     /// `--candidates`, `--second-pass`, `--horizon-weeks`,
-    /// `--enforce-floors`, `--cost`, `--text`).
+    /// `--enforce-floors`, `--cost`, `--text`; `--probe`: 19 worlds).
     pub mode: String,
     /// `rate-start`: the constitution id of the post the race is for (an
     /// office's or a body's); omitted: the opening, the player's own seat.
@@ -145,6 +145,12 @@ pub struct LabCmd {
     /// `audition`: a table instead of JSON.
     #[arg(long)]
     pub text: bool,
+    /// `audition`: the draft probe instead of one world: 16 small worlds
+    /// and 3 medium (seeds 1-16, 11-13), timed, with the mix of templates
+    /// and kinds drafted, the drafts short of three kinds, months ahead
+    /// and the cost (`--seed` and `--size` are ignored).
+    #[arg(long)]
+    pub probe: bool,
 }
 
 fn town(s: &str, home: u32) -> Result<u32, String> {
@@ -267,25 +273,31 @@ pub fn run(content: Arc<ContentBundle>, c: LabCmd) -> Result<Value, String> {
                 "large" => WorldSize::Large,
                 s => return Err(format!("unknown size `{s}`: small, medium or large")),
             };
-            let v = super::audition::run(
-                &content,
-                &super::audition::AuditionArgs {
-                    seed: c.seed,
-                    size,
-                    scenario: c.scenario.as_ref().map(|s| {
-                        if s.contains('.') {
-                            s.clone()
-                        } else {
-                            format!("scenario.{s}")
-                        }
-                    }),
-                    candidates: c.candidates,
-                    second_pass: c.second_pass,
-                    horizon_weeks: c.horizon_weeks,
-                    enforce_floors: c.enforce_floors,
-                    cost: c.cost,
-                },
-            )?;
+            let args = super::audition::AuditionArgs {
+                seed: c.seed,
+                size,
+                scenario: c.scenario.as_ref().map(|s| {
+                    if s.contains('.') {
+                        s.clone()
+                    } else {
+                        format!("scenario.{s}")
+                    }
+                }),
+                candidates: c.candidates,
+                second_pass: c.second_pass,
+                horizon_weeks: c.horizon_weeks,
+                enforce_floors: c.enforce_floors,
+                cost: c.cost,
+            };
+            if c.probe {
+                let v = super::audition::probe(&content, &args)?;
+                return Ok(if c.text {
+                    Value::String(super::audition::probe_text(&v))
+                } else {
+                    v
+                });
+            }
+            let v = super::audition::run(&content, &args)?;
             return Ok(if c.text {
                 Value::String(super::audition::text(&v))
             } else {

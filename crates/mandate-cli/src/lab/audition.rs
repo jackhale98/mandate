@@ -11,6 +11,11 @@
 //! machine; everything else is a pure function of the seed and the
 //! arguments.
 //!
+//! With `--probe` it runs the draft probe instead of one world: the 16
+//! small worlds and 3 medium the draft's tests use, each timed, and what
+//! their drafts hold together ([`probe`]): templates and kinds drafted,
+//! drafts short of three kinds, kinds repeated, months ahead, the cost.
+//!
 //! The wall clock (DEC-041 forbids it in the simulation) is read here
 //! only to time the engine from outside, under `--cost`: no figure it
 //! gives reaches a state, a draw or the draft.
@@ -67,6 +72,7 @@ fn candidate(i: usize, a: &Auditioned, offered: Option<usize>) -> Value {
         "offered": offered,
         "town": c.town.0,
         "template": c.template,
+        "kind": c.kind,
         "title_key": c.title_key,
         "situation": match &c.situation {
             audition::Situation::Live { run, stage } => json!({ "live": { "run": run, "stage": stage } }),
@@ -95,6 +101,17 @@ fn candidate(i: usize, a: &Auditioned, offered: Option<usize>) -> Value {
     })
 }
 
+/// The distinct kinds, in order of first appearance.
+fn kinds<'a>(ks: impl Iterator<Item = &'a str>) -> Vec<&'a str> {
+    let mut out: Vec<&str> = Vec::new();
+    for k in ks {
+        if !out.contains(&k) {
+            out.push(k);
+        }
+    }
+    out
+}
+
 fn report(d: &Draft) -> Value {
     json!({
         "months_ahead": d.months_ahead,
@@ -102,7 +119,9 @@ fn report(d: &Draft) -> Value {
         "forks": d.forks,
         "fork_days": d.fork_days,
         "digest": audition::digest(d),
-        "draft": d.offered().map(|a| json!({ "town": a.candidate.town.0, "template": a.candidate.template, "total": a.score.as_ref().map(|s| r3(s.total)) })).collect::<Vec<_>>(),
+        "draft": d.offered().map(|a| json!({ "town": a.candidate.town.0, "template": a.candidate.template, "kind": a.candidate.kind, "total": a.score.as_ref().map(|s| r3(s.total)) })).collect::<Vec<_>>(),
+        "kinds_repeated": audition::kinds_repeated(d),
+        "kinds_kept": kinds(d.auditioned.iter().map(|a| a.candidate.kind.as_str())),
         "candidates": d.auditioned.iter().enumerate().map(|(i, a)| candidate(i, a, d.openings.iter().position(|x| *x == i))).collect::<Vec<_>>(),
     })
 }
@@ -272,6 +291,146 @@ pub fn text(v: &Value) -> String {
     }
     if let Some(c) = v.get("cost") {
         out.push_str(&format!("  cost: {c}\n"));
+    }
+    out
+}
+
+/// The worlds of the draft probe: the 16 small worlds and 3 medium the
+/// draft's tests check (`mandate-wasm/tests/draft.rs`).
+pub fn probe_worlds() -> Vec<(u64, WorldSize)> {
+    (1..=16)
+        .map(|s| (s, WorldSize::Small))
+        .chain([11, 12, 13].map(|s| (s, WorldSize::Medium)))
+        .collect()
+}
+
+/// The draft probe (`lab audition --probe`): [`run`] with `--cost` over
+/// [`probe_worlds`], and what the drafts hold together.
+pub fn probe(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, String> {
+    use std::collections::BTreeMap;
+    let mut templates: BTreeMap<String, u32> = BTreeMap::new();
+    let mut kinds_drafted: BTreeMap<String, u32> = BTreeMap::new();
+    let mut worlds = Vec::new();
+    let mut months = Vec::new();
+    let mut short_kept = Vec::new();
+    let mut short_drafts = Vec::new();
+    let mut repeated = 0u64;
+    let mut sizes: BTreeMap<usize, u32> = BTreeMap::new();
+    let (mut audition_ms, mut longest, mut scan_longest) = (Vec::new(), 0.0f64, 0.0f64);
+    let (mut frames, mut forks) = (0u64, 0u64);
+    for (seed, size) in probe_worlds() {
+        let v = run(
+            content,
+            &AuditionArgs {
+                seed,
+                size,
+                scenario: a.scenario.clone(),
+                candidates: a.candidates,
+                second_pass: a.second_pass,
+                horizon_weeks: a.horizon_weeks,
+                enforce_floors: a.enforce_floors,
+                cost: true,
+            },
+        )?;
+        let au = &v["audition"];
+        let name = format!("{}-{seed}", v["size"].as_str().unwrap_or(""));
+        let draft = au["draft"].as_array().cloned().unwrap_or_default();
+        let mut ks: Vec<String> = Vec::new();
+        for o in &draft {
+            let t = o["template"].as_str().unwrap_or("").to_string();
+            let k = o["kind"].as_str().unwrap_or("").to_string();
+            *templates.entry(t).or_default() += 1;
+            if !ks.contains(&k) {
+                *kinds_drafted.entry(k.clone()).or_default() += 1;
+                ks.push(k);
+            }
+        }
+        *sizes.entry(draft.len()).or_default() += 1;
+        if ks.len() < 3 {
+            short_drafts.push(name.clone());
+        }
+        if au["kinds_kept"].as_array().map_or(0, Vec::len) < 3 {
+            short_kept.push(name.clone());
+        }
+        repeated += au["kinds_repeated"].as_u64().unwrap_or(0);
+        let m = au["months_ahead"].as_u64().unwrap_or(0);
+        months.push(m);
+        let c = &v["cost"];
+        let f = |k: &str| c[k].as_f64().unwrap_or(0.0);
+        audition_ms.push(f("audition_ms"));
+        longest = longest
+            .max(f("fork_slice_ms_max"))
+            .max(f("scan_slice_ms_max"));
+        scan_longest = scan_longest.max(f("scan_slice_ms_max"));
+        frames += c["scan_frames_tried"].as_u64().unwrap_or(0);
+        forks += c["forks"].as_u64().unwrap_or(0);
+        worlds.push(json!({
+            "world": name,
+            "months_ahead": m,
+            "draft": draft.iter().map(|o| o["template"].clone()).collect::<Vec<_>>(),
+            "kinds": ks,
+            "kinds_kept": au["kinds_kept"],
+            "audition_ms": f("audition_ms"),
+        }));
+    }
+    let mut sorted = months.clone();
+    sorted.sort_unstable();
+    let median = sorted.get(sorted.len() / 2).copied().unwrap_or(0);
+    let mut ms_sorted = audition_ms.clone();
+    ms_sorted.sort_by(f64::total_cmp);
+    Ok(json!({
+        "worlds": worlds,
+        "templates": templates,
+        "kinds": kinds_drafted,
+        "draft_sizes": sizes,
+        "drafts_short_of_three_kinds": short_drafts,
+        "worlds_keeping_fewer_than_three_kinds": short_kept,
+        "kinds_repeated": repeated,
+        "months_ahead": { "median": median, "max": sorted.last().copied().unwrap_or(0) },
+        "cost": {
+            "audition_ms_total": r3(audition_ms.iter().sum()),
+            "audition_ms_median": ms_sorted.get(ms_sorted.len() / 2).copied().unwrap_or(0.0),
+            "audition_ms_max": ms_sorted.last().copied().unwrap_or(0.0),
+            "longest_message_ms": longest,
+            "scan_slice_ms_max": scan_longest,
+            "frames_tried": frames,
+            "forks": forks,
+        },
+    }))
+}
+
+/// The probe as a table, for `--text`.
+pub fn probe_text(v: &Value) -> String {
+    let mut out = String::new();
+    for w in v["worlds"].as_array().into_iter().flatten() {
+        let list = |k: &str| {
+            w[k].as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .collect::<Vec<_>>()
+                .join(" / ")
+        };
+        out.push_str(&format!(
+            "  {:<10} m{:<3} {:<58} {:<28} {:>7.0} ms\n",
+            w["world"].as_str().unwrap_or(""),
+            w["months_ahead"],
+            list("draft"),
+            list("kinds"),
+            w["audition_ms"].as_f64().unwrap_or(0.0),
+        ));
+    }
+    for k in [
+        "templates",
+        "kinds",
+        "draft_sizes",
+        "drafts_short_of_three_kinds",
+        "worlds_keeping_fewer_than_three_kinds",
+        "kinds_repeated",
+        "months_ahead",
+        "cost",
+    ] {
+        out.push_str(&format!("{k}: {}\n", v[k]));
     }
     out
 }

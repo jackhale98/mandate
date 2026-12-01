@@ -56,6 +56,13 @@ pub const COMMON_ARGS: [&str; 8] = [
 pub struct ArcDef {
     pub id: ContentKey,
     pub title_key: String,
+    /// What the story is about, as the opening draft tells papers apart
+    /// (STAGED_ARCS §6.6): `housing`, `works`, `budget`, `hazard`,
+    /// `politics`. A draft never carries two openings of one kind while
+    /// enough kinds qualify. A plain id (lowercase, `_`); omitted, the arc
+    /// is a kind of its own (the doctor warns of a framed arc without one).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
     /// Chapter themes it carries (`crisis`, `scheme`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub themes: Vec<String>,
@@ -166,6 +173,11 @@ pub struct FramePost {
 }
 
 impl ArcDef {
+    /// Its kind ([`ArcDef::kind`]), or its own id when it names none.
+    pub fn kind(&self) -> &str {
+        self.kind.as_deref().unwrap_or(self.id.as_str())
+    }
+
     pub fn stage(&self, id: &str) -> Option<&StageDef> {
         self.stages.iter().find(|s| s.id == id)
     }
@@ -1743,6 +1755,17 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         }
         if a.tiers.is_empty() {
             err(issues, "an arc lists the tiers it may run in".into());
+        }
+        if let Some(k) = &a.kind
+            && (k.is_empty()
+                || !k
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_'))
+        {
+            err(
+                issues,
+                format!("kind `{k}` is a plain id (lowercase letters, digits, `_`)"),
+            );
         }
         if a.cooldown_days > 36_500 || a.min_career_days > 3650 {
             err(
