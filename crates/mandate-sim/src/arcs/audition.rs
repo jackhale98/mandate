@@ -48,9 +48,13 @@
 //! fork is played; the forks give only the order. The scores stay in the
 //! [`Draft`] for the lab and the run log (§6.6).
 //!
-//! **Incremental.** [`Audition::begin`] scans; each [`Audition::step`]
-//! plays one fork (one worker message under the history animation, §6.8);
-//! [`Audition::finish`] ranks. [`audition`] does all three.
+//! **Incremental.** [`Scan`] scans a slice at a time (a look at the world,
+//! one frame tried, or the world advanced a month: one worker message
+//! each under the presses, §6.8), [`Audition::begin`] all at once; each
+//! [`Audition::step`] plays a slice of a fork ([`FORK_SLICE_DAYS`]);
+//! [`Audition::finish`] ranks. [`audition`] does all of it. However it is
+//! cut, the work is the same steps in the same order: the draft is the
+//! same to the last score.
 //!
 //! Tier-generic (DEC-098): the entry post is the constitution's (the
 //! legislature of the first career act's tier), and a seat is a `Post`.
@@ -78,6 +82,12 @@ pub const KEY_AUDITION: u64 = 0xA0D1_7104;
 /// The forward scan's step: the world is advanced this many days with
 /// nobody playing before it is scanned again.
 pub const SCAN_STEP_DAYS: u32 = 30;
+
+/// Units of the forward scan in one [`Scan::step`] (one worker message):
+/// frames tried or months advanced, each a copy of the world and a day,
+/// or a month (about 2 to 12 ms native, 2026-11-30), so a step stays near
+/// 50 ms native on a medium world.
+pub const SCAN_SLICE: u32 = 4;
 
 /// §6.5's weights: agency, escalation, visibility, pacing, variety.
 pub const WEIGHTS: Weights = Weights {
@@ -368,11 +378,12 @@ fn by_prior(a: &Candidate, b: &Candidate) -> std::cmp::Ordering {
 }
 
 /// How many templates among candidates.
-fn templates<'a>(cs: impl Iterator<Item = &'a Candidate>) -> usize {
-    let mut seen: Vec<&str> = Vec::new();
+fn templates<C: std::borrow::Borrow<Candidate>>(cs: impl Iterator<Item = C>) -> usize {
+    let mut seen: Vec<String> = Vec::new();
     for c in cs {
-        if !seen.contains(&c.template.as_str()) {
-            seen.push(&c.template);
+        let t = &c.borrow().template;
+        if !seen.contains(t) {
+            seen.push(t.clone());
         }
     }
     seen.len()
@@ -394,35 +405,122 @@ pub fn keep(all: Vec<Candidate>, k: usize) -> Vec<Candidate> {
 /// templates as the world offers (a draft is three templates, owner
 /// 2026-11-30); then the rest by the prior. Kept in the prior's order.
 pub fn keep_with<T>(
-    mut all: Vec<Candidate>,
+    all: Vec<Candidate>,
     k: usize,
     mut accept: impl FnMut(&Candidate) -> Option<T>,
 ) -> Vec<(Candidate, T)> {
-    all.sort_by(by_prior);
-    let mut kept: Vec<(usize, Candidate, T)> = Vec::new();
-    let mut tried = vec![false; all.len()];
-    for pass in 0..2 {
-        for (i, c) in all.iter().enumerate() {
-            if kept.len() >= k {
-                break;
+    let mut keeper = Keeper::new(all, k);
+    while let Some(i) = keeper.next() {
+        if let Some(t) = accept(keeper.candidate(i)) {
+            keeper.keep(i, t);
+        }
+    }
+    keeper.into_kept()
+}
+
+/// The templates [`keep`] would keep, counted (it reads; nothing is
+/// cloned).
+fn templates_kept(all: &[Candidate], k: usize) -> usize {
+    let mut keeper: Keeper<&Candidate, ()> = Keeper::new(all.iter().collect(), k);
+    while let Some(i) = keeper.next() {
+        keeper.keep(i, ());
+    }
+    templates(keeper.into_kept().into_iter().map(|(c, _)| c))
+}
+
+/// [`keep_with`] a candidate at a time: [`Keeper::next`] names the next
+/// candidate that would be kept if accepted (none: the keeping is done),
+/// and [`Keeper::keep`] keeps it. Two passes over the candidates in the
+/// prior's order: one of a template, then up to two.
+struct Keeper<C, T> {
+    /// In the prior's order.
+    all: Vec<C>,
+    tried: Vec<bool>,
+    k: usize,
+    pass: u8,
+    at: usize,
+    /// (index in `all`, what was accepted).
+    kept: Vec<(usize, T)>,
+}
+
+impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
+    fn new(mut all: Vec<C>, k: usize) -> Self {
+        all.sort_by(|a, b| by_prior(a.borrow(), b.borrow()));
+        Keeper {
+            tried: vec![false; all.len()],
+            all,
+            k,
+            pass: 0,
+            at: 0,
+            kept: Vec::new(),
+        }
+    }
+
+    fn candidate(&self, i: usize) -> &Candidate {
+        self.all[i].borrow()
+    }
+
+    fn next(&mut self) -> Option<usize> {
+        while self.pass < 2 {
+            if self.kept.len() >= self.k {
+                return None;
             }
-            if tried[i] {
+            if self.at >= self.all.len() {
+                self.pass += 1;
+                self.at = 0;
                 continue;
             }
-            let same_town = kept.iter().any(|x| x.1.town == c.town);
-            let same_template = kept.iter().filter(|x| x.1.template == c.template).count();
-            let room = if pass == 0 { 1 } else { 2 };
+            let i = self.at;
+            self.at += 1;
+            if self.tried[i] {
+                continue;
+            }
+            let c = self.candidate(i);
+            let same_town = self.kept.iter().any(|x| self.candidate(x.0).town == c.town);
+            let same_template = self
+                .kept
+                .iter()
+                .filter(|x| self.candidate(x.0).template == c.template)
+                .count();
+            let room = if self.pass == 0 { 1 } else { 2 };
             if same_town || same_template >= room {
                 continue;
             }
-            tried[i] = true;
-            if let Some(t) = accept(c) {
-                kept.push((i, c.clone(), t));
+            self.tried[i] = true;
+            return Some(i);
+        }
+        None
+    }
+
+    fn keep(&mut self, i: usize, t: T) {
+        self.kept.push((i, t));
+    }
+
+    /// The most templates the keeping can end with: those kept, and those
+    /// of candidates not yet tried.
+    fn ceiling(&self) -> usize {
+        let kept = self.kept.iter().map(|x| self.candidate(x.0));
+        let untried = (0..self.all.len())
+            .filter(|i| !self.tried[*i])
+            .map(|i| self.candidate(i));
+        templates(kept.chain(untried))
+    }
+
+    /// Those kept, in the prior's order.
+    fn into_kept(self) -> Vec<(C, T)> {
+        let mut kept = self.kept;
+        kept.sort_by_key(|x| x.0);
+        let mut kept = kept.into_iter().peekable();
+        let mut out = Vec::new();
+        for (i, c) in self.all.into_iter().enumerate() {
+            if kept.peek().is_some_and(|x| x.0 == i)
+                && let Some((_, t)) = kept.next()
+            {
+                out.push((c, t));
             }
         }
+        out
     }
-    kept.sort_by_key(|x| x.0);
-    kept.into_iter().map(|(_, c, t)| (c, t)).collect()
 }
 
 /// How the player arrives into a candidate's opening (DEC-101 §2): applied
@@ -484,50 +582,114 @@ pub fn play(
     frame: &dyn Frame,
     horizon_weeks: u32,
 ) -> Result<Fork, String> {
-    let mut e = Engine::from_state(base.clone(), content.clone()).map_err(|x| x.to_string())?;
-    frame.apply(&mut e, c)?;
-    e.setup(|s| standin::reluck(s, c.luck));
-    let seat = Seat::of_player(e.state(), e.content()).ok_or("no seat")?;
-    let mut career = Career::new(kind);
-    career.seat = Some(Seat { at: c.at, ..seat });
-    let start = e.state().calendar.date;
-    let turn0 = e.state().calendar.turn;
-    let horizon = horizon_weeks * 7;
-    let mut watch = Watch::new(e.state(), &c.template, c.at);
-    watch.observe(e.state(), content);
-    loop {
-        if start.days_until(e.state().calendar.date) >= horizon {
-            break;
-        }
-        if standin::step(&mut e, &mut career) == Stepped::Over {
-            break;
-        }
+    let mut p = Playing::begin(base, content, c, kind, frame, horizon_weeks)?;
+    while !p.play(u32::MAX) {}
+    Ok(p.finish())
+}
+
+/// Days of a fork played in one slice ([`Audition::step`]; one worker
+/// message): a third of the horizon, so no message holds the worker
+/// for a whole fork.
+pub const FORK_SLICE_DAYS: u32 = 91;
+
+/// A fork under way: [`play`] a slice at a time. The turns are the same
+/// whichever way it is cut: a slice only stops the loop between steps.
+pub struct Playing {
+    e: Engine,
+    career: Career,
+    watch: Watch,
+    kind: Kind,
+    at: Jurisdiction,
+    post: Option<Post>,
+    start: mandate_core::SimDate,
+    turn0: u32,
+    horizon: u32,
+    over: bool,
+}
+
+impl Playing {
+    /// The copy, the frame applied and the luck set: no turn played yet.
+    pub fn begin(
+        base: &State,
+        content: &Arc<ContentBundle>,
+        c: &Candidate,
+        kind: Kind,
+        frame: &dyn Frame,
+        horizon_weeks: u32,
+    ) -> Result<Self, String> {
+        let mut e = Engine::from_state(base.clone(), content.clone()).map_err(|x| x.to_string())?;
+        frame.apply(&mut e, c)?;
+        e.setup(|s| standin::reluck(s, c.luck));
+        let seat = Seat::of_player(e.state(), e.content()).ok_or("no seat")?;
+        let mut career = Career::new(kind);
+        career.seat = Some(Seat { at: c.at, ..seat });
+        let start = e.state().calendar.date;
+        let turn0 = e.state().calendar.turn;
+        let mut watch = Watch::new(e.state(), &c.template, c.at);
         watch.observe(e.state(), content);
-    }
-    let st = e.state();
-    let cast = st
-        .arcs
-        .runs
-        .iter()
-        .find(|r| Some(r.id.0) == watch.trace.run)
-        .map(|r| r.cast.clone())
-        .or_else(|| {
-            st.arcs
-                .past
-                .iter()
-                .rev()
-                .find(|p| Some(p.id.0) == watch.trace.run)
-                .map(|p| p.cast.clone())
+        Ok(Playing {
+            e,
+            career,
+            watch,
+            kind,
+            at: c.at,
+            post: seat.post,
+            start,
+            turn0,
+            horizon: horizon_weeks * 7,
+            over: false,
         })
-        .unwrap_or_default();
-    Ok(Fork {
-        kind,
-        vector: score::vector(st, content, c.at, &cast, seat.post),
-        horizon_turns: st.calendar.turn - turn0,
-        days: start.days_until(st.calendar.date),
-        state_hash: e.state_hash(),
-        trace: watch.trace,
-    })
+    }
+
+    /// Play on until the horizon, the career's end, or `days` more days
+    /// (stopping only between the stand-in's steps). Returns whether the
+    /// fork is over.
+    pub fn play(&mut self, days: u32) -> bool {
+        let from = self.e.state().calendar.date;
+        while !self.over {
+            let date = self.e.state().calendar.date;
+            if self.start.days_until(date) >= self.horizon {
+                self.over = true;
+            } else if from.days_until(date) >= days {
+                break;
+            } else if standin::step(&mut self.e, &mut self.career) == Stepped::Over {
+                self.over = true;
+            } else {
+                self.watch.observe(self.e.state(), self.e.content());
+            }
+        }
+        self.over
+    }
+
+    /// The fork as played: what it measured at the horizon.
+    pub fn finish(self) -> Fork {
+        let st = self.e.state();
+        let content = self.e.content();
+        let run = self.watch.trace.run;
+        let cast = st
+            .arcs
+            .runs
+            .iter()
+            .find(|r| Some(r.id.0) == run)
+            .map(|r| r.cast.clone())
+            .or_else(|| {
+                st.arcs
+                    .past
+                    .iter()
+                    .rev()
+                    .find(|p| Some(p.id.0) == run)
+                    .map(|p| p.cast.clone())
+            })
+            .unwrap_or_default();
+        Fork {
+            kind: self.kind,
+            vector: score::vector(st, content, self.at, &cast, self.post),
+            horizon_turns: st.calendar.turn - self.turn0,
+            days: self.start.days_until(st.calendar.date),
+            state_hash: self.e.state_hash(),
+            trace: self.watch.trace,
+        }
+    }
 }
 
 /// Whether a candidate's matter built in its passive fork: its run was
@@ -679,87 +841,228 @@ pub struct Audition {
     auditioned: Vec<Auditioned>,
     /// Forks still to play: (candidate, stand-in).
     queue: std::collections::VecDeque<(usize, Kind)>,
+    /// The fork under way: its candidate, and its play.
+    playing: Option<(usize, Box<Playing>)>,
     second_planned: bool,
     /// Forks planned so far (played and to play).
     planned: usize,
 }
 
-impl Audition {
-    /// Scan the world (advancing a copy of it when too few candidates are
-    /// found) and plan the first pass. `state` is only read.
-    pub fn begin(
-        state: &State,
-        content: &Arc<ContentBundle>,
-        params: Params,
-    ) -> Result<Self, String> {
-        let mut base: Option<Engine> = None;
-        let mut months_ahead = 0;
-        // The month with the most templates kept so far, should no month
-        // reach the draft's: (templates, months, found, kept, its world;
-        // `None`: the world as given).
-        type Best = (usize, u32, usize, Vec<(Candidate, Arrival)>, Option<State>);
-        let mut best: Option<Best> = None;
-        let mut chosen: Option<Option<State>> = None;
-        let (found, kept) = loop {
-            let st = base.as_ref().map_or(state, |e| e.state());
-            let found = scan(st, content, &params.recent);
-            let n = found.len();
-            // The frames are tried only once enough templates are found to
-            // fill a draft, or more than any month before (a frame costs a
-            // copy of the world and a day): a draft is three templates,
-            // never one twice (owner, 2026-11-30).
-            let could = templates(keep(found.clone(), params.candidates).iter());
-            let have = best.as_ref().map_or(0, |b| b.0);
-            let kept = if could >= params.draft || could > have {
-                keep_with(found, params.candidates, |c| {
-                    arrival(st, content, c, &Framed)
-                })
-            } else {
-                Vec::new()
-            };
-            let got = templates(kept.iter().map(|k| &k.0));
-            if got >= params.draft {
-                break (n, kept);
-            }
-            if got > have {
-                let world = base.as_ref().map(|e| e.state().clone());
-                best = Some((got, months_ahead, n, kept, world));
-            }
-            if months_ahead >= params.scan_months {
-                // No month had enough: the one with the most, the earliest.
-                match best.take() {
-                    Some((_, m, n, kept, world)) => {
-                        months_ahead = m;
-                        chosen = Some(world);
-                        break (n, kept);
+/// The month with the most templates kept so far, should no month reach
+/// the draft's: (templates, months, found, kept, its world; `None`: the
+/// world as given).
+type Best = (usize, u32, usize, Vec<(Candidate, Arrival)>, Option<State>);
+
+/// The forward scan of [`Audition::begin`], a slice at a time (one worker
+/// message each, §6.8): a look at the world as it stands, one frame
+/// tried, or the world advanced [`SCAN_STEP_DAYS`]. The slices are the
+/// one-shot scan's own steps in its order, so the audition is the same
+/// whichever way it is driven (`begin` drives it to the end at once).
+pub struct Scan {
+    content: Arc<ContentBundle>,
+    params: Params,
+    /// The world advanced (none: still the state as play begins, which
+    /// each [`Scan::step`] is given).
+    ahead: Option<Engine>,
+    months_ahead: u32,
+    best: Option<Best>,
+    phase: Phase,
+    frames: u32,
+}
+
+enum Phase {
+    /// Scan the world as it stands.
+    Look,
+    /// Enough templates found (or more than any month before): the frames
+    /// tried in the keeping's order, one a slice.
+    Frames {
+        found: usize,
+        keeper: Keeper<Candidate, Arrival>,
+    },
+    /// Too few kept: advance the world a step.
+    Advance,
+    Done {
+        found: usize,
+        kept: Vec<(Candidate, Arrival)>,
+        /// The world of an earlier month (the best), when no month had
+        /// enough: `Some(None)` is the world as given.
+        chosen: Option<Option<Box<State>>>,
+    },
+}
+
+impl Scan {
+    pub fn new(content: &Arc<ContentBundle>, params: Params) -> Self {
+        Scan {
+            content: content.clone(),
+            params,
+            ahead: None,
+            months_ahead: 0,
+            best: None,
+            phase: Phase::Look,
+            frames: 0,
+        }
+    }
+
+    /// Times the world has been advanced so far (once done: how far ahead
+    /// the draft's world is).
+    pub fn months_ahead(&self) -> u32 {
+        self.months_ahead
+    }
+
+    pub fn done(&self) -> bool {
+        matches!(self.phase, Phase::Done { .. })
+    }
+
+    /// Frames tried so far (the lab's cost table: each a copy of the
+    /// world and a day).
+    pub fn frames_tried(&self) -> u32 {
+        self.frames
+    }
+
+    /// One slice of the scan: [`SCAN_SLICE`] frames tried or months
+    /// advanced (a look at the world costs nothing). `state` is the world
+    /// as play begins, only read, and the same at every step. Returns
+    /// whether the scan is done.
+    pub fn step(&mut self, state: &State) -> Result<bool, String> {
+        let mut spent = 0;
+        while !self.done() && spent < SCAN_SLICE {
+            spent += self.unit(state)?;
+        }
+        Ok(self.done())
+    }
+
+    /// One unit of the scan; its cost (a frame tried or a month advanced:
+    /// 1).
+    fn unit(&mut self, state: &State) -> Result<u32, String> {
+        let mut cost = 0;
+        self.phase = match std::mem::replace(&mut self.phase, Phase::Look) {
+            Phase::Look => {
+                let st = self.ahead.as_ref().map_or(state, |e| e.state());
+                let found = scan(st, &self.content, &self.params.recent);
+                let n = found.len();
+                // The frames are tried only once enough templates are
+                // found to fill a draft, or more than any month before (a
+                // frame costs a copy of the world and a day): a draft is
+                // three templates, never one twice (owner, 2026-11-30).
+                let could = templates_kept(&found, self.params.candidates);
+                let have = self.best.as_ref().map_or(0, |b| b.0);
+                if could >= self.params.draft || could > have {
+                    Phase::Frames {
+                        found: n,
+                        keeper: Keeper::new(found, self.params.candidates),
                     }
-                    None => break (n, Vec::new()),
+                } else {
+                    self.decide(n, Vec::new())
                 }
             }
-            let e = match base.as_mut() {
-                Some(e) => e,
-                None => base.insert(
-                    Engine::from_state(state.clone(), content.clone())
-                        .map_err(|x| x.to_string())?,
-                ),
+            Phase::Frames { found, mut keeper } => {
+                let have = self.best.as_ref().map_or(0, |b| b.0);
+                if self.months_ahead < self.params.scan_months
+                    && keeper.ceiling() < self.params.draft
+                    && keeper.ceiling() <= have
+                {
+                    // No frame left could make this month the draft's, or
+                    // better than the best: whatever they gave, the world
+                    // would be advanced and the month forgotten (`decide`),
+                    // so they are not tried.
+                    Phase::Advance
+                } else {
+                    match keeper.next() {
+                        Some(i) => {
+                            let st = self.ahead.as_ref().map_or(state, |e| e.state());
+                            if let Some(a) =
+                                arrival(st, &self.content, keeper.candidate(i), &Framed)
+                            {
+                                keeper.keep(i, a);
+                            }
+                            cost = 1;
+                            self.frames += 1;
+                            Phase::Frames { found, keeper }
+                        }
+                        None => self.decide(found, keeper.into_kept()),
+                    }
+                }
+            }
+            Phase::Advance => {
+                let e = match self.ahead.as_mut() {
+                    Some(e) => e,
+                    None => self.ahead.insert(
+                        Engine::from_state(state.clone(), self.content.clone())
+                            .map_err(|x| x.to_string())?,
+                    ),
+                };
+                e.apply(Command::AdvanceDays {
+                    days: SCAN_STEP_DAYS,
+                })
+                .map_err(|x| x.to_string())?;
+                self.months_ahead += 1;
+                cost = 1;
+                Phase::Look
+            }
+            done @ Phase::Done { .. } => done,
+        };
+        Ok(cost)
+    }
+
+    /// A month looked at: done if it holds a draft's templates, or if it
+    /// was the last (then the best month); else on to the next.
+    fn decide(&mut self, n: usize, kept: Vec<(Candidate, Arrival)>) -> Phase {
+        let got = templates(kept.iter().map(|k| &k.0));
+        if got >= self.params.draft {
+            return Phase::Done {
+                found: n,
+                kept,
+                chosen: None,
             };
-            e.apply(Command::AdvanceDays {
-                days: SCAN_STEP_DAYS,
-            })
-            .map_err(|x| x.to_string())?;
-            months_ahead += 1;
+        }
+        let have = self.best.as_ref().map_or(0, |b| b.0);
+        if got > have {
+            let world = self.ahead.as_ref().map(|e| e.state().clone());
+            self.best = Some((got, self.months_ahead, n, kept, world));
+        }
+        if self.months_ahead >= self.params.scan_months {
+            // No month had enough: the one with the most, the earliest.
+            return match self.best.take() {
+                Some((_, m, n, kept, world)) => {
+                    self.months_ahead = m;
+                    Phase::Done {
+                        found: n,
+                        kept,
+                        chosen: Some(world.map(Box::new)),
+                    }
+                }
+                None => Phase::Done {
+                    found: n,
+                    kept: Vec::new(),
+                    chosen: None,
+                },
+            };
+        }
+        Phase::Advance
+    }
+
+    /// The audition of what the scan kept, its first pass planned. `state`
+    /// is the one the steps were given. Refused before the scan is done.
+    pub fn audition(self, state: &State) -> Result<Audition, String> {
+        let Phase::Done {
+            found,
+            kept,
+            chosen,
+        } = self.phase
+        else {
+            return Err("the scan is not done".into());
         };
         let queue = (0..kept.len()).map(|i| (i, Kind::Passive)).collect();
         let kept_n = kept.len();
         Ok(Audition {
-            content: content.clone(),
+            content: self.content,
             base: match chosen {
-                Some(Some(world)) => world,
+                Some(Some(world)) => *world,
                 Some(None) => state.clone(),
-                None => base.map_or_else(|| state.clone(), |e| e.state().clone()),
+                None => self.ahead.map_or_else(|| state.clone(), Engine::into_state),
             },
-            params,
-            months_ahead,
+            params: self.params,
+            months_ahead: self.months_ahead,
             found,
             auditioned: kept
                 .into_iter()
@@ -772,9 +1075,25 @@ impl Audition {
                 })
                 .collect(),
             queue,
+            playing: None,
             second_planned: false,
             planned: kept_n,
         })
+    }
+}
+
+impl Audition {
+    /// Scan the world (advancing a copy of it when too few templates are
+    /// found) and plan the first pass, all at once ([`Scan`] a slice at a
+    /// time). `state` is only read.
+    pub fn begin(
+        state: &State,
+        content: &Arc<ContentBundle>,
+        params: Params,
+    ) -> Result<Self, String> {
+        let mut scan = Scan::new(content, params);
+        while !scan.step(state)? {}
+        scan.audition(state)
     }
 
     /// The candidates kept, before any fork is played.
@@ -782,9 +1101,25 @@ impl Audition {
         self.auditioned.iter().map(|a| &a.candidate)
     }
 
-    /// Forks left to play (the second pass's are counted once planned).
+    /// The candidates kept and what the player would find in each.
+    pub fn kept(&self) -> impl Iterator<Item = (&Candidate, &Arrival)> {
+        self.auditioned.iter().map(|a| (&a.candidate, &a.arrival))
+    }
+
+    /// Candidates the scan found (before K).
+    pub fn found(&self) -> usize {
+        self.found
+    }
+
+    /// The world the forks are taken from.
+    pub fn world(&self) -> &State {
+        &self.base
+    }
+
+    /// Forks left to play, the one under way among them (the second
+    /// pass's are counted once planned).
     pub fn remaining(&self) -> usize {
-        self.queue.len()
+        self.queue.len() + usize::from(self.playing.is_some())
     }
 
     pub fn months_ahead(&self) -> u32 {
@@ -795,7 +1130,7 @@ impl Audition {
     /// second pass counted as planned before it is: two for each of the
     /// best `second_pass` candidates).
     pub fn progress(&self) -> (usize, usize) {
-        let done = self.planned - self.queue.len();
+        let done = self.planned - self.remaining();
         let later = if self.second_planned {
             0
         } else {
@@ -804,32 +1139,45 @@ impl Audition {
         (done, self.planned + later)
     }
 
-    /// Play one fork. Returns whether any remain.
+    /// Play a slice of the forks: the next fork begun and played
+    /// [`FORK_SLICE_DAYS`], or the one under way played on as far again
+    /// (one worker message). Returns whether any play remains. The forks
+    /// are played in the same order and each to the same end as when
+    /// played whole ([`play`]).
     pub fn step(&mut self) -> bool {
-        if self.queue.is_empty() && !self.second_planned {
-            self.plan_second();
-        }
-        let Some((i, kind)) = self.queue.pop_front() else {
-            return false;
-        };
-        let a = &mut self.auditioned[i];
-        if a.error.is_none() {
-            match play(
-                &self.base,
-                &self.content,
-                &a.candidate,
-                kind,
-                &Framed,
-                self.params.horizon_weeks,
-            ) {
-                Ok(f) => a.forks.push(f),
-                Err(e) => a.error = Some(e),
+        if self.playing.is_none() {
+            if self.queue.is_empty() && !self.second_planned {
+                self.plan_second();
+            }
+            let Some((i, kind)) = self.queue.pop_front() else {
+                return false;
+            };
+            let a = &mut self.auditioned[i];
+            if a.error.is_none() {
+                match Playing::begin(
+                    &self.base,
+                    &self.content,
+                    &a.candidate,
+                    kind,
+                    &Framed,
+                    self.params.horizon_weeks,
+                ) {
+                    Ok(p) => self.playing = Some((i, Box::new(p))),
+                    Err(e) => a.error = Some(e),
+                }
             }
         }
-        if self.queue.is_empty() && !self.second_planned {
+        if let Some((i, mut p)) = self.playing.take() {
+            if p.play(FORK_SLICE_DAYS) {
+                self.auditioned[i].forks.push(p.finish());
+            } else {
+                self.playing = Some((i, p));
+            }
+        }
+        if self.playing.is_none() && self.queue.is_empty() && !self.second_planned {
             self.plan_second();
         }
-        !self.queue.is_empty()
+        self.playing.is_some() || !self.queue.is_empty()
     }
 
     /// The second pass: engaged and contrarian for the best by E × V × P
@@ -871,7 +1219,15 @@ impl Audition {
     }
 
     /// Score every candidate and choose the draft.
-    pub fn finish(mut self) -> Draft {
+    pub fn finish(self) -> Draft {
+        self.finish_with_world().0
+    }
+
+    /// [`Audition::finish`], and the world the forks were taken from: the
+    /// game's own future when the scan looked ahead, which the game may
+    /// begin on instead of advancing itself again (`opening::open`'s first
+    /// step, the same days and draws).
+    pub fn finish_with_world(mut self) -> (Draft, State) {
         while self.step() {}
         for a in &mut self.auditioned {
             let def = self.content.arc(&a.candidate.template);
@@ -885,15 +1241,18 @@ impl Audition {
             .flat_map(|a| &a.forks)
             .map(|f| u64::from(f.days))
             .sum();
-        Draft {
-            months_ahead: self.months_ahead,
-            opens: self.base.calendar.date,
-            found: self.found,
-            auditioned: self.auditioned,
-            openings,
-            forks,
-            fork_days,
-        }
+        (
+            Draft {
+                months_ahead: self.months_ahead,
+                opens: self.base.calendar.date,
+                found: self.found,
+                auditioned: self.auditioned,
+                openings,
+                forks,
+                fork_days,
+            },
+            self.base,
+        )
     }
 }
 

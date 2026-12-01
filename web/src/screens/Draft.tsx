@@ -209,22 +209,26 @@ export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; bus
   );
 }
 
-/** How many sheets have come off the press: one for each quarter of the forks played (none while the world is made). */
+/** How many sheets have come off the press: one for each quarter of the forks played (none while the world is made or scanned). */
 function landed(progress: { done: number; total: number } | null): number {
   if (!progress || progress.total === 0) return 0;
   return Math.min(3, Math.floor((progress.done / progress.total) * 4));
 }
 
-/** The audition's wait: the presses rolling, blank sheets landing as the engine plays its forks. */
+/**
+ * The audition's wait: the presses rolling, blank sheets landing as the engine plays its forks. While it reads
+ * the world ahead (a slice of the forward scan a message, no fork planned yet) the bar runs without a value.
+ */
 function Presses() {
   const tr = useGame((s) => s.tr);
   const progress = useGame((s) => s.draftProgress);
   const making = useGame((s) => s.progress);
   const n = landed(progress);
+  const scanning = !making && (progress?.scanning ?? false);
   return (
-    <section className="presses" role="status" aria-live="polite" data-testid="draft-progress">
+    <section className="presses" role="status" aria-live="polite" data-testid="draft-progress" data-scanning={scanning ? "1" : "0"} data-months={progress?.months ?? 0}>
       <p className="presses-stage">{making ? tr.t(making.stage) : tr.t("progress-draft")}</p>
-      {making ? <progress max={1} value={making.fraction} /> : <progress max={Math.max(1, progress?.total ?? 1)} value={progress?.done ?? 0} />}
+      {making ? <progress max={1} value={making.fraction} /> : scanning ? <progress /> : <progress max={Math.max(1, progress?.total ?? 1)} value={progress?.done ?? 0} />}
       <ol className="papers papers-3 papers-proof" aria-hidden="true" data-testid="press-sheets">
         {[0, 1, 2].map((i) => (
           <li key={i} className={i < n ? "paper proof landed" : "paper proof"} data-landed={i < n ? "1" : "0"}>
@@ -245,7 +249,7 @@ function Presses() {
 
 /**
  * The draft (DEC-101 §3; STAGED_ARCS §6.6): the new world's openings, best first, each its town's front page.
- * The engine auditions them one fork a message, so the presses roll while it works; it computes nothing itself.
+ * The engine auditions them a slice of its scan or of a fork a message, so the presses roll while it works; it computes nothing itself.
  */
 export function Draft() {
   const tr = useGame((s) => s.tr);

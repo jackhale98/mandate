@@ -5,7 +5,7 @@ use mandate_content::ContentBundle;
 use mandate_protocol::*;
 use mandate_save::runlog::{ReplayOutcome, replay};
 use mandate_save::{DraftLog, NewGameSetup, RunLog, RunMode, SaveRequest};
-use mandate_sim::arcs::audition::{Audition, Draft};
+use mandate_sim::arcs::audition::{Audition, Draft, Scan};
 use mandate_sim::arcs::opening::{self, OpeningChoice};
 use mandate_sim::career::code::{WorldCode, this_build};
 use mandate_sim::career::{self, RaceRater, RaceRating};
@@ -27,9 +27,13 @@ pub struct Session {
     /// The running game's run log (bug reports), without its commands:
     /// those are the engine's own log.
     log: Option<RunLog>,
-    /// The new game's opening draft (DEC-101 §3): under way one fork a
-    /// message, or made (once a game: a second query reads it).
+    /// The new game's opening draft (DEC-101 §3): under way a slice of the
+    /// forward scan or of a fork a message, or made (once a game: a second
+    /// query reads it).
     draft: Option<DraftWork>,
+    /// The state hash the draft's scan began from: the scan's world is
+    /// taken as the game's future only while the game is still that state.
+    draft_from: Option<String>,
     /// Races the stand-ins could not rate (not kept: asked again next game).
     unratable: Vec<(mandate_sim::politics::Post, mandate_core::SimDate)>,
     /// The opening could not be rated (its world could not be rebuilt).
@@ -54,8 +58,14 @@ struct StartRatings {
 
 /// The audition of a new game.
 enum DraftWork {
+    /// The forward scan, a slice a message.
+    Scanning(Box<Scan>),
+    /// The forks, a slice a message.
     Running(Box<Audition>),
-    Done(Box<Draft>),
+    /// The draft, and the world its forks were taken from when the scan
+    /// looked ahead (the game begins on it rather than advancing itself
+    /// the same months again).
+    Done(Box<Draft>, Option<Box<mandate_sim::state::State>>),
 }
 
 /// What the engine contributes to a bug report (`reportCore`): the versions,
@@ -154,6 +164,7 @@ impl Session {
             layout: None,
             log: None,
             draft: None,
+            draft_from: None,
             unratable: Vec::new(),
             opening_unratable: false,
             start_ratings: None,
@@ -436,13 +447,16 @@ impl Session {
                     if self.draft_step()? {
                         self.draft_view().map(ResponseBody::Draft)
                     } else {
-                        let (done, total) = match &self.draft {
-                            Some(DraftWork::Running(a)) => a.progress(),
-                            _ => (0, 0),
+                        let ((done, total), months) = match &self.draft {
+                            Some(DraftWork::Running(a)) => (a.progress(), a.months_ahead()),
+                            Some(DraftWork::Scanning(s)) => ((0, 0), s.months_ahead()),
+                            _ => ((0, 0), 0),
                         };
                         Ok(ResponseBody::DraftProgress(DraftProgressView {
                             done: done as u32,
                             total: total as u32,
+                            scanning: matches!(self.draft, Some(DraftWork::Scanning(_))),
+                            months,
                         }))
                     }
                 }
@@ -528,13 +542,33 @@ impl Session {
         Ok(setup)
     }
 
-    /// Move the draft on by one worker message: the scan (the first), then
-    /// one fork each. Returns whether the draft is made.
+    /// Move the draft on by one worker message: a slice of the forward
+    /// scan (`audition::SCAN_SLICE` frames tried or months advanced), then
+    /// a slice of a fork (`audition::FORK_SLICE_DAYS`) each. Returns
+    /// whether the draft is made.
     fn draft_step(&mut self) -> Result<bool, ProtocolError> {
         match self.draft.take() {
-            Some(DraftWork::Done(d)) => {
-                self.draft = Some(DraftWork::Done(d));
+            Some(DraftWork::Done(d, w)) => {
+                self.draft = Some(DraftWork::Done(d, w));
                 Ok(true)
+            }
+            Some(DraftWork::Scanning(mut scan)) => {
+                let engine = self
+                    .engine
+                    .as_ref()
+                    .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?;
+                let done = scan
+                    .step(engine.state())
+                    .map_err(|e| err(ErrorCode::Internal, e))?;
+                self.draft = Some(if done {
+                    DraftWork::Running(Box::new(
+                        scan.audition(engine.state())
+                            .map_err(|e| err(ErrorCode::Internal, e))?,
+                    ))
+                } else {
+                    DraftWork::Scanning(scan)
+                });
+                Ok(false)
             }
             Some(DraftWork::Running(mut a)) => {
                 let more = a.step();
@@ -545,7 +579,9 @@ impl Session {
                 self.draft = Some(if more {
                     DraftWork::Running(a)
                 } else {
-                    DraftWork::Done(Box::new(a.finish()))
+                    let (d, world) = a.finish_with_world();
+                    let ahead = d.months_ahead > 0;
+                    DraftWork::Done(Box::new(d), ahead.then(|| Box::new(world)))
                 });
                 Ok(!more)
             }
@@ -553,11 +589,11 @@ impl Session {
                 let setup = self.fresh_setup()?;
                 let engine = self.engine_mut()?;
                 let params = draft_params(engine, &setup.recent_openings);
-                let content = engine.content_arc();
-                let a = Audition::begin(engine.state(), &content, params)
-                    .map_err(|e| err(ErrorCode::Internal, e))?;
-                self.draft = Some(DraftWork::Running(Box::new(a)));
-                Ok(false)
+                let from = engine.state_hash();
+                let scan = Scan::new(&engine.content_arc(), params);
+                self.draft_from = Some(from);
+                self.draft = Some(DraftWork::Scanning(Box::new(scan)));
+                self.draft_step()
             }
         }
     }
@@ -568,7 +604,7 @@ impl Session {
             .as_ref()
             .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?;
         match &self.draft {
-            Some(DraftWork::Done(d)) => Ok(draft_view_of(engine, d)),
+            Some(DraftWork::Done(d, _)) => Ok(draft_view_of(engine, d)),
             _ => Err(err(ErrorCode::Internal, "the draft is not made")),
         }
     }
@@ -576,8 +612,8 @@ impl Session {
     /// Begin play on the draft's opening `index` (`RequestBody::ChooseOpening`).
     fn choose_opening(&mut self, index: usize) -> Result<ResponseBody, ProtocolError> {
         let mut setup = self.fresh_setup()?;
-        let (choice, scores) = match &self.draft {
-            Some(DraftWork::Done(d)) => {
+        let (choice, scores, world) = match self.draft.as_mut() {
+            Some(DraftWork::Done(d, world)) => {
                 let a = d.offered().nth(index).ok_or_else(|| {
                     err(
                         ErrorCode::BadRequest,
@@ -591,12 +627,31 @@ impl Session {
                         template: a.candidate.template.clone(),
                     },
                     DraftLog::of(d, Some(index)),
+                    world.take(),
                 )
             }
             _ => return Err(err(ErrorCode::BadRequest, "no draft has been made")),
         };
+        let from = self.draft_from.take();
         let engine = self.engine_mut()?;
-        opening::open(engine, &choice).map_err(|e| err(ErrorCode::Internal, e))?;
+        let world = world.filter(|_| from.is_some_and(|h| h == engine.state_hash()));
+        match world {
+            // The scan's world is this game's own future (`opening::open`'s
+            // advance: the same days and draws from this very state, which
+            // no command has touched since), so play begins on it rather
+            // than simulating the months again; then the frame.
+            Some(w) => {
+                engine.setup(|s| *s = *w);
+                opening::arrive(
+                    engine,
+                    mandate_sim::world::MunicipalityId(choice.town),
+                    &choice.template,
+                )
+                .map(|_| ())
+            }
+            None => opening::open(engine, &choice).map(|_| ()),
+        }
+        .map_err(|e| err(ErrorCode::Internal, e))?;
         setup.opening = Some(choice);
         let mut log = RunLog::start(setup, engine);
         log.draft = Some(scores);

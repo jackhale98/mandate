@@ -5,7 +5,8 @@
 //!
 //! The audition is the engine's (`mandate_sim::arcs::audition`): this
 //! only prints it. With `--cost` it also times it (the cost table of
-//! §6.8): world generation, the scan, each fork and the whole, and the
+//! §6.8): world generation, the scan (and its slices, one worker message
+//! each in the game), each fork and the whole, and the
 //! memory a state and a fork take. The figures are the lab's and vary by
 //! machine; everything else is a pure function of the seed and the
 //! arguments.
@@ -136,7 +137,20 @@ pub fn run(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, Stri
     let found = audition::scan(st, content, &p.recent).len();
     let scan_ms = ms(t_scan);
     let t_all = Instant::now();
-    let mut au = audition::Audition::begin(st, content, p)?;
+    // The forward scan a slice at a time, as the game's worker runs it
+    // (one message each), each slice timed.
+    let mut scan = audition::Scan::new(content, p);
+    let mut slice_ms = Vec::new();
+    loop {
+        let t = Instant::now();
+        let done = scan.step(st)?;
+        slice_ms.push(ms(t));
+        if done {
+            break;
+        }
+    }
+    let frames_tried = scan.frames_tried();
+    let mut au = scan.audition(st)?;
     let begin_ms = ms(t_all);
     let mut fork_ms = Vec::new();
     loop {
@@ -162,7 +176,8 @@ pub fn run(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, Stri
         "audition": report(&d),
     });
     if a.cost {
-        let forks = fork_ms.iter().filter(|x| **x > 0.0).count().max(1) as f64;
+        // The forks are played a slice a step (`FORK_SLICE_DAYS`).
+        let forks = f64::from(d.forks.max(1));
         let fork_total: f64 = fork_ms.iter().sum();
         let fork_months = d.fork_days as f64 / 30.0;
         let state_bytes = serde_json::to_vec(st).map(|v| v.len()).unwrap_or(0);
@@ -170,9 +185,13 @@ pub fn run(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, Stri
             "worldgen_ms": worldgen_ms,
             "scan_ms": scan_ms,
             "begin_ms": begin_ms,
+            "scan_slices": slice_ms.len(),
+            "scan_slice_ms_max": slice_ms.iter().copied().fold(0.0, f64::max),
+            "scan_frames_tried": frames_tried,
             "forks": d.forks,
             "fork_ms_mean": r3(fork_total / forks),
-            "fork_ms_max": fork_ms.iter().copied().fold(0.0, f64::max),
+            "fork_slices": fork_ms.len(),
+            "fork_slice_ms_max": fork_ms.iter().copied().fold(0.0, f64::max),
             "fork_month_ms": r3(fork_total / fork_months.max(1.0)),
             "audition_ms": total_ms,
             "state_json_bytes": state_bytes,

@@ -14,7 +14,10 @@
 //! - **the first-beat guarantee**: in every drafted opening the player has
 //!   a beat of its arc on offer on turn 1 (16 small worlds and 3 medium);
 //! - the same seed and choice give the same game, through a save and a
-//!   replay of the run file; the run log keeps the scores.
+//!   replay of the run file; the run log keeps the scores;
+//! - the forward scan a slice a message (`audition::Scan`) is the one-shot
+//!   scan (16 small worlds and 3 medium), and the game the session begins
+//!   on the scan's world is the one `opening::open` makes.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 use mandate_protocol::*;
 use mandate_sim::Engine;
@@ -143,17 +146,30 @@ fn an_audition_leaves_the_game_and_every_view_as_they_were() {
 #[test]
 fn the_same_seed_gives_the_same_draft_made_once_and_the_fixture_is_the_engines() {
     let mut s = session(SEED);
-    // One fork a message: progress, then the draft.
+    // A slice a message (a month of the forward scan, a frame, a third of
+    // a fork): progress, the scan's months never going back, then the
+    // draft.
     let mut steps = 0;
+    let mut months = 0;
+    let mut scanned = false;
     let stepped = loop {
         steps += 1;
         match send(&mut s, 4, RequestBody::Query(QueryDto::DraftStep)) {
-            ResponseBody::DraftProgress(p) => assert!(p.done <= p.total, "{p:?}"),
+            ResponseBody::DraftProgress(p) => {
+                assert!(p.done <= p.total, "{p:?}");
+                assert!(!(scanned && p.scanning), "the scan came back: {p:?}");
+                scanned |= !p.scanning;
+                if p.scanning {
+                    assert!(p.months >= months, "{p:?}");
+                    months = p.months;
+                }
+            }
             ResponseBody::Draft(d) => break d,
             b => panic!("draft step: {b:?}"),
         }
-        assert!(steps < 100, "the audition never ends");
+        assert!(steps < 1_000, "the audition never ends");
     };
+    assert!(months > 0, "seed {SEED}: the scan never looked ahead");
     assert!(steps > 3, "the audition took {steps} messages");
     // A second query reads the draft made (one message, no fork played).
     let a = draft(&mut s);
@@ -366,6 +382,7 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
             *mix.entry(t.to_string()).or_insert(0) += 1;
         }
         let base = s.engine().unwrap();
+        let mut first_opened = None;
         for (i, a) in d.offered().enumerate() {
             openings += 1;
             let mut e = Engine::from_state(base.state().clone(), base.content_arc()).unwrap();
@@ -396,11 +413,21 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
             assert!(row.open_beats > 0, "{what}: nothing to do in it on turn 1");
             let sheet = arc_view(&e, run.0).unwrap();
             assert!(!sheet.beats.is_empty(), "{what}: its sheet lists no beat");
+            if i == 0 {
+                first_opened = Some(e.state_hash());
+            }
         }
-        // And through the wire: the first opening chosen.
+        // And through the wire: the first opening chosen. The session
+        // begins on the scan's world rather than advancing again: the
+        // same game, to the hash.
         if !d.openings.is_empty() {
             draft(&mut s);
             choose(&mut s, 0);
+            assert_eq!(
+                Some(s.engine().unwrap().state_hash()),
+                first_opened,
+                "seed {seed} ({size:?}): the game begun on the scan's world is not the one opened"
+            );
             let pocket = match send(&mut s, 6, RequestBody::Query(QueryDto::Pocket)) {
                 ResponseBody::Pocket(p) => p,
                 b => panic!("{b:?}"),
@@ -418,6 +445,132 @@ fn a_beat_on_turn_1_in_every_drafted_opening() {
     // Never fewer than two: 17 of 19 worlds draft three (2026-11-30).
     assert!(sizes[3] >= 15, "{sizes:?}");
     assert!(openings >= 16, "only {openings} openings in 19 worlds");
+}
+
+/// The forward scan as it was written before it was sliced (2026-11-30):
+/// one loop, in one worker message. Kept here as the reference the slices
+/// are held to: months ahead, candidates found, those kept with their
+/// arrivals, and the hash of the world the forks are taken from.
+type Kept = Vec<(audition::Candidate, opening::Arrival)>;
+
+fn one_shot_scan(
+    state: &mandate_sim::state::State,
+    content: &std::sync::Arc<mandate_content::ContentBundle>,
+    params: &Params,
+) -> (u32, usize, Kept, String) {
+    use mandate_sim::state::State;
+    fn templates<'a>(cs: impl Iterator<Item = &'a audition::Candidate>) -> usize {
+        let mut seen: Vec<&str> = Vec::new();
+        for c in cs {
+            if !seen.contains(&c.template.as_str()) {
+                seen.push(&c.template);
+            }
+        }
+        seen.len()
+    }
+    let mut base: Option<Engine> = None;
+    let mut months_ahead = 0;
+    type Best = (usize, u32, usize, Kept, Option<State>);
+    let mut best: Option<Best> = None;
+    let mut chosen: Option<Option<State>> = None;
+    let (found, kept) = loop {
+        let st = base.as_ref().map_or(state, |e| e.state());
+        let found = audition::scan(st, content, &params.recent);
+        let n = found.len();
+        let could = templates(audition::keep(found.clone(), params.candidates).iter());
+        let have = best.as_ref().map_or(0, |b| b.0);
+        let kept = if could >= params.draft || could > have {
+            audition::keep_with(found, params.candidates, |c| {
+                audition::arrival(st, content, c, &audition::Framed)
+            })
+        } else {
+            Vec::new()
+        };
+        let got = templates(kept.iter().map(|k| &k.0));
+        if got >= params.draft {
+            break (n, kept);
+        }
+        if got > have {
+            let world = base.as_ref().map(|e| e.state().clone());
+            best = Some((got, months_ahead, n, kept, world));
+        }
+        if months_ahead >= params.scan_months {
+            match best.take() {
+                Some((_, m, n, kept, world)) => {
+                    months_ahead = m;
+                    chosen = Some(world);
+                    break (n, kept);
+                }
+                None => break (n, Vec::new()),
+            }
+        }
+        let e =
+            base.get_or_insert_with(|| Engine::from_state(state.clone(), content.clone()).unwrap());
+        e.apply(mandate_sim::Command::AdvanceDays {
+            days: audition::SCAN_STEP_DAYS,
+        })
+        .unwrap();
+        months_ahead += 1;
+    };
+    let hash = match chosen {
+        Some(Some(world)) => world.hash(),
+        Some(None) => state.hash(),
+        None => base.map_or_else(|| state.hash(), |e| e.state_hash()),
+    };
+    (months_ahead, found, kept, hash)
+}
+
+/// The forward scan a slice a message is the one-shot scan, for every
+/// world the first-beat guarantee is checked on: the same months ahead,
+/// candidates, arrivals and world. A slice is at most `SCAN_SLICE` frames
+/// tried or months advanced (so a message is bounded), and frames that
+/// could not change the month's outcome are not tried; the forks after it
+/// are the audition's as before.
+#[test]
+fn the_sliced_scan_is_the_one_shot_scan() {
+    let worlds: Vec<(u64, WorldSizeDto)> = (1..=16)
+        .map(|s| (s, WorldSizeDto::Small))
+        .chain([11, 12, 13].map(|s| (s, WorldSizeDto::Medium)))
+        .collect();
+    let mut ahead = Vec::new();
+    let mut frames = Vec::new();
+    for (seed, size) in worlds {
+        let s = session_sized(seed, size);
+        let e = s.engine().unwrap();
+        let content = e.content_arc();
+        let params = Params::for_state(e.state());
+        let hash = e.state_hash();
+        let (months, found, kept, world) = one_shot_scan(e.state(), &content, &params);
+        let mut scan = audition::Scan::new(&content, params.clone());
+        let mut slices = 0u32;
+        while !scan.step(e.state()).unwrap() {
+            slices += 1;
+            assert!(slices < 10_000, "seed {seed}: the scan never ends");
+        }
+        let what = format!("seed {seed} ({size:?})");
+        // No slice did more than its share: every month to `months` was
+        // advanced, and every frame tried counted.
+        let units = months + scan.frames_tried();
+        assert!(
+            (slices + 1) * audition::SCAN_SLICE >= units,
+            "{what}: {slices} slices for {units} units"
+        );
+        frames.push(scan.frames_tried());
+        let a = scan.audition(e.state()).unwrap();
+        assert_eq!(a.months_ahead(), months, "{what}: months ahead");
+        assert_eq!(a.found(), found, "{what}: candidates found");
+        let got: Kept = a.kept().map(|(c, x)| (c.clone(), x.clone())).collect();
+        assert_eq!(got, kept, "{what}: candidates kept and their arrivals");
+        assert_eq!(
+            a.world().hash(),
+            world,
+            "{what}: the world the forks are taken from"
+        );
+        // Only read.
+        assert_eq!(e.state_hash(), hash, "{what}: the scan changed the game");
+        ahead.push(months);
+    }
+    eprintln!("months ahead: {ahead:?}; frames tried: {frames:?}");
 }
 
 fn save_of(s: &Session) -> Vec<u8> {

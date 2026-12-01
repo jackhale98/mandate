@@ -39,6 +39,7 @@ import type { SkipTargetDto } from "../engine/protocol/SkipTargetDto";
 import type { LegacyView } from "../engine/protocol/LegacyView";
 import type { AsksView } from "../engine/protocol/AsksView";
 import type { PromiseMenuView } from "../engine/protocol/PromiseMenuView";
+import type { DraftProgressView } from "../engine/protocol/DraftProgressView";
 import { findRoute, sameLocation } from "./routing";
 import type { RunModeDto } from "../engine/protocol/RunModeDto";
 import type { WorldSizeDto } from "../engine/protocol/WorldSizeDto";
@@ -230,8 +231,8 @@ interface GameState {
   progress: { stage: string; fraction: number } | null;
   /** The new game's draft, once auditioned (the engine's view: no score). */
   draft: DraftView | null;
-  /** The audition under way: forks played of those planned (one per worker message). */
-  draftProgress: { done: number; total: number } | null;
+  /** The audition under way: the forward scan (a slice per worker message), then forks played of those planned (one per message). */
+  draftProgress: DraftProgressView | null;
   /** The choices the draft's world was made with (another draft rerolls the seed only). */
   draftOpts: NewGameOpts | null;
   /** The draft's world seed (the engine's, from its overview): its towns' layouts are drawn from it. */
@@ -614,18 +615,34 @@ export const useGame = create<GameState>((set, get) => {
         const started = expectKind(body, "game_started");
         off();
         if (get().screen !== "draft" || get().draftOpts !== opts) return;
-        set({ busy: false, progress: null, draftSeed: started.seed, draftProgress: { done: 0, total: 0 } });
-        // One fork a message (the worker stays free between them), until the draft is made.
-        for (;;) {
-          if (get().screen !== "draft" || get().draftOpts !== opts) return;
-          const step = await engine().request({ kind: "query", payload: { type: "draft_step" } });
-          // Rerolled or left meanwhile: this world's draft is no longer wanted.
-          if (get().screen !== "draft" || get().draftOpts !== opts) return;
-          if (step.kind === "draft") {
-            set({ draft: step.payload, draftProgress: null });
-            break;
+        set({ busy: false, progress: null, draftSeed: started.seed, draftProgress: { done: 0, total: 0, scanning: true, months: 0 } });
+        // A slice of the forward scan or of a fork a message (each well under a second on a phone, so a
+        // reroll or a leave is answered soon), until the draft is made. Two are kept in flight: the worker
+        // starts the next slice while this thread handles the last, instead of waiting for it (a slow
+        // phone's main thread would leave the worker idle between a hundred-odd messages). A step after the
+        // draft is made reads it again; a reroll waits for one slice more.
+        const stepRequest = () => engine().request({ kind: "query", payload: { type: "draft_step" } });
+        const inFlight = [stepRequest(), stepRequest()];
+        try {
+          for (;;) {
+            const next = inFlight.shift();
+            if (!next) break;
+            const step = await next;
+            // Rerolled or left meanwhile: this world's draft is no longer wanted.
+            if (get().screen !== "draft" || get().draftOpts !== opts) return;
+            if (step.kind === "draft") {
+              set({ draft: step.payload, draftProgress: null });
+              break;
+            }
+            inFlight.push(stepRequest());
+            // Most slices of the forward scan change nothing shown: no render for those.
+            const p = expectKind(step, "draft_progress");
+            const was = get().draftProgress;
+            if (!was || was.done !== p.done || was.total !== p.total || was.scanning !== p.scanning || was.months !== p.months) set({ draftProgress: p });
           }
-          set({ draftProgress: expectKind(step, "draft_progress") });
+        } finally {
+          // Answers no longer wanted (the draft made, or this world left): never an unhandled rejection.
+          for (const r of inFlight) r.catch(() => undefined);
         }
       } catch (e) {
         set({ error: errText(e), screen: "title", draftOpts: null });

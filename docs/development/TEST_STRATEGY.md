@@ -196,7 +196,7 @@ When the bug is found, keep the report (or a smaller one that shows it) as a rep
 **The designer page's browser test is opt-in.** Run it with `MANDATE_DEV_E2E=1 npx playwright test e2e/designer.spec.ts`. CI skips it, because spawning Vite's dev server is unreliable on runners. The engine's explanations (`crates/mandate-cli/tests/explain.rs`) and the tree view (web unit tests) are covered in CI.
 
 ## Engine download size
-The game downloads and precaches one WASM engine (`web/src/engine/pkg/mandate_wasm_bg.wasm`, names stripped). **Budget: 9.25 MiB (9,699,328 bytes) raw**, enforced twice with the same number: the CI wasm job's "Engine size budget" step fails above it and prints raw and gzipped sizes (also in the job summary), and `maximumFileSizeToCacheInBytes` in `web/vite.config.ts` stops precaching anything larger. `scripts/build-wasm.sh` prints both sizes on every build. Raise the budget and the guard together, in a commit that says what grew and why it must ship.
+The game downloads and precaches one WASM engine (`web/src/engine/pkg/mandate_wasm_bg.wasm`, names stripped). **Budget: 10.25 MiB (10,747,904 bytes) raw** (9.25 MiB until 2026-12-01: see below), enforced twice with the same number: the CI wasm job's "Engine size budget" step fails above it and prints raw and gzipped sizes (also in the job summary), and `maximumFileSizeToCacheInBytes` in `web/vite.config.ts` stops precaching anything larger. `scripts/build-wasm.sh` prints both sizes on every build. Raise the budget and the guard together, in a commit that says what grew and why it must ship.
 
 Measured 2026-11-25 (M6_CHECKLIST note 28), gzip at level 9, turn time = one `end_turn` for seed 777, medium, 60 turns, in node:
 
@@ -208,6 +208,17 @@ Measured 2026-11-25 (M6_CHECKLIST note 28), gzip at level 9, turn time = one `en
 | `3` everywhere (rejected) | 11,888,016 | 3,242,129 | 70 ms | |
 | `wasm-opt -Os` after bindgen (rejected) | 9,226,659 | 2,581,956 | 113 ms | gzipped grows; a build tool more |
 | **Shipped:** content, save, protocol, wasm at `z`; sim, core, worldgen at `s` | **9,229,854** | **2,242,303** | 117 ms | views +4%, save load 410 to 305 ms |
+
+Re-measured 2026-12-01, when the size pass was merged onto five days of features built without it (the draft as front pages, interiors, the town calendar and more; the embedded pack's text alone grew from 875 KB to 1,168 KB). The budget was raised to 10.25 MiB with the precache guard, keeping about the headroom it had; nothing was cut. The audition is timed in Node (`draft_step` messages to the draft, seed 3 small and 11 medium, three runs each on a loaded machine):
+
+| Build | Raw | Gzipped | Audition, seed 3 / 11 | Engine start |
+|---|---|---|---|---|
+| Before the merge and the sliced scan (all `s`, validator in) | 11,815,797 | 2,885,747 | 2.41 s / 4.07 s | 350–500 ms |
+| All `s`, validator out | 11,239,950 | 2,719,908 | 2.43 s / 3.94 s | 80–90 ms |
+| content, save, protocol at `z` | 10,415,572 | 2,569,509 | 2.41 s / 4.13 s | 80 ms |
+| **Shipped:** content, save, protocol, wasm at `z` | **10,353,769** | **2,551,388** | 2.56 s / 4.12 s | 80 ms |
+
+`z` costs the audition about 5% or less (within the machine's noise for the medium world), so all four crates stay at `z`.
 
 What the size is made of (twiggy on a build that keeps names): serde deserialisation is about half of the code (4.4 MB: content read from the embedded JSONC, saves, commands; internally tagged enums add a second, format-independent copy for the types under them), the embedded pack's text is 1.2 MB of data, stable sorts about 0.6 MB (one driftsort per element type and comparator), serialisation 0.4 MB, the simulation itself under 1 MB. No lab, grader, audit, calibration, doctor or bot code reaches the game's build: those live in `mandate-cli`, `mandate_sim::explain` is behind `explain` and the dev queries behind `dev-tools`. The shipped engine loads the embedded pack with `mandate_content::load_trusted` (no `validate_bundle`; `content validate` and the tests check those bytes); a `dev-tools` build validates.
 

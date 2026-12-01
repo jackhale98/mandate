@@ -124,7 +124,7 @@ describe("the draft as front pages", () => {
 
   it("while the engine auditions, the sheets land one by one as its forks are played, and no opening shows", () => {
     const landed = (done: number, total: number) => {
-      setup({ draft: null, draftProgress: { done, total } });
+      setup({ draft: null, draftProgress: { done, total, scanning: false, months: 0 } });
       const { unmount } = render(<Draft />);
       const status = screen.getByTestId("draft-progress");
       expect(status.textContent).toContain(tr.t("progress-draft"));
@@ -145,5 +145,18 @@ describe("the draft as front pages", () => {
     // One at a time, never back.
     counts.slice(1).forEach((c, i) => expect(c - (counts[i] ?? 0)).toBeGreaterThanOrEqual(0));
     expect(new Set(counts).size).toBe(4);
+  });
+
+  it("while the engine reads the world ahead, the bar runs without a value and no sheet has landed", () => {
+    setup({ draft: null, draftProgress: { done: 0, total: 0, scanning: true, months: 7 } });
+    render(<Draft />);
+    const status = screen.getByTestId("draft-progress");
+    expect(status.textContent).toContain(tr.t("progress-draft"));
+    expect(status.dataset.scanning).toBe("1");
+    expect(status.dataset.months).toBe("7");
+    // Indeterminate: no value attribute, so the browser animates it.
+    expect(within(status).getByRole("progressbar").hasAttribute("value")).toBe(false);
+    expect(within(screen.getByTestId("press-sheets")).getAllByRole("listitem", { hidden: true }).map((s) => s.dataset.landed)).toEqual(["0", "0", "0"]);
+    expect(screen.queryByTestId("draft-opening")).toBeNull();
   });
 });

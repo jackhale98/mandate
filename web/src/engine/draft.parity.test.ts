@@ -32,7 +32,7 @@ describe.skipIf(!built)("the draft through the engine (WASM build)", () => {
     };
     send({ kind: "new_game", payload: { seed: SEED, size: "small", scenario: null, storyteller: null, local_knowledge: false, recent_openings: [] } });
     const hash = s.stateHash();
-    // One fork a message, as the draft screen asks for it; timed (STAGED_ARCS §6.8).
+    // A slice of the scan or of a fork a message, as the draft screen asks for it; timed (STAGED_ARCS §6.8, §15 row 10).
     const t0 = performance.now();
     let steps = 0;
     let draft: DraftView | null = null;

@@ -349,6 +349,12 @@ impl Engine {
         &self.state
     }
 
+    /// The state, the engine dropped (a copy of the world done with, as
+    /// the audition's forward scan is: no clone).
+    pub fn into_state(self) -> State {
+        self.state
+    }
+
     pub fn content(&self) -> &ContentBundle {
         &self.content
     }

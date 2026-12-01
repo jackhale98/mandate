@@ -2,6 +2,8 @@
 
 /**
  * The audition under way (`QueryDto::DraftStep`): forks played of those
- * planned. The total grows once the second pass is planned.
+ * planned. The total grows once the second pass is planned. While the
+ * forward scan runs (`scanning`) no fork is planned yet: `months` is how
+ * far ahead it has looked.
  */
-export type DraftProgressView = { done: number, total: number, };
+export type DraftProgressView = { done: number, total: number, scanning: boolean, months: number, };

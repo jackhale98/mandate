@@ -130,12 +130,16 @@ pub struct DraftView {
 }
 
 /// The audition under way (`QueryDto::DraftStep`): forks played of those
-/// planned. The total grows once the second pass is planned.
+/// planned. The total grows once the second pass is planned. While the
+/// forward scan runs (`scanning`) no fork is planned yet: `months` is how
+/// far ahead it has looked.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct DraftProgressView {
     pub done: u32,
     pub total: u32,
+    pub scanning: bool,
+    pub months: u32,
 }
 
 fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
