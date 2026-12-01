@@ -33,7 +33,8 @@
 .pp-opt-lines { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pp-opt-l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .pp-opt-l1 strong { min-width: 0; overflow-wrap: anywhere; }
-.pp-opt-l1 .num { white-space: nowrap; font-size: 0.88rem; }
+/* The figures take their own line when the name leaves no room; "Raises … · costs … a year to run" wraps, balanced, at 360 px rather than scroll sideways. */
+.pp-opt-l1 .num { min-width: 0; text-wrap: balance; font-size: 0.88rem; }
 .pp-opt-l3, .pp-opt-desc, .pp-opt-why { overflow-wrap: anywhere; }
 .pp-opt-why { color: var(--text); }
 

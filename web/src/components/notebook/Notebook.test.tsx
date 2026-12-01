@@ -24,7 +24,13 @@ const dir = path.join(
 const load = <T,>(name: string) =>
   JSON.parse(readFileSync(path.join(dir, `${name}.json`), "utf8")) as T;
 
-function setup(over: { notebook?: NotebookView; notebook_new?: number } = {}) {
+function setup(
+  over: {
+    notebook?: NotebookView;
+    notebook_new?: number;
+    people?: PeopleView;
+  } = {},
+) {
   const seeNotebook = vi.fn(() => Promise.resolve());
   const loadNotebook = vi.fn(() => Promise.resolve());
   const leaveNotebook = vi.fn();
@@ -41,7 +47,7 @@ function setup(over: { notebook?: NotebookView; notebook_new?: number } = {}) {
     busy: false,
     notebook: over.notebook ?? load<NotebookView>("notebook"),
     notebookFresh: [],
-    people: load<PeopleView>("people"),
+    people: over.people ?? load<PeopleView>("people"),
     pocket,
     town: load<TownPlacesView>("town"),
     notebookTab: "people",
@@ -109,8 +115,23 @@ describe("the Notebook", () => {
   });
 
   it("People: the engine's sections and order; who matters now open with why, the rest folded with what they hold counted", () => {
-    const { visit, openTalk, openCharacter } = setup();
-    const people = load<PeopleView>("people");
+    // A person who matters now and is only a name: the fixture world's,
+    // else its last such row read so (the note is the engine's sentence;
+    // the world moves whenever the engine's first weeks do).
+    const loaded = load<PeopleView>("people");
+    const nameOnly = { key: "know-person-name-only", args: {} };
+    const last = loaded.rows.map((r) => r.group === "now").lastIndexOf(true);
+    const people: PeopleView = loaded.rows.some(
+      (r) => r.note?.key === nameOnly.key,
+    )
+      ? loaded
+      : {
+          ...loaded,
+          rows: loaded.rows.map((r, i) =>
+            i === last ? { ...r, note: nameOnly } : r,
+          ),
+        };
+    const { visit, openTalk, openCharacter } = setup({ people });
     const now = within(
       screen.getByTestId("notebook-people-now"),
     ).getAllByTestId("notebook-person");
@@ -130,7 +151,10 @@ describe("the Notebook", () => {
     const first = now[0] as HTMLElement;
     expect(first.textContent).toContain(rows[0]?.name);
     // The stance as the fixture's row holds it (the world moves).
-    if (rows[0]) expect(first.textContent).toContain(stanceText(englishTranslator(), rows[0]));
+    if (rows[0])
+      expect(first.textContent).toContain(
+        stanceText(englishTranslator(), rows[0]),
+      );
     expect(first.textContent).toMatch(
       /Has asked you for something|An ask needs a word with them/,
     );
@@ -213,28 +237,50 @@ describe("the Notebook", () => {
       within(now)
         .getAllByRole("button")
         .map((b) => b.getAttribute("data-testid")),
-    ).toEqual(["spot-streets", "spot-community_centre"]);
+    ).toEqual(
+      // The fixture world's places that matter now, in the engine's order
+      // (the world moves whenever the engine's first weeks do).
+      load<TownPlacesView>("town")
+        .neighborhoods.flatMap((h) => h.spots)
+        .filter((s) => (s.now?.length ?? 0) > 0)
+        .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+        .map((s) => `spot-${s.location.kind_key}`),
+    );
     expect(now.textContent).toContain("There is something to do here");
     expect(within(now).getByTestId("you-are-here")).toBeTruthy();
     const hoods = screen.getAllByTestId("town-hood");
     const town = load<TownPlacesView>("town");
     expect(hoods).toHaveLength(town.neighborhoods.length);
-    const centre = hoods[0] as HTMLElement;
+    // A neighbourhood the player is not in is folded, with how many places;
+    // the one they are in is open (which is which is the fixture world's).
+    const away = town.neighborhoods.findIndex(
+      (h) => h.spots.length > 1 && !h.spots.some((s) => s.here),
+    );
+    expect(away).toBeGreaterThanOrEqual(0);
     expect(
-      within(centre).getByRole("button", { expanded: false }).textContent,
+      within(hoods[away] as HTMLElement).getByRole("button", {
+        expanded: false,
+      }).textContent,
     ).toContain(
-      `${town.neighborhoods[0]?.spots.length}, ${town.neighborhoods[0]?.spots.length} places`,
+      `${town.neighborhoods[away]?.spots.length}, ${town.neighborhoods[away]?.spots.length} places`,
     );
-    fireEvent.click(within(centre).getByRole("button", { expanded: false }));
-    fireEvent.click(
-      within(screen.getAllByTestId("town-hood")[0] as HTMLElement).getByTestId(
-        "spot-town_hall",
-      ),
+    const centre = hoods[0] as HTMLElement;
+    const folded = within(centre).queryByRole("button", { expanded: false });
+    if (town.neighborhoods[0]?.spots.some((s) => s.here))
+      expect(folded).toBeNull();
+    if (folded) fireEvent.click(folded);
+    // A place of the open neighbourhood (one the Now list does not already
+    // show) goes there.
+    const spot = (
+      screen.getAllByTestId("town-hood")[0] as HTMLElement
+    ).querySelector<HTMLElement>("[data-testid^='spot-']");
+    expect(spot).not.toBeNull();
+    fireEvent.click(spot as HTMLElement);
+    const kind = spot?.getAttribute("data-testid")?.slice("spot-".length);
+    const there = town.neighborhoods[0]?.spots.find(
+      (x) => x.location.kind_key === kind,
     );
-    const hall = town.neighborhoods[0]?.spots.find(
-      (x) => x.location.kind_key === "town_hall",
-    );
-    expect(visit).toHaveBeenCalledWith(hall?.location.location);
+    expect(visit).toHaveBeenCalledWith(there?.location.location);
     expectNoKnowledgeCount(document.body);
   });
 

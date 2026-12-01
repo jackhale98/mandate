@@ -308,6 +308,14 @@ fn law_behind(
     at: Jurisdiction,
     when: &[Condition],
 ) -> Option<EventId> {
+    // A treasury's step (DEC-115): its latest news, which names the bills
+    // that took the money.
+    if when.iter().any(|c| matches!(c, Condition::Fiscal { .. })) {
+        let found = fiscal_behind(log, at);
+        if found.is_some() {
+            return found;
+        }
+    }
     let m = at.municipality()?.0;
     let templates: Vec<&String> = when
         .iter()
@@ -333,6 +341,16 @@ fn law_behind(
         EventKind::PolicyEnacted { policy, .. } if laws.contains(policy) => Some(e.id),
         _ => None,
     })
+}
+
+/// A treasury's latest news at a jurisdiction (DEC-115), within two years.
+fn fiscal_behind(log: &crate::events::EventLog, at: Jurisdiction) -> Option<EventId> {
+    let last = log.iter().last()?.date;
+    log.iter()
+        .rev()
+        .take_while(|e| e.date.days_until(last) <= 730)
+        .find(|e| matches!(&e.kind, EventKind::Fiscal { at: x, .. } if *x == at))
+        .map(|e| e.id)
 }
 
 /// Enter a stage: its clock, its event with the facts as they are, its
@@ -822,9 +840,16 @@ fn root_event(
     raise: &[Condition],
     today: SimDate,
 ) -> Option<(EventId, SimDate)> {
-    let town = at.municipality()?.0;
     let mut all = Vec::new();
     mandate_content::condition::walk(raise, &mut all);
+    // A treasury's step (DEC-115): its latest news, any tier.
+    if all.iter().any(|c| matches!(c, Condition::Fiscal { .. }))
+        && let Some(id) = fiscal_behind(log, at)
+        && let Some(e) = log.get(id)
+    {
+        return Some((e.id, e.date));
+    }
+    let town = at.municipality()?.0;
     let mut best: Option<(EventId, SimDate)> = None;
     for c in all {
         // A plant's review (DEC-110): the latest step of one in the town

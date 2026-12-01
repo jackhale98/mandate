@@ -586,6 +586,11 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::FactDiscoverable { .. }
         | K::InterestRateMove { .. }
         | K::StoryDevelopment { .. } => Salience::Trace,
+        // A budget year's news is routine; a step down the ladder is not.
+        K::Fiscal {
+            news: crate::finance::FiscalNews::Budget,
+            ..
+        } => Salience::Routine,
         K::CommodityShock { .. }
         | K::IndustryShock { .. }
         | K::PlantShortTime { .. }
@@ -630,6 +635,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ArcStage { .. }
         | K::ArcEnded { .. }
         | K::ArcExchangeEnded { .. }
+        | K::Fiscal { .. }
         | K::AskResolved { .. } => Salience::Notable,
         K::GameStarted { .. }
         | K::HistoryBegan { .. }
@@ -716,6 +722,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::ArcExchange { .. } => "arc_exchange",
         K::ArcExchangeEnded { .. } => "arc_exchange_ended",
         K::Fault { .. } => "fault",
+        K::Fiscal { .. } => "fiscal",
     }
 }
 

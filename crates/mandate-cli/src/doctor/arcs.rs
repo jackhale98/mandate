@@ -129,8 +129,10 @@ fn reads_lever(cs: &[Condition], m: &Marks) -> bool {
             | Condition::BodySupport { .. }
             | Condition::LastRace { .. }
             // A plant's review, which relief on its margin pushes on; a
-            // debt paid, which a vote or another coin pays.
+            // debt paid, which a vote or another coin pays; a treasury's
+            // step, which a cut, a sale or a bailout climbs down (DEC-115).
             | Condition::Plant { slot: Some(_), .. }
+            | Condition::Fiscal { .. }
             | Condition::Favour { is: false, .. } => true,
             Condition::Any { of } => of.iter().any(|c| one(c, m)),
             _ => false,

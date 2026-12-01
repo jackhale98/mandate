@@ -909,6 +909,68 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
         | EventKind::ArcExchange { .. }
         | EventKind::ArcExchangeEnded { .. }
         | EventKind::ArcEnded { .. } => "event-arc-raised",
+        // A treasury's news (DEC-115): the place, the step and its sizes;
+        // the client words it. Who took over names the constitution's post.
+        EventKind::Fiscal {
+            at,
+            news,
+            step,
+            debt_pct,
+            rate_pct,
+            cut_pct,
+            gap_pct,
+            size_pct,
+            tipped,
+            removed,
+        } => {
+            use mandate_sim::finance::FiscalNews;
+            let st = engine.state();
+            put(
+                "place",
+                mandate_sim::arcs::cast::jurisdiction_name(&st.world, *at),
+            );
+            put("debt", debt_pct.to_string());
+            put("rate", rate_pct.to_string());
+            put("cut", cut_pct.to_string());
+            put("gap", gap_pct.to_string());
+            put("size", size_pct.to_string());
+            put("tipped", if *tipped { "yes" } else { "no" }.into());
+            put("removed", removed.len().to_string());
+            // Fluent selects on words: whether each part is there at all.
+            let any = |n: u32| if n > 0 { "yes" } else { "no" }.to_string();
+            put("rate_any", any(*rate_pct));
+            put("cut_any", any(*cut_pct));
+            put("gap_any", any(*gap_pct));
+            put("removed_any", any(removed.len() as u32));
+            let by = engine
+                .content()
+                .constitutions
+                .get(&st.meta.constitution)
+                .and_then(|c| {
+                    let x = c.tier(at.tier())?.insolvency.as_ref()?;
+                    c.post(&x.administrator)
+                        .map(|(_, p)| p.name_key().to_string())
+                })
+                .unwrap_or_default();
+            put("by_key", by);
+            match news {
+                FiscalNews::Budget => "event-fiscal-budget",
+                FiscalNews::Step => match step {
+                    mandate_content::FiscalStep::Sound => "event-fiscal-step-sound",
+                    mandate_content::FiscalStep::Underfunded => "event-fiscal-step-underfunded",
+                    mandate_content::FiscalStep::RatesUp => "event-fiscal-step-rates_up",
+                    mandate_content::FiscalStep::ServicesCut => "event-fiscal-step-services_cut",
+                    mandate_content::FiscalStep::Borrowing => "event-fiscal-step-borrowing",
+                    mandate_content::FiscalStep::Lenders => "event-fiscal-step-lenders",
+                    mandate_content::FiscalStep::Hole => "event-fiscal-step-hole",
+                    mandate_content::FiscalStep::Administered => "event-fiscal-administered",
+                },
+                FiscalNews::Shock => "event-fiscal-shock",
+                FiscalNews::Sale => "event-fiscal-sale",
+                FiscalNews::Bailout => "event-fiscal-bailout",
+                FiscalNews::Administered => "event-fiscal-administered",
+            }
+        }
         EventKind::NationalBudget {
             year,
             balance,

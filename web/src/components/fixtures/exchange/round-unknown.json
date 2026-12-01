@@ -145,7 +145,7 @@
   },
   "days_left": 14,
   "other": {
-    "id": 758,
+    "id": 755,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -156,7 +156,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1269,
+    "id": 1259,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -167,7 +167,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1271,
+    "id": 1261,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -243,7 +243,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 758,
+      "id": 755,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -594,7 +594,7 @@
           "points": null
         }
       ],
-      "event": 2401
+      "event": 3090
     }
   ],
   "result": null

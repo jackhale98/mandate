@@ -45,6 +45,34 @@
       "per_ratio": 0.02,
       "max_extra": 0.06,
     },
+    // How a treasury pays for more than it takes, and how it breaks
+    // (DEC-115; finance::new_budget_year, finance::ladder). Shares of the
+    // yearly budget. Every number is a placeholder until the M6 tuning pass
+    // (docs/development/TUNING_QUEUE.md).
+    "fiscal": {
+      "contingency": 0.03,                  // a new law's room beyond last year's surplus
+      "programme_cap": 0.5,                 // programmes funded in full up to this share; beyond, pro rata
+      "reserve": 0.03,                      // cash kept before surplus repays debt
+      "reserve_cap": 0.15,                  // cash beyond this, with no debt, is handed back through the rate
+      "drawdown": 0.5,                      // and a budget with a gap plans to spend this share of it first
+      "paydown": 0.05,                      // share of debt the budget plans to repay a year
+      "cut_step": 0.05,                     // the most a budget year cuts services
+      "service_floor": 0.9,                 // and never below this share of what they should be: past it, borrow
+      "rate_share": 0.5,                    // a shortfall raises the rate by this share of it,
+      "rate_step": 0.03,                    // at most this much a year (× the rate),
+      "rate_cap": 0.025,                    // never above this rate
+      "watch": 0.2,                         // debt over budget from which rising debt is a warning
+      "lenders": 0.002,                     // spread over the tier's own: lenders charge more
+      "insolvent": 1.0,                     // debt over budget at which lenders stop: the tier above takes over
+      "shock_per_damage": 10.0,             // a disaster's bill per unit of homes damaged (0.02: a severe flood, no wall)
+      "shock_cap": 0.3,                     // the most one shock adds (under the hole's 0.4: luck never topples a sound town)
+      "sale": 0.1,                          // an asset sold repays this much debt
+      "bailout": 0.5,                       // the tier above takes this share of the debt,
+      "bailout_hold": 0.9,                  // and holds the next budget at this
+      "administered_hold": 0.85,            // an administrator holds each budget at this
+      "administered_debt": 0.5,             // and takes over this share of the debt
+      "administered_programmes": 0.1,       // and funds programmes only up to this share of the budget
+    },
     // A law's ledger (audit fix 5): direct counts are exact; "added" entries
     // are the direct count × these coefficients, the same for every template
     // (measured on twins by `audit readability`).

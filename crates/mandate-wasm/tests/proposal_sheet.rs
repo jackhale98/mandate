@@ -240,3 +240,48 @@ fn fixtures_are_views_the_engine_made() {
         assert!(hf.axes.is_empty() && hf.proposal.level == KnowledgeLevelDto::Heard);
     }
 }
+
+/// The sheet shows how much of the bill this year's budget can fund
+/// (DEC-115): the share is finance's own first-year rule, and with little
+/// room left the rest is said to be paid, by the rule as it stands.
+#[test]
+fn the_sheet_shows_the_budget_room() {
+    let (_, mut e, id) = world();
+    let v = preview(&e, id, Vec::new(), &[]);
+    let cost = &v.impact.as_ref().expect("an estimate").cost;
+    let room = cost.room.as_ref().expect("a bill that costs the budget");
+    assert_eq!(room.funded_pct, cost.funded_first_pct, "shown = done");
+    assert!(room.needs > 0.0 && room.funded <= room.needs + 1e-6);
+    assert_eq!(room.gap_key.is_some(), room.paid_by.is_some());
+    // A year that left nothing over: only the contingency is room, and the
+    // package at its largest asks for more than that.
+    let town = e.state().player.as_ref().unwrap().home();
+    e.setup(|st| {
+        let t = &mut st.finance.local[town.index()];
+        t.last_year.revenue = t.budget_total();
+        t.last_year.interest = mandate_core::Money::ZERO;
+    });
+    let big: Vec<ParamValue> = v
+        .family
+        .as_ref()
+        .unwrap()
+        .param_defs
+        .iter()
+        .map(|p| ParamValue {
+            id: p.id.clone(),
+            value: p.max,
+        })
+        .collect();
+    let tight = preview(&e, id, Vec::new(), &big);
+    let cost = &tight.impact.as_ref().unwrap().cost;
+    let room = cost.room.as_ref().unwrap();
+    assert_eq!(room.funded_pct, cost.funded_first_pct);
+    if room.funded_pct < 100 {
+        assert_eq!(room.gap_key.as_deref(), Some("impact-room-gap"));
+        assert!(matches!(
+            room.paid_by.as_deref(),
+            Some("squeeze" | "rates" | "borrowing")
+        ));
+        assert!(room.unfunded > 0.0);
+    }
+}

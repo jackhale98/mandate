@@ -48,7 +48,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// `plant_reviewed` event.
 /// v36: the first batch of new worries (DEC-106): each town's moves over
 /// the last year and each class's real income.
-pub const SAVE_FORMAT_VERSION: u16 = 36;
+/// v37: the town can break (DEC-115): a treasury's strain (its step on the
+/// fiscal ladder, what its last budget year did, a takeover by the tier
+/// above), `fiscal` events, and treasury changes another domain asked for.
+pub const SAVE_FORMAT_VERSION: u16 = 37;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -300,6 +303,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The first batch of new worries (DEC-106): the previous format to
         // the next (the step names no version).
         (35, worry_signals),
+        // The town can break (DEC-115): a treasury's strain is new and
+        // optional (an older treasury reads as sound); the previous format
+        // to the next (the step names no version).
+        (36, fiscal_strain),
     ];
     let mut value = value;
     let mut v = from;
@@ -1145,6 +1152,11 @@ fn plant_review(value: serde_json::Value) -> Result<serde_json::Value, SaveError
 /// a year of them is kept; the worries themselves are derived and
 /// recomputed on load for the new registry.
 fn worry_signals(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v36 → v37 (DEC-115): nothing to carry; every new field defaults.
+fn fiscal_strain(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

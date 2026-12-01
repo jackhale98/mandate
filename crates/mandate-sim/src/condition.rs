@@ -1123,6 +1123,30 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             );
             true
         }
+        C::Fiscal { from, to, min, max } => {
+            let Some(at) = cx.at else { return false };
+            let fin = v.r.finance();
+            let Some(t) = crate::finance::treasury(fin, at) else {
+                return false;
+            };
+            let step = t.strain.step;
+            let stress = t.stress();
+            if from.is_some_and(|x| step < x)
+                || to.is_some_and(|x| step > x)
+                || !in_range(stress, *min, *max)
+            {
+                return false;
+            }
+            let pct = |x: f64| ((x * 100.0).max(0.0).round() as u64).to_string();
+            let spread = crate::finance::extra_spread(&content.economy.borrowing, t);
+            args.insert("step".into(), step.key().into());
+            args.insert("debt".into(), pct(stress));
+            args.insert("spread".into(), pct(spread * 100.0));
+            args.insert("rate".into(), pct(t.strain.rate_rise));
+            args.insert("cut".into(), pct(t.strain.cut));
+            args.insert("laws".into(), t.strain.culprits.len().to_string());
+            true
+        }
         C::BodyMajority { power, share, is } => {
             let Some(at) = cx.at else { return false };
             let holders = crate::arcs::cast::power_holders(v, at, *power);

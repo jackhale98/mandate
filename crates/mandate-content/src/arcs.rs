@@ -528,6 +528,10 @@ pub enum ArcEffect {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         category: Option<crate::types::BudgetCategory>,
     },
+    /// A lever on the treasury of the arc's jurisdiction (DEC-115): an
+    /// asset sold, or a bailout with strings (finance applies, at the
+    /// price `economy.fiscal` sets).
+    Treasury { act: crate::types::TreasuryAct },
     /// The run's own heat.
     Heat { delta: f32 },
     /// The player learns of a cast person, or of the worries of a cast
@@ -569,6 +573,7 @@ impl ArcEffect {
             ArcEffect::Record { .. }
             | ArcEffect::Standing { .. }
             | ArcEffect::Budget { .. }
+            | ArcEffect::Treasury { .. }
             | ArcEffect::Heat { .. } => Vec::new(),
         }
     }
@@ -595,6 +600,7 @@ impl ArcEffect {
             ArcEffect::Recovery { .. } => "recovery",
             ArcEffect::Displacement { .. } => "displacement",
             ArcEffect::Budget { .. } => "budget",
+            ArcEffect::Treasury { .. } => "treasury",
             ArcEffect::Heat { .. } => "heat",
             ArcEffect::Learn { .. } => "learn",
             ArcEffect::PlantRelief { .. } => "plant_relief",
@@ -1094,6 +1100,7 @@ impl Checker<'_> {
                 ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
                 | ArcEffect::Displacement { .. }
+                | ArcEffect::Treasury { .. }
                 | ArcEffect::PlaceState { .. } => false,
             };
             if bad {
@@ -1257,6 +1264,7 @@ pub fn unread_scenes(b: &ContentBundle) -> Vec<(&str, String)> {
                         | ArcEffect::PlantRelief { .. }
                         | ArcEffect::Displacement { .. }
                         | ArcEffect::Budget { .. }
+                        | ArcEffect::Treasury { .. }
                 )
             });
             // A room that is the race's voters moves the race itself,

@@ -781,6 +781,29 @@ pub(crate) fn entry_line(
         }
         LegacyKind::RemovedFromOffice { .. } => "legacy-removed",
         LegacyKind::Deselected => "legacy-deselected",
+        // The tier above took over a jurisdiction the player served
+        // (DEC-115): the place and the post that stepped in (its
+        // constitution name key).
+        LegacyKind::Administered { at, removed, by } => {
+            let st = engine.state();
+            args.insert(
+                "place".into(),
+                mandate_sim::arcs::cast::jurisdiction_name(&st.world, *at),
+            );
+            let by_key = engine
+                .content()
+                .constitutions
+                .get(&st.meta.constitution)
+                .and_then(|c| c.post(by))
+                .map(|(_, p)| p.name_key().to_string())
+                .unwrap_or_default();
+            args.insert("by_key".into(), by_key);
+            if *removed {
+                "legacy-administered-removed"
+            } else {
+                "legacy-administered"
+            }
+        }
         LegacyKind::Imprisoned { years } => {
             args.insert("years".into(), years.to_string());
             "legacy-imprisoned"

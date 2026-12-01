@@ -53,6 +53,12 @@ pub fn play_turn_from(e: &mut Engine, content: &ContentBundle, strategy: &str, s
         }
         return;
     }
+    if FISCAL.contains(&strategy) {
+        if e.state().player.as_ref().is_some_and(|p| p.status.active()) {
+            fiscal_turn(e, content, strategy);
+        }
+        return;
+    }
     answer_decisions(e, content, strategy);
     if e.state()
         .player

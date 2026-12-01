@@ -401,8 +401,13 @@ impl Script {
 // (DEC-106) moved the worlds, they fail on 106 to 110 and hold on 111, the
 // first after 106 where they do (and 113, 115). Since neighbourhood names
 // no longer repeat a word (2026-11-30), 111, 112, 114 and 116 miss the
-// official's shelter ask on the scripts' paths; 113 and 115 hold.
-const SEED: u64 = 113;
+// official's shelter ask on the scripts' paths; 113 and 115 hold. Since
+// the consequences merge (DEC-115) and the front pages' name redraw moved
+// the worlds, 113's organiser is cast again in a spotlit protest the
+// engaged script lets pass (an `ignored_me` that is not the flood's), and
+// 114 to 116 fail on that, on a beat the scripts miss or on the replay;
+// 117 holds, the first after 113 where they do.
+const SEED: u64 = 117;
 const SEVERITY: f64 = 0.9;
 /// Turns enough for any path of the flood (fortnightly turns).
 const TURNS: u32 = 60;

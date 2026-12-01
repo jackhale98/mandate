@@ -270,6 +270,9 @@ pub struct ImpactInputs {
     /// The treasury's yearly budget, and its room for a new law this year.
     pub budget: f64,
     pub room: f64,
+    /// Where the treasury stands on the fiscal ladder (DEC-115; public:
+    /// rates raised and services cut are news).
+    pub step: crate::finance::Step,
     pub programmes: Vec<Programme>,
     /// The agency's competence (0..1).
     pub competence: f64,
@@ -337,7 +340,8 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         price_level: econ.national.price_level,
         inflation: econ.national.inflation,
         budget: treasury.budget_total().units() as f64,
-        room: crate::finance::room(treasury),
+        room: crate::finance::room(treasury, &content.economy.fiscal),
+        step: treasury.strain.step,
         programmes: fin
             .appropriations
             .iter()
@@ -401,6 +405,38 @@ pub struct Cost {
     /// dilutes them.
     pub funded_without: f64,
     pub paid_from: PaidFrom,
+    /// This year's room left for it after the programmes already paid
+    /// from the budget, and its yearly cost from the budget (less any
+    /// borrowed share): `funded_first` is the first over the second
+    /// (DEC-115: the proposal sheet shows both).
+    pub room_left: f64,
+    pub needs: f64,
+    /// How the part this year's budget cannot fund will be paid (none:
+    /// nothing is left unfunded).
+    pub rest_paid_by: Option<RestPaidBy>,
+}
+
+/// How the part of a bill this year's budget cannot fund is paid (DEC-115),
+/// by finance's own rules as they stand.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RestPaidBy {
+    /// It waits for the next budget, which funds every programme pro rata.
+    Squeeze,
+    /// The next budget: services are cut or the rates rise to make room.
+    RatesOrCuts,
+    /// Borrowed: the bill borrows by design, or the town has already cut
+    /// services to pay its programmes, so the rest adds to its debt.
+    Borrowing,
+}
+
+impl RestPaidBy {
+    pub fn key(self) -> &'static str {
+        match self {
+            RestPaidBy::Squeeze => "squeeze",
+            RestPaidBy::RatesOrCuts => "rates",
+            RestPaidBy::Borrowing => "borrowing",
+        }
+    }
 }
 
 /// When a bill takes effect, in months after enactment.
@@ -471,8 +507,9 @@ pub fn project(
         .map(|a| a.annual_cost * (1.0 - a.borrow_share))
         .sum();
     let funded_first = crate::finance::first_share(x.room, existing, needs);
-    let funded_later = crate::finance::capped_share(x.budget, full + needs);
-    let funded_without = crate::finance::capped_share(x.budget, full);
+    let cap = e.fiscal.programme_cap;
+    let funded_later = crate::finance::capped_share(cap, x.budget, full + needs);
+    let funded_without = crate::finance::capped_share(cap, x.budget, full);
     let turn = budget_step(x.date);
     let funded_at = |step: u32| -> f64 {
         if step <= 1 {
@@ -522,6 +559,21 @@ pub fn project(
         funded_later,
         funded_without,
         paid_from,
+        room_left: (x.room - existing).max(0.0),
+        needs,
+        // What this year's budget cannot fund: borrowed where the bill
+        // borrows or the town has already cut services to pay its
+        // programmes (the next gap goes to the lenders), else pro rata at
+        // the next budget, else the next budget's cuts or rates.
+        rest_paid_by: if needs <= 0.0 || funded_first >= 0.995 {
+            None
+        } else if borrow >= 0.5 || x.step >= crate::finance::Step::ServicesCut {
+            Some(RestPaidBy::Borrowing)
+        } else if funded_later < 0.995 {
+            Some(RestPaidBy::Squeeze)
+        } else {
+            Some(RestPaidBy::RatesOrCuts)
+        },
     };
 
     // The ramp and the ledger, month by month, as `implementation` does.
