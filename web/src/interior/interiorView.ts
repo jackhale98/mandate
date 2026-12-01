@@ -56,6 +56,8 @@ export interface InteriorViewOptions {
   /** The time of day now (minutes after midnight). */
   minutes: number;
   reducedMotion?: boolean;
+  /** Frame cap while someone walks or the light eases (default 0: every frame the display gives; the battery saver's 30). */
+  maxFps?: number;
   /** The canvas's accessible name. */
   label: string;
   /** Hotspots offered now (the engine's place view filtered the recipe's). */
@@ -128,6 +130,8 @@ export class InteriorView {
   private minutes: number;
   private ease: { from: number; to: number; t0: number; ms: number } | null = null;
   private raf = 0;
+  /** When the loop last ran a frame (the `maxFps` cap). */
+  private lastTick = 0;
   private last = 0;
   private dirty = true;
   private pausedFlag = false;
@@ -158,7 +162,7 @@ export class InteriorView {
     readonly container: HTMLElement,
     options: InteriorViewOptions,
   ) {
-    this.opts = options;
+    this.opts = { ...options };
     this.room = options.room;
     this.minutes = options.minutes;
     this.scene = new InteriorScene({ cols: this.room.cols, rows: this.room.rows, walk: this.room.walk, door: this.room.door });
@@ -795,8 +799,25 @@ export class InteriorView {
     this.raf = requestAnimationFrame((t) => this.tick(t));
   }
 
+  /** The battery saver changed: the frame cap from the next frame. */
+  setMaxFps(fps: number) {
+    this.opts.maxFps = fps;
+  }
+
+  /** Reduced motion changed (the Settings override, or the device's preference): no easing or bobbing from now. */
+  setReducedMotion(on: boolean) {
+    this.opts.reducedMotion = on;
+  }
+
   private tick(now: number) {
     this.raf = 0;
+    // The battery saver's cap: a frame too soon waits for the next vsync (time accrues).
+    const cap = this.opts.maxFps ?? 0;
+    if (cap > 0 && now - this.lastTick < 1000 / cap - 2) {
+      this.raf = requestAnimationFrame((t) => this.tick(t));
+      return;
+    }
+    this.lastTick = now;
     this.stats.ticks++;
     const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000));
     this.last = now;

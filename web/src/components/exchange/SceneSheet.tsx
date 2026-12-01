@@ -40,8 +40,8 @@ import { WhyButton } from "../why/WhyButton";
 import { arrows, chipName, groupName, landsText, leanText, optionName, pointsText, resultChange, say, shortNote } from "./sceneText";
 import { useScene, type Said } from "./sceneStore";
 import "./exchange.css";
+import { reducedMotion } from "../../state/settings";
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TYPE_STEP = 3;
 const TYPE_MS = 24;
 

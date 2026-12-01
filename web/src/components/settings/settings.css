@@ -1,0 +1,29 @@
+/* Settings and the first-run offer (DEC-088): modal dialogs over the title or the game. */
+.settings-backdrop { z-index: 20; }
+.settings, .quick-offer { max-width: 520px; }
+.settings h2, .quick-offer h2 { margin: 0; }
+.settings h2:focus { outline: none; }
+.settings h2:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.settings-intro { margin: 0 0 4px; }
+.settings-group { gap: 8px; }
+.settings-group > .hint { margin: 0; }
+
+/* A choice: the radio beside its name and help, the whole row a target (44 px at least). */
+.settings-choice {
+  display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer;
+}
+.settings-choice input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.settings-choice:focus-within { outline: 3px solid var(--info); outline-offset: 2px; }
+.settings-choice-on { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.settings-choice-text { display: flex; flex-direction: column; min-width: 0; }
+.settings-choice-name { font-weight: 600; }
+.settings-choice-text .hint { margin: 2px 0 0; }
+
+/* The offer: two large choices, walking first (the default). */
+.quick-offer { gap: 12px; }
+.quick-offer p { margin: 0; }
+.quick-offer-choices { display: flex; flex-direction: column; gap: 8px; }
+.quick-offer-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 10px 14px; text-align: left; }
+.quick-offer-help { font-weight: 400; font-size: 0.85rem; opacity: 0.85; }
+@media (min-width: 700px) { .quick-offer-choices { flex-direction: row; } .quick-offer-choice { flex: 1 1 0; } }

@@ -3,6 +3,8 @@ import { englishTranslator } from "../i18n/englishLocale";
 import type { SaveMetaDto } from "../engine/protocol/SaveMetaDto";
 import type { RunSummary } from "../persistence/saveStore";
 import { useGame } from "../state/gameStore";
+import { OFFERED_KEY, useSettings } from "../state/settings";
+import { QuickModeOffer } from "../components/settings/Settings";
 import { runWho, Title } from "./Title";
 
 const meta = (turn: number): SaveMetaDto => ({
@@ -21,6 +23,9 @@ function setup(runs: RunSummary[]) {
     { id: "teller.b", name_key: "ui-mode-story", desc_key: "ui-mode-story-help", default: true },
   ] as ReturnType<typeof useGame.getState>["storytellers"];
   useGame.setState({ tr: englishTranslator(), runs, busy: false, scenarios: [], storytellers, progress: null, fillRunNames, draftGame, newGame });
+  // Quick mode's first-run offer (DEC-088) was answered on this device; its own test asks for it.
+  localStorage.setItem(OFFERED_KEY, "1");
+  useSettings.setState({ localKnowledge: false, offer: null, open: false });
   return { fillRunNames, draftGame, newGame };
 }
 
@@ -60,6 +65,48 @@ describe("the title screen", () => {
     expect(draftGame).toHaveBeenLastCalledWith(expect.objectContaining({ size: "small", seed: "42" }));
     fireEvent.click(screen.getByRole("button", { name: tr.t("ui-start") }));
     expect(newGame).toHaveBeenLastCalledWith(expect.objectContaining({ size: "small", seed: "42" }));
+  });
+
+  it("the first career on a device asks how to get around (DEC-088), once; the answer is remembered and the career starts", () => {
+    const { draftGame, newGame } = setup([]);
+    localStorage.removeItem(OFFERED_KEY);
+    localStorage.removeItem("mandate.quickMode");
+    useGame.setState({ quickMode: false });
+    render(
+      <>
+        <Title />
+        <QuickModeOffer />
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-draft-start") }));
+    // Nothing starts until the question is answered.
+    expect(draftGame).not.toHaveBeenCalled();
+    const offer = screen.getByRole("dialog", { name: tr.t("ui-offer-title") });
+    expect(document.activeElement).toBe(within(offer).getByTestId("offer-walk"));
+    fireEvent.click(within(offer).getByTestId("offer-quick"));
+    expect(useGame.getState().quickMode).toBe(true);
+    expect(localStorage.getItem(OFFERED_KEY)).toBe("1");
+    expect(draftGame).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("quick-offer")).toBeNull();
+    // Never again: the next start goes straight in.
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-start") }));
+    expect(screen.queryByTestId("quick-offer")).toBeNull();
+    expect(newGame).toHaveBeenCalledTimes(1);
+  });
+
+  it("Settings' local knowledge is where the fold's checkbox starts; the checkbox still changes it for one career", () => {
+    const { draftGame } = setup([]);
+    useSettings.setState({ localKnowledge: true });
+    render(<Title />);
+    const box = screen.getByTestId("local-knowledge-toggle") as HTMLInputElement;
+    expect(box.checked).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-draft-start") }));
+    expect(draftGame).toHaveBeenLastCalledWith(expect.objectContaining({ localKnowledge: true }));
+    fireEvent.click(box);
+    fireEvent.click(screen.getByRole("button", { name: tr.t("ui-draft-start") }));
+    expect(draftGame).toHaveBeenLastCalledWith(expect.objectContaining({ localKnowledge: false }));
+    // The default itself is unchanged.
+    expect(useSettings.getState().localKnowledge).toBe(true);
   });
 
   it("with saves, the runs stay in view above the fold; Continue on the latest run is the primary action", () => {

@@ -151,7 +151,8 @@ export class TownRenderer {
   private readonly ny: number;
   private readonly make: CanvasFactory;
   private readonly maxChunks: number;
-  private readonly reducedMotion: boolean;
+  /** No bobbing (reduced motion); the hub view keeps it current. */
+  reducedMotion: boolean;
   private readonly now: () => number;
   private readonly ground: { mask: Uint8Array; variant: Uint8Array };
   /** Rows above a footprint that buildings may draw (the art's, at least the layout's roof row). */

@@ -18,4 +18,5 @@
 .interior-quick .interior-veil { animation: none; }
 @keyframes interior-in { from { opacity: 1; } to { opacity: 0; } }
 @keyframes interior-out { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .interior-veil { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .interior-veil { animation: none; } }
+:where(:root[data-motion="reduce"]) .interior-veil { animation: none; }

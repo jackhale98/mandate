@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type RefCallback, type RefObject } from "react";
 import { registerSheet } from "./sheetGestures";
+import { reducedMotion } from "../state/settings";
 
 /** Matches the `sheet-down` animation in styles.css. */
 const CLOSE_MS = 200;
 
-function reducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-}
 
 /**
  * Lets a sheet slide away before it unmounts: `requestClose` adds the closing

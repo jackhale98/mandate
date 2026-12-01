@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { RunModeDto } from "../../engine/protocol/RunModeDto";
 import type { WorldCodeCheckView } from "../../engine/protocol/WorldCodeCheckView";
 import { useGame } from "../../state/gameStore";
+import { useSettings } from "../../state/settings";
 import "./card.css";
 
 export function CodeStart({ mode }: { mode: RunModeDto }) {
@@ -13,6 +14,7 @@ export function CodeStart({ mode }: { mode: RunModeDto }) {
   const busy = useGame((s) => s.busy);
   const readCode = useGame((s) => s.readCode);
   const startFromCode = useGame((s) => s.startFromCode);
+  const beginCareer = useSettings((s) => s.beginCareer);
   const [code, setCode] = useState("");
   const [read, setRead] = useState<WorldCodeCheckView | null>(null);
   const w = read?.world ?? null;
@@ -58,7 +60,7 @@ export function CodeStart({ mode }: { mode: RunModeDto }) {
         <button type="button" className="btn" disabled={busy || !code.trim()} onClick={() => void check()} data-testid="code-read">
           {tr.t("ui-code-read")}
         </button>
-        <button type="button" className="btn btn-primary" disabled={busy || !w} onClick={() => w && void startFromCode(w.code, mode)} data-testid="code-begin">
+        <button type="button" className="btn btn-primary" disabled={busy || !w} onClick={() => w && beginCareer(() => void startFromCode(w.code, mode))} data-testid="code-begin">
           {tr.t("ui-code-begin")}
         </button>
       </div>

@@ -26,6 +26,7 @@ import { roomFor } from "./roomCache";
 import { setTalkStage, useTalkStage, type TalkStage } from "../components/talk/stage";
 import { keepLook, lookVariant } from "../components/portrait/look";
 import "./interior.css";
+import { powerProfile, reducedMotion, useSettings } from "../state/settings";
 
 /** What tests see (`window.__interior`). */
 interface InteriorProbe {
@@ -43,7 +44,6 @@ declare global {
   }
 }
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** The fade in and out, ms (matches interior.css). */
 export const FADE_MS = 220;
 /** After this, the staff thins to one of each (the evening). */
@@ -156,6 +156,8 @@ export function Interior() {
       pack,
       minutes,
       reducedMotion: reducedMotion(),
+      // The battery saver (Settings): fewer frames while someone walks.
+      maxFps: powerProfile().maxFps,
       label: tr.t("ui-interior-label", { place: placeLabel }),
       hotspots: latest.current.hotspots,
       hotspotLabel: (h) => tr.t(`interior-hotspot-${h.id}`),
@@ -204,11 +206,21 @@ export function Interior() {
   useEffect(() => {
     viewRef.current?.setMinutes(minutes, reducedMotion() ? 0 : easeMs);
   }, [minutes, easeMs, ready]);
+  // Settings changed with the room open: the battery saver and the motion setting apply from now.
+  const saver = useSettings((s) => s.batterySaver);
+  const motion = useSettings((s) => s.motion);
+  useEffect(() => {
+    viewRef.current?.setMaxFps(powerProfile(saver).maxFps);
+  }, [saver, ready]);
+  useEffect(() => {
+    viewRef.current?.setReducedMotion(reducedMotion());
+  }, [motion, ready]);
   // Nothing animates where nobody sees it (a conversation over a portrait covers the room too; framed in
   // the room, it shows the speakers instead).
   const sheetCovers = useSheetsCover(stageRef, [sheets, hot ? "hotspot" : ""].filter(Boolean).join(" "));
   const portrait = useTalkStage((s) => s.mode === "portrait");
-  const covered = modal || sheetCovers || hot !== null || portrait;
+  const settingsOpen = useSettings((s) => s.open);
+  const covered = modal || sheetCovers || hot !== null || portrait || settingsOpen;
   const coveredNow = useRef(covered);
   useEffect(() => {
     coveredNow.current = covered;

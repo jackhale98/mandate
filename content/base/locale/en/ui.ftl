@@ -373,6 +373,37 @@ ui-quick-mode-off = Quick mode: off
 ui-quick-mode-on = Quick mode: on
 ui-quick-mode-hint = In quick mode, going to a place opens its panel instead of walking into the building.
 
+## Settings (M6): how this device shows the game. Kept on this device; never part of a game.
+ui-settings = Settings
+ui-settings-intro = These choices are kept on this device. They change how the game looks and moves, never what happens in it.
+ui-settings-getting-around = Getting around
+ui-settings-walk = Walk the town
+ui-settings-walk-help = Walk the streets, go into buildings and talk to people face to face.
+ui-settings-quick = Quick mode (map and lists)
+ui-settings-quick-help = Going to a place opens its panel. No walking. Every action is still there.
+ui-settings-battery = Battery saver
+ui-settings-battery-help = Fewer people out in the street and fewer frames drawn. The street rests sooner when you stop touching it.
+ui-settings-motion = Motion
+ui-settings-motion-system = Follow this device
+ui-settings-motion-reduce = Reduce motion
+ui-settings-motion-full = Full motion
+ui-settings-motion-help = With reduced motion you arrive without the walk, sheets appear without sliding, and nothing bobs or fades slowly.
+ui-settings-motion-device = { $reduced ->
+    [yes] This device asks for reduced motion.
+   *[no] This device asks for full motion.
+}
+ui-settings-local = Start new careers with local knowledge
+ui-settings-local-help = Where "Start with local knowledge" begins under "Set up your country". You can still change it for each career.
+ui-settings-done = Done
+
+## The first-run offer (DEC-088): once, on the first career started on this device.
+ui-offer-title = How do you want to get around?
+ui-offer-body = Walk the town and go into buildings, or use the map and lists. Both reach everything. You can change this later in Settings.
+ui-offer-walk = Walk the town
+ui-offer-walk-help = Walk the streets and talk to people face to face.
+ui-offer-quick = Quick mode (map and lists)
+ui-offer-quick-help = Places open as panels. No walking.
+
 ## Daily routines (S1, DEC-031): parts of the day, and where people were seen
 day-part-morning = in the morning
 day-part-afternoon = in the afternoon

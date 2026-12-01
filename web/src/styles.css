@@ -173,7 +173,8 @@ h2 { font-size: 1.1rem; }
 @keyframes rung2 { 0%, 24% { opacity: 0.18; } 25%, 90% { opacity: 1; } 100% { opacity: 0.18; } }
 @keyframes rung3 { 0%, 44% { opacity: 0.18; } 45%, 90% { opacity: 1; } 100% { opacity: 0.18; } }
 @keyframes rung4 { 0%, 64% { opacity: 0.18; } 65%, 90% { opacity: 1; } 100% { opacity: 0.18; } }
-@media (prefers-reduced-motion: reduce) { .rung-1, .rung-2, .rung-3, .rung-4 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .rung-1, :where(:root:not([data-motion="full"])) .rung-2, :where(:root:not([data-motion="full"])) .rung-3, :where(:root:not([data-motion="full"])) .rung-4 { animation: none; } }
+:where(:root[data-motion="reduce"]) .rung-1, :where(:root[data-motion="reduce"]) .rung-2, :where(:root[data-motion="reduce"]) .rung-3, :where(:root[data-motion="reduce"]) .rung-4 { animation: none; }
 
 /* M1: tabs, map, sheets */
 .tabs { display: flex; gap: 4px; padding: 6px 16px 0; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -223,8 +224,9 @@ h2 { font-size: 1.1rem; }
 @media (min-width: 700px) { .modal { animation-name: modal-in; } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .sheet.sheet-closing, .sheet-scrim, .modal-backdrop, .modal { animation: none; }
+  :where(:root:not([data-motion="full"])) .sheet, :where(:root:not([data-motion="full"])) .sheet.sheet-closing, :where(:root:not([data-motion="full"])) .sheet-scrim, :where(:root:not([data-motion="full"])) .modal-backdrop, :where(:root:not([data-motion="full"])) .modal { animation: none; }
 }
+:where(:root[data-motion="reduce"]) .sheet, :where(:root[data-motion="reduce"]) .sheet.sheet-closing, :where(:root[data-motion="reduce"]) .sheet-scrim, :where(:root[data-motion="reduce"]) .modal-backdrop, :where(:root[data-motion="reduce"]) .modal { animation: none; }
 .sheet-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .sheet-body { display: flex; flex-direction: column; gap: 6px; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -429,7 +431,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .walking-track { position: relative; width: 100%; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
 .walking-dot { position: absolute; top: 0; left: 0; height: 100%; width: 30%; border-radius: 3px; background: var(--accent); animation: walk 0.6s ease-in-out forwards; }
 @keyframes walk { from { left: 0; } to { left: 70%; } }
-@media (prefers-reduced-motion: reduce) { .walking-dot { animation: none; left: 70%; } }
+@media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .walking-dot { animation: none; left: 70%; } }
+:where(:root[data-motion="reduce"]) .walking-dot { animation: none; left: 70%; }
 .sheet-head { position: sticky; top: -16px; z-index: 1; background: var(--surface); margin: -16px -16px 8px; padding: 16px 16px 8px; border-bottom: 1px solid var(--border); }
 .pocket { max-height: 85vh; }
 /* On a phone the pocket keeps one height (DEC-113): switching sides or tabs never makes it jump, and its menu has room. */
@@ -553,8 +556,12 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
   .sheet.pocket { box-shadow: -12px 0 32px rgba(0, 0, 0, 0.3); }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .sheet.pocket { animation-name: sheet-from-right; }
-  .sheet.pocket.sheet-closing { animation-name: sheet-to-right; }
+  :where(:root:not([data-motion="reduce"])) .sheet.pocket { animation-name: sheet-from-right; }
+  :where(:root:not([data-motion="reduce"])) .sheet.pocket.sheet-closing { animation-name: sheet-to-right; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  :where(:root[data-motion="full"]) .sheet.pocket { animation-name: sheet-from-right; }
+  :where(:root[data-motion="full"]) .sheet.pocket.sheet-closing { animation-name: sheet-to-right; }
 }
 /* With the Notebook open beside it, the pocket appears in place (a slide would carry the Notebook's panel along). */
 @media (min-width: 900px) {
@@ -662,7 +669,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
   .town-map-overlay-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .town-map-overlay-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-@media (prefers-reduced-motion: reduce) { .town-map-overlay { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .town-map-overlay { animation: none; } }
+:where(:root[data-motion="reduce"]) .town-map-overlay { animation: none; }
 
 /* The bar (DEC-088 main screen): the town map, the date and slots, the pocket, End turn. */
 .gamebar {
@@ -805,7 +813,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .turn-passage-quick, .turn-passage-quick.turn-passage-night { transition: none; animation: fade-in 120ms linear; }
 .turn-passage-quick.turn-passage-dawn { animation: fade-out 200ms linear forwards; }
 @keyframes fade-out { to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .turn-passage { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .turn-passage { transition: none; } }
+:where(:root[data-motion="reduce"]) .turn-passage { transition: none; }
 
 /* Legal links (LEGAL_GROUNDWORK.md): a link that looks like a button, and the fiction line under the title. */
 a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }

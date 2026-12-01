@@ -14,12 +14,12 @@ import { formatDay } from "../i18n/format";
 import type { Translator } from "../i18n/fluent";
 import { useGame, type Passage } from "../state/gameStore";
 import { Loader } from "./Brand";
+import { reducedMotion } from "../state/settings";
 
 /** Phase lengths, ms: [dusk, the least time to dawn from the start, dawn]; quick: reduced motion. */
 export const PASSAGE_MS = { dusk: 800, night: 1300, dawn: 800 };
 export const PASSAGE_QUICK_MS = { dusk: 120, night: 450, dawn: 200 };
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** How long the turn was, in words ("A week later"): the engine's `turn_days`, formatted. */
 export function passageSpan(tr: Translator, days: number): string {

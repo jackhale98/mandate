@@ -36,6 +36,7 @@ import { IdbPlanStore, TownPlanCache } from "../hub/townPlanCache";
 import type { Translator } from "../i18n/fluent";
 import { hoodLabel, placeIcon, placeName } from "../places/labels";
 import { useGame } from "../state/gameStore";
+import { reducedMotion } from "../state/settings";
 import { TownLayerList } from "./townmap/TownLayerList";
 import { TownLayerOverlay, type LayerFocus } from "./townmap/TownLayerOverlay";
 import { LayerLegend, PeopleList, PersonCard } from "./townmap/TownLayerPanel";
@@ -265,8 +266,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
     const canvas = canvasRef.current;
     const layer = layerRef.current;
     if (!wrap || !canvas || !layer) return;
-    const reducedMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const view = new TownMapView(wrap, canvas, layer, { scene, baked, reducedMotion, onActivate: (h) => activate.current(h), onFrame: () => frame.current() });
+    const view = new TownMapView(wrap, canvas, layer, { scene, baked, reducedMotion: reducedMotion(), onActivate: (h) => activate.current(h), onFrame: () => frame.current() });
     viewRef.current = view;
     window.__townMap = {
       timings: built.timings,
