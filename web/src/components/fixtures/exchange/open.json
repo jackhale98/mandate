@@ -195,7 +195,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 3,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -219,7 +219,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 3,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -243,7 +243,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 3,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
