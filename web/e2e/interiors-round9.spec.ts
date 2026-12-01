@@ -111,6 +111,12 @@ async function useHotspot(page: Page, info: TestInfo, id: string, tile: { x: num
     // so this happens on CI's fonts and not on others). Known label-crowding bug (M6_CHECKLIST, interiors follow-up):
     // until it is fixed, walk to the hotspot the way a tap does, and say so in the report.
     info.annotations.push({ type: "crowded-hotspot", description: `${id}: a name tag covered its tile; opened by walking to it` });
+    // The covered tap went to the person: close the conversation it opened first.
+    const talk = page.getByTestId("talk-layer");
+    if (await talk.count()) {
+      await page.keyboard.press("Escape");
+      await expect(talk).toHaveCount(0, { timeout: 10_000 });
+    }
     const walked = await page.evaluate((h) => (window as unknown as Probes).__interior?.view.walkToHotspot(h) ?? false, id);
     expect(walked, `the player can reach ${id}`).toBe(true);
     await expect(sheet).toHaveAttribute("data-hotspot", id, { timeout: 15_000 });
