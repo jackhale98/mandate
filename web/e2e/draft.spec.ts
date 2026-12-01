@@ -95,6 +95,8 @@ test("title → Begin a career → the presses → the papers → choose the sec
     expect(first.width / view.width).toBeLessThan(0.9);
     expect((await second.boundingBox())?.x ?? 0).toBeLessThan(view.width);
     expect((await papers.nth(2).boundingBox())?.x ?? 0).toBeGreaterThan(view.width);
+    // Each page fits what Safari shows of an iPhone 13 (664 px under its bars), so one scroll shows all of it.
+    for (const h of await papers.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(h).toBeLessThanOrEqual(664);
     const dots = page.getByTestId("paper-dots").getByRole("button");
     await expect(dots).toHaveCount(fixture.openings.length);
     await expect(dots.first()).toHaveAttribute("aria-current", "true");
