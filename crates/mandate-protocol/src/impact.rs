@@ -67,7 +67,9 @@ pub struct CostView {
     /// `impact-cost` (with `amount`, `share`) or `impact-cost-none`.
     pub key: String,
     /// `impact-paid-<paid_from>` (with `funded`, `borrowed`); none for a
-    /// bill that costs nothing.
+    /// bill that costs nothing, and none where this year's budget has no
+    /// room for it (`room.key` is `impact-room-none`): the room's line then
+    /// says how it is paid.
     pub paid_key: Option<String>,
     /// The money it brings in a year, in full (nominal): its fees and
     /// levies, and the property tax a change of the rate brings (below
@@ -360,6 +362,30 @@ pub fn impact_view(
 
     let c = &e.cost;
     let pct = |v: f64| mandate_core::math::round_half_away(v * 100.0).max(0.0) as u32;
+    // A bill whose own levy pays for it asks nothing of the budget.
+    let room: Option<BudgetRoomView> =
+        (c.needs > 0.0 && c.paid_from != mandate_sim::policy::impact::PaidFrom::Levy).then(|| {
+            let funded = c.needs * c.funded_first;
+            BudgetRoomView {
+                room: c.room_left,
+                needs: c.needs,
+                funded_pct: pct(c.funded_first),
+                funded,
+                unfunded: (c.needs - funded).max(0.0),
+                paid_by: c.rest_paid_by.map(|r| r.key().to_string()),
+                later_pct: pct(c.funded_later),
+                key: if c.funded_first > 0.005 {
+                    "impact-room"
+                } else {
+                    "impact-room-none"
+                }
+                .into(),
+                gap_key: c.rest_paid_by.map(|_| "impact-room-gap".to_string()),
+            }
+        });
+    let no_room = room
+        .as_ref()
+        .is_some_and(|r| r.key == "impact-room-none" && r.gap_key.is_some());
     let cost = CostView {
         yearly: c.yearly,
         budget_pct: round_sig(c.budget_share * 100.0, 2, false),
@@ -373,30 +399,12 @@ pub fn impact_view(
             "impact-cost-none"
         }
         .into(),
-        paid_key: (c.yearly > 0.0).then(|| format!("impact-paid-{}", c.paid_from.key())),
+        // With no room this year, the room's line says how the bill is paid
+        // ("the rest is borrowed"): the standing line gives way to it.
+        paid_key: (c.yearly > 0.0 && !no_room)
+            .then(|| format!("impact-paid-{}", c.paid_from.key())),
         raised: c.revenue + c.levy,
-        // A bill whose own levy pays for it asks nothing of the budget.
-        room: (c.needs > 0.0 && c.paid_from != mandate_sim::policy::impact::PaidFrom::Levy).then(
-            || {
-                let funded = c.needs * c.funded_first;
-                BudgetRoomView {
-                    room: c.room_left,
-                    needs: c.needs,
-                    funded_pct: pct(c.funded_first),
-                    funded,
-                    unfunded: (c.needs - funded).max(0.0),
-                    paid_by: c.rest_paid_by.map(|r| r.key().to_string()),
-                    later_pct: pct(c.funded_later),
-                    key: if c.funded_first > 0.005 {
-                        "impact-room"
-                    } else {
-                        "impact-room-none"
-                    }
-                    .into(),
-                    gap_key: c.rest_paid_by.map(|_| "impact-room-gap".to_string()),
-                }
-            },
-        ),
+        room,
     };
 
     let mut groups: Vec<GroupImpact> = Vec::new();

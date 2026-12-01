@@ -6,6 +6,21 @@
 .sheet.why-sheet { z-index: 12; }
 @media (max-width: 899px) { .sheet.why-sheet { max-height: 85vh; } }
 @media (min-width: 900px) { .why-sheet { max-height: none; } }
+/* On a wide screen it never covers the list it was opened from (whyModel `placeWhy`): opened from the screen's
+   main list, the list moves over beside it; from a sheet on the left, it sits to that sheet's right; from a
+   dialog with room only on its right, it docks on the right. */
+@media (min-width: 900px) {
+  .game:has(> .why-sheet.why-shift:not(.sheet-closing)) .game-body { padding-left: 416px; max-width: none; }
+  .sheet.why-sheet.why-at-beside { left: var(--why-left, 0px); border-left: 1px solid var(--border); }
+  .sheet.why-sheet.why-at-end { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--border); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.3); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .sheet.why-sheet.why-at-end { animation-name: sheet-from-right; }
+  .sheet.why-sheet.why-at-end.sheet-closing { animation-name: sheet-to-right; }
+  /* Beside a sheet it fades in and out: a slide from the left would cross that sheet. */
+  .sheet.why-sheet.why-at-beside { animation-name: fade-in; }
+  .sheet.why-sheet.why-at-beside.sheet-closing { animation-name: fade-out; }
+}
 .why-title { margin: 0; }
 .why-title:focus { outline: none; }
 .why-title:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }

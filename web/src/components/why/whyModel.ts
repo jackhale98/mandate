@@ -136,3 +136,34 @@ export function layoutWhy(tr: Translator, view: WhyView): WhyLayout {
     further: view.truncated && view.depth < view.max_depth,
   };
 }
+
+/** The panel's width on a wide screen (a sheet's, styles.css) and the gap kept beside it. */
+export const WHY_WIDTH = 400;
+const WIDE = 900;
+
+/** What the control that opened the panel sits in: the screen's main list, a sheet or a dialog (and its box), or nothing known. */
+export interface WhyOpener {
+  within: "main" | "sheet" | "modal" | null;
+  left: number;
+  right: number;
+}
+
+/**
+ * Where the panel sits on a wide screen, so the list it was opened from stays in view (M6 note 24):
+ * - `start`: on the left, as every sheet; `shift`: the screen's main list moves over beside it;
+ * - `beside`: to the right of a sheet docked on the left, at `left`;
+ * - `end`: on the right (a dialog in the middle with room only there).
+ * On a phone it is a bottom sheet over everything, as before.
+ */
+export type WhyPlace = { at: "start"; shift: boolean } | { at: "beside"; left: number } | { at: "end" };
+
+export function placeWhy(o: WhyOpener | null, viewport: number): WhyPlace {
+  if (!o || viewport < WIDE) return { at: "start", shift: false };
+  if (o.within === "main") return { at: "start", shift: true };
+  // Clear of it on the left already.
+  if (o.left >= WHY_WIDTH) return { at: "start", shift: false };
+  // A sheet docked on the left: beside it, where the screen has room.
+  if (o.within === "sheet" && o.left < 1 && o.right + WHY_WIDTH <= viewport) return { at: "beside", left: Math.round(o.right) };
+  if (viewport - o.right >= WHY_WIDTH) return { at: "end" };
+  return { at: "start", shift: false };
+}

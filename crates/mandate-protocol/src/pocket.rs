@@ -590,10 +590,13 @@ pub enum NeedTargetDto {
         beat: String,
     },
     /// A scene (`QueryDto::ArcExchange { arc, beat }`; `beat` is
-    /// `<stage>.<beat>`).
+    /// `<stage>.<beat>`), and where it is held (the scene's place, as the
+    /// engine bound it): a room lists it at its agenda hotspot (the hall
+    /// meeting at the lectern). `None` where it has no place.
     Scene {
         arc: u32,
         beat: String,
+        place: Option<crate::places::LocationDto>,
     },
 }
 
@@ -733,12 +736,13 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
         let Some(scene) = crate::exchange::scene_view(engine, arc, &beat) else {
             continue;
         };
+        let place = scene.place.as_ref().map(|l| l.location);
         push(
             NeedKind::Scene,
             arc,
             scene.title,
             last,
-            NeedTargetDto::Scene { arc, beat },
+            NeedTargetDto::Scene { arc, beat, place },
             Some(arc),
         );
     }

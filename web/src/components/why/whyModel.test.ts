@@ -1,7 +1,7 @@
 import type { CauseView } from "../../engine/protocol/CauseView";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { LINKS, PLAYER_ACTS, PRESSURES, PROCESSES, SHOCKS, closureFixture, everythingFixture, lawFixture, person } from "./fixture";
-import { layoutWhy, readingOrder, rootOf, stepText, type RootKind } from "./whyModel";
+import { layoutWhy, placeWhy, readingOrder, rootOf, stepText, type RootKind } from "./whyModel";
 
 const tr = englishTranslator();
 
@@ -135,5 +135,29 @@ describe("the Why panel's layout", () => {
     expect(named).not.toMatch(RAW);
     expect(named).toContain(tr.t("talk-concern-housing"));
     expect(named).not.toBe(rootOf(tr, { type: "pressure", pressure: "worry" })?.text);
+  });
+});
+
+describe("where the panel sits on a wide screen (M6 note 24)", () => {
+  it("keeps the main list in view: the list moves over beside the panel", () => {
+    expect(placeWhy({ within: "main", left: 260, right: 1020 }, 1280)).toEqual({ at: "start", shift: true });
+  });
+
+  it("sits beside a sheet docked on the left, and clear of one on the right", () => {
+    expect(placeWhy({ within: "sheet", left: 0, right: 400 }, 1280)).toEqual({ at: "beside", left: 400 });
+    // The pocket, docked on the right: the panel on the left covers none of it.
+    expect(placeWhy({ within: "sheet", left: 880, right: 1280 }, 1280)).toEqual({ at: "start", shift: false });
+  });
+
+  it("docks on the right of a dialog in the middle when only that side has room", () => {
+    expect(placeWhy({ within: "modal", left: 240, right: 800 }, 1280)).toEqual({ at: "end" });
+    // No room either side: as every sheet.
+    expect(placeWhy({ within: "modal", left: 200, right: 1080 }, 1280)).toEqual({ at: "start", shift: false });
+  });
+
+  it("is a bottom sheet over everything on a phone, and on the left when nothing is known", () => {
+    expect(placeWhy({ within: "main", left: 0, right: 390 }, 390)).toEqual({ at: "start", shift: false });
+    expect(placeWhy({ within: "sheet", left: 0, right: 400 }, 899)).toEqual({ at: "start", shift: false });
+    expect(placeWhy(null, 1280)).toEqual({ at: "start", shift: false });
   });
 });

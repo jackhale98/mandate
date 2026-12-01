@@ -3,7 +3,7 @@ import { composeInterior, interiorSeed, paletteData } from "../../../tools/pixel
 import { RECIPES } from "../../../tools/pixelkit/art/mandate/interiorsContent";
 import { recipeFor } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 import { playerSeat, retargetHotspots } from "./seat";
-import { tapTarget, TILE_PX } from "./tap";
+import { tagTapTarget, tapTarget, TILE_PX } from "./tap";
 
 const { palette, lightness } = paletteData();
 const recipe = recipeFor(RECIPES, "interior.council_chamber");
@@ -40,6 +40,17 @@ describe("a tap on your own desk in the chamber", () => {
     });
   }
 
+  it("gives a tag lying over your desk to the desk, unless its person sits beside it", () => {
+    const room = composeInterior(recipe, interiorSeed(1, 4), palette, lightness);
+    const ps = playerSeat(room);
+    if (!ps) throw new Error("player spot");
+    const hotspots = retargetHotspots(room, room.hotspots);
+    const far = { key: "c9", x: ps.seat.x, y: ps.seat.y + 3 };
+    const beside = { key: "c8", x: ps.seat.x + 1, y: ps.seat.y };
+    expect(tagTapTarget(room, hotspots, [far, beside], far, ps.seat.x * T + 8, ps.seat.y * T + 8)).toEqual({ kind: "hotspot", id: "vote" });
+    expect(tagTapTarget(room, hotspots, [far, beside], beside, ps.seat.x * T + 8, ps.seat.y * T + 8)).toEqual({ kind: "person", key: "c8" });
+  });
+
   it("leaves scenery staff alone and a person on the desk tile itself to talk to", () => {
     const room = composeInterior(recipe, interiorSeed(1, 4), palette, lightness);
     const ps = playerSeat(room);
@@ -48,5 +59,37 @@ describe("a tap on your own desk in the chamber", () => {
     const staff = { key: "x:clerk", x: ps.seat.x, y: ps.seat.y + 1, extra: true };
     expect(tapTarget(room, hotspots, [staff], ps.seat.x * T + 8, ps.seat.y * T + 12)).toEqual({ kind: "hotspot", id: "vote" });
     expect(tapTarget(room, hotspots, [staff], staff.x * T + 8, staff.y * T + 8)).toBeNull();
+  });
+});
+
+describe("a hotspot is always reachable by a tap (the party office's accounts)", () => {
+  const party = recipeFor(RECIPES, "interior.party_office");
+  if (!party) throw new Error("party office");
+  const room = composeInterior(party, interiorSeed(1, 9), palette, lightness);
+  const accounts = room.hotspots.find((h) => h.id === "accounts");
+  if (!accounts) throw new Error("accounts hotspot");
+  const files = room.spots.find((s) => s.id === "files");
+  const chair = room.spots.find((s) => s.id === "chair");
+  if (!files || !chair) throw new Error("spots");
+  const centre = { px: accounts.x * T + 8, py: accounts.y * T + 8 };
+
+  it("is the accounts' where someone standing in front reaches over them", () => {
+    // Someone at the cabinets' stand: their figure's box covers the cabinet's tile above it.
+    const there = { key: "c3", x: accounts.stand.x, y: accounts.stand.y };
+    expect(tapTarget(room, room.hotspots, [there], centre.px, centre.py)).toEqual({ kind: "hotspot", id: "accounts" });
+    // Their own tile is still theirs, and the back wall above the cabinets is the accounts' too.
+    expect(tapTarget(room, room.hotspots, [there], there.x * T + 8, there.y * T + 8)).toEqual({ kind: "person", key: "c3" });
+    expect(tapTarget(room, room.hotspots, [there], centre.px, -4)).toEqual({ kind: "hotspot", id: "accounts" });
+  });
+
+  it("is the accounts' where a name tag lies over them; the tag is its person's elsewhere", () => {
+    const visitor = { key: "c4", x: files.x, y: files.y };
+    expect(tagTapTarget(room, room.hotspots, [visitor], visitor, centre.px, centre.py)).toEqual({ kind: "hotspot", id: "accounts" });
+    expect(tagTapTarget(room, room.hotspots, [visitor], visitor, visitor.x * T + 8, (visitor.y - 1) * T + 8)).toEqual({ kind: "person", key: "c4" });
+    // The chair's tag over their own desk stays the chair's.
+    const head = { key: "c5", x: chair.x, y: chair.y };
+    const desk = room.hotspots.find((h) => h.id === "chairs_desk");
+    if (!desk) throw new Error("chair's desk");
+    expect(tagTapTarget(room, room.hotspots, [head], head, desk.x * T + 8, desk.y * T + 8)).toEqual({ kind: "person", key: "c5" });
   });
 });

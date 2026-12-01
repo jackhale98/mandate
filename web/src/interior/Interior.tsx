@@ -70,6 +70,7 @@ export function Interior() {
   const openPanel = useGame((s) => s.openPanel);
   const inCampaign = useGame((s) => s.campaign?.in_campaign ?? false);
   const fortnight = useGame((s) => s.pocket?.fortnight);
+  const needs = useGame((s) => s.pocket?.needs_you);
   const modal = useGame((s) => s.townMapOpen || s.electionNight);
   const sheets = useGame((s) => [s.pocketOpen && "pocket", s.openPlace !== null && "place", s.character !== null && "character", s.decision !== null && "decision", s.story !== null && "story", s.talk !== null && "talk"].filter(Boolean).join(" "));
   const stageRef = useRef<HTMLDivElement>(null);
@@ -106,7 +107,7 @@ export function Interior() {
 
   // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night); an agenda
   // hotspot also carries the place's visits, scenes and today's events here (./offers).
-  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [] }), [inCampaign, fortnight]);
+  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [], needs: needs ?? [] }), [inCampaign, fortnight, needs]);
   const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && offersSomething(hotspotOffers(h, v, ctx))) : []), [room, v, late, ctx]);
 
   // The player's own desk (the chamber): the one nearest the door along a clear aisle.

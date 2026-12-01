@@ -24,7 +24,7 @@ import type { Placement } from "./cast";
 import { RoomCrowd } from "./crowd";
 import { facingOf, InteriorScene, type Tile } from "./interiorScene";
 import { isSeatHotspot } from "./seat";
-import { tapTarget } from "./tap";
+import { tagTapTarget, tapTarget } from "./tap";
 import { bobTags, fillPersonTag, type PersonMarker } from "../hub/hubView";
 
 interface Point {
@@ -262,7 +262,7 @@ export class InteriorView {
         const key = p.key;
         el.addEventListener("click", (e) => {
           e.stopPropagation();
-          this.walkToPerson(key);
+          this.tapTag(key, e);
         });
         el.addEventListener("pointerdown", (e) => e.stopPropagation());
         this.layer.appendChild(el);
@@ -534,11 +534,31 @@ export class InteriorView {
     this.wake();
   }
 
+  /** A point of the stage (CSS pixels from its corner) in room pixels. */
+  private roomPoint(sx: number, sy: number) {
+    return { px: (sx * this.dpr - this.ox) / this.zoom, py: (sy * this.dpr - this.oy) / this.zoom };
+  }
+
+  /** A tap on someone's name tag: them, unless the tag lies over a hotspot they are not at (./tap). */
+  private tapTag(key: string, e: MouseEvent) {
+    const p = this.shown().find((x) => x.key === key);
+    // Activated without a pointer (a screen reader): the person.
+    if (!p || e.detail === 0) {
+      this.walkToPerson(key);
+      return;
+    }
+    const { fx, fy } = this.floor();
+    const r = this.container.getBoundingClientRect();
+    const { px, py } = this.roomPoint(e.clientX - r.left, e.clientY - r.top);
+    const hit = tagTapTarget(this.room, this.opts.hotspots, this.shown(), p, px - fx, py - fy);
+    if (hit?.kind === "hotspot") this.walkToHotspot(hit.id);
+    else this.walkToPerson(key);
+  }
+
   private tap(sx: number, sy: number) {
     const { fx, fy } = this.floor();
-    const px = (sx * this.dpr - this.ox) / this.zoom;
-    const py = (sy * this.dpr - this.oy) / this.zoom;
-    // Your own desk, or someone's figure (see ./tap: where a neighbour's figure reaches over your desk, the desk wins).
+    const { px, py } = this.roomPoint(sx, sy);
+    // A hotspot, or someone's figure (see ./tap: where a figure reaches over a hotspot's tiles, the hotspot wins).
     const hit = tapTarget(this.room, this.opts.hotspots, this.shown(), px - fx, py - fy);
     if (hit?.kind === "hotspot") {
       this.walkToHotspot(hit.id);
@@ -554,19 +574,6 @@ export class InteriorView {
     if (tx === this.room.door.x && ty >= this.room.door.y) {
       this.walkOut();
       return;
-    }
-    const h = this.opts.hotspots.find((x) => tx >= x.x && tx < x.x + x.w && ty >= x.y && ty < x.y + x.h);
-    if (h) {
-      this.walkToHotspot(h.id);
-      return;
-    }
-    // Things on the back wall (the notice board, the office door) count as the hotspot under them.
-    if (ty < 0) {
-      const w = this.opts.hotspots.find((x) => x.y === 0 && tx >= x.x && tx < x.x + x.w);
-      if (w) {
-        this.walkToHotspot(w.id);
-        return;
-      }
     }
     if (this.scene.inside(tx, ty) && this.scene.passable(tx, ty)) {
       this.scene.goTo({ x: tx, y: ty });
@@ -638,8 +645,9 @@ export class InteriorView {
     // Kept inside the view (a tag over someone at the wall would be cut off).
     const inX = (x: number, w: number) => Math.min(Math.max(x, w / 2 + 2), this.cssW - w / 2 - 2);
     // What the player stands by is always named. Then people's tags, front rows first; then each hotspot's
-    // marker where it is clear, named where the name crowds nothing. Whatever is left out is still tapped
-    // directly (a person, the thing on the wall).
+    // marker, always (drawn over a tag that crowds it: a hotspot is never hidden), named where the name
+    // crowds nothing. A tag left out is still tapped directly (the person); a tag over a hotspot's tiles
+    // gives the tap to the hotspot (./tap).
     const placed: Box[] = [];
     const people = this.shown()
       .filter((p) => this.tags.has(p.key))
@@ -669,12 +677,10 @@ export class InteriorView {
       el.classList.toggle("interior-spot-near", near);
       return [{ el, near, at: s, nx, dot: { x: s.x - 9, y: s.y - size.h, w: 18, h: size.h }, name: { x: nx - size.w / 2, y: s.y - size.h, w: size.w, h: size.h } }];
     });
-    const state = new Map<HTMLElement, "name" | "dot" | "none">();
+    const state = new Map<HTMLElement, "name" | "dot">();
     for (const sp of spots) {
-      const near = sp.near;
-      const shown = near || !placed.some((q) => hit(sp.dot, q));
-      state.set(sp.el, near ? "name" : shown ? "dot" : "none");
-      if (shown) placed.push(near ? sp.name : sp.dot);
+      state.set(sp.el, sp.near ? "name" : "dot");
+      placed.push(sp.near ? sp.name : sp.dot);
     }
     for (const sp of spots) {
       if (state.get(sp.el) !== "dot") continue;
@@ -688,7 +694,7 @@ export class InteriorView {
       const text = st === "name" ? (sp.el.dataset.name ?? "") : "•";
       if (sp.el.textContent !== text) sp.el.textContent = text;
       at(sp.el, st === "name" ? sp.nx : sp.at.x, sp.at.y);
-      sp.el.style.display = st === "none" ? "none" : "";
+      sp.el.style.display = "";
     }
     if (this.doorTag) {
       const s = this.toScreen(fx + this.room.door.x * T + 8, fy + this.room.rows * T);

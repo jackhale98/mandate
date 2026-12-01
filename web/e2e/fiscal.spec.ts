@@ -66,7 +66,8 @@ test("the proposal sheet says how much of the bill this year's budget can fund",
   page,
 }, info) => {
   test.setTimeout(180_000);
-  await startRun(page, seedFor("proposal_at_the_desk_and_the_mine"));
+  // A world whose desk has a proposal the budget pays for, six turns in (tests/seeds.json).
+  await startRun(page, seedFor("proposal_with_budget_room_at_the_desk"));
   await playTo(page, 6);
   const pocket = await showPlaces(page);
   await pocket.getByTestId("spot-town_hall").first().click();
@@ -94,6 +95,9 @@ test("the proposal sheet says how much of the bill this year's budget can fund",
     /^This year's budget (can fund \d+% of it|has no room left for it)/,
   );
   await expect(room).not.toContainText("⟦");
+  // With no room, the room's line says how it is paid and the standing line gives way to it.
+  if (/has no room left/.test((await room.textContent()) ?? ""))
+    await expect(sheet.getByTestId("impact-cost").first()).not.toContainText("Paid from the budget as it stands");
   if (SHOT && info.project.name === "phone") {
     await page.setViewportSize({ width: 390, height: 844 });
     await room.evaluate((el) => el.scrollIntoView({ block: "center" }));

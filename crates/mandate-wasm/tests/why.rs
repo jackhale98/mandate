@@ -281,6 +281,98 @@ fn diagnostics_are_never_shown() {
     assert!(why_view(&e, late.0, None).is_none());
 }
 
+/// The storyteller's news of an event is that event made known (M6 note
+/// 24): a chain that starts from the spotlight says the event's sentence
+/// once, with the event's own causes, and walks back from it as from the
+/// event.
+#[test]
+fn a_spotlit_event_is_said_once() {
+    use mandate_sim::narrative::{Fact, FactKind};
+    let mut e = world(2026);
+    let (mut first, mut second, mut news) = (EventId(0), EventId(0), EventId(0));
+    e.setup(|s| {
+        let date = s.calendar.date;
+        let flood = |severity_pct| EventKind::Disaster {
+            municipality: 0,
+            hazard: mandate_sim::environment::HazardKind::Flood,
+            severity_pct,
+        };
+        first = s
+            .events
+            .record(date, flood(30), Cause::Exogenous(Shock::Hazard));
+        second = s.events.record(
+            date,
+            flood(60),
+            Causes::from(Cause::Exogenous(Shock::Hazard)).and_event(Some(first), Link::Continues),
+        );
+        // The storyteller brings the second to the player's notice.
+        let fact = s.narrative.next_fact;
+        s.narrative.next_fact += 1;
+        s.narrative.facts.push(Fact {
+            id: fact,
+            date,
+            chapter: 0,
+            kind: FactKind::TownEvent { event: second },
+            actors: Vec::new(),
+            spotlit: true,
+            newsworthiness: 0.5,
+        });
+        news = s.events.record(
+            date,
+            EventKind::StoryDevelopment {
+                fact,
+                municipality: 0,
+            },
+            Causes::from(Cause::Process(Process::Director)).and_event(Some(second), Link::Revealed),
+        );
+    });
+    let line = |id: EventId| event_view(e.state().events.get(id).unwrap(), &e);
+    // The news reads as the event.
+    assert_eq!(line(news).text_key, line(second).text_key);
+    assert_eq!(line(news).args, line(second).args);
+    let v = why_view(&e, news.0, None).unwrap();
+    // Asked about the news: the event's sentence once, then what led to it.
+    let texts: Vec<(&str, &BTreeMap<String, String>)> = v
+        .chain
+        .iter()
+        .map(|s| (s.text_key.as_str(), &s.args))
+        .collect();
+    assert_eq!(v.chain.len(), 2, "{texts:?}");
+    let top = &v.chain[0];
+    assert_eq!(
+        (top.id, top.depth, top.kind.as_str()),
+        (news.0, 0, "disaster")
+    );
+    assert_eq!(top.args, line(second).args);
+    // Its causes are the event's: the hazard and the flood before; not the storyteller.
+    assert!(top.causes.contains(&CauseView::Exogenous {
+        shock: "hazard".into()
+    }));
+    assert!(top.causes.contains(&CauseView::Event {
+        event: first.0,
+        link: LinkDto::Continues,
+        in_chain: true,
+    }));
+    assert!(
+        !top.causes
+            .iter()
+            .any(|c| matches!(c, CauseView::Process { .. }))
+    );
+    let before = &v.chain[1];
+    assert_eq!(before.id, first.0);
+    assert_eq!(
+        before.led_to,
+        Some(WhyLinkView {
+            event: news.0,
+            link: LinkDto::Continues,
+        })
+    );
+    // Asked about the event itself, the chain is the same story.
+    let direct = why_view(&e, second.0, None).unwrap();
+    assert_eq!(direct.chain.len(), 2);
+    assert_eq!(direct.chain[0].text_key, top.text_key);
+}
+
 /// A hidden event is never a step, however many lie in a row: the walk
 /// passes through six of them to what is behind, and through a run longer
 /// than the walk's limit it stops and says so.
@@ -448,6 +540,62 @@ fn a_step_names_only_people_the_player_knows() {
         c,
         CauseView::Actor { person: Some(p) } if p.name == name
     )));
+}
+
+/// Being asked by someone is hearing of them (the knowledge ledger, M6
+/// note 24): the ask card names them, and the ask's "Why?" names its asker
+/// as their own choice instead of "someone you have not heard of".
+#[test]
+fn an_asker_is_someone_the_player_has_heard_of() {
+    use mandate_sim::asks::Asker;
+    use mandate_sim::player::knowledge::Subject;
+    let mut e = world(2026);
+    // A player who has heard of nobody yet.
+    e.setup(|s| {
+        let k = &mut s.player.as_mut().unwrap().knowledge;
+        k.lab_omniscient = false;
+        k.entries
+            .retain(|sub, _| !matches!(sub, Subject::Person { .. }));
+    });
+    let mut checked = 0;
+    for _ in 0..30 {
+        let from = last_id(&e);
+        e.apply(Command::EndTurn).unwrap();
+        let offered: Vec<(EventId, u32)> = e
+            .state()
+            .events
+            .after(from)
+            .iter()
+            .filter_map(|x| match x.kind {
+                EventKind::AskOffered { ask, .. } => Some((x.id, ask)),
+                _ => None,
+            })
+            .collect();
+        for (event, ask) in offered {
+            let a = e.state().asks.asks.iter().find(|a| a.id.0 == ask).unwrap();
+            let Asker::Person { id } = a.asker else {
+                continue;
+            };
+            assert!(
+                level_of(&e, id) >= KnowledgeLevelDto::Heard,
+                "asked by someone not heard of"
+            );
+            let v = why_view(&e, event.0, None).unwrap();
+            assert!(
+                v.chain[0].causes.iter().any(|c| matches!(
+                    c,
+                    CauseView::Actor { person: Some(p) } if p.id == Some(id.0) && !p.name.is_empty()
+                )),
+                "{:?}",
+                v.chain[0].causes
+            );
+            checked += 1;
+        }
+        if checked >= 2 {
+            break;
+        }
+    }
+    assert!(checked > 0, "nobody asked anything in thirty turns");
 }
 
 #[test]

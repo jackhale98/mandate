@@ -6,6 +6,7 @@
 // today's events there.
 import { describe, expect, it } from "vitest";
 import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
+import type { NeedView } from "../engine/protocol/NeedView";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
 import type { PocketView } from "../engine/protocol/PocketView";
 import { composeInterior, interiorSeed, paletteData } from "../../../tools/pixelkit/art/mandate/pack";
@@ -110,5 +111,30 @@ describe("hotspotOffers", () => {
     const u: PlacePanelView = { ...views.union_hall, verbs: [verb] };
     expect(hotspotOffers(spot(u, "tea_urn"), u, ctx)).toMatchObject({ verbs: [], decisions: [], events: [] });
     expect(hotspotOffers(spot(u, "stewards_table"), u, ctx).verbs.length).toBe(1);
+  });
+
+  it("lists an arc's scene at its place's agenda hotspot (the hall meeting at the lectern, the steward's table)", () => {
+    const hall = views.community_centre;
+    const union = views.union_hall;
+    const scene = (arc: number, place: PlacePanelView["location"]["location"] | null): NeedView => ({
+      kind: "scene",
+      title_key: "arc-x-title",
+      args: {},
+      due: null,
+      days_left: 2,
+      target: { type: "scene", arc, beat: "meeting.hall", place },
+      arc,
+    });
+    // One held in the hall, one at the union hall, one with no place (it is opened from Today only).
+    const needs = [scene(1, hall.location.location), scene(2, union.location.location), scene(3, null)];
+    const ctx = { inCampaign: false, needs };
+    // Nothing else on the lectern's agenda: the scene alone makes it worth offering.
+    const quiet: PlacePanelView = { ...hall, actions: [], verbs: [], decisions_here: [] };
+    const lectern = hotspotOffers(spot(quiet, "lectern"), quiet, ctx);
+    expect(lectern.scenes.map((n) => n.arc)).toEqual([1]);
+    expect(offersSomething(lectern)).toBe(true);
+    expect(hotspotOffers(spot(union, "stewards_table"), union, ctx).scenes.map((n) => n.arc)).toEqual([2]);
+    // Not where the agenda is not had.
+    expect(hotspotOffers(spot(union, "tea_urn"), union, ctx).scenes).toEqual([]);
   });
 });

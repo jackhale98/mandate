@@ -3,11 +3,13 @@
 // place offers now, and the hotspot shows the overlap. An `agenda` hotspot
 // (the editor's desk, the meeting room's lectern) also carries what else the
 // view says is done at this place: its visit verbs (an arc's visit beats
-// among them), the decisions whose scene is here, and the calendar's events
-// held here today (the pocket's fortnight). Pure: no store, no DOM. Nothing
+// among them), the decisions whose scene is here, an arc's scenes held here
+// (the pocket's needs, by the place the engine gives them) and the calendar's
+// events held here today (the pocket's fortnight). Pure: no store, no DOM. Nothing
 // here decides an outcome; it only filters what the engine sent.
 import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
 import type { DecisionView } from "../engine/protocol/DecisionView";
+import type { NeedView } from "../engine/protocol/NeedView";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
 import type { VerbOfferView } from "../engine/protocol/VerbOfferView";
 import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
@@ -25,6 +27,8 @@ export interface HotspotContext {
   inCampaign: boolean;
   /** The pocket's fortnight: the events held where the player is today. */
   events?: readonly CalendarEventView[];
+  /** The pocket's needs: an arc's scenes are had at their place's agenda hotspot (the hall meeting at the lectern). */
+  needs?: readonly NeedView[];
 }
 
 export interface HotspotOffers {
@@ -33,6 +37,8 @@ export interface HotspotOffers {
   /** Agenda hotspots only. */
   verbs: VerbOfferView[];
   decisions: DecisionView[];
+  /** An arc's scenes held here (`NeedTargetDto` scene with this place). */
+  scenes: NeedView[];
   events: CalendarEventView[];
 }
 
@@ -44,9 +50,10 @@ export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" |
     services: (h.services ?? []).filter((s) => v.services.includes(s)),
     verbs: agenda ? [...(v.verbs ?? [])] : [],
     decisions: agenda ? [...(v.decisions_here ?? [])] : [],
+    scenes: agenda ? (ctx.needs ?? []).filter((n) => n.target.type === "scene" && n.target.place !== null && sameLocation(n.target.place, v.location.location)) : [],
     events: agenda ? (ctx.events ?? []).filter((e) => e.today && sameLocation(e.place.location, v.location.location)) : [],
   };
 }
 
 /** Whether a hotspot has anything to show now (one with nothing is not offered). */
-export const offersSomething = (o: HotspotOffers) => o.actions.length + o.services.length + o.verbs.length + o.decisions.length + o.events.length > 0;
+export const offersSomething = (o: HotspotOffers) => o.actions.length + o.services.length + o.verbs.length + o.decisions.length + o.scenes.length + o.events.length > 0;

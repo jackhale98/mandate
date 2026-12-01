@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { useGame } from "../../state/gameStore";
 import { useSheetClose } from "../useSheetClose";
 import { WhyBars } from "../ElectionCharts";
@@ -46,10 +46,14 @@ export function WhyPanel() {
   const view = w?.view ?? null;
   const layout = useMemo(() => (view ? layoutWhy(tr, view) : null), [tr, view]);
   if (!w) return null;
+  // On a wide screen it sits beside what it was opened from, so that list stays in view (./whyModel `placeWhy`).
+  const place = w.place;
+  const cls = ["sheet", "why-sheet", `why-at-${place.at}`, place.at === "start" && place.shift ? "why-shift" : "", closing ? "sheet-closing" : ""].filter(Boolean).join(" ");
+  const style = place.at === "beside" ? ({ "--why-left": `${place.left}px` } as CSSProperties) : undefined;
   return (
     <>
       <div className={closing ? "sheet-scrim why-scrim sheet-closing" : "sheet-scrim why-scrim"} onClick={requestClose} aria-hidden="true" />
-      <aside ref={sheetRef} className={closing ? "sheet why-sheet sheet-closing" : "sheet why-sheet"} aria-labelledby="why-title" data-testid="why-panel" data-event={w.event}>
+      <aside ref={sheetRef} className={cls} style={style} aria-labelledby="why-title" data-testid="why-panel" data-event={w.event} data-place={place.at}>
         <div className="sheet-head">
           <h2 id="why-title" ref={title} tabIndex={-1} className="why-title">
             {tr.t("ui-why-title")}

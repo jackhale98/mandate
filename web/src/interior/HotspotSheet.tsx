@@ -4,14 +4,16 @@
 // uses (DEC-079: the actions cost and route as anywhere else). The press,
 // fundraising, the bribe and the leak are had with someone here (DEC-114,
 // B5); an agenda hotspot also lists the place's visits, the decisions whose
-// scene is here and today's events here. Services open the place panel,
+// scene is here, an arc's scenes held here and today's events here. Services open the place panel,
 // where their figures are. Nothing here decides an outcome.
 import { useRef } from "react";
 import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
+import type { NeedView } from "../engine/protocol/NeedView";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
 import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 import { useGame } from "../state/gameStore";
 import { VerbTalk } from "../components/talk/VerbTalk";
+import { useScene } from "../components/exchange/sceneStore";
 import { ChamberWhip } from "../components/Chamber";
 import { Catalog, MyBills } from "../components/Desk";
 import { DeskProposals } from "../components/proposal/ProposalList";
@@ -52,18 +54,53 @@ function EventsHere({ events }: { events: readonly CalendarEventView[] }) {
   );
 }
 
+/** An arc's scenes held here (the hall meeting at the lectern): opened as from Today, the scene's sheet says how to begin. */
+function ScenesHere({ scenes, onOpen }: { scenes: readonly NeedView[]; onOpen: () => void }) {
+  const tr = useGame((s) => s.tr);
+  const busy = useGame((s) => s.busy);
+  return (
+    <section className="card" data-testid="hotspot-scenes">
+      <h2>{tr.t("ui-waiting-here")}</h2>
+      <ul className="plain-list">
+        {scenes.map((n) => {
+          if (n.target.type !== "scene") return null;
+          const { arc, beat } = n.target;
+          const title = capital(tr.event(n.title_key, n.args));
+          return (
+            <li key={`${arc}:${beat}`} className="hotspot-scene" data-testid={`hotspot-scene-${arc}`}>
+              <strong>{title}</strong>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                disabled={busy}
+                aria-label={`${tr.t("ui-go")}: ${title}`}
+                onClick={() => {
+                  onOpen();
+                  void useScene.getState().openScene(arc, beat);
+                }}
+              >
+                {tr.t("ui-go")}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: HotspotDef; view: PlacePanelView; onClose: () => void; ctx: HotspotContext }) {
   const tr = useGame((s) => s.tr);
   const campaign = useGame((s) => s.campaign);
   const openPanel = useGame((s) => s.openPanel);
   const ref = useRef<HTMLElement>(null);
   const [closing, requestClose, sheetRef] = useSheetClose(onClose, ref);
-  const { actions, services, verbs, decisions, events } = hotspotOffers(hotspot, view, ctx);
+  const { actions, services, verbs, decisions, scenes, events } = hotspotOffers(hotspot, view, ctx);
   const has = (a: string) => actions.includes(a);
   // The player's bills at the stages this hotspot handles.
   const statuses = [...new Set([...(has("introduce") || has("withdraw") || has("draft") ? ["draft"] : []), ...(has("amend") || has("withdraw") ? ["under_consideration"] : [])])];
   const whip = has("vote");
-  const nothing = actions.length + services.length + verbs.length + decisions.length + events.length === 0;
+  const nothing = actions.length + services.length + verbs.length + decisions.length + scenes.length + events.length === 0;
   return (
     <>
       <div className={closing ? "sheet-scrim sheet-closing" : "sheet-scrim"} onClick={requestClose} aria-hidden="true" />
@@ -86,8 +123,9 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
           {has("draft") && <DeskProposals />}
           {has("draft") && <Catalog />}
           {has("file") && campaign && <Calendar c={campaign} />}
-          {/* Decisions whose scene is here and today's events here come first: they are why the player came. */}
+          {/* Decisions and an arc's scenes held here, and today's events here, come first: they are why the player came. */}
           {decisions.length > 0 && <WaitingHere v={{ decisions_here: decisions }} />}
+          {scenes.length > 0 && <ScenesHere scenes={scenes} onOpen={onClose} />}
           {events.length > 0 && <EventsHere events={events} />}
           {actions
             .filter((a) => TALK_VERBS.has(a) && !whip)

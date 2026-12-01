@@ -285,3 +285,37 @@ fn the_sheet_shows_the_budget_room() {
         assert!(room.unfunded > 0.0);
     }
 }
+
+/// With no room left this year the sheet says so, and how the rest is
+/// paid, and not also "Paid from the budget as it stands" (M6 checklist,
+/// fiscal follow-ups): the room's line takes the standing line's place.
+#[test]
+fn with_no_room_the_room_line_says_how_it_is_paid() {
+    let (_, mut e, id) = world();
+    let at_defaults = preview(&e, id, Vec::new(), &[]);
+    let cost = &at_defaults.impact.as_ref().unwrap().cost;
+    // While there is room, the standing line is said.
+    if cost.room.as_ref().is_some_and(|r| r.key == "impact-room") {
+        assert!(cost.paid_key.is_some());
+    }
+    // The town's programmes already take all of this year's room.
+    let town = e.state().player.as_ref().unwrap().home();
+    e.setup(|st| {
+        st.finance.appropriations.insert(
+            u32::MAX - 1,
+            mandate_sim::finance::Appropriation {
+                municipality: town.0,
+                category: 0,
+                annual_cost: 1.0e12,
+                funded_share: 1.0,
+                borrow_share: 0.0,
+            },
+        );
+    });
+    let v = preview(&e, id, Vec::new(), &[]);
+    let cost = &v.impact.as_ref().unwrap().cost;
+    let room = cost.room.as_ref().expect("a bill that costs the budget");
+    assert_eq!(room.key, "impact-room-none");
+    assert_eq!(room.gap_key.as_deref(), Some("impact-room-gap"));
+    assert_eq!(cost.paid_key, None, "the room's line says how it is paid");
+}

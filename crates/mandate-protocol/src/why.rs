@@ -11,7 +11,9 @@
 //! - The director's levers and the days hidden facts become discoverable
 //!   are diagnostics, never shown (as in the overview's event list). The
 //!   chain passes through them: what they name is given to the step they
-//!   led to, and the director's own hand in them is dropped.
+//!   led to, and the director's own hand in them is dropped. The
+//!   storyteller's spotlight on an event the log holds (news of the town)
+//!   reads as that event: its sentence once, and its causes.
 //! - People are named only as the player knows them (the knowledge gate,
 //!   DEC-091): someone's own choice as a root, and any name in a step's
 //!   text arguments. The query takes any event id, so it must not be a way
@@ -311,8 +313,30 @@ fn gated_event_view(e: &DomainEvent, engine: &Engine, unknown: &BTreeSet<String>
     v
 }
 
-/// A step of the walk: the event, its depth, what it led to, its causes.
-type Visited = (EventId, u8, Option<(EventId, Link)>, Vec<Cause>);
+/// The event a step reads as. The storyteller's spotlight on an event the
+/// log holds (news of the town, `StoryDevelopment` of a `TownEvent`) is
+/// that event made known: its sentence is the event's own, so the step
+/// reads as the event (its sentence and its causes), and the chain says it
+/// once. The spotlight's own hand (the director) is not a cause of what
+/// happened, and is dropped, as in a hidden event.
+fn reads_as(engine: &Engine, log: &EventLog, id: EventId) -> EventId {
+    let Some(EventKind::StoryDevelopment { fact, .. }) = log.get(id).map(|e| &e.kind) else {
+        return id;
+    };
+    let facts = &engine.state().narrative.facts;
+    match facts.iter().find(|f| f.id == *fact).map(|f| &f.kind) {
+        Some(mandate_sim::narrative::FactKind::TownEvent { event })
+            if log.get(*event).is_some_and(|x| !hidden(&x.kind)) =>
+        {
+            *event
+        }
+        _ => id,
+    }
+}
+
+/// A step of the walk: the event shown (its id), the event it reads as
+/// ([`reads_as`]), its depth, what it led to, its causes.
+type Visited = (EventId, EventId, u8, Option<(EventId, Link)>, Vec<Cause>);
 
 fn key<T: Serialize>(v: &T) -> String {
     match serde_json::to_value(v) {
@@ -333,12 +357,13 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
     }
     let max = depth.unwrap_or(WHY_DEPTH).clamp(1, WHY_MAX_DEPTH);
     let gate = crate::knowledge::Gate::of(engine);
-    // Breadth-first over the visible graph: (event, depth, led to).
-    let (first, mut truncated) = visible_causes(log, start.id);
-    let mut steps: Vec<Visited> = vec![(start.id, 0, None, first)];
+    // Breadth-first over the visible graph: (event shown, read as, depth, led to).
+    let src = reads_as(engine, log, start.id);
+    let (first, mut truncated) = visible_causes(log, src);
+    let mut steps: Vec<Visited> = vec![(start.id, src, 0, None, first)];
     let mut i = 0;
     while i < steps.len() {
-        let (at, d, _, causes) = steps[i].clone();
+        let (at, _, d, _, causes) = steps[i].clone();
         i += 1;
         for c in &causes {
             let Cause::Event(to, link) = c else { continue };
@@ -346,21 +371,30 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
             let Some(next) = log.get(*to).filter(|x| !hidden(&x.kind)) else {
                 continue;
             };
-            if steps.iter().any(|s| s.0 == next.id) {
+            let src = reads_as(engine, log, next.id);
+            if steps.iter().any(|s| s.0 == next.id || s.1 == src) {
                 continue;
             }
             if d >= max {
                 truncated = true;
                 continue;
             }
-            let (causes, cut) = visible_causes(log, next.id);
+            let (causes, cut) = visible_causes(log, src);
             truncated |= cut;
-            steps.push((next.id, d + 1, Some((at, *link)), causes));
+            steps.push((src, src, d + 1, Some((at, *link)), causes));
         }
     }
-    let in_chain = |id: EventId| steps.iter().any(|s| s.0 == id);
+    // A link names the step an event is shown as (a spotlight, the event it made known).
+    let shown_as = |id: EventId| {
+        let src = reads_as(engine, log, id);
+        steps
+            .iter()
+            .find(|s| s.0 == id || s.1 == src)
+            .map_or(src, |s| s.0)
+    };
+    let in_chain = |id: EventId| steps.iter().any(|s| s.0 == id || s.1 == id);
     let unknown = unknown_names(engine, &gate);
-    let player = steps.iter().find_map(|(id, d, _, causes)| {
+    let player = steps.iter().find_map(|(id, _, d, _, causes)| {
         causes
             .iter()
             .find_map(Cause::player_act)
@@ -372,14 +406,15 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
     });
     let chain = steps
         .iter()
-        .filter_map(|(id, d, led_to, causes)| {
-            let e = log.get(*id)?;
+        .filter_map(|(shown, src, d, led_to, causes)| {
+            let e = log.get(*src)?;
             let EventView {
-                id,
                 date,
                 text_key,
                 args,
+                ..
             } = gated_event_view(e, engine, &unknown);
+            let id = shown.0;
             // Whom a public result names is named as its actor too.
             let named: BTreeSet<&str> = if public_result(&e.kind) {
                 args.values().map(String::as_str).collect()
@@ -400,10 +435,11 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
                             if log.get(*to).is_none() {
                                 CauseView::Forgotten
                             } else {
+                                let to = shown_as(*to);
                                 CauseView::Event {
                                     event: to.0,
                                     link: (*link).into(),
-                                    in_chain: in_chain(*to),
+                                    in_chain: in_chain(to),
                                 }
                             }
                         }

@@ -126,6 +126,11 @@ pub const ALL: &[Requirement] = &[
         holds: proposal_at_the_desk_and_the_mine,
     },
     Requirement {
+        name: "proposal_with_budget_room_at_the_desk",
+        needs: "a small world with local knowledge where, six turns in, the town hall's desk lists a proposal known past hearsay whose sheet says how much of it this year's budget can fund",
+        holds: proposal_with_budget_room_at_the_desk,
+    },
+    Requirement {
         name: "worries_noted_at_a_place",
         needs: "a medium world where the first person the place panel lists to talk to (the chamber's, else the first diner's) answers topic.worries with something learned",
         holds: worries_noted_at_a_place,
@@ -801,4 +806,39 @@ fn proposal_at_the_desk_and_the_mine(seed: u64) -> bool {
         return false;
     }
     mandate_protocol::place_panel_view(&e, mine).is_some_and(|v| !v.proposals_here.is_empty())
+}
+
+/// As `fiscal.spec.ts` plays it: six turns in, at the town hall, a desk
+/// proposal known past hearsay whose sheet (its preview at the defaults)
+/// carries this year's budget room (DEC-115).
+fn proposal_with_budget_room_at_the_desk(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    for _ in 0..6 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    let Some(hall) = first_listed(&e, "town_hall") else {
+        return false;
+    };
+    if e.apply(Command::Player(PlayerCommand::MoveTo {
+        location: hall.to_sim(),
+    }))
+    .is_err()
+    {
+        return false;
+    }
+    mandate_protocol::office_view(&e).is_some_and(|o| {
+        o.proposals
+            .iter()
+            .filter(|p| p.level != mandate_protocol::KnowledgeLevelDto::Heard)
+            .any(|p| {
+                mandate_protocol::policy_preview_of(&e, "", &[], Some(p.id), &[])
+                    .and_then(|v| v.impact)
+                    .is_some_and(|i| i.cost.room.is_some())
+            })
+    })
 }
