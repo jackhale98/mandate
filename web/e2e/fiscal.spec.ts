@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./csp";
 import { playTo, startRun } from "./midrun";
-import { openPocket, showPlaces } from "./pocket";
+import { openPocket, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 
 // The town can break (DEC-115). A town already borrowing to pay its bills
@@ -12,6 +12,10 @@ import { seedFor } from "./seeds";
 // says how much of a bill this year's budget can fund, and how the rest is
 // paid. `FISCAL_SHOT=<dir>` saves the 390 x 844 views.
 const SHOT = process.env.FISCAL_SHOT;
+
+// The town hall's panel is opened from the Places tab: quick mode (otherwise
+// a place with a room is walked into, M6 note 6).
+test.beforeEach(async ({ page }) => quickMode(page));
 
 /** The debts' arc sheet, from its row on Today, within a few turns. */
 async function debtsSheet(page: Page) {
