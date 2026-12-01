@@ -51,7 +51,9 @@ fn main() {
     }
     code.push_str("];\n");
     code.push_str(&format!("const PACK_LEN: usize = {};\n", text.len()));
-    code.push_str("static PACK: &[u8] = include_bytes!(concat!(env!(\"OUT_DIR\"), \"/pack.deflate\"));\n");
+    code.push_str(
+        "static PACK: &[u8] = include_bytes!(concat!(env!(\"OUT_DIR\"), \"/pack.deflate\"));\n",
+    );
     let packed = miniz_oxide::deflate::compress_to_vec(&text, 10);
     let _ = std::fs::write(out_dir.join("pack.deflate"), packed);
     let _ = std::fs::write(out_dir.join("embedded_pack.rs"), code);
