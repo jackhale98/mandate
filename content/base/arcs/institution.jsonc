@@ -1,11 +1,13 @@
-// The beloved institution (STAGED_ARCS §8 item 3): a hall or a park the
+// The beloved institution (STAGED_ARCS §8 item 3): a community hall the
 // town pays for goes on the cuts list when its budget is under stress. The
 // sum is small and the feeling is not; the place has regulars, and one of
 // them would rather run it than lose it.
 //
 // Raised by the fiscal ladder (DEC-115, `finance::ladder`): a treasury that
-// has cut its services (`fiscal`, from `services_cut`), with a hall or a
-// park of its own to cut. Never by the ledger, never by a player's choice.
+// has cut its services (`fiscal`, from `services_cut`), with a community
+// hall of its own to cut (the pack has no library or pool; a hall has no
+// name of its own, so the text says "the hall in" its district). Never by
+// the ledger, never by a player's choice.
 //
 // Transitions read; beats write. The edges read the ladder (a cut lifted as
 // the books recover), the room's arithmetic on the day (`body_support`: a
@@ -17,8 +19,8 @@
 // at the rota the heat climbs and the doors shut (`close`: the world
 // closes the place where it stands, as it does a works).
 //
-// Roles bind through live state and powers (DEC-098): the place (a hall
-// first, then a park), its district, a regular who lives near it, a
+// Roles bind through live state and powers (DEC-098): the hall,
+// its district, a regular who lives near it, a
 // holder of the power to approve the budget (of the player's party first:
 // whoever would carry a line back in), and whoever proposes the budget.
 //
@@ -35,7 +37,7 @@
       "tiers": ["local"], "cooldown_days": 1095,
       "raise": [ { "type": "fiscal", "from": "services_cut" } ],
       "roles": [
-        { "id": "site", "cast": { "type": "place", "kinds": ["community_centre", "park"] } },
+        { "id": "site", "cast": { "type": "place", "kinds": ["community_centre"] } },
         { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "site" } },
         { "id": "regular", "cast": { "type": "occupation", "near": "hood",
             "occupations": ["occupation.retiree", "occupation.organiser", "occupation.clergy", "occupation.teacher", "occupation.resident"] } },

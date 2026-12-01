@@ -390,26 +390,26 @@ pitch-zoning-standfirst = The rules there say two storeys, and the drawings say 
 
 ## The beloved institution (arc.institution): a hall or a park the town pays
 ## for goes on the cuts list when its budget is under stress.
-arc-institution = the cuts at { $site }
-arc-institution-list = The cuts list for next year has { $site } on it. The sum is small; the regulars have noticed.
-arc-institution-vote = The cuts go to the vote, { $site } with them. { $regular } wants to know where you stand.
-arc-institution-rota = The money for { $site } has stopped; the regulars keep it open on a rota, and it needs names.
-arc-institution-restored = The line for { $site } is back in next year's budget. The doors stay open.
-arc-institution-spared = The books recovered, and { $site } came off the cuts list.
-arc-institution-volunteers = The regulars run { $site } now, on a rota with your name on it.
-arc-institution-closed = The doors of { $site } are shut. The regulars meet somewhere else, when they meet.
+arc-institution = the cuts at the hall in { $site }
+arc-institution-list = The cuts list for next year has the hall in { $site } on it. The sum is small; the regulars have noticed.
+arc-institution-vote = The cuts go to the vote, the hall in { $site } with them. { $regular } wants to know where you stand.
+arc-institution-rota = The money for the hall in { $site } has stopped; the regulars keep it open on a rota, and it needs names.
+arc-institution-restored = The line for the hall in { $site } is back in next year's budget. The doors stay open.
+arc-institution-spared = The books recovered, and the hall in { $site } came off the cuts list.
+arc-institution-volunteers = The regulars run the hall in { $site } now, on a rota with your name on it.
+arc-institution-closed = The doors of the hall in { $site } are shut. The regulars meet somewhere else, when they meet.
 
-headline-arc-institution-list = Cuts list puts { $site } at risk
-headline-arc-institution-restored = Reprieve for { $site }: the money is back in the budget
-headline-arc-institution-volunteers = Volunteers take over { $site }
-headline-arc-institution-closed = Doors shut at { $site } after the cuts
+headline-arc-institution-list = Cuts list puts the hall in { $site } at risk
+headline-arc-institution-restored = Reprieve for the hall in { $site }: the money is back in the budget
+headline-arc-institution-volunteers = Volunteers take over the hall in { $site }
+headline-arc-institution-closed = Doors shut at the hall in { $site } after the cuts
 
-heard-institution-list = "They want to shut { $site } to save less than they spend on one roundabout. Where are we meant to go on a Tuesday?"
+heard-institution-list = "They want to shut the hall in { $site } to save less than they spend on one roundabout. Where are we meant to go on a Tuesday?"
 
 visit-arc-institution-afternoon = Spend an afternoon there
-outcome-arc-institution-afternoon = You spent an afternoon at { $site }. { $regular } showed you who comes, and when, and where they will go instead.
+outcome-arc-institution-afternoon = You spent an afternoon at the hall in { $site }. { $regular } showed you who comes, and when, and where they will go instead.
 visit-arc-institution-shift = Do a shift on the rota
-outcome-arc-institution-shift = You did a shift at { $site }: the doors at nine, the urn, the chairs stacked at five. { $regular } crossed a gap off the rota.
+outcome-arc-institution-shift = You did a shift at the hall in { $site }: the doors at nine, the urn, the chairs stacked at five. { $regular } crossed a gap off the rota.
 
 talk-arc-institution-run = Ask who would keep it going
 talk-arc-institution-run-say = "If the money stops, could the people who use it keep it open?"
@@ -417,15 +417,15 @@ talk-arc-institution-run-yes = "We would. A rota, a key, the bills paid from a t
 talk-arc-institution-run-no = "Come and see what it is first. Then ask me who'll run it."
 
 talk-arc-institution-line = Ask for the line back in the budget
-talk-arc-institution-line-say = "Put the money for { $site } back in next year's budget. I'll find the votes with you."
+talk-arc-institution-line-say = "Put the money for the hall in { $site } back in next year's budget. I'll find the votes with you."
 talk-arc-institution-line-yes = "The numbers are there if we move the line. I'll put it, if you second it."
 talk-arc-institution-line-no = "I've counted. It won't carry, and I'm not putting a line to be voted down in public."
 
-skip-item-arc-institution-petition = { $regular } got up a petition at { $site } to keep it open. The pages filled in a week.
-skip-item-arc-institution-thin = The rota at { $site } has gaps. { $regular } covered two of them and said so.
+skip-item-arc-institution-petition = { $regular } got up a petition at the hall in { $site } to keep it open. The pages filled in a week.
+skip-item-arc-institution-thin = The rota at the hall in { $site } has gaps. { $regular } covered two of them and said so.
 
-legacy-arc-institution-restored = Put the money for { $site } back in the budget.
-legacy-arc-institution-volunteers = Kept { $site } open on a volunteers' rota, with shifts of your own.
+legacy-arc-institution-restored = Put the money for the hall in { $site } back in the budget.
+legacy-arc-institution-volunteers = Kept the hall in { $site } open on a volunteers' rota, with shifts of your own.
 
 scene-institution-vote-regular = "It costs less than a roundabout and half the street uses it. Vote against the cut, and say so to their faces."
 
@@ -567,7 +567,7 @@ ask-newcomers-homes-kept = Your bill is down for a vote. { $asker } told the wai
 ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
 
 ## The draft's front pages for the three (see `pitch-*` above).
-pitch-institution = { $site } on the cuts list
+pitch-institution = The hall in { $site } on the cuts list
 pitch-institution-standfirst = { $place } is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
 pitch-developer = Flats planned for a plot in { $hood }
 pitch-developer-standfirst = Only { $vacancy } homes in a hundred stand empty in { $place }. { $developer } has the plot; { $neighbour } has the neighbours.

@@ -90,10 +90,7 @@ fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
         panic!("no place cast: {:?}", r.cast)
     };
     let kind = e.state().world.places[id.index()].kind.key().to_string();
-    assert!(
-        ["community_centre", "park"].contains(&kind.as_str()),
-        "{kind}"
-    );
+    assert_eq!(kind, "community_centre");
     assert!(matches!(r.actor("hood"), Some(ArcActor::Area { .. })));
     let regular = r.person("regular").unwrap();
     assert!(
