@@ -346,16 +346,21 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             ),
             (HazardKind::Earthquake, 0.0003 * g.seismic),
         ];
-        // The ground over old workings: a keyed draw (never this
-        // system's sequence, so no other strike moves), after the rest.
-        let subsided = subsidence_roll(r, m as u32);
+        // The sequential stream draws as ever (each check, then a hit's
+        // severity); the ground over old workings is a keyed draw (never
+        // this system's sequence, so no other strike moves), after the rest.
+        let mut drawn: Vec<(HazardKind, f64)> = Vec::new();
         for (kind, p) in checks {
             // The same sequential stream as ever (re-borrowed per check).
             let rng = out.rng.get(Stream::Environment);
-            if !rng.chance(p) {
-                continue;
+            if rng.chance(p) {
+                drawn.push((kind, rng.range_f64(0.2, 1.0)));
             }
-            let severity = rng.range_f64(0.2, 1.0);
+        }
+        if let Some(severity) = subsidence_roll(r, m as u32) {
+            drawn.push((HazardKind::Subsidence, severity));
+        }
+        for (kind, severity) in drawn {
             // The director's levers (DEC-033 B) apply to the player's town:
             // a held strike waits (timing only); under a thinner profile some
             // strikes miss. Neither draws from this stream.
@@ -398,45 +403,6 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 Lever::None => {}
             }
             strike(env, r, out, m as u32, kind, severity, &mods, None);
-        }
-        if let Some(severity) = subsided {
-            let kind = HazardKind::Subsidence;
-            match director_lever(r, m as u32) {
-                Lever::Hold => {
-                    let hold = out.events.record(
-                        r.date,
-                        EventKind::DirectorIntervention {
-                            lever: "hazard_held".into(),
-                            municipality: m as u32,
-                        },
-                        [
-                            Cause::Exogenous(Shock::Hazard),
-                            Cause::Process(Process::Director),
-                        ],
-                    );
-                    env.deferred.push(DeferredHazard {
-                        municipality: m as u32,
-                        kind,
-                        severity,
-                        drawn: r.date,
-                        hold_event: Some(hold),
-                    });
-                }
-                Lever::Miss => {
-                    out.events.record(
-                        r.date,
-                        EventKind::DirectorIntervention {
-                            lever: "hazard_averted".into(),
-                            municipality: m as u32,
-                        },
-                        [
-                            Cause::Exogenous(Shock::Hazard),
-                            Cause::Process(Process::Director),
-                        ],
-                    );
-                }
-                Lever::None => strike(env, r, out, m as u32, kind, severity, &mods, None),
-            }
         }
     }
     // Held hazards strike once the hold lifts, or at the latest after the
