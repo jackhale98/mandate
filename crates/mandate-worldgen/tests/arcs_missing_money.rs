@@ -57,12 +57,28 @@ fn case(e: &Engine, id: u32) -> audit::Shortfall {
         .unwrap()
 }
 
-/// A world with a case planted at home, played by a policy to the end.
-fn played(theft: bool, policy: Policy) -> (Engine, String, u32) {
+/// The audit finds a case today (as it would as the year turns): the
+/// matter starts at the find, with no signs to act on.
+fn find(e: &mut Engine, id: u32) {
+    e.setup(|st| {
+        let today = st.calendar.date;
+        if let Some(c) = st.finance.cases.iter_mut().find(|c| c.id == id) {
+            c.found = Some(today);
+        }
+    });
+}
+
+/// A world with a case planted at home (found at once, or left for the
+/// audit), played by a policy to the end.
+fn played(theft: bool, found: bool, policy: Policy) -> (Engine, String, u32) {
     let c = only(&[ARC]);
     let mut e = world(&c, SEED);
     let id = plant(&mut e, theft);
-    kit::raised(&mut e, ARC);
+    if found {
+        find(&mut e, id);
+    }
+    let r = kit::raised(&mut e, ARC);
+    assert_eq!(r.stage == "find", found, "{}", r.stage);
     let p = kit::play(&mut e, ARC, policy, TURNS);
     let exit = p.exit.unwrap_or_else(|| panic!("no exit in {TURNS} turns"));
     (e, exit, id)
@@ -112,8 +128,8 @@ fn a_case_in_the_accounts_raises_the_matter_with_its_own_people() {
 
 #[test]
 fn a_theft_is_named_by_an_engaged_player_and_blamed_on_a_passive_one() {
-    let (passive, p, pid) = played(true, Policy::PASSIVE);
-    let (engaged, g, gid) = played(true, Policy::BEST);
+    let (passive, p, pid) = played(true, false, Policy::PASSIVE);
+    let (engaged, g, gid) = played(true, false, Policy::BEST);
     println!("theft, seed {SEED}: passive {p}, engaged {g}");
     assert_eq!(p, "blamed");
     assert_eq!(g, "named");
@@ -143,8 +159,8 @@ fn a_theft_is_named_by_an_engaged_player_and_blamed_on_a_passive_one() {
 
 #[test]
 fn an_error_is_owned_by_an_engaged_player_and_blamed_on_a_passive_one() {
-    let (passive, p, _) = played(false, Policy::PASSIVE);
-    let (engaged, g, gid) = played(false, Policy::BEST);
+    let (passive, p, _) = played(false, false, Policy::PASSIVE);
+    let (engaged, g, gid) = played(false, false, Policy::BEST);
     println!("error, seed {SEED}: passive {p}, engaged {g}");
     assert_eq!(p, "blamed");
     assert_eq!(g, "owned");
@@ -168,16 +184,30 @@ fn an_error_is_owned_by_an_engaged_player_and_blamed_on_a_passive_one() {
     assert!(op(&engaged) > op(&passive), "{} vs {}", op(&engaged), op(&passive));
 }
 
+/// From the find (no signs to act on early), the turn's decision decides:
+/// an engaged player calls the inquiry, a contrarian closes the file, and
+/// a passive one is blamed.
 #[test]
-fn kept_quiet_a_theft_leaks_or_is_buried_and_an_error_is_buried() {
+fn from_the_find_the_turn_decides_and_a_file_kept_quiet_leaks_or_is_buried() {
     let contrarian = Policy::new(Kind::Contrarian, Scene::Away);
-    let (e, t, _) = played(true, contrarian);
-    let (_, x, _) = played(false, contrarian);
-    println!("contrarian, seed {SEED}: theft {t}, error {x}");
+    let (_, p, _) = played(true, true, Policy::PASSIVE);
+    let (g_e, g, _) = played(true, true, Policy::BEST);
+    let (t_e, t, _) = played(true, true, contrarian);
+    let (x_e, x, _) = played(false, true, contrarian);
+    let (_, ge, _) = played(false, true, Policy::BEST);
+    println!("from the find, seed {SEED}: theft passive {p}, engaged {g}, contrarian {t}; error engaged {ge}, contrarian {x}");
+    assert_eq!(p, "blamed");
+    assert_eq!(g, "named");
+    assert_eq!(ge, "owned");
     assert!(["leaked", "buried"].contains(&t.as_str()), "{t}");
     assert_eq!(x, "buried");
-    let marks = &kit::summary_of(&e, ARC).unwrap().marks;
-    assert!(marks.contains(&"covered".to_string()), "{marks:?}");
+    for e in [&t_e, &x_e] {
+        let marks = &kit::summary_of(e, ARC).unwrap().marks;
+        assert!(marks.contains(&"covered".to_string()), "{marks:?}");
+    }
+    // The engaged player called it at the turn, not early.
+    let marks = &kit::summary_of(&g_e, ARC).unwrap().marks;
+    assert!(marks.contains(&"inquiry".to_string()), "{marks:?}");
 }
 
 #[test]
@@ -212,6 +242,7 @@ fn a_shortfall_is_a_real_loss_the_audit_finds_at_the_year_close() {
     let mut with = world(&c, SEED);
     let without = world(&c, SEED);
     let at = kit::town(&with);
+    let before = news(&with, at, FiscalNews::Missing);
     let id = plant(&mut with, false);
     let lost = case(&with, id).amount;
     let m = kit::home(&with).index();
@@ -221,7 +252,11 @@ fn a_shortfall_is_a_real_loss_the_audit_finds_at_the_year_close() {
     };
     assert_eq!(money(&without) - money(&with), lost, "booked at once");
     assert!(case(&with, id).found.is_none());
-    assert_eq!(news(&with, at, FiscalNews::Missing), 0, "nothing is news yet");
+    assert_eq!(
+        news(&with, at, FiscalNews::Missing),
+        before,
+        "nothing is news yet"
+    );
     let mut without = without;
     for e in [&mut with, &mut without] {
         let year = e.state().calendar.date.calendar().year;
@@ -232,7 +267,9 @@ fn a_shortfall_is_a_real_loss_the_audit_finds_at_the_year_close() {
     let found = case(&with, id).found.unwrap();
     assert_eq!(found.calendar().month, 1);
     assert_eq!(found.calendar().day, 1);
-    assert_eq!(news(&with, at, FiscalNews::Missing), 1);
+    // The audit's news, on the day (older news may have aged out of the log).
+    assert!(with.state().events.iter().any(|ev| ev.date == found
+        && matches!(&ev.kind, EventKind::Fiscal { at: x, news: FiscalNews::Missing, .. } if *x == at)));
     // The year closed poorer: the books carry the loss.
     let t = |e: &Engine| e.state().finance.local[m].last_year.clone();
     assert!(
