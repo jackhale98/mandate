@@ -653,7 +653,7 @@ ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old
 ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
 
 pitch-buyer = A buyer looks at the old works in { $hood }
-pitch-buyer-standfirst = The works shut with the loss of { $jobs } jobs. A firm is looking at it, and at { $rival } too. { $steward } wants { $place } to make an offer; { $ratepayer } would rather the town kept its money.
+pitch-buyer-standfirst = The works shut with the loss of { $jobs } jobs, and { $manager } is showing a firm round. { $steward } wants { $place } to bid for it against { $rival }; { $ratepayer } would rather not pay.
 pitch-buyer-picture = The gates of { $plant }
 
 ## The water (arc.water): the brook below a works runs a colour it should not,
@@ -803,7 +803,7 @@ pitch-missing-money = { $found ->
    *[no] Payments nobody can match in { $place }
 }
 pitch-missing-money-standfirst = { $found ->
-    [yes] The audit has found { $missing_share }% of a year's budget gone, about { $missing } thousand. { $suspect } signed for every payment, and nobody knows yet whether it was taken.
-   *[no] Payments have gone out of the accounts that match no bill. { $suspect } signed for them, and the year's audit is weeks away.
+    [yes] The audit has found { $missing_share }% of a year's budget gone, about { $missing } thousand. { $suspect } signed for every payment; { $auditor } wants to know whether it was taken.
+   *[no] Payments have gone out of the accounts that match no bill. { $suspect } signed for them; { $auditor } could have them checked before the year's audit.
 }
 pitch-missing-money-picture = Outside the town hall, { $place }
