@@ -84,6 +84,8 @@ async function expectMidRun(page: Page, minPeople: number) {
   await expect(pocket.locator("[data-need='ask_offer']").first(), "an offer").toBeVisible();
   await expect(pocket.locator("[data-need='decision']").first(), "a decision").toBeVisible();
   await openPocket(page, "people");
+  // The list draws after the tab opens: wait for it before counting (a loaded machine counted none).
+  await expect(pocket.locator("[data-fold^='people-'], [data-testid='notebook-people-now']").first()).toBeVisible();
   const counts = await pocket.locator("[data-fold^='people-'] .rw-count").evaluateAll((els) => els.map((e) => Number((e.firstChild?.textContent ?? "0").trim())));
   const now = await pocket.getByTestId("notebook-people-now").getByTestId("notebook-person").count();
   expect(now + counts.reduce((a, b) => a + b, 0), "people known").toBeGreaterThanOrEqual(minPeople);
