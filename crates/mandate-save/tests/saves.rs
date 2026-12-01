@@ -186,7 +186,12 @@ fn state_shape_matches_format_version() {
     // 2026-12-01). The talk state gained `told` (absent while nobody has
     // been asked, as in this sample game, which talks to nobody). Migration:
     // `told_marker` (nothing to carry).
-    const EXPECTED: (u16, &str) = (38, "65af63dd82549190");
+    // v38 -> v39: the missing money (STAGED_ARCS §8 item 7). Finance
+    // gained `cases` and `next_case` (absent while nothing has gone
+    // missing), the fiscal news `missing`, `inquiry`, `taken`, `error`,
+    // `recovered`, and the requests `inquiry` and `hide`. Migration:
+    // `audit_cases` (nothing to carry).
+    const EXPECTED: (u16, &str) = (39, "65af63dd82549190");
     let c = content();
     let mut e = generate(
         &WorldConfig {

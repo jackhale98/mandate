@@ -525,6 +525,42 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
             ));
         }
     }
+    // Money missing from the accounts (STAGED_ARCS §8 item 7): shares in
+    // [0, 1], a size range, someone to sign for it, and the act a theft
+    // leaves among the NPC acts.
+    let a = &f.audit;
+    for (name, v) in [
+        ("fiscal.audit.chance", a.chance),
+        ("fiscal.audit.theft", a.theft),
+        ("fiscal.audit.recovered", a.recovered),
+        ("fiscal.audit.size[0]", a.size[0]),
+        ("fiscal.audit.size[1]", a.size[1]),
+    ] {
+        unit(issues, name, v);
+    }
+    if a.size[0] > a.size[1]
+        || a.inquiry_days[0] > a.inquiry_days[1]
+        || !(a.integrity_power.is_finite() && a.integrity_power >= 0.0)
+    {
+        issues.push(Issue::error(
+            "economy",
+            "fiscal.audit: `size` and `inquiry_days` as [least, most], `integrity_power` at least 0",
+        ));
+    }
+    if a.chance > 0.0 {
+        if a.signers.is_empty() {
+            issues.push(Issue::error(
+                "economy",
+                "fiscal.audit: money can go missing, so `signers` names at least one power",
+            ));
+        }
+        if a.theft > 0.0 && !b.media.npc_acts.contains_key(&a.act) {
+            issues.push(Issue::error(
+                "economy",
+                &format!("fiscal.audit.act `{}` is not in media.npc_acts", a.act),
+            ));
+        }
+    }
     let at = &e.attribution;
     for (name, v) in [
         ("attribution.homes_net", at.homes_net),

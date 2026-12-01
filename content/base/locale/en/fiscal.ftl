@@ -35,6 +35,13 @@ event-fiscal-shock = { $tipped ->
 event-fiscal-sale = { $place } sold an asset for { $size }% of its budget and paid down its debt.
 event-fiscal-bailout = The tier above took on debts of { $place } worth { $size }% of its budget. Its next budget will be held down.
 
+# Money missing from the accounts (STAGED_ARCS §8 item 7).
+event-fiscal-missing = The accounts of { $place } are short: { $size }% of a year's budget cannot be found.
+event-fiscal-inquiry = An inquiry is looking into the money missing from the accounts of { $place }.
+event-fiscal-taken = The inquiry into the accounts of { $place } found the missing money was taken.
+event-fiscal-error = The inquiry into the accounts of { $place } found the missing money was lost to an error, not taken.
+event-fiscal-recovered = { $place } has recovered { $size }% of a year's budget from the money that was taken.
+
 # The career card.
 ending-administered = Taken over
 ending-administered-text = The town could not pay its debts, and the tier above sent an administrator to run its books. You lost the post that ran them.

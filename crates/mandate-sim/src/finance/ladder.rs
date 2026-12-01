@@ -149,7 +149,7 @@ fn tipped(t: &Treasury, f: &FiscalParams, today: mandate_core::SimDate) -> bool 
 }
 
 /// A treasury's news, as an event (the shape every kind shares).
-fn news(t: &Treasury, at: Jurisdiction, news: FiscalNews, step: Step) -> EventKind {
+pub(super) fn news(t: &Treasury, at: Jurisdiction, news: FiscalNews, step: Step) -> EventKind {
     EventKind::Fiscal {
         at,
         news,
@@ -413,6 +413,27 @@ pub(super) fn change(
             t.strain.event = Some(ev);
             if let Some(p) = treasury_mut(fin, up) {
                 p.debt += moved;
+            }
+        }
+        // The thief an inquiry named pays part of it back (`audit`).
+        TreasuryChange::Act {
+            act: TreasuryAct::Recover,
+        } => {
+            if let Some((case, share)) = super::audit::recover(fin, r.content, r.date, at) {
+                let Some(t) = treasury(fin, at) else { return };
+                let mut kind = news(t, at, FiscalNews::Recovered, step);
+                if let EventKind::Fiscal { size_pct, .. } = &mut kind {
+                    *size_pct = pct(share).max(1);
+                }
+                let prior = fin.cases.iter().find(|c| c.id == case).and_then(|c| c.event);
+                let ev = out.events.record(
+                    r.date,
+                    kind,
+                    Causes::from(cause).and_event(prior, Link::Continues),
+                );
+                if let Some(c) = fin.cases.iter_mut().find(|c| c.id == case) {
+                    c.event = Some(ev);
+                }
             }
         }
     }

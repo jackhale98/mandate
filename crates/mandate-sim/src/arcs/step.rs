@@ -849,6 +849,16 @@ fn root_event(
     {
         return Some((e.id, e.date));
     }
+    // A case in the accounts (`finance::audit`): the day it was found, the
+    // case's own latest news (none while nobody has found it).
+    if all.iter().any(|c| matches!(c, Condition::Case { .. }))
+        && let Some(e) = log.iter().rev().take_while(|e| e.date.days_until(today) <= 730).find(|e| {
+            matches!(&e.kind, EventKind::Fiscal { at: x, news, .. }
+                if *x == at && matches!(news, crate::finance::FiscalNews::Missing))
+        })
+    {
+        return Some((e.id, e.date));
+    }
     let town = at.municipality()?.0;
     let mut best: Option<(EventId, SimDate)> = None;
     for c in all {

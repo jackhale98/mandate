@@ -552,6 +552,16 @@ fn candidates(
                 .map(|t| ArcActor::Place { id: t.2 })
                 .collect()
         }
+        // Whoever signed for the money missing from the accounts (the
+        // latest open case there; finance's audit), never the player.
+        ArcCast::Suspect => crate::finance::audit::case_at(r.finance(), r.content, at, r.date)
+            .and_then(|c| c.signed)
+            .and_then(|p| v.pol.get(p))
+            .map(|p| p.character)
+            .filter(|c| Some(*c) != me)
+            .map(|id| ArcActor::Person { id })
+            .into_iter()
+            .collect(),
         // Not yet (`mandate_content::arcs::not_yet`): never raised.
         ArcCast::Subject => Vec::new(),
     };

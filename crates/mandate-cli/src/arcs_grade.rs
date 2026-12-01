@@ -180,6 +180,9 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
             factor: PLANT_FACTORS[(seed % PLANT_FACTORS.len() as u64) as usize],
             months: PLANT_SHOCK_MONTHS,
         }),
+        // Money missing from the accounts: the lab plants a case (the
+        // draw decides whether it was taken).
+        Condition::Case { .. } => Some(Intervention::Shortfall { town, theft: None }),
         Condition::Disaster { hazard, .. } => Some(Intervention::Disaster {
             town,
             hazard: hazard

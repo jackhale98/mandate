@@ -324,6 +324,11 @@ pub enum ArcCast {
     Jurisdiction { pick: JurisdictionPick },
     /// What raised the arc (a plant, a fact). Not yet: task A5.
     Subject,
+    /// Whoever signed for the money missing from the jurisdiction's
+    /// accounts (the latest open case, finance's `audit`): a holder of a
+    /// post whose powers reach the accounts, never the player. Suspected
+    /// whether they took it or not.
+    Suspect,
 }
 
 fn is_any(p: &crate::narrative::PartyRel) -> bool {
@@ -602,6 +607,23 @@ pub enum ArcEffect {
     /// What a town gave away for it is a law with a cost, which the arc's
     /// gates read.
     Invest { at: String, share: f64 },
+    /// An inquiry into the money missing from the accounts of the arc's
+    /// jurisdiction (finance applies, `Effect::Inquiry`): called on its
+    /// latest open case, it finds the case now if the audit has not, and
+    /// reports `fiscal.audit.inquiry_days` later whether the money was
+    /// taken or lost to an error. Nothing where no case is open or one is
+    /// already called.
+    Inquiry,
+    /// The hidden fact of `kind` about the person cast in `role` comes out
+    /// in public (`Effect::Surface`: the media open it as a story, by
+    /// their own rules). `by`: the role who airs it (the player when left
+    /// out). Nothing when there is none, or it is out already.
+    Expose {
+        role: String,
+        kind: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        by: Option<String>,
+    },
 }
 
 impl ArcEffect {
@@ -613,6 +635,10 @@ impl ArcEffect {
             | ArcEffect::Repay { role } => {
                 vec![(role.as_str(), RoleKind::Person)]
             }
+            ArcEffect::Expose { role, by, .. } => std::iter::once(role)
+                .chain(by.iter())
+                .map(|r| (r.as_str(), RoleKind::Person))
+                .collect(),
             ArcEffect::PlantRelief { place, .. } | ArcEffect::Close { place } => {
                 vec![(place.as_str(), RoleKind::Place)]
             }
@@ -627,6 +653,7 @@ impl ArcEffect {
             | ArcEffect::Standing { .. }
             | ArcEffect::Budget { .. }
             | ArcEffect::Treasury { .. }
+            | ArcEffect::Inquiry
             | ArcEffect::Heat { .. } => Vec::new(),
         }
     }
@@ -662,6 +689,8 @@ impl ArcEffect {
             ArcEffect::PlaceState { .. } => "place_state",
             ArcEffect::Close { .. } => "close",
             ArcEffect::Invest { .. } => "invest",
+            ArcEffect::Inquiry => "inquiry",
+            ArcEffect::Expose { .. } => "expose",
         }
     }
 }
@@ -690,7 +719,8 @@ impl ArcCast {
             | ArcCast::Post { .. }
             | ArcCast::Rival
             | ArcCast::Creditor
-            | ArcCast::Broker => RoleKind::Person,
+            | ArcCast::Broker
+            | ArcCast::Suspect => RoleKind::Person,
             ArcCast::Area { .. } => RoleKind::Area,
             ArcCast::Place { .. }
             | ArcCast::Workplace { .. }
@@ -1166,7 +1196,9 @@ impl Checker<'_> {
                 | ArcEffect::Displacement { .. }
                 | ArcEffect::Treasury { .. }
                 | ArcEffect::PlaceState { .. }
+                | ArcEffect::Inquiry
                 | ArcEffect::Close { .. } => false,
+                ArcEffect::Expose { kind, .. } => kind.is_empty(),
             };
             if bad {
                 self.err(
@@ -1331,6 +1363,8 @@ pub fn unread_scenes(b: &ContentBundle) -> Vec<(&str, String)> {
                         | ArcEffect::Displacement { .. }
                         | ArcEffect::Budget { .. }
                         | ArcEffect::Treasury { .. }
+                        | ArcEffect::Inquiry
+                        | ArcEffect::Expose { .. }
                 )
             });
             // A room that is the race's voters moves the race itself,
@@ -1914,6 +1948,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 | ArcCast::Jurisdiction { .. }
                 | ArcCast::Plant { .. }
                 | ArcCast::Works
+                | ArcCast::Suspect
                 | ArcCast::Subject => {}
             }
             roles.push(&r.id);

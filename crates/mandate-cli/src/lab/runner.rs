@@ -160,6 +160,11 @@ pub enum Intervention {
     },
     /// A global recession begins now.
     Recession { depth: f64, months: u16 },
+    /// Money goes missing from the town's accounts today, as the month's
+    /// draw would have it (`finance::audit::plant`); `theft` forces
+    /// whether it was taken (`None`: the draw decides). Found by the audit
+    /// as the budget year turns, or sooner by an inquiry.
+    Shortfall { town: u32, theft: Option<bool> },
 }
 
 /// A game in progress under a driver.
@@ -651,6 +656,14 @@ impl Game {
                         drawn,
                         hold_event: None,
                     })
+                });
+            }
+            Intervention::Shortfall { town, theft } => {
+                town_ok(*town)?;
+                let at = mandate_sim::world::Jurisdiction::town(mandate_sim::world::MunicipalityId(*town));
+                let content = self.content.clone();
+                self.e.setup(|st| {
+                    mandate_sim::finance::audit::plant(st, &content, at, *theft);
                 });
             }
             Intervention::Recession { depth, months } => {

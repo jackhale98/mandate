@@ -225,6 +225,27 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     });
                 }
             }
+            // An inquiry into the money missing from the jurisdiction's
+            // accounts (finance applies it, and decides what it finds).
+            ArcEffect::Inquiry => out.requests.push(Effect::Inquiry { at: run.at }),
+            // The hidden fact of a kind about a cast person comes out (the
+            // media open it as a story by their own rules).
+            ArcEffect::Expose { role, kind, by } => {
+                let subject = run
+                    .person(role)
+                    .and_then(|c| v.pol.characters.get(c))
+                    .and_then(|c| c.politician);
+                let fact = subject
+                    .and_then(|p| crate::narrative::hidden_about(r.narrative(), p, kind))
+                    .filter(|h| !r.media().is_out(h.id));
+                let by = match by {
+                    Some(b) => run.person(b),
+                    None => me,
+                };
+                if let Some(h) = fact {
+                    out.requests.push(Effect::Surface { hidden: h.id, by });
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
@@ -345,6 +366,19 @@ pub fn apply_now(
             Effect::Surface { hidden, by } => {
                 state.events.note_effect(&cause);
                 crate::media::surface(state, hidden, by, cause);
+            }
+            Effect::Inquiry { at } => {
+                state.events.note_effect(&cause);
+                let (seed, today) = (state.meta.seed, state.calendar.date);
+                crate::finance::audit::inquire(
+                    &mut state.finance,
+                    &mut state.events,
+                    content,
+                    seed,
+                    today,
+                    at,
+                    cause,
+                );
             }
             Effect::Promise { template, answer } => {
                 state.events.note_effect(&cause);

@@ -85,6 +85,11 @@
       "donor_deal": { "money": 2500,
         "hidden": { "kind": "donor_deal", "severity": "misconduct", "evidence": 0.4,
                     "discoverers": ["journalist", "rival", "auditor"] } },
+      // Money taken from the accounts they signed for (`economy.fiscal.audit`):
+      // the money is the treasury's loss, so nothing reaches a war chest.
+      "embezzle": { "money": 0,
+        "hidden": { "kind": "theft", "severity": "crime", "evidence": 0.55,
+                    "discoverers": ["journalist", "auditor", "investigator"] } },
     },
     "temptation": {
       "chance": 0.006,              // per turn, at integrity 0 and ambition 0.5

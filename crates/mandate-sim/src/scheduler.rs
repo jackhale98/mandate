@@ -231,6 +231,19 @@ pub enum Effect {
         at: crate::world::Jurisdiction,
         change: crate::finance::TreasuryChange,
     },
+    /// An inquiry into the money missing from a jurisdiction's accounts
+    /// (finance applies; `finance::audit`): it finds the open case now if
+    /// the audit has not, and reports what it found weeks later.
+    Inquiry { at: crate::world::Jurisdiction },
+    /// Something done out of sight by someone other than the player
+    /// (DEC-030, DEC-034): the narrative records it as a hidden fact about
+    /// `subject`, of the `media.npc_acts` entry `act`, its fate settled as
+    /// it is made by the exposure model (a theft from the accounts,
+    /// `finance::audit`).
+    Hide {
+        act: ContentKey,
+        subject: crate::politics::PoliticianId,
+    },
     /// Move a fault up its repair queue (the upkeep domain applies;
     /// DEC-114): casework, never money.
     Expedite { fault: u32 },

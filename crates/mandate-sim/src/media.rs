@@ -295,6 +295,11 @@ impl MediaState {
         self.scandals.iter().find(|s| s.id == id)
     }
 
+    /// A hidden fact has come out in public: a scandal broke from it.
+    pub fn is_out(&self, hidden: u32) -> bool {
+        self.discovered.contains(&hidden) || self.scandals.iter().any(|s| s.hidden == hidden)
+    }
+
     pub fn scandal_mut(&mut self, id: u32) -> Option<&mut Scandal> {
         self.scandals.iter_mut().find(|s| s.id == id)
     }
@@ -487,23 +492,23 @@ pub struct Exposure {
 }
 
 /// The town of a politician.
-fn town_of(state: &State, p: PoliticianId) -> u32 {
-    state.politics.get(p).map(|x| x.municipality()).unwrap_or(0)
+fn town_of(pol: &crate::politics::PoliticsState, p: PoliticianId) -> u32 {
+    pol.get(p).map(|x| x.municipality()).unwrap_or(0)
 }
 
 /// A politician's rival for discovery: for the player, their town's named
 /// rival; for anyone else, the most ambitious officeholder of another party
 /// in their town (never the player: the player learns only from coverage).
-fn rival_of(state: &State, p: PoliticianId) -> Option<CharacterId> {
-    let me = state.politics.get(p)?;
+fn rival_of(pol: &crate::politics::PoliticsState, p: PoliticianId) -> Option<CharacterId> {
+    let me = pol.get(p)?;
     if me.is_player {
         let m = me.municipality() as usize;
-        return state.politics.characters.towns.get(m).and_then(|t| t.rival);
+        return pol.characters.towns.get(m).and_then(|t| t.rival);
     }
     let at = crate::world::Jurisdiction::town(MunicipalityId(me.municipality()));
-    crate::politics::officials_at(&state.politics, at)
+    crate::politics::officials_at(pol, at)
         .into_iter()
-        .filter_map(|id| state.politics.get(id))
+        .filter_map(|id| pol.get(id))
         .filter(|x| x.id != p && !x.is_player && x.party != me.party)
         .max_by(|a, b| a.ambition.total_cmp(&b.ambition).then(b.id.cmp(&a.id)))
         .map(|x| x.character)
@@ -518,8 +523,20 @@ pub fn exposure(
     spec: &HiddenSpec,
     subject: PoliticianId,
 ) -> Exposure {
+    exposure_in(&state.media, &state.politics, content, spec, subject)
+}
+
+/// [`exposure`], from the media and politics domains alone (inside the
+/// scheduler).
+pub fn exposure_in(
+    media: &MediaState,
+    pol: &crate::politics::PoliticsState,
+    content: &ContentBundle,
+    spec: &HiddenSpec,
+    subject: PoliticianId,
+) -> Exposure {
     let d = &content.media.discovery;
-    let m = town_of(state, subject);
+    let m = town_of(pol, subject);
     let interest = d.interest.get(spec.severity);
     let ev = clamp(spec.evidence, 0.0, 1.0);
     let allowed = |x: Discoverer| spec.discoverers.is_empty() || spec.discoverers.contains(&x);
@@ -531,8 +548,7 @@ pub fn exposure(
         }
         let (a, who) = match x {
             Discoverer::Journalist => {
-                let js: Vec<CharacterId> = state
-                    .media
+                let js: Vec<CharacterId> = media
                     .town_outlet(m)
                     .map(|o| o.journalists.clone())
                     .unwrap_or_default();
@@ -541,7 +557,7 @@ pub fn exposure(
                     + (1.0 - d.journalist_floor) * (n / d.journalists_full.max(0.1)).min(1.0);
                 (access(x) * share, js.first().copied())
             }
-            Discoverer::Rival => match rival_of(state, subject) {
+            Discoverer::Rival => match rival_of(pol, subject) {
                 Some(r) => (access(x), Some(r)),
                 None => (0.0, None),
             },
@@ -603,10 +619,37 @@ pub fn hide(
     actors: Vec<Actor>,
     cause: Cause,
 ) -> u32 {
-    let date = state.calendar.date;
-    let e = exposure(state, content, spec, subject);
-    let id = state.narrative.next_hidden;
-    let seed = state.meta.seed;
+    let h = fact(
+        state.meta.seed,
+        state.calendar.date,
+        &state.media,
+        &state.politics,
+        content,
+        spec,
+        subject,
+        actors,
+        cause,
+        state.narrative.next_hidden,
+    );
+    state.narrative.hide(h)
+}
+
+/// A hidden fact as [`hide`] makes it, to be recorded with the id `id`
+/// (the narrative's next): its fate settled now, keyed by that id.
+#[allow(clippy::too_many_arguments)]
+pub fn fact(
+    seed: u64,
+    date: SimDate,
+    media: &MediaState,
+    pol: &crate::politics::PoliticsState,
+    content: &ContentBundle,
+    spec: &HiddenSpec,
+    subject: PoliticianId,
+    actors: Vec<Actor>,
+    cause: Cause,
+    id: u32,
+) -> HiddenFact {
+    let e = exposure_in(media, pol, content, spec, subject);
     let discovered = keyed(seed, &[KEY_FATE, id as u64]).next_f64() < e.chance;
     let total: f64 = e.parts.iter().map(|p| p.1).sum();
     let mut u = keyed(seed, &[KEY_WHO, id as u64]).next_f64() * total;
@@ -622,8 +665,8 @@ pub fn hide(
         }
         u -= p;
     }
-    let town = Some(town_of(state, subject));
-    state.narrative.hide(HiddenFact {
+    let town = Some(town_of(pol, subject));
+    HiddenFact {
         id,
         kind: spec.kind.clone(),
         date,
@@ -642,7 +685,7 @@ pub fn hide(
             who: by.1,
         }),
         cause: Some(cause),
-    })
+    }
 }
 
 // --- The weekly media system -----------------------------------------------------------

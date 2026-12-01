@@ -54,7 +54,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v38: the news marker (owner, 2026-12-01): what each topic that tells
 /// things could tell when the player last asked it of someone
 /// (`TalkState::told`; absent while nobody has been asked).
-pub const SAVE_FORMAT_VERSION: u16 = 38;
+/// v39: the missing money (STAGED_ARCS §8 item 7): money missing from a
+/// treasury's accounts (`FinanceState::cases`, absent while none has gone
+/// missing), its `fiscal` news, and the requests `inquiry` and `hide`.
+pub const SAVE_FORMAT_VERSION: u16 = 39;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -315,6 +318,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // news until they are asked again); the previous format to the next
         // (the step names no version).
         (37, told_marker),
+        // The missing money (STAGED_ARCS §8 item 7): a treasury's cases are
+        // new and optional (none has gone missing); the previous format to
+        // the next (the step names no version).
+        (38, audit_cases),
     ];
     let mut value = value;
     let mut v = from;
@@ -1172,6 +1179,12 @@ fn fiscal_strain(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// defaults to empty, so a person asked before the save carries no "!" for
 /// news until asked again.
 fn told_marker(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v38 → v39 (the missing money): nothing to carry; `FinanceState::cases`
+/// defaults to empty (nothing has gone missing yet).
+fn audit_cases(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 
