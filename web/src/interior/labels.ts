@@ -1,0 +1,148 @@
+// Where a room's labels go (M6 checklist, "Interiors: crowded rooms on a phone"). A crowded room (a dozen
+// people in the party office) on a 390 px phone has no space for everyone's name, so:
+//
+// - Each person shows a small icon over their head: the talk bubble, or the "!" when they have something
+//   for the player (an ask, an arc role). The icon is a button with a 44 px hit area (./interior.css); its
+//   accessible name says who and what the icon means, as the full tag's does.
+// - The full name shows for whoever the player stands by, those within about two tiles of the player, and
+//   the person the player is walking up to (a tap on someone anywhere names them); on a desktop, hover
+//   names an icon too (CSS).
+// - Hotspots are few and always named: placed first, and nothing else is placed over a hotspot's name.
+// - Nothing overlaps a name: a name that would is lifted clear, or shown as the icon; an icon with no room
+//   left is not shown (the figure is still tapped, and the room's List names everyone, DEC-051).
+//
+// Pure (screen boxes in, placements out), so it is unit-tested; ./interiorView measures and applies it.
+
+/** A label's box, CSS px in the view. */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface Size {
+  w: number;
+  h: number;
+}
+
+/** The icon's size (CSS px, ./interior.css `.interior-tag-icon`): narrower than a tile, so neighbours' icons fit side by side. */
+export const ICON: Size = { w: 14, h: 12 };
+
+/** A gap kept between labels. */
+const GAP = 2;
+
+/** A hotspot's label: centred on `x`, its bottom at `y`. */
+export interface SpotLabel {
+  id: string;
+  x: number;
+  y: number;
+  size: Size;
+}
+
+/** Someone's label: centred on `x`, its bottom at `y` (over their head). */
+export interface PersonLabel {
+  key: string;
+  x: number;
+  y: number;
+  /** Their name tag's size. */
+  name: Size;
+  /** The player stands by them: their name is placed first. */
+  near: boolean;
+  /** The player is walking up to them (a tap on them): their name is placed next. */
+  approached?: boolean;
+  /** Their name is wanted (near, walked up to, within reach). */
+  named: boolean;
+  /** Tiles from the player (the nearest are named first). */
+  dist: number;
+  /** The bottom `y` of a name hung under their feet: the last place tried for a name. */
+  below?: number;
+}
+
+/** Where a label goes: its centre `x` and bottom `y`, and its box. */
+export interface Placed {
+  x: number;
+  y: number;
+  box: Box;
+}
+
+export type PersonPlacement = (Placed & { mode: "name" | "icon" }) | { mode: "hidden" };
+
+export interface LabelLayout {
+  spots: Map<string, Placed>;
+  people: Map<string, PersonPlacement>;
+}
+
+export const overlaps = (p: Box, q: Box) => p.x < q.x + q.w + GAP && p.x + p.w + GAP > q.x && p.y < q.y + q.h + GAP && p.y + p.h + GAP > q.y;
+
+/** Within about two tiles: the player's name-reach (Chebyshev, so the row ahead and the one behind count). */
+export const NAME_REACH = 2;
+
+/** Tiles between the player and someone (Chebyshev; fractional while either walks). */
+export const tilesApart = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+/**
+ * Lay out a room's labels in a view `width` CSS px wide. `fixed` are boxes already there (the door's label).
+ * Hotspots first, each at its place or lifted or dropped clear of the others; then people's names (whoever
+ * the player stands by, whoever they walk up to, then those within reach, nearest first), then everyone
+ * else's icon, front rows first.
+ */
+export function layoutLabels(width: number, fixed: readonly Box[], spots: readonly SpotLabel[], people: readonly PersonLabel[]): LabelLayout {
+  const placed: Box[] = [...fixed];
+  const inX = (x: number, w: number) => Math.min(Math.max(x, w / 2 + GAP), width - w / 2 - GAP);
+  const boxAt = (x: number, y: number, s: Size): Placed => {
+    const cx = inX(x, s.w);
+    return { x: cx, y, box: { x: cx - s.w / 2, y: y - s.h, w: s.w, h: s.h } };
+  };
+  const clear = (p: Placed) => !placed.some((q) => overlaps(p.box, q));
+
+  const out: LabelLayout = { spots: new Map(), people: new Map() };
+  for (const s of spots) {
+    const step = s.size.h + GAP;
+    const tries = [0, -step, step, -2 * step].map((dy) => boxAt(s.x, s.y + dy, s.size));
+    const at = tries.find((p) => clear(p)) ?? (tries[0] as Placed);
+    placed.push(at.box);
+    out.spots.set(s.id, at);
+  }
+  const order = [...people].sort((a, b) => Number(b.near) - Number(a.near) || Number(b.approached === true) - Number(a.approached === true) || Number(b.named) - Number(a.named) || a.dist - b.dist || b.y - a.y || a.x - b.x);
+  for (const p of order) {
+    if (!p.named) continue;
+    const step = p.name.h + GAP;
+    const tries = [boxAt(p.x, p.y, p.name)];
+    // Whoever the player stands by or walks up to is placed first (other names give way to theirs), but never
+    // over a hotspot's name: lifted clear of it, or hung under their feet. Anyone else's name that would lie
+    // over another label is their icon instead (a name lifted out of the way would cover the heads behind).
+    if (p.near || p.approached === true) {
+      tries.push(...[-step, -2 * step].map((dy) => boxAt(p.x, p.y + dy, p.name)));
+      if (p.below !== undefined) tries.push(boxAt(p.x, p.below, p.name));
+    }
+    const at = tries.find((t) => clear(t));
+    if (at) {
+      placed.push(at.box);
+      out.people.set(p.key, { mode: "name", ...at });
+    }
+  }
+  for (const p of [...order].sort((a, b) => b.y - a.y || a.x - b.x)) {
+    if (out.people.has(p.key)) continue;
+    // The icon: over the head, else lower (onto the head and face), higher, or to one side.
+    const side = ICON.w / 2 + GAP;
+    const tries = [
+      [0, 0],
+      [0, 4],
+      [0, 8],
+      [0, 12],
+      [0, 16],
+      [0, -(ICON.h + GAP)],
+      ...[8, 16, 0].flatMap((dy) => [
+        [-side, dy],
+        [side, dy],
+      ]),
+    ].map(([dx, dy]) => boxAt(p.x + (dx ?? 0), p.y + (dy ?? 0), ICON));
+    const at = tries.find((t) => clear(t));
+    if (at) {
+      placed.push(at.box);
+      out.people.set(p.key, { mode: "icon", ...at });
+    } else out.people.set(p.key, { mode: "hidden" });
+  }
+  return out;
+}

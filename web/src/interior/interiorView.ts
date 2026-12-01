@@ -16,6 +16,10 @@
 // door walks out (`onLeave`), on the floor walks there. Keyboard: arrows and
 // WASD walk tile by tile, Enter or Space talks to the person beside you,
 // uses the hotspot you stand at or goes out at the door; Escape goes out.
+//
+// Labels (./labels): hotspots always named; people an icon over the head (the
+// talk bubble or "!", a 44 px target), their name when near the player or
+// walked up to (a tap on the icon or the figure), and on hover on a desktop.
 import type { ArtPack, InteriorGrade, InteriorRoom, Look } from "../../../tools/pixelkit/art/mandate/pack";
 import { ANCHOR, BLOB, composeCharacter, faceLeft, gradeImage, gradeRoom, interiorGrade, lookFromSeed, placeholderLook, PLAYER_LOOK, sitCut } from "../../../tools/pixelkit/art/mandate/pack";
 import type { Facing, HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
@@ -24,6 +28,7 @@ import type { Placement } from "./cast";
 import { RoomCrowd } from "./crowd";
 import { facingOf, InteriorScene, type Tile } from "./interiorScene";
 import { isSeatHotspot } from "./seat";
+import { layoutLabels, NAME_REACH, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
 import { tagTapTarget, tapTarget } from "./tap";
 import { bobTags, fillPersonTag, type PersonMarker } from "../hub/hubView";
 
@@ -139,6 +144,8 @@ export class InteriorView {
   private focused = false;
   private near: Near = null;
   private nearSig = "";
+  /** The person last walked up to (a tap on them, anywhere): their name shows until the player heads elsewhere. */
+  private approach: string | null = null;
   /** The conversation framed in the room (dialogue mode): with whom, and how much of the view the box covers (CSS px). */
   private talk: { key: string; inset: number } | null = null;
   /** People changed during a conversation: applied when it ends (play note 7). */
@@ -309,6 +316,7 @@ export class InteriorView {
   walkToPerson(key: string): boolean {
     const p = this.people.find((x) => x.key === key && !x.extra);
     if (!p) return false;
+    this.approach = key;
     const ok = this.scene.goNear({ x: p.x, y: p.y }, () => this.opts.onTalk(key));
     this.wake();
     return ok;
@@ -318,6 +326,7 @@ export class InteriorView {
   walkToHotspot(id: string): boolean {
     const h = this.opts.hotspots.find((x) => x.id === id);
     if (!h) return false;
+    this.approach = null;
     const ok = this.scene.goTo(h.stand, () => this.opts.onHotspot(h), h.facing);
     this.wake();
     return ok;
@@ -327,6 +336,7 @@ export class InteriorView {
   walkToSeat(): boolean {
     const seat = this.opts.seat;
     if (!seat) return false;
+    this.approach = null;
     const ok = this.scene.goTo({ x: seat.x, y: seat.y }, null, seat.facing);
     this.wake();
     return ok;
@@ -334,6 +344,7 @@ export class InteriorView {
 
   /** Walk to the door and out (`onLeave`). */
   walkOut(): boolean {
+    this.approach = null;
     const ok = this.scene.goTo(this.room.door, () => this.opts.onLeave(), "down");
     this.wake();
     return ok;
@@ -534,6 +545,7 @@ export class InteriorView {
       dx += x;
       dy += y;
     }
+    if (dx !== 0 || dy !== 0) this.approach = null;
     this.scene.steer(dx, dy, this.run);
     this.wake();
   }
@@ -580,6 +592,7 @@ export class InteriorView {
       return;
     }
     if (this.scene.inside(tx, ty) && this.scene.passable(tx, ty)) {
+      this.approach = null;
       this.scene.goTo({ x: tx, y: ty });
       this.wake();
     }
@@ -598,10 +611,10 @@ export class InteriorView {
       el.setAttribute("aria-hidden", "true");
       el.dataset.hotspot = h.id;
       Object.assign(el.style, { position: "absolute", left: "0", top: "0", pointerEvents: "auto", whiteSpace: "nowrap" });
-      // A small marker; its name shows when the player stands at it (and on hover), so markers never crowd.
+      // Always named (a room has few): people's labels give way to it (./labels).
       el.title = this.opts.hotspotLabel(h);
       el.dataset.name = this.opts.hotspotLabel(h);
-      el.textContent = "•";
+      el.textContent = this.opts.hotspotLabel(h);
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         this.walkToHotspot(h.id);
@@ -631,14 +644,15 @@ export class InteriorView {
 
   private placeLabels() {
     const { fx, fy } = this.floor();
-    type Box = { x: number; y: number; w: number; h: number };
-    const hit = (p: Box, q: Box) => p.x < q.x + q.w + 2 && p.x + p.w + 2 > q.x && p.y < q.y + q.h + 2 && p.y + p.h + 2 > q.y;
-    const measure = (el: HTMLElement, text: string | null) => {
+    const measure = (el: HTMLElement) => {
       let size = this.labelSize.get(el);
       if (!size) {
-        if (text !== null) el.textContent = text;
+        // A person's tag is measured with its name (it may be showing only its icon now).
+        const icon = el.classList.contains("interior-tag-icon");
+        if (icon) el.classList.remove("interior-tag-icon");
         el.style.display = "";
         size = { w: el.offsetWidth, h: el.offsetHeight };
+        if (icon) el.classList.add("interior-tag-icon");
         this.labelSize.set(el, size);
       }
       return size;
@@ -646,64 +660,59 @@ export class InteriorView {
     const at = (el: HTMLElement, x: number, y: number) => {
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
     };
-    // Kept inside the view (a tag over someone at the wall would be cut off).
-    const inX = (x: number, w: number) => Math.min(Math.max(x, w / 2 + 2), this.cssW - w / 2 - 2);
-    // What the player stands by is always named. Then people's tags, front rows first; then each hotspot's
-    // marker, always (drawn over a tag that crowds it: a hotspot is never hidden), named where the name
-    // crowds nothing. A tag left out is still tapped directly (the person); a tag over a hotspot's tiles
-    // gives the tap to the hotspot (./tap).
-    const placed: Box[] = [];
-    const people = this.shown()
-      .filter((p) => this.tags.has(p.key))
-      .map((p) => ({ p, near: this.near?.kind === "person" && this.near.key === p.key }))
-      .sort((a, c) => Number(c.near) - Number(a.near) || c.p.y - a.p.y || a.p.x - c.p.x);
-    for (const { p, near } of people) {
-      const el = this.tags.get(p.key) as HTMLButtonElement;
-      const s = this.toScreen(fx + p.x * T + 8, fy + p.y * T + 14 - ANCHOR.y - (p.pose === "sit" ? 4 : 0) - 2);
-      const size = measure(el, null);
-      const x = inX(s.x, size.w);
-      at(el, x, s.y);
-      el.classList.toggle("hub-person-near", near);
-      const box = { x: x - size.w / 2, y: s.y - size.h, w: size.w, h: size.h };
-      const fits = near || !placed.some((q) => hit(box, q));
-      el.style.display = fits ? "" : "none";
-      if (fits) placed.push(box);
-    }
-    // The "!" bobs only with frames drawn anyway: an idle room draws nothing, so it stays still.
-    bobTags(this.tags.values(), performance.now() / 1000, this.opts.reducedMotion === true);
-    const spots = this.opts.hotspots.flatMap((h) => {
-      const el = this.spotTags.get(h.id);
-      if (!el) return [];
-      const s = this.toScreen(fx + (h.x + h.w / 2) * T, fy + h.y * T + (h.y === 0 ? -6 : 2));
-      const size = measure(el, el.dataset.name ?? "");
-      const nx = inX(s.x, size.w);
-      const near = this.near?.kind === "hotspot" && this.near.id === h.id;
-      el.classList.toggle("interior-spot-near", near);
-      return [{ el, near, at: s, nx, dot: { x: s.x - 9, y: s.y - size.h, w: 18, h: size.h }, name: { x: nx - size.w / 2, y: s.y - size.h, w: size.w, h: size.h } }];
-    });
-    const state = new Map<HTMLElement, "name" | "dot">();
-    for (const sp of spots) {
-      state.set(sp.el, sp.near ? "name" : "dot");
-      placed.push(sp.near ? sp.name : sp.dot);
-    }
-    for (const sp of spots) {
-      if (state.get(sp.el) !== "dot") continue;
-      const others = placed.filter((q) => q !== sp.dot);
-      if (others.some((q) => hit(sp.name, q))) continue;
-      placed.splice(placed.indexOf(sp.dot), 1, sp.name);
-      state.set(sp.el, "name");
-    }
-    for (const sp of spots) {
-      const st = state.get(sp.el);
-      const text = st === "name" ? (sp.el.dataset.name ?? "") : "•";
-      if (sp.el.textContent !== text) sp.el.textContent = text;
-      at(sp.el, st === "name" ? sp.nx : sp.at.x, sp.at.y);
-      sp.el.style.display = "";
-    }
+    // The door's label (hung under the door), then each hotspot's name and people's names and icons (./labels:
+    // names for those near the player or walked up to, icons for the rest; nothing over a name).
+    const fixed: Box[] = [];
     if (this.doorTag) {
       const s = this.toScreen(fx + this.room.door.x * T + 8, fy + this.room.rows * T);
       this.doorTag.style.transform = `translate(${Math.round(s.x)}px, ${Math.round(s.y)}px) translate(-50%, 0)`;
+      const size = measure(this.doorTag);
+      fixed.push({ x: s.x - size.w / 2, y: s.y, w: size.w, h: size.h });
     }
+    const spots: SpotLabel[] = this.opts.hotspots.flatMap((h) => {
+      const el = this.spotTags.get(h.id);
+      if (!el) return [];
+      el.classList.toggle("interior-spot-near", this.near?.kind === "hotspot" && this.near.id === h.id);
+      const s = this.toScreen(fx + (h.x + h.w / 2) * T, fy + h.y * T + (h.y === 0 ? -6 : 2));
+      return [{ id: h.id, x: s.x, y: s.y, size: measure(el) }];
+    });
+    const player = this.scene.player;
+    const people: PersonLabel[] = this.shown()
+      .filter((p) => this.tags.has(p.key))
+      .map((p) => {
+        const near = this.near?.kind === "person" && this.near.key === p.key;
+        const dist = tilesApart(player, p);
+        const s = this.toScreen(fx + p.x * T + 8, fy + p.y * T + 14 - ANCHOR.y - (p.pose === "sit" ? 4 : 0) - 2);
+        const name = measure(this.tags.get(p.key) as HTMLElement);
+        const below = this.toScreen(0, fy + p.y * T + 16).y + name.h;
+        const approached = p.key === this.approach;
+        return { key: p.key, x: s.x, y: s.y, name, near, approached, named: near || approached || dist <= NAME_REACH, dist, below };
+      });
+    const layout = layoutLabels(this.cssW, fixed, spots, people);
+    for (const [id, p] of layout.spots) {
+      const el = this.spotTags.get(id);
+      if (!el) continue;
+      at(el, p.x, p.y);
+      el.style.display = "";
+    }
+    for (const p of people) {
+      const el = this.tags.get(p.key) as HTMLButtonElement;
+      const placed = layout.people.get(p.key);
+      if (!placed || placed.mode === "hidden") {
+        el.style.display = "none";
+        continue;
+      }
+      const icon = placed.mode === "icon";
+      // A name popping up (a short scale-in; none with reduced motion, ./interior.css).
+      if (!icon && el.classList.contains("interior-tag-icon")) el.classList.add("interior-tag-pop");
+      if (icon) el.classList.remove("interior-tag-pop");
+      el.classList.toggle("interior-tag-icon", icon);
+      el.classList.toggle("hub-person-near", p.near && !icon);
+      at(el, placed.x, placed.y);
+      el.style.display = "";
+    }
+    // The "!" bobs only with frames drawn anyway: an idle room draws nothing, so it stays still.
+    bobTags(this.tags.values(), performance.now() / 1000, this.opts.reducedMotion === true);
     this.placeHint();
   }
 
