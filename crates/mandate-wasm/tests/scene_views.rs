@@ -91,9 +91,13 @@ fn to_scene(s: &mut Session) -> (u32, String, u32) {
             n.kind == NeedKind::Scene
                 && matches!(&n.target, NeedTargetDto::Scene { beat, .. } if beat == "showdown.debate")
         }) {
-            let NeedTargetDto::Scene { arc, beat } = &n.target else {
+            let NeedTargetDto::Scene { arc, beat, place } = &n.target else {
                 panic!("a scene's need targets the scene");
             };
+            // The need carries where the scene is held (a room lists it at its agenda hotspot).
+            let at = scene(s, *arc, beat).place.map(|l| l.location);
+            assert!(at.is_some(), "the debate has a place");
+            assert_eq!(place, &at, "the need's place is the scene's");
             return (*arc, beat.clone(), p.turn);
         }
         command(s, CommandDto::EndTurn);

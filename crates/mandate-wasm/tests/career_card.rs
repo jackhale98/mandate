@@ -373,7 +373,7 @@ fn stepping_away_mid_race_and_mid_scene() {
         }
         command(&mut s, CommandDto::EndTurn);
     }
-    let Some(NeedTargetDto::Scene { arc, beat }) = found else {
+    let Some(NeedTargetDto::Scene { arc, beat, .. }) = found else {
         panic!("no scene in eighty turns");
     };
     let v = match send(
