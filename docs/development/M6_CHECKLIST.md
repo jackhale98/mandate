@@ -84,6 +84,11 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 7. **End of M6:** the tuning pass over `TUNING_QUEUE.md`; settings, accessibility with a screen-reader test, PWA, docs, the tutorial; the tester checkpoint.
 
 - **Interiors: name tags crowd out hotspots** (found in CI, 2026-12-01). A person's name tag over a hotspot's tile takes the tap, and the room hides the hotspot's marker where it would overlap a tag, so on some fonts (CI's) the party office's accounts cannot be tapped at all. A hotspot must always stay reachable by a tap: its marker wins over a tag, or tags do not take taps on hotspot tiles. `interiors-round9.spec.ts` falls back to walking there and notes it (`crowded-hotspot`); remove the fallback with the fix.
+- **Engine size pass** (2026-12-01). The budget was raised to 10.25 MiB to merge the startup-speed work (engine 10,459,768 bytes raw, 2.58 MB gzipped after consequences; about 288 KB left). Before the tester checkpoint, find what grew (TEST_STRATEGY, "Engine download size") and bring the engine back under 9.75 MiB, then lower the budget in `ci.yml` and `web/vite.config.ts` to match.
+- **Fiscal follow-ups** (from the consequences merge, 2026-12-01):
+  - The ladder says a step once until the town is Sound again (`strain.peak`), so a town that falls back into the hole without recovering fully is not news. Decide under DEC-115 whether a fall back in after a long recovery should be.
+  - `fiscal.spec.ts` borrows the `proposal_at_the_desk_and_the_mine` seed; nothing guarantees that world has a desk proposal with a budget-room line. Add a seed requirement for one and point the spec at it.
+  - Text pass: a proposal with no room says both "Paid from the budget as it stands" and "This year's budget has no room left for it… the rest is borrowed". The first line should give way to the second.
 
 ## Engagement (DEC-097, DEC-100)
 - **E3:** the dilemma pool. Written to recombine with the town's details; content targets below.
