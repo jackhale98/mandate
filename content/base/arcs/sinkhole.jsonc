@@ -92,7 +92,10 @@
               "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "at_cordon", "is": false } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
           ],
-          "next": [ { "to": "street", "clock_within_days": 0 } ] },
+          // Seen at the cordon and heard out: the street asks sooner.
+          "next": [
+            { "to": "street", "when": [ { "type": "arc_mark", "mark": "at_cordon" }, { "type": "arc_mark", "mark": "heard" } ], "after_days": 14 },
+            { "to": "street", "clock_within_days": 0 } ] },
 
         // The turn: the hole is shored for now, and the street wants to
         // know whether it is coming back. Moving it costs the town, unless

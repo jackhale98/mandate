@@ -715,7 +715,7 @@ arc-sinkhole = the sinkhole in { $hood }
 arc-sinkhole-dropped = A street in { $hood } dropped into the old workings of { $plant } on { $day } { $month }. { $away } people are sleeping somewhere else.
 arc-sinkhole-street = The hole in { $hood } is shored up for now. The street wants to know whether it is coming back, and who pays for it.
 arc-sinkhole-settled = The street in { $hood } is being rebuilt on firm ground. The old plans put the galleries under the lease of { $plant }, and its owners are paying.
-arc-sinkhole-moved = The street in { $hood } is being rebuilt on firm ground, on the town's money.
+arc-sinkhole-moved = The street in { $hood } is being rebuilt on firm ground, paid for out of the rates.
 arc-sinkhole-filled = The hole in { $hood } is filled and the street is open again, over the same galleries.
 arc-sinkhole-condemned = The street in { $hood } is still fenced off. Most of those who were moved out have found homes somewhere else.
 
@@ -730,7 +730,7 @@ visit-arc-sinkhole-cordon = Spend an afternoon at the cordon
 outcome-arc-sinkhole-cordon = You spent an afternoon at the cordon in { $hood }. { $resident } showed you where the road was, and the crack running up the next house.
 
 talk-arc-sinkhole-street = Ask what the street needs
-talk-arc-sinkhole-street-say = "What does the street need from the town?"
+talk-arc-sinkhole-street-say = "What does the street need?"
 talk-arc-sinkhole-street-yes = "Somewhere to sleep that isn't a sofa, and an answer: are we going back or not? Nobody will say."
 
 talk-arc-sinkhole-galleries = Ask where the old galleries ran
@@ -738,7 +738,7 @@ talk-arc-sinkhole-galleries-say = "Did the old workings run under { $hood }?"
 talk-arc-sinkhole-galleries-yes = "Right under it. I worked that seam. The plans are with { $above }, and they'll show whose lease it was."
 talk-arc-sinkhole-galleries-no = "Plenty of people want to know that now. Come down to the cordon first."
 
-skip-item-arc-sinkhole-letters = The street in { $hood } wrote to the paper: nobody from the town has been to the cordon.
+skip-item-arc-sinkhole-letters = The street in { $hood } wrote to the paper: nobody in charge has been to the cordon.
 
 legacy-arc-sinkhole-settled = Traced the old workings under { $hood } to the owners of { $plant }, who paid for a new street.
 legacy-arc-sinkhole-moved = Rebuilt the street in { $hood } on firm ground after it dropped into the old workings.
@@ -759,24 +759,24 @@ pitch-sinkhole-standfirst = Nobody has worked { $plant } since { $closed_year }.
 pitch-sinkhole-picture = Fenced off in { $hood }
 
 ## The team (arc.team): the town's club plays on a rented pitch at the park,
-## and its gate falls as the young leave. The club takes its town's name.
+## and its gate falls as the young leave. The club takes its town's name ($place).
 arc-team = the club at the park in { $hood }
-arc-team-gate = Fewer come to watch { $town } Athletic at the park in { $hood } each season, and the gate no longer covers the rent on the pitch. { $chair } has had an offer from { $other }.
-arc-team-season = The last home match of the season is close. { $town } Athletic needs a ground of its own, or { $chair } takes the offer from { $other }.
-arc-team-home = { $town } Athletic will have a ground of its own in { $hood }, in next year's budget.
-arc-team-lodgers = { $town } Athletic plays on the school's field for now. Nobody has promised it anything longer.
-arc-team-moved = { $town } Athletic has moved to { $other }, which gave it a ground. The pitch at the park in { $hood } is just a pitch again.
-arc-team-folded = { $town } Athletic has folded. The last match at the park in { $hood } drew { $crowd }, and they sang to the end.
+arc-team-gate = Fewer come to watch { $place } Athletic at the park in { $hood } each season, and the gate no longer covers the rent on the pitch. { $chair } has had an offer from { $other }.
+arc-team-season = The last home match of the season is close. { $place } Athletic needs a ground of its own, or { $chair } takes the offer from { $other }.
+arc-team-home = { $place } Athletic will have a ground of its own in { $hood }, in next year's budget.
+arc-team-lodgers = { $place } Athletic plays on the school's field for now. Nobody has promised it anything longer.
+arc-team-moved = { $place } Athletic has moved to { $other }, which gave it a ground. The pitch at the park in { $hood } is just a pitch again.
+arc-team-folded = { $place } Athletic has folded. The last match at the park in { $hood } drew { $crowd }, and they sang to the end.
 
-headline-arc-team-gate = { $town } Athletic may not see another season at the park
-headline-arc-team-home = A ground of its own for { $town } Athletic
-headline-arc-team-moved = { $town } Athletic leaves for { $other }
-headline-arc-team-folded = { $town } Athletic folds after its last match at the park
+headline-arc-team-gate = { $place } Athletic may not see another season at the park
+headline-arc-team-home = A ground of its own for { $place } Athletic
+headline-arc-team-moved = { $place } Athletic leaves for { $other }
+headline-arc-team-folded = { $place } Athletic folds after its last match at the park
 
 heard-team-gate = "Forty years I've stood on that touchline. My lad's in the city now, and so is half the team. If the club goes up the road, I'm not following it."
 
 visit-arc-team-match = Watch a match from the touchline
-outcome-arc-team-match = You watched { $town } Athletic from the touchline in { $hood }. { $fan } introduced you at half time, and people looked.
+outcome-arc-team-match = You watched { $place } Athletic from the touchline in { $hood }. { $fan } introduced you at half time, and people looked.
 
 talk-arc-team-books = Ask what the club needs
 talk-arc-team-books-say = "What would keep the club here?"
@@ -784,13 +784,13 @@ talk-arc-team-books-yes = "A ground of its own. No rent, a lease we can stand on
 talk-arc-team-books-no = "Come and watch us first. Then ask me."
 
 talk-arc-team-line = Ask for a ground in the budget
-talk-arc-team-line-say = "Put a ground for { $town } Athletic in next year's budget. Land on the edge of town and a lease, not a stadium."
+talk-arc-team-line-say = "Put a ground for { $place } Athletic in next year's budget. Land on the edge of { $place } and a lease, not a stadium."
 talk-arc-team-line-yes = "There are votes for it, just. I'll put it if you'll speak for it."
 talk-arc-team-line-no = "I've counted. It won't carry, and I won't put up a line to be laughed down."
 
 skip-item-arc-team-courted = { $chair } went to see { $other } about a ground for the club. People saw the car.
 
-legacy-arc-team-home = Found { $town } Athletic a ground of its own when its gate fell.
+legacy-arc-team-home = Found { $place } Athletic a ground of its own when its gate fell.
 
 scene-team-ground-fan = "Last home match. Look at them. You tell this lot whether there's a next season."
 
@@ -801,10 +801,10 @@ dilemma-team-ground-ground-after = You backed a ground for the club. { $fan } sh
 dilemma-team-ground-share = Ask the school to lend its field
 dilemma-team-ground-share-after = You asked the school to lend its field. { $fan } said it would do for now; { $chair } said nothing.
 dilemma-team-ground-let-go = Say the town's money is not for football
-dilemma-team-ground-let-go-after = You said the town's money is not for football. { $chair } will make the call, and { $fan } will remember who said it.
+dilemma-team-ground-let-go-after = You said the town's money is not for football. { $chair } will make the call, and { $fan } heard who said it.
 dilemma-team-ground-lapse = Say nothing yet
 dilemma-team-ground-lapse-after = You said nothing yet. { $fan } took that as an answer.
 
-pitch-team = { $town } Athletic may not see another season
+pitch-team = { $place } Athletic may not see another season
 pitch-team-standfirst = { $crowd } come to watch on a Saturday, fewer every year as the young leave for work. { $chair } has an offer from { $other }, where there is a ground.
 pitch-team-picture = Saturday at the park in { $hood }

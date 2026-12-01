@@ -100,7 +100,11 @@
                 { "type": "club", "ground": false, "min_crowd": 1500 } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
           ],
-          "next": [ { "to": "season", "clock_within_days": 0 } ] },
+          // Seen at a match and told what the club needs: the question
+          // comes to a head sooner.
+          "next": [
+            { "to": "season", "when": [ { "type": "arc_mark", "mark": "seen" }, { "type": "arc_mark", "mark": "asked" } ], "after_days": 21 },
+            { "to": "season", "clock_within_days": 0 } ] },
 
         // The turn: the last home match of the season, and the town has to
         // say where it stands before the chair signs anything.
