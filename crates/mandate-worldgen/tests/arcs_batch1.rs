@@ -15,10 +15,10 @@
 //! grader's `arcs grade --seeds 16`); a world that moves is chosen again
 //! by what the test needs, never by loosening what it asserts.
 
-use mandate_sim::arcs::beats;
-use mandate_sim::arcs::ArcActor;
-use mandate_sim::events::EventKind;
 use mandate_sim::Engine;
+use mandate_sim::arcs::ArcActor;
+use mandate_sim::arcs::beats;
+use mandate_sim::events::EventKind;
 use mandate_testkit::{self as kit, Policy, me, occupation, only, world};
 
 /// Turns enough for any path of the three (the longest, the institution's
@@ -90,7 +90,10 @@ fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
         panic!("no place cast: {:?}", r.cast)
     };
     let kind = e.state().world.places[id.index()].kind.key().to_string();
-    assert!(["community_centre", "park"].contains(&kind.as_str()), "{kind}");
+    assert!(
+        ["community_centre", "park"].contains(&kind.as_str()),
+        "{kind}"
+    );
     assert!(matches!(r.actor("hood"), Some(ArcActor::Area { .. })));
     let regular = r.person("regular").unwrap();
     assert!(
@@ -130,10 +133,16 @@ fn a_passive_player_sees_the_doors_shut_and_an_engaged_one_does_not() {
         &[Policy::PASSIVE, Policy::BEST],
         TURNS,
     );
-    let (p, g) = (played[0].exit.clone().unwrap(), played[1].exit.clone().unwrap());
+    let (p, g) = (
+        played[0].exit.clone().unwrap(),
+        played[1].exit.clone().unwrap(),
+    );
     println!("seed {INSTITUTION_SEED}: passive {p}, engaged {g}");
     assert_eq!(p, "closed");
-    assert!(["restored", "volunteers", "spared"].contains(&g.as_str()), "{g}");
+    assert!(
+        ["restored", "volunteers", "spared"].contains(&g.as_str()),
+        "{g}"
+    );
     // The difference is in the world: the passive player's hall is shut.
     let site = |e: &Engine| match kit::summary_of(e, INSTITUTION)
         .and_then(|s| s.cast.iter().find(|x| x.role == "site").map(|x| x.actor))
@@ -157,7 +166,12 @@ fn a_passive_player_sees_the_doors_shut_and_an_engaged_one_does_not() {
         })
         .unwrap();
     let op = |e: &Engine| mandate_sim::characters::opinion(&e.state().politics, regular, me(e));
-    assert!(op(&engaged) > op(&passive) + 5.0, "{} vs {}", op(&engaged), op(&passive));
+    assert!(
+        op(&engaged) > op(&passive) + 5.0,
+        "{} vs {}",
+        op(&engaged),
+        op(&passive)
+    );
 }
 
 #[test]
@@ -217,10 +231,16 @@ fn a_passive_player_sees_the_plot_sold_and_an_engaged_one_a_vote() {
         &[Policy::PASSIVE, Policy::BEST],
         TURNS,
     );
-    let (p, g) = (played[0].exit.clone().unwrap(), played[1].exit.clone().unwrap());
+    let (p, g) = (
+        played[0].exit.clone().unwrap(),
+        played[1].exit.clone().unwrap(),
+    );
     println!("seed {DEVELOPER_SEED}: passive {p}, engaged {g}");
     assert_eq!(p, "withdrawn");
-    assert!(["approved", "public_homes", "turned_down"].contains(&g.as_str()), "{g}");
+    assert!(
+        ["approved", "public_homes", "turned_down"].contains(&g.as_str()),
+        "{g}"
+    );
     // The engaged player put a bill before the body; the passive one did
     // not. Neither took the fee.
     let mut passive = world(&c, DEVELOPER_SEED);
@@ -287,13 +307,19 @@ fn a_passive_player_and_an_engaged_one_leave_the_waits_differently() {
         &[Policy::PASSIVE, Policy::BEST],
         TURNS,
     );
-    let (p, g) = (played[0].exit.clone().unwrap(), played[1].exit.clone().unwrap());
+    let (p, g) = (
+        played[0].exit.clone().unwrap(),
+        played[1].exit.clone().unwrap(),
+    );
     println!("seed {NEWCOMERS_SEED}: passive {p}, engaged {g}");
     // Nobody answered: the rival's version took hold. Answered: a law for
     // homes or care (the engaged player's bill, or a member's), or the
     // lists left long with the player seen at work on them.
     assert_eq!(p, "soured");
-    assert!(["housed", "eased", "stretched"].contains(&g.as_str()), "{g}");
+    assert!(
+        ["housed", "eased", "stretched"].contains(&g.as_str()),
+        "{g}"
+    );
 }
 
 #[test]

@@ -244,7 +244,10 @@ fn housing_holds(
         empty += (h.stock * h.vacancy).max(0.0);
         if let Some(p) = pop {
             let town: f64 = p.municipality_groups(world, mu.id).iter().sum();
-            let came = p.flows.get(mu.id.index()).map_or(0.0, |f| f64::from(f.arrived));
+            let came = p
+                .flows
+                .get(mu.id.index())
+                .map_or(0.0, |f| f64::from(f.arrived));
             adults += town;
             arrived += came;
             if town > 0.0 {
@@ -266,7 +269,10 @@ fn housing_holds(
     let tenths = (vac * 1000.0).round().max(0.0) as u64;
     args.insert("vacancy".into(), format!("{}.{}", tenths / 10, tenths % 10));
     args.insert("empty".into(), (empty.round().max(0.0) as u64).to_string());
-    args.insert("arrivals".into(), (arrived.round().max(0.0) as u64).to_string());
+    args.insert(
+        "arrivals".into(),
+        (arrived.round().max(0.0) as u64).to_string(),
+    );
     true
 }
 

@@ -1930,7 +1930,15 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             min_outrun,
         } => {
             if min_outrun.is_some() {
-                range(owner, "housing outrun", min_outrun, &None, 0.0, 100.0, issues);
+                range(
+                    owner,
+                    "housing outrun",
+                    min_outrun,
+                    &None,
+                    0.0,
+                    100.0,
+                    issues,
+                );
             }
             for (what, lo, hi) in [
                 ("housing vacancy", min_vacancy, max_vacancy),
