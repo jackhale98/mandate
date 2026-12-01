@@ -41,7 +41,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.zoning", "title_key": "arc-zoning", "themes": ["scheme"],
+      "id": "arc.zoning", "title_key": "arc-zoning", "kind": "housing", "themes": ["scheme"],
       // A town's matter: `concern` and `law_in_force` read a town.
       "tiers": ["local"], "cooldown_days": 1460,
       "raise": [

@@ -10,8 +10,9 @@
 //!    situation's facts (the `raise` conditions' arguments, read from the
 //!    unforked state) and the opening it would be ([`score::Opening`]).
 //!    The first [`Params::candidates`] (K) by the prior are kept: no two in
-//!    one town, at most two of one template. If fewer than
-//!    [`Params::draft`] are kept, the world is advanced
+//!    one town, at most two of one template, the best of each kind
+//!    (`ArcDef::kind`) first, then of each template. If fewer than
+//!    [`Params::draft`] kinds are kept, the world is advanced
 //!    [`SCAN_STEP_DAYS`] with nobody playing and scanned again, up to
 //!    [`Params::scan_months`] times ([`Draft::months_ahead`] says how far:
 //!    the game the player then starts is that world).
@@ -28,7 +29,10 @@
 //!    streams the real game never uses), for [`Params::horizon_weeks`].
 //! 3. **Stand-ins** (`crate::standin`): passive, engaged, contrarian.
 //! 4. **Two passes.** Passive for all K; engaged and contrarian for the
-//!    best [`Params::second_pass`] by the first-pass product E × V × P.
+//!    best [`Params::second_pass`] by the first-pass product E × V × P
+//!    times N, the best of each kind first; when more kinds qualify than
+//!    the pass plays, which it plays is a keyed draw by that product
+//!    ([`draw_kinds`]).
 //! 5. **The score**: the four terms and variety of `score`, each 0 to 1,
 //!    and their weighted sum by §6.5's weights ([`WEIGHTS`]). The floors
 //!    (A ≥ 0.3, V ≥ 0.4, a beat on turn 1) are measured on every
@@ -38,9 +42,9 @@
 //! 6. **The draft** ([`Draft::openings`]): the best three by score among
 //!    the candidates that give a beat on turn 1 and escalate in their
 //!    passive fork ([`escalates`]),
-//!    no two of one template while enough templates qualify, one
-//!    non-material (a standing arc) if any qualifies and none is among the
-//!    three.
+//!    no two of one kind while enough kinds qualify and never two of one
+//!    template, one non-material (a standing arc) if any qualifies and
+//!    none is among the three ([`choose`]).
 //!
 //! **Nothing leaks.** The forks are copies, dropped when scored; the real
 //! state is only read (its hash is unchanged). What the player may see of
@@ -193,6 +197,9 @@ pub struct Candidate {
     pub at: Jurisdiction,
     pub town: MunicipalityId,
     pub template: String,
+    /// What the story is about (`ArcDef::kind`): a draft holds one opening
+    /// of a kind while enough kinds qualify.
+    pub kind: String,
     /// The template's index in the content (its order, and its key in
     /// [`luck`]).
     pub index: usize,
@@ -209,7 +216,8 @@ pub struct Candidate {
     /// Its frame says it is drafted only when nothing else qualifies
     /// (`frame.last_resort`).
     pub last_resort: bool,
-    /// Variety against [`Params::recent`] (§6.5's N), read with the scan.
+    /// §6.5's N against [`Params::recent`], read with the scan (two
+    /// templates of one kind count as one template).
     pub variety: f64,
     /// The heat it opens at: a live run's, else the template's start or
     /// its floor's reading in the town, whichever is higher.
@@ -277,6 +285,7 @@ fn towns(state: &State, content: &ContentBundle) -> Vec<MunicipalityId> {
 /// order. Reads only.
 pub fn scan(state: &State, content: &ContentBundle, recent: &[Opening]) -> Vec<Candidate> {
     let mut out = Vec::new();
+    let kind_of = |t: &str| content.arc(t).map_or(t, |d| d.kind()).to_string();
     for town in towns(state, content) {
         let at = Jurisdiction::town(town);
         let post = entry_seat(state, content, town)
@@ -318,12 +327,13 @@ pub fn scan(state: &State, content: &ContentBundle, recent: &[Opening]) -> Vec<C
                 at,
                 town,
                 template: def.id.clone(),
+                kind: def.kind().to_string(),
                 index,
                 title_key: def.title_key.clone(),
                 situation,
                 args: facts(state, content, def, at),
                 post,
-                variety: score::variety(&opening, recent),
+                variety: score::variety_by(&opening, recent, |a, b| kind_of(a) == kind_of(b)),
                 heat,
                 opening,
                 material: def.standing.is_none(),
@@ -377,20 +387,32 @@ fn by_prior(a: &Candidate, b: &Candidate) -> std::cmp::Ordering {
         .then_with(|| a.index.cmp(&b.index))
 }
 
-/// How many templates among candidates.
-fn templates<C: std::borrow::Borrow<Candidate>>(cs: impl Iterator<Item = C>) -> usize {
-    let mut seen: Vec<String> = Vec::new();
+/// What a set of candidates could make of a draft: (kinds, templates),
+/// each counted up to the draft's size, compared kinds first. A month
+/// whose candidates hold three kinds fills a draft without a kind twice;
+/// one with fewer kinds and three templates fills it only by repeating a
+/// kind (the last resort).
+pub type Mix = (usize, usize);
+
+/// The kinds and the templates among candidates ([`Mix`]), each capped at
+/// `draft`.
+fn mix<C: std::borrow::Borrow<Candidate>>(cs: impl Iterator<Item = C>, draft: usize) -> Mix {
+    let mut kinds: Vec<String> = Vec::new();
+    let mut templates: Vec<String> = Vec::new();
     for c in cs {
-        let t = &c.borrow().template;
-        if !seen.contains(t) {
-            seen.push(t.clone());
+        let c = c.borrow();
+        if !kinds.contains(&c.kind) {
+            kinds.push(c.kind.clone());
+        }
+        if !templates.contains(&c.template) {
+            templates.push(c.template.clone());
         }
     }
-    seen.len()
+    (kinds.len().min(draft), templates.len().min(draft))
 }
 
 /// The first `k` by the prior: no two in one town, at most two of one
-/// template.
+/// template; the best of each kind first, then of each template.
 pub fn keep(all: Vec<Candidate>, k: usize) -> Vec<Candidate> {
     keep_with(all, k, |_| Some(()))
         .into_iter()
@@ -401,9 +423,10 @@ pub fn keep(all: Vec<Candidate>, k: usize) -> Vec<Candidate> {
 /// [`keep`], taking only the candidates `accept` gives something for (the
 /// arrival, when the frame gives a beat on turn 1), in the prior's order:
 /// it is asked of a candidate only when that one would be kept (and once).
-/// The best of each template is kept first, so that K holds as many
-/// templates as the world offers (a draft is three templates, owner
-/// 2026-11-30); then the rest by the prior. Kept in the prior's order.
+/// The best of each kind is kept first, then the best of each template, so
+/// that K holds as many kinds and templates as the world offers (a draft
+/// is three openings of three kinds, owner 2026-11-30 and 2026-12-01);
+/// then the rest by the prior. Kept in the prior's order.
 pub fn keep_with<T>(
     all: Vec<Candidate>,
     k: usize,
@@ -418,20 +441,21 @@ pub fn keep_with<T>(
     keeper.into_kept()
 }
 
-/// The templates [`keep`] would keep, counted (it reads; nothing is
-/// cloned).
-fn templates_kept(all: &[Candidate], k: usize) -> usize {
+/// The kinds and templates [`keep`] would keep, counted (it reads; nothing
+/// is cloned).
+fn mix_kept(all: &[Candidate], k: usize, draft: usize) -> Mix {
     let mut keeper: Keeper<&Candidate, ()> = Keeper::new(all.iter().collect(), k);
     while let Some(i) = keeper.next() {
         keeper.keep(i, ());
     }
-    templates(keeper.into_kept().into_iter().map(|(c, _)| c))
+    mix(keeper.into_kept().into_iter().map(|(c, _)| c), draft)
 }
 
 /// [`keep_with`] a candidate at a time: [`Keeper::next`] names the next
 /// candidate that would be kept if accepted (none: the keeping is done),
-/// and [`Keeper::keep`] keeps it. Two passes over the candidates in the
-/// prior's order: one of a template, then up to two.
+/// and [`Keeper::keep`] keeps it. Three passes over the candidates in the
+/// prior's order: one of a kind, one of a template, then up to two of a
+/// template.
 struct Keeper<C, T> {
     /// In the prior's order.
     all: Vec<C>,
@@ -461,7 +485,7 @@ impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
     }
 
     fn next(&mut self) -> Option<usize> {
-        while self.pass < 2 {
+        while self.pass < 3 {
             if self.kept.len() >= self.k {
                 return None;
             }
@@ -477,13 +501,18 @@ impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
             }
             let c = self.candidate(i);
             let same_town = self.kept.iter().any(|x| self.candidate(x.0).town == c.town);
-            let same_template = self
-                .kept
-                .iter()
-                .filter(|x| self.candidate(x.0).template == c.template)
-                .count();
-            let room = if self.pass == 0 { 1 } else { 2 };
-            if same_town || same_template >= room {
+            let same = |f: fn(&Candidate) -> &str| {
+                self.kept
+                    .iter()
+                    .filter(|x| f(self.candidate(x.0)) == f(c))
+                    .count()
+            };
+            let full = match self.pass {
+                0 => same(|x| x.kind.as_str()) >= 1,
+                1 => same(|x| x.template.as_str()) >= 1,
+                _ => same(|x| x.template.as_str()) >= 2,
+            };
+            if same_town || full {
                 continue;
             }
             self.tried[i] = true;
@@ -496,14 +525,14 @@ impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
         self.kept.push((i, t));
     }
 
-    /// The most templates the keeping can end with: those kept, and those
-    /// of candidates not yet tried.
-    fn ceiling(&self) -> usize {
+    /// The most the keeping can end with ([`Mix`]): the kinds and
+    /// templates of those kept and of candidates not yet tried.
+    fn ceiling(&self, draft: usize) -> Mix {
         let kept = self.kept.iter().map(|x| self.candidate(x.0));
         let untried = (0..self.all.len())
             .filter(|i| !self.tried[*i])
             .map(|i| self.candidate(i));
-        templates(kept.chain(untried))
+        mix(kept.chain(untried), draft)
     }
 
     /// Those kept, in the prior's order.
@@ -848,10 +877,10 @@ pub struct Audition {
     planned: usize,
 }
 
-/// The month with the most templates kept so far, should no month reach
-/// the draft's: (templates, months, found, kept, its world; `None`: the
-/// world as given).
-type Best = (usize, u32, usize, Vec<(Candidate, Arrival)>, Option<State>);
+/// The month with the most kept so far ([`Mix`]: kinds, then templates),
+/// should no month reach the draft's kinds: (mix, months, found, kept,
+/// its world; `None`: the world as given).
+type Best = (Mix, u32, usize, Vec<(Candidate, Arrival)>, Option<State>);
 
 /// The forward scan of [`Audition::begin`], a slice at a time (one worker
 /// message each, §6.8): a look at the world as it stands, one frame
@@ -873,7 +902,7 @@ pub struct Scan {
 enum Phase {
     /// Scan the world as it stands.
     Look,
-    /// Enough templates found (or more than any month before): the frames
+    /// Enough kinds found (or more than any month before): the frames
     /// tried in the keeping's order, one a slice.
     Frames {
         found: usize,
@@ -940,13 +969,16 @@ impl Scan {
                 let st = self.ahead.as_ref().map_or(state, |e| e.state());
                 let found = scan(st, &self.content, &self.params.recent);
                 let n = found.len();
-                // The frames are tried only once enough templates are
-                // found to fill a draft, or more than any month before (a
-                // frame costs a copy of the world and a day): a draft is
-                // three templates, never one twice (owner, 2026-11-30).
-                let could = templates_kept(&found, self.params.candidates);
-                let have = self.best.as_ref().map_or(0, |b| b.0);
-                if could >= self.params.draft || could > have {
+                // The frames are tried only once enough kinds are found
+                // to fill a draft, or more than any month before (kinds,
+                // then templates; a frame costs a copy of the world and a
+                // day): a draft is three kinds, never one template twice
+                // and a kind twice only as the last resort (owner,
+                // 2026-11-30 and 2026-12-01).
+                let draft = self.params.draft;
+                let could = mix_kept(&found, self.params.candidates, draft);
+                let have = self.best.as_ref().map_or((0, 0), |b| b.0);
+                if could.0 >= draft || could > have {
                     Phase::Frames {
                         found: n,
                         keeper: Keeper::new(found, self.params.candidates),
@@ -956,10 +988,11 @@ impl Scan {
                 }
             }
             Phase::Frames { found, mut keeper } => {
-                let have = self.best.as_ref().map_or(0, |b| b.0);
+                let have = self.best.as_ref().map_or((0, 0), |b| b.0);
+                let ceiling = keeper.ceiling(self.params.draft);
                 if self.months_ahead < self.params.scan_months
-                    && keeper.ceiling() < self.params.draft
-                    && keeper.ceiling() <= have
+                    && ceiling.0 < self.params.draft
+                    && ceiling <= have
                 {
                     // No frame left could make this month the draft's, or
                     // better than the best: whatever they gave, the world
@@ -1004,18 +1037,20 @@ impl Scan {
         Ok(cost)
     }
 
-    /// A month looked at: done if it holds a draft's templates, or if it
-    /// was the last (then the best month); else on to the next.
+    /// A month looked at: done if it holds a draft's kinds, or if it was
+    /// the last (then the best month: the most kinds, then templates, the
+    /// earliest); else on to the next. The scan looks further before a
+    /// draft repeats a kind.
     fn decide(&mut self, n: usize, kept: Vec<(Candidate, Arrival)>) -> Phase {
-        let got = templates(kept.iter().map(|k| &k.0));
-        if got >= self.params.draft {
+        let got = mix(kept.iter().map(|k| &k.0), self.params.draft);
+        if got.0 >= self.params.draft {
             return Phase::Done {
                 found: n,
                 kept,
                 chosen: None,
             };
         }
-        let have = self.best.as_ref().map_or(0, |b| b.0);
+        let have = self.best.as_ref().map_or((0, 0), |b| b.0);
         if got > have {
             let world = self.ahead.as_ref().map(|e| e.state().clone());
             self.best = Some((got, self.months_ahead, n, kept, world));
@@ -1181,8 +1216,13 @@ impl Audition {
     }
 
     /// The second pass: engaged and contrarian for the best by E × V × P
-    /// on the passive run (ties to the prior's order), the best of each
-    /// template first, so the draft can be three templates.
+    /// on the passive run, times the variety N (ties to the prior's
+    /// order): the best of each kind first, then of each template, so the
+    /// draft can be three kinds. When more kinds qualify than the pass
+    /// plays, which kinds it plays is drawn ([`draw_kinds`]): weighted by
+    /// that product, keyed on the world, so a kind that leads by a little
+    /// in most worlds (the hall on the cuts list) does not take a place in
+    /// every draft when a fresher one is near its quality.
     fn plan_second(&mut self) {
         self.second_planned = true;
         let mut order: Vec<(usize, f64)> = self
@@ -1192,17 +1232,27 @@ impl Audition {
             .filter(|(_, a)| a.error.is_none())
             .filter_map(|(i, a)| {
                 let def = self.content.arc(&a.candidate.template);
-                Score::of(&a.candidate, def, &a.forks).map(|s| (i, s.first_pass))
+                Score::of(&a.candidate, def, &a.forks).map(|s| (i, s.first_pass * s.variety))
             })
             .collect();
         order.sort_by(|x, y| y.1.total_cmp(&x.1).then(x.0.cmp(&y.0)));
-        let mut picked: Vec<usize> = Vec::new();
+        let of = |i: usize| &self.auditioned[i].candidate;
+        // The best of each kind, best first.
+        let mut best: Vec<(usize, f64)> = Vec::new();
+        for (i, w) in &order {
+            if !best.iter().any(|(j, _)| of(*j).kind == of(*i).kind) {
+                best.push((*i, *w));
+            }
+        }
+        let mut rng = mandate_core::rng::keyed(
+            self.base.meta.seed,
+            Stream::Misc,
+            &[KEY_DRAFT, u64::from(self.base.calendar.date.0)],
+        );
+        let mut picked = draw_kinds(&best, self.params.second_pass, &mut rng);
+        // Then the best of each template, then the rest.
         for (i, _) in &order {
-            let t = &self.auditioned[*i].candidate.template;
-            if !picked
-                .iter()
-                .any(|j| self.auditioned[*j].candidate.template == *t)
-            {
+            if !picked.iter().any(|j| of(*j).template == of(*i).template) {
                 picked.push(*i);
             }
         }
@@ -1259,20 +1309,25 @@ impl Audition {
 /// Candidates by their place in the audition, with their scores, best first.
 type Ranked<'a> = Vec<(usize, &'a Score)>;
 
-/// The draft (§6.6): three templates, never two of one (owner,
-/// 2026-11-30). First the best by score among the candidates played by
-/// all three stand-ins that escalate (and meet the floors, if they are
-/// enforced), one of a template; then, if none of them is non-material and
-/// one qualifies, the best such takes the last place. A candidate whose
-/// frame is a last resort (`frame.last_resort`: the budget round) is
-/// drafted only when the others cannot fill the draft (owner, 2026-11-26:
-/// "only when nothing better qualifies"), and never takes the standing
-/// arc's place. The scan has already looked further for templates (more
-/// months, K kept a template at a time); if the draft is still short, the
-/// rule is relaxed last: the best of the other templates kept, those with
-/// a second pass first, whether or not their passive fork built, the last
-/// resorts after the rest.
+/// The draft (§6.6): three openings of three kinds, never two of one
+/// template (owner, 2026-11-30), and two of one kind only as the last
+/// resort (owner, 2026-12-01: "always three different openings"). First
+/// the best by score among the candidates played by all three stand-ins
+/// that escalate (and meet the floors, if they are enforced), one of a
+/// kind; then, if none of them is non-material and one of another kind
+/// qualifies, the best such takes the last place. A candidate whose frame
+/// is a last resort (`frame.last_resort`: the budget round) is drafted
+/// only when the others cannot fill the draft (owner, 2026-11-26: "only
+/// when nothing better qualifies"), and never takes the standing arc's
+/// place. The scan has already looked further for kinds (more months, K
+/// kept a kind at a time); if the draft is still short, the rule is
+/// relaxed: the best of the other kinds kept, those with a second pass
+/// first, whether or not their passive fork built, the last resorts after
+/// the rest; and only then a kind twice (another template of a kind
+/// already drafted, in the same order: the qualified first).
 pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
+    let kind = |i: usize| all[i].candidate.kind.as_str();
+    let template = |i: usize| all[i].candidate.template.as_str();
     let mut eligible: Vec<(usize, &Score)> = all
         .iter()
         .enumerate()
@@ -1284,72 +1339,100 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     let (first, rest): (Ranked, Ranked) = eligible
         .into_iter()
         .partition(|(i, _)| !all[*i].candidate.last_resort);
-    let mut out = draft_of(all, &first, params.draft);
+    let mut out: Vec<usize> = Vec::new();
+    fill(&mut out, first.iter().map(|x| x.0), params.draft, kind);
     let has_standing = out.iter().any(|i| !all[*i].candidate.material);
     if !has_standing
         && out.len() == params.draft
         && let Some((i, _)) = first.iter().find(|(i, _)| {
             !all[*i].candidate.material
-                && !out[..out.len() - 1]
-                    .iter()
-                    .any(|j| all[*j].candidate.template == all[*i].candidate.template)
+                && !out[..out.len() - 1].iter().any(|j| kind(*j) == kind(*i))
         })
     {
         let last = out.len() - 1;
         out[last] = *i;
     }
     // Nothing better fills the draft: the last resorts, by the same rule.
-    if out.len() < params.draft {
-        let more: Ranked = rest
-            .into_iter()
-            .filter(|(i, _)| {
-                !out.iter()
-                    .any(|j| all[*j].candidate.template == all[*i].candidate.template)
-            })
-            .collect();
-        out.extend(draft_of(all, &more, params.draft - out.len()));
-    }
-    // Still short: the other templates kept, relaxed.
-    if out.len() < params.draft {
-        let mut rest: Vec<usize> = (0..all.len())
-            .filter(|i| all[*i].error.is_none() && !out.contains(i))
-            .collect();
-        let total = |i: usize| all[i].score.as_ref().map_or(0.0, |s| s.total);
-        rest.sort_by(|x, y| {
-            let (a, b) = (&all[*x], &all[*y]);
-            a.candidate
-                .last_resort
-                .cmp(&b.candidate.last_resort)
-                .then(b.second_pass().cmp(&a.second_pass()))
-                .then(total(*y).total_cmp(&total(*x)))
-                .then(x.cmp(y))
-        });
-        for i in rest {
-            if out.len() >= params.draft {
-                break;
-            }
-            let t = &all[i].candidate.template;
-            if !out.iter().any(|j| all[*j].candidate.template == *t) {
-                out.push(i);
-            }
-        }
-    }
+    fill(&mut out, rest.iter().map(|x| x.0), params.draft, kind);
+    // Still short: the other kinds kept, relaxed.
+    let total = |i: usize| all[i].score.as_ref().map_or(0.0, |s| s.total);
+    let mut relaxed: Vec<usize> = (0..all.len()).filter(|i| all[*i].error.is_none()).collect();
+    relaxed.sort_by(|x, y| {
+        let (a, b) = (&all[*x], &all[*y]);
+        a.candidate
+            .last_resort
+            .cmp(&b.candidate.last_resort)
+            .then(b.second_pass().cmp(&a.second_pass()))
+            .then(total(*y).total_cmp(&total(*x)))
+            .then(x.cmp(y))
+    });
+    fill(&mut out, relaxed.iter().copied(), params.draft, kind);
+    // The last resort: a kind twice, never a template twice. The qualified
+    // first (the last resorts after the rest), then the relaxed order.
+    let qualified = first.iter().chain(&rest).map(|x| x.0);
+    fill(&mut out, qualified.chain(relaxed), params.draft, template);
     out
 }
 
-/// Up to `n` of `ranked` (best first), one of a template.
-fn draft_of(all: &[Auditioned], ranked: &[(usize, &Score)], n: usize) -> Vec<usize> {
-    let mut out: Vec<usize> = Vec::new();
-    for (i, _) in ranked {
+/// Add to `out` from `ranked` (best first) until it holds `n`, one of each
+/// `key` (a kind, or a template): none whose key is already drafted.
+fn fill<'a>(
+    out: &mut Vec<usize>,
+    ranked: impl Iterator<Item = usize>,
+    n: usize,
+    key: impl Fn(usize) -> &'a str,
+) {
+    for i in ranked {
         if out.len() >= n {
             break;
         }
-        let t = &all[*i].candidate.template;
-        if !out.iter().any(|j| all[*j].candidate.template == *t) {
-            out.push(*i);
+        if !out.contains(&i) && !out.iter().any(|j| key(*j) == key(i)) {
+            out.push(i);
         }
     }
-    out
+}
+
+/// Openings of `d` that repeat a kind: those whose kind an earlier one
+/// already has (0 while the world offers three kinds).
+pub fn kinds_repeated(d: &Draft) -> usize {
+    let mut seen: Vec<&str> = Vec::new();
+    let mut n = 0;
+    for a in d.offered() {
+        if seen.contains(&a.candidate.kind.as_str()) {
+            n += 1;
+        } else {
+            seen.push(&a.candidate.kind);
+        }
+    }
+    n
+}
+
+/// Keyed-draw tag of the draft's choice of kinds ([`draw_kinds`];
+/// `Stream::Misc`, keyed on the world seed and the day of the world the
+/// forks are taken from).
+pub const KEY_DRAFT: u64 = 0xD4AF_7C1D;
+
+/// Which of the kinds' best candidates (`best`: index and weight, best
+/// first, one of a kind) take the `n` places: all of them when they fit;
+/// else drawn without replacement, each by its weight (E × V × P × N on
+/// the passive run), so a kind's chance of a place follows its quality
+/// rather than whether it leads by a hair. Those of no weight only when
+/// nothing weighs. Returned in `best`'s order.
+pub fn draw_kinds(best: &[(usize, f64)], n: usize, rng: &mut mandate_core::SimRng) -> Vec<usize> {
+    if best.len() <= n {
+        return best.iter().map(|x| x.0).collect();
+    }
+    let mut left: Vec<(usize, f64)> = best.to_vec();
+    let mut chosen: Vec<usize> = Vec::new();
+    while chosen.len() < n && !left.is_empty() {
+        let weights: Vec<f64> = left.iter().map(|x| x.1.max(0.0)).collect();
+        let k = rng.weighted_index(&weights).unwrap_or(0);
+        chosen.push(left.remove(k).0);
+    }
+    best.iter()
+        .map(|x| x.0)
+        .filter(|i| chosen.contains(i))
+        .collect()
 }
 
 /// The whole audition at once.
@@ -1394,6 +1477,8 @@ mod tests {
             at: Jurisdiction::town(MunicipalityId(town)),
             town: MunicipalityId(town),
             template: template.into(),
+            // Each its own kind unless a test says otherwise (`of_kind`).
+            kind: template.into(),
             index,
             title_key: format!("{template}-title"),
             situation: Situation::Holds,
@@ -1411,6 +1496,43 @@ mod tests {
             heat: if material { 0.3 } else { 0.2 },
             luck: 1,
         }
+    }
+
+    fn of_kind(mut c: Candidate, kind: &str) -> Candidate {
+        c.kind = kind.into();
+        c
+    }
+
+    /// The owner's rule (2026-12-01): the best of each kind is kept first,
+    /// so K holds every kind the world offers before a second of any.
+    #[test]
+    fn keep_takes_the_best_of_each_kind_first() {
+        let all = vec![
+            of_kind(cand(1, "arc.zoning", 0, true, 1.0), "housing"),
+            of_kind(cand(2, "arc.developer", 1, true, 1.0), "housing"),
+            of_kind(cand(3, "arc.newcomers", 2, true, 1.0), "housing"),
+            of_kind(cand(4, "arc.institution", 3, true, 0.5), "budget"),
+            of_kind(cand(5, "arc.water", 4, true, 0.4), "hazard"),
+        ];
+        let got = |k: usize| -> Vec<String> {
+            keep(all.clone(), k)
+                .into_iter()
+                .map(|c| c.template)
+                .collect()
+        };
+        // By the prior alone K = 3 would be the three housing stories.
+        assert_eq!(got(3), ["arc.zoning", "arc.institution", "arc.water"]);
+        assert_eq!(
+            got(4),
+            [
+                "arc.zoning",
+                "arc.developer",
+                "arc.institution",
+                "arc.water"
+            ]
+        );
+        assert_eq!(mix(keep(all.clone(), 2).iter(), 3), (2, 2));
+        assert_eq!(mix(all.iter(), 3), (3, 3));
     }
 
     #[test]
@@ -1558,6 +1680,96 @@ mod tests {
             false,
         ));
         assert_eq!(choose(&more, &p), vec![0, 3, 4]);
+    }
+
+    /// The owner's rule (2026-12-01): always three different openings. Two
+    /// papers about building homes are one story told twice: a draft
+    /// holds one of a kind while three kinds qualify, reaching past a
+    /// better-scored second of a kind (and past an opening that never
+    /// built) first; a kind twice only when no third kind is kept, and
+    /// then the qualified first.
+    #[test]
+    fn a_draft_holds_one_opening_of_a_kind() {
+        let p = Params::for_size(SizeClass::Small);
+        let housing = |town, t, total, built| {
+            scored(
+                of_kind(cand(town, t, 1, true, 1.0), "housing"),
+                total,
+                built,
+                true,
+            )
+        };
+        let all = vec![
+            housing(1, "arc.zoning", 0.9, true),
+            housing(2, "arc.developer", 0.85, true),
+            scored(
+                of_kind(cand(3, "arc.institution", 2, true, 1.0), "budget"),
+                0.5,
+                true,
+                true,
+            ),
+            scored(
+                of_kind(cand(4, "arc.water", 3, true, 1.0), "hazard"),
+                0.3,
+                false,
+                false,
+            ),
+        ];
+        // By template alone: zoning, the developer, the institution.
+        assert_eq!(choose(&all, &p), vec![0, 2, 3]);
+        let draft = |openings: Vec<usize>| Draft {
+            months_ahead: 0,
+            opens: mandate_core::SimDate(0),
+            found: all.len(),
+            auditioned: all.clone(),
+            openings,
+            forks: 0,
+            fork_days: 0,
+        };
+        assert_eq!(kinds_repeated(&draft(choose(&all, &p))), 0);
+        // Two kinds only: the second of a kind is the last resort, the
+        // better of the two housing stories leading.
+        let two = &all[..3];
+        assert_eq!(choose(two, &p), vec![0, 2, 1]);
+        assert_eq!(kinds_repeated(&draft(choose(two, &p))), 1);
+        // A kind twice, a template never.
+        let mut same = all[..3].to_vec();
+        same[1] = housing(2, "arc.zoning", 0.85, true);
+        assert_eq!(choose(&same, &p), vec![0, 2]);
+    }
+
+    /// More kinds qualify than the second pass plays: which it plays is a
+    /// keyed draw by quality, so the one that leads by a hair is not in
+    /// every draft (the institution, in 15 of 19 before, 2026-12-01).
+    #[test]
+    fn the_kinds_are_drawn_by_their_quality_when_more_qualify_than_fit() {
+        let best = [(0, 0.4), (1, 0.3), (2, 0.3), (3, 0.0)];
+        let key = |k: u64| mandate_core::rng::keyed(7, Stream::Misc, &[KEY_DRAFT, k]);
+        let draw = |k: u64| draw_kinds(&best, 2, &mut key(k));
+        // All when they fit, as they were.
+        assert_eq!(draw_kinds(&best[..2], 2, &mut key(0)), vec![0, 1]);
+        let mut counts = [0; 4];
+        for k in 0..400 {
+            let d = draw(k);
+            // The same key, the same draw; in `best`'s order.
+            assert_eq!(d, draw(k));
+            assert_eq!(d.len(), 2);
+            assert!(d.windows(2).all(|w| w[0] < w[1]), "{d:?}");
+            for i in d {
+                counts[i] += 1;
+            }
+        }
+        // Never the weightless while anything weighs; the leader in the
+        // most draws and not in all.
+        assert_eq!(counts[3], 0, "{counts:?}");
+        assert!(
+            counts[0] < 400 && counts[0] > counts[1].max(counts[2]),
+            "{counts:?}"
+        );
+        assert!(counts[1] > 150 && counts[2] > 150, "{counts:?}");
+        // Nothing weighs: the first.
+        let none = [(5, 0.0), (6, 0.0), (7, 0.0)];
+        assert_eq!(draw_kinds(&none, 1, &mut key(1)), vec![5]);
     }
 
     #[test]

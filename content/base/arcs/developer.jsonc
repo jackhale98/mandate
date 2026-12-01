@@ -37,7 +37,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.developer", "title_key": "arc-developer", "themes": ["scheme"],
+      "id": "arc.developer", "title_key": "arc-developer", "kind": "housing", "themes": ["scheme"],
       // A town's matter: `law_in_force` and the broker are a town's.
       "tiers": ["local"], "cooldown_days": 1460,
       "raise": [

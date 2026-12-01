@@ -25,7 +25,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.water", "title_key": "arc-water", "themes": ["scheme"],
+      "id": "arc.water", "title_key": "arc-water", "kind": "hazard", "themes": ["scheme"],
       // A town's matter: the worry and the works are a town's.
       "tiers": ["local"], "cooldown_days": 1095,
       "raise": [

@@ -43,7 +43,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.favour_debt", "title_key": "arc-favour", "themes": ["scheme"],
+      "id": "arc.favour_debt", "title_key": "arc-favour", "kind": "politics", "themes": ["scheme"],
       // The debt is to someone in the town.
       "tiers": ["local"], "cooldown_days": 180,
       "raise": [],

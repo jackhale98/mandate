@@ -36,7 +36,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.plant_closure", "title_key": "arc-plant", "themes": ["crisis"], "rank": "crisis",
+      "id": "arc.plant_closure", "title_key": "arc-plant", "kind": "works", "themes": ["crisis"], "rank": "crisis",
       // A town's matter: `law_in_force` reads a town.
       "tiers": ["local"], "cooldown_days": 730,
       "raise": [ { "type": "plant", "status": ["short_time", "threatened"] } ],

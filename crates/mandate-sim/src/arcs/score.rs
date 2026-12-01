@@ -523,6 +523,12 @@ pub fn opening(
 /// its four attributes that differ, averaged over them (1 with none
 /// before it).
 pub fn variety(o: &Opening, recent: &[Opening]) -> f64 {
+    variety_by(o, recent, |a, b| a == b)
+}
+
+/// [`variety`], with templates told apart by `same` (the audition's: two
+/// templates of one kind, `ArcDef::kind`, are one story).
+pub fn variety_by(o: &Opening, recent: &[Opening], same: impl Fn(&str, &str) -> bool) -> f64 {
     let last: Vec<&Opening> = recent.iter().rev().take(VARIETY_RECENT).collect();
     if last.is_empty() {
         return 1.0;
@@ -530,7 +536,7 @@ pub fn variety(o: &Opening, recent: &[Opening]) -> f64 {
     last.iter()
         .map(|r| {
             let differ = [
-                o.template != r.template,
+                !same(&o.template, &r.template),
                 o.matter != r.matter,
                 o.post != r.post,
                 o.town_class != r.town_class,
@@ -876,6 +882,17 @@ mod tests {
         // Only the last three count.
         let recent = [o("b", "y"), o("a", "x"), o("a", "x"), o("a", "x")];
         assert_eq!(variety(&o("a", "x"), &recent), 0.0);
+        // Two templates of one kind are one story.
+        let kind = |t: &str| {
+            if t == "c" {
+                "a".to_string()
+            } else {
+                t.to_string()
+            }
+        };
+        let same = |a: &str, b: &str| kind(a) == kind(b);
+        assert_eq!(variety_by(&o("c", "x"), &[o("a", "y")], same), 0.25);
+        assert_eq!(variety(&o("c", "x"), &[o("a", "y")]), 0.5);
     }
 
     #[test]

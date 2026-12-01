@@ -39,7 +39,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.rival", "title_key": "arc-rival", "themes": ["scheme"], "standing": "campaign",
+      "id": "arc.rival", "title_key": "arc-rival", "kind": "politics", "themes": ["scheme"], "standing": "campaign",
       // A town's rival until rivals are kept for a region.
       "tiers": ["local"], "cooldown_days": 60,
       "raise": [ { "type": "campaigning" } ],

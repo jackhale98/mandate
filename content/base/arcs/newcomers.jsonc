@@ -32,7 +32,7 @@
   "kind": "arcs",
   "items": [
     {
-      "id": "arc.newcomers", "title_key": "arc-newcomers", "themes": ["scheme"],
+      "id": "arc.newcomers", "title_key": "arc-newcomers", "kind": "housing", "themes": ["scheme"],
       // A town's matter: the indicator and the rival are a town's.
       "tiers": ["local"], "cooldown_days": 1095,
       "raise": [
