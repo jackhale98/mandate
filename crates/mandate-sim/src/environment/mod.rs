@@ -462,32 +462,47 @@ const KEY_SUBSIDENCE: u64 = 0x5B51;
 
 /// A town's old workings (its extraction history), as the environment
 /// reads them for subsidence: its works dug into the ground (plants at a
-/// place of a kind the registry drives by extraction).
+/// place of a kind the registry drives by extraction) that closed before
+/// play began. History: nothing done in play (a closure, the director's
+/// timing) changes whether the ground over them gives way.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Workings {
-    /// Each closed extraction works counts whole, each open one
-    /// `subsidence.open`, at most `subsidence.max_workings`.
+    /// The works closed before play began, at most
+    /// `subsidence.max_workings`.
     pub weight: f64,
-    /// The works the ground gives way over: the most recently closed
-    /// extraction works, else the largest open one.
+    /// The works the ground gives way over: the most recently closed.
     pub plant: crate::economy::plants::PlantId,
     pub place: crate::world::PlaceId,
     /// Its district: where a sinkhole falls.
     pub hood: NeighborhoodId,
 }
 
-/// A town's old workings, or `None` where it has no extraction works.
+/// When play began: the end of the history warm-up (DEC-022).
+pub fn play_began(meta: &WorldMeta, content: &ContentBundle) -> SimDate {
+    meta.start_date
+        .add_days(content.tuning.burn_in_years as u32 * mandate_core::time::DAYS_PER_YEAR)
+}
+
+/// A town's old workings, or `None` where none closed before `began`
+/// (when play began).
 pub fn workings(
     world: &World,
     econ: &crate::economy::EconomyState,
     content: &ContentBundle,
     m: crate::world::MunicipalityId,
+    began: SimDate,
 ) -> Option<Workings> {
     let p = &content.economy.hazards.subsidence;
-    let mut weight = 0.0;
-    // (closed, when it closed or its size, id) of the works it falls over.
-    let mut over: Option<((bool, i64, u32), Workings)> = None;
+    let mut weight = 0.0f64;
+    // (when it closed, id) of the works it falls over.
+    let mut over: Option<((u32, u32), Workings)> = None;
     for pl in crate::economy::plants::of_town(econ, m) {
+        let crate::economy::plants::PlantStatus::Closed { since, .. } = pl.status else {
+            continue;
+        };
+        if since >= began {
+            continue;
+        }
         let Some(place) = world.places.get(pl.place.index()) else {
             continue;
         };
@@ -500,16 +515,8 @@ pub fn workings(
         if !dug {
             continue;
         }
-        let key = match pl.status {
-            crate::economy::plants::PlantStatus::Closed { since, .. } => {
-                weight += 1.0;
-                (true, i64::from(since.0), pl.id.0)
-            }
-            _ => {
-                weight += p.open.max(0.0);
-                (false, pl.capacity.round() as i64, pl.id.0)
-            }
-        };
+        weight += 1.0;
+        let key = (since.0, pl.id.0);
         if over.is_none_or(|(k, _)| key > k) {
             over = Some((
                 key,
@@ -529,14 +536,14 @@ pub fn workings(
 }
 
 /// Where the ground over a town's old workings gives way: the district
-/// over the works, where its workings weigh anything (a closed works, or
-/// open ones where `subsidence.open` counts them).
+/// over the most recently closed works.
 fn gives_way(r: &Reads<'_>, m: u32) -> Option<NeighborhoodId> {
     workings(
         r.world,
         r.economy(),
         r.content,
         crate::world::MunicipalityId(m),
+        play_began(r.meta, r.content),
     )
     .filter(|w| w.weight > 0.0)
     .map(|w| w.hood)
@@ -554,6 +561,7 @@ fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
         r.economy(),
         r.content,
         crate::world::MunicipalityId(m),
+        play_began(r.meta, r.content),
     )?
     .weight;
     if w <= 0.0 {

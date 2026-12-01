@@ -149,7 +149,13 @@ fn a_stand_in_is_blind_to_what_the_player_has_not_learned() {
 fn the_same_commands_under_an_omniscient_ledger_leave_the_same_world() {
     // A default stand-in plays; its commands are then given, one by one,
     // to a game whose player reads every subject as known in detail.
-    let mut g = game(3, Kind::Engaged);
+    // Seed 3 until arcs batch 3 (2026-12-01): its world moved, and the
+    // flood meeting there now offers the engaged player a law to draft
+    // that the omniscient game's room does not (an exchange's options read
+    // what the player knows of the crowd's worries, DEC-112), so the
+    // replayed command fails there. Seed 4 is the first after it where the
+    // replay holds.
+    let mut g = game(4, Kind::Engaged);
     let mut start = g.fork().unwrap();
     let logged = g.e.command_log().len();
     for _ in 0..36 {

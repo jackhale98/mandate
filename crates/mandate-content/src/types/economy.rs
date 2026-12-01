@@ -660,19 +660,19 @@ impl Default for HazardParams {
 }
 
 /// Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed
-/// to a town's extraction history, not to its terrain. A town's workings
-/// are its extraction works (mines, quarries): each closed one counts
-/// whole (the pumps stopped and the galleries fill), each open one
-/// `open`, at most `max_workings` in all. A street drops with no warning:
-/// the monthly chance is `chance` × the workings, drawn by key (never from
-/// the environment's sequence, so no other strike moves), and it takes
-/// `damage` × its severity of the homes of the district over the workings
-/// (the most recently closed works'), none elsewhere.
+/// to a town's extraction history, not to its terrain. A town's old
+/// workings are its works dug into the ground (mines, quarries) that
+/// closed before play began (the pumps stopped and the galleries fill),
+/// at most `max_workings` counted: history, so nothing a player or the
+/// director does changes whether the ground gives way. A street drops
+/// with no warning: the monthly chance is `chance` × the workings, drawn
+/// by key (never from the environment's sequence, so no other strike
+/// moves), and it takes `damage` × its severity of the homes of the
+/// district over the most recently closed works, none elsewhere.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SubsidenceParams {
     pub chance: f64,
-    pub open: f64,
     pub max_workings: f64,
     pub damage: f64,
 }
@@ -682,7 +682,6 @@ impl Default for SubsidenceParams {
     fn default() -> Self {
         SubsidenceParams {
             chance: 0.0,
-            open: 0.0,
             max_workings: 0.0,
             damage: 0.0,
         }

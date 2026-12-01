@@ -65,6 +65,11 @@ fn one_hash(template: &str, seed: u64, prepare: &dyn Fn(&mut Engine)) {
     assert_eq!(a.state_hash(), h.state_hash(), "{template}: after a load");
 }
 
+/// When play began in a world.
+fn began(e: &Engine) -> mandate_core::SimDate {
+    environment::play_began(&e.state().meta, e.content())
+}
+
 /// End turns until the calendar's month has turned `n` times.
 fn months(e: &mut Engine, n: u32) {
     for _ in 0..n {
@@ -107,7 +112,8 @@ fn a_street_drops_over_the_old_workings_with_its_own_people() {
     let home = kit::home(&e);
     let w = {
         let st = e.state();
-        environment::workings(&st.world, &st.economy, &c, home).expect("workings at home")
+        environment::workings(&st.world, &st.economy, &c, home, began(&e))
+            .expect("workings at home")
     };
     assert!(w.weight > 0.0, "a closed works under the town");
     plant_sinkhole(&mut e);
@@ -209,7 +215,7 @@ fn subsidence_falls_only_over_workings_and_by_a_keyed_draw() {
         .collect();
     let over = |e: &Engine, m| {
         let st = e.state();
-        environment::workings(&st.world, &st.economy, &c, m).filter(|w| w.weight > 0.0)
+        environment::workings(&st.world, &st.economy, &c, m, began(e)).filter(|w| w.weight > 0.0)
     };
     let before: Vec<_> = towns.iter().map(|m| over(&e, *m)).collect();
     months(&mut e, 2);
@@ -235,7 +241,7 @@ fn subsidence_falls_only_over_workings_and_by_a_keyed_draw() {
         .copied()
         .find(|m| {
             let st = e.state();
-            environment::workings(&st.world, &st.economy, &c, *m).is_none()
+            environment::workings(&st.world, &st.economy, &c, *m, began(&e)).is_none()
         })
         .expect("a town with no works dug into the ground");
     let max = c.director.chance.hazard_max_defer_days;

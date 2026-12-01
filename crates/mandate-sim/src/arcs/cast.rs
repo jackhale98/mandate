@@ -559,7 +559,9 @@ fn candidates(
             .municipalities
             .iter()
             .filter(|m| town_in(world, at, m.id.0))
-            .filter_map(|m| crate::environment::workings(world, r.economy(), r.content, m.id))
+            .filter_map(|m| {
+                crate::environment::workings(world, r.economy(), r.content, m.id, v.play_began())
+            })
             .map(|w| ArcActor::Place { id: w.place })
             .collect(),
         // Not yet (`mandate_content::arcs::not_yet`): never raised.

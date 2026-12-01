@@ -99,6 +99,10 @@ fn no_levels<T: serde::Serialize>(v: &T) -> serde_json::Value {
         match v {
             serde_json::Value::Object(m) => {
                 m.remove("level");
+                // The news marker (a49da8a) follows what the player knows
+                // of a person's arc, as `level` follows what they know of
+                // the person: how the cast is marked, not what is shown.
+                m.remove("has_news");
                 m.values_mut().for_each(strip);
             }
             serde_json::Value::Array(a) => a.iter_mut().for_each(strip),

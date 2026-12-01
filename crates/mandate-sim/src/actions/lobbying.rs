@@ -311,7 +311,22 @@ fn ward_support(
     let inst = state.policy.instances.get(policy as usize)?;
     let t = crate::policy::resolve(content, &state.policy, inst)?;
     let ward = state.politics.get(target)?.role.constituency()?;
-    let hoods = crate::policy::ward_hoods(&state.world, ward);
+    // Only the neighbourhoods whose worries the player knows (DEC-091): the
+    // argument is what they know the ward thinks, never the rest of it.
+    let hoods: Vec<usize> = crate::policy::ward_hoods(&state.world, ward)
+        .into_iter()
+        .filter(|h| {
+            knowledge::knows(
+                state,
+                &knowledge::Subject::HoodConcerns {
+                    hood: NeighborhoodId(*h as u32),
+                },
+            ) >= Level::Known
+        })
+        .collect();
+    if hoods.is_empty() {
+        return None;
+    }
     Some(crate::policy::public_support(
         t.template(),
         &state.population,

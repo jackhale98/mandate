@@ -8509,8 +8509,7 @@
             "subsidence": {
               "chance": 0.0,
               "damage": 0.0,
-              "max_workings": 0.0,
-              "open": 0.0
+              "max_workings": 0.0
             },
             "temporary_share": 0.75
           },
@@ -12170,8 +12169,7 @@
           "default": {
             "chance": 0.0,
             "damage": 0.0,
-            "max_workings": 0.0,
-            "open": 0.0
+            "max_workings": 0.0
           },
           "description": "The ground over old workings (`subsidence`): where a town's\nextraction history lies under its streets."
         },
@@ -21059,7 +21057,7 @@
     },
     "SubsidenceParams": {
       "additionalProperties": false,
-      "description": "Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed\nto a town's extraction history, not to its terrain. A town's workings\nare its extraction works (mines, quarries): each closed one counts\nwhole (the pumps stopped and the galleries fill), each open one\n`open`, at most `max_workings` in all. A street drops with no warning:\nthe monthly chance is `chance` × the workings, drawn by key (never from\nthe environment's sequence, so no other strike moves), and it takes\n`damage` × its severity of the homes of the district over the workings\n(the most recently closed works'), none elsewhere.",
+      "description": "Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed\nto a town's extraction history, not to its terrain. A town's old\nworkings are its works dug into the ground (mines, quarries) that\nclosed before play began (the pumps stopped and the galleries fill),\nat most `max_workings` counted: history, so nothing a player or the\ndirector does changes whether the ground gives way. A street drops\nwith no warning: the monthly chance is `chance` × the workings, drawn\nby key (never from the environment's sequence, so no other strike\nmoves), and it takes `damage` × its severity of the homes of the\ndistrict over the most recently closed works, none elsewhere.",
       "properties": {
         "chance": {
           "format": "double",
@@ -21072,15 +21070,10 @@
         "max_workings": {
           "format": "double",
           "type": "number"
-        },
-        "open": {
-          "format": "double",
-          "type": "number"
         }
       },
       "required": [
         "chance",
-        "open",
         "max_workings",
         "damage"
       ],
