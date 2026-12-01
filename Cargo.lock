@@ -511,6 +511,7 @@ dependencies = [
  "mandate-sim",
  "mandate-testkit",
  "mandate-worldgen",
+ "miniz_oxide",
  "serde",
  "serde_json",
  "wasm-bindgen",

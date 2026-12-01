@@ -142,7 +142,8 @@ fn err(code: ErrorCode, message: impl Into<String>) -> ProtocolError {
 impl Session {
     /// Load the embedded content pack.
     pub fn new() -> Result<Self, String> {
-        let sources = mandate_content::embedded::sources();
+        // Stored deflated in the engine (`embedded`), the same bytes once inflated.
+        let sources = crate::embedded::sources()?;
         // The shipped engine skips the validator: the embedded pack is the
         // one `content validate` and the tests checked (note 28). A
         // `dev-tools` build, for editing the pack, still validates it.

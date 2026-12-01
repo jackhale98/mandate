@@ -96,11 +96,13 @@ jobs:
       # guard in web/vite.config.ts. Measured 9,229,854 bytes on 2026-11-25
       # (budget 9.25 MiB); 10,353,769 on 2026-12-01 after five days of
       # features merged before the size pass was (budget 10.25 MiB);
+      # 9,606,008 later that day, the content pack stored deflated (budget
+      # 9.5 MiB);
       # docs/development/TEST_STRATEGY.md ("Engine download size") says how
       # to find what grew and when the budget may be raised.
       - name: Engine size budget
         env:
-          WASM_BUDGET_BYTES: "10747904" # 10.25 MiB
+          WASM_BUDGET_BYTES: "9961472" # 9.5 MiB
         run: |
           f=web/src/engine/pkg/mandate_wasm_bg.wasm
           raw=$(stat -c %s "$f")
