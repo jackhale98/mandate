@@ -1,5 +1,6 @@
 //! Browser adapter (the only crate that touches wasm-bindgen; OVERVIEW §1).
 
+pub mod embedded;
 pub mod session;
 
 use wasm_bindgen::prelude::*;
