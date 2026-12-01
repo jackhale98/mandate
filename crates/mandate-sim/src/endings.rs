@@ -49,6 +49,9 @@ fn holds(state: &crate::State, c: &ConstitutionDef, rec: &LegacyRecord, w: &Endi
                     matches!(k, LegacyKind::RemovedFromOffice { .. })
                 }
                 PlayerEventKey::Imprisoned => matches!(k, LegacyKind::Imprisoned { .. }),
+                PlayerEventKey::Administered => {
+                    matches!(k, LegacyKind::Administered { removed: true, .. })
+                }
             }) > 0
         }
         EndingWhen::Status { status } => status.iter().any(|s| match s {

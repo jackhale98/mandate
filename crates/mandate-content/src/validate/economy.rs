@@ -472,6 +472,59 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
             "borrowing: free_ratio and per_ratio at least 0, max_extra in [0, 0.5]",
         ));
     }
+    // The fiscal ladder (DEC-115): shares in [0, 1] (the insolvency line
+    // and a disaster's bill per unit of damage may be larger), and luck
+    // never breaks a town from full health in one blow: one shock at the
+    // harshest storyteller stays under the fiscal hole's threshold.
+    let f = &e.fiscal;
+    for (name, v) in [
+        ("fiscal.contingency", f.contingency),
+        ("fiscal.programme_cap", f.programme_cap),
+        ("fiscal.reserve", f.reserve),
+        ("fiscal.reserve_cap", f.reserve_cap),
+        ("fiscal.drawdown", f.drawdown),
+        ("fiscal.paydown", f.paydown),
+        ("fiscal.cut_step", f.cut_step),
+        ("fiscal.service_floor", f.service_floor),
+        ("fiscal.rate_share", f.rate_share),
+        ("fiscal.rate_step", f.rate_step),
+        ("fiscal.rate_cap", f.rate_cap),
+        ("fiscal.watch", f.watch),
+        ("fiscal.lenders", f.lenders),
+        ("fiscal.shock_cap", f.shock_cap),
+        ("fiscal.sale", f.sale),
+        ("fiscal.bailout", f.bailout),
+        ("fiscal.bailout_hold", f.bailout_hold),
+        ("fiscal.administered_hold", f.administered_hold),
+        ("fiscal.administered_debt", f.administered_debt),
+        ("fiscal.administered_programmes", f.administered_programmes),
+    ] {
+        unit(issues, name, v);
+    }
+    if !(f.insolvent.is_finite() && f.insolvent > f.watch)
+        || !(f.shock_per_damage.is_finite() && f.shock_per_damage >= 0.0)
+    {
+        issues.push(Issue::error(
+            "economy",
+            "fiscal: `insolvent` above `watch`, `shock_per_damage` at least 0",
+        ));
+    }
+    let hole = b
+        .crises
+        .iter()
+        .find(|c| c.indicator == crate::types::Indicator::BudgetStress)
+        .map(|c| c.begin);
+    for line in hole.into_iter().chain([f.insolvent]) {
+        if f.shock_cap >= line {
+            issues.push(Issue::error(
+                "economy",
+                &format!(
+                    "fiscal.shock_cap = {} reaches {line}: one shock could break a sound town",
+                    f.shock_cap
+                ),
+            ));
+        }
+    }
     let at = &e.attribution;
     for (name, v) in [
         ("attribution.homes_net", at.homes_net),

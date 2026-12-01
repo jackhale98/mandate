@@ -73,6 +73,40 @@ pub struct CostView {
     /// levies, and the property tax a change of the rate brings (below
     /// zero for a cut). Above zero, the bill raises money.
     pub raised: f64,
+    /// How much of it this year's budget can fund, and how the rest is
+    /// paid (DEC-115); none for a bill that costs the budget nothing or
+    /// whose own levy pays for it.
+    pub room: Option<BudgetRoomView>,
+}
+
+/// A bill against this year's budget (DEC-115): the engine's figures and
+/// sentences; the client formats the money and renders the keys.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct BudgetRoomView {
+    /// Room left this year after the programmes already paid from the
+    /// budget, and the bill's yearly cost from the budget (nominal).
+    pub room: f64,
+    pub needs: f64,
+    /// The share of it this year's budget funds (per cent), and that
+    /// amount a year (`finance::first_share`).
+    pub funded_pct: u32,
+    pub funded: f64,
+    /// What is left unfunded this year (a year).
+    pub unfunded: f64,
+    /// How the rest is paid: `squeeze` (every programme pro rata at the
+    /// next budget), `rates` (the next budget cuts services or raises the
+    /// rates), `borrowing` (it adds to the debt); none when nothing is
+    /// left.
+    pub paid_by: Option<String>,
+    /// What every programme is funded at from the next budget (per cent).
+    pub later_pct: u32,
+    /// `impact-room` (with `funded`, `part`: the amount funded, `amount`) or
+    /// `impact-room-none`.
+    pub key: String,
+    /// `impact-room-gap` (with `paid_by`, `later`, `gap`) when some of it
+    /// is left unfunded.
+    pub gap_key: Option<String>,
 }
 
 /// A group that gains or loses by the bill.
@@ -341,6 +375,28 @@ pub fn impact_view(
         .into(),
         paid_key: (c.yearly > 0.0).then(|| format!("impact-paid-{}", c.paid_from.key())),
         raised: c.revenue + c.levy,
+        // A bill whose own levy pays for it asks nothing of the budget.
+        room: (c.needs > 0.0 && c.paid_from != mandate_sim::policy::impact::PaidFrom::Levy).then(
+            || {
+                let funded = c.needs * c.funded_first;
+                BudgetRoomView {
+                    room: c.room_left,
+                    needs: c.needs,
+                    funded_pct: pct(c.funded_first),
+                    funded,
+                    unfunded: (c.needs - funded).max(0.0),
+                    paid_by: c.rest_paid_by.map(|r| r.key().to_string()),
+                    later_pct: pct(c.funded_later),
+                    key: if c.funded_first > 0.005 {
+                        "impact-room"
+                    } else {
+                        "impact-room-none"
+                    }
+                    .into(),
+                    gap_key: c.rest_paid_by.map(|_| "impact-room-gap".to_string()),
+                }
+            },
+        ),
     };
 
     let mut groups: Vec<GroupImpact> = Vec::new();

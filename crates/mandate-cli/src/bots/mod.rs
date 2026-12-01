@@ -15,6 +15,7 @@
 mod asks;
 mod careers;
 mod directed;
+mod fiscal;
 mod gates;
 mod informed;
 mod learn;
@@ -225,6 +226,8 @@ fn take_mix() -> BTreeMap<&'static str, u32> {
 use self::asks::*;
 pub use self::careers::*;
 pub use self::directed::*;
+pub use self::fiscal::FISCAL;
+use self::fiscal::fiscal_turn;
 pub use self::gates::*;
 pub use self::informed::*;
 use self::learn::*;

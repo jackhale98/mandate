@@ -163,6 +163,25 @@ pub struct TierDef {
     /// unless one has its own `calendar`).
     #[serde(default)]
     pub elections: Option<ElectionCalendarDef>,
+    /// Who takes over a treasury of this tier that cannot pay (DEC-115):
+    /// none, and it borrows whatever it owes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub insolvency: Option<InsolvencyDef>,
+}
+
+/// A treasury that cannot pay is taken over by a tier above (DEC-115,
+/// DEC-098: by constitution ids, never an office's name in code).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct InsolvencyDef {
+    /// The tier that steps in (a tier above this one).
+    pub by: TierKey,
+    /// The post of that tier that sends the administrator (an office's or
+    /// a body's id): the role word the text names.
+    pub administrator: String,
+    /// Holders of posts of this tier with this power lose them the day the
+    /// tier above steps in (the executive that ran the books).
+    pub removes: Power,
 }
 
 /// Whether a tier votes on the same day as a higher tier (DEC-071: turnout).

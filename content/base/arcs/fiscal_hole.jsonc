@@ -1,0 +1,229 @@
+// The town can break (DEC-115): the fiscal hole as a crisis the player can
+// win. A treasury that pays for more than it takes goes down the fiscal
+// ladder (`finance::ladder`): a law funded below its cost, the rates
+// raised, services cut, then debt rising, lenders charging more, the hole,
+// and at the end the tier above taking it over. The first three steps are
+// news on their own (each a `fiscal` event "Why?" walks back to the bills
+// that took the money); the arc begins when the town starts to borrow.
+//
+// Raised by the ladder (`fiscal`, from `borrowing`): never by the ledger,
+// never by a player's choice. Transitions read the ladder; beats write
+// marks and post finance's own levers, each at a price: a cut voted into
+// the next budget (`budget`), an asset sold or a bailout with strings
+// (`treasury`), a rise in the rates (a bill: the ordinary procedure decides
+// it). Whether the room goes along with a cut, a sale or a bailout is its
+// arithmetic on the day (`body_support`). Every stage but the last can be
+// climbed back; the last is finance's own rule (`fiscal.insolvent`), and
+// the post it empties is the constitution's (`insolvency.removes`).
+//
+// Roles bind through powers (DEC-098): whoever proposes the budget (absent
+// when it is the player), another holder of the power to approve it, the
+// hall, the neighbourhood that thinks least of the player, the tier above.
+//
+// Marks: `read` (the books), `plan` (the proposer said where the money
+// went), `faced` (the hall, in the hole), and what the player moved: `cut`,
+// `sold`, `rates`, `bailout`.
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.fiscal_hole", "title_key": "arc-fiscal", "themes": ["crisis"], "rank": "crisis",
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [ { "type": "fiscal", "from": "borrowing" } ],
+      "roles": [
+        { "id": "member", "cast": { "type": "post", "power": "approve_budget", "party": "other" } },
+        { "id": "proposer", "cast": { "type": "post", "power": "propose_budget" }, "optional": true },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["town_hall", "community_centre", "school"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "above", "cast": { "type": "jurisdiction", "pick": "parent" } },
+      ],
+      "facts": [ { "type": "fiscal" }, { "type": "body_support", "power": "approve_budget" } ],
+      "sides": { "ally": "member", "opponent": "proposer" },
+      // The heat never falls below the debt against a year's budget.
+      "heat": { "start": 0.2, "floor": { "indicator": "budget_stress", "scale": 1.0 } },
+      "answers": ["family.fiscal_bridge", "policy.property_tax", "family.hotel_bed_tax"],
+      "stages": [
+        // The town is borrowing to pay its bills, and the interest grows.
+        { "id": "borrowing", "key": "arc-fiscal-borrowing", "rise": 0.01,
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-fiscal-borrowing" },
+            { "id": "books", "type": "visit", "at": "hall", "verb_key": "visit-arc-fiscal-books", "outcome_key": "outcome-arc-fiscal-books",
+              "time": "half", "sets": "read", "relief": 0.03 },
+            { "id": "where", "type": "talk", "with": "proposer",
+              "choice": { "label_key": "talk-arc-fiscal-where", "say_key": "talk-arc-fiscal-where-say",
+                "replies": [
+                  { "key": "talk-arc-fiscal-where-yes", "agrees": true, "sets": "plan",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "read" },
+                      { "type": "opinion", "slot": "speaker", "min": 15 } ] } ],
+                    "effects": [ { "type": "opinion", "role": "proposer", "delta": 3 } ] },
+                  { "key": "talk-arc-fiscal-where-no" } ] } },
+            { "id": "choose", "type": "decision", "dilemma": "dilemma.fiscal_borrowing", "weight": "significant",
+              "when": [ { "type": "office", "posts": ["any"] } ],
+              "on": {
+                "cut": { "sets": "cut", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 0.95 } ] },
+                "sell": { "sets": "sold", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "treasury", "act": "sale" } ] },
+                "wait": { "heat": 0.1 } } },
+          ],
+          "next": [
+            { "to": "administered", "when": [ { "type": "fiscal", "from": "administered" } ] },
+            { "to": "hole", "when": [ { "type": "fiscal", "from": "hole" } ] },
+            { "to": "lenders", "when": [ { "type": "fiscal", "from": "lenders" } ] },
+            { "to": "eased", "after_days": 90, "when": [ { "type": "fiscal", "to": "services_cut" } ] },
+            { "to": "eased", "after_days": 540 } ] },
+
+        // Lenders charge the town more for every loan.
+        { "id": "lenders", "key": "arc-fiscal-lenders", "rise": 0.02,
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-fiscal-lenders" },
+            { "id": "books", "type": "visit", "at": "hall", "verb_key": "visit-arc-fiscal-books", "outcome_key": "outcome-arc-fiscal-books",
+              "time": "half", "sets": "read", "relief": 0.03, "when": [ { "type": "arc_mark", "mark": "read", "is": false } ] },
+            { "id": "choose", "type": "decision", "dilemma": "dilemma.fiscal_lenders", "weight": "significant",
+              "when": [ { "type": "office", "posts": ["any"] } ],
+              "on": {
+                "cut": { "sets": "cut", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 0.93 } ] },
+                "rates": { "sets": "rates", "heat": 0.05 },
+                "wait": { "heat": 0.1 } } },
+          ],
+          "next": [
+            { "to": "administered", "when": [ { "type": "fiscal", "from": "administered" } ] },
+            { "to": "hole", "when": [ { "type": "fiscal", "from": "hole" } ] },
+            { "to": "eased", "after_days": 90, "when": [ { "type": "fiscal", "to": "services_cut" } ] },
+            { "to": "eased", "after_days": 540 } ] },
+
+        // The turn: the fiscal hole. A bailout with strings, deep cuts, an
+        // asset sold, or nothing; the books decide which way it goes.
+        { "id": "hole", "key": "arc-fiscal-hole", "climax": true, "rise": 0.03,
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-fiscal-hole" },
+            // Face the hall: the lenders' letter read out, the questions taken.
+            { "id": "session", "type": "visit", "at": "hall", "verb_key": "visit-arc-fiscal-session", "outcome_key": "outcome-arc-fiscal-session",
+              "time": "half", "sets": "faced", "relief": 0.05, "once": true,
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.005 } ] },
+            { "id": "rescue", "type": "decision", "dilemma": "dilemma.fiscal_rescue", "weight": "climax",
+              "when": [ { "type": "office", "posts": ["any"] } ],
+              "on": {
+                "bailout": { "sets": "bailout", "heat": -0.1, "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "treasury", "act": "bailout" } ] },
+                "cuts": { "sets": "cut", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 0.9 } ] },
+                "sell": { "sets": "sold", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "treasury", "act": "sale" } ] },
+                "wait": { "heat": 0.15 } } },
+            { "id": "names", "type": "move", "actor": "member", "weight": 0.3, "line_key": "skip-item-arc-fiscal-names",
+              "when": [ { "type": "arc_days", "min": 28 }, { "type": "arc_mark", "mark": "cut", "is": false },
+                        { "type": "arc_mark", "mark": "bailout", "is": false }, { "type": "arc_mark", "mark": "sold", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "administered", "when": [ { "type": "fiscal", "from": "administered" } ] },
+            { "to": "recovered", "after_days": 30, "when": [ { "type": "fiscal", "to": "lenders" } ] },
+            { "to": "endured", "after_days": 730 } ] },
+
+        // Out of the hole: the debt back under the line.
+        { "id": "recovered", "key": "arc-fiscal-recovered",
+          "exit": { "headline_key": "headline-arc-fiscal-recovered", "legacy_key": "legacy-arc-fiscal-recovered", "effects": [
+            { "unless": [ { "type": "arc_mark", "mark": "bailout" } ], "type": "standing", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "bailout" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "cut" } ], "type": "approval", "area": "hood", "delta": -0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 },
+            { "when": [ { "type": "arc_mark", "mark": "plan" } ], "type": "opinion", "role": "proposer", "delta": 3 },
+            { "type": "record", "delta": 0.03 } ] } },
+        // It could not pay: the tier above took it over (finance's own
+        // rule; the post that ran the books emptied by politics). For
+        // everyone else who sat for the town, a failure on their watch.
+        { "id": "administered", "key": "arc-fiscal-administered",
+          "exit": { "headline_key": "headline-arc-fiscal-administered", "legacy_key": "legacy-arc-fiscal-administered", "effects": [
+            { "type": "standing", "delta": -6 },
+            { "type": "approval", "area": "hood", "delta": -0.02 },
+            { "type": "record", "delta": -0.05 },
+            { "type": "opinion", "role": "member", "delta": -4, "memory": "stood_against_me" } ] } },
+        // Before the hole: the borrowing stopped.
+        { "id": "eased", "key": "arc-fiscal-eased",
+          "exit": { "headline_key": "headline-arc-fiscal-eased", "effects": [
+            { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "cut" }, { "type": "arc_mark", "mark": "sold" }, { "type": "arc_mark", "mark": "rates" } ] } ], "type": "record", "delta": 0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "plan" } ], "type": "opinion", "role": "proposer", "delta": 3 },
+            { "type": "approval", "area": "hood", "delta": 0.005 } ] } },
+        // Two years in the hole and still paying: no break, no way out.
+        { "id": "endured", "key": "arc-fiscal-endured",
+          "exit": { "effects": [
+            { "type": "standing", "delta": -2 },
+            { "type": "approval", "area": "hood", "delta": -0.01 } ] } },
+      ],
+    },
+  ],
+
+  // The arc's decisions: never spotlit on their own; the run asks for them.
+  "dilemmas": [
+    {
+      "id": "dilemma.fiscal_borrowing", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-fiscal-borrowing", "situation_key": "dilemma-fiscal-borrowing-situation",
+      "roles": [ { "id": "member", "cast": { "type": "colleague" } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.fiscal_books",
+      "options": [
+        { "id": "cut", "label_key": "dilemma-fiscal-borrowing-cut", "aftermath_key": "dilemma-fiscal-borrowing-cut-after",
+          "effects": [
+            { "type": "standing", "delta": 1 },
+            { "type": "opinion", "role": "member", "delta": -4 },
+            { "type": "approval", "scope": "town", "classes": [0], "delta": -0.01 } ] },
+        { "id": "sell", "label_key": "dilemma-fiscal-borrowing-sell", "aftermath_key": "dilemma-fiscal-borrowing-sell-after",
+          "effects": [
+            { "type": "opinion", "role": "member", "delta": 2 },
+            { "type": "approval", "scope": "town", "delta": -0.005 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-fiscal-borrowing-wait", "aftermath_key": "dilemma-fiscal-borrowing-wait-after",
+          "effects": [ { "type": "opinion", "role": "member", "delta": -2 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    {
+      "id": "dilemma.fiscal_lenders", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-fiscal-lenders", "situation_key": "dilemma-fiscal-lenders-situation",
+      "roles": [ { "id": "member", "cast": { "type": "colleague" } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.fiscal_books",
+      "options": [
+        { "id": "cut", "label_key": "dilemma-fiscal-lenders-cut", "aftermath_key": "dilemma-fiscal-lenders-cut-after",
+          "effects": [
+            { "type": "standing", "delta": 1 },
+            { "type": "opinion", "role": "member", "delta": -6, "memory": "stood_against_me" },
+            { "type": "approval", "scope": "town", "classes": [0], "delta": -0.015 } ] },
+        { "id": "rates", "label_key": "dilemma-fiscal-lenders-rates", "aftermath_key": "dilemma-fiscal-lenders-rates-after",
+          "effects": [
+            { "type": "draft", "template": "policy.property_tax", "params": { "points": 0.1 } },
+            { "type": "opinion", "role": "member", "delta": 4 },
+            { "type": "approval", "scope": "town", "classes": [2], "delta": -0.015 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-fiscal-lenders-wait", "aftermath_key": "dilemma-fiscal-lenders-wait-after",
+          "effects": [ { "type": "opinion", "role": "member", "delta": -3 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    {
+      "id": "dilemma.fiscal_rescue", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-fiscal-rescue", "situation_key": "dilemma-fiscal-rescue-situation",
+      "roles": [ { "id": "member", "cast": { "type": "colleague" } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.fiscal_books",
+      "options": [
+        { "id": "bailout", "label_key": "dilemma-fiscal-rescue-bailout", "aftermath_key": "dilemma-fiscal-rescue-bailout-after",
+          "effects": [
+            { "type": "standing", "delta": -2 },
+            { "type": "opinion", "role": "member", "delta": 2 } ] },
+        { "id": "cuts", "label_key": "dilemma-fiscal-rescue-cuts", "aftermath_key": "dilemma-fiscal-rescue-cuts-after",
+          "effects": [
+            { "type": "standing", "delta": 2 },
+            { "type": "opinion", "role": "member", "delta": -8, "memory": "stood_against_me" },
+            { "type": "approval", "scope": "town", "classes": [0], "delta": -0.02 } ] },
+        { "id": "sell", "label_key": "dilemma-fiscal-rescue-sell", "aftermath_key": "dilemma-fiscal-rescue-sell-after",
+          "effects": [
+            { "type": "standing", "delta": 1 },
+            { "type": "approval", "scope": "town", "delta": -0.01 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-fiscal-rescue-wait", "aftermath_key": "dilemma-fiscal-rescue-wait-after",
+          "effects": [ { "type": "opinion", "role": "member", "delta": -4 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.fiscal_books", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "member", "line": "scene-fiscal-books-member" } ] },
+  ],
+}

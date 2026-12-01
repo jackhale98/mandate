@@ -35,6 +35,9 @@ fn quiet_plant(c: &Arc<ContentBundle>) -> (Engine, Plant) {
                 st.economy.munis[m.index()].last_notice.is_none()
                     && plants::of_town(&st.economy, m).all(|x| x.status == PlantStatus::Running)
             })
+            // Quiet in the log too: no review of it the history still
+            // keeps, so the steps the tests read are their own.
+            .filter(|p| plant_events(&e, p.id).is_empty())
             .max_by(|a, b| a.capacity.total_cmp(&b.capacity).then(b.id.cmp(&a.id)))
             .cloned();
         if let Some(p) = pick {

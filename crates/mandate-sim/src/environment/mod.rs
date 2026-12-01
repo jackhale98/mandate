@@ -486,6 +486,22 @@ fn missed(r: &Reads<'_>, m: u32) -> bool {
     false
 }
 
+/// The struck town's bill for the homes a hazard damaged (DEC-115: luck
+/// can tip a fragile treasury). Finance prices it: `fiscal.shock_per_damage`
+/// × the share damaged × the storyteller's `shock_scale`, never past
+/// `fiscal.shock_cap` of its budget.
+fn bill(effects: &mut EffectQueue, municipality: u32, damage: f64, cause: Cause) {
+    if damage > 0.0 {
+        effects.push(
+            Effect::Treasury {
+                at: crate::world::Jurisdiction::town(crate::world::MunicipalityId(municipality)),
+                change: crate::finance::TreasuryChange::Shock { damage },
+            },
+            cause,
+        );
+    }
+}
+
 /// A hazard strikes a municipality: the event and its consequences as
 /// effects. Exogenous by design; `late` is the director's lever that moved
 /// its date (the cause is still the hazard).
@@ -552,6 +568,7 @@ fn strike(
                 },
                 cause,
             );
+            bill(out.effects, municipality, town, cause);
             sector_shock(
                 out.effects,
                 r.content,
@@ -596,6 +613,7 @@ fn strike(
                 },
                 cause,
             );
+            bill(out.effects, municipality, town, cause);
             sector_shock(
                 out.effects,
                 r.content,

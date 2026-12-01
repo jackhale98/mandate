@@ -130,6 +130,13 @@ pub fn holds(state: &crate::State) -> Holds {
     for d in n.pending() {
         h.threads.push(Thread::Decision(d.id.0));
     }
+    // A treasury under strain holds its latest step and its last shock
+    // (DEC-115: "Why?" on the next step walks back through them).
+    let fin = &state.finance;
+    for t in fin.local.iter().chain(&fin.regional) {
+        h.events.extend(t.strain.event);
+        h.events.extend(t.strain.shock.map(|s| s.0));
+    }
     // A live arc run holds its latest event (and so its root).
     for r in &state.arcs.runs {
         h.threads.push(Thread::Arc(r.id.0));

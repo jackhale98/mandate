@@ -236,6 +236,11 @@ pub struct StorytellerDef {
     pub build_up_scale: f64,
     #[serde(default = "one")]
     pub relax_scale: f64,
+    /// How hard a shock lands on a treasury (DEC-115 §4): a disaster's
+    /// bill × this, never past `economy.fiscal.shock_cap`. Steady rarely
+    /// lets luck tip a town; Unfiltered lets it hurt a careful one.
+    #[serde(default = "one")]
+    pub shock_scale: f64,
 }
 
 fn one() -> f64 {

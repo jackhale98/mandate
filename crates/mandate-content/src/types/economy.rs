@@ -264,6 +264,12 @@ pub struct EconomyParams {
     /// tier that grows with its debt against its revenue (`finance::accrue`).
     #[serde(default)]
     pub borrowing: BorrowingParams,
+    /// How a treasury pays for more than it takes, and how it breaks
+    /// (DEC-115): the budget year's rules and the fiscal ladder
+    /// (`finance::new_budget_year`, `finance::Step`). Placeholders until
+    /// the M6 tuning pass.
+    #[serde(default)]
+    pub fiscal: FiscalParams,
     /// Coefficients that turn a law's direct counts into what it added to
     /// the town, net (its ledger's "added" entries, audit fix 5; the same
     /// for every template).
@@ -295,6 +301,204 @@ impl Default for BorrowingParams {
             free_ratio: [0.2, 0.5, 4.0],
             per_ratio: 0.02,
             max_extra: 0.06,
+        }
+    }
+}
+
+/// The fiscal ladder (DEC-115 §2): how far a treasury has gone in paying
+/// for more than it takes, each step shown before the next. A treasury is
+/// on the highest step whose reading holds now (`finance::step_of`); every
+/// step but the last can be climbed down at a price.
+#[derive(
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum FiscalStep {
+    /// Nothing owed beyond what it plans to repay.
+    #[default]
+    Sound,
+    /// A law it passed is funded at less than its cost.
+    Underfunded,
+    /// The last budget year raised the rates to close a gap.
+    RatesUp,
+    /// The last budget year cut services.
+    ServicesCut,
+    /// Its debt is past `fiscal.watch` of a year's budget and rising.
+    Borrowing,
+    /// Lenders charge it `fiscal.lenders` or more over its tier's spread.
+    Lenders,
+    /// The fiscal hole: its debt past the crisis registry's line.
+    Hole,
+    /// It could not pay: the tier above took it over.
+    Administered,
+}
+
+impl FiscalStep {
+    pub const ALL: [FiscalStep; 8] = [
+        FiscalStep::Sound,
+        FiscalStep::Underfunded,
+        FiscalStep::RatesUp,
+        FiscalStep::ServicesCut,
+        FiscalStep::Borrowing,
+        FiscalStep::Lenders,
+        FiscalStep::Hole,
+        FiscalStep::Administered,
+    ];
+
+    /// Snake-case name: the stable key views, events and the lab use.
+    pub fn key(self) -> &'static str {
+        match self {
+            FiscalStep::Sound => "sound",
+            FiscalStep::Underfunded => "underfunded",
+            FiscalStep::RatesUp => "rates_up",
+            FiscalStep::ServicesCut => "services_cut",
+            FiscalStep::Borrowing => "borrowing",
+            FiscalStep::Lenders => "lenders",
+            FiscalStep::Hole => "hole",
+            FiscalStep::Administered => "administered",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<FiscalStep> {
+        FiscalStep::ALL.into_iter().find(|x| x.key() == s)
+    }
+}
+
+/// A lever on a treasury in trouble (DEC-115 §2), each at a price, priced
+/// by `economy.fiscal` and applied by finance.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum TreasuryAct {
+    /// Sell an asset: `fiscal.sale` of the budget repays debt at once.
+    Sale,
+    /// A bailout with strings: the tier above takes over `fiscal.bailout`
+    /// of the debt, and the next budget is held at `fiscal.bailout_hold`.
+    Bailout,
+}
+
+impl TreasuryAct {
+    pub fn key(self) -> &'static str {
+        match self {
+            TreasuryAct::Sale => "sale",
+            TreasuryAct::Bailout => "bailout",
+        }
+    }
+}
+
+/// How a treasury pays for more than it takes, and how it breaks (DEC-115;
+/// `finance`). Shares are of the treasury's yearly discretionary budget
+/// unless said otherwise. Every number is a placeholder until the M6
+/// tuning pass (`docs/development/TUNING_QUEUE.md`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FiscalParams {
+    /// Room for a new law until the next budget, beyond what last year
+    /// left: this share of the budget (`finance::room`).
+    pub contingency: f64,
+    /// The share of the budget a town's programmes may take from a budget
+    /// year on; beyond it every programme is funded pro rata
+    /// (`finance::capped_share`).
+    pub programme_cap: f64,
+    /// Cash kept back before surplus repays debt.
+    pub reserve: f64,
+    /// Cash in hand beyond this share of the budget, with no debt, is
+    /// handed back through the local rate at the budget year (by
+    /// `rate_share` of it against revenue, at most `rate_step`): a reserve
+    /// softens a hard year, and no more. 0: kept.
+    pub reserve_cap: f64,
+    /// The share of the cash beyond `reserve_cap` a budget plans to spend
+    /// in a year before it cuts services or raises the rate.
+    pub drawdown: f64,
+    /// The share of its debt a sub-national treasury plans to repay each
+    /// year (its budget is set after it).
+    pub paydown: f64,
+    /// The most a budget year cuts services, against the year before.
+    pub cut_step: f64,
+    /// Services are never cut below this share of what the rule would set
+    /// for them (what a town must still provide): past it, and past the
+    /// rate's rise, the gap is borrowed.
+    pub service_floor: f64,
+    /// A shortfall raises the local rate by this share of it, at most
+    /// `rate_step` a year (× the rate), never above `rate_cap`.
+    pub rate_share: f64,
+    pub rate_step: f64,
+    pub rate_cap: f64,
+    /// Debt over the budget from which borrowing is a warning
+    /// (`Step::Borrowing`).
+    pub watch: f64,
+    /// Spread over the tier's own, in rate points (0.005: half a point),
+    /// from which lenders are charging more (`Step::Lenders`).
+    pub lenders: f64,
+    /// Debt over the budget at which lenders stop lending: the treasury
+    /// cannot pay, and the tier above the constitution names takes it
+    /// over (`Step::Administered`).
+    pub insolvent: f64,
+    /// A disaster's bill to the treasury of the struck town: this share
+    /// of its budget per unit of its homes damaged (0.02: a severe flood
+    /// with no wall), × the storyteller's `shock_scale`.
+    pub shock_per_damage: f64,
+    /// The most one shock adds to a treasury's debt, as a share of its
+    /// budget, after the storyteller's scale. Below the fiscal hole's
+    /// threshold, so luck never breaks a town from full health in one blow
+    /// (DEC-115 §3–4; validation checks it).
+    pub shock_cap: f64,
+    /// Selling an asset: the proceeds, as a share of the budget, repay
+    /// debt at once.
+    pub sale: f64,
+    /// A bailout: the tier above takes over this share of the debt, and
+    /// the strings hold the town's next budget at `bailout_hold` × what
+    /// the rule would set.
+    pub bailout: f64,
+    pub bailout_hold: f64,
+    /// An administered treasury's next budget is held at this × what the
+    /// rule would set, and the tier above takes over `administered_debt`
+    /// of its debt the day it steps in.
+    pub administered_hold: f64,
+    pub administered_debt: f64,
+    /// An administrator funds the programmes only as far as this share of
+    /// the budget (pro rata beyond it), and sets the budget to what
+    /// revenue leaves after the debt's paydown: the books balance.
+    pub administered_programmes: f64,
+}
+
+impl Default for FiscalParams {
+    fn default() -> Self {
+        FiscalParams {
+            contingency: 0.03,
+            programme_cap: 0.5,
+            reserve: 0.03,
+            reserve_cap: 0.15,
+            drawdown: 0.5,
+            paydown: 0.05,
+            cut_step: 0.05,
+            service_floor: 0.9,
+            rate_share: 0.5,
+            rate_step: 0.03,
+            rate_cap: 0.025,
+            watch: 0.2,
+            lenders: 0.002,
+            insolvent: 1.0,
+            shock_per_damage: 10.0,
+            shock_cap: 0.3,
+            sale: 0.1,
+            bailout: 0.5,
+            bailout_hold: 0.9,
+            administered_hold: 0.85,
+            administered_debt: 0.5,
+            administered_programmes: 0.1,
         }
     }
 }

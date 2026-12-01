@@ -15,6 +15,9 @@
       {
         "tier": "local",
         "balanced_budget": true,
+        // A town that cannot pay (DEC-115): the region sends an
+        // administrator, and whoever proposes the budget loses the post.
+        "insolvency": { "by": "regional", "administrator": "governor", "removes": "propose_budget" },
         "elections": { "month": 11, "day": 3, "cycle_offset": 0, "campaign_weeks": 8, "timing": "concurrent", "partisan_ballot": true },
         "bodies": [
           {
@@ -52,6 +55,7 @@
       {
         "tier": "regional",
         "balanced_budget": true,
+        "insolvency": { "by": "national", "administrator": "president", "removes": "propose_budget" },
         "elections": { "month": 11, "day": 3, "cycle_offset": 2, "campaign_weeks": 10, "timing": "concurrent", "partisan_ballot": true },
         "bodies": [
           {

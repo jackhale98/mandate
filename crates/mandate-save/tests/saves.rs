@@ -180,7 +180,9 @@ fn state_shape_matches_format_version() {
     // log gained the event `plant_reviewed`. Migration: `plant_review`.
     // v35 -> v36: the first new worries (DEC-106): population flows and
     // class real incomes. Migration: `worry_signals`.
-    const EXPECTED: (u16, &str) = (36, "a4ed4a99efcd2e58");
+    // v36 -> v37: the town can break (DEC-115): a treasury's strain and
+    // `fiscal` events. Migration: `fiscal_strain` (nothing to carry).
+    const EXPECTED: (u16, &str) = (37, "08307c5b6ad19ad3");
     let c = content();
     let mut e = generate(
         &WorldConfig {

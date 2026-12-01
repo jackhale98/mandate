@@ -785,10 +785,16 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 put("days to the budget year's turn", left.to_string());
             }
         }
-        C::BudgetBalance { .. } | C::BodySupport { .. } => {
+        C::BudgetBalance { .. } | C::BodySupport { .. } | C::Fiscal { .. } => {
             let mut a = condition::Args::new();
             let unbounded = match c {
                 C::BudgetBalance { .. } => C::BudgetBalance {
+                    min: None,
+                    max: None,
+                },
+                C::Fiscal { .. } => C::Fiscal {
+                    from: None,
+                    to: None,
                     min: None,
                     max: None,
                 },

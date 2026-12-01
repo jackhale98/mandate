@@ -25,7 +25,9 @@ use std::sync::Arc;
 
 #[derive(clap::Args, Clone)]
 pub struct LabCmd {
-    /// `run`, `twin`, `impact` (with `calibrate`), `rate-start` (a start's rating, DEC-102 clause 6:
+    /// `run`, `twin`, `impact` (with `calibrate`), `fiscal` (DEC-115: can a
+    /// spendthrift break its town in a term, and a careful player never:
+    /// `--seeds`, `--first-seed`, `--years`, default 4; report-only), `rate-start` (a start's rating, DEC-102 clause 6:
     /// `--seed`, `--post`, `--seeds-per-start`, `--after-months`,
     /// `--style`), `repetition` (repeats across a returning player's
     /// careers, DEC-100 item 1: `--careers`, `--seeds`, `--years`) or
@@ -289,6 +291,18 @@ pub fn run(content: Arc<ContentBundle>, c: LabCmd) -> Result<Value, String> {
             } else {
                 v
             });
+        }
+        // DEC-115: a spendthrift and a careful probe, a term each
+        // (`--seeds`, default 16, from `--first-seed`; `--years`, default
+        // 4 here). Report-only.
+        "fiscal" => {
+            let years = if c.years == 6 { 4 } else { c.years };
+            return Ok(super::fiscal::run(
+                &content,
+                c.first_seed,
+                c.seeds.unwrap_or(16),
+                years,
+            ));
         }
         "repetition" => {
             return super::repetition::repetition(

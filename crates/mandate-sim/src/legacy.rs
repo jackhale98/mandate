@@ -78,6 +78,15 @@ pub enum LegacyKind {
     RemovedFromOffice {
         case: u32,
     },
+    /// A jurisdiction where the player held a post could not pay, and the
+    /// tier above took it over (DEC-115): `removed`, the player lost the
+    /// post that ran its books; else it is a failure on their watch that
+    /// rivals pin on them. `by`: the administrator's post (constitution id).
+    Administered {
+        at: crate::world::Jurisdiction,
+        removed: bool,
+        by: String,
+    },
     /// The party would not renominate the player.
     Deselected,
     Imprisoned {
@@ -366,6 +375,31 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
                 }
             }
             EventKind::PlayerDeselected => push(ev.date, LegacyKind::Deselected),
+            // The tier above took over a jurisdiction the player served
+            // (DEC-115): a loss for whoever ran its books, a failure on the
+            // watch of everyone else who sat for it.
+            EventKind::Fiscal {
+                news: crate::finance::FiscalNews::Administered,
+                at,
+                removed,
+                ..
+            } if removed.contains(&me.0) || focus.contains(at) => {
+                let by = content
+                    .constitutions
+                    .get(&state.meta.constitution)
+                    .and_then(|c| c.tier(at.tier()))
+                    .and_then(|t| t.insolvency.as_ref())
+                    .map(|x| x.administrator.clone())
+                    .unwrap_or_default();
+                push(
+                    ev.date,
+                    LegacyKind::Administered {
+                        at: *at,
+                        removed: removed.contains(&me.0),
+                        by,
+                    },
+                )
+            }
             EventKind::PlayerImprisoned { years, .. } => {
                 push(ev.date, LegacyKind::Imprisoned { years: *years })
             }

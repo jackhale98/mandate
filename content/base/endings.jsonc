@@ -22,6 +22,13 @@
       "facts": ["years", "posts_held", "laws_passed", "scandals", "standing"],
     },
     {
+      // The jurisdiction whose books the player ran could not pay, and the
+      // tier above the constitution names took it over (DEC-115).
+      "id": "ending.administered", "title_key": "ending-administered", "text_key": "ending-administered-text", "tone": "defeat",
+      "when": { "type": "event", "event": "administered" },
+      "facts": ["years", "posts_held", "laws_passed", "elections_won", "standing"],
+    },
+    {
       // A conviction cost the seat.
       "id": "ending.removed", "title_key": "ending-removed", "text_key": "ending-removed-text", "tone": "defeat",
       "when": { "type": "event", "event": "removed_from_office" },

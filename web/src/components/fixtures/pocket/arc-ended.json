@@ -38,7 +38,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1398,
+        "id": 1409,
         "level": "heard",
         "name": "Sana Vargawell",
         "role_key": "occupation-shopkeeper",
@@ -71,7 +71,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1023,
+        "id": 1028,
         "level": "known",
         "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
@@ -106,7 +106,7 @@
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -114,8 +114,8 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
-        "repaired": "89",
+        "player": "Selma Rookley",
+        "repaired": "90",
         "town": "Halobridge",
         "weeks": "20",
         "year": "2020"
@@ -133,7 +133,7 @@
       "day": "1",
       "hall": "Bridgegate",
       "headline_key": "headline-arc-flood-weeks",
-      "homes": "268",
+      "homes": "270",
       "hood": "Orchardfield",
       "month_key": "month-2",
       "official": "Nadia Gallowaywood",
@@ -142,7 +142,7 @@
       "organiser": "Sana Vargawell",
       "organiser_role_key": "occupation-shopkeeper",
       "place": "Halobridge",
-      "player": "Oona Harrow",
+      "player": "Selma Rookley",
       "repaired": "49",
       "town": "Halobridge",
       "weeks": "10",
@@ -154,7 +154,7 @@
       "month": 4,
       "year": 2020
     },
-    "id": 2219,
+    "id": 2891,
     "text_key": "event-arc-press"
   },
   "history": [
@@ -167,7 +167,7 @@
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -175,8 +175,8 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
-        "repaired": "89",
+        "player": "Selma Rookley",
+        "repaired": "90",
         "town": "Halobridge",
         "weeks": "20",
         "year": "2020"
@@ -187,7 +187,7 @@
         "month": 6,
         "year": 2020
       },
-      "id": 2252,
+      "id": 2930,
       "text_key": "arc-flood-hollowed"
     },
     {
@@ -199,7 +199,7 @@
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -207,7 +207,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "49",
         "town": "Halobridge",
         "weeks": "11",
@@ -219,7 +219,7 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2220,
+      "id": 2892,
       "text_key": "arc-flood-meeting"
     },
     {
@@ -232,7 +232,7 @@
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-weeks",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -241,7 +241,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "49",
         "town": "Halobridge",
         "weeks": "10",
@@ -253,7 +253,7 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2219,
+      "id": 2891,
       "text_key": "event-arc-press"
     },
     {
@@ -265,7 +265,7 @@
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -274,7 +274,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "49",
         "town": "Halobridge",
         "weeks": "9",
@@ -286,19 +286,19 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2216,
+      "id": 2888,
       "text_key": "skip-item-arc-flood-petition"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "295",
+        "away": "296",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -306,8 +306,8 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
-        "repaired": "24",
+        "player": "Selma Rookley",
+        "repaired": "25",
         "town": "Halobridge",
         "weeks": "4",
         "year": "2020"
@@ -318,19 +318,19 @@
         "month": 3,
         "year": 2020
       },
-      "id": 2195,
+      "id": 2862,
       "text_key": "arc-flood-counting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "373",
+        "away": "374",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -339,7 +339,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "0",
         "town": "Halobridge",
         "weeks": "4",
@@ -351,19 +351,19 @@
         "month": 3,
         "year": 2020
       },
-      "id": 2189,
+      "id": 2852,
       "text_key": "event-arc-ask"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "373",
+        "away": "374",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -372,7 +372,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "0",
         "town": "Halobridge",
         "weeks": "2",
@@ -384,20 +384,20 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2177,
+      "id": 2841,
       "text_key": "event-arc-decision"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "373",
+        "away": "374",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -406,7 +406,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "0",
         "town": "Halobridge",
         "weeks": "1",
@@ -418,19 +418,19 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2169,
+      "id": 2832,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "373",
+        "away": "374",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "268",
+        "homes": "270",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -438,7 +438,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Oona Harrow",
+        "player": "Selma Rookley",
         "repaired": "0",
         "town": "Halobridge",
         "weeks": "1",
@@ -450,7 +450,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2168,
+      "id": 2831,
       "text_key": "arc-flood-struck"
     }
   ],
@@ -469,7 +469,7 @@
       "organiser": "Sana Vargawell",
       "organiser_role_key": "occupation-shopkeeper",
       "place": "Halobridge",
-      "player": "Oona Harrow",
+      "player": "Selma Rookley",
       "town": "Halobridge"
     },
     "key": "arc-flood"
