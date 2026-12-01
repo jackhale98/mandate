@@ -1,6 +1,7 @@
 // App state (Zustand). Simulation data shown here is a cache of the latest
 // view model from the engine; the engine stays authoritative.
 import { create } from "zustand";
+import { reducedMotion } from "./settings";
 import { engine, expectKind } from "../engine/client";
 import type { OverviewView } from "../engine/protocol/OverviewView";
 import type { MapView } from "../engine/protocol/MapView";
@@ -403,7 +404,6 @@ function randomSeed(): string {
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
 let skipResolve: (() => void) | null = null;
 /** An outcome held back until the walk to where it happened is over (owner: no result before arriving). */

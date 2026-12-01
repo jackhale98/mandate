@@ -107,6 +107,10 @@ export interface HubViewOptions {
   ambientFps?: number;
   /** Idle sleep: with no input for this long (ms; default 20 000), townsfolk pause and drawing stops until the next input. */
   idleMs?: number;
+  /** Frame cap while the player, the camera or the light moves (default 0: every frame the display gives). */
+  maxFps?: number;
+  /** The share of the townsfolk out at once, of those the time of day allows (default 1; the battery saver's fewer). */
+  folkShare?: number;
   /** Called after every drawn frame (a HUD). */
   onFrame?: (v: HubView) => void;
   /**
@@ -216,7 +220,11 @@ export class HubView {
   private readonly labelSize = new WeakMap<HTMLElement, { w: number; h: number }>();
   private readonly ctx: CanvasRenderingContext2D;
   private readonly opts: HubViewOptions;
-  private readonly reducedMotion: boolean;
+  private reducedMotion: boolean;
+  /** What the loop may draw (DEC-080 "Battery"; the battery saver lowers it, `setPower`). */
+  private power: Required<Pick<HubViewOptions, "ambientFps" | "idleMs" | "maxFps" | "folkShare">>;
+  /** When the loop last ran a frame (the `maxFps` cap). */
+  private lastTick = 0;
   private raf = 0;
   /** A wait for the next ambient frame (setTimeout), so the loop does not wake every vsync for nothing. */
   private timer = 0;
@@ -271,6 +279,7 @@ export class HubView {
     this.opts = options;
     this.map = options.map;
     this.reducedMotion = options.reducedMotion ?? (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    this.power = { ambientFps: options.ambientFps ?? 15, idleMs: options.idleMs ?? 20_000, maxFps: options.maxFps ?? 0, folkShare: options.folkShare ?? 1 };
     this.clock = options.clock ?? new DayClock(12 * 60, 0, false);
     this.scene = new TownScene(this.map, { townsfolk: options.townsfolk ?? 14 });
     this.syncFolk();
@@ -347,8 +356,23 @@ export class HubView {
   }
 
   private syncFolk() {
-    if (this.opts.townsfolkByTime === false) return;
-    this.scene.activeFolk = Math.round(this.scene.folk.length * townsfolkShare(this.clock.minutes));
+    const byTime = this.opts.townsfolkByTime === false ? 1 : townsfolkShare(this.clock.minutes);
+    this.scene.activeFolk = Math.round(this.scene.folk.length * byTime * this.power.folkShare);
+  }
+
+  /** Change what the loop may draw (the battery saver): frame caps, idle sleep and the townsfolk out. Applies from the next frame. */
+  setPower(p: Required<Pick<HubViewOptions, "ambientFps" | "idleMs" | "maxFps" | "folkShare">>) {
+    this.power = { ...p };
+    this.syncFolk();
+    this.wake();
+  }
+
+  /** Reduced motion changed (the Settings override, or the device's preference): no bobbing, no easing, from the next frame. */
+  setReducedMotion(on: boolean) {
+    if (on === this.reducedMotion) return;
+    this.reducedMotion = on;
+    this.renderer.reducedMotion = on;
+    this.wake();
   }
 
   /** Panels open over the hub pause it (nothing animates behind them). */
@@ -988,6 +1012,12 @@ export class HubView {
 
   private frame(now: number) {
     this.raf = 0;
+    // The battery saver's cap on full-rate frames: a frame too soon waits for the next vsync (time accrues).
+    if (this.power.maxFps > 0 && now - this.lastTick < 1000 / this.power.maxFps - 2) {
+      this.raf = requestAnimationFrame((t) => this.frame(t));
+      return;
+    }
+    this.lastTick = now;
     this.stats.ticks++;
     const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000));
     this.last = now;
@@ -1014,9 +1044,9 @@ export class HubView {
     // Full rate: the player, the camera (easing, following, a gesture) and the light changing.
     const busy = playerMoving || eased || this.camera.gesturing || ticked || this.clock.running || this.renderer.animating || this.followSettling();
     // Idle sleep (DEC-080 "Battery"): nobody has touched anything for a while; draw this frame and stop.
-    const idle = !busy && this.scene.leaving.length === 0 && this.scene.arriving === 0 && now - this.lastInput >= (this.opts.idleMs ?? 20_000);
+    const idle = !busy && this.scene.leaving.length === 0 && this.scene.arriving === 0 && now - this.lastInput >= this.power.idleMs;
     // Ambient-only frames are capped (DEC-080: battery).
-    const cap = 1000 / (this.talk ? TALK_FPS : (this.opts.ambientFps ?? 15));
+    const cap = 1000 / (this.talk ? TALK_FPS : this.power.ambientFps);
     if (busy || idle || now - this.lastTry >= cap - 1) {
       this.lastTry = now;
       this.drawNow(now);

@@ -32,6 +32,7 @@ import { BillRow } from "./notebook/Bills";
 import { Fold, Row, RowList, Section, When, shortDate, useFold } from "./notebook/rows";
 import { useScene } from "./exchange/sceneStore";
 import { enterable } from "../interior/recipes";
+import { useSettings } from "../state/settings";
 
 const TRACKS = ["record", "viability", "standing", "health", "legal_jeopardy", "threat"] as const;
 /** Tracks where a high value is bad (shown with a "risk" bar plus the text label). */
@@ -489,6 +490,7 @@ function MoreMenu() {
   const openStepAway = useGame((s) => s.openStepAway);
   const actOver = useGame((s) => s.overview?.act?.ended_key != null);
   const openReport = useReport((s) => s.openReport);
+  const openSettings = useSettings((s) => s.openSettings);
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -562,6 +564,10 @@ function MoreMenu() {
           {/* Quick mode (DEC-051, DEC-088): places open as panels, not rooms. */}
           <button type="button" className="btn" aria-pressed={quick} title={tr.t("ui-quick-mode-hint")} onClick={act(() => setQuickMode(!quick))} data-testid="quick-mode">
             {tr.t(quick ? "ui-quick-mode-on" : "ui-quick-mode-off")}
+          </button>
+          {/* Settings: getting around, the battery saver, motion, local knowledge's default. */}
+          <button type="button" className="btn" onClick={act(() => openSettings(true))} data-testid="open-settings">
+            {tr.t("ui-settings")}
           </button>
           <button type="button" className="btn" onClick={act(() => openReport("menu"))} data-testid="report-problem">
             {tr.t("ui-report")}

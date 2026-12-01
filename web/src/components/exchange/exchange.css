@@ -125,5 +125,6 @@
   .scn-face { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scn-layer, .scn-box-wrap { animation: none; }
+  :where(:root:not([data-motion="full"])) .scn-layer, :where(:root:not([data-motion="full"])) .scn-box-wrap { animation: none; }
 }
+:where(:root[data-motion="reduce"]) .scn-layer, :where(:root[data-motion="reduce"]) .scn-box-wrap { animation: none; }

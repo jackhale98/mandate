@@ -223,10 +223,13 @@
 @keyframes dlg-drop { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes dlg-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .dlg-box-wrap, .dlg-veil, .dlg-scene, .dlg-noted { animation: none; }
-  .dlg-more-mark, .dlg-thinking span { animation: none; }
-  .dlg-bubble { will-change: auto; }
+  :where(:root:not([data-motion="full"])) .dlg-box-wrap, :where(:root:not([data-motion="full"])) .dlg-veil, :where(:root:not([data-motion="full"])) .dlg-scene, :where(:root:not([data-motion="full"])) .dlg-noted { animation: none; }
+  :where(:root:not([data-motion="full"])) .dlg-more-mark, :where(:root:not([data-motion="full"])) .dlg-thinking span { animation: none; }
+  :where(:root:not([data-motion="full"])) .dlg-bubble { will-change: auto; }
 }
+:where(:root[data-motion="reduce"]) .dlg-box-wrap, :where(:root[data-motion="reduce"]) .dlg-veil, :where(:root[data-motion="reduce"]) .dlg-scene, :where(:root[data-motion="reduce"]) .dlg-noted { animation: none; }
+:where(:root[data-motion="reduce"]) .dlg-more-mark, :where(:root[data-motion="reduce"]) .dlg-thinking span { animation: none; }
+:where(:root[data-motion="reduce"]) .dlg-bubble { will-change: auto; }
 
 /* "Talk" beside someone in a list (place panel, People tab). */
 .talk-btn { white-space: nowrap; }

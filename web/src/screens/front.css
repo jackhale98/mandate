@@ -136,8 +136,9 @@
 .proof-line { height: 9px; }
 .proof-line.short { width: 45%; }
 @media (prefers-reduced-motion: reduce) {
-  .paper.proof, .paper.proof.landed { transition: none; transform: none; }
+  :where(:root:not([data-motion="full"])) .paper.proof, :where(:root:not([data-motion="full"])) .paper.proof.landed { transition: none; transform: none; }
 }
+:where(:root[data-motion="reduce"]) .paper.proof, :where(:root[data-motion="reduce"]) .paper.proof.landed { transition: none; transform: none; }
 
 /* A desktop: the papers side by side, no carousel. */
 @media (min-width: 900px) {

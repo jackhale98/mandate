@@ -4,6 +4,7 @@
 //   quick flick, otherwise it springs back;
 // - Escape closes the sheet on top.
 // Presentation only: closing a sheet is the same as pressing its close button.
+import { reducedMotion } from "../state/settings";
 
 /** Bottom sheets: below this width sheets dock as side panels instead. */
 const PHONE = "(max-width: 899px)";
@@ -102,7 +103,7 @@ export function attachSwipe(el: HTMLElement, close: () => void): () => void {
   };
   const springBack = () => {
     const s = scrim();
-    if (!matches("(prefers-reduced-motion: reduce)")) {
+    if (!reducedMotion()) {
       const t = `transform ${SPRING_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1)`;
       el.style.transition = t;
       if (s) s.style.transition = `opacity ${SPRING_MS}ms ease-out`;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useGame } from "../state/gameStore";
 import { useReport } from "../state/reportStore";
+import { useSettings } from "../state/settings";
 import type { RunModeDto } from "../engine/protocol/RunModeDto";
 import type { WorldSizeDto } from "../engine/protocol/WorldSizeDto";
 import { formatDate } from "../i18n/format";
@@ -36,8 +37,12 @@ export function Title() {
   const [size, setSize] = useState<WorldSizeDto>("medium");
   const [mode, setMode] = useState<RunModeDto>("ironman");
   const [seed, setSeed] = useState("");
-  // "Start with local knowledge" (DEC-091): off by default (owner).
-  const [local, setLocal] = useState(false);
+  // "Start with local knowledge" (DEC-091): off by default (owner), or where Settings puts it; changed here, for this career.
+  const localDefault = useSettings((s) => s.localKnowledge);
+  const [localChosen, setLocal] = useState<boolean | null>(null);
+  const local = localChosen ?? localDefault;
+  const beginCareer = useSettings((s) => s.beginCareer);
+  const openSettings = useSettings((s) => s.openSettings);
   const scenarios = useGame((s) => s.scenarios);
   const [scenario, setScenario] = useState("");
   const storytellers = useGame((s) => s.storytellers);
@@ -55,8 +60,15 @@ export function Title() {
   };
   // Begin a career: the draft (DEC-101 §3), with what "Set up your country" holds (its defaults unless changed).
   // Begin, in the fold: straight in, in the largest town (the quick start).
-  const start = () => void newGame(opts());
-  const startDraft = () => void draftGame(opts());
+  // The first career on this device asks first how to get around (DEC-088); after that, straight in.
+  const start = () => {
+    const o = opts();
+    beginCareer(() => void newGame(o));
+  };
+  const startDraft = () => {
+    const o = opts();
+    beginCareer(() => void draftGame(o));
+  };
 
   const hasRuns = runs.length > 0;
   // Runs saved before names were kept gain them once, read from each save (a failed one keeps its old row).
@@ -236,6 +248,10 @@ export function Title() {
       {!hasRuns && runsSection}
       <footer className="foot muted">
         <p className="fiction">{tr.t("app-fiction")}</p>
+        {/* Settings (docs/design/UI.md: off the title, beside Runs and the Hall of Legacies); the title stays one button. */}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => openSettings(true)} data-testid="open-settings-title">
+          {tr.t("ui-settings")}
+        </button>{" "}
         <span className="small build-id" data-testid="build-id" title={tr.t("ui-build-id-hint")}>
           {tr.t("ui-build-id", { id: buildId(__APP_VERSION__) })}
         </span>{" "}

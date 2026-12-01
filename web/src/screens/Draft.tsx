@@ -11,6 +11,7 @@
 // computes nothing.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGame } from "../state/gameStore";
+import { reducedMotion } from "../state/settings";
 import { formatDate } from "../i18n/format";
 import type { Translator } from "../i18n/fluent";
 import type { DraftView } from "../engine/protocol/DraftView";
@@ -150,7 +151,7 @@ export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; bus
   const list = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
   const count = draft.openings.length;
-  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  const reduced = reducedMotion();
   const show = useCallback(
     (i: number) => {
       const el = list.current?.children[i] as HTMLElement | undefined;

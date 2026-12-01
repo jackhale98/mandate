@@ -15,11 +15,17 @@
   .sheet.why-sheet.why-at-end { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--border); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.3); }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .sheet.why-sheet.why-at-end { animation-name: sheet-from-right; }
-  .sheet.why-sheet.why-at-end.sheet-closing { animation-name: sheet-to-right; }
+  :where(:root:not([data-motion="reduce"])) .sheet.why-sheet.why-at-end { animation-name: sheet-from-right; }
+  :where(:root:not([data-motion="reduce"])) .sheet.why-sheet.why-at-end.sheet-closing { animation-name: sheet-to-right; }
   /* Beside a sheet it fades in and out: a slide from the left would cross that sheet. */
-  .sheet.why-sheet.why-at-beside { animation-name: fade-in; }
-  .sheet.why-sheet.why-at-beside.sheet-closing { animation-name: fade-out; }
+  :where(:root:not([data-motion="reduce"])) .sheet.why-sheet.why-at-beside { animation-name: fade-in; }
+  :where(:root:not([data-motion="reduce"])) .sheet.why-sheet.why-at-beside.sheet-closing { animation-name: fade-out; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  :where(:root[data-motion="full"]) .sheet.why-sheet.why-at-end { animation-name: sheet-from-right; }
+  :where(:root[data-motion="full"]) .sheet.why-sheet.why-at-end.sheet-closing { animation-name: sheet-to-right; }
+  :where(:root[data-motion="full"]) .sheet.why-sheet.why-at-beside { animation-name: fade-in; }
+  :where(:root[data-motion="full"]) .sheet.why-sheet.why-at-beside.sheet-closing { animation-name: fade-out; }
 }
 .why-title { margin: 0; }
 .why-title:focus { outline: none; }

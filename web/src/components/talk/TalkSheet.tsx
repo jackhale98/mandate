@@ -40,8 +40,8 @@ import { displayName } from "./streetPeople";
 import { aboutText, learnedText } from "./talkText";
 import { SceneSheet } from "../exchange/SceneSheet";
 import "./talk.css";
+import { reducedMotion } from "../../state/settings";
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The typewriter: characters a tick, and the tick (ms). */
 const TYPE_STEP = 2;

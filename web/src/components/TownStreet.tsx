@@ -36,6 +36,7 @@ import { enterable } from "../interior/recipes";
 import { doorPlots } from "../hub/townScene";
 import type { TownPlan } from "../hub/layoutV2/plan";
 import { useDoor } from "./doors/doorStore";
+import { powerProfile, reducedMotion, useSettings } from "../state/settings";
 
 /** Walk to a place picked on the town map; a new `id` is a new request. */
 /** How long an action's auto-walk takes on the street, about (seconds): brisk, then the result. */
@@ -75,7 +76,6 @@ declare global {
   }
 }
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps) {
   const tr = useGame((s) => s.tr);
@@ -200,6 +200,8 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
           townsfolk: 18,
           clock: new DayClock(m, 0, false),
           reducedMotion: reducedMotion(),
+          // The battery saver (Settings): fewer frames and people, and an earlier rest.
+          ...powerProfile(),
           canvasLabel: tr.t("ui-town-street-label", { town: town.municipality }),
           onArrive: (b) => arrive.current(b),
           // Desktop: arrows and WASD walk, Enter at a door goes in (the same as a tap on the building).
@@ -281,10 +283,22 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
   const sheetCovers = useSheetsCover(stageRef, [sheets, doorOpen && "door"].filter(Boolean).join(" "));
   // A conversation over a portrait covers the street too (in the street, it frames the speakers instead).
   const portrait = useTalkStage((s) => s.mode === "portrait");
-  const covered = modal || sheetCovers || portrait;
+  // The Settings screen over the game covers it too.
+  const settingsOpen = useSettings((s) => s.open);
+  const covered = modal || sheetCovers || portrait || settingsOpen;
   useEffect(() => {
     if (viewRef.current) viewRef.current.paused = covered;
   }, [covered, ready]);
+
+  // Settings changed with the street made: the battery saver and the motion setting apply from the next frame.
+  const saver = useSettings((s) => s.batterySaver);
+  const motion = useSettings((s) => s.motion);
+  useEffect(() => {
+    viewRef.current?.setPower(powerProfile(saver));
+  }, [saver, ready]);
+  useEffect(() => {
+    viewRef.current?.setReducedMotion(reducedMotion());
+  }, [motion, ready]);
 
   // An auto-routed action (the agenda, a panel's button) walks the player here too; the engine does the
   // moving. Behind a sheet the street is paused, so the player is simply there (no walk nobody sees).
