@@ -248,11 +248,14 @@ fn book(
     Some((id, hide))
 }
 
-/// Monthly (with the month's accrual): money may go missing from each
-/// treasury with no case open, at a twelfth of `fiscal.audit.chance`.
+/// Monthly (with the month's accrual), in play: money may go missing from
+/// each treasury with no case open, at a twelfth of `fiscal.audit.chance`.
 pub(super) fn monthly(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let a = &r.content.economy.fiscal.audit;
-    if a.chance <= 0.0 {
+    // Not in the history before play: a theft's fact is recorded only in
+    // play (as NPCs' own acts are), and a case from the history would read
+    // as an error for want of one.
+    if a.chance <= 0.0 || r.calendar.phase == crate::state::GamePhase::BurnIn {
         return;
     }
     let day = u64::from(r.date.0);
