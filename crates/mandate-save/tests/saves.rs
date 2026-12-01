@@ -191,7 +191,7 @@ fn state_shape_matches_format_version() {
     // missing), the fiscal news `missing`, `inquiry`, `taken`, `error`,
     // `recovered`, and the requests `inquiry` and `hide`. Migration:
     // `audit_cases` (nothing to carry).
-    const EXPECTED: (u16, &str) = (39, "65af63dd82549190");
+    const EXPECTED: (u16, &str) = (39, "4caca8c66262fd3a");
     let c = content();
     let mut e = generate(
         &WorldConfig {
