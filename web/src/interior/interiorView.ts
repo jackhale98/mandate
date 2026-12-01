@@ -1,6 +1,8 @@
 // An interior in a DOM element (DEC-088, DEC-080): one room, single screen,
-// drawn on a canvas at device resolution with a whole-pixel zoom that fits
-// the room in the element. The room comes from the pack's composer (cached by
+// drawn on a canvas at device resolution, scaled to fill the element (./scale:
+// a whole number of device pixels per art pixel where that nearly fills it,
+// else the exact fit, nearest-neighbour; the room is drawn at one art pixel a
+// pixel and scaled once, so no seams). The room comes from the pack's composer (cached by
 // place, recipe version and seed, ./roomCache); its light from the turn's
 // slots, as on the street: the static layers are graded once per light step
 // with the pack's interior grade (`gradeRoom`, the same maths as the art
@@ -17,8 +19,9 @@
 // WASD walk tile by tile, Enter or Space talks to the person beside you,
 // uses the hotspot you stand at or goes out at the door; Escape goes out.
 //
-// Labels (./labels): hotspots always named; people an icon over the head (the
-// talk bubble or "!", a 44 px target), their name when near the player or
+// Labels (./labels): hotspots always named; people an icon over the head (a
+// quiet dot, or the "!" for someone with something for the player; a 44 px
+// target), their name when near the player or
 // walked up to (a tap on the icon or the figure), and on hover on a desktop.
 import type { ArtPack, InteriorGrade, InteriorRoom, Look } from "../../../tools/pixelkit/art/mandate/pack";
 import { ANCHOR, BLOB, composeCharacter, faceLeft, gradeImage, gradeRoom, interiorGrade, lookFromSeed, placeholderLook, PLAYER_LOOK, sitCut } from "../../../tools/pixelkit/art/mandate/pack";
@@ -28,7 +31,8 @@ import type { Placement } from "./cast";
 import { RoomCrowd } from "./crowd";
 import { facingOf, InteriorScene, type Tile } from "./interiorScene";
 import { isSeatHotspot } from "./seat";
-import { layoutLabels, NAME_REACH, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
+import { roomZoom } from "./scale";
+import { iconDrop, iconKind, iconSizes, layoutLabels, NAME_REACH, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
 import { tagTapTarget, tapTarget } from "./tap";
 import { bobTags, fillPersonTag, type PersonMarker } from "../hub/hubView";
 
@@ -122,6 +126,13 @@ export class InteriorView {
   readonly stats = { frames: 0, ticks: 0, grades: 0 };
   private readonly opts: InteriorViewOptions;
   private readonly ctx: CanvasRenderingContext2D;
+  /** The room at one art pixel a pixel: drawn there, then scaled onto the canvas in one nearest-neighbour blit. */
+  private readonly frame: HTMLCanvasElement;
+  private readonly fctx: CanvasRenderingContext2D;
+  /** The icons' sizes at the room's scale (./labels `iconSizes`). */
+  private icons = iconSizes(1);
+  /** How far an icon may drop onto a head at the room's scale. */
+  private drop = iconDrop(1);
   private readonly layer: HTMLDivElement;
   private readonly hintEl: HTMLDivElement;
   private people: RoomPerson[] = [];
@@ -186,6 +197,12 @@ export class InteriorView {
     const ctx = this.canvas.getContext("2d", { alpha: false });
     if (!ctx) throw new Error("no 2D canvas");
     this.ctx = ctx;
+    this.frame = document.createElement("canvas");
+    this.frame.width = this.room.w;
+    this.frame.height = this.room.h;
+    const fctx = this.frame.getContext("2d", { alpha: false });
+    if (!fctx) throw new Error("no 2D canvas");
+    this.fctx = fctx;
     this.layer = document.createElement("div");
     this.layer.className = "interior-labels";
     Object.assign(this.layer.style, { position: "absolute", inset: "0", pointerEvents: "none", overflow: "hidden" });
@@ -280,6 +297,8 @@ export class InteriorView {
         this.tags.set(p.key, el);
       }
       if (fillPersonTag(el, p.label, p.marker, p.tagLabel)) this.labelSize.delete(el);
+      // Its icon's kind (./labels): a plain dot, or the "!" for someone with something for the player.
+      el.dataset.icon = iconKind(p.marker);
     }
     this.actorCache.clear();
     this.invalidate();
@@ -686,7 +705,7 @@ export class InteriorView {
         const name = measure(this.tags.get(p.key) as HTMLElement);
         const below = this.toScreen(0, fy + p.y * T + 16).y + name.h;
         const approached = p.key === this.approach;
-        return { key: p.key, x: s.x, y: s.y, name, near, approached, named: near || approached || dist <= NAME_REACH, dist, below };
+        return { key: p.key, x: s.x, y: s.y, name, icon: this.icons[iconKind(p.marker)], drop: this.drop, near, approached, named: near || approached || dist <= NAME_REACH, dist, below };
       });
     const layout = layoutLabels(this.cssW, fixed, spots, people);
     for (const [id, p] of layout.spots) {
@@ -765,8 +784,15 @@ export class InteriorView {
     this.dpr = window.devicePixelRatio || 1;
     this.canvas.width = Math.round(this.cssW * this.dpr);
     this.canvas.height = Math.round(this.cssH * this.dpr);
-    // The whole room on screen at a whole number of device pixels per art pixel (at least 1).
-    this.zoom = Math.max(1, Math.floor(Math.min(this.canvas.width / this.room.w, this.canvas.height / this.room.h)));
+    // The room as big as the view allows (./scale): the floor and walls whole, the frame beside them may be cropped.
+    this.zoom = roomZoom({ w: this.canvas.width, h: this.canvas.height }, { w: this.room.w, h: this.room.h }, this.dpr, this.room.floor.x);
+    // People's icons grow with them (./interior.css reads the sizes).
+    this.icons = iconSizes(this.zoom / this.dpr);
+    this.drop = iconDrop(this.zoom / this.dpr);
+    const st = this.layer.style;
+    st.setProperty("--interior-dot", `${this.icons.dot.w}px`);
+    st.setProperty("--interior-alert-w", `${this.icons.alert.w}px`);
+    st.setProperty("--interior-alert-h", `${this.icons.alert.h}px`);
     this.layout();
   }
 
@@ -902,13 +928,10 @@ export class InteriorView {
   private draw() {
     this.dirty = false;
     const graded = this.grade();
-    const ctx = this.ctx;
+    // The room at one art pixel a pixel (everything in it lies on whole art pixels), then scaled onto the canvas.
+    const ctx = this.fctx;
     const { fx, fy } = this.floor();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#11131a";
-    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.imageSmoothingEnabled = false;
-    ctx.setTransform(this.zoom, 0, 0, this.zoom, this.ox, this.oy);
     ctx.drawImage(graded.base, 0, 0);
     const layers: Drawn[] = [];
     this.room.sprites.forEach((s, i) => {
@@ -966,7 +989,14 @@ export class InteriorView {
     for (const s of shadows) for (const [dx, dy] of BLOB) ctx.fillRect(s.x + dx, s.y + dy, 1, 1);
     layers.sort((a, b) => a.key - b.key);
     for (const l of layers) ctx.drawImage(l.canvas, l.x, l.y);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const out = this.ctx;
+    out.setTransform(1, 0, 0, 1, 0, 0);
+    out.fillStyle = "#11131a";
+    out.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    out.imageSmoothingEnabled = false;
+    out.setTransform(this.zoom, 0, 0, this.zoom, this.ox, this.oy);
+    out.drawImage(this.frame, 0, 0);
+    out.setTransform(1, 0, 0, 1, 0, 0);
     this.stats.frames++;
     this.placeLabels();
     for (const f of this.frameListeners) f();

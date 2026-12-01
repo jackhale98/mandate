@@ -20,6 +20,7 @@ interface RoomPerson {
   role: string;
   extra: boolean;
   label: string | null;
+  marker?: string;
   x: number;
   y: number;
 }
@@ -35,7 +36,8 @@ interface Probes {
     view: {
       talking: string | null;
       shows(key: string): boolean;
-      room: { door: { x: number; y: number } };
+      room: { door: { x: number; y: number }; w: number; h: number; floor: { x: number; y: number } };
+      toScreen(px: number, py: number): { x: number; y: number };
       crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
       setPeople(people: RoomPerson[], animate?: boolean): void;
       tileToScreen(t: { x: number; y: number }): { x: number; y: number };
@@ -159,6 +161,71 @@ async function expectLegibleLabels(page: Page) {
   return out;
 }
 
+/**
+ * Two kinds of icon told apart at a glance by shape (M6 checklist, "Interiors: two kinds of icon"): someone
+ * with something for the player (the "!" marker) shows the "!" bubble; anyone else a small round dot. Each is
+ * named for screen readers and keeps a 44 px target. Returns how many of each are shown.
+ */
+async function expectIconKinds(page: Page) {
+  const icons = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>(".interior-stage .hub-person-tag.interior-tag-icon")]
+      .filter((e) => e.style.display !== "none")
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        const after = getComputedStyle(e, "::after");
+        return {
+          who: e.dataset.person ?? "",
+          marker: e.dataset.marker ?? "",
+          icon: e.dataset.icon ?? "",
+          name: e.getAttribute("aria-label") ?? "",
+          w: r.width,
+          h: r.height,
+          round: getComputedStyle(e).borderRadius === "50%",
+          glyph: [...e.querySelectorAll<HTMLElement>(".hub-tag-mark")].some((m) => m.offsetParent !== null),
+          target: [parseFloat(after.width), parseFloat(after.height)],
+        };
+      }),
+  );
+  const bad: string[] = [];
+  for (const i of icons) {
+    const want = i.marker === "news" ? "alert" : "dot";
+    if (i.icon !== want) bad.push(`${i.who}: ${i.marker} shows ${i.icon}`);
+    if (!i.name) bad.push(`${i.who}: no accessible name`);
+    if (i.target[0] !== 44 || i.target[1] !== 44) bad.push(`${i.who}: target ${i.target.join("x")}`);
+    if (want === "dot" && (!i.round || i.glyph || Math.abs(i.w - i.h) > 0.5)) bad.push(`${i.who}: a dot that is not a plain round dot`);
+    if (want === "alert" && (i.round || !i.glyph)) bad.push(`${i.who}: a "!" without its bubble`);
+  }
+  const dots = icons.filter((i) => i.icon === "dot");
+  const alerts = icons.filter((i) => i.icon === "alert");
+  // Different sizes too: the dot is smaller each way than the "!".
+  for (const d of dots) for (const a of alerts) if (!(d.w < a.w && d.h < a.h)) bad.push(`${d.who}'s dot is not smaller than ${a.who}'s "!"`);
+  expect(bad).toEqual([]);
+  return { dots: dots.length, alerts: alerts.length };
+}
+
+/**
+ * The room fills the view (M6 checklist, "Interiors: the room fills the phone"): on a phone, edge to edge
+ * (the frame beside the walls may be cropped, never the floor or the walls); on a desktop, at most four CSS
+ * px per art pixel. A tap's hit-test and the labels use the same scale as the drawing (`toScreen`).
+ */
+async function expectRoomFills(page: Page, info: TestInfo) {
+  const stage = await page.locator(".interior-stage").boundingBox();
+  const r = await page.evaluate(() => {
+    const v = (window as unknown as Probes).__interior?.view;
+    if (!v) return null;
+    const a = v.toScreen(0, 0);
+    const b = v.toScreen(v.room.w, v.room.h);
+    return { a, b, wallsL: v.toScreen(v.room.floor.x, 0).x, wallsR: v.toScreen(v.room.w - v.room.floor.x, 0).x, perArt: (b.x - a.x) / v.room.w };
+  });
+  if (!stage || !r) throw new Error("no room");
+  expect(r.wallsL).toBeGreaterThanOrEqual(-0.5);
+  expect(r.wallsR).toBeLessThanOrEqual(stage.width + 0.5);
+  expect(r.a.y).toBeGreaterThanOrEqual(-0.5);
+  expect(r.b.y).toBeLessThanOrEqual(stage.height + 0.5);
+  if (info.project.name === "phone") expect(r.b.x - r.a.x, "the room's width on the phone").toBeGreaterThanOrEqual(stage.width * 0.95);
+  else expect(r.perArt).toBeLessThanOrEqual(4);
+}
+
 async function leave(page: Page) {
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
@@ -199,6 +266,7 @@ test("the news office and the party office: walked into, their hotspots, the pre
   // The news office, by a tap on its building.
   await tapPlace(page, info, "news_office");
   await inside(page, "news_office");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toContain("editor_desk");
   // Whoever heads the paper (the engine says presiding) sits at the editor's desk; the reporters' desks are staffed.
@@ -216,10 +284,26 @@ test("the news office and the party office: walked into, their hotspots, the pre
   // The party office, by a tap on its building: fundraising with the chair.
   await tapPlace(page, info, "party_office");
   await inside(page, "party_office");
+  await expectRoomFills(page, info);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["chairs_desk", "canvass_map", "accounts"]));
   await shot(page, info, "party_office");
   // A crowded room on a phone: hotspots named, names only near the player, an icon for everyone else, nothing over a name.
   await expectLegibleLabels(page);
+  // Two kinds of icon: the "!" for those with something for the player, a plain dot for everyone else.
+  await expectIconKinds(page);
+  // Both side by side (the engine's "!" may mark everyone the player knows at the start of a game).
+  await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    i?.view.setPeople(i.people.map((p, n) => ({ ...p, marker: n % 3 === 0 ? "news" : "talk" })));
+  });
+  const mixed = await expectIconKinds(page);
+  expect(mixed.dots).toBeGreaterThan(0);
+  expect(mixed.alerts).toBeGreaterThan(0);
+  await shot(page, info, "party_office-icons");
+  await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    i?.view.setPeople(i.people);
+  });
   // Standing beside someone: their name shows.
   const beside = await page.evaluate(() => {
     const i = (window as unknown as Probes).__interior;
@@ -269,6 +353,7 @@ test("the community centre by the town map and the union hall by the Places tab:
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("town-map-overlay")).toHaveCount(0);
   await inside(page, "community_centre");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   await shot(page, info, "community_centre");
   // The lectern: the meeting room, where a public meeting is held (and today's events here are listed).
@@ -287,6 +372,7 @@ test("the community centre by the town map and the union hall by the Places tab:
   await showPlaces(page);
   await page.getByTestId("spot-union_hall").first().click();
   await inside(page, "union_hall");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["stewards_table", "tea_urn"]));
   await shot(page, info, "union_hall");
