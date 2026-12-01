@@ -446,7 +446,7 @@ dilemma-institution-vote-let-go-after = You said nothing, and the cut went throu
 ## The developer (arc.developer): an application for flats on a plot when
 ## few homes stand empty. The fee is the media domain's `consultancy_fee`.
 arc-developer = the plot in { $hood }
-arc-developer-application = { $developer } has applied to build flats on a plot in { $hood }. Only { $vacancy } homes in a hundred stand empty.
+arc-developer-application = { $developer } has applied to build flats on a plot in { $hood }. Only { $vacancy }% of homes stand empty.
 arc-developer-committee = The application for { $hood } is before the members, and { $tenant } and { $neighbour } both want you there.
 arc-developer-vote = { $weeks } weeks on, the flats in { $hood } wait on the rules. Only a bill changes them.
 arc-developer-approved = The rules were loosened, and { $developer } can build the flats in { $hood }.
@@ -518,7 +518,7 @@ dilemma-developer-stand-abstain-after = You kept out of it. Both sides noticed.
 arc-newcomers = the waits in { $place }
 arc-newcomers-waits = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is long and the rents are rising.
 arc-newcomers-hall = There is a meeting at the hall about the waits, and { $doctor } wants you to say what will be done.
-arc-newcomers-squeeze = { $weeks } weeks on, the clinic's list is no shorter, and only { $vacancy } homes in a hundred stand empty.
+arc-newcomers-squeeze = { $weeks } weeks on, the clinic's list is no shorter, and only { $vacancy }% of homes stand empty.
 arc-newcomers-housed = A law for homes and care is in force in { $place }. The lists are moving.
 arc-newcomers-eased = Homes stand empty in { $place } again, and the rents have stopped climbing.
 arc-newcomers-stretched = The waits in { $place } go on: a long list at the clinic, and rents that take half a wage.
@@ -576,7 +576,7 @@ pitch-institution = The hall in { $site } on the cuts list
 pitch-institution-standfirst = { $place } is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
 pitch-institution-picture = The hall in { $site }
 pitch-developer = Flats planned for a plot in { $hood }
-pitch-developer-standfirst = Only { $vacancy } homes in a hundred stand empty in { $place }. { $developer } has the plot; { $neighbour } has the neighbours.
+pitch-developer-standfirst = Only { $vacancy }% of homes in { $place } stand empty. { $developer } wants to build flats on the plot, and { $neighbour } is rallying the neighbours against it.
 pitch-developer-picture = A street in { $hood }
 pitch-newcomers = { $place } grows faster than its homes
 pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what will be done.
