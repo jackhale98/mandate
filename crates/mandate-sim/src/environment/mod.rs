@@ -553,7 +553,10 @@ fn gives_way(r: &Reads<'_>, m: u32) -> Option<NeighborhoodId> {
 /// at `subsidence.chance` × its workings.
 fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
     let p = &r.content.economy.hazards.subsidence;
-    if p.chance <= 0.0 {
+    // The galleries of works closed in the history give way in play: the
+    // history is what makes the workings, never a run of sinkholes.
+    let began = play_began(r.meta, r.content);
+    if p.chance <= 0.0 || r.date < began {
         return None;
     }
     let w = workings(
@@ -561,7 +564,7 @@ fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
         r.economy(),
         r.content,
         crate::world::MunicipalityId(m),
-        play_began(r.meta, r.content),
+        began,
     )?
     .weight;
     if w <= 0.0 {

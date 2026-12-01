@@ -21057,7 +21057,7 @@
     },
     "SubsidenceParams": {
       "additionalProperties": false,
-      "description": "Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed\nto a town's extraction history, not to its terrain. A town's old\nworkings are its works dug into the ground (mines, quarries) that\nclosed before play began (the pumps stopped and the galleries fill),\nat most `max_workings` counted: history, so nothing a player or the\ndirector does changes whether the ground gives way. A street drops\nwith no warning: the monthly chance is `chance` × the workings, drawn\nby key (never from the environment's sequence, so no other strike\nmoves), and it takes `damage` × its severity of the homes of the\ndistrict over the most recently closed works, none elsewhere.",
+      "description": "Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed\nto a town's extraction history, not to its terrain. A town's old\nworkings are its works dug into the ground (mines, quarries) that\nclosed before play began (the pumps stopped and the galleries fill),\nat most `max_workings` counted: history, so nothing a player or the\ndirector does changes whether the ground gives way. It gives way in\nplay only (the history makes the workings). A street drops with no\nwarning: the monthly chance is `chance` × the workings, drawn\nby key (never from the environment's sequence, so no other strike\nmoves), and it takes `damage` × its severity of the homes of the\ndistrict over the most recently closed works, none elsewhere.",
       "properties": {
         "chance": {
           "format": "double",

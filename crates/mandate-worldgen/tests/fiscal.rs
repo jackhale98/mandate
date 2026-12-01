@@ -381,13 +381,27 @@ fn indebted(e: &mut Engine, stress: f64) {
 fn flood(e: &mut Engine) -> Option<(f64, EventId, u32)> {
     let since = e.state().events.iter().last().map_or(0, |x| x.id.0);
     mandate_testkit::plant_flood(e, 1.0);
+    // The flood's own bill: another hazard may strike the town the same
+    // month (since arcs batch 3, the ground over old workings can).
+    let flooded = |e: &Engine, ev: &mandate_sim::events::DomainEvent| {
+        ev.causes.iter().any(|c| match c {
+            Cause::Event(id, _) => matches!(
+                e.state().events.get(*id).map(|x| &x.kind),
+                Some(EventKind::Disaster {
+                    hazard: mandate_sim::environment::HazardKind::Flood,
+                    ..
+                })
+            ),
+            _ => false,
+        })
+    };
     let shock = |e: &Engine| {
         e.state().events.iter().find_map(|ev| match &ev.kind {
             EventKind::Fiscal {
                 news: FiscalNews::Shock,
                 size_pct,
                 ..
-            } if ev.id.0 > since => Some((ev.id, *size_pct)),
+            } if ev.id.0 > since && flooded(e, ev) => Some((ev.id, *size_pct)),
             _ => None,
         })
     };

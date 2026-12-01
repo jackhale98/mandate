@@ -406,11 +406,8 @@ impl Script {
 // the worlds, 113's organiser is cast again in a spotlit protest the
 // engaged script lets pass (an `ignored_me` that is not the flood's), and
 // 114 to 116 fail on that, on a beat the scripts miss or on the replay;
-// 117 holds, the first after 113 where they do. Since arcs batch 3
-// (subsidence in the worlds' history) 117 and 118 reach `defended` (a
-// flood-defence law in force by the end) and 119 misses on the way; 120
-// holds, the first after 117 where they do.
-const SEED: u64 = 120;
+// 117 holds, the first after 113 where they do.
+const SEED: u64 = 117;
 const SEVERITY: f64 = 0.9;
 /// Turns enough for any path of the flood (fortnightly turns).
 const TURNS: u32 = 60;

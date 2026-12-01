@@ -664,8 +664,9 @@ impl Default for HazardParams {
 /// workings are its works dug into the ground (mines, quarries) that
 /// closed before play began (the pumps stopped and the galleries fill),
 /// at most `max_workings` counted: history, so nothing a player or the
-/// director does changes whether the ground gives way. A street drops
-/// with no warning: the monthly chance is `chance` × the workings, drawn
+/// director does changes whether the ground gives way. It gives way in
+/// play only (the history makes the workings). A street drops with no
+/// warning: the monthly chance is `chance` × the workings, drawn
 /// by key (never from the environment's sequence, so no other strike
 /// moves), and it takes `damage` × its severity of the homes of the
 /// district over the most recently closed works, none elsewhere.

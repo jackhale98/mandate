@@ -143,7 +143,8 @@
       "repair_rate": 0.08,      // monthly share of damaged homes repaired
       // The ground over old workings (STAGED_ARCS §8 item 9, the sinkhole):
       // a monthly chance per works dug into the ground (a mine, a quarry)
-      // that closed before play began, at most `max_workings` counted; a
+      // that closed before play began, at most `max_workings` counted (in
+      // play only: the history makes the workings, not sinkholes); a
       // strike takes `damage` × its severity of the homes of the district
       // over the most recently closed one, and nowhere else.
       "subsidence": { "chance": 0.01, "max_workings": 2.0, "damage": 0.05 },
