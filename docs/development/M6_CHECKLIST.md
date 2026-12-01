@@ -141,7 +141,7 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 - **Act 1 endings and the Legacy record,** as a content registry. Legacy unlocks are deferred (DEC-100).
 - **Ironman and Story modes.**
 - **Tutorial:** the first chapter as a guided chapter, from a web step list.
-- **Settings:** quick mode, battery saver, local knowledge, reduced motion.
+- **Settings:** quick mode, battery saver, local knowledge, reduced motion. **Done 2026-12-01:** a Settings dialog off the title (footer) and the game's ⋯ menu; quick mode offered once on the first career started on a device (DEC-088); motion follows the device unless overridden; the battery saver caps the street's and rooms' frames, rests the street sooner and sends fewer people out; local knowledge's default for the setup (progress/2026-12-01-settings.md).
 - **Difficulty presets as data;** the DEC-076 difficulty and story targets become gates.
 
 ## Quality and tooling

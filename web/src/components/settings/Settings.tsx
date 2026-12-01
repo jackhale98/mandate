@@ -59,13 +59,15 @@ function Toggle({ checked, onChange, label, help, testId }: { checked: boolean; 
   const id = useId();
   return (
     <div className="field settings-toggle">
-      <label className="check">
+      <label className={checked ? "settings-choice settings-choice-on" : "settings-choice"}>
         <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-describedby={`${id}-help`} data-testid={testId} />
-        <span>{label}</span>
+        <span className="settings-choice-text">
+          <span className="settings-choice-name">{label}</span>
+          <span className="hint" id={`${id}-help`}>
+            {help}
+          </span>
+        </span>
       </label>
-      <p className="hint" id={`${id}-help`}>
-        {help}
-      </p>
     </div>
   );
 }

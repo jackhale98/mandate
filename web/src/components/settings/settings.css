@@ -19,9 +19,6 @@
 .settings-choice-text { display: flex; flex-direction: column; min-width: 0; }
 .settings-choice-name { font-weight: 600; }
 .settings-choice-text .hint { margin: 2px 0 0; }
-.settings-toggle { gap: 0; }
-.settings-toggle .check { font-weight: 600; }
-.settings-toggle .hint { margin: 0 0 0 30px; }
 
 /* The offer: two large choices, walking first (the default). */
 .quick-offer { gap: 12px; }
