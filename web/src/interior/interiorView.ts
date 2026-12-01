@@ -17,8 +17,9 @@
 // WASD walk tile by tile, Enter or Space talks to the person beside you,
 // uses the hotspot you stand at or goes out at the door; Escape goes out.
 //
-// Labels (./labels): hotspots always named; people an icon over the head (the
-// talk bubble or "!", a 44 px target), their name when near the player or
+// Labels (./labels): hotspots always named; people an icon over the head (a
+// quiet dot, or the "!" for someone with something for the player; a 44 px
+// target), their name when near the player or
 // walked up to (a tap on the icon or the figure), and on hover on a desktop.
 import type { ArtPack, InteriorGrade, InteriorRoom, Look } from "../../../tools/pixelkit/art/mandate/pack";
 import { ANCHOR, BLOB, composeCharacter, faceLeft, gradeImage, gradeRoom, interiorGrade, lookFromSeed, placeholderLook, PLAYER_LOOK, sitCut } from "../../../tools/pixelkit/art/mandate/pack";
@@ -28,7 +29,7 @@ import type { Placement } from "./cast";
 import { RoomCrowd } from "./crowd";
 import { facingOf, InteriorScene, type Tile } from "./interiorScene";
 import { isSeatHotspot } from "./seat";
-import { layoutLabels, NAME_REACH, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
+import { iconKind, ICONS, layoutLabels, NAME_REACH, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
 import { tagTapTarget, tapTarget } from "./tap";
 import { bobTags, fillPersonTag, type PersonMarker } from "../hub/hubView";
 
@@ -280,6 +281,8 @@ export class InteriorView {
         this.tags.set(p.key, el);
       }
       if (fillPersonTag(el, p.label, p.marker, p.tagLabel)) this.labelSize.delete(el);
+      // Its icon's kind (./labels): a plain dot, or the "!" for someone with something for the player.
+      el.dataset.icon = iconKind(p.marker);
     }
     this.actorCache.clear();
     this.invalidate();
@@ -686,7 +689,7 @@ export class InteriorView {
         const name = measure(this.tags.get(p.key) as HTMLElement);
         const below = this.toScreen(0, fy + p.y * T + 16).y + name.h;
         const approached = p.key === this.approach;
-        return { key: p.key, x: s.x, y: s.y, name, near, approached, named: near || approached || dist <= NAME_REACH, dist, below };
+        return { key: p.key, x: s.x, y: s.y, name, icon: ICONS[iconKind(p.marker)], near, approached, named: near || approached || dist <= NAME_REACH, dist, below };
       });
     const layout = layoutLabels(this.cssW, fixed, spots, people);
     for (const [id, p] of layout.spots) {

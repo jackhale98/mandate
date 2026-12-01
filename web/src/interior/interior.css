@@ -10,14 +10,19 @@
 /* A hotspot's marker is drawn over any name tag that crowds it: a hotspot is always there to tap. */
 .interior-spot-tag { z-index: 1; min-width: 18px; border-color: rgba(232, 180, 76, 0.7); color: #e8b44c; font-weight: 700; opacity: 0.95; }
 .interior-spot-tag.interior-spot-near, .interior-spot-tag:hover { border-color: #e8b44c; opacity: 1; }
-/* Someone's icon (./labels): the talk bubble or "!" alone, 14 × 12 (narrower than a tile, so neighbours'
-   icons sit side by side), on a 44 px target. Their name shows near the player, when walked up to, and on hover. */
+/* Someone's icon (./labels), of two kinds told apart by shape (not only colour): anyone, a small plain dot,
+   quiet (no glyph, no bubble, half see-through); someone with something for the player, the "!" bubble alone,
+   14 × 12 (narrower than a tile, so neighbours' icons sit side by side). Each on a 44 px target. Their name
+   shows near the player, when walked up to, and on hover. */
 .interior-stage .hub-person-tag.interior-tag-icon { box-sizing: border-box; width: 14px; height: 12px; padding: 1px; gap: 0; border: 0; border-radius: 3px; justify-content: center; opacity: 1; }
+.interior-stage .hub-person-tag.interior-tag-icon[data-icon="dot"] { width: 6px; height: 6px; padding: 0; border-radius: 50%; background: rgba(236, 232, 220, 0.7); box-shadow: 0 0 0 1px rgba(17, 19, 26, 0.7); }
+.interior-tag-icon[data-icon="dot"] .hub-tag-mark { display: none; }
 .interior-tag-icon .hub-tag-name { display: none; }
-.interior-tag-icon::after { content: ""; position: absolute; left: -15px; right: -15px; top: -16px; bottom: -16px; }
+.interior-tag-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 @media (hover: hover) {
-  .interior-stage .hub-person-tag.interior-tag-icon:hover { width: auto; height: auto; padding: 1px 6px 1px 4px; gap: 4px; border: 1px solid #e8b44c; z-index: 2; }
+  .interior-stage .hub-person-tag.interior-tag-icon:hover { width: auto; height: auto; padding: 1px 6px 1px 4px; gap: 4px; border: 1px solid #e8b44c; border-radius: 6px; background: rgba(17, 19, 26, 0.8); box-shadow: none; z-index: 2; }
   .interior-tag-icon:hover .hub-tag-name { display: inline; }
+  .interior-tag-icon[data-icon="dot"]:hover .hub-tag-mark { display: inline-flex; }
 }
 /* A name popping up: a short fade-in (none with reduced motion). The tag is placed by `transform`, so only opacity moves. */
 .interior-tag-pop { animation: interior-tag-pop 160ms ease-out; }

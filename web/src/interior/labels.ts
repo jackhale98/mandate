@@ -1,9 +1,10 @@
 // Where a room's labels go (M6 checklist, "Interiors: crowded rooms on a phone"). A crowded room (a dozen
 // people in the party office) on a 390 px phone has no space for everyone's name, so:
 //
-// - Each person shows a small icon over their head: the talk bubble, or the "!" when they have something
-//   for the player (an ask, an arc role). The icon is a button with a 44 px hit area (./interior.css); its
-//   accessible name says who and what the icon means, as the full tag's does.
+// - Each person shows a small icon over their head, of two kinds that differ in shape, not only colour
+//   (`iconKind`): a quiet plain dot for anyone, and the "!" (the accent bubble) for someone with something
+//   for the player (the engine's `has_news`: the street tag's "!" marker). The icon is a button with a 44 px
+//   hit area (./interior.css); its accessible name says who and what the icon means, as the full tag's does.
 // - The full name shows for whoever the player stands by, those within about two tiles of the player, and
 //   the person the player is walking up to (a tap on someone anywhere names them); on a desktop, hover
 //   names an icon too (CSS).
@@ -26,8 +27,21 @@ export interface Size {
   h: number;
 }
 
-/** The icon's size (CSS px, ./interior.css `.interior-tag-icon`): narrower than a tile, so neighbours' icons fit side by side. */
-export const ICON: Size = { w: 14, h: 12 };
+/**
+ * Someone's icon: `alert`, the "!" bubble, for someone with something for the player (the street tag's `news`
+ * marker); `dot`, a small plain dot, for anyone else (someone to talk to). A room where everyone wanted
+ * attention would read as one where nobody does.
+ */
+export type IconKind = "dot" | "alert";
+
+/** The icon for a tag's marker (../hub/hubView `PersonMarker`; none is `talk`). */
+export const iconKind = (marker?: string): IconKind => (marker === "news" ? "alert" : "dot");
+
+/**
+ * The icons' sizes (CSS px, ./interior.css `.interior-tag-icon`): narrower than a tile, so neighbours' icons fit
+ * side by side. The dot is round and small; the "!" a wider bubble.
+ */
+export const ICONS: Readonly<Record<IconKind, Size>> = { dot: { w: 6, h: 6 }, alert: { w: 14, h: 12 } };
 
 /** A gap kept between labels. */
 const GAP = 2;
@@ -47,6 +61,8 @@ export interface PersonLabel {
   y: number;
   /** Their name tag's size. */
   name: Size;
+  /** Their icon's size (`ICONS`). */
+  icon: Size;
   /** The player stands by them: their name is placed first. */
   near: boolean;
   /** The player is walking up to them (a tap on them): their name is placed next. */
@@ -125,19 +141,19 @@ export function layoutLabels(width: number, fixed: readonly Box[], spots: readon
   for (const p of [...order].sort((a, b) => b.y - a.y || a.x - b.x)) {
     if (out.people.has(p.key)) continue;
     // The icon: over the head, else lower (onto the head and face), higher, or to one side.
-    const side = ICON.w / 2 + GAP;
+    const side = p.icon.w / 2 + GAP;
     const tries = [
       [0, 0],
       [0, 4],
       [0, 8],
       [0, 12],
       [0, 16],
-      [0, -(ICON.h + GAP)],
+      [0, -(p.icon.h + GAP)],
       ...[8, 16, 0].flatMap((dy) => [
         [-side, dy],
         [side, dy],
       ]),
-    ].map(([dx, dy]) => boxAt(p.x + (dx ?? 0), p.y + (dy ?? 0), ICON));
+    ].map(([dx, dy]) => boxAt(p.x + (dx ?? 0), p.y + (dy ?? 0), p.icon));
     const at = tries.find((t) => clear(t));
     if (at) {
       placed.push(at.box);

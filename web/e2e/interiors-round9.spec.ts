@@ -20,6 +20,7 @@ interface RoomPerson {
   role: string;
   extra: boolean;
   label: string | null;
+  marker?: string;
   x: number;
   y: number;
 }
@@ -159,6 +160,48 @@ async function expectLegibleLabels(page: Page) {
   return out;
 }
 
+/**
+ * Two kinds of icon told apart at a glance by shape (M6 checklist, "Interiors: two kinds of icon"): someone
+ * with something for the player (the "!" marker) shows the "!" bubble; anyone else a small round dot. Each is
+ * named for screen readers and keeps a 44 px target. Returns how many of each are shown.
+ */
+async function expectIconKinds(page: Page) {
+  const icons = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>(".interior-stage .hub-person-tag.interior-tag-icon")]
+      .filter((e) => e.style.display !== "none")
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        const after = getComputedStyle(e, "::after");
+        return {
+          who: e.dataset.person ?? "",
+          marker: e.dataset.marker ?? "",
+          icon: e.dataset.icon ?? "",
+          name: e.getAttribute("aria-label") ?? "",
+          w: r.width,
+          h: r.height,
+          round: getComputedStyle(e).borderRadius === "50%",
+          glyph: [...e.querySelectorAll<HTMLElement>(".hub-tag-mark")].some((m) => m.offsetParent !== null),
+          target: [parseFloat(after.width), parseFloat(after.height)],
+        };
+      }),
+  );
+  const bad: string[] = [];
+  for (const i of icons) {
+    const want = i.marker === "news" ? "alert" : "dot";
+    if (i.icon !== want) bad.push(`${i.who}: ${i.marker} shows ${i.icon}`);
+    if (!i.name) bad.push(`${i.who}: no accessible name`);
+    if (i.target[0] !== 44 || i.target[1] !== 44) bad.push(`${i.who}: target ${i.target.join("x")}`);
+    if (want === "dot" && (!i.round || i.glyph || Math.abs(i.w - i.h) > 0.5)) bad.push(`${i.who}: a dot that is not a plain round dot`);
+    if (want === "alert" && (i.round || !i.glyph)) bad.push(`${i.who}: a "!" without its bubble`);
+  }
+  const dots = icons.filter((i) => i.icon === "dot");
+  const alerts = icons.filter((i) => i.icon === "alert");
+  // Different sizes too: the dot is smaller each way than the "!".
+  for (const d of dots) for (const a of alerts) if (!(d.w < a.w && d.h < a.h)) bad.push(`${d.who}'s dot is not smaller than ${a.who}'s "!"`);
+  expect(bad).toEqual([]);
+  return { dots: dots.length, alerts: alerts.length };
+}
+
 async function leave(page: Page) {
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
@@ -220,6 +263,21 @@ test("the news office and the party office: walked into, their hotspots, the pre
   await shot(page, info, "party_office");
   // A crowded room on a phone: hotspots named, names only near the player, an icon for everyone else, nothing over a name.
   await expectLegibleLabels(page);
+  // Two kinds of icon: the "!" for those with something for the player, a plain dot for everyone else.
+  await expectIconKinds(page);
+  // Both side by side (the engine's "!" may mark everyone the player knows at the start of a game).
+  await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    i?.view.setPeople(i.people.map((p, n) => ({ ...p, marker: n % 3 === 0 ? "news" : "talk" })));
+  });
+  const mixed = await expectIconKinds(page);
+  expect(mixed.dots).toBeGreaterThan(0);
+  expect(mixed.alerts).toBeGreaterThan(0);
+  await shot(page, info, "party_office-icons");
+  await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    i?.view.setPeople(i.people);
+  });
   // Standing beside someone: their name shows.
   const beside = await page.evaluate(() => {
     const i = (window as unknown as Probes).__interior;
