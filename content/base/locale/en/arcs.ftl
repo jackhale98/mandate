@@ -376,21 +376,25 @@ ask-zoning-street-broken = You said nothing in public. { $asker } took that as a
 ## `-standfirst` the paragraph under it, both built from facts on that day.
 ## The seat the player would hold is shown at the foot, not in them.
 pitch-flood = Water through { $hood }: { $homes } homes damaged
-pitch-flood-standfirst = The river came up on { $day } { $month }. { $away } people are sleeping somewhere else, and { $organiser } wants to know who will pay to put it right.
+pitch-flood-standfirst = The water came up on { $day } { $month }, and { $away } people are sleeping away from home. No repairs start until someone says who pays; { $organiser } wants them started now.
 pitch-flood-picture = A street in { $hood }
 pitch-plant = Closure notice at { $plant }: { $jobs } jobs at stake
-pitch-plant-standfirst = The works shuts on { $closes_day } { $closes_month } unless the orders come back. { $steward } speaks for the floor; { $owner } is saying very little.
+pitch-plant-standfirst = The works shuts on { $closes_day } { $closes_month } unless orders come back. { $steward } wants the jobs saved; { $owner }, who runs it, says it needs orders or help with its costs.
 pitch-plant-picture = The gates of { $plant }
-pitch-budget = Budget estimates out in { $place }
-pitch-budget-standfirst = Every line of next year's spending has someone behind it, and { $proposer } wants it through as written.
+pitch-budget = Next year's budget goes to the vote in { $place }
+pitch-budget-standfirst = { $books ->
+        [short] { $place } spent { $gap }% more than it took last year.
+        [over] { $place } took { $gap }% more than it spent last year.
+       *[level] { $place } spent about what it took last year.
+    } { $proposer } wants next year's budget passed as written; { $member } is counting votes to change it.
 pitch-budget-picture = Outside the town hall, { $place }
 pitch-favour = { $creditor } has not forgotten the favour
 pitch-favour-standfirst = You owe { $creditor } one, and sooner or later it will be asked for as a vote.
-pitch-rival = { $rival } comes for the seat
-pitch-rival-standfirst = The campaign in { $place } is open, and { $rival } turns up wherever you go.
+pitch-rival = Election in { $place }: { $rival } wants the seat
+pitch-rival-standfirst = The campaign is open, and { $rival } is standing against you. They turn up wherever you go; on polling day the voters decide.
 pitch-rival-picture = Outside the town hall, { $place }
 pitch-zoning = { $developer } plans to build higher in { $hood }
-pitch-zoning-standfirst = The rules there say two storeys, and the drawings say more. Housing is what the street talks about, and not everyone wants it here.
+pitch-zoning-standfirst = Housing costs are { $place }'s biggest worry, but the rules in { $hood } allow two storeys. { $organiser } wants the new homes built; { $neighbour } wants the street left as it is.
 pitch-zoning-picture = A street in { $hood }
 
 ## The beloved institution (arc.institution): a hall or a park the town pays
@@ -573,13 +577,13 @@ ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
 
 ## The draft's front pages for the three (see `pitch-*` above).
 pitch-institution = The hall in { $site } on the cuts list
-pitch-institution-standfirst = { $place } is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
+pitch-institution-standfirst = { $place } is short of money and cutting its services, and the hall in { $site } is on the list. { $regular }, one of the people who use it, wants it kept open.
 pitch-institution-picture = The hall in { $site }
 pitch-developer = Flats planned for a plot in { $hood }
 pitch-developer-standfirst = { $place } is short of homes ({ $vacancy }% stand empty), and { $tenant } is among those waiting for one. { $developer } wants to build flats in { $hood }; { $neighbour } wants the street left as it is.
 pitch-developer-picture = A street in { $hood }
 pitch-newcomers = { $place } grows faster than its homes
-pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what will be done.
+pitch-newcomers-standfirst = In the past year { $arrivals } people moved to { $place }, most for work. Only { $vacancy }% of homes stand empty, the doctors cannot keep up, and { $doctor } wants to know what will be done.
 pitch-newcomers-picture = A street in { $hood }
 
 ## The buyer (arc.buyer): a firm looks at a works that closed, and another
@@ -649,7 +653,7 @@ ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old
 ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
 
 pitch-buyer = A buyer looks at the old works in { $hood }
-pitch-buyer-standfirst = A firm has been round { $plant }, shut with { $jobs } jobs. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
+pitch-buyer-standfirst = The works shut with the loss of { $jobs } jobs. A firm is looking at it, and at { $rival } too. { $steward } wants { $place } to make an offer; { $ratepayer } would rather the town kept its money.
 pitch-buyer-picture = The gates of { $plant }
 
 ## The water (arc.water): the brook below a works runs a colour it should not,
@@ -704,8 +708,8 @@ dilemma-water-inspection-bury-after = The figures went in a drawer. { $manager }
 dilemma-water-inspection-lapse = Wait for more data
 dilemma-water-inspection-lapse-after = You said you would wait for more data. { $doctor } stopped waiting for you.
 
-pitch-water = The brook in { $hood } runs a colour
-pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. The owners of { $plant }, with { $jobs } jobs on the line, say the outfall is within the licence.
+pitch-water = The brook in { $hood } runs a colour it should not
+pitch-water-standfirst = Pollution is one of { $place }'s biggest worries. { $doctor } wants { $plant } inspected; { $manager }, who runs it, says that would stop the line and cost wages.
 pitch-water-picture = Outside { $plant }
 
 ## The missing money (arc.missing_money): the audit finds the accounts
