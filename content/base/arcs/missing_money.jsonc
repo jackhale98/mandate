@@ -29,7 +29,8 @@
 // `accused` (the player named the suspect in print), `covered` (kept
 // quiet), `repaid` (made good from next year's office costs, voted),
 // `their_inquiry` (the auditor called one), `dug` (the paper found it),
-// `faced` (the player took the questions at the hall).
+// `faced` (the player took the questions at the hall), `left` (the
+// payments left to the audit when they could have been checked).
 {
   "kind": "arcs",
   "items": [
@@ -65,18 +66,13 @@
             { "id": "payments", "type": "visit", "at": "hall", "time": "half", "sets": "noticed",
               "verb_key": "visit-arc-missing-payments", "outcome_key": "outcome-arc-missing-payments",
               "effects": [ { "type": "learn", "role": "suspect", "level": "known" } ] },
-            // Asked early, by someone who has seen the payments or whom
-            // the auditor trusts: an inquiry before the audit.
-            { "id": "early", "type": "talk", "with": "auditor",
-              "choice": { "label_key": "talk-arc-missing-early", "say_key": "talk-arc-missing-early-say",
-                "replies": [
-                  { "key": "talk-arc-missing-early-yes", "agrees": true, "sets": "inquiry",
-                    "when": [ { "type": "any", "of": [
-                      { "type": "arc_mark", "mark": "noticed" },
-                      { "type": "trust", "slot": "speaker", "min": 0.4 },
-                      { "type": "opinion", "slot": "speaker", "min": 15 } ] } ],
-                    "effects": [ { "type": "inquiry" }, { "type": "opinion", "role": "auditor", "delta": 3 } ] },
-                  { "key": "talk-arc-missing-early-no" } ] } },
+            // Once the payments are seen: have them checked now (an
+            // inquiry before the audit), or leave it to the audit.
+            { "id": "early", "type": "decision", "dilemma": "dilemma.missing_money_early", "weight": "significant",
+              "when": [ { "type": "arc_mark", "mark": "noticed" } ],
+              "on": {
+                "check": { "sets": "inquiry", "effects": [ { "type": "inquiry" } ] },
+                "leave": { "sets": "left" } } },
           ],
           "next": [
             { "to": "find", "when": [ { "type": "case", "found": true } ] },
@@ -242,7 +238,8 @@
             { "when": [ { "type": "arc_mark", "mark": "accused" } ], "type": "standing", "delta": -2 },
             { "when": [ { "type": "arc_mark", "mark": "accused" } ], "type": "opinion", "role": "suspect", "delta": -10, "memory": "stood_against_me" },
             { "when": [ { "type": "arc_mark", "mark": "their_inquiry" } ], "type": "opinion", "role": "auditor", "delta": 3 },
-            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 } ] } },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 },
+            { "when": [ { "type": "arc_mark", "mark": "left" } ], "type": "opinion", "role": "auditor", "delta": -2 } ] } },
         // Kept quiet or made good, and never found out.
         { "id": "buried", "key": "arc-missing-buried",
           "exit": { "effects": [
@@ -253,8 +250,29 @@
     },
   ],
 
-  // The arc's decision: never spotlit on its own; the run asks for it.
+  // The arc's decisions: never spotlit on their own; the run asks for them.
   "dilemmas": [
+    {
+      "id": "dilemma.missing_money_early", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-missing-money-early", "situation_key": "dilemma-missing-money-early-situation",
+      "roles": [
+        { "id": "suspect", "cast": { "type": "colleague" } },
+        { "id": "auditor", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0,
+      "options": [
+        { "id": "check", "label_key": "dilemma-missing-money-early-check", "aftermath_key": "dilemma-missing-money-early-check-after",
+          "effects": [
+            { "type": "opinion", "role": "auditor", "delta": 3 },
+            { "type": "opinion", "role": "suspect", "delta": -2 } ] },
+        { "id": "leave", "label_key": "dilemma-missing-money-early-leave", "aftermath_key": "dilemma-missing-money-early-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "suspect", "delta": 3 },
+            { "type": "opinion", "role": "auditor", "delta": -1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-missing-money-early-lapse", "aftermath_key": "dilemma-missing-money-early-lapse-after",
+          "effects": [ { "type": "health", "delta": 1 } ] },
+      ],
+    },
     {
       "id": "dilemma.missing_money", "category": "climax", "arc_only": true,
       "title_key": "dilemma-missing-money", "situation_key": "dilemma-missing-money-situation",

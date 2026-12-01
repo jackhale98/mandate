@@ -736,11 +736,6 @@ heard-missing-find = "All that money gone, and the one who signed for it is stil
 visit-arc-missing-payments = Look over the payments at the town hall
 outcome-arc-missing-payments = You went through the year's payments at { $hall }. Several in { $suspect }'s name match no bill you can find.
 
-talk-arc-missing-early = Ask for the payments to be checked now
-talk-arc-missing-early-say = "Some of the payments this year match no bill. Can the accounts be looked at now, before the year closes?"
-talk-arc-missing-early-yes = "I'll ask for an inquiry tomorrow. If there's a hole, better we find it than the audit does."
-talk-arc-missing-early-no = "On what grounds? Bring me a payment you can't explain, and I'll ask."
-
 visit-arc-missing-audit = Read the audit at the town hall
 outcome-arc-missing-audit = You read the audit at { $hall }: { $missing_share }% of a year's budget gone, every payment signed by { $suspect }, and no bill behind any of them.
 
@@ -778,6 +773,15 @@ legacy-arc-missing-owned = Called the inquiry that found the money missing in { 
 legacy-arc-missing-leaked = Kept quiet about money taken from the accounts of { $place }, until the paper printed it.
 
 scene-missing-money-auditor = "The accounts are short, and the signature on every payment is the same. What do you want done?"
+
+dilemma-missing-money-early = the payments nobody can match
+dilemma-missing-money-early-situation = Payments have gone out of the accounts with no bill behind them, and { $suspect } ({ $suspect_role }) signed for them. { $auditor } ({ $auditor_role }) could have them checked before the year's audit.
+dilemma-missing-money-early-check = Ask for the payments to be checked now
+dilemma-missing-money-early-check-after = You asked for the payments to be checked. { $auditor } called an inquiry the next morning; { $suspect } heard about it by lunch.
+dilemma-missing-money-early-leave = Leave it to the year's audit
+dilemma-missing-money-early-leave-after = You left it to the audit. { $suspect } was glad of it; { $auditor } wrote down that you had been told.
+dilemma-missing-money-early-lapse = Think about it
+dilemma-missing-money-early-lapse-after = You thought about it. The payments stayed where they were.
 
 dilemma-missing-money = the missing money
 dilemma-missing-money-situation = The audit has found money missing from the accounts, and { $suspect } ({ $suspect_role }) signed for every payment. { $auditor } ({ $auditor_role }) wants to know what you will do.
