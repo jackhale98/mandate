@@ -1,31 +1,26 @@
 {
   "openings": [
     {
-      "town": 4,
-      "town_name": "Fenaton",
-      "town_class": "city",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
+      "town": 23,
+      "town_name": "Ashgate",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
       "args": {
-        "backers": "6",
-        "clock_day": "13",
+        "clock_day": "11",
         "clock_month_key": "month-2",
-        "cut": "5",
-        "day": "1",
-        "debt": "0",
-        "hood": "Southtown",
-        "laws": "3",
-        "member": "Dorian Kader",
-        "members": "8",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Tariq Wexlerley",
+        "hall": "Foundry Cross",
+        "hood": "Quarryheath",
+        "member": "Ines Harrowley",
         "month_key": "month-1",
-        "place": "Fenaton",
-        "proposer": "Frida Hartby",
-        "rate": "3",
-        "regular": "Valen Janssenson",
-        "site": "Southtown",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Fenaton",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
+        "place": "Ashgate",
+        "town": "Ashgate",
         "weeks": "0",
         "year": "2020"
       },
@@ -36,49 +31,148 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 4,
-          "name": "Fenaton",
+          "id": 23,
+          "name": "Ashgate",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 7,
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 4,
+        "id": 23,
         "name_key": "outlet-local_paper",
-        "place": "The Fenaton Courier",
+        "place": "The Ashgate Ledger",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
-          "role": "regular",
-          "id": 1254,
-          "name": "Valen Janssenson",
+          "role": "developer",
+          "id": 1473,
+          "name": "Tariq Wexlerley",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "organiser",
+          "id": 1470,
+          "name": "Elan Janssen",
           "role_key": "occupation-organiser"
         },
         {
-          "role": "member",
-          "id": 54,
-          "name": "Dorian Kader",
-          "role_key": "role-councillor"
+          "role": "neighbour",
+          "id": 1467,
+          "name": "Bram Holliser",
+          "role_key": "occupation-shopkeeper"
         },
         {
-          "role": "proposer",
-          "id": 919,
-          "name": "Frida Hartby",
-          "role_key": "role-mayor"
+          "role": "member",
+          "id": 1178,
+          "name": "Ines Harrowley",
+          "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.institution",
-        "matter": "sector.knowledge",
+        "template": "arc.zoning",
+        "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
-      }
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 185
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
+      "town": 16,
+      "town_name": "Vellidale",
+      "town_class": "town",
+      "template": "arc.buyer",
+      "title_key": "arc-buyer",
+      "args": {
+        "clock_day": "16",
+        "clock_month_key": "month-2",
+        "closed_year": "2009",
+        "day": "2",
+        "founded": "1974",
+        "hood": "Stationvale",
+        "industry_key": "industry-timber_paper",
+        "invest_jobs": "36",
+        "invest_share": "60",
+        "jobs": "1437",
+        "manager": "Sana Pryce",
+        "month_key": "month-1",
+        "place": "Vellidale",
+        "plant_key": "plant-name-family",
+        "product_key": "product-sawn_timber",
+        "ratepayer": "Rolf Farrowwell",
+        "rival": "Quarroport",
+        "site": "Stationvale",
+        "stem": "Mercer",
+        "steward": "Milo Uedason",
+        "town": "Vellidale",
+        "weeks": "0",
+        "works_key": "works-sawmill",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 16,
+          "name": "Vellidale",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 5,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-buyer",
+      "standfirst_key": "pitch-buyer-standfirst",
+      "paper": {
+        "id": 16,
+        "name_key": "outlet-local_paper",
+        "place": "The Vellidale Post",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1396,
+          "name": "Milo Uedason",
+          "role_key": "occupation-union_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1397,
+          "name": "Sana Pryce",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "ratepayer",
+          "id": 1391,
+          "name": "Rolf Farrowwell",
+          "role_key": "occupation-shopkeeper"
+        }
+      ],
+      "tag": {
+        "template": "arc.buyer",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 268
+      },
+      "picture_caption_key": "pitch-buyer-picture"
     },
     {
       "town": 1,
@@ -93,9 +187,10 @@
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
         "doctor": "Abel Wexler",
+        "founded": "1978",
         "hood": "Lowerrow",
         "industry_key": "industry-food_processing",
-        "jobs": "17282",
+        "jobs": "17283",
         "manager": "Una Rasku",
         "month_key": "month-10",
         "place": "Pellenwick",
@@ -158,88 +253,12 @@
         "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "city"
-      }
-    },
-    {
-      "town": 7,
-      "town_name": "Yarby",
-      "town_class": "city",
-      "template": "arc.buyer",
-      "title_key": "arc-buyer",
-      "args": {
-        "clock_day": "16",
-        "clock_month_key": "month-2",
-        "day": "2",
-        "hood": "Bridge Cross",
-        "industry_key": "industry-metals",
-        "invest_jobs": "67",
-        "invest_share": "45",
-        "jobs": "2053",
-        "manager": "Ewan Dace",
-        "month_key": "month-1",
-        "place": "Yarby",
-        "plant_key": "plant-name-family",
-        "product_key": "product-steel",
-        "ratepayer": "Jalen Prycewell",
-        "rival": "Wexaford",
-        "site": "Bridge Cross",
-        "stem": "Varga",
-        "steward": "Mirela Black",
-        "town": "Yarby",
-        "weeks": "0",
-        "works_key": "works-steelworks",
-        "year": "2020"
       },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 7,
-          "name": "Yarby",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 8,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
+      "picture": {
+        "kind": "place",
+        "id": 33
       },
-      "pitch_key": "pitch-buyer",
-      "standfirst_key": "pitch-buyer-standfirst",
-      "paper": {
-        "id": 7,
-        "name_key": "outlet-local_paper",
-        "place": "The Yarby Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "steward",
-          "id": 1292,
-          "name": "Mirela Black",
-          "role_key": "occupation-union_steward"
-        },
-        {
-          "role": "manager",
-          "id": 1293,
-          "name": "Ewan Dace",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "ratepayer",
-          "id": 1286,
-          "name": "Jalen Prycewell",
-          "role_key": "occupation-shopkeeper"
-        }
-      ],
-      "tag": {
-        "template": "arc.buyer",
-        "matter": "sector.knowledge",
-        "post": "councillor",
-        "town_class": "city"
-      }
+      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "months_ahead": 0,

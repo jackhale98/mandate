@@ -1,7 +1,7 @@
 {
   "groups": [
     {
-      "count": 3,
+      "count": 4,
       "group": "now",
       "show": 8
     },
@@ -11,12 +11,12 @@
       "show": 12
     },
     {
-      "count": 51,
+      "count": 29,
       "group": "rest",
       "show": 12
     },
     {
-      "count": 20,
+      "count": 17,
       "group": "gone",
       "show": 12
     }
@@ -29,34 +29,31 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "market",
+          "kind_key": "business_association",
           "location": {
-            "place": 103,
+            "place": 131,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "now",
       "here": false,
-      "id": 1436,
+      "id": 1416,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
-      "name": "Kit Teaguefield",
+      "level": "detailed",
+      "name": "Jonah Holliswood",
       "new_this_turn": true,
-      "note": {
-        "args": {},
-        "key": "know-person-name-only"
-      },
+      "note": null,
       "now": [
         {
           "arc": null,
@@ -75,178 +72,28 @@
           "kind": "ask",
           "title": {
             "args": {
-              "asker": "Kit Teaguefield",
-              "asker_hood": "Westheath",
+              "asker": "Jonah Holliswood",
+              "asker_hood": "East Hill",
               "asker_occupation": "business_leader",
               "asker_role_key": "occupation-business_leader",
               "crisis_key": "ask-crisis-disaster_recovery",
               "days": "3",
               "history": "none",
-              "player": "Damaris Abbot",
-              "town": "Pelldale"
+              "player": "Hector Achter",
+              "town": "Belenwick"
             },
             "key": "ask-draft-answer"
           }
         }
       ],
-      "opinion_band": "cool",
+      "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
       "rank": 0,
       "role_key": "occupation-business_leader",
       "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": true,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "town_hall",
-          "location": {
-            "place": 99,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "now",
-      "here": true,
-      "id": 1230,
-      "is_rival": false,
-      "last_seen": {
-        "args": {
-          "kind_key": "place-town_hall",
-          "part_key": "day-part-morning",
-          "place_key": "talk-place-town_hall"
-        },
-        "at": {
-          "kind_key": "town_hall",
-          "location": {
-            "place": 99,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        },
-        "key": "seen-last",
-        "on": {
-          "day": 12,
-          "day_number": 737342,
-          "month": 2,
-          "year": 2020
-        },
-        "part": "morning",
-        "part_key": "day-part-morning"
-      },
-      "level": "known",
-      "name": "Bettina Haddad",
-      "new_this_turn": false,
-      "note": null,
-      "now": [
-        {
-          "arc": 0,
-          "args": {},
-          "ask": 2,
-          "bill": null,
-          "days_left": 8,
-          "decision": null,
-          "due": {
-            "day": 20,
-            "day_number": 737350,
-            "month": 2,
-            "year": 2020
-          },
-          "key": "now-ask-talk",
-          "kind": "ask",
-          "title": {
-            "args": {
-              "asker": "Neve Petrovley",
-              "asker_hood": "Pelldale",
-              "asker_occupation": "organiser",
-              "asker_role_key": "occupation-organiser",
-              "crisis_key": "ask-crisis-disaster_recovery",
-              "days": "8",
-              "history": "none",
-              "official": "Bettina Haddad",
-              "official_role_key": "role-mayor",
-              "player": "Damaris Abbot",
-              "town": "Pelldale"
-            },
-            "key": "ask-flood-shelter"
-          }
-        },
-        {
-          "arc": 0,
-          "args": {},
-          "ask": null,
-          "bill": null,
-          "days_left": 10,
-          "decision": 0,
-          "due": {
-            "day": 22,
-            "day_number": 737352,
-            "month": 2,
-            "year": 2020
-          },
-          "key": "now-decision",
-          "kind": "decision",
-          "title": {
-            "args": {
-              "crisis_key": "crisis-disaster_recovery",
-              "hood": "Pelldale",
-              "official": "Bettina Haddad",
-              "official_role_key": "role-mayor",
-              "organiser": "Neve Petrovley",
-              "organiser_role_key": "occupation-organiser",
-              "player": "Damaris Abbot",
-              "town": "Pelldale"
-            },
-            "key": "dilemma-flood-money"
-          }
-        },
-        {
-          "arc": null,
-          "args": {},
-          "ask": null,
-          "bill": null,
-          "days_left": null,
-          "decision": null,
-          "due": null,
-          "key": "now-here",
-          "kind": "here",
-          "title": null
-        }
-      ],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 1,
-      "role_key": "role-mayor",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
+        "band": "neutral",
+        "shape": "level"
       },
       "trust_band": "some",
       "usually": null,
@@ -260,26 +107,30 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 85,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "community_centre",
+          "kind_key": "town_hall",
           "location": {
-            "place": 106,
+            "place": 121,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "now",
       "here": false,
-      "id": 1434,
+      "id": 362,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Neve Petrovley",
-      "new_this_turn": true,
+      "name": "Ilka Yateser",
+      "new_this_turn": false,
       "note": null,
       "now": [
         {
@@ -287,29 +138,29 @@
           "args": {},
           "ask": 2,
           "bill": null,
-          "days_left": 8,
+          "days_left": 7,
           "decision": null,
           "due": {
-            "day": 20,
-            "day_number": 737350,
+            "day": 19,
+            "day_number": 737349,
             "month": 2,
             "year": 2020
           },
-          "key": "now-ask-offer",
+          "key": "now-ask-talk",
           "kind": "ask",
           "title": {
             "args": {
-              "asker": "Neve Petrovley",
-              "asker_hood": "Pelldale",
-              "asker_occupation": "organiser",
-              "asker_role_key": "occupation-organiser",
+              "asker": "Hedda Sedge",
+              "asker_hood": "East Hill",
+              "asker_occupation": "shopkeeper",
+              "asker_role_key": "occupation-shopkeeper",
               "crisis_key": "ask-crisis-disaster_recovery",
-              "days": "8",
+              "days": "7",
               "history": "none",
-              "official": "Bettina Haddad",
+              "official": "Ilka Yateser",
               "official_role_key": "role-mayor",
-              "player": "Damaris Abbot",
-              "town": "Pelldale"
+              "player": "Hector Achter",
+              "town": "Belenwick"
             },
             "key": "ask-flood-shelter"
           }
@@ -332,13 +183,125 @@
           "title": {
             "args": {
               "crisis_key": "crisis-disaster_recovery",
-              "hood": "Pelldale",
-              "official": "Bettina Haddad",
+              "hood": "East Hill",
+              "official": "Ilka Yateser",
               "official_role_key": "role-mayor",
-              "organiser": "Neve Petrovley",
-              "organiser_role_key": "occupation-organiser",
-              "player": "Damaris Abbot",
-              "town": "Pelldale"
+              "organiser": "Hedda Sedge",
+              "organiser_role_key": "occupation-shopkeeper",
+              "player": "Hector Achter",
+              "town": "Belenwick"
+            },
+            "key": "dilemma-flood-money"
+          }
+        }
+      ],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 1,
+      "role_key": "role-mayor",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "now",
+      "here": false,
+      "id": 1411,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Hedda Sedge",
+      "new_this_turn": true,
+      "note": {
+        "args": {},
+        "key": "know-person-name-only"
+      },
+      "now": [
+        {
+          "arc": 0,
+          "args": {},
+          "ask": 2,
+          "bill": null,
+          "days_left": 7,
+          "decision": null,
+          "due": {
+            "day": 19,
+            "day_number": 737349,
+            "month": 2,
+            "year": 2020
+          },
+          "key": "now-ask-offer",
+          "kind": "ask",
+          "title": {
+            "args": {
+              "asker": "Hedda Sedge",
+              "asker_hood": "East Hill",
+              "asker_occupation": "shopkeeper",
+              "asker_role_key": "occupation-shopkeeper",
+              "crisis_key": "ask-crisis-disaster_recovery",
+              "days": "7",
+              "history": "none",
+              "official": "Ilka Yateser",
+              "official_role_key": "role-mayor",
+              "player": "Hector Achter",
+              "town": "Belenwick"
+            },
+            "key": "ask-flood-shelter"
+          }
+        },
+        {
+          "arc": 0,
+          "args": {},
+          "ask": null,
+          "bill": null,
+          "days_left": 10,
+          "decision": 0,
+          "due": {
+            "day": 22,
+            "day_number": 737352,
+            "month": 2,
+            "year": 2020
+          },
+          "key": "now-decision",
+          "kind": "decision",
+          "title": {
+            "args": {
+              "crisis_key": "crisis-disaster_recovery",
+              "hood": "East Hill",
+              "official": "Ilka Yateser",
+              "official_role_key": "role-mayor",
+              "organiser": "Hedda Sedge",
+              "organiser_role_key": "occupation-shopkeeper",
+              "player": "Hector Achter",
+              "town": "Belenwick"
             },
             "key": "dilemma-flood-money"
           }
@@ -348,6 +311,87 @@
       "owes_you": 0,
       "party": null,
       "rank": 2,
+      "role_key": "occupation-shopkeeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": true,
+        "late_night": false,
+        "neighborhood": 94,
+        "to": {
+          "kind_key": "community_centre",
+          "location": {
+            "place": 128,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
+        }
+      },
+      "group": "now",
+      "here": true,
+      "id": 1413,
+      "is_rival": false,
+      "last_seen": {
+        "args": {
+          "kind_key": "place-community_centre",
+          "part_key": "day-part-morning",
+          "place_key": "talk-place-community_centre"
+        },
+        "at": {
+          "kind_key": "community_centre",
+          "location": {
+            "place": 128,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
+        },
+        "key": "seen-last",
+        "on": {
+          "day": 12,
+          "day_number": 737342,
+          "month": 2,
+          "year": 2020
+        },
+        "part": "morning",
+        "part_key": "day-part-morning"
+      },
+      "level": "detailed",
+      "name": "Bram Galloway",
+      "new_this_turn": true,
+      "note": null,
+      "now": [
+        {
+          "arc": null,
+          "args": {},
+          "ask": null,
+          "bill": null,
+          "days_left": null,
+          "decision": null,
+          "due": null,
+          "key": "now-here",
+          "kind": "here",
+          "title": null
+        }
+      ],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 3,
       "role_key": "occupation-organiser",
       "stance": {
         "band": "neutral",
@@ -365,31 +409,35 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 87,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "council_chamber",
           "location": {
-            "neighborhood": 87,
-            "type": "street"
+            "place": 122,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 87,
-          "neighborhood_name": "Lowergate"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "office",
       "here": false,
-      "id": 338,
+      "id": 90,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Wilma Garrow",
-      "new_this_turn": true,
+      "level": "known",
+      "name": "Gil Ferrante",
+      "new_this_turn": false,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 0,
+      "party": 1,
       "rank": 0,
       "role_key": "role-councillor",
       "stance": {
@@ -398,7 +446,7 @@
       },
       "trust_band": "some",
       "usually": null,
-      "ward_number": 6,
+      "ward_number": 7,
       "you_owe": 0
     },
     {
@@ -408,40 +456,40 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "council_chamber",
           "location": {
-            "neighborhood": 81,
-            "type": "street"
+            "place": 122,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "office",
       "here": false,
-      "id": 856,
+      "id": 354,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Sofi Harrowby",
+      "name": "Hal Nash",
       "new_this_turn": false,
       "note": null,
       "now": [],
-      "opinion_band": "neutral",
+      "opinion_band": "warm",
       "owes_you": 0,
-      "party": 2,
+      "party": 0,
       "rank": 1,
       "role_key": "role-councillor",
       "stance": {
-        "band": "neutral",
-        "shape": "level"
+        "band": "warm",
+        "shape": "up"
       },
       "trust_band": "some",
       "usually": null,
@@ -455,31 +503,35 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 82,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "council_chamber",
           "location": {
-            "neighborhood": 82,
-            "type": "street"
+            "place": 122,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 82,
-          "neighborhood_name": "Upperend"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "office",
       "here": false,
-      "id": 862,
+      "id": 360,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Lars Ironson",
-      "new_this_turn": true,
+      "level": "known",
+      "name": "Bodil Sedge",
+      "new_this_turn": false,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 2,
+      "party": 0,
       "rank": 2,
       "role_key": "role-councillor",
       "stance": {
@@ -498,29 +550,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "diner",
+          "kind_key": "council_chamber",
           "location": {
-            "place": 102,
+            "place": 122,
             "type": "place"
           },
-          "name": "Anders's",
-          "neighborhood": 81,
+          "name": "",
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "office",
       "here": false,
-      "id": 1047,
+      "id": 645,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Ines Birch",
+      "name": "Kalinda Alder",
       "new_this_turn": false,
       "note": null,
       "now": [],
@@ -528,49 +580,6 @@
       "owes_you": 0,
       "party": 1,
       "rank": 3,
-      "role_key": "role-councillor",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": 2,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "office",
-      "here": false,
-      "id": 1049,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Toma Langby",
-      "new_this_turn": false,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 4,
       "role_key": "role-councillor",
       "stance": {
         "band": "neutral",
@@ -588,40 +597,44 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 84,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "council_chamber",
           "location": {
-            "neighborhood": 84,
-            "type": "street"
+            "place": 122,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "office",
       "here": false,
-      "id": 1054,
+      "id": 852,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Jonah Whiter",
+      "name": "Oona Wrenson",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "neutral",
+      "opinion_band": "warm",
       "owes_you": 0,
-      "party": 2,
-      "rank": 5,
+      "party": 0,
+      "rank": 4,
       "role_key": "role-councillor",
       "stance": {
-        "band": "neutral",
-        "shape": "level"
+        "band": "warm",
+        "shape": "up"
       },
       "trust_band": "some",
       "usually": null,
-      "ward_number": 7,
+      "ward_number": 2,
       "you_owe": 0
     },
     {
@@ -631,25 +644,76 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 84,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "council_chamber",
           "location": {
-            "neighborhood": 84,
-            "type": "street"
+            "place": 122,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "office",
+      "here": false,
+      "id": 1220,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Fen Galloway",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 5,
+      "role_key": "role-councillor",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": 6,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 323,
+      "id": 352,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Petra Mercer",
+      "name": "Nadia Mercerwood",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -657,7 +721,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 0,
-      "role_key": "occupation-tech_founder",
+      "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -674,36 +738,525 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "market",
+          "kind_key": "diner",
           "location": {
-            "place": 103,
+            "place": 124,
             "type": "place"
           },
-          "name": "",
-          "neighborhood": 81,
+          "name": "Aldo's",
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 325,
+      "id": 356,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Silas Brackenwell",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 1,
+      "role_key": "occupation-hotel_manager",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 357,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Pavel Quintfield",
+      "name": "Rosa Nashwell",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 2,
+      "role_key": "occupation-head_teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 359,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Anouk Gallowaywell",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 3,
+      "role_key": "occupation-head_teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 92,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 92,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 363,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Tobias Quill",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 4,
+      "role_key": "occupation-teacher",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 96,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 96,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 96,
+          "neighborhood_name": "Greentown"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 364,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Elsa Whit",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 5,
+      "role_key": "occupation-farmhand",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 91,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 91,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 91,
+          "neighborhood_name": "East Hill"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 644,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Wim Zeller",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 6,
+      "role_key": "occupation-shopkeeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 96,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 96,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 96,
+          "neighborhood_name": "Greentown"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 850,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Ines Black",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 7,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 93,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 93,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 93,
+          "neighborhood_name": "Westwood"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 853,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Ulric Pryce",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 8,
+      "role_key": "occupation-software_engineer",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 92,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 92,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 855,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Rosa Brookwell",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 2,
-      "rank": 1,
+      "rank": 9,
+      "role_key": "occupation-head_teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 856,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Olek Wexler",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 10,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 92,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 92,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1041,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Marek Alderson",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 11,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1042,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Sabine Gallowayby",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 12,
       "role_key": "occupation-journalist",
       "stance": {
         "band": "neutral",
@@ -721,516 +1274,35 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 81,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 326,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Bram Bakrer",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 2,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 88,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 88,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 88,
-          "neighborhood_name": "Upperlands"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 328,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Birgit Wexler",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 3,
-      "role_key": "occupation-shopkeeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 330,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Kai Petrov",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 4,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 331,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Wilma Sallow",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 5,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 86,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 86,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 86,
-          "neighborhood_name": "Northtown"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 333,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Quin Hart",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 6,
-      "role_key": "occupation-dean",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 86,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 86,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 86,
-          "neighborhood_name": "Northtown"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 334,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Nadia Bracken",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 7,
-      "role_key": "occupation-shopkeeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 337,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Karim Keller",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 8,
-      "role_key": "occupation-head_teacher",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 87,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 87,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 87,
-          "neighborhood_name": "Lowergate"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 339,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Liv Ash",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 9,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 84,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 84,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 342,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Flora Haddadson",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 10,
-      "role_key": "occupation-teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 102,
+            "place": 124,
             "type": "place"
           },
-          "name": "Anders's",
-          "neighborhood": 81,
+          "name": "Aldo's",
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 634,
+      "id": 1043,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
-      "name": "Anders Rasku",
+      "level": "heard",
+      "name": "Senna Beckwood",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 11,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 635,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Neve Marsh",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 12,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 86,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 86,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 86,
-          "neighborhood_name": "Northtown"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 638,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Ulla Dell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
       "rank": 13,
       "role_key": "occupation-shop_steward",
       "stance": {
@@ -1249,1086 +1321,33 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 639,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Emeric Haddad",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 14,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 82,
+        "neighborhood": 94,
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 82,
+            "neighborhood": 94,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 82,
-          "neighborhood_name": "Upperend"
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 640,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Aurel Fairwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 15,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 641,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Viggo Ashwood",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 16,
-      "role_key": "occupation-journalist",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 853,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Senna Cobber",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 17,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 854,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Mara Carr",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 18,
-      "role_key": "occupation-teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 88,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 88,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 88,
-          "neighborhood_name": "Upperlands"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 857,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Dagny Rook",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 19,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 858,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Bianca Brackenwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 20,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 82,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 82,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 82,
-          "neighborhood_name": "Upperend"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 861,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Wilma Dunmore",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 21,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1046,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Nico Pikeson",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 22,
-      "role_key": "occupation-hotel_manager",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1048,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Otto Shaw",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 23,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 82,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 82,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 82,
-          "neighborhood_name": "Upperend"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1050,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Hugo Tallis",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 24,
-      "role_key": "occupation-tech_founder",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1051,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Elan Castellfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 25,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1052,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Goran Barrow",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 26,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 83,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 83,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 83,
-          "neighborhood_name": "Westheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1053,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Jalen Wadeer",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 27,
-      "role_key": "occupation-hotel_manager",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1231,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Cora Bakrson",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 28,
-      "role_key": "occupation-dean",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1232,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Elio Birchby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 29,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 81,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1233,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Wilma Langfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 30,
-      "role_key": "occupation-organiser",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 81,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1234,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Tobias Garrower",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 31,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1235,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Nico Kempby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 32,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 86,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 86,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 86,
-          "neighborhood_name": "Northtown"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1236,
+      "id": 1044,
       "is_rival": true,
       "last_seen": null,
-      "level": "heard",
-      "name": "Tam Pikeby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 33,
-      "role_key": "occupation-diner_owner",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1237,
-      "is_rival": false,
-      "last_seen": null,
       "level": "known",
-      "name": "Liv Wrenby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 34,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1238,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Dorian Elmwood",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 35,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1239,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Edda Tull",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 36,
-      "role_key": "occupation-teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1240,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Birgit Tamsin",
+      "name": "Ruth Dellfield",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "cool",
       "owes_you": 0,
-      "party": 2,
-      "rank": 37,
-      "role_key": "occupation-shop_steward",
+      "party": 1,
+      "rank": 14,
+      "role_key": "occupation-dean",
       "stance": {
         "band": "cool",
         "shape": "down"
@@ -2345,936 +1364,36 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 83,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 83,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 83,
-          "neighborhood_name": "Westheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1241,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Imre West",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 38,
-      "role_key": "occupation-shopkeeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "party_office",
-          "location": {
-            "place": 101,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1430,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Sabine Varga",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 39,
-      "role_key": "occupation-party_chair",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1431,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Quin Marshby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 40,
-      "role_key": "occupation-diner_owner",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
           "kind_key": "market",
           "location": {
-            "place": 103,
+            "place": 125,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1432,
+      "id": 1217,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Tariq Varga",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 41,
-      "role_key": "occupation-shopkeeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "clinic",
-          "location": {
-            "place": 105,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1433,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Kerstin Calder",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": null,
-      "rank": 42,
-      "role_key": "occupation-nurse",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "news_office",
-          "location": {
-            "place": 108,
-            "type": "place"
-          },
-          "name": "The Pelldale Herald",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1435,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Senna Langby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 43,
-      "role_key": "occupation-editor",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 83,
-        "to": {
-          "kind_key": "union_hall",
-          "location": {
-            "place": 110,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 83,
-          "neighborhood_name": "Westheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1437,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Rosa Garrow",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 44,
-      "role_key": "occupation-union_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 84,
-        "to": {
-          "kind_key": "mine",
-          "location": {
-            "place": 112,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1438,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Dorian Elm",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": null,
-      "rank": 45,
-      "role_key": "occupation-plant_manager",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "school",
-          "location": {
-            "place": 104,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1720,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Rune Whiter",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 46,
-      "role_key": "occupation-head_teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "clinic",
-          "location": {
-            "place": 105,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1721,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Zia Tullwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 47,
-      "role_key": "occupation-gp",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "park",
-          "location": {
-            "place": 107,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1722,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Kerstin Esker",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 48,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 83,
-        "to": {
-          "kind_key": "factory",
-          "location": {
-            "place": 111,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 83,
-          "neighborhood_name": "Westheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1723,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Maeve Kell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 49,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 84,
-        "to": {
-          "kind_key": "mine",
-          "location": {
-            "place": 112,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1724,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Ines Beckfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 50,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 77,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Reuben North",
+      "name": "Otto Iron",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 1,
-      "rank": 0,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 88,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 88,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 88,
-          "neighborhood_name": "Upperlands"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 78,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Lena Okaforfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 1,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 79,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Effie Bakr",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 2,
-      "role_key": "occupation-hotel_manager",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 80,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Ulla Calderfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 3,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 82,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 82,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 82,
-          "neighborhood_name": "Upperend"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 81,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Kit Hartson",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 4,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 87,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 87,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 87,
-          "neighborhood_name": "Lowergate"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 82,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Ulric Petrover",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 5,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 103,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 83,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Wilma Blackfield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 6,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 81,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 84,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Wilma Lindqvist",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 7,
+      "rank": 15,
       "role_key": "occupation-resident",
       "stance": {
         "band": "neutral",
@@ -3292,37 +1411,37 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 81,
-            "type": "street"
+            "place": 124,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 81,
+          "name": "Aldo's",
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 324,
+      "id": 1218,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Cyril Castellson",
+      "name": "Silas Cobbson",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 1,
-      "rank": 8,
-      "role_key": "occupation-organiser",
+      "rank": 16,
+      "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -3339,40 +1458,87 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "market",
+          "kind_key": "diner",
           "location": {
-            "place": 103,
+            "place": 124,
             "type": "place"
           },
-          "name": "",
-          "neighborhood": 81,
+          "name": "Aldo's",
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 327,
+      "id": 1219,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
-      "name": "Rune Wrenley",
+      "level": "known",
+      "name": "Dorian Reedfield",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 17,
+      "role_key": "occupation-farmhand",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1221,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Xan Fair",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
       "owes_you": 0,
       "party": 2,
-      "rank": 9,
-      "role_key": "occupation-shopkeeper",
+      "rank": 18,
+      "role_key": "occupation-diner_owner",
       "stance": {
-        "band": "neutral",
-        "shape": "level"
+        "band": "cool",
+        "shape": "down"
       },
       "trust_band": "some",
       "usually": null,
@@ -3386,37 +1552,37 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "market",
+          "kind_key": "party_office",
           "location": {
-            "place": 103,
+            "place": 123,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 329,
+      "id": 1409,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Vic Ibarrafield",
+      "level": "known",
+      "name": "Wilma Carr",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 1,
-      "rank": 10,
-      "role_key": "occupation-software_engineer",
+      "party": null,
+      "rank": 19,
+      "role_key": "occupation-party_chair",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -3433,33 +1599,127 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 85,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 85,
-            "type": "street"
+            "place": 124,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 332,
+      "id": 1410,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Teo Barrow",
+      "name": "Kerstin Lowe",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": null,
+      "rank": 20,
+      "role_key": "occupation-diner_owner",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 94,
+        "to": {
+          "kind_key": "school",
+          "location": {
+            "place": 126,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1412,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Xan Bakrer",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 21,
+      "role_key": "occupation-teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "news_office",
+          "location": {
+            "place": 130,
+            "type": "place"
+          },
+          "name": "The Belenwick Herald",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1414,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Mina Wade",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "warm",
       "owes_you": 0,
-      "party": 2,
-      "rank": 11,
-      "role_key": "occupation-shop_steward",
+      "party": null,
+      "rank": 22,
+      "role_key": "occupation-editor",
       "stance": {
         "band": "warm",
         "shape": "up"
@@ -3476,212 +1736,36 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "market",
+          "kind_key": "council_chamber",
           "location": {
-            "place": 103,
+            "place": 122,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 335,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Greta Dorne",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 12,
-      "role_key": "occupation-shop_steward",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "low",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 102,
-            "type": "place"
-          },
-          "name": "Anders's",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 336,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Elan Lindqvistwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 13,
-      "role_key": "occupation-shopkeeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 87,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 87,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 87,
-          "neighborhood_name": "Lowergate"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 340,
+      "id": 1415,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Dorian Thorne",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": 2,
-      "rank": 14,
-      "role_key": "occupation-software_engineer",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 84,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 84,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 84,
-          "neighborhood_name": "Orchardheath"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 341,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Elsa Shaw",
+      "name": "Valen Alder",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 0,
-      "rank": 15,
-      "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 85,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 85,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
-        }
-      },
-      "group": "gone",
-      "here": false,
-      "id": 636,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Gwen Fenn",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 16,
+      "party": null,
+      "rank": 23,
       "role_key": "occupation-journalist",
       "stance": {
         "band": "neutral",
@@ -3699,33 +1783,76 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 86,
+        "neighborhood": 92,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "union_hall",
           "location": {
-            "neighborhood": 86,
-            "type": "street"
+            "place": 132,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 86,
-          "neighborhood_name": "Northtown"
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 637,
+      "id": 1417,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Yara Hollis",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 24,
+      "role_key": "occupation-union_steward",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 94,
+        "to": {
+          "kind_key": "school",
+          "location": {
+            "place": 126,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1714,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Birgit Ibarrawell",
+      "name": "Zeno Hartwood",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "cool",
       "owes_you": 0,
-      "party": 1,
-      "rank": 17,
-      "role_key": "occupation-park_keeper",
+      "party": null,
+      "rank": 25,
+      "role_key": "occupation-head_teacher",
       "stance": {
         "band": "cool",
         "shape": "down"
@@ -3742,32 +1869,263 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 87,
+        "neighborhood": 90,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "clinic",
           "location": {
-            "neighborhood": 87,
-            "type": "street"
+            "place": 127,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 87,
-          "neighborhood_name": "Lowergate"
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
         }
       },
-      "group": "gone",
+      "group": "rest",
       "here": false,
-      "id": 855,
+      "id": 1715,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Esme Dellwell",
+      "name": "Wilma Sedge",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 2,
-      "rank": 18,
+      "party": null,
+      "rank": 26,
+      "role_key": "occupation-gp",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "park",
+          "location": {
+            "place": 129,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1716,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Mina Talliser",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 27,
+      "role_key": "occupation-park_keeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 92,
+        "to": {
+          "kind_key": "factory",
+          "location": {
+            "place": 133,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1717,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Keir Wexler",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 28,
+      "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 84,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Enzo Galloway",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 0,
+      "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 85,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Jory Ormeley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 1,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 93,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 93,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 93,
+          "neighborhood_name": "Westwood"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 86,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Viggo Rook",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 2,
       "role_key": "occupation-head_teacher",
       "stance": {
         "band": "neutral",
@@ -3785,33 +2143,620 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 85,
+        "neighborhood": 94,
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 85,
+            "neighborhood": 94,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 85,
-          "neighborhood_name": "Abbeyvale"
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
         }
       },
       "group": "gone",
       "here": false,
-      "id": 859,
+      "id": 87,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Orla Eskerfield",
+      "name": "Milo Tallis",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
+      "party": 0,
+      "rank": 3,
+      "role_key": "occupation-teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 90,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 88,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Effie Quarryley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
       "party": 2,
-      "rank": 19,
+      "rank": 4,
       "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 92,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 92,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 92,
+          "neighborhood_name": "Castle Green"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 89,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Dov Wade",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": 2,
+      "rank": 5,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 90,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 91,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Emeric Bircher",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 6,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 353,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Rosa Haddad",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 7,
+      "role_key": "occupation-hotel_manager",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 95,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 95,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 95,
+          "neighborhood_name": "Orchardrow"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 355,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Nell Beckfield",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 8,
+      "role_key": "occupation-park_keeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 93,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 93,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 93,
+          "neighborhood_name": "Westwood"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 358,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Otto Tullwell",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 9,
+      "role_key": "occupation-teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 90,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 361,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Ysolde Garrowley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 10,
+      "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 125,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 642,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Rhea Asher",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 11,
+      "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 91,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 91,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 91,
+          "neighborhood_name": "East Hill"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 643,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Sana Ardenby",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 12,
+      "role_key": "occupation-dean",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 94,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 94,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 94,
+          "neighborhood_name": "Queens Cross"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 646,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Cosmo Achterer",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 13,
+      "role_key": "occupation-farmhand",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 647,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Damaris Novak",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 14,
+      "role_key": "occupation-head_teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 90,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 124,
+            "type": "place"
+          },
+          "name": "Aldo's",
+          "neighborhood": 90,
+          "neighborhood_args": {
+            "centre_town": "Belenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Belenwick"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 851,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Liv Calder",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 15,
+      "role_key": "occupation-park_keeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 96,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 96,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 96,
+          "neighborhood_name": "Greentown"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 857,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Leif Teague",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 16,
+      "role_key": "occupation-dean",
       "stance": {
         "band": "neutral",
         "shape": "level"

@@ -3,72 +3,72 @@
   "arcs": [
     {
       "args": {
-        "above": "Meravale",
-        "away": "691",
-        "clock_day": "7",
+        "above": "Ferreland",
+        "away": "316",
+        "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "553",
-        "hood": "Pelldale",
+        "hall": "Queens Cross",
+        "homes": "254",
+        "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Bettina Haddad",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Damaris Abbot",
+        "organiser": "Hedda Sedge",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Belenwick",
+        "player": "Hector Achter",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Belenwick",
         "weeks": "1",
         "year": "2020"
       },
       "at": {
-        "id": 6,
+        "id": 7,
         "kind": "municipality",
-        "name": "Pelldale",
+        "name": "Belenwick",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
       "clock": {
-        "days_left": 23,
+        "days_left": 21,
         "due": {
-          "day": 7,
-          "day_number": 737365,
+          "day": 5,
+          "day_number": 737363,
           "month": 3,
           "year": 2020
         },
         "text": {
           "args": {
-            "days": "23"
+            "days": "21"
           },
           "key": "now-clock-days"
         }
       },
       "id": 0,
       "open_beats": 3,
-      "place": "Pelldale",
+      "place": "Belenwick",
       "stage": {
         "args": {
-          "above": "Meravale",
-          "away": "691",
-          "clock_day": "7",
+          "above": "Ferreland",
+          "away": "316",
+          "clock_day": "5",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
-          "hall": "Pelldale",
-          "homes": "553",
-          "hood": "Pelldale",
+          "hall": "Queens Cross",
+          "homes": "254",
+          "hood": "East Hill",
           "month_key": "month-2",
-          "official": "Bettina Haddad",
+          "official": "Ilka Yateser",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Petrovley",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Pelldale",
-          "player": "Damaris Abbot",
+          "organiser": "Hedda Sedge",
+          "organiser_role_key": "occupation-shopkeeper",
+          "place": "Belenwick",
+          "player": "Hector Achter",
           "repaired": "0",
-          "town": "Pelldale",
+          "town": "Belenwick",
           "weeks": "1",
           "year": "2020"
         },
@@ -80,24 +80,24 @@
   "asks": [
     {
       "args": {
-        "asker": "Kit Teaguefield",
-        "asker_hood": "Westheath",
+        "asker": "Jonah Holliswood",
+        "asker_hood": "East Hill",
         "asker_occupation": "business_leader",
         "asker_role_key": "occupation-business_leader",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
         "history": "none",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1436,
-          "level": "heard",
-          "name": "Kit Teaguefield",
+          "id": 1416,
+          "level": "detailed",
+          "name": "Jonah Holliswood",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -109,7 +109,7 @@
         {
           "args": {
             "delta": "−12",
-            "name": "Kit Teaguefield"
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -128,7 +128,7 @@
         {
           "args": {
             "delta": "−3",
-            "name": "Kit Teaguefield"
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -136,8 +136,8 @@
       ],
       "detail_key": "ask-draft-answer-detail",
       "due": {
-        "day": 20,
-        "day_number": 737409,
+        "day": 14,
+        "day_number": 737403,
         "month": 4,
         "year": 2020
       },
@@ -151,16 +151,16 @@
         "to": {
           "kind_key": "council_chamber",
           "location": {
-            "place": 100,
+            "place": 122,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "id": 1,
@@ -168,7 +168,7 @@
         {
           "args": {
             "delta": "+12",
-            "name": "Kit Teaguefield"
+            "name": "Jonah Holliswood"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -217,27 +217,27 @@
     },
     {
       "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Hedda Sedge",
+        "asker_hood": "East Hill",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "8",
+        "days": "7",
         "history": "none",
-        "official": "Bettina Haddad",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1434,
-          "level": "known",
-          "name": "Neve Petrovley",
-          "role_key": "occupation-organiser",
+          "id": 1411,
+          "level": "heard",
+          "name": "Hedda Sedge",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
         },
@@ -248,18 +248,18 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Neve Petrovley"
+            "name": "Hedda Sedge"
           },
           "key": "effect-opinion",
           "tone": "cost"
         }
       ],
-      "days_left": 8,
+      "days_left": 7,
       "decline_lines": [
         {
           "args": {
             "delta": "−4",
-            "name": "Neve Petrovley"
+            "name": "Hedda Sedge"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -267,8 +267,8 @@
       ],
       "detail_key": "ask-flood-shelter-detail",
       "due": {
-        "day": 20,
-        "day_number": 737350,
+        "day": 19,
+        "day_number": 737349,
         "month": 2,
         "year": 2020
       },
@@ -276,22 +276,22 @@
       "history": "none",
       "how": {
         "action": "talk",
-        "here": true,
+        "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 90,
         "to": {
           "kind_key": "town_hall",
           "location": {
-            "place": 99,
+            "place": 121,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 90,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Belenwick"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Belenwick"
         }
       },
       "id": 2,
@@ -299,7 +299,7 @@
         {
           "args": {
             "delta": "+10",
-            "name": "Neve Petrovley"
+            "name": "Hedda Sedge"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -307,7 +307,7 @@
         {
           "args": {
             "delta": "+1",
-            "hood": "Pelldale"
+            "hood": "East Hill"
           },
           "key": "effect-approval-hood",
           "tone": "gain"
@@ -332,11 +332,11 @@
       "outcome_key": null,
       "person": {
         "ambient_slot": null,
-        "can_talk": true,
+        "can_talk": false,
         "has_news": true,
-        "id": 1230,
+        "id": 362,
         "level": "known",
-        "name": "Bettina Haddad",
+        "name": "Ilka Yateser",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -346,8 +346,8 @@
       "public": false,
       "resolved_on": null,
       "respond_by": {
-        "day": 20,
-        "day_number": 737350,
+        "day": 19,
+        "day_number": 737349,
         "month": 2,
         "year": 2020
       },
@@ -361,24 +361,24 @@
   "asks_recent": [
     {
       "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
+        "asker": "Bram Galloway",
+        "asker_hood": "Queens Cross",
         "asker_occupation": "organiser",
         "asker_role_key": "occupation-organiser",
         "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "5",
+        "days": "2",
         "history": "none",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
-          "can_talk": false,
-          "has_news": true,
-          "id": 1434,
-          "level": "known",
-          "name": "Neve Petrovley",
+          "can_talk": true,
+          "has_news": false,
+          "id": 1413,
+          "level": "detailed",
+          "name": "Bram Galloway",
           "role_key": "occupation-organiser",
           "rumoured": false,
           "tier": "named"
@@ -390,7 +390,7 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Neve Petrovley"
+            "name": "Bram Galloway"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -398,7 +398,7 @@
         {
           "args": {
             "delta": "−0.6",
-            "hood": "Pelldale"
+            "hood": "Queens Cross"
           },
           "key": "effect-approval-hood",
           "tone": "cost"
@@ -408,13 +408,13 @@
       "decline_lines": [],
       "detail_key": "ask-town-hall-here-detail",
       "due": {
-        "day": 17,
-        "day_number": 737347,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 2855,
+      "event": 2880,
       "history": "none",
       "how": null,
       "id": 0,
@@ -422,7 +422,7 @@
         {
           "args": {
             "delta": "+8",
-            "name": "Neve Petrovley"
+            "name": "Bram Galloway"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -430,7 +430,7 @@
         {
           "args": {
             "delta": "+1",
-            "hood": "Pelldale"
+            "hood": "Queens Cross"
           },
           "key": "effect-approval-hood",
           "tone": "gain"
@@ -447,8 +447,8 @@
       ],
       "odds": null,
       "opened": {
-        "day": 18,
-        "day_number": 737317,
+        "day": 11,
+        "day_number": 737310,
         "month": 1,
         "year": 2020
       },
@@ -458,9 +458,9 @@
       "promise": false,
       "public": true,
       "resolved_on": {
-        "day": 2,
-        "day_number": 737332,
-        "month": 2,
+        "day": 26,
+        "day_number": 737325,
+        "month": 1,
         "year": 2020
       },
       "respond_by": null,
@@ -470,7 +470,26 @@
       "unanswered": true
     }
   ],
-  "bills": [],
+  "bills": [
+    {
+      "about_yes": 7,
+      "can_vote": true,
+      "id": 728,
+      "my_vote": null,
+      "name_key": "policy-small-business",
+      "needed": 4,
+      "next_stage_key": "stage-vote-council",
+      "next_vote": {
+        "day": 19,
+        "day_number": 737349,
+        "month": 2,
+        "year": 2020
+      },
+      "seats": 7,
+      "sponsor_is_player": false,
+      "status": "under_consideration"
+    }
+  ],
   "can_promise": false,
   "date": {
     "day": 12,
@@ -484,13 +503,13 @@
       "aftermath": null,
       "args": {
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "Pelldale",
-        "official": "Bettina Haddad",
+        "hood": "East Hill",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "organiser": "Hedda Sedge",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "days_left": 10,
       "deadline": {
@@ -524,7 +543,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Neve Petrovley"
+                "name": "Hedda Sedge"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -532,7 +551,7 @@
             {
               "args": {
                 "delta": "+2",
-                "hood": "Pelldale"
+                "hood": "East Hill"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -557,7 +576,7 @@
             {
               "args": {
                 "delta": "+3",
-                "name": "Neve Petrovley"
+                "name": "Hedda Sedge"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -565,7 +584,7 @@
             {
               "args": {
                 "delta": "+1",
-                "hood": "Pelldale"
+                "hood": "East Hill"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -580,7 +599,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Neve Petrovley"
+                "name": "Hedda Sedge"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -588,7 +607,7 @@
             {
               "args": {
                 "delta": "−1",
-                "hood": "Pelldale"
+                "hood": "East Hill"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -614,20 +633,20 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1434,
-          "level": "known",
-          "name": "Neve Petrovley",
-          "role_key": "occupation-organiser",
+          "id": 1411,
+          "level": "heard",
+          "name": "Hedda Sedge",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
         },
         {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": true,
-          "id": 1230,
+          "id": 362,
           "level": "known",
-          "name": "Bettina Haddad",
+          "name": "Ilka Yateser",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -653,16 +672,12 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 81,
+            "neighborhood": 91,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood": 91,
+          "neighborhood_name": "East Hill"
         }
       },
       "situation_key": "dilemma-flood-money-situation",
@@ -677,8 +692,8 @@
       "attended": false,
       "cost": null,
       "date": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 25,
+        "day_number": 737355,
         "month": 2,
         "year": 2020
       },
@@ -688,7 +703,7 @@
       "main": false,
       "name": {
         "args": {
-          "town": "Pelldale"
+          "town": "Belenwick"
         },
         "key": "cal-market-day"
       },
@@ -698,19 +713,58 @@
       "place": {
         "kind_key": "market",
         "location": {
-          "place": 103,
+          "place": 125,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "today": true,
-      "weekday_key": "weekday-tue"
+      "weekday_key": "weekday-thu"
+    },
+    {
+      "attended": false,
+      "cost": null,
+      "date": {
+        "day": 25,
+        "day_number": 737355,
+        "month": 2,
+        "year": 2020
+      },
+      "expected": false,
+      "here": false,
+      "id": "event.council_night",
+      "main": false,
+      "name": {
+        "args": {
+          "town": "Belenwick"
+        },
+        "key": "cal-council-night"
+      },
+      "now": false,
+      "part": "evening",
+      "part_key": "day-part-evening",
+      "place": {
+        "kind_key": "council_chamber",
+        "location": {
+          "place": 122,
+          "type": "place"
+        },
+        "name": "",
+        "neighborhood": 90,
+        "neighborhood_args": {
+          "centre_town": "Belenwick"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Belenwick"
+      },
+      "today": true,
+      "weekday_key": "weekday-thu"
     }
   ],
   "headlines": {
@@ -723,13 +777,13 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.7000000000000001,
-    "monthly_rent": 960.0,
+    "gov_approval": 0.5,
+    "monthly_rent": 850.0,
     "top_concern_keys": [
-      "concern-recovery",
-      "concern-upkeep"
+      "concern-young-leaving",
+      "concern-recovery"
     ],
-    "unemployment": 0.03
+    "unemployment": 0.04
   },
   "in_campaign": false,
   "late_night_available": true,
@@ -746,35 +800,31 @@
     "scandals": []
   },
   "location": {
-    "kind_key": "town_hall",
+    "kind_key": "community_centre",
     "location": {
-      "place": 99,
+      "place": 128,
       "type": "place"
     },
     "name": "",
-    "neighborhood": 81,
-    "neighborhood_args": {
-      "centre_town": "Pelldale"
-    },
-    "neighborhood_key": "ui-hood-centre",
-    "neighborhood_name": "Pelldale"
+    "neighborhood": 94,
+    "neighborhood_name": "Queens Cross"
   },
-  "mandate": 98.58714294433594,
+  "mandate": 78.3624496459961,
   "money": 5000.0,
-  "needs_count": 3,
+  "needs_count": 4,
   "needs_you": [
     {
       "arc": null,
       "args": {
-        "asker": "Kit Teaguefield",
-        "asker_hood": "Westheath",
+        "asker": "Jonah Holliswood",
+        "asker_hood": "East Hill",
         "asker_occupation": "business_leader",
         "asker_role_key": "occupation-business_leader",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
         "history": "none",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "days_left": 3,
       "due": {
@@ -793,22 +843,22 @@
     {
       "arc": 0,
       "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Hedda Sedge",
+        "asker_hood": "East Hill",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "8",
+        "days": "7",
         "history": "none",
-        "official": "Bettina Haddad",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
-      "days_left": 8,
+      "days_left": 7,
       "due": {
-        "day": 20,
-        "day_number": 737350,
+        "day": 19,
+        "day_number": 737349,
         "month": 2,
         "year": 2020
       },
@@ -820,16 +870,33 @@
       "title_key": "ask-flood-shelter"
     },
     {
+      "arc": null,
+      "args": {},
+      "days_left": 7,
+      "due": {
+        "day": 19,
+        "day_number": 737349,
+        "month": 2,
+        "year": 2020
+      },
+      "kind": "vote",
+      "target": {
+        "id": 728,
+        "type": "bill"
+      },
+      "title_key": "policy-small-business"
+    },
+    {
       "arc": 0,
       "args": {
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "Pelldale",
-        "official": "Bettina Haddad",
+        "hood": "East Hill",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Damaris Abbot",
-        "town": "Pelldale"
+        "organiser": "Hedda Sedge",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Hector Achter",
+        "town": "Belenwick"
       },
       "days_left": 10,
       "due": {
@@ -850,26 +917,26 @@
     {
       "about_you": false,
       "args": {
-        "above": "Meravale",
-        "away": "691",
-        "clock_day": "7",
+        "above": "Ferreland",
+        "away": "316",
+        "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
+        "hall": "Queens Cross",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "553",
-        "hood": "Pelldale",
+        "homes": "254",
+        "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Bettina Haddad",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Damaris Abbot",
+        "organiser": "Hedda Sedge",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Belenwick",
+        "player": "Hector Achter",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Belenwick",
         "weeks": "1",
         "year": "2020"
       },
@@ -879,16 +946,16 @@
         "month": 2,
         "year": 2020
       },
-      "event": 2858,
+      "event": 2906,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 12,
+      "id": 13,
       "outlet": {
         "credibility": "medium",
-        "id": 6,
+        "id": 7,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Pelldale Herald"
+        "place": "The Belenwick Herald"
       }
     },
     {
@@ -896,7 +963,7 @@
       "args": {
         "hazard_key": "hazard-flood",
         "severity": "90",
-        "town": "Pelldale"
+        "town": "Belenwick"
       },
       "date": {
         "day": 1,
@@ -904,16 +971,42 @@
         "month": 2,
         "year": 2020
       },
-      "event": 2841,
+      "event": 2893,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 6,
+      "id": 8,
       "outlet": {
         "credibility": "medium",
-        "id": 6,
+        "id": 7,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Pelldale Herald"
+        "place": "The Belenwick Herald"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "no": "5",
+        "policy_key": "policy-transit",
+        "town": "Belenwick",
+        "yes": "2"
+      },
+      "date": {
+        "day": 25,
+        "day_number": 737324,
+        "month": 1,
+        "year": 2020
+      },
+      "event": 2872,
+      "framing": "straight",
+      "headline_key": "headline-policy-defeated",
+      "id": 1,
+      "outlet": {
+        "credibility": "medium",
+        "id": 7,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Belenwick Herald"
       }
     }
   ],
@@ -930,41 +1023,41 @@
     "ask": null,
     "bill": null,
     "date": {
-      "day": 7,
-      "day_number": 737365,
+      "day": 5,
+      "day_number": 737363,
       "month": 3,
       "year": 2020
     },
-    "days_left": 23,
+    "days_left": 21,
     "key": "now-next-arc",
     "kind": "arc",
     "title": {
       "args": {
-        "above": "Meravale",
-        "away": "691",
-        "clock_day": "7",
+        "above": "Ferreland",
+        "away": "316",
+        "clock_day": "5",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "553",
-        "hood": "Pelldale",
+        "hall": "Queens Cross",
+        "homes": "254",
+        "hood": "East Hill",
         "month_key": "month-2",
-        "official": "Bettina Haddad",
+        "official": "Ilka Yateser",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Damaris Abbot",
+        "organiser": "Hedda Sedge",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Belenwick",
+        "player": "Hector Achter",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Belenwick",
         "weeks": "1",
         "year": "2020"
       },
       "key": "arc-flood"
     }
   },
-  "notebook_new": 78,
+  "notebook_new": 52,
   "record": 27.60000228881836,
   "renomination_standing": 25.0,
   "routes": [
@@ -972,264 +1065,232 @@
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 81,
+      "neighborhood": 90,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 90,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 82,
+      "neighborhood": 91,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 82,
+          "neighborhood": 91,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 82,
-        "neighborhood_name": "Upperend"
+        "neighborhood": 91,
+        "neighborhood_name": "East Hill"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 83,
+      "neighborhood": 92,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 83,
+          "neighborhood": 92,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 83,
-        "neighborhood_name": "Westheath"
+        "neighborhood": 92,
+        "neighborhood_name": "Castle Green"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 84,
+      "neighborhood": 93,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 84,
+          "neighborhood": 93,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 84,
-        "neighborhood_name": "Orchardheath"
+        "neighborhood": 93,
+        "neighborhood_name": "Westwood"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 85,
+      "neighborhood": 94,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 85,
+          "neighborhood": 94,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 85,
-        "neighborhood_name": "Abbeyvale"
+        "neighborhood": 94,
+        "neighborhood_name": "Queens Cross"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 86,
+      "neighborhood": 95,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 86,
+          "neighborhood": 95,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
+        "neighborhood": 95,
+        "neighborhood_name": "Orchardrow"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 87,
+      "neighborhood": 96,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 87,
+          "neighborhood": 96,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 87,
-        "neighborhood_name": "Lowergate"
-      }
-    },
-    {
-      "action": "canvass",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 88,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 88,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 96,
+        "neighborhood_name": "Greentown"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 81,
+      "neighborhood": 90,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 90,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 82,
+      "neighborhood": 91,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 82,
+          "neighborhood": 91,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 82,
-        "neighborhood_name": "Upperend"
+        "neighborhood": 91,
+        "neighborhood_name": "East Hill"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 83,
+      "neighborhood": 92,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 83,
+          "neighborhood": 92,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 83,
-        "neighborhood_name": "Westheath"
+        "neighborhood": 92,
+        "neighborhood_name": "Castle Green"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 84,
+      "neighborhood": 93,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 84,
+          "neighborhood": 93,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 84,
-        "neighborhood_name": "Orchardheath"
+        "neighborhood": 93,
+        "neighborhood_name": "Westwood"
       }
     },
     {
       "action": "town_hall",
-      "here": false,
+      "here": true,
       "late_night": false,
-      "neighborhood": 85,
+      "neighborhood": 94,
       "to": {
         "kind_key": "community_centre",
         "location": {
-          "place": 106,
+          "place": 128,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 85,
-        "neighborhood_name": "Abbeyvale"
+        "neighborhood": 94,
+        "neighborhood_name": "Queens Cross"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 86,
+      "neighborhood": 95,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 86,
+          "neighborhood": 95,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
+        "neighborhood": 95,
+        "neighborhood_name": "Orchardrow"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 87,
+      "neighborhood": 96,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 87,
+          "neighborhood": 96,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 87,
-        "neighborhood_name": "Lowergate"
-      }
-    },
-    {
-      "action": "town_hall",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 88,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 88,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 96,
+        "neighborhood_name": "Greentown"
       }
     },
     {
@@ -1240,16 +1301,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Belenwick Herald",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1260,16 +1321,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 123,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1280,16 +1341,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 123,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1300,16 +1361,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 122,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1320,16 +1381,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 124,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Aldo's",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1340,16 +1401,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 122,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1360,16 +1421,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 124,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Aldo's",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1380,16 +1441,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Belenwick Herald",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1403,8 +1464,8 @@
           "type": "home"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
+        "neighborhood": 94,
+        "neighborhood_name": "Queens Cross"
       }
     },
     {
@@ -1415,16 +1476,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 122,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1435,16 +1496,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 122,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1455,76 +1516,76 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 122,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "draft",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 121,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "file",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 121,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "withdraw",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 121,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1535,16 +1596,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 124,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Aldo's",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1555,16 +1616,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 124,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Aldo's",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1575,16 +1636,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 123,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
@@ -1595,36 +1656,36 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Belenwick Herald",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     },
     {
       "action": "casework",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 121,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       }
     }
   ],
@@ -1636,7 +1697,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.336238861083984
+    "viability": 60.33626937866211
   },
   "turn": 3,
   "turn_days": 14,
@@ -1649,9 +1710,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1435,
-        "level": "detailed",
-        "name": "Senna Langby",
+        "id": 1414,
+        "level": "heard",
+        "name": "Mina Wade",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -1659,16 +1720,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Belenwick Herald",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "topic": "choice.press.general"
     },
@@ -1680,9 +1741,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1430,
-        "level": "heard",
-        "name": "Sabine Varga",
+        "id": 1409,
+        "level": "known",
+        "name": "Wilma Carr",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1690,16 +1751,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 123,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "topic": "choice.fundraise.day"
     },
@@ -1711,9 +1772,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1430,
-        "level": "heard",
-        "name": "Sabine Varga",
+        "id": 1409,
+        "level": "known",
+        "name": "Wilma Carr",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1721,16 +1782,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 123,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "topic": "choice.fundraise.late"
     },
@@ -1742,9 +1803,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1436,
-        "level": "heard",
-        "name": "Kit Teaguefield",
+        "id": 1416,
+        "level": "detailed",
+        "name": "Jonah Holliswood",
         "role_key": "occupation-business_leader",
         "rumoured": false,
         "tier": "principal"
@@ -1752,16 +1813,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 124,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Aldo's",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "topic": "choice.bribe.take"
     },
@@ -1773,9 +1834,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1435,
-        "level": "detailed",
-        "name": "Senna Langby",
+        "id": 1414,
+        "level": "heard",
+        "name": "Mina Wade",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -1783,16 +1844,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 130,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Belenwick Herald",
+        "neighborhood": 90,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Belenwick"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Belenwick"
       },
       "topic": "choice.leak.file"
     }

@@ -148,8 +148,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1311,
+            "has_news": true,
+            "id": 1306,
             "level": "heard",
             "name": "Jasper Garrow",
             "role_key": "occupation-plant_manager",

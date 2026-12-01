@@ -1,5 +1,5 @@
 {
-  "arc": 1,
+  "arc": 2,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
@@ -195,7 +195,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -219,7 +219,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -243,7 +243,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",

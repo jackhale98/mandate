@@ -100,13 +100,13 @@
     "text": {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "140",
         "clock_day": "3",
         "clock_month_key": "month-5",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -126,14 +126,14 @@
   "headline": {
     "args": {
       "above": "Loreshire",
-      "away": "232",
+      "away": "231",
       "clock_day": "4",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
       "hall": "Bridgegate",
       "headline_key": "headline-arc-flood-weeks",
-      "homes": "270",
+      "homes": "269",
       "hood": "Orchardfield",
       "month_key": "month-2",
       "official": "Nadia Gallowaywood",
@@ -154,20 +154,20 @@
       "month": 4,
       "year": 2020
     },
-    "id": 2891,
+    "id": 2896,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "140",
         "clock_day": "3",
         "clock_month_key": "month-5",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -187,19 +187,19 @@
         "month": 6,
         "year": 2020
       },
-      "id": 2930,
+      "id": 2935,
       "text_key": "arc-flood-hollowed"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "232",
+        "away": "231",
         "clock_day": "3",
         "clock_month_key": "month-5",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -219,20 +219,20 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2892,
+      "id": 2897,
       "text_key": "arc-flood-meeting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "232",
+        "away": "231",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-weeks",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -253,19 +253,19 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2891,
+      "id": 2896,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "232",
+        "away": "231",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -286,19 +286,19 @@
         "month": 4,
         "year": 2020
       },
-      "id": 2888,
+      "id": 2893,
       "text_key": "skip-item-arc-flood-petition"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "296",
+        "away": "295",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -307,7 +307,7 @@
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
         "player": "Selma Rookley",
-        "repaired": "25",
+        "repaired": "24",
         "town": "Halobridge",
         "weeks": "4",
         "year": "2020"
@@ -318,19 +318,19 @@
         "month": 3,
         "year": 2020
       },
-      "id": 2862,
+      "id": 2867,
       "text_key": "arc-flood-counting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "374",
+        "away": "373",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -351,19 +351,19 @@
         "month": 3,
         "year": 2020
       },
-      "id": 2852,
+      "id": 2859,
       "text_key": "event-arc-ask"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "374",
+        "away": "373",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -384,20 +384,20 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2841,
+      "id": 2848,
       "text_key": "event-arc-decision"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "374",
+        "away": "373",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -418,19 +418,19 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2832,
+      "id": 2839,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "374",
+        "away": "373",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "269",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "official": "Nadia Gallowaywood",
@@ -450,7 +450,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2831,
+      "id": 2838,
       "text_key": "arc-flood-struck"
     }
   ],

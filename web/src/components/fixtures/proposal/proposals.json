@@ -12,7 +12,7 @@
       "tier": "local"
     },
     "bills": [
-      610
+      609
     ],
     "bindings": [
       {
@@ -24,7 +24,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1310,
+          "id": 1305,
           "level": "unknown",
           "name": "Cosmo Stone",
           "role_key": "occupation-union_steward",
@@ -42,8 +42,8 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1309,
-          "level": "heard",
+          "id": 1304,
+          "level": "unknown",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
           "rumoured": false,
@@ -56,7 +56,7 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 441342.06427136855,
+    "est_annual_cost": 441220.6405307507,
     "family": "family.living_wage_deal",
     "id": 0,
     "knowledge": {
@@ -115,7 +115,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1310,
+          "id": 1305,
           "level": "unknown",
           "name": "Cosmo Stone",
           "role_key": "occupation-union_steward",
@@ -130,8 +130,8 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1309,
-          "level": "heard",
+          "id": 1304,
+          "level": "unknown",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
           "rumoured": false,
@@ -273,8 +273,8 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1311,
+          "has_news": true,
+          "id": 1306,
           "level": "heard",
           "name": "Jasper Garrow",
           "role_key": "occupation-plant_manager",
