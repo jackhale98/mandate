@@ -619,6 +619,25 @@ pub enum Condition {
         #[serde(alias = "role")]
         slot: String,
     },
+    /// The housing of the jurisdiction's towns (the economy's market and
+    /// the population's flows; tier-generic): the share of their homes
+    /// standing empty within [`min_vacancy`, `max_vacancy`] (0..1, by
+    /// their stock), and the adults who moved in from other towns over the
+    /// last year, as a share of their adults, within [`min_arrivals`,
+    /// `max_arrivals`] (the `arrivals` indicator). A bound left out always
+    /// holds. Gives `$vacancy` (homes standing empty, per hundred, one
+    /// decimal), `$empty` (homes standing empty) and `$arrivals` (adults
+    /// who moved in over the last year).
+    Housing {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_vacancy: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_vacancy: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_arrivals: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_arrivals: Option<f64>,
+    },
     // --- Named plants (DEC-110; tier-generic) -----------------------------------------
     /// A named plant in one of these states (none given: any): with `slot`,
     /// the plant at the place cast in that role of an arc (the open one,
@@ -891,6 +910,7 @@ impl Condition {
             C::BudgetYear { .. } => "budget_year",
             C::BudgetBalance { .. } => "budget_balance",
             C::Fiscal { .. } => "fiscal",
+            C::Housing { .. } => "housing",
             C::BodyMajority { .. } => "body_majority",
             C::BodySupport { .. } => "body_support",
             C::LastRace { .. } => "last_race",
@@ -1111,6 +1131,7 @@ impl Condition {
             C::Recovered { .. } => set(&["homes", "repaired"]),
             C::BudgetBalance { .. } => set(&["books", "gap"]),
             C::Fiscal { .. } => set(&["step", "debt", "spread", "rate", "cut", "laws"]),
+            C::Housing { .. } => set(&["vacancy", "empty", "arrivals"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -1894,6 +1915,21 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 && a > b
             {
                 err(issues, "fiscal: `from` is a step at or below `to`".into());
+            }
+        }
+        C::Housing {
+            min_vacancy,
+            max_vacancy,
+            min_arrivals,
+            max_arrivals,
+        } => {
+            for (what, lo, hi) in [
+                ("housing vacancy", min_vacancy, max_vacancy),
+                ("housing arrivals", min_arrivals, max_arrivals),
+            ] {
+                if lo.is_some() || hi.is_some() {
+                    range(owner, what, lo, hi, 0.0, 1.0, issues);
+                }
             }
         }
         C::BodySupport {
