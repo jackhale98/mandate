@@ -47,12 +47,12 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 516
+          "margin_pm": 504
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 38
+          "margin_pm": 41
         },
         {
           "factor": "campaign",
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 456
+            "margin_pm": 437
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 273
+            "margin_pm": 267
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 49
+            "margin_pm": 57
           }
         ]
       },
@@ -191,6 +191,65 @@
         "day": 9
       },
       "under_way": false
+    },
+    {
+      "title": {
+        "key": "arc-newcomers",
+        "args": {
+          "arrivals": "2553",
+          "clinic": "Norton",
+          "clock_day": "22",
+          "clock_month_key": "month-10",
+          "day": "6",
+          "doctor": "Marek Orme",
+          "doctor_role_key": "occupation-gp",
+          "empty": "2295",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "month_key": "month-9",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
+          "town": "Norton",
+          "vacancy": "3.3",
+          "weeks": "4",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-newcomers-waits",
+        "args": {
+          "arrivals": "2553",
+          "clinic": "Norton",
+          "clock_day": "22",
+          "clock_month_key": "month-10",
+          "day": "6",
+          "doctor": "Marek Orme",
+          "doctor_role_key": "occupation-gp",
+          "empty": "2295",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "month_key": "month-9",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
+          "town": "Norton",
+          "vacancy": "3.3",
+          "weeks": "4",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737548,
+        "year": 2020,
+        "month": 9,
+        "day": 6
+      },
+      "under_way": true
     },
     {
       "title": {
@@ -326,6 +385,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.9QG45.9NX",
-  "build": "0.1.0 · 6563cedf"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.EW8NS.A2S",
+  "build": "0.1.0 · 9f94c297"
 }

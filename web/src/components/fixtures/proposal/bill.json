@@ -3,7 +3,7 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1764882.5621230027,
+  "est_annual_cost": 1765743.7123865793,
   "expected_yes": 4.0,
   "family": {
     "area": [],
@@ -25,7 +25,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 609,
+  "id": 610,
   "impact": {
     "at": {
       "id": 8,
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1764882.5621230027,
+        "funded": 1765743.7123865793,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1764882.5621230027,
+        "needs": 1765743.7123865793,
         "paid_by": null,
-        "room": 12076376.167744845,
+        "room": 17637103.15798866,
         "unfunded": 0.0
       },
-      "yearly": 1764882.5621230027
+      "yearly": 1765743.7123865793
     },
     "groups": [
       {
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "lean_veto",
+    "lean": "undecided",
     "office": {
       "at": {
         "id": 8,

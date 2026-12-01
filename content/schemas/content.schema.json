@@ -813,6 +813,20 @@
         },
         {
           "additionalProperties": false,
+          "description": "The old workings under a town (STAGED_ARCS §8 item 9): the\nextraction works over whose galleries the ground gives way (the\nenvironment's `workings`: the most recently closed one, else the\nlargest open one). Bound to the plant's place.",
+          "properties": {
+            "type": {
+              "const": "workings",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "Whoever holds a post there whose constitution lists this power (not\nthe player; an office before a seat). `party` is a preference,\nnever a filter: one of the player's party first (`same`: whoever\nthinks most of the player), or of another first (`other`: whoever\nthinks least), then anyone else who holds the power.",
           "properties": {
             "party": {
@@ -1676,6 +1690,40 @@
         "deeds_kept",
         "casework",
         "promises"
+      ],
+      "type": "object"
+    },
+    "AttendanceDef": {
+      "additionalProperties": false,
+      "description": "Who comes to a place's own occasions (STAGED_ARCS §8 item 10, a club's\nmatches): `share` of a town's adults, × a weight by age band (18–29,\n30–44, 45–64, 65 and over) and by income class (low, middle, high).\nA reading of the town's people, never stored.",
+      "properties": {
+        "ages": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "classes": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "share": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "share",
+        "ages",
+        "classes"
       ],
       "type": "object"
     },
@@ -6523,7 +6571,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "A named plant in one of these states (none given: any): with `slot`,\nthe plant at the place cast in that role of an arc (the open one,\nelse the last that closed there); without, any plant in the\njurisdiction's towns. With `closes_within_days`, under notice with\nits date at most that many days off. `$plant_key`, `$stem`,\n`$works_key`, `$product_key`, `$jobs`; under notice also\n`$closes_day`, `$closes_month_key`, `$closes_year` (the date).",
+          "description": "A named plant in one of these states (none given: any): with `slot`,\nthe plant at the place cast in that role of an arc (the open one,\nelse the last that closed there); without, any plant in the\njurisdiction's towns. With `closes_within_days`, under notice with\nits date at most that many days off. `$plant_key`, `$stem`,\n`$works_key`, `$product_key`, `$jobs`, `$founded` (the year);\nclosed, `$closed_year`; under notice also `$closes_day`,\n`$closes_month_key`, `$closes_year` (the date).",
           "properties": {
             "closes_within_days": {
               "format": "uint32",
@@ -6625,6 +6673,54 @@
             },
             "type": {
               "const": "works_opened",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A town's club and its crowd: the adults of a town who would come to\na match (the place registry's `club` kind's `attendance`), at least\n`min_crowd` and at most `max_crowd`, as a share of its adults\nwithin [`min_share`, `max_share`]; with `ground`, whether the town\nhas a club ground open (`false`: the club has none of its own). In\nthe jurisdiction's towns, the largest crowd that holds first. Never\nholds without a `club` kind with `attendance`. Gives `$crowd`\n(people at a match, to the nearest ten) and `$crowd_share` (per\nhundred adults).",
+          "properties": {
+            "ground": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "max_crowd": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_share": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_crowd": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_share": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "club",
               "type": "string"
             }
           },
@@ -8631,6 +8727,11 @@
             "max_relative": 4.0,
             "repair_rate": 0.08,
             "return_rate": 0.12,
+            "subsidence": {
+              "chance": 0.0,
+              "damage": 0.0,
+              "max_workings": 0.0
+            },
             "temporary_share": 0.75
           },
           "description": "How a hazard's damage and displacement fall across a town's\nneighbourhoods (DEC-090 D8)."
@@ -11804,6 +11905,58 @@
             "kind"
           ],
           "type": "object"
+        },
+        {
+          "description": "Recognition of the player in an area role, by income class (empty:\nall): a gain is × the room left, a loss is taken whole (the\npopulation applies it, as it does a room's). Being seen, or seen\non the wrong side.",
+          "properties": {
+            "area": {
+              "type": "string"
+            },
+            "classes": {
+              "items": {
+                "format": "uint8",
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "delta": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "awareness",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "area",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A place of this registry kind opens (a club given a ground): in the\narea cast in `at`, the district of the place cast there, or a town\ncast as a jurisdiction (its suburb, else its first district). The\nworld applies it as the day ends; nothing opens where the town has\none of the kind open already.",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "type": {
+              "const": "open",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "kind",
+            "at"
+          ],
+          "type": "object"
         }
       ],
       "properties": {
@@ -12248,12 +12401,21 @@
       "type": "string"
     },
     "HazardKey": {
-      "enum": [
-        "flood",
-        "storm",
-        "wildfire"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "enum": [
+            "flood",
+            "storm",
+            "wildfire"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "subsidence",
+          "description": "The ground over old workings giving way (a closed mine's or\nquarry's galleries under the streets): it strikes where a town's\nextraction history lies, and no law protects against it (a\n`hazard_protection` naming it is refused).",
+          "type": "string"
+        }
+      ]
     },
     "HazardParams": {
       "additionalProperties": false,
@@ -12283,6 +12445,15 @@
           "description": "Monthly share of the displaced who return home.",
           "format": "double",
           "type": "number"
+        },
+        "subsidence": {
+          "$ref": "#/$defs/SubsidenceParams",
+          "default": {
+            "chance": 0.0,
+            "damage": 0.0,
+            "max_workings": 0.0
+          },
+          "description": "The ground over old workings (`subsidence`): where a town's\nextraction history lies under its streets."
         },
         "temporary_share": {
           "description": "Adults displaced for a while per unit of a neighbourhood's damage:\nthey stay in less-hit neighbourhoods (or the next town) and return.",
@@ -17586,6 +17757,17 @@
           },
           "type": "array"
         },
+        "attendance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttendanceDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who comes to its own occasions (a club's matches): what the `club`\ncondition reads as a town's crowd."
+        },
         "drivers": {
           "description": "The sector drivers of this kind of place (DEC-092 families: a plant's\nsector, `drivers` selectors): the factory and the mill are\n`industrial`, the mine `extraction`.",
           "items": {
@@ -21154,6 +21336,30 @@
           "type": "object"
         }
       ]
+    },
+    "SubsidenceParams": {
+      "additionalProperties": false,
+      "description": "Subsidence over old workings (`HazardKey::Subsidence`): a hazard keyed\nto a town's extraction history, not to its terrain. A town's old\nworkings are its works dug into the ground (mines, quarries) that\nclosed before play began (the pumps stopped and the galleries fill),\nat most `max_workings` counted: history, so nothing a player or the\ndirector does changes whether the ground gives way. It gives way in\nplay only (the history makes the workings). A street drops with no\nwarning: the monthly chance is `chance` × the workings, drawn\nby key (never from the environment's sequence, so no other strike\nmoves), and it takes `damage` × its severity of the homes of the\ndistrict over the most recently closed works, none elsewhere.",
+      "properties": {
+        "chance": {
+          "format": "double",
+          "type": "number"
+        },
+        "damage": {
+          "format": "double",
+          "type": "number"
+        },
+        "max_workings": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "chance",
+        "max_workings",
+        "damage"
+      ],
+      "type": "object"
     },
     "SupportParams": {
       "additionalProperties": false,
