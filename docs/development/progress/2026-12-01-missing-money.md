@@ -30,6 +30,8 @@ Tests (`mandate-worldgen/tests/arcs_missing_money.rs`, seven): raised with its o
 
 `scripts/repin.sh`: every played proof game moved, with and without arcs (all eight `PINS` and all eight `BEFORE_ARCS`: money now goes missing from treasuries in play, in every world, so the books, the fiscal news and the event counts move; 10 to 86 more events a game), and the state-shape fingerprint (finance's `cases`; save v39). `tests/seeds.json` (no seed moved), the town geography and the recorded fixtures are unchanged. View fixtures (`MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`): the draft of seed 3 holds the same three openings in another order (the water, the institution, the buyer; was the institution first: their scores moved with the world), and the career card's three (the content hash; the first turn's record margin by a thousandth).
 
+Also moved, outside the arc's files: the spotlight test (`worldgen/tests/narrative.rs`) nulls a case's `event` as it does a treasury strain's (the log's event ids differ with what the spotlight shows; the case itself is compared). Engine: 9,659,938 bytes raw, 2,632,943 gzipped (was 9,606,008 at the size pass; budget 9.5 MiB = 9,961,472).
+
 ## Open
 
 - The case is in the `fiscal` news and the arc's text; the town's finance view does not list it, and the Why panel names it only through the news.
