@@ -6,9 +6,10 @@
 // they are right.
 //
 // Raised by the town's own flows and markets: adults moving in from other
-// towns (they come for the work: migration follows jobs and wages) at
-// three in a hundred a year or more, while few homes stand empty or the
-// clinic falls behind (`housing`, the `care_shortfall` indicator).
+// towns (they come for the work: migration follows jobs and wages) at two
+// in a hundred a year or more, the households they make over a year at
+// least six tenths of the homes standing empty (`housing`, `min_outrun`),
+// while care falls short of need (the `care_shortfall` indicator).
 //
 // Transitions read; beats write. The edges read the market (homes standing
 // empty again), the laws in force (homes built, clinic hours), the run's
@@ -35,10 +36,8 @@
       // A town's matter: the indicator and the rival are a town's.
       "tiers": ["local"], "cooldown_days": 1095,
       "raise": [
-        { "type": "housing", "min_arrivals": 0.03 },
-        { "type": "any", "of": [
-          { "type": "housing", "max_vacancy": 0.035 },
-          { "type": "indicator", "indicator": "care_shortfall", "min": 0.06 } ] } ],
+        { "type": "housing", "min_arrivals": 0.02, "min_outrun": 0.6 },
+        { "type": "indicator", "indicator": "care_shortfall", "min": 0.03 } ],
       "roles": [
         { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
         { "id": "doctor", "cast": { "type": "occupation", "near": "hood", "occupations": ["occupation.gp", "occupation.nurse"] } },
@@ -86,7 +85,7 @@
                     "effects": [ { "type": "budget", "factor": 1.03, "category": "housing" } ] },
                   { "key": "talk-arc-newcomers-line-no" } ] } },
             // The rival would rather the town had someone to blame.
-            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4,
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4, "sets": "speech",
               "line_key": "skip-item-arc-newcomers-speech",
               "when": [ { "type": "arc_days", "min": 14 } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
@@ -110,7 +109,7 @@
               "when": [ { "type": "arc_mark", "mark": "waited", "is": false } ],
               "verb_key": "visit-arc-newcomers-wait", "outcome_key": "outcome-arc-newcomers-wait",
               "effects": [ { "type": "opinion", "role": "doctor", "delta": 4 } ] },
-            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.5,
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.5, "sets": "speech",
               "line_key": "skip-item-arc-newcomers-speech",
               "when": [ { "type": "arc_mark", "mark": "case", "is": false } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
@@ -121,8 +120,12 @@
             { "to": "squeeze", "clock_within_days": 0 } ] },
 
         // The long wait: a bill takes its time, the market its own.
-        { "id": "squeeze", "key": "arc-newcomers-squeeze", "rise": 0.04, "clock": { "days": [84, 112] },
+        { "id": "squeeze", "key": "arc-newcomers-squeeze", "rise": 0.02, "clock": { "days": [84, 112] },
           "beats": [
+            // Names and dates, taken down and chased: what the player can
+            // do every week the lists stay long.
+            { "id": "surgery", "type": "visit", "at": "hood", "time": "half", "once": false, "sets": "surgery", "relief": 0.06,
+              "verb_key": "visit-arc-newcomers-surgery", "outcome_key": "outcome-arc-newcomers-surgery" },
             { "id": "line", "type": "talk", "with": "member",
               "when": [ { "type": "arc_mark", "mark": "funded", "is": false } ],
               "choice": { "label_key": "talk-arc-newcomers-line", "say_key": "talk-arc-newcomers-line-say",
@@ -131,7 +134,7 @@
                     "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
                     "effects": [ { "type": "budget", "factor": 1.03, "category": "housing" } ] },
                   { "key": "talk-arc-newcomers-line-no" } ] } },
-            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4,
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4, "sets": "speech",
               "line_key": "skip-item-arc-newcomers-speech",
               "when": [ { "type": "arc_mark", "mark": "case", "is": false } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
@@ -139,7 +142,8 @@
           "next": [
             { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
             { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
-            { "to": "soured", "when": [ { "type": "arc_heat", "min": 0.85 } ] },
+            // The rival's version takes hold only where they made it.
+            { "to": "soured", "when": [ { "type": "arc_heat", "min": 0.8 }, { "type": "arc_mark", "mark": "speech" } ] },
             { "to": "stretched", "clock_within_days": 0 } ] },
 
         // Homes or clinic hours are law.
@@ -162,7 +166,8 @@
             { "unless": [ { "type": "arc_mark", "mark": "waited" } ], "type": "opinion", "role": "doctor", "delta": -6, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "doctor", "delta": 4 },
             { "when": [ { "type": "arc_mark", "mark": "case" } ], "type": "record", "delta": 0.01 },
-            { "when": [ { "type": "arc_mark", "mark": "patience" } ], "type": "standing", "delta": -1 } ] } },
+            { "when": [ { "type": "arc_mark", "mark": "patience" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "surgery" } ], "type": "approval", "area": "hood", "delta": 0.01 } ] } },
         // The rival's version took hold: the waits became a quarrel about
         // who belongs, and the player is blamed for both.
         { "id": "soured", "key": "arc-newcomers-soured",

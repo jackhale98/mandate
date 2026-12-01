@@ -205,6 +205,6 @@
   // Heard near the place while it is on the list.
   "overheard": [
     { "id": "overheard.institution.list", "key": "heard-institution-list", "weight": 1.5,
-      "when": [ { "type": "arc", "arc": "arc.institution", "stages": ["list", "vote"], "here": "hood" } ] },
+      "when": [ { "type": "arc", "arc": "arc.institution", "stages": ["list", "vote"], "here": "site" } ] },
   ],
 }

@@ -393,7 +393,7 @@ pitch-zoning-standfirst = The rules there say two storeys, and the drawings say 
 arc-institution = the cuts at { $site }
 arc-institution-list = The cuts list for next year has { $site } on it. The sum is small; the regulars have noticed.
 arc-institution-vote = The cuts go to the vote, { $site } with them. { $regular } wants to know where you stand.
-arc-institution-rota = The town stopped paying for { $site }; the regulars keep it open on a rota, and it needs names.
+arc-institution-rota = The money for { $site } has stopped; the regulars keep it open on a rota, and it needs names.
 arc-institution-restored = The line for { $site } is back in next year's budget. The doors stay open.
 arc-institution-spared = The books recovered, and { $site } came off the cuts list.
 arc-institution-volunteers = The regulars run { $site } now, on a rota with your name on it.
@@ -412,7 +412,7 @@ visit-arc-institution-shift = Do a shift on the rota
 outcome-arc-institution-shift = You did a shift at { $site }: the doors at nine, the urn, the chairs stacked at five. { $regular } crossed a gap off the rota.
 
 talk-arc-institution-run = Ask who would keep it going
-talk-arc-institution-run-say = "If the town stops paying for it, could the people who use it keep it open?"
+talk-arc-institution-run-say = "If the money stops, could the people who use it keep it open?"
 talk-arc-institution-run-yes = "We would. A rota, a key, the bills paid from a tin. We'd need names on it, and one of them yours."
 talk-arc-institution-run-no = "Come and see what it is first. Then ask me who'll run it."
 
@@ -460,7 +460,7 @@ heard-developer-application = "Flats on the old yard in { $hood }, they say. My 
 visit-arc-developer-plot = Walk the plot
 outcome-arc-developer-plot = You walked the plot in { $hood }. Someone had already chalked where the doors would go; someone else had rubbed half of it out.
 
-talk-arc-developer-terms = Ask what the builder wants from the town
+talk-arc-developer-terms = Ask the builder what it would take
 talk-arc-developer-terms-say = "What would it take to build on the plot in { $hood }?"
 talk-arc-developer-terms-yes = "Four floors where the rules say two. Give me that and a share of the flats go at rents a nurse can pay. Without it the numbers don't work."
 talk-arc-developer-terms-no = "I'll set out my terms to whoever votes on the rules. Not over a coffee."
@@ -472,7 +472,7 @@ talk-arc-developer-fears-yes = "The light, the parking, and a builder who'll be 
 talk-arc-developer-stake = Ask { $broker } where they stand
 talk-arc-developer-stake-say = "The plot in { $hood }. Will you stand in the way of it?"
 talk-arc-developer-stake-yes = "Not this time. Homes are good for trade, and I'll remember you asked me first."
-talk-arc-developer-stake-no = "I have plans of my own for that end of town. We'll see who the members listen to."
+talk-arc-developer-stake-no = "I have plans of my own for that end of { $place }. We'll see who the members listen to."
 
 talk-arc-developer-count = Ask { $member } how they will vote on the rules
 talk-arc-developer-count-say = "If a bill to let the flats in { $hood } be built comes to a vote, where will you be?"
@@ -493,8 +493,8 @@ dilemma-developer-fee-decline = Decline it
 dilemma-developer-fee-decline-after = You turned the fee down. { $developer } took it badly; your party liked that you kept clean.
 dilemma-developer-fee-take = Take the fee
 dilemma-developer-fee-take-after = You took { $developer }'s money. You owe them, and a bank somewhere has a record of the transfer.
-dilemma-developer-fee-report = Report the offer to the town's auditors
-dilemma-developer-fee-report-after = You reported the offer. The town heard you cannot be bought; { $developer } took it as an insult.
+dilemma-developer-fee-report = Report the offer to the auditors
+dilemma-developer-fee-report-after = You reported the offer. Word got round that you cannot be bought; { $developer } took it as an insult.
 dilemma-developer-fee-lapse = Say nothing and let it pass
 dilemma-developer-fee-lapse-after = You never answered. { $developer } took the silence as a no.
 
@@ -512,7 +512,7 @@ dilemma-developer-stand-abstain-after = You kept out of it. Both sides noticed.
 ## the rent, never the people (style bible §6).
 arc-newcomers = the waits in { $place }
 arc-newcomers-waits = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is long and the rents are rising.
-arc-newcomers-hall = There is a meeting at the hall about the waits, and { $doctor } wants you to answer for the town.
+arc-newcomers-hall = There is a meeting at the hall about the waits, and { $doctor } wants you to say what will be done.
 arc-newcomers-squeeze = { $weeks } weeks on, the clinic's list is no shorter, and only { $vacancy } homes in a hundred stand empty.
 arc-newcomers-housed = A law for homes and care is in force in { $place }. The lists are moving.
 arc-newcomers-eased = Homes stand empty in { $place } again, and the rents have stopped climbing.
@@ -524,49 +524,52 @@ headline-arc-newcomers-housed = New homes and clinic hours for { $place }
 headline-arc-newcomers-stretched = No end to the waits in { $place }
 headline-arc-newcomers-soured = Row over the waits divides { $place }
 
-heard-newcomers-waits = "Six weeks for an appointment at the clinic. Six weeks. And the flat above us went in a day, at forty more a month."
+heard-newcomers-waits = "Six weeks to be seen at the clinic. Six weeks. And the flat above us went in a day, at forty more a month."
 
 visit-arc-newcomers-wait = Sit an hour in the waiting room
 outcome-arc-newcomers-wait = You sat an hour in the waiting room at { $clinic }. Nobody was seen in that hour who had not been waiting since the morning.
 visit-arc-newcomers-streets = Walk the streets and ask about rents
-outcome-arc-newcomers-streets = You walked { $hood } and asked about rents. Three families had moved in that spring, and two more were sharing a flat meant for one.
+outcome-arc-newcomers-streets = You walked { $hood } and asked about rents. Two households were sharing a flat meant for one, and the letting board had gone by noon.
 
 talk-arc-newcomers-need = Ask what the clinic needs
 talk-arc-newcomers-need-say = "The waiting list. What would it take to bring it down?"
-talk-arc-newcomers-need-yes = "Evening hours and a second nurse, and homes nurses can afford to live in. The town grew; we didn't."
+talk-arc-newcomers-need-yes = "Evening hours and a second nurse, and homes nurses can afford to live in. { $place } grew; we didn't."
 talk-arc-newcomers-need-no = "Sit in the waiting room for an hour, then ask me."
 
 talk-arc-newcomers-line = Ask for more for homes in the budget
-talk-arc-newcomers-line-say = "The town has grown faster than its homes. Will you back a bigger line for housing next year?"
+talk-arc-newcomers-line-say = "{ $place } has grown faster than its homes. Will you back a bigger line for housing next year?"
 talk-arc-newcomers-line-yes = "If you can count the votes, I'll put my name to it. People can't work here if they can't live here."
 talk-arc-newcomers-line-no = "I've counted. It won't carry this year."
 
-skip-item-arc-newcomers-speech = { $rival } made the waiting lists a speech about who gets to live in { $place }. The hall applauded, and the lists were as long afterwards.
+visit-arc-newcomers-surgery = Hold a surgery for people on the lists
+outcome-arc-newcomers-surgery = You held a surgery for people waiting for a home or to be seen. You wrote down every name and every date, and said which you could chase.
 
-legacy-arc-newcomers-housed = Answered a growing town's waits with homes and clinic hours.
+skip-item-arc-newcomers-speech = { $rival } made the waiting lists a speech about who belongs in { $place }.
+
+legacy-arc-newcomers-housed = Answered the waits in { $place } with homes and clinic hours.
 
 scene-newcomers-hall-doctor = "I see the list every morning. Don't tell them who to blame. Tell them when it gets shorter."
 
 dilemma-newcomers-hall = the meeting about the waits
-dilemma-newcomers-hall-situation = The hall is full of people waiting for a home or an appointment. { $doctor } ({ $doctor_role }) wants you to say what the town will do about the lists.
+dilemma-newcomers-hall-situation = The hall is full of people waiting for a home or to be seen. { $doctor } ({ $doctor_role }) wants you to say what will be done about the lists.
 dilemma-newcomers-hall-build = Promise to push for homes and clinic hours, for everyone on the lists
 dilemma-newcomers-hall-build-after = You made the case for homes and evening hours. { $doctor } nodded; some of the owners at the back did not.
-dilemma-newcomers-hall-patience = Say the town cannot build fast enough, and ask for patience
+dilemma-newcomers-hall-patience = Say homes cannot be built fast enough, and ask for patience
 dilemma-newcomers-hall-patience-after = You asked for patience. The room gave you some, and kept the rest for later.
 dilemma-newcomers-hall-absent = Send apologies
 dilemma-newcomers-hall-absent-after = You sent apologies. { $doctor } read them out to the room.
 
 ## The homes (the newcomers' ask, from the doctor)
 ask-newcomers-homes = A bill for homes
-ask-newcomers-homes-detail = { $asker } ({ $asker_role }) says the clinic cannot keep staff who cannot find a flat. They want a bill for homes put forward, by you.
+ask-newcomers-homes-detail = { $asker } ({ $asker_role }) says the clinic cannot keep staff who cannot find a flat. They want a bill for homes put forward by you.
 ask-newcomers-homes-need = Put forward a bill that builds homes or loosens the rules
 ask-newcomers-homes-kept = Your bill is down for a vote. { $asker } told the waiting room.
 ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
 
 ## The draft's front pages for the three (see `pitch-*` above).
 pitch-institution = { $site } on the cuts list
-pitch-institution-standfirst = The town is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
+pitch-institution-standfirst = { $place } is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
 pitch-developer = Flats planned for a plot in { $hood }
 pitch-developer-standfirst = Only { $vacancy } homes in a hundred stand empty in { $place }. { $developer } has the plot; { $neighbour } has the neighbours.
 pitch-newcomers = { $place } grows faster than its homes
-pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what the town will do.
+pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what will be done.

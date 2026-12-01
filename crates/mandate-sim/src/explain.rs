@@ -806,6 +806,7 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     max_vacancy: None,
                     min_arrivals: None,
                     max_arrivals: None,
+                    min_outrun: None,
                 },
                 C::BodySupport { power, opinion, .. } => C::BodySupport {
                     power: *power,

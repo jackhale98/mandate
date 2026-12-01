@@ -624,10 +624,13 @@ pub enum Condition {
     /// standing empty within [`min_vacancy`, `max_vacancy`] (0..1, by
     /// their stock), and the adults who moved in from other towns over the
     /// last year, as a share of their adults, within [`min_arrivals`,
-    /// `max_arrivals`] (the `arrivals` indicator). A bound left out always
-    /// holds. Gives `$vacancy` (homes standing empty, per hundred, one
-    /// decimal), `$empty` (homes standing empty) and `$arrivals` (adults
-    /// who moved in over the last year).
+    /// `max_arrivals`] (the `arrivals` indicator), and the households
+    /// they make (at the towns' own adults to a household) over the homes
+    /// standing empty at least `min_outrun` (1: a year's arrivals would
+    /// fill every empty home). A bound left out always holds. Gives
+    /// `$vacancy` (homes standing empty, per hundred, one decimal),
+    /// `$empty` (homes standing empty) and `$arrivals` (adults who moved in
+    /// over the last year).
     Housing {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         min_vacancy: Option<f64>,
@@ -637,6 +640,8 @@ pub enum Condition {
         min_arrivals: Option<f64>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         max_arrivals: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_outrun: Option<f64>,
     },
     // --- Named plants (DEC-110; tier-generic) -----------------------------------------
     /// A named plant in one of these states (none given: any): with `slot`,
@@ -1922,7 +1927,11 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             max_vacancy,
             min_arrivals,
             max_arrivals,
+            min_outrun,
         } => {
+            if min_outrun.is_some() {
+                range(owner, "housing outrun", min_outrun, &None, 0.0, 100.0, issues);
+            }
             for (what, lo, hi) in [
                 ("housing vacancy", min_vacancy, max_vacancy),
                 ("housing arrivals", min_arrivals, max_arrivals),
