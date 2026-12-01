@@ -43,32 +43,50 @@ export function paperName(tr: Translator, o: OpeningView): string {
   return o.paper ? tr.t(o.paper.name_key, { outlet_place: o.paper.place }) : tr.t("ui-paper-fallback", { town: o.town_name });
 }
 
-/** The town's centre, drawn once the paper is on screen (the renderer is a chunk of its own). */
-function TownPrint({ town, name }: { town: number; name: string }) {
+/**
+ * Where the story is (the opening's picture: its works, its hall, its
+ * neighbourhood), else the town's centre, drawn once the paper is on screen
+ * (the renderer is a chunk of its own). The caption is the story's own line
+ * once its spot is drawn, else the centre's.
+ */
+function TownPrint({ o }: { o: OpeningView }) {
+  const town = o.town;
+  const name = o.town_name;
   const tr = useGame((s) => s.tr);
   const seed = useGame((s) => s.draftSeed);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [drawn, setDrawn] = useState(false);
+  const [pictured, setPictured] = useState(false);
+  const focus = o.picture;
+  const focusKind = focus?.kind ?? null;
+  const focusId = focus?.id ?? null;
   useEffect(() => {
     const c = canvas.current;
     // Unit tests have no canvas to draw on.
     if (!c || seed === null || import.meta.env.MODE === "test") return;
     let live = true;
     setDrawn(false);
+    setPictured(false);
+    const at = focusKind !== null && focusId !== null ? { kind: focusKind, id: focusId } : null;
     void import("./draft/townPrintDraw")
-      .then(({ printTown }) => (live ? printTown(c, seed, town) : undefined))
-      .then(() => live && setDrawn(true))
+      .then(({ printTown }) => (live ? printTown(c, seed, town, at) : undefined))
+      .then((shown) => {
+        if (!live) return;
+        setPictured(shown === true);
+        setDrawn(true);
+      })
       .catch(() => {
         // No picture (the worker failed): the paper runs without one.
       });
     return () => {
       live = false;
     };
-  }, [seed, town]);
+  }, [seed, town, focusKind, focusId]);
+  const caption = pictured && o.picture_caption_key ? tr.event(o.picture_caption_key, o.args) : tr.t("ui-paper-photo", { town: name });
   return (
-    <figure className="paper-photo" data-testid="paper-photo" data-drawn={drawn ? "1" : "0"}>
-      <canvas ref={canvas} className="paper-canvas" role="img" aria-label={tr.t("ui-paper-photo", { town: name })} />
-      <figcaption>{tr.t("ui-paper-photo", { town: name })}</figcaption>
+    <figure className="paper-photo" data-testid="paper-photo" data-drawn={drawn ? "1" : "0"} data-pictured={pictured ? "1" : "0"}>
+      <canvas ref={canvas} className="paper-canvas" role="img" aria-label={caption} />
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -98,7 +116,7 @@ function FrontPage({ o, index, count, opens, onChoose, busy }: { o: OpeningView;
           {tr.event(o.standfirst_key, o.args)}
         </p>
       )}
-      <TownPrint town={o.town} name={o.town_name} />
+      <TownPrint o={o} />
       {o.cast.length > 0 && (
         <ul className="paper-cast" aria-label={tr.t("ui-paper-cast")} data-testid="paper-cast">
           {o.cast.map((c) => (

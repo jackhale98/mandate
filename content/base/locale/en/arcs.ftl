@@ -377,16 +377,21 @@ ask-zoning-street-broken = You said nothing in public. { $asker } took that as a
 ## The seat the player would hold is shown at the foot, not in them.
 pitch-flood = Water through { $hood }: { $homes } homes damaged
 pitch-flood-standfirst = The river came up on { $day } { $month }. { $away } people are sleeping somewhere else, and { $organiser } wants to know who will pay to put it right.
+pitch-flood-picture = A street in { $hood }
 pitch-plant = Closure notice at { $plant }: { $jobs } jobs at stake
 pitch-plant-standfirst = The works shuts on { $closes_day } { $closes_month } unless the orders come back. { $steward } speaks for the floor; { $owner } is saying very little.
+pitch-plant-picture = The gates of { $plant }
 pitch-budget = Budget estimates out in { $place }
 pitch-budget-standfirst = Every line of next year's spending has someone behind it, and { $proposer } wants it through as written.
+pitch-budget-picture = Outside the town hall, { $place }
 pitch-favour = { $creditor } has not forgotten the favour
 pitch-favour-standfirst = You owe { $creditor } one, and sooner or later it will be asked for as a vote.
 pitch-rival = { $rival } comes for the seat
 pitch-rival-standfirst = The campaign in { $place } is open, and { $rival } turns up wherever you go.
+pitch-rival-picture = Outside the town hall, { $place }
 pitch-zoning = { $developer } plans to build higher in { $hood }
 pitch-zoning-standfirst = The rules there say two storeys, and the drawings say more. Housing is what the street talks about, and not everyone wants it here.
+pitch-zoning-picture = A street in { $hood }
 
 ## The beloved institution (arc.institution): a hall or a park the town pays
 ## for goes on the cuts list when its budget is under stress.
@@ -569,10 +574,13 @@ ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
 ## The draft's front pages for the three (see `pitch-*` above).
 pitch-institution = The hall in { $site } on the cuts list
 pitch-institution-standfirst = { $place } is cutting its services, and a place half of { $hood } uses is on the list. { $regular } says the regulars will not let it go quietly.
+pitch-institution-picture = The hall in { $site }
 pitch-developer = Flats planned for a plot in { $hood }
 pitch-developer-standfirst = Only { $vacancy } homes in a hundred stand empty in { $place }. { $developer } has the plot; { $neighbour } has the neighbours.
+pitch-developer-picture = A street in { $hood }
 pitch-newcomers = { $place } grows faster than its homes
 pitch-newcomers-standfirst = { $arrivals } people moved to { $place } this year, most for work. The clinic's list is six weeks long, and { $doctor } wants to know what will be done.
+pitch-newcomers-picture = A street in { $hood }
 
 ## The buyer (arc.buyer): a firm looks at a works that closed, and another
 ## town of the region has an empty works to offer it. Arguments: `$plant` (the
@@ -642,6 +650,7 @@ ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had bee
 
 pitch-buyer = A buyer looks at the old works in { $hood }
 pitch-buyer-standfirst = A firm has been round { $plant }, shut with { $jobs } jobs. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
+pitch-buyer-picture = The gates of { $plant }
 
 ## The water (arc.water): the brook below a works runs a colour it should not,
 ## and the inspection that would prove it stops part of the line. Arguments:
@@ -697,3 +706,4 @@ dilemma-water-inspection-lapse-after = You said you would wait for more data. { 
 
 pitch-water = The brook in { $hood } runs a colour
 pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. The owners of { $plant }, with { $jobs } jobs on the line, say the outfall is within the licence.
+pitch-water-picture = Outside { $plant }

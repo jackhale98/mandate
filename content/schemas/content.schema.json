@@ -11028,6 +11028,17 @@
           "description": "Drafted only when nothing else qualifies: the audition fills the\ndraft with every other opening first (owner, 2026-11-26: the\nbudget round, which a calm town has every year).",
           "type": "boolean"
         },
+        "picture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FramePicture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the front page pictures. None: the town's centre."
+        },
         "pitch_key": {
           "description": "The draft's line (`pitch-*`), with the arc's text arguments as\nthey stand on the day play would begin (its cast, `place`, `town`,\nthe dates and its `facts`). The draft's front page runs it as the\nheadline.",
           "type": "string"
@@ -11053,6 +11064,23 @@
       },
       "required": [
         "pitch_key"
+      ],
+      "type": "object"
+    },
+    "FramePicture": {
+      "additionalProperties": false,
+      "description": "The front page's picture: a role of the cast, a place (the works, the\nhall) pictured at its door or an area (the neighbourhood), and its\ncaption (`pitch-*`, with the line's arguments).",
+      "properties": {
+        "caption_key": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "caption_key"
       ],
       "type": "object"
     },

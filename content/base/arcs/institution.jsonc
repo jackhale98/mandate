@@ -49,7 +49,7 @@
       // Never cooler than the services the town has cut.
       "heat": { "start": 0.2, "floor": { "indicator": "service_shortfall", "scale": 1.0 } },
       // The draft: the seat the player arrives in, and its line.
-      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-institution", "standfirst_key": "pitch-institution-standfirst" },
+      "frame": { "picture": { "role": "site", "caption_key": "pitch-institution-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-institution", "standfirst_key": "pitch-institution-standfirst" },
       "answers": ["family.community_centre"],
       "stages": [
         // On the list: the cuts are drafted, and the place is on them.

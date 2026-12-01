@@ -12,6 +12,7 @@
 use crate::{DateView, OutletView, PostDto, outlet_view, post_dto};
 use mandate_sim::Engine;
 use mandate_sim::arcs::audition::{self, Auditioned, Draft, Params, SCAN_STEP_DAYS};
+use mandate_sim::arcs::opening::Picture;
 use mandate_sim::arcs::score::Opening;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -82,6 +83,20 @@ pub struct OpeningView {
     /// order (the front page's portraits).
     pub cast: Vec<OpeningCastView>,
     pub tag: OpeningTagDto,
+    /// What the front page pictures (the arc frame's `picture`): a place,
+    /// pictured at its door, or a neighbourhood. None: the town's centre.
+    pub picture: Option<OpeningPictureDto>,
+    /// The picture's caption (`pitch-*`, the line's arguments), with it.
+    pub picture_caption_key: Option<String>,
+}
+
+/// Somewhere in the town for the front page's picture.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum OpeningPictureDto {
+    Place { id: u32 },
+    Hood { id: u32 },
 }
 
 /// Someone in an opening's matter, named in full (the line names them).
@@ -179,6 +194,15 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
             })
             .collect(),
         tag: OpeningTagDto::of(&c.opening),
+        picture: a.arrival.picture.map(|p| match p {
+            Picture::Place(id) => OpeningPictureDto::Place { id: id.0 },
+            Picture::Hood(id) => OpeningPictureDto::Hood { id: id.0 },
+        }),
+        picture_caption_key: a
+            .arrival
+            .picture
+            .and(frame.and_then(|f| f.picture.as_ref()))
+            .map(|p| p.caption_key.clone()),
     }
 }
 

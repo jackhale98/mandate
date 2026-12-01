@@ -1466,6 +1466,7 @@ mod tests {
                 first_beat: true,
                 args: Args::new(),
                 cast: Vec::new(),
+                picture: None,
             },
             forks,
             score: Some(s),

@@ -63,7 +63,7 @@
       "sides": { "ally": "steward", "opponent": "ratepayer" },
       "heat": { "start": 0.1, "floor": { "indicator": "job_loss", "scale": 3.0 } },
       // The draft: the seat the player arrives in, and its line.
-      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-buyer", "standfirst_key": "pitch-buyer-standfirst" },
+      "frame": { "picture": { "role": "site", "caption_key": "pitch-buyer-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-buyer", "standfirst_key": "pitch-buyer-standfirst" },
       "answers": ["policy.small_business_grants"],
       "stages": [
         // The break: a firm has been round the works. Asking now is cheap:

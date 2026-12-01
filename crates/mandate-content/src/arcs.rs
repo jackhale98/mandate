@@ -135,11 +135,24 @@ pub struct FrameDef {
     /// arguments as the line.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub standfirst_key: Option<String>,
+    /// What the front page pictures. None: the town's centre.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub picture: Option<FramePicture>,
     /// Drafted only when nothing else qualifies: the audition fills the
     /// draft with every other opening first (owner, 2026-11-26: the
     /// budget round, which a calm town has every year).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub last_resort: bool,
+}
+
+/// The front page's picture: a role of the cast, a place (the works, the
+/// hall) pictured at its door or an area (the neighbourhood), and its
+/// caption (`pitch-*`, with the line's arguments).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FramePicture {
+    pub role: String,
+    pub caption_key: String,
 }
 
 /// The seat a frame puts the player in.
@@ -1948,6 +1961,16 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             }
             if let Some(p) = &f.post {
                 ck.role("frame", &p.seat_for, RoleKind::Area, issues);
+            }
+            if let Some(p) = &f.picture {
+                ck.role("frame picture", &p.role, RoleKind::Spot, issues);
+                if !p.caption_key.starts_with("pitch-") {
+                    err(
+                        issues,
+                        "a frame's picture caption is a `pitch-*` key".into(),
+                    );
+                }
+                ck.key(&p.caption_key, &[], issues);
             }
         }
 

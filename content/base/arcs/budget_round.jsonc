@@ -65,7 +65,7 @@
       "heat": { "start": 0.2 },
       // The draft: its line (A8). A calm town has one every year, so it is
       // drafted only when nothing else qualifies (owner, 2026-11-26).
-      "frame": { "pitch_key": "pitch-budget", "standfirst_key": "pitch-budget-standfirst", "last_resort": true },
+      "frame": { "picture": { "role": "hall", "caption_key": "pitch-budget-picture" }, "pitch_key": "pitch-budget", "standfirst_key": "pitch-budget-standfirst", "last_resort": true },
       "stages": [
         // The estimates are out: read them, and ask where there is room.
         { "id": "estimates", "key": "arc-budget-estimates",

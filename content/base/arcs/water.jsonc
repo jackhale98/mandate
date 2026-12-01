@@ -45,7 +45,7 @@
       "sides": { "ally": "doctor", "opponent": "manager" },
       "heat": { "start": 0.1, "floor": { "indicator": "pollution", "scale": 0.4 } },
       // The draft: the seat the player arrives in, and its line.
-      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-water", "standfirst_key": "pitch-water-standfirst" },
+      "frame": { "picture": { "role": "site", "caption_key": "pitch-water-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-water", "standfirst_key": "pitch-water-standfirst" },
       "stages": [
         // The break: the district has noticed. Asking now is cheap: walk
         // the brook, ask the clinic what it sees, ask the manager about the

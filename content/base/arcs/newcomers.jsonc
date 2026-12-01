@@ -49,7 +49,7 @@
       "sides": { "ally": "doctor", "opponent": "rival" },
       "heat": { "start": 0.15, "floor": { "indicator": "rent_burden", "scale": 1.0 } },
       // The draft: the seat the player arrives in, and its line.
-      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-newcomers", "standfirst_key": "pitch-newcomers-standfirst" },
+      "frame": { "picture": { "role": "hood", "caption_key": "pitch-newcomers-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-newcomers", "standfirst_key": "pitch-newcomers-standfirst" },
       "answers": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"],
       "stages": [
         // The waits: the clinic's list and the rents are what the town

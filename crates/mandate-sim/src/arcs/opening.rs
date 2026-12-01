@@ -63,6 +63,16 @@ pub struct Arrival {
     /// The run's people, by role, in the template's order (the draft's
     /// portraits).
     pub cast: Vec<(String, crate::characters::CharacterId)>,
+    /// What the front page pictures: the frame's `picture` role as cast
+    /// (a place or a neighbourhood). None: the town's centre.
+    pub picture: Option<Picture>,
+}
+
+/// The front page's picture: somewhere in the town.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Picture {
+    Place(crate::world::PlaceId),
+    Hood(NeighborhoodId),
 }
 
 /// Advance the world `months` steps of [`SCAN_STEP_DAYS`], as the
@@ -169,6 +179,16 @@ pub fn arrive(
                     .collect()
             })
             .unwrap_or_default(),
+        picture: run.and_then(|r| {
+            let role = &def.frame.as_ref()?.picture.as_ref()?.role;
+            match r.cast.iter().find(|x| x.role == *role)?.actor {
+                ArcActor::Place { id } => Some(Picture::Place(id)),
+                ArcActor::Area {
+                    area: Area::Hood { id },
+                } => Some(Picture::Hood(id)),
+                _ => None,
+            }
+        }),
     })
 }
 
