@@ -31,7 +31,7 @@ sponsor-business-version = The business association's version
 sponsor-residents-version = The residents' version
 sponsor-builders-version = The builders' version
 sponsor-neighbours-version = The neighbours' version
-reason-plant-closed = { $plant } has closed
+reason-plant-closed = since { $plant } closed
 
 ## Rescue deal for a plant
 
@@ -105,7 +105,7 @@ lead-incubator-campus = They talk about start-ups at { $campus }.
 family-mine-safety = Safety at { $mine }
 family-mine-safety-desc = Inspections underground at { $mine }, and who carries them out.
 reason-mine-safety = while { $mine } is working
-reason-mine-closed = { $mine } has closed
+reason-mine-closed = since { $mine } closed
 param-inspections = Inspections
 secondary-mine-output = Inspections slow the work at the face.
 axis-mine-inspector = Who inspects

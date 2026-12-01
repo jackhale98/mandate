@@ -641,7 +641,7 @@ ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old
 ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
 
 pitch-buyer = A buyer looks at the old works in { $hood }
-pitch-buyer-standfirst = { $plant } shut with { $jobs } jobs, and a firm has been round it. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
+pitch-buyer-standfirst = A firm has been round { $plant }, shut with { $jobs } jobs. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
 
 ## The water (arc.water): the brook below a works runs a colour it should not,
 ## and the inspection that would prove it stops part of the line. Arguments:
@@ -696,4 +696,4 @@ dilemma-water-inspection-lapse = Wait for more data
 dilemma-water-inspection-lapse-after = You said you would wait for more data. { $doctor } stopped waiting for you.
 
 pitch-water = The brook in { $hood } runs a colour
-pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. { $plant } has { $jobs } jobs on the line and says its outfall is within the licence.
+pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. The owners of { $plant }, with { $jobs } jobs on the line, say the outfall is within the licence.
