@@ -994,29 +994,58 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
     }
 }
 
+/// Whether the overview's recent events list an event of this kind: news,
+/// not the turn's bookkeeping, the director's levers or the player's own
+/// deeds.
+fn listed(kind: &EventKind) -> bool {
+    !matches!(
+        kind,
+        EventKind::TurnEnded { .. }
+            | EventKind::YearBegan { .. }
+            // The director's levers are logged, not news (diagnostics).
+            | EventKind::DirectorIntervention { .. }
+            | EventKind::FactDiscoverable { .. }
+            // What the player did is in their action log.
+            | EventKind::PlayerDeed { .. }
+            // An arc's first stage tells of its raising.
+            | EventKind::ArcRaised { .. }
+    ) && !matches!(kind, EventKind::ArcBeat { kind, .. }
+        if kind != "press" && kind != "move")
+        // A scene's rounds are in its own view; its result is news.
+        && !matches!(kind, EventKind::ArcExchange { .. })
+}
+
+/// The storyteller's spotlight on an event the list shows itself (news of
+/// the town: a `StoryDevelopment` of a `TownEvent`). It reads as that
+/// event (`event_view`), so listing both says the event twice: the event's
+/// own line stays, at its own date, and the spotlight is not listed (the
+/// Why chain says it once the same way, `why::reads_as`).
+fn spotlight_of_a_listed_event(engine: &Engine, kind: &EventKind) -> bool {
+    let EventKind::StoryDevelopment { fact, .. } = kind else {
+        return false;
+    };
+    let s = engine.state();
+    match s
+        .narrative
+        .facts
+        .iter()
+        .find(|f| f.id == *fact)
+        .map(|f| &f.kind)
+    {
+        Some(mandate_sim::narrative::FactKind::TownEvent { event }) => {
+            s.events.get(*event).is_some_and(|x| listed(&x.kind))
+        }
+        _ => false,
+    }
+}
+
 pub fn overview(engine: &Engine) -> OverviewView {
     let s = engine.state();
     let recent_events = s
         .events
         .iter()
         .rev()
-        .filter(|e| {
-            !matches!(
-                e.kind,
-                EventKind::TurnEnded { .. }
-                    | EventKind::YearBegan { .. }
-                    // The director's levers are logged, not news (diagnostics).
-                    | EventKind::DirectorIntervention { .. }
-                    | EventKind::FactDiscoverable { .. }
-                    // What the player did is in their action log.
-                    | EventKind::PlayerDeed { .. }
-                    // An arc's first stage tells of its raising.
-                    | EventKind::ArcRaised { .. }
-            ) && !matches!(&e.kind, EventKind::ArcBeat { kind, .. }
-                if kind != "press" && kind != "move")
-                // A scene's rounds are in its own view; its result is news.
-                && !matches!(&e.kind, EventKind::ArcExchange { .. })
-        })
+        .filter(|e| listed(&e.kind) && !spotlight_of_a_listed_event(engine, &e.kind))
         .take(15)
         .map(|e| event_view(e, engine))
         .collect();

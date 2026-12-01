@@ -38,7 +38,7 @@ import { Portrait } from "../portrait/Portrait";
 import { lookVariant } from "../portrait/look";
 import { WhyButton } from "../why/WhyButton";
 import { arrows, chipName, groupName, landsText, leanText, optionName, pointsText, resultChange, say, shortNote } from "./sceneText";
-import { useScene, type Said } from "./sceneStore";
+import { usePlain, useScene, type Said } from "./sceneStore";
 import "./exchange.css";
 import { reducedMotion } from "../../state/settings";
 
@@ -91,7 +91,7 @@ function roundWords(tr: Translator, v: ArcSceneView, r: SceneRoundView, s: Said 
 function Scene({ v }: { v: ArcSceneView }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
-  const plain = useScene((s) => s.plain);
+  const plain = usePlain();
   const said = useScene((s) => s.said);
   const { begin, say: sayLine, leave, close, setPlain } = useScene.getState();
 

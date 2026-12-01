@@ -57,8 +57,7 @@ async function playUntilListed(page: Page, text: RegExp, turns: number): Promise
     await openOverview(page);
     if ((await eventLine(page, text).count()) > 0) break;
   }
-  // The list is newest first, and the storyteller may list an event again when it brings it to the player's notice: the
-  // last match is the event itself.
+  // The list is newest first: the last match is the oldest such line.
   const line = eventLine(page, text).last();
   await expect(line).toBeVisible();
   return line;
@@ -151,20 +150,11 @@ test("a law's Why? reads back to its introduction, closes with Escape and gives 
   await panel.getByRole("button", { name: "Close" }).click();
   await expect(panel).toHaveCount(0);
 
-  // The storyteller's news of an outcome is listed too (the newer line): its chain says the outcome once (M6 note 24).
-  const lines = eventLine(page, /passed the .* bill|voted down the .* bill/);
-  if ((await lines.count()) > 1) {
-    await lines.first().getByTestId("why-button").click();
-    await expect(panel.getByTestId("why-step").first()).toBeVisible();
-    const said = await panel.locator(".why-text").allInnerTexts();
-    expect(new Set(said).size, said.join(" | ")).toBe(said.length);
-    if (capture) {
-      await expectFits(page, panel);
-      await page.screenshot({ path: `${capture}/why-spotlit-${info.project.name}.png` });
-    }
-    await page.keyboard.press("Escape");
-    await expect(panel).toHaveCount(0);
-  }
+  // The storyteller's news of an outcome is not listed beside it: the list says each line once (M6 checklist, "The history
+  // list shows an event twice").
+  const rows = await page.locator("main.game-body .events > li").evaluateAll((ls) => ls.map((l) => `${l.querySelector("time")?.textContent} ${l.querySelector("span")?.textContent}`));
+  expect(new Set(rows).size, rows.join(" | ")).toBe(rows.length);
+  if (capture) await page.screenshot({ path: `${capture}/why-history-${info.project.name}.png` });
 });
 
 test("the same panel from a place reached by the Places list: a story in the town's paper", async ({ page }) => {

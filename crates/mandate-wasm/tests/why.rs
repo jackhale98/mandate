@@ -373,6 +373,59 @@ fn a_spotlit_event_is_said_once() {
     assert_eq!(direct.chain[0].text_key, top.text_key);
 }
 
+/// The overview's history lists a spotlit event once (M6 checklist, "The
+/// history list shows an event twice"): the event's own line, not the
+/// storyteller's news of it beside it.
+#[test]
+fn the_history_lists_a_spotlit_event_once() {
+    use mandate_sim::narrative::{Fact, FactKind};
+    let mut e = world(2026);
+    let (mut flood, mut news) = (EventId(0), EventId(0));
+    e.setup(|s| {
+        let date = s.calendar.date;
+        flood = s.events.record(
+            date,
+            EventKind::Disaster {
+                municipality: 0,
+                hazard: mandate_sim::environment::HazardKind::Flood,
+                severity_pct: 60,
+            },
+            Cause::Exogenous(Shock::Hazard),
+        );
+        let fact = s.narrative.next_fact;
+        s.narrative.next_fact += 1;
+        s.narrative.facts.push(Fact {
+            id: fact,
+            date,
+            chapter: 0,
+            kind: FactKind::TownEvent { event: flood },
+            actors: Vec::new(),
+            spotlit: true,
+            newsworthiness: 0.8,
+        });
+        news = s.events.record(
+            date,
+            EventKind::StoryDevelopment {
+                fact,
+                municipality: 0,
+            },
+            Causes::from(Cause::Process(Process::Director)).and_event(Some(flood), Link::Revealed),
+        );
+    });
+    let listed: Vec<u32> = overview(&e).recent_events.iter().map(|v| v.id).collect();
+    assert!(listed.contains(&flood.0), "{listed:?}");
+    assert!(!listed.contains(&news.0), "{listed:?}");
+    let o = overview(&e);
+    let lines: Vec<_> = o
+        .recent_events
+        .iter()
+        .map(|v| (&v.date, &v.text_key, &v.args))
+        .collect();
+    let mut seen = lines.clone();
+    seen.dedup();
+    assert_eq!(seen.len(), lines.len(), "a line said twice: {lines:?}");
+}
+
 /// A hidden event is never a step, however many lie in a row: the walk
 /// passes through six of them to what is behind, and through a run longer
 /// than the walk's limit it stops and says so.

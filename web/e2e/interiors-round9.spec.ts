@@ -39,6 +39,14 @@ interface Probes {
       crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
       setPeople(people: RoomPerson[], animate?: boolean): void;
       tileToScreen(t: { x: number; y: number }): { x: number; y: number };
+      wake(): void;
+      scene: {
+        player: { x: number; y: number };
+        inside(x: number, y: number): boolean;
+        passable(x: number, y: number): boolean;
+        route(t: { x: number; y: number }): unknown[] | null;
+        place(t: { x: number; y: number }, dir: string): void;
+      };
     };
     recipe: string;
     people: RoomPerson[];
@@ -110,6 +118,47 @@ async function useHotspot(page: Page, info: TestInfo, id: string, tile: { x: num
   return sheet;
 }
 
+/**
+ * A room's labels read (M6 checklist, "Interiors: crowded rooms on a phone"): every hotspot shows its name; a
+ * person's name shows only within about two tiles of the player (or for whoever they stand by), everyone else
+ * shows an icon; no label lies over a name.
+ */
+async function expectLegibleLabels(page: Page) {
+  await page.waitForTimeout(300);
+  const out = await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    const player = i?.view.scene.player ?? { x: 0, y: 0 };
+    const at = new Map((i?.people ?? []).map((p) => [p.key, p]));
+    const els = [...document.querySelectorAll<HTMLElement>(".interior-stage .hub-label")].filter((e) => e.style.display !== "none" && e.offsetParent !== null);
+    const labels = els.map((e) => {
+      const r = e.getBoundingClientRect();
+      const icon = e.classList.contains("interior-tag-icon");
+      const person = e.dataset.person ?? null;
+      const p = person ? at.get(person) : undefined;
+      return {
+        what: e.dataset.hotspot ?? person ?? "door",
+        name: !icon,
+        spotText: e.dataset.hotspot ? [e.textContent ?? "", e.dataset.name ?? ""] : null,
+        far: p ? Math.max(Math.abs(p.x - player.x), Math.abs(p.y - player.y)) > 2 && !e.classList.contains("hub-person-near") : false,
+        r: { x: r.x, y: r.y, w: r.width, h: r.height },
+      };
+    });
+    const bad: string[] = [];
+    for (const a of labels) {
+      if (a.spotText && a.spotText[0] !== a.spotText[1]) bad.push(`hotspot ${a.what} shows "${a.spotText[0]}"`);
+      if (a.far && a.name) bad.push(`${a.what} named from afar`);
+      for (const b of labels) {
+        if (a === b || !(a.name || b.name)) continue;
+        const o = a.r.x < b.r.x + b.r.w - 0.5 && b.r.x < a.r.x + a.r.w - 0.5 && a.r.y < b.r.y + b.r.h - 0.5 && b.r.y < a.r.y + a.r.h - 0.5;
+        if (o && a.what < b.what) bad.push(`${a.what} over ${b.what}`);
+      }
+    }
+    return { bad, icons: labels.filter((l) => !l.name).length, names: labels.filter((l) => l.name && !l.spotText).length };
+  });
+  expect(out.bad).toEqual([]);
+  return out;
+}
+
 async function leave(page: Page) {
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
@@ -169,6 +218,33 @@ test("the news office and the party office: walked into, their hotspots, the pre
   await inside(page, "party_office");
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["chairs_desk", "canvass_map", "accounts"]));
   await shot(page, info, "party_office");
+  // A crowded room on a phone: hotspots named, names only near the player, an icon for everyone else, nothing over a name.
+  await expectLegibleLabels(page);
+  // Standing beside someone: their name shows.
+  const beside = await page.evaluate(() => {
+    const i = (window as unknown as Probes).__interior;
+    if (!i) return null;
+    const v = i.view;
+    // Someone out on the floor (not behind a desk), more than two tiles from the door: a tile beside them the player can walk to.
+    const door = v.room.door;
+    for (const p of i.people.filter((x) => !x.extra && x.label && x.y >= 3 && Math.max(Math.abs(x.x - door.x), Math.abs(x.y - door.y)) > 3)) {
+      for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1]] as const) {
+        const t = { x: p.x + dx, y: p.y + dy };
+        if (!v.scene.inside(t.x, t.y) || !v.scene.passable(t.x, t.y) || !v.scene.route(t)) continue;
+        v.scene.place(t, "up");
+        v.wake();
+        return p.key;
+      }
+    }
+    return null;
+  });
+  expect(beside, "someone to stand beside").not.toBeNull();
+  const tag = page.locator(`.interior-stage .hub-person-tag[data-person='${beside}']`);
+  await expect(tag).toHaveClass(/hub-person-near/);
+  await expect(tag).not.toHaveClass(/interior-tag-icon/);
+  await expect(tag.locator(".hub-tag-name")).toBeVisible();
+  await expectLegibleLabels(page);
+  await shot(page, info, "party_office-beside");
   const chair = await useHotspot(page, info, "chairs_desk", { x: 5, y: 1 });
   await haveIt(page, chair, "fundraise", "choice.fundraise.day");
   // The accounts: the dip into the funds, with its risk shown before it is chosen.
