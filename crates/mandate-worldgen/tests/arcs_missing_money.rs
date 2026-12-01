@@ -116,10 +116,12 @@ fn a_case_in_the_accounts_raises_the_matter_with_its_own_people() {
         .filter(|o| o.run == r.id)
         .map(|o| o.beat.beat.clone())
         .collect();
-    let first = if r.stage == "signs" {
-        ["payments", "early"]
+    // In the signs, the payments to look over (the early decision follows
+    // a look); at the find, the audit and the auditor.
+    let first: &[&str] = if r.stage == "signs" {
+        &["payments"]
     } else {
-        ["audit", "shows"]
+        &["audit", "shows"]
     };
     for b in first {
         assert!(offered.contains(&b.to_string()), "{b}: {offered:?}");
