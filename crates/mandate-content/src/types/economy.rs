@@ -387,6 +387,10 @@ pub enum TreasuryAct {
     /// A bailout with strings: the tier above takes over `fiscal.bailout`
     /// of the debt, and the next budget is held at `fiscal.bailout_hold`.
     Bailout,
+    /// The thief an inquiry named pays back (STAGED_ARCS §8 item 7):
+    /// `fiscal.audit.recovered` of what the jurisdiction's latest shortfall
+    /// lost returns to its cash, once, where an inquiry found it taken.
+    Recover,
 }
 
 impl TreasuryAct {
@@ -394,6 +398,7 @@ impl TreasuryAct {
         match self {
             TreasuryAct::Sale => "sale",
             TreasuryAct::Bailout => "bailout",
+            TreasuryAct::Recover => "recover",
         }
     }
 }
@@ -472,6 +477,65 @@ pub struct FiscalParams {
     /// the budget (pro rata beyond it), and sets the budget to what
     /// revenue leaves after the debt's paydown: the books balance.
     pub administered_programmes: f64,
+    /// Money missing from the accounts, and the audit that finds it
+    /// (STAGED_ARCS §8 item 7). Absent: it never goes missing.
+    #[serde(default)]
+    pub audit: AuditParams,
+}
+
+/// Money missing from a treasury's accounts (STAGED_ARCS §8 item 7;
+/// `finance::audit`). It goes missing quietly, a real loss the books and
+/// the fiscal ladder carry; the audit at the year's close finds it, or an
+/// inquiry called sooner. Whether it was taken by someone who signed for
+/// it or lost to an error is decided as it goes missing: a theft leaves a
+/// hidden fact about them (DEC-030, DEC-034), an error leaves none. Shares
+/// are of the treasury's yearly budget. Every number is a placeholder
+/// until the M6 tuning pass.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AuditParams {
+    /// The chance in a year that money goes missing from one treasury's
+    /// accounts (drawn each month: a twelfth of it). 0: never.
+    pub chance: f64,
+    /// How much goes missing, [least, most] of the treasury's yearly
+    /// budget: a town's shortfall is a town's sum, a nation's a nation's.
+    pub size: [f64; 2],
+    /// Who signed for it: a holder of a post in the jurisdiction whose
+    /// constitution powers list one of these, the first power someone
+    /// other than the player holds (DEC-098: never an office's name).
+    pub signers: Vec<Power>,
+    /// The chance it was taken rather than lost to an error: this × (1 −
+    /// the signer's integrity)^`integrity_power`.
+    pub theft: f64,
+    pub integrity_power: f64,
+    /// What a theft leaves: an entry of `media.npc_acts` (its hidden
+    /// fact's kind, severity, evidence and discoverers).
+    pub act: String,
+    /// An inquiry reports this many days after it is called,
+    /// [least, most].
+    pub inquiry_days: [u32; 2],
+    /// A shortfall is an open case for this many days after it went
+    /// missing; after, it is closed and conditions no longer read it.
+    pub open_days: u32,
+    /// When an inquiry named a thief, this share of what was taken can be
+    /// recovered to the treasury (`treasury: recover`).
+    pub recovered: f64,
+}
+
+impl Default for AuditParams {
+    fn default() -> Self {
+        AuditParams {
+            chance: 0.0,
+            size: [0.01, 0.03],
+            signers: Vec::new(),
+            theft: 0.0,
+            integrity_power: 1.0,
+            act: String::new(),
+            inquiry_days: [28, 56],
+            open_days: 730,
+            recovered: 0.5,
+        }
+    }
 }
 
 impl Default for FiscalParams {
@@ -499,6 +563,7 @@ impl Default for FiscalParams {
             administered_hold: 0.85,
             administered_debt: 0.5,
             administered_programmes: 0.1,
+            audit: AuditParams::default(),
         }
     }
 }

@@ -581,6 +581,42 @@ pub enum Condition {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         max: Option<f64>,
     },
+    /// A case in the jurisdiction's accounts (finance; STAGED_ARCS §8 item
+    /// 7): money that went missing within the audit's `open_days`, the
+    /// latest such. `found`: the audit (or an inquiry) has found it, or
+    /// (`false`) not yet; `inquiry`: an inquiry has been called; `finding`:
+    /// what the inquiry found (`pending` while none has reported); what
+    /// went missing as a share of a year's budget within [min, max]. A
+    /// field left out always holds. Gives `$missing` (in thousands, whole),
+    /// `$missing_share` (per cent of a year's budget, at least 1), `$found`
+    /// and `$inquiry` (`yes` or `no`) and `$finding` (`pending`, `theft`,
+    /// `error`).
+    Case {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        found: Option<bool>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        inquiry: Option<bool>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        finding: Option<CaseFinding>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f64>,
+    },
+    /// A hidden fact (DEC-030, DEC-034) of this `kind` about the person
+    /// cast in `slot` (a politician): one exists (`is: false`: none does);
+    /// with `out`, one that has come out in public (a story broke about
+    /// it), or (`false`) one still hidden. It reads the facts as they are,
+    /// never what the player knows. Gives `$fact_key`.
+    HiddenFact {
+        #[serde(alias = "role")]
+        slot: String,
+        kind: String,
+        #[serde(default = "yes", skip_serializing_if = "is_yes")]
+        is: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        out: Option<bool>,
+    },
     /// One party holds (or, `is: false`, none holds) more than half of the
     /// posts for the jurisdiction whose constitution lists this power; with
     /// `share`, at least that share of them (0.6: a majority with a seat
@@ -781,6 +817,28 @@ impl PlantState {
     }
 }
 
+/// What an inquiry into a case in the accounts found (`case`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum CaseFinding {
+    /// No inquiry has reported yet.
+    Pending,
+    /// The money was taken.
+    Theft,
+    /// The money was lost to an error.
+    Error,
+}
+
+impl CaseFinding {
+    pub fn key(self) -> &'static str {
+        match self {
+            CaseFinding::Pending => "pending",
+            CaseFinding::Theft => "theft",
+            CaseFinding::Error => "error",
+        }
+    }
+}
+
 /// Water a town or neighbourhood can have.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -940,6 +998,8 @@ impl Condition {
             C::BudgetYear { .. } => "budget_year",
             C::BudgetBalance { .. } => "budget_balance",
             C::Fiscal { .. } => "fiscal",
+            C::Case { .. } => "case",
+            C::HiddenFact { .. } => "hidden_fact",
             C::Housing { .. } => "housing",
             C::BodyMajority { .. } => "body_majority",
             C::BodySupport { .. } => "body_support",
@@ -1023,6 +1083,7 @@ impl Condition {
             | C::Met { .. }
             | C::Familiar { .. }
             | C::SponsorsBill { .. }
+            | C::HiddenFact { .. }
             | C::IsBroker { .. }
             | C::IsRival { .. } => n.slot = true,
             C::PartyLineAgainstWard { .. } | C::CanVote { .. } => {
@@ -1109,6 +1170,7 @@ impl Condition {
             | C::Met { slot, .. }
             | C::Familiar { slot, .. }
             | C::SponsorsBill { slot }
+            | C::HiddenFact { slot, .. }
             | C::IsBroker { slot, .. }
             | C::IsRival { slot, .. }
             | C::PartyLineAgainstWard { slot }
@@ -1166,6 +1228,8 @@ impl Condition {
             C::Recovered { .. } => set(&["homes", "repaired"]),
             C::BudgetBalance { .. } => set(&["books", "gap"]),
             C::Fiscal { .. } => set(&["step", "debt", "spread", "rate", "cut", "laws"]),
+            C::Case { .. } => set(&["missing", "missing_share", "found", "inquiry", "finding"]),
+            C::HiddenFact { is: true, .. } => set(&["fact_key"]),
             C::Housing { .. } => set(&["vacancy", "empty", "arrivals"]),
             C::Investment { .. } => set(&["invest_jobs", "invest_share"]),
             C::WorksOpened { .. } => set(&["opened_jobs"]),
@@ -1952,6 +2016,19 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 && a > b
             {
                 err(issues, "fiscal: `from` is a step at or below `to`".into());
+            }
+        }
+        C::Case { min, max, .. } => {
+            if min.is_some() || max.is_some() {
+                range(owner, "case", min, max, 0.0, 1.0, issues);
+            }
+        }
+        C::HiddenFact { kind, .. } => {
+            if !crate::media::hidden_kinds(b).contains(kind) {
+                err(
+                    issues,
+                    format!("hidden_fact: no act or option leaves a hidden fact of kind `{kind}`"),
+                );
             }
         }
         C::Housing {

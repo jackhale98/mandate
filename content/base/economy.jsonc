@@ -72,6 +72,21 @@
       "administered_hold": 0.85,            // an administrator holds each budget at this
       "administered_debt": 0.5,             // and takes over this share of the debt
       "administered_programmes": 0.1,       // and funds programmes only up to this share of the budget
+      // Money missing from the accounts (STAGED_ARCS §8 item 7): it goes
+      // quietly (a real loss), the audit finds it as the year closes, and
+      // whoever signed for it took it or lost it to an error, decided as
+      // it goes (a theft is the hidden fact `act` leaves).
+      "audit": {
+        "chance": 0.05,                     // a year, for each treasury (drawn monthly)
+        "size": [0.01, 0.04],               // of the year's budget
+        "signers": ["propose_budget", "approve_budget"],  // who signs: the first power someone else holds
+        "theft": 0.9,                       // taken, not an error: × (1 − integrity)^integrity_power
+        "integrity_power": 1.0,
+        "act": "embezzle",                  // media.npc_acts: what a theft leaves
+        "inquiry_days": [21, 42],           // an inquiry reports after
+        "open_days": 540,                   // a case is open this long after the money went
+        "recovered": 0.5,                   // a named thief pays back this share
+      },
     },
     // A law's ledger (audit fix 5): direct counts are exact; "added" entries
     // are the direct count × these coefficients, the same for every template

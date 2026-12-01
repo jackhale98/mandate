@@ -36,6 +36,57 @@ use std::collections::BTreeMap;
 pub use director::{daily, weekly};
 pub use resolve::{answer, resolve_due};
 
+/// Narrative domain, Director phase, daily: what another domain asked to
+/// be recorded as done out of sight (`Effect::Hide`: a theft from the
+/// accounts, `finance::audit`), each a hidden fact about its subject with
+/// its fate settled now, as an NPC's own act is (`media::hide`). Only in
+/// play, while outlets exist, as NPCs' temptations are; otherwise nothing
+/// is recorded.
+pub fn hidden_acts(
+    n: &mut NarrativeState,
+    r: &crate::scheduler::Reads<'_>,
+    out: &mut crate::scheduler::Outs<'_>,
+) {
+    use crate::scheduler::Effect;
+    let asked = out.take(|e| matches!(e, Effect::Hide { .. }));
+    if asked.is_empty() || !r.media().active || r.player.is_none() {
+        return;
+    }
+    for q in asked {
+        let Effect::Hide { act, subject } = q.effect else {
+            continue;
+        };
+        let Some(def) = r.content.media.npc_acts.get(&act) else {
+            continue;
+        };
+        let h = crate::media::fact(
+            r.meta.seed,
+            r.date,
+            r.media(),
+            r.politics(),
+            r.content,
+            &def.hidden,
+            subject,
+            Vec::new(),
+            q.cause,
+            n.next_hidden,
+        );
+        n.hide(h);
+    }
+}
+
+/// The latest hidden fact of a kind about a politician (DEC-034).
+pub fn hidden_about<'a>(
+    n: &'a NarrativeState,
+    subject: crate::politics::PoliticianId,
+    kind: &str,
+) -> Option<&'a HiddenFact> {
+    n.hidden
+        .iter()
+        .rev()
+        .find(|h| h.subject == Some(subject) && h.kind == kind)
+}
+
 define_id!(
     /// A decision the director spotlighted (never reused).
     DecisionId

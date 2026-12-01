@@ -12,6 +12,7 @@ use mandate_content::EconomyParams;
 use mandate_core::Money;
 use serde::{Deserialize, Serialize};
 
+pub mod audit;
 mod ladder;
 pub use ladder::{TreasuryChange, extra_spread, hole_line, step_of};
 use ladder::{budget_news, culprits_of, ladder};
@@ -177,6 +178,17 @@ pub enum FiscalNews {
     Bailout,
     /// It could not pay: the tier above took it over.
     Administered,
+    /// Money found missing from its accounts (`audit`): by the audit as
+    /// the budget year turned, or by an inquiry.
+    Missing,
+    /// An inquiry was called into the money missing.
+    Inquiry,
+    /// The inquiry found the money was taken.
+    Taken,
+    /// The inquiry found the money was lost to an error.
+    Error,
+    /// Part of what was taken was recovered.
+    Recovered,
 }
 
 impl FiscalNews {
@@ -188,6 +200,11 @@ impl FiscalNews {
             FiscalNews::Sale => "sale",
             FiscalNews::Bailout => "bailout",
             FiscalNews::Administered => "administered",
+            FiscalNews::Missing => "missing",
+            FiscalNews::Inquiry => "inquiry",
+            FiscalNews::Taken => "taken",
+            FiscalNews::Error => "error",
+            FiscalNews::Recovered => "recovered",
         }
     }
 }
@@ -310,6 +327,17 @@ pub struct FinanceState {
     /// National mean wage and population at initialisation (budget indexation).
     pub base_mean_wage: f64,
     pub base_population: f64,
+    /// Money missing from the accounts (`audit`): the cases, oldest
+    /// first, and the next case's id. Not written while none has gone
+    /// missing.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cases: Vec<audit::Shortfall>,
+    #[serde(default, skip_serializing_if = "is_zero_u32")]
+    pub next_case: u32,
+}
+
+fn is_zero_u32(v: &u32) -> bool {
+    *v == 0
 }
 
 impl FinanceState {
@@ -470,6 +498,8 @@ pub fn init(
                 .sum::<f64>()
                 .max(1.0),
         base_population: total_pop,
+        cases: Vec::new(),
+        next_case: 0,
     }
 }
 
@@ -609,6 +639,9 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
         }
     }
 
+    // Money may go missing from the accounts (a real loss, settled below
+    // with the month's bills).
+    audit::monthly(fin, r, out);
     let borrowing = &r.content.economy.borrowing;
     let all = fin
         .local
@@ -739,8 +772,16 @@ pub fn vote_budget(
 /// (a disaster's bill, an asset sold, a bailout), other domains asked for.
 pub fn effects(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     use crate::scheduler::Effect;
-    for q in out.take(|e| matches!(e, Effect::Budget { .. } | Effect::Treasury { .. })) {
+    for q in out.take(|e| {
+        matches!(
+            e,
+            Effect::Budget { .. } | Effect::Treasury { .. } | Effect::Inquiry { .. }
+        )
+    }) {
         match q.effect {
+            Effect::Inquiry { at } => {
+                audit::inquire(fin, out.events, r.content, r.meta.seed, r.date, at, q.cause);
+            }
             Effect::Budget {
                 at,
                 category,
@@ -784,6 +825,9 @@ pub fn spread(b: &mandate_content::BorrowingParams, t: &Treasury) -> f64 {
 /// services stay constant in real terms. Local budgets also respond to their
 /// own revenue; the national budget has a mild debt brake.
 pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    // The audit closes the year's books: what went missing and was not
+    // found sooner is found now.
+    audit::year_close(fin, r, out);
     let year = r.date.calendar().year.saturating_sub(1);
     let econ = r.economy();
     let gdp = econ.national.gdp;

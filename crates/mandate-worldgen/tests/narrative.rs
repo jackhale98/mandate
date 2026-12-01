@@ -501,6 +501,13 @@ fn endogenous(e: &Engine) -> serde_json::Value {
             }
         }
     }
+    // So does a case of money missing from the accounts (its latest news);
+    // the case itself (what went, when, who signed, what was found) stays.
+    if let Some(cases) = finance.get_mut("cases").and_then(|x| x.as_array_mut()) {
+        for c in cases {
+            c["event"] = serde_json::Value::Null;
+        }
+    }
     // What the player knows (DEC-091) is what the spotlight shows them, not
     // an outcome: a decision that opens names its cast (`heard`). Nothing
     // reads the ledger for outcomes (K3); K4's terms must keep this so.

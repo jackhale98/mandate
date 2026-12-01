@@ -1,0 +1,325 @@
+// The missing money (STAGED_ARCS §8 item 7): the audit finds the accounts
+// short, someone signed for the payments, and nobody knows whether it was
+// taken or lost to an error until an inquiry reports. Whoever accuses
+// first can be wrong in print.
+//
+// Raised by finance (`case`, `finance::audit`): money went missing from
+// the jurisdiction's accounts, a real loss the books and the fiscal ladder
+// carry, and the audit finds it as the budget year turns (or an inquiry
+// finds it sooner). Whether the official who signed for it (`suspect`, a
+// holder of a post whose powers reach the accounts; never the player) took
+// it was decided as it went missing: a theft is a hidden fact about them
+// (`hidden_fact`, kind `theft`), an error leaves none. Nothing a player
+// picks decides which; the edges read the case and the fact.
+//
+// The arc is a matter of who answers for it, so its kind is `politics`
+// (the budget kind already holds the budget round, the fiscal hole and the
+// hall on the cuts list; politics held two).
+//
+// Levers across systems: ask the auditor (talk), call an inquiry (finance:
+// `inquiry`), name the suspect in print (the media: `expose`, which also
+// forces an inquiry), keep it quiet (a hidden fact about the player), make
+// the money good from next year's office costs if the room goes along
+// (finance: `budget`), and the thief named pays part of it back
+// (`treasury: recover`).
+//
+// Marks: `noticed` (the payments looked at before the audit), `read` (the
+// audit read), `asked` (the auditor said what it shows), `heard_out` (the
+// suspect said their piece), `inquiry` (the player called an inquiry),
+// `accused` (the player named the suspect in print), `covered` (kept
+// quiet), `repaid` (made good from next year's office costs, voted),
+// `their_inquiry` (the auditor called one), `dug` (the paper found it),
+// `faced` (the player took the questions at the hall), `left` (the
+// payments left to the audit when they could have been checked),
+// `settled` (the suspect says it is settled, with the file closed).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.missing_money", "title_key": "arc-missing", "kind": "politics", "themes": ["scheme"],
+      // A town's matter: the hall and the neighbourhood are a town's.
+      "tiers": ["local"], "cooldown_days": 730,
+      // A case nobody has inquired into, found by the audit or soon to be
+      // (the budget year turns within four months).
+      "raise": [
+        { "type": "case", "finding": "pending", "inquiry": false },
+        { "type": "any", "of": [ { "type": "case", "found": true }, { "type": "budget_year", "max": 120 } ] } ],
+      "roles": [
+        { "id": "suspect", "cast": { "type": "suspect" } },
+        { "id": "auditor", "cast": { "type": "post", "power": "approve_budget", "party": "other" } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["town_hall"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "journalist", "optional": true, "cast": { "type": "occupation",
+            "occupations": ["occupation.journalist", "occupation.editor"] } },
+      ],
+      "facts": [ { "type": "case" } ],
+      "sides": { "ally": "auditor", "opponent": "suspect" },
+      "heat": { "start": 0.1 },
+      "frame": { "picture": { "role": "hall", "caption_key": "pitch-missing-money-picture" },
+                 "pitch_key": "pitch-missing-money", "standfirst_key": "pitch-missing-money-standfirst" },
+      "stages": [
+        // The signs: payments out of the accounts nobody can match, before
+        // the audit. Looking now is quiet: the payments at the hall, and
+        // the auditor can be asked to look before the year closes.
+        { "id": "signs", "key": "arc-missing-signs", "hidden": true, "rise": 0.01,
+          "beats": [
+            { "id": "talk", "type": "heard", "line": "overheard.missing_money.signs" },
+            { "id": "payments", "type": "visit", "at": "hall", "time": "half", "sets": "noticed",
+              "verb_key": "visit-arc-missing-payments", "outcome_key": "outcome-arc-missing-payments",
+              "effects": [ { "type": "learn", "role": "suspect", "level": "known" } ] },
+            // Once the payments are seen: have them checked now (an
+            // inquiry before the audit), or leave it to the audit.
+            { "id": "early", "type": "decision", "dilemma": "dilemma.missing_money_early", "weight": "significant",
+              "when": [ { "type": "arc_mark", "mark": "noticed" } ],
+              "on": {
+                "check": { "sets": "inquiry", "effects": [ { "type": "inquiry" } ] },
+                "leave": { "sets": "left" } } },
+          ],
+          "next": [
+            // Checked early: the inquiry is under way before the audit.
+            { "to": "inquiry", "when": [ { "type": "arc_mark", "mark": "inquiry" }, { "type": "case", "inquiry": true } ] },
+            { "to": "find", "when": [ { "type": "case", "found": true } ] },
+            { "to": "find", "after_days": 130 } ] },
+
+        // The break: the audit has found the accounts short, and the
+        // suspect's signature is on the payments.
+        { "id": "find", "key": "arc-missing-find", "rise": 0.03, "clock": { "days": [21, 35] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-missing-find" },
+            { "id": "talk", "type": "heard", "line": "overheard.missing_money.find" },
+            { "id": "audit", "type": "visit", "at": "hall", "time": "half", "sets": "read",
+              "verb_key": "visit-arc-missing-audit", "outcome_key": "outcome-arc-missing-audit",
+              "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+            // What the audit shows, to someone who has read it or whom the
+            // auditor thinks well of.
+            { "id": "shows", "type": "talk", "with": "auditor",
+              "choice": { "label_key": "talk-arc-missing-shows", "say_key": "talk-arc-missing-shows-say",
+                "replies": [
+                  { "key": "talk-arc-missing-shows-yes", "agrees": true, "sets": "asked",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "read" },
+                      { "type": "trust", "slot": "speaker", "min": 0.4 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "auditor", "level": "detailed" } ] },
+                  { "key": "talk-arc-missing-shows-no" } ] } },
+            // The suspect's side, to anyone who asks.
+            { "id": "side", "type": "talk", "with": "suspect", "sets": "heard_out",
+              "effects": [ { "type": "opinion", "role": "suspect", "delta": 3 } ],
+              "choice": { "label_key": "talk-arc-missing-side", "say_key": "talk-arc-missing-side-say",
+                "replies": [ { "key": "talk-arc-missing-side-yes", "agrees": true } ] } },
+            // Make the money good from next year's office costs, if the
+            // room goes along: the hole closes, the question stays.
+            { "id": "repay", "type": "talk", "with": "auditor",
+              "choice": { "label_key": "talk-arc-missing-repay", "say_key": "talk-arc-missing-repay-say",
+                "replies": [
+                  { "key": "talk-arc-missing-repay-yes", "agrees": true, "sets": "repaid",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 0.97, "category": "administration" } ] },
+                  { "key": "talk-arc-missing-repay-no" } ] } },
+          ],
+          "next": [
+            { "to": "inquiry", "when": [ { "type": "case", "inquiry": true } ] },
+            { "to": "answer", "when": [ { "type": "arc_mark", "mark": "asked" }, { "type": "arc_mark", "mark": "heard_out" } ] },
+            { "to": "answer", "clock_within_days": 0 } ] },
+
+        // The turn: the player answers. Left alone, the auditor may call
+        // an inquiry, the paper may find what there is to find, and the
+        // town decides who said nothing.
+        { "id": "answer", "key": "arc-missing-answer", "climax": true, "rise": 0.03, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "choose", "type": "decision", "dilemma": "dilemma.missing_money", "weight": "climax",
+              "when": [ { "type": "office", "posts": ["any"] } ],
+              "on": {
+                "inquiry": { "sets": "inquiry", "heat": -0.1, "effects": [ { "type": "inquiry" } ] },
+                "accuse": { "sets": "accused", "heat": 0.1, "effects": [
+                  { "type": "expose", "role": "suspect", "kind": "theft" },
+                  { "type": "inquiry" } ] },
+                "cover": { "sets": "covered", "heat": -0.05 },
+                "lapse": { "heat": 0.05 } } },
+            // Face the hall: take the questions about the money in public.
+            { "id": "questions", "type": "visit", "at": "hall", "time": "half", "sets": "faced", "relief": 0.05,
+              "verb_key": "visit-arc-missing-questions", "outcome_key": "outcome-arc-missing-questions",
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.005 } ] },
+            // Nobody has answered: the auditor calls one.
+            { "id": "call", "type": "move", "actor": "auditor", "weight": 0.3, "sets": "their_inquiry",
+              "line_key": "skip-item-arc-missing-call",
+              "when": [ { "type": "arc_days", "min": 21 }, { "type": "case", "inquiry": false },
+                { "type": "arc_mark", "mark": "covered", "is": false }, { "type": "arc_mark", "mark": "repaid", "is": false } ],
+              "effects": [ { "type": "inquiry" } ] },
+            // The paper digs, where there is something to find.
+            { "id": "dig", "type": "move", "actor": "journalist", "weight": 0.1, "sets": "dug",
+              "line_key": "skip-item-arc-missing-dig",
+              "when": [ { "type": "arc_days", "min": 21 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
+              "effects": [ { "type": "expose", "role": "suspect", "kind": "theft", "by": "journalist" }, { "type": "heat", "delta": 0.1 } ] },
+            { "id": "denies", "type": "move", "actor": "suspect", "weight": 0.3,
+              "line_key": "skip-item-arc-missing-denies",
+              "when": [ { "type": "arc_days", "min": 7 } ],
+              "effects": [ { "type": "heat", "delta": 0.05 } ] },
+          ],
+          "next": [
+            { "to": "leaked", "when": [ { "type": "arc_mark", "mark": "covered" },
+              { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": true } ] },
+            { "to": "named", "when": [ { "type": "arc_mark", "mark": "accused" },
+              { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": true } ] },
+            { "to": "blamed", "when": [ { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": true } ] },
+            { "to": "inquiry", "when": [ { "type": "case", "inquiry": true } ] },
+            { "to": "quiet", "when": [ { "type": "arc_mark", "mark": "covered" } ] },
+            // Made good and nothing asked: it goes quiet at the clock.
+            { "to": "quiet", "clock_within_days": 0, "when": [ { "type": "arc_mark", "mark": "repaid" } ] },
+            { "to": "blamed", "clock_within_days": 0 } ] },
+
+        // The inquiry is looking at the payments; it reports in weeks.
+        { "id": "inquiry", "key": "arc-missing-inquiry", "rise": 0.02,
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-missing-inquiry" },
+            { "id": "stands", "type": "talk", "with": "auditor",
+              "choice": { "label_key": "talk-arc-missing-stands", "say_key": "talk-arc-missing-stands-say",
+                "replies": [ { "key": "talk-arc-missing-stands-yes", "agrees": true,
+                  "effects": [ { "type": "opinion", "role": "auditor", "delta": 2 } ] } ] } },
+            { "id": "dig", "type": "move", "actor": "journalist", "weight": 0.15, "sets": "dug",
+              "line_key": "skip-item-arc-missing-dig",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
+              "effects": [ { "type": "expose", "role": "suspect", "kind": "theft", "by": "journalist" } ] },
+          ],
+          "next": [
+            { "to": "named", "when": [ { "type": "case", "finding": "theft" }, { "type": "any", "of": [
+              { "type": "arc_mark", "mark": "inquiry" }, { "type": "arc_mark", "mark": "accused" } ] } ] },
+            { "to": "blamed", "when": [ { "type": "case", "finding": "theft" } ] },
+            { "to": "blamed", "when": [ { "type": "case", "finding": "error" }, { "type": "arc_mark", "mark": "accused" } ] },
+            { "to": "owned", "when": [ { "type": "case", "finding": "error" }, { "type": "arc_mark", "mark": "inquiry" } ] },
+            { "to": "blamed", "when": [ { "type": "case", "finding": "error" } ] },
+            { "to": "blamed", "after_days": 90 } ] },
+
+        // Kept quiet, or made good without a question asked: it waits to
+        // be found, or forgotten.
+        { "id": "quiet", "key": "arc-missing-quiet", "clock": { "days": [120, 180] },
+          "beats": [
+            { "id": "dig", "type": "move", "actor": "journalist", "weight": 0.15, "sets": "dug",
+              "line_key": "skip-item-arc-missing-dig",
+              "when": [ { "type": "arc_days", "min": 28 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
+              "effects": [ { "type": "expose", "role": "suspect", "kind": "theft", "by": "journalist" } ] },
+            // Settled with the suspect: the matter closes sooner, if
+            // nothing comes out first.
+            { "id": "thanks", "type": "talk", "with": "suspect", "when": [ { "type": "arc_mark", "mark": "covered" } ],
+              "choice": { "label_key": "talk-arc-missing-thanks", "say_key": "talk-arc-missing-thanks-say",
+                "replies": [ { "key": "talk-arc-missing-thanks-yes", "agrees": true, "sets": "settled",
+                  "effects": [ { "type": "opinion", "role": "suspect", "delta": 3 } ] } ] } },
+          ],
+          "next": [
+            { "to": "leaked", "when": [ { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": true } ] },
+            { "to": "buried", "after_days": 90, "when": [ { "type": "arc_mark", "mark": "settled" } ] },
+            { "to": "buried", "clock_within_days": 0 } ] },
+
+        // The inquiry named the thief, and part of the money comes back.
+        { "id": "named", "key": "arc-missing-named",
+          "exit": { "headline_key": "headline-arc-missing-named", "legacy_key": "legacy-arc-missing-named", "effects": [
+            { "type": "treasury", "act": "recover" },
+            { "type": "standing", "delta": 3 },
+            { "type": "record", "delta": 0.03 },
+            { "type": "approval", "area": "hood", "delta": 0.01 },
+            { "type": "opinion", "role": "suspect", "delta": -15, "memory": "stood_against_me" },
+            { "when": [ { "type": "arc_mark", "mark": "asked" } ], "type": "opinion", "role": "auditor", "delta": 5, "memory": "stood_with_me" } ] } },
+        // An honest error, owned: the inquiry found the books wrong, not a
+        // thief, and the player had asked for it.
+        { "id": "owned", "key": "arc-missing-owned",
+          "exit": { "headline_key": "headline-arc-missing-owned", "legacy_key": "legacy-arc-missing-owned", "effects": [
+            { "type": "standing", "delta": 2 },
+            { "type": "record", "delta": 0.02 },
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "type": "opinion", "role": "suspect", "delta": 8, "memory": "stood_with_me" } ] } },
+        // Kept quiet, and it came out anyway.
+        { "id": "leaked", "key": "arc-missing-leaked",
+          "exit": { "headline_key": "headline-arc-missing-leaked", "legacy_key": "legacy-arc-missing-leaked", "effects": [
+            { "type": "standing", "delta": -5 },
+            { "type": "record", "delta": -0.02 },
+            { "type": "approval", "area": "hood", "delta": -0.02 },
+            { "type": "opinion", "role": "auditor", "delta": -6, "memory": "stood_against_me" },
+            { "when": [ { "type": "arc_mark", "mark": "dug" } ], "type": "standing", "delta": -1 } ] } },
+        // The player is blamed: they said nothing, someone else asked, or
+        // they named someone the books then cleared.
+        { "id": "blamed", "key": "arc-missing-blamed",
+          "exit": { "headline_key": "headline-arc-missing-blamed", "effects": [
+            { "type": "standing", "delta": -2 },
+            { "type": "approval", "area": "hood", "delta": -0.015 },
+            { "when": [ { "type": "arc_mark", "mark": "accused" } ], "type": "standing", "delta": -2 },
+            { "when": [ { "type": "arc_mark", "mark": "accused" } ], "type": "opinion", "role": "suspect", "delta": -10, "memory": "stood_against_me" },
+            { "when": [ { "type": "arc_mark", "mark": "their_inquiry" } ], "type": "opinion", "role": "auditor", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 },
+            { "when": [ { "type": "arc_mark", "mark": "left" } ], "type": "opinion", "role": "auditor", "delta": -2 } ] } },
+        // Kept quiet or made good, and never found out.
+        { "id": "buried", "key": "arc-missing-buried",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "repaid" } ], "type": "record", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "covered" } ], "type": "favour", "role": "suspect", "owed_to_player": true } ] } },
+      ],
+    },
+  ],
+
+  // The arc's decisions: never spotlit on their own; the run asks for them.
+  "dilemmas": [
+    {
+      "id": "dilemma.missing_money_early", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-missing-money-early", "situation_key": "dilemma-missing-money-early-situation",
+      "roles": [
+        { "id": "suspect", "cast": { "type": "colleague" } },
+        { "id": "auditor", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0,
+      "options": [
+        { "id": "check", "label_key": "dilemma-missing-money-early-check", "aftermath_key": "dilemma-missing-money-early-check-after",
+          "effects": [
+            { "type": "opinion", "role": "auditor", "delta": 3 },
+            { "type": "opinion", "role": "suspect", "delta": -2 } ] },
+        { "id": "leave", "label_key": "dilemma-missing-money-early-leave", "aftermath_key": "dilemma-missing-money-early-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "suspect", "delta": 3 },
+            { "type": "opinion", "role": "auditor", "delta": -1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-missing-money-early-lapse", "aftermath_key": "dilemma-missing-money-early-lapse-after",
+          "effects": [ { "type": "opinion", "role": "auditor", "delta": -2 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    {
+      "id": "dilemma.missing_money", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-missing-money", "situation_key": "dilemma-missing-money-situation",
+      "roles": [
+        { "id": "suspect", "cast": { "type": "colleague" } },
+        { "id": "auditor", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.missing_money",
+      "options": [
+        { "id": "inquiry", "label_key": "dilemma-missing-money-inquiry", "aftermath_key": "dilemma-missing-money-inquiry-after",
+          "effects": [
+            { "type": "opinion", "role": "auditor", "delta": 6 },
+            { "type": "opinion", "role": "suspect", "delta": -2 } ] },
+        { "id": "accuse", "label_key": "dilemma-missing-money-accuse", "aftermath_key": "dilemma-missing-money-accuse-after",
+          "effects": [
+            { "type": "standing", "delta": 1 },
+            { "type": "opinion", "role": "suspect", "delta": -6, "memory": "stood_against_me" } ] },
+        // Borderline: the case goes in a drawer (DEC-034).
+        { "id": "cover", "label_key": "dilemma-missing-money-cover", "aftermath_key": "dilemma-missing-money-cover-after",
+          "effects": [
+            { "type": "opinion", "role": "suspect", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "auditor", "delta": -6 },
+            { "type": "hidden", "kind": "covered_up", "severity": "misconduct", "evidence": 0.45, "with_role": "suspect" } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-missing-money-lapse", "aftermath_key": "dilemma-missing-money-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "auditor", "delta": -4, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.missing_money", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "auditor", "line": "scene-missing-money-auditor" } ] },
+  ],
+
+  // Heard near the hall while the matter is open.
+  "overheard": [
+    { "id": "overheard.missing_money.signs", "key": "heard-missing-signs", "weight": 1.2,
+      "when": [ { "type": "arc", "arc": "arc.missing_money", "stages": ["signs"], "here": "hood" } ] },
+    { "id": "overheard.missing_money.find", "key": "heard-missing-find", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.missing_money", "stages": ["find", "answer", "inquiry"], "here": "hood" } ] },
+  ],
+}

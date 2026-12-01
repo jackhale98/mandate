@@ -969,6 +969,11 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                 FiscalNews::Sale => "event-fiscal-sale",
                 FiscalNews::Bailout => "event-fiscal-bailout",
                 FiscalNews::Administered => "event-fiscal-administered",
+                FiscalNews::Missing => "event-fiscal-missing",
+                FiscalNews::Inquiry => "event-fiscal-inquiry",
+                FiscalNews::Taken => "event-fiscal-taken",
+                FiscalNews::Error => "event-fiscal-error",
+                FiscalNews::Recovered => "event-fiscal-recovered",
             }
         }
         EventKind::NationalBudget {

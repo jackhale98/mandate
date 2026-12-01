@@ -1544,6 +1544,146 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             seen.insert(k.into());
         }
     }
+    // --- Money missing from the accounts (STAGED_ARCS §8 item 7): `case`
+    // (the jurisdiction's open case, finance's) and `hidden_fact` (a fact
+    // of a kind about a cast person, the truth, never the ledger).
+    {
+        use mandate_sim::finance::audit;
+        let mut w4 = world();
+        let content = w4.e.content_arc();
+        let at = Jurisdiction::town(w4.town);
+        let held = |e: &Engine, s: &str, cast: &[CastEntry]| {
+            let st = e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let mut cx = Ctx::new(&v, Some(st), Some(at));
+            cx.cast = cast;
+            let mut a = Args::new();
+            (condition::holds(&cx, &parse(s), &mut a), a)
+        };
+        assert!(!held(&w4.e, r#"{ "type": "case" }"#, &[]).0, "no case yet");
+        let c2 = content.clone();
+        w4.e.setup(|st| {
+            audit::plant(st, &c2, at, Some(true)).unwrap();
+        });
+        let st = w4.e.state();
+        let case = audit::case_at(&st.finance, &content, at, st.calendar.date)
+            .unwrap()
+            .clone();
+        let (ok, a) = held(&w4.e, r#"{ "type": "case" }"#, &[]);
+        assert!(
+            ok && a["found"] == "no" && a["inquiry"] == "no" && a["finding"] == "pending",
+            "{a:?}"
+        );
+        assert_eq!(
+            a["missing_share"],
+            ((case.share * 100.0).round().max(1.0) as u64).to_string()
+        );
+        assert!(a["missing"].parse::<u64>().unwrap() >= 1);
+        let has = |e: &Engine, s: &str| held(e, s, &[]).0;
+        assert!(!has(&w4.e, r#"{ "type": "case", "found": true }"#));
+        assert!(has(
+            &w4.e,
+            r#"{ "type": "case", "found": false, "finding": "pending" }"#
+        ));
+        assert!(!has(&w4.e, r#"{ "type": "case", "finding": "theft" }"#));
+        assert!(has(
+            &w4.e,
+            &format!(
+                r#"{{ "type": "case", "min": {}, "max": {} }}"#,
+                case.share - 1e-9,
+                case.share + 1e-9
+            )
+        ));
+        assert!(!has(&w4.e, r#"{ "type": "case", "min": 0.5 }"#));
+        // An inquiry finds it, and is called.
+        w4.e.setup(|st| {
+            let (seed, today) = (st.meta.seed, st.calendar.date);
+            audit::inquire(
+                &mut st.finance,
+                &mut st.events,
+                &c2,
+                seed,
+                today,
+                at,
+                mandate_sim::spine::Cause::Lab,
+            )
+            .unwrap();
+        });
+        assert!(has(
+            &w4.e,
+            r#"{ "type": "case", "found": true, "inquiry": true }"#
+        ));
+        // The case is the town's: the region's and the nation's accounts
+        // have none.
+        let region = w4.e.state().world.municipalities[w4.town.index()].region;
+        for j in [Jurisdiction::Region { id: region }, Jurisdiction::Nation] {
+            let st = w4.e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let cx = Ctx::new(&v, Some(st), Some(j));
+            assert!(!condition::holds(
+                &cx,
+                &parse(r#"{ "type": "case" }"#),
+                &mut Args::new()
+            ));
+        }
+        // `hidden_fact`: the theft left a fact about whoever signed.
+        let st = w4.e.state().clone();
+        let signed = case.signed.expect("someone signed for it");
+        let who = st.politics.get(signed).unwrap().character;
+        let cast = vec![CastEntry {
+            role: "who".into(),
+            actor: Actor::Person { id: who },
+        }];
+        let fact = |e: &Engine, s: &str| held(e, s, &cast);
+        let (ok, a) = fact(
+            &w4.e,
+            r#"{ "type": "hidden_fact", "slot": "who", "kind": "theft" }"#,
+        );
+        assert!(ok && a["fact_key"] == "fact-theft", "{a:?}");
+        let theft = |e: &Engine, more: &str| {
+            fact(
+                e,
+                &format!(r#"{{ "type": "hidden_fact", "slot": "who", "kind": "theft"{more} }}"#),
+            )
+            .0
+        };
+        assert!(theft(&w4.e, r#", "out": false"#));
+        assert!(!theft(&w4.e, r#", "out": true"#));
+        assert!(!theft(&w4.e, r#", "is": false"#));
+        assert!(
+            !fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe" }"#
+            )
+            .0
+        );
+        assert!(
+            fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe", "is": false }"#
+            )
+            .0
+        );
+        assert!(
+            !fact(
+                &w4.e,
+                r#"{ "type": "hidden_fact", "slot": "nobody", "kind": "theft" }"#
+            )
+            .0
+        );
+        let h = audit::theft_fact(&st.narrative, &content, &case)
+            .unwrap()
+            .id;
+        w4.e.setup(|st| {
+            st.media.discovered.insert(h);
+        });
+        assert!(theft(&w4.e, r#", "out": true"#));
+        for k in ["case", "hidden_fact"] {
+            seen.insert(k.into());
+        }
+    }
     // Every variant was evaluated.
     let missing: Vec<String> = every_variant().difference(&seen).cloned().collect();
     assert!(missing.is_empty(), "not evaluated: {missing:?}");

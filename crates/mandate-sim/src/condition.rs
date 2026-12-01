@@ -1324,6 +1324,68 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             args.insert("laws".into(), t.strain.culprits.len().to_string());
             true
         }
+        C::Case {
+            found,
+            inquiry,
+            finding,
+            min,
+            max,
+        } => {
+            let Some(at) = cx.at else { return false };
+            let Some(c) = crate::finance::audit::case_at(v.r.finance(), content, at, today) else {
+                return false;
+            };
+            let got = c.finding.unwrap_or(mandate_content::CaseFinding::Pending);
+            if found.is_some_and(|x| x != c.found.is_some())
+                || inquiry.is_some_and(|x| x != c.inquiry.is_some())
+                || finding.is_some_and(|x| x != got)
+                || !in_range(c.share, *min, *max)
+            {
+                return false;
+            }
+            let yes = |b: bool| if b { "yes" } else { "no" }.to_string();
+            args.insert(
+                "missing".into(),
+                ((c.amount.units() as f64 / 1000.0).round().max(1.0) as u64).to_string(),
+            );
+            args.insert(
+                "missing_share".into(),
+                ((c.share * 100.0).round().max(1.0) as u64).to_string(),
+            );
+            args.insert("found".into(), yes(c.found.is_some()));
+            args.insert("inquiry".into(), yes(c.inquiry.is_some()));
+            args.insert("finding".into(), got.key().into());
+            true
+        }
+        C::HiddenFact {
+            slot,
+            kind,
+            is,
+            out,
+        } => {
+            let subject = cx
+                .person(slot)
+                .and_then(|c| pol.characters.get(c))
+                .and_then(|c| c.politician);
+            let media = v.r.media();
+            let found = subject.is_some_and(|p| {
+                v.r.narrative()
+                    .hidden
+                    .iter()
+                    .filter(|h| h.subject == Some(p) && &h.kind == kind)
+                    .any(|h| out.is_none_or(|o| o == media.is_out(h.id)))
+            });
+            if found != *is {
+                return false;
+            }
+            if *is {
+                args.insert(
+                    "fact_key".into(),
+                    format!("fact-{}", kind.replace('_', "-")),
+                );
+            }
+            true
+        }
         C::BodyMajority { power, share, is } => {
             let Some(at) = cx.at else { return false };
             let holders = crate::arcs::cast::power_holders(v, at, *power);

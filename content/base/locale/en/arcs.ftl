@@ -707,3 +707,99 @@ dilemma-water-inspection-lapse-after = You said you would wait for more data. { 
 pitch-water = The brook in { $hood } runs a colour
 pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. The owners of { $plant }, with { $jobs } jobs on the line, say the outfall is within the licence.
 pitch-water-picture = Outside { $plant }
+
+## The missing money (arc.missing_money): the audit finds the accounts
+## short, someone signed for the payments, and nobody knows whether it was
+## taken or lost to an error until an inquiry reports.
+arc-missing = the money missing from the accounts
+arc-missing-signs = Payments have gone out of the accounts at { $hall } that nobody can match to a bill. { $suspect } signed for them.
+arc-missing-find = The audit of the accounts of { $place } has found { $missing_share }% of a year's budget missing, about { $missing } thousand. { $suspect } signed for the payments.
+arc-missing-answer = Everyone in { $place } wants to know where { $missing } thousand went. { $suspect } says they signed in good faith. Nobody can say yet whether it was taken.
+arc-missing-inquiry = An inquiry is going through every payment { $suspect } signed for. It reports in weeks.
+arc-missing-quiet = Nobody is asking about the money missing from the accounts of { $place } any more. The papers are in a drawer at { $hall }.
+arc-missing-named = The inquiry named { $suspect }: the money missing from the accounts of { $place } was taken. The file goes to the prosecutors, and part of the money is coming back.
+arc-missing-owned = The inquiry found an error, not a thief: payments booked twice and never checked. { $suspect } is cleared, and the checks are being changed.
+arc-missing-leaked = The money missing from the accounts of { $place } was taken, and the paper has printed it, with the questions nobody asked when it was found.
+arc-missing-blamed = The money missing from the accounts of { $place } is still the talk of { $hood }, and people want to know why you said what you did, or why you said nothing.
+arc-missing-buried = Nobody asks now where the money missing from the accounts of { $place } went. The papers stay in a drawer at { $hall }.
+
+headline-arc-missing-find = Audit finds { $place }'s accounts short
+headline-arc-missing-inquiry = Inquiry into the money missing in { $place }
+headline-arc-missing-named = Inquiry names { $suspect } over the missing money
+headline-arc-missing-owned = Missing money was an error, inquiry finds
+headline-arc-missing-leaked = The money missing in { $place } was taken, and it was kept quiet
+headline-arc-missing-blamed = Who answers for the money missing in { $place }?
+
+heard-missing-signs = "Somebody at the hall has been asking about a payment nobody can find the bill for. Probably nothing. Probably."
+heard-missing-find = "All that money gone, and the one who signed for it is still in the job. Either somebody took it or nobody was checking. I don't know which is worse."
+
+visit-arc-missing-payments = Look over the year's payments
+outcome-arc-missing-payments = You went through the year's payments at { $hall }. Several in { $suspect }'s name match no bill you can find.
+
+visit-arc-missing-audit = Read the audit
+outcome-arc-missing-audit = You read the audit at { $hall }: { $missing_share }% of a year's budget gone, every payment signed by { $suspect }, and no bill behind any of them.
+
+visit-arc-missing-questions = Take questions about the money in public
+outcome-arc-missing-questions = You stood up at { $hall } and took every question about the missing money. You could not say where it went; you said what would be done to find out.
+
+talk-arc-missing-shows = Ask what the audit shows
+talk-arc-missing-shows-say = "What does the audit actually show?"
+talk-arc-missing-shows-yes = "Payments with no bill behind them, all signed by { $suspect }. Taken or lost, I can't tell from the books. An inquiry could."
+talk-arc-missing-shows-no = "Read it at { $hall } first, then ask me."
+
+talk-arc-missing-side = Ask { $suspect } where the money went
+talk-arc-missing-side-say = "Your name is on those payments. Where did the money go?"
+talk-arc-missing-side-yes = "I signed what was put in front of me, as I always have. Ask an inquiry, not the paper."
+
+talk-arc-missing-repay = Propose making the money good from next year's office costs
+talk-arc-missing-repay-say = "Whatever happened, the money has to come back. Will the members vote to take it from next year's office costs?"
+talk-arc-missing-repay-yes = "They'll vote for it. The hole closes. Nobody will ask how it opened, which some of them will like."
+talk-arc-missing-repay-no = "Most of them won't vote to pay for a hole nobody has explained."
+
+talk-arc-missing-stands = Ask how the inquiry stands
+talk-arc-missing-stands-say = "How far has the inquiry got?"
+talk-arc-missing-stands-yes = "It's going payment by payment. Weeks, not months. Nobody will like what it finds, either way."
+
+talk-arc-missing-thanks = Ask { $suspect } whether it is settled
+talk-arc-missing-thanks-say = "Nobody's asking about the payments any more. Is it settled?"
+talk-arc-missing-thanks-yes = "It's settled. I won't forget who kept their head."
+
+skip-item-arc-missing-call = { $auditor } called an inquiry into the money missing from the accounts.
+skip-item-arc-missing-dig = The paper has been asking where the money missing from the accounts went.
+skip-item-arc-missing-denies = { $suspect } told the paper the accounts were in order when they signed them.
+
+legacy-arc-missing-named = Called the inquiry that found who took money from the accounts of { $place }.
+legacy-arc-missing-owned = Called the inquiry that found the money missing in { $place } was an error, not a theft.
+legacy-arc-missing-leaked = Kept quiet about money taken from the accounts of { $place }, until the paper printed it.
+
+scene-missing-money-auditor = "The accounts are short, and the signature on every payment is the same. What do you want done?"
+
+dilemma-missing-money-early = the payments nobody can match
+dilemma-missing-money-early-situation = Payments have gone out of the accounts with no bill behind them, and { $suspect } ({ $suspect_role }) signed for them. { $auditor } ({ $auditor_role }) could have them checked before the year's audit.
+dilemma-missing-money-early-check = Ask for the payments to be checked now
+dilemma-missing-money-early-check-after = You asked for the payments to be checked. { $auditor } called an inquiry the next morning; { $suspect } heard about it by lunch.
+dilemma-missing-money-early-leave = Leave it to the year's audit
+dilemma-missing-money-early-leave-after = You left it to the audit. { $suspect } was glad of it; { $auditor } wrote down that you had been told.
+dilemma-missing-money-early-lapse = Think about it
+dilemma-missing-money-early-lapse-after = You thought about it. The payments stayed where they were.
+
+dilemma-missing-money = the missing money
+dilemma-missing-money-situation = The audit has found money missing from the accounts, and { $suspect } ({ $suspect_role }) signed for every payment. { $auditor } ({ $auditor_role }) wants to know what you will do.
+dilemma-missing-money-inquiry = Call an inquiry into the payments
+dilemma-missing-money-inquiry-after = You called an inquiry. { $auditor } backed it; { $suspect } said they had nothing to hide.
+dilemma-missing-money-accuse = Name { $suspect } to the paper
+dilemma-missing-money-accuse-after = You named { $suspect } to the paper. An inquiry follows whether anyone wants one or not.
+dilemma-missing-money-cover = Keep it quiet and close the file
+dilemma-missing-money-cover-after = The file went in a drawer. { $suspect } is grateful; { $auditor } is not, and there is a copy somewhere.
+dilemma-missing-money-lapse = Wait for the auditors to finish
+dilemma-missing-money-lapse-after = You said you would wait. { $auditor } did not.
+
+pitch-missing-money = { $found ->
+    [yes] Money missing from the accounts of { $place }
+   *[no] Payments nobody can match in { $place }
+}
+pitch-missing-money-standfirst = { $found ->
+    [yes] The audit has found { $missing_share }% of a year's budget gone, about { $missing } thousand. { $suspect } signed for every payment, and nobody knows yet whether it was taken.
+   *[no] Payments have gone out of the accounts that match no bill. { $suspect } signed for them, and the year's audit is weeks away.
+}
+pitch-missing-money-picture = Outside the town hall, { $place }

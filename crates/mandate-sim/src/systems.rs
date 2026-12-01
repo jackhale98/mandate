@@ -138,6 +138,14 @@ pub fn default_systems() -> Vec<SystemDef> {
             cadence: Monthly,
             run: SystemFn::Finance(finance::accrue),
         },
+        // Inquiries into money missing from the accounts report, with the
+        // media's week (a theft found comes out the same day).
+        SystemDef {
+            name: "finance.audit",
+            phase: P::Economy,
+            cadence: Weekly,
+            run: SystemFn::Finance(finance::audit::weekly),
+        },
         SystemDef {
             name: "finance.budget_year",
             phase: P::Economy,
@@ -220,6 +228,14 @@ pub fn default_systems() -> Vec<SystemDef> {
             phase: P::Characters,
             cadence: Monthly,
             run: SystemFn::Policy(policy::families::monthly),
+        },
+        // Hidden facts other domains asked for (a theft from the
+        // accounts), before the director times them.
+        SystemDef {
+            name: "narrative.hidden",
+            phase: P::Director,
+            cadence: Daily,
+            run: SystemFn::Narrative(crate::narrative::hidden_acts),
         },
         // Decisions and asks other domains asked for (an arc's beats).
         SystemDef {

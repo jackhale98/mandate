@@ -788,6 +788,7 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
         C::BudgetBalance { .. }
         | C::BodySupport { .. }
         | C::Fiscal { .. }
+        | C::Case { .. }
         | C::Housing { .. }
         | C::Investment { .. }
         | C::WorksOpened { .. } => {
@@ -800,6 +801,14 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 C::Fiscal { .. } => C::Fiscal {
                     from: None,
                     to: None,
+                    min: None,
+                    max: None,
+                },
+                // The open case as it stands, whatever was asked of it.
+                C::Case { .. } => C::Case {
+                    found: None,
+                    inquiry: None,
+                    finding: None,
                     min: None,
                     max: None,
                 },
@@ -830,6 +839,35 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
             }
         }
         C::LastRace { .. } | C::SponsorsBill { .. } | C::Proposal { .. } => {}
+        // The facts of the kind about the person, and which are out
+        // (the truth: a run's own reading, never the player's ledger).
+        C::HiddenFact { slot, kind, .. } => {
+            let who = cx
+                .person(slot)
+                .and_then(|c| pol.characters.get(c))
+                .and_then(|c| c.politician);
+            match who {
+                None => put(slot, "no politician cast (never holds)".into()),
+                Some(p) => {
+                    let media = v.r.media();
+                    let facts: Vec<&crate::narrative::HiddenFact> =
+                        v.r.narrative()
+                            .hidden
+                            .iter()
+                            .filter(|h| h.subject == Some(p) && &h.kind == kind)
+                            .collect();
+                    put("facts of the kind", facts.len().to_string());
+                    put(
+                        "out",
+                        facts
+                            .iter()
+                            .filter(|h| media.is_out(h.id))
+                            .count()
+                            .to_string(),
+                    );
+                }
+            }
+        }
         // The plant as it stands (any state, no date asked).
         C::Plant { slot, .. } => {
             let mut a = condition::Args::new();

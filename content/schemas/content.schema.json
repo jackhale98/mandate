@@ -986,6 +986,20 @@
             "type"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whoever signed for the money missing from the jurisdiction's\naccounts (the latest open case, finance's `audit`): a holder of a\npost whose powers reach the accounts, never the player. Suspected\nwhether they took it or not.",
+          "properties": {
+            "type": {
+              "const": "suspect",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
         }
       ]
     },
@@ -1988,6 +2002,81 @@
           "type": "string"
         }
       ]
+    },
+    "AuditParams": {
+      "additionalProperties": false,
+      "description": "Money missing from a treasury's accounts (STAGED_ARCS §8 item 7;\n`finance::audit`). It goes missing quietly, a real loss the books and\nthe fiscal ladder carry; the audit at the year's close finds it, or an\ninquiry called sooner. Whether it was taken by someone who signed for\nit or lost to an error is decided as it goes missing: a theft leaves a\nhidden fact about them (DEC-030, DEC-034), an error leaves none. Shares\nare of the treasury's yearly budget. Every number is a placeholder\nuntil the M6 tuning pass.",
+      "properties": {
+        "act": {
+          "description": "What a theft leaves: an entry of `media.npc_acts` (its hidden\nfact's kind, severity, evidence and discoverers).",
+          "type": "string"
+        },
+        "chance": {
+          "description": "The chance in a year that money goes missing from one treasury's\naccounts (drawn each month: a twelfth of it). 0: never.",
+          "format": "double",
+          "type": "number"
+        },
+        "inquiry_days": {
+          "description": "An inquiry reports this many days after it is called,\n[least, most].",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "integrity_power": {
+          "format": "double",
+          "type": "number"
+        },
+        "open_days": {
+          "description": "A shortfall is an open case for this many days after it went\nmissing; after, it is closed and conditions no longer read it.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "recovered": {
+          "description": "When an inquiry named a thief, this share of what was taken can be\nrecovered to the treasury (`treasury: recover`).",
+          "format": "double",
+          "type": "number"
+        },
+        "signers": {
+          "description": "Who signed for it: a holder of a post in the jurisdiction whose\nconstitution powers list one of these, the first power someone\nother than the player holds (DEC-098: never an office's name).",
+          "items": {
+            "$ref": "#/$defs/Power"
+          },
+          "type": "array"
+        },
+        "size": {
+          "description": "How much goes missing, [least, most] of the treasury's yearly\nbudget: a town's shortfall is a town's sum, a nation's a nation's.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "theft": {
+          "description": "The chance it was taken rather than lost to an error: this × (1 −\nthe signer's integrity)^`integrity_power`.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "chance",
+        "size",
+        "signers",
+        "theft",
+        "integrity_power",
+        "act",
+        "inquiry_days",
+        "open_days",
+        "recovered"
+      ],
+      "type": "object"
     },
     "AxisDef": {
       "additionalProperties": false,
@@ -3333,6 +3422,26 @@
         "officeholder_funds_oratory"
       ],
       "type": "object"
+    },
+    "CaseFinding": {
+      "description": "What an inquiry into a case in the accounts found (`case`).",
+      "oneOf": [
+        {
+          "const": "pending",
+          "description": "No inquiry has reported yet.",
+          "type": "string"
+        },
+        {
+          "const": "theft",
+          "description": "The money was taken.",
+          "type": "string"
+        },
+        {
+          "const": "error",
+          "description": "The money was lost to an error.",
+          "type": "string"
+        }
+      ]
     },
     "CaseworkParams": {
       "additionalProperties": false,
@@ -6149,6 +6258,101 @@
         },
         {
           "additionalProperties": false,
+          "description": "A case in the jurisdiction's accounts (finance; STAGED_ARCS §8 item\n7): money that went missing within the audit's `open_days`, the\nlatest such. `found`: the audit (or an inquiry) has found it, or\n(`false`) not yet; `inquiry`: an inquiry has been called; `finding`:\nwhat the inquiry found (`pending` while none has reported); what\nwent missing as a share of a year's budget within [min, max]. A\nfield left out always holds. Gives `$missing` (in thousands, whole),\n`$missing_share` (per cent of a year's budget, at least 1), `$found`\nand `$inquiry` (`yes` or `no`) and `$finding` (`pending`, `theft`,\n`error`).",
+          "properties": {
+            "finding": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CaseFinding"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "found": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "inquiry": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "max": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "case",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A hidden fact (DEC-030, DEC-034) of this `kind` about the person\ncast in `slot` (a politician): one exists (`is: false`: none does);\nwith `out`, one that has come out in public (a story broke about\nit), or (`false`) one still hidden. It reads the facts as they are,\nnever what the player knows. Gives `$fact_key`.",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "is": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "out": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "hidden_fact",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "One party holds (or, `is: false`, none holds) more than half of the\nposts for the jurisdiction whose constitution lists this power; with\n`share`, at least that share of them (0.6: a majority with a seat\nto spare in a body of seven).",
           "properties": {
             "is": {
@@ -8380,6 +8584,23 @@
             "administered_debt": 0.5,
             "administered_hold": 0.85,
             "administered_programmes": 0.1,
+            "audit": {
+              "act": "",
+              "chance": 0.0,
+              "inquiry_days": [
+                28,
+                56
+              ],
+              "integrity_power": 1.0,
+              "open_days": 730,
+              "recovered": 0.5,
+              "signers": [],
+              "size": [
+                0.01,
+                0.03
+              ],
+              "theft": 0.0
+            },
             "bailout": 0.5,
             "bailout_hold": 0.9,
             "contingency": 0.03,
@@ -10833,6 +11054,27 @@
           "format": "double",
           "type": "number"
         },
+        "audit": {
+          "$ref": "#/$defs/AuditParams",
+          "default": {
+            "act": "",
+            "chance": 0.0,
+            "inquiry_days": [
+              28,
+              56
+            ],
+            "integrity_power": 1.0,
+            "open_days": 730,
+            "recovered": 0.5,
+            "signers": [],
+            "size": [
+              0.01,
+              0.03
+            ],
+            "theft": 0.0
+          },
+          "description": "Money missing from the accounts, and the audit that finds it\n(STAGED_ARCS §8 item 7). Absent: it never goes missing."
+        },
         "bailout": {
           "description": "A bailout: the tier above takes over this share of the debt, and\nthe strings hold the town's next budget at `bailout_hold` × what\nthe rule would set.",
           "format": "double",
@@ -11520,6 +11762,46 @@
             "type",
             "at",
             "share"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An inquiry into the money missing from the accounts of the arc's\njurisdiction (finance applies, `Effect::Inquiry`): called on its\nlatest open case, it finds the case now if the audit has not, and\nreports `fiscal.audit.inquiry_days` later whether the money was\ntaken or lost to an error. Nothing where no case is open or one is\nalready called.",
+          "properties": {
+            "type": {
+              "const": "inquiry",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The hidden fact of `kind` about the person cast in `role` comes out\nin public (`Effect::Surface`: the media open it as a story, by\ntheir own rules). `by`: the role who airs it (the player when left\nout). Nothing when there is none, or it is out already.",
+          "properties": {
+            "by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "expose",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role",
+            "kind"
           ],
           "type": "object"
         }
@@ -22313,6 +22595,11 @@
         {
           "const": "bailout",
           "description": "A bailout with strings: the tier above takes over `fiscal.bailout`\nof the debt, and the next budget is held at `fiscal.bailout_hold`.",
+          "type": "string"
+        },
+        {
+          "const": "recover",
+          "description": "The thief an inquiry named pays back (STAGED_ARCS §8 item 7):\n`fiscal.audit.recovered` of what the jurisdiction's latest shortfall\nlost returns to its cash, once, where an inquiry found it taken.",
           "type": "string"
         }
       ]

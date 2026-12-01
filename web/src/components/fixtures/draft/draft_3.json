@@ -1,91 +1,6 @@
 {
   "openings": [
     {
-      "town": 4,
-      "town_name": "Fenaton",
-      "town_class": "city",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "6",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "5",
-        "day": "1",
-        "debt": "0",
-        "hood": "Southtown",
-        "laws": "3",
-        "member": "Dorian Kader",
-        "members": "8",
-        "month_key": "month-1",
-        "place": "Fenaton",
-        "proposer": "Frida Hartby",
-        "rate": "3",
-        "regular": "Valen Janssenson",
-        "site": "Southtown",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Fenaton",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 4,
-          "name": "Fenaton",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 7,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 4,
-        "name_key": "outlet-local_paper",
-        "place": "The Fenaton Courier",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1254,
-          "name": "Valen Janssenson",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "member",
-          "id": 54,
-          "name": "Dorian Kader",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 919,
-          "name": "Frida Hartby",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
-        "matter": "sector.knowledge",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 77
-      },
-      "picture_caption_key": "pitch-institution-picture"
-    },
-    {
       "town": 1,
       "town_name": "Pellenwick",
       "town_class": "city",
@@ -169,6 +84,91 @@
         "id": 33
       },
       "picture_caption_key": "pitch-water-picture"
+    },
+    {
+      "town": 4,
+      "town_name": "Fenaton",
+      "town_class": "city",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
+      "args": {
+        "backers": "6",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "5",
+        "day": "1",
+        "debt": "0",
+        "hood": "Southtown",
+        "laws": "3",
+        "member": "Dorian Kader",
+        "members": "8",
+        "month_key": "month-1",
+        "place": "Fenaton",
+        "proposer": "Frida Hartby",
+        "rate": "3",
+        "regular": "Valen Janssenson",
+        "site": "Southtown",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Fenaton",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 4,
+          "name": "Fenaton",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 7,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
+      "paper": {
+        "id": 4,
+        "name_key": "outlet-local_paper",
+        "place": "The Fenaton Courier",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "regular",
+          "id": 1254,
+          "name": "Valen Janssenson",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "member",
+          "id": 54,
+          "name": "Dorian Kader",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 919,
+          "name": "Frida Hartby",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.institution",
+        "matter": "sector.knowledge",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 77
+      },
+      "picture_caption_key": "pitch-institution-picture"
     },
     {
       "town": 7,
