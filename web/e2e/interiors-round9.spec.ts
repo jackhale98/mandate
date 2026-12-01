@@ -36,7 +36,8 @@ interface Probes {
     view: {
       talking: string | null;
       shows(key: string): boolean;
-      room: { door: { x: number; y: number } };
+      room: { door: { x: number; y: number }; w: number; h: number; floor: { x: number; y: number } };
+      toScreen(px: number, py: number): { x: number; y: number };
       crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
       setPeople(people: RoomPerson[], animate?: boolean): void;
       tileToScreen(t: { x: number; y: number }): { x: number; y: number };
@@ -202,6 +203,29 @@ async function expectIconKinds(page: Page) {
   return { dots: dots.length, alerts: alerts.length };
 }
 
+/**
+ * The room fills the view (M6 checklist, "Interiors: the room fills the phone"): on a phone, edge to edge
+ * (the frame beside the walls may be cropped, never the floor or the walls); on a desktop, at most four CSS
+ * px per art pixel. A tap's hit-test and the labels use the same scale as the drawing (`toScreen`).
+ */
+async function expectRoomFills(page: Page, info: TestInfo) {
+  const stage = await page.locator(".interior-stage").boundingBox();
+  const r = await page.evaluate(() => {
+    const v = (window as unknown as Probes).__interior?.view;
+    if (!v) return null;
+    const a = v.toScreen(0, 0);
+    const b = v.toScreen(v.room.w, v.room.h);
+    return { a, b, wallsL: v.toScreen(v.room.floor.x, 0).x, wallsR: v.toScreen(v.room.w - v.room.floor.x, 0).x, perArt: (b.x - a.x) / v.room.w };
+  });
+  if (!stage || !r) throw new Error("no room");
+  expect(r.wallsL).toBeGreaterThanOrEqual(-0.5);
+  expect(r.wallsR).toBeLessThanOrEqual(stage.width + 0.5);
+  expect(r.a.y).toBeGreaterThanOrEqual(-0.5);
+  expect(r.b.y).toBeLessThanOrEqual(stage.height + 0.5);
+  if (info.project.name === "phone") expect(r.b.x - r.a.x, "the room's width on the phone").toBeGreaterThanOrEqual(stage.width * 0.95);
+  else expect(r.perArt).toBeLessThanOrEqual(4);
+}
+
 async function leave(page: Page) {
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 15_000 });
@@ -242,6 +266,7 @@ test("the news office and the party office: walked into, their hotspots, the pre
   // The news office, by a tap on its building.
   await tapPlace(page, info, "news_office");
   await inside(page, "news_office");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toContain("editor_desk");
   // Whoever heads the paper (the engine says presiding) sits at the editor's desk; the reporters' desks are staffed.
@@ -259,6 +284,7 @@ test("the news office and the party office: walked into, their hotspots, the pre
   // The party office, by a tap on its building: fundraising with the chair.
   await tapPlace(page, info, "party_office");
   await inside(page, "party_office");
+  await expectRoomFills(page, info);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["chairs_desk", "canvass_map", "accounts"]));
   await shot(page, info, "party_office");
   // A crowded room on a phone: hotspots named, names only near the player, an icon for everyone else, nothing over a name.
@@ -327,6 +353,7 @@ test("the community centre by the town map and the union hall by the Places tab:
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("town-map-overlay")).toHaveCount(0);
   await inside(page, "community_centre");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   await shot(page, info, "community_centre");
   // The lectern: the meeting room, where a public meeting is held (and today's events here are listed).
@@ -345,6 +372,7 @@ test("the community centre by the town map and the union hall by the Places tab:
   await showPlaces(page);
   await page.getByTestId("spot-union_hall").first().click();
   await inside(page, "union_hall");
+  await expectRoomFills(page, info);
   await expect(page.getByTestId("place-panel")).toHaveCount(0);
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).toEqual(expect.arrayContaining(["stewards_table", "tea_urn"]));
   await shot(page, info, "union_hall");

@@ -43,6 +43,24 @@ export const iconKind = (marker?: string): IconKind => (marker === "news" ? "ale
  */
 export const ICONS: Readonly<Record<IconKind, Size>> = { dot: { w: 6, h: 6 }, alert: { w: 14, h: 12 } };
 
+/** The CSS px per art pixel `ICONS` are sized for; a room drawn bigger grows them (`iconSizes`). */
+const ICON_BASE = 1.5;
+/** Icons grow with the room up to this factor (on a desktop the room is far bigger; a label need not be). */
+const ICON_GROW = 1.5;
+
+/** How far an icon may drop onto a head at `ICON_BASE`: about the head's height. */
+const ICON_DROP = 16;
+
+/** How far an icon may drop onto a head for a room drawn at `cssPerArt` CSS px per art pixel (the head grows with the room). */
+export const iconDrop = (cssPerArt: number) => Math.round(ICON_DROP * Math.max(1, cssPerArt / ICON_BASE));
+
+/** The icons' sizes for a room drawn at `cssPerArt` CSS px per art pixel: they grow with the people, within limits. */
+export function iconSizes(cssPerArt: number): Record<IconKind, Size> {
+  const f = Math.min(ICON_GROW, Math.max(1, cssPerArt / ICON_BASE));
+  const at = (s: Size): Size => ({ w: Math.round(s.w * f), h: Math.round(s.h * f) });
+  return { dot: at(ICONS.dot), alert: at(ICONS.alert) };
+}
+
 /** A gap kept between labels. */
 const GAP = 2;
 
@@ -73,6 +91,8 @@ export interface PersonLabel {
   dist: number;
   /** The bottom `y` of a name hung under their feet: the last place tried for a name. */
   below?: number;
+  /** How far (CSS px) the icon may drop onto their head and face when there is no room over it (default 16; `iconDrop`). */
+  drop?: number;
 }
 
 /** Where a label goes: its centre `x` and bottom `y`, and its box. */
@@ -142,14 +162,15 @@ export function layoutLabels(width: number, fixed: readonly Box[], spots: readon
     if (out.people.has(p.key)) continue;
     // The icon: over the head, else lower (onto the head and face), higher, or to one side.
     const side = p.icon.w / 2 + GAP;
+    const d = p.drop ?? ICON_DROP;
     const tries = [
       [0, 0],
-      [0, 4],
-      [0, 8],
-      [0, 12],
-      [0, 16],
+      [0, d / 4],
+      [0, d / 2],
+      [0, (3 * d) / 4],
+      [0, d],
       [0, -(p.icon.h + GAP)],
-      ...[8, 16, 0].flatMap((dy) => [
+      ...[d / 2, d, 0].flatMap((dy) => [
         [-side, dy],
         [side, dy],
       ]),

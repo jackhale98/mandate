@@ -3,11 +3,12 @@ import { ANCHOR, composeInterior, interiorSeed, paletteData } from "../../../too
 import { RECIPES } from "../../../tools/pixelkit/art/mandate/interiorsContent";
 import { recipeFor } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 import { castRoom } from "./cast";
-import { iconKind, ICONS, layoutLabels, NAME_REACH, overlaps, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
+import { roomZoom } from "./scale";
+import { iconDrop, iconKind, ICONS, iconSizes, layoutLabels, NAME_REACH, overlaps, tilesApart, type Box, type PersonLabel, type SpotLabel } from "./labels";
 import { retargetHotspots } from "./seat";
 
 // The party office with a dozen people in it, laid out on a 390 px phone at one, two and three device pixels
-// per CSS px (the room is drawn at a whole number of device pixels per art pixel, as ./interiorView does):
+// per CSS px (the room drawn at ./scale's zoom, its icons at their size for it, as ./interiorView does):
 // names and hotspot markers both legible (M6 checklist, "Interiors: crowded rooms on a phone").
 const { palette, lightness } = paletteData();
 const recipe = recipeFor(RECIPES, "interior.party_office");
@@ -21,6 +22,8 @@ const ROLES = ["Park keeper", "Vicar", "Software engineer", "Head teacher", "Dea
 // A tag's size in CSS px: the marker, the gap, the name at about 6.5 px a letter, the padding.
 const tagSize = (text: string) => ({ w: Math.round(24 + text.length * 6.5), h: 18 });
 const WIDTH = 390;
+/** The stage's height on a 390 × 844 phone (between the where-you-are label and the List/Leave bar). */
+const HEIGHT = 680;
 const F = room.floor;
 
 const cast = castRoom(
@@ -31,7 +34,9 @@ const cast = castRoom(
 ).filter((p) => !p.extra);
 
 function layout(dpr: number, player: { x: number; y: number }, near: string | null = null, approach: string | null = null) {
-  const zoom = Math.max(1, Math.floor((WIDTH * dpr) / room.w)) / dpr;
+  const zoom = roomZoom({ w: WIDTH * dpr, h: HEIGHT * dpr }, room, dpr, room.floor.x) / dpr;
+  const icons = iconSizes(zoom);
+  const drop = iconDrop(zoom);
   const ox = (WIDTH - room.w * zoom) / 2;
   const screen = (px: number, py: number) => ({ x: ox + px * zoom, y: 120 + py * zoom });
   const door = screen(F.x + room.door.x * 16 + 8, F.y + room.rows * 16);
@@ -45,9 +50,9 @@ function layout(dpr: number, player: { x: number; y: number }, near: string | nu
     const s = screen(F.x + p.x * 16 + 8, F.y + p.y * 16 + 14 - ANCHOR.y - (p.pose === "sit" ? 4 : 0) - 2);
     const dist = tilesApart(player, p);
     const name = tagSize(ROLES[i] ?? "");
-    return { key: p.key, x: s.x, y: s.y, name, icon: ICONS[iconKind(MARKER(i))], near: p.key === near, approached: p.key === approach, named: p.key === near || p.key === approach || dist <= NAME_REACH, dist, below: screen(0, F.y + p.y * 16 + 16).y + name.h };
+    return { key: p.key, x: s.x, y: s.y, name, icon: icons[iconKind(MARKER(i))], drop, near: p.key === near, approached: p.key === approach, named: p.key === near || p.key === approach || dist <= NAME_REACH, dist, below: screen(0, F.y + p.y * 16 + 16).y + name.h };
   });
-  return { fixed, spots, people, out: layoutLabels(WIDTH, fixed, spots, people) };
+  return { fixed, spots, people, icons, out: layoutLabels(WIDTH, fixed, spots, people) };
 }
 
 /** Every label shown, as a box, with what it is. */
@@ -80,8 +85,8 @@ describe("someone's icon", () => {
     });
     const dots = icons.filter((x) => x.marker === "talk");
     const alerts = icons.filter((x) => x.marker === "news");
-    for (const d of dots) expect(d.size).toEqual([ICONS.dot.w, ICONS.dot.h]);
-    for (const a of alerts) expect(a.size).toEqual([ICONS.alert.w, ICONS.alert.h]);
+    for (const d of dots) expect(d.size).toEqual([l.icons.dot.w, l.icons.dot.h]);
+    for (const a of alerts) expect(a.size).toEqual([l.icons.alert.w, l.icons.alert.h]);
     expect(dots.length).toBeGreaterThan(alerts.length);
     expect(alerts.length).toBeGreaterThan(0);
   });
