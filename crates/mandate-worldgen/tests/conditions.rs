@@ -1449,7 +1449,30 @@ fn every_variant_evaluates_in_a_synthetic_state() {
                 );
             }
         }
+        // `housing` (arcs batch 1): the town's homes standing empty, by its
+        // stock, and who moved in; with no bounds it always holds and gives
+        // its readings; a bound the market is past refuses it.
+        if let Some(m) = at.municipality() {
+            let h = &st.economy.munis[m.index()].housing;
+            let (any, args) = at_any(&w3.e, r#"{ "type": "housing" }"#, at);
+            assert!(any);
+            let vacancy: f64 = args["vacancy"].parse().unwrap();
+            assert!((vacancy - h.vacancy * 100.0).abs() < 0.051, "{vacancy}");
+            assert!(args.contains_key("empty") && args.contains_key("arrivals"));
+            let below = format!(
+                r#"{{ "type": "housing", "max_vacancy": {} }}"#,
+                h.vacancy * 0.5
+            );
+            assert_eq!(has(&below), h.vacancy <= 0.0);
+            let above = format!(
+                r#"{{ "type": "housing", "min_vacancy": {} }}"#,
+                h.vacancy * 0.5
+            );
+            assert_eq!(has(&above), h.vacancy >= 0.0);
+            assert!(!has(r#"{ "type": "housing", "min_outrun": 100 }"#));
+        }
         for k in [
+            "housing",
             "proposal",
             "budget_year",
             "budget_balance",
