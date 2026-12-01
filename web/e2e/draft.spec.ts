@@ -15,7 +15,7 @@ import { openPocket } from "./pocket";
 // chosen there; on a desktop they lie side by side. The world's details come
 // from the engine's own fixture of the same seed
 // (crates/mandate-wasm/tests/draft.rs). No sideways scroll, every button at
-// least 44 px tall.
+// least 44 px tall. On an iPhone SE (375×667) each paper fits in 560 px.
 
 interface Opening {
   town: number;
@@ -156,4 +156,51 @@ test("the draft can be left, and Begin in the fold still starts at once (the qui
   await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
+});
+
+test("an iPhone SE (375×667): every paper fits in 560 px, with up to five people, its buttons at least 44 px", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "a short phone's screen");
+  test.setTimeout(240_000);
+  // About 548–568 px show under Safari's bars on an SE; one scroll should show a whole paper.
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const fold = page.getByTestId("setup");
+  if (!(await fold.evaluate((d) => (d as HTMLDetailsElement).open))) await fold.locator("summary").click();
+  await page.getByPlaceholder("e.g. 20260").fill("3");
+  await page.getByText("Small", { exact: true }).click();
+  await page.getByRole("button", { name: "Begin a career" }).click();
+  const draft = page.getByTestId("draft");
+  const papers = page.getByRole("list", { name: "Front pages" }).getByTestId("draft-opening");
+  await expect(papers).toHaveCount(fixture.openings.length, { timeout: 180_000 });
+  await expect(papers.first().getByTestId("paper-photo")).toHaveAttribute("data-drawn", "1", { timeout: 60_000 });
+  const heights = () => papers.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  for (const h of await heights()) expect(h).toBeLessThanOrEqual(560);
+  // The cast is one row, so more people make a paper no taller to speak of: the first paper's people
+  // copied up to five (the most an arc casts, the developer's), each with a long name and role.
+  const cast = papers.first().getByTestId("paper-cast");
+  await cast.evaluate((ul) => {
+    const first = ul.firstElementChild;
+    if (!first) return;
+    while (ul.children.length < 5) ul.appendChild(first.cloneNode(true));
+    for (const n of ul.querySelectorAll(".paper-person-name")) n.textContent = "Margarethe Vandersloot-Haig";
+    for (const r of ul.querySelectorAll(".paper-person-role")) r.textContent = "Business association chair";
+  });
+  expect(await cast.evaluate((ul) => new Set([...ul.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)).toBe(1);
+  // Each name and role stays within its own column.
+  const spill = await cast.evaluate((ul) =>
+    [...ul.querySelectorAll(".paper-person")].flatMap((li) => {
+      const box = li.getBoundingClientRect();
+      return [...li.children].map((c) => c.getBoundingClientRect()).filter((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5);
+    }).length,
+  );
+  expect(spill).toBe(0);
+  for (const h of await heights()) expect(h).toBeLessThanOrEqual(560);
+  await noSidewaysScroll(page);
+  for (const b of await draft.getByRole("button").all()) {
+    const box = await b.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  }
+  await page.screenshot({ path: info.outputPath("papers-iphone-se.png") });
 });
