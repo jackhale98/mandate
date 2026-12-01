@@ -274,16 +274,16 @@ fn digests(
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "5d73a9e8802ac8f1", "ebddc2abd14d4cb6"), // 2338 events
     (2026, "mixed", 96, "be927fecde950152", "2209104b12ace07a"), // 3990 events
-    (7, "idle", 96, "9cf71009e0eed6c8", "0493000da4ed9904"),    // 2216 events
-    (7, "corrupt", 96, "e5d7be6f1a5f2112", "2d4108bf4d2f8102"), // 3155 events
-    (31, "idle", 96, "087ba01f619d110f", "ac3727ebfc575b0f"),   // 2488 events
+    (7, "idle", 96, "997c722595ac828c", "e6491a6d35a93f16"),    // 2229 events
+    (7, "corrupt", 96, "db16626a575adfe0", "e9bdd58ae9a6718c"), // 3849 events
+    (31, "idle", 96, "9f8fcebeef168669", "76e2d18aa068de08"),   // 2507 events
     (
         31,
         "explorer_legislator",
         96,
-        "ad4a9fbd8b44ed1b",
-        "6cea498f40a5021c",
-    ), // 4097 events
+        "f1e421cf11314d8d",
+        "0cbdb4001505da29",
+    ), // 4240 events
     (
         2026,
         "mixed+prison",
