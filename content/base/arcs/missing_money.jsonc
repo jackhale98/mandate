@@ -30,7 +30,8 @@
 // quiet), `repaid` (made good from next year's office costs, voted),
 // `their_inquiry` (the auditor called one), `dug` (the paper found it),
 // `faced` (the player took the questions at the hall), `left` (the
-// payments left to the audit when they could have been checked).
+// payments left to the audit when they could have been checked),
+// `settled` (the suspect says it is settled, with the file closed).
 {
   "kind": "arcs",
   "items": [
@@ -75,6 +76,8 @@
                 "leave": { "sets": "left" } } },
           ],
           "next": [
+            // Checked early: the inquiry is under way before the audit.
+            { "to": "inquiry", "when": [ { "type": "arc_mark", "mark": "inquiry" }, { "type": "case", "inquiry": true } ] },
             { "to": "find", "when": [ { "type": "case", "found": true } ] },
             { "to": "find", "after_days": 130 } ] },
 
@@ -144,9 +147,9 @@
                 { "type": "arc_mark", "mark": "covered", "is": false }, { "type": "arc_mark", "mark": "repaid", "is": false } ],
               "effects": [ { "type": "inquiry" } ] },
             // The paper digs, where there is something to find.
-            { "id": "dig", "type": "move", "actor": "journalist", "weight": 0.2, "sets": "dug",
+            { "id": "dig", "type": "move", "actor": "journalist", "weight": 0.1, "sets": "dug",
               "line_key": "skip-item-arc-missing-dig",
-              "when": [ { "type": "arc_days", "min": 14 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
+              "when": [ { "type": "arc_days", "min": 21 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
               "effects": [ { "type": "expose", "role": "suspect", "kind": "theft", "by": "journalist" }, { "type": "heat", "delta": 0.1 } ] },
             { "id": "denies", "type": "move", "actor": "suspect", "weight": 0.3,
               "line_key": "skip-item-arc-missing-denies",
@@ -195,13 +198,16 @@
               "line_key": "skip-item-arc-missing-dig",
               "when": [ { "type": "arc_days", "min": 28 }, { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": false } ],
               "effects": [ { "type": "expose", "role": "suspect", "kind": "theft", "by": "journalist" } ] },
+            // Settled with the suspect: the matter closes sooner, if
+            // nothing comes out first.
             { "id": "thanks", "type": "talk", "with": "suspect", "when": [ { "type": "arc_mark", "mark": "covered" } ],
               "choice": { "label_key": "talk-arc-missing-thanks", "say_key": "talk-arc-missing-thanks-say",
-                "replies": [ { "key": "talk-arc-missing-thanks-yes", "agrees": true,
+                "replies": [ { "key": "talk-arc-missing-thanks-yes", "agrees": true, "sets": "settled",
                   "effects": [ { "type": "opinion", "role": "suspect", "delta": 3 } ] } ] } },
           ],
           "next": [
             { "to": "leaked", "when": [ { "type": "hidden_fact", "slot": "suspect", "kind": "theft", "out": true } ] },
+            { "to": "buried", "after_days": 90, "when": [ { "type": "arc_mark", "mark": "settled" } ] },
             { "to": "buried", "clock_within_days": 0 } ] },
 
         // The inquiry named the thief, and part of the money comes back.

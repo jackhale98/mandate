@@ -730,16 +730,16 @@ headline-arc-missing-owned = Missing money was an error, inquiry finds
 headline-arc-missing-leaked = The money missing in { $place } was taken, and it was kept quiet
 headline-arc-missing-blamed = Who answers for the money missing in { $place }?
 
-heard-missing-signs = "Somebody at the town hall has been asking about a payment nobody can find the bill for. Probably nothing. Probably."
+heard-missing-signs = "Somebody at the hall has been asking about a payment nobody can find the bill for. Probably nothing. Probably."
 heard-missing-find = "All that money gone, and the one who signed for it is still in the job. Either somebody took it or nobody was checking. I don't know which is worse."
 
-visit-arc-missing-payments = Look over the payments at the town hall
+visit-arc-missing-payments = Look over the year's payments
 outcome-arc-missing-payments = You went through the year's payments at { $hall }. Several in { $suspect }'s name match no bill you can find.
 
-visit-arc-missing-audit = Read the audit at the town hall
+visit-arc-missing-audit = Read the audit
 outcome-arc-missing-audit = You read the audit at { $hall }: { $missing_share }% of a year's budget gone, every payment signed by { $suspect }, and no bill behind any of them.
 
-visit-arc-missing-questions = Take questions about the money at the town hall
+visit-arc-missing-questions = Take questions about the money in public
 outcome-arc-missing-questions = You stood up at { $hall } and took every question about the missing money. You could not say where it went; you said what would be done to find out.
 
 talk-arc-missing-shows = Ask what the audit shows
