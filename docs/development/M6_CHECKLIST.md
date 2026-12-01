@@ -83,6 +83,8 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 6. **May slip to M7:** E3–E5 and E9–E13; V1; difficulty presets and the DEC-102 gates enforced.
 7. **End of M6:** the tuning pass over `TUNING_QUEUE.md`; settings, accessibility with a screen-reader test, PWA, docs, the tutorial; the tester checkpoint.
 
+- **Interiors: name tags crowd out hotspots** (found in CI, 2026-12-01). A person's name tag over a hotspot's tile takes the tap, and the room hides the hotspot's marker where it would overlap a tag, so on some fonts (CI's) the party office's accounts cannot be tapped at all. A hotspot must always stay reachable by a tap: its marker wins over a tag, or tags do not take taps on hotspot tiles. `interiors-round9.spec.ts` falls back to walking there and notes it (`crowded-hotspot`); remove the fallback with the fix.
+
 ## Engagement (DEC-097, DEC-100)
 - **E3:** the dilemma pool. Written to recombine with the town's details; content targets below.
 - **E4:** storylines, with NPC schemes running in parallel.
