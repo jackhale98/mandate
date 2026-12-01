@@ -20,7 +20,7 @@
       "args": {
         "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "owner": "",
+        "owner": "Jasper Garrow",
         "plant_key": "plant-name-place",
         "product_key": "product-steel",
         "stem": "Mireenwick",
@@ -48,7 +48,7 @@
           "args": {
             "hood": "Quarryrow",
             "industry_key": "industry-metals",
-            "owner": "",
+            "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "policy_key": "family-clean-air",
             "product_key": "product-steel",
@@ -150,8 +150,8 @@
             "can_talk": false,
             "has_news": true,
             "id": 1311,
-            "level": "unknown",
-            "name": "",
+            "level": "heard",
+            "name": "Jasper Garrow",
             "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"
