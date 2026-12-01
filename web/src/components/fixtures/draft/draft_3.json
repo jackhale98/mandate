@@ -78,7 +78,12 @@
         "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
-      }
+      },
+      "picture": {
+        "kind": "place",
+        "id": 77
+      },
+      "picture_caption_key": "pitch-institution-picture"
     },
     {
       "town": 1,
@@ -158,7 +163,12 @@
         "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "city"
-      }
+      },
+      "picture": {
+        "kind": "place",
+        "id": 33
+      },
+      "picture_caption_key": "pitch-water-picture"
     },
     {
       "town": 7,
@@ -239,7 +249,12 @@
         "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
-      }
+      },
+      "picture": {
+        "kind": "place",
+        "id": 131
+      },
+      "picture_caption_key": "pitch-buyer-picture"
     }
   ],
   "months_ahead": 0,
