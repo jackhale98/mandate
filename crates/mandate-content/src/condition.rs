@@ -659,6 +659,31 @@ pub enum Condition {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         closes_within_days: Option<u32>,
     },
+    /// Investment gathering toward a works that waits for a firm (DEC-110
+    /// §3, the economy's pool): a closed plant whose place no open plant
+    /// has taken, of an industry that reopens by investment. With `slot`,
+    /// in the town of the place cast in that role of an arc, or the town
+    /// cast as a jurisdiction; without, the jurisdiction's towns (the one
+    /// gathered furthest). The pool, as a share of the smallest plant the
+    /// town's class opens, within [`min`, `max`] (1: a works opens at the
+    /// month's turn). Never holds where no works waits. Gives
+    /// `$invest_jobs` (the jobs the pool would make) and `$invest_share`
+    /// (per hundred of a plant's size).
+    Investment {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f64>,
+    },
+    /// A works opened (a plant, new or at a closed works; ids are never
+    /// reused) in the town cast as a jurisdiction in `slot` since the arc's
+    /// run was raised. Gives `$opened_jobs`.
+    WorksOpened {
+        #[serde(alias = "role")]
+        slot: String,
+    },
     // --- Policy families (DEC-092; tier-generic) -----------------------------------
     /// An open proposal of this policy family is on the table in the
     /// jurisdiction: `$proposal_<slot>` for each of its place and
@@ -921,6 +946,8 @@ impl Condition {
             C::LastRace { .. } => "last_race",
             C::SponsorsBill { .. } => "sponsors_bill",
             C::Plant { .. } => "plant",
+            C::Investment { .. } => "investment",
+            C::WorksOpened { .. } => "works_opened",
             C::Proposal { .. } => "proposal",
             C::Any { .. } => "any",
         }
@@ -1035,7 +1062,9 @@ impl Condition {
             | C::ArcLastTurn { .. } => n.arc = true,
             C::Arc { here, .. } => n.here = here.is_some(),
             // With a slot it reads a run's role.
-            C::Plant { slot, .. } => n.arc = slot.is_some(),
+            C::Plant { slot, .. } | C::Investment { slot, .. } => n.arc = slot.is_some(),
+            // It reads the run's readings as it was raised.
+            C::WorksOpened { .. } => n.arc = true,
             _ => {}
         }
         n
@@ -1093,9 +1122,10 @@ impl Condition {
             | C::Recovered { slot, .. } => vec![slot.as_str()],
             C::Knows { subject, .. } => subject.role().into_iter().collect(),
             C::Answered { same_cast, .. } => same_cast.iter().map(|s| s.as_str()).collect(),
-            C::SponsoredLaw { slot, .. } | C::Plant { slot, .. } => {
+            C::SponsoredLaw { slot, .. } | C::Plant { slot, .. } | C::Investment { slot, .. } => {
                 slot.iter().map(|s| s.as_str()).collect()
             }
+            C::WorksOpened { slot } => vec![slot.as_str()],
             _ => Vec::new(),
         }
     }
@@ -1137,6 +1167,8 @@ impl Condition {
             C::BudgetBalance { .. } => set(&["books", "gap"]),
             C::Fiscal { .. } => set(&["step", "debt", "spread", "rate", "cut", "laws"]),
             C::Housing { .. } => set(&["vacancy", "empty", "arrivals"]),
+            C::Investment { .. } => set(&["invest_jobs", "invest_share"]),
+            C::WorksOpened { .. } => set(&["opened_jobs"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -1978,6 +2010,12 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 );
             }
         }
+        C::Investment { min, max, .. } => {
+            if min.is_some() || max.is_some() {
+                range(owner, "investment", min, max, 0.0, 10.0, issues);
+            }
+        }
+        C::WorksOpened { .. } => {}
         C::Any { of } => {
             if of.is_empty() {
                 err(issues, "an `any` condition needs alternatives".into());

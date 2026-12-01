@@ -1092,6 +1092,84 @@ pub(super) fn invest(
 
 // --- Requests ---------------------------------------------------------------------------
 
+/// The smallest plant a town of this class opens (DEC-110 §3): the size
+/// its investment pool must reach before a works opens.
+pub fn smallest_plant(p: &IndustryParams, class: SettlementClass) -> f64 {
+    p.min_plant[class_index(class)]
+}
+
+/// The works a town's investment would take (DEC-110 §3, as the monthly
+/// rule finds it): the most recently closed plant there whose place no
+/// open plant has taken, of an industry that reopens by investment.
+pub fn waiting_works<'a>(
+    econ: &'a EconomyState,
+    content: &ContentBundle,
+    m: MunicipalityId,
+) -> Option<&'a Plant> {
+    let mut best: Option<&Plant> = None;
+    for pl in of_town(econ, m) {
+        let PlantStatus::Closed { since, .. } = pl.status else {
+            continue;
+        };
+        let opens = content
+            .industry(&pl.industry)
+            .is_some_and(|d| d.plants.opens == PlantOpens::Investment);
+        if !opens || econ.plants.iter().any(|x| x.place == pl.place && x.is_open()) {
+            continue;
+        }
+        if best.is_none_or(|b| match b.status {
+            PlantStatus::Closed { since: s, .. } => since > s,
+            _ => true,
+        }) {
+            best = Some(pl);
+        }
+    }
+    best
+}
+
+/// The investment gathered toward a town's waiting works, as a share of
+/// the smallest plant its class opens (1: a works opens at the month's
+/// turn); none where no works waits.
+pub fn pool_share(
+    econ: &EconomyState,
+    content: &ContentBundle,
+    world: &World,
+    m: MunicipalityId,
+) -> Option<f64> {
+    waiting_works(econ, content, m)?;
+    let class = world.municipalities.get(m.index())?.class;
+    let mu = econ.munis.get(m.index())?;
+    let size = smallest_plant(&content.economy.industries, class);
+    (size > 0.0).then(|| mu.prospect.max(0.0) / size)
+}
+
+/// A firm's investment brought forward to a town's waiting works
+/// (`Effect::Investment`: a buyer's arc posts it, for what the town gave
+/// away by law): `share` of the smallest plant the town's class opens
+/// joins its pool, where a works waits; nothing where none does (the firm
+/// has nothing to come to). Whether, when and what opens stays the monthly
+/// rule's ([`invest`]): the pool must reach a plant's size, the works must
+/// still be free, and an industry must want it there.
+pub(super) fn bring_forward(
+    econ: &mut EconomyState,
+    content: &ContentBundle,
+    world: &World,
+    m: u32,
+    share: f64,
+) {
+    let town = MunicipalityId(m);
+    if !share.is_finite() || share <= 0.0 || waiting_works(econ, content, town).is_none() {
+        return;
+    }
+    let Some(class) = world.municipalities.get(town.index()).map(|x| x.class) else {
+        return;
+    };
+    let add = smallest_plant(&content.economy.industries, class) * share.min(1.0);
+    if let Some(mu) = econ.munis.get_mut(town.index()) {
+        mu.prospect += add;
+    }
+}
+
 /// Apply a relief request to a plant's margin (the economy applies; the
 /// arc of a plant's review and a rescue law push on the review this way).
 pub(super) fn relieve(plants: &mut [Plant], plant: u32, relief: f64, months: u16) {

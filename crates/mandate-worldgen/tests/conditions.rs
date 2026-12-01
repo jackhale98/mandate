@@ -1130,7 +1130,64 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             )
             .0
         );
+        // `investment` and `works_opened` (arcs batch 2): the pool gathered
+        // toward a works waiting in a town, as a share of the smallest
+        // plant its class opens; a plant opened in a town cast as a
+        // jurisdiction since the run was raised (by the run's reading of
+        // the next plant's id).
+        {
+            use mandate_sim::economy::plants;
+            let st = w3.e.state();
+            let waiting = plants::waiting_works(&st.economy, &content, town).is_some();
+            let (ok, a) = held(&w3.e, r#"{ "type": "investment" }"#, None, None);
+            assert_eq!(ok, waiting);
+            if ok {
+                assert!(a.contains_key("invest_jobs") && a.contains_key("invest_share"));
+            }
+            assert!(!held(&w3.e, r#"{ "type": "investment", "min": 10 }"#, None, None).0);
+            let mut sib = run.clone();
+            sib.cast.push(ArcCastEntry {
+                role: "rival".into(),
+                actor: ArcActor::Jurisdiction { at },
+            });
+            let opened = |r: &ArcRun| {
+                held(
+                    &w3.e,
+                    r#"{ "type": "works_opened", "slot": "rival" }"#,
+                    Some(r),
+                    None,
+                )
+            };
+            // With no reading taken as it was raised: never.
+            assert!(!opened(&sib).0);
+            sib.base
+                .push(("rival.plants".into(), st.economy.plants.len() as u64));
+            assert!(!opened(&sib).0, "nothing opened since");
+            // Read as if raised before the town's first plant opened.
+            let first = st
+                .economy
+                .plants
+                .iter()
+                .position(|p| p.municipality == town)
+                .unwrap() as u64;
+            sib.base.retain(|(k, _)| k != "rival.plants");
+            sib.base.push(("rival.plants".into(), first));
+            let (ok, a) = opened(&sib);
+            assert!(ok && a.contains_key("opened_jobs"), "{a:?}");
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "works_opened", "slot": "rival" }"#,
+                    None,
+                    None
+                )
+                .0,
+                "never without a run"
+            );
+        }
         for k in [
+            "investment",
+            "works_opened",
             "arc",
             "arc_mark",
             "arc_scene",

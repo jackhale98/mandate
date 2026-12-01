@@ -454,6 +454,39 @@ fn candidates(
                 }]
             }
             (JurisdictionPick::Parent, Jurisdiction::Nation) => Vec::new(),
+            // Another town of the region: one whose works waits for a firm
+            // first (its bid is real), the investment gathered toward it,
+            // then the most jobs, then the lowest id.
+            (JurisdictionPick::Sibling, Jurisdiction::Municipality { id }) => {
+                let econ = r.economy();
+                let Some(region) = world.municipalities.get(id.index()).map(|m| m.region) else {
+                    return Vec::new();
+                };
+                let mut towns: Vec<(u8, i64, i64, u32)> = world
+                    .municipalities
+                    .iter()
+                    .filter(|m| m.region == region && m.id != id)
+                    .map(|m| {
+                        let share =
+                            crate::economy::plants::pool_share(econ, r.content, world, m.id);
+                        let jobs = econ.munis.get(m.id.index()).map_or(0.0, |x| x.total_jobs());
+                        (
+                            u8::from(share.is_none()),
+                            -((share.unwrap_or(0.0) * 1000.0).round() as i64),
+                            -(jobs.round() as i64),
+                            m.id.0,
+                        )
+                    })
+                    .collect();
+                towns.sort();
+                towns
+                    .into_iter()
+                    .map(|t| ArcActor::Jurisdiction {
+                        at: Jurisdiction::town(crate::world::MunicipalityId(t.3)),
+                    })
+                    .collect()
+            }
+            (JurisdictionPick::Sibling, _) => Vec::new(),
         },
         // A named plant in one of the states asked for: the furthest on in
         // its review first, then the most jobs, then the lowest id.
@@ -492,6 +525,31 @@ fn candidates(
             plants
                 .into_iter()
                 .map(|p| ArcActor::Place { id: p.3 })
+                .collect()
+        }
+        // A works waiting for a firm: in the town gathered furthest toward
+        // its works, then the lowest town id.
+        ArcCast::Works => {
+            let econ = r.economy();
+            let mut towns: Vec<(i64, u32, crate::world::PlaceId)> = world
+                .municipalities
+                .iter()
+                .filter(|m| match at {
+                    Jurisdiction::Municipality { id } => m.id == id,
+                    Jurisdiction::Region { id } => m.region == id,
+                    Jurisdiction::Nation => true,
+                })
+                .filter_map(|m| {
+                    let works = crate::economy::plants::waiting_works(econ, r.content, m.id)?;
+                    let share = crate::economy::plants::pool_share(econ, r.content, world, m.id)
+                        .unwrap_or(0.0);
+                    Some((-((share * 1000.0).round() as i64), m.id.0, works.place))
+                })
+                .collect();
+            towns.sort();
+            towns
+                .into_iter()
+                .map(|t| ArcActor::Place { id: t.2 })
                 .collect()
         }
         // Not yet (`mandate_content::arcs::not_yet`): never raised.
@@ -559,13 +617,27 @@ pub fn cast(v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> Option<Vec<ArcCastE
 }
 
 /// The readings a run takes as it is raised: for each area role, its
-/// unrepaired damage (`<role>.damage`) and homes damaged (`<role>.homes`).
+/// unrepaired damage (`<role>.damage`) and homes damaged (`<role>.homes`);
+/// for each town cast as a jurisdiction, the next plant's id
+/// (`<role>.plants`: a plant of a higher id opened after it, as ids are
+/// never reused).
 pub fn base_readings(r: &Reads<'_>, cast: &[ArcCastEntry]) -> Vec<(String, u64)> {
     let mut out = Vec::new();
     for c in cast {
-        if let ArcActor::Area { area } = c.actor {
-            out.push((format!("{}.damage", c.role), damage(r, area, None)));
-            out.push((format!("{}.homes", c.role), damaged_homes(r, area)));
+        match c.actor {
+            ArcActor::Area { area } => {
+                out.push((format!("{}.damage", c.role), damage(r, area, None)));
+                out.push((format!("{}.homes", c.role), damaged_homes(r, area)));
+            }
+            ArcActor::Jurisdiction {
+                at: Jurisdiction::Municipality { .. },
+            } => {
+                out.push((
+                    format!("{}.plants", c.role),
+                    r.economy().plants.len() as u64,
+                ));
+            }
+            _ => {}
         }
     }
     out

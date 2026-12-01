@@ -799,6 +799,20 @@
         },
         {
           "additionalProperties": false,
+          "description": "A works that waits for a firm (DEC-110 §3): a closed plant whose\nplace no open plant has taken, of an industry that reopens by\ninvestment; the one the town's investment would take (the most\nrecently closed), in the town gathered furthest toward its works.\nBound to the plant's place.",
+          "properties": {
+            "type": {
+              "const": "works",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "Whoever holds a post there whose constitution lists this power (not\nthe player; an office before a seat). `party` is a preference,\nnever a filter: one of the player's party first (`same`: whoever\nthinks most of the player), or of another first (`other`: whoever\nthinks least), then anyone else who holds the power.",
           "properties": {
             "party": {
@@ -6338,6 +6352,78 @@
         },
         {
           "additionalProperties": false,
+          "description": "Investment gathering toward a works that waits for a firm (DEC-110\n§3, the economy's pool): a closed plant whose place no open plant\nhas taken, of an industry that reopens by investment. With `slot`,\nin the town of the place cast in that role of an arc, or the town\ncast as a jurisdiction; without, the jurisdiction's towns (the one\ngathered furthest). The pool, as a share of the smallest plant the\ntown's class opens, within [`min`, `max`] (1: a works opens at the\nmonth's turn). Never holds where no works waits. Gives\n`$invest_jobs` (the jobs the pool would make) and `$invest_share`\n(per hundred of a plant's size).",
+          "properties": {
+            "max": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "investment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A works opened (a plant, new or at a closed works; ids are never\nreused) in the town cast as a jurisdiction in `slot` since the arc's\nrun was raised. Gives `$opened_jobs`.",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "works_opened",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "An open proposal of this policy family is on the table in the\njurisdiction: `$proposal_<slot>` for each of its place and\nneighbourhood slots (their names), `$proposal_<slot>_key` for its\nsector, crisis and hazard slots. People are never named.",
           "properties": {
             "family": {
@@ -11379,6 +11465,28 @@
             "place"
           ],
           "type": "object"
+        },
+        {
+          "description": "A firm's investment brought forward to the works waiting in the\ntown of the role `at` (a place: its town; a town cast as a\njurisdiction): `share` of the smallest plant the town's class opens\njoins its pool (the economy applies it, `Effect::Investment`, and\nits own monthly rule still decides whether and what opens there).\nWhat a town gave away for it is a law with a cost, which the arc's\ngates read.",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "share": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "invest",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "at",
+            "share"
+          ],
+          "type": "object"
         }
       ],
       "properties": {
@@ -13626,6 +13734,11 @@
         {
           "const": "parent",
           "description": "The tier above.",
+          "type": "string"
+        },
+        {
+          "const": "sibling",
+          "description": "Another town of the same region (a town's arc; none for a wider\ntier): one with a works waiting for a firm first, the investment\ngathered toward it, then the most jobs, then the lowest id.",
           "type": "string"
         }
       ]

@@ -72,6 +72,11 @@ pub enum Effect {
         relief: f64,
         months: u16,
     },
+    /// A firm's investment brought forward to the works waiting in a
+    /// town (the economy applies; DEC-110 §3): `share` of the smallest
+    /// plant the town's class opens joins its investment pool, and the
+    /// economy's own monthly rule decides whether and what opens.
+    Investment { municipality: u32, share: f64 },
     /// Residents leave a municipality after a disaster (population applies).
     Displacement { municipality: u32, fraction: f64 },
     /// A politician remembers what another did (politics applies, DEC-031).

@@ -776,7 +776,10 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     for e in out.take(|e| {
         matches!(
             e,
-            Effect::HousingDamage { .. } | Effect::SectorShock { .. } | Effect::PlantRelief { .. }
+            Effect::HousingDamage { .. }
+                | Effect::SectorShock { .. }
+                | Effect::PlantRelief { .. }
+                | Effect::Investment { .. }
         )
     }) {
         match e.effect {
@@ -811,6 +814,10 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 relief,
                 months,
             } => plants::relieve(&mut econ.plants, plant, relief, months),
+            Effect::Investment {
+                municipality,
+                share,
+            } => plants::bring_forward(econ, content, world, municipality, share),
             _ => {}
         }
     }

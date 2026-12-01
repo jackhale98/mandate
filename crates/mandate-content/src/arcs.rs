@@ -251,6 +251,12 @@ pub enum ArcCast {
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         status: Vec<crate::condition::PlantState>,
     },
+    /// A works that waits for a firm (DEC-110 §3): a closed plant whose
+    /// place no open plant has taken, of an industry that reopens by
+    /// investment; the one the town's investment would take (the most
+    /// recently closed), in the town gathered furthest toward its works.
+    /// Bound to the plant's place.
+    Works,
     /// Whoever holds a post there whose constitution lists this power (not
     /// the player; an office before a seat). `party` is a preference,
     /// never a filter: one of the player's party first (`same`: whoever
@@ -315,6 +321,10 @@ pub enum AreaPick {
 pub enum JurisdictionPick {
     /// The tier above.
     Parent,
+    /// Another town of the same region (a town's arc; none for a wider
+    /// tier): one with a works waiting for a firm first, the investment
+    /// gathered toward it, then the most jobs, then the lowest id.
+    Sibling,
 }
 
 /// Heat: one number per run, 0 to 1, in the arc's own domain.
@@ -559,6 +569,14 @@ pub enum ArcEffect {
     /// applies it as the day ends, as it does a works that shuts: DEC-090
     /// D3). A hall the town stops paying for.
     Close { place: String },
+    /// A firm's investment brought forward to the works waiting in the
+    /// town of the role `at` (a place: its town; a town cast as a
+    /// jurisdiction): `share` of the smallest plant the town's class opens
+    /// joins its pool (the economy applies it, `Effect::Investment`, and
+    /// its own monthly rule still decides whether and what opens there).
+    /// What a town gave away for it is a law with a cost, which the arc's
+    /// gates read.
+    Invest { at: String, share: f64 },
 }
 
 impl ArcEffect {
@@ -578,6 +596,7 @@ impl ArcEffect {
             | ArcEffect::Displacement { area, .. }
             | ArcEffect::GovApproval { area, .. } => vec![(area.as_str(), RoleKind::Area)],
             ArcEffect::PlaceState { place, .. } => vec![(place.as_str(), RoleKind::Spot)],
+            ArcEffect::Invest { at, .. } => vec![(at.as_str(), RoleKind::Site)],
             ArcEffect::Learn { role, .. } => vec![(role.as_str(), RoleKind::Known)],
             ArcEffect::Record { .. }
             | ArcEffect::Standing { .. }
@@ -617,6 +636,7 @@ impl ArcEffect {
             ArcEffect::GovApproval { .. } => "gov_approval",
             ArcEffect::PlaceState { .. } => "place_state",
             ArcEffect::Close { .. } => "close",
+            ArcEffect::Invest { .. } => "invest",
         }
     }
 }
@@ -632,6 +652,8 @@ pub enum RoleKind {
     Spot,
     /// A person or an area (something to learn of).
     Known,
+    /// A place or a jurisdiction (a works, or a town: where a firm may go).
+    Site,
     /// Whatever raised the arc.
     Subject,
 }
@@ -645,9 +667,10 @@ impl ArcCast {
             | ArcCast::Creditor
             | ArcCast::Broker => RoleKind::Person,
             ArcCast::Area { .. } => RoleKind::Area,
-            ArcCast::Place { .. } | ArcCast::Workplace { .. } | ArcCast::Plant { .. } => {
-                RoleKind::Place
-            }
+            ArcCast::Place { .. }
+            | ArcCast::Workplace { .. }
+            | ArcCast::Plant { .. }
+            | ArcCast::Works => RoleKind::Place,
             ArcCast::Jurisdiction { .. } => RoleKind::Jurisdiction,
             ArcCast::Subject => RoleKind::Subject,
         }
@@ -659,6 +682,7 @@ impl RoleKind {
         self == got
             || (self == RoleKind::Spot && matches!(got, RoleKind::Place | RoleKind::Area))
             || (self == RoleKind::Known && matches!(got, RoleKind::Person | RoleKind::Area))
+            || (self == RoleKind::Site && matches!(got, RoleKind::Place | RoleKind::Jurisdiction))
     }
 
     fn word(self) -> &'static str {
@@ -669,6 +693,7 @@ impl RoleKind {
             RoleKind::Jurisdiction => "a jurisdiction",
             RoleKind::Spot => "a place or an area",
             RoleKind::Known => "a person or an area",
+            RoleKind::Site => "a place or a jurisdiction",
             RoleKind::Subject => "the subject",
         }
     }
@@ -1108,6 +1133,7 @@ impl Checker<'_> {
                 ArcEffect::PlantRelief { relief, months, .. } => {
                     !(-0.5..=0.5).contains(relief) || *months == 0 || *months > 36
                 }
+                ArcEffect::Invest { share, .. } => !(share.is_finite() && *share > 0.0 && *share <= 1.0),
                 ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
                 | ArcEffect::Displacement { .. }
@@ -1274,6 +1300,7 @@ pub fn unread_scenes(b: &ContentBundle) -> Vec<(&str, String)> {
                     g.effect,
                     ArcEffect::Recovery { .. }
                         | ArcEffect::PlantRelief { .. }
+                        | ArcEffect::Invest { .. }
                         | ArcEffect::Displacement { .. }
                         | ArcEffect::Budget { .. }
                         | ArcEffect::Treasury { .. }
@@ -1848,6 +1875,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 | ArcCast::Broker
                 | ArcCast::Jurisdiction { .. }
                 | ArcCast::Plant { .. }
+                | ArcCast::Works
                 | ArcCast::Subject => {}
             }
             roles.push(&r.id);
