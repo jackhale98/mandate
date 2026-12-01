@@ -1580,18 +1580,19 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             ((case.share * 100.0).round().max(1.0) as u64).to_string()
         );
         assert!(a["missing"].parse::<u64>().unwrap() >= 1);
-        let has = |s: &str| held(&w4.e, s, &[]).0;
-        assert!(!has(r#"{ "type": "case", "found": true }"#));
+        let has = |e: &Engine, s: &str| held(e, s, &[]).0;
+        assert!(!has(&w4.e, r#"{ "type": "case", "found": true }"#));
         assert!(has(
+            &w4.e,
             r#"{ "type": "case", "found": false, "finding": "pending" }"#
         ));
-        assert!(!has(r#"{ "type": "case", "finding": "theft" }"#));
-        assert!(has(&format!(
+        assert!(!has(&w4.e, r#"{ "type": "case", "finding": "theft" }"#));
+        assert!(has(&w4.e, &format!(
             r#"{{ "type": "case", "min": {}, "max": {} }}"#,
             case.share - 1e-9,
             case.share + 1e-9
         )));
-        assert!(!has(r#"{ "type": "case", "min": 0.5 }"#));
+        assert!(!has(&w4.e, r#"{ "type": "case", "min": 0.5 }"#));
         // An inquiry finds it, and is called.
         w4.e.setup(|st| {
             let (seed, today) = (st.meta.seed, st.calendar.date);
@@ -1607,6 +1608,7 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             .unwrap();
         });
         assert!(has(
+            &w4.e,
             r#"{ "type": "case", "found": true, "inquiry": true }"#
         ));
         // The case is the town's: the region's and the nation's accounts
@@ -1624,35 +1626,35 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             ));
         }
         // `hidden_fact`: the theft left a fact about whoever signed.
-        let st = w4.e.state();
+        let st = w4.e.state().clone();
         let signed = case.signed.expect("someone signed for it");
         let who = st.politics.get(signed).unwrap().character;
         let cast = vec![CastEntry {
             role: "who".into(),
             actor: Actor::Person { id: who },
         }];
-        let fact = |s: &str| held(&w4.e, s, &cast);
-        let (ok, a) = fact(r#"{ "type": "hidden_fact", "slot": "who", "kind": "theft" }"#);
+        let fact = |e: &Engine, s: &str| held(e, s, &cast);
+        let (ok, a) = fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "theft" }"#);
         assert!(ok && a["fact_key"] == "fact-theft", "{a:?}");
-        let theft = |more: &str| {
-            fact(&format!(
+        let theft = |e: &Engine, more: &str| {
+            fact(e, &format!(
                 r#"{{ "type": "hidden_fact", "slot": "who", "kind": "theft"{more} }}"#
             ))
             .0
         };
-        assert!(theft(r#", "out": false"#));
-        assert!(!theft(r#", "out": true"#));
-        assert!(!theft(r#", "is": false"#));
-        assert!(!fact(r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe" }"#).0);
+        assert!(theft(&w4.e, r#", "out": false"#));
+        assert!(!theft(&w4.e, r#", "out": true"#));
+        assert!(!theft(&w4.e, r#", "is": false"#));
+        assert!(!fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe" }"#).0);
         assert!(
-            fact(r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe", "is": false }"#).0
+            fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "who", "kind": "bribe", "is": false }"#).0
         );
-        assert!(!fact(r#"{ "type": "hidden_fact", "slot": "nobody", "kind": "theft" }"#).0);
+        assert!(!fact(&w4.e, r#"{ "type": "hidden_fact", "slot": "nobody", "kind": "theft" }"#).0);
         let h = audit::theft_fact(&st.narrative, &content, &case).unwrap().id;
         w4.e.setup(|st| {
             st.media.discovered.insert(h);
         });
-        assert!(theft(r#", "out": true"#));
+        assert!(theft(&w4.e, r#", "out": true"#));
         for k in ["case", "hidden_fact"] {
             seen.insert(k.into());
         }
