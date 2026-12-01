@@ -3,8 +3,8 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1795983.0451320026,
-  "expected_yes": 5.0,
+  "est_annual_cost": 1765368.2570854742,
+  "expected_yes": 4.0,
   "family": {
     "area": [],
     "args": {
@@ -25,7 +25,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 597,
+  "id": 610,
   "impact": {
     "at": {
       "id": 8,
@@ -36,14 +36,25 @@
     },
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.42,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
       "paid_from": "rates",
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
-      "yearly": 1795983.0451320026
+      "room": {
+        "funded": 1765368.2570854742,
+        "funded_pct": 100,
+        "gap_key": null,
+        "key": "impact-room",
+        "later_pct": 100,
+        "needs": 1765368.2570854742,
+        "paid_by": null,
+        "room": 17646353.69425842,
+        "unfunded": 0.0
+      },
+      "yearly": 1765368.2570854742
     },
     "groups": [
       {
@@ -649,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "lean_veto",
+    "lean": "undecided",
     "office": {
       "at": {
         "id": 8,
@@ -666,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Petra Bakr",
+  "sponsor_name": "Silas Quill",
   "status": "draft",
   "support": {
     "band": "popular",

@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.1339829731782575,
+        "risk": 0.16540019920121454,
         "shady": null
       }
     ],
@@ -29,22 +29,8 @@
     "internal_poll": null,
     "overheard": null,
     "newspaper": null,
-    "people": [
-      {
-        "id": 1328,
-        "ambient_slot": null,
-        "name": "Bodil Alderwell",
-        "role_key": "occupation-organiser",
-        "tier": "named",
-        "level": "heard",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": true
-      }
-    ],
-    "here_as": [
-      "works"
-    ],
+    "people": [],
+    "here_as": [],
     "interior": {
       "cast": {
         "member": [
@@ -935,9 +921,9 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1329,
+          "id": 1308,
           "ambient_slot": null,
-          "name": "Mara Yarrow",
+          "name": "Mara Wade",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -970,9 +956,9 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1329,
+          "id": 1308,
           "ambient_slot": null,
-          "name": "Mara Yarrow",
+          "name": "Mara Wade",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -1026,9 +1012,9 @@
     },
     "people": [
       {
-        "id": 1329,
+        "id": 1308,
         "ambient_slot": null,
-        "name": "Mara Yarrow",
+        "name": "Mara Wade",
         "role_key": "occupation-editor",
         "tier": "principal",
         "level": "heard",
@@ -1727,7 +1713,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1324,
+          "id": 1303,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1747,7 +1733,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1324,
+          "id": 1303,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1791,7 +1777,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1324,
+        "id": 1303,
         "ambient_slot": null,
         "name": "Anouk Carr",
         "role_key": "occupation-party_chair",
@@ -1802,7 +1788,7 @@
         "has_news": true
       },
       {
-        "id": 1330,
+        "id": 1309,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1813,7 +1799,7 @@
         "has_news": true
       },
       {
-        "id": 1332,
+        "id": 1311,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1824,7 +1810,7 @@
         "has_news": true
       },
       {
-        "id": 1333,
+        "id": 1312,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1835,7 +1821,7 @@
         "has_news": true
       },
       {
-        "id": 1334,
+        "id": 1313,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -2521,10 +2507,11 @@
           }
         },
         {
-          "id": "overheard.taxes.pension",
-          "key": "heard-taxes-pension",
+          "id": "overheard.environment.industry",
+          "key": "heard-environment-industry",
           "args": {
             "hood": "Quarryrow",
+            "industry_key": "talk-sector-retail",
             "town": "Mireenwick"
           }
         }
@@ -2533,7 +2520,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1331,
+        "id": 1310,
         "ambient_slot": null,
         "name": "Cosmo Stone",
         "role_key": "occupation-union_steward",
@@ -2544,7 +2531,7 @@
         "has_news": true
       },
       {
-        "id": 1626,
+        "id": 1603,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",

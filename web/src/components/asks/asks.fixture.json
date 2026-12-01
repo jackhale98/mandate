@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 12,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -15,13 +15,13 @@
         "asker_role_key": "occupation-party_chair",
         "days": "7",
         "history": "none",
-        "player": "Hugo Ibarrafield",
+        "player": "Mags Northby",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1272,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -151,13 +151,13 @@
         "asker_role_key": "occupation-party_chair",
         "days": "25",
         "history": "none",
-        "player": "Hugo Ibarrafield",
+        "player": "Mags Northby",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1272,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -261,7 +261,7 @@
   ],
   "asks_recent": [
     {
-      "id": 10,
+      "id": 9,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -275,13 +275,13 @@
         "asker_role_key": "occupation-party_chair",
         "days": "20",
         "history": "none",
-        "player": "Hugo Ibarrafield",
+        "player": "Mags Northby",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1272,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -373,49 +373,6 @@
   "menu": {
     "options": [
       {
-        "template": "promise.no_tax_rise",
-        "answer": null,
-        "concern": "concern.taxes",
-        "title_key": "promise-no-tax-rise",
-        "detail_key": "promise-no-tax-rise-detail",
-        "need_key": "promise-no-tax-rise-need",
-        "args": {
-          "constituency_key": "ask-constituency",
-          "history": "none",
-          "number": "1",
-          "player": "Hugo Ibarrafield",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-budget-year",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -426,8 +383,8 @@
           "constituency_key": "ask-constituency",
           "due_days": "180",
           "history": "none",
-          "number": "1",
-          "player": "Hugo Ibarrafield",
+          "number": "5",
+          "player": "Mags Northby",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-days",
@@ -469,8 +426,8 @@
         "args": {
           "constituency_key": "ask-constituency",
           "history": "none",
-          "number": "1",
-          "player": "Hugo Ibarrafield",
+          "number": "5",
+          "player": "Mags Northby",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -508,20 +465,20 @@
     "voters": {
       "type": "constituency",
       "name_key": "ask-constituency",
-      "number": 1
+      "number": 5
     },
     "voters_args": {
       "constituency_key": "ask-constituency",
       "history": "none",
-      "number": "1",
-      "player": "Hugo Ibarrafield",
+      "number": "5",
+      "player": "Mags Northby",
       "town": "Vellenbridge"
     }
   },
   "asks": {
     "open": [
       {
-        "id": 12,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -535,13 +492,13 @@
           "asker_role_key": "occupation-party_chair",
           "days": "7",
           "history": "none",
-          "player": "Hugo Ibarrafield",
+          "player": "Mags Northby",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1272,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -657,7 +614,7 @@
         ]
       },
       {
-        "id": 11,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -671,13 +628,13 @@
           "asker_role_key": "occupation-party_chair",
           "days": "25",
           "history": "none",
-          "player": "Hugo Ibarrafield",
+          "player": "Mags Northby",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1272,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -781,7 +738,7 @@
     ],
     "recent": [
       {
-        "id": 10,
+        "id": 9,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -795,13 +752,13 @@
           "asker_role_key": "occupation-party_chair",
           "days": "20",
           "history": "none",
-          "player": "Hugo Ibarrafield",
+          "player": "Mags Northby",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1272,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -891,7 +848,7 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 10,
+      "offered": 9,
       "accepted": 0,
       "declined": 9,
       "lapsed": 9,

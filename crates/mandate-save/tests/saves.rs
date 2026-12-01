@@ -182,7 +182,7 @@ fn state_shape_matches_format_version() {
     // class real incomes. Migration: `worry_signals`.
     // v36 -> v37: the town can break (DEC-115): a treasury's strain and
     // `fiscal` events. Migration: `fiscal_strain` (nothing to carry).
-    const EXPECTED: (u16, &str) = (37, "08307c5b6ad19ad3");
+    const EXPECTED: (u16, &str) = (37, "65af63dd82549190");
     let c = content();
     let mut e = generate(
         &WorldConfig {

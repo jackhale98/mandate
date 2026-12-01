@@ -145,7 +145,7 @@
   },
   "days_left": 14,
   "other": {
-    "id": 758,
+    "id": 755,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -156,7 +156,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1269,
+    "id": 1259,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -167,7 +167,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1271,
+    "id": 1261,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -255,7 +255,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 758,
+      "id": 755,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -326,10 +326,10 @@
   },
   "options": [
     {
-      "id": "turn:record",
-      "kind": "turn",
+      "id": "heard:hood.100.c1",
+      "kind": "heard",
       "label": {
-        "key": "exchange-label-turn",
+        "key": "exchange-label-heard",
         "args": {
           "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
@@ -340,6 +340,7 @@
           "clock_day": "23",
           "clock_month_key": "month-10",
           "day": "13",
+          "group": "Foundrytown",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -352,155 +353,75 @@
           "town": "Norton",
           "ward": "Norton",
           "weeks": "3",
-          "worry_key": "",
+          "worry_key": "talk-concern-young-leaving",
           "year": "2020"
         }
       },
       "args": {
-        "other": "Rolf Wareer",
-        "worry_key": ""
+        "group": "Foundrytown",
+        "worry_key": "talk-concern-young-leaving"
       },
       "answers": false,
       "safe": false,
       "prep": false,
-      "target": null,
-      "chance": 40,
+      "target": "hood.100.c1",
+      "chance": null,
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
+          "lo": -17,
+          "hi": -17,
+          "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
+          "lo": -10,
+          "hi": -10,
+          "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
+          "lo": -17,
+          "hi": -17,
+          "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         }
       ],
-      "fails": [
-        {
-          "group": "hood.100.c0",
-          "lo": -44,
-          "hi": -44,
-          "exact": true,
-          "lo_steps": -3,
-          "hi_steps": -3
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -44,
-          "hi": -44,
-          "exact": true,
-          "lo_steps": -3,
-          "hi_steps": -3
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -44,
-          "hi": -44,
-          "exact": true,
-          "lo_steps": -3,
-          "hi_steps": -3
-        }
-      ],
+      "fails": [],
       "tags": [
         {
           "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
+          "lo": -17,
+          "hi": -17,
+          "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -12,
-          "exact": false,
+          "lo": -17,
+          "hi": -17,
+          "exact": true,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -10,
+          "hi": -10,
+          "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         }
       ],
-      "notes": [
-        {
-          "key": "exchange-cost-remembers",
-          "args": {
-            "ally": "Kalinda Kemp",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Ilse Leach",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Ulric Dunmoreby",
-            "chair_role_key": "occupation-editor",
-            "clock_day": "23",
-            "clock_month_key": "month-10",
-            "day": "13",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "other": "Rolf Wareer",
-            "paper": "The Norton Herald",
-            "place": "Norton",
-            "player": "Aurel Achter",
-            "rival": "Rolf Wareer",
-            "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
-            "town": "Norton",
-            "ward": "Norton",
-            "weeks": "3",
-            "year": "2020"
-          }
-        },
-        {
-          "key": "exchange-risk-secondhand",
-          "args": {
-            "ally": "Kalinda Kemp",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Ilse Leach",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Ulric Dunmoreby",
-            "chair_role_key": "occupation-editor",
-            "clock_day": "23",
-            "clock_month_key": "month-10",
-            "day": "13",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "other": "Rolf Wareer",
-            "paper": "The Norton Herald",
-            "place": "Norton",
-            "player": "Aurel Achter",
-            "rival": "Rolf Wareer",
-            "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
-            "town": "Norton",
-            "ward": "Norton",
-            "weeks": "3",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
+      "notes": [],
+      "answer": "never",
+      "answer_key": null
     },
     {
       "id": "promise:promise.clean_politics",

@@ -7,16 +7,16 @@
       "template": "arc.zoning",
       "title_key": "arc-zoning",
       "args": {
-        "clock_day": "27",
-        "clock_month_key": "month-8",
+        "clock_day": "28",
+        "clock_month_key": "month-6",
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
-        "day": "21",
+        "day": "22",
         "developer": "Tariq Wexlerley",
         "hall": "Foundry Cross",
         "hood": "Quarryheath",
         "member": "Ines Harrowley",
-        "month_key": "month-7",
+        "month_key": "month-5",
         "neighbour": "Bram Holliser",
         "organiser": "Elan Janssen",
         "place": "Ashgate",
@@ -51,25 +51,25 @@
       "cast": [
         {
           "role": "developer",
-          "id": 1471,
+          "id": 1473,
           "name": "Tariq Wexlerley",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "organiser",
-          "id": 1468,
+          "id": 1470,
           "name": "Elan Janssen",
           "role_key": "occupation-organiser"
         },
         {
           "role": "neighbour",
-          "id": 1465,
+          "id": 1467,
           "name": "Bram Holliser",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "member",
-          "id": 1176,
+          "id": 1178,
           "name": "Ines Harrowley",
           "role_key": "role-councillor"
         }
@@ -89,14 +89,14 @@
       "title_key": "arc-plant",
       "args": {
         "closes_day": "1",
-        "closes_month_key": "month-3",
+        "closes_month_key": "month-2",
         "closes_year": "2023",
         "day": "1",
         "hall": "Queensrow",
         "hood": "Queensrow",
         "industry_key": "industry-vehicles",
-        "jobs": "107",
-        "month_key": "month-7",
+        "jobs": "105",
+        "month_key": "month-5",
         "owner": "Wren Alder",
         "place": "Fenimoor",
         "plant_key": "plant-name-word",
@@ -105,7 +105,7 @@
         "stem": "Beacon",
         "steward": "Senna Bakrson",
         "town": "Fenimoor",
-        "weeks": "2",
+        "weeks": "3",
         "works_key": "works-motor_works",
         "year": "2022"
       },
@@ -136,13 +136,13 @@
       "cast": [
         {
           "role": "steward",
-          "id": 1555,
+          "id": 1557,
           "name": "Senna Bakrson",
           "role_key": "occupation-shop_steward"
         },
         {
           "role": "owner",
-          "id": 1236,
+          "id": 1238,
           "name": "Wren Alder",
           "role_key": "occupation-plant_manager"
         }
@@ -155,38 +155,38 @@
       }
     },
     {
-      "town": 8,
-      "town_name": "Belenmouth",
-      "town_class": "town",
+      "town": 1,
+      "town_name": "Pellenwick",
+      "town_class": "city",
       "template": "arc.budget_round",
       "title_key": "arc-budget",
       "args": {
-        "backers": "2",
-        "books": "over",
-        "clock_day": "21",
-        "clock_month_key": "month-10",
-        "day": "1",
+        "backers": "10",
+        "books": "short",
+        "clock_day": "3",
+        "clock_month_key": "month-11",
+        "day": "22",
         "gap": "5",
-        "hall": "Belenmouth",
-        "hood": "Bridgefield",
-        "member": "Veda Haleley",
-        "members": "6",
+        "hall": "Pellenwick",
+        "hood": "Pellenwick",
+        "member": "Lena Ironer",
+        "members": "10",
         "month_key": "month-5",
-        "place": "Belenmouth",
-        "proposer": "Damaris Tamsinfield",
-        "town": "Belenmouth",
-        "weeks": "11",
+        "place": "Pellenwick",
+        "proposer": "Dal Lang",
+        "town": "Pellenwick",
+        "weeks": "0",
         "year": "2022"
       },
-      "live": true,
+      "live": false,
       "post": {
         "kind": "seat",
         "id": "council",
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 8,
-          "name": "Belenmouth",
+          "id": 1,
+          "name": "Pellenwick",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 4,
@@ -196,34 +196,34 @@
       "pitch_key": "pitch-budget",
       "standfirst_key": "pitch-budget-standfirst",
       "paper": {
-        "id": 8,
+        "id": 1,
         "name_key": "outlet-local_paper",
-        "place": "The Belenmouth Post",
+        "place": "The Pellenwick Courier",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
-          "role": "proposer",
-          "id": 776,
-          "name": "Damaris Tamsinfield",
+          "role": "member",
+          "id": 890,
+          "name": "Lena Ironer",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
         "template": "arc.budget_round",
-        "matter": "sector.retail",
+        "matter": "sector.manufacturing",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "city"
       }
     }
   ],
-  "months_ahead": 31,
+  "months_ahead": 29,
   "scan_step_days": 30,
   "opens": {
-    "day_number": 738231,
+    "day_number": 738171,
     "year": 2022,
-    "month": 7,
-    "day": 21
+    "month": 5,
+    "day": 22
   }
 }
