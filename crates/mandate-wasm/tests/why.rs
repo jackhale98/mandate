@@ -542,6 +542,62 @@ fn a_step_names_only_people_the_player_knows() {
     )));
 }
 
+/// Being asked by someone is hearing of them (the knowledge ledger, M6
+/// note 24): the ask card names them, and the ask's "Why?" names its asker
+/// as their own choice instead of "someone you have not heard of".
+#[test]
+fn an_asker_is_someone_the_player_has_heard_of() {
+    use mandate_sim::asks::Asker;
+    use mandate_sim::player::knowledge::Subject;
+    let mut e = world(2026);
+    // A player who has heard of nobody yet.
+    e.setup(|s| {
+        let k = &mut s.player.as_mut().unwrap().knowledge;
+        k.lab_omniscient = false;
+        k.entries
+            .retain(|sub, _| !matches!(sub, Subject::Person { .. }));
+    });
+    let mut checked = 0;
+    for _ in 0..30 {
+        let from = last_id(&e);
+        e.apply(Command::EndTurn).unwrap();
+        let offered: Vec<(EventId, u32)> = e
+            .state()
+            .events
+            .after(from)
+            .iter()
+            .filter_map(|x| match x.kind {
+                EventKind::AskOffered { ask, .. } => Some((x.id, ask)),
+                _ => None,
+            })
+            .collect();
+        for (event, ask) in offered {
+            let a = e.state().asks.asks.iter().find(|a| a.id.0 == ask).unwrap();
+            let Asker::Person { id } = a.asker else {
+                continue;
+            };
+            assert!(
+                level_of(&e, id) >= KnowledgeLevelDto::Heard,
+                "asked by someone not heard of"
+            );
+            let v = why_view(&e, event.0, None).unwrap();
+            assert!(
+                v.chain[0].causes.iter().any(|c| matches!(
+                    c,
+                    CauseView::Actor { person: Some(p) } if p.id == Some(id.0) && !p.name.is_empty()
+                )),
+                "{:?}",
+                v.chain[0].causes
+            );
+            checked += 1;
+        }
+        if checked >= 2 {
+            break;
+        }
+    }
+    assert!(checked > 0, "nobody asked anything in thirty turns");
+}
+
 #[test]
 fn why_through_the_protocol() {
     let mut s = Session::new().unwrap();

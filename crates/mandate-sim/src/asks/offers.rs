@@ -764,7 +764,7 @@ fn offer_caused(
     if let Some(p) = prompted {
         cause = cause.and(p);
     }
-    out.events.record(
+    let ev = out.events.record(
         r.date,
         crate::events::EventKind::AskOffered {
             ask: id.0,
@@ -773,4 +773,18 @@ fn offer_caused(
         },
         cause,
     );
+    // Being asked by someone is hearing of them (DEC-091): the ask card names
+    // them, and so does everything that follows the ledger (a "Why?", the
+    // notebook). An effect request to the player domain.
+    if let (Asker::Person { id: person }, Some(_)) = (c.asker, r.player) {
+        use crate::player::knowledge::{Level, Source, Subject};
+        out.effects.push(
+            crate::scheduler::Effect::Learn {
+                subject: Subject::Person { person },
+                level: Level::Heard,
+                source: Source::Met { person },
+            },
+            crate::spine::Cause::caused_by(ev),
+        );
+    }
 }
