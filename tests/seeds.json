@@ -71,6 +71,10 @@
     "seed": 20,
     "needs": "a small world with local knowledge where, six turns in, the town hall's desk has a proposal known past hearsay with a sponsor, and the mine's panel lists a proposal there"
   },
+  "proposal_with_budget_room_at_the_desk": {
+    "seed": 1,
+    "needs": "a small world with local knowledge where, six turns in, the town hall's desk lists a proposal known past hearsay whose sheet says how much of it this year's budget can fund"
+  },
   "regional_capital_medium": {
     "seed": 7,
     "needs": "a medium world whose player's town has a regional assembly"
