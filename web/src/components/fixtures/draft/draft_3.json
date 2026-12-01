@@ -7,11 +7,11 @@
       "template": "arc.zoning",
       "title_key": "arc-zoning",
       "args": {
-        "clock_day": "28",
-        "clock_month_key": "month-6",
+        "clock_day": "31",
+        "clock_month_key": "month-5",
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
-        "day": "22",
+        "day": "2",
         "developer": "Tariq Wexlerley",
         "hall": "Foundry Cross",
         "hood": "Quarryheath",
@@ -22,7 +22,7 @@
         "place": "Ashgate",
         "town": "Ashgate",
         "weeks": "0",
-        "year": "2022"
+        "year": "2020"
       },
       "live": false,
       "post": {
@@ -82,32 +82,33 @@
       }
     },
     {
-      "town": 2,
-      "town_name": "Fenimoor",
+      "town": 4,
+      "town_name": "Fenaton",
       "town_class": "city",
-      "template": "arc.plant_closure",
-      "title_key": "arc-plant",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
       "args": {
-        "closes_day": "1",
-        "closes_month_key": "month-2",
-        "closes_year": "2023",
+        "backers": "6",
+        "clock_day": "19",
+        "clock_month_key": "month-6",
+        "cut": "5",
         "day": "1",
-        "hall": "Queensrow",
-        "hood": "Queensrow",
-        "industry_key": "industry-vehicles",
-        "jobs": "105",
-        "month_key": "month-5",
-        "owner": "Wren Alder",
-        "place": "Fenimoor",
-        "plant_key": "plant-name-word",
-        "product_key": "product-motor_vehicles",
-        "site": "Queensrow",
-        "stem": "Beacon",
-        "steward": "Senna Bakrson",
-        "town": "Fenimoor",
-        "weeks": "3",
-        "works_key": "works-motor_works",
-        "year": "2022"
+        "debt": "0",
+        "hood": "Southtown",
+        "laws": "3",
+        "member": "Dorian Kader",
+        "members": "8",
+        "month_key": "month-1",
+        "place": "Fenaton",
+        "proposer": "Frida Hartby",
+        "rate": "3",
+        "regular": "Valen Janssenson",
+        "site": "Southtown",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Fenaton",
+        "weeks": "17",
+        "year": "2020"
       },
       "live": false,
       "post": {
@@ -116,114 +117,126 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 2,
-          "name": "Fenimoor",
+          "id": 4,
+          "name": "Fenaton",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 6,
+        "constituency_number": 7,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-plant",
-      "standfirst_key": "pitch-plant-standfirst",
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
       "paper": {
-        "id": 2,
+        "id": 4,
         "name_key": "outlet-local_paper",
-        "place": "The Fenimoor Gazette",
+        "place": "The Fenaton Courier",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
-          "role": "steward",
-          "id": 1557,
-          "name": "Senna Bakrson",
-          "role_key": "occupation-shop_steward"
+          "role": "regular",
+          "id": 1254,
+          "name": "Valen Janssenson",
+          "role_key": "occupation-organiser"
         },
         {
-          "role": "owner",
-          "id": 1238,
-          "name": "Wren Alder",
-          "role_key": "occupation-plant_manager"
+          "role": "member",
+          "id": 54,
+          "name": "Dorian Kader",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 919,
+          "name": "Frida Hartby",
+          "role_key": "role-mayor"
         }
       ],
       "tag": {
-        "template": "arc.plant_closure",
+        "template": "arc.institution",
         "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
       }
     },
     {
-      "town": 1,
-      "town_name": "Pellenwick",
-      "town_class": "city",
+      "town": 8,
+      "town_name": "Belenmouth",
+      "town_class": "town",
       "template": "arc.budget_round",
       "title_key": "arc-budget",
       "args": {
-        "backers": "10",
-        "books": "short",
-        "clock_day": "3",
-        "clock_month_key": "month-11",
-        "day": "22",
+        "backers": "3",
+        "books": "over",
+        "clock_day": "29",
+        "clock_month_key": "month-8",
+        "day": "26",
         "gap": "5",
-        "hall": "Pellenwick",
-        "hood": "Pellenwick",
-        "member": "Lena Ironer",
-        "members": "10",
-        "month_key": "month-5",
-        "place": "Pellenwick",
-        "proposer": "Dal Lang",
-        "town": "Pellenwick",
+        "hall": "Belenmouth",
+        "hood": "Orchardend",
+        "member": "Gwen Rookwood",
+        "members": "6",
+        "month_key": "month-4",
+        "place": "Belenmouth",
+        "proposer": "Pia Nash",
+        "town": "Belenmouth",
         "weeks": "0",
-        "year": "2022"
+        "year": "2020"
       },
-      "live": false,
+      "live": true,
       "post": {
         "kind": "seat",
         "id": "council",
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 1,
-          "name": "Pellenwick",
+          "id": 8,
+          "name": "Belenmouth",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 4,
+        "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-budget",
       "standfirst_key": "pitch-budget-standfirst",
       "paper": {
-        "id": 1,
+        "id": 8,
         "name_key": "outlet-local_paper",
-        "place": "The Pellenwick Courier",
+        "place": "The Belenmouth Post",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
+          "role": "proposer",
+          "id": 1104,
+          "name": "Pia Nash",
+          "role_key": "role-mayor"
+        },
+        {
           "role": "member",
-          "id": 890,
-          "name": "Lena Ironer",
+          "id": 1106,
+          "name": "Gwen Rookwood",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
         "template": "arc.budget_round",
-        "matter": "sector.manufacturing",
+        "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
       }
     }
   ],
-  "months_ahead": 29,
+  "months_ahead": 4,
   "scan_step_days": 30,
   "opens": {
-    "day_number": 738171,
-    "year": 2022,
+    "day_number": 737421,
+    "year": 2020,
     "month": 5,
-    "day": 22
+    "day": 2
   }
 }
