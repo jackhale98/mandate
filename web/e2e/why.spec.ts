@@ -128,6 +128,14 @@ test("a law's Why? reads back to its introduction, closes with Escape and gives 
   // What each step names as its start is said in words under it.
   await expect(panel.getByTestId("why-root").first()).toHaveText(/\S+ \S+/);
   await expectFits(page, panel);
+  if (info.project.name === "desktop") {
+    // On a wide screen the list it was opened from stays in view: the line is beside the panel, not under it.
+    const p = await panel.boundingBox();
+    const l = await line.boundingBox();
+    if (!p || !l) throw new Error("no boxes");
+    expect(l.x).toBeGreaterThanOrEqual(p.x + p.width - 1);
+    await expect(line).toBeInViewport();
+  }
   if (capture) await page.screenshot({ path: `${capture}/why-law-${info.project.name}.png` });
 
   // Nothing holds the keyboard: Tab moves on through the panel and out of it.
@@ -142,6 +150,21 @@ test("a law's Why? reads back to its introduction, closes with Escape and gives 
   await expect(panel).toBeVisible();
   await panel.getByRole("button", { name: "Close" }).click();
   await expect(panel).toHaveCount(0);
+
+  // The storyteller's news of an outcome is listed too (the newer line): its chain says the outcome once (M6 note 24).
+  const lines = eventLine(page, /passed the .* bill|voted down the .* bill/);
+  if ((await lines.count()) > 1) {
+    await lines.first().getByTestId("why-button").click();
+    await expect(panel.getByTestId("why-step").first()).toBeVisible();
+    const said = await panel.locator(".why-text").allInnerTexts();
+    expect(new Set(said).size, said.join(" | ")).toBe(said.length);
+    if (capture) {
+      await expectFits(page, panel);
+      await page.screenshot({ path: `${capture}/why-spotlit-${info.project.name}.png` });
+    }
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  }
 });
 
 test("the same panel from a place reached by the Places list: a story in the town's paper", async ({ page }) => {

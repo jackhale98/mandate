@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { engine, expectKind } from "../../engine/client";
 import type { FactorView } from "../../engine/protocol/FactorView";
 import type { WhyView } from "../../engine/protocol/WhyView";
+import { placeWhy, type WhyOpener, type WhyPlace } from "./whyModel";
 
 /** The engine's factor decomposition of a race, shown beside its chain as the result view gave it. */
 export interface WhyFactors {
@@ -21,6 +22,23 @@ export interface WhyOpen {
   /** The engine has nothing on the event (the record no longer keeps it). */
   gone: boolean;
   factors: WhyFactors | null;
+  /** Where it sits on a wide screen, beside what it was opened from (./whyModel `placeWhy`). */
+  place: WhyPlace;
+}
+
+/** What the control sits in, read from the page (the panel lays itself out beside it). */
+export function openerOf(el: HTMLElement | null | undefined): WhyOpener | null {
+  if (!el) return null;
+  const box = el.closest<HTMLElement>(".sheet, .modal");
+  if (box) {
+    const r = box.getBoundingClientRect();
+    return { within: box.classList.contains("sheet") ? "sheet" : "modal", left: r.left, right: r.right };
+  }
+  if (el.closest(".game-body")) {
+    const r = el.getBoundingClientRect();
+    return { within: "main", left: r.left, right: r.right };
+  }
+  return null;
 }
 
 interface WhyState {
@@ -48,11 +66,12 @@ export const useWhy = create<WhyState>((set, get) => ({
   open: null,
   async ask(event, opts) {
     opener = opts?.opener ?? null;
-    set({ open: { event, view: null, busy: true, gone: false, factors: opts?.factors ?? null } });
+    const place = placeWhy(openerOf(opener), typeof window === "undefined" ? 0 : window.innerWidth);
+    set({ open: { event, view: null, busy: true, gone: false, factors: opts?.factors ?? null, place } });
     const view = await query(event, null);
     // Closed, or another event asked about, meanwhile.
     if (get().open?.event !== event) return;
-    set({ open: { event, view, busy: false, gone: view === null, factors: opts?.factors ?? null } });
+    set({ open: { event, view, busy: false, gone: view === null, factors: opts?.factors ?? null, place } });
   },
   async further() {
     const w = get().open;
