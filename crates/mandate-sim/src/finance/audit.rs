@@ -448,14 +448,9 @@ pub fn plant(
         let subject = m.signed.filter(|_| m.theft);
         (m, subject)
     };
-    let (id, _) = {
-        let r = Reads::of_state(state, content);
-        let mut fin = state.finance.clone();
-        let x = book(&mut fin, &r, at, made)?;
-        drop(r);
-        state.finance = fin;
-        x
-    };
+    let mut fin = state.finance.clone();
+    let (id, _) = book(&mut fin, &Reads::of_state(state, content), at, made)?;
+    state.finance = fin;
     if let Some(subject) = hide
         && let Some(def) = content
             .media
