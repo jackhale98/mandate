@@ -18,17 +18,17 @@ Design: `docs/design/STAGED_ARCS.md` §4, §8 item 7 (built), §12 corrections 2
 
 | | A | E | V | P | N | Exits |
 |---|---|---|---|---|---|---|
-| median | 0.803 | 0.535 | 0.75 | 0.5 | 0.0 | passive *blamed* 16/16; engaged *named* 6, *owned* 10; contrarian *buried* 9, *blamed* 5, *leaked* 2 |
+| median | 0.803 | 0.575 | 0.775 | 0.5 | 0.0 | passive *blamed* 16/16; engaged *named* 6, *owned* 10; contrarian *buried* 9, *blamed* 5, *leaked* 2 |
 
-Passive and engaged exits differ in 16 of 16 worlds; no exit takes over 0.7 of engaged runs (0.625). Raised 18 turns after the plant in every world (the year's close within four months). The engaged stand-in checks the payments in the signs, so it never reaches the turn (`turns_to_turn` is none; the turn is the passive's and the contrarian's).
+Passive and engaged exits differ in 16 of 16 worlds; no exit takes over 0.7 of engaged runs (0.625). Raised 18 turns after the plant in every world (the year's close within four months). The engaged stand-in has the payments checked in the signs and goes straight to the inquiry, so it never reaches the turn (`turns_to_turn` is none; the turn is the passive's and the contrarian's).
 
 Tests (`mandate-worldgen/tests/arcs_missing_money.rs`, seven): raised with its own people; seed 3 played from the signs (theft: passive *blamed*, engaged *named* with half the money recovered and the theft out as a story about the signer; error: passive *blamed*, engaged *owned*, the suspect thinking better of the engaged player) and from the find (the turn decides: engaged *named* / *owned*, contrarian *leaked* (theft) / *buried* (error), passive *blamed*); one hash twice and through a JSON save and load; a shortfall is a real loss the books carry (in a twin, the year closes poorer; the audit's news on 1 January); left to run, money goes missing somewhere (8 cases in a small world's first three years), one case open at a time in a jurisdiction, every case of a past year found.
 
-DOCTOR_PLACEHOLDER
+`content doctor --seeds 8 --years 2` (exit 0): for this arc, `arc-exit-unvisited` *leaked* in the doctor's 8 worlds (the grader's 16 visit it twice: a theft kept quiet that the paper then digs out) and `never-fired` for its decisions, scene and heard lines (the doctor plants no case, and money goes missing at a home town in about 5% of years). Fixed on the way: a button that named the town hall (`arc-names-office` reads "town" as a body), and a lever edge out of the signs (an inquiry called early goes straight to the inquiry) and out of the quiet (the suspect settled: closed after 90 days).
 
 ## Moved with the content
 
-REPIN_PLACEHOLDER
+`scripts/repin.sh`: every played proof game moved, with and without arcs (all eight `PINS` and all eight `BEFORE_ARCS`: money now goes missing from treasuries in play, in every world, so the books, the fiscal news and the event counts move; 10 to 86 more events a game), and the state-shape fingerprint (finance's `cases`; save v39). `tests/seeds.json` (no seed moved), the town geography and the recorded fixtures are unchanged. View fixtures (`MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`): the draft of seed 3 holds the same three openings in another order (the water, the institution, the buyer; was the institution first: their scores moved with the world), and the career card's three (the content hash; the first turn's record margin by a thousandth).
 
 ## Open
 
