@@ -189,6 +189,18 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     out.requests.push(Effect::Repay { debtor, creditor });
                 }
             }
+            // A place the town stops paying for closes where it stands
+            // (the world applies it as the day ends, DEC-090 D3).
+            ArcEffect::Close { place } => {
+                if let Some(super::ArcActor::Place { id }) = run.actor(place)
+                    && r.world.places.get(id.index()).is_some_and(|p| p.is_open())
+                {
+                    out.requests.push(Effect::PlaceStatus {
+                        place: id.0,
+                        open: false,
+                    });
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
@@ -292,6 +304,16 @@ pub fn apply_now(
                     &classes,
                     &communities,
                 );
+            }
+            Effect::PlaceStatus { place, open } => {
+                state.events.note_effect(&cause);
+                let id = crate::world::PlaceId(place);
+                if open {
+                    state.world.reopen_place(id);
+                } else {
+                    let date = state.calendar.date;
+                    state.world.close_place(id, date);
+                }
             }
             Effect::Surface { hidden, by } => {
                 state.events.note_effect(&cause);

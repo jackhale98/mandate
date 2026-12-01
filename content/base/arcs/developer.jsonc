@@ -1,0 +1,274 @@
+// The developer (STAGED_ARCS §8 item 4): when homes are scarce, a builder
+// applies to put flats on a plot in a neighbourhood the player is
+// watching. Someone waiting for a home wants them built; a neighbour wants
+// the street left as it is; the town's broker has a stake in what goes up
+// where; and the builder offers the player a "consultancy fee".
+//
+// Raised by the town's housing market: few homes standing empty (`housing`,
+// the economy's vacancy by stock) while the rules that would let a builder
+// build higher are not loosened (no `policy.upzoning` in force). Builders in
+// the simulation answer vacancy and price, scaled by the rules: the
+// application is the fiction of what the market already says, and only a
+// law changes what may be built.
+//
+// Transitions read; beats write. The edges read the laws in force, the
+// run's marks and the clock. What the player can push on is real: the bill
+// that would let it be built is a bill (put forward by the player at the
+// waiting tenant's ask, or by a member whose agenda the run favours:
+// `answers`), and whether it passes is the body's own vote, with the
+// broker's pull in it where the bill touches their stake. The fee is a
+// borderline act with a hidden fact (`consultancy_fee`, the media domain's
+// own kind): money now, a debt to the builder, and a record that may come
+// out.
+//
+// Roles bind through live state (DEC-098): the neighbourhood least pleased
+// with the player (where the squeeze bites), a business leader there as
+// the builder, a nurse, teacher or student waiting for a home, a
+// long-standing resident, the town's broker (if it has one), and a member
+// of the body that makes the rules from another party.
+//
+// Marks: `walked` (the plot), `terms` (the builder said what it would
+// take), `heard_out` (the neighbour's fears heard), `broker_backs` (the
+// broker will not stand in the way), `declined`, `fee`, `reported` (the
+// fee), `put_forward` (the tenant's ask kept: a bill introduced), `street`
+// (the neighbour's ask kept), `backed`, `opposed` (the player's stand at
+// the committee), `counted` (a member's vote asked).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.developer", "title_key": "arc-developer", "themes": ["scheme"],
+      // A town's matter: `law_in_force` and the broker are a town's.
+      "tiers": ["local"], "cooldown_days": 1460,
+      "raise": [
+        { "type": "housing", "max_vacancy": 0.03 },
+        { "type": "law_in_force", "templates": ["policy.upzoning"], "absent": true } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "developer", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.business_leader", "occupation.hotel_manager"] } },
+        { "id": "tenant", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.nurse", "occupation.teacher", "occupation.student", "occupation.organiser"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.retiree", "occupation.resident", "occupation.clergy", "occupation.shopkeeper"] } },
+        { "id": "broker", "optional": true, "cast": { "type": "broker" } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "other" } },
+      ],
+      "facts": [ { "type": "housing" } ],
+      "sides": { "ally": "tenant", "opponent": "neighbour" },
+      "heat": { "start": 0.15, "floor": { "indicator": "rent_burden", "scale": 1.0 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-developer", "standfirst_key": "pitch-developer-standfirst" },
+      "answers": ["policy.upzoning", "policy.affordable_housing"],
+      "stages": [
+        // The application is in. Asking now is cheap: walk the plot, hear
+        // the builder's terms and the neighbours' fears, ask the broker.
+        { "id": "application", "key": "arc-developer-application", "rise": 0.02, "clock": { "days": [35, 49] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-developer-application" },
+            { "id": "talk", "type": "heard", "line": "overheard.developer.application" },
+            { "id": "plot", "type": "visit", "at": "hood", "time": "half", "sets": "walked",
+              "verb_key": "visit-arc-developer-plot", "outcome_key": "outcome-arc-developer-plot",
+              "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+            // The builder says what it would take, to someone who has
+            // walked the plot or whom they think well of.
+            { "id": "terms", "type": "talk", "with": "developer",
+              "choice": { "label_key": "talk-arc-developer-terms", "say_key": "talk-arc-developer-terms-say",
+                "replies": [
+                  { "key": "talk-arc-developer-terms-yes", "agrees": true, "sets": "terms",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "developer", "level": "detailed" } ] },
+                  { "key": "talk-arc-developer-terms-no" } ] } },
+            // The neighbour says what they fear, to anyone who asks.
+            { "id": "fears", "type": "talk", "with": "neighbour", "sets": "heard_out",
+              "effects": [ { "type": "opinion", "role": "neighbour", "delta": 4 } ],
+              "choice": { "label_key": "talk-arc-developer-fears", "say_key": "talk-arc-developer-fears-say",
+                "replies": [ { "key": "talk-arc-developer-fears-yes", "agrees": true } ] } },
+            // The broker's stake: whether they will stand in the way.
+            { "id": "stake", "type": "talk", "with": "broker",
+              "choice": { "label_key": "talk-arc-developer-stake", "say_key": "talk-arc-developer-stake-say",
+                "replies": [
+                  { "key": "talk-arc-developer-stake-yes", "agrees": true, "sets": "broker_backs",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "opinion", "slot": "speaker", "min": 10 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ],
+                    "effects": [ { "type": "learn", "role": "broker", "level": "detailed" } ] },
+                  { "key": "talk-arc-developer-stake-no" } ] } },
+            // The fee: money now, a debt, and a record that may come out.
+            { "id": "fee", "type": "decision", "dilemma": "dilemma.developer_fee", "weight": "significant",
+              "on": {
+                "decline": { "sets": "declined" },
+                "take_fee": { "sets": "fee" },
+                "report": { "sets": "reported", "heat": 0.05 } } },
+          ],
+          "next": [
+            { "to": "approved", "when": [ { "type": "law_in_force", "templates": ["policy.upzoning"] } ] },
+            { "to": "public_homes", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing"] } ] },
+            { "to": "committee", "clock_within_days": 0 } ] },
+
+        // The turn: the application is before the members, and the player
+        // is asked where they stand. The tenant wants the bill that lets
+        // it be built; the neighbour wants a word for the street.
+        { "id": "committee", "key": "arc-developer-committee", "climax": true, "rise": 0.03, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.developer_stand", "weight": "climax",
+              "on": {
+                "back": { "sets": "backed" },
+                "oppose": { "sets": "opposed" },
+                "abstain": { "heat": 0.05 } } },
+            { "id": "homes", "type": "ask", "template": "ask.zoning_homes", "asker": "tenant", "sets": "put_forward" },
+            { "id": "street", "type": "ask", "template": "ask.zoning_street", "asker": "neighbour", "sets": "street" },
+            { "id": "count", "type": "talk", "with": "member", "sets": "counted",
+              "effects": [ { "type": "learn", "role": "member", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-developer-count", "say_key": "talk-arc-developer-count-say",
+                "replies": [
+                  { "key": "talk-arc-developer-count-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 0 } ] },
+                  { "key": "talk-arc-developer-count-no", "agrees": true } ] } },
+            // With the broker not won round, word goes out that the plot
+            // suits other plans.
+            { "id": "word", "type": "move", "actor": "broker", "weight": 0.4,
+              "line_key": "skip-item-arc-developer-word",
+              "when": [ { "type": "arc_days", "min": 10 }, { "type": "arc_mark", "mark": "broker_backs", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "approved", "when": [ { "type": "law_in_force", "templates": ["policy.upzoning"] } ] },
+            { "to": "public_homes", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing"] } ] },
+            { "to": "vote", "clock_within_days": 0 } ] },
+
+        // It is with the members now: a bill put forward is voted on by
+        // the body's own rule; with none, the builder waits, then sells.
+        { "id": "vote", "key": "arc-developer-vote", "clock": { "days": [56, 84] },
+          "beats": [
+            { "id": "count", "type": "talk", "with": "member", "sets": "counted",
+              "when": [ { "type": "arc_mark", "mark": "counted", "is": false } ],
+              "effects": [ { "type": "learn", "role": "member", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-developer-count", "say_key": "talk-arc-developer-count-say",
+                "replies": [
+                  { "key": "talk-arc-developer-count-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 0 } ] },
+                  { "key": "talk-arc-developer-count-no", "agrees": true } ] } },
+          ],
+          "next": [
+            { "to": "approved", "when": [ { "type": "law_in_force", "templates": ["policy.upzoning"] } ] },
+            { "to": "public_homes", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing"] } ] },
+            { "to": "turned_down", "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "after_days": 49 },
+            { "to": "withdrawn", "clock_within_days": 0 } ] },
+
+        // The rules were loosened: the builder can build, and the market
+        // does the rest.
+        { "id": "approved", "key": "arc-developer-approved",
+          "exit": { "headline_key": "headline-arc-developer-approved", "legacy_key": "legacy-arc-developer-approved", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "record", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "tenant", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "favour", "role": "developer", "owed_to_player": true },
+            // A share of the flats at rents local people pay, asked for.
+            { "when": [ { "type": "arc_mark", "mark": "terms" } ], "type": "approval", "area": "hood", "delta": 0.005, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "fee" } ], "type": "opinion", "role": "developer", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "declined" } ], "type": "standing", "delta": 1 },
+            { "unless": [ { "type": "arc_mark", "mark": "heard_out" } ], "type": "opinion", "role": "neighbour", "delta": -8, "memory": "stood_against_me" } ] } },
+        // The town builds on its own money instead.
+        { "id": "public_homes", "key": "arc-developer-public-homes",
+          "exit": { "headline_key": "headline-arc-developer-public-homes", "legacy_key": "legacy-arc-developer-public-homes", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "record", "delta": 0.04 },
+            { "type": "opinion", "role": "developer", "delta": -6 },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "tenant", "delta": 6, "memory": "stood_with_me" } ] } },
+        // The bill went to the members and they turned it down.
+        { "id": "turned_down", "key": "arc-developer-turned-down",
+          "exit": { "headline_key": "headline-arc-developer-turned-down", "effects": [
+            { "type": "standing", "delta": -1 },
+            { "type": "opinion", "role": "tenant", "delta": 4, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "developer", "delta": -4 },
+            { "when": [ { "type": "arc_mark", "mark": "fee" } ], "type": "opinion", "role": "developer", "delta": -6 },
+            { "when": [ { "type": "arc_mark", "mark": "opposed" } ], "type": "opinion", "role": "neighbour", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "street" } ], "type": "approval", "area": "hood", "delta": 0.01, "classes": [2] } ] } },
+        // Nothing was put forward: the builder withdrew and sold the plot.
+        { "id": "withdrawn", "key": "arc-developer-withdrawn",
+          "exit": { "headline_key": "headline-arc-developer-withdrawn", "effects": [
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": -0.015, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "tenant", "delta": -6, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "heard_out" } ], "type": "opinion", "role": "neighbour", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "street" } ], "type": "approval", "area": "hood", "delta": 0.01, "classes": [2] },
+            { "when": [ { "type": "arc_mark", "mark": "opposed" } ], "type": "opinion", "role": "neighbour", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "reported" } ], "type": "opinion", "role": "developer", "delta": -4 },
+            { "type": "opinion", "role": "developer", "delta": -3 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // The fee (DEC-034): the media domain's own hidden-fact kind. The arc
+    // asks for it; it is never spotlit on its own.
+    {
+      "id": "dilemma.developer_fee", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-developer-fee", "situation_key": "dilemma-developer-fee-situation",
+      "roles": [ { "id": "developer", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.hotel_manager"] } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.developer_fee",
+      "options": [
+        { "id": "decline", "label_key": "dilemma-developer-fee-decline", "aftermath_key": "dilemma-developer-fee-decline-after",
+          "effects": [
+            { "type": "opinion", "role": "developer", "delta": -6, "memory": "stood_against_me" },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "take_fee", "label_key": "dilemma-developer-fee-take", "aftermath_key": "dilemma-developer-fee-take-after",
+          "effects": [
+            { "type": "money", "amount": 4000 },
+            { "type": "opinion", "role": "developer", "delta": 10 },
+            { "type": "favour", "role": "developer" },
+            { "type": "hidden", "kind": "consultancy_fee", "severity": "crime", "evidence": 0.45, "with_role": "developer" } ] },
+        { "id": "report", "label_key": "dilemma-developer-fee-report", "aftermath_key": "dilemma-developer-fee-report-after",
+          "effects": [
+            { "type": "opinion", "role": "developer", "delta": -18, "memory": "stood_against_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "approval", "scope": "town", "delta": 0.01 },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "let_lapse", "default": true, "label_key": "dilemma-developer-fee-lapse", "aftermath_key": "dilemma-developer-fee-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "developer", "delta": -4 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // Where the player stands on the application, in front of the members.
+    {
+      "id": "dilemma.developer_stand", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-developer-stand", "situation_key": "dilemma-developer-stand-situation",
+      "roles": [
+        { "id": "tenant", "cast": { "type": "occupation", "occupations": ["occupation.nurse", "occupation.teacher", "occupation.student", "occupation.organiser"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.retiree", "occupation.resident", "occupation.clergy", "occupation.shopkeeper"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.developer_stand",
+      "options": [
+        { "id": "back", "label_key": "dilemma-developer-stand-back", "aftermath_key": "dilemma-developer-stand-back-after",
+          "effects": [
+            { "type": "opinion", "role": "tenant", "delta": 6 },
+            { "type": "opinion", "role": "neighbour", "delta": -6 } ] },
+        { "id": "oppose", "label_key": "dilemma-developer-stand-oppose", "aftermath_key": "dilemma-developer-stand-oppose-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": 6 },
+            { "type": "opinion", "role": "tenant", "delta": -6 } ] },
+        { "id": "abstain", "default": true, "label_key": "dilemma-developer-stand-abstain", "aftermath_key": "dilemma-developer-stand-abstain-after",
+          "effects": [
+            { "type": "opinion", "role": "tenant", "delta": -2 },
+            { "type": "opinion", "role": "neighbour", "delta": -2 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.developer_fee", "place": { "type": "kind", "kind": "diner" },
+      "beats": [ { "speaker": "developer", "line": "scene-developer-fee-developer" } ] },
+    { "id": "scene.developer_stand", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "tenant", "line": "scene-developer-stand-tenant" } ] },
+  ],
+
+  "overheard": [
+    { "id": "overheard.developer.application", "key": "heard-developer-application", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.developer", "stages": ["application", "committee"], "here": "hood" } ] },
+  ],
+}

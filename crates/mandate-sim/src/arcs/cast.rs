@@ -309,6 +309,21 @@ fn candidates(
                 .map(|x| ArcActor::Person { id: x.2 })
                 .collect()
         }
+        // The town's power broker, as its character names them (a town's
+        // matter; never the player).
+        ArcCast::Broker => match at {
+            Jurisdiction::Municipality { id } => v
+                .pol
+                .characters
+                .towns
+                .get(id.index())
+                .and_then(|t| t.broker)
+                .filter(|b| Some(*b) != me)
+                .map(|id| ArcActor::Person { id })
+                .into_iter()
+                .collect(),
+            _ => Vec::new(),
+        },
         // Where a cast person works: the place their post sits, else
         // their own workplace; inside the jurisdiction.
         ArcCast::Workplace { of } => {

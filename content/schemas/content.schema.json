@@ -848,6 +848,20 @@
         },
         {
           "additionalProperties": false,
+          "description": "The town's power broker (a town's; local-only): whoever the town's\ncharacter names, never the player.",
+          "properties": {
+            "type": {
+              "const": "broker",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "An area one level down: of a town, a neighbourhood.",
           "properties": {
             "hazard": {
@@ -6235,6 +6249,55 @@
         },
         {
           "additionalProperties": false,
+          "description": "The housing of the jurisdiction's towns (the economy's market and\nthe population's flows; tier-generic): the share of their homes\nstanding empty within [`min_vacancy`, `max_vacancy`] (0..1, by\ntheir stock), and the adults who moved in from other towns over the\nlast year, as a share of their adults, within [`min_arrivals`,\n`max_arrivals`] (the `arrivals` indicator), and the households\nthey make (at the towns' own adults to a household) over the homes\nstanding empty at least `min_outrun` (1: a year's arrivals would\nfill every empty home). A bound left out always holds. Gives\n`$vacancy` (homes standing empty, per hundred, one decimal),\n`$empty` (homes standing empty) and `$arrivals` (adults who moved in\nover the last year).",
+          "properties": {
+            "max_arrivals": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_vacancy": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_arrivals": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_outrun": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_vacancy": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "housing",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "A named plant in one of these states (none given: any): with `slot`,\nthe plant at the place cast in that role of an arc (the open one,\nelse the last that closed there); without, any plant in the\njurisdiction's towns. With `closes_within_days`, under notice with\nits date at most that many days off. `$plant_key`, `$stem`,\n`$works_key`, `$product_key`, `$jobs`; under notice also\n`$closes_day`, `$closes_month_key`, `$closes_year` (the date).",
           "properties": {
             "closes_within_days": {
@@ -11297,6 +11360,23 @@
             "type",
             "place",
             "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The place cast in `place` closes, where it stands (the world\napplies it as the day ends, as it does a works that shuts: DEC-090\nD3). A hall the town stops paying for.",
+          "properties": {
+            "place": {
+              "type": "string"
+            },
+            "type": {
+              "const": "close",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "place"
           ],
           "type": "object"
         }

@@ -265,6 +265,9 @@ pub enum ArcCast {
     Rival,
     /// Someone there the player owes a favour (the largest debt).
     Creditor,
+    /// The town's power broker (a town's; local-only): whoever the town's
+    /// character names, never the player.
+    Broker,
     /// An area one level down: of a town, a neighbourhood.
     Area {
         pick: AreaPick,
@@ -552,6 +555,10 @@ pub enum ArcEffect {
     GovApproval { area: String, delta: f64 },
     /// A place's state for the dress pass (boarded, marked). Not yet: A5a.
     PlaceState { place: String, state: String },
+    /// The place cast in `place` closes, where it stands (the world
+    /// applies it as the day ends, as it does a works that shuts: DEC-090
+    /// D3). A hall the town stops paying for.
+    Close { place: String },
 }
 
 impl ArcEffect {
@@ -563,7 +570,9 @@ impl ArcEffect {
             | ArcEffect::Repay { role } => {
                 vec![(role.as_str(), RoleKind::Person)]
             }
-            ArcEffect::PlantRelief { place, .. } => vec![(place.as_str(), RoleKind::Place)],
+            ArcEffect::PlantRelief { place, .. } | ArcEffect::Close { place } => {
+                vec![(place.as_str(), RoleKind::Place)]
+            }
             ArcEffect::Approval { area, .. }
             | ArcEffect::Recovery { area, .. }
             | ArcEffect::Displacement { area, .. }
@@ -607,6 +616,7 @@ impl ArcEffect {
             ArcEffect::Repay { .. } => "repay",
             ArcEffect::GovApproval { .. } => "gov_approval",
             ArcEffect::PlaceState { .. } => "place_state",
+            ArcEffect::Close { .. } => "close",
         }
     }
 }
@@ -632,7 +642,8 @@ impl ArcCast {
             ArcCast::Occupation { .. }
             | ArcCast::Post { .. }
             | ArcCast::Rival
-            | ArcCast::Creditor => RoleKind::Person,
+            | ArcCast::Creditor
+            | ArcCast::Broker => RoleKind::Person,
             ArcCast::Area { .. } => RoleKind::Area,
             ArcCast::Place { .. } | ArcCast::Workplace { .. } | ArcCast::Plant { .. } => {
                 RoleKind::Place
@@ -1101,7 +1112,8 @@ impl Checker<'_> {
                 | ArcEffect::Repay { .. }
                 | ArcEffect::Displacement { .. }
                 | ArcEffect::Treasury { .. }
-                | ArcEffect::PlaceState { .. } => false,
+                | ArcEffect::PlaceState { .. }
+                | ArcEffect::Close { .. } => false,
             };
             if bad {
                 self.err(
@@ -1833,6 +1845,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ArcCast::Post { .. }
                 | ArcCast::Rival
                 | ArcCast::Creditor
+                | ArcCast::Broker
                 | ArcCast::Jurisdiction { .. }
                 | ArcCast::Plant { .. }
                 | ArcCast::Subject => {}

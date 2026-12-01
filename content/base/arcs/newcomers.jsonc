@@ -1,0 +1,231 @@
+// The newcomers (STAGED_ARCS §8 item 8, the employer version): people
+// move to a town for its work faster than it builds homes or finds clinic
+// places. The worry is the wait and the rent, never the people (style
+// bible §6): the clinic's list, the rents, the flats that are not there.
+// A rival would rather the town had someone to blame; the arc never says
+// they are right.
+//
+// Raised by the town's own flows and markets: adults moving in from other
+// towns (they come for the work: migration follows jobs and wages) at two
+// in a hundred a year or more, the households they make over a year at
+// least six tenths of the homes standing empty (`housing`, `min_outrun`),
+// while care falls short of need (the `care_shortfall` indicator).
+//
+// Transitions read; beats write. The edges read the market (homes standing
+// empty again), the laws in force (homes built, clinic hours), the run's
+// marks, heat and clock. What the player can push on is real: a bill for
+// homes at the doctor's ask (the body votes it), a line voted into the
+// next budget if the room goes along (`budget`, finance applies), and
+// being seen at the clinic and in the hall. With nobody answering, the
+// rival's version of it takes hold (the heat).
+//
+// Roles bind through live state (DEC-098): the neighbourhood least pleased
+// with the player, a doctor or nurse near it, the clinic (if the town has
+// one), a member who approves the budget (of the player's party first),
+// and the player's rival in the town (if they have one).
+//
+// Marks: `waited` (an hour in the clinic's waiting room), `need` (the
+// doctor said what it would take), `funded` (a line voted in), `case`,
+// `patience` (what the player said in the hall), `put_forward` (the
+// doctor's ask kept: a bill introduced).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.newcomers", "title_key": "arc-newcomers", "themes": ["scheme"],
+      // A town's matter: the indicator and the rival are a town's.
+      "tiers": ["local"], "cooldown_days": 1095,
+      "raise": [
+        { "type": "housing", "min_arrivals": 0.02, "min_outrun": 0.6 },
+        { "type": "indicator", "indicator": "care_shortfall", "min": 0.03 } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "doctor", "cast": { "type": "occupation", "near": "hood", "occupations": ["occupation.gp", "occupation.nurse"] } },
+        { "id": "clinic", "optional": true, "cast": { "type": "place", "kinds": ["clinic"], "near": "hood" } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_budget", "party": "same" } },
+        { "id": "rival", "optional": true, "cast": { "type": "rival" } },
+      ],
+      "facts": [ { "type": "housing" } ],
+      "sides": { "ally": "doctor", "opponent": "rival" },
+      "heat": { "start": 0.15, "floor": { "indicator": "rent_burden", "scale": 1.0 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-newcomers", "standfirst_key": "pitch-newcomers-standfirst" },
+      "answers": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"],
+      "stages": [
+        // The waits: the clinic's list and the rents are what the town
+        // talks about.
+        { "id": "waits", "key": "arc-newcomers-waits", "rise": 0.02, "clock": { "days": [42, 56] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-newcomers-waits" },
+            { "id": "talk", "type": "heard", "line": "overheard.newcomers.waits" },
+            { "id": "wait", "type": "visit", "at": "clinic", "time": "half", "sets": "waited", "relief": 0.03,
+              "verb_key": "visit-arc-newcomers-wait", "outcome_key": "outcome-arc-newcomers-wait",
+              "effects": [ { "type": "opinion", "role": "doctor", "delta": 4 } ] },
+            { "id": "streets", "type": "visit", "at": "hood", "time": "half", "sets": "walked",
+              "verb_key": "visit-arc-newcomers-streets", "outcome_key": "outcome-arc-newcomers-streets",
+              "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+            // The doctor says what it would take, to someone who has sat
+            // in the waiting room or whom they think well of.
+            { "id": "need", "type": "talk", "with": "doctor",
+              "choice": { "label_key": "talk-arc-newcomers-need", "say_key": "talk-arc-newcomers-need-say",
+                "replies": [
+                  { "key": "talk-arc-newcomers-need-yes", "agrees": true, "sets": "need",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "waited" },
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "doctor", "level": "detailed" } ] },
+                  { "key": "talk-arc-newcomers-need-no" } ] } },
+            // A line in the next budget, if the room goes along.
+            { "id": "line", "type": "talk", "with": "member",
+              "choice": { "label_key": "talk-arc-newcomers-line", "say_key": "talk-arc-newcomers-line-say",
+                "replies": [
+                  { "key": "talk-arc-newcomers-line-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.03, "category": "housing" } ] },
+                  { "key": "talk-arc-newcomers-line-no" } ] } },
+            // The rival would rather the town had someone to blame.
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4, "sets": "speech",
+              "line_key": "skip-item-arc-newcomers-speech",
+              "when": [ { "type": "arc_days", "min": 14 } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
+            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            { "to": "hall", "clock_within_days": 0 } ] },
+
+        // The turn: a meeting at the hall about the lists, and the player
+        // is asked what the town will do. The doctor wants the bill.
+        { "id": "hall", "key": "arc-newcomers-hall", "climax": true, "rise": 0.03, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "answer", "type": "decision", "dilemma": "dilemma.newcomers_hall", "weight": "climax",
+              "on": {
+                "build": { "sets": "case", "heat": -0.1 },
+                "patience": { "sets": "patience", "heat": 0.05 },
+                "absent": { "heat": 0.15 } } },
+            { "id": "homes", "type": "ask", "template": "ask.newcomers_homes", "asker": "doctor", "sets": "put_forward" },
+            { "id": "wait", "type": "visit", "at": "clinic", "time": "half", "sets": "waited", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "waited", "is": false } ],
+              "verb_key": "visit-arc-newcomers-wait", "outcome_key": "outcome-arc-newcomers-wait",
+              "effects": [ { "type": "opinion", "role": "doctor", "delta": 4 } ] },
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.5, "sets": "speech",
+              "line_key": "skip-item-arc-newcomers-speech",
+              "when": [ { "type": "arc_mark", "mark": "case", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
+            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            { "to": "squeeze", "clock_within_days": 0 } ] },
+
+        // The long wait: a bill takes its time, the market its own.
+        { "id": "squeeze", "key": "arc-newcomers-squeeze", "rise": 0.02, "clock": { "days": [84, 112] },
+          "beats": [
+            // Names and dates, taken down and chased: what the player can
+            // do every week the lists stay long.
+            { "id": "surgery", "type": "visit", "at": "hood", "time": "half", "once": false, "sets": "surgery", "relief": 0.06,
+              "verb_key": "visit-arc-newcomers-surgery", "outcome_key": "outcome-arc-newcomers-surgery" },
+            { "id": "line", "type": "talk", "with": "member",
+              "when": [ { "type": "arc_mark", "mark": "funded", "is": false } ],
+              "choice": { "label_key": "talk-arc-newcomers-line", "say_key": "talk-arc-newcomers-line-say",
+                "replies": [
+                  { "key": "talk-arc-newcomers-line-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.03, "category": "housing" } ] },
+                  { "key": "talk-arc-newcomers-line-no" } ] } },
+            { "id": "speech", "type": "move", "actor": "rival", "weight": 0.4, "sets": "speech",
+              "line_key": "skip-item-arc-newcomers-speech",
+              "when": [ { "type": "arc_mark", "mark": "case", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
+            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            // The rival's version takes hold only where they made it.
+            { "to": "soured", "when": [ { "type": "arc_heat", "min": 0.8 }, { "type": "arc_mark", "mark": "speech" } ] },
+            { "to": "stretched", "clock_within_days": 0 } ] },
+
+        // Homes or clinic hours are law.
+        { "id": "housed", "key": "arc-newcomers-housed",
+          "exit": { "headline_key": "headline-arc-newcomers-housed", "legacy_key": "legacy-arc-newcomers-housed", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "record", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "doctor", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "case" } ], "type": "opinion", "role": "rival", "delta": -4 },
+            { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "doctor", "delta": 3 } ] } },
+        // The market caught up: homes stand empty again.
+        { "id": "eased", "key": "arc-newcomers-eased",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "waited" } ], "type": "opinion", "role": "doctor", "delta": 3 } ] } },
+        // Still waiting: the lists are long and the rents high.
+        { "id": "stretched", "key": "arc-newcomers-stretched",
+          "exit": { "headline_key": "headline-arc-newcomers-stretched", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "waited" } ], "type": "opinion", "role": "doctor", "delta": -6, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "doctor", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "case" } ], "type": "record", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "patience" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "surgery" } ], "type": "approval", "area": "hood", "delta": 0.01 } ] } },
+        // The rival's version took hold: the waits became a quarrel about
+        // who belongs, and the player is blamed for both.
+        { "id": "soured", "key": "arc-newcomers-soured",
+          "exit": { "headline_key": "headline-arc-newcomers-soured", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.02 },
+            { "type": "standing", "delta": -1 },
+            { "type": "opinion", "role": "doctor", "delta": -4 },
+            { "type": "opinion", "role": "rival", "delta": 4 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // The meeting at the hall about the lists.
+    {
+      "id": "dilemma.newcomers_hall", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-newcomers-hall", "situation_key": "dilemma-newcomers-hall-situation",
+      "roles": [ { "id": "doctor", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.nurse"] } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.newcomers_hall",
+      "options": [
+        { "id": "build", "label_key": "dilemma-newcomers-hall-build", "aftermath_key": "dilemma-newcomers-hall-build-after",
+          "effects": [
+            { "type": "opinion", "role": "doctor", "delta": 6 },
+            { "type": "approval", "scope": "town", "classes": [2], "delta": -0.005 } ] },
+        { "id": "patience", "label_key": "dilemma-newcomers-hall-patience", "aftermath_key": "dilemma-newcomers-hall-patience-after",
+          "effects": [
+            { "type": "opinion", "role": "doctor", "delta": -3 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "absent", "default": true, "label_key": "dilemma-newcomers-hall-absent", "aftermath_key": "dilemma-newcomers-hall-absent-after",
+          "effects": [
+            { "type": "opinion", "role": "doctor", "delta": -6, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.newcomers_hall", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "doctor", "line": "scene-newcomers-hall-doctor" } ] },
+  ],
+
+  "asks": [
+    // The doctor wants homes built, by a bill with the player's name on it.
+    { "id": "ask.newcomers_homes", "name_key": "ask-newcomers-homes", "from": ["arc"],
+      "asker": { "type": "occupation", "occupations": ["occupation.gp", "occupation.nurse"] },
+      "needs": [ { "type": "introduce", "bills": { "type": "templates", "templates": ["policy.affordable_housing", "policy.upzoning"] } } ],
+      "deadline_days": [35, 49], "cooldown_days": 0, "big": true, "public": true,
+      "keep": [
+        { "type": "opinion", "role": "asker", "delta": 10, "memory": "kept_promise" },
+        { "type": "approval", "neighborhood": "asker_hood", "classes": [0], "delta": 0.01 } ],
+      "break": [ { "type": "opinion", "role": "asker", "delta": -10, "memory": "broke_promise" } ],
+      "decline": [ { "type": "opinion", "role": "asker", "delta": -4 } ],
+      "detail_key": "ask-newcomers-homes-detail", "need_key": "ask-newcomers-homes-need",
+      "kept_key": "ask-newcomers-homes-kept", "broken_key": "ask-newcomers-homes-broken" },
+  ],
+
+  "overheard": [
+    { "id": "overheard.newcomers.waits", "key": "heard-newcomers-waits", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.newcomers", "stages": ["waits", "hall", "squeeze"], "here": "hood" } ] },
+  ],
+}

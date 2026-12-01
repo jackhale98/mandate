@@ -1,0 +1,212 @@
+// The beloved institution (STAGED_ARCS §8 item 3): a community hall the
+// town pays for goes on the cuts list when its budget is under stress. The
+// sum is small and the feeling is not; the place has regulars, and one of
+// them would rather run it than lose it.
+//
+// Raised by the fiscal ladder (DEC-115, `finance::ladder`): a treasury that
+// has cut its services (`fiscal`, from `services_cut`), with a community
+// hall of its own to cut (the pack has no library or pool; a hall has no
+// name of its own, so the text says "the hall in" its district). Never by
+// the ledger, never by a player's choice.
+//
+// Transitions read; beats write. The edges read the ladder (a cut lifted as
+// the books recover), the room's arithmetic on the day (`body_support`: a
+// line put back in the budget only if the members who approve it go
+// along), the run's marks, heat and days. What the player can push on is
+// real: a line voted into the next budget (`budget`, finance applies), or
+// their own time, a shift on the regulars' rota each week (a visit that
+// takes a slot of the day) while the volunteers keep it open. With nobody
+// at the rota the heat climbs and the doors shut (`close`: the world
+// closes the place where it stands, as it does a works).
+//
+// Roles bind through live state and powers (DEC-098): the hall,
+// its district, a regular who lives near it, a
+// holder of the power to approve the budget (of the player's party first:
+// whoever would carry a line back in), and whoever proposes the budget.
+//
+// Marks: `visited` (an afternoon there), `offered` (the regular would run
+// it), `restored` (the line back in the budget, the room agreeing),
+// `kept` (the player voted against the cut), `handed` (the player offered
+// it to the regulars), `shift` (a shift done on the rota).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.institution", "title_key": "arc-institution", "themes": ["scheme"],
+      // A town's matter: the places and the fiscal step are a town's.
+      "tiers": ["local"], "cooldown_days": 1095,
+      "raise": [ { "type": "fiscal", "from": "services_cut" } ],
+      "roles": [
+        { "id": "site", "cast": { "type": "place", "kinds": ["community_centre"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "site" } },
+        { "id": "regular", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.retiree", "occupation.organiser", "occupation.clergy", "occupation.teacher", "occupation.resident"] } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_budget", "party": "same" } },
+        { "id": "proposer", "optional": true, "cast": { "type": "post", "power": "propose_budget" } },
+      ],
+      "facts": [ { "type": "fiscal" }, { "type": "body_support", "power": "approve_budget" } ],
+      "sides": { "ally": "regular", "opponent": "proposer" },
+      // Never cooler than the services the town has cut.
+      "heat": { "start": 0.2, "floor": { "indicator": "service_shortfall", "scale": 1.0 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-institution", "standfirst_key": "pitch-institution-standfirst" },
+      "answers": ["family.community_centre"],
+      "stages": [
+        // On the list: the cuts are drafted, and the place is on them.
+        { "id": "list", "key": "arc-institution-list", "rise": 0.02, "clock": { "days": [42, 56] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-institution-list" },
+            { "id": "talk", "type": "heard", "line": "overheard.institution.list" },
+            { "id": "afternoon", "type": "visit", "at": "site", "time": "half", "sets": "visited", "relief": 0.03,
+              "verb_key": "visit-arc-institution-afternoon", "outcome_key": "outcome-arc-institution-afternoon",
+              "effects": [ { "type": "opinion", "role": "regular", "delta": 4 } ] },
+            // The regular would run it themselves, for someone who has
+            // been there or whom they think well of.
+            { "id": "run", "type": "talk", "with": "regular",
+              "choice": { "label_key": "talk-arc-institution-run", "say_key": "talk-arc-institution-run-say",
+                "replies": [
+                  { "key": "talk-arc-institution-run-yes", "agrees": true, "sets": "offered",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "visited" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ] },
+                  { "key": "talk-arc-institution-run-no" } ] } },
+            // The line back in the budget: only if the room goes along.
+            { "id": "line", "type": "talk", "with": "member",
+              "choice": { "label_key": "talk-arc-institution-line", "say_key": "talk-arc-institution-line-say",
+                "replies": [
+                  { "key": "talk-arc-institution-line-yes", "agrees": true, "sets": "restored",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.02, "category": "social" } ] },
+                  { "key": "talk-arc-institution-line-no" } ] } },
+            // With nobody from the town there, the regulars get up a
+            // petition.
+            { "id": "petition", "type": "move", "actor": "regular", "weight": 0.5,
+              "line_key": "skip-item-arc-institution-petition",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "visited", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "spared", "when": [ { "type": "fiscal", "to": "rates_up" } ] },
+            { "to": "restored", "when": [ { "type": "arc_mark", "mark": "restored" } ] },
+            { "to": "vote", "clock_within_days": 0 } ] },
+
+        // The turn: the cuts go to the vote, and the regulars want to know
+        // where the player stands.
+        { "id": "vote", "key": "arc-institution-vote", "climax": true, "rise": 0.03, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.institution_vote", "weight": "climax",
+              "on": {
+                "keep": { "sets": "kept", "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.02, "category": "social" } ] },
+                "hand_over": { "sets": "handed", "heat": -0.05 },
+                "let_go": { "heat": 0.1 } } },
+            { "id": "line", "type": "talk", "with": "member",
+              "when": [ { "type": "arc_mark", "mark": "restored", "is": false } ],
+              "choice": { "label_key": "talk-arc-institution-line", "say_key": "talk-arc-institution-line-say",
+                "replies": [
+                  { "key": "talk-arc-institution-line-yes", "agrees": true, "sets": "restored",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.02, "category": "social" } ] },
+                  { "key": "talk-arc-institution-line-no" } ] } },
+            { "id": "afternoon", "type": "visit", "at": "site", "time": "half", "sets": "visited", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "visited", "is": false } ],
+              "verb_key": "visit-arc-institution-afternoon", "outcome_key": "outcome-arc-institution-afternoon",
+              "effects": [ { "type": "opinion", "role": "regular", "delta": 4 } ] },
+          ],
+          "next": [
+            { "to": "spared", "when": [ { "type": "fiscal", "to": "rates_up" } ] },
+            { "to": "restored", "when": [ { "type": "arc_mark", "mark": "restored" } ] },
+            { "to": "restored", "when": [ { "type": "arc_mark", "mark": "kept" },
+                { "type": "body_support", "power": "approve_budget", "min": 0.5 } ] },
+            // The cut stands, and the regulars have offered to run it.
+            { "to": "rota", "when": [ { "type": "any", "of": [
+                { "type": "arc_mark", "mark": "offered" }, { "type": "arc_mark", "mark": "handed" } ] } ],
+              "clock_within_days": 0 },
+            { "to": "closed", "clock_within_days": 0 } ] },
+
+        // The volunteers run it, and the rota needs names: a shift a week
+        // from the player keeps it going, and the time is the player's
+        // own. Without it the rota thins and the doors shut.
+        { "id": "rota", "key": "arc-institution-rota", "rise": 0.07, "clock": { "days": [112, 140] },
+          "enter": [ { "type": "heat", "delta": -0.2 } ],
+          "beats": [
+            { "id": "shift", "type": "visit", "at": "site", "time": "slot", "once": false, "sets": "shift", "relief": 0.15,
+              "verb_key": "visit-arc-institution-shift", "outcome_key": "outcome-arc-institution-shift" },
+            { "id": "thin", "type": "move", "actor": "regular", "weight": 0.4,
+              "line_key": "skip-item-arc-institution-thin",
+              "when": [ { "type": "arc_heat", "min": 0.5 } ],
+              "effects": [ { "type": "heat", "delta": 0.05 } ] },
+          ],
+          "next": [
+            { "to": "closed", "when": [ { "type": "arc_heat", "min": 0.9 } ] },
+            { "to": "spared", "when": [ { "type": "fiscal", "to": "rates_up" } ], "after_days": 56 },
+            { "to": "volunteers", "clock_within_days": 0 } ] },
+
+        // The line is back in next year's budget.
+        { "id": "restored", "key": "arc-institution-restored",
+          "exit": { "headline_key": "headline-arc-institution-restored", "legacy_key": "legacy-arc-institution-restored", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01 },
+            { "type": "record", "delta": 0.03 },
+            { "type": "opinion", "role": "regular", "delta": 6, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "proposer", "delta": -3 } ] } },
+        // The books recovered and the cut was lifted, whoever argued.
+        { "id": "spared", "key": "arc-institution-spared",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "visited" } ], "type": "opinion", "role": "regular", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "standing", "delta": 1 } ] } },
+        // The regulars run it, with the player on the rota.
+        { "id": "volunteers", "key": "arc-institution-volunteers",
+          "exit": { "headline_key": "headline-arc-institution-volunteers", "legacy_key": "legacy-arc-institution-volunteers", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.015 },
+            { "type": "record", "delta": 0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "opinion", "role": "regular", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "standing", "delta": 1 } ] } },
+        // The doors shut.
+        { "id": "closed", "key": "arc-institution-closed",
+          "exit": { "headline_key": "headline-arc-institution-closed", "effects": [
+            { "type": "close", "place": "site" },
+            { "type": "approval", "area": "hood", "delta": -0.02 },
+            { "unless": [ { "type": "arc_mark", "mark": "visited" } ], "type": "opinion", "role": "regular", "delta": -8, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "kept" } ], "type": "opinion", "role": "regular", "delta": 4 } ] } },
+      ],
+    },
+  ],
+
+  // The vote on the cuts: never spotlit on its own; the run asks for it.
+  "dilemmas": [
+    {
+      "id": "dilemma.institution_vote", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-institution-vote", "situation_key": "dilemma-institution-vote-situation",
+      "roles": [ { "id": "regular", "cast": { "type": "occupation",
+          "occupations": ["occupation.retiree", "occupation.organiser", "occupation.clergy", "occupation.teacher", "occupation.resident"] } } ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.institution_vote",
+      "options": [
+        { "id": "keep", "label_key": "dilemma-institution-vote-keep", "aftermath_key": "dilemma-institution-vote-keep-after",
+          "effects": [
+            { "type": "opinion", "role": "regular", "delta": 6 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "hand_over", "label_key": "dilemma-institution-vote-hand-over", "aftermath_key": "dilemma-institution-vote-hand-over-after",
+          "effects": [
+            { "type": "opinion", "role": "regular", "delta": 3 },
+            { "type": "approval", "scope": "town", "classes": [0], "delta": -0.005 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "let_go", "default": true, "label_key": "dilemma-institution-vote-let-go", "aftermath_key": "dilemma-institution-vote-let-go-after",
+          "effects": [
+            { "type": "opinion", "role": "regular", "delta": -6, "memory": "stood_against_me" },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.institution_vote", "place": { "type": "kind", "kind": "town_hall" },
+      "beats": [ { "speaker": "regular", "line": "scene-institution-vote-regular" } ] },
+  ],
+
+  // Heard near the place while it is on the list.
+  "overheard": [
+    { "id": "overheard.institution.list", "key": "heard-institution-list", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.institution", "stages": ["list", "vote"], "here": "site" } ] },
+  ],
+}

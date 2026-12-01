@@ -209,6 +209,73 @@ fn in_range(v: f64, min: Option<f64>, max: Option<f64>) -> bool {
     min.is_none_or(|a| v >= a) && max.is_none_or(|z| v <= z)
 }
 
+/// `housing`: the jurisdiction's towns' homes standing empty (by their
+/// stock), the adults who moved in over the last year (by their adults),
+/// and the households those make over the empty homes, each within its
+/// bounds.
+fn housing_holds(
+    cx: &Ctx<'_>,
+    vacancy: [Option<f64>; 2],
+    arrivals: [Option<f64>; 2],
+    outrun: Option<f64>,
+    args: &mut Args,
+) -> bool {
+    let Some(at) = cx.at else { return false };
+    let v = cx.v;
+    let world = v.r.world;
+    let econ = v.r.economy();
+    let pop = v.r.population_opt();
+    let (mut stock, mut empty, mut adults, mut arrived) = (0.0, 0.0, 0.0, 0.0f64);
+    // Households the arrivals make, at each town's own adults to a home.
+    let mut moved_in = 0.0f64;
+    for mu in &world.municipalities {
+        let inside = match at {
+            Jurisdiction::Municipality { id } => id == mu.id,
+            Jurisdiction::Region { id } => mu.region == id,
+            Jurisdiction::Nation => true,
+        };
+        let Some(h) = econ.munis.get(mu.id.index()).map(|x| &x.housing) else {
+            continue;
+        };
+        if !inside {
+            continue;
+        }
+        stock += h.stock.max(0.0);
+        empty += (h.stock * h.vacancy).max(0.0);
+        if let Some(p) = pop {
+            let town: f64 = p.municipality_groups(world, mu.id).iter().sum();
+            let came = p
+                .flows
+                .get(mu.id.index())
+                .map_or(0.0, |f| f64::from(f.arrived));
+            adults += town;
+            arrived += came;
+            if town > 0.0 {
+                moved_in += came * h.households.max(0.0) / town;
+            }
+        }
+    }
+    if stock <= 0.0 {
+        return false;
+    }
+    let vac = empty / stock;
+    let arr = if adults > 0.0 { arrived / adults } else { 0.0 };
+    if !in_range(vac, vacancy[0], vacancy[1])
+        || !in_range(arr, arrivals[0], arrivals[1])
+        || outrun.is_some_and(|o| moved_in < o * empty.max(1.0))
+    {
+        return false;
+    }
+    let tenths = (vac * 1000.0).round().max(0.0) as u64;
+    args.insert("vacancy".into(), format!("{}.{}", tenths / 10, tenths % 10));
+    args.insert("empty".into(), (empty.round().max(0.0) as u64).to_string());
+    args.insert(
+        "arrivals".into(),
+        (arrived.round().max(0.0) as u64).to_string(),
+    );
+    true
+}
+
 /// `bill_costs`: the person in the slot sponsors a bill the player can
 /// still vote on, and a yes would cost the player: their ward leans
 /// against it, their party's line is against it, or a promise they hold
@@ -1123,6 +1190,19 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             );
             true
         }
+        C::Housing {
+            min_vacancy,
+            max_vacancy,
+            min_arrivals,
+            max_arrivals,
+            min_outrun,
+        } => housing_holds(
+            cx,
+            [*min_vacancy, *max_vacancy],
+            [*min_arrivals, *max_arrivals],
+            *min_outrun,
+            args,
+        ),
         C::Fiscal { from, to, min, max } => {
             let Some(at) = cx.at else { return false };
             let fin = v.r.finance();
