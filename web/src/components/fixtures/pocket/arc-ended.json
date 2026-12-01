@@ -37,7 +37,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1409,
         "level": "heard",
         "name": "Sana Vargawell",
@@ -70,7 +70,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1028,
         "level": "known",
         "name": "Nadia Gallowaywood",

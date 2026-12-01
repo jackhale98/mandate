@@ -33,7 +33,7 @@ pub mod open;
 pub mod reply;
 pub mod state;
 
-pub use state::{Exchange, ExchangeId, SpokenLine, TalkState, UsedLine};
+pub use state::{Exchange, ExchangeId, SpokenLine, TalkState, Told, UsedLine};
 
 use crate::actions::ActionResult;
 use crate::characters::knows::{self, Openness};
@@ -390,6 +390,93 @@ pub fn asked_this_week(state: &State, speaker: CharacterId, topic: &str) -> bool
     pl.talk
         .this_week(speaker, week_of(state.calendar.date))
         .any(|e| e.topic == topic)
+}
+
+/// Whether a topic tells things without a subject (`inform`, no `about`
+/// needed): the topics the name tag's "!" for news reads.
+pub fn tells_things(topic: &TopicDef) -> bool {
+    topic.mechanic == TalkMechanic::Inform && !topic.about_required
+}
+
+/// What a topic would tell now if asked of this speaker at `here`, with no
+/// subject and no flattery: each subject of the deepest real substance
+/// lines that hold, at the level the speaker would tell it, sorted. Empty
+/// when only the topic's safe answers hold. Pure, so a view and the
+/// conversation that records it agree.
+pub fn told_now(
+    state: &State,
+    content: &ContentBundle,
+    speaker: CharacterId,
+    topic: &TopicDef,
+    here: Location,
+) -> Vec<(Subject, Level)> {
+    let (Some(pl), Some(me)) = (state.player.as_ref(), characters::player_character(state)) else {
+        return Vec::new();
+    };
+    let ctx = Ctx {
+        st: state,
+        content,
+        town: pl.home(),
+        me,
+        speaker,
+        about: None,
+        here,
+        cap: knows::discretion_cap(state, content, speaker, me, Openness::default()),
+    };
+    let (cands, fell_back) = reply::candidates(
+        &ctx,
+        topic,
+        mandate_content::conversation::TalkPart::Substance,
+        None,
+    );
+    let mut out: Vec<(Subject, Level)> = Vec::new();
+    if fell_back {
+        return out;
+    }
+    for (line, _) in cands {
+        for t in &line.teaches {
+            let Some(s) = ctx.subject(&t.subject) else {
+                continue;
+            };
+            let level = t.level.min(ctx.told(&s));
+            if level == Level::Unknown {
+                continue;
+            }
+            match out.iter_mut().find(|(x, _)| *x == s) {
+                Some((_, l)) => *l = (*l).max(level),
+                None => out.push((s, level)),
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+/// Whether this speaker has news on a topic that tells things (the name
+/// tag's "!"; owner, 2026-12-01): something they could tell now that they
+/// could not when the player last asked them it, and that the player does
+/// not know yet. Never before the player has asked them it: someone not yet
+/// asked is only someone to talk to.
+pub fn news_on(
+    state: &State,
+    content: &ContentBundle,
+    speaker: CharacterId,
+    topic: &TopicDef,
+    here: Location,
+) -> bool {
+    let Some(then) = state
+        .player
+        .as_ref()
+        .and_then(|pl| pl.talk.told(speaker, &topic.id))
+    else {
+        return false;
+    };
+    told_now(state, content, speaker, topic, here)
+        .into_iter()
+        .any(|(s, l)| {
+            knowledge::knows(state, &s) < l
+                && !then.tells.iter().any(|(t, was)| *t == s && *was >= l)
+        })
 }
 
 /// Whether a conversation with this person opens now (M6 note 19): the
@@ -941,10 +1028,24 @@ fn talk_to(
         .chain(p.parts.iter())
         .map(|s| s.line.clone())
         .collect();
+    // What a topic that tells things could tell as it was asked: what it
+    // tells later that is not in this is news (`news_on`).
+    let told = content
+        .talk_topic(&p.topic)
+        .filter(|t| tells_things(t) && p.about.is_none())
+        .zip(state.player.as_ref().map(|x| x.location))
+        .map(|(t, here)| Told {
+            topic: t.id.clone(),
+            on: date,
+            tells: told_now(state, content, speaker, t, here),
+        });
     let t = &content.talk;
     let Some(pl) = state.player.as_mut() else {
         return Err(bad("no player"));
     };
+    if let Some(told) = told {
+        pl.talk.record_told(speaker, told);
+    }
     let id: ExchangeId = pl.talk.ids.alloc();
     pl.talk
         .record_used(speaker, &lines, date, t.memory_lines as usize);

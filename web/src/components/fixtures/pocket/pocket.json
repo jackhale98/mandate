@@ -1648,7 +1648,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1435,
         "level": "detailed",
         "name": "Senna Langby",
@@ -1679,7 +1679,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1430,
         "level": "heard",
         "name": "Sabine Varga",
@@ -1710,7 +1710,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1430,
         "level": "heard",
         "name": "Sabine Varga",
@@ -1772,7 +1772,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1435,
         "level": "detailed",
         "name": "Senna Langby",

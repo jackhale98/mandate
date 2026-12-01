@@ -51,7 +51,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v37: the town can break (DEC-115): a treasury's strain (its step on the
 /// fiscal ladder, what its last budget year did, a takeover by the tier
 /// above), `fiscal` events, and treasury changes another domain asked for.
-pub const SAVE_FORMAT_VERSION: u16 = 37;
+/// v38: the news marker (owner, 2026-12-01): what each topic that tells
+/// things could tell when the player last asked it of someone
+/// (`TalkState::told`; absent while nobody has been asked).
+pub const SAVE_FORMAT_VERSION: u16 = 38;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -307,6 +310,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // optional (an older treasury reads as sound); the previous format
         // to the next (the step names no version).
         (36, fiscal_strain),
+        // The news marker (owner, 2026-12-01): what a topic could tell when
+        // last asked is new and optional (nobody asked yet: no "!" for
+        // news until they are asked again); the previous format to the next
+        // (the step names no version).
+        (37, told_marker),
     ];
     let mut value = value;
     let mut v = from;
@@ -1157,6 +1165,13 @@ fn worry_signals(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 
 /// v36 → v37 (DEC-115): nothing to carry; every new field defaults.
 fn fiscal_strain(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v37 → v38 (the news marker): nothing to carry; `TalkState::told`
+/// defaults to empty, so a person asked before the save carries no "!" for
+/// news until asked again.
+fn told_marker(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

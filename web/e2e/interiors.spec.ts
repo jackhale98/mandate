@@ -326,15 +326,29 @@ test("each room in the game, by day and in the evening, with the people present 
   test.setTimeout(240_000);
   await start(page, "31337");
   for (const kind of ["council_chamber", "town_hall", "diner"]) {
-    // The door transition, slowed down for the picture only: the street fading into the room.
-    const slow = kind === "town_hall" ? await page.addStyleTag({ content: ".interior-veil { animation-duration: 2400ms !important; }" }) : null;
+    // The door transition, slowed down for the picture only: the street fading into the room. The page's CSP
+    // takes no injected <style> (`page.addStyleTag` is refused), so the veil's own style is set as it appears
+    // (through the CSSOM, which the policy allows), and cleared after.
+    const slow =
+      kind === "town_hall"
+        ? await page.evaluateHandle(() => {
+            const o = new MutationObserver(() => {
+              for (const el of document.querySelectorAll<HTMLElement>(".interior-veil")) el.style.animationDuration = "2400ms";
+            });
+            o.observe(document.body, { childList: true, subtree: true });
+            return o;
+          })
+        : null;
     await tapPlace(page, info, kind);
     // The door transition: the street fading into the room.
     await expect(page.getByTestId("interior")).toBeVisible({ timeout: 60_000 });
     if (slow) {
       await page.waitForTimeout(700);
       await shot(page, info, "door-transition");
-      await slow.evaluate((el) => (el as HTMLElement).remove());
+      await slow.evaluate((o) => {
+        o.disconnect();
+        for (const el of document.querySelectorAll<HTMLElement>(".interior-veil")) el.style.animationDuration = "";
+      });
     }
     await inside(page, `interior.${kind}`);
     await page.waitForTimeout(400);

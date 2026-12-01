@@ -723,7 +723,7 @@
     {
       "ambient_slot": null,
       "can_talk": false,
-      "has_news": true,
+      "has_news": false,
       "id": 324,
       "level": "heard",
       "name": "Cyril Castellson",
@@ -734,7 +734,7 @@
     {
       "ambient_slot": null,
       "can_talk": false,
-      "has_news": true,
+      "has_news": false,
       "id": 326,
       "level": "detailed",
       "name": "Bram Bakrer",
@@ -745,7 +745,7 @@
     {
       "ambient_slot": null,
       "can_talk": false,
-      "has_news": true,
+      "has_news": false,
       "id": 327,
       "level": "heard",
       "name": "Rune Wrenley",
