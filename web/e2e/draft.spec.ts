@@ -75,6 +75,8 @@ test("title → Begin a career → the presses → the papers → choose the sec
   await expect(draft).not.toContainText(/score|agency|escalation|visibility|pacing/i);
   // The first town drawn from its layout.
   await expect(papers.first().getByTestId("paper-photo")).toHaveAttribute("data-drawn", "1", { timeout: 60_000 });
+  // Each paper pictures its story's own spot (here the hall, the flour mill, the steelworks), found in its town's layout.
+  for (const i of fixture.openings.keys()) await expect(papers.nth(i).getByTestId("paper-photo")).toHaveAttribute("data-pictured", "1", { timeout: 60_000 });
 
   await noSidewaysScroll(page);
   for (const b of await draft.getByRole("button").all()) {

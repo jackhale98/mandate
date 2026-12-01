@@ -47,7 +47,8 @@ export function paperName(tr: Translator, o: OpeningView): string {
  * Where the story is (the opening's picture: its works, its hall, its
  * neighbourhood), else the town's centre, drawn once the paper is on screen
  * (the renderer is a chunk of its own). The caption is the story's own line
- * once its spot is drawn, else the centre's.
+ * once its spot is drawn, else the centre's. `data-pictured` is set once
+ * drawn: until then the caption is the centre's, as a fallback's would be.
  */
 function TownPrint({ o }: { o: OpeningView }) {
   const town = o.town;
@@ -84,7 +85,7 @@ function TownPrint({ o }: { o: OpeningView }) {
   }, [seed, town, focusKind, focusId]);
   const caption = pictured && o.picture_caption_key ? tr.event(o.picture_caption_key, o.args) : tr.t("ui-paper-photo", { town: name });
   return (
-    <figure className="paper-photo" data-testid="paper-photo" data-drawn={drawn ? "1" : "0"} data-pictured={pictured ? "1" : "0"}>
+    <figure className="paper-photo" data-testid="paper-photo" data-drawn={drawn ? "1" : "0"} data-pictured={drawn ? (pictured ? "1" : "0") : undefined}>
       <canvas ref={canvas} className="paper-canvas" role="img" aria-label={caption} />
       <figcaption>{caption}</figcaption>
     </figure>
