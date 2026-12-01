@@ -34,8 +34,11 @@ const SEED: u64 = 3;
 /// world is generated; seed 13 drafts three months on (16 small worlds
 /// probed: the only one that still looks ahead). Since draft variety
 /// (2026-12-01: three kinds, not three templates) seed 13 drafts four
-/// months on and seed 5 two; 13 is kept.
-const AHEAD: u64 = 13;
+/// months on and seed 5 two; 13 is kept. Since arcs batch 3 (2026-12-01:
+/// the team, a new kind, qualifies in most worlds as play begins) none of
+/// the 16 small worlds looks ahead; seed 72 is the first after them that
+/// does (two months on).
+const AHEAD: u64 = 72;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

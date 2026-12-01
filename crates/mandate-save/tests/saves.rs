@@ -186,12 +186,12 @@ fn state_shape_matches_format_version() {
     // 2026-12-01). The talk state gained `told` (absent while nobody has
     // been asked, as in this sample game, which talks to nobody). Migration:
     // `told_marker` (nothing to carry).
-    // 65af63dd82549190 -> a68544cad466ec5f (v38 kept): arcs batch 3. Only
+    // 65af63dd82549190 -> 396b1f872a390b5d (v38 kept): arcs batch 3. Only
     // additive enum variants (the hazard `Subsidence`, the place kind `Club`,
     // the effect `PlaceOpen`): every older save loads as it was. The sample
-    // game's contents moved (subsidence strikes in its history), not a
-    // struct.
-    const EXPECTED: (u16, &str) = (38, "a68544cad466ec5f");
+    // game's contents moved (the ground gives way in its 800 days of play),
+    // not a struct.
+    const EXPECTED: (u16, &str) = (38, "396b1f872a390b5d");
     let c = content();
     let mut e = generate(
         &WorldConfig {

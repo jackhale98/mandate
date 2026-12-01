@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 11,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -13,7 +13,6 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "7",
         "history": "none",
         "player": "Mags Northby",
@@ -22,7 +21,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1290,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -138,7 +137,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -150,7 +149,6 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "25",
         "history": "none",
         "player": "Mags Northby",
@@ -159,7 +157,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1290,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -263,7 +261,7 @@
   ],
   "asks_recent": [
     {
-      "id": 9,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -275,7 +273,6 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "20",
         "history": "none",
         "player": "Mags Northby",
@@ -284,7 +281,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1290,
+          "id": 1285,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -376,58 +373,6 @@
   "menu": {
     "options": [
       {
-        "template": "promise.answer_crisis",
-        "answer": "policy.property_tax",
-        "concern": "concern.services",
-        "title_key": "promise-answer-crisis",
-        "detail_key": "promise-answer-crisis-detail",
-        "need_key": "promise-answer-crisis-need",
-        "args": {
-          "answer_key": "policy-property-tax",
-          "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
-          "history": "none",
-          "number": "5",
-          "player": "Mags Northby",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-term",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "gain"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "+1"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -436,7 +381,6 @@
         "need_key": "promise-town-halls-need",
         "args": {
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
           "number": "5",
@@ -481,7 +425,6 @@
         "need_key": "promise-clean-politics-need",
         "args": {
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "number": "5",
           "player": "Mags Northby",
@@ -526,7 +469,6 @@
     },
     "voters_args": {
       "constituency_key": "ask-constituency",
-      "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
       "number": "5",
       "player": "Mags Northby",
@@ -536,7 +478,7 @@
   "asks": {
     "open": [
       {
-        "id": 11,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -548,7 +490,6 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "7",
           "history": "none",
           "player": "Mags Northby",
@@ -557,7 +498,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1290,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -673,7 +614,7 @@
         ]
       },
       {
-        "id": 10,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -685,7 +626,6 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "25",
           "history": "none",
           "player": "Mags Northby",
@@ -694,7 +634,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1290,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -798,7 +738,7 @@
     ],
     "recent": [
       {
-        "id": 9,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -810,7 +750,6 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "20",
           "history": "none",
           "player": "Mags Northby",
@@ -819,7 +758,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1290,
+            "id": 1285,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -909,10 +848,10 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 9,
+      "offered": 10,
       "accepted": 0,
-      "declined": 9,
-      "lapsed": 9,
+      "declined": 10,
+      "lapsed": 10,
       "kept": 0,
       "broken": 0,
       "void": 0,

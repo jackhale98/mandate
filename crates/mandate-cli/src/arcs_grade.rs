@@ -140,11 +140,6 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "elsewhere",
         "reached by the world: another town of the region must have a works waiting for a firm. The grader's one world that raises the buyer at home (seed 10) has none in its region; in openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs) (2026-12-01, arcs batch 2)",
     ),
-    (
-        "arc.team",
-        "lodgers",
-        "needs a player who backs a ground (or asks for the school's field) where the room that approves the budget would not go along: in the 3 worlds of 16 that raise the team at home the members backed the line, so the engaged player reached `home` (2026-12-01, arcs batch 3)",
-    ),
 ];
 
 /// The listed reason a stage or exit of a template goes unvisited.

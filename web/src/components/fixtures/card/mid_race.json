@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 436
+          "margin_pm": 504
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 50
+          "margin_pm": 41
         },
         {
           "factor": "campaign",
           "key": "factor-campaign",
-          "margin_pm": 35
+          "margin_pm": 27
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 402
+            "margin_pm": 437
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 265
+            "margin_pm": 267
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 66
+            "margin_pm": 57
           }
         ]
       },
@@ -140,11 +140,11 @@
         "key": "arc-budget",
         "args": {
           "backers": "6",
-          "books": "short",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
+          "books": "level",
+          "clock_day": "9",
+          "clock_month_key": "month-8",
           "day": "26",
-          "gap": "1",
+          "gap": "0",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
@@ -156,7 +156,7 @@
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "11",
+          "weeks": "15",
           "year": "2020"
         }
       },
@@ -164,11 +164,11 @@
         "key": "arc-budget-passed",
         "args": {
           "backers": "6",
-          "books": "short",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
+          "books": "level",
+          "clock_day": "9",
+          "clock_month_key": "month-8",
           "day": "26",
-          "gap": "1",
+          "gap": "0",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
@@ -180,74 +180,76 @@
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "11",
+          "weeks": "15",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737497,
+        "day_number": 737520,
         "year": 2020,
-        "month": 7,
-        "day": 17
+        "month": 8,
+        "day": 9
       },
       "under_way": false
     },
     {
       "title": {
-        "key": "arc-zoning",
+        "key": "arc-newcomers",
         "args": {
-          "clock_day": "1",
-          "clock_month_key": "month-9",
-          "day": "5",
-          "developer": "Arlo Marshfield",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Norton",
+          "arrivals": "2553",
+          "clinic": "Norton",
+          "clock_day": "22",
+          "clock_month_key": "month-10",
+          "day": "6",
+          "doctor": "Marek Orme",
+          "doctor_role_key": "occupation-gp",
+          "empty": "2295",
           "hood": "Norton",
-          "member": "Karim Wareley",
+          "member": "Bodil Eskerfield",
           "member_role_key": "role-councillor",
-          "month_key": "month-4",
-          "neighbour": "Benno Dornefield",
-          "neighbour_role_key": "occupation-clergy",
-          "organiser": "Abel Tamsin",
-          "organiser_role_key": "occupation-teacher",
+          "month_key": "month-9",
           "place": "Norton",
           "player": "Aurel Achter",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
           "town": "Norton",
-          "weeks": "21",
+          "vacancy": "3.3",
+          "weeks": "4",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-zoning-shelved",
+        "key": "arc-newcomers-waits",
         "args": {
-          "clock_day": "1",
-          "clock_month_key": "month-9",
-          "day": "5",
-          "developer": "Arlo Marshfield",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Norton",
+          "arrivals": "2553",
+          "clinic": "Norton",
+          "clock_day": "22",
+          "clock_month_key": "month-10",
+          "day": "6",
+          "doctor": "Marek Orme",
+          "doctor_role_key": "occupation-gp",
+          "empty": "2295",
           "hood": "Norton",
-          "member": "Karim Wareley",
+          "member": "Bodil Eskerfield",
           "member_role_key": "role-councillor",
-          "month_key": "month-4",
-          "neighbour": "Benno Dornefield",
-          "neighbour_role_key": "occupation-clergy",
-          "organiser": "Abel Tamsin",
-          "organiser_role_key": "occupation-teacher",
+          "month_key": "month-9",
           "place": "Norton",
           "player": "Aurel Achter",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
           "town": "Norton",
-          "weeks": "21",
+          "vacancy": "3.3",
+          "weeks": "4",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737543,
+        "day_number": 737548,
         "year": 2020,
         "month": 9,
-        "day": 1
+        "day": 6
       },
-      "under_way": false
+      "under_way": true
     },
     {
       "title": {
@@ -383,6 +385,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.GHZYP.Q2Z",
-  "build": "0.1.0 · e025e609"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.7UI33.DE9",
+  "build": "0.1.0 · 7993b9e5"
 }
