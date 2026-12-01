@@ -638,3 +638,58 @@ ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had bee
 
 pitch-buyer = A buyer looks at the old works in { $hood }
 pitch-buyer-standfirst = { $plant } shut with { $jobs } jobs, and a firm has been round it. { $rival } wants the firm too; { $steward } wants to know what { $place } will offer.
+
+## The water (arc.water): the brook below a works runs a colour it should not,
+## and the inspection that would prove it stops part of the line. Arguments:
+## `$plant` (the works' name, as a noun with its article, never opening a
+## sentence), `$jobs` (its jobs), `$doctor`, `$manager`, `$steward` (optional),
+## `$hood` (the district below it), `$site` (the district's name).
+arc-water = the brook below { $plant }
+arc-water-colour = The brook below { $plant } has run a colour since { $month }, and { $hood } has noticed. Nobody at the works has said a word.
+arc-water-report = { $doctor } has the clinic's figures for { $hood }. An inspection would prove it, and stop part of the line at { $plant } while it does.
+arc-water-cleaner = The inspectors went into { $plant }. Part of the line stopped while the outfall was fixed, and the brook in { $hood } is clearing.
+arc-water-exposed = The clinic's figures for { $hood } are in the paper, and so is what was done about them.
+arc-water-muddied = Nothing was proved about the brook in { $hood }, and nothing was done. It still runs a colour after rain.
+
+headline-arc-water-colour = The brook below { $plant } changes colour
+headline-arc-water-cleaner = Inspectors at { $plant }: outfall to be fixed
+headline-arc-water-exposed = Clinic figures link coughs in { $hood } to the works
+
+heard-water-colour = "Brown after rain, and a smell off it in the mornings. The kids aren't let near it now. The works says it's all within the licence."
+
+visit-arc-water-brook = Walk the brook below the works
+outcome-arc-water-brook = You walked the brook below { $plant } with the outfall in sight. The stones are stained a hand's height up the bank.
+
+talk-arc-water-clinic = Ask what the clinic is seeing
+talk-arc-water-clinic-say = "Is the clinic seeing anything from { $hood } it didn't see last year?"
+talk-arc-water-clinic-yes = "Coughs, and rashes on children who paddle in the brook. Twice what we had. I've written it down, and I'd like someone to act on it."
+talk-arc-water-clinic-no = "I'd rather not talk about patients with a politician. Go and look at the brook first."
+
+talk-arc-water-outfall = Ask the manager what the outfall carries
+talk-arc-water-outfall-say = "What comes out of the outfall below the works?"
+talk-arc-water-outfall-yes = "Between us? More than it should after rain. Fixing it means stopping part of the line, and that's wages."
+talk-arc-water-outfall-no = "Everything we put out is within the licence. You're welcome to read it."
+
+talk-arc-water-floor = Ask what an inspection would cost the floor
+talk-arc-water-floor-say = "If inspectors go in, what does it cost the people on the line?"
+talk-arc-water-floor-yes = "Short weeks while they fix it, maybe. Most of us live downstream. We'd rather the weeks than the water."
+
+skip-item-arc-water-paper = { $doctor } took the clinic's figures for { $hood } to the paper.
+
+legacy-arc-water-cleaner = Sent the inspectors into { $plant } when the brook ran a colour.
+
+scene-water-inspection-doctor = "These are this year's figures from { $hood }, and these are last year's. Read them, then tell me what you'll do."
+
+dilemma-water-inspection = the clinic's figures
+dilemma-water-inspection-situation = { $doctor } ({ $doctor_role }) has the clinic's figures from the district below the works and wants an inspection. { $manager } ({ $manager_role }) says the outfall is within its licence, and an inspection would stop the line.
+dilemma-water-inspection-inspect = Call in the inspectors
+dilemma-water-inspection-inspect-after = You called in the inspectors. { $doctor } thanked you; { $manager } is counting the weeks the line will stand.
+dilemma-water-inspection-word = Have a quiet word with the manager first
+dilemma-water-inspection-word-after = You asked { $manager } to see to it quietly. { $manager } said they would; { $doctor } has heard that before.
+dilemma-water-inspection-bury = Put the figures in a drawer
+dilemma-water-inspection-bury-after = The figures went in a drawer. { $manager } is grateful; somewhere there is a copy.
+dilemma-water-inspection-lapse = Wait for more data
+dilemma-water-inspection-lapse-after = You said you would wait for more data. { $doctor } stopped waiting for you.
+
+pitch-water = The brook in { $hood } runs a colour
+pitch-water-standfirst = { $doctor } at the clinic has been counting coughs. { $plant } has { $jobs } jobs on the line and says its outfall is within the licence.

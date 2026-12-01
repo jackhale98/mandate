@@ -1,0 +1,190 @@
+// The water (STAGED_ARCS §8 item 2): the brook below a works runs a colour
+// it should not, the clinic in the district below it is counting coughs,
+// and the inspection that would prove it stops part of the line that pays
+// the district's wages.
+//
+// Raised by the environment and the town's worries: the region's pollution
+// among the town's three strongest worries (`concern.environment`,
+// measured), with a works open in the town (`plant`). The works cast is the
+// one furthest on in its review, then the largest.
+//
+// Transitions read; beats write. The inspection is real: the decision's
+// `inspection` effect (audit fix 8) makes the operators clean up, so the
+// region's pollution falls at once by the town's share of its polluting
+// jobs, and the town's largest polluting sector loses output for months
+// (the environment and the economy apply it). The edges read the run's
+// marks and the clock: whether the inspection went in, or the clinic's
+// figures went to the paper first.
+//
+// Marks: `walked` (the brook below the works), `figures` (the clinic said
+// what it sees), `admitted` (the manager said what the outfall carries),
+// `asked_floor` (the steward said what an inspection would cost the floor),
+// `inspected`, `word`, `buried` (the player's answer), `leaked` (the
+// clinic's figures went to the paper).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.water", "title_key": "arc-water", "themes": ["scheme"],
+      // A town's matter: the worry and the works are a town's.
+      "tiers": ["local"], "cooldown_days": 1095,
+      "raise": [
+        { "type": "concern", "concern": "concern.environment", "top": 3 },
+        { "type": "plant", "status": ["running", "short_time"] } ],
+      "roles": [
+        { "id": "site", "cast": { "type": "plant", "status": ["running", "short_time"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "site" } },
+        { "id": "doctor", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.gp", "occupation.nurse", "occupation.teacher", "occupation.organiser"] } },
+        { "id": "manager", "cast": { "type": "occupation", "at": "site",
+            "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+        { "id": "steward", "optional": true, "cast": { "type": "occupation", "at": "site",
+            "occupations": ["occupation.union_steward", "occupation.shop_steward"] } },
+      ],
+      "facts": [ { "type": "plant", "slot": "site" } ],
+      "sides": { "ally": "doctor", "opponent": "manager" },
+      "heat": { "start": 0.1, "floor": { "indicator": "pollution", "scale": 0.4 } },
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "post": { "seat_for": "hood" }, "pitch_key": "pitch-water", "standfirst_key": "pitch-water-standfirst" },
+      "stages": [
+        // The break: the district has noticed. Asking now is cheap: walk
+        // the brook, ask the clinic what it sees, ask the manager about the
+        // outfall.
+        { "id": "colour", "key": "arc-water-colour", "rise": 0.03, "clock": { "days": [35, 49] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-water-colour" },
+            { "id": "talk", "type": "heard", "line": "overheard.water.colour" },
+            { "id": "brook", "type": "visit", "at": "hood", "time": "half", "sets": "walked",
+              "verb_key": "visit-arc-water-brook", "outcome_key": "outcome-arc-water-brook",
+              "effects": [
+                { "type": "learn", "role": "hood", "level": "known" },
+                { "type": "opinion", "role": "doctor", "delta": 4 } ] },
+            // What the clinic sees, to someone who has walked the brook or
+            // whom the doctor trusts.
+            { "id": "clinic", "type": "talk", "with": "doctor",
+              "choice": { "label_key": "talk-arc-water-clinic", "say_key": "talk-arc-water-clinic-say",
+                "replies": [
+                  { "key": "talk-arc-water-clinic-yes", "agrees": true, "sets": "figures",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "trust", "slot": "speaker", "min": 0.4 },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "doctor", "level": "detailed" } ] },
+                  { "key": "talk-arc-water-clinic-no" } ] } },
+            // What the outfall carries, to someone the manager thinks well of.
+            { "id": "outfall", "type": "talk", "with": "manager",
+              "choice": { "label_key": "talk-arc-water-outfall", "say_key": "talk-arc-water-outfall-say",
+                "replies": [
+                  { "key": "talk-arc-water-outfall-yes", "agrees": true, "sets": "admitted",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.6 },
+                      { "type": "opinion", "slot": "speaker", "min": 15 } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-water-outfall-no" } ] } },
+          ],
+          "next": [ { "to": "report", "clock_within_days": 0 } ] },
+
+        // The turn: the clinic's figures are on the table, and an
+        // inspection would stop part of the line. The player answers; left
+        // unanswered, the doctor takes the figures to the paper.
+        { "id": "report", "key": "arc-water-report", "climax": true, "rise": 0.04, "clock": { "days": [35, 49] },
+          "beats": [
+            { "id": "inspect", "type": "decision", "dilemma": "dilemma.water_inspection", "weight": "climax",
+              "on": {
+                "inspect": { "sets": "inspected", "heat": -0.2 },
+                "word": { "sets": "word" },
+                "bury": { "sets": "buried", "heat": 0.05 },
+                "lapse": { "heat": 0.05 } } },
+            // What an inspection would cost the floor, from the floor.
+            { "id": "floor", "type": "talk", "with": "steward", "sets": "asked_floor",
+              "effects": [ { "type": "opinion", "role": "steward", "delta": 4 } ],
+              "choice": { "label_key": "talk-arc-water-floor", "say_key": "talk-arc-water-floor-say",
+                "replies": [ { "key": "talk-arc-water-floor-yes", "agrees": true } ] } },
+            // With nothing done, the doctor takes the figures to the paper;
+            // told it is in hand (a word, or a drawer), they wait for it.
+            { "id": "paper", "type": "move", "actor": "doctor", "weight": 0.4, "sets": "leaked",
+              "line_key": "skip-item-arc-water-paper",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "inspected", "is": false },
+                { "type": "arc_mark", "mark": "word", "is": false }, { "type": "arc_mark", "mark": "buried", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.15 } ] },
+          ],
+          "next": [
+            { "to": "cleaner", "when": [ { "type": "arc_mark", "mark": "inspected" } ] },
+            { "to": "exposed", "when": [ { "type": "arc_mark", "mark": "leaked" } ] },
+            { "to": "muddied", "clock_within_days": 0 } ] },
+
+        // The inspectors went in: the outfall is fixed, part of the line
+        // stopped while it was. The district remembers who sent them.
+        { "id": "cleaner", "key": "arc-water-cleaner",
+          "exit": { "headline_key": "headline-arc-water-cleaner", "legacy_key": "legacy-arc-water-cleaner", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02, "classes": [2] },
+            { "type": "record", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": 6, "memory": "stood_with_me" },
+            { "unless": [ { "type": "arc_mark", "mark": "asked_floor" } ], "type": "opinion", "role": "steward", "delta": -6 },
+            { "when": [ { "type": "arc_mark", "mark": "admitted" } ], "type": "opinion", "role": "manager", "delta": -4 } ] } },
+        // The clinic's figures are in the paper before anything was done.
+        { "id": "exposed", "key": "arc-water-exposed",
+          "exit": { "headline_key": "headline-arc-water-exposed", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "buried" } ], "type": "standing", "delta": -2 },
+            { "when": [ { "type": "arc_mark", "mark": "word" } ], "type": "opinion", "role": "manager", "delta": 2 },
+            { "unless": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": -4 } ] } },
+        // Nothing was proved and nothing was done.
+        { "id": "muddied", "key": "arc-water-muddied",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01, "classes": [2] },
+            { "unless": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": -6, "memory": "ignored_me" },
+            { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "word" }, { "type": "arc_mark", "mark": "buried" } ] } ],
+              "type": "opinion", "role": "manager", "delta": 4 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // The inspection: what proving it costs the line.
+    {
+      "id": "dilemma.water_inspection", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-water-inspection", "situation_key": "dilemma-water-inspection-situation",
+      "roles": [
+        { "id": "doctor", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.nurse", "occupation.teacher", "occupation.organiser"] } },
+        { "id": "manager", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.water_inspection",
+      "options": [
+        { "id": "inspect", "label_key": "dilemma-water-inspection-inspect", "aftermath_key": "dilemma-water-inspection-inspect-after",
+          "effects": [
+            // The operators must clean up: the region's pollution falls by a
+            // quarter × the town's share of its polluting jobs, and its
+            // largest polluting sector loses a tenth of its demand for three
+            // months while the outfall is fixed (audit fix 8).
+            { "type": "inspection", "pollution": 0.25, "output": 0.1, "months": 3 },
+            { "type": "opinion", "role": "doctor", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "manager", "delta": -10, "memory": "stood_against_me" } ] },
+        { "id": "word", "label_key": "dilemma-water-inspection-word", "aftermath_key": "dilemma-water-inspection-word-after",
+          "effects": [
+            { "type": "opinion", "role": "manager", "delta": 6 },
+            { "type": "opinion", "role": "doctor", "delta": -6 } ] },
+        // Borderline: the clinic's figures go in a drawer (DEC-034).
+        { "id": "bury", "label_key": "dilemma-water-inspection-bury", "aftermath_key": "dilemma-water-inspection-bury-after",
+          "effects": [
+            { "type": "opinion", "role": "manager", "delta": 12, "memory": "stood_with_me" },
+            { "type": "hidden", "kind": "buried_report", "severity": "misconduct", "evidence": 0.5, "with_role": "manager" } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-water-inspection-lapse", "aftermath_key": "dilemma-water-inspection-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "doctor", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "manager", "delta": 2 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.water_inspection", "place": { "type": "kind", "kind": "clinic" },
+      "beats": [ { "speaker": "doctor", "line": "scene-water-inspection-doctor" } ] },
+  ],
+
+  // Heard in the district below the works while the matter is open.
+  "overheard": [
+    { "id": "overheard.water.colour", "key": "heard-water-colour", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.water", "stages": ["colour", "report"], "here": "hood" } ] },
+  ],
+}
