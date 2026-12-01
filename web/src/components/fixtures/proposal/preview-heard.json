@@ -148,7 +148,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
+            "has_news": false,
             "id": 1311,
             "level": "unknown",
             "name": "",

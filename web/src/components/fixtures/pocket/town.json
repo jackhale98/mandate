@@ -52,7 +52,7 @@
     "rival": {
       "ambient_slot": null,
       "can_talk": false,
-      "has_news": true,
+      "has_news": false,
       "id": 1236,
       "level": "heard",
       "name": "Tam Pikeby",

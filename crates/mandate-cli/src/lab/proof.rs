@@ -282,7 +282,7 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
         "explorer_legislator",
         96,
         "ad4a9fbd8b44ed1b",
-        "6cea498f40a5021c",
+        "049a944a9bb609a6",
     ), // 4097 events
     (
         2026,
@@ -380,7 +380,7 @@ const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
         "explorer_legislator",
         96,
         "9724c0a45ce08a9c",
-        "37f3274110f2f113",
+        "85b4e56c6412d3ce",
     ), // 3779 events
     (
         2026,

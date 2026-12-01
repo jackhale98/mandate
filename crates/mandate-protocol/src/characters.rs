@@ -37,10 +37,12 @@ pub struct PersonRefView {
     /// (DEC-093; a passer-by: meet them first). Elsewhere, `QueryDto::Talk`
     /// says where to find them.
     pub can_talk: bool,
-    /// They have something new for the player (the name tag's "!"; DEC-093,
-    /// DEC-091): a topic that tells things the player has not asked them
-    /// this week, or a lead in the notebook points to them. The engine
-    /// decides (`has_news`); a passer-by not met yet: never.
+    /// They have something for the player (the name tag's "!"; DEC-093,
+    /// DEC-091; owner, 2026-12-01: rare, so it means something): an open
+    /// ask of theirs, a part in a live arc the player knows of, a lead in
+    /// the notebook to them, or something new they could tell since the
+    /// player last asked them. The engine decides (`news`); a passer-by not
+    /// met yet: never.
     pub has_news: bool,
 }
 
@@ -317,76 +319,63 @@ pub fn person_ref(engine: &Engine, id: CharacterId) -> Option<PersonRefView> {
     })
 }
 
-/// Why someone has something new for the player (the name tag's "!").
-/// Asks (E6–E8: "has an ask for you") join as another reason here.
+/// Why someone has something for the player (the name tag's "!"). The "!"
+/// is only for someone with something for the player, so that it is rare
+/// and means something (owner, 2026-12-01); anyone else the player can talk
+/// to carries the quiet dot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum News {
-    /// A topic that tells things (`inform`, needing no subject) is offered
-    /// to them and the player has not asked them it this week.
-    Topic,
+    /// They asked the player for something that is still open (an offer
+    /// waiting on an answer, or a promise not yet kept), or the next step
+    /// of a promise is a word with them.
+    Ask,
+    /// They have a part in a live arc the player knows of (`known` or
+    /// better, STAGED_ARCS §2): a cast role, which is also who holds its
+    /// conversation beats.
+    Arc,
     /// A lead in the player's notebook points to them.
     Lead,
+    /// Something new they could tell: on a topic that tells things (`inform`,
+    /// needing no subject) that the player has asked them before, they could
+    /// now tell what they could not then, and the player does not know it
+    /// (`talk::news_on`). Someone never asked has none.
+    Topic,
 }
 
-/// What this person has that is new for the player, first reason first;
-/// empty for the player themselves or without a game. Read-only: from the
-/// talk log (asked this week) and the knowledge ledger (leads).
+/// What this person has for the player, first reason first; empty for the
+/// player themselves or without a game. Read-only: from the asks, the arcs,
+/// the knowledge ledger (leads) and what each topic could tell when the
+/// player last asked it of them (`TalkState::told`).
 pub fn news(engine: &Engine, id: CharacterId) -> Vec<News> {
     let st = engine.state();
     let content = engine.content();
-    let (Some(pl), Some(me), Some(town)) = (
-        st.player.as_ref(),
-        characters::player_character(st),
-        mandate_sim::player::home(st),
-    ) else {
+    let (Some(pl), Some(me)) = (st.player.as_ref(), characters::player_character(st)) else {
         return Vec::new();
     };
     if id == me || characters::profile(&st.politics, &st.world, id).is_none() {
         return Vec::new();
     }
     let mut out = Vec::new();
-    // Where a conversation with them would be: where their day has them.
-    let here = characters::routines::whereabouts(st, content, id).unwrap_or(pl.location);
-    let role = characters::knows::role_key(st, content, id);
-    let ctx = mandate_sim::talk::context::Ctx {
-        st,
-        content,
-        town,
-        me,
-        speaker: id,
-        about: None,
-        here,
-        cap: characters::knows::discretion_cap(st, content, id, me, Default::default()),
-    };
-    let unasked = content.talk_topics.iter().any(|t| {
-        let o = &t.offered;
-        t.mechanic == mandate_content::conversation::TalkMechanic::Inform
-            && !t.about_required
-            && (o.roles.is_empty() || role.as_ref().is_some_and(|r| o.roles.contains(r)))
-            && (o.places.is_empty()
-                || o.places
-                    .iter()
-                    .any(|k| k == mandate_sim::places::kind_key(st, here)))
-            && ctx.all_hold(&o.when, &mut Default::default())
-            && !mandate_sim::talk::asked_this_week(st, id, &t.id)
+    let asks = st.asks.open().any(|a| {
+        a.asker_person() == Some(id)
+            || (a.accepted()
+                && matches!(a.current(), Some(mandate_sim::asks::Need::Talk { person }) if *person == id))
     });
-    // Someone who knows the player well enough (a nod, DEC-114 §5) offers
-    // what is on their mind unprompted: the open question, not yet asked
-    // this week, counts as news when they have something to say.
-    let open_offered = || {
-        content.talk_topics.iter().any(|t| {
-            t.mechanic == mandate_content::conversation::TalkMechanic::Open
-                && !mandate_sim::talk::asked_this_week(st, id, &t.id)
-        })
+    if asks {
+        out.push(News::Ask);
+    }
+    let cast = |run: &mandate_sim::arcs::ArcRun| {
+        run.cast
+            .iter()
+            .any(|c| c.actor == mandate_sim::arcs::ArcActor::Person { id })
     };
-    let familiar = characters::familiar::band(&st.politics, content, id, me)
-        >= mandate_content::condition::Familiarity::Nod;
-    if unasked
-        || (familiar
-            && open_offered()
-            && !mandate_sim::talk::open::minds(st, content, id, me, town).is_empty())
-    {
-        out.push(News::Topic);
+    let arc = st.arcs.runs.iter().filter(|r| cast(r)).any(|run| {
+        content
+            .arc(&run.template)
+            .is_some_and(|def| crate::arcs::arc_level(engine, run, def) >= Level::Known)
+    });
+    if arc {
+        out.push(News::Arc);
     }
     if pl
         .knowledge
@@ -396,7 +385,33 @@ pub fn news(engine: &Engine, id: CharacterId) -> Vec<News> {
     {
         out.push(News::Lead);
     }
-    // E6–E8: `News::Ask` when they have an ask for the player.
+    // Where a conversation with them would be: where their day has them.
+    let here = characters::routines::whereabouts(st, content, id).unwrap_or(pl.location);
+    let role = characters::knows::role_key(st, content, id);
+    let ctx = mandate_sim::talk::context::Ctx {
+        st,
+        content,
+        town: pl.home(),
+        me,
+        speaker: id,
+        about: None,
+        here,
+        cap: characters::knows::discretion_cap(st, content, id, me, Default::default()),
+    };
+    let topic = content.talk_topics.iter().any(|t| {
+        let o = &t.offered;
+        mandate_sim::talk::tells_things(t)
+            && (o.roles.is_empty() || role.as_ref().is_some_and(|r| o.roles.contains(r)))
+            && (o.places.is_empty()
+                || o.places
+                    .iter()
+                    .any(|k| k == mandate_sim::places::kind_key(st, here)))
+            && ctx.all_hold(&o.when, &mut Default::default())
+            && mandate_sim::talk::news_on(st, content, id, t, here)
+    });
+    if topic {
+        out.push(News::Topic);
+    }
     out
 }
 

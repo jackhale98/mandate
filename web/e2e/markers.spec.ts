@@ -4,8 +4,9 @@ import { officeFigures, openPeople, openPocket, showPlaces } from "./pocket";
 
 // Who can be talked to, at a glance (DEC-093): every person's name tag in the
 // street and in rooms carries a pixel marker, a bubble with dots ("can talk")
-// or with "!" (the engine's `has_news`: something new for the player), said
-// in the tag's accessible name, never by colour alone (DEC-051). And the
+// or with "!" (the engine's `has_news`: something for the player, which is
+// rare: owner, 2026-12-01); a room's icon is a quiet round dot or the "!"
+// bubble. Said in the tag's accessible name, never by colour alone (DEC-051). And the
 // Notebook's People section is the single place for people: the key figures
 // pinned, each with Talk (the dialogue) and Go to them.
 // MARKERS_SCREENS=<dir> also saves screenshots there (light and dark).
@@ -19,7 +20,7 @@ interface Probes {
       wake(): void;
     };
   } | null;
-  __interior?: { people: { key: string; extra: boolean; label: string | null }[] } | null;
+  __interior?: { people: { key: string; extra: boolean; label: string | null; marker?: string }[] } | null;
 }
 
 const MARKED = /, (can talk|has something new)$/;
@@ -44,21 +45,53 @@ const shot = async (page: Page, info: TestInfo, name: string) => {
   await page.emulateMedia({ colorScheme: null, reducedMotion: null });
 };
 
-/** Every person's tag shown has a marker and says what it means. */
+/** The "!" glyph of the news marker's bubble (../src/hub/hubView `MARK_SVG`); the talk bubble's is three dots. */
+const NEWS_GLYPH = "M5 1h2v4H5zM5 6h2v1H5z";
+
+/**
+ * Every person's tag shown has a marker and says what it means, and shows the right one for that person:
+ * - in the street, and in a room's full tag, the pixel bubble (dots, or "!" for the engine's `has_news`);
+ * - in a room's icon, the quiet round dot for someone to talk to, the "!" bubble for someone with
+ *   something for the player (../src/interior/labels `iconKind`).
+ * In a room, each tag's marker is the one the engine's view gave that person (`__interior.people`, from
+ * `has_news`). Returns how many tags show each marker.
+ */
 const expectMarked = async (page: Page, scope: string) => {
   const tags = page.locator(`${scope} .hub-person-tag:visible`);
   await expect(tags.first()).toBeVisible({ timeout: 15_000 });
   const n = await tags.count();
+  const engine = await page.evaluate(() =>
+    Object.fromEntries(((window as unknown as Probes).__interior?.people ?? []).map((p) => [p.key, p.marker ?? "talk"])),
+  );
+  const counts = { talk: 0, news: 0 };
   for (let i = 0; i < n; i++) {
     const tag = tags.nth(i);
     await expect(tag).toHaveAccessibleName(MARKED);
-    await expect(tag.locator(".hub-tag-mark svg")).toBeVisible();
     const marker = await tag.getAttribute("data-marker");
     expect(["talk", "news"]).toContain(marker);
+    counts[marker as "talk" | "news"] += 1;
     // The words match the marker (the shape, not only the colour, differs too).
     await expect(tag).toHaveAccessibleName(marker === "news" ? /, has something new$/ : /, can talk$/);
+    const look = await tag.evaluate((e) => ({
+      who: e.dataset.person ?? "",
+      icon: e.classList.contains("interior-tag-icon") ? (e.dataset.icon ?? "") : null,
+      round: getComputedStyle(e).borderRadius === "50%",
+      svg: [...e.querySelectorAll<SVGElement>(".hub-tag-mark svg")].some((s) => s.getBoundingClientRect().width > 0),
+      glyph: e.querySelector(".hub-tag-mark .hub-mark-glyph")?.getAttribute("d") ?? "",
+    }));
+    if (look.who in engine) expect(marker, `${look.who}: the marker the engine gave`).toBe(engine[look.who]);
+    if (look.icon === "dot") {
+      // A room's quiet dot: plain and round, no bubble; only for someone to talk to.
+      expect(marker, `${look.who}: a dot`).toBe("talk");
+      expect(look.round && !look.svg, `${look.who}: a plain round dot`).toBe(true);
+    } else {
+      // A bubble: "!" for news, dots for talk (in a room's icon, the "!" only).
+      if (look.icon !== null) expect(look.icon, `${look.who}: a room icon`).toBe("alert");
+      await expect(tag.locator(".hub-tag-mark svg")).toBeVisible();
+      expect(look.glyph === NEWS_GLYPH, `${look.who}: the bubble's glyph`).toBe(marker === "news");
+    }
   }
-  return n;
+  return { n, ...counts };
 };
 
 test("talk markers: everyone to talk to in the street and in a room has a marker, with an accessible name", async ({ page }, info) => {
@@ -71,7 +104,7 @@ test("talk markers: everyone to talk to in the street and in a room has a marker
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();
   await panel.getByRole("button", { name: "Close" }).click();
   await expect(panel).toHaveCount(0);
-  expect(await expectMarked(page, ".town-street-stage")).toBeGreaterThan(0);
+  expect((await expectMarked(page, ".town-street-stage")).n).toBeGreaterThan(0);
   // Named for screen readers: a tag is a button with its marker in words.
   await expect(page.getByRole("button", { name: MARKED }).first()).toBeVisible();
   await shot(page, info, "street-markers");
@@ -92,9 +125,12 @@ test("talk markers: everyone to talk to in the street and in a room has a marker
   await expect(page.locator("[data-testid='interior'][data-ready='1']")).toBeVisible({ timeout: 30_000 });
   const present = await page.evaluate(() => (window as unknown as Probes).__interior?.people.filter((p) => !p.extra && p.label).length ?? 0);
   expect(present, "people the engine says are here").toBeGreaterThan(0);
-  expect(await expectMarked(page, ".interior-stage")).toBeGreaterThan(0);
-  // Someone stored and not asked anything this week has something new.
-  await expect(page.locator(".interior-stage .hub-person-tag[data-marker='news']").first()).toBeAttached();
+  const room = await expectMarked(page, ".interior-stage");
+  expect(room.n).toBeGreaterThan(0);
+  // The "!" is rare (owner, 2026-12-01): only someone with something for the player (an ask, a part in a
+  // story, a lead, news since last asked). At the start of a game the room is dots, not all "!".
+  expect(room.talk, "someone to talk to shows the dot").toBeGreaterThan(0);
+  expect(room.news).toBeLessThan(room.n);
   await shot(page, info, "room-markers");
 });
 

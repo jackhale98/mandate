@@ -35,9 +35,11 @@ rumoured: boolean,
  */
 can_talk: boolean, 
 /**
- * They have something new for the player (the name tag's "!"; DEC-093,
- * DEC-091): a topic that tells things the player has not asked them
- * this week, or a lead in the notebook points to them. The engine
- * decides (`has_news`); a passer-by not met yet: never.
+ * They have something for the player (the name tag's "!"; DEC-093,
+ * DEC-091; owner, 2026-12-01: rare, so it means something): an open
+ * ask of theirs, a part in a live arc the player knows of, a lead in
+ * the notebook to them, or something new they could tell since the
+ * player last asked them. The engine decides (`news`); a passer-by not
+ * met yet: never.
  */
 has_news: boolean, };

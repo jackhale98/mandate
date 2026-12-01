@@ -805,6 +805,9 @@ fn conversations_are_deterministic_and_survive_saves() {
     assert_eq!(a.state_hash(), b.state_hash());
     let log = &a.state().player.as_ref().unwrap().talk.log;
     assert!(log.len() >= 10, "talked: {}", log.len());
+    // What each topic could tell when asked (the news marker, v38) is saved
+    // with the rest of the talk state.
+    assert!(!a.state().player.as_ref().unwrap().talk.told.is_empty());
     // Save, load, continue.
     let (bytes, meta) = encode(b.state(), &req()).unwrap();
     assert_eq!(meta.format_version, mandate_save::SAVE_FORMAT_VERSION);

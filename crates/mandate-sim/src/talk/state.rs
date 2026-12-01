@@ -80,6 +80,26 @@ pub struct TalkState {
     /// conversation that turn uses it). A turn stamp, so a new turn needs
     /// no reset.
     pub half_slot: Option<u32>,
+    /// Per person, what each topic that tells things could tell when the
+    /// player last asked it of them ([`super::told_now`]): the name tag's
+    /// "!" for news is what they could tell now that is not in it (owner,
+    /// 2026-12-01). One entry a (person, topic), replaced on each ask;
+    /// absent while nobody has been asked (save v38).
+    #[serde(
+        default,
+        skip_serializing_if = "BTreeMap::is_empty",
+        with = "mandate_core::serde_util::map_as_pairs"
+    )]
+    pub told: BTreeMap<CharacterId, Vec<Told>>,
+}
+
+/// What a topic that tells things could tell when the player last asked it
+/// of someone: each subject at the level they would tell it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Told {
+    pub topic: ContentKey,
+    pub on: SimDate,
+    pub tells: Vec<(Subject, Level)>,
 }
 
 impl TalkState {
@@ -91,6 +111,19 @@ impl TalkState {
     /// Lines a person has used with the player, newest last.
     pub fn used_by(&self, person: CharacterId) -> &[UsedLine] {
         self.used.get(&person).map(|v| v.as_slice()).unwrap_or(&[])
+    }
+
+    /// What a topic could tell when the player last asked it of a person.
+    pub fn told(&self, person: CharacterId, topic: &str) -> Option<&Told> {
+        self.told.get(&person)?.iter().find(|t| t.topic == topic)
+    }
+
+    /// Remember what a topic could tell as the player asked it of a person
+    /// (the entry for the pair is replaced).
+    pub fn record_told(&mut self, person: CharacterId, told: Told) {
+        let v = self.told.entry(person).or_default();
+        v.retain(|t| t.topic != told.topic);
+        v.push(told);
     }
 
     /// Exchanges with a person in a week (day number / 7), oldest first.
@@ -184,6 +217,34 @@ mod tests {
         let mut t = TalkState::default();
         t.record_used(CharacterId(1), &["line.a".into()], SimDate(4), 12);
         t.half_slot = Some(7);
+        let empty = serde_json::to_string(&t).unwrap();
+        assert!(!empty.contains("told"), "not written while empty");
+        t.record_told(
+            CharacterId(1),
+            Told {
+                topic: "topic.who_runs".into(),
+                on: SimDate(4),
+                tells: vec![(
+                    Subject::Broker {
+                        town: crate::world::MunicipalityId(0),
+                    },
+                    Level::Heard,
+                )],
+            },
+        );
+        t.record_told(
+            CharacterId(1),
+            Told {
+                topic: "topic.who_runs".into(),
+                on: SimDate(5),
+                tells: Vec::new(),
+            },
+        );
+        assert_eq!(t.told[&CharacterId(1)].len(), 1, "one entry a topic");
+        assert_eq!(
+            t.told(CharacterId(1), "topic.who_runs").unwrap().on,
+            SimDate(5)
+        );
         let j = serde_json::to_string(&t).unwrap();
         let back: TalkState = serde_json::from_str(&j).unwrap();
         assert_eq!(back, t);

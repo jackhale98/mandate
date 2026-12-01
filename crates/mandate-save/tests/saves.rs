@@ -182,7 +182,11 @@ fn state_shape_matches_format_version() {
     // class real incomes. Migration: `worry_signals`.
     // v36 -> v37: the town can break (DEC-115): a treasury's strain and
     // `fiscal` events. Migration: `fiscal_strain` (nothing to carry).
-    const EXPECTED: (u16, &str) = (37, "65af63dd82549190");
+    // v37 -> v38 (the same fingerprint): the news marker (owner,
+    // 2026-12-01). The talk state gained `told` (absent while nobody has
+    // been asked, as in this sample game, which talks to nobody). Migration:
+    // `told_marker` (nothing to carry).
+    const EXPECTED: (u16, &str) = (38, "65af63dd82549190");
     let c = content();
     let mut e = generate(
         &WorldConfig {
