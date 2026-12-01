@@ -83,12 +83,12 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 6. **May slip to M7:** E3–E5 and E9–E13; V1; difficulty presets and the DEC-102 gates enforced.
 7. **End of M6:** the tuning pass over `TUNING_QUEUE.md`; settings, accessibility with a screen-reader test, PWA, docs, the tutorial; the tester checkpoint.
 
-- **Interiors: name tags crowd out hotspots** (found in CI, 2026-12-01). A person's name tag over a hotspot's tile takes the tap, and the room hides the hotspot's marker where it would overlap a tag, so on some fonts (CI's) the party office's accounts cannot be tapped at all. A hotspot must always stay reachable by a tap: its marker wins over a tag, or tags do not take taps on hotspot tiles. `interiors-round9.spec.ts` falls back to walking there and notes it (`crowded-hotspot`); remove the fallback with the fix.
+- **Interiors: name tags crowd out hotspots** (found in CI, 2026-12-01; **fixed 2026-12-01**, `progress/2026-12-01-small-fixes-1.md`). A person's name tag over a hotspot's tile takes the tap, and the room hides the hotspot's marker where it would overlap a tag, so on some fonts (CI's) the party office's accounts cannot be tapped at all. A hotspot must always stay reachable by a tap: its marker wins over a tag, or tags do not take taps on hotspot tiles. Now both: a hotspot's tiles win over a figure reaching over them, a tag over a hotspot its person is not at gives the tap to the hotspot (`interior/tap.ts`), and markers are never hidden (drawn over tags). The spec's fallback and its `crowded-hotspot` note are gone.
 - **Engine size pass** (2026-12-01). The budget was raised to 10.25 MiB to merge the startup-speed work (engine 10,459,768 bytes raw, 2.58 MB gzipped after consequences; about 288 KB left). Before the tester checkpoint, find what grew (TEST_STRATEGY, "Engine download size") and bring the engine back under 9.75 MiB, then lower the budget in `ci.yml` and `web/vite.config.ts` to match.
 - **Fiscal follow-ups** (from the consequences merge, 2026-12-01):
   - The ladder says a step once until the town is Sound again (`strain.peak`), so a town that falls back into the hole without recovering fully is not news. Decide under DEC-115 whether a fall back in after a long recovery should be.
-  - `fiscal.spec.ts` borrows the `proposal_at_the_desk_and_the_mine` seed; nothing guarantees that world has a desk proposal with a budget-room line. Add a seed requirement for one and point the spec at it.
-  - Text pass: a proposal with no room says both "Paid from the budget as it stands" and "This year's budget has no room left for it… the rest is borrowed". The first line should give way to the second.
+  - `fiscal.spec.ts` borrows the `proposal_at_the_desk_and_the_mine` seed; nothing guarantees that world has a desk proposal with a budget-room line. Add a seed requirement for one and point the spec at it. **Fixed 2026-12-01:** `proposal_with_budget_room_at_the_desk`.
+  - Text pass: a proposal with no room says both "Paid from the budget as it stands" and "This year's budget has no room left for it… the rest is borrowed". The first line should give way to the second. **Fixed 2026-12-01:** with no room the engine sends no `paid_key`.
 
 ## Engagement (DEC-097, DEC-100)
 - **E3:** the dilemma pool. Written to recombine with the town's details; content targets below.
@@ -352,9 +352,9 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
     - Built 2026-11-26 (`progress/2026-11-26-the-career-card-and-stepping-away.md`): ratings by the engaged stand-in (a race as it opens, the opening from the rebuilt start), the card in the epilogue, Copy and Share, the world code, Step away from politics.
 
 24. **"Why?" panels** (built 2026-11-25, on the causal spine). Follow-ups, small, for the next web batch:
-    - A chain that starts from the storyteller's spotlight on an event shows that event's sentence twice.
-    - The person behind an ask reads "Someone's own choice" while the ask card names them: being asked by someone should count as having heard of them (knowledge ledger), which the panel then follows.
-    - On a wide screen the panel covers the left of the list it was opened from.
+    - A chain that starts from the storyteller's spotlight on an event shows that event's sentence twice. **Fixed 2026-12-01:** the spotlight reads as the event it made known (its sentence once, its causes).
+    - The person behind an ask reads "Someone's own choice" while the ask card names them: being asked by someone should count as having heard of them (knowledge ledger), which the panel then follows. **Fixed 2026-12-01:** an ask from a person teaches the player of them (heard).
+    - On a wide screen the panel covers the left of the list it was opened from. **Fixed 2026-12-01:** it sits beside what it was opened from (the main list moves over; beside a left sheet; on the right of a dialog with room only there).
     - Decided bills are listed nowhere in the app, so the control on a bill's outcome never shows; skip summaries carry no event for elections, closures and disasters; the story sheet's recent lines and storyline stages have no "Why?".
     - An ask event older than the 60 ended asks kept has no arguments for its name.
 
