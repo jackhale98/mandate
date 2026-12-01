@@ -1114,7 +1114,12 @@ pub fn waiting_works<'a>(
         let opens = content
             .industry(&pl.industry)
             .is_some_and(|d| d.plants.opens == PlantOpens::Investment);
-        if !opens || econ.plants.iter().any(|x| x.place == pl.place && x.is_open()) {
+        if !opens
+            || econ
+                .plants
+                .iter()
+                .any(|x| x.place == pl.place && x.is_open())
+        {
             continue;
         }
         if best.is_none_or(|b| match b.status {

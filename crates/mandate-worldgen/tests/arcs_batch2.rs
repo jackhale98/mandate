@@ -118,8 +118,106 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
     }
 }
 
+/// A small world (seed 3) where the draft offers the buyer in a town
+/// (town 16, the draft's second paper) whose region has another works
+/// waiting, with more gathered toward it: the other town's bid can land.
+/// Played from the opening's frame, as the real game starts there.
+const BUYER_FRAMED: (u64, u32) = (3, 16);
+
+/// The place a role of the last run of the buyer was cast to.
+fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {
+    match kit::summary_of(e, BUYER)
+        .and_then(|s| s.cast.iter().find(|x| x.role == role).map(|x| x.actor))
+    {
+        Some(ArcActor::Place { id }) => id,
+        x => panic!("{role}: {x:?}"),
+    }
+}
+
+/// The town cast as the other town.
+fn cast_town(e: &Engine) -> mandate_sim::world::MunicipalityId {
+    match kit::summary_of(e, BUYER)
+        .and_then(|s| s.cast.iter().find(|x| x.role == "rival").map(|x| x.actor))
+    {
+        Some(ArcActor::Jurisdiction {
+            at: Jurisdiction::Municipality { id },
+        }) => id,
+        x => panic!("rival: {x:?}"),
+    }
+}
+
 #[test]
-fn a_passive_player_sees_the_firm_go_and_an_engaged_one_the_works_reopen() {
+fn a_passive_player_loses_the_firm_to_the_other_town_and_an_engaged_one_wins_it() {
+    let c = only(&[BUYER]);
+    let (seed, town) = BUYER_FRAMED;
+    let framed = |e: &mut Engine| {
+        let a =
+            mandate_sim::arcs::opening::arrive(e, mandate_sim::world::MunicipalityId(town), BUYER)
+                .unwrap();
+        assert!(a.run.is_some() && a.first_beat, "framed: {:?}", a.run);
+    };
+    let play = |policy: Policy| {
+        let mut e = world(&c, seed);
+        framed(&mut e);
+        let before = e.state().economy.plants.len();
+        let p = kit::play(&mut e, BUYER, policy, TURNS);
+        (e, p.exit.unwrap(), before)
+    };
+    let (passive, p, n0) = play(Policy::PASSIVE);
+    let (engaged, g, _) = play(Policy::BEST);
+    println!("seed {seed}, town {town}: passive {p}, engaged {g}");
+    assert_eq!(p, "elsewhere");
+    assert_eq!(g, "bought");
+    // The difference is in the world: the passive player's firm opened a
+    // works in the other town and the site stays boarded; the engaged
+    // player's site is open again, and nothing opened in the other town.
+    let open = |e: &Engine, place| {
+        plants::at_place(&e.state().economy, place).is_some_and(|p| p.is_open())
+    };
+    let opened_in = |e: &Engine, m| {
+        e.state().economy.plants[n0..]
+            .iter()
+            .any(|p| p.municipality == m)
+    };
+    let site = cast_place(&passive, "site");
+    assert!(
+        !open(&passive, site),
+        "the passive player's works stays shut"
+    );
+    assert!(
+        opened_in(&passive, cast_town(&passive)),
+        "a works opened in the other town"
+    );
+    assert!(
+        open(&engaged, cast_place(&engaged, "site")),
+        "the engaged player's works is open"
+    );
+    assert!(!opened_in(&engaged, cast_town(&engaged)));
+    let marks = &kit::summary_of(&engaged, BUYER).unwrap().marks;
+    assert!(marks.contains(&"offered".to_string()), "{marks:?}");
+    assert!(
+        kit::summary_of(&passive, BUYER)
+            .unwrap()
+            .marks
+            .contains(&"courted".to_string())
+    );
+    let steward = match kit::summary_of(&engaged, BUYER)
+        .and_then(|s| s.cast.iter().find(|x| x.role == "steward").map(|x| x.actor))
+    {
+        Some(ArcActor::Person { id }) => id,
+        x => panic!("steward: {x:?}"),
+    };
+    let op = |e: &Engine| mandate_sim::characters::opinion(&e.state().politics, steward, me(e));
+    assert!(
+        op(&engaged) > op(&passive),
+        "{} vs {}",
+        op(&engaged),
+        op(&passive)
+    );
+}
+
+#[test]
+fn raised_at_home_a_passive_player_sees_the_firm_go_and_an_engaged_one_the_works_reopen() {
     let c = only(&[BUYER]);
     let played = kit::exits(
         &c,
@@ -134,42 +232,10 @@ fn a_passive_player_sees_the_firm_go_and_an_engaged_one_the_works_reopen() {
         played[1].exit.clone().unwrap(),
     );
     println!("seed {BUYER_SEED}: passive {p}, engaged {g}");
-    assert!(["gone", "elsewhere"].contains(&p.as_str()), "{p}");
+    // No works waits in the other towns of this region: the firm's money
+    // has nowhere to open, so the passive player's firm is simply gone.
+    assert_eq!(p, "gone");
     assert_eq!(g, "bought");
-    // The difference is in the world: a works is open at the engaged
-    // player's site, and the passive player's stays boarded.
-    let open_at_site = |e: &Engine| {
-        let site = kit::summary_of(e, BUYER)
-            .and_then(|s| s.cast.iter().find(|x| x.role == "site").map(|x| x.actor));
-        let Some(ArcActor::Place { id }) = site else {
-            panic!("no site")
-        };
-        plants::at_place(&e.state().economy, id).is_some_and(|p| p.is_open())
-    };
-    let mut passive = world(&c, BUYER_SEED);
-    kit::raised(&mut passive, BUYER);
-    kit::play(&mut passive, BUYER, Policy::PASSIVE, TURNS);
-    let mut engaged = world(&c, BUYER_SEED);
-    kit::raised(&mut engaged, BUYER);
-    kit::play(&mut engaged, BUYER, Policy::BEST, TURNS);
-    assert!(!open_at_site(&passive), "the passive player's works stays shut");
-    assert!(open_at_site(&engaged), "the engaged player's works is open");
-    let marks = &kit::summary_of(&engaged, BUYER).unwrap().marks;
-    assert!(marks.contains(&"offered".to_string()), "{marks:?}");
-    let steward = kit::summary_of(&engaged, BUYER)
-        .and_then(|s| s.cast.iter().find(|x| x.role == "steward").map(|x| x.actor))
-        .and_then(|a| match a {
-            ArcActor::Person { id } => Some(id),
-            _ => None,
-        })
-        .unwrap();
-    let op = |e: &Engine| mandate_sim::characters::opinion(&e.state().politics, steward, me(e));
-    assert!(
-        op(&engaged) > op(&passive),
-        "{} vs {}",
-        op(&engaged),
-        op(&passive)
-    );
 }
 
 #[test]
@@ -218,7 +284,8 @@ fn the_investment_request_brings_a_reopening_forward_and_nothing_else() {
     for e in [&mut with, &mut without, &mut elsewhere] {
         months(e, 2);
     }
-    let open = |e: &Engine| plants::at_place(&e.state().economy, works).is_some_and(|p| p.is_open());
+    let open =
+        |e: &Engine| plants::at_place(&e.state().economy, works).is_some_and(|p| p.is_open());
     assert!(open(&with), "the request opened the works");
     assert!(!open(&without), "the pool alone did not");
     assert_eq!(
@@ -300,7 +367,11 @@ fn a_passive_player_sees_the_figures_in_the_paper_and_an_engaged_one_the_inspect
     kit::raised(&mut engaged, WATER);
     kit::play(&mut engaged, WATER, Policy::BEST, TURNS);
     // Read on the same day.
-    let day = passive.state().calendar.date.max(engaged.state().calendar.date);
+    let day = passive
+        .state()
+        .calendar
+        .date
+        .max(engaged.state().calendar.date);
     for e in [&mut passive, &mut engaged] {
         while e.state().calendar.date < day {
             kit::end_turn(e);

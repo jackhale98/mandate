@@ -82,7 +82,10 @@
                     "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
                   { "key": "talk-arc-water-outfall-no" } ] } },
           ],
-          "next": [ { "to": "report", "clock_within_days": 0 } ] },
+          // Both sides heard early: the figures come to a head sooner.
+          "next": [
+            { "to": "report", "when": [ { "type": "arc_mark", "mark": "figures" }, { "type": "arc_mark", "mark": "admitted" } ] },
+            { "to": "report", "clock_within_days": 0 } ] },
 
         // The turn: the clinic's figures are on the table, and an
         // inspection would stop part of the line. The player answers; left

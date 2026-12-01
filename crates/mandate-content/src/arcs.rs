@@ -1133,7 +1133,9 @@ impl Checker<'_> {
                 ArcEffect::PlantRelief { relief, months, .. } => {
                     !(-0.5..=0.5).contains(relief) || *months == 0 || *months > 36
                 }
-                ArcEffect::Invest { share, .. } => !(share.is_finite() && *share > 0.0 && *share <= 1.0),
+                ArcEffect::Invest { share, .. } => {
+                    !(share.is_finite() && *share > 0.0 && *share <= 1.0)
+                }
                 ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
                 | ArcEffect::Displacement { .. }

@@ -125,14 +125,14 @@
                     "when": [ { "type": "law_in_force", "templates": ["policy.small_business_grants"] } ],
                     "effects": [ { "type": "invest", "at": "site", "share": 0.75 } ] },
                   { "key": "talk-arc-buyer-case-no" } ] } },
-            // Nothing on the table (or a bill that failed): the firm goes
-            // back to the other town, and its investment with it.
+            // No offer put to the firm (none made, a bill that failed, or a
+            // grant nobody took to them): the firm goes back to the other
+            // town, and its investment with it.
             { "id": "courted", "type": "move", "actor": "manager", "weight": 0.35, "sets": "courted",
               "line_key": "skip-item-arc-buyer-courted",
               "when": [
                 { "type": "arc_days", "min": 14 },
                 { "type": "arc_mark", "mark": "offered", "is": false },
-                { "type": "law_in_force", "templates": ["policy.small_business_grants"], "absent": true },
                 { "type": "any", "of": [
                   { "type": "arc_mark", "mark": "put_forward", "is": false },
                   { "type": "arc_days", "min": 49 } ] } ],
@@ -150,6 +150,11 @@
         // The firm has chosen; the papers are drawn up, and the economy
         // opens a works where its investment went, or does not.
         { "id": "signing", "key": "arc-buyer-signing",
+          "beats": [
+            { "id": "papers", "type": "talk", "with": "manager",
+              "effects": [ { "type": "learn", "role": "manager", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-buyer-papers", "say_key": "talk-arc-buyer-papers-say",
+                "replies": [ { "key": "talk-arc-buyer-papers-yes", "agrees": true } ] } } ],
           "next": [
             { "to": "bought", "when": [ { "type": "plant", "slot": "site", "status": ["running", "short_time", "threatened"] } ] },
             { "to": "elsewhere", "when": [ { "type": "works_opened", "slot": "rival" } ] },

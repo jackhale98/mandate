@@ -602,17 +602,21 @@ outcome-arc-buyer-walk = { $manager } walked you along the fence of { $plant } a
 
 talk-arc-buyer-terms = Ask what the firm wants
 talk-arc-buyer-terms-say = "The people who came round { $plant }. What would they need to stay?"
-talk-arc-buyer-terms-yes = "Help with the start, in writing. { $rival } is offering the same and more. A grant to the town's firms would put us in the running."
+talk-arc-buyer-terms-yes = "Help with the start, in writing. { $rival } is offering the same and more. A grant for local firms would put us in the running."
 talk-arc-buyer-terms-no = "They asked me not to talk about it. Come and see the place first."
 
 talk-arc-buyer-cost = Hear the case against paying a firm to come
-talk-arc-buyer-cost-say = "If the town puts money on the table for this firm, what does that cost you?"
+talk-arc-buyer-cost-say = "If public money goes on the table for this firm, what does that cost you?"
 talk-arc-buyer-cost-yes = "My rates pay for it, and the next firm will want the same. If they need paying to come, they'll want paying to stay."
 
-talk-arc-buyer-case = Ask the manager to put the town's offer to the firm
-talk-arc-buyer-case-say = "There's a grant for the town's firms now. Will you put it to them as the town's offer?"
+talk-arc-buyer-case = Ask the manager to put an offer to the firm
+talk-arc-buyer-case-say = "There's a grant for local firms now. Will you put it to them as our offer?"
 talk-arc-buyer-case-yes = "With that in writing, I'll ring them today. It's their money and their call, but they'll read it."
 talk-arc-buyer-case-no = "Put what to them? Until the members vote something through, I have nothing to send."
+
+talk-arc-buyer-papers = Ask how the firm's papers stand
+talk-arc-buyer-papers-say = "Has the firm signed? Where?"
+talk-arc-buyer-papers-yes = "Their lawyers have the papers. They'll say where when the money moves, and not a day before."
 
 skip-item-arc-buyer-courted = { $manager } says the firm has gone back to { $rival } to talk terms.
 
@@ -621,8 +625,8 @@ legacy-arc-buyer-bought = Saw the old works in { $hood } open again under a new 
 scene-buyer-offer-steward = "Everyone on that floor lost their job when it shut. If a grant gets the gates open again, vote for the grant."
 
 dilemma-buyer-offer = what the town offers
-dilemma-buyer-offer-situation = A firm wants help to take the old works in { $site }, and another town is offering it. { $steward } ({ $steward_role }) wants a grant on the table; { $ratepayer } ({ $ratepayer_role }) says the town cannot pay firms to come.
-dilemma-buyer-offer-grant = Back a grant for the town's firms, tied to the jobs
+dilemma-buyer-offer-situation = A firm wants help to take the old works, and another town is offering it. { $steward } ({ $steward_role }) wants a grant on the table; { $ratepayer } ({ $ratepayer_role }) says the town cannot pay firms to come.
+dilemma-buyer-offer-grant = Back a grant for local firms, tied to the jobs
 dilemma-buyer-offer-grant-after = You backed a grant to bring the works back. { $steward } thanked you; { $ratepayer } asked who pays.
 dilemma-buyer-offer-nothing = Say the town will not pay a firm to come
 dilemma-buyer-offer-nothing-after = You said the town would not pay. { $ratepayer } agreed in public; { $steward } did not.
@@ -631,8 +635,8 @@ dilemma-buyer-offer-lapse-after = You said nothing about the works. Both sides n
 
 ## The grant (the buyer's ask, from the steward)
 ask-buyer-grant = A grant for the works
-ask-buyer-grant-detail = { $asker } ({ $asker_role }) says the firm will go where it is wanted. They want a grant for the town's firms put forward by you, before the other town wins it.
-ask-buyer-grant-need = Put forward a bill for grants to the town's firms
+ask-buyer-grant-detail = { $asker } ({ $asker_role }) says the firm will go where it is wanted. They want a grant for local firms put forward by you, before the other town wins it.
+ask-buyer-grant-need = Put forward a bill for grants to local firms
 ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old floor.
 ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
 
@@ -678,7 +682,7 @@ skip-item-arc-water-paper = { $doctor } took the clinic's figures for { $hood } 
 
 legacy-arc-water-cleaner = Sent the inspectors into { $plant } when the brook ran a colour.
 
-scene-water-inspection-doctor = "These are this year's figures from { $hood }, and these are last year's. Read them, then tell me what you'll do."
+scene-water-inspection-doctor = "These are this year's figures from below the works, and these are last year's. Read them, then tell me what you'll do."
 
 dilemma-water-inspection = the clinic's figures
 dilemma-water-inspection-situation = { $doctor } ({ $doctor_role }) has the clinic's figures from the district below the works and wants an inspection. { $manager } ({ $manager_role }) says the outfall is within its licence, and an inspection would stop the line.
