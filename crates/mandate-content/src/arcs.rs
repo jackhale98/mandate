@@ -2590,7 +2590,10 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             if s.climax || s.exit.is_some() {
                 err(
                     issues,
-                    format!("stage `{}`: a stage aside is neither a turn nor an exit", s.id),
+                    format!(
+                        "stage `{}`: a stage aside is neither a turn nor an exit",
+                        s.id
+                    ),
                 );
             }
         }

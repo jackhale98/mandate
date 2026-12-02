@@ -48,7 +48,12 @@ struct Row {
     why: BTreeMap<String, u32>,
 }
 
-fn one(c: &mandate_content::ContentBundle, st: &mandate_sim::state::State, at: Jurisdiction, cs: &Condition) -> bool {
+fn one(
+    c: &mandate_content::ContentBundle,
+    st: &mandate_sim::state::State,
+    at: Jurisdiction,
+    cs: &Condition,
+) -> bool {
     condition::on_state(st, c, |v| {
         let cx = Ctx::new(v, None, Some(at));
         condition::holds(&cx, cs, &mut Args::new())
@@ -79,10 +84,20 @@ impl Alt {
     }
 }
 
-fn alternatives(c: &mandate_content::ContentBundle, st: &mandate_sim::state::State, at: Jurisdiction, in_14: bool, a: &mut Alt) {
+fn alternatives(
+    c: &mandate_content::ContentBundle,
+    st: &mandate_sim::state::State,
+    at: Jurisdiction,
+    in_14: bool,
+    a: &mut Alt,
+) {
     use mandate_sim::concerns::{self, Scope};
     let m = at.municipality().unwrap();
-    let housing = c.concerns.iter().position(|x| x.id == "concern.housing").unwrap();
+    let housing = c
+        .concerns
+        .iter()
+        .position(|x| x.id == "concern.housing")
+        .unwrap();
     let measured = mandate_content::condition::Worry::Measured;
     let town = concerns::ranked(&st.population, c, &st.world, Scope::town(m), measured);
     let place = concerns::place(&town, housing).map_or(99, |p| p.0 + 1);
@@ -91,7 +106,13 @@ fn alternatives(c: &mandate_content::ContentBundle, st: &mandate_sim::state::Sta
     let best_hood = hoods
         .iter()
         .map(|h| {
-            let r = concerns::ranked(&st.population, c, &st.world, Scope::Neighbourhood(*h), measured);
+            let r = concerns::ranked(
+                &st.population,
+                c,
+                &st.world,
+                Scope::Neighbourhood(*h),
+                measured,
+            );
             concerns::place(&r, housing).map_or(99, |p| p.0 + 1)
         })
         .min()
@@ -120,11 +141,13 @@ fn alternatives(c: &mandate_content::ContentBundle, st: &mandate_sim::state::Sta
     condition::on_state(st, c, |v| {
         let yl = concerns::indicator(v.r, m.index(), mandate_content::Indicator::YoungLeaving);
         a.max("team.young_leaving", yl);
-        let pool = mandate_sim::economy::plants::pool_share(&st.economy, c, &st.world, m).unwrap_or(-1.0);
+        let pool =
+            mandate_sim::economy::plants::pool_share(&st.economy, c, &st.world, m).unwrap_or(-1.0);
         a.max("buyer.pool_share", pool);
     });
     let fiscal = |from: &str| {
-        let cs: Condition = serde_json::from_str(&format!(r#"{{ "type": "fiscal", "from": "{from}" }}"#)).unwrap();
+        let cs: Condition =
+            serde_json::from_str(&format!(r#"{{ "type": "fiscal", "from": "{from}" }}"#)).unwrap();
         one(c, st, at, &cs)
     };
     a.count("fiscal.services_cut", fiscal("services_cut"), in_14);
@@ -134,7 +157,10 @@ fn alternatives(c: &mandate_content::ContentBundle, st: &mandate_sim::state::Sta
 
 // HOODS
 fn hood_min_vacancy(h: &mandate_sim::economy::housing::Housing) -> f64 {
-    h.hoods.iter().map(|x| x.vacancy).fold(f64::INFINITY, f64::pmin)
+    h.hoods
+        .iter()
+        .map(|x| x.vacancy)
+        .fold(f64::INFINITY, f64::pmin)
 }
 
 fn probe(seed: u64) -> (BTreeMap<&'static str, Row>, Vec<String>, Alt) {
@@ -192,7 +218,9 @@ fn probe(seed: u64) -> (BTreeMap<&'static str, Row>, Vec<String>, Alt) {
                             let mut live: Vec<String> = st
                                 .arcs
                                 .at(home)
-                                .map(|r| format!("{}:{}", r.template.trim_start_matches("arc."), r.stage))
+                                .map(|r| {
+                                    format!("{}:{}", r.template.trim_start_matches("arc."), r.stage)
+                                })
                                 .collect();
                             live.sort();
                             format!("Full[{}]", live.join("+"))
@@ -212,12 +240,24 @@ fn probe(seed: u64) -> (BTreeMap<&'static str, Row>, Vec<String>, Alt) {
 }
 
 /// A few of the home's figures the raises read.
-fn figures(c: &mandate_content::ContentBundle, st: &mandate_sim::state::State, at: Jurisdiction) -> String {
+fn figures(
+    c: &mandate_content::ContentBundle,
+    st: &mandate_sim::state::State,
+    at: Jurisdiction,
+) -> String {
     let m = at.municipality().unwrap();
     condition::on_state(st, c, |v| {
         let cx = Ctx::new(v, None, Some(at));
-        let ranked = condition::ranked_worries(&cx, mandate_content::conversation::ConcernOf::Town, mandate_content::condition::Worry::Measured);
-        let housing = c.concerns.iter().position(|x| x.id == "concern.housing").unwrap();
+        let ranked = condition::ranked_worries(
+            &cx,
+            mandate_content::conversation::ConcernOf::Town,
+            mandate_content::condition::Worry::Measured,
+        );
+        let housing = c
+            .concerns
+            .iter()
+            .position(|x| x.id == "concern.housing")
+            .unwrap();
         let place = ranked.iter().position(|i| *i == housing);
         let top: Vec<String> = ranked
             .iter()
@@ -232,15 +272,27 @@ fn figures(c: &mandate_content::ContentBundle, st: &mandate_sim::state::State, a
         );
         let h = &st.economy.munis[m.index()].housing;
         let hoods = hood_vacancy(h); // HOODS
-        let rb = mandate_sim::concerns::indicator(v.r, m.index(), mandate_content::Indicator::RentBurden);
-        let yl = mandate_sim::concerns::indicator(v.r, m.index(), mandate_content::Indicator::YoungLeaving);
+        let rb = mandate_sim::concerns::indicator(
+            v.r,
+            m.index(),
+            mandate_content::Indicator::RentBurden,
+        );
+        let yl = mandate_sim::concerns::indicator(
+            v.r,
+            m.index(),
+            mandate_content::Indicator::YoungLeaving,
+        );
         format!(
             "y{} housing#{:?} ({:.3}) top {:?} {:?} rent_burden {:.3} vac {:.3} {hoods} young_leaving {:.4}",
             st.calendar.date.calendar().year,
             place.map(|p| p + 1),
             levels.get(housing).copied().unwrap_or(0.0),
             top,
-            ranked.iter().take(3).map(|i| format!("{:.3}", levels[*i])).collect::<Vec<_>>(),
+            ranked
+                .iter()
+                .take(3)
+                .map(|i| format!("{:.3}", levels[*i]))
+                .collect::<Vec<_>>(),
             rb,
             h.vacancy,
             yl,
@@ -265,7 +317,8 @@ fn how_often_each_story_is_raised_at_home() {
         .unwrap_or(16);
     let c = pack();
     let mut alt_total: BTreeMap<&str, (u32, u32)> = BTreeMap::new();
-    let mut total: BTreeMap<&str, (u32, u32, u32, u32, Vec<u32>, BTreeMap<String, u32>)> = BTreeMap::new();
+    let mut total: BTreeMap<&str, (u32, u32, u32, u32, Vec<u32>, BTreeMap<String, u32>)> =
+        BTreeMap::new();
     for seed in 1..=n {
         let (rows, notes, alt) = probe(seed);
         println!("seed {seed}");
@@ -291,7 +344,14 @@ fn how_often_each_story_is_raised_at_home() {
                 r.why
             );
             let t = total.entry(tpl).or_insert_with(|| {
-                (0, 0, 0, 0, vec![0; c.arc(tpl).unwrap().raise.len()], BTreeMap::new())
+                (
+                    0,
+                    0,
+                    0,
+                    0,
+                    vec![0; c.arc(tpl).unwrap().raise.len()],
+                    BTreeMap::new(),
+                )
             });
             t.0 += u32::from(r.holds_14 > 0);
             t.1 += u32::from(r.holds > 0);
@@ -305,7 +365,9 @@ fn how_often_each_story_is_raised_at_home() {
             }
         }
     }
-    println!("\nworlds of {n}: holds in 14 months / in the term; raised in 14 months / in the term; worlds each condition holds; turn-reasons held");
+    println!(
+        "\nworlds of {n}: holds in 14 months / in the term; raised in 14 months / in the term; worlds each condition holds; turn-reasons held"
+    );
     for (tpl, t) in &total {
         println!(
             "{:<16} holds {:>2} / {:>2}  raised {:>2} / {:>2}  each {:?}  why {:?}",

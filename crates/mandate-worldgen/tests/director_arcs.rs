@@ -109,7 +109,10 @@ fn a_debt_waiting_on_its_call_holds_no_place() {
         }
         end_turn(&mut e);
     }
-    assert_eq!(run_of(&e, FAVOUR).map(|r| r.stage.as_str()), Some("reminder"));
+    assert_eq!(
+        run_of(&e, FAVOUR).map(|r| r.stage.as_str()),
+        Some("reminder")
+    );
     assert!(run_of(&e, ZONING).is_some(), "the zoning fight still runs");
     assert_eq!(holding(&e), vec![ZONING.to_string()]);
     plant_flood(&mut e, 0.9);

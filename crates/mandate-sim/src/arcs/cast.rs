@@ -452,12 +452,18 @@ fn candidates(
                         // Where the worry ranks highest, then is strongest.
                         AreaPick::MostWorried => {
                             let (place, level) = worried(r, a, worry);
-                            (place, -(level * 1e6) as i64, (approval(r, a) * 1e6) as i64, a)
+                            (
+                                place,
+                                -(level * 1e6) as i64,
+                                (approval(r, a) * 1e6) as i64,
+                                a,
+                            )
                         }
                         // The smallest share of homes standing empty.
                         AreaPick::Tightest => {
-                            let vacancy = crate::condition::homes_in(world, r.economy(), &a.hoods(world))
-                                .map_or(1.0, |(s, e)| e / s);
+                            let vacancy =
+                                crate::condition::homes_in(world, r.economy(), &a.hoods(world))
+                                    .map_or(1.0, |(s, e)| e / s);
                             ((vacancy * 1e6) as i64, (approval(r, a) * 1e6) as i64, 0, a)
                         }
                         AreaPick::WorstKept => {
