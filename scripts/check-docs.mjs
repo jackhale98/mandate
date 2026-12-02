@@ -41,7 +41,6 @@ const IGNORE = new Set([
   "mandate-report-7311-2026-11-19.json", "report.json", "turn12.mandate",
   "corpus.jsonl", "corpus.md", "counts.json", "raw.jsonl", "bots.json",
   "/tmp/corpus", "/tmp/corpus/corpus.jsonl", "sw.js", "play/sw.js",
-  "content.schema.json", // generated into content/schemas/ (checked by path there)
   "arcs/crossing.jsonc", // EXTENDING's worked example arc, not in the base pack
 ]);
 

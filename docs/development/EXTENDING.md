@@ -93,7 +93,7 @@ Every politician is a character: `Politician::character` names its record in `Po
 - **Named people** are generated once, when play begins (`characters::seed_named`): for each place, each occupation found there by its `chance`, keyed by place and occupation id. Their values start from their home neighbourhood's cohort for their age and a class drawn from `class`, plus noise. They update lazily, one keyed step per year (`characters::touch`, `caught_up`), so the result does not depend on when they are evaluated.
 - **Relationships** are directed edges (`(holder, other)` in a `BTreeMap`): opinion, trust, bonds. With no edge, the opinion is the holder's first impression. Change them with `characters::change_opinion` (scaled by traits' `opinion_change` and warmth), `bond`, `owe`, and `repay`.
 - **Memory**: `characters::remember(pol, content, date, holder, actor, kind, subject, opinion)` records one. Each kind has a row in `characters.memories` (sentiment, magnitude, decay per year, default opinion and trust change, tags) and a Fluent key `memory-<kind>` (dashes). Salience is `magnitude × e^(−decay × years)`, with the holder's traits' `memory_decay` applied when recorded; memories below `characters.memory.forget_below` are forgotten monthly (their opinion change stays). Adding a memory kind is a code extension point (below).
-- Other domains ask for memories with `Effect::Memory` (applied daily in the Characters phase), as policy procedures do for a mayor's signature or veto.
+- Other domains ask for memories with `Effect::Memory` (applied daily in the Characters phase), as policy procedures do for the executive's signature or veto.
 
 Example trait and occupation:
 
@@ -237,8 +237,8 @@ Each month (and on load when the crisis registry changed) every town gets a `Tow
 
 - **Defining industry:** the sector with the largest share × location quotient (share squared over its national share); public employment is left out.
 - **Crises:** each crisis kind reads its indicator; it begins at `begin`, ends below `end`, and its severity runs from 0 at `end` to 1 at `severe`. All crises in progress are kept, with their start date and up to `characters.town.trend_months` of monthly severity; `TownCharacter::crisis()` is the most severe (`ActiveCrisis::trend()` is its change over the history).
-- **Power broker:** the organisation leader whose `stake` matches the defining industry's driver or the live crisis, by `influence + broker_stake × matches`, else the most senior officeholder (the mayor counts double).
-- **Rival:** whoever competes with the town's leading figure (the player in their town, by their filing; elsewhere the mayor) for the next seat: the strongest opponent in a running race, else the seat's holder, else last time's runner-up, else the most ambitious officeholder of another party. Filing recomputes it at once.
+- **Power broker:** the organisation leader whose `stake` matches the defining industry's driver or the live crisis, by `influence + broker_stake × matches`, else the most senior officeholder (an office counts double a seat).
+- **Rival:** whoever competes with the town's leading figure (the player in their town, by their filing; elsewhere the town's executive, the office that signs its laws) for the next seat: the strongest opponent in a running race, else the seat's holder, else last time's runner-up, else the most ambitious officeholder of another party. Filing recomputes it at once.
 - **Priorities:** the town's top three concerns.
 
 NPC agendas follow it: when an NPC picks its next bill, a template listed in the live crisis's `policies` ranks `npc.crisis_agenda` × severity higher, and one aligned with the town's concerns `npc.concern_agenda` × fit (`npc::agenda_bonus`). The bonus changes which idea comes first, not how keen the NPC is to legislate.
@@ -298,7 +298,7 @@ Lab switches: `narrative.spotlight = false` (chance shaping unchanged, nothing s
         { "type": "opinion", "role": "owner", "delta": 3 } ] } ] }
 ```
 
-Casts: `broker`, `rival` (in a campaign, whoever stands against the player), `mayor`, `occupation`, `colleague`, `creditor`, `bill` (optionally `sponsored_by` a cast role), `sponsor_of`, `ward_neighborhood`, `law` (optionally `building`), `goal_holder`. Conditions: the one condition language ("Conditions" below), with the cast's roles as its slots (`slot`, or the older spelling `role`). Effects: `opinion` (with a memory kind), `approval`, `awareness`, `money`, `health`, `slots`, `standing`, `legal_jeopardy`, `record`, `favour`, `repay`, `vote` (`yes`, `no`, `abstain`, `with_party`, `with_ward`; the council-vote rules apply), `draft` (with `params`). Fluent arguments: each role as `$<role>` (a bill or law by its policy name), a person's role as `$<role>_role`, and `$town`, `$crisis`, `$player`. Each new cast, condition, or effect is a code extension point (below).
+Casts: `broker`, `rival` (in a campaign, whoever stands against the player), `office` (the town's executive, or `{ "type": "office", "office": "<constitution id>" }`; the old spelling `mayor` still reads as the executive and is debt, not precedent), `occupation`, `colleague`, `creditor`, `bill` (optionally `sponsored_by` a cast role), `sponsor_of`, `ward_neighborhood`, `law` (optionally `building`), `goal_holder`. Conditions: the one condition language ("Conditions" below), with the cast's roles as its slots (`slot`, or the older spelling `role`). Effects: `opinion` (with a memory kind), `approval`, `awareness`, `money`, `health`, `slots`, `standing`, `legal_jeopardy`, `record`, `favour`, `repay`, `vote` (`yes`, `no`, `abstain`, `with_party`, `with_ward`; the council-vote rules apply), `draft` (with `params`). Fluent arguments: each role as `$<role>` (a bill or law by its policy name), a person's role as `$<role>_role`, and `$town`, `$crisis`, `$player`. Each new cast, condition, or effect is a code extension point (below).
 
 **Goals** (`characters::goals`, politics domain): each month the people of the player's town take up goals whose conditions hold and give them up when they fail or after `max_days`. Drives: `oppose_player` and `back_player` add to their council lean on the player's bills (like lobbying sway) and an opposer lobbies against them; `champion` ranks bills that answer the live crisis higher. A goal with a `request` surfaces it (once per adoption). Goals are kept for the player's town only (NPC goals elsewhere are deferred).
 
@@ -780,7 +780,7 @@ Arc stages, exits, headlines, asks and dilemma situations tell the player what i
 - Stage directions are present tense, third person, and name the speaker: `{ $speaker } barely looks up.` They describe what anyone could see. They do not narrate thoughts.
 - Speech is in double quotes; a quotation inside speech in single quotes. Substance and quotes are always spoken; openers and closers may be either.
 - A direction must not contradict the speech next to it: someone who "carries on as if you weren't there" does not then answer.
-- British English: "neighbour", "organise", "the rates", "the council", "queue". Contractions in speech ("It's your campaign. Who's going to look?"), so nobody sounds like a form.
+- British English: "neighbour", "organise", "the rates", "the high street", "queue". Contractions in speech ("It's your campaign. Who's going to look?"), so nobody sounds like a form.
 
 ### Length on a phone
 
