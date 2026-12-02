@@ -117,7 +117,7 @@ Enforced by `clippy.toml` (`disallowed-types`, `disallowed-methods`) and by CI t
 ## 4. Simulation engine (DEC-042)
 
 ### 4.1 Time
-- The base unit is the **day** (`SimDate`). A turn spans a number of days set by the phase (campaign: 1 week; governing: 2 weeks; DEC-012).
+- The base unit is the **day** (`SimDate`). A turn spans a number of days set by the phase (`tuning.turn_days`: campaign 1 week, 3 days in the final stretch; governing 2 weeks locally and regionally, 3 nationally; DEC-012). A turn is played on one day of its span (the day played: the date of the fortnight's main calendar event, else a working day; DEC-114, `characters::calendar`). Time skips run many turns under the player's directives (`skip`, `proxy`).
 - Systems declare a cadence (daily, weekly, monthly, yearly). When a turn advances, each system runs once for every boundary crossed.
 - Before play, worldgen runs a 20-year NPC-only burn-in (`GamePhase::BurnIn`, DEC-022).
 
