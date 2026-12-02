@@ -308,6 +308,11 @@ fn hood_vacancy(h: &mandate_sim::economy::housing::Housing) -> String {
     format!("hoods {lo:.3}..{hi:.3}")
 }
 
+/// A template's worlds: its `raise` held in the grader's window, in the
+/// term; raised in the window, in the term; worlds each condition held;
+/// turns held back, by reason.
+type Total = (u32, u32, u32, u32, Vec<u32>, BTreeMap<String, u32>);
+
 #[test]
 #[ignore = "report only: the reach probe (a few minutes)"]
 fn how_often_each_story_is_raised_at_home() {
@@ -317,8 +322,7 @@ fn how_often_each_story_is_raised_at_home() {
         .unwrap_or(16);
     let c = pack();
     let mut alt_total: BTreeMap<&str, (u32, u32)> = BTreeMap::new();
-    let mut total: BTreeMap<&str, (u32, u32, u32, u32, Vec<u32>, BTreeMap<String, u32>)> =
-        BTreeMap::new();
+    let mut total: BTreeMap<&str, Total> = BTreeMap::new();
     for seed in 1..=n {
         let (rows, notes, alt) = probe(seed);
         println!("seed {seed}");

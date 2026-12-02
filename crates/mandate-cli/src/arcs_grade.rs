@@ -96,7 +96,7 @@ pub const COVERAGE_SEEDS: u64 = 16;
 
 /// Stages and exits no stand-in visits yet, each with its reason (what the
 /// engine, the content or the worlds need before one can), as measured on
-/// 16 seeds (`arcs grade --seeds 16`, last on 2026-12-02 at f30ce2f):
+/// 16 seeds (`arcs grade --seeds 16`, last on 2026-12-02 after arc reach):
 /// listed, so that coverage can be enforced for everything else. `(arc,
 /// stage, reason)`; a stage of `*` is every stage of the template. An entry
 /// a stand-in has since visited is reported by the grader
@@ -146,6 +146,16 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "arc.institution",
         "volunteers",
         "comes only after the rota (see `rota`)",
+    ),
+    (
+        "arc.zoning",
+        "upzoned",
+        "reached where the body passes the upzoning bill while the fight lasts (tests/arcs_zoning.rs reaches it, seed 22). Raised at home in 4 worlds of 16 since arc reach (2026-12-02: housing the strongest worry of a neighbourhood, not of the whole town; seeds 2, 9, 11, 16), and in none did an upzoning bill pass before the fight ended: the engaged stand-in's exits were kept 3, voted_down 1",
+    ),
+    (
+        "arc.zoning",
+        "public_homes",
+        "reached by the world or a bill: an affordable-housing law comes into force while the fight lasts; in none of the 4 worlds of 16 that raise it at home on 2026-12-02 (arc reach)",
     ),
     (
         "arc.developer",
