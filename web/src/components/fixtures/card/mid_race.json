@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 504
+          "margin_pm": 586
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 46
+          "margin_pm": 31
         },
         {
-          "factor": "shock",
-          "key": "factor-shock",
-          "margin_pm": 14
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -9
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 420
+            "margin_pm": 486
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 253
+            "margin_pm": 273
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 78
+            "margin_pm": 49
           }
         ]
       },
@@ -144,7 +144,7 @@
           "chair_role_key": "occupation-business_leader",
           "clock_day": "19",
           "clock_month_key": "month-3",
-          "crowd": "3220",
+          "crowd": "3310",
           "crowd_share": "3",
           "day": "4",
           "fan": "Abel Tamsin",
@@ -155,7 +155,7 @@
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
-          "other": "Halgate",
+          "other": "Dunahaven",
           "pitch": "Norton",
           "place": "Norton",
           "player": "Aurel Achter",
@@ -172,7 +172,7 @@
           "chair_role_key": "occupation-business_leader",
           "clock_day": "19",
           "clock_month_key": "month-3",
-          "crowd": "3220",
+          "crowd": "3310",
           "crowd_share": "3",
           "day": "4",
           "fan": "Abel Tamsin",
@@ -183,7 +183,7 @@
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
-          "other": "Halgate",
+          "other": "Dunahaven",
           "pitch": "Norton",
           "place": "Norton",
           "player": "Aurel Achter",
@@ -209,7 +209,7 @@
           "clock_day": "17",
           "clock_month_key": "month-7",
           "day": "3",
-          "gap": "6",
+          "gap": "4",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
@@ -233,7 +233,7 @@
           "clock_day": "17",
           "clock_month_key": "month-7",
           "day": "3",
-          "gap": "6",
+          "gap": "4",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
@@ -462,6 +462,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.PZ91O.O6Y",
-  "build": "0.1.0 · cdad697e"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.0093V.CAQ",
+  "build": "0.1.0 · aadf1b65"
 }

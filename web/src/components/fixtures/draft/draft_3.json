@@ -1,29 +1,33 @@
 {
   "openings": [
     {
-      "town": 18,
-      "town_name": "Gariwick",
-      "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
+      "town": 2,
+      "town_name": "Fenimoor",
+      "town_class": "city",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
       "args": {
-        "backers": "4",
-        "chair": "Odile Rookson",
-        "clock_day": "15",
+        "backers": "9",
+        "clock_day": "13",
         "clock_month_key": "month-2",
-        "crowd": "1870",
-        "crowd_share": "3",
-        "day": "2",
-        "fan": "Selma Ever",
-        "hood": "Gariwick",
-        "member": "Ulric Tull",
+        "cut": "4",
+        "day": "1",
+        "debt": "0",
+        "hood": "Crossfield",
+        "laws": "3",
+        "member": "Sana Thorneson",
         "member_cast": "yes",
-        "members": "4",
+        "members": "10",
         "month_key": "month-1",
-        "other": "Wexfield",
-        "pitch": "Gariwick",
-        "place": "Gariwick",
-        "town": "Gariwick",
+        "place": "Fenimoor",
+        "proposer": "Flora Esker",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Bea Loweer",
+        "site": "Crossfield",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Fenimoor",
         "weeks": "0",
         "year": "2020"
       },
@@ -34,40 +38,123 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
+          "id": 2,
+          "name": "Fenimoor",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 3,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
+      "paper": {
+        "id": 2,
+        "name_key": "outlet-local_paper",
+        "place": "The Fenimoor Gazette",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "regular",
+          "id": 1236,
+          "name": "Bea Loweer",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "member",
+          "id": 736,
+          "name": "Sana Thorneson",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 1061,
+          "name": "Flora Esker",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.institution",
+        "matter": "sector.knowledge",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 44
+      },
+      "picture_caption_key": "pitch-institution-picture"
+    },
+    {
+      "town": 21,
+      "town_name": "Brinmoor",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "2",
+        "chair": "Petra Birch",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1070",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Pia Pikeley",
+        "hood": "Brinmoor",
+        "member": "Birgit Achter",
+        "member_cast": "yes",
+        "members": "3",
+        "month_key": "month-1",
+        "other": "Oakaridge",
+        "pitch": "Brinmoor",
+        "place": "Brinmoor",
+        "town": "Brinmoor",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 21,
+          "name": "Brinmoor",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 18,
+        "id": 21,
         "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
+        "place": "The Brinmoor Courier",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
           "role": "fan",
-          "id": 1399,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
+          "id": 1681,
+          "name": "Pia Pikeley",
+          "role_key": "occupation-park_keeper"
         },
         {
           "role": "chair",
-          "id": 1405,
-          "name": "Odile Rookson",
+          "id": 1451,
+          "name": "Petra Birch",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 165,
-          "name": "Ulric Tull",
+          "id": 1170,
+          "name": "Birgit Achter",
           "role_key": "role-councillor"
         }
       ],
@@ -79,40 +166,33 @@
       },
       "picture": {
         "kind": "place",
-        "id": 293
+        "id": 337
       },
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 7,
-      "town_name": "Yarby",
-      "town_class": "city",
-      "template": "arc.buyer",
-      "title_key": "arc-buyer",
+      "town": 27,
+      "town_name": "Garton",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
       "args": {
-        "clock_day": "16",
+        "clock_day": "11",
         "clock_month_key": "month-2",
-        "closed_year": "2009",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "founded": "1896",
-        "hood": "Bridge Cross",
-        "industry_key": "industry-metals",
-        "invest_jobs": "83",
-        "invest_share": "55",
-        "jobs": "2053",
-        "manager": "Ewan Dace",
+        "developer": "Edda Barrowfield",
+        "hall": "Stationvale",
+        "hood": "Wharfend",
+        "member": "Odile Carrwood",
+        "member_cast": "yes",
         "month_key": "month-1",
-        "place": "Yarby",
-        "plant_key": "plant-name-family",
-        "product_key": "product-steel",
-        "ratepayer": "Jalen Prycewell",
-        "rival": "Wexaford",
-        "site": "Bridge Cross",
-        "stem": "Varga",
-        "steward": "Mirela Black",
-        "town": "Yarby",
+        "neighbour": "Ysolde Janssenfield",
+        "organiser": "Pia Lindqvistson",
+        "place": "Garton",
+        "town": "Garton",
         "weeks": "0",
-        "works_key": "works-steelworks",
         "year": "2020"
       },
       "live": false,
@@ -122,141 +202,60 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 7,
-          "name": "Yarby",
+          "id": 27,
+          "name": "Garton",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 8,
+        "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-buyer",
-      "standfirst_key": "pitch-buyer-standfirst",
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 7,
+        "id": 26,
         "name_key": "outlet-local_paper",
-        "place": "The Yarby Ledger",
+        "place": "The Garton Post",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
-          "role": "steward",
-          "id": 1282,
-          "name": "Mirela Black",
-          "role_key": "occupation-union_steward"
+          "role": "developer",
+          "id": 1518,
+          "name": "Edda Barrowfield",
+          "role_key": "occupation-business_leader"
         },
         {
-          "role": "manager",
-          "id": 1283,
-          "name": "Ewan Dace",
-          "role_key": "occupation-plant_manager"
+          "role": "organiser",
+          "id": 1514,
+          "name": "Pia Lindqvistson",
+          "role_key": "occupation-teacher"
         },
         {
-          "role": "ratepayer",
-          "id": 1276,
-          "name": "Jalen Prycewell",
-          "role_key": "occupation-shopkeeper"
+          "role": "neighbour",
+          "id": 1516,
+          "name": "Ysolde Janssenfield",
+          "role_key": "occupation-clergy"
+        },
+        {
+          "role": "member",
+          "id": 213,
+          "name": "Odile Carrwood",
+          "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.buyer",
-        "matter": "sector.knowledge",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 131
-      },
-      "picture_caption_key": "pitch-buyer-picture"
-    },
-    {
-      "town": 6,
-      "town_name": "Elderford",
-      "town_class": "city",
-      "template": "arc.water",
-      "title_key": "arc-water",
-      "args": {
-        "clock_day": "8",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
-        "industry_key": "industry-food_processing",
-        "jobs": "4196",
-        "manager": "Juno Fenn",
-        "month_key": "month-8",
-        "place": "Elderford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
-        "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "74",
-        "works_key": "works-flour_mill",
-        "year": "2018"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 6,
-          "name": "Elderford",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 9,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-water",
-      "standfirst_key": "pitch-water-standfirst",
-      "paper": {
-        "id": 6,
-        "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "doctor",
-          "id": 1578,
-          "name": "Pavel Farrow",
-          "role_key": "occupation-gp"
-        },
-        {
-          "role": "manager",
-          "id": 1272,
-          "name": "Juno Fenn",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "steward",
-          "id": 1580,
-          "name": "Jasper Wren",
-          "role_key": "occupation-shop_steward"
-        }
-      ],
-      "tag": {
-        "template": "arc.water",
+        "template": "arc.zoning",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
       },
       "picture": {
-        "kind": "place",
-        "id": 115
+        "kind": "hood",
+        "id": 201
       },
-      "picture_caption_key": "pitch-water-picture"
+      "picture_caption_key": "pitch-zoning-picture"
     }
   ],
   "months_ahead": 0,

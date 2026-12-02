@@ -165,7 +165,7 @@
   },
   "days_left": 15,
   "other": {
-    "id": 758,
+    "id": 759,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -176,7 +176,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1259,
+    "id": 1263,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -187,7 +187,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1261,
+    "id": 1265,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -215,7 +215,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -239,7 +239,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -263,7 +263,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -275,7 +275,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 758,
+      "id": 759,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -351,6 +351,109 @@
   },
   "options": [
     {
+      "id": "heard:hood.100.c1",
+      "kind": "heard",
+      "label": {
+        "key": "exchange-label-heard",
+        "args": {
+          "ally": "Kalinda Kemp",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-party_chair",
+          "backer": "Ilse Leach",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-union_steward",
+          "chair": "Ulric Dunmoreby",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-editor",
+          "clock_day": "24",
+          "clock_month_key": "month-10",
+          "day": "20",
+          "group": "Foundrytown",
+          "hall": "Churchwood",
+          "month_key": "month-9",
+          "other": "Rolf Wareer",
+          "paper": "The Norton Herald",
+          "paper_cast": "yes",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
+          "second": "Ilse Leach",
+          "town": "Norton",
+          "ward": "Norton",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "worry_key": "talk-concern-young-leaving",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "group": "Foundrytown",
+        "worry_key": "talk-concern-young-leaving"
+      },
+      "answers": false,
+      "safe": false,
+      "prep": false,
+      "target": "hood.100.c1",
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.100.c0",
+          "lo": -16,
+          "hi": -16,
+          "exact": true,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -10,
+          "hi": -10,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.100.c2",
+          "lo": -16,
+          "hi": -16,
+          "exact": true,
+          "lo_steps": -2,
+          "hi_steps": -2
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.100.c0",
+          "lo": -16,
+          "hi": -16,
+          "exact": true,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c2",
+          "lo": -16,
+          "hi": -16,
+          "exact": true,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -10,
+          "hi": -10,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        }
+      ],
+      "notes": [],
+      "answer": "never",
+      "answer_key": null
+    },
+    {
       "id": "promise:promise.clean_politics",
       "kind": "promise",
       "label": {
@@ -390,144 +493,6 @@
       "args": {
         "promise_key": "promise-clean-politics",
         "worry_key": ""
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        }
-      ],
-      "notes": [
-        {
-          "key": "exchange-cost-promise",
-          "args": {
-            "ally": "Kalinda Kemp",
-            "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Ilse Leach",
-            "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Ulric Dunmoreby",
-            "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
-            "clock_day": "24",
-            "clock_month_key": "month-10",
-            "day": "20",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "n": "1",
-            "of": "3",
-            "other": "Rolf Wareer",
-            "paper": "The Norton Herald",
-            "paper_cast": "yes",
-            "place": "Norton",
-            "player": "Aurel Achter",
-            "rival": "Rolf Wareer",
-            "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
-            "town": "Norton",
-            "ward": "Norton",
-            "ward_cast": "yes",
-            "weeks": "2",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
-    {
-      "id": "promise:promise.jobs",
-      "kind": "promise",
-      "label": {
-        "key": "exchange-label-promise",
-        "args": {
-          "ally": "Kalinda Kemp",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "clock_day": "24",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "month_key": "month-9",
-          "other": "Rolf Wareer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "promise_key": "promise-jobs",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Norton",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "talk-concern-jobs",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "promise_key": "promise-jobs",
-        "worry_key": "talk-concern-jobs"
       },
       "answers": false,
       "safe": false,

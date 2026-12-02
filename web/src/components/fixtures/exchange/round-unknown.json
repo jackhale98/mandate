@@ -165,7 +165,7 @@
   },
   "days_left": 15,
   "other": {
-    "id": 758,
+    "id": 759,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -176,7 +176,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1259,
+    "id": 1263,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -187,7 +187,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1261,
+    "id": 1265,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -263,7 +263,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 758,
+      "id": 759,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -339,144 +339,6 @@
     ]
   },
   "options": [
-    {
-      "id": "promise:promise.jobs",
-      "kind": "promise",
-      "label": {
-        "key": "exchange-label-promise",
-        "args": {
-          "ally": "Kalinda Kemp",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "clock_day": "24",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "month_key": "month-9",
-          "other": "Rolf Wareer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "promise_key": "promise-jobs",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Norton",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "talk-concern-jobs",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "promise_key": "promise-jobs",
-        "worry_key": "talk-concern-jobs"
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.100.c0",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.100.c0",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -8,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 2
-        }
-      ],
-      "notes": [
-        {
-          "key": "exchange-cost-promise",
-          "args": {
-            "ally": "Kalinda Kemp",
-            "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Ilse Leach",
-            "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Ulric Dunmoreby",
-            "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
-            "clock_day": "24",
-            "clock_month_key": "month-10",
-            "day": "20",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "n": "2",
-            "of": "3",
-            "other": "Rolf Wareer",
-            "paper": "The Norton Herald",
-            "paper_cast": "yes",
-            "place": "Norton",
-            "player": "Aurel Achter",
-            "rival": "Rolf Wareer",
-            "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
-            "town": "Norton",
-            "ward": "Norton",
-            "ward_cast": "yes",
-            "weeks": "2",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
     {
       "id": "promise:promise.town_halls",
       "kind": "promise",
@@ -777,7 +639,7 @@
           "points": null
         }
       ],
-      "event": 3168
+      "event": 3243
     }
   ],
   "result": null
