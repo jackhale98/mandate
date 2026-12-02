@@ -929,13 +929,20 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 }
                 for v in &h.verbs {
                     if !kind.verbs.iter().any(|x| x == v) && !beats.contains(v.as_str()) {
-                        issues.push(Issue::error(
-                            id,
-                            &format!(
-                                "hotspot {}: `{v}` is neither a verb of {k} nor an arc's visit beat (`verb_key`)",
-                                h.id
-                            ),
-                        ));
+                        let message = format!(
+                            "hotspot {}: `{v}` is neither a verb of {k} nor an arc's visit beat (`verb_key`)",
+                            h.id
+                        );
+                        // An arc's beat that no arc offers now (an arc removed
+                        // or not loaded) leaves the hotspot offering nothing
+                        // for it, as a removed template does elsewhere: a
+                        // warning, so content without that arc still loads.
+                        // Anything else is a typo, an error.
+                        if v.starts_with("visit-arc-") {
+                            issues.push(Issue::warning(id, &message));
+                        } else {
+                            issues.push(Issue::error(id, &message));
+                        }
                     }
                 }
             }

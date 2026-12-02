@@ -113,9 +113,20 @@ fn a_hotspot_verb_is_the_kind_s_or_an_arc_visit_beat() {
         e.contains("hotspot shop_floor: `verb.walk_fields` is neither a verb of factory nor an arc's visit beat"),
         "{e}"
     );
+    // An arc's beat that no arc offers (an arc removed or not loaded) is a
+    // warning, not an error: content without that arc still loads, and the
+    // hotspot offers nothing for it.
+    assert!(!e.contains("`visit-arc-no-such-beat`"), "{e}");
+    let (_, warnings) = load(&with_change(
+        r#""verbs": ["verb.tour_works", "visit-arc-plant-tour"]"#,
+        r#""verbs": ["verb.tour_works", "visit-arc-no-such-beat"]"#,
+    ))
+    .unwrap();
     assert!(
-        e.contains("`visit-arc-no-such-beat` is neither a verb of factory"),
-        "{e}"
+        warnings.iter().any(|w| w
+            .to_string()
+            .contains("`visit-arc-no-such-beat` is neither a verb of factory")),
+        "{warnings:?}"
     );
     // A verb only some of the kinds have is refused for the others: the room serves them all.
     let e = errors(&patched("base/places.jsonc", |t| {
