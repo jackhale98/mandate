@@ -13,11 +13,15 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use mandate_protocol::{
-    CUE_GRANTS, CUE_HOMES, CUE_KEPT, CUE_RENT, CUE_WORKS_ABANDONED, CUE_WORKS_OPEN, CUE_WORKS_SITE,
-    CUE_WORKS_STALLED, LAW_CUES, MARK_GRANTS, MARK_HOMES, MARK_KEPT, MARK_RENT, MARK_WORKS,
-    TownLawMarkView, town_state_view, works_cue,
+    CUE_CLINIC, CUE_GRANTS, CUE_HOMES, CUE_KEPT, CUE_RENT, CUE_TRANSIT, CUE_WORKS_ABANDONED,
+    CUE_WORKS_APPROVED, CUE_WORKS_OPEN, CUE_WORKS_SITE, CUE_WORKS_STALLED, LAW_CUES, MARK_CLINIC,
+    MARK_GRANTS, MARK_HOMES, MARK_KEPT, MARK_RENT, MARK_TRANSIT, MARK_WORKS, TownLawMarkView,
+    WORKS_FORMS, town_state_view, works_cue, works_form,
 };
 use mandate_sim::Engine;
+use mandate_sim::policy::families::{
+    Bound, FamilyDraft, FamilyInstance, FamilyStatus, LapseReason, SlotBinding,
+};
 use mandate_sim::policy::works::{StallCause, WorksProject, WorksSite, WorksStage};
 use mandate_sim::policy::{Clause, EndReason, PolicyInstance, PolicyInstanceId, PolicyStatus};
 use mandate_sim::world::{NeighborhoodId, NeighborhoodKind};
@@ -161,6 +165,7 @@ fn every_cue_is_one_the_art_kit_names() {
     assert_eq!(seen.len(), LAW_CUES.len());
     assert!(LAW_CUES.iter().all(|c| c.starts_with("law_")));
     for stage in [
+        WorksStage::Approved,
         WorksStage::Building,
         WorksStage::Open {
             since: mandate_core::SimDate(0),
@@ -176,7 +181,20 @@ fn every_cue_is_one_the_art_kit_names() {
     ] {
         assert!(LAW_CUES.contains(&works_cue(&stage).unwrap()));
     }
-    assert_eq!(works_cue(&WorksStage::Approved), None);
+    assert_eq!(works_cue(&WorksStage::Approved), Some(CUE_WORKS_APPROVED));
+    // Every works kind a family builds is either drawn by the kit in full
+    // (on the ground it belongs on) or shows its stage's cue; the kit's
+    // kinds and grounds are the ones the client lays out.
+    for (_, form, ground) in WORKS_FORMS {
+        assert!(
+            ["flood_wall", "levee", "civic", "housing", "road"].contains(form),
+            "{form}"
+        );
+        assert!(["bank", "road", "plot"].contains(ground), "{ground}");
+    }
+    assert_eq!(works_form("flood_wall"), Some(("flood_wall", "bank")));
+    assert_eq!(works_form("community_centre"), Some(("civic", "plot")));
+    assert_eq!(works_form("park"), None);
 }
 
 #[test]
@@ -484,15 +502,25 @@ fn parks_spending_keeps_the_greens_it_pays_for() {
 
 /// A works project of a law, as a family's bill approves one (DEC-099).
 fn works(e: &mut Engine, policy: PolicyInstanceId, hood: NeighborhoodId, months: u16) {
+    works_of(e, "park", policy, hood, months);
+}
+
+fn works_of(
+    e: &mut Engine,
+    kind: &str,
+    policy: PolicyInstanceId,
+    hood: NeighborhoodId,
+    months: u16,
+) {
     let town = kit::home(e);
     e.setup(|st| {
         let id = st.policy.works.ids.alloc();
         let date = st.calendar.date;
         st.policy.works.projects.push(WorksProject {
             id,
-            kind: "park".into(),
+            kind: kind.into(),
             policy,
-            family: "family.park".into(),
+            family: format!("family.{kind}"),
             at: mandate_sim::world::Jurisdiction::town(town),
             site: WorksSite::Neighborhood { hood },
             hood,
@@ -521,9 +549,14 @@ fn works_show_their_stage_where_they_stand() {
     let id = law(&mut e, "policy.parks", &[("level", 1.0)], Some(here));
     works(&mut e, id, here, 3);
     assert_eq!(
-        works_cue_in(&e, here),
+        works_cue_in(&e, here).as_deref(),
+        Some(CUE_WORKS_APPROVED),
+        "approved: a planning notice on the ground"
+    );
+    assert_eq!(
+        mark_of(&e, here, MARK_WORKS).unwrap().works,
         None,
-        "approved: nothing on the ground yet"
+        "a park is not one the kit draws in full: its cue alone"
     );
     assert!(until(&mut e, id, WAIT, |e| works_cue_in(e, here)
         .as_deref()
@@ -559,4 +592,204 @@ fn works_show_their_stage_where_they_stand() {
     )
     .as_deref()
         == Some(CUE_WORKS_ABANDONED)));
+}
+
+/// The kit's site of the works in a neighbourhood, if any.
+fn site_in(e: &Engine, hood: NeighborhoodId) -> Option<mandate_protocol::TownWorksSiteView> {
+    mark_of(e, hood, MARK_WORKS).and_then(|m| m.works)
+}
+
+#[test]
+fn a_flood_wall_carries_its_site_on_the_bank_by_its_stage() {
+    let mut e = game();
+    let here = hoods(&e)[0].0;
+    let id = law(&mut e, "policy.parks", &[("level", 1.0)], Some(here));
+    works_of(&mut e, "flood_wall", id, here, 3);
+    let s = site_in(&e, here).expect("the kit draws a flood wall in full");
+    assert_eq!(
+        (s.form.as_str(), s.ground.as_str(), s.kind.as_str()),
+        ("flood_wall", "bank", "flood_wall")
+    );
+    assert_eq!((s.stage.as_str(), s.progress, s.months), ("approved", 0, 0));
+    // Its fallback where the plan has no bank: the stage's cue on a green.
+    let m = mark_of(&e, here, MARK_WORKS).unwrap();
+    assert_eq!(m.cue, CUE_WORKS_APPROVED);
+    assert_eq!(m.spot.as_ref().unwrap().kind, "green");
+    let seed = s.seed;
+    assert!(until(&mut e, id, WAIT, |e| site_in(e, here)
+        .is_some_and(|s| s.stage == "building" && s.progress > 0)));
+    let s = site_in(&e, here).unwrap();
+    assert!(s.progress < 100, "{s:?}");
+    assert_eq!(s.seed, seed, "its look is keyed: the same for its life");
+    assert_eq!(with(&e, MARK_WORKS), vec![here.0], "only where it stands");
+    assert!(until(&mut e, id, 3 * WAIT, |e| site_in(e, here)
+        .is_some_and(|s| s.stage == "open" && s.progress == 100)));
+
+    // Another, its law repealed while it is building: stalled (idle for
+    // months, counted), then abandoned (idle for at least the months it
+    // takes to give one up).
+    let mut f = game();
+    let there = hoods(&f)[0].0;
+    let id = law(&mut f, "policy.parks", &[("level", 1.0)], Some(there));
+    works_of(&mut f, "community_centre", id, there, 24);
+    assert_eq!(
+        site_in(&f, there).map(|s| (s.form, s.ground)),
+        Some(("civic".to_string(), "plot".to_string()))
+    );
+    assert!(until(&mut f, id, WAIT, |e| site_in(e, there)
+        .is_some_and(|s| s.stage == "building")));
+    repeal(&mut f, id);
+    assert!(until(&mut f, id, WAIT, |e| site_in(e, there)
+        .is_some_and(|s| s.stage == "stalled")));
+    let built = site_in(&f, there).unwrap().progress;
+    assert!(built > 0 && built < 100);
+    assert!(until(&mut f, id, 4, |e| site_in(e, there)
+        .is_some_and(|s| s.months >= 1)));
+    assert_eq!(
+        site_in(&f, there).unwrap().progress,
+        built,
+        "it got no further"
+    );
+    let abandon = f.content().policy_family_params.works.abandon_after_months as u32;
+    assert!(until(&mut f, id, 6 * (abandon + 2), |e| site_in(e, there)
+        .is_some_and(|s| s.stage == "abandoned")));
+    assert!(site_in(&f, there).unwrap().months >= abandon);
+}
+
+#[test]
+fn a_transit_service_posts_a_timetable_at_the_stops_it_serves() {
+    // Town-wide: a new timetable at a stop of every district, on the stop
+    // slot after every fault's.
+    let mut e = game();
+    let id = law(&mut e, "policy.transit_frequency", &[("level", 2.0)], None);
+    assert!(until(&mut e, id, WAIT, |e| !with(e, MARK_TRANSIT).is_empty()));
+    let all: Vec<u32> = hoods(&e).iter().map(|(h, _)| h.0).collect();
+    assert_eq!(with(&e, MARK_TRANSIT), all);
+    let h = hoods(&e)[0].0;
+    let m = mark_of(&e, h, MARK_TRANSIT).unwrap();
+    assert_eq!(m.cue, CUE_TRANSIT);
+    let spot = m.spot.unwrap();
+    assert_eq!(spot.kind, "stop");
+    let faults = e
+        .content()
+        .upkeep
+        .faults
+        .iter()
+        .filter(|f| f.spot.kind.key() == "stop")
+        .map(|f| u32::from(f.spot.slots))
+        .max()
+        .unwrap_or(0);
+    assert_eq!(spot.slot, faults);
+    // Its money stopped: gone; back when funded; repealed: gone.
+    e.setup(|st| {
+        st.finance
+            .appropriations
+            .get_mut(&id.0)
+            .unwrap()
+            .funded_share = 0.0
+    });
+    assert!(with(&e, MARK_TRANSIT).is_empty(), "unfunded, nothing runs");
+    fund(&mut e, id);
+    assert_eq!(with(&e, MARK_TRANSIT), all);
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_TRANSIT).is_empty());
+
+    // In its own area only.
+    let mut f = game();
+    let here = hoods(&f)[1].0;
+    let id = law(
+        &mut f,
+        "policy.transit_frequency",
+        &[("level", 2.0)],
+        Some(here),
+    );
+    assert!(until(&mut f, id, WAIT, |e| !with(e, MARK_TRANSIT).is_empty()));
+    assert_eq!(with(&f, MARK_TRANSIT), vec![here.0]);
+    // A service on another line (parks: the environment's) posts none.
+    let mut g = game();
+    let id = law(&mut g, "policy.parks", &[("level", 2.0)], None);
+    assert!(until(&mut g, id, WAIT, |e| !with(e, MARK_KEPT).is_empty()));
+    assert!(with(&g, MARK_TRANSIT).is_empty());
+}
+
+/// A clinic-hours bill bound to a place of the home town, enacted now.
+fn clinic_hours(e: &mut Engine, place: mandate_sim::world::PlaceId) -> PolicyInstanceId {
+    let id = law(e, "family.clinic_hours", &[("hours", 8.0)], None);
+    let town = kit::home(e);
+    e.setup(|st| {
+        let fid = st.policy.families.ids.alloc();
+        let date = st.calendar.date;
+        let hood = st.world.places[place.index()].neighborhood;
+        st.policy.families.instances.push(FamilyInstance {
+            id: fid,
+            family: "family.clinic_hours".into(),
+            at: mandate_sim::world::Jurisdiction::town(town),
+            bindings: vec![
+                SlotBinding {
+                    slot: "clinic".into(),
+                    bound: Bound::Place { place },
+                },
+                SlotBinding {
+                    slot: "hood".into(),
+                    bound: Bound::Neighborhood { hood },
+                },
+            ],
+            sponsors: Vec::new(),
+            opened: date,
+            trigger_held: date,
+            status: FamilyStatus::Lapsed {
+                on: date,
+                reason: LapseReason::Eased,
+            },
+            drafts: vec![id],
+            args: Default::default(),
+        });
+        st.policy.get_mut(id).unwrap().family = Some(FamilyDraft {
+            instance: fid,
+            choices: Vec::new(),
+            sponsor: None,
+            changed_axes: 0,
+        });
+    });
+    id
+}
+
+#[test]
+fn clinic_hours_are_posted_on_the_door_of_the_place_they_extend() {
+    let mut e = game();
+    let town = kit::home(&e);
+    let (place, hood) = {
+        let st = e.state();
+        let p = st
+            .world
+            .places
+            .iter()
+            .filter(|p| {
+                p.is_open() && st.world.neighborhoods[p.neighborhood.index()].municipality == town
+            })
+            .min_by_key(|p| (p.kind.key() != "clinic", p.id.0))
+            .expect("an open place in town");
+        (p.id, p.neighborhood)
+    };
+    let id = clinic_hours(&mut e, place);
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, hood, MARK_CLINIC)
+        .is_some()));
+    let m = mark_of(&e, hood, MARK_CLINIC).unwrap();
+    assert_eq!(m.cue, CUE_CLINIC);
+    assert_eq!(m.place, Some(place.0));
+    assert_eq!(with(&e, MARK_CLINIC), vec![hood.0], "only at its place");
+    e.setup(|st| {
+        st.finance
+            .appropriations
+            .get_mut(&id.0)
+            .unwrap()
+            .funded_share = 0.0
+    });
+    assert!(with(&e, MARK_CLINIC).is_empty(), "unfunded: the old hours");
+    fund(&mut e, id);
+    assert!(mark_of(&e, hood, MARK_CLINIC).is_some());
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_CLINIC).is_empty());
 }

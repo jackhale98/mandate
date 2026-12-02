@@ -13,8 +13,8 @@
 import { HubCamera } from "./camera";
 import type { Point } from "./pathfinding";
 import { wrapMinutes } from "./dayCycle";
-import { GLYPH_RISE, drawTownMapFrame, type BakedTownMap, type MapMarker } from "./render/townMapRenderer";
-import { RouteCache, alongRoute, cellPoint, routeLength, type MapHotspot, type TownMapScene } from "./townMapScene";
+import { GLYPH_RISE, LAW_BADGE_STEP, drawTownMapFrame, type BakedTownMap, type MapMarker } from "./render/townMapRenderer";
+import { RouteCache, alongRoute, cellPoint, lawsByHood, routeLength, type MapHotspot, type TownMapScene } from "./townMapScene";
 
 export interface TownMapOverlay {
   /** The hotspot where the player is (null: somewhere the map has no hotspot for). */
@@ -556,6 +556,12 @@ export class TownMapView {
       const h = this.placed.get(key)?.h;
       if (!h) continue;
       markers.push({ kind: "waiting", at: h.kind === "streets" ? { x: h.anchor.x + 2.2, y: h.anchor.y - 1.2 } : { x: h.rect.x + h.rect.w, y: h.rect.y + 0.3 } });
+    }
+    // The laws' marks: a row of badges under each neighbourhood's name (M6 checklist, "make it visible").
+    for (const [hood, kinds] of lawsByHood(this.scene.map)) {
+      const h = this.placed.get(`streets:${hood}`)?.h;
+      if (!h) continue;
+      kinds.forEach((k, i) => markers.push({ kind: "law", law: k.kind, at: h.anchor, dx: (i - (kinds.length - 1) / 2) * LAW_BADGE_STEP, dy: 20 }));
     }
     const you = this.herePoint();
     if (you) markers.push({ kind: "you", at: you });

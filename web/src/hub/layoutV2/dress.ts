@@ -36,7 +36,7 @@ import type { TownLocation } from "../townInput";
 import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDistrict, type TownMap } from "../townLayout";
 import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
-import { placeCues, placeDisasters, placeLawMarks, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
+import { lawNotes, placeCues, placeDisasters, placeLawMarks, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
 
@@ -239,6 +239,9 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     homeBuilding: homePlot >= 0 ? homePlot : null,
     start: 0,
   };
+  // Works the kit draws in full (DEC-099), and every law's mark for the overview map and its text.
+  if (laws?.works.length) map.works = laws.works;
+  if (state.laws?.length) map.laws = lawNotes(state.laws);
   const core = plan.districts.find((d) => d.kind === "core") ?? plan.districts[0];
   map.start = locationCell(map, state.location) ?? core?.street ?? plan.square.y * W + plan.square.x;
   return map;
@@ -268,5 +271,11 @@ export function dressHash(map: TownMap): string {
   for (const p of map.props) if (p.scar !== undefined || p.damage !== undefined) for (let i = 0; i < p.kind.length; i++) feed(p.kind.charCodeAt(i) + 512);
   // Laws' marks (likewise absent from every map without one).
   for (const p of map.props) if (p.law !== undefined) for (let i = 0; i < p.kind.length; i++) feed(p.kind.charCodeAt(i) + 1024);
+  // Works sites (likewise absent from every map without one): where, which kit kind, which stage and how far.
+  for (const w of map.works ?? []) {
+    for (let i = 0; i < w.form.length; i++) feed(w.form.charCodeAt(i) + 2048);
+    for (let i = 0; i < w.stage.length; i++) feed(w.stage.charCodeAt(i) + 2048);
+    for (const n of [w.id, w.progress, w.months, w.plot ?? 0xffff, w.site.yard.x, w.site.yard.y, w.site.front[0], w.site.front[1]]) feed(n);
+  }
   return (h >>> 0).toString(16).padStart(8, "0");
 }

@@ -11,6 +11,10 @@
 // their pools over the grade, and the "you are here" pin. A frame identical
 // to the last is skipped, so an idle town costs nothing. All colour comes
 // from the art provider (./art); text is HTML over the canvas (../hubView).
+// Works sites (DEC-099) come from the provider too (`ArtProvider.works`):
+// their ground is baked over the tiles, their standing parts sort in depth
+// with the buildings and props, and a plot building a works stands in for
+// is not drawn while it does.
 import { lightLevel } from "../dayCycle";
 import { mix, noise01 } from "../rng";
 import { ROOF_ROWS, Terrain, type TownBuilding, type TownMap, type TownProp } from "../townLayout";
@@ -30,6 +34,7 @@ import {
   type PropSprite,
   type Rgb,
   type ShadowCaster,
+  type WorksDraw,
 } from "./art";
 
 export interface WalkerView {
@@ -90,7 +95,8 @@ export interface RendererOptions {
 }
 
 interface Static {
-  kind: "b" | "p";
+  /** A building, a prop, or a works site's standing part. */
+  kind: "b" | "p" | "w";
   index: number;
   /** Sort key: the bottom of its footprint, art px. */
   base: number;
@@ -162,6 +168,9 @@ export class TownRenderer {
   private built = new Map<number, BuiltBuilding>();
   private lightCache = new Map<number, Light[]>();
   private propSprites: PropSprite[] = [];
+  /** Works sites drawn by the art (DEC-099), and the buildings they stand in for. */
+  private worksArt: WorksDraw = { ground: [], sprites: [], hides: [] };
+  private hidden = new Set<number>();
   /** Statics whose overhang (roof rows, canopies) covers a cell. */
   private overhang = new Map<number, number[]>();
   private lamps: Lamp[] = [];
@@ -196,7 +205,16 @@ export class TownRenderer {
   private indexStatics() {
     const T = this.T;
     const map = this.map;
+    if (map.works?.length && this.art.works) {
+      this.worksArt = this.art.works(map);
+      this.hidden = new Set(this.worksArt.hides);
+    }
+    this.worksArt.sprites.forEach((w, index) => {
+      const f = w.frame;
+      this.statics.push({ kind: "w", index, base: w.base, l: w.x - f.ax, t: w.y - f.ay, r: w.x - f.ax + f.w, b: w.y - f.ay + f.h, x: w.x, y: w.y });
+    });
     for (const b of map.buildings) {
+      if (this.hidden.has(b.index)) continue;
       this.statics.push({ kind: "b", index: b.index, base: (b.y + b.h) * T, l: b.x * T, t: (b.y - this.roofRows) * T, r: (b.x + b.w) * T, b: (b.y + b.h) * T, x: b.x * T, y: b.y * T });
     }
     map.props.forEach((p, index) => {
@@ -214,10 +232,11 @@ export class TownRenderer {
         shaped: false,
       });
     });
-    this.statics.sort((a, b) => a.base - b.base || a.l - b.l || (a.kind === b.kind ? a.index - b.index : a.kind === "b" ? -1 : 1));
+    const rank = { b: 0, p: 1, w: 2 } as const;
+    this.statics.sort((a, b) => a.base - b.base || a.l - b.l || (a.kind === b.kind ? a.index - b.index : rank[a.kind] - rank[b.kind]));
     // Overhang cells: rows above a building's footprint, and above a blocking prop's cell.
     this.statics.forEach((s, si) => {
-      const blocks = s.kind === "b" || (map.props[s.index] as TownProp).blocks;
+      const blocks = s.kind === "b" || (s.kind === "p" && (map.props[s.index] as TownProp).blocks);
       if (!blocks || s.t >= s.y) return;
       for (let cy = Math.floor(s.t / T); cy <= Math.floor(s.y / T) - 1; cy++) {
         for (let cx = Math.floor(s.l / T); cx < Math.ceil(s.r / T); cx++) {
@@ -242,6 +261,7 @@ export class TownRenderer {
   }
 
   private frameOf(s: Static): FrameRef {
+    if (s.kind === "w") return (this.worksArt.sprites[s.index] as WorksDraw["sprites"][number]).frame;
     return s.kind === "b" ? this.buildingArt(this.map.buildings[s.index] as TownBuilding).albedo : (this.propSprites[s.index] as PropSprite).albedo;
   }
 
@@ -250,6 +270,7 @@ export class TownRenderer {
       const a = this.buildingArt(this.map.buildings[s.index] as TownBuilding);
       return a.shadows ?? [a.shadow];
     }
+    if (s.kind === "w") return [];
     const sh = (this.propSprites[s.index] as PropSprite).shadow;
     return sh ? [sh] : [];
   }
@@ -363,6 +384,12 @@ export class TownRenderer {
       items.push([this.frameOf(s), s.x, s.y]);
     }
     for (const [f, x, y] of tiles) this.drawFrame(g, f, x, y);
+    // Works sites' ground (surfacing, a cleared lot, weeds) over the tiles, under everything standing.
+    for (const w of this.worksArt.ground) {
+      const f = w.frame;
+      if (w.x - f.ax >= x0 + CP || w.x - f.ax + f.w <= x0 || w.y - f.ay >= y0 + CP || w.y - f.ay + f.h <= y0) continue;
+      this.drawFrame(g, f, w.x, w.y);
+    }
     for (const [f, x, y] of items) this.drawFrame(g, f, x, y);
     g.setTransform(1, 0, 0, 1, 0, 0);
     // The light layer's static part: each lamp's pool, fitted to what stands around it, made once with the chunk.
@@ -408,7 +435,7 @@ export class TownRenderer {
     g.globalCompositeOperation = "destination-out";
     for (const s of this.statics) {
       if (s.r <= x0 || s.l >= x0 + CP || s.b <= y0 || s.t >= y0 + CP) continue;
-      if (s.kind === "p" && !(map.props[s.index] as TownProp).blocks) continue;
+      if (s.kind === "w" || (s.kind === "p" && !(map.props[s.index] as TownProp).blocks)) continue;
       this.drawFrame(g, this.frameOf(s), s.x, s.y);
     }
     g.globalCompositeOperation = "source-over";
@@ -571,6 +598,7 @@ export class TownRenderer {
     // Lights over the grade: windows and doors (not over walkers in front of them), lamp heads, then pools.
     if (grade.emissive > 0.002) {
       for (const b of map.buildings) {
+        if (this.hidden.has(b.index)) continue;
         if (b.x * T > vx1 || (b.x + b.w) * T < vx0 || (b.y - this.roofRows) * T > vy1 || (b.y + b.h) * T < vy0) continue;
         for (const l of this.buildingLights(b)) {
           const lvl = lightLevel(grade.emissive, l.threshold);
@@ -593,6 +621,7 @@ export class TownRenderer {
       // Lit shop windows throw light on the pavement in front of them.
       if (grade.emissive > 0.002) {
         for (const b of map.buildings) {
+          if (this.hidden.has(b.index)) continue;
           if (b.x * T > vx1 + T || (b.x + b.w) * T < vx0 - T || b.y * T > vy1 || (b.y + b.h + 1) * T < vy0) continue;
           const sp = this.spillOf(b);
           if (!sp) continue;

@@ -26,7 +26,7 @@ import { bakeTownMap, type BakedTownMap } from "../hub/render/townMapRenderer";
 import type { TownInput } from "../hub/townInput";
 import { dressTown } from "../hub/layoutV2/dress";
 import { townSeed, type TownMap as TownMapModel } from "../hub/townLayout";
-import { buildTownMapScene, hotspotOf, viewForInput, type MapHotspot, type TownMapScene } from "../hub/townMapScene";
+import { buildTownMapScene, hotspotOf, lawsByHood, viewForInput, type MapHotspot, type TownMapScene } from "../hub/townMapScene";
 import { TownMapView, WALK_MAX_MS } from "../hub/townMapView";
 import { LIGHT_EASE_MS, PASSAGE_EASE_MS, shownMinutes } from "../hub/turnClock";
 import type { TownGeo } from "../hub/layoutV2/geo";
@@ -113,6 +113,29 @@ function waitingAt(pocket: PocketView | null): Map<string, Waiting> {
     if (to) get(keyOf(to.location)).vote = true;
   }
   return out;
+}
+
+/** What a law's mark on a neighbourhood is, in words (the map's badge, as text). */
+const LAW_TEXT: Record<string, string> = {
+  homes: "ui-town-map-law-homes",
+  rent: "ui-town-map-law-rent",
+  grants: "ui-town-map-law-grants",
+  kept: "ui-town-map-law-kept",
+  transit: "ui-town-map-law-transit",
+  clinic: "ui-town-map-law-clinic",
+};
+const WORKS_TEXT: Record<string, string> = {
+  approved: "ui-town-map-law-works-approved",
+  building: "ui-town-map-law-works-building",
+  open: "ui-town-map-law-works-open",
+  ageing: "ui-town-map-law-works-open",
+  stalled: "ui-town-map-law-works-stalled",
+  abandoned: "ui-town-map-law-works-abandoned",
+};
+
+function lawLabel(tr: Translator, m: { kind: string; stages: string[] }): string {
+  if (m.kind === "works") return (m.stages.length ? m.stages : ["building"]).map((s) => tr.t(WORKS_TEXT[s] ?? "ui-town-map-law-works-building")).join("; ");
+  return tr.t(LAW_TEXT[m.kind] ?? "ui-town-map-law-other");
 }
 
 function waitingText(tr: Translator, w: Waiting | undefined): string | null {
@@ -242,6 +265,8 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
   const chips = !data || data.kind === "markers";
 
   const here = useMemo(() => hotspotOf(scene.hotspots, pocket?.location.location ?? town.location)?.key ?? null, [scene, pocket, town.location]);
+  // The laws' marks on each neighbourhood (badges on the map; named in its buttons' text).
+  const laws = useMemo(() => lawsByHood(map), [map]);
   const waiting = useMemo(() => waitingAt(pocket), [pocket]);
   // The turn's time of day, eased forward when a slot is spent; night and the new morning when a turn ends.
   const minutes = shownMinutes(pocket, passage);
@@ -350,7 +375,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
     await openTalk(to);
   };
 
-  const label = tr.t("ui-town-map-label", { town: town.municipality, n: scene.hotspots.filter((h) => h.active).length });
+  const label = [tr.t("ui-town-map-label", { town: town.municipality, n: scene.hotspots.filter((h) => h.active).length }), laws.size ? tr.t("ui-town-map-laws-count", { n: laws.size }) : null].filter(Boolean).join(" ");
   return (
     <div className="town-map" data-testid="town-map" data-layer={layer ? layerKey(layer) : NO_LAYER} data-layers={layers ? layers.layers.length : undefined}>
       <div className="tml-bar" data-testid="town-map-bar">
@@ -433,7 +458,9 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
             const isHere = h.key === here;
             const w = waitingText(tr, waiting.get(h.key));
             const kind = h.kind === "place" && h.name ? tr.t(`place-${h.kindKey}`) : null;
-            const aria = [name, kind, h.kind !== "streets" ? hotspotHood(tr, h) : null, isHere ? tr.t("ui-you-are-here") : null, w, h.active ? null : tr.t("ui-nothing-here")].filter(Boolean).join(", ");
+            const marks = h.kind === "streets" ? (laws.get(h.neighborhood) ?? []) : [];
+            const lawText = marks.length ? tr.t("ui-town-map-laws", { list: marks.map((m) => lawLabel(tr, m)).join("; ") }) : null;
+            const aria = [name, kind, h.kind !== "streets" ? hotspotHood(tr, h) : null, isHere ? tr.t("ui-you-are-here") : null, w, lawText, h.active ? null : tr.t("ui-nothing-here")].filter(Boolean).join(", ");
             return (
               <button
                 key={h.key}
@@ -442,6 +469,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
                 data-hotspot={h.key}
                 data-name={name}
                 data-testid={`map-${h.kind === "place" ? h.kindKey : h.kind === "home" ? "home" : `streets-${h.neighborhood}`}`}
+                data-laws={marks.length ? marks.map((m) => m.kind).join(" ") : undefined}
                 aria-label={aria}
                 aria-current={isHere ? "location" : undefined}
                 aria-disabled={busy || undefined}

@@ -34,6 +34,7 @@ interface Mark {
   spot?: { kind: string; slot: number; slots: number };
   place?: number;
   count: number;
+  works?: { id: number; stage: string };
 }
 interface Hood {
   id: number;
@@ -51,7 +52,7 @@ interface Probes {
     minutes: number;
     target: number;
     view: {
-      map: { width: number; props: Prop[]; district: Uint8Array | number[]; districts: { id: number; index: number; street: number }[] };
+      map: { width: number; props: Prop[]; works?: { id: number; stage: string; form: string; site: { front: [number, number] } }[]; district: Uint8Array | number[]; districts: { id: number; index: number; street: number }[] };
       scene: { player: { walk: unknown } };
       centreOn(x: number, y: number): void;
       toScreen(x: number, y: number): { x: number; y: number };
@@ -83,15 +84,9 @@ const endTurn = async (page: Page) => {
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
-  const passage = page.getByTestId("turn-passage");
-  if (await passage.count()) await passage.click().catch(() => undefined);
-  await expect(passage).toHaveCount(0, { timeout: 20_000 });
-  // Whatever the turn opened over the street (a decision, a story) is closed: this spec only looks.
-  for (let k = 0; k < 4; k++) {
-    const close = page.getByRole("button", { name: /^(Close|Not now|Later)$/ }).first();
-    if (!(await close.isVisible().catch(() => false))) break;
-    await close.click().catch(() => undefined);
-  }
+  // The night passes by itself. Nothing the turn opened is answered or dismissed: the world stays the idle one the
+  // seed cache describes (a decision put off or an ask declined is a command, and the world then moves on another way).
+  await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 30_000 });
   await expect
     .poll(
       () =>
@@ -120,6 +115,12 @@ async function seen(page: Page): Promise<Seen[]> {
     const out: { hood: number; mark: Mark; props: Prop[] }[] = [];
     for (const h of hoods)
       for (const m of h.marks ?? []) {
+        // A works the kit draws in full (works-sites.spec.ts): its site, at its front.
+        const site = m.works ? map.works?.find((x) => x.id === m.works?.id && x.stage === m.works?.stage) : undefined;
+        if (site) {
+          out.push({ hood: h.id, mark: m, props: [{ kind: `works_${site.form}`, x: site.site.front[0], y: site.site.front[1], law: h.id }] });
+          continue;
+        }
         const props = map.props.filter((p) => p.law === h.id && p.kind === `cue_${m.cue}`).map((p) => ({ kind: p.kind, x: p.x, y: p.y, law: p.law }));
         if (props.length) out.push({ hood: h.id, mark: m, props });
       }
@@ -217,6 +218,7 @@ async function drawnAsReported(page: Page, s: Seen) {
     return s.props.map((p) => ({ cell: p.y * map.width + p.x, inHood: d !== undefined && map.district[p.y * map.width + p.x] === d.index }));
   }, s);
   expect(cells).not.toBeNull();
+  if (s.mark.works) return;
   for (const p of s.props) expect(p.kind).toBe(`cue_${s.mark.cue}`);
   expect(new Set(cells?.map((c) => c.cell)).size).toBe(s.props.length);
   // Marks on a spot stand in their neighbourhood; doorsteps and a place's door are the plan's (a front may lie on the street outside).

@@ -275,9 +275,9 @@ describe("laws in the street: the registry", () => {
       { ...base, id: 3, marks: [{ kind: "kept", law: 4, policy: "policy.parks", cue: "law_planters", spot: { kind: "green", slot: 3, slots: 7 }, count: 0 }, { kind: "works", law: 5, policy: "family.market_licences", cue: "law_works_site", place: 12, count: 0 }] },
     ];
     expect(dressLawMarks(views)).toEqual([
-      { hood: 2, kind: "homes", law: 9, cue: "law_homes_board", spot: null, place: null, count: 2 },
-      { hood: 3, kind: "kept", law: 4, cue: "law_planters", spot: { kind: "green", slot: 3, slots: 7 }, place: null, count: 0 },
-      { hood: 3, kind: "works", law: 5, cue: "law_works_site", spot: null, place: 12, count: 0 },
+      { hood: 2, kind: "homes", law: 9, cue: "law_homes_board", spot: null, place: null, count: 2, works: null },
+      { hood: 3, kind: "kept", law: 4, cue: "law_planters", spot: { kind: "green", slot: 3, slots: 7 }, place: null, count: 0, works: null },
+      { hood: 3, kind: "works", law: 5, cue: "law_works_site", spot: null, place: 12, count: 0, works: null },
     ]);
     expect(dressLawMarks(undefined)).toEqual([]);
   });
