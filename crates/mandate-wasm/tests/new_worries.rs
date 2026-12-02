@@ -12,6 +12,7 @@
     clippy::print_stdout
 )]
 use mandate_content::{BudgetCategory, ContentBundle, Gravity};
+use mandate_core::math::PortableFloat;
 use mandate_sim::media::Scandal;
 use mandate_sim::politics::PoliticianId;
 use mandate_sim::world::{MunicipalityId, NeighborhoodId};
@@ -169,7 +170,7 @@ fn prices_against_wages_raise_the_cost_of_living_worry() {
                     low += x.count as f64;
                 }
             }
-            low / all.max(1.0)
+            low / all.pmax(1.0)
         };
         let hs = hoods(&e);
         let (lo, hi) = hs.iter().enumerate().fold((0, 0), |(lo, hi), (i, h)| {
@@ -222,7 +223,7 @@ fn a_slump_sends_the_young_away_and_raises_the_worry() {
     let runs = twin(id, 120, &|st, m| {
         let mu = &st.economy.munis[m.index()];
         let k = (0..mu.sectors.len())
-            .max_by(|a, b| mu.sectors[*a].jobs.total_cmp(&mu.sectors[*b].jobs))
+            .max_by(|a, b| mu.sectors[*a].jobs.pcmp(&mu.sectors[*b].jobs))
             .unwrap();
         let sector = st.economy.sector_keys[k].clone();
         mandate_sim::economy::add_shock(&mut st.economy, m.0, &sector, 0.3, 12);

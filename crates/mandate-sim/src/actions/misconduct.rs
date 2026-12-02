@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::spine::{Cause, PlayerAct};
+use mandate_core::math::PortableFloat;
 
 /// Who offers a bribe in the player's town: the power broker, else a
 /// business leader or plant manager (a Named person who wants something).
@@ -112,7 +113,7 @@ pub(super) fn shady(
     };
     spend(state, content, key, late_night)?;
     if let Some(p) = state.player.as_mut() {
-        let money = (p.money.units() as f64 + def.money).max(0.0);
+        let money = (p.money.units() as f64 + def.money).pmax(0.0);
         p.money = Money::from_units(money.round() as i64);
         p.tracks.health = clamp(p.tracks.health as f64 + def.health, 0.0, 100.0) as f32;
         p.tracks.legal_jeopardy =

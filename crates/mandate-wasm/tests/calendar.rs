@@ -8,6 +8,7 @@
 use mandate_content::ContentBundle;
 use mandate_content::calendar::{CalendarAbsent, CalendarExpected};
 use mandate_content::routines::DayPart;
+use mandate_core::math::PortableFloat;
 use mandate_protocol::*;
 use mandate_sim::actions::PlayerCommand;
 use mandate_sim::characters::calendar::{self, Span};
@@ -465,7 +466,7 @@ fn a_familiar_face_greets_the_player_by_name() {
                     },
                 );
                 edge.familiar = nod;
-                edge.opinion = edge.opinion.max(0.0);
+                edge.opinion = edge.opinion.pmax(0.0);
             });
             if mandate_sim::talk::greeting(e.state(), &c, who)
                 .is_some_and(|g| g.line.starts_with("line.open.familiar"))

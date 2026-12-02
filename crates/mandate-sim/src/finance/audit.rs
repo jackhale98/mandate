@@ -25,6 +25,7 @@ use crate::politics::PoliticianId;
 use crate::spine::{Causes, Link};
 use crate::world::Jurisdiction;
 use mandate_content::CaseFinding;
+use mandate_core::math::PortableFloat;
 use mandate_core::{SimDate, Stream};
 
 const KEY_MISSING: u64 = 0xA0D1;
@@ -193,7 +194,7 @@ fn make(r: &Reads<'_>, t: &Treasury, at: Jurisdiction, theft: Option<bool>) -> O
         (None, Some(p)) => {
             let integrity = r.politics().get(p).map_or(0.5, |x| f64::from(x.integrity));
             let chance =
-                a.theft * mandate_core::math::pow((1.0 - integrity).max(0.0), a.integrity_power);
+                a.theft * mandate_core::math::pow((1.0 - integrity).pmax(0.0), a.integrity_power);
             keyed(seed, &[KEY_THEFT, k0, k1, day]).chance(chance)
         }
     };
@@ -279,7 +280,7 @@ pub(super) fn monthly(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>)
 
 /// The share as the events give it: whole per cent, at least 1.
 fn pct_of(share: f64) -> u32 {
-    (mandate_core::math::round_half_away((share * 100.0).max(0.0)) as u32).max(1)
+    (mandate_core::math::round_half_away((share * 100.0).pmax(0.0)) as u32).max(1)
 }
 
 /// A case's news, as a treasury's event (`FiscalNews`), continuing the

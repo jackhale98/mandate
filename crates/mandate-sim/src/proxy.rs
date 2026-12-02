@@ -25,6 +25,7 @@ use crate::skip::Settings;
 use mandate_content::act::VoteStance;
 use mandate_content::{ContentBundle, EffectDef, VoteChoice};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 
 /// Keyed-RNG tag of the proxy's draws (DEC-041).
 pub const KEY_PROXY: u64 = 0x9_0A11;
@@ -251,7 +252,7 @@ impl ProxyTurn {
                 .filter(|o| !self.tried.iter().any(|(x, y)| *x == d.id.0 && y == &o.id))
                 .map(|o| (score(st, content, &self.settings, d, o), o.id.as_str()))
                 .collect();
-            opts.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(b.1)));
+            opts.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(b.1)));
             match opts.first() {
                 Some((_, id)) => {
                     self.tried.push((d.id.0, id.to_string()));
@@ -392,7 +393,7 @@ fn best_template(st: &crate::State, content: &ContentBundle) -> Option<String> {
                 .unwrap_or(0.0);
             (s, t.id.clone())
         })
-        .max_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)))
+        .max_by(|a, b| a.0.pcmp(&b.0).then(b.1.cmp(&a.1)))
         .filter(|(s, _)| *s > 0.0)
         .map(|(_, id)| id)
 }

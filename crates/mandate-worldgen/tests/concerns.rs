@@ -5,6 +5,7 @@
 //! An expansion adds a concern purely in content.
 
 use mandate_content::{ContentBundle, Indicator, Source, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::Command;
 use mandate_sim::scheduler::Reads;
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
@@ -126,7 +127,7 @@ fn high_unemployment_towns_weigh_jobs_issues_more() {
             )
         })
         .collect();
-    towns.sort_by(|a, b| a.0.total_cmp(&b.0));
+    towns.sort_by(|a, b| a.0.pcmp(&b.0));
     let (low, high) = (towns[0], towns[towns.len() - 1]);
     assert!(
         high.0 > low.0 + 0.02,
@@ -162,7 +163,7 @@ fn an_expansion_concern_shifts_salience_toward_its_attitudes_where_its_indicator
             )
         })
         .collect();
-    shifts.sort_by(|x, y| x.0.total_cmp(&y.0));
+    shifts.sort_by(|x, y| x.0.pcmp(&y.0));
     let n = shifts.len();
     let low: f64 = shifts[..n / 3].iter().map(|s| s.1).sum::<f64>() / (n / 3) as f64;
     let high: f64 = shifts[n - n / 3..].iter().map(|s| s.1).sum::<f64>() / (n / 3) as f64;

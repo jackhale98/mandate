@@ -33,6 +33,7 @@ use crate::world::{MunicipalityId, PlaceId};
 use mandate_content::{
     ContentBundle, ContentKey, Discoverer, Gravity, HiddenSpec, OutletScope, ScandalResponseKind,
 };
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use mandate_core::{SimDate, Stream};
 use serde::{Deserialize, Serialize};
@@ -425,7 +426,7 @@ pub fn generate(state: &mut State, content: &ContentBundle) {
             }
             let lean: Vec<f32> = acc
                 .iter()
-                .map(|x| clamp(x / w.max(1.0) + rng.normal(0.0, def.lean_sd), -1.0, 1.0) as f32)
+                .map(|x| clamp(x / w.pmax(1.0) + rng.normal(0.0, def.lean_sd), -1.0, 1.0) as f32)
                 .collect();
             let credibility = rng.range_f64(def.credibility[0], def.credibility[1]) as f32;
             let budget = rng.range_f64(def.finances[0], def.finances[1]);
@@ -510,7 +511,7 @@ fn rival_of(pol: &crate::politics::PoliticsState, p: PoliticianId) -> Option<Cha
         .into_iter()
         .filter_map(|id| pol.get(id))
         .filter(|x| x.id != p && !x.is_player && x.party != me.party)
-        .max_by(|a, b| a.ambition.total_cmp(&b.ambition).then(b.id.cmp(&a.id)))
+        .max_by(|a, b| a.ambition.pcmp(&b.ambition).then(b.id.cmp(&a.id)))
         .map(|x| x.character)
 }
 
@@ -554,7 +555,7 @@ pub fn exposure_in(
                     .unwrap_or_default();
                 let n = js.len() as f64;
                 let share = d.journalist_floor
-                    + (1.0 - d.journalist_floor) * (n / d.journalists_full.max(0.1)).min(1.0);
+                    + (1.0 - d.journalist_floor) * (n / d.journalists_full.pmax(0.1)).pmin(1.0);
                 (access(x) * share, js.first().copied())
             }
             Discoverer::Rival => match rival_of(pol, subject) {
@@ -592,7 +593,11 @@ pub fn exposure_in(
 pub fn risk_within_horizon(content: &ContentBundle, e: &Exposure) -> f64 {
     let h = content.media.discovery.horizon_days as f64;
     let [lo, hi] = e.window;
-    let share = clamp((h - lo as f64) / (hi as f64 - lo as f64).max(1.0), 0.0, 1.0);
+    let share = clamp(
+        (h - lo as f64) / (hi as f64 - lo as f64).pmax(1.0),
+        0.0,
+        1.0,
+    );
     e.chance * share
 }
 
@@ -1218,13 +1223,13 @@ fn candidates(
                     continue;
                 }
                 let d = f64::from(*result_pm) / 1000.0;
-                let line = if d >= 0.0 { x.win } else { x.lose }.max(1e-6);
+                let line = if d >= 0.0 { x.win } else { x.lose }.pmax(1e-6);
                 out.push(Cand {
                     source: StorySource::Exchange { event: *e },
                     subject: Some(pl.politician),
                     town: municipality,
                     score: 0.6,
-                    weight: x.world.story_weight * (d.abs() / line).min(1.0),
+                    weight: x.world.story_weight * (d.abs() / line).pmin(1.0),
                     sign: if d > 0.0 {
                         1.0
                     } else if d < 0.0 {
@@ -1328,7 +1333,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         cands.retain(|c| c.score >= content.media.coverage.min_score);
         cands.sort_by(|a, b| {
             b.score
-                .total_cmp(&a.score)
+                .pcmp(&a.score)
                 .then(source_order(&a.source).cmp(&source_order(&b.source)))
         });
         cands.truncate(capacity(o, content));
@@ -1426,7 +1431,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let Some(subject) = s.subject else { continue };
         // Elections read a politician's scandal valence: the same for anyone.
         if s.impact < 0.0 {
-            let v = -(s.impact as f64) / pw.approval.max(1e-6) * pw.valence * o.reach as f64;
+            let v = -(s.impact as f64) / pw.approval.pmax(1e-6) * pw.valence * o.reach as f64;
             out.effects.push(
                 Effect::Valence {
                     politician: subject,
@@ -1445,7 +1450,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 StorySource::Statement { .. } | StorySource::Correction { .. }
             )
         {
-            let v = s.impact as f64 / pw.approval.max(1e-6) * pw.valence * o.reach as f64 * 0.5;
+            let v = s.impact as f64 / pw.approval.pmax(1e-6) * pw.valence * o.reach as f64 * 0.5;
             out.effects.push(
                 Effect::Valence {
                     politician: subject,
@@ -1538,14 +1543,14 @@ pub fn respond(
         ScandalResponseKind::Explain => s.heat *= x.explain_heat as f32,
         ScandalResponseKind::Apologise => {
             s.heat *= x.apologise_heat as f32;
-            s.evidence = (s.evidence + x.apologise_evidence as f32).min(1.0);
+            s.evidence = (s.evidence + x.apologise_evidence as f32).pmin(1.0);
         }
         ScandalResponseKind::CounterAttack => {
             s.heat *= x.counter_heat as f32;
             let (subject, outlet) = (s.subject, s.outlet);
             if let Some(o) = outlet.and_then(|o| state.media.outlets.get_mut(o as usize)) {
                 match o.grudges.iter_mut().find(|g| g.0 == subject) {
-                    Some(g) => g.1 = (g.1 + x.counter_hostility as f32).min(1.0),
+                    Some(g) => g.1 = (g.1 + x.counter_hostility as f32).pmin(1.0),
                     None => o.grudges.push((subject, x.counter_hostility as f32)),
                 }
             }
@@ -1768,7 +1773,7 @@ pub fn perceive(pop: &mut crate::population::PopulationState, r: &Reads<'_>, out
                 n += c.count as f64;
             }
         }
-        let mean = (ww / n.max(1.0)).max(1e-6);
+        let mean = (ww / n.pmax(1.0)).pmax(1e-6);
         for &h in &hoods {
             for (ci, c) in pop.hoods[h].cohorts.iter_mut().enumerate() {
                 let w = o.weight(

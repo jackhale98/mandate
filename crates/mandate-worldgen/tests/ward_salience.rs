@@ -7,6 +7,7 @@
 //! reads the town's own figure; constituencies of any tier work the same.
 
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::concerns::{compute_all, political_levels, salience, salience_from, salience_in};
 use mandate_sim::politics::elections::{Candidate, Race, expected_shares};
 use mandate_sim::politics::{PoliticianId, Post};
@@ -82,7 +83,7 @@ fn kind_share(st: &State, hoods: &[usize], kind: NeighborhoodKind) -> f64 {
         .filter(|&&h| st.world.neighborhoods[h].kind == kind)
         .map(|&h| pop.hood_total(h) as f64)
         .sum();
-    of / all.max(1.0)
+    of / all.pmax(1.0)
 }
 
 /// A non-partisan two-way race over `hoods` for `seat`: two otherwise equal
@@ -426,7 +427,7 @@ fn evidence_ward_salience_and_single_issue_shares() {
         ];
         let top3 = |s: &[f32]| -> String {
             let mut v: Vec<(usize, f32)> = s.iter().copied().enumerate().collect();
-            v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+            v.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
             v.iter()
                 .take(3)
                 .map(|(i, x)| {

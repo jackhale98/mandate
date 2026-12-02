@@ -19,6 +19,7 @@ use crate::politics::PoliticianId;
 use crate::scheduler::{Effect, Outs, Reads};
 use crate::spine::{Cause, Causes, Link, Process, Thread};
 use mandate_content::{Discoverer, Gravity, LegalResponseKind};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, sigmoid};
 use mandate_core::{SimDate, Stream};
 use serde::{Deserialize, Serialize};
@@ -196,7 +197,7 @@ pub fn track_floor(content: &mandate_content::ContentBundle, c: &Case) -> f32 {
         Stage::Charged | Stage::Adjourned => j.track_charged,
         _ => 0.0,
     };
-    (base + 10.0 * c.evidence as f64).min(99.0) as f32
+    (base + 10.0 * c.evidence as f64).pmin(99.0) as f32
 }
 
 /// The chance an investigation ends in charges, after the subject's answer.
@@ -241,7 +242,7 @@ fn mood(r: &Reads<'_>, p: PoliticianId) -> f64 {
                 w += c.count as f64;
             }
         }
-        clamp((a / w.max(1.0) + 1.0) / 2.0, 0.0, 1.0)
+        clamp((a / w.pmax(1.0) + 1.0) / 2.0, 0.0, 1.0)
     } else {
         clamp(0.5 - x.scandal as f64 / 2.0, 0.0, 1.0)
     }
@@ -492,7 +493,7 @@ pub fn weekly(j: &mut JusticeState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let floor = j
             .open_against(p)
             .map(|c| track_floor(content, c))
-            .fold(0.0f32, f32::max);
+            .fold(0.0f32, f32::pmax);
         if floor > 0.0 {
             // The open case (its latest development).
             let case = j
@@ -552,7 +553,7 @@ pub fn respond(
             && let Some(p) = state.politics.characters.get(a).and_then(|x| x.politician)
             && let Some(pp) = state.politics.get_mut(p)
         {
-            pp.scandal = (pp.scandal + content.justice.responses.blame_valence as f32).min(1.0);
+            pp.scandal = (pp.scandal + content.justice.responses.blame_valence as f32).pmin(1.0);
         }
     }
 }

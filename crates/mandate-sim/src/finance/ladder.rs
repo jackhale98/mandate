@@ -19,6 +19,7 @@ use super::*;
 use crate::spine::{Causes, Link, Thread};
 use crate::world::{Jurisdiction, RegionId};
 use mandate_content::{ContentBundle, FiscalParams, Indicator, TreasuryAct};
+use mandate_core::math::PortableFloat;
 
 /// What another domain asks of a treasury (`Effect::Treasury`).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -41,7 +42,7 @@ pub(super) fn culprits_of(fin: &FinanceState, m: u32) -> Vec<u32> {
         .map(|(id, a)| (a.annual_cost * (1.0 - a.borrow_share), *id))
         .filter(|(c, _)| *c > 0.0)
         .collect();
-    v.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    v.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     v.into_iter().take(CULPRITS).map(|x| x.1).collect()
 }
 
@@ -82,7 +83,7 @@ pub fn extra_spread(b: &mandate_content::BorrowingParams, t: &Treasury) -> f64 {
         TierKind::Regional => 1,
         TierKind::National => 2,
     };
-    (spread(b, t) - b.spreads[i]).max(0.0)
+    (spread(b, t) - b.spreads[i]).pmax(0.0)
 }
 
 /// The step a treasury stands on now: the highest whose reading holds.
@@ -121,7 +122,7 @@ pub fn step_of(
 }
 
 fn pct(x: f64) -> u32 {
-    mandate_core::math::round_half_away((x * 100.0).max(0.0)) as u32
+    mandate_core::math::round_half_away((x * 100.0).pmax(0.0)) as u32
 }
 
 /// What a treasury's news names as its causes: the bills of the programmes
@@ -314,7 +315,7 @@ fn administer(
         ..
     } = &mut kind
     {
-        *size_pct = pct(moved.units() as f64 / (t.budget_total().units() as f64).max(1.0));
+        *size_pct = pct(moved.units() as f64 / (t.budget_total().units() as f64).pmax(1.0));
         *x = tipped(t, f, r.date);
         *who = removed.clone();
     }
@@ -354,17 +355,17 @@ pub(super) fn change(
         .narrative()
         .profile(r.content)
         .map_or(1.0, |p| p.shock_scale)
-        .max(0.0);
+        .pmax(0.0);
     let up = at.parent(r.world);
     let Some(t) = treasury_mut(fin, at) else {
         return;
     };
     let budget = t.budget_total();
-    let share_of = |m: Money| m.units() as f64 / (budget.units() as f64).max(1.0);
+    let share_of = |m: Money| m.units() as f64 / (budget.units() as f64).pmax(1.0);
     let step = t.strain.step;
     match what {
         TreasuryChange::Shock { damage } => {
-            let share = (f.shock_per_damage * damage.max(0.0) * scale).min(f.shock_cap);
+            let share = (f.shock_per_damage * damage.pmax(0.0) * scale).pmin(f.shock_cap);
             let bill = budget.scale(share);
             if bill.0 <= 0 {
                 return;

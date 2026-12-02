@@ -1,6 +1,7 @@
 //! Shared checks and costs: parameters, clauses, slots and health, own and local bills.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 pub(super) fn validate_params(
     content: &ContentBundle,
@@ -38,7 +39,7 @@ pub(super) fn spend(
             return Err(bad("late night already used this turn"));
         }
         pl.late_night_used = true;
-        pl.tracks.health = (pl.tracks.health - content.actions.late_night_health as f32).max(0.0);
+        pl.tracks.health = (pl.tracks.health - content.actions.late_night_health as f32).pmax(0.0);
     } else {
         if pl.slots_left() < cost.slots {
             return Err(bad("not enough time left this turn"));

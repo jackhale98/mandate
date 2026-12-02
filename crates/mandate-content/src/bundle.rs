@@ -4,6 +4,7 @@ use crate::jsonc::to_strict_json;
 use crate::types::*;
 use crate::validate::{Issue, Severity, validate_bundle};
 use mandate_core::hash::StableHash;
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -289,7 +290,7 @@ impl ContentBundle {
                     .get(&m.id)
                     .copied()
                     .unwrap_or(m.share)
-                    .max(0.0)
+                    .pmax(0.0)
             })
             .collect();
         let sum: f64 = w.iter().sum();

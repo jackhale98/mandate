@@ -37,6 +37,7 @@ use mandate_worldgen::{WorldConfig, WorldSize, generate};
 use std::path::Path;
 use std::sync::Arc;
 
+use mandate_core::math::PortableFloat;
 pub use mandate_sim::standin::{Kind, Play};
 
 /// Turns [`raised`] waits for an arc before it gives up.
@@ -175,7 +176,7 @@ pub fn shock_plant(e: &mut Engine, factor: f64, months: u16) -> plants::PlantId 
     let (id, industry) = plants::of_town(&e.state().economy, town)
         .filter(|p| p.is_open())
         .filter(|p| c.industry(&p.industry).is_some_and(|d| d.plants.closes))
-        .max_by(|a, b| a.capacity.total_cmp(&b.capacity).then(b.id.cmp(&a.id)))
+        .max_by(|a, b| a.capacity.pcmp(&b.capacity).then(b.id.cmp(&a.id)))
         .map(|p| (p.id, p.industry.clone()))
         .expect("a plant that can close");
     let def = c.industry(&industry).unwrap().clone();

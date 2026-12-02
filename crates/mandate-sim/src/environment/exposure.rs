@@ -21,6 +21,7 @@ use super::HazardKind;
 use crate::world::{NeighborhoodId, NeighborhoodKind, World};
 use mandate_content::HazardParams;
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
 /// A neighbourhood's exposure to the hazards that strike unevenly within a
@@ -181,7 +182,7 @@ pub fn split(
                 .map(f64::from)
         })
         .collect();
-    let rel = relative(&share, exp.as_deref(), params.max_relative.max(1.0));
+    let rel = relative(&share, exp.as_deref(), params.max_relative.pmax(1.0));
     hoods
         .iter()
         .zip(share)
@@ -210,7 +211,7 @@ fn relative(share: &[f64], exposure: Option<&[f64]>, cap: f64) -> Vec<f64> {
     if mean <= 0.0 {
         return even;
     }
-    let mut rel: Vec<f64> = exp.iter().map(|e| (e / mean).min(cap)).collect();
+    let mut rel: Vec<f64> = exp.iter().map(|e| (e / mean).pmin(cap)).collect();
     for _ in 0..4 {
         let sum: f64 = share.iter().zip(&rel).map(|(s, r)| s * r).sum();
         let free: f64 = share
@@ -225,7 +226,7 @@ fn relative(share: &[f64], exposure: Option<&[f64]>, cap: f64) -> Vec<f64> {
         let k = 1.0 + (1.0 - sum) / free;
         for r in rel.iter_mut() {
             if *r < cap {
-                *r = (*r * k).min(cap);
+                *r = (*r * k).pmin(cap);
             }
         }
     }

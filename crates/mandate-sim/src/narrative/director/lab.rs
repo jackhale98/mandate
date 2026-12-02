@@ -1,6 +1,7 @@
 //! Lab hooks (ENGAGEMENT 7.4): the week's candidates for metrics.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 // --- The lab (ENGAGEMENT §7.4) -------------------------------------------------------------
 
@@ -38,7 +39,7 @@ pub fn week_candidates(state: &crate::State, content: &ContentBundle) -> Vec<Can
             .iter()
             .filter(|c| c.tier == t)
             .map(|c| c.relevance)
-            .fold(f64::NEG_INFINITY, f64::max)
+            .fold(f64::NEG_INFINITY, f64::pmax)
     };
     let mut out: Vec<CandidateInfo> = cands
         .iter()
@@ -54,7 +55,7 @@ pub fn week_candidates(state: &crate::State, content: &ContentBundle) -> Vec<Can
     out.sort_by(|a, b| {
         a.tier
             .cmp(&b.tier)
-            .then(b.relevance.total_cmp(&a.relevance))
+            .then(b.relevance.pcmp(&a.relevance))
             .then(a.template.cmp(&b.template))
     });
     out

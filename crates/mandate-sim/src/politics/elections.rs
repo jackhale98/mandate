@@ -23,6 +23,7 @@ use mandate_content::{
     ConstitutionDef, ContentBundle, ElectionCalendarDef, ElectionTiming, PoliticsParams, PostKey,
     PostRef,
 };
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{SimDate, SimRng, Stream};
 use serde::{Deserialize, Serialize};
@@ -371,7 +372,7 @@ fn party_strength(pop: &PopulationState, hoods: &[u32], parties: usize) -> Vec<f
             }
         }
     }
-    acc.iter().map(|a| a / total.max(1.0)).collect()
+    acc.iter().map(|a| a / total.pmax(1.0)).collect()
 }
 
 fn open_campaign(
@@ -553,7 +554,7 @@ fn open_campaign(
                             let s = |id: &PoliticianId| {
                                 st.get(*id).map(|p| p.ambition + p.oratory).unwrap_or(0.0)
                             };
-                            s(a).total_cmp(&s(b))
+                            s(a).pcmp(&s(b))
                         })
                         .filter(|_| {
                             let w = if Some(pid) == gov_party {
@@ -766,8 +767,8 @@ fn open_campaign(
                 post,
                 reason: why.reason.into(),
                 nominee: why.nominee.map(|id| id.0),
-                standing: standing.max(0.0).round() as u32,
-                min_standing: why.min.map(|m| m.max(0.0).round() as u32),
+                standing: standing.pmax(0.0).round() as u32,
+                min_standing: why.min.map(|m| m.pmax(0.0).round() as u32),
                 instead,
             },
             [Cause::Process(Process::Parties), behind],
@@ -950,14 +951,14 @@ fn new_race(
                                 n + c.count as f64,
                             )
                         });
-                        let own = (s / n.max(1.0)) as f32;
+                        let own = (s / n.pmax(1.0)) as f32;
                         return if is_incumbent {
-                            own.max(
+                            own.pmax(
                                 params.vote.incumbent_awareness as f32
                                     * params.vote.player_incumbent_awareness as f32,
                             )
                         } else {
-                            own.max(params.vote.challenger_awareness as f32)
+                            own.pmax(params.vote.challenger_awareness as f32)
                         };
                     }
                     let base = if is_incumbent {
@@ -974,7 +975,7 @@ fn new_race(
                         } else {
                             0.0
                         })
-                    .min(params.vote.awareness_cap) as f32
+                    .pmin(params.vote.awareness_cap) as f32
                 })
                 .collect();
             Candidate {
@@ -1010,7 +1011,7 @@ fn new_race(
 /// Weekly: persuasion and contact decay; abstract campaigning for NPC candidates.
 fn campaign_week(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let params = &r.content.politics.campaign;
-    let decay = exp(-7.0 * core_ln2() / params.persuasion_half_life_days.max(1.0)) as f32;
+    let decay = exp(-7.0 * core_ln2() / params.persuasion_half_life_days.pmax(1.0)) as f32;
     let player = r.player.map(|p| p.politician);
     let focus = r.player.map(|p| p.focus()).unwrap_or_default();
     let pop = r.population();
@@ -1279,7 +1280,7 @@ fn polarisation(pop: &PopulationState, hoods: &[u32], mean: &[f32]) -> f64 {
             w += n * na as f64;
         }
     }
-    mandate_core::math::sqrt(acc / w.max(1.0))
+    mandate_core::math::sqrt(acc / w.pmax(1.0))
 }
 
 /// Approval of local government among a constituency's residents (½ when
@@ -1316,7 +1317,7 @@ fn race_ctx<'a>(st: &'a PoliticsState, r: &'a Reads<'_>, race: &'a Race) -> Race
     let pol = polarisation(pop, &race.hoods, &mean);
     let v = &params.vote;
     let t = clamp(
-        (pol - v.polarization_low) / (v.polarization_high - v.polarization_low).max(1e-6),
+        (pol - v.polarization_low) / (v.polarization_high - v.polarization_low).pmax(1e-6),
         0.0,
         1.0,
     );
@@ -1377,12 +1378,12 @@ fn race_ctx<'a>(st: &'a PoliticsState, r: &'a Reads<'_>, race: &'a Race) -> Race
         })
         .unwrap_or(0.0);
     let strength = party_strength(pop, &race.hoods, st.parties.len());
-    let top = strength.iter().cloned().fold(0.0, f64::max).max(1e-6);
+    let top = strength.iter().cloned().fold(0.0, f64::pmax).pmax(1e-6);
     let viability = race
         .candidates
         .iter()
         .map(|c| match c.party.and_then(|p| strength.get(p.index())) {
-            Some(s) => (s / top).min(1.0),
+            Some(s) => (s / top).pmin(1.0),
             None => v.independent_viability,
         })
         .collect();
@@ -1491,13 +1492,13 @@ impl RaceCtx<'_> {
                     + if p.home == h { v.home_ward_bonus } else { 0.0 }
                     // An incumbent's good record helps with voters who know them.
                     + if Some(cand.politician) == self.race.incumbent {
-                        v.record_bonus * (p.record as f64 - v.record_baseline).max(0.0)
+                        v.record_bonus * (p.record as f64 - v.record_baseline).pmax(0.0)
                     } else {
                         0.0
                     };
                 // A thin record is attacked in the campaign: every voter hears.
                 let absentee = if Some(cand.politician) == self.race.incumbent {
-                    v.record_penalty * (p.record as f64 - v.record_baseline).min(0.0)
+                    v.record_penalty * (p.record as f64 - v.record_baseline).pmin(0.0)
                 } else {
                     0.0
                 };
@@ -1546,7 +1547,7 @@ impl RaceCtx<'_> {
                 // Time for a change (audit fix 4): voters not attached to
                 // the party long in an office tire of it.
                 let change = if governing {
-                    -self.change * (1.0 - pid_share).max(0.0)
+                    -self.change * (1.0 - pid_share).pmax(0.0)
                 } else {
                     0.0
                 };
@@ -1556,7 +1557,7 @@ impl RaceCtx<'_> {
                     cand.awareness_start[i] as f64
                 };
                 let aw = if Some(cand.politician) == self.player {
-                    aw.max(if terms.campaign {
+                    aw.pmax(if terms.campaign {
                         c.player_awareness as f64
                     } else {
                         0.0
@@ -1606,12 +1607,12 @@ impl RaceCtx<'_> {
                 .candidates
                 .iter()
                 .map(|cd| cd.mobilisation[i] as f64)
-                .fold(0.0, f64::max)
+                .fold(0.0, f64::pmax)
         } else {
             0.0
         };
         // Duty (audit fix 7): trust in the town hall brings people out.
-        let duty = (1.0 + t.trust_duty * (c.trust as f64 - t.trust_mid)).max(0.0);
+        let duty = (1.0 + t.trust_duty * (c.trust as f64 - t.trust_mid)).pmax(0.0);
         clamp(
             (1.0 - t.habit) * c.turnout as f64 * self.turnout_mult * duty
                 + t.habit * c.last_turnout as f64
@@ -1644,9 +1645,9 @@ impl RaceCtx<'_> {
                 adults += c.count as f64;
                 voters += cast;
                 let u = self.utilities(i, c, terms, swing);
-                let max = u.iter().cloned().fold(f64::MIN, f64::max);
+                let max = u.iter().cloned().fold(f64::MIN, f64::pmax);
                 let e: Vec<f64> = u.iter().map(|x| exp(x - max)).collect();
-                let s: f64 = e.iter().sum::<f64>().max(1e-12);
+                let s: f64 = e.iter().sum::<f64>().pmax(1e-12);
                 for k in 0..n {
                     let v = cast * e[k] / s;
                     votes[k] += v;
@@ -1673,7 +1674,7 @@ pub fn known_share(aw: f64, known: f64, beyond: f64) -> f64 {
 }
 
 fn shares(v: &[f64]) -> Vec<f64> {
-    let s: f64 = v.iter().sum::<f64>().max(1e-12);
+    let s: f64 = v.iter().sum::<f64>().pmax(1e-12);
     v.iter().map(|x| x / s).collect()
 }
 
@@ -1724,11 +1725,11 @@ fn publish_polls(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>, day:
                     .candidates
                     .iter()
                     .map(|c| c.awareness[i] as f64)
-                    .fold(0.0, f64::max);
+                    .fold(0.0, f64::pmax);
                 acc += n * (1.0 - known) * 0.4;
                 w += n;
             }
-            clamp(acc / w.max(1.0), 0.02, 0.4)
+            clamp(acc / w.pmax(1.0), 0.02, 0.4)
         };
         let shared = params.shared_sd * (1.0 + (params.early_multiplier - 1.0) * (1.0 - progress));
         let pollster = (rng.below(params.pollsters.len().max(1) as u64)) as u8;
@@ -1743,9 +1744,9 @@ fn publish_polls(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>, day:
                     .and_then(|id| house.and_then(|h| h.get(id.index())))
                     .copied()
                     .unwrap_or(0.0) as f64;
-                let sampling = mandate_core::math::sqrt(p * (1.0 - p) / n.max(1.0));
+                let sampling = mandate_core::math::sqrt(p * (1.0 - p) / n.pmax(1.0));
                 (p + race.poll_bias_z[k] as f64 * shared + he + rng.normal(0.0, sampling))
-                    .max(0.005)
+                    .pmax(0.005)
             })
             .collect();
         let sum: f64 = s.iter().sum();
@@ -1813,7 +1814,7 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let (votes, voters, adults, hood_votes) = ctx.tally(ALL, &swing, true);
         let sh = shares(&votes);
         let mut order: Vec<usize> = (0..votes.len()).collect();
-        order.sort_by(|a, b| votes[*b].total_cmp(&votes[*a]));
+        order.sort_by(|a, b| votes[*b].pcmp(&votes[*a]));
         let Some(&w) = order.first() else { continue };
         let runner = order.get(1).copied();
         // Factor decomposition of the winner's margin over the runner-up.
@@ -1887,7 +1888,7 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .collect(),
             winner: race.candidates[w].politician,
             incumbent: race.incumbent,
-            turnout: (voters / adults.max(1.0)) as f32,
+            turnout: (voters / adults.pmax(1.0)) as f32,
             decomposition,
             hood_winner_share,
         });
@@ -2072,7 +2073,7 @@ pub fn monthly(st: &mut PoliticsState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         if p.in_office() && !p.is_player {
             let diligence = c.diligence_integrity as f32 * p.integrity
                 + c.diligence_ambition as f32 * p.ambition;
-            p.record = (p.record + c.npc_diligence_rate as f32 * diligence).min(1.0);
+            p.record = (p.record + c.npc_diligence_rate as f32 * diligence).pmin(1.0);
         }
     }
 }

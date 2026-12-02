@@ -4,6 +4,7 @@
 use crate::grid::Grid;
 use crate::noise::Noise2;
 use mandate_core::SimRng;
+use mandate_core::math::PortableFloat;
 use mandate_sim::world::{Biome, Cover};
 
 pub struct ClimateParams {
@@ -35,7 +36,7 @@ pub fn generate(
         let (x, y) = elev.xy(i);
         let lat = y as f64 / (h - 1).max(1) as f64; // 0 north → 1 south
         let base = p.temp_north + (p.temp_south - p.temp_north) * lat;
-        let alt = elev.data[i].max(0.0) / 1000.0 * 6.5;
+        let alt = elev.data[i].pmax(0.0) / 1000.0 * 6.5;
         let n = tnoise.fbm(x as f64 * 0.03, y as f64 * 0.03, 3, 2.0, 0.5) * 1.5;
         temperature.set(i, base - alt + n);
     }
@@ -47,12 +48,12 @@ pub fn generate(
         for k in 0..w {
             let x = if p.wind_from_west { k } else { w - 1 - k };
             let i = elev.idx(x, y);
-            let e = elev.data[i].max(0.0);
+            let e = elev.data[i].pmax(0.0);
             if cover.data[i] == Cover::Sea {
-                moisture = (moisture + 0.12).min(1.0);
+                moisture = (moisture + 0.12).pmin(1.0);
                 rain.set(i, 0.25 * moisture);
             } else {
-                let lift = ((e - prev_elev) / 80.0).max(0.0);
+                let lift = ((e - prev_elev) / 80.0).pmax(0.0);
                 let r = (0.032 + 0.35 * lift) * moisture;
                 rain.set(i, r);
                 // Slow depletion plus evapotranspiration recharge over land.

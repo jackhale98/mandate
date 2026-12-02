@@ -6,6 +6,7 @@
 //! and save → load hold.
 
 use mandate_content::{ContentBundle, PolicyTemplate, Source, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::actions::PlayerCommand;
 use mandate_sim::actions::broker::{self, Opening};
 use mandate_sim::characters::town::{self, broker_pull, compliance};
@@ -347,7 +348,7 @@ fn approval_by_class(e: &Engine) -> [f64; 3] {
             n[k] += 1.0;
         }
     }
-    std::array::from_fn(|i| acc[i] / n[i].max(1.0))
+    std::array::from_fn(|i| acc[i] / n[i].pmax(1.0))
 }
 
 #[test]

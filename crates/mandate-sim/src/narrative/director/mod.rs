@@ -53,6 +53,7 @@ pub use candidates::*;
 pub use cycle::*;
 pub use fairness::*;
 pub use lab::*;
+use mandate_core::math::PortableFloat;
 pub use opening::*;
 use spotlight::*;
 pub use themes::*;
@@ -124,7 +125,7 @@ pub fn weekly(n: &mut NarrativeState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let actual = world + d.tension.pending_weight * pending_load(n);
     n.tension = actual as f32;
     if let Some(ch) = n.chapter.as_mut() {
-        ch.peak_tension = ch.peak_tension.max(actual as f32);
+        ch.peak_tension = ch.peak_tension.pmax(actual as f32);
     }
     record_answers(n);
     v.answers = Some(n.answers.clone());

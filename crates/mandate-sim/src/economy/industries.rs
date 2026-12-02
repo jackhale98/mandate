@@ -34,6 +34,7 @@ use mandate_content::{
     ContentBundle, ContentKey, GatewayKind, GeoTerm, HomeSource, IndustryDef, PlantOpens,
     ResourceStock, SectorDriver, SiteFlag,
 };
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp, ln, pow};
 use mandate_core::{SimDate, Stream, define_id, rng::keyed};
 use serde::{Deserialize, Serialize};
@@ -313,7 +314,7 @@ pub fn scores(world: &World, content: &ContentBundle, seed: u64, m: usize) -> Ve
                 let mut r = keyed(seed, Stream::Worldgen, &[KEY_SITE_TOWN, m as u64, id]);
                 x *= exp(r.normal(0.0, p.town_sd));
             }
-            x.max(0.0)
+            x.pmax(0.0)
         })
         .collect();
     // An industry does better beside the ones it likes: how much, by how
@@ -358,7 +359,7 @@ pub fn shares(
     // The strongest few (ties to the lower index).
     let keep = p.max_industries[class_index(class)].max(1) as usize;
     let mut order: Vec<usize> = (0..w.len()).collect();
-    order.sort_by(|a, b| w[*b].1.total_cmp(&w[*a].1).then(a.cmp(b)));
+    order.sort_by(|a, b| w[*b].1.pcmp(&w[*a].1).then(a.cmp(b)));
     for &o in order.iter().skip(keep) {
         w[o].1 = 0.0;
     }
@@ -372,7 +373,7 @@ pub fn shares(
             }
         }
     }
-    let total: f64 = w.iter().map(|x| x.1).sum::<f64>().max(1e-12);
+    let total: f64 = w.iter().map(|x| x.1).sum::<f64>().pmax(1e-12);
     w.retain(|x| x.1 > 0.0);
     for x in w.iter_mut() {
         x.1 /= total;
@@ -405,7 +406,7 @@ pub fn apportion(total: u32, parts: &[f64]) -> Vec<u32> {
             fracs.push((exact - whole, i));
         }
     }
-    fracs.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    fracs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     let left = total.saturating_sub(given) as usize;
     for (_, i) in fracs.iter().cycle().take(left) {
         out[*i] += 1;
@@ -472,7 +473,7 @@ pub(super) fn split_town(
         for (n, (i, x)) in sh.iter().enumerate() {
             let last = n + 1 == sh.len();
             let part = |total: f64, left: &mut f64| {
-                let v = if last { left.max(0.0) } else { total * x };
+                let v = if last { left.pmax(0.0) } else { total * x };
                 *left -= v;
                 v
             };
@@ -484,7 +485,7 @@ pub(super) fn split_town(
                 small: capacity,
                 capacity,
                 jobs,
-                wage: s.wage * content.industries[*i].base_wage / mean_base.max(1.0),
+                wage: s.wage * content.industries[*i].base_wage / mean_base.pmax(1.0),
                 productivity: s.productivity,
                 trend_jobs,
                 factors: [0.0; FACTORS],
@@ -697,7 +698,7 @@ pub fn walk(
         Stream::Economy,
         &[KEY_WORLD, key_of(market), key_of(industry), date.0 as u64],
     );
-    let mut lx = ln(x.max(0.05));
+    let mut lx = ln(x.pmax(0.05));
     lx = (1.0 - w.reversion) * lx + rng.normal(0.0, w.volatility);
     let mut jumped = None;
     if rng.chance(w.shock_chance) {
@@ -907,12 +908,12 @@ impl Month {
                 )
             })
             .collect();
-        let price = nat.price_level.max(0.01);
+        let price = nat.price_level.pmax(0.01);
         let (cons, base): (f64, f64) = econ.munis.iter().fold((0.0, 0.0), |a, m| {
             (a.0 + m.consumption, a.1 + m.base_consumption)
         });
         let national_consumption =
-            (cons / price / base.max(1.0) / nat.productivity_index.max(0.01)).max(0.1);
+            (cons / price / base.pmax(1.0) / nat.productivity_index.pmax(0.01)).pmax(0.1);
         let mut town_plants = vec![Vec::new(); econ.munis.len()];
         for (i, p) in econ.plants.iter().enumerate() {
             if let Some(v) = town_plants.get_mut(p.municipality.index()) {
@@ -1005,11 +1006,11 @@ fn supply(
                 mo.ind_trend[r * ni + l.from_index],
             )
         };
-        let a = l.local * tt + (1.0 - l.local) * (rt - tt).max(0.0);
+        let a = l.local * tt + (1.0 - l.local) * (rt - tt).pmax(0.0);
         if a < 1.0 {
             continue;
         }
-        let now = l.local * tj + (1.0 - l.local) * (rj - tj).max(0.0);
+        let now = l.local * tj + (1.0 - l.local) * (rj - tj).pmax(0.0);
         let u = clamp(now / a, range[0], range[1]);
         num += l.weight * a * u;
         den += l.weight * a;
@@ -1024,7 +1025,7 @@ fn supply(
     // run on: where what is nearby is small beside the industry itself, the
     // link counts for that much less (a works of a thousand does not stop
     // for a foundry of twenty).
-    let reliance = clamp(den / own_trend.max(1.0), 0.0, 1.0);
+    let reliance = clamp(den / own_trend.pmax(1.0), 0.0, 1.0);
     (
         pow(num / den, def.link_power * reliance),
         worst.map(|w| w.0),
@@ -1179,12 +1180,12 @@ pub(super) fn step_town(
                     ResourceStock::Timber => env.timber_stock,
                     ResourceStock::Fish => env.fish_stock,
                 };
-                (v, pow(v.max(0.05), s.power))
+                (v, pow(v.pmax(0.05), s.power))
             }
             _ => (1.0, 1.0),
         };
         let water = match (e.water != 0.0, t.region_env) {
-            (true, Some(env)) => pow(env.water.max(0.2), e.water),
+            (true, Some(env)) => pow(env.water.pmax(0.2), e.water),
             _ => 1.0,
         };
         let labour = if e.labour_cost != 0.0 {
@@ -1206,7 +1207,7 @@ pub(super) fn step_town(
         // The same terms as levels, for blame (never for the number).
         let f: [f64; FACTORS] = [
             nat[1],
-            nat[0] / nat[1].max(1e-9) * demand_shock,
+            nat[0] / nat[1].pmax(1e-9) * demand_shock,
             nat[2],
             nat[3],
             stock.1,
@@ -1237,7 +1238,7 @@ pub(super) fn step_town(
             .product();
         let st = &mut mu.industries[n];
         for (j, x) in f.iter().enumerate() {
-            let l = ln(x.max(1e-6)) as f32;
+            let l = ln(x.pmax(1e-6)) as f32;
             st.factors[j] += (l - st.factors[j]) / p.factor_months as f32;
         }
         // Capacity drifts with the industry's trend: firms and plants alike.
@@ -1301,7 +1302,7 @@ pub(super) fn step_town(
             if amount >= 0.0 {
                 invest += amount;
             } else {
-                st.small = (st.small + amount).max(0.0);
+                st.small = (st.small + amount).pmax(0.0);
                 st.capacity = st.small + plants::open_capacity(all_plants, mo, t.m, k);
             }
         }
@@ -1313,9 +1314,9 @@ pub(super) fn step_town(
             (Some(x), Some(c)) if *c > 0.0 => x * st.capacity / c,
             _ => 0.0,
         };
-        let target = (st.capacity + extra).max(0.0) * effective * disruption;
+        let target = (st.capacity + extra).pmax(0.0) * effective * disruption;
         let speed = if target < st.jobs { 0.16 } else { 0.1 };
-        st.jobs = (st.jobs + (target - st.jobs) * speed).max(0.0);
+        st.jobs = (st.jobs + (target - st.jobs) * speed).pmax(0.0);
         st.productivity *= 1.0 + def.productivity_growth / 12.0;
         st.trend_jobs += (st.jobs - st.trend_jobs) / p.trend_months;
         let base = def.base_wage * t.local_wage;

@@ -3,6 +3,7 @@
 use crate::grid::Grid;
 use crate::noise::Noise2;
 use mandate_core::SimRng;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp01;
 use mandate_sim::world::{Biome, Cover};
 
@@ -59,7 +60,7 @@ pub fn compute(rng: &mut SimRng, inp: &Inputs<'_>) -> CellProfile {
         let mut near_lake = false;
         let mut near_river = 0u8;
         for j in inp.elev.neighbors8(i) {
-            max_drop = max_drop.max((e - inp.elev.data[j]).abs());
+            max_drop = max_drop.pmax((e - inp.elev.data[j]).abs());
             near_sea |= inp.cover.data[j] == Cover::Sea;
             near_lake |= inp.cover.data[j] == Cover::Lake;
             near_river = near_river.max(inp.river.data[j]);
@@ -125,7 +126,7 @@ pub fn compute(rng: &mut SimRng, inp: &Inputs<'_>) -> CellProfile {
         let fossil = clamp01((fuel.fbm(fx, fy, 3, 2.0, 0.5) - 0.25) * 2.5) * (1.0 - slope);
         let hydro = if water >= 2 && slope > 0.15 { 0.6 } else { 0.0 };
         let wind = if near_sea || e > 900.0 { 0.35 } else { 0.0 };
-        p.energy.set(i, clamp01(fossil.max(hydro).max(wind)));
+        p.energy.set(i, clamp01(fossil.pmax(hydro).pmax(wind)));
         let mut sc: f64 = 0.0;
         if near_sea {
             sc += 0.45;

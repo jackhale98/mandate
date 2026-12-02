@@ -41,6 +41,7 @@ use crate::characters::town::{self, broker_pull, compliance};
 use crate::characters::{Bond, CharacterId};
 use crate::spine::{Cause, PlayerAct};
 use crate::talk::hooks::{self, Choice, ChoiceCost, Done, Hook, Reply};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::sigmoid;
 
 /// The lobbying hook (registered in `talk::hooks::HOOKS`).
@@ -885,7 +886,7 @@ fn apply(state: &mut State, content: &ContentBundle, p: &Pitch, success: bool, g
     if p.late {
         if let Some(x) = state.player.as_mut() {
             // Back-room deals carry legal exposure (DEC-006).
-            x.tracks.legal_jeopardy = (x.tracks.legal_jeopardy + p.legal as f32).min(100.0);
+            x.tracks.legal_jeopardy = (x.tracks.legal_jeopardy + p.legal as f32).pmin(100.0);
         }
         // A hidden fact (DEC-034): its fate is settled now; the director
         // times when it surfaces.

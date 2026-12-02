@@ -3,6 +3,7 @@
 use crate::grid::{Grid, N4};
 use crate::noise::Noise2;
 use mandate_core::SimRng;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{exp, pow, sqrt};
 use mandate_sim::world::Cover;
 use std::collections::VecDeque;
@@ -109,7 +110,7 @@ pub fn generate(rng: &mut SimRng, w: usize, h: usize, p: &TerrainParams) -> Terr
         let mut dmin = f64::MAX;
         for r in &ranges {
             for seg in r.windows(2) {
-                dmin = dmin.min(dist_to_segment(x as f64, y as f64, seg[0], seg[1]));
+                dmin = dmin.pmin(dist_to_segment(x as f64, y as f64, seg[0], seg[1]));
             }
         }
         ridge_dist.set(i, dmin);
@@ -120,11 +121,11 @@ pub fn generate(rng: &mut SimRng, w: usize, h: usize, p: &TerrainParams) -> Terr
 
     // Sea level at the requested quantile.
     let mut sorted: Vec<f64> = raw.data.clone();
-    sorted.sort_by(|a, b| a.total_cmp(b));
+    sorted.sort_by(|a, b| a.pcmp(b));
     let sea_idx = ((sorted.len() as f64 * p.sea_fraction) as usize).min(sorted.len() - 1);
     let sea = sorted[sea_idx];
-    let max = sorted[sorted.len() - 1].max(sea + 1e-6);
-    let min = sorted[0].min(sea - 1e-6);
+    let max = sorted[sorted.len() - 1].pmax(sea + 1e-6);
+    let min = sorted[0].pmin(sea - 1e-6);
 
     let mut elevation = Grid::new(w, h, 0.0f64);
     for i in 0..raw.len() {

@@ -1,5 +1,6 @@
 //! Dense 2-D grid with deterministic neighbour iteration.
 
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -101,9 +102,7 @@ pub struct HeapItem {
 impl Eq for HeapItem {}
 impl Ord for HeapItem {
     fn cmp(&self, o: &Self) -> std::cmp::Ordering {
-        o.cost
-            .total_cmp(&self.cost)
-            .then_with(|| o.idx.cmp(&self.idx))
+        o.cost.pcmp(&self.cost).then_with(|| o.idx.cmp(&self.idx))
     }
 }
 impl PartialOrd for HeapItem {

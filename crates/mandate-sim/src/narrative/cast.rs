@@ -13,6 +13,7 @@ use mandate_content::{
     BillSponsor, Cast, Condition, ContentBundle, PartyRel, Power, RoleDef, TrackKey,
 };
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 
 /// Read-only access for casting and conditions. `pol` is passed separately
 /// because the politics domain evaluates goals while it is being written.
@@ -423,7 +424,7 @@ pub fn candidates(
                 .into_iter()
                 .map(|h| {
                     let cs = &pop.hoods[h].cohorts;
-                    let n: f64 = cs.iter().map(|c| c.count as f64).sum::<f64>().max(1.0);
+                    let n: f64 = cs.iter().map(|c| c.count as f64).sum::<f64>().pmax(1.0);
                     let gov: f64 = cs
                         .iter()
                         .map(|c| c.gov_approval as f64 * c.count as f64)
@@ -483,7 +484,7 @@ pub fn candidates(
                     (o, p.character)
                 })
                 .collect();
-            xs.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+            xs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
             xs.into_iter().map(|(_, c)| person(c)).collect()
         }
     }

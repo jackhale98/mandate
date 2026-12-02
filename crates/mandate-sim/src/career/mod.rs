@@ -31,6 +31,7 @@ use crate::standin::{self, Kind};
 use crate::state::State;
 use mandate_content::ContentBundle;
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -259,7 +260,7 @@ pub fn races(state: &State, ratings: &[RaceRating]) -> Vec<RaceEntered> {
                     } else {
                         RaceOutcome::Lost
                     },
-                    share_pm: Some((f64::from(*share) * 1000.0).round().max(0.0) as u32),
+                    share_pm: Some((f64::from(*share) * 1000.0).round().pmax(0.0) as u32),
                 }),
                 LegacyKind::SteppedAway { race } => walked = *race,
                 _ => {}

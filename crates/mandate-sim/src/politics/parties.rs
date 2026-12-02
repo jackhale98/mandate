@@ -6,6 +6,7 @@
 
 use crate::population::PopulationState;
 use mandate_content::PoliticsParams;
+use mandate_core::math::PortableFloat;
 use mandate_core::{SimRng, define_id};
 use serde::{Deserialize, Serialize};
 
@@ -44,7 +45,7 @@ impl Party {
             .iter()
             .map(|f| f.strength)
             .sum::<f32>()
-            .max(1e-6);
+            .pmax(1e-6);
         let mut p = vec![0.0f32; self.platform.len()];
         for f in &self.factions {
             for (k, x) in p.iter_mut().enumerate() {
@@ -84,12 +85,12 @@ pub fn generate(pop: &PopulationState, params: &PoliticsParams, rng: &mut SimRng
             wsum += c.count as f64;
             samples.push(Sample {
                 x,
-                w: c.count as f64 * c.turnout.max(0.05) as f64,
+                w: c.count as f64 * c.turnout.pmax(0.05) as f64,
             });
         }
     }
     for m in mean.iter_mut() {
-        *m /= wsum.max(1.0);
+        *m /= wsum.pmax(1.0);
     }
     let k = (params.party_count as usize).clamp(2, 6);
     if samples.len() < k {
@@ -185,7 +186,7 @@ fn major_minor_split(
                 nv[i] += cov[i][j] * v[j];
             }
         }
-        let n = mandate_core::math::sqrt(nv.iter().map(|x| x * x).sum::<f64>()).max(1e-12);
+        let n = mandate_core::math::sqrt(nv.iter().map(|x| x * x).sum::<f64>()).pmax(1e-12);
         for i in 0..na {
             v[i] = nv[i] / n;
         }
@@ -195,7 +196,7 @@ fn major_minor_split(
         .enumerate()
         .map(|(i, s)| ((0..na).map(|a| (s.x[a] - mean[a]) * v[a]).sum(), i))
         .collect();
-    proj.sort_by(|a, b| a.0.total_cmp(&b.0));
+    proj.sort_by(|a, b| a.0.pcmp(&b.0));
     let mut acc = 0.0;
     let mut side = vec![0usize; samples.len()];
     for (_, i) in &proj {
@@ -214,9 +215,9 @@ fn major_minor_split(
             }
         }
         for x in c.iter_mut() {
-            *x /= w.max(1e-12);
+            *x /= w.pmax(1e-12);
         }
-        (c, w / wsum.max(1e-12))
+        (c, w / wsum.pmax(1e-12))
     };
     let mut out = vec![centre(&|i| side[i] == 0), centre(&|i| side[i] == 1)];
     // Minor parties: the tail of the next cross-cutting cleavage (principal
@@ -241,7 +242,7 @@ fn major_minor_split(
                     nu[i] -= d * a[i];
                 }
             }
-            let n = mandate_core::math::sqrt(nu.iter().map(|x| x * x).sum::<f64>()).max(1e-12);
+            let n = mandate_core::math::sqrt(nu.iter().map(|x| x * x).sum::<f64>()).pmax(1e-12);
             for i in 0..na {
                 u[i] = nu[i] / n;
             }
@@ -257,7 +258,7 @@ fn major_minor_split(
                 )
             })
             .collect();
-        tail.sort_by(|a, b| b.0.total_cmp(&a.0));
+        tail.sort_by(|a, b| b.0.pcmp(&a.0));
         let mut chosen = vec![false; samples.len()];
         let mut got = 0.0;
         for (_, i) in &tail {
@@ -301,7 +302,7 @@ fn party_name(
     dims.sort_by(|a, b| {
         (platform[*b] - mean[*b])
             .abs()
-            .total_cmp(&(platform[*a] - mean[*a]).abs())
+            .pcmp(&(platform[*a] - mean[*a]).abs())
     });
     for a in dims {
         let Some(words) = params
@@ -352,12 +353,12 @@ pub fn attachment(attitudes: &[f32], parties: &[Party], attached: f64, sharpness
             -sharpness * d
         })
         .collect();
-    let max = scores.iter().cloned().fold(f64::MIN, f64::max);
+    let max = scores.iter().cloned().fold(f64::MIN, f64::pmax);
     let exps: Vec<f64> = scores
         .iter()
         .map(|s| mandate_core::math::exp(s - max))
         .collect();
-    let sum: f64 = exps.iter().sum::<f64>().max(1e-12);
+    let sum: f64 = exps.iter().sum::<f64>().pmax(1e-12);
     exps.iter().map(|e| (attached * e / sum) as f32).collect()
 }
 
@@ -376,6 +377,6 @@ pub fn nearest_party(attitudes: &[f32], parties: &[Party]) -> Option<PartyId> {
                 .sum();
             (p.id, d)
         })
-        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .min_by(|a, b| a.1.pcmp(&b.1))
         .map(|(id, _)| id)
 }

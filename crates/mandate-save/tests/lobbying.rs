@@ -8,6 +8,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use mandate_save::{RunMode, SaveRequest, decode, encode};
 use mandate_sim::actions::PlayerCommand;
 use mandate_sim::actions::lobbying::{self, Argument};
@@ -453,7 +454,7 @@ fn script(e: &mut Engine, bill: u32, turns: usize) {
             let best = lobbying::arguments(e.state(), e.content(), person)
                 .into_iter()
                 .filter(|p| p.policy == bill)
-                .max_by(|a, b| a.odds.total_cmp(&b.odds).then(b.argument.cmp(&a.argument)));
+                .max_by(|a, b| a.odds.pcmp(&b.odds).then(b.argument.cmp(&a.argument)));
             if let Some(p) = best {
                 let _ = argue(e, person, bill, p.argument);
             }

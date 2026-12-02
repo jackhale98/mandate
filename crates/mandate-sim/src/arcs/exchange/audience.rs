@@ -22,6 +22,7 @@ use mandate_content::exchange::{
     MoveKind, OF_HERE, OF_RACE,
 };
 use mandate_content::knowledge::Level;
+use mandate_core::math::PortableFloat;
 
 /// A scene shows at most this many groups.
 pub const MAX_GROUPS: usize = 5;
@@ -305,7 +306,7 @@ fn source(
     let max = usize::from(a.max.unwrap_or(MAX_GROUPS as u8)).clamp(1, MAX_GROUPS);
     if out.len() > max && a.from.crowd() && max >= 2 {
         let mut order: Vec<usize> = (0..out.len()).collect();
-        order.sort_by(|x, y| out[*y].1.total_cmp(&out[*x].1).then(x.cmp(y)));
+        order.sort_by(|x, y| out[*y].1.pcmp(&out[*x].1).then(x.cmp(y)));
         let keep: Vec<usize> = {
             let mut k = order[..max - 1].to_vec();
             k.sort_unstable();
@@ -465,7 +466,7 @@ pub fn worries(v: &View<'_>, g: &Group, by: Worry) -> Vec<(usize, f64)> {
                 Some((i, level * (1.0 + 0.5 * lean.clamp(-1.0, 1.0))))
             })
             .collect();
-        out.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+        out.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
         return out;
     }
     concerns::ranked(

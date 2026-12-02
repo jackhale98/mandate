@@ -51,6 +51,7 @@ use mandate_content::conversation::{
     AboutKind, LeadToDef, TalkCost, TalkEffectDef, TalkMechanic, TopicDef,
 };
 use mandate_content::{ContentBundle, ContentKey, TierKey};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, sigmoid};
 use mandate_core::{SimDate, Stream};
 use serde::{Deserialize, Serialize};
@@ -192,7 +193,7 @@ fn pay(state: &mut State, content: &ContentBundle, late_night: bool) {
     };
     if late_night {
         pl.late_night_used = true;
-        pl.tracks.health = (pl.tracks.health - health).max(0.0);
+        pl.tracks.health = (pl.tracks.health - health).pmax(0.0);
         return;
     }
     match content.talk.cost {
