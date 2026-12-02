@@ -199,6 +199,9 @@ fn state_shape_matches_format_version() {
     // v39 -> v40: term pacing (STAGED_ARCS corrections 30 to 33). The arcs
     // gained `waiting` (stories waiting out their stagger; absent while
     // none waits). Migration: `arc_waits` (nothing to carry).
+    // v40 -> v41: audit fixes 4 and 7. An office gained `party_terms` (the
+    // consecutive terms its holder's party has won; 0 in an older save,
+    // read as a first term). Migration: `party_terms` (nothing to carry).
     const EXPECTED: (u16, &str) = (40, "8fc14f94f20bf6ec");
     let c = content();
     let mut e = generate(

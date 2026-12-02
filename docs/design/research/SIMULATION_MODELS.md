@@ -27,6 +27,7 @@ DEC-028 already specifies per-cohort utility feeding a logit model. Refinements:
   - This makes the "moderate or firebrand?" choice depend on context, not on a fixed best answer, which matters for the "no dominant bot strategy" checkpoint.
 - **The awareness discount is multiplicative**, not additive. An unknown candidate's issue and valence terms shrink toward zero, so name recognition is a precondition for everything else. This matches the low-information findings.
 - **Party labels** carry weight only where the constitution prints them on the ballot. The local tier can then be configured as nonpartisan, which turns incumbency and awareness into the main cues: a natural curveball for constitution variants.
+- **As built (audit fix 7, 2026-12-02; `SIMULATION_AUDIT.md`, "After fixes 4 and 7"):** β's thresholds are set to the polarisation races actually see (the attitude SD across a constituency's cohorts runs from about 0.07 to 0.14; the old 0.2 to 0.45 was never reached, so β never left `beta_low`): `polarization_low` 0.08, `polarization_high` 0.13. β now spreads from 0.15 to 0.6 across races (median about 0.3), and a candidate who takes the voters' side intensely does better in a polarised ward than in a calm one.
 
 ## 2. Incumbency and retrospective voting
 
@@ -67,6 +68,12 @@ DEC-028 already specifies per-cohort utility feeding a logit model. Refinements:
   - *Services as delivered.* Besides the service gains of laws, approval reads the town's discretionary budget against the level its budget rule aims for (`service_budget`, 1 = need): a programme that crowds out the baseline costs everyone, and the services worry reads the same quantity (`service_shortfall`). Grievances, the tax and disruption costs are unchanged.
   - *What the audit then showed:* the dominant cost of an extra law is not its money but the floor time it takes, because a busy statute book (`npc.busy_laws`) keeps the NPC bill (usually a services law) that would otherwise pass. Service laws weigh 1.2 (was 2) so that one services law no longer outweighs every other kind of result.
 
+- **As built (audit fix 4, 2026-12-02; `SIMULATION_AUDIT.md`, "After fixes 4 and 7"): control can change hands.**
+  - *Time for a change.* Each office counts the consecutive terms its holder's party has won (`OfficeHolder::party_terms`). In a race for an office, the party's candidate pays `change_per_term` a term beyond `change_grace_terms`, at most `change_cap_terms` terms' worth, from every voter in proportion to how little they are attached to that party. Election night names it as its own factor ("Time for a change"); seats have none.
+  - *A credible challenger.* The governing party's weakness (its approval against the nation's, its terms beyond the grace; `vote.challenger`) makes another party's ambitious member likelier to stand for the office (a known name: an officeholder's awareness) and its fresh recruit better (oratory and integrity). Incumbency still emerges from awareness and the record, as above; what changed is who stands against it.
+  - *The outgoing holder's scandal* follows their party's nominee when they do not run (`governing_party_record` of it, in candidate quality).
+  - *The player's part.* Their coattails: in a race for an office they are not in, their party's nominee gains `coattail_weight` × each cohort's awareness × approval of the player (a disliked player costs the ticket). Their canvassing reaches that nominee too, at `campaign.ticket_share` of a contact.
+
 ## 3. Party identification
 
 ### Findings
@@ -81,6 +88,7 @@ DEC-028 already specifies per-cohort utility feeding a logit model. Refinements:
   - a *mover share* (updates slowly from retrospective evaluations, roughly a 5–10% pull per year).
 - **Perception filter:** a cohort's partisans discount bad news about their own party's officeholders, for example a 30–50% reduction in retrospective blame.
 - **Results:** stable bases, swing voters who decide elections, and polarisation that makes blame stick less. These are known dynamics, and they are cheap to compute.
+- **As built (audit fixes 4 and 7, 2026-12-02):** the filter discounts a negative record by `partisan_discount` × the cohort's attachment to the candidate's party (÷ 0.7); since fix 1 removed the record's hidden `× 0.1` it is a live term (switched off, re-election when running moves 2.2 points and about a fifth of races go another way over ten years). The mover share's credit or blame for the party running the town hall is judged against the nation's approval, not ½: an ordinary year earns it nothing (before, a country contented above ½ fed every governing party's attachment every year).
 
 ## 4. Turnout
 
@@ -97,6 +105,7 @@ DEC-028 already specifies per-cohort utility feeding a logit model. Refinements:
 - Cohort turnout propensity = **duty** (age and trust) + **resources** (class) + **habit** (last turnout, decaying) + **election importance** (tier, and whether it is concurrent) − **cost** (weather and hazard events, distance) + **mobilisation** (canvassing, organisation).
 - Closeness gets only a small weight.
 - The constitution data gains an "election timing" field (concurrent or standalone), which changes local turnout and therefore incumbency.
+- **As built (audit fix 7, 2026-12-02): duty from trust.** A cohort's propensity scales by 1 + `turnout.trust_duty` × (its trust in the town hall − `trust_mid`). Trust moves each month `opinion.trust.rate` of the way toward its class's base + `record` × (its approval of the town hall − the nation's) − `scandal` × the town's scandals (the trust worry's indicator). Cost and closeness are still not modelled.
 
 ## 5. Campaign effects
 

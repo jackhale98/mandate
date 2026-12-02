@@ -3190,6 +3190,11 @@
         "persuasion_per_canvass": {
           "format": "double",
           "type": "number"
+        },
+        "ticket_share": {
+          "description": "The player campaigns for the ticket (audit fix 4): their contact in\na neighbourhood also reaches their party's nominee for an office\nthere, at this share, when the player is not a candidate for it.",
+          "format": "double",
+          "type": "number"
         }
       },
       "required": [
@@ -3204,7 +3209,8 @@
         "npc_effort_base",
         "contact_memory",
         "ad_saturation",
-        "ad_persuasion_share"
+        "ad_persuasion_share",
+        "ticket_share"
       ],
       "type": "object"
     },
@@ -3745,6 +3751,35 @@
           "type": "object"
         }
       ]
+    },
+    "ChallengerParams": {
+      "additionalProperties": false,
+      "description": "A credible challenger appears when the governing party is weak (audit\nfix 4). Its weakness `w` (0..1) = `record_scale` × (the nation's\napproval of local government − the jurisdiction's) + `per_term` × its\nconsecutive terms beyond `change_grace_terms`, clamped. Then an\nambitious member of another party runs for the office with chance\n`member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and\na fresh recruit's oratory and integrity move `quality` × w of the way to 1.",
+      "properties": {
+        "member_runs": {
+          "format": "double",
+          "type": "number"
+        },
+        "per_term": {
+          "format": "double",
+          "type": "number"
+        },
+        "quality": {
+          "format": "double",
+          "type": "number"
+        },
+        "record_scale": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "record_scale",
+        "per_term",
+        "member_runs",
+        "quality"
+      ],
+      "type": "object"
     },
     "ChanceParams": {
       "additionalProperties": false,
@@ -16999,6 +17034,10 @@
           "description": "Weight of a bill or law's anticipated reaction per unit of awareness.",
           "format": "double",
           "type": "number"
+        },
+        "trust": {
+          "$ref": "#/$defs/TrustParams",
+          "description": "Trust in the town hall (audit fix 7)."
         }
       },
       "required": [
@@ -17008,7 +17047,8 @@
         "gov_approval_rate",
         "player_approval_rate",
         "player_reaction_scale",
-        "local_concerns"
+        "local_concerns",
+        "trust"
       ],
       "type": "object"
     },
@@ -17373,7 +17413,7 @@
           "type": "array"
         },
         "governing_credit": {
-          "description": "Credit or blame for the party running the town hall: attachment to it\nscales by 1 + (approval − 0.5) × this.",
+          "description": "Credit or blame for the party running the town hall: attachment to it\nscales by 1 + (approval − the nation's mean approval) × this (audit\nfix 4: an ordinary year earns the governing party nothing).",
           "format": "double",
           "type": "number"
         },
@@ -22905,6 +22945,41 @@
       ],
       "type": "object"
     },
+    "TrustParams": {
+      "additionalProperties": false,
+      "description": "A cohort's trust in the town hall (0..1; audit fix 7) moves each month\n`rate` of the way toward its class's `base` + `record` × (its approval\nof local government − the nation's mean) − `scandal` × the town's\nscandals (`concerns::scandals`, the trust worry's indicator). Turnout\nreads it as duty (`politics.turnout.trust_duty`).",
+      "properties": {
+        "base": {
+          "description": "By income class, low to high.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "rate": {
+          "format": "double",
+          "type": "number"
+        },
+        "record": {
+          "format": "double",
+          "type": "number"
+        },
+        "scandal": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rate",
+        "base",
+        "record",
+        "scandal"
+      ],
+      "type": "object"
+    },
     "Tuning": {
       "additionalProperties": false,
       "description": "Data-driven tuning parameters (REQ-005).",
@@ -23029,6 +23104,15 @@
           "description": "Turnout multiplier for a standalone local election.",
           "format": "double",
           "type": "number"
+        },
+        "trust_duty": {
+          "description": "Duty (audit fix 7): a cohort's propensity scales by 1 +\n`trust_duty` × (its trust in the town hall − `trust_mid`); those who\nthink \"they are all the same\" stay at home.",
+          "format": "double",
+          "type": "number"
+        },
+        "trust_mid": {
+          "format": "double",
+          "type": "number"
         }
       },
       "required": [
@@ -23037,7 +23121,9 @@
         "habit",
         "mobilisation_max",
         "habit_base",
-        "habit_propensity"
+        "habit_propensity",
+        "trust_duty",
+        "trust_mid"
       ],
       "type": "object"
     },
@@ -23610,8 +23696,34 @@
           "format": "double",
           "type": "number"
         },
+        "challenger": {
+          "$ref": "#/$defs/ChallengerParams",
+          "description": "Who stands against a party that holds an office (audit fix 4)."
+        },
         "challenger_awareness": {
           "description": "Awareness of a fresh challenger before campaigning.",
+          "format": "double",
+          "type": "number"
+        },
+        "change_cap_terms": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "change_grace_terms": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "change_per_term": {
+          "description": "Time for a change (audit fix 4): in a race for an office, the\ncandidate of the party that holds it pays this much utility per\nconsecutive term the party has won beyond `change_grace_terms`, at\nmost `change_cap_terms` terms' worth, from every voter but in\nproportion to how little they are attached to that party.",
+          "format": "double",
+          "type": "number"
+        },
+        "coattail_weight": {
+          "description": "The player's coattails (audit fix 4): in a race for an office where\nthe player is not a candidate, their party's nominee gains this ×\neach cohort's awareness × approval of the player (negative when the\nplayer is disliked).",
           "format": "double",
           "type": "number"
         },
@@ -23814,7 +23926,12 @@
         "home_awareness_bonus",
         "awareness_cap",
         "awareness_known",
-        "awareness_beyond"
+        "awareness_beyond",
+        "change_per_term",
+        "change_grace_terms",
+        "change_cap_terms",
+        "coattail_weight",
+        "challenger"
       ],
       "type": "object"
     },

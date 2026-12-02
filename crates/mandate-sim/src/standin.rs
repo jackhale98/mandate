@@ -982,7 +982,8 @@ pub fn reluck(state: &mut State, luck: u64) {
 /// reports it: a fact and its Fluent key, never prose (DEC-054).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Fact {
-    /// `issues`, `party`, `valence`, `record`, `campaign`, `shock`.
+    /// `issues`, `party`, `valence`, `record`, `campaign`, `change` (an
+    /// office only), `shock`.
     pub factor: String,
     /// `factor-<factor>`.
     pub key: String,

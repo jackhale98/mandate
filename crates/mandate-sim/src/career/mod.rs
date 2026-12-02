@@ -56,7 +56,7 @@ pub struct RaceRating {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RatingFact {
     /// The vote model's factor (`issues`, `party`, `valence`, `record`,
-    /// `campaign`, `shock`).
+    /// `campaign`, `change` (an office only), `shock`).
     pub factor: String,
     pub margin_pm: i32,
 }
