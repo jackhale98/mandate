@@ -78,8 +78,11 @@ fn months(e: &mut Engine, n: u32) {
 const BUYER: &str = "arc.buyer";
 /// A small world whose home town has a closed works with investment
 /// gathered toward it (three quarters of a plant's size, and no more
-/// coming) from the start (the grader's seed 10).
-const BUYER_SEED: u64 = 10;
+/// coming) from the start, and no other works waiting in its region (the
+/// grader's seed 10 until audit fixes 4 and 7, 2026-12-02: the elections moved; of seeds 1 to 102, 27 and 31 raise the buyer
+/// but have a works waiting elsewhere in the region; 103 holds every
+/// buyer test).
+const BUYER_SEED: u64 = 103;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {
@@ -118,11 +121,11 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
     }
 }
 
-/// A small world (seed 3) where the draft offers the buyer in a town
-/// (town 16, the draft's second paper) whose region has another works
+/// A small world (seed 28; seed 3 and its town 16 until audit fixes 4 and 7, 2026-12-02: the elections moved) where the
+/// draft offers the buyer in a town (town 22) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (3, 16);
+const BUYER_FRAMED: (u64, u32) = (28, 22);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

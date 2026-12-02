@@ -26,9 +26,12 @@ use mandate_sim::world::Area;
 use mandate_testkit::{self as kit, pack, world};
 use std::sync::Arc;
 
-/// A small world whose draft offers the hall on the cuts list and the
-/// developer.
+/// A small world whose draft offers the hall on the cuts list (and the
+/// developer, until audit fixes 4 and 7 moved its elections, 2026-12-02).
 const SEED: u64 = 2;
+/// A small world whose draft offers the developer (seed 2 did before audit
+/// fixes 4 and 7; 15 is the first of seeds 1 to 30 that does now).
+const DEVELOPER_SEED: u64 = 15;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {
@@ -100,12 +103,12 @@ fn an_opening_is_still_on_offer_after_its_first_turns_unless_its_content_says_it
 #[test]
 fn the_developers_front_page_pictures_a_plot_in_its_neighbourhood() {
     let c = Arc::new(pack());
-    let base = world(&c, SEED);
+    let base = world(&c, DEVELOPER_SEED);
     let d = audition::audition(base.state(), &c, Params::for_state(base.state())).unwrap();
     let a = d
         .offered()
         .find(|a| a.candidate.template == "arc.developer")
-        .expect("seed 2 drafts the developer");
+        .unwrap_or_else(|| panic!("seed {DEVELOPER_SEED} drafts the developer"));
     let Some(Picture::Plot(hood)) = a.arrival.picture else {
         panic!("the developer pictures {:?}", a.arrival.picture);
     };

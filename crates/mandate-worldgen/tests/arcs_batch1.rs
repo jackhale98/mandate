@@ -270,8 +270,10 @@ fn the_developer_is_one_hash_twice_and_through_save_and_load() {
 
 const NEWCOMERS: &str = "arc.newcomers";
 /// A small world whose home town takes in more households in a year than
-/// it has empty homes for, within the wait (the grader's seed 4).
-const NEWCOMERS_SEED: u64 = 4;
+/// it has empty homes for, within the wait (the grader's seed 4 until
+/// audit fixes 4 and 7, 2026-12-02: the elections moved, where a member's homes law now answers the waits for the passive
+/// player; seed 2 is the first that holds every newcomers test).
+const NEWCOMERS_SEED: u64 = 2;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

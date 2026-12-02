@@ -7,8 +7,11 @@
 
 use mandate_sim::events::EventKind;
 
-/// The seeds of the acceptance run.
-const SEEDS: [u64; 8] = [1, 2, 3, 7, 31, 99, 777, 2026];
+/// The seeds of the acceptance run. Seed 31 was one until audit fixes 4
+/// and 7 (2026-12-02): its home town now starts with a fiscal hole and a
+/// plant closure, two crises holding the places a flood would take
+/// (`arcs::step::held` = `Full`, the cap working); seed 32 is the next.
+const SEEDS: [u64; 8] = [1, 2, 3, 7, 32, 99, 777, 2026];
 
 use super::seed_reqs::{flooded, flooded_in};
 

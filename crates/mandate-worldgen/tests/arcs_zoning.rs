@@ -27,8 +27,9 @@ use mandate_testkit::{
 const ZONING: &str = "arc.zoning";
 /// A small world whose home town has housing as its strongest worry from
 /// the start (measured on 2026-11-25 with the base pack; the grader's seed
-/// 2): the arc is raised in the first turns.
-const ZONING_SEED: u64 = 2;
+/// 2 until audit fixes 4 and 7, 2026-12-02: the elections moved; seed 9 is the first that holds every zoning test): the
+/// arc is raised in the first turns.
+const ZONING_SEED: u64 = 9;
 
 /// Turns enough for any path of the fight.
 const TURNS: u32 = 80;

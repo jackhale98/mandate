@@ -249,7 +249,9 @@ fn the_ladder_warns_in_order_and_names_the_bills() {
 /// says how.
 #[test]
 fn an_insolvent_town_is_taken_over_and_its_executive_removed() {
-    let mut e = strict_world(7);
+    // Seed 7 until audit fixes 4 and 7 (2026-12-02: the elections moved, and
+    // its office is contested before the takeover); 3 is the first after.
+    let mut e = strict_world(3);
     make_executive(&mut e);
     overspend(&mut e);
     // At the edge already, so the takeover comes before the post is next
