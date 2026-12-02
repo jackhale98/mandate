@@ -388,6 +388,7 @@
       "under_way": true
     }
   ],
+  "impact": [],
   "ending": {
     "id": "ending.stepped_away",
     "title_key": "ending-stepped_away",
@@ -462,6 +463,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.SJQQV.XZT",
-  "build": "0.1.0 · 0239e1d2"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.S1AUN.O4Y",
+  "build": "0.1.0 · aa3841a2"
 }

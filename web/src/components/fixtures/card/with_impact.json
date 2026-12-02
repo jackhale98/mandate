@@ -1,0 +1,163 @@
+{
+  "unfinished": true,
+  "name": "Aurel Stonewood",
+  "party": "New Dawn League",
+  "town": "Belenmouth",
+  "world": {
+    "size": "small",
+    "scenario_key": null,
+    "constitution_key": "constitution-federal_presidential"
+  },
+  "opening": {
+    "town": "Belenmouth",
+    "arc": null,
+    "months_ahead": 0,
+    "began": {
+      "day_number": 737300,
+      "year": 2020,
+      "month": 1,
+      "day": 1
+    },
+    "post": {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 8,
+        "name": "Belenmouth",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 4,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    },
+    "rating": null
+  },
+  "races": [],
+  "highest_post": {
+    "kind": "seat",
+    "id": "council",
+    "at": {
+      "kind": "municipality",
+      "tier": "local",
+      "id": 8,
+      "name": "Belenmouth",
+      "name_key": "jurisdiction-municipality"
+    },
+    "constituency_number": 4,
+    "label_key": "body-council",
+    "role_key": "role-councillor"
+  },
+  "days_served": 84,
+  "years_tenths": 2,
+  "decisions": [],
+  "arcs": [],
+  "impact": [
+    {
+      "kind": "homes",
+      "change": {
+        "key": "mark-homes-district",
+        "args": {
+          "count": "5",
+          "district": "Old Hill",
+          "policy_key": "policy-affordable-housing",
+          "town": "Belenmouth"
+        }
+      },
+      "cause": {
+        "key": "mark-by-sponsored",
+        "args": {
+          "policy_key": "policy-affordable-housing",
+          "town": "Belenmouth"
+        }
+      },
+      "law": 624,
+      "arc": null,
+      "hood": 102,
+      "count": 5,
+      "on": {
+        "day_number": 737300,
+        "year": 2020,
+        "month": 1,
+        "day": 1
+      }
+    }
+  ],
+  "ending": {
+    "id": "ending.stepped_away",
+    "title_key": "ending-stepped_away",
+    "text_key": "ending-stepped_away-text",
+    "tone": "neutral",
+    "date": {
+      "day_number": 737384,
+      "year": 2020,
+      "month": 3,
+      "day": 26
+    },
+    "facts": [
+      {
+        "fact": "years",
+        "label_key": "epilogue-fact-years",
+        "value": 0
+      },
+      {
+        "fact": "posts_held",
+        "label_key": "epilogue-fact-posts_held",
+        "value": 1
+      },
+      {
+        "fact": "elections_won",
+        "label_key": "epilogue-fact-elections_won",
+        "value": 0
+      },
+      {
+        "fact": "laws_passed",
+        "label_key": "epilogue-fact-laws_passed",
+        "value": 0
+      },
+      {
+        "fact": "decisions",
+        "label_key": "epilogue-fact-decisions",
+        "value": 0
+      }
+    ],
+    "args": {
+      "decisions": "0",
+      "elections_won": "0",
+      "laws_passed": "0",
+      "posts_held": "1",
+      "years": "0"
+    }
+  },
+  "ended_on": {
+    "day_number": 737384,
+    "year": 2020,
+    "month": 3,
+    "day": 26
+  },
+  "ended_posts": [
+    {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 8,
+        "name": "Belenmouth",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 4,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    }
+  ],
+  "figure": {
+    "rated": 0,
+    "wins": 0,
+    "expected_pm": 0,
+    "over_pm": 0
+  },
+  "code": null,
+  "build": "0.1.0 · aa3841a2"
+}
