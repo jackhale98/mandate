@@ -1,0 +1,494 @@
+//! Laws you can see in the street (M6 checklist, "The player's impact",
+//! item 3, "make it visible"): the town view carries the marks a town's laws
+//! leave on its neighbourhoods, drawn from the state they come from. Each
+//! kind of mark shows in the neighbourhood whose state the law changed, not
+//! in an untouched one, and goes when the state reverts (the law repealed,
+//! its money stopped, its works stalled). View only: nothing here changes
+//! what a law does.
+//!
+//! The laws are put on the statute book as the lab puts them (enacted at the
+//! start of a turn, then implemented, funded and ramped up by the engine
+//! itself); a test funds a programme in full where the town's budget room
+//! would leave it short, as the policy families' tests do.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+
+use mandate_protocol::{
+    CUE_GRANTS, CUE_HOMES, CUE_KEPT, CUE_RENT, CUE_WORKS_ABANDONED, CUE_WORKS_OPEN, CUE_WORKS_SITE,
+    CUE_WORKS_STALLED, LAW_CUES, MARK_GRANTS, MARK_HOMES, MARK_KEPT, MARK_RENT, MARK_WORKS,
+    TownLawMarkView, town_state_view, works_cue,
+};
+use mandate_sim::Engine;
+use mandate_sim::policy::works::{StallCause, WorksProject, WorksSite, WorksStage};
+use mandate_sim::policy::{Clause, EndReason, PolicyInstance, PolicyInstanceId, PolicyStatus};
+use mandate_sim::world::{NeighborhoodId, NeighborhoodKind};
+use mandate_testkit::{self as kit, no_arcs, world};
+use std::collections::BTreeMap;
+
+/// A small world whose home town has districts of several kinds (a core or
+/// inner one where shops trade, and a suburb, rural or industrial one with
+/// no hotel, where they do not lean).
+const SEED: u64 = 3;
+/// Turns a test waits for a law to come into force and deliver.
+const WAIT: u32 = 12;
+
+fn game() -> Engine {
+    world(&no_arcs(), SEED)
+}
+
+/// The home town's law marks by neighbourhood (only those with any).
+fn marks(e: &Engine) -> BTreeMap<u32, Vec<TownLawMarkView>> {
+    town_state_view(e, kit::home(e).0)
+        .unwrap()
+        .neighborhoods
+        .into_iter()
+        .filter_map(|h| h.marks.map(|m| (h.id, m)))
+        .collect()
+}
+
+/// The neighbourhoods with a mark of a kind.
+fn with(e: &Engine, kind: &str) -> Vec<u32> {
+    marks(e)
+        .into_iter()
+        .filter(|(_, m)| m.iter().any(|x| x.kind == kind))
+        .map(|(h, _)| h)
+        .collect()
+}
+
+fn mark_of(e: &Engine, hood: NeighborhoodId, kind: &str) -> Option<TownLawMarkView> {
+    marks(e)
+        .remove(&hood.0)
+        .and_then(|v| v.into_iter().find(|m| m.kind == kind))
+}
+
+fn hoods(e: &Engine) -> Vec<(NeighborhoodId, NeighborhoodKind)> {
+    let st = e.state();
+    st.world.municipalities[kit::home(e).index()]
+        .neighborhoods
+        .iter()
+        .map(|h| (*h, st.world.neighborhoods[h.index()].kind))
+        .collect()
+}
+
+/// A district of one of the kinds, else panic.
+fn hood_of(e: &Engine, kinds: &[NeighborhoodKind]) -> NeighborhoodId {
+    hoods(e)
+        .into_iter()
+        .find(|(_, k)| kinds.contains(k))
+        .map(|(h, _)| h)
+        .unwrap_or_else(|| panic!("no district of {kinds:?} in seed {SEED}: {:?}", hoods(e)))
+}
+
+/// Enact a law of the home town now (the engine implements and funds it).
+fn law(
+    e: &mut Engine,
+    template: &str,
+    params: &[(&str, f64)],
+    area: Option<NeighborhoodId>,
+) -> PolicyInstanceId {
+    let town = kit::home(e);
+    let mut id = PolicyInstanceId(0);
+    e.setup(|st| {
+        id = st.policy.ids.alloc();
+        let date = st.calendar.date;
+        st.policy.instances.push(PolicyInstance {
+            id,
+            template: template.into(),
+            tier: mandate_content::TierKey::Local,
+            jurisdiction: town.0,
+            sponsor: None,
+            params: params.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
+            clauses: area
+                .map(|h| {
+                    vec![Clause::Area {
+                        neighborhoods: vec![h],
+                    }]
+                })
+                .unwrap_or_default(),
+            status: PolicyStatus::Enacted,
+            stage: 1,
+            next_stage_on: None,
+            votes: Vec::new(),
+            introduced_on: Some(date),
+            enacted_on: Some(date),
+            progress: 0.0,
+            awareness: 0.1,
+            end_reason: None,
+            cause: None,
+            ledger: Default::default(),
+            family: None,
+            estimate: None,
+        });
+    });
+    id
+}
+
+/// Fund a law in full once the town has appropriated for it.
+fn fund(e: &mut Engine, id: PolicyInstanceId) {
+    e.setup(|st| {
+        if let Some(a) = st.finance.appropriations.get_mut(&id.0) {
+            a.funded_share = 1.0;
+        }
+    });
+}
+
+fn repeal(e: &mut Engine, id: PolicyInstanceId) {
+    e.setup(|st| {
+        let p = st.policy.get_mut(id).unwrap();
+        p.status = PolicyStatus::Ended;
+        p.end_reason = Some(EndReason::Repealed);
+    });
+}
+
+/// End turns, funding the law, until `hit` holds (at most `turns`).
+fn until(e: &mut Engine, id: PolicyInstanceId, turns: u32, hit: impl Fn(&Engine) -> bool) -> bool {
+    for _ in 0..turns {
+        kit::end_turn(e);
+        fund(e, id);
+        if hit(e) {
+            return true;
+        }
+    }
+    false
+}
+
+#[test]
+fn every_cue_is_one_the_art_kit_names() {
+    // The art kit's list (`LAW_CUES` in tools/pixelkit/art/mandate/faultCues.ts)
+    // is kept equal to this one by the web's dressing test.
+    let mut seen: Vec<&str> = LAW_CUES.to_vec();
+    seen.sort_unstable();
+    seen.dedup();
+    assert_eq!(seen.len(), LAW_CUES.len());
+    assert!(LAW_CUES.iter().all(|c| c.starts_with("law_")));
+    for stage in [
+        WorksStage::Building,
+        WorksStage::Open {
+            since: mandate_core::SimDate(0),
+        },
+        WorksStage::Stalled {
+            since: mandate_core::SimDate(0),
+            cause: StallCause::Repealed,
+        },
+        WorksStage::Abandoned {
+            since: mandate_core::SimDate(0),
+            cause: StallCause::FundingCut,
+        },
+    ] {
+        assert!(LAW_CUES.contains(&works_cue(&stage).unwrap()));
+    }
+    assert_eq!(works_cue(&WorksStage::Approved), None);
+}
+
+#[test]
+fn the_street_as_play_begins_is_the_baseline() {
+    // Seed 3's town has laws in force from the years before play (parks,
+    // grants): they are part of the street the player first walks.
+    let mut e = game();
+    let began = mandate_sim::environment::play_began(&e.state().meta, e.content());
+    let town = kit::home(&e).0;
+    let before = e
+        .state()
+        .policy
+        .in_municipality(town)
+        .filter(|p| p.status == PolicyStatus::InEffect && p.enacted_on.is_some_and(|d| d < began))
+        .count();
+    assert!(before > 0, "seed {SEED} has laws from before play");
+    assert!(marks(&e).is_empty(), "{:?}", marks(&e));
+    for _ in 0..3 {
+        kit::end_turn(&mut e);
+    }
+    // Any mark a law passed since leaves names a law in force (or its works).
+    for m in marks(&e).values().flatten() {
+        let p = e.state().policy.get(PolicyInstanceId(m.law)).unwrap();
+        assert!(p.enacted_on.is_some_and(|d| d >= began), "{m:?}");
+        assert!(
+            m.kind == MARK_WORKS || p.status == PolicyStatus::InEffect,
+            "{m:?}"
+        );
+    }
+}
+
+#[test]
+fn a_homes_programme_shows_building_sites_where_it_builds_while_it_delivers() {
+    let mut e = game();
+    let here = hood_of(
+        &e,
+        &[
+            NeighborhoodKind::Inner,
+            NeighborhoodKind::Suburb,
+            NeighborhoodKind::Core,
+        ],
+    );
+    let id = law(
+        &mut e,
+        "policy.affordable_housing",
+        &[("units", 300.0)],
+        Some(here),
+    );
+    assert!(
+        until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_HOMES).is_some()),
+        "the programme's sites show once it delivers"
+    );
+    let m = mark_of(&e, here, MARK_HOMES).unwrap();
+    assert_eq!(m.cue, CUE_HOMES);
+    assert_eq!(m.law, id.0);
+    assert!((1..=4).contains(&m.count), "{m:?}");
+    assert_eq!(with(&e, MARK_HOMES), vec![here.0], "only where it builds");
+    // More homes a year, more sites (once ramped up).
+    until(&mut e, id, WAIT, |e| {
+        e.state().policy.get(id).unwrap().progress >= 1.0
+    });
+    let full = mark_of(&e, here, MARK_HOMES).unwrap().count;
+    assert_eq!(full, 2, "300 homes a year: two sites");
+    // Its money stopped: the sites go.
+    e.setup(|st| {
+        st.finance
+            .appropriations
+            .get_mut(&id.0)
+            .unwrap()
+            .funded_share = 0.0
+    });
+    assert!(
+        mark_of(&e, here, MARK_HOMES).is_none(),
+        "unfunded, nothing is built"
+    );
+    fund(&mut e, id);
+    assert!(mark_of(&e, here, MARK_HOMES).is_some());
+    // Repealed: gone.
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_HOMES).is_empty(), "{:?}", marks(&e));
+}
+
+#[test]
+fn a_homes_programme_with_no_area_builds_in_one_district_for_its_life() {
+    let mut e = game();
+    let id = law(
+        &mut e,
+        "policy.affordable_housing",
+        &[("units", 2000.0)],
+        None,
+    );
+    assert!(until(&mut e, id, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
+    let at = with(&e, MARK_HOMES);
+    assert_eq!(at.len(), 1, "one district: {at:?}");
+    let kind = e.state().world.neighborhoods[at[0] as usize].kind;
+    assert_ne!(
+        kind,
+        NeighborhoodKind::Industrial,
+        "homes go where people live"
+    );
+    for _ in 0..4 {
+        kit::end_turn(&mut e);
+        fund(&mut e, id);
+        assert_eq!(with(&e, MARK_HOMES), at, "the pick never moves");
+    }
+    // The same world, again: the same district.
+    let mut f = game();
+    let id2 = law(
+        &mut f,
+        "policy.affordable_housing",
+        &[("units", 2000.0)],
+        None,
+    );
+    assert_eq!(id, id2);
+    assert!(until(&mut f, id2, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
+    assert_eq!(with(&f, MARK_HOMES), at);
+}
+
+#[test]
+fn a_rent_cap_posts_notices_where_it_is_in_force() {
+    // In its own area: notices there, none elsewhere.
+    let mut e = game();
+    let here = hoods(&e)[0].0;
+    let id = law(
+        &mut e,
+        "policy.emergency_rent",
+        &[("relief", 400.0), ("freeze", 1.0)],
+        Some(here),
+    );
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_RENT).is_some()));
+    let m = mark_of(&e, here, MARK_RENT).unwrap();
+    assert_eq!((m.cue.as_str(), m.count), (CUE_RENT, 2));
+    assert_eq!(with(&e, MARK_RENT), vec![here.0]);
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_RENT).is_empty());
+
+    // Town-wide: a notice in every district. No cap (freeze 0): none.
+    let mut f = game();
+    let id = law(
+        &mut f,
+        "policy.emergency_rent",
+        &[("relief", 400.0), ("freeze", 1.0)],
+        None,
+    );
+    assert!(until(&mut f, id, WAIT, |e| !with(e, MARK_RENT).is_empty()));
+    let all: Vec<u32> = hoods(&f).iter().map(|(h, _)| h.0).collect();
+    assert_eq!(with(&f, MARK_RENT), all);
+    let mut g = game();
+    let id = law(
+        &mut g,
+        "policy.emergency_rent",
+        &[("relief", 400.0), ("freeze", 0.0)],
+        None,
+    );
+    until(&mut g, id, 6, |_| false);
+    assert_eq!(
+        g.state().policy.get(id).unwrap().status,
+        PolicyStatus::InEffect
+    );
+    assert!(
+        with(&g, MARK_RENT).is_empty(),
+        "relief alone leaves no notice"
+    );
+}
+
+#[test]
+fn business_grants_dress_shop_fronts_where_the_trade_leans() {
+    let mut e = game();
+    let shops = hood_of(&e, &[NeighborhoodKind::Core, NeighborhoodKind::Inner]);
+    let id = law(
+        &mut e,
+        "policy.small_business_grants",
+        &[("pct", 3.0)],
+        None,
+    );
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, shops, MARK_GRANTS)
+        .is_some()));
+    let m = mark_of(&e, shops, MARK_GRANTS).unwrap();
+    assert_eq!(m.cue, CUE_GRANTS);
+    assert!((1..=3).contains(&m.count));
+    // A district whose kind no trade leans to and with no hotel shows none.
+    let st = e.state();
+    let quiet: Vec<NeighborhoodId> = hoods(&e)
+        .into_iter()
+        .filter(|(h, k)| {
+            matches!(
+                k,
+                NeighborhoodKind::Suburb | NeighborhoodKind::Industrial | NeighborhoodKind::Rural
+            ) && !st
+                .world
+                .places
+                .iter()
+                .any(|p| p.neighborhood == *h && p.kind.key() == "hotel")
+        })
+        .map(|(h, _)| h)
+        .collect();
+    assert!(
+        !quiet.is_empty(),
+        "seed {SEED} has a district where shops do not lean"
+    );
+    for h in &quiet {
+        assert!(mark_of(&e, *h, MARK_GRANTS).is_none(), "{h:?}");
+    }
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_GRANTS).is_empty());
+}
+
+#[test]
+fn parks_spending_keeps_the_greens_it_pays_for() {
+    let mut e = game();
+    let here = hoods(&e)[1].0;
+    let id = law(&mut e, "policy.parks", &[("level", 2.0)], Some(here));
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_KEPT).is_some()));
+    let m = mark_of(&e, here, MARK_KEPT).unwrap();
+    assert_eq!(m.cue, CUE_KEPT);
+    let spot = m.spot.unwrap();
+    assert_eq!(spot.kind, "green");
+    // After every green slot a fault kind uses.
+    let faults = e
+        .content()
+        .upkeep
+        .faults
+        .iter()
+        .filter(|f| f.spot.kind.key() == "green")
+        .map(|f| u32::from(f.spot.slots))
+        .max()
+        .unwrap();
+    assert_eq!(spot.slot, faults);
+    assert_eq!(with(&e, MARK_KEPT), vec![here.0]);
+    repeal(&mut e, id);
+    kit::end_turn(&mut e);
+    assert!(with(&e, MARK_KEPT).is_empty());
+}
+
+/// A works project of a law, as a family's bill approves one (DEC-099).
+fn works(e: &mut Engine, policy: PolicyInstanceId, hood: NeighborhoodId, months: u16) {
+    let town = kit::home(e);
+    e.setup(|st| {
+        let id = st.policy.works.ids.alloc();
+        let date = st.calendar.date;
+        st.policy.works.projects.push(WorksProject {
+            id,
+            kind: "park".into(),
+            policy,
+            family: "family.park".into(),
+            at: mandate_sim::world::Jurisdiction::town(town),
+            site: WorksSite::Neighborhood { hood },
+            hood,
+            sponsor: None,
+            approved: date,
+            months,
+            contractor_risk: 0.0,
+            progress: 0.0,
+            condition: 1.0,
+            stage: WorksStage::Approved,
+            unfunded_months: 0,
+        });
+    });
+}
+
+fn works_cue_in(e: &Engine, hood: NeighborhoodId) -> Option<String> {
+    mark_of(e, hood, MARK_WORKS).map(|m| m.cue)
+}
+
+#[test]
+fn works_show_their_stage_where_they_stand() {
+    // A park being built, then open; its law's own service shows the works,
+    // not planters.
+    let mut e = game();
+    let here = hoods(&e)[0].0;
+    let id = law(&mut e, "policy.parks", &[("level", 1.0)], Some(here));
+    works(&mut e, id, here, 3);
+    assert_eq!(
+        works_cue_in(&e, here),
+        None,
+        "approved: nothing on the ground yet"
+    );
+    assert!(until(&mut e, id, WAIT, |e| works_cue_in(e, here)
+        .as_deref()
+        == Some(CUE_WORKS_SITE)));
+    let m = mark_of(&e, here, MARK_WORKS).unwrap();
+    assert_eq!(m.spot.as_ref().unwrap().kind, "green");
+    assert!(
+        mark_of(&e, here, MARK_KEPT).is_none(),
+        "a law that builds shows its works"
+    );
+    let others: Vec<u32> = with(&e, MARK_WORKS);
+    assert_eq!(others, vec![here.0], "only where it stands");
+    assert!(until(&mut e, id, 3 * WAIT, |e| works_cue_in(e, here)
+        .as_deref()
+        == Some(CUE_WORKS_OPEN)));
+
+    // Another, its law repealed while it is building: stalled, then (given
+    // up) abandoned.
+    let mut f = game();
+    let there = hoods(&f)[0].0;
+    let id = law(&mut f, "policy.parks", &[("level", 1.0)], Some(there));
+    works(&mut f, id, there, 24);
+    assert!(until(&mut f, id, WAIT, |e| works_cue_in(e, there)
+        .as_deref()
+        == Some(CUE_WORKS_SITE)));
+    repeal(&mut f, id);
+    assert!(until(&mut f, id, WAIT, |e| works_cue_in(e, there)
+        .as_deref()
+        == Some(CUE_WORKS_STALLED)));
+    let abandon = f.content().policy_family_params.works.abandon_after_months as u32;
+    assert!(until(&mut f, id, 6 * (abandon + 2), |e| works_cue_in(
+        e, there
+    )
+    .as_deref()
+        == Some(CUE_WORKS_ABANDONED)));
+}
