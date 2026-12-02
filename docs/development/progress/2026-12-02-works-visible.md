@@ -52,3 +52,5 @@ In the browser (iPhone 13, seed 333): turn 9, the flood wall approved in the tow
 - A flood wall's site is the longest straight run of bank in its neighbourhood, not the stretch the flood reached (the engine keeps flood damage by neighbourhood, not by cell).
 - The kind-to-form table lives in the protocol; a `form` on the family's `works` clause in content would let the content say it.
 - Transit is marked by its line (a law whose own line is infrastructure); a per-stop or per-route state in the engine would let the timetable stand only at stops a route serves.
+
+**After merging with housing by neighbourhood (2026-12-02).** The worlds moved and seed 333 no longer qualifies for `works_site_at_home_early` (nor do the 64 seeds after it that `seeds refresh` tries). Over seeds 1–1500, 25 qualify; the first after 333 is 455 (a flood wall's site at turn 9), now the cached seed.
