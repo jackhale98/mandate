@@ -32,6 +32,7 @@ interface Probes {
         setStanding(people: readonly { key: string; variant: number }[]): void;
       };
       wake(): void;
+      walkedByKeys: boolean;
     };
   } | null;
 }
@@ -59,6 +60,49 @@ const tabToStreet = async (page: Page) => {
   await page.keyboard.press("Tab");
   await expect(street(page)).toBeFocused();
 };
+
+/** A border between two neighbourhoods on an open row: two cells of one (`from`, from `at`), then two of the other (`to`). */
+const findBorder = async (page: Page) => {
+  const border = await page.evaluate(() => {
+    const v = (window as unknown as Probes).__townStreet?.view;
+    if (!v) return null;
+    const { width: W, district, districts } = v.map;
+    const cost = v.scene.grid.cost;
+    const hood = (i: number) => districts[district[i] ?? -1]?.id ?? null;
+    const open = (i: number) => (cost[i] ?? 0) > 0;
+    for (let i = 0; i < cost.length - 4; i++) {
+      if (i % W > W - 5 || [0, 1, 2, 3].some((k) => !open(i + k))) continue;
+      const a = hood(i);
+      const b = hood(i + 2);
+      if (a !== null && b !== null && a !== b && hood(i + 1) === a && hood(i + 3) === b) return { at: i, from: a, to: b };
+    }
+    return null;
+  });
+  expect(border).not.toBeNull();
+  return border as { at: number; from: number; to: number };
+};
+
+/** Hold ArrowRight from `cell` until the player is two cells on (checked every frame in the page, so the walk does not run on). */
+const walkRightPast = async (page: Page, cell: number) => {
+  await page.keyboard.down("ArrowRight");
+  await page.waitForFunction((c) => ((window as unknown as Probes).__townStreet?.view.scene.playerCell ?? 0) >= c + 2, cell, { timeout: 5000 });
+  await page.keyboard.up("ArrowRight");
+};
+
+/** The street has sent the engine where a walk by the keys came to rest (it clears `walkedByKeys` when it does). */
+const restMoveSent = (page: Page) =>
+  page.waitForFunction(() => (window as unknown as Probes).__townStreet?.view.walkedByKeys === false, null, { timeout: 10_000 });
+
+/** Wait (per frame, in the page) until the player is `tiles` from `from`. */
+const walkedFrom = (page: Page, from: { x: number; y: number }, tiles: number) =>
+  page.waitForFunction(
+    ([x, y, d]) => {
+      const p = (window as unknown as Probes).__townStreet?.view.scene.player;
+      return !!p && Math.hypot(p.x - x, p.y - y) > d;
+    },
+    [from.x, from.y, tiles] as const,
+    { timeout: 5000 },
+  );
 
 /** Stand the player at a cell (the probe), as if they had walked there. */
 const standAt = (page: Page, cell: number) =>
@@ -88,20 +132,23 @@ test("the street is in the Tab order, named for keyboard users, with a focus rin
 test("held arrows walk the player; the camera follows and the zone label changes across a border", async ({ page }) => {
   await start(page, "4242");
   await tabToStreet(page);
-  // From the start (at home), at least one way is open.
-  let moved = false;
-  for (const key of ["ArrowDown", "ArrowRight", "ArrowLeft", "ArrowUp"]) {
-    const a = await player(page);
-    await page.keyboard.down(key);
-    await page.waitForTimeout(400);
-    await page.keyboard.up(key);
-    const b = await player(page);
-    if (Math.hypot(b.x - a.x, b.y - a.y) > 0.5) {
-      moved = true;
-      break;
-    }
-  }
-  expect(moved).toBe(true);
+  // From the start (at home), at least one way is open: hold its key until the player has walked half a tile. A held
+  // key walks by the frames' time, so the hold ends on the walk, not on the clock (a slow machine draws fewer frames).
+  const way = await page.evaluate((keys) => {
+    const v = (window as unknown as Probes).__townStreet?.view;
+    if (!v) return null;
+    const W = v.map.width;
+    const cost = v.scene.grid.cost;
+    const c = v.scene.playerCell;
+    const [x, y] = [c % W, Math.floor(c / W)];
+    const k = keys.find(([, dx, dy]) => x + dx >= 0 && x + dx < W && y + dy >= 0 && (cost[(y + dy) * W + x + dx] ?? 0) > 0);
+    return k ? k[0] : null;
+  }, [["ArrowDown", 0, 1], ["ArrowRight", 1, 0], ["ArrowLeft", -1, 0], ["ArrowUp", 0, -1]] as [string, number, number][]);
+  expect(way).not.toBeNull();
+  const from = await player(page);
+  await page.keyboard.down(way as string);
+  await walkedFrom(page, from, 0.5);
+  await page.keyboard.up(way as string);
   // The camera follows: the player stays well inside the street.
   const box = await page.locator(".town-street-stage").boundingBox();
   const onScreen = await page.evaluate(() => {
@@ -114,35 +161,50 @@ test("held arrows walk the player; the camera follows and the zone label changes
   expect(onScreen.y).toBeLessThan((box?.height ?? 0) - 40);
 
   // A border between two neighbourhoods on an open row: stand on one side, walk right across it.
-  const border = await page.evaluate(() => {
-    const v = (window as unknown as Probes).__townStreet?.view;
-    if (!v) return null;
-    const { width: W, district, districts } = v.map;
-    const cost = v.scene.grid.cost;
-    const hood = (i: number) => districts[district[i] ?? -1]?.id ?? null;
-    const open = (i: number) => (cost[i] ?? 0) > 0;
-    for (let i = 0; i < cost.length - 4; i++) {
-      if (i % W > W - 5 || [0, 1, 2, 3].some((k) => !open(i + k))) continue;
-      const a = hood(i);
-      const b = hood(i + 2);
-      if (a !== null && b !== null && a !== b && hood(i + 1) === a && hood(i + 3) === b) return i;
-    }
-    return null;
-  });
-  expect(border).not.toBeNull();
-  await standAt(page, border as number);
+  const border = await findBorder(page);
+  await standAt(page, border.at);
   const zone = page.getByTestId("where-zone");
-  await expect.poll(() => page.evaluate((c) => (window as unknown as Probes).__townStreet?.view.scene.playerCell === c, border)).toBe(true);
-  await page.waitForTimeout(400);
+  await expect.poll(() => page.evaluate((c) => (window as unknown as Probes).__townStreet?.view.scene.playerCell === c, border.at)).toBe(true);
+  // The label reads the ground underfoot a few times a second: wait until it names this side of the border.
+  await expect(zone).toHaveAttribute("data-hood", String(border.from));
   const before = ((await zone.textContent()) ?? "").trim();
-  await page.keyboard.down("ArrowRight");
-  await expect.poll(() => page.evaluate((c) => ((window as unknown as Probes).__townStreet?.view.scene.playerCell ?? 0) >= (c as number) + 2, border), { timeout: 5000 }).toBe(true);
-  await page.keyboard.up("ArrowRight");
+  await walkRightPast(page, border.at);
+  await expect(zone).toHaveAttribute("data-hood", String(border.to));
   await expect(zone).not.toHaveText(before);
   await expect(page.getByTestId("where-announce")).toContainText(((await zone.textContent()) ?? "").trim());
 
   // (Whether the pocket follows a walk across a border is the street's rest rule, which needs the walk to come to
   // rest on CI's slower machines; it is checked by hand for now: M6_CHECKLIST note 25.)
+});
+
+// The street moves the engine to the neighbourhood a walk by the keys comes to rest in. On a slow machine the engine's
+// answer could come after the player had walked on, and it stood them back on the streets they had left (the flake in
+// the test above on CI, 2026-12-02). Walk on as soon as the move is sent: the player stays where they walked, and the
+// engine follows them there.
+test("walking on before the engine answers a walk come to rest: the player stays where they walked", async ({ page }) => {
+  await start(page, "4242");
+  await tabToStreet(page);
+  const border = await findBorder(page);
+  // Stood on one side as if walked there by the keys: at rest, the street sends the engine there.
+  await page.evaluate((c) => {
+    const v = (window as unknown as Probes).__townStreet?.view;
+    if (!v) return;
+    v.scene.placePlayer(c);
+    v.walkedByKeys = true;
+    v.wake();
+  }, border.at);
+  await restMoveSent(page);
+  // At once across the border, while the engine works.
+  await walkRightPast(page, border.at);
+  // At rest there, the street moves the engine again, which it does only once the first move is answered (one
+  // command at a time): by then the answer has had its chance to move the player.
+  await restMoveSent(page);
+  const hood = await page.evaluate(() => {
+    const v = (window as unknown as Probes).__townStreet?.view;
+    return v ? (v.map.districts[v.map.district[v.scene.playerCell] ?? -1]?.id ?? null) : null;
+  });
+  expect(hood).toBe(border.to);
+  await expect(page.getByTestId("where-zone")).toHaveAttribute("data-hood", String(border.to));
 });
 
 // Flaky on CI since the pocket rework (2026-11-25): the panel sometimes does not open after Enter on desktop; it
