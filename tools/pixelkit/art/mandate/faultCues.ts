@@ -599,8 +599,10 @@ function faultNew(): CueDef {
 // 3, "make it visible"): the marks a town's laws leave, as the engine names
 // them (`TownLawMarkView.cue`, mandate-protocol `law_marks`).
 //
-//   works (a green spot, or a place's door), by the project's stage:
-//     law_works_site (blue hoarding round the site, the town's board on
+//   works (a green spot, or a place's door), by the project's stage (where
+//     the works kit cannot draw its whole site):
+//     law_works_approved (a planning notice on two stakes, survey pegs
+//     strung with red tape: nothing built yet) · law_works_site (blue hoarding round the site, the town's board on
 //     it, a tower crane's mast and jib over it, a cone) · law_works_stalled
 //     (the hoarding bare and gapped, the board faded, no crane, weeds at its
 //     foot) · law_works_abandoned (the panels down in the grass, one
@@ -614,6 +616,11 @@ function faultNew(): CueDef {
 //     a bay tree in a pot, bunting over the door)
 //   kept (a green spot): law_planters (two timber planters in flower, a
 //     young tree in an iron guard)
+//   transit (a stop spot): law_transit_stop (a new stop flag on its pole,
+//     a timetable case, a yellow "new" tag, a bench)
+//   clinic (a place's door): law_clinic_hours (a board on a post: a green
+//     cross on its head, a clock, the hours in lines, a yellow strip for
+//     the late ones)
 
 /** A blue ply hoarding panel from (x, y) to the ground row `foot`: its face, a darker base, a highlight at the top. */
 function hoardingPanel(c: Cue, x: number, y: number, w: number, foot: number, face = "b", edge = "B") {
@@ -738,6 +745,77 @@ function lawWorksOpen(): CueDef {
   c.rect(2, 13, 11, 2, "T");
   youngTree(c, 15, 15);
   return c.def({ shadow: { box: [2, 11, 17, 14], height: 12 } });
+}
+
+function lawWorksApproved(): CueDef {
+  const c = new Cue(2, 6);
+  // A planning notice on two stakes: the town's head, lines of text.
+  for (const x of [0, 9]) c.rect(x, -2, 1, 16, "W");
+  townBoard(c, -2, -11, 14, 10);
+  // Survey pegs across the ground, strung with red tape.
+  const pegs: readonly (readonly [number, number])[] = [
+    [13, 6],
+    [20, 9],
+    [16, 14],
+    [6, 15],
+  ];
+  for (const [x, y] of pegs) {
+    c.rect(x, y - 3, 1, 4, "w");
+    c.set(x, y - 3, "R");
+  }
+  for (let k = 0; k < pegs.length - 1; k++) {
+    const a = pegs[k] as readonly [number, number];
+    const b = pegs[k + 1] as readonly [number, number];
+    c.line(a[0], a[1] - 2, b[0], b[1] - 2, "R");
+  }
+  return c.def({ shadow: { box: [-2, 12, 12, 14], height: 14 } });
+}
+
+function lawTransitStop(): CueDef {
+  const c = new Cue(4, 4);
+  // A bench at the kerb, a new flag on its pole, a timetable case, a yellow "new" tag.
+  c.rect(-3, 9, 9, 2, "w");
+  c.rect(-3, 9, 9, 1, "k");
+  for (const x of [-2, 4]) c.rect(x, 11, 1, 3, "i");
+  c.rect(10, -9, 1, 23, "i");
+  c.paste(7, -16, `
+    ..RRR..
+    .RcccR.
+    RcbbbcR
+    RcbcbcR
+    RcbbbcR
+    .RcccR.
+    ..RRR..`);
+  c.rect(11, -6, 6, 9, "c");
+  c.rect(11, -6, 6, 2, "b");
+  c.rect(16, -6, 1, 9, "C");
+  for (const y of [-3, -1, 1]) c.rect(12, y, 4, 1, "C");
+  c.rect(4, -5, 6, 3, "Y");
+  c.rect(4, -5, 6, 1, "y");
+  c.set(9, -6, "i");
+  return c.def({ shadow: { box: [-3, 10, 17, 13], height: 26 } });
+}
+
+function lawClinicHours(): CueDef {
+  const c = new Cue(2, 2);
+  // A board on a post by the door: a green cross on its white head, a clock, the hours, a yellow strip for the late ones.
+  c.rect(7, -2, 2, 17, "W");
+  c.rect(0, -16, 16, 15, "c");
+  c.rect(15, -16, 1, 15, "C");
+  c.rect(0, -16, 16, 4, "n");
+  c.rect(7, -15, 2, 2, "c");
+  c.rect(6, -14, 4, 1, "c");
+  c.paste(1, -11, `
+    .CCC.
+    C.c.C
+    C.cCC
+    C...C
+    .CCC.`);
+  for (const y of [-11, -9, -7]) c.rect(7, y, 7, 1, "C");
+  c.rect(1, -5, 14, 3, "Y");
+  c.rect(1, -5, 14, 1, "y");
+  c.rect(3, -4, 10, 1, "W");
+  return c.def({ shadow: { box: [7, 13, 9, 15], height: 16 } });
 }
 
 function lawHomesBoard(): CueDef {
@@ -1111,6 +1189,7 @@ export function faultCueProps(): Record<string, readonly CueDef[]> {
     flood_tidemark: [floodTidemark()],
     flood_skip: [floodSkip()],
     flood_boarded: [floodBoarded()],
+    law_works_approved: [lawWorksApproved()],
     law_works_site: [lawWorksSite()],
     law_works_open: [lawWorksOpen()],
     law_works_stalled: [lawWorksStalled()],
@@ -1119,6 +1198,8 @@ export function faultCueProps(): Record<string, readonly CueDef[]> {
     law_rent_notice: [lawRentNotice()],
     law_grant_open: [lawGrantOpen()],
     law_planters: [lawPlanters()],
+    law_transit_stop: [lawTransitStop()],
+    law_clinic_hours: [lawClinicHours()],
   };
   return Object.fromEntries(Object.entries(cues).map(([k, v]) => [`cue_${k}`, v]));
 }
@@ -1129,7 +1210,7 @@ export const FAULT_CUES: readonly string[] = Object.keys(faultCueProps()).map((k
 export const SINKHOLE_CUES = ["sinkhole_open", "sinkhole_works", "sinkhole_filled", "sinkhole_road"] as const;
 export const FLOOD_CUES = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"] as const;
 /** The laws' marks (the engine names each: mandate-protocol `LAW_CUES`); the works' four follow a project's stage. */
-export const LAW_CUES = ["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_homes_board", "law_rent_notice", "law_grant_open", "law_planters"] as const;
-export const WORKS_STAGE_CUES = ["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned"] as const;
+export const LAW_CUES = ["law_works_approved", "law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_homes_board", "law_rent_notice", "law_grant_open", "law_planters", "law_transit_stop", "law_clinic_hours"] as const;
+export const WORKS_STAGE_CUES = ["law_works_approved", "law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned"] as const;
 /** The stand-ins for a cue with no drawing, by status. */
 export const FALLBACK_CUES = { open: "fault_open", repairing: "fault_repairing", fixed: "fault_new" } as const;

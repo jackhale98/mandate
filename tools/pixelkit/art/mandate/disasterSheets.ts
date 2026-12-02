@@ -54,7 +54,7 @@ function scene(rows: string[], prop: string, row: number): { img: Indexed; lit: 
   return { img, lit };
 }
 
-const ON_GREEN = new Set(["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_planters"]);
+const ON_GREEN = new Set(["law_works_approved", "law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_planters"]);
 const scenes = laws
   ? LAW_CUES.map((c) => (ON_GREEN.has(c) ? scene(["pavement", "grass", "grass", "grass", "pavement"], `cue_${c}`, 2) : scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)))
   : [
