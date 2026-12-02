@@ -31,6 +31,8 @@ const isExcepted = (opts: AuditOptions, r: { id: string; targets: string[] }) =>
 
 export async function audit(page: Page, info: TestInfo, screen: string, opts: AuditOptions = {}) {
   const failures: string[] = [];
+  // The turn's night, fading, is not part of a screen (it is audited on its own).
+  if (!opts.include?.includes("turn-passage")) await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 30_000 });
   for (const theme of opts.themes ?? ["dark", "light"]) {
     await page.emulateMedia({ colorScheme: theme });
     let axe = new AxeBuilder({ page }).withTags(TAGS);
@@ -57,5 +59,19 @@ export async function audit(page: Page, info: TestInfo, screen: string, opts: Au
     }
   }
   await page.emulateMedia({ colorScheme: null });
+  // Touch targets under 44 px (the app's own bar, DEC-048), logged for reading: controls in view only.
+  const logDir = process.env.A11Y_LOG;
+  if (logDir) {
+    const small = await page.evaluate((scope) => {
+      const root = scope ? document.querySelector(scope) : document.body;
+      if (!root) return [];
+      return [...root.querySelectorAll<HTMLElement>("button, a[href], input, select, summary, [role='button'], [role='tab']")]
+        .filter((el) => !el.closest("[aria-hidden='true'], .visually-hidden, .town-map-layer, .interior-labels, .hub-labels"))
+        .map((el) => ({ el, r: (el.closest("label") ?? el).getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && (r.height < 43.5 || r.width < 23.5))
+        .map(({ el, r }) => `${el.tagName.toLowerCase()}.${[...el.classList].join(".")} "${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30)}" ${Math.round(r.width)}×${Math.round(r.height)}`);
+    }, opts.include ?? null);
+    appendFileSync(`${logDir}/targets.jsonl`, JSON.stringify({ project: info.project.name, screen, small }) + "\n");
+  }
   if (!process.env.A11Y_SOFT) expect(failures, failures.join("\n")).toEqual([]);
 }

@@ -103,7 +103,9 @@ test("a turn by keyboard alone: set up, a front page, an action, a conversation,
   await ringed(page);
   for (let i = 0; i < 12 && !(await canvass.isChecked()); i++) await page.keyboard.press("ArrowRight");
   await expect(canvass).toBeChecked();
-  await pressTo(page, pocket.getByTestId("agenda").getByRole("button", { name: "Go", exact: true }));
+  const goButton = pocket.getByTestId("agenda").getByRole("button", { name: "Go", exact: true });
+  await expect(goButton).toBeEnabled({ timeout: 30_000 });
+  await pressTo(page, goButton);
   await ringed(page);
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("toast")).toHaveText(/knocked on doors/, { timeout: 30_000 });
@@ -137,6 +139,8 @@ test("a turn by keyboard alone: set up, a front page, an action, a conversation,
   await page.keyboard.press("Enter");
   await expect(firstRow).toHaveAttribute("aria-expanded", "true");
   const talkButton = office.locator("[data-office='true']").first().getByTestId("talk-button").last();
+  // Opening the row asks the engine for it: Tab skips a button while it is disabled, so wait until it is not.
+  await expect(talkButton).toBeEnabled({ timeout: 30_000 });
   await pressTo(page, talkButton, 20);
   await ringed(page);
   await page.keyboard.press("Enter");
@@ -189,6 +193,7 @@ test("a modal dialog holds Tab and gives the keyboard back: Step away, Settings"
   if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
+  await expect(page.getByTestId("draft-start")).toBeVisible();
   // Settings from the title: Tab goes round it, Escape closes it, the keyboard is back on its button.
   const open = page.getByTestId("open-settings-title");
   await pressTo(page, open, 80);

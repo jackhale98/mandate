@@ -166,6 +166,8 @@ test("a decision and an ask", async ({ page }, info) => {
     await page.getByRole("button", { name: "End turn" }).click();
     await expect(page.getByText(`Turn ${turn}`, { exact: false }).first()).toBeVisible();
     await expect(page.getByTestId("end-turn")).toBeEnabled();
+    // The night has passed (its card is not part of the screen being audited).
+    await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 30_000 });
   }
   const pocket = await openPocket(page);
   await audit(page, info, "pocket-needs");

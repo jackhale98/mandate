@@ -86,6 +86,8 @@ export function TurnPassage() {
       data-testid="turn-passage"
       data-phase={passage.phase}
       data-quick={quick ? "1" : "0"}
+      // Seen, and told in words by the page's live region (above): not read a second time.
+      aria-hidden="true"
       onClick={() => answered && finish()}
     >
       <div className="turn-passage-card">

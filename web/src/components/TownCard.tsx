@@ -29,7 +29,7 @@ export function Who({ p }: { p: PersonRefView }) {
   const busy = useGame((s) => s.busy);
   const openCharacter = useGame((s) => s.openCharacter);
   return (
-    <button type="button" className="link-btn" disabled={busy || p.id === null} onClick={() => p.id !== null && void openCharacter(p.id)}>
+    <button type="button" className="link-btn link-btn-target" disabled={busy || p.id === null} onClick={() => p.id !== null && void openCharacter(p.id)}>
       {personName(tr, p.name)}
       {p.rumoured && <span className="muted small"> ({tr.t("knowledge-rumoured")})</span>}
       <span className="muted small"> · {roleText(tr, p)}</span>

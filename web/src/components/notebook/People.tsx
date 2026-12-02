@@ -159,7 +159,7 @@ function Opened({ p, item }: { p: PersonRowView; item: NotebookItem | null }) {
         )}
       </div>
       <p>
-        <button type="button" className="link-btn" disabled={busy} onClick={() => void openCharacter(p.id)} data-testid="notebook-person-name">
+        <button type="button" className="link-btn link-btn-target" disabled={busy} onClick={() => void openCharacter(p.id)} data-testid="notebook-person-name">
           {tr.t("ui-person-everything", { name })}
         </button>
       </p>

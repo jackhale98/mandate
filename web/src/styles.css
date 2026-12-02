@@ -184,7 +184,7 @@ h2 { font-size: 1.1rem; }
 
 /* M1: tabs, map, sheets */
 .tabs { display: flex; gap: 4px; padding: 6px 16px 0; background: var(--surface); border-bottom: 1px solid var(--border); }
-.tab { min-height: 40px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.tab { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .tab-on { color: var(--text); border-bottom-color: var(--accent); }
 .tab:focus-visible { outline: 3px solid var(--info); }
 .map-body { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
@@ -243,7 +243,7 @@ h2 { font-size: 1.1rem; }
 .bar-good { background: #5fae6e; }
 .bar-risk { background: #d0704a; }
 .place-list { margin: 0; padding-left: 18px; columns: 2; font-size: 0.9rem; }
-.row-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
+.row-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; min-height: 44px; align-items: center; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
 .row-btn:focus-visible { outline: 3px solid var(--info); }
 .region-accordion > li { flex-direction: column; align-items: stretch; }
 .town-list { list-style: none; margin: 0 0 6px; padding: 0 0 0 12px; border-left: 2px solid var(--border); }
@@ -289,14 +289,15 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .meter-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .meters .num { text-align: right; }
 .map-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 16px 0; }
-.segmented-sm .seg { min-height: 36px; min-width: 96px; font-size: 0.85rem; }
+.segmented-sm .seg { min-height: 44px; min-width: 96px; font-size: 0.85rem; }
 .legend { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
 .legend-ramp { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ramp-lo), var(--ramp-hi)); }
 
 /* M3: office, bills, chamber */
 .small { font-size: 0.875rem; }
 .chip-muted { border-color: var(--border); color: var(--muted); }
-.btn-sm { min-height: 40px; padding: 0 12px; font-size: 0.875rem; }
+/* Small buttons are small in type, not in target: 44 px like every other (DEC-051). */
+.btn-sm { min-height: 44px; padding: 0 12px; font-size: 0.875rem; }
 .tabs { overflow-x: auto; scrollbar-width: none; }
 .tab { white-space: nowrap; }
 .bill-list { display: flex; flex-direction: column; gap: 12px; }
@@ -373,7 +374,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .poll-chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
 .chart-tip { margin-top: 6px; font-size: 0.8rem; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .table-view { margin-top: 8px; font-size: 0.85rem; }
-.table-view summary { cursor: pointer; color: var(--muted); min-height: 32px; }
+.table-view summary { cursor: pointer; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
 .table-view table { width: 100%; border-collapse: collapse; }
 .table-view th, .table-view td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }
 .result-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -456,6 +457,9 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .link-btn:hover:not(:disabled) { text-decoration-color: currentColor; }
 .link-btn:focus-visible { outline: 3px solid var(--info); }
 .link-btn:disabled { cursor: default; text-decoration: none; }
+/* A link-like button standing on its own (not inside a sentence): a 44 px target (DEC-051). */
+.link-btn-target, .link-btn.person { min-height: 44px; }
+.ask-details > summary { padding-block: 12px; }
 .people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .person { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
 .person-ambient { cursor: default; }
@@ -581,7 +585,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 
 /* Map layer picker: a dropdown, so more layers fit on phones (DEC-089 plan). */
 .map-layer { display: inline-flex; align-items: center; gap: 8px; }
-.map-layer select { min-height: 40px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+.map-layer select { min-height: 44px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
 /* Phones: the layer picker and "You" share one row; the legend gets its own. */
 .map-tools .legend { order: 3; flex-basis: 100%; }
 .map-home { min-width: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -628,7 +632,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 }
 .town-map-chip-streets.town-map-chip-here { background: #e8b44c; color: #1b1405; border: 2px solid #11131a; }
 .town-map-tools { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
-.town-map-tool { min-width: 40px; min-height: 40px; padding: 0; font-size: 1.1rem; line-height: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.town-map-tool { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.1rem; line-height: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
 .town-map-status, .town-street-status {
   position: absolute; left: 50%; top: 10px; z-index: 2; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
   padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -669,7 +673,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .town-map-overlay-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; }
 /* Town | Country, between the title and ✕; on phones the title gives way (its hint is for screen readers only). */
 .map-scope { flex: none; flex-wrap: nowrap; gap: 4px; }
-.map-scope .seg { flex: 0 0 auto; white-space: nowrap; min-width: 0; min-height: 36px; padding: 4px 14px; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; }
+.map-scope .seg { flex: 0 0 auto; white-space: nowrap; min-width: 0; min-height: 44px; padding: 4px 14px; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; }
 .map-scope .seg:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 @media (max-width: 520px) {
   .town-map-overlay-head h2 .muted { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
