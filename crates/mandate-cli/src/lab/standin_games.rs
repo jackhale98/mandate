@@ -625,3 +625,18 @@ fn a_post_is_found_by_its_constitution_id() {
     assert!(found >= 2, "the home town's body and its office");
     assert!(standin::post_named(st, &c, "no_such_post").is_err());
 }
+
+#[test]
+fn every_listed_unvisited_stage_is_a_stage_of_its_template() {
+    let c = content();
+    for (arc, stage, reason) in crate::arcs_grade::UNVISITED {
+        let def = c
+            .arc(arc)
+            .unwrap_or_else(|| panic!("UNVISITED names {arc}, which is no template"));
+        assert!(
+            *stage == "*" || def.stage(stage).is_some(),
+            "UNVISITED names {arc}:{stage}, which is no stage of it"
+        );
+        assert!(!reason.is_empty(), "{arc}:{stage} is listed with no reason");
+    }
+}
