@@ -45,8 +45,9 @@ people: Array<PersonRefView>,
  * How each of `people` is here, in the same order (DEC-088 interiors:
  * the room puts people on its spots by this, never by office or name):
  * `presiding` (heads the body, office or organisation that sits here:
- * the editor at the paper, the steward at the union hall), `member` (sits
- * in that body), `works` (works here), or `visitor`.
+ * the editor at the paper, the steward at the union hall; or the place
+ * itself: the head teacher at the school, occupations with `presides`),
+ * `member` (sits in that body), `works` (works here), or `visitor`.
  */
 here_as: Array<string>, 
 /**
