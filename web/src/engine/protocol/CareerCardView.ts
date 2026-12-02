@@ -7,6 +7,7 @@ import type { CardRaceView } from "./CardRaceView";
 import type { CardWorldView } from "./CardWorldView";
 import type { DateView } from "./DateView";
 import type { EndingView } from "./EndingView";
+import type { ImpactLineView } from "./ImpactLineView";
 import type { PostDto } from "./PostDto";
 
 /**
@@ -33,7 +34,12 @@ decisions: Array<ActLineView>,
 /**
  * How each arc in the player's focus ended, oldest first.
  */
-arcs: Array<CardArcView>, ending: EndingView | null, ended_on: DateView, 
+arcs: Array<CardArcView>, 
+/**
+ * What changed because of the player (`crate::mark`): at most
+ * `CARD_LINES`, the largest and latest first.
+ */
+impact: Array<ImpactLineView>, ending: EndingView | null, ended_on: DateView, 
 /**
  * The posts held when the run ended.
  */

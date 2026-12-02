@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { englishTranslator } from "../i18n/englishLocale";
 import { useGame } from "../state/gameStore";
-import { PASSAGE_MS, TurnPassage, passageSpan } from "./TurnPassage";
+import type { ImpactLineView } from "../engine/protocol/ImpactLineView";
+import told from "./fixtures/card/passage_impact.json";
+import { PASSAGE_MARK_MS, PASSAGE_MS, TurnPassage, passageSpan } from "./TurnPassage";
 
 const from = { day_number: 0, year: 2020, month: 1, day: 1 };
 const to = { day_number: 14, year: 2020, month: 1, day: 15 };
@@ -60,6 +62,24 @@ describe("the night between turns", () => {
     expect(useGame.getState().passage).not.toBeNull();
     fireEvent.keyDown(window, { key: " " });
     expect(useGame.getState().passage).toBeNull();
+  });
+
+  it("tells what the turn changed because of the player, and holds the night to be read", () => {
+    // The engine's lines (crates/mandate-wasm/tests/player_mark.rs): homes the player's law started.
+    const impact = told as ImpactLineView[];
+    expect(impact.length).toBeGreaterThan(0);
+    useGame.setState({ passage: { phase: "dusk", from, fromWeekday: "", to, toWeekday: "", fortnight: [], impact, days: 14, id: 4 } });
+    render(<TurnPassage />);
+    act(() => vi.advanceTimersByTime(PASSAGE_MS.dusk));
+    const mark = screen.getByTestId("turn-passage-mark");
+    expect(mark.textContent).toContain("Your mark");
+    expect(mark.textContent).toMatch(/homes? started in .+\. You brought it in: Affordable housing programme\./);
+    expect(mark.textContent).not.toMatch(/\{|\}|\$|⟦/);
+    // The night lasts longer while the mark is there.
+    act(() => vi.advanceTimersByTime(PASSAGE_MS.night + PASSAGE_MARK_MS - 50));
+    expect(useGame.getState().passage?.phase).toBe("night");
+    act(() => vi.advanceTimersByTime(60));
+    expect(useGame.getState().passage?.phase).toBe("dawn");
   });
 
   it("says how long the turn was from the engine's day count", () => {

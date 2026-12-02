@@ -167,6 +167,9 @@ pub struct CareerCardView {
     pub decisions: Vec<ActLineView>,
     /// How each arc in the player's focus ended, oldest first.
     pub arcs: Vec<CardArcView>,
+    /// What changed because of the player (`crate::mark`): at most
+    /// `CARD_LINES`, the largest and latest first.
+    pub impact: Vec<crate::mark::ImpactLineView>,
     pub ending: Option<EndingView>,
     pub ended_on: DateView,
     /// The posts held when the run ended.
@@ -392,6 +395,7 @@ pub fn career_card_view(engine: &Engine, inp: &CardInputs<'_>) -> Option<CareerC
             / u64::from(mandate_core::time::DAYS_PER_YEAR)) as u32,
         decisions,
         arcs,
+        impact: crate::mark::card_impact(engine),
         ending: ending_view(engine, last),
         ended_on: DateView::of(last.closed.unwrap_or(st.calendar.date)),
         ended_posts: last

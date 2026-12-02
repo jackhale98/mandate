@@ -87,6 +87,10 @@
     "seed": 20,
     "needs": "a small idle world where, within eight turns, the overview lists a plant on short time, under notice or shut, with what led to it"
   },
+  "player_homes_bill_enacted_early": {
+    "seed": 1,
+    "needs": "a small world where the player drafts the affordable housing programme at its defaults on the first turn and introduces it (routed as the town hall's panel does), and, idle after that, it is enacted within 16 turns, the turn's passage naming it (`OverviewView.impact`)"
+  },
   "player_race_for_the_executive_within_30_turns": {
     "seed": 29,
     "needs": "a medium world with a bill before the player's body at the start that the executive must sign, where filing for the executive office puts the player in its race within 30 turns"

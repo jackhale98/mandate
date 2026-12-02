@@ -18,6 +18,7 @@ use mandate_core::{IdAllocator, SimDate, Stream, define_id};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+pub mod backing;
 pub mod drafting;
 pub mod families;
 pub mod impact;
