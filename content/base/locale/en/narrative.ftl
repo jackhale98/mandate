@@ -103,7 +103,7 @@ goal-traders-help = Rallying the traders
 ## Name the business, not the player's view of it: "the truce offer", not
 ## "the rival's offer", which reads oddly from the rival's own mouth.
 dilemma-plant-layoffs = the layoffs at the plant
-dilemma-plant-layoffs-situation = Jobs are going in { $town }, and the town is choosing sides. { $owner } ({ $owner_role }) wants the council to hold off on anything that raises an employer's costs. { $steward } ({ $steward_role }) wants you on the picket line. In { $hood }, people are asking where you stand.
+dilemma-plant-layoffs-situation = Jobs are going in { $town }, and the town is choosing sides. { $owner } ({ $owner_role }) wants { $chamber } to hold off on anything that raises an employer's costs. { $steward } ({ $steward_role }) wants you on the picket line. In { $hood }, people are asking where you stand.
 dilemma-plant-layoffs-back-owner = Back { $owner }: no new costs on employers while jobs are at risk
 dilemma-plant-layoffs-back-owner-after = You sided with { $owner }. The party's business wing noticed, and so did { $steward }, who has not forgotten. Low-income voters in your ward cooled on you.
 dilemma-plant-layoffs-back-workers = Stand with the workers and draft a hardship fund for laid-off families
@@ -141,20 +141,20 @@ dilemma-disaster-relief-leave = Leave it to the town's emergency services
 dilemma-disaster-relief-leave-after = You left it to the services and kept your strength. { $helper } noticed you were not there, and so did { $hood }.
 
 dilemma-fiscal-hole = the town's budget hole
-dilemma-fiscal-hole-situation = { $town } is borrowing to pay its bills. Mayor { $mayor } wants cuts and wants your vote for them. { $steward } ({ $steward_role }) says cuts will close services people rely on.
-dilemma-fiscal-hole-cuts = Back the mayor's cuts
+dilemma-fiscal-hole-situation = { $town } is borrowing to pay its bills. { $mayor_role } { $mayor } wants cuts and wants your vote for them. { $steward } ({ $steward_role }) says cuts will close services people rely on.
+dilemma-fiscal-hole-cuts = Back { $office }'s cuts
 dilemma-fiscal-hole-cuts-after = You backed the cuts. The party welcomed your discipline; { $steward } and low-income families saw it differently.
 dilemma-fiscal-hole-tax = Draft a property tax rise instead
 dilemma-fiscal-hole-tax-after = You drafted a tax rise to keep services open. { $steward } is pleased; better-off homeowners are not.
 dilemma-fiscal-hole-refuse = Refuse both
-dilemma-fiscal-hole-refuse-after = You refused both. Your ward liked that you did not pick their pocket; the mayor and the party saw a councillor with no answer.
+dilemma-fiscal-hole-refuse-after = You refused both. Your ward liked that you did not pick their pocket; { $office } and the party saw a member of { $chamber } with no answer.
 
 dilemma-tax-revolt = the tax bills
-dilemma-tax-revolt-situation = Property tax is the talk of { $town }. { $trader } ({ $trader_role }) is collecting signatures for a cut. Mayor { $mayor } says the services it pays for are already thin.
+dilemma-tax-revolt-situation = Property tax is the talk of { $town }. { $trader } ({ $trader_role }) is collecting signatures for a cut. { $mayor_role } { $mayor } says the services it pays for are already thin.
 dilemma-tax-revolt-cut = Draft a property tax cut
-dilemma-tax-revolt-cut-after = You drafted a tax cut. { $trader } signed you up as a friend; the mayor did not, and families who rely on services worry.
+dilemma-tax-revolt-cut-after = You drafted a tax cut. { $trader } signed you up as a friend; { $office } did not, and families who rely on services worry.
 dilemma-tax-revolt-defend = Defend the services the tax pays for
-dilemma-tax-revolt-defend-after = You defended the services. { $trader } took it badly; the mayor and low-income families took note.
+dilemma-tax-revolt-defend-after = You defended the services. { $trader } took it badly; { $office } and low-income families took note.
 dilemma-tax-revolt-nothing = Say nothing
 dilemma-tax-revolt-nothing-after = You kept your head down. { $trader } read it as a no, and so did the homeowners signing the petition.
 
@@ -169,8 +169,8 @@ dilemma-pollution-wait-after = You asked for more data. { $voice } heard a delay
 
 dilemma-building-protest = the building work
 dilemma-building-protest-situation = The { $law } works have torn up streets in { $hood }. { $organiser } ({ $organiser_role }) has organised a protest and wants the work slowed down.
-dilemma-building-protest-residents = Side with the residents and press the council to slow the work
-dilemma-building-protest-residents-after = You sided with { $hood }. The residents cheered; the council and your party did not.
+dilemma-building-protest-residents = Side with the residents and press { $chamber } to slow the work
+dilemma-building-protest-residents-after = You sided with { $hood }. The residents cheered; { $chamber } and your party did not.
 dilemma-building-protest-defend = Defend the project
 dilemma-building-protest-defend-after = You defended the project. The party liked it; { $organiser } and { $hood } did not.
 dilemma-building-protest-meet = Spend time with them on the street
@@ -179,7 +179,7 @@ dilemma-building-protest-ignore = Ignore it
 dilemma-building-protest-ignore-after = You stayed away and kept your evening. { $organiser } told the local paper you never came.
 
 dilemma-favour-called-in = the favour called in
-dilemma-favour-called-in-situation = { $creditor } has not forgotten the favour you owe. Their bill, { $bill }, is before the council, and they expect your vote.
+dilemma-favour-called-in-situation = { $creditor } has not forgotten the favour you owe. Their bill, { $bill }, is before { $chamber }, and they expect your vote.
 dilemma-favour-called-in-pay = Vote for the bill and repay the favour
 dilemma-favour-called-in-pay-after = You voted for the { $bill } bill and paid your debt. { $creditor } got the vote and counts you good for your word.
 dilemma-favour-called-in-refuse = Vote against the bill
@@ -219,7 +219,7 @@ dilemma-rival-offer-ignore-after = You never answered and slept on it. { $rival 
 ## Scenes: what people say when you meet them about it
 scene-plant-steward = "{ $memory } And now you want to talk about the plant?"
 scene-plant-steward-fresh = "We've never really spoken, you and I. Today would be a good day to start."
-scene-plant-owner = "Every cost the council adds is another shift I can't keep."
+scene-plant-owner = "Every cost { $chamber } adds is another shift I can't keep."
 scene-workers-steward = "{ $memory } Are you marching with us or not?"
 scene-workers-steward-fresh = "We're marching on Saturday. The front row has room."
 scene-housing-organiser = "{ $memory } These families can't wait another year."

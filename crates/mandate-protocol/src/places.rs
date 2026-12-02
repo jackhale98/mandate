@@ -724,7 +724,7 @@ pub fn routes(engine: &Engine) -> Vec<RouteView> {
     let Some(pl) = st.player.as_ref() else {
         return Vec::new();
     };
-    let hoods: Vec<u32> = town_hoods(st, pl.municipality)
+    let hoods: Vec<u32> = town_hoods(st, pl.home())
         .into_iter()
         .map(|h| h as u32)
         .collect();
@@ -759,9 +759,9 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
     let content = engine.content();
     let pl = st.player.as_ref()?;
     let me = st.politics.get(pl.politician)?;
-    let m = pl.municipality;
+    let m = pl.home();
     let hoods = town_hoods(st, m);
-    let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, pl.ward);
+    let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, pl.district());
     let campaign = campaign_view(engine);
     let mut bills: Vec<PocketBillView> = st
         .policy
@@ -1033,9 +1033,9 @@ pub fn town_places_view(engine: &Engine) -> Option<TownPlacesView> {
     let content = engine.content();
     let gate = Gate::of(engine);
     let pl = st.player.as_ref()?;
-    let mu = st.world.municipalities.get(pl.municipality.index())?;
+    let mu = st.world.municipalities.get(pl.home().index())?;
     let home = places::home_neighborhood(st);
-    let ward: Vec<usize> = mandate_sim::policy::ward_hoods(&st.world, pl.ward);
+    let ward: Vec<usize> = mandate_sim::policy::ward_hoods(&st.world, pl.district());
     let mut neighborhoods: Vec<TownHoodView> = mu
         .neighborhoods
         .iter()
@@ -1104,7 +1104,7 @@ pub fn town_places_view(engine: &Engine) -> Option<TownPlacesView> {
         location: LocationDto::of(pl.location),
         home_neighborhood: home.map(|h| h.0),
         neighborhoods,
-        character: crate::characters::town_character_view(engine, pl.municipality.index()),
+        character: crate::characters::town_character_view(engine, pl.home().index()),
     })
 }
 
@@ -1157,7 +1157,7 @@ fn town_data(engine: &Engine) -> Option<TownDataView> {
     let st = engine.state();
     let content = engine.content();
     let pl = st.player.as_ref()?;
-    let m = pl.municipality;
+    let m = pl.home();
     let e = st.economy.munis.get(m.index())?;
     let hoods = town_hoods(st, m);
     let hist = &e.history;
@@ -1234,7 +1234,7 @@ fn town_data(engine: &Engine) -> Option<TownDataView> {
 fn budget_papers(engine: &Engine) -> Option<BudgetPapersView> {
     let st = engine.state();
     let pl = st.player.as_ref()?;
-    let m = pl.municipality;
+    let m = pl.home();
     let t = st.finance.local.get(m.index())?;
     Some(BudgetPapersView {
         budget: t.budget_total().units() as f64,
@@ -1306,7 +1306,7 @@ fn internal_poll(engine: &Engine) -> Option<InternalPollView> {
                 .collect(),
         }
     });
-    let ward = mandate_sim::policy::ward_hoods(&st.world, pl.ward);
+    let ward = mandate_sim::policy::ward_hoods(&st.world, pl.district());
     let aw = weighted(st, &ward, |c| c.player_awareness as f64);
     let ap = weighted(st, &ward, |c| c.player_approval as f64);
     Some(InternalPollView {

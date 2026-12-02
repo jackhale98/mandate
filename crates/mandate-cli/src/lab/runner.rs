@@ -363,7 +363,7 @@ impl Game {
                     .policies
                     .get(template.as_str())
                     .ok_or_else(|| format!("no policy template `{template}`"))?;
-                let awareness = content.council.enactment_awareness as f32;
+                let awareness = content.legislature.enactment_awareness as f32;
                 let mut err = None;
                 self.e.setup(|st| {
                     let mut p = mandate_sim::policy::probe(t, *town, params);

@@ -325,7 +325,7 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
 pub fn newspaper_view(engine: &Engine, limit: usize) -> Option<NewspaperView> {
     let st = engine.state();
     let pl = st.player.as_ref()?;
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     let outlets: Vec<&Outlet> = st
         .media
         .outlets

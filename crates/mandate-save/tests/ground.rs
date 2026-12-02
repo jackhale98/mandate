@@ -41,7 +41,7 @@ fn canvassed(seed: u64) -> (mandate_sim::Engine, Vec<u32>) {
     .unwrap();
     let ward = {
         let st = e.state();
-        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().ward)
+        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().district())
     };
     let mut done = Vec::new();
     for h in ward.iter().take(2) {

@@ -30,7 +30,7 @@ pub fn player_constituency(r: &Reads<'_>) -> Option<crate::world::ConstituencyId
             constituency: Some(c),
             ..
         }) => Some(c),
-        _ => Some(pl.ward),
+        _ => Some(pl.district()),
     }
 }
 

@@ -44,10 +44,10 @@ pub(crate) fn perturb(e: &mut Engine) -> usize {
             .map(|g| g.holder)
             .filter(|c| k.person(*c) < Level::Detailed)
             .collect();
-        let ward = ward_hoods(&st.world, pl.ward);
+        let ward = ward_hoods(&st.world, pl.district());
         let hoods: Vec<usize> = st
             .world
-            .hoods_of(pl.municipality)
+            .hoods_of(pl.home())
             .filter(|h| !ward.contains(h))
             .filter(|h| {
                 k.level(&Subject::HoodConcerns {
@@ -155,13 +155,9 @@ fn the_perturbation_changes_hidden_worries() {
     assert!(perturb(&mut p) > 0);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let ward = ward_hoods(&st.world, pl.ward);
+    let ward = ward_hoods(&st.world, pl.district());
     let mut differs = false;
-    for h in st
-        .world
-        .hoods_of(pl.municipality)
-        .filter(|h| !ward.contains(h))
-    {
+    for h in st.world.hoods_of(pl.home()).filter(|h| !ward.contains(h)) {
         let hood = NeighborhoodId(h as u32);
         assert_eq!(
             Knowing::of(&e).concerns_of(hood),
@@ -189,7 +185,7 @@ fn canvassing_on_the_real_worry_works_better() {
     let e = new_game(&content, 1).expect("game");
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let hood = ward_hoods(&st.world, pl.ward)[0];
+    let hood = ward_hoods(&st.world, pl.district())[0];
     let felt = mandate_sim::concerns::ranked(
         &st.population,
         &content,
@@ -256,7 +252,7 @@ fn the_campaign_multiplier_applies_only_while_a_candidate() {
     let start = e.state().calendar.turn;
     let hood = |e: &Engine| {
         let st = e.state();
-        ward_hoods(&st.world, st.player.as_ref().unwrap().ward)[0] as u32
+        ward_hoods(&st.world, st.player.as_ref().unwrap().district())[0] as u32
     };
     let curve = |e: &Engine| {
         mandate_sim::player::ground::canvass_curve(e.state(), fx, NeighborhoodId(hood(e)))

@@ -498,9 +498,9 @@ impl Scope {
     pub fn of_player(state: &State) -> Option<Scope> {
         let pl = state.player.as_ref()?;
         Some(Scope {
-            town: pl.municipality,
+            town: pl.home(),
             home: crate::places::home_neighborhood(state),
-            ward: Some(pl.ward),
+            ward: Some(pl.district()),
             here: None,
         })
     }
@@ -1082,7 +1082,7 @@ impl<'a> Knowing<'a> {
 
     /// The player's town (the zone of local knowledge).
     pub fn town(&self) -> Option<MunicipalityId> {
-        self.state.player.as_ref().map(|p| p.municipality)
+        self.state.player.as_ref().map(|p| p.home())
     }
 
     /// A scope's worries as felt there, strongest first (`concerns::ranked`):
@@ -1198,10 +1198,10 @@ impl<'a> Knowing<'a> {
         };
         let t = self.content.policies.get(template)?;
         let level = self.level(&Subject::PolicySupport {
-            town: pl.municipality,
+            town: pl.home(),
             policy: policy.clone(),
         });
-        let hoods = crate::policy::ward_hoods(&self.state.world, pl.ward);
+        let hoods = crate::policy::ward_hoods(&self.state.world, pl.district());
         let v = crate::policy::public_support(t, &self.state.population, &hoods);
         let coarse = |step: f64| (v / step).round() * step;
         Some(match level {

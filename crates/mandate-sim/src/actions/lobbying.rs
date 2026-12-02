@@ -261,7 +261,7 @@ pub fn odds_with(
     let (Some(me), Some(t)) = (state.politics.get(actor), state.politics.get(target)) else {
         return 0.0;
     };
-    let l = &content.council.lobby;
+    let l = &content.legislature.lobby;
     let skill = me.negotiation as f64 * l.skill_negotiation + me.oratory as f64 * l.skill_oratory;
     let x = (skill - 0.5) * l.skill_scale + t.pragmatism as f64 * l.pragmatism + l.bias + term
         - l.integrity * (t.integrity as f64 - 0.5)
@@ -281,7 +281,7 @@ pub fn ties(
     let (Some(me), Some(t)) = (state.politics.get(actor), state.politics.get(target)) else {
         return 0.0;
     };
-    let l = &content.council.lobby;
+    let l = &content.legislature.lobby;
     if me.is_player {
         characters::opinion_between(&state.politics, target, actor) as f64 / l.opinion_scale
     } else if me.party.is_some() && me.party == t.party {
@@ -417,7 +417,7 @@ pub fn pitch(
     }
     let me = state.politics.get(actor)?;
     let (ac, tc) = (me.character, character_of(state, target)?);
-    let lp = &content.council.lobby;
+    let lp = &content.legislature.lobby;
     let fx = &content.actions.lobby;
     let args = &fx.arguments;
     // An NPC's lobbying is a whole action; the player's a conversation,
@@ -546,7 +546,7 @@ pub fn pitch(
             let c = content.constitutions.get(&state.meta.constitution)?;
             let t = crate::policy::resolve(content, &state.policy, inst)?;
             let leans = crate::policy::legislature_leans(
-                &content.council,
+                &content.legislature,
                 &content.politics.party_line,
                 c,
                 &state.world,
@@ -583,9 +583,10 @@ pub fn pitch(
                 if amount <= 0.0 {
                     continue;
                 }
-                p.votes += (crate::policy::yes_probability(&content.council, lean + amount * side)
-                    - crate::policy::yes_probability(&content.council, lean))
-                    * side;
+                p.votes +=
+                    (crate::policy::yes_probability(&content.legislature, lean + amount * side)
+                        - crate::policy::yes_probability(&content.legislature, lean))
+                        * side;
                 p.others.push((id, amount));
             }
             if p.others.is_empty() {

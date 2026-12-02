@@ -1,6 +1,6 @@
 // Player action effects and risks (DEC-073, DEC-078 decision 1). Time and
 // health costs are in tuning.jsonc (`action_costs`); record gains are in
-// career.jsonc; lobbying odds and sway are in council.jsonc.
+// career.jsonc; lobbying odds and sway are in legislature.jsonc.
 {
   "kind": "actions",
   "value": {

@@ -523,7 +523,7 @@ fn every_need_kind_has_a_command_and_a_route() {
     let hood = {
         let st = e.state();
         let pl = st.player.as_ref().unwrap();
-        NeighborhoodId(mandate_sim::policy::ward_hoods(&st.world, pl.ward)[0] as u32)
+        NeighborhoodId(mandate_sim::policy::ward_hoods(&st.world, pl.district())[0] as u32)
     };
     let place = e
         .state()

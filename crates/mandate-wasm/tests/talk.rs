@@ -41,7 +41,7 @@ fn copy(e: &Engine) -> Engine {
 }
 
 fn town(e: &Engine) -> MunicipalityId {
-    e.state().player.as_ref().unwrap().municipality
+    e.state().player.as_ref().unwrap().home()
 }
 
 fn place(e: &Engine, kind: PlaceKind) -> Option<Location> {

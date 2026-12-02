@@ -574,7 +574,7 @@ fn small(seed: u64) -> Engine {
 }
 
 fn town(e: &Engine) -> mandate_sim::world::MunicipalityId {
-    e.state().player.as_ref().unwrap().municipality
+    e.state().player.as_ref().unwrap().home()
 }
 
 fn end_turn(e: &mut Engine) -> bool {
@@ -741,13 +741,13 @@ fn fresh_colleague_and_bill_before_council(seed: u64) -> bool {
     let Some(me) = characters::player_character(st) else {
         return false;
     };
-    let at = Jurisdiction::town(pl.municipality);
+    let at = Jurisdiction::town(pl.home());
     let members = mandate_sim::politics::body_members_at(&st.politics, at);
     st.policy
         .instances
         .iter()
         .filter(|p| {
-            p.jurisdiction == pl.municipality.0
+            p.jurisdiction == pl.home().0
                 && p.status == mandate_sim::policy::PolicyStatus::UnderConsideration
         })
         .any(|p| {

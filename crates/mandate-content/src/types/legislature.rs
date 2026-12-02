@@ -1,17 +1,20 @@
-//! Balance blocks for councils, lobbying, careers and NPCs (DEC-026, DEC-071).
+//! Balance blocks for legislatures, lobbying, careers and NPCs (DEC-026,
+//! DEC-071). No name here is a body's or an office's (DEC-098): the bodies
+//! and offices are the constitution's, and these numbers apply to any.
 
 use super::*;
 
-/// How council members lean on bills, how mayors sign, and lobbying odds
-/// (DEC-026, DEC-071 §7). Shared by the player and NPCs.
+/// How a legislature's members lean on bills, how the signing office (the
+/// jurisdiction's executive) signs, and lobbying odds (DEC-026, DEC-071 §7).
+/// Shared by the player and NPCs. Content kind `legislature`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
-pub struct CouncilParams {
+pub struct LegislatureParams {
     /// A member's lean: own values (weighted by 1 − pragmatism), the ward's
-    /// support (by pragmatism), and the mayor's lean.
+    /// support (by pragmatism), and the executive's lean.
     pub own_values: f64,
     pub ward_support: f64,
-    pub mayor: f64,
+    pub executive: f64,
     /// Goodwill toward the player as sponsor, per 100 points of opinion.
     pub player_opinion: f64,
     /// Riders: a sunset, a pilot, each other ward's earmark, and an earmark
@@ -22,12 +25,14 @@ pub struct CouncilParams {
     pub own_earmark: f64,
     /// Standard deviation of each member's idiosyncrasy per bill.
     pub noise_sd: f64,
-    /// The mayor's lean on a bill: own values and the town's support.
-    pub mayor_own: f64,
-    pub mayor_public: f64,
+    /// The executive's lean on a bill: own values and the jurisdiction's
+    /// support.
+    pub executive_own: f64,
+    pub executive_public: f64,
     /// Logistic slope from a lean to the chance of a yes vote.
     pub vote_sharpness: f64,
-    /// Mayors sign unless their lean is below −`sign_bias`.
+    /// The signing office signs unless its holder's lean is below
+    /// −`sign_bias`.
     pub sign_bias: f64,
     /// Public awareness a bill gains at enactment, and the share it loses each month.
     pub enactment_awareness: f64,

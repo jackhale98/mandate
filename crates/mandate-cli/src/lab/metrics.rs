@@ -374,7 +374,7 @@ pub fn snapshot(e: &Engine, content: &ContentBundle, month: u32, detail: &[u32])
         })
         .collect();
     let player = st.player.as_ref().map(|p| {
-        let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, p.ward);
+        let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, p.district());
         let cohorts = || {
             ward_hoods
                 .iter()
@@ -383,7 +383,7 @@ pub fn snapshot(e: &Engine, content: &ContentBundle, month: u32, detail: &[u32])
         let pol = st.politics.get(p.politician);
         PlayerSnap {
             home: p.home().0,
-            ward: p.ward.0,
+            ward: p.district().0,
             active: p.status.active(),
             in_office: pol.is_some_and(|x| x.role.in_office()),
             record: r6(pol.map(|x| x.record as f64).unwrap_or(0.0)),

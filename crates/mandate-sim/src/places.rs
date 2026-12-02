@@ -73,14 +73,14 @@ pub fn kind_offers(def: &PlaceKindDef, offer: Offer<'_>) -> bool {
 /// The player's home neighbourhood: the first neighbourhood of their ward.
 pub fn home_neighborhood(state: &State) -> Option<NeighborhoodId> {
     let pl = state.player.as_ref()?;
-    crate::policy::ward_hoods(&state.world, pl.ward)
+    crate::policy::ward_hoods(&state.world, pl.district())
         .first()
         .map(|h| NeighborhoodId(*h as u32))
         .or_else(|| {
             state
                 .world
                 .municipalities
-                .get(pl.municipality.index())
+                .get(pl.home().index())
                 .and_then(|m| m.neighborhoods.first().copied())
         })
 }
@@ -121,7 +121,7 @@ fn hood_in_town(state: &State, hood: u32) -> bool {
         .world
         .neighborhoods
         .get(hood as usize)
-        .is_some_and(|n| n.municipality == pl.municipality)
+        .is_some_and(|n| n.municipality == pl.home())
 }
 
 /// Locations in the player's town whose kind satisfies `pred`, optionally
@@ -132,7 +132,7 @@ fn spots(state: &State, pred: &dyn Fn(&str) -> bool, hood: Option<u32>) -> Vec<L
     let Some(pl) = state.player.as_ref() else {
         return out;
     };
-    let Some(mu) = state.world.municipalities.get(pl.municipality.index()) else {
+    let Some(mu) = state.world.municipalities.get(pl.home().index()) else {
         return out;
     };
     for pid in &mu.places {
@@ -361,7 +361,7 @@ pub fn validate_move(state: &State, loc: Location) -> Result<(), EngineError> {
         .player
         .as_ref()
         .ok_or_else(|| bad("no player".into()))?;
-    let m = pl.municipality;
+    let m = pl.home();
     let ok = match loc {
         Location::Home => true,
         Location::Street { neighborhood } => state

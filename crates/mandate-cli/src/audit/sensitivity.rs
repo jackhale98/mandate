@@ -55,7 +55,7 @@ pub fn current(content: &ContentBundle, path: &str) -> Option<serde_json::Value>
         "economy" => serde_json::to_value(&content.economy).ok()?,
         "politics" => serde_json::to_value(&content.politics).ok()?,
         "opinion" => serde_json::to_value(&content.opinion).ok()?,
-        "council" => serde_json::to_value(&content.council).ok()?,
+        "legislature" => serde_json::to_value(&content.legislature).ok()?,
         "career" => serde_json::to_value(&content.career).ok()?,
         _ => return None,
     };

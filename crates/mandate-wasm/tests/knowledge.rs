@@ -72,7 +72,7 @@ fn wipe(e: &mut Engine) {
 }
 
 fn town(e: &Engine) -> MunicipalityId {
-    e.state().player.as_ref().unwrap().municipality
+    e.state().player.as_ref().unwrap().home()
 }
 
 fn place_of(e: &Engine, kind: PlaceKind) -> Option<mandate_sim::world::PlaceId> {

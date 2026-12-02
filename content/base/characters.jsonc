@@ -48,7 +48,7 @@
       "rival_below": -50.0,         // and as a rival
     },
     // Personality in opinion changes (DEC-030: the same rules for the player).
-    // Loyalty in votes and integrity against lobbying are in council.jsonc.
+    // Loyalty in votes and integrity against lobbying are in legislature.jsonc.
     "ai": {
       "warmth_opinion": 0.3,        // opinion gains × (1 + w × (2 × warmth − 1))
     },

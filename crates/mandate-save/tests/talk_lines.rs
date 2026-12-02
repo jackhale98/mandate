@@ -182,7 +182,7 @@ fn me(e: &Engine) -> CharacterId {
 }
 
 fn town(e: &Engine) -> mandate_sim::world::MunicipalityId {
-    e.state().player.as_ref().unwrap().municipality
+    e.state().player.as_ref().unwrap().home()
 }
 
 fn go(e: &mut Engine, loc: Location) {
@@ -425,7 +425,7 @@ fn every_picked_line_renders() {
                             let ctx = Ctx {
                                 st,
                                 content: &c,
-                                town: pl.municipality,
+                                town: pl.home(),
                                 me,
                                 speaker: s,
                                 about: about.as_ref(),
@@ -569,7 +569,7 @@ fn describe(e: &Engine, c: &ContentBundle, s: CharacterId) -> String {
     let ctx = Ctx {
         st,
         content: c,
-        town: pl.municipality,
+        town: pl.home(),
         me: me(e),
         speaker: s,
         about: None,
@@ -694,7 +694,7 @@ fn ctx_for<'a>(
     Ctx {
         st,
         content: c,
-        town: pl.municipality,
+        town: pl.home(),
         me,
         speaker: s,
         about,

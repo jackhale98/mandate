@@ -811,7 +811,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
     );
     let leans = match (pending, constitution) {
         (true, Some(c)) => legislature_leans(
-            &content.council,
+            &content.legislature,
             &content.politics.party_line,
             c,
             &st.world,
@@ -828,7 +828,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         .iter()
         .filter_map(|(id, lean)| {
             let m = st.politics.get(*id)?;
-            let prob = yes_probability(&content.council, *lean);
+            let prob = yes_probability(&content.legislature, *lean);
             Some(WhipView {
                 politician: id.0,
                 name: gate.name(m.character, full_name(m)),
@@ -889,9 +889,9 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         .map(|office| {
             let chance = match (pending, constitution) {
                 (true, Some(c)) => sign_probability(
-                    &content.council,
+                    &content.legislature,
                     executive_lean(
-                        &content.council,
+                        &content.legislature,
                         &content.politics.party_line,
                         c,
                         &st.world,
@@ -902,7 +902,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                         p,
                     ),
                 ),
-                (true, None) => sign_probability(&content.council, 0.0),
+                (true, None) => sign_probability(&content.legislature, 0.0),
                 (false, _) => 1.0,
             };
             SignerView {
@@ -1187,10 +1187,10 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
     let content = engine.content();
     let pl = st.player.as_ref()?;
     let me = st.politics.get(pl.politician)?;
-    let m = pl.municipality;
+    let m = pl.home();
     let mu = st.world.municipalities.get(m.index())?;
     let hoods: Vec<usize> = st.world.hoods_of(m).collect();
-    let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, pl.ward);
+    let ward_hoods = mandate_sim::policy::ward_hoods(&st.world, pl.district());
     let residents = st.population.municipality_total(&st.world, m) as f64;
     let price = st.economy.national.price_level;
     let gate = Gate::of(engine);
@@ -1289,8 +1289,8 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
             posts,
             municipality: mu.name.clone(),
             municipality_id: m.0,
-            ward_number: ward_number(st, pl.ward),
-            ward_id: pl.ward.0,
+            ward_number: ward_number(st, pl.district()),
+            ward_id: pl.district().0,
             slots_total: pl.standard_slots as u32,
             slots_left: pl.slots_left() as u32,
             late_night_available: !pl.late_night_used,

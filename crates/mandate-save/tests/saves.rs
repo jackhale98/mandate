@@ -1278,7 +1278,7 @@ fn v13_saves_migrate_to_town_baselines() {
         }
         assert_eq!(mu.housing.baseline_stock, mu.housing.stock.round() as u32);
     }
-    let m = state.player.as_ref().unwrap().municipality;
+    let m = state.player.as_ref().unwrap().home();
     let before = state.town_baseline(m).unwrap();
     assert_eq!(
         before.population,
@@ -1436,7 +1436,7 @@ fn older_saves_migrate_to_the_knowledge_ledger() {
     for person in related {
         assert!(k.level(&Subject::Person { person }) >= Level::Known);
     }
-    let town = e2.state().player.as_ref().unwrap().municipality;
+    let town = e2.state().player.as_ref().unwrap().home();
     assert_eq!(k.level(&Subject::Broker { town }), Level::Known);
     assert!(
         k.entries

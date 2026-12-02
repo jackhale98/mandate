@@ -416,8 +416,8 @@ fn npcs_lobby_through_the_same_function() {
         mandate_sim::npc::lobby_odds_between(st, &c, actor, target, false)
     );
     // An NPC's lobbying is a whole action: the full sway range.
-    assert_eq!(p.gain, c.council.lobby.gain);
-    assert_eq!(p.fail_gain, c.council.lobby.fail_gain);
+    assert_eq!(p.gain, c.legislature.lobby.gain);
+    assert_eq!(p.fail_gain, c.legislature.lobby.fail_gain);
     // The player's arguments that read the ledger are the player's.
     for a in [
         Argument::Ward,

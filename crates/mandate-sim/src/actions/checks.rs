@@ -70,7 +70,7 @@ pub(super) fn local_policy(state: &State, id: u32) -> Result<&PolicyInstance, En
         .instances
         .get(id as usize)
         .ok_or_else(|| bad("no such policy"))?;
-    if p.jurisdiction != pl.municipality.0 {
+    if p.jurisdiction != pl.home().0 {
         return Err(bad("that policy is not in your town"));
     }
     Ok(p)

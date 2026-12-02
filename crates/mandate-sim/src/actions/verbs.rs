@@ -311,7 +311,7 @@ pub fn one_action(
         .as_ref()
         .ok_or_else(|| bad("no player"))?
         .clone();
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     if late_night && !matches!(action, Action::Fundraise | Action::TakeBribe) {
         return Err(bad(
             "only private meetings and fundraising happen late at night",

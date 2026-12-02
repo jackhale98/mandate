@@ -89,7 +89,7 @@ fn every_politician_is_a_character_and_towns_have_people() {
     }
     // The player's colleagues are Principals.
     let pl = st.player.as_ref().unwrap();
-    for id in &council_members_of(pol, pl.municipality.index()) {
+    for id in &council_members_of(pol, pl.home().index()) {
         let ch = pol.get(*id).unwrap().character;
         assert_eq!(characters::tier_of(pol, &c, ch), Tier::Principal);
     }
@@ -106,12 +106,12 @@ fn opinion_and_favours_live_on_relationship_edges() {
     // (tests/seeds.json, found again when the world changes).
     let fresh = |st: &mandate_sim::State, me: CharacterId| {
         let pl = st.player.as_ref().unwrap();
-        let members = council_members(st, pl.municipality.index());
+        let members = council_members(st, pl.home().index());
         st.policy
             .instances
             .iter()
             .filter(|p| {
-                p.jurisdiction == pl.municipality.0
+                p.jurisdiction == pl.home().0
                     && p.status == mandate_sim::policy::PolicyStatus::UnderConsideration
             })
             .find_map(|p| {
@@ -188,7 +188,7 @@ fn betrayal_is_remembered_years_later_while_trivia_fades() {
     let me = player_char(&e);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let colleague = *council_members(st, pl.municipality.index())
+    let colleague = *council_members(st, pl.home().index())
         .iter()
         .find(|id| **id != pl.politician)
         .unwrap();
@@ -246,7 +246,7 @@ fn a_grudge_holder_forgives_slowly() {
     let (a, b) = {
         let st = e.state();
         let pl = st.player.as_ref().unwrap();
-        let ids: Vec<CharacterId> = council_members(st, pl.municipality.index())
+        let ids: Vec<CharacterId> = council_members(st, pl.home().index())
             .iter()
             .filter(|id| **id != pl.politician)
             .map(|id| st.politics.get(*id).unwrap().character)
@@ -413,7 +413,7 @@ fn meeting_a_passer_by_makes_them_named() {
     let mut e = engine(&c, 17);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let market = st.world.municipalities[pl.municipality.index()]
+    let market = st.world.municipalities[pl.home().index()]
         .places
         .iter()
         .copied()
@@ -478,7 +478,7 @@ fn every_town_has_a_character() {
             assert!(t.priorities.len() <= 3);
         }
         let pl = st.player.as_ref().unwrap();
-        let mine = &towns[pl.municipality.index()];
+        let mine = &towns[pl.home().index()];
         let rival = mine.rival.expect("the player has a rival");
         assert_ne!(Some(rival), characters::player_character(st));
     }
@@ -488,7 +488,7 @@ fn every_town_has_a_character() {
 fn the_rival_follows_the_players_plans() {
     let c = base();
     let mut e = engine(&c, 7);
-    let m = e.state().player.as_ref().unwrap().municipality.index();
+    let m = e.state().player.as_ref().unwrap().home().index();
     let before = e.state().politics.characters.towns[m].rival;
     e.apply(e.route(PlayerCommand::File {
         filing: mandate_sim::politics::elections::executive_filing(e.state(), e.content()).unwrap(),
@@ -511,7 +511,7 @@ fn a_plant_closure_crisis_comes_and_goes() {
     // A town without a closure crisis as play begins (tests/seeds.json, found
     // again when the world changes).
     let mut e = engine(&c, mandate_seeds::seed("plant_closure_crisis_starts_clean"));
-    let m = e.state().player.as_ref().unwrap().municipality.index();
+    let m = e.state().player.as_ref().unwrap().home().index();
     let industry = e.state().politics.characters.towns[m]
         .industry
         .clone()
@@ -662,7 +662,7 @@ fn personality_and_town_character_reach_the_npc_ai() {
     let e = engine(&c, 19);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let m = pl.municipality.index();
+    let m = pl.home().index();
     let target = *council_members(st, m)
         .iter()
         .find(|id| **id != pl.politician)
@@ -680,7 +680,7 @@ fn personality_and_town_character_reach_the_npc_ai() {
     let inst = st.policy.instances.first().unwrap();
     let lean = |loyalty: f64| {
         mandate_sim::policy::vote_lean(
-            &c.council,
+            &c.legislature,
             p,
             &mandate_sim::policy::VoteInputs {
                 template: t,
@@ -731,7 +731,7 @@ fn warmth_and_traits_scale_opinion_changes() {
     let st = e.state();
     let me = player_char(&e);
     let pl = st.player.as_ref().unwrap();
-    let who = council_members(st, pl.municipality.index())
+    let who = council_members(st, pl.home().index())
         .iter()
         .find(|id| **id != pl.politician)
         .map(|id| st.politics.get(*id).unwrap().character)

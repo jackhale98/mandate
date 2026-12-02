@@ -317,7 +317,7 @@ fn the_crisis_cap_holds_hazards_back_and_only_shifts_them() {
         let mut classic = engine(&c, seed);
         let mut unfiltered = engine(&c, seed);
         unfiltered.setup(|s| s.narrative.profile = "storyteller.unfiltered".into());
-        let m = classic.state().player.as_ref().unwrap().municipality.0;
+        let m = classic.state().player.as_ref().unwrap().home().0;
         let mut struck_c = Vec::new();
         let mut struck_u = Vec::new();
         let mut last = classic
@@ -853,7 +853,7 @@ fn an_opposing_goal_turns_a_colleague_against_the_players_bills() {
     let mut e = engine(&c, 9);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     let t = c
         .policies
         .values()
@@ -881,7 +881,7 @@ fn an_opposing_goal_turns_a_colleague_against_the_players_bills() {
         let st = e.state();
         let inst = &st.policy.instances[id as usize];
         mandate_sim::policy::legislature_leans(
-            &c.council,
+            &c.legislature,
             &c.politics.party_line,
             c.constitutions.get(&st.meta.constitution).unwrap(),
             &st.world,
@@ -955,7 +955,7 @@ fn storyteller_profiles_shape_chance_not_consequences() {
     assert!(bs.sig_max < bc.sig_max && bs.minor_max < bc.minor_max);
     let (mut averted, mut struck_steady, mut struck_unfiltered) = (0, 0, 0);
     let in_town = |e: &Engine, from: mandate_core::SimDate| {
-        let m = e.state().player.as_ref().unwrap().municipality.0;
+        let m = e.state().player.as_ref().unwrap().home().0;
         e.state()
             .events
             .iter()

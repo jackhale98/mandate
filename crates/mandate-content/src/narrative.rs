@@ -289,9 +289,9 @@ pub enum Cast {
     Rival,
     /// The holder of an office in the player's town (when it is not the
     /// player): `office` names it by constitution id; by default the town's
-    /// executive (the office that signs its ordinances; DEC-098). The old
-    /// spelling `{ "type": "mayor" }` reads as the executive.
-    #[serde(alias = "mayor")]
+    /// executive (the office that signs its ordinances; DEC-098). No cast
+    /// names an office by a word of its own (the old `{ "type": "mayor" }`
+    /// is refused).
     Office {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         office: Option<String>,

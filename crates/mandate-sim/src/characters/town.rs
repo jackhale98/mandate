@@ -268,7 +268,7 @@ fn wanted_seat(
             (Some(Filing::Retire), _) => return None,
             (Some(Filing::Stand { post }), _) => post,
             (None, Some(post)) => post,
-            (None, None) => crate::politics::legislature_seat(c, at, pl.ward)?,
+            (None, None) => crate::politics::legislature_seat(c, at, pl.district())?,
         };
         return Some((Some(me.id), seat));
     }

@@ -348,7 +348,7 @@ pub(super) fn fluent_checks(
         }
     };
     let base = |roles: &[&str], policy_roles: &[&str]| -> BTreeSet<String> {
-        let mut s: BTreeSet<String> = ["town", "player", "crisis_key"]
+        let mut s: BTreeSet<String> = ["town", "player", "crisis_key", "office_key", "chamber_key"]
             .iter()
             .map(|x| x.to_string())
             .collect();

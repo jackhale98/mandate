@@ -239,7 +239,7 @@ fn a_hidden_fact_changes_nothing_until_it_is_covered() {
     // The scandal hurt: the player's approval in town fell relative to the twin.
     let mean = |e: &Engine| {
         let st = e.state();
-        let m = st.player.as_ref().unwrap().municipality;
+        let m = st.player.as_ref().unwrap().home();
         let hs: Vec<usize> = st.world.hoods_of(m).collect();
         let (mut x, mut w) = (0.0, 0.0);
         for h in hs {
@@ -315,7 +315,7 @@ fn npc_corruption_uses_the_same_mechanics() {
     let c = quick(&[("justice", "/prison_years", serde_json::json!([2, 2]))]);
     let mut e = engine(&c, 9);
     let p = me(&e);
-    let m = e.state().player.as_ref().unwrap().municipality.0;
+    let m = e.state().player.as_ref().unwrap().home().0;
     let npc = council_members(e.state(), m as usize)
         .iter()
         .copied()
@@ -583,7 +583,7 @@ fn cases_can_be_dropped_end_in_acquittal_or_remove_from_office() {
         "removal is survivable"
     );
     let party = st.politics.get(p).unwrap().party;
-    let ward = st.player.as_ref().unwrap().ward;
+    let ward = st.player.as_ref().unwrap().district();
     let holder = st
         .politics
         .politicians

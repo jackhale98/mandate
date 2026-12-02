@@ -65,7 +65,7 @@ pub(super) fn validate_param_bounds(b: &ContentBundle, issues: &mut Vec<Issue>) 
     }
     for (name, [lo, hi]) in [
         ("actions.fundraise.raised", b.actions.fundraise.raised),
-        ("council.lobby.gain", b.council.lobby.gain),
+        ("legislature.lobby.gain", b.legislature.lobby.gain),
     ] {
         if lo > hi {
             issues.push(Issue::error(name, &format!("{name} must be [min, max]")));
@@ -80,7 +80,7 @@ pub(super) fn validate_param_bounds(b: &ContentBundle, issues: &mut Vec<Issue>) 
     }
     if b.actions.town_hall.risk_min > b.actions.town_hall.risk_max
         || b.actions.press.gaffe_min > b.actions.press.gaffe_max
-        || b.council.lobby.odds_min > b.council.lobby.odds_max
+        || b.legislature.lobby.odds_min > b.legislature.lobby.odds_max
     {
         issues.push(Issue::error(
             "parameters",
@@ -477,25 +477,25 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
     );
     r("actions.fundraise.donor_ties", f.donor_ties, 0.0, 1.0);
 
-    let co = &b.council;
+    let co = &b.legislature;
     for (name, x, lo, hi) in [
         ("own_values", co.own_values, 0.0, 5.0),
         ("ward_support", co.ward_support, 0.0, 5.0),
-        ("mayor", co.mayor, 0.0, 5.0),
+        ("executive", co.executive, 0.0, 5.0),
         ("player_opinion", co.player_opinion, 0.0, 5.0),
         ("sunset", co.sunset, -2.0, 2.0),
         ("pilot", co.pilot, -2.0, 2.0),
         ("foreign_earmark", co.foreign_earmark, -2.0, 2.0),
         ("own_earmark", co.own_earmark, -2.0, 2.0),
         ("noise_sd", co.noise_sd, 0.0, 2.0),
-        ("mayor_own", co.mayor_own, 0.0, 5.0),
-        ("mayor_public", co.mayor_public, 0.0, 5.0),
+        ("executive_own", co.executive_own, 0.0, 5.0),
+        ("executive_public", co.executive_public, 0.0, 5.0),
         ("vote_sharpness", co.vote_sharpness, 0.0, 100.0),
         ("sign_bias", co.sign_bias, -2.0, 2.0),
         ("enactment_awareness", co.enactment_awareness, 0.0, 1.0),
         ("awareness_fade", co.awareness_fade, 0.0, 1.0),
     ] {
-        r(&format!("council.{name}"), x, lo, hi);
+        r(&format!("legislature.{name}"), x, lo, hi);
     }
     let l = &co.lobby;
     for (name, x, lo, hi) in [
@@ -514,7 +514,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("gain[1]", l.gain[1], 0.0, 5.0),
         ("fail_gain", l.fail_gain, -5.0, 5.0),
     ] {
-        r(&format!("council.lobby.{name}"), x, lo, hi);
+        r(&format!("legislature.lobby.{name}"), x, lo, hi);
     }
 
     let ca = &b.career;
@@ -695,14 +695,14 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ch.bonds.ally_above,
     );
     r(
-        "council.loyalty_discipline",
-        b.council.loyalty_discipline,
+        "legislature.loyalty_discipline",
+        b.legislature.loyalty_discipline,
         0.0,
         5.0,
     );
     r(
-        "council.lobby.integrity",
-        b.council.lobby.integrity,
+        "legislature.lobby.integrity",
+        b.legislature.lobby.integrity,
         0.0,
         10.0,
     );

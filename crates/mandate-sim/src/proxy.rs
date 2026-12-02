@@ -308,7 +308,7 @@ impl ProxyTurn {
             Lever::Ground => {
                 // Round the ward, a neighbourhood a pick (it does not read
                 // where the player is least known).
-                let hoods = crate::policy::ward_hoods(&st.world, pl.ward);
+                let hoods = crate::policy::ward_hoods(&st.world, pl.district());
                 if hoods.is_empty() {
                     return None;
                 }
@@ -325,7 +325,7 @@ impl ProxyTurn {
             Lever::Press => Some(act(Action::Press { policy: own })),
             Lever::Legislation => match own {
                 Some(bill) => {
-                    let hoods = crate::policy::ward_hoods(&st.world, pl.ward);
+                    let hoods = crate::policy::ward_hoods(&st.world, pl.district());
                     let h = *hoods.get(st.calendar.turn as usize % hoods.len().max(1))?;
                     Some(act(Action::TownHall {
                         neighborhood: h as u32,

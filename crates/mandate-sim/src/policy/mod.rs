@@ -10,8 +10,8 @@ use crate::scheduler::{Outs, Reads};
 use crate::spine::{Cause, Causes, Link, Process};
 use crate::world::{ConstituencyId, World};
 use mandate_content::{
-    BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, CouncilParams, DecisionRule,
-    HazardKey, MechanismDef, PartyLineParams, PolicyTemplate, StageDef, TierKey,
+    BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, DecisionRule, HazardKey,
+    LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, StageDef, TierKey,
 };
 use mandate_core::math::{clamp, sigmoid};
 use mandate_core::{IdAllocator, SimDate, Stream, define_id};
@@ -685,7 +685,11 @@ pub struct VoteInputs<'a> {
     pub broker: f64,
 }
 
-pub fn vote_lean(k: &CouncilParams, p: &crate::politics::Politician, v: &VoteInputs<'_>) -> f64 {
+pub fn vote_lean(
+    k: &LegislatureParams,
+    p: &crate::politics::Politician,
+    v: &VoteInputs<'_>,
+) -> f64 {
     let own = alignment(&v.template.signature_weights, &p.attitudes);
     // Earmarks name a district: the member for it gains, others' grate.
     let district = p.role.constituency();
@@ -724,7 +728,7 @@ pub fn vote_lean(k: &CouncilParams, p: &crate::politics::Politician, v: &VoteInp
     let prag = p.pragmatism as f64;
     k.own_values * (1.0 - prag) * own
         + k.ward_support * prag * v.ward_support
-        + k.mayor * v.signer_lean
+        + k.executive * v.signer_lean
         + v.sway
         + player
         + discipline
@@ -755,7 +759,7 @@ fn loyalty(pol: &PoliticsState, p: &crate::politics::Politician) -> f64 {
         .unwrap_or(0.5)
 }
 
-fn noise_for(k: &CouncilParams, seed: u64, politician: u32, policy: u32) -> f64 {
+fn noise_for(k: &LegislatureParams, seed: u64, politician: u32, policy: u32) -> f64 {
     mandate_core::rng::keyed(
         seed,
         Stream::Npc,
@@ -766,13 +770,13 @@ fn noise_for(k: &CouncilParams, seed: u64, politician: u32, policy: u32) -> f64 
 
 /// The lean of each member of a body on a bill (also whip counts), in seat
 /// order. `signer` is whoever signs the bill (the executive), whose public
-/// lean pulls members along (`council.mayor`); `broker` is the power
+/// lean pulls members along (`legislature.executive`); `broker` is the power
 /// broker's pull on it, if it touches their interest
 /// (`characters::town::broker_pull`), which each member feels as far as
 /// they go along with the broker.
 #[allow(clippy::too_many_arguments)]
 pub fn member_leans(
-    k: &CouncilParams,
+    k: &LegislatureParams,
     pl: &PartyLineParams,
     r_world: &World,
     pop: &PopulationState,
@@ -788,8 +792,8 @@ pub fn member_leans(
     let signer_lean = signer
         .and_then(|m| pol.get(m))
         .map(|m| {
-            alignment(&t.signature_weights, &m.attitudes) * k.mayor_own
-                + public_support(t, pop, &all) * k.mayor_public
+            alignment(&t.signature_weights, &m.attitudes) * k.executive_own
+                + public_support(t, pop, &all) * k.executive_public
         })
         .unwrap_or(0.0);
     let sponsor_is_player = inst
@@ -870,7 +874,7 @@ pub fn member_leans(
 /// whip count.
 #[allow(clippy::too_many_arguments)]
 pub fn legislature_leans(
-    k: &CouncilParams,
+    k: &LegislatureParams,
     pl: &PartyLineParams,
     c: &ConstitutionDef,
     r_world: &World,
@@ -892,7 +896,7 @@ pub fn legislature_leans(
 /// The lean of a bill's signer (whoever holds the signing office) on it.
 #[allow(clippy::too_many_arguments)]
 pub fn signer_lean(
-    k: &CouncilParams,
+    k: &LegislatureParams,
     pl: &PartyLineParams,
     r_world: &World,
     pop: &PopulationState,
@@ -945,7 +949,7 @@ pub fn signer_lean(
 /// procedure's signer).
 #[allow(clippy::too_many_arguments)]
 pub fn executive_lean(
-    k: &CouncilParams,
+    k: &LegislatureParams,
     pl: &PartyLineParams,
     c: &ConstitutionDef,
     r_world: &World,
@@ -960,12 +964,12 @@ pub fn executive_lean(
 }
 
 /// Probability that a lean turns into a yes vote (shown as whip-count odds).
-pub fn yes_probability(k: &CouncilParams, lean: f64) -> f64 {
+pub fn yes_probability(k: &LegislatureParams, lean: f64) -> f64 {
     sigmoid(lean * k.vote_sharpness)
 }
 
 /// Probability that the mayor signs a bill, given their lean.
-pub fn sign_probability(k: &CouncilParams, lean: f64) -> f64 {
+pub fn sign_probability(k: &LegislatureParams, lean: f64) -> f64 {
     yes_probability(k, lean + k.sign_bias)
 }
 
@@ -1015,7 +1019,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             continue;
         };
         let rng = out.rng.get(Stream::Npc);
-        let k = &r.content.council;
+        let k = &r.content.legislature;
         let pl = &r.content.politics.party_line;
         // Each stage reads its own body and office (DEC-098): a vote tallies
         // the stage's body, a signature asks the stage's office's holder,
@@ -1179,7 +1183,8 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.next_stage_on = None;
             p.enacted_on = Some(r.date);
             p.estimate = frozen;
-            p.awareness = (p.awareness + r.content.council.enactment_awareness as f32).pmin(1.0);
+            p.awareness =
+                (p.awareness + r.content.legislature.enactment_awareness as f32).pmin(1.0);
             let ev = out.events.record(
                 r.date,
                 EventKind::PolicyEnacted {
@@ -1240,7 +1245,7 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             continue;
         };
         let p = &mut st.instances[i];
-        p.awareness = (p.awareness * (1.0 - r.content.council.awareness_fade) as f32).pmax(0.0);
+        p.awareness = (p.awareness * (1.0 - r.content.legislature.awareness_fade) as f32).pmax(0.0);
         match p.status {
             PolicyStatus::Enacted | PolicyStatus::InEffect => {
                 let funded = fin.funded_share(p.id.0);

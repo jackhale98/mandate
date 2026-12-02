@@ -44,8 +44,13 @@ pub struct ActionRecord {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PlayerState {
     pub politician: PoliticianId,
-    pub municipality: MunicipalityId,
-    pub ward: ConstituencyId,
+    /// The town the player lives in. Private (DEC-098): read it through
+    /// [`PlayerState::home`], [`home`], [`posts`] or `State::focus`, by
+    /// what the read means; `tier_generic_reads` keeps it that way.
+    municipality: MunicipalityId,
+    /// The player's own district. Private (DEC-098): read it through
+    /// [`PlayerState::district`] or [`district`].
+    ward: ConstituencyId,
     pub standard_slots: u8,
     pub slots_used: u8,
     pub late_night_used: bool,
@@ -270,9 +275,21 @@ impl PlayerState {
         }
     }
 
-    /// The town the player lives in (DEC-098: read this, not the field).
+    /// The town the player lives in (DEC-098: read this, not the field):
+    /// where they sleep, and the town their own district is in. Not "the
+    /// jurisdiction of their post" ([`posts`]) nor "where the simulation is
+    /// detailed" ([`PlayerState::focus`]), though in M6 all three agree.
     pub fn home(&self) -> MunicipalityId {
         self.municipality
+    }
+
+    /// The player's own district (DEC-098: read this, not the field): the
+    /// ward they sat for at the start, which stays theirs in an office or
+    /// out of one. Its residents are "their own voters": Mandate, the
+    /// ground game and what the player knows of their district read it.
+    /// For the seat the player holds now, ask [`posts`].
+    pub fn district(&self) -> ConstituencyId {
+        self.ward
     }
 
     /// The jurisdictions simulated in detail around the player (DEC-098):
@@ -285,6 +302,12 @@ impl PlayerState {
 /// The town the player lives in, if there is a player (DEC-098).
 pub fn home(state: &crate::State) -> Option<MunicipalityId> {
     state.player.as_ref().map(|p| p.home())
+}
+
+/// The player's own district, if there is a player (DEC-098; see
+/// [`PlayerState::district`]).
+pub fn district(state: &crate::State) -> Option<ConstituencyId> {
+    state.player.as_ref().map(|p| p.district())
 }
 
 /// The constitution posts the player holds (DEC-098; one in M6, none out of
@@ -301,7 +324,7 @@ pub fn posts(state: &crate::State) -> Vec<crate::politics::Post> {
 /// slow movement of the pressure tracks.
 pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {
     let pop = r.population();
-    let hoods = crate::policy::ward_hoods(r.world, pl.ward);
+    let hoods = crate::policy::ward_hoods(r.world, pl.district());
     let mut acc = 0.0;
     let mut w = 0.0;
     for h in hoods {
@@ -404,4 +427,56 @@ pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         }
     }
     let _ = CLASSES;
+}
+
+/// DEC-098: the player's town and district are private to this module, so
+/// the compiler refuses a read of `player.municipality` or `player.ward`
+/// anywhere else; code asks [`home`], [`district`], [`posts`] or
+/// `State::focus` by what it means. These tests keep the fields private, and
+/// keep this module's own children (which the compiler lets through) on the
+/// accessors too.
+#[cfg(test)]
+mod tier_generic_reads {
+    #[test]
+    fn the_town_and_district_fields_stay_private() {
+        let src = include_str!("mod.rs");
+        let decl = src
+            .split("pub struct PlayerState {")
+            .nth(1)
+            .and_then(|s| s.split("\n}").next())
+            .unwrap_or_default();
+        for field in ["municipality", "ward"] {
+            let line = decl
+                .lines()
+                .map(str::trim)
+                .filter(|l| !l.starts_with("//"))
+                .find(|l| l.split(':').next().is_some_and(|n| n.ends_with(field)))
+                .unwrap_or_default();
+            assert!(
+                line.starts_with(&format!("{field}:")),
+                "`PlayerState::{field}` must stay private (DEC-098): `{line}`"
+            );
+        }
+    }
+
+    #[test]
+    fn the_player_modules_read_the_accessors_too() {
+        for (name, src) in [
+            ("knowledge.rs", include_str!("knowledge.rs")),
+            ("ground.rs", include_str!("ground.rs")),
+            ("start.rs", include_str!("start.rs")),
+        ] {
+            for read in [
+                "pl.municipality",
+                "pl.ward",
+                "player.municipality",
+                "player.ward",
+            ] {
+                assert!(
+                    !src.contains(read),
+                    "{name} reads `{read}`: ask `home`, `district`, `posts` or `focus` (DEC-098)"
+                );
+            }
+        }
+    }
 }

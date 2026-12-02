@@ -1,12 +1,14 @@
-// Council leans, mayoral signatures, and lobbying (DEC-026, DEC-071 §7,
-// DEC-078 decision 1). The player and NPCs use the same numbers.
+// How a legislature's members lean, how the signing office signs, and
+// lobbying (DEC-026, DEC-071 §7, DEC-078 decision 1). The player and NPCs use
+// the same numbers. The bodies and offices are the constitution's (DEC-098):
+// "executive" is whichever office signs the jurisdiction's laws.
 {
-  "kind": "council",
+  "kind": "legislature",
   "value": {
-    // A member's lean (positive = yes): own values × (1 − pragmatism) + ward × pragmatism + mayor.
+    // A member's lean (positive = yes): own values × (1 − pragmatism) + ward × pragmatism + executive.
     "own_values": 0.55,
     "ward_support": 0.35,
-    "mayor": 0.15,
+    "executive": 0.15,
     "player_opinion": 0.4,         // goodwill toward the player as sponsor, per 100 points of opinion
     // Party discipline comes from the party line (politics.jsonc `party_line`).
     // Riders.
@@ -15,10 +17,10 @@
     "foreign_earmark": -0.04,      // per other ward's earmark
     "own_earmark": 0.3,
     "noise_sd": 0.12,              // each member's idiosyncrasy per bill
-    "mayor_own": 0.6,              // the mayor's lean: own values and the town's support
-    "mayor_public": 0.4,
+    "executive_own": 0.6,          // the executive's lean: own values and the jurisdiction's support
+    "executive_public": 0.4,
     "vote_sharpness": 8.0,         // lean → chance of a yes (logistic slope)
-    "sign_bias": 0.15,             // mayors sign unless their lean is below −sign_bias
+    "sign_bias": 0.15,             // the executive signs unless their lean is below −sign_bias
     "enactment_awareness": 0.25,
     "awareness_fade": 0.03,        // monthly
     "loyalty_discipline": 1.0,     // personality: discipline × (1 + w × (2 × loyalty − 1))

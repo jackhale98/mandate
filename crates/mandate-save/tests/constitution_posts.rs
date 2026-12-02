@@ -363,13 +363,11 @@ fn renamed() -> Arc<mandate_content::ContentBundle> {
         let p = s.path.replace('\\', "/");
         // Interior spot roles ("councillor" desks) are presentation words of
         // the art pack, not role words.
-        if p.contains("locale/") || p.ends_with("council.jsonc") || p.ends_with("interiors.jsonc") {
+        if p.contains("locale/") || p.ends_with("interiors.jsonc") {
             continue;
         }
-        // The executive cast in its new spelling, then the role words.
-        let mut t = s
-            .text
-            .replace(r#"{ "type": "mayor" }"#, r#"{ "type": "office" }"#);
+        // The role words.
+        let mut t = s.text.clone();
         t = t.replace("\"councillor\"", "\"alderman\"");
         t = t.replace("\"mayor\"", "\"reeve\"");
         if p.contains("constitutions/") {

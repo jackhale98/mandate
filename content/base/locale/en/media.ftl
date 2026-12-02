@@ -31,7 +31,7 @@ dilemma-attack-ad-smear = Run it with a doctored quote that hits harder
 dilemma-attack-ad-smear-after = The doctored ad ran. It landed hard on { $rival }, and the party loved it. The original quote is still on tape somewhere.
 
 dilemma-consultancy-fee = the consultancy fee
-dilemma-consultancy-fee-situation = { $developer } ({ $developer_role }) wants your support at the council and offers a "consultancy fee" for your advice. Cash, no paperwork.
+dilemma-consultancy-fee-situation = { $developer } ({ $developer_role }) wants your support in { $chamber } and offers a "consultancy fee" for your advice. Cash, no paperwork.
 dilemma-consultancy-fee-take = Take the fee
 dilemma-consultancy-fee-take-after = You took { $developer }'s money. Your campaign chest is fuller; you owe them, and a bank somewhere has a record of the transfer.
 dilemma-consultancy-fee-decline = Decline it

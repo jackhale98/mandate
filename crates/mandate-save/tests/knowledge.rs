@@ -52,7 +52,7 @@ fn play_starts_with_the_sitting_councillors_knowledge() {
     let e = game(21, &c);
     let k = ledger(&e);
     let pl = e.state().player.as_ref().unwrap();
-    let town = pl.municipality;
+    let town = pl.home();
     assert_eq!(
         k.origin,
         LedgerOrigin::Profile {
@@ -61,7 +61,7 @@ fn play_starts_with_the_sitting_councillors_knowledge() {
     );
     assert_eq!(k.zone, Some(Zone::Town { town }));
     assert_eq!(k.level(&Subject::TownConcerns { town }), Level::Known);
-    for h in mandate_sim::policy::ward_hoods(&e.state().world, pl.ward) {
+    for h in mandate_sim::policy::ward_hoods(&e.state().world, pl.district()) {
         let hood = NeighborhoodId(h as u32);
         assert_eq!(k.level(&Subject::HoodConcerns { hood }), Level::Known);
     }
@@ -105,7 +105,7 @@ fn the_start_can_be_chosen_before_play_only() {
     assert!(e.set_knowledge_start(Some("start.nobody"), false).is_err());
     e.set_knowledge_start(Some("start.newcomer"), false)
         .unwrap();
-    let town = e.state().player.as_ref().unwrap().municipality;
+    let town = e.state().player.as_ref().unwrap().home();
     let k = ledger(&e);
     assert_eq!(k.level(&Subject::TownConcerns { town }), Level::Unknown);
     for person in council_people(&e) {
@@ -137,7 +137,7 @@ fn knowing_reads_only_what_the_player_knows() {
     let mut e = game(23, &c);
     let (town, ward) = {
         let pl = e.state().player.as_ref().unwrap();
-        (pl.municipality, pl.ward)
+        (pl.home(), pl.district())
     };
     let ward_hoods = mandate_sim::policy::ward_hoods(&e.state().world, ward);
     let outside = e
@@ -197,7 +197,7 @@ fn other_systems_teach_through_effects() {
     let c = content();
     let e = game(24, &c);
     let mut st = e.state().clone();
-    let town = st.player.as_ref().unwrap().municipality;
+    let town = st.player.as_ref().unwrap().home();
     let broker = Subject::Broker { town };
     let hood = Subject::HoodConcerns {
         hood: NeighborhoodId(st.world.hoods_of(town).last().unwrap() as u32),
@@ -269,7 +269,7 @@ fn a_new_zone_starts_fresh_with_the_primer_and_forgets_nothing() {
     let c = content();
     let e = game(25, &c);
     let mut st = e.state().clone();
-    let home = st.player.as_ref().unwrap().municipality;
+    let home = st.player.as_ref().unwrap().home();
     let other = MunicipalityId(if home.0 == 0 { 1 } else { 0 });
     let before = st.player.as_ref().unwrap().knowledge.clone();
     knowledge::enter_zone(&mut st, &c, Zone::Town { town: other }, None);
@@ -301,7 +301,7 @@ fn first_visits_introduce_the_place() {
     let c = content();
     let e = game(26, &c);
     let st = e.state();
-    let town = st.player.as_ref().unwrap().municipality;
+    let town = st.player.as_ref().unwrap().home();
     let chamber = st
         .world
         .places

@@ -145,7 +145,7 @@ impl<'a> View<'a> {
         let Some(t) = crate::policy::resolve(self.content(), self.r.policy(), inst) else {
             return 0.0;
         };
-        let hoods = crate::policy::ward_hoods(self.r.world, pl.ward);
+        let hoods = crate::policy::ward_hoods(self.r.world, pl.district());
         crate::policy::public_support(&t, self.r.population(), &hoods)
     }
 
@@ -158,7 +158,7 @@ impl<'a> View<'a> {
             return false;
         };
         if p.status != PolicyStatus::UnderConsideration
-            || p.jurisdiction != pl.municipality.0
+            || p.jurisdiction != pl.home().0
             || p.sponsor == Some(pl.politician)
             || self
                 .pol
@@ -420,7 +420,7 @@ pub fn candidates(
                 return Vec::new();
             };
             let pop = v.r.population();
-            let mut hoods: Vec<(i64, usize)> = crate::policy::ward_hoods(v.r.world, pl.ward)
+            let mut hoods: Vec<(i64, usize)> = crate::policy::ward_hoods(v.r.world, pl.district())
                 .into_iter()
                 .map(|h| {
                     let cs = &pop.hoods[h].cohorts;

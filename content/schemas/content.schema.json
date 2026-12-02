@@ -3586,7 +3586,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "The holder of an office in the player's town (when it is not the\nplayer): `office` names it by constitution id; by default the town's\nexecutive (the office that signs its ordinances; DEC-098). The old\nspelling `{ \"type\": \"mayor\" }` reads as the executive.",
+          "description": "The holder of an office in the player's town (when it is not the\nplayer): `office` names it by constitution id; by default the town's\nexecutive (the office that signs its ordinances; DEC-098). No cast\nnames an office by a word of its own (the old `{ \"type\": \"mayor\" }`\nis refused).",
           "properties": {
             "office": {
               "type": [
@@ -7053,108 +7053,6 @@
           "type": "number"
         }
       },
-      "type": "object"
-    },
-    "CouncilParams": {
-      "additionalProperties": false,
-      "description": "How council members lean on bills, how mayors sign, and lobbying odds\n(DEC-026, DEC-071 §7). Shared by the player and NPCs.",
-      "properties": {
-        "awareness_fade": {
-          "format": "double",
-          "type": "number"
-        },
-        "enactment_awareness": {
-          "description": "Public awareness a bill gains at enactment, and the share it loses each month.",
-          "format": "double",
-          "type": "number"
-        },
-        "foreign_earmark": {
-          "format": "double",
-          "type": "number"
-        },
-        "lobby": {
-          "$ref": "#/$defs/LobbyParams"
-        },
-        "loyalty_discipline": {
-          "description": "Personality (DEC-031): party discipline × (1 + this × (2 × loyalty − 1)).",
-          "format": "double",
-          "type": "number"
-        },
-        "mayor": {
-          "format": "double",
-          "type": "number"
-        },
-        "mayor_own": {
-          "description": "The mayor's lean on a bill: own values and the town's support.",
-          "format": "double",
-          "type": "number"
-        },
-        "mayor_public": {
-          "format": "double",
-          "type": "number"
-        },
-        "noise_sd": {
-          "description": "Standard deviation of each member's idiosyncrasy per bill.",
-          "format": "double",
-          "type": "number"
-        },
-        "own_earmark": {
-          "format": "double",
-          "type": "number"
-        },
-        "own_values": {
-          "description": "A member's lean: own values (weighted by 1 − pragmatism), the ward's\nsupport (by pragmatism), and the mayor's lean.",
-          "format": "double",
-          "type": "number"
-        },
-        "pilot": {
-          "format": "double",
-          "type": "number"
-        },
-        "player_opinion": {
-          "description": "Goodwill toward the player as sponsor, per 100 points of opinion.",
-          "format": "double",
-          "type": "number"
-        },
-        "sign_bias": {
-          "description": "Mayors sign unless their lean is below −`sign_bias`.",
-          "format": "double",
-          "type": "number"
-        },
-        "sunset": {
-          "description": "Riders: a sunset, a pilot, each other ward's earmark, and an earmark\nfor the member's own ward.",
-          "format": "double",
-          "type": "number"
-        },
-        "vote_sharpness": {
-          "description": "Logistic slope from a lean to the chance of a yes vote.",
-          "format": "double",
-          "type": "number"
-        },
-        "ward_support": {
-          "format": "double",
-          "type": "number"
-        }
-      },
-      "required": [
-        "own_values",
-        "ward_support",
-        "mayor",
-        "player_opinion",
-        "sunset",
-        "pilot",
-        "foreign_earmark",
-        "own_earmark",
-        "noise_sd",
-        "mayor_own",
-        "mayor_public",
-        "vote_sharpness",
-        "sign_bias",
-        "enactment_awareness",
-        "awareness_fade",
-        "lobby",
-        "loyalty_discipline"
-      ],
       "type": "object"
     },
     "CouncilVoteEffects": {
@@ -15166,6 +15064,108 @@
       ],
       "type": "object"
     },
+    "LegislatureParams": {
+      "additionalProperties": false,
+      "description": "How a legislature's members lean on bills, how the signing office (the\njurisdiction's executive) signs, and lobbying odds (DEC-026, DEC-071 §7).\nShared by the player and NPCs. Content kind `legislature`.",
+      "properties": {
+        "awareness_fade": {
+          "format": "double",
+          "type": "number"
+        },
+        "enactment_awareness": {
+          "description": "Public awareness a bill gains at enactment, and the share it loses each month.",
+          "format": "double",
+          "type": "number"
+        },
+        "executive": {
+          "format": "double",
+          "type": "number"
+        },
+        "executive_own": {
+          "description": "The executive's lean on a bill: own values and the jurisdiction's\nsupport.",
+          "format": "double",
+          "type": "number"
+        },
+        "executive_public": {
+          "format": "double",
+          "type": "number"
+        },
+        "foreign_earmark": {
+          "format": "double",
+          "type": "number"
+        },
+        "lobby": {
+          "$ref": "#/$defs/LobbyParams"
+        },
+        "loyalty_discipline": {
+          "description": "Personality (DEC-031): party discipline × (1 + this × (2 × loyalty − 1)).",
+          "format": "double",
+          "type": "number"
+        },
+        "noise_sd": {
+          "description": "Standard deviation of each member's idiosyncrasy per bill.",
+          "format": "double",
+          "type": "number"
+        },
+        "own_earmark": {
+          "format": "double",
+          "type": "number"
+        },
+        "own_values": {
+          "description": "A member's lean: own values (weighted by 1 − pragmatism), the ward's\nsupport (by pragmatism), and the executive's lean.",
+          "format": "double",
+          "type": "number"
+        },
+        "pilot": {
+          "format": "double",
+          "type": "number"
+        },
+        "player_opinion": {
+          "description": "Goodwill toward the player as sponsor, per 100 points of opinion.",
+          "format": "double",
+          "type": "number"
+        },
+        "sign_bias": {
+          "description": "The signing office signs unless its holder's lean is below\n−`sign_bias`.",
+          "format": "double",
+          "type": "number"
+        },
+        "sunset": {
+          "description": "Riders: a sunset, a pilot, each other ward's earmark, and an earmark\nfor the member's own ward.",
+          "format": "double",
+          "type": "number"
+        },
+        "vote_sharpness": {
+          "description": "Logistic slope from a lean to the chance of a yes vote.",
+          "format": "double",
+          "type": "number"
+        },
+        "ward_support": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "own_values",
+        "ward_support",
+        "executive",
+        "player_opinion",
+        "sunset",
+        "pilot",
+        "foreign_earmark",
+        "own_earmark",
+        "noise_sd",
+        "executive_own",
+        "executive_public",
+        "vote_sharpness",
+        "sign_bias",
+        "enactment_awareness",
+        "awareness_fade",
+        "lobby",
+        "loyalty_discipline"
+      ],
+      "type": "object"
+    },
     "Level": {
       "description": "How much the player knows of a subject. Ordered; a subject's level only\never rises (identities never fade, DEC-091).",
       "oneOf": [
@@ -15193,7 +15193,7 @@
     },
     "LobbyArguments": {
       "additionalProperties": false,
-      "description": "The arguments of a lobbying conversation (M6 note 29). Each replaces\nthe plain pitch's ties term (the member's opinion of the player /\n`council.lobby.opinion_scale`) in the lobbying logit with its own.",
+      "description": "The arguments of a lobbying conversation (M6 note 29). Each replaces\nthe plain pitch's ties term (the member's opinion of the player /\n`legislature.lobby.opinion_scale`) in the lobbying logit with its own.",
       "properties": {
         "broker": {
           "description": "The broker (who wants what the player wants): × the member's\ncompliance with the broker (0..1).",
@@ -15239,7 +15239,7 @@
     },
     "LobbyEffects": {
       "additionalProperties": false,
-      "description": "The player's lobbying (the odds and the sway gained are in `council.lobby`).",
+      "description": "The player's lobbying (the odds and the sway gained are in `legislature.lobby`).",
       "properties": {
         "arguments": {
           "$ref": "#/$defs/LobbyArguments",
@@ -17763,7 +17763,7 @@
     },
     "PersonalityAiParams": {
       "additionalProperties": false,
-      "description": "Personality in opinion changes (DEC-031): the same rules for the player\nand NPCs. (Loyalty in votes is `council.loyalty_discipline`; integrity\nagainst lobbying is `council.lobby.integrity`.)",
+      "description": "Personality in opinion changes (DEC-031): the same rules for the player\nand NPCs. (Loyalty in votes is `legislature.loyalty_discipline`; integrity\nagainst lobbying is `legislature.lobby.integrity`.)",
       "properties": {
         "warmth_opinion": {
           "description": "Opinion gains × (1 + w × (2 × warmth − 1)) of the holder.",
@@ -24928,14 +24928,14 @@
     },
     {
       "additionalProperties": false,
-      "description": "Council leans, mayoral signatures, and lobbying odds (DEC-026, DEC-078).",
+      "description": "How a legislature's members lean, how the signing office signs, and\nlobbying odds (DEC-026, DEC-078). The kind names no body or office\n(DEC-098): the bodies and offices are the constitution's.",
       "properties": {
         "kind": {
-          "const": "council",
+          "const": "legislature",
           "type": "string"
         },
         "value": {
-          "$ref": "#/$defs/CouncilParams"
+          "$ref": "#/$defs/LegislatureParams"
         }
       },
       "required": [

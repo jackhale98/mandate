@@ -49,7 +49,7 @@ pub(super) fn ground_hood(e: &Engine, content: &ContentBundle) -> Option<(u32, f
     let st = e.state();
     let pl = st.player.as_ref()?;
     let fx = &content.actions.canvass;
-    ward_hoods(&st.world, pl.ward)
+    ward_hoods(&st.world, pl.district())
         .into_iter()
         .map(|h| {
             let c = mandate_sim::player::ground::canvass_curve(st, fx, NeighborhoodId(h as u32));
@@ -115,7 +115,7 @@ pub(super) fn photo_op(e: &mut Engine, content: &ContentBundle) -> bool {
         let Some(def) = content.actions.visit.verb(verb) else {
             return false;
         };
-        let ward = ward_hoods(&st.world, pl.ward);
+        let ward = ward_hoods(&st.world, pl.district());
         st.world
             .places
             .iter()

@@ -219,7 +219,7 @@ pub(super) fn situation(e: &Engine) -> (String, String) {
     let Some(t) = st
         .player
         .as_ref()
-        .and_then(|p| st.politics.characters.towns.get(p.municipality.index()))
+        .and_then(|p| st.politics.characters.towns.get(p.home().index()))
     else {
         return ("none".into(), "mixed".into());
     };

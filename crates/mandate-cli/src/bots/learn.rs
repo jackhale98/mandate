@@ -48,7 +48,7 @@ pub(super) fn talk(e: &mut Engine, person: CharacterId, topic: &str) -> bool {
 pub(super) fn tour(e: &mut Engine) {
     let todo: Vec<Location> = {
         let st = e.state();
-        let Some(town) = st.player.as_ref().map(|p| p.municipality) else {
+        let Some(town) = st.player.as_ref().map(|p| p.home()) else {
             return;
         };
         let k = Knowing::of(e);
@@ -75,7 +75,7 @@ pub(super) fn unread_hood(e: &Engine) -> Option<u32> {
             hood: NeighborhoodId(*h as u32),
         }) < Level::Detailed
     };
-    let mut ward = ward_hoods(&st.world, pl.ward);
+    let mut ward = ward_hoods(&st.world, pl.district());
     ward.retain(unread);
     let aw = |h: usize| {
         let cs = &st.population.hoods[h].cohorts;
@@ -127,12 +127,9 @@ pub(super) fn meet_passers_by(e: &mut Engine, content: &ContentBundle, all: bool
         let st = e.state();
         let Some(pl) = st.player.as_ref() else { return };
         if all {
-            st.world
-                .hoods_of(pl.municipality)
-                .map(|h| h as u32)
-                .collect()
+            st.world.hoods_of(pl.home()).map(|h| h as u32).collect()
         } else {
-            ward_hoods(&st.world, pl.ward)
+            ward_hoods(&st.world, pl.district())
                 .into_iter()
                 .map(|h| h as u32)
                 .collect()
@@ -289,7 +286,7 @@ pub(super) fn ask_support(e: &mut Engine, content: &ContentBundle) -> bool {
             let Some(pl) = st.player.as_ref() else {
                 return asked;
             };
-            let ward = ward_hoods(&st.world, pl.ward);
+            let ward = ward_hoods(&st.world, pl.district());
             let k = Knowing::of(e);
             let me = mandate_sim::characters::player_character(st);
             st.politics

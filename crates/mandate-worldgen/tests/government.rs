@@ -60,7 +60,7 @@ fn draft(e: &mut Engine, template: &str, params: &[(&str, f64)]) -> u32 {
 /// Lobby every colleague (using favours if needed) so the bill passes.
 fn whip_hard(e: &mut Engine, policy: u32) {
     let me = e.state().player.as_ref().unwrap().politician;
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let members: Vec<u32> = council_members(e.state(), m.index())
         .iter()
         .filter(|p| **p != me)
@@ -148,7 +148,7 @@ fn housing_programme_adds_homes_versus_control() {
     }
     let p = &b.state().policy.instances[id as usize];
     if p.status == PolicyStatus::InEffect {
-        let m = b.state().player.as_ref().unwrap().municipality.index();
+        let m = b.state().player.as_ref().unwrap().home().index();
         let homes = |e: &Engine| {
             let h = &e.state().economy.munis[m].housing;
             h.stock + h.pipeline.iter().sum::<f64>()
@@ -175,7 +175,7 @@ fn housing_programme_adds_homes_versus_control() {
 fn actions_spend_slots_and_validate() {
     let mut e = world(33);
     let pl = e.state().player.clone().unwrap();
-    let hood = e.state().world.municipalities[pl.municipality.index()].neighborhoods[0].0;
+    let hood = e.state().world.municipalities[pl.home().index()].neighborhoods[0].0;
     // Canvassing takes two slots (a long day), press one: three in all.
     e.apply(e.route(PlayerCommand::Act {
         action: Action::Canvass {
@@ -249,7 +249,7 @@ fn actions_spend_slots_and_validate() {
         .world
         .neighborhoods
         .iter()
-        .find(|n| n.municipality != pl.municipality)
+        .find(|n| n.municipality != pl.home())
         .unwrap()
         .id
         .0;
@@ -272,7 +272,7 @@ fn player_commands_are_deterministic() {
         let id = draft(&mut e, "policy.transit_frequency", &[("level", 3.0)]);
         e.apply(e.route(PlayerCommand::IntroducePolicy { policy: id }))
             .unwrap();
-        let m = e.state().player.as_ref().unwrap().municipality;
+        let m = e.state().player.as_ref().unwrap().home();
         let target = mayor_of(e.state(), m.index()).unwrap().0;
         let _ = lobby(&mut e, target, id, "after-hours");
         for _ in 0..10 {
@@ -292,7 +292,7 @@ fn state_with_lobbying_round_trips_through_json() {
     e.apply(e.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();
     let me = e.state().player.as_ref().unwrap().politician;
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let target = *council_members(e.state(), m.index())
         .iter()
         .find(|p| **p != me)
@@ -313,7 +313,7 @@ fn favour_debt_is_capped() {
     e.apply(e.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();
     let me = e.state().player.as_ref().unwrap().politician;
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let target = *council_members(e.state(), m.index())
         .iter()
         .find(|p| **p != me)
@@ -373,7 +373,7 @@ fn the_players_vote_has_consequences() {
     let mut e = world(37);
     let (me, m) = {
         let p = e.state().player.as_ref().unwrap();
-        (p.politician, p.municipality.0)
+        (p.politician, p.home().0)
     };
     let my_party = e.state().politics.get(me).unwrap().party;
     // A colleague from the player's own party sponsors a bill; the player owes them.

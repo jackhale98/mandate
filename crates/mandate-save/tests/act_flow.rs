@@ -564,12 +564,10 @@ fn renamed() -> Arc<mandate_content::ContentBundle> {
     let mut src = sources();
     for s in src.iter_mut() {
         let p = s.path.replace('\\', "/");
-        if p.contains("locale/") || p.ends_with("council.jsonc") || p.ends_with("interiors.jsonc") {
+        if p.contains("locale/") || p.ends_with("interiors.jsonc") {
             continue;
         }
-        let mut t = s
-            .text
-            .replace(r#"{ "type": "mayor" }"#, r#"{ "type": "office" }"#);
+        let mut t = s.text.clone();
         t = t.replace("\"councillor\"", "\"alderman\"");
         t = t.replace("\"mayor\"", "\"reeve\"");
         if p.contains("constitutions/") {

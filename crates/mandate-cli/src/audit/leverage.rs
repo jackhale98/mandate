@@ -46,7 +46,7 @@ fn one(cx: &Ctx, seed: u64, driver: &str, months: u32) -> Result<Out, String> {
         .player
         .as_ref()
         .map(|p| {
-            mandate_sim::policy::ward_hoods(&st.world, p.ward)
+            mandate_sim::policy::ward_hoods(&st.world, p.district())
                 .into_iter()
                 .map(|h| h as u32)
                 .collect()
