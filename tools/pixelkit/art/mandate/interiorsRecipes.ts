@@ -51,6 +51,12 @@ export interface HotspotDef {
   actions?: readonly string[];
   /** Engine services shown here (places.jsonc `services`). */
   services?: readonly string[];
+  /**
+   * Visit verbs done here (round 10: the gate's, the floor's): the place kind's own verb ids
+   * (`verb.tour_works`), or an arc's visit beat by its button key (`visit-arc-plant-gate`, the place view's
+   * `VerbOfferView.name_key`). An agenda hotspot lists the view's other verbs.
+   */
+  verbs?: readonly string[];
   x: number;
   y: number;
   w: number;
@@ -135,6 +141,8 @@ export interface InteriorRecipe {
   version: number;
   /** The place kind (places.jsonc `key`) this recipe furnishes. */
   place: string;
+  /** Other place kinds it furnishes too (round 10: the works for the factory, the mill, the mine and the port). */
+  also?: readonly string[];
   cols: number;
   rows: number;
   /** Height of the back wall's face, px. */
@@ -220,8 +228,11 @@ export function normalizeRecipe(r: InteriorRecipe): InteriorRecipe {
   return { ...r, patches: r.patches ?? [], choices: r.choices ?? [], spots: r.spots ?? [], hotspots: r.hotspots ?? [], cast: r.cast ?? {}, extras: r.extras ?? [] };
 }
 
+/** The place kinds a recipe furnishes: its `place`, then `also`. */
+export const furnishes = (r: Pick<InteriorRecipe, "place" | "also">): string[] => [r.place, ...(r.also ?? [])];
+
 /** A place kind's recipe: by id (the place view's `interior`) or place key; the highest version unless one is asked for. */
 export function recipeFor(recipes: readonly InteriorRecipe[], key: string, version?: number): InteriorRecipe | undefined {
-  const all = recipes.filter((r) => (r.id === key || r.place === key) && (version === undefined || r.version === version));
+  const all = recipes.filter((r) => (r.id === key || furnishes(r).includes(key)) && (version === undefined || r.version === version));
   return all.reduce<InteriorRecipe | undefined>((best, r) => (!best || r.version > best.version ? r : best), undefined);
 }

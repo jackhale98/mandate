@@ -239,9 +239,9 @@ test("the diner: scenery staff, no late booth by day, an idle room sleeps; a pla
   expect(await probe(page, (w) => w.__interior?.hotspots ?? [])).not.toContain("booth_back");
   await page.getByTestId("interior-leave").click();
   await expect(page.getByTestId("interior")).toHaveCount(0, { timeout: 10_000 });
-  // A place with no recipe (the market, a school...) opens its panel from the street, as before.
+  // A place with no recipe (the market, the hotel...) opens its panel from the street, as before.
   const kinds = await page.evaluate(() => (window as unknown as Probes).__townStreet?.view.map.buildings.filter((b) => b.place !== null).map((b) => b.kind) ?? []);
-  const plain = ["market", "school", "clinic", "hotel", "business_association"].find((k) => kinds.includes(k));
+  const plain = ["market", "hotel", "park", "farm"].find((k) => kinds.includes(k));
   if (plain) {
     await tapPlace(page, info, plain);
     await expect(page.getByTestId("place-panel").getByTestId("you-are-here-panel")).toBeVisible({ timeout: 60_000 });

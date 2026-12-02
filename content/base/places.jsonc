@@ -111,18 +111,22 @@
     // (actions.jsonc `visit.verbs`); `sector` is the industry a place is part
     // of and `addresses` the concerns its service meets (what the `sector`
     // and `service` grants read). `drivers` are its sector drivers, which
-    // policy-family selectors read (DEC-092). Interiors come in later art rounds.
+    // policy-family selectors read (DEC-092). Round 10 gave the school, the
+    // clinic, the business association and the works (one room for the
+    // factory, the mill, the mine and the port) their interiors.
     {
       "id": "place.school", "key": "school", "name_key": "place-school",
       "verbs": ["verb.visit_service", "verb.talk_to_head"],
       "sector": "sector.public", "addresses": ["concern.schools_health"],
       "layout": { "slot": "community", "footprint": [[6, 4], [7, 4]], "place": ["largest_residential", "quiet"], "landmark": false, "art": { "kit": "kit.school", "family": "civic" } },
+      "interior": "interior.school",
     },
     {
       "id": "place.clinic", "key": "clinic", "name_key": "place-clinic",
       "verbs": ["verb.visit_service", "verb.talk_to_head"],
       "sector": "sector.public", "addresses": ["concern.schools_health"],
       "layout": { "slot": "community", "footprint": [[4, 3], [5, 4]], "place": ["largest_residential", "arterial"], "landmark": false, "art": { "kit": "kit.clinic", "family": "civic" } },
+      "interior": "interior.clinic",
     },
     {
       "id": "place.park", "key": "park", "name_key": "place-park",
@@ -134,12 +138,14 @@
       "id": "place.business_association", "key": "business_association", "name_key": "place-business_association",
       "actions": ["lobby", "trade_favor", "fundraise"],
       "layout": { "slot": "commercial", "footprint": [[4, 3], [5, 4]], "place": ["near_square", "central"], "landmark": false, "art": { "kit": "kit.office", "family": "commercial" } },
+      "interior": "interior.business_association",
     },
     {
       "id": "place.factory", "key": "factory", "name_key": "place-factory",
       "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
       "sector": "sector.manufacturing", "drivers": ["industrial"],
       "layout": { "slot": "works", "footprint": [[7, 4], [9, 5]], "place": ["near_rail", "by_water", "edge"], "signature": "chimney", "with": ["chimney"], "landmark": true, "art": { "kit": "kit.factory", "family": "industrial" } },
+      "interior": "interior.works",
     },
     {
       // A gateway (DEC-110): where trade passes.
@@ -147,6 +153,7 @@
       "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
       "sector": "sector.manufacturing", "drivers": ["industrial"],
       "layout": { "slot": "harbour", "footprint": [[6, 3], [8, 4]], "place": ["shore", "by_water"], "signature": "cranes", "with": ["pier", "cranes"], "landmark": true, "art": { "kit": "kit.port", "family": "industrial" } },
+      "interior": "interior.works",
     },
     {
       "id": "place.farm", "key": "farm", "name_key": "place-farm",
@@ -159,12 +166,14 @@
       "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
       "sector": "sector.resources", "drivers": ["extraction"],
       "layout": { "slot": "works", "footprint": [[5, 4], [8, 5]], "place": ["edge", "toward:minerals", "near_rail"], "signature": "headframe", "with": ["spoil_heap", "rail_spur", "winding_house"], "landmark": true, "art": { "kit": "kit.colliery", "family": "industrial" } },
+      "interior": "interior.works",
     },
     {
       "id": "place.mill", "key": "mill", "name_key": "place-mill",
       "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
       "sector": "sector.manufacturing", "drivers": ["industrial"],
       "layout": { "slot": "works", "footprint": [[5, 4], [6, 5]], "place": ["by_water", "riverbank", "edge"], "signature": "chimney", "landmark": true, "art": { "kit": "kit.mill", "family": "industrial" } },
+      "interior": "interior.works",
     },
     {
       // A fundraising dinner in the function room, late if need be.

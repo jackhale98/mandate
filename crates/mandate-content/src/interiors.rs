@@ -240,6 +240,13 @@ pub struct HotspotDef {
     /// Services from this place kind's `services`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub services: Vec<String>,
+    /// Visit verbs done here (round 10: the gate's, the floor's): the place
+    /// kind's own (`verbs` ids, `verb.tour_works`), or an arc's visit beat
+    /// by its button (`verb_key`, `visit-arc-plant-gate`), which the place
+    /// view lists as `VerbOfferView.name_key`. Presentation: the client lists
+    /// the view's verbs that match here, and an `agenda` hotspot the rest.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub verbs: Vec<String>,
     pub x: i32,
     pub y: i32,
     pub w: i32,
@@ -291,6 +298,11 @@ pub struct InteriorRecipe {
     pub version: u32,
     /// The place kind (`places.jsonc` key) it furnishes.
     pub place: String,
+    /// Other place kinds it furnishes too (round 10: the works is one room
+    /// for the factory, the mill, the mine and the port). Its hotspots offer
+    /// only what every one of them offers.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub also: Vec<String>,
     /// Floor tiles across and deep.
     pub cols: i32,
     pub rows: i32,
@@ -625,7 +637,7 @@ fn tile_rules(r: &InteriorRecipe, cat: &Catalog, issues: &mut Vec<Issue>) {
             if !hids.insert(h.id.as_str()) {
                 errs.insert(format!("{tag} duplicate hotspot id {}", h.id));
             }
-            if h.actions.is_empty() && h.services.is_empty() && !h.agenda {
+            if h.actions.is_empty() && h.services.is_empty() && h.verbs.is_empty() && !h.agenda {
                 errs.insert(format!("{tag} hotspot {} offers nothing", h.id));
             }
             if h.w < 1 || h.h < 1 || !inside(h.x, h.y) || !inside(h.x + h.w - 1, h.y + h.h - 1) {
@@ -661,6 +673,20 @@ fn tile_rules(r: &InteriorRecipe, cat: &Catalog, issues: &mut Vec<Issue>) {
     for e in errs {
         issues.push(Issue::error(id, &e));
     }
+}
+
+/// Every arc visit beat's button (`verb_key`): what a hotspot's `verbs` may
+/// name besides its place kinds' verbs.
+fn arc_visit_keys(b: &ContentBundle) -> BTreeSet<&str> {
+    b.arcs
+        .iter()
+        .flat_map(|a| a.stages.iter())
+        .flat_map(|s| s.beats.iter())
+        .filter_map(|beat| match &beat.kind {
+            crate::arcs::BeatKind::Visit { verb_key, .. } => Some(verb_key.as_str()),
+            _ => None,
+        })
+        .collect()
 }
 
 /// Interior recipes (DEC-088): ids, sizes, materials known to the art pack,
@@ -852,43 +878,64 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 issues.push(Issue::error(id, &format!("extras: no `{e}` spot")));
             }
         }
-        match b.place_kind(&r.place) {
-            None => issues.push(Issue::error(
-                id,
-                &format!("place `{}` is not a place kind", r.place),
-            )),
-            Some(kind) => {
-                let all_hotspots = r.hotspots.iter().chain(
-                    r.choices
-                        .iter()
-                        .flat_map(|c| c.options.iter().flat_map(|o| o.hotspots.iter())),
-                );
-                for h in all_hotspots {
-                    for a in &h.actions {
-                        let ok = if h.late {
-                            kind.late_night.contains(a)
-                        } else {
-                            kind.actions.contains(a)
-                        };
-                        if !ok {
-                            issues.push(Issue::error(
-                                id,
-                                &format!(
-                                    "hotspot {}: `{a}` is not {} action of {}",
-                                    h.id,
-                                    if h.late { "a late-night" } else { "an" },
-                                    r.place
-                                ),
-                            ));
-                        }
+        let mut furnished = BTreeSet::new();
+        for k in std::iter::once(&r.place).chain(&r.also) {
+            if !furnished.insert(k.as_str()) {
+                issues.push(Issue::error(
+                    id,
+                    &format!("place `{k}` is named twice (`place`, `also`)"),
+                ));
+            }
+        }
+        let beats = arc_visit_keys(b);
+        for k in std::iter::once(&r.place).chain(&r.also) {
+            let Some(kind) = b.place_kind(k) else {
+                issues.push(Issue::error(
+                    id,
+                    &format!("place `{k}` is not a place kind"),
+                ));
+                continue;
+            };
+            let all_hotspots = r.hotspots.iter().chain(
+                r.choices
+                    .iter()
+                    .flat_map(|c| c.options.iter().flat_map(|o| o.hotspots.iter())),
+            );
+            for h in all_hotspots {
+                for a in &h.actions {
+                    let ok = if h.late {
+                        kind.late_night.contains(a)
+                    } else {
+                        kind.actions.contains(a)
+                    };
+                    if !ok {
+                        issues.push(Issue::error(
+                            id,
+                            &format!(
+                                "hotspot {}: `{a}` is not {} action of {k}",
+                                h.id,
+                                if h.late { "a late-night" } else { "an" },
+                            ),
+                        ));
                     }
-                    for s in &h.services {
-                        if !kind.services.contains(s) {
-                            issues.push(Issue::error(
-                                id,
-                                &format!("hotspot {}: `{s}` is not a service of {}", h.id, r.place),
-                            ));
-                        }
+                }
+                for s in &h.services {
+                    if !kind.services.contains(s) {
+                        issues.push(Issue::error(
+                            id,
+                            &format!("hotspot {}: `{s}` is not a service of {k}", h.id),
+                        ));
+                    }
+                }
+                for v in &h.verbs {
+                    if !kind.verbs.iter().any(|x| x == v) && !beats.contains(v.as_str()) {
+                        issues.push(Issue::error(
+                            id,
+                            &format!(
+                                "hotspot {}: `{v}` is neither a verb of {k} nor an arc's visit beat (`verb_key`)",
+                                h.id
+                            ),
+                        ));
                     }
                 }
             }
@@ -897,7 +944,11 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
     }
     for p in &b.places {
         let Some(i) = &p.interior else { continue };
-        if !b.interiors.iter().any(|r| &r.id == i && r.place == p.key) {
+        if !b
+            .interiors
+            .iter()
+            .any(|r| &r.id == i && (r.place == p.key || r.also.contains(&p.key)))
+        {
             issues.push(Issue::error(
                 &p.id,
                 &format!("interior `{i}` is not a recipe for {}", p.key),

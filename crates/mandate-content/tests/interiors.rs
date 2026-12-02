@@ -58,6 +58,10 @@ fn base_recipes_load_and_places_name_them() {
             "interior.party_office@1",
             "interior.community_centre@1",
             "interior.union_hall@1",
+            "interior.works@1",
+            "interior.clinic@1",
+            "interior.school@1",
+            "interior.business_association@1",
         ]
     );
     for key in [
@@ -68,6 +72,9 @@ fn base_recipes_load_and_places_name_them() {
         "party_office",
         "community_centre",
         "union_hall",
+        "clinic",
+        "school",
+        "business_association",
     ] {
         let kind = b.place_kind(key).unwrap();
         assert_eq!(
@@ -75,8 +82,80 @@ fn base_recipes_load_and_places_name_them() {
             Some(format!("interior.{key}").as_str())
         );
     }
+    // One room for the works (round 10): the factory's, also the mill's, the mine's and the port's.
+    for key in ["factory", "mill", "mine", "port"] {
+        assert_eq!(
+            b.place_kind(key).unwrap().interior.as_deref(),
+            Some("interior.works"),
+            "{key}"
+        );
+    }
+    let works = b
+        .interiors
+        .iter()
+        .find(|r| r.id == "interior.works")
+        .unwrap();
+    assert_eq!(works.place, "factory");
+    assert_eq!(works.also, ["mill", "mine", "port"]);
     // Places without a recipe keep the panel.
-    assert_eq!(b.place_kind("school").unwrap().interior, None);
+    assert_eq!(b.place_kind("park").unwrap().interior, None);
+}
+
+#[test]
+fn a_hotspot_verb_is_the_kind_s_or_an_arc_visit_beat() {
+    // The gate's verbs are every works kind's, and the plant arc's gate beat's button.
+    assert_eq!(errors(&base_sources()), "");
+    let e = errors(&with_change(
+        r#""verbs": ["verb.tour_works", "visit-arc-plant-tour"]"#,
+        r#""verbs": ["verb.tour_works", "verb.walk_fields", "visit-arc-no-such-beat"]"#,
+    ));
+    assert!(
+        e.contains("hotspot shop_floor: `verb.walk_fields` is neither a verb of factory nor an arc's visit beat"),
+        "{e}"
+    );
+    assert!(
+        e.contains("`visit-arc-no-such-beat` is neither a verb of factory"),
+        "{e}"
+    );
+    // A verb only some of the kinds have is refused for the others: the room serves them all.
+    let e = errors(&patched("base/places.jsonc", |t| {
+        t.replacen(
+            r#""verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
+      "sector": "sector.resources""#,
+            r#""verbs": ["verb.tour_works", "verb.photo_op_gate"],
+      "sector": "sector.resources""#,
+            1,
+        )
+    }));
+    assert!(
+        e.contains("hotspot works_gate: `verb.listen_at_gate` is neither a verb of mine"),
+        "{e}"
+    );
+    // Verbs alone are something to offer.
+    let ok = errors(&with_change(
+        r#"{ "id": "consulting_room", "verbs": ["verb.talk_to_head"],"#,
+        r#"{ "id": "consulting_room", "verbs": ["verb.visit_service"],"#,
+    ));
+    assert!(!ok.contains("offers nothing"), "{ok}");
+}
+
+#[test]
+fn a_recipe_furnishes_its_place_and_also() {
+    // A kind not in `place` or `also` cannot name the recipe; one named twice is refused.
+    let e = errors(&with_change(
+        r#""place": "factory", "also": ["mill", "mine", "port"],"#,
+        r#""place": "factory", "also": ["mill", "mine", "factory"],"#,
+    ));
+    assert!(e.contains("place `factory` is named twice"), "{e}");
+    assert!(
+        e.contains("interior `interior.works` is not a recipe for port"),
+        "{e}"
+    );
+    let e = errors(&with_change(
+        r#""also": ["mill", "mine", "port"],"#,
+        r#""also": ["mill", "mine", "port", "quarry"],"#,
+    ));
+    assert!(e.contains("place `quarry` is not a place kind"), "{e}");
 }
 
 #[test]

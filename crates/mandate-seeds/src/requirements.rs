@@ -111,6 +111,11 @@ pub const ALL: &[Requirement] = &[
         holds: town_with_a_factory,
     },
     Requirement {
+        name: "town_with_the_round_ten_rooms",
+        needs: "the player's town has a works (a factory, mill, mine or port), a clinic, a school and a business association (small world)",
+        holds: town_with_the_round_ten_rooms,
+    },
+    Requirement {
         name: "fault_seen_open_repairing_and_fixed",
         needs: FAULT_CYCLE_NEEDS,
         holds: fault_seen_open_repairing_and_fixed,
@@ -397,6 +402,25 @@ fn executive_post_open_to_file_for(seed: u64) -> bool {
 
 fn town_with_a_factory(seed: u64) -> bool {
     place_in(&small(seed), PlaceKind::Factory)
+}
+
+fn town_with_the_round_ten_rooms(seed: u64) -> bool {
+    let e = small(seed);
+    [
+        PlaceKind::Factory,
+        PlaceKind::Mill,
+        PlaceKind::Mine,
+        PlaceKind::Port,
+    ]
+    .into_iter()
+    .any(|k| place_in(&e, k))
+        && [
+            PlaceKind::Clinic,
+            PlaceKind::School,
+            PlaceKind::BusinessAssociation,
+        ]
+        .into_iter()
+        .all(|k| place_in(&e, k))
 }
 
 fn regional_capital_medium(seed: u64) -> bool {

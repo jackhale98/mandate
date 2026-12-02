@@ -1,7 +1,8 @@
 // Interior parts (DEC-088, P1-7 "Interiors"; art round 7, round 9): floors,
 // walls, windows, doors, furniture and fixtures for the council chamber, the
 // town hall's front office and the diner, then the news office, the party
-// office, the community centre and the union hall, drawn by hand as text grids (D5; no
+// office, the community centre and the union hall, then (round 10) the works,
+// the clinic, the school and the business association, drawn by hand as text grids (D5; no
 // commissioned artist, DEC-084 note). Same scale and view as the street:
 // 16 px floor tiles, people 16×24, three-quarter top-down (the floor from
 // above, the back wall's face, no side-wall faces). Furniture is a prop: it
@@ -2348,6 +2349,293 @@ export const PARTS: readonly PartDef[] = [
       ..MMMMMM..
       ..M....M..`,
   },
+  // ---- round 10: the works, the clinic, the school, the business association
+  {
+    id: "machine",
+    kind: "furniture",
+    foot: [2, 1],
+    desc: "a lathe on the shop floor: the headstock in the works' paint, the chuck and the bed in steel, a yellow guard, a red stop button",
+    grid: `
+      ..AAAAAAAAAAA...................
+      .ArrrrrrrrrrrA..................
+      .AraaaaaaaaaaA......YYYYYYYYY...
+      .AraaxaaaaaaaA.....YRRRRRRRRRY..
+      .AraaaaaaaaaaA.....YR.......RY..
+      .AraaMMMMaaaaA.....YR.......RY..
+      .AraMnNNnMaaaAnnnnnnnnnnnnnnnA..
+      .AraMNnnNMaaaANNNNNNNNNNNNNNNnA.
+      .AraMnNNnMaaaAmmmmmmmmmmmmmmmnA.
+      .AraaMMMMaaaaAMMMMMMMMMMMMMMMMA.
+      .AAAAAAAAAAAAAiiiiiiiiiiiiiiiAA.
+      iIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIi
+      iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+      .iIIIIIIIIIIIIIIIIIIIIIIIIIIIIi.
+      .iIiiiiiiiiiIIIIIIIIIIiiiiiiiIi.
+      .iIiYYYYYYiiIIIIIIIIIIiMMMMMiIi.
+      .iIiiiiiiiiiIIIIIIIIIIiMnnnMiIi.
+      .iIiiiiiiiiiIIIIIIIIIIiMMMMMiIi.
+      .iIiiiiiiiiiIIIIIIIIIIiiiiiiiIi.
+      .iIIIIIIIIIIIIIIIIIIIIIIIIIIIIi.
+      .ii..........................ii.`,
+  },
+  {
+    id: "workbench",
+    kind: "furniture",
+    foot: [1, 1],
+    desc: "a steel-topped workbench: a vice at one end, a drawer, a toolbox on the shelf",
+    strip: {
+      dir: "h",
+      start: `
+        ....iIIi........
+        ....iiii........
+        .nnnnnnnnnnnnnnn
+        nNNNNNNNNNNNNNNN
+        nmmmmmmmmmmmmmmm
+        MMMMMMMMMMMMMMMM
+        .iI....kwwwwwwwW
+        .iI....kwwkkwwwW
+        .iI....kWWWWWWWW
+        .iI.............
+        .iI.............
+        .iIiiiiiiiiiiiii
+        .iI.............
+        .iI.............
+        .ii.............`,
+      mid: `
+        ................
+        ................
+        nnnnnnnnnnnnnnnn
+        NNNNNNNNNNNNNNNN
+        mmmmmmmmmmmmmmmm
+        MMMMMMMMMMMMMMMM
+        ................
+        ................
+        ................
+        ....AAAAAAA.....
+        ...AaaaaaaaA....
+        iiiAaaaaaaaAiiii
+        ...AAAAAAAAA....
+        ................
+        ................`,
+      end: `
+        ................
+        ................
+        nnnnnnnnnnnnnnn.
+        NNNNNNNNNNNNNNNn
+        mmmmmmmmmmmmmmmn
+        MMMMMMMMMMMMMMMM
+        .............Ii.
+        .............Ii.
+        .............Ii.
+        .............Ii.
+        .............Ii.
+        iiiiiiiiiiiiiIi.
+        .............Ii.
+        .............Ii.
+        .............ii.`,
+    },
+  },
+  {
+    id: "crates",
+    kind: "furniture",
+    foot: [1, 1],
+    desc: "two wooden crates stacked on a pallet, a stencilled mark on the lower one",
+    grid: `
+      ...kkkkkkkkkk...
+      ...kwwwwwwwwwW..
+      ...kWWWWWWWWWW..
+      ...kwkwwwwwkwW..
+      ...kwwkwwwkwwW..
+      ...kwwwkwkwwwW..
+      ...kwwwwkwwwwW..
+      ...kWWWWWWWWWW..
+      .kkkkkkkkkkkkk..
+      .kwwwwwwwwwwwwW.
+      .kWWWWWWWWWWWWW.
+      .kwwwwwwwwwwwwW.
+      .kwwOOwOwwOOwwW.
+      .kwwwwwOwwwwwwW.
+      .kWWWWWWWWWWWWW.
+      .kwwwwwwwwwwwwW.
+      .WWWWWWWWWWWWWW.
+      .kWW.kWW.kWW.kW.`,
+  },
+  {
+    id: "time_clock",
+    kind: "furniture",
+    foot: [1, 1],
+    lit: "x",
+    desc: "the clocking-in clock on its post: a steel case, the dial, the card slot, a red light",
+    grid: `
+      ....MMMMMMMM....
+      ...MnnnnnnnnM...
+      ...MncccOcccM...
+      ...MncccOcccM...
+      ...MnccccOOcM...
+      ...MncccccccM...
+      ...MnnnnnnnnM...
+      ...MnOOOOOOnM...
+      ...MnnnnnnnnM...
+      ...MnnnnnxnnM...
+      ...MMMMMMMMMM...
+      ......iIIi......
+      ......iIIi......
+      ......iIIi......
+      ......iIIi......
+      ......iIIi......
+      ......iIIi......
+      ......iIIi......
+      ....iiiIIiii....
+      ....IIIIIIII....`,
+  },
+  {
+    id: "clock_cards",
+    kind: "wall",
+    desc: "the clocking-in rack: a wooden rack of pockets, a time card in each",
+    grid: `
+      DDDDDDDDDDDDDD
+      DwwwwwwwwwwwwD
+      DwcCcCcCcCcCwD
+      DwcCcCcCcCcCwD
+      DwWWWWWWWWWWwD
+      DwwwwwwwwwwwwD
+      DwcCcCxCcCcCwD
+      DwcCcCcCcCcCwD
+      DwWWWWWWWWWWwD
+      DwwwwwwwwwwwwD
+      DwcCcCcCcCxCwD
+      DwcCcCcCcCcCwD
+      DwWWWWWWWWWWwD
+      DwwwwwwwwwwwwD
+      DwcCcCcCcCcCwD
+      DwcCcCcCcCcCwD
+      DwWWWWWWWWWWwD
+      DDDDDDDDDDDDDD`,
+  },
+  {
+    id: "school_chair",
+    kind: "seat",
+    sit: 1,
+    front: 2,
+    desc: "a small moulded school chair seen from behind on steel legs",
+    grid: `
+      ....UuuuuuuU....
+      ....uuuuuuuU....
+      ....Uvvvvvvu....
+      ....UuuuuuuU....
+      ....UuuuuuuU....
+      ....UUUUUUUU....
+      ....M.M..M.M....
+      ....M.M..M.M....`,
+  },
+  {
+    id: "drawings",
+    kind: "wall",
+    desc: "children's paintings pinned up: a sun over a house, a face, a tree",
+    grid: `
+      .ccccccccc...cccccccccc...ccccccc.
+      .cccYYcccC...cccccccccC...ccgggcC.
+      .ccYYYYccC...caacccaacC...cgggggC.
+      .cccYYcccC...caacccaacC...cgjggjC.
+      .cccccccCC...cccccccccC...ccgggcC.
+      .cxxxxxxcC...ccccOccccC...cccOccC.
+      .xxxxxxxxC...cOcccccOcC...cccOccC.
+      .caaaaaacC...ccOOOOOccC...cccOccC.
+      .caaOOaacC...cccccccccC...ccOOOcC.
+      .CCCCCCCCC...CCCCCCCCCC...CCCCCCC.`,
+  },
+  {
+    id: "wall_bars",
+    kind: "wall",
+    desc: "the school hall's wall bars: two wooden uprights and their rungs",
+    grid: `
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .kWwwwwwwwwwwkW.
+      .kWWWWWWWWWWWkW.
+      .kW..........kW.
+      .kW..........kW.
+      .WW..........WW.`,
+  },
+  {
+    id: "whiteboard",
+    kind: "wall",
+    desc: "a whiteboard with a list written up in marker: names, numbers, ticks and crossings-out, the pens on the tray",
+    grid: `
+      MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+      MNNNNNNNNNNNNNNNNNNNNNNNNNNNNM
+      MNccccccccccccccccccccccccccNM
+      MNcOOOOOOOOcccccccccccccccccNM
+      MNccccccccccccccccccccccccccNM
+      MNcoocoooocoocccooocooccgcccNM
+      MNcccccccccccccccccccccccgccNM
+      MNcoocooocoooccooocoocccgcccNM
+      MNccccccccccccccccccccccccccNM
+      MNcoocooooooxxxxxxxxxoccccccNM
+      MNccccccccccccccccccccccccccNM
+      MNcoocooocoooccoooocccccgcccNM
+      MNccccccccccccccccccccccccccNM
+      MNcoocoooooccooocoocccccccccNM
+      MNccccccccccccccccccccccccccNM
+      MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+      ...MnnnnnOoxnnnnnnnnnnnnnnM...
+      ...MMMMMMMMMMMMMMMMMMMMMMMM...`,
+  },
+  {
+    id: "bookcase",
+    kind: "furniture",
+    foot: [1, 1],
+    desc: "a glass-fronted bookcase: three shelves of bound reports and minutes",
+    grid: `
+      .kkkkkkkkkkkkkk.
+      .kwwwwwwwwwwwwW.
+      .kWWWWWWWWWWWWW.
+      .kWaeOxaYOeaWWW.
+      .kWaeOxaYOeaWkW.
+      .kWaeOxaYOeaWkW.
+      .kWWWWWWWWWWWWW.
+      .kWOOeYYaxOOeWW.
+      .kWOOeYYaxOOeWW.
+      .kWOOeYYaxOOeWW.
+      .kWWWWWWWWWWWWW.
+      .kWaaOeeYOxxaWW.
+      .kWaaOeeYOxxaWW.
+      .kWaaOeeYOxxaWW.
+      .kWWWWWWWWWWWWW.
+      .kwwwwwwwwwwwwW.
+      .kwwkkwwwwkkwwW.
+      .kwwwwwwwwwwwwW.
+      .WWWWWWWWWWWWWW.
+      .WW..........WW.`,
+  },
+
   // ---- floor decals (no outline; walkable)
   {
     id: "doormat",

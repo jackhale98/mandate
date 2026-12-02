@@ -3,7 +3,10 @@
 // places (`places`: place kinds, or `streets` for one per neighbourhood),
 // with `chance` per place. `leader`s head an organisation: they are Principal
 // characters and can be a town's power broker, weighted by `influence` and by
-// their `stake` (sector drivers and crisis kinds they speak for). `class`
+// their `stake` (sector drivers and crisis kinds they speak for). `presides`:
+// they head the place they work at without leading an organisation (the head
+// teacher, the doctor): the place view says they preside there, so a room
+// seats them at the head's desk (presentation; the simulation never reads it). `class`
 // weighs the income classes they come from ([low, middle, high]); their
 // values start from that cohort of their home neighbourhood, plus noise.
 // `personality` and `competencies` are offsets. `ambient` occupations may
@@ -103,7 +106,7 @@
       "competencies": { "organising": 0.15 },
       "expertise": "redistribution" },
     { "id": "occupation.harbourmaster", "name_key": "occupation-harbourmaster",
-      "places": ["port"], "chance": 1.0, "round": 1,
+      "places": ["port"], "chance": 1.0, "round": 1, "presides": true,
       "class": [0.1, 0.7, 0.2], "age": [40, 66],
       "competencies": { "administration": 0.15 } },
     { "id": "occupation.farmhand", "name_key": "occupation-farmhand",
@@ -111,17 +114,17 @@
       "class": [0.8, 0.2, 0.0], "age": [18, 60],
       "expertise": "localism" },
     { "id": "occupation.head_teacher", "name_key": "occupation-head_teacher",
-      "places": ["school"], "chance": 1.0, "round": 1,
+      "places": ["school"], "chance": 1.0, "round": 1, "presides": true,
       "class": [0.0, 0.8, 0.2], "age": [38, 64],
       "personality": { "integrity": 0.1 },
       "competencies": { "administration": 0.15, "oratory": 0.05 },
       "expertise": "social_liberalism" },
     { "id": "occupation.gp", "name_key": "occupation-gp",
-      "places": ["clinic"], "chance": 1.0, "round": 1,
+      "places": ["clinic"], "chance": 1.0, "round": 1, "presides": true,
       "class": [0.0, 0.4, 0.6], "age": [30, 66],
       "personality": { "warmth": 0.05, "integrity": 0.1 } },
     { "id": "occupation.dean", "name_key": "occupation-dean",
-      "places": ["university"], "chance": 1.0, "round": 1,
+      "places": ["university"], "chance": 1.0, "round": 1, "presides": true,
       "class": [0.0, 0.4, 0.6], "age": [42, 70],
       "competencies": { "administration": 0.1, "oratory": 0.1 },
       "expertise": "social_liberalism" },

@@ -1,4 +1,4 @@
-//! Round 9's interiors (DEC-088): at the news office, the party office, the
+//! Round 9's interiors (DEC-088; round 10's below): at the news office, the party office, the
 //! community centre and the union hall the place view carries the kind's
 //! recipe (the content's JSON the client composes the room from), and whoever
 //! heads the organisation that is the place (the editor, the party chair,
@@ -155,6 +155,116 @@ fn round_nine_places_carry_their_rooms_and_heads_preside() {
         .expect("the fixture no longer reads as the view: write it again");
     assert_eq!(read.keys().map(String::as_str).collect::<Vec<_>>(), {
         let mut k = KINDS.to_vec();
+        k.sort_unstable();
+        k
+    });
+}
+
+// ---- Round 10 ------------------------------------------------------------------
+
+/// Round 10's rooms: the works (one recipe for the factory, the mill, the
+/// mine and the port), the clinic, the school and the business association.
+const KINDS_10: [&str; 4] = ["works", "clinic", "school", "business_association"];
+
+/// The player's town's first place of each of round 10's kinds (the works:
+/// the first factory, mill, mine or port).
+fn places_10(e: &Engine) -> BTreeMap<&'static str, Location> {
+    let st = e.state();
+    let home = mandate_sim::player::home(st).unwrap().0;
+    let mut out = BTreeMap::new();
+    for p in &st.world.places {
+        let key = match p.kind.key() {
+            "factory" | "mill" | "mine" | "port" => "works",
+            k => k,
+        };
+        if p.municipality.0 == home && KINDS_10.contains(&key) && !out.contains_key(key) {
+            let k = KINDS_10.iter().find(|k| **k == key).unwrap();
+            out.insert(*k, Location::Place { place: p.id });
+        }
+    }
+    out
+}
+
+#[test]
+fn round_ten_places_carry_their_rooms_and_heads_preside() {
+    // The first world whose player's town has the four, with someone
+    // presiding at each on the first morning: the manager at the works, the
+    // doctor at the clinic (`presides`), the head at the school (`presides`),
+    // the chair at the business association (a leader).
+    let (e, at, views) = (1..200u64)
+        .filter_map(|seed| {
+            let mut e = game(seed);
+            let at = places_10(&e);
+            if at.len() != KINDS_10.len() {
+                return None;
+            }
+            let mut views = BTreeMap::new();
+            for (kind, loc) in &at {
+                e.apply(Command::Player(PlayerCommand::MoveTo { location: *loc }))
+                    .unwrap();
+                let v = place_panel_view(&e, LocationDto::of(*loc)).unwrap();
+                assert!(v.here, "{kind}");
+                let recipe = v
+                    .interior
+                    .as_ref()
+                    .expect("the room's recipe comes with the view");
+                assert_eq!(recipe["id"], format!("interior.{kind}"), "{kind}");
+                assert_eq!(v.here_as.len(), v.people.len());
+                views.insert(*kind, v);
+            }
+            views
+                .values()
+                .all(|v| v.here_as.iter().any(|h| h == "presiding"))
+                .then_some((e, at, views))
+        })
+        .next()
+        .expect("a town with a works, a clinic, a school and a business association, each head in");
+    // Whoever presides is named at the place, and a leader or one who
+    // `presides` there; everyone else named there works there.
+    let st = e.state();
+    let content = e.content();
+    for (kind, v) in &views {
+        let Location::Place { place } = at[kind] else {
+            unreachable!()
+        };
+        for (p, how) in v.people.iter().zip(&v.here_as) {
+            let Some(id) = p.id else { continue };
+            let c = st
+                .politics
+                .characters
+                .get(mandate_sim::characters::CharacterId(id))
+                .unwrap();
+            let Some(n) = c.named.as_deref() else {
+                continue;
+            };
+            if n.place == Some(place) {
+                let heads = content
+                    .occupation(&n.occupation)
+                    .is_some_and(|o| o.leader || o.presides);
+                assert_eq!(
+                    how,
+                    if heads { "presiding" } else { "works" },
+                    "{kind}: {}",
+                    n.occupation
+                );
+            }
+        }
+    }
+    // The web fixture (`web/src/interior/offers.test.ts`).
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/src/interior/fixtures/places-round10.json");
+    if std::env::var_os("MANDATE_WRITE_FIXTURES").is_some() {
+        let mut text = serde_json::to_string_pretty(&views).unwrap();
+        text.push('\n');
+        std::fs::write(&path, text).unwrap();
+    }
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|_| {
+        panic!("places-round10.json is missing: MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm --test interior_views")
+    });
+    let read: BTreeMap<String, PlacePanelView> = serde_json::from_str(&text)
+        .expect("the fixture no longer reads as the view: write it again");
+    assert_eq!(read.keys().map(String::as_str).collect::<Vec<_>>(), {
+        let mut k = KINDS_10.to_vec();
         k.sort_unstable();
         k
     });

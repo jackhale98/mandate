@@ -19,7 +19,7 @@ import { placeName } from "../places/labels";
 import { castRoom, type CastPerson } from "./cast";
 import { isSeatHotspot, playerSeat, retargetHotspots } from "./seat";
 import { HotspotSheet } from "./HotspotSheet";
-import { hotspotOffers, offersSomething, type HotspotContext } from "./offers";
+import { hotspotOffers, offersSomething, placedVerbs, type HotspotContext } from "./offers";
 import { InteriorView, type Near, type RoomPerson } from "./interiorView";
 import { recipeFromView } from "./recipes";
 import { roomFor } from "./roomCache";
@@ -106,8 +106,8 @@ export function Interior() {
   );
 
   // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night); an agenda
-  // hotspot also carries the place's visits, scenes and today's events here (./offers).
-  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [], needs: needs ?? [] }), [inCampaign, fortnight, needs]);
+  // hotspot also carries the place's visits no other hotspot names, scenes and today's events here (./offers).
+  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [], needs: needs ?? [], placed: room ? placedVerbs(room.hotspots) : [] }), [inCampaign, fortnight, needs, room]);
   const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && offersSomething(hotspotOffers(h, v, ctx))) : []), [room, v, late, ctx]);
 
   // The player's own desk (the chamber): the one nearest the door along a clear aisle.

@@ -1,9 +1,12 @@
 // What a hotspot offers now (DEC-088): the recipe says what is done at the
 // counter, the desk or the lectern; the engine's place view says what the
-// place offers now, and the hotspot shows the overlap. An `agenda` hotspot
+// place offers now, and the hotspot shows the overlap. A hotspot's `verbs`
+// (round 10: the tour on the shop floor, the gate at the gate) are the view's
+// visit verbs it names, by id or, for an arc's visit beat, by its button key
+// (`name_key`). An `agenda` hotspot
 // (the editor's desk, the meeting room's lectern) also carries what else the
-// view says is done at this place: its visit verbs (an arc's visit beats
-// among them), the decisions whose scene is here, an arc's scenes held here
+// view says is done at this place: its visit verbs no hotspot of the room
+// names (an arc's visit beats among them), the decisions whose scene is here, an arc's scenes held here
 // (the pocket's needs, by the place the engine gives them) and the calendar's
 // events held here today (the pocket's fortnight). Pure: no store, no DOM. Nothing
 // here decides an outcome; it only filters what the engine sent.
@@ -29,12 +32,20 @@ export interface HotspotContext {
   events?: readonly CalendarEventView[];
   /** The pocket's needs: an arc's scenes are had at their place's agenda hotspot (the hall meeting at the lectern). */
   needs?: readonly NeedView[];
+  /** The verbs the room's hotspots name (`placedVerbs`): the agenda lists the view's others. */
+  placed?: readonly string[];
 }
+
+/** The verbs a room's hotspots name (ids and arc beats' button keys). */
+export const placedVerbs = (hotspots: readonly Pick<HotspotDef, "verbs">[]): string[] => [...new Set(hotspots.flatMap((h) => h.verbs ?? []))];
+
+/** Whether a hotspot's list of verbs names a view's verb (by id, or an arc beat by its button key). */
+const names = (keys: readonly string[], o: VerbOfferView) => keys.includes(o.verb) || keys.includes(o.name_key);
 
 export interface HotspotOffers {
   actions: string[];
   services: string[];
-  /** Agenda hotspots only. */
+  /** The verbs the hotspot names; at an agenda hotspot also the place's others. */
   verbs: VerbOfferView[];
   decisions: DecisionView[];
   /** An arc's scenes held here (`NeedTargetDto` scene with this place). */
@@ -48,7 +59,7 @@ export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" |
   return {
     actions: (h.actions ?? []).filter((a) => (a !== "advertise" || ctx.inCampaign) && v.actions.some((o) => o.action === a && (!h.late || o.late_night))),
     services: (h.services ?? []).filter((s) => v.services.includes(s)),
-    verbs: agenda ? [...(v.verbs ?? [])] : [],
+    verbs: (v.verbs ?? []).filter((o) => names(h.verbs ?? [], o) || (agenda && !names(ctx.placed ?? [], o))),
     decisions: agenda ? [...(v.decisions_here ?? [])] : [],
     scenes: agenda ? (ctx.needs ?? []).filter((n) => n.target.type === "scene" && n.target.place !== null && sameLocation(n.target.place, v.location.location)) : [],
     events: agenda ? (ctx.events ?? []).filter((e) => e.today && sameLocation(e.place.location, v.location.location)) : [],

@@ -83,6 +83,10 @@
     "seed": 1,
     "needs": "the player's town has a factory (small world)"
   },
+  "town_with_the_round_ten_rooms": {
+    "seed": 1,
+    "needs": "the player's town has a works (a factory, mill, mine or port), a clinic, a school and a business association (small world)"
+  },
   "town_worry_readings_differ": {
     "seed": 7,
     "needs": "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt"

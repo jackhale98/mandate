@@ -12,7 +12,7 @@ import { PARTS, partSlots, SURFACES, surfaceSlots } from "../art/mandate/interio
 import { readFileSync } from "node:fs";
 import { catalogText, CATALOG_FILE } from "../art/mandate/interiorsCatalog";
 import { COUNCIL_CHAMBER, DINER, RECIPES, TOWN_HALL } from "../art/mandate/interiorsContent";
-import { recipeFor, type InteriorRecipe } from "../art/mandate/interiorsRecipes";
+import { furnishes, recipeFor, type InteriorRecipe } from "../art/mandate/interiorsRecipes";
 import { buildPack, PACK_VERSION } from "../art/mandate/pack";
 import { INTERIOR_SEEDS, INTERIOR_TIMES } from "../art/mandate/samples";
 
@@ -25,14 +25,17 @@ describe("interior recipes", () => {
   it("are valid for every option combination", () => {
     for (const r of RECIPES) assert.deepEqual(validateRecipe(r), [], r.id);
   });
-  it("cover the seven places (the three of M6, round 9's four), each once per version, and are plain data (JSON round-trip)", () => {
-    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["community_centre", "council_chamber", "diner", "news_office", "party_office", "town_hall", "union_hall"]);
+  it("cover the eleven rooms (the three of M6, round 9's four, round 10's four), each once per version, and are plain data (JSON round-trip)", () => {
+    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["business_association", "clinic", "community_centre", "council_chamber", "diner", "factory", "news_office", "party_office", "school", "town_hall", "union_hall"]);
+    // One room for the works: the factory's, also the mill's, the mine's and the port's.
+    assert.deepEqual(furnishes(recipeFor(RECIPES, "factory") as InteriorRecipe), ["factory", "mill", "mine", "port"]);
     for (const r of RECIPES) assert.deepEqual(JSON.parse(JSON.stringify(r)), r, r.id);
   });
   it("come from the game's content (content/base/interiors.jsonc), the highest version per place", () => {
     assert.equal(recipeFor(RECIPES, "town_hall")?.version, 2);
     assert.equal(recipeFor(RECIPES, "interior.diner")?.place, "diner");
-    assert.equal(recipeFor(RECIPES, "school"), undefined);
+    assert.equal(recipeFor(RECIPES, "park"), undefined);
+    for (const k of ["factory", "mill", "mine", "port"]) assert.equal(recipeFor(RECIPES, k)?.id, "interior.works", k);
   });
   it("keep the content check's part catalogue equal to the pack (regenerate: interiorsCatalog.ts --write)", () => {
     assert.equal(readFileSync(CATALOG_FILE, "utf8"), catalogText());
@@ -69,11 +72,35 @@ describe("interior recipes", () => {
       assert.ok(r.spots.some((x) => x.role === "head"), place);
     }
   });
-  it("catch a hotspot that offers nothing (no actions, services or agenda)", () => {
+  it("give round 10's places their verbs where they happen: the tour on the shop floor, the gate at the gate, the head at the consulting room and the head's office; the agenda at the clocking-in board, the waiting list, the hall's lectern and the members' table", () => {
+    const at = (place: string, id: string) => {
+      const r = recipeFor(RECIPES, place) as InteriorRecipe;
+      return [...r.hotspots, ...r.choices.flatMap((c) => c.options.flatMap((o) => o.hotspots ?? []))].find((x) => x.id === id);
+    };
+    assert.deepEqual(at("factory", "shop_floor")?.verbs, ["verb.tour_works", "visit-arc-plant-tour"]);
+    assert.deepEqual(at("mine", "works_gate")?.verbs, ["verb.listen_at_gate", "verb.photo_op_gate", "visit-arc-plant-gate"]);
+    assert.deepEqual(at("clinic", "consulting_room")?.verbs, ["verb.talk_to_head"]);
+    assert.deepEqual(at("clinic", "reception")?.verbs, ["verb.visit_service"]);
+    assert.deepEqual(at("clinic", "waiting_list")?.verbs, ["visit-arc-newcomers-wait"]);
+    assert.deepEqual(at("school", "heads_office")?.verbs, ["verb.talk_to_head"]);
+    assert.deepEqual(at("school", "school_notices")?.verbs, ["verb.visit_service"]);
+    assert.deepEqual(at("business_association", "chairs_desk")?.actions, ["fundraise"]);
+    assert.deepEqual(at("business_association", "members_table")?.actions, ["lobby", "trade_favor"]);
+    for (const [place, id] of [["port", "clocking_board"], ["clinic", "waiting_list"], ["school", "school_lectern"], ["business_association", "members_table"]] as const) assert.equal(at(place, id)?.agenda, true, `${place} ${id}`);
+    // Whoever heads the place (the place view's `presiding`: the manager, the doctor, the head, the chair) has the head's spot.
+    for (const place of ["factory", "clinic", "school", "business_association"]) {
+      const r = recipeFor(RECIPES, place) as InteriorRecipe;
+      assert.equal(r.cast.presiding?.[0], "head", place);
+      assert.ok(r.spots.some((x) => x.role === "head"), place);
+    }
+  });
+  it("catch a hotspot that offers nothing (no actions, services, verbs or agenda)", () => {
     const empty: InteriorRecipe = { ...DINER, hotspots: [...DINER.hotspots, { id: "idle", x: 5, y: 3, w: 1, h: 1, stand: { x: 5, y: 4 }, facing: "up" }] };
     assert.match(validateRecipe(empty).join("\n"), /hotspot idle offers nothing/);
     const agenda: InteriorRecipe = { ...DINER, hotspots: [...DINER.hotspots, { id: "idle", agenda: true, x: 5, y: 3, w: 1, h: 1, stand: { x: 5, y: 4 }, facing: "up" }] };
     assert.doesNotMatch(validateRecipe(agenda).join("\n"), /offers nothing/);
+    const verbs: InteriorRecipe = { ...DINER, hotspots: [...DINER.hotspots, { id: "idle", verbs: ["verb.be_seen"], x: 5, y: 3, w: 1, h: 1, stand: { x: 5, y: 4 }, facing: "up" }] };
+    assert.doesNotMatch(validateRecipe(verbs).join("\n"), /offers nothing/);
   });
   it("catch broken recipes: unknown parts, overlaps, spots off the floor or out of reach, sitting without a seat", () => {
     const broken: InteriorRecipe = {
@@ -196,8 +223,11 @@ describe("interior palette", () => {
     }
     for (const sf of SURFACES) assert.ok(colourCount(surfaceSlots(sf.id)) <= 6, sf.id);
   });
-  it("draws every part (30–60 interior parts, as round 7 asks, plus round 9's seven for four rooms: 75 at most) and every part parses at its strip lengths", () => {
-    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 75, `${PARTS.length} parts`);
+  // The cap: round 9's seven parts took it from 70 to 75 (72 parts); round 10's ten (the lathe, the workbench,
+  // crates, the time clock and its card rack, small chairs, children's paintings, wall bars, the whiteboard, a
+  // bookcase) for its four rooms take it to 85 (82 parts).
+  it("draws every part (30–60 interior parts, as round 7 asks, plus round 9's seven and round 10's ten for eight rooms: 85 at most) and every part parses at its strip lengths", () => {
+    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 85, `${PARTS.length} parts`);
     for (const p of PARTS) for (const len of p.strip ? [1, 2, 5] : [1]) assert.ok(partSlots(p.id, len).px.some((v) => v !== 0), p.id);
   });
 });
@@ -233,6 +263,23 @@ describe("interior goldens", () => {
     "interior.union_hall@1 23": "6400e631",
     "interior.union_hall@1 47": "44572679",
     "interior.union_hall@1 90": "60b602e",
+    // Round 10.
+    "interior.works@1 11": "44782ccc",
+    "interior.works@1 23": "6ad8c5ca",
+    "interior.works@1 47": "8801b5d2",
+    "interior.works@1 90": "3fe1bd44",
+    "interior.clinic@1 11": "b5bf98",
+    "interior.clinic@1 23": "c9708d4a",
+    "interior.clinic@1 47": "bcdd56a7",
+    "interior.clinic@1 90": "a947a172",
+    "interior.school@1 11": "5cc6ced7",
+    "interior.school@1 23": "85106f53",
+    "interior.school@1 47": "5fcef1ff",
+    "interior.school@1 90": "2606d92c",
+    "interior.business_association@1 11": "415be46f",
+    "interior.business_association@1 23": "214a8ac2",
+    "interior.business_association@1 47": "9742db3d",
+    "interior.business_association@1 90": "c4443846",
   };
   it("match the pinned rooms", () => {
     assert.equal(PACK_VERSION, "mandate-p0.9");

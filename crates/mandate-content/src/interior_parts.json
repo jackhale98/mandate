@@ -37,6 +37,15 @@
    "strip": null,
    "h": 6
   },
+  "bookcase": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 20
+  },
   "booth_bench": {
    "kind": "seat",
    "foot": [
@@ -109,6 +118,15 @@
    "strip": null,
    "h": 12
   },
+  "clock_cards": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 18
+  },
   "coat_stand": {
    "kind": "furniture",
    "foot": [
@@ -171,6 +189,15 @@
    ],
    "strip": "v",
    "h": 16
+  },
+  "crates": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 18
   },
   "crest": {
    "kind": "wall",
@@ -262,6 +289,15 @@
    "strip": null,
    "h": 7
   },
+  "drawings": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 10
+  },
   "filing_cabinet": {
    "kind": "furniture",
    "foot": [
@@ -342,6 +378,15 @@
    ],
    "strip": null,
    "h": 17
+  },
+  "machine": {
+   "kind": "furniture",
+   "foot": [
+    2,
+    1
+   ],
+   "strip": null,
+   "h": 21
   },
   "menu_board": {
    "kind": "wall",
@@ -523,6 +568,15 @@
    "strip": null,
    "h": 7
   },
+  "school_chair": {
+   "kind": "seat",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 8
+  },
   "sconce": {
    "kind": "wall",
    "foot": [
@@ -577,6 +631,15 @@
    "strip": null,
    "h": 12
   },
+  "time_clock": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 20
+  },
   "tv": {
    "kind": "wall",
    "foot": [
@@ -604,6 +667,15 @@
    "strip": "h",
    "h": 15
   },
+  "wall_bars": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 34
+  },
   "water_cooler": {
    "kind": "furniture",
    "foot": [
@@ -621,6 +693,15 @@
    ],
    "strip": null,
    "h": 4
+  },
+  "whiteboard": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 18
   },
   "window_arch": {
    "kind": "wall",
@@ -648,6 +729,15 @@
    ],
    "strip": null,
    "h": 18
+  },
+  "workbench": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": "h",
+   "h": 15
   }
  },
  "surfaces": {

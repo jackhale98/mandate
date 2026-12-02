@@ -12799,6 +12799,13 @@
         "stand": {
           "$ref": "#/$defs/TilePos"
         },
+        "verbs": {
+          "description": "Visit verbs done here (round 10: the gate's, the floor's): the place\nkind's own (`verbs` ids, `verb.tour_works`), or an arc's visit beat\nby its button (`verb_key`, `visit-arc-plant-gate`), which the place\nview lists as `VerbOfferView.name_key`. Presentation: the client lists\nthe view's verbs that match here, and an `agenda` hotspot the rest.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "w": {
           "format": "int32",
           "type": "integer"
@@ -13885,6 +13892,13 @@
       "additionalProperties": false,
       "description": "One interior recipe and version (DEC-088).",
       "properties": {
+        "also": {
+          "description": "Other place kinds it furnishes too (round 10: the works is one room\nfor the factory, the mill, the mine and the port). Its hotspots offer\nonly what every one of them offers.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "cast": {
           "additionalProperties": {
             "items": {
@@ -16749,6 +16763,10 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "presides": {
+          "description": "Heads the place they work at without leading an organisation (the\nhead teacher, the doctor, the harbourmaster): the place view says\nthey preside there, as a leader does at theirs, so a room seats them\nat the head's desk (DEC-088). Presentation: unlike `leader`, it makes\nnobody Principal or a broker, and the simulation never reads it.",
+          "type": "boolean"
         },
         "round": {
           "description": "Seeding round: a town's people of later rounds are generated after\neveryone of earlier rounds, so occupations added later append to the\ncast instead of renumbering it (draws are keyed by place and\noccupation either way).",
