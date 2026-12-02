@@ -25,7 +25,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1298,
+          "id": 1310,
           "ambient_slot": null,
           "name": "",
           "role_key": "occupation-party_chair",
@@ -63,7 +63,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1298,
+        "id": 1310,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -74,7 +74,7 @@
         "has_news": false
       },
       {
-        "id": 1304,
+        "id": 1316,
         "ambient_slot": null,
         "name": "Wilma Hale",
         "role_key": "occupation-business_leader",
@@ -85,7 +85,7 @@
         "has_news": false
       },
       {
-        "id": 1306,
+        "id": 1318,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -96,7 +96,7 @@
         "has_news": false
       },
       {
-        "id": 1307,
+        "id": 1319,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -107,7 +107,7 @@
         "has_news": false
       },
       {
-        "id": 1308,
+        "id": 1320,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -829,7 +829,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1596,
+        "id": 1608,
         "ambient_slot": null,
         "name": "Nell Yates",
         "role_key": "occupation-gp",
@@ -1470,7 +1470,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1301,
+        "id": 1313,
         "ambient_slot": null,
         "name": "Ivo Tamsin",
         "role_key": "occupation-teacher",
@@ -1481,7 +1481,7 @@
         "has_news": false
       },
       {
-        "id": 1595,
+        "id": 1607,
         "ambient_slot": null,
         "name": "Benno Nash",
         "role_key": "occupation-head_teacher",
@@ -2296,10 +2296,10 @@
       "product_key": "product-steel",
       "industry_key": "industry-metals",
       "town": "Mireenwick",
-      "status": "short_time",
-      "status_key": "plant-status-short_time",
-      "month": 11,
-      "year": 2019,
+      "status": "threatened",
+      "status_key": "plant-status-threatened",
+      "month": 5,
+      "year": 2020,
       "why_key": "plant-why-competitiveness",
       "upstream_key": null,
       "jobs_about": 390
@@ -2335,7 +2335,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.10554867867826342
+        "risk": 0.135441720516125
       }
     ],
     "town_data": null,
@@ -2345,7 +2345,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1306,
+        "id": 1318,
         "ambient_slot": null,
         "name": "Jasper Garrow",
         "role_key": "occupation-plant_manager",
@@ -2356,7 +2356,7 @@
         "has_news": false
       },
       {
-        "id": 1598,
+        "id": 1610,
         "ambient_slot": null,
         "name": "Goran Kader",
         "role_key": "occupation-shop_steward",

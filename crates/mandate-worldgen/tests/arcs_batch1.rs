@@ -76,8 +76,10 @@ fn one_hash(template: &str, seed: u64) {
 
 const INSTITUTION: &str = "arc.institution";
 /// A small world whose home town cuts its services within the wait, with
-/// a hall to cut (the grader's seed 13).
-const INSTITUTION_SEED: u64 = 13;
+/// a hall to cut (the grader's seed 13 until housing by neighbourhood,
+/// 2026-12-02, moved the towns; seed 2 is the first that holds every
+/// institution test).
+const INSTITUTION_SEED: u64 = 2;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {

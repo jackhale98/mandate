@@ -208,7 +208,12 @@ fn state_shape_matches_format_version() {
     // its own. Migration: `favour_calls` (nothing to carry). The sample
     // game's contents moved (the streets and a tabled measure), not a
     // struct.
-    const EXPECTED: (u16, &str) = (42, "497c15b8688e5f92");
+    // v42 -> v43: housing by neighbourhood (DEC-116). A town's housing
+    // gained `hoods` (each neighbourhood's stock, households, vacancy,
+    // pipeline and starts; the town's are their sums). Migration:
+    // `hood_housing` (nothing to carry: an older town is split at its first
+    // month).
+    const EXPECTED: (u16, &str) = (43, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {
@@ -227,6 +232,7 @@ fn state_shape_matches_format_version() {
     // leaves the assertion to the confirming run.
     if std::env::var_os("MANDATE_RECORD_PINS").is_some() {
         println!("REPIN shape {fp}");
+        println!("REPIN shape-version {SAVE_FORMAT_VERSION}");
         return;
     }
     assert_eq!(

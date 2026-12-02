@@ -950,14 +950,13 @@ fn apportion(total: u64, weights: &[f64], origin: usize, shares: &mut [u64]) -> 
     true
 }
 
-/// Arrivals of cohort `k` over a town's neighbourhoods, by adults living
-/// there (largest remainder; ties rotate with the cohort, so no
-/// neighbourhood gains from its place in the list).
-fn hood_shares(share: u64, adults: &[u64], k: usize) -> Vec<u64> {
-    let w: Vec<f64> = adults.iter().map(|a| *a as f64).collect();
+/// Arrivals of cohort `k` over a town's neighbourhoods, by weight (adults
+/// living there × room; largest remainder; ties rotate with the cohort, so
+/// no neighbourhood gains from its place in the list).
+fn hood_shares(share: u64, w: &[f64], k: usize) -> Vec<u64> {
     let mut out = vec![0u64; w.len()];
     if !w.is_empty() {
-        apportion(share, &w, k % w.len(), &mut out);
+        apportion(share, w, k % w.len(), &mut out);
     }
     out
 }
@@ -1227,7 +1226,7 @@ pub fn migration(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let pull: Vec<f64> = (0..nm)
         .map(|m| {
             let e = &econ.munis[m];
-            let room = (e.housing.vacancy + 0.01).max(0.002);
+            let room = housing_room(e.housing.vacancy);
             mandate_core::math::exp(2.0 * (attract[m] - mean))
                 * room
                 * mandate_core::math::sqrt(e.labour_force.max(1.0))
@@ -1311,7 +1310,7 @@ pub fn migration(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .iter()
                 .map(|s| (s / n as f64) as f32)
                 .collect();
-            settle(pop, world, m, k, n, &att, &pid);
+            settle(pop, world, &econ.munis[m].housing, m, k, n, &att, &pid);
         }
     }
     if pop.flows.len() != nm {
@@ -1484,10 +1483,20 @@ fn gravity_scale(world: &World) -> f64 {
     (maxx.saturating_sub(minx).max(maxy.saturating_sub(miny)) as f64 / 4.0).max(1.0)
 }
 
-/// Spread arrivals across a municipality's neighbourhoods by adult count.
+/// Room a vacancy offers movers (the gravity model's housing room).
+pub fn housing_room(vacancy: f64) -> f64 {
+    (vacancy + 0.01).max(0.002)
+}
+
+/// Spread arrivals across a municipality's neighbourhoods by adult count
+/// × the room its empty homes offer (DEC-116: movers settle where homes
+/// stand empty, so a neighbourhood that builds draws them; even while the
+/// town is not split by neighbourhood).
+#[allow(clippy::too_many_arguments)]
 fn settle(
     pop: &mut PopulationState,
     world: &World,
+    housing: &crate::economy::housing::Housing,
     m: usize,
     k: usize,
     share: u64,
@@ -1495,11 +1504,14 @@ fn settle(
     pid: &[f32],
 ) {
     let hoods = &world.municipalities[m].neighborhoods;
-    let adults: Vec<u64> = hoods
+    let w: Vec<f64> = hoods
         .iter()
-        .map(|h| pop.hoods[h.index()].adults().max(1))
+        .map(|h| {
+            let adults = pop.hoods[h.index()].adults().max(1) as f64;
+            adults * housing.hood(*h).map_or(1.0, |x| housing_room(x.vacancy))
+        })
         .collect();
-    let shares = hood_shares(share, &adults, k);
+    let shares = hood_shares(share, &w, k);
     for (j, h) in hoods.iter().enumerate() {
         let n = shares[j];
         if n == 0 {
@@ -1821,21 +1833,41 @@ impl Credit {
         jobs + self.by_class.get(class).copied().unwrap_or(0.0)
     }
 
-    /// Jobs and homes: one labour and housing market per town, so the
-    /// whole town feels them.
+    /// Jobs and rents: one labour and housing market per town, so the
+    /// whole town feels them; homes too, unless `local_homes` (a programme
+    /// with an `area` builds there: its neighbourhoods feel those).
     fn add_markets(
         &mut self,
         d: &crate::policy::Delivered,
         e: &crate::economy::MuniEcon,
         w: &mandate_content::DeliveredWeights,
+        local_homes: bool,
     ) {
         self.jobs += w.jobs * d.jobs / e.labour_force.max(1.0);
-        let homes = w.homes * d.homes_per_year / e.housing.stock.max(1.0);
+        let homes = if local_homes {
+            0.0
+        } else {
+            w.homes * d.homes_per_year / e.housing.stock.max(1.0)
+        };
         // Tenants (the low and middle classes) keep what a cap holds back:
         // the rent held down as a share of their income.
         let rent = e.housing.rent * 12.0 * d.rent_held;
         for c in 0..2 {
             self.by_class[c] += homes + w.income * rent / e.class_income[c].max(1.0);
+        }
+    }
+
+    /// Homes a programme with an `area` builds in one neighbourhood a year,
+    /// over its homes (DEC-116), felt by its low and middle classes.
+    fn add_local_homes(
+        &mut self,
+        homes_per_year: f64,
+        stock: f64,
+        w: &mandate_content::DeliveredWeights,
+    ) {
+        let homes = w.homes * homes_per_year / stock.max(1.0);
+        for c in 0..2 {
+            self.by_class[c] += homes;
         }
     }
 
@@ -1875,12 +1907,21 @@ pub fn delivered_credit(
             continue;
         };
         let d = crate::policy::delivered(r.content, &t, p, fin.funded_share(p.id.0));
-        town.add_markets(&d, e, w);
-        match p.area() {
-            // Payments reach the area's residents only.
+        let area = p.area().filter(|a| !a.is_empty());
+        town.add_markets(&d, e, w, area.is_some() && !e.housing.hoods.is_empty());
+        match area {
+            // Payments reach the area's residents only; its homes are
+            // built there (DEC-116), shared evenly as `mods_for` builds them.
             Some(area) => {
+                let each = d.homes_per_year / area.len() as f64;
                 for h in area {
-                    hoods.entry(h.0).or_default().add_income(&d, e, w, price);
+                    let c = hoods.entry(h.0).or_default();
+                    c.add_income(&d, e, w, price);
+                    if let Some(x) = e.housing.hood(*h)
+                        && each != 0.0
+                    {
+                        c.add_local_homes(each, x.stock, w);
+                    }
                 }
             }
             None => town.add_income(&d, e, w, price),
@@ -2001,7 +2042,7 @@ mod tests {
     /// by adults, every arrival placed, whatever the list order.
     #[test]
     fn arrivals_are_shared_by_adults() {
-        let adults = [5_000u64; 7];
+        let adults = [5_000.0f64; 7];
         let mut got = [0u64; 7];
         let mut fair = [0.0f64; 7];
         for k in 0..28 {
@@ -2022,7 +2063,7 @@ mod tests {
                 fair[j]
             );
         }
-        assert_eq!(hood_shares(1000, &[1_000, 3_000], 0), vec![250, 750]);
+        assert_eq!(hood_shares(1000, &[1_000.0, 3_000.0], 0), vec![250, 750]);
     }
 
     /// The displaced over their destinations: within one of the fair share,

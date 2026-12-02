@@ -671,8 +671,13 @@ pub enum Condition {
     /// fill every empty home). A bound left out always holds. Gives
     /// `$vacancy` (homes standing empty, per hundred, one decimal),
     /// `$empty` (homes standing empty) and `$arrivals` (adults who moved in
-    /// over the last year).
+    /// over the last year). With `slot`, an arc's role bound to an area
+    /// (a neighbourhood): the homes standing empty, `$vacancy` and `$empty`
+    /// are that area's (DEC-116: homes are kept by neighbourhood); the
+    /// arrivals and the outrun stay its towns'.
     Housing {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         min_vacancy: Option<f64>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1152,7 +1157,9 @@ impl Condition {
             | C::ArcLastTurn { .. } => n.arc = true,
             C::Arc { here, .. } => n.here = here.is_some(),
             // With a slot it reads a run's role.
-            C::Plant { slot, .. } | C::Investment { slot, .. } => n.arc = slot.is_some(),
+            C::Plant { slot, .. } | C::Investment { slot, .. } | C::Housing { slot, .. } => {
+                n.arc = slot.is_some()
+            }
             // It reads the run's readings as it was raised.
             C::WorksOpened { .. } => n.arc = true,
             _ => {}
@@ -1213,9 +1220,10 @@ impl Condition {
             | C::Recovered { slot, .. } => vec![slot.as_str()],
             C::Knows { subject, .. } => subject.role().into_iter().collect(),
             C::Answered { same_cast, .. } => same_cast.iter().map(|s| s.as_str()).collect(),
-            C::SponsoredLaw { slot, .. } | C::Plant { slot, .. } | C::Investment { slot, .. } => {
-                slot.iter().map(|s| s.as_str()).collect()
-            }
+            C::SponsoredLaw { slot, .. }
+            | C::Plant { slot, .. }
+            | C::Investment { slot, .. }
+            | C::Housing { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
             C::WorksOpened { slot } => vec![slot.as_str()],
             _ => Vec::new(),
         }
@@ -2069,6 +2077,7 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             min_arrivals,
             max_arrivals,
             min_outrun,
+            ..
         } => {
             if min_outrun.is_some() {
                 range(

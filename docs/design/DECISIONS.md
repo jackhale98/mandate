@@ -122,6 +122,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-113](decisions/DEC-113.md) | The pocket: Today and the Notebook (doing split from reference, compact rows ordered by what matters now, a length budget) | Accepted |
 | [DEC-114](decisions/DEC-114.md) | Being there: the town is lived in (verbs happen to someone somewhere; doors, faults and casework, a town calendar, regulars) | Accepted |
 | [DEC-115](decisions/DEC-115.md) | The town can break: caused, warned, recoverable until the end; luck tips a fragile town, never a healthy one | Accepted |
+| [DEC-116](decisions/DEC-116.md) | Housing by neighbourhood: stock, pipeline and vacancy kept per neighbourhood (the town's their sums), rent the town's; a law's `area` builds there; movers settle where homes stand empty | Proposed |
 
 ---
 

@@ -6586,7 +6586,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "The housing of the jurisdiction's towns (the economy's market and\nthe population's flows; tier-generic): the share of their homes\nstanding empty within [`min_vacancy`, `max_vacancy`] (0..1, by\ntheir stock), and the adults who moved in from other towns over the\nlast year, as a share of their adults, within [`min_arrivals`,\n`max_arrivals`] (the `arrivals` indicator), and the households\nthey make (at the towns' own adults to a household) over the homes\nstanding empty at least `min_outrun` (1: a year's arrivals would\nfill every empty home). A bound left out always holds. Gives\n`$vacancy` (homes standing empty, per hundred, one decimal),\n`$empty` (homes standing empty) and `$arrivals` (adults who moved in\nover the last year).",
+          "description": "The housing of the jurisdiction's towns (the economy's market and\nthe population's flows; tier-generic): the share of their homes\nstanding empty within [`min_vacancy`, `max_vacancy`] (0..1, by\ntheir stock), and the adults who moved in from other towns over the\nlast year, as a share of their adults, within [`min_arrivals`,\n`max_arrivals`] (the `arrivals` indicator), and the households\nthey make (at the towns' own adults to a household) over the homes\nstanding empty at least `min_outrun` (1: a year's arrivals would\nfill every empty home). A bound left out always holds. Gives\n`$vacancy` (homes standing empty, per hundred, one decimal),\n`$empty` (homes standing empty) and `$arrivals` (adults who moved in\nover the last year). With `slot`, an arc's role bound to an area\n(a neighbourhood): the homes standing empty, `$vacancy` and `$empty`\nare that area's (DEC-116: homes are kept by neighbourhood); the\narrivals and the outrun stay its towns'.",
           "properties": {
             "max_arrivals": {
               "format": "double",
@@ -6620,6 +6620,18 @@
               "format": "double",
               "type": [
                 "number",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
                 "null"
               ]
             },
@@ -8829,6 +8841,14 @@
             "capped_vacancy_signal": 0.0,
             "demolition_rate": 0.005,
             "headship_elasticity": 0.6,
+            "land": {
+              "core": 1.0,
+              "industrial": 1.0,
+              "inner": 1.0,
+              "rural": 1.0,
+              "suburb": 1.0,
+              "waterfront": 1.0
+            },
             "price_adjustment": 0.05,
             "reference_burden": 0.16,
             "rent_response": 0.12,
@@ -13121,6 +13141,18 @@
           "description": "Elasticity of adults per household to the rent burden: households\ndouble up (or form later) as rent takes more of an income.",
           "format": "double",
           "type": "number"
+        },
+        "land": {
+          "$ref": "#/$defs/NeighborhoodLean",
+          "default": {
+            "core": 1.0,
+            "industrial": 1.0,
+            "inner": 1.0,
+            "rural": 1.0,
+            "suburb": 1.0,
+            "waterfront": 1.0
+          },
+          "description": "Land for building, by neighbourhood kind (DEC-116): how much of the\ntown's building beyond replacement, and of its programmes with no\n`area`, a neighbourhood draws against its share of the stock\n(normalised over the town, so only the differences matter).\nOmitted: even (every kind 1)."
         },
         "price_adjustment": {
           "description": "Monthly share of the gap to the target price closed.",

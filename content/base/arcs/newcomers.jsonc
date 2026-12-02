@@ -12,7 +12,8 @@
 // while care falls short of need (the `care_shortfall` indicator).
 //
 // Transitions read; beats write. The edges read the market (homes standing
-// empty again), the laws in force (homes built, clinic hours), the run's
+// empty again in the neighbourhood cast as `hood`: homes are kept by
+// neighbourhood, DEC-116), the laws in force (homes built, clinic hours), the run's
 // marks, heat and clock. What the player can push on is real: a bill for
 // homes at the doctor's ask (the body votes it), a line voted into the
 // next budget if the room goes along (`budget`, finance applies), and
@@ -92,7 +93,7 @@
           ],
           "next": [
             { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
-            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            { "to": "eased", "when": [ { "type": "housing", "slot": "hood", "min_vacancy": 0.045 } ] },
             { "to": "hall", "clock_within_days": 0 } ] },
 
         // The turn: a meeting at the hall about the lists, and the player
@@ -116,7 +117,7 @@
           ],
           "next": [
             { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
-            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            { "to": "eased", "when": [ { "type": "housing", "slot": "hood", "min_vacancy": 0.045 } ] },
             { "to": "squeeze", "clock_within_days": 0 } ] },
 
         // The long wait: a bill takes its time, the market its own.
@@ -141,7 +142,7 @@
           ],
           "next": [
             { "to": "housed", "when": [ { "type": "law_in_force", "templates": ["policy.affordable_housing", "family.clinic_hours", "family.rent_relief"] } ] },
-            { "to": "eased", "when": [ { "type": "housing", "min_vacancy": 0.045 } ] },
+            { "to": "eased", "when": [ { "type": "housing", "slot": "hood", "min_vacancy": 0.045 } ] },
             // The rival's version takes hold only where they made it.
             { "to": "soured", "when": [ { "type": "arc_heat", "min": 0.8 }, { "type": "arc_mark", "mark": "speech" } ] },
             { "to": "stretched", "clock_within_days": 0 } ] },

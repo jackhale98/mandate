@@ -95,6 +95,7 @@ FIXTURES = [
 ]
 ENTRY = re.compile(r'\(\s*(\d+),\s*"([^"]+)",\s*(\d+),\s*"([0-9a-f]+)",\s*"([0-9a-f]+)",?\s*\),(\s*)// (\d+) events')
 SHAPE = re.compile(r'(const EXPECTED: \(u16, &str\) = \(\d+, ")([0-9a-f]+)(")')
+SHAPE_VERSION = re.compile(r'(const EXPECTED: \(u16, &str\) = \()(\d+)(, ")')
 GEO_RS = re.compile(r'(const PINNED_GEOGRAPHY: \(&str, u64, &str\) = \("[a-z]+", \d+, ")([0-9a-f]+)(")')
 GEO_TS = re.compile(r'(const PINNED = \{[^}]*hash: ")([0-9a-f]+)(")')
 
@@ -117,6 +118,7 @@ def snapshot():
     out.update(proof_pins(src, "PINS"))
     out.update(proof_pins(src, "BEFORE_ARCS"))
     out["shape fingerprint (saves.rs)"] = SHAPE.search(read(SAVES)).group(2)
+    out["shape version (saves.rs)"] = SHAPE_VERSION.search(read(SAVES)).group(2)
     out["geography (town.rs)"] = GEO_RS.search(read(TOWN)).group(2)
     out["geography (engineViews.test.ts)"] = GEO_TS.search(read(VIEWS)).group(2)
     for f in FIXTURES:
@@ -171,6 +173,8 @@ elif cmd == "proof":
     apply_proof(sys.argv[2], sys.argv[3])
 elif cmd == "shape":
     replace_one(SAVES, SHAPE, sys.argv[2])
+elif cmd == "shape-version":
+    replace_one(SAVES, SHAPE_VERSION, sys.argv[2])
 elif cmd == "geography":
     replace_one(TOWN, GEO_RS, sys.argv[2])
     replace_one(VIEWS, GEO_TS, sys.argv[2])
@@ -211,6 +215,7 @@ run seeds cargo run -q -p mandate-cli -- seeds refresh
 # 2. The state-shape fingerprint.
 MANDATE_RECORD_PINS=1 run shape cargo test -q -p mandate-save --test saves state_shape_matches_format_version -- --nocapture
 py shape "$(py value "$TMP/shape.log" shape)" || exit 2
+py shape-version "$(py value "$TMP/shape.log" shape-version)" || exit 2
 
 # 3. The town geography pin, native and web together.
 MANDATE_RECORD_PINS=1 run geography cargo test -q -p mandate-wasm --test town geography_is_static -- --nocapture

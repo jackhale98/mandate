@@ -26,7 +26,7 @@ const ROUND: &str = "arc.budget_round";
 /// A world whose home town has housing as its strongest worry from the
 /// start: the zoning fight is raised in the first turns (the zoning fight's
 /// own seed, `arcs_zoning.rs`).
-const ZONING_SEED: u64 = 9;
+const ZONING_SEED: u64 = 22;
 
 /// The player owes a favour to a member of the town's body: the favour arc
 /// (a matter) is raised.
@@ -114,8 +114,9 @@ fn a_flood_runs_beside_the_round_and_leads_the_chapter() {
     // industries, 99 after: one of eleven tried; 106 since the power broker
     // leans on votes, M6 note 27, which puts flood defences in force in
     // seed 99's town before the flood, so its arc has no meeting; 111 since
-    // the DEC-106 worries moved the worlds, as `arcs.rs`).
-    let mut e = world(&c, 111);
+    // the DEC-106 worries moved the worlds, as `arcs.rs`; 112 since housing
+    // by neighbourhood moved the towns: 111's round leads the chapter).
+    let mut e = world(&c, 112);
     plant_flood(&mut e, 0.9);
     let mut together = false;
     let mut flood_led = false;

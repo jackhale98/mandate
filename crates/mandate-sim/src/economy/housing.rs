@@ -9,8 +9,20 @@
 //! directly. The starting state is an equilibrium: at the target vacancy and
 //! the neutral rate, starts equal the baseline and stay there. Parameters:
 //! `EconomyParams::housing` (content).
+//!
+//! By neighbourhood (DEC-116): the stock, the pipeline, the households and
+//! so the vacancy are kept per neighbourhood (`Housing::hoods`), and the
+//! town's are their sums. Rent and price stay the town's (one market,
+//! DEC-019). Builders answer the town's price and their own
+//! neighbourhood's vacancy; what they build beyond replacing the stock
+//! leans to land (`HousingParams::land`, by kind), and zoning with an
+//! `area` scales building there only. A programme with an `area` builds
+//! there; one without builds where builders would. Households are placed
+//! by the adults living in each neighbourhood, and movers settle where
+//! homes stand empty (`population::migration`), so a neighbourhood that
+//! builds draws people to it.
 
-use crate::world::{Municipality, SettlementClass};
+use crate::world::{Municipality, NeighborhoodId, SettlementClass};
 use mandate_content::{EconomyParams, HousingParams};
 use mandate_core::math::{clamp, pow};
 use serde::{Deserialize, Serialize};
@@ -20,6 +32,7 @@ const VACANCY_BOUNDS: (f64, f64) = (-0.5, 0.6);
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Housing {
+    /// The town's dwellings: the sum of its neighbourhoods' once split.
     pub stock: f64,
     /// Households formed: adults over adults per household at the current
     /// rent burden (`households`).
@@ -40,6 +53,175 @@ pub struct Housing {
     /// recorded once by `economy::record_baselines`, never changed after.
     /// The town layout reserves land over it; no system reads it.
     pub baseline_stock: u32,
+    /// The town's neighbourhoods' homes (DEC-116), in the town's
+    /// neighbourhood order. Stock, households, pipeline and starts above
+    /// are their sums. Empty only before the first split (a save from
+    /// before it is split at its first month).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hoods: Vec<HoodHousing>,
+}
+
+/// One neighbourhood's homes (DEC-116).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct HoodHousing {
+    pub hood: NeighborhoodId,
+    pub stock: f64,
+    /// Households living here: the town's, by the adults living here.
+    pub households: f64,
+    pub vacancy: f64,
+    /// Completions due here in each coming month (front = next month).
+    pub pipeline: Vec<f64>,
+    /// Homes started here last month (private and public).
+    pub last_starts: f64,
+    /// Of them, public programmes' homes.
+    pub public_starts: f64,
+    /// Its share of the homes of the town's programmes with no `area` (last
+    /// month's split; the shares sum to 1 over the town).
+    pub public_share: f64,
+}
+
+impl Housing {
+    /// A neighbourhood's homes, once the town is split.
+    pub fn hood(&self, id: NeighborhoodId) -> Option<&HoodHousing> {
+        self.hoods.iter().find(|h| h.hood == id)
+    }
+
+    /// Set the town's stock, households, pipeline and starts to the sums
+    /// of its neighbourhoods' (nothing while it has none).
+    pub fn total(&mut self) {
+        if self.hoods.is_empty() {
+            return;
+        }
+        self.stock = self.hoods.iter().map(|x| x.stock).sum();
+        self.households = self.hoods.iter().map(|x| x.households).sum();
+        self.last_starts = self.hoods.iter().map(|x| x.last_starts).sum();
+        let n = self
+            .hoods
+            .iter()
+            .map(|x| x.pipeline.len())
+            .max()
+            .unwrap_or(0);
+        self.pipeline = (0..n)
+            .map(|i| {
+                self.hoods
+                    .iter()
+                    .map(|x| x.pipeline.get(i).copied().unwrap_or(0.0))
+                    .sum()
+            })
+            .collect();
+    }
+}
+
+/// A vacancy from households and stock (guarded).
+fn vacancy_of(households: f64, stock: f64) -> f64 {
+    clamp(
+        1.0 - households / stock.max(1.0),
+        VACANCY_BOUNDS.0,
+        VACANCY_BOUNDS.1,
+    )
+}
+
+/// The land for building of a neighbourhood kind (`HousingParams::land`).
+pub fn land_of(p: &HousingParams, kind: crate::world::NeighborhoodKind) -> f64 {
+    use crate::world::NeighborhoodKind as K;
+    let l = &p.land;
+    match kind {
+        K::Core => l.core,
+        K::Inner => l.inner,
+        K::Waterfront => l.waterfront,
+        K::Industrial => l.industrial,
+        K::Suburb => l.suburb,
+        K::Rural => l.rural,
+    }
+    .max(0.0)
+}
+
+/// Share a town's housing out to its neighbourhoods by the adults living
+/// in each (as play begins, and for a save from before the split): each at
+/// the town's vacancy, with its share of the pipeline and of the starts.
+/// The town's figures become the sums.
+pub fn split(h: &mut Housing, hoods: &[NeighborhoodId], adults: &[f64]) {
+    if hoods.is_empty() {
+        h.hoods.clear();
+        return;
+    }
+    let sum: f64 = adults.iter().map(|a| a.max(0.0)).sum();
+    let share = |i: usize| {
+        if sum > 0.0 {
+            adults.get(i).copied().unwrap_or(0.0).max(0.0) / sum
+        } else {
+            1.0 / hoods.len() as f64
+        }
+    };
+    h.hoods = hoods
+        .iter()
+        .enumerate()
+        .map(|(i, id)| {
+            let s = share(i);
+            HoodHousing {
+                hood: *id,
+                stock: h.stock * s,
+                households: h.households * s,
+                vacancy: h.vacancy,
+                pipeline: h.pipeline.iter().map(|x| x * s).collect(),
+                last_starts: h.last_starts * s,
+                public_starts: 0.0,
+                public_share: s,
+            }
+        })
+        .collect();
+    h.total();
+}
+
+/// Whether a town's split names exactly these neighbourhoods, in order.
+pub fn split_matches(h: &Housing, hoods: &[NeighborhoodId]) -> bool {
+    h.hoods.len() == hoods.len() && h.hoods.iter().zip(hoods).all(|(x, id)| x.hood == *id)
+}
+
+/// The town's households, placed in its neighbourhoods by the adults
+/// living in each (`adults` in the town's order).
+pub fn place_households(h: &mut Housing, households: f64, adults: &[f64]) {
+    h.households = households;
+    if h.hoods.is_empty() {
+        return;
+    }
+    let sum: f64 = adults.iter().map(|a| a.max(0.0)).sum();
+    let stock: f64 = h.hoods.iter().map(|x| x.stock.max(0.0)).sum();
+    let n = h.hoods.len() as f64;
+    for (i, x) in h.hoods.iter_mut().enumerate() {
+        let s = if sum > 0.0 {
+            adults.get(i).copied().unwrap_or(0.0).max(0.0) / sum
+        } else if stock > 0.0 {
+            x.stock.max(0.0) / stock
+        } else {
+            1.0 / n
+        };
+        x.households = households * s;
+    }
+}
+
+/// Damage to a town's homes: `fraction` of the town's, felt by each
+/// neighbourhood × how hard it was hit against the town (`relative`, by
+/// neighbourhood id; none given: evenly), at most 90% of a
+/// neighbourhood's.
+pub fn damage(h: &mut Housing, fraction: f64, relative: &[(u32, f64)]) {
+    let f = clamp(fraction, 0.0, 0.5);
+    if h.hoods.is_empty() {
+        h.stock *= 1.0 - f;
+        return;
+    }
+    for x in &mut h.hoods {
+        let rel = if relative.is_empty() {
+            1.0
+        } else {
+            relative
+                .iter()
+                .find(|(id, _)| *id == x.hood.0)
+                .map_or(0.0, |(_, r)| r.max(0.0))
+        };
+        x.stock *= 1.0 - clamp(f * rel, 0.0, 0.9);
+    }
+    h.total();
 }
 
 /// Households `adults` form when a year's `rent` is set against a
@@ -101,16 +283,43 @@ pub fn starts_index(h: &Housing) -> f64 {
 }
 
 /// What the town's rules ask of its housing market this month.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Rules {
-    /// Homes public programmes start a year.
+    /// Homes public programmes start a year (all of them, those with an
+    /// `area` included).
     pub public_units_per_year: f64,
-    /// Scales private starts (zoning).
+    /// Scales private starts town-wide (zoning).
     pub starts_multiplier: f64,
     /// The property tax rate in force (share of value a year).
     pub property_tax: f64,
     /// The most rent may rise in a year while a cap is in force.
     pub rent_cap: Option<f64>,
+    /// Per neighbourhood, in the split's order (empty: every neighbourhood
+    /// even, no local law).
+    pub local: Vec<Local>,
+}
+
+/// What a neighbourhood brings to where homes are built (DEC-116).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Local {
+    /// Its land for building (`HousingParams::land` of its kind).
+    pub land: f64,
+    /// Zoning of this neighbourhood alone (a law's `area`): scales private
+    /// starts here.
+    pub starts_multiplier: f64,
+    /// Homes a year programmes with an `area` build here (part of
+    /// `Rules::public_units_per_year`).
+    pub public_units_per_year: f64,
+}
+
+impl Default for Local {
+    fn default() -> Self {
+        Local {
+            land: 1.0,
+            starts_multiplier: 1.0,
+            public_units_per_year: 0.0,
+        }
+    }
 }
 
 impl Rules {
@@ -121,6 +330,7 @@ impl Rules {
             starts_multiplier: 1.0,
             property_tax: e.taxes.property,
             rent_cap: None,
+            local: Vec::new(),
         }
     }
 }
@@ -134,16 +344,24 @@ pub fn step(
     rules: &Rules,
 ) {
     let p = &e.housing;
-    // Completions arrive; new starts join the back of the pipeline.
-    if !h.pipeline.is_empty() {
-        h.stock += h.pipeline.remove(0);
+    // Completions arrive; new starts join the back of the pipeline. By
+    // neighbourhood once split; the town's are the sums.
+    if h.hoods.is_empty() {
+        if !h.pipeline.is_empty() {
+            h.stock += h.pipeline.remove(0);
+        }
+        h.stock *= 1.0 - p.demolition_rate / 12.0;
+    } else {
+        for x in &mut h.hoods {
+            if !x.pipeline.is_empty() {
+                x.stock += x.pipeline.remove(0);
+            }
+            x.stock *= 1.0 - p.demolition_rate / 12.0;
+            x.vacancy = vacancy_of(x.households, x.stock);
+        }
+        h.total();
     }
-    h.stock *= 1.0 - p.demolition_rate / 12.0;
-    h.vacancy = clamp(
-        1.0 - h.households / h.stock.max(1.0),
-        VACANCY_BOUNDS.0,
-        VACANCY_BOUNDS.1,
-    );
+    h.vacancy = vacancy_of(h.households, h.stock);
     let gap = e.target_vacancy - h.vacancy;
     // Rent clears vacancy, unless a cap holds it (excess demand then shows
     // as a shortage: households form at the capped rent).
@@ -172,19 +390,97 @@ pub fn step(
     let q = h.price * p.build_cost_share / (h.build_cost * price_level).max(1.0);
     let neutral_rate = e.neutral_real_rate + e.inflation_target;
     let rate_factor = clamp(1.0 - (policy_rate - neutral_rate) * 8.0, 0.3, 1.6);
-    let vacancy_signal = if capped {
-        gap * p.capped_vacancy_signal
-    } else {
-        gap
+    // How far builders would go beyond the baseline at a vacancy gap: the
+    // town's price over cost and the gap (a shortage under a binding cap
+    // promises them no higher rents).
+    let beyond = |gap: f64| {
+        let vacancy_signal = if capped {
+            gap * p.capped_vacancy_signal
+        } else {
+            gap
+        };
+        (q - 1.0) * p.starts_price_response + vacancy_signal * p.starts_vacancy_response
     };
-    let signal =
-        1.0 + (q - 1.0) * p.starts_price_response + vacancy_signal * p.starts_vacancy_response;
-    // Zoning scales private building; public programmes add homes directly.
-    let starts =
-        h.base_starts * clamp(signal, 0.0, p.starts_max) * rate_factor * rules.starts_multiplier
+    if h.hoods.is_empty() {
+        // Zoning scales private building; public programmes add homes directly.
+        let signal = 1.0 + beyond(gap);
+        let starts = h.base_starts
+            * clamp(signal, 0.0, p.starts_max)
+            * rate_factor
+            * rules.starts_multiplier
             + rules.public_units_per_year / 12.0;
-    h.pipeline.push(starts);
-    h.last_starts = starts;
+        h.pipeline.push(starts);
+        h.last_starts = starts;
+        return;
+    }
+    build(h, rules, &beyond, rate_factor, e);
+}
+
+/// A split town's starts (DEC-116). Builders replace each neighbourhood's
+/// share of the stock (the baseline, by stock); what they build beyond it
+/// (or hold back) answers the town's price and the neighbourhood's own
+/// vacancy, leaning to land (normalised so the stock-weighted mean is 1).
+/// Zoning scales it town-wide and, with an `area`, in a neighbourhood
+/// alone. Programmes with an `area` build there; the others build where
+/// builders would (stock × land × the local signal, × local zoning).
+fn build(
+    h: &mut Housing,
+    rules: &Rules,
+    beyond: &dyn Fn(f64) -> f64,
+    rate_factor: f64,
+    e: &EconomyParams,
+) {
+    let p = &e.housing;
+    let n = h.hoods.len();
+    let local = |i: usize| rules.local.get(i).copied().unwrap_or_default();
+    let stock: f64 = h.hoods.iter().map(|x| x.stock.max(0.0)).sum();
+    let share: Vec<f64> = h
+        .hoods
+        .iter()
+        .map(|x| {
+            if stock > 0.0 {
+                x.stock.max(0.0) / stock
+            } else {
+                1.0 / n as f64
+            }
+        })
+        .collect();
+    let mean_land: f64 = (0..n).map(|i| share[i] * local(i).land).sum();
+    let land = |i: usize| {
+        if mean_land > 0.0 {
+            local(i).land / mean_land
+        } else {
+            1.0
+        }
+    };
+    let mut private = vec![0.0; n];
+    let mut want = vec![0.0; n];
+    for (i, x) in h.hoods.iter().enumerate() {
+        let extra = beyond(e.target_vacancy - x.vacancy);
+        let l = local(i);
+        private[i] = h.base_starts
+            * share[i]
+            * clamp(1.0 + extra * land(i), 0.0, p.starts_max)
+            * rate_factor
+            * rules.starts_multiplier
+            * l.starts_multiplier;
+        // Where a programme with no area builds: where builders would.
+        want[i] = share[i] * (1.0 + extra).max(0.0) * land(i) * l.starts_multiplier.max(0.0);
+    }
+    let area_units: f64 = (0..n)
+        .map(|i| local(i).public_units_per_year.max(0.0))
+        .sum();
+    let town_units = (rules.public_units_per_year - area_units).max(0.0);
+    let wsum: f64 = want.iter().sum();
+    for (i, x) in h.hoods.iter_mut().enumerate() {
+        x.public_share = if wsum > 0.0 { want[i] / wsum } else { share[i] };
+        let public = (town_units * x.public_share + local(i).public_units_per_year.max(0.0)) / 12.0;
+        let starts = private[i] + public;
+        x.pipeline.push(starts);
+        x.last_starts = starts;
+        x.public_starts = public;
+    }
+    h.total();
 }
 
 #[cfg(test)]
@@ -351,5 +647,272 @@ mod tests {
         };
         step(&mut b, neutral, 0.0, 1.0, &e, &zoned);
         assert!((b.last_starts / a.last_starts - 1.5).abs() < 1e-9);
+    }
+
+    // --- By neighbourhood (DEC-116) ---------------------------------------------
+
+    const HOODS: [NeighborhoodId; 3] = [NeighborhoodId(4), NeighborhoodId(5), NeighborhoodId(6)];
+    const ADULTS: [f64; 3] = [5_000.0, 3_000.0, 2_000.0];
+
+    /// A town of three neighbourhoods at the starting equilibrium.
+    fn split_start(e: &EconomyParams) -> (Housing, f64) {
+        let (mut h, income) = start(e, 0.19);
+        split(&mut h, &HOODS, &ADULTS);
+        (h, income)
+    }
+
+    /// Even land, no local law (the control: what a law with no area does).
+    fn even(units: [f64; 3]) -> Vec<Local> {
+        units
+            .iter()
+            .map(|u| Local {
+                public_units_per_year: *u,
+                ..Local::default()
+            })
+            .collect()
+    }
+
+    /// `months` of a town whose adults stay where they are, under `rules`.
+    fn run(h: &mut Housing, e: &EconomyParams, income: f64, rules: &Rules, months: u32) {
+        let neutral = e.neutral_real_rate + e.inflation_target;
+        let adults: f64 = ADULTS.iter().sum();
+        for _ in 0..months {
+            step(h, neutral, 0.0, 1.0, e, rules);
+            let n = households(adults, h.rent, income, &e.housing);
+            place_households(h, n, &ADULTS);
+        }
+    }
+
+    fn sums_hold(h: &Housing) {
+        let close = |a: f64, b: f64| (a - b).abs() <= 1e-9 * a.abs().max(1.0);
+        assert!(close(h.stock, h.hoods.iter().map(|x| x.stock).sum()));
+        assert!(close(
+            h.households,
+            h.hoods.iter().map(|x| x.households).sum()
+        ));
+        assert!(close(
+            h.last_starts,
+            h.hoods.iter().map(|x| x.last_starts).sum()
+        ));
+        for (i, p) in h.pipeline.iter().enumerate() {
+            assert!(close(*p, h.hoods.iter().map(|x| x.pipeline[i]).sum()));
+        }
+        let shares: f64 = h.hoods.iter().map(|x| x.public_share).sum();
+        assert!((shares - 1.0).abs() < 1e-9, "{shares}");
+    }
+
+    /// The split keeps the town's figures, and every month after it the
+    /// town's stock, households, starts and pipeline are its
+    /// neighbourhoods' sums, whatever the rules.
+    #[test]
+    fn the_town_is_the_sum_of_its_neighbourhoods() {
+        let e = params();
+        let (whole, income) = start(&e, 0.19);
+        let (mut h, _) = split_start(&e);
+        assert!((h.stock / whole.stock - 1.0).abs() < 1e-12);
+        assert_eq!(h.pipeline.len(), whole.pipeline.len());
+        sums_hold(&h);
+        let rules = Rules {
+            public_units_per_year: 900.0,
+            starts_multiplier: 1.2,
+            local: vec![
+                Local {
+                    land: 0.8,
+                    starts_multiplier: 0.9,
+                    public_units_per_year: 300.0,
+                },
+                Local {
+                    land: 1.2,
+                    ..Local::default()
+                },
+                Local::default(),
+            ],
+            ..Rules::none(&e)
+        };
+        for _ in 0..30 {
+            run(&mut h, &e, income, &rules, 1);
+            sums_hold(&h);
+        }
+        damage(&mut h, 0.05, &[(5, 2.0), (6, 0.5)]);
+        sums_hold(&h);
+    }
+
+    /// A split town at rest stays at rest: every neighbourhood at the
+    /// target vacancy, starts at the baseline, whatever its land (land
+    /// steers building beyond replacement only).
+    #[test]
+    fn a_split_town_at_rest_stays_at_rest() {
+        let e = params();
+        let (mut h, income) = split_start(&e);
+        let rules = Rules {
+            local: vec![
+                Local {
+                    land: 0.5,
+                    ..Local::default()
+                },
+                Local::default(),
+                Local {
+                    land: 2.0,
+                    ..Local::default()
+                },
+            ],
+            ..Rules::none(&e)
+        };
+        let neutral = e.neutral_real_rate + e.inflation_target;
+        let mut adults = ADULTS;
+        let mut pl = 1.0;
+        for _ in 0..120 {
+            for a in &mut adults {
+                *a += *a * e.housing.base_growth / 12.0;
+            }
+            pl *= 1.0 + e.inflation_target / 12.0;
+            step(&mut h, neutral, e.inflation_target, pl, &e, &rules);
+            let n = households(adults.iter().sum(), h.rent, income * pl, &e.housing);
+            place_households(&mut h, n, &adults);
+            assert!(
+                (starts_index(&h) - 1.0).abs() < 0.02,
+                "{}",
+                starts_index(&h)
+            );
+        }
+        for x in &h.hoods {
+            assert!((x.vacancy - e.target_vacancy).abs() < 0.003, "{x:?}");
+        }
+    }
+
+    /// A programme with an area builds there: that neighbourhood's stock
+    /// grows and its vacancy rises (its pressure falls) more than the
+    /// others', and more than the same programme with no area gives it
+    /// (the control, which builds where builders would).
+    #[test]
+    fn a_programme_with_an_area_builds_there() {
+        let e = params();
+        let (start, income) = split_start(&e);
+        let units = 600.0;
+        let area = Rules {
+            public_units_per_year: units,
+            local: even([0.0, 0.0, units]),
+            ..Rules::none(&e)
+        };
+        let control = Rules {
+            public_units_per_year: units,
+            local: even([0.0; 3]),
+            ..Rules::none(&e)
+        };
+        let (mut a, mut c) = (start.clone(), start.clone());
+        run(&mut a, &e, income, &area, 48);
+        run(&mut c, &e, income, &control, 48);
+        let grew = |h: &Housing, i: usize| h.hoods[i].stock / start.hoods[i].stock - 1.0;
+        // The area's neighbourhood (the smallest) against the others.
+        assert!(
+            grew(&a, 2) > grew(&a, 0) + 0.02,
+            "{} vs {}",
+            grew(&a, 2),
+            grew(&a, 0)
+        );
+        assert!(grew(&a, 2) > grew(&a, 1) + 0.02);
+        assert!(a.hoods[2].vacancy > a.hoods[0].vacancy + 0.01, "{a:?}");
+        // Against the control: more homes there, less pressure there, the
+        // town's total about the same.
+        assert!(
+            grew(&a, 2) > grew(&c, 2) + 0.02,
+            "{} vs {}",
+            grew(&a, 2),
+            grew(&c, 2)
+        );
+        assert!(a.hoods[2].vacancy > c.hoods[2].vacancy + 0.01);
+        assert!(
+            (a.stock / c.stock - 1.0).abs() < 0.01,
+            "{} vs {}",
+            a.stock,
+            c.stock
+        );
+        // Its homes were public starts there, none elsewhere.
+        assert!(a.hoods[2].public_starts > 0.0);
+        assert_eq!(a.hoods[0].public_starts, 0.0);
+        // The control spread them by the neighbourhoods' stock and need.
+        assert!(c.hoods.iter().all(|x| x.public_starts > 0.0));
+    }
+
+    /// Zoning with an area scales building there only.
+    #[test]
+    fn zoning_with_an_area_scales_building_there_only() {
+        let e = params();
+        let (mut a, _) = split_start(&e);
+        let mut b = a.clone();
+        let neutral = e.neutral_real_rate + e.inflation_target;
+        step(&mut a, neutral, 0.0, 1.0, &e, &Rules::none(&e));
+        let zoned = Rules {
+            local: vec![
+                Local {
+                    starts_multiplier: 1.5,
+                    ..Local::default()
+                },
+                Local::default(),
+                Local::default(),
+            ],
+            ..Rules::none(&e)
+        };
+        step(&mut b, neutral, 0.0, 1.0, &e, &zoned);
+        let r = |i: usize| b.hoods[i].last_starts / a.hoods[i].last_starts;
+        assert!((r(0) - 1.5).abs() < 1e-9, "{}", r(0));
+        assert!((r(1) - 1.0).abs() < 1e-9 && (r(2) - 1.0).abs() < 1e-9);
+    }
+
+    /// Building beyond replacement leans to land: with a shortage, the
+    /// neighbourhood with more land starts more homes against its stock.
+    #[test]
+    fn building_beyond_replacement_leans_to_land() {
+        let e = params();
+        let (mut h, _) = split_start(&e);
+        // A shortage everywhere, evenly.
+        for x in &mut h.hoods {
+            x.households = x.stock * (1.0 - e.target_vacancy + 0.02);
+        }
+        h.total();
+        let rules = Rules {
+            local: vec![
+                Local {
+                    land: 0.5,
+                    ..Local::default()
+                },
+                Local::default(),
+                Local {
+                    land: 2.0,
+                    ..Local::default()
+                },
+            ],
+            ..Rules::none(&e)
+        };
+        let neutral = e.neutral_real_rate + e.inflation_target;
+        step(&mut h, neutral, 0.0, 1.0, &e, &rules);
+        let rate = |i: usize| h.hoods[i].last_starts / h.hoods[i].stock;
+        assert!(
+            rate(2) > rate(1) && rate(1) > rate(0),
+            "{} {} {}",
+            rate(0),
+            rate(1),
+            rate(2)
+        );
+    }
+
+    /// A strike's damage falls where it hit (by the relative hit), and
+    /// evenly with none given.
+    #[test]
+    fn damage_falls_where_the_strike_hit() {
+        let e = params();
+        let (mut h, _) = split_start(&e);
+        let before: Vec<f64> = h.hoods.iter().map(|x| x.stock).collect();
+        damage(&mut h, 0.1, &[(HOODS[1].0, 3.0)]);
+        assert_eq!(h.hoods[0].stock, before[0]);
+        assert!((h.hoods[1].stock / before[1] - 0.7).abs() < 1e-9);
+        let (mut g, _) = split_start(&e);
+        damage(&mut g, 0.1, &[]);
+        assert!(
+            g.hoods
+                .iter()
+                .zip(&before)
+                .all(|(x, b)| (x.stock / b - 0.9).abs() < 1e-9)
+        );
     }
 }

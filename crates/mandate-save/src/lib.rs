@@ -66,7 +66,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v42: story gaps: a favour called in on a bill (`Favour::called`,
 /// absent while none is) and the request `call_in`; opportunity arcs wait
 /// for a quiet place (`ArcsState::waiting`, no change of shape).
-pub const SAVE_FORMAT_VERSION: u16 = 42;
+/// v43: housing by neighbourhood (DEC-116): a town's housing gained
+/// `hoods` (each neighbourhood's stock, households, vacancy, pipeline and
+/// starts; the town's are their sums).
+pub const SAVE_FORMAT_VERSION: u16 = 43;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -343,6 +346,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // again only if it re-enters it). Renumber only this key if
         // another bump merges first.
         (41, favour_calls),
+        // Housing by neighbourhood (DEC-116): a town's split is new and
+        // optional; an older save's town is split by its neighbourhoods'
+        // adults at its first month (`economy::markets`), so nothing is
+        // carried (the step names no version).
+        (42, hood_housing),
     ];
     let mut value = value;
     let mut v = from;
@@ -1224,6 +1232,12 @@ fn party_terms(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v41 → v42 (story gaps): nothing to carry; `Favour::called` defaults to
 /// none.
 fn favour_calls(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v42 → v43 (housing by neighbourhood): nothing to carry; an older town
+/// is split at its first month.
+fn hood_housing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

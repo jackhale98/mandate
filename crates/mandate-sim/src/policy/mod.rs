@@ -310,6 +310,13 @@ pub struct PolicyMods {
     pub hood_protection: BTreeMap<u32, [f64; 3]>,
     /// Disruption felt in single neighbourhoods (an `area` clause).
     pub hood_disruption: BTreeMap<u32, f64>,
+    /// Homes a year programmes with an `area` build in single
+    /// neighbourhoods (DEC-116; shared evenly over the area), part of
+    /// `housing_units_per_year`.
+    pub hood_housing_units: BTreeMap<u32, f64>,
+    /// Zoning of single neighbourhoods (an `area` clause, DEC-116): scales
+    /// private starts there, instead of the town's `starts_multiplier`.
+    pub hood_starts_multiplier: BTreeMap<u32, f64>,
 }
 
 impl PolicyMods {
@@ -426,10 +433,27 @@ pub fn mods_for(
                     out.transfer[i] += impact::flat(p.param(param), k);
                 }
                 MechanismDef::HousingSupply { param } => {
-                    out.housing_units_per_year += impact::flat(p.param(param), k)
+                    let units = impact::flat(p.param(param), k);
+                    out.housing_units_per_year += units;
+                    // A programme with an area builds there (DEC-116).
+                    if let Some(hoods) = area.filter(|a| !a.is_empty()) {
+                        let each = units / hoods.len() as f64;
+                        for h in hoods {
+                            *out.hood_housing_units.entry(h.0).or_default() += each;
+                        }
+                    }
                 }
                 MechanismDef::Zoning { param, per_unit } => {
-                    out.starts_multiplier *= 1.0 + impact::linear(*per_unit, p.param(param), k)
+                    let f = 1.0 + impact::linear(*per_unit, p.param(param), k);
+                    match area.filter(|a| !a.is_empty()) {
+                        // Zoning with an area changes what may be built there.
+                        Some(hoods) => {
+                            for h in hoods {
+                                *out.hood_starts_multiplier.entry(h.0).or_insert(1.0) *= f;
+                            }
+                        }
+                        None => out.starts_multiplier *= f,
+                    }
                 }
                 // A cap is a rule: in force in full once the law is (no ramp).
                 MechanismDef::RentCap {
