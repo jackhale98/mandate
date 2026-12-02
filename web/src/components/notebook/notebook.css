@@ -74,6 +74,8 @@
 .rw-fold-body { border-top: 1px solid var(--border); }
 .rw-fold-body > .rw-rows { border: 0; border-radius: 0; }
 .rw-fold-body > .rw-pad, .rw-pad { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+/* A neighbourhood's worries and note: the pad's gap spaces them, not a paragraph's margins. */
+.hood .rw-pad > p { margin: 0; }
 .rw-more-btn { align-self: flex-start; min-height: 44px; }
 .rw-fold-body > .rw-more-btn { margin: 4px 8px 8px; }
 

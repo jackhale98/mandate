@@ -13,12 +13,18 @@ import { hoodLabel, placeIcon, placeName } from "../places/labels";
 import { useGame } from "../state/gameStore";
 import { enterable } from "../interior/recipes";
 import { districtLabel } from "./posts";
-import { Fold, Row, RowList, Section } from "./notebook/rows";
+import { Fold, Row, RowList, Section, ShowMore, useShowMore } from "./notebook/rows";
 import { reasonText } from "./notebook/People";
 import { itemFacts, itemTitle, type NotebookItem } from "./notebook/notebookModel";
 
-/** One place: the whole row goes there (walked to and entered, or its panel in quick mode). */
-export function Spot({ s }: { s: SpotView }) {
+/**
+ * One place: the whole row goes there (walked to and entered, or its panel in
+ * quick mode). In a neighbourhood's list a place is one line (POCKET_REWORK
+ * §2, "one line a place"): its name, then its kind and what can be done there
+ * on the same line, cut to fit (a screen reader reads it whole). A place that
+ * matters now keeps its summary on a line of its own, and its reason.
+ */
+export function Spot({ s, oneLine = false }: { s: SpotView; oneLine?: boolean }) {
   const tr = useGame((st) => st.tr);
   const busy = useGame((st) => st.busy);
   const goInto = useGame((st) => st.goInto);
@@ -44,9 +50,9 @@ export function Spot({ s }: { s: SpotView }) {
         >
           <span className="rw-l1">
             <strong className="rw-title spot-name">{name}</strong>
-            {kind && <span className="rw-role">{kind}</span>}
+            {oneLine ? (kind || what.length > 0) && <span className="rw-role spot-what">{[kind, ...what].filter(Boolean).join(" · ")}</span> : kind && <span className="rw-role">{kind}</span>}
           </span>
-          {what.length > 0 && <span className="rw-l2 spot-what">{what.join(" · ")}</span>}
+          {!oneLine && what.length > 0 && <span className="rw-l2 spot-what">{what.join(" · ")}</span>}
           {reason && <span className="rw-l3">{reasonText(tr, reason)}</span>}
           {s.note && <span className="rw-l3">{tr.event(s.note.key, s.note.args)}</span>}
         </button>
@@ -67,6 +73,15 @@ export function Spot({ s }: { s: SpotView }) {
   );
 }
 
+/**
+ * Places a neighbourhood shows when opened before "Show the other N"
+ * (POCKET_REWORK §3.5's rule, at the Places tab's own size): the
+ * neighbourhood the player is in opens by default, under the places that
+ * matter now, and a town centre holds a dozen places; six one-line rows keep
+ * the tab's opening view within its two screens (§5, L1) on any town.
+ */
+const HOOD_SHOWN = 6;
+
 /** A neighbourhood: its kind, ward and worry on the fold's row; its places inside. */
 function Hood({ h, spots, worries, open }: { h: TownHoodView; spots: SpotView[]; worries: NotebookItem | null; open: boolean }) {
   const tr = useGame((s) => s.tr);
@@ -78,6 +93,7 @@ function Hood({ h, spots, worries, open }: { h: TownHoodView; spots: SpotView[];
   const doing = (s: SpotView) => s.actions.length + s.services.length + s.verbs.length > 0;
   const active = spots.filter(doing);
   const quiet = spots.filter((s) => !doing(s));
+  const { shown, more, showAll } = useShowMore(active, HOOD_SHOWN);
   return (
     <div className="hood" data-testid="town-hood" data-hood={h.id}>
       <Fold
@@ -101,11 +117,12 @@ function Hood({ h, spots, worries, open }: { h: TownHoodView; spots: SpotView[];
         )}
         {active.length > 0 && (
           <RowList label={name}>
-            {active.map((s, i) => (
-              <Spot key={i} s={s} />
+            {shown.map((s, i) => (
+              <Spot key={i} s={s} oneLine />
             ))}
           </RowList>
         )}
+        <ShowMore more={more} onClick={showAll} testId={`hood-${h.id}-more`} />
         {/* Places with nothing to do yet are named, as the map draws them quiet. */}
         {quiet.length > 0 && <p className="muted small hood-quiet rw-pad">{tr.t("ui-also-here", { list: quiet.map((s) => placeName(tr, s.location)).join(" · ") })}</p>}
       </Fold>
