@@ -204,7 +204,12 @@ fn prices_against_wages_raise_the_cost_of_living_worry() {
 fn more_arrivals_raise_the_newcomers_worry() {
     let id = "concern.newcomers";
     let runs = twin(id, 90, &|st, m| {
-        st.economy.munis[m.index()].housing.stock *= 1.25;
+        // Every neighbourhood's (DEC-116: the town's homes are theirs).
+        let h = &mut st.economy.munis[m.index()].housing;
+        for x in &mut h.hoods {
+            x.stock *= 1.25;
+        }
+        h.total();
     });
     rose(id, &runs);
 }
@@ -288,9 +293,12 @@ fn a_scandal_raises_the_trust_worry() {
 fn a_building_boom_raises_the_development_worry() {
     let id = "concern.development";
     let runs = twin(id, 35, &|st, m| {
-        for x in &mut st.economy.munis[m.index()].housing.pipeline {
+        // Every neighbourhood's (DEC-116: the town's pipeline is theirs).
+        let h = &mut st.economy.munis[m.index()].housing;
+        for x in h.hoods.iter_mut().flat_map(|x| x.pipeline.iter_mut()) {
             *x *= 3.0;
         }
+        h.total();
     });
     rose(id, &runs);
 }

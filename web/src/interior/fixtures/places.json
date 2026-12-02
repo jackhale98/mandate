@@ -7,8 +7,8 @@
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 100,
-      "neighborhood_name": "Harbourgate"
+      "neighborhood": 103,
+      "neighborhood_name": "Bridgegate"
     },
     "here": true,
     "plant": null,
@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.10663208991893064,
+        "risk": 0.1424661616373867,
         "shady": null
       }
     ],
@@ -33,7 +33,7 @@
       {
         "id": 1302,
         "ambient_slot": null,
-        "name": "Bodil Alderwell",
+        "name": "Mina Sallow",
         "role_key": "occupation-organiser",
         "tier": "named",
         "level": "heard",
@@ -916,12 +916,12 @@
         "place": 145
       },
       "kind_key": "news_office",
-      "name": "The Mireenwick Chronicle",
-      "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "name": "The Belenmouth Post",
+      "neighborhood": 99,
+      "neighborhood_name": "Belenmouth",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Belenmouth"
       }
     },
     "here": true,
@@ -937,7 +937,7 @@
         "with": {
           "id": 1303,
           "ambient_slot": null,
-          "name": "Mara Quill",
+          "name": "Amara Hartwood",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -972,7 +972,7 @@
         "with": {
           "id": 1303,
           "ambient_slot": null,
-          "name": "Mara Quill",
+          "name": "Amara Hartwood",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -996,26 +996,26 @@
         {
           "id": 8,
           "name_key": "outlet-local_paper",
-          "place": "The Mireenwick Chronicle",
+          "place": "The Belenmouth Post",
           "kind": "town",
-          "credibility": "high"
+          "credibility": "medium"
         },
         {
-          "id": 26,
+          "id": 28,
           "name_key": "outlet-regional_paper",
-          "place": "Ferrimark",
+          "place": "Ferrmark",
           "kind": "region",
           "credibility": "high"
         },
         {
-          "id": 32,
+          "id": 33,
           "name_key": "outlet-national_broadcaster",
           "place": "",
           "kind": "nation",
           "credibility": "high"
         },
         {
-          "id": 33,
+          "id": 34,
           "name_key": "outlet-social",
           "place": "",
           "kind": "social",
@@ -1028,9 +1028,20 @@
       {
         "id": 1303,
         "ambient_slot": null,
-        "name": "Mara Quill",
+        "name": "Amara Hartwood",
         "role_key": "occupation-editor",
         "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1304,
+        "ambient_slot": null,
+        "name": "Teo Farrowley",
+        "role_key": "occupation-journalist",
+        "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
@@ -1038,7 +1049,8 @@
       }
     ],
     "here_as": [
-      "presiding"
+      "presiding",
+      "works"
     ],
     "interior": {
       "cast": {
@@ -1709,11 +1721,11 @@
       },
       "kind_key": "party_office",
       "name": "",
-      "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood": 99,
+      "neighborhood_name": "Belenmouth",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Belenmouth"
       }
     },
     "here": true,
@@ -1727,9 +1739,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1298,
+          "id": 1297,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Farah Gray",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1747,9 +1759,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1298,
+          "id": 1297,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Farah Gray",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1783,17 +1795,17 @@
     "budget": null,
     "internal_poll": {
       "race": null,
-      "ward_awareness": 0.3064007834421864,
-      "ward_approval": 0.11793582676754559,
+      "ward_awareness": 0.28487228887444116,
+      "ward_approval": 0.08418568848421559,
       "margin": 0.03
     },
     "overheard": null,
     "newspaper": null,
     "people": [
       {
-        "id": 1298,
+        "id": 1297,
         "ambient_slot": null,
-        "name": "Anouk Carr",
+        "name": "Farah Gray",
         "role_key": "occupation-party_chair",
         "tier": "principal",
         "level": "heard",
@@ -1802,21 +1814,10 @@
         "has_news": false
       },
       {
-        "id": 1304,
+        "id": 1305,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1306,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
         "tier": "principal",
         "level": "unknown",
         "rumoured": false,
@@ -1848,7 +1849,6 @@
     ],
     "here_as": [
       "presiding",
-      "visitor",
       "visitor",
       "visitor",
       "visitor"
@@ -2469,8 +2469,8 @@
       },
       "kind_key": "union_hall",
       "name": "",
-      "neighborhood": 99,
-      "neighborhood_name": "Quarryrow"
+      "neighborhood": 101,
+      "neighborhood_name": "Orchardend"
     },
     "here": true,
     "plant": null,
@@ -2500,32 +2500,31 @@
     "budget": null,
     "internal_poll": null,
     "overheard": {
-      "neighborhood": 99,
-      "neighborhood_name": "Quarryrow",
+      "neighborhood": 101,
+      "neighborhood_name": "Orchardend",
       "lines": [
         {
-          "id": "overheard.housing.cranes",
-          "key": "heard-housing-cranes",
+          "id": "overheard.upkeep.playground",
+          "key": "heard-upkeep-playground",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Orchardend",
+            "town": "Belenmouth"
           }
         },
         {
-          "id": "overheard.environment.industry",
-          "key": "heard-environment-industry",
+          "id": "overheard.young_leaving.grandchildren",
+          "key": "heard-young-grandchildren",
           "args": {
-            "hood": "Quarryrow",
-            "industry_key": "talk-sector-retail",
-            "town": "Mireenwick"
+            "hood": "Orchardend",
+            "town": "Belenmouth"
           }
         },
         {
-          "id": "overheard.development.traffic",
-          "key": "heard-development-traffic",
+          "id": "overheard.environment.washing",
+          "key": "heard-environment-washing",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Orchardend",
+            "town": "Belenmouth"
           }
         }
       ]
@@ -2533,31 +2532,19 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1305,
+        "id": 1306,
         "ambient_slot": null,
-        "name": "Cosmo Stone",
+        "name": "Sana Rasku",
         "role_key": "occupation-union_steward",
         "tier": "principal",
         "level": "known",
         "rumoured": false,
         "can_talk": true,
         "has_news": false
-      },
-      {
-        "id": 1599,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shop_steward",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
       }
     ],
     "here_as": [
-      "presiding",
-      "visitor"
+      "presiding"
     ],
     "interior": {
       "cast": {
