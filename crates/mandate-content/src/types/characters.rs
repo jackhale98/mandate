@@ -115,6 +115,13 @@ pub struct OccupationDef {
     /// characters and can be a town's power broker.
     #[serde(default)]
     pub leader: bool,
+    /// Heads the place they work at without leading an organisation (the
+    /// head teacher, the doctor, the harbourmaster): the place view says
+    /// they preside there, as a leader does at theirs, so a room seats them
+    /// at the head's desk (DEC-088). Presentation: unlike `leader`, it makes
+    /// nobody Principal or a broker, and the simulation never reads it.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub presides: bool,
     /// How much weight a leader carries in town (0..1; power broker choice).
     #[serde(default)]
     pub influence: f64,

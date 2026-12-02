@@ -588,8 +588,9 @@ pub struct PlacePanelView {
     /// How each of `people` is here, in the same order (DEC-088 interiors:
     /// the room puts people on its spots by this, never by office or name):
     /// `presiding` (heads the body, office or organisation that sits here:
-    /// the editor at the paper, the steward at the union hall), `member` (sits
-    /// in that body), `works` (works here), or `visitor`.
+    /// the editor at the paper, the steward at the union hall; or the place
+    /// itself: the head teacher at the school, occupations with `presides`),
+    /// `member` (sits in that body), `works` (works here), or `visitor`.
     pub here_as: Vec<String>,
     /// The interior the player walks into from the street (DEC-088), when
     /// the place kind names one: its recipe (`interiors.jsonc`, the highest
@@ -1399,7 +1400,7 @@ fn here_as(
             }
             match c.named.as_deref() {
                 Some(n) if n.place == Some(pid) => {
-                    if content.occupation(&n.occupation).is_some_and(|o| o.leader) {
+                    if content.occupation(&n.occupation).is_some_and(|o| o.leader || o.presides) {
                         "presiding"
                     } else {
                         "works"
