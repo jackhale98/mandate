@@ -35,11 +35,19 @@
 //     props come from the pack (variant: the end's facing, +8 the second
 //     look), and lit bollards cast their own small pool. A map without
 //     `streetEnds` draws exactly as before.
+//   - works sites (art round 8, DEC-099; `TownMap.works`): each works' look
+//     at its stage (../render/worksArt) composed on its site by the kit
+//     (`composeWorks`): its ground (tints and decals over the cells' own
+//     drawing) as one image per site, its standing parts and workers as
+//     depth-sorted images (the first frame of an idle loop; lit cabins and
+//     shadows are not drawn), and the plot building a works stands in for.
 import { gradeAt, shadowBucket, shadowVector, sunAt, wrapMinutes } from "../dayCycle";
 import type { TownMap } from "../townLayout";
+import { lookFor } from "./worksArt";
 import {
   buildFacade,
   composeCharacter,
+  composeWorks,
   faceLeft,
   groundTile,
   lookFromSeed,
@@ -52,10 +60,14 @@ import {
   type Facade,
   type FacadeSpec,
   type Pool,
+  type ComposedWorks,
 } from "../../../../tools/pixelkit/art/mandate/pack";
-import { rgbaTable, toRgba, type Indexed } from "../../../../tools/pixelkit/src/runtime";
+import type { WorksKit } from "../../../../tools/pixelkit/art/mandate/worksCompose";
+import { blank, rgbaTable, toRgba, type Indexed } from "../../../../tools/pixelkit/src/runtime";
 import {
+  buildingSpec,
   domCanvasFactory,
+  groundCells,
   type AnimKey,
   type ArtProvider,
   type BuildingSpec,
@@ -71,6 +83,7 @@ import {
   type Opening,
   type PropSprite,
   type TerrainKind,
+  type WorksDraw,
 } from "./art";
 import { PlaceholderArt } from "./placeholderArt";
 
@@ -172,6 +185,9 @@ export class PixelkitArt implements ArtProvider {
   private readonly glows = new Map<string, FrameRef>();
   private readonly props = new Map<string, PropSprite>();
   private readonly characters = new Map<string, Layer>();
+  /** Works sites drawn per map (DEC-099), and the kit they are composed with. */
+  private readonly worksDraws = new WeakMap<TownMap, WorksDraw>();
+  private kit: WorksKit | null = null;
   /** Light pool frames per pool (the street lamp's, a lit bollard's). */
   private readonly pools = new Map<Pool, FrameRef>();
   /** Canvases made so far, and time spent composing (ms), for the HUD and tests. */
@@ -312,6 +328,115 @@ export class PixelkitArt implements ArtProvider {
     }
     v2.cells.set(i, f);
     return f;
+  }
+
+  /** A cell's ground as `groundCell` draws it, as an indexed image. */
+  private cellImage(map: TownMap, x: number, y: number, mask: number, variant: number): Indexed {
+    let v2 = this.v2.get(map);
+    if (!v2) {
+      v2 = { painter: new TerrainPainter(this.pack.tiles, this.pack.terrain, map), cells: new Map() };
+      this.v2.set(map, v2);
+    }
+    const kind = (map.terrain[y * map.width + x] as number | undefined) ?? 0;
+    if (!v2.painter.simple(x, y)) return v2.painter.draw(x, y, variant & 7);
+    return V2_NAMES[kind] !== undefined ? tileOf(this.pack.tiles, this.pack.terrain, kind, mask & 255, variant & 7) : groundTile(this.pack.tiles, V1_NAMES[kind] ?? "grass", mask, variant & 7);
+  }
+
+  // ------------------------------------------------------------------ works sites (DEC-099)
+
+  /** The map's works sites, composed by the kit at their stages (once per map). */
+  works(map: TownMap): WorksDraw {
+    const hit = this.worksDraws.get(map);
+    if (hit) return hit;
+    const out: WorksDraw = { ground: [], sprites: [], hides: [] };
+    const kit = (this.kit ??= { palette: this.pack.palette, lightness: this.pack.lightness, props: this.pack.props, parts: this.pack.works.parts });
+    let cells: { mask: Uint8Array; variant: Uint8Array } | null = null;
+    for (const w of map.works ?? []) {
+      const look = lookFor(w);
+      if (!look) continue;
+      const b = w.plot !== null ? map.buildings[w.plot] : undefined;
+      let site = w.site;
+      if (b) {
+        // A plot's works rises as its own kind (a community centre); a place's keeps its building.
+        const spec = buildingSpec(map, b);
+        site = { ...site, building: facadeSpec(w.keeps ? spec : { ...spec, kind: w.kind, conditions: [], named: false, home: false, left: null }) };
+      }
+      const c: ComposedWorks = composeWorks(look, site, kit, w.seed);
+      if (c.replaces && b && !w.keeps) out.hides.push(b.index);
+      if (c.tints.length || c.decals.length) {
+        cells ??= groundCells(map);
+        const g = this.worksGround(map, c, cells);
+        if (g) out.ground.push(g);
+      }
+      for (const sp of c.sprites) {
+        const img = sp.frames[0];
+        if (!img) continue;
+        const layer = this.layer(img.w, img.h);
+        this.paintStatic(layer, img, 0, 0);
+        out.sprites.push({ frame: { image: layer.canvas, x: 0, y: 0, w: img.w, h: img.h, ax: 0, ay: 0 }, x: sp.x, y: sp.y, base: sp.base });
+      }
+      for (const p of c.people) {
+        const img = composeCharacter(p.look, this.pack.palette, this.pack.lightness).frames[0]?.[0];
+        if (!img) continue;
+        const layer = this.layer(img.w, img.h);
+        this.paintStatic(layer, img, 0, 0);
+        out.sprites.push({ frame: { image: layer.canvas, x: 0, y: 0, w: img.w, h: img.h, ax: 7, ay: CH - 1 }, x: p.x, y: p.y, base: p.y });
+      }
+    }
+    this.worksDraws.set(map, out);
+    return out;
+  }
+
+  /** A site's ground: the cells it touches as drawn, with its tints and decals over them, as one image. */
+  private worksGround(map: TownMap, c: ComposedWorks, cells: { mask: Uint8Array; variant: Uint8Array }): WorksDraw["ground"][number] | null {
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    const grow = (x: number, y: number, w: number, h: number) => {
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x + w);
+      y1 = Math.max(y1, y + h);
+    };
+    for (const t of c.tints) grow(t.x, t.y, t.w, t.h);
+    for (const d of c.decals) grow(d.x, d.y, d.img.w, d.img.h);
+    const cx0 = Math.max(0, Math.floor(x0 / T));
+    const cy0 = Math.max(0, Math.floor(y0 / T));
+    const cx1 = Math.min(map.width, Math.ceil(x1 / T));
+    const cy1 = Math.min(map.height, Math.ceil(y1 / T));
+    if (cx1 <= cx0 || cy1 <= cy0) return null;
+    const X0 = cx0 * T;
+    const Y0 = cy0 * T;
+    const img = blank((cx1 - cx0) * T, (cy1 - cy0) * T);
+    for (let y = cy0; y < cy1; y++)
+      for (let x = cx0; x < cx1; x++) {
+        const i = y * map.width + x;
+        const cell = this.cellImage(map, x, y, cells.mask[i] as number, cells.variant[i] as number);
+        for (let yy = 0; yy < T; yy++) for (let xx = 0; xx < T; xx++) img.px[((y - cy0) * T + yy) * img.w + (x - cx0) * T + xx] = cell.px[yy * cell.w + xx] as number;
+      }
+    const inside = (X: number, Y: number) => X >= 0 && Y >= 0 && X < img.w && Y < img.h;
+    for (const t of c.tints)
+      for (let y = 0; y < t.h; y++)
+        for (let x = 0; x < t.w; x++) {
+          if (!t.mask[y * t.w + x]) continue;
+          const X = t.x + x - X0;
+          const Y = t.y + y - Y0;
+          if (inside(X, Y)) img.px[Y * img.w + X] = t.table[img.px[Y * img.w + X] as number] as number;
+        }
+    for (const d of c.decals)
+      for (let y = 0; y < d.img.h; y++)
+        for (let x = 0; x < d.img.w; x++) {
+          const v = d.img.px[y * d.img.w + x] as number;
+          if (!v) continue;
+          const X = d.x + x - X0;
+          const Y = d.y + y - Y0;
+          if (!inside(X, Y) || (d.onlyOn && !d.onlyOn.has(img.px[Y * img.w + X] as number))) continue;
+          img.px[Y * img.w + X] = v;
+        }
+    const layer = this.layer(img.w, img.h);
+    this.paintStatic(layer, img, 0, 0);
+    return { frame: { image: layer.canvas, x: 0, y: 0, w: img.w, h: img.h, ax: 0, ay: 0 }, x: X0, y: Y0 };
   }
 
   // ------------------------------------------------------------------ buildings

@@ -38,11 +38,19 @@
 // on homes' doors and grants on shop fronts, nearest the streets first. Each
 // goes when the engine stops reporting it. Every spot is a function of the
 // plan.
+//
+// Works the works art kit draws in full (`TownLawMarkView.works`: a flood
+// wall, a community centre, a road scheme) are laid on the ground they
+// belong on by ./worksSites (a bank, a plot, a road) and drawn by the kit
+// at their stage; the cue on the green spot is their fallback where the
+// plan has no such ground. A transit service's timetable stands on a stop
+// spot (after the faults' stops), clinic hours before their place's door.
 import type { FaultView } from "../../engine/protocol/FaultView";
 import type { TownHoodStateView } from "../../engine/protocol/TownHoodStateView";
-import { Terrain, type PlotState, type PropKind, type TownProp } from "../townLayout";
+import { Terrain, type PlotState, type PropKind, type TownLawNote, type TownProp, type TownWorks } from "../townLayout";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
+import { worksPlotState, worksSite, type DressWorksSite } from "./worksSites";
 
 /** A fault as the dress reads it: where, and the cue to draw now. Only what the view says. */
 export interface DressFault {
@@ -89,6 +97,7 @@ export const DRAWN_CUES: readonly string[] = [
   "flood_tidemark",
   "flood_skip",
   "flood_boarded",
+  "law_works_approved",
   "law_works_site",
   "law_works_open",
   "law_works_stalled",
@@ -97,6 +106,8 @@ export const DRAWN_CUES: readonly string[] = [
   "law_rent_notice",
   "law_grant_open",
   "law_planters",
+  "law_transit_stop",
+  "law_clinic_hours",
 ];
 const DRAWN = new Set(DRAWN_CUES);
 
@@ -512,6 +523,8 @@ export interface DressLawMark {
   place: number | null;
   /** Building sites (homes), doors (rent), shop fronts (grants). */
   count: number;
+  /** A works the art kit draws in full: its kind, ground and stage. */
+  works?: DressWorksSite | null;
 }
 
 /** The dress state's law marks from the engine's neighbourhood views. */
@@ -525,8 +538,20 @@ export function dressLawMarks(hoods: readonly TownHoodStateView[] | undefined): 
       spot: m.spot ? { kind: m.spot.kind, slot: m.spot.slot, slots: m.spot.slots } : null,
       place: m.place ?? null,
       count: m.count,
+      works: m.works ? { id: m.works.id, kind: m.works.kind, form: m.works.form, ground: m.works.ground, stage: m.works.stage, progress: m.works.progress, months: m.works.months, seed: m.works.seed } : null,
     })),
   );
+}
+
+/** The laws' marks as the overview map and its text read them (one per mark, in the engine's order). */
+export function lawNotes(marks: readonly DressLawMark[]): TownLawNote[] {
+  return marks.map((m) => ({ hood: m.hood, kind: m.kind, law: m.law, stage: m.kind === "works" ? (m.works?.stage ?? stageOfCue(m.cue)) : null }));
+}
+
+/** A works' stage from its cue (a works the kit does not draw in full). */
+function stageOfCue(cue: string): string | null {
+  const k = cue.replace(/^law_works_/, "");
+  return k === "site" ? "building" : k === cue ? null : k;
 }
 
 /** The cues the laws' marks name, drawn by the art kit (`LAW_CUES` in faultCues.ts and the engine's `LAW_CUES`; tests keep them equal). */
@@ -539,8 +564,10 @@ const MAX_LAW_COUNT = 4;
 /** Where each law's marks stand, and which plots stand as building sites for it. */
 export interface LawPlacement {
   props: TownProp[];
-  /** Plot index → the state the law gives it (a homes programme's building sites). */
+  /** Plot index → the state the law gives it (a homes programme's building sites; a works' plot by its stage). */
   sites: Map<number, PlotState>;
+  /** Works laid on their ground, for the kit to draw. */
+  works: TownWorks[];
 }
 
 /** A district's plain plots passing a test with a doorstep (not places or landmarks), nearest its streets' cell first. */
@@ -579,6 +606,7 @@ export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], ta
   const W = plan.width;
   const props: TownProp[] = [];
   const sites = new Map<number, PlotState>();
+  const works: TownWorks[] = [];
   const used = new Set(taken);
   const at = (cell: number, cue: string, m: DressLawMark) => {
     if (used.has(cell) || !LAW_DRAWN.has(cue)) return false;
@@ -598,6 +626,14 @@ export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], ta
     const d = plan.districts.find((k) => k.id === m.hood);
     if (!d) continue;
     const n = Math.min(MAX_LAW_COUNT, Math.max(0, m.count));
+    // A works the kit draws in full, on the ground it belongs on (else its cue below).
+    const w = m.works ? worksSite(plan, d.index, m.works, m.place, used, state, new Set(sites.keys())) : null;
+    if (m.works && w && !w.cells.some((c) => used.has(c))) {
+      for (const c of w.cells) used.add(c);
+      if (w.plot !== null && !w.keeps) sites.set(w.plot, worksPlotState(m.works.stage));
+      works.push({ id: m.works.id, hood: m.hood, law: m.law, kind: m.works.kind, form: m.works.form, stage: m.works.stage, progress: m.works.progress, months: m.works.months, seed: m.works.seed, site: w.site, plot: w.plot, keeps: w.keeps });
+      continue;
+    }
     if (m.spot) {
       const cell = spotCells(plan, d.index, m.spot.kind, Math.max(m.spot.slots, m.spot.slot + 1))[m.spot.slot];
       if (cell !== undefined) at(cell, m.cue, m);
@@ -619,5 +655,5 @@ export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], ta
       fronts(shops.length ? shops : plotsNearStreet(plan, d.index, (p) => HOMES.has(p.kind)), n, m);
     }
   }
-  return { props, sites };
+  return { props, sites, works };
 }

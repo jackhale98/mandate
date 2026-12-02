@@ -194,6 +194,20 @@ export interface Grade {
 
 export type MarkerKind = "here" | "pin" | "target" | "door";
 
+/**
+ * Works sites drawn by the works art kit (DEC-099; `TownMap.works`): ground
+ * painted over the tiles (fresh surfacing, a cleared lot, weeds), standing
+ * parts sorted in depth with the town's buildings and props (a wall's run, a
+ * frame, the cabin, the crane, workers), and the plot buildings the works
+ * stand in for (not drawn while they do). Frames are anchored at (x, y), art px.
+ */
+export interface WorksDraw {
+  ground: { frame: FrameRef; x: number; y: number }[];
+  sprites: { frame: FrameRef; x: number; y: number; base: number }[];
+  /** Building indices not drawn. */
+  hides: number[];
+}
+
 export interface ArtProvider {
   /** Art px per tile (16). */
   readonly tile: number;
@@ -222,6 +236,8 @@ export interface ArtProvider {
   icon(key: string): string;
   /** UI markers on the map (not in the tool plan; the placeholder draws them). */
   marker(kind: MarkerKind): FrameRef;
+  /** The map's works sites, if the art draws them (optional: without it, works the kit draws in full are not shown). */
+  works?(map: TownMap): WorksDraw;
 }
 
 // ---------------------------------------------------------------------------

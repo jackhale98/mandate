@@ -511,3 +511,28 @@ export function viewForInput(input: TownInput): TownPlacesView {
   };
 }
 
+/** The kinds of law mark the overview badges and names, in this order. */
+export const LAW_KINDS = ["works", "homes", "rent", "grants", "kept", "transit", "clinic"] as const;
+
+/**
+ * The laws' marks on each neighbourhood (`TownMap.laws`, as the engine
+ * reports them), for the overview's badges and its text: per neighbourhood,
+ * each kind once, in `LAW_KINDS` order, with the works' stages.
+ */
+export function lawsByHood(map: TownMap): Map<number, { kind: string; stages: string[] }[]> {
+  const out = new Map<number, { kind: string; stages: string[] }[]>();
+  for (const n of map.laws ?? []) {
+    let list = out.get(n.hood);
+    if (!list) out.set(n.hood, (list = []));
+    let k = list.find((x) => x.kind === n.kind);
+    if (!k) list.push((k = { kind: n.kind, stages: [] }));
+    if (n.stage && !k.stages.includes(n.stage)) k.stages.push(n.stage);
+  }
+  const rank = (k: string) => {
+    const i = (LAW_KINDS as readonly string[]).indexOf(k);
+    return i < 0 ? LAW_KINDS.length : i;
+  };
+  for (const list of out.values()) list.sort((a, b) => rank(a.kind) - rank(b.kind) || (a.kind < b.kind ? -1 : 1));
+  return out;
+}
+

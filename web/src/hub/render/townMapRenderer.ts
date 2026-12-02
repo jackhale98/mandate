@@ -1011,8 +1011,16 @@ export interface MapCamera {
 
 export interface MapMarker {
   at: Point;
-  kind: "you" | "home" | "waiting";
+  kind: "you" | "home" | "waiting" | "law";
+  /** A law's mark (`law`): its kind (`works`, `homes`, `rent`, `grants`, `kept`, `transit`, `clinic`). */
+  law?: string;
+  /** Offset from `at`, CSS px (a row of law badges under a neighbourhood's name). */
+  dx?: number;
+  dy?: number;
 }
+
+/** Law badges' spacing in a row, CSS px. */
+export const LAW_BADGE_STEP = 17;
 
 export interface MapFrame {
   cam: MapCamera;
@@ -1099,6 +1107,7 @@ export function drawTownMapFrame(ctx: Ctx, baked: BakedTownMap, f: MapFrame) {
     const p = at(m.at);
     if (m.kind === "home") homeBadge(ctx, p.x, p.y);
     else if (m.kind === "waiting") waitingBadge(ctx, p.x, p.y);
+    else if (m.kind === "law") lawBadge(ctx, p.x + (m.dx ?? 0), p.y + (m.dy ?? 0), m.law ?? "");
   }
   // Where you are, on top of everything.
   for (const m of f.markers) if (m.kind === "you") youPin(ctx, at(m.at).x, at(m.at).y);
@@ -1178,4 +1187,90 @@ function waitingBadge(ctx: Ctx, x: number, y: number) {
   ctx.fillStyle = MAP.ink;
   ctx.fillRect(x - 1.2, y - 4.5, 2.4, 5.5);
   ctx.fillRect(x - 1.2, y + 2.2, 2.4, 2.4);
+}
+
+/**
+ * A law's mark on a neighbourhood (M6 checklist, "make it visible"): a round
+ * badge, its colour and glyph by the mark's kind, so they read apart by shape
+ * as well as colour: works (hazard stripes), homes (a house), rent (a notice),
+ * grants (an awning), kept (a tree), transit (a bus stop's flag), clinic (a
+ * cross).
+ */
+export function lawBadge(ctx: Ctx, x: number, y: number, kind: string) {
+  const r = 7.5;
+  const fill: Record<string, string> = { works: MAP.lamp, homes: MAP.terracotta, rent: MAP.chalk, grants: MAP.partyBlue, kept: MAP.foliageLight, transit: MAP.partyBlue, clinic: MAP.chalk };
+  ctx.fillStyle = MAP.ink;
+  ctx.beginPath();
+  ctx.arc(x, y, r + 1.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = fill[kind] ?? MAP.chalk;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = MAP.ink;
+  ctx.strokeStyle = MAP.ink;
+  ctx.lineWidth = 1.6;
+  switch (kind) {
+    case "works":
+      // Hazard stripes across a barrier.
+      ctx.fillRect(x - 5, y - 2.5, 10, 5);
+      ctx.fillStyle = MAP.lamp;
+      for (const k of [-3.5, 0.5]) ctx.fillRect(x + k, y - 2.5, 2, 5);
+      ctx.fillStyle = MAP.ink;
+      ctx.fillRect(x - 4.5, y + 2.5, 1.5, 3);
+      ctx.fillRect(x + 3, y + 2.5, 1.5, 3);
+      break;
+    case "homes":
+      ctx.fillStyle = MAP.chalk;
+      ctx.beginPath();
+      ctx.moveTo(x - 4.5, y - 0.5);
+      ctx.lineTo(x, y - 5);
+      ctx.lineTo(x + 4.5, y - 0.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillRect(x - 3.5, y - 0.5, 7, 5);
+      ctx.fillStyle = MAP.ink;
+      ctx.fillRect(x - 1, y + 1.5, 2, 3);
+      break;
+    case "rent":
+      ctx.fillStyle = MAP.cross;
+      ctx.fillRect(x - 4, y - 5, 8, 3);
+      ctx.fillStyle = MAP.ink;
+      for (const k of [-0.5, 2]) ctx.fillRect(x - 3.5, y + k, 7, 1.2);
+      break;
+    case "grants":
+      ctx.fillStyle = MAP.chalk;
+      ctx.fillRect(x - 5, y - 4, 10, 3);
+      ctx.fillStyle = MAP.cross;
+      for (const k of [-5, -1, 3]) ctx.fillRect(x + k, y - 4, 2, 3);
+      ctx.fillStyle = MAP.chalk;
+      ctx.fillRect(x - 4, y, 8, 4.5);
+      ctx.fillStyle = MAP.ink;
+      ctx.fillRect(x - 1, y + 1, 2, 3.5);
+      break;
+    case "kept":
+      ctx.fillStyle = MAP.foliageDark;
+      ctx.beginPath();
+      ctx.arc(x, y - 1.5, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = MAP.woodDark;
+      ctx.fillRect(x - 0.8, y + 1.5, 1.6, 4);
+      break;
+    case "transit":
+      ctx.fillStyle = MAP.chalk;
+      ctx.fillRect(x - 0.7, y - 1, 1.4, 6.5);
+      ctx.beginPath();
+      ctx.arc(x, y - 2.5, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = MAP.cross;
+      ctx.fillRect(x - 3.5, y - 3.2, 7, 1.4);
+      break;
+    case "clinic":
+      ctx.fillStyle = MAP.partyGreen;
+      ctx.fillRect(x - 1.6, y - 5, 3.2, 10);
+      ctx.fillRect(x - 5, y - 1.6, 10, 3.2);
+      break;
+    default:
+      ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+  }
 }

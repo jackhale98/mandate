@@ -10,6 +10,7 @@
 // and the walkable cell below it is where routes to it end.
 import { buildGrid, type Footprint, type Grid, type Point, type Surface } from "./pathfinding";
 import { mix } from "./rng";
+import type { WorksSite } from "../../../tools/pixelkit/art/mandate/worksCompose";
 import type { HoodKind, TownLocation } from "./townInput";
 
 /**
@@ -283,6 +284,50 @@ export interface TownMap {
   homeBuilding: number | null;
   /** Where the player stands at the start (the cell for `input.location`). */
   start: number;
+  /** Works the works art kit draws in full, laid on the plan (absent: none; DEC-099). */
+  works?: TownWorks[];
+  /** Every law's mark on the town, by neighbourhood, as the engine reports it (the overview map and its text read these; absent: none). */
+  laws?: TownLawNote[];
+}
+
+/** A works site (DEC-099): what the engine says of it, and where the dress laid it on the plan (cells). */
+export interface TownWorks {
+  /** Engine works id. */
+  id: number;
+  /** Engine neighbourhood id. */
+  hood: number;
+  /** The law (policy instance id). */
+  law: number;
+  /** The works' own kind (the building a plot's works rises as). */
+  kind: string;
+  /** The works kit's kind (`flood_wall`, `levee`, `civic`, `housing`, `road`). */
+  form: string;
+  /** `approved`, `building`, `open`, `stalled`, `abandoned`. */
+  stage: string;
+  /** Whole percent built. */
+  progress: number;
+  /** Months since it stalled. */
+  months: number;
+  /** Keyed on the world and the works: its wear and marks. */
+  seed: number;
+  /** The kit's site (cells and map px; see `WorksSite` in tools/pixelkit/art/mandate/worksCompose). */
+  site: WorksSite;
+  /** The plot it stands on (an index into `buildings`), or null. */
+  plot: number | null;
+  /** That plot is a place's own: its building stays, the works stand round it. */
+  keeps: boolean;
+}
+
+/** A law's mark as the overview map and its text read it. */
+export interface TownLawNote {
+  /** Engine neighbourhood id. */
+  hood: number;
+  /** `works`, `homes`, `rent`, `grants`, `kept`, `transit`, `clinic`. */
+  kind: string;
+  /** The law (policy instance id). */
+  law: number;
+  /** A works' stage (`approved`, `building`, …), else null. */
+  stage: string | null;
 }
 
 /** Roof rows drawn above a footprint (tappable, and they hide walkers behind them). */

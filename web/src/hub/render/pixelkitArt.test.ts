@@ -12,6 +12,7 @@ import { buildingSpec, groundCells } from "./art";
 import { PixelkitArt } from "./pixelkitArt";
 import { newLog, stubCanvasFactory, stubContext } from "./stubCanvas";
 import { TownRenderer } from "./townRenderer";
+import { dressTown } from "../layoutV2/dress";
 
 const pack = buildPack();
 const town = (): TownMap => fixtureTown(0).map;
@@ -447,5 +448,38 @@ describe("street ends (round 6)", () => {
       r.crossFade(0);
       expect(r.draw({ width: 412, height: 839, camX: 400, camY: 300, zoom: 2, minutes, walkers: [], player: null, target: null, time: 0 })).toBe(true);
     }
+  });
+});
+
+describe("works sites (art round 8, DEC-099)", () => {
+  it("composes a works on its plot at each stage: ground, standing parts, workers while built; the plot's building stands aside while the works draw it", () => {
+    const { plan, map: plain, fixture } = fixtureTown(0);
+    const d = plan.districts.find((x) => plan.plots.some((p, i) => p.district === x.index && p.place === null && !p.landmark && plain.buildings[i]?.state === "reserved"));
+    expect(d).toBeDefined();
+    if (!d) return;
+    const make = stubCanvasFactory(newLog());
+    const art = new PixelkitArt(pack, { createCanvas: make });
+    const parts: Record<string, number> = {};
+    for (const stage of ["approved", "building", "open", "stalled", "abandoned"]) {
+      const w = { id: 1, kind: "community_centre", form: "civic", ground: "plot", stage, progress: stage === "open" ? 100 : stage === "approved" ? 0 : 50, months: stage === "abandoned" ? 14 : 1, seed: 77 };
+      const map = dressTown(plan, { home: fixture.input.home, location: fixture.input.location, hoods: fixture.state.hoods, vacancy: fixture.state.vacancy, unemployment: fixture.state.unemployment, laws: [{ hood: d.id, kind: "works", law: 1, cue: "law_works_site", spot: null, place: null, count: 0, works: w }] });
+      const tw = map.works?.[0];
+      expect(tw).toBeDefined();
+      const draw = art.works(map);
+      expect(art.works(map)).toBe(draw);
+      parts[stage] = draw.sprites.length;
+      if (stage === "approved") {
+        expect(draw.sprites.length).toBe(1);
+        expect(draw.hides).toEqual([]);
+      } else {
+        expect(draw.hides).toEqual([tw?.plot]);
+        expect(draw.ground.length + draw.sprites.length).toBeGreaterThan(1);
+      }
+      // The renderer draws it, without the building of the plot it stands in for.
+      const r = new TownRenderer(stubContext(newLog(), { width: 390, height: 664 }), map, art, { createCanvas: make });
+      const s = map.buildings[tw?.plot ?? 0] as TownBuilding;
+      expect(r.draw({ width: 390, height: 664, camX: (s.x + 1) * 16, camY: (s.y + 1) * 16, zoom: 3, minutes: 720, walkers: [], player: null, target: null, time: 0 })).toBe(true);
+    }
+    expect(parts.building).toBeGreaterThan(parts.approved ?? 0);
   });
 });

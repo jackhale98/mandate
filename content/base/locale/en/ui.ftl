@@ -15,6 +15,24 @@ ui-town-map-zoom-out = Zoom out
 ui-town-map-waiting = { $what } waiting
 ui-town-map-vote = Vote to cast
 ui-town-map-quiet = { $place }: nothing to do here yet.
+# The laws' marks on a neighbourhood (a row of badges under its name; read with its button).
+ui-town-map-laws = laws you can see here: { $list }
+ui-town-map-laws-count = { $n ->
+    [one] One neighbourhood shows a law's mark; its badge is read with its name.
+   *[other] { $n } neighbourhoods show laws' marks; their badges are read with their names.
+}
+ui-town-map-law-works-approved = works approved, not yet begun
+ui-town-map-law-works-building = works being built
+ui-town-map-law-works-open = new works open
+ui-town-map-law-works-stalled = works stalled, half-built
+ui-town-map-law-works-abandoned = works abandoned
+ui-town-map-law-homes = new homes being built
+ui-town-map-law-rent = rents capped, notices on doors
+ui-town-map-law-grants = shops trading on business grants
+ui-town-map-law-kept = greens kept, new planting
+ui-town-map-law-transit = a new bus timetable at the stop
+ui-town-map-law-clinic = the clinic's longer hours posted
+ui-town-map-law-other = a law's mark
 ui-town-planning = Laying out the town…
 # The map overlay's two maps.
 ui-map-scope = Which map
