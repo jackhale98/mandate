@@ -87,6 +87,8 @@ export class HubCamera {
   private easeFocus: Vec | null = null;
   /** The zoom the camera last settled on: whole steps snap away from it in the direction moved. */
   private rest: number;
+  /** Input that moved the camera so far (a wheel, a drag or a pinch): tests wait for the camera to settle after theirs. */
+  moves = 0;
 
   constructor(state: CameraState, viewport: { width: number; height: number }, options: CameraOptions) {
     this.state = { ...state };
@@ -212,6 +214,7 @@ export class HubCamera {
     }
     this.place(base.anchor, f.at);
     this.easeFocus = f.at;
+    this.moves++;
   }
 
   /** A pointer lifted. Returns the screen point of a tap, if this was one. */
@@ -237,6 +240,7 @@ export class HubCamera {
     this.state.zoom = this.soften(this.raw);
     this.place(anchor, at);
     this.easeFocus = { ...at };
+    this.moves++;
   }
 
   /** Zoom the camera settles on: inside the limits, on a whole step if asked. */
@@ -255,6 +259,15 @@ export class HubCamera {
       if (lo <= hi) t = Math.min(hi, Math.max(lo, n)) * step;
     }
     return t;
+  }
+
+  /**
+   * Whether the zoom has come to rest: no gesture, and the easing has landed on the
+   * zoom it settles on (which is then where the next step snaps from). A state, not a
+   * time: how many frames that took depends on the machine.
+   */
+  get zoomSettled(): boolean {
+    return !this.gesturing && this.state.zoom === this.rest && this.state.zoom === this.settledZoom();
   }
 
   /** The view centre nearest (x, y) that keeps the view over the bounds at `zoom`. */
