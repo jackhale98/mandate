@@ -23,6 +23,20 @@
 //! - **kept** (a `service` mechanism on the environment line, from a law
 //!   that builds no works: parks spending, clean air): planters on the
 //!   neighbourhood's green while the money flows.
+//! - **transit** (a `service` mechanism on the infrastructure line, from a
+//!   law whose own line it is: transit frequency, night buses): a new
+//!   timetable and flag at a bus stop of the neighbourhoods it serves while
+//!   the money flows.
+//! - **clinic** (a `service` mechanism on the health line, from a law bound
+//!   to a place: clinic hours): the extended hours posted on that place's
+//!   door while they are funded.
+//!
+//! A works the works art kit (DEC-099, round 8) draws in full carries its
+//! site ([`TownWorksSiteView`]): the kit's kind, the ground it belongs on (a
+//! flood wall on its bank, a road scheme on the road, a building at its
+//! plot), its stage, how far it is built and how long it has stood idle. The
+//! client lays the site on the plan and falls back to the stage's cue on the
+//! green spot (or the place's door) where the plan has no such ground.
 //!
 //! Only laws enacted since play began leave a mark: the street the player
 //! first walks is the town's baseline, laws of the years before included.
@@ -38,18 +52,22 @@
 //! of the plan, as it does a flood's marks.
 //!
 //! Laws with nothing physical to show leave no mark: transfers (the hardship
-//! fund), taxes and levies, wage floors, the safety, health, transport and
-//! social service lines, zoning (its building already shows as the town's
-//! building sites), and subsidies to works and farms (the plant shows its
-//! own state).
+//! fund), taxes and levies, wage floors, the safety and social service
+//! lines, a health service bound to no place, an infrastructure service a
+//! law of another line pays for (a bed tax spent on the streets), zoning
+//! (its building already shows as the town's building sites), and subsidies
+//! to works and farms (the plant shows its own state).
 
 use crate::upkeep::FaultSpotView;
 use mandate_content::faults::SpotKind;
 use mandate_content::{BudgetCategory, MechanismDef, SectorDriver};
 use mandate_sim::Engine;
-use mandate_sim::policy::works::{WorksSite, WorksStage};
+use mandate_sim::policy::families::Bound;
+use mandate_sim::policy::works::{WorksProject, WorksSite, WorksStage};
 use mandate_sim::policy::{PolicyInstance, PolicyStatus, impact, rent_cap_of, resolve};
-use mandate_sim::world::{Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind};
+use mandate_sim::world::{
+    Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind, PlaceId,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use ts_rs::TS;
@@ -60,8 +78,11 @@ pub const MARK_HOMES: &str = "homes";
 pub const MARK_RENT: &str = "rent";
 pub const MARK_GRANTS: &str = "grants";
 pub const MARK_KEPT: &str = "kept";
+pub const MARK_TRANSIT: &str = "transit";
+pub const MARK_CLINIC: &str = "clinic";
 
 /// The cues (`tools/pixelkit/art/mandate/faultCues.ts`, drawn as `cue_<cue>`).
+pub const CUE_WORKS_APPROVED: &str = "law_works_approved";
 pub const CUE_WORKS_SITE: &str = "law_works_site";
 pub const CUE_WORKS_OPEN: &str = "law_works_open";
 pub const CUE_WORKS_STALLED: &str = "law_works_stalled";
@@ -70,9 +91,12 @@ pub const CUE_HOMES: &str = "law_homes_board";
 pub const CUE_RENT: &str = "law_rent_notice";
 pub const CUE_GRANTS: &str = "law_grant_open";
 pub const CUE_KEPT: &str = "law_planters";
+pub const CUE_TRANSIT: &str = "law_transit_stop";
+pub const CUE_CLINIC: &str = "law_clinic_hours";
 
 /// Every cue a law's mark names (the art kit keeps a drawing of each).
 pub const LAW_CUES: &[&str] = &[
+    CUE_WORKS_APPROVED,
     CUE_WORKS_SITE,
     CUE_WORKS_OPEN,
     CUE_WORKS_STALLED,
@@ -81,7 +105,41 @@ pub const LAW_CUES: &[&str] = &[
     CUE_RENT,
     CUE_GRANTS,
     CUE_KEPT,
+    CUE_TRANSIT,
+    CUE_CLINIC,
 ];
+
+/// The works kinds the works art kit (DEC-099, `tools/pixelkit/art/mandate/
+/// works.ts`) draws in full, and the ground each belongs on: the works'
+/// own kind (`WorksProject::kind`, what a family's `works` clause builds) →
+/// the kit's kind and its ground (`bank`: along the water's edge; `road`: a
+/// strip of carriageway; `plot`: a building's plot). A works of any other
+/// kind (a park, market stalls, a reservoir, berths) shows as its stage's
+/// cue. No family builds a road scheme, a levee or homes today; their rows
+/// are here so one that does is drawn where it belongs.
+pub const WORKS_FORMS: &[(&str, &str, &str)] = &[
+    ("flood_wall", "flood_wall", GROUND_BANK),
+    ("sea_wall", "flood_wall", GROUND_BANK),
+    ("levee", "levee", GROUND_BANK),
+    ("road", "road", GROUND_ROAD),
+    ("road_scheme", "road", GROUND_ROAD),
+    ("community_centre", "civic", GROUND_PLOT),
+    ("clinic", "civic", GROUND_PLOT),
+    ("library", "civic", GROUND_PLOT),
+    ("incubator", "civic", GROUND_PLOT),
+    ("housing", "housing", GROUND_PLOT),
+];
+pub const GROUND_BANK: &str = "bank";
+pub const GROUND_ROAD: &str = "road";
+pub const GROUND_PLOT: &str = "plot";
+
+/// The kit's kind and ground for a works kind, if the kit draws it.
+pub fn works_form(kind: &str) -> Option<(&'static str, &'static str)> {
+    WORKS_FORMS
+        .iter()
+        .find(|(k, _, _)| *k == kind)
+        .map(|(_, f, g)| (*f, *g))
+}
 
 /// Homes a year one building site stands for (a programme of 300 shows
 /// two; at most [`MAX_SITES`]).
@@ -95,6 +153,35 @@ pub const NOTICES_ELSEWHERE: u32 = 1;
 /// Green slots for a neighbourhood's law marks after the faults' (the
 /// planters first, then works on a neighbourhood site in id order).
 pub const GREEN_MARK_SLOTS: u32 = 4;
+/// Stop slots for a neighbourhood's law marks after the faults' (one: the
+/// new timetable).
+pub const STOP_MARK_SLOTS: u32 = 1;
+
+/// A works drawn by the works art kit: what the client needs to lay its
+/// site on the plan and draw it at its stage. Decided here (DEC-054): the
+/// client only finds the ground on the plan and draws.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct TownWorksSiteView {
+    /// The works (a `WorksId`).
+    pub id: u32,
+    /// Its own kind (`community_centre`, `flood_wall`, …): the building a
+    /// plot's works rises as.
+    pub kind: String,
+    /// The kit's kind: `flood_wall`, `levee`, `civic`, `housing`, `road`.
+    pub form: String,
+    /// The ground it belongs on: `bank`, `road`, `plot`.
+    pub ground: String,
+    /// `approved`, `building`, `open`, `stalled`, `abandoned` (an ageing
+    /// works shows open).
+    pub stage: String,
+    /// Whole percent built (how far it got, for a stalled one).
+    pub progress: u32,
+    /// Months since it stalled (0 unless stalled or abandoned): its decay.
+    pub months: u32,
+    /// Keyed on the world and the works (DEC-041): its wear and its marks.
+    pub seed: u32,
+}
 
 /// One mark a law leaves on a neighbourhood's streets.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -120,6 +207,11 @@ pub struct TownLawMarkView {
     /// How many: building sites (`homes`), doors (`rent`), shop fronts
     /// (`grants`); 0 for a mark on a spot or a place.
     pub count: u32,
+    /// A works the art kit draws in full: its site's kind, ground and stage
+    /// (the cue, spot and place above are its fallback).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub works: Option<TownWorksSiteView>,
 }
 
 /// The first green slot law marks take: the one after every green slot a
@@ -136,6 +228,25 @@ fn green_base(engine: &Engine) -> u32 {
         .unwrap_or(0)
 }
 
+/// The stop spot law marks take: the slot after every stop slot a fault
+/// kind uses.
+fn stop(engine: &Engine) -> FaultSpotView {
+    let base = engine
+        .content()
+        .upkeep
+        .faults
+        .iter()
+        .filter(|f| f.spot.kind == SpotKind::Stop)
+        .map(|f| u32::from(f.spot.slots))
+        .max()
+        .unwrap_or(0);
+    FaultSpotView {
+        kind: SpotKind::Stop.key().into(),
+        slot: base,
+        slots: base + STOP_MARK_SLOTS,
+    }
+}
+
 fn green(engine: &Engine, k: u32) -> FaultSpotView {
     let base = green_base(engine);
     FaultSpotView {
@@ -145,10 +256,10 @@ fn green(engine: &Engine, k: u32) -> FaultSpotView {
     }
 }
 
-/// The works cue for a stage (none before building begins).
+/// The works cue for a stage (a planning notice while only approved).
 pub fn works_cue(stage: &WorksStage) -> Option<&'static str> {
     match stage {
-        WorksStage::Approved => None,
+        WorksStage::Approved => Some(CUE_WORKS_APPROVED),
         WorksStage::Building => Some(CUE_WORKS_SITE),
         WorksStage::Open { .. } | WorksStage::Ageing { .. } => Some(CUE_WORKS_OPEN),
         WorksStage::Stalled { .. } => Some(CUE_WORKS_STALLED),
@@ -254,6 +365,7 @@ pub fn law_marks(
                 spot,
                 place,
                 count: 0,
+                works: works_site(engine, w),
             },
         );
     }
@@ -278,11 +390,14 @@ pub fn law_marks(
             spot: None,
             place: None,
             count,
+            works: None,
         };
         let mut homes = 0.0;
         let mut capped = false;
         let mut kept = 0.0;
         let mut trade: Vec<(SectorDriver, f64)> = Vec::new();
+        let mut transit = 0.0;
+        let mut care = 0.0;
         for mech in &t.mechanisms {
             match mech {
                 MechanismDef::HousingSupply { param } => homes += impact::flat(p.param(param), k),
@@ -296,6 +411,20 @@ pub fn law_marks(
                     param,
                     per_unit,
                 } => kept += impact::linear(*per_unit, p.param(param), k),
+                // A service on the infrastructure line from a law whose own
+                // line it is (a bed tax spent on the streets is not one).
+                MechanismDef::Service {
+                    category: BudgetCategory::Infrastructure,
+                    param,
+                    per_unit,
+                } if t.category == BudgetCategory::Infrastructure => {
+                    transit += impact::linear(*per_unit, p.param(param), k)
+                }
+                MechanismDef::Service {
+                    category: BudgetCategory::Health,
+                    param,
+                    per_unit,
+                } => care += impact::linear(*per_unit, p.param(param), k),
                 MechanismDef::SectorSubsidy { sector, param, .. } => {
                     if let Some(d) = content.sector(sector).map(|s| s.driver)
                         && street_trade(d)
@@ -375,6 +504,37 @@ pub fn law_marks(
                 );
             }
         }
+        // Transit: a new timetable at a stop where the service runs.
+        if transit > 0.0 {
+            for h in area.as_deref().unwrap_or(&hoods) {
+                put(
+                    *h,
+                    TownLawMarkView {
+                        spot: Some(stop(engine)),
+                        ..mark(MARK_TRANSIT, CUE_TRANSIT, 0)
+                    },
+                );
+            }
+        }
+        // Clinic hours: the hours posted on the door of each place the law
+        // is bound to (none for a health service bound to no place).
+        if care > 0.0 {
+            for place in bound_places(st, p) {
+                let Some(pl) = st.world.places.get(place.index()) else {
+                    continue;
+                };
+                if !hoods.contains(&pl.neighborhood) || !pl.is_open() {
+                    continue;
+                }
+                put(
+                    pl.neighborhood,
+                    TownLawMarkView {
+                        place: Some(place.0),
+                        ..mark(MARK_CLINIC, CUE_CLINIC, 0)
+                    },
+                );
+            }
+        }
     }
     // One mark of a kind per neighbourhood: the first law's (a second rent
     // cap or a second grant adds nothing to see), with the largest count.
@@ -393,6 +553,59 @@ pub fn law_marks(
         *v = seen;
     }
     out
+}
+
+/// The places a law's family bill is bound to, in slot order.
+fn bound_places(st: &mandate_sim::state::State, p: &PolicyInstance) -> Vec<PlaceId> {
+    let Some(inst) = p
+        .family
+        .as_ref()
+        .and_then(|d| st.policy.families.get(d.instance))
+    else {
+        return Vec::new();
+    };
+    inst.bindings
+        .iter()
+        .filter_map(|b| match b.bound {
+            Bound::Place { place } => Some(place),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The site a works the art kit draws in full, at its stage now.
+fn works_site(engine: &Engine, w: &WorksProject) -> Option<TownWorksSiteView> {
+    let (form, ground) = works_form(&w.kind)?;
+    let today = engine.state().calendar.date;
+    let months = |since: mandate_core::SimDate| since.days_until(today) / 30;
+    let abandon = u32::from(
+        engine
+            .content()
+            .policy_family_params
+            .works
+            .abandon_after_months,
+    );
+    let (stage, idle) = match w.stage {
+        WorksStage::Approved => ("approved", 0),
+        WorksStage::Building => ("building", 0),
+        WorksStage::Open { .. } | WorksStage::Ageing { .. } => ("open", 0),
+        WorksStage::Stalled { since, .. } => ("stalled", months(since)),
+        WorksStage::Abandoned { since, .. } => ("abandoned", abandon + months(since)),
+    };
+    let seed = mandate_core::hash::derive_u64(
+        "law_marks.works",
+        &[engine.state().meta.seed, u64::from(w.id.0)],
+    );
+    Some(TownWorksSiteView {
+        id: w.id.0,
+        kind: w.kind.clone(),
+        form: form.into(),
+        ground: ground.into(),
+        stage: stage.into(),
+        progress: (f64::from(w.progress).clamp(0.0, 1.0) * 100.0).floor() as u32,
+        months: idle,
+        seed: (seed & 0xffff_ffff) as u32,
+    })
 }
 
 /// The law marks on one neighbourhood (empty for none).
