@@ -1109,7 +1109,7 @@
         },
         "opportunity": {
           "default": false,
-          "description": "An opportunity: the director times its arrival (parsed and inert:\nno opportunity arc is written yet).",
+          "description": "An opportunity (STAGED_ARCS §3 power 3): the director times its\narrival. Its `raise` holding (and every other rule) is never enough\non its own: it waits for a quiet place (`director.quiet_arc_turns`),\nfor as long as its `raise` holds, and arrives there. It takes no\n`stagger_days` and is never a standing arc.",
           "type": "boolean"
         },
         "raise": {
@@ -1403,6 +1403,11 @@
         {
           "const": "least_pleased",
           "description": "The area least pleased with the player (where a crisis bites).",
+          "type": "string"
+        },
+        {
+          "const": "worst_kept",
+          "description": "The area whose streets are in the worst repair (the upkeep domain,\nDEC-114 §3): the lowest condition, then the most faults open, then\nthe least pleased with the player.",
           "type": "string"
         }
       ]
@@ -3639,6 +3644,13 @@
           "additionalProperties": false,
           "description": "A bill before the council.",
           "properties": {
+            "called_by": {
+              "description": "One on which the person cast in this role has called in a\nfavour the player owes them (the favour's turn): theirs, or\none they took up.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "sponsor": {
               "$ref": "#/$defs/BillSponsor",
               "default": "any"
@@ -5435,7 +5447,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "The person in the slot sponsors a bill the player can still vote on,\nand a yes would cost the player: their ward leans against it, their\nparty's line is against it, or a promise they hold forbids it (the\nfirst such bill, the first bind that holds). `$law_key` (the bill's\ntemplate), `$bind` (`seat`, `party` or `promise`).",
+          "description": "The person in the slot has a bill before the body that the player\ncan still vote on, and a yes would cost the player: their ward leans\nagainst it, their party's line is against it, or a promise they hold\nforbids it (the first bind that holds). Their bill is one they\nsponsor (in id order) and, with `taken_up`, one they take up: a bill\nof anyone's that they back (their values lean for it), the one they\nwant most first. The first such bill that costs. `$law_key` (the\nbill's template), `$bind` (`seat`, `party` or `promise`).",
           "oneOf": [
             {
               "required": [
@@ -5454,6 +5466,9 @@
             },
             "slot": {
               "type": "string"
+            },
+            "taken_up": {
+              "type": "boolean"
             },
             "type": {
               "const": "bill_costs",
@@ -11848,6 +11863,40 @@
             },
             "type": {
               "const": "repay",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The role calls in a favour the player owes them on their bill: the\nfirst before the body that the player can still vote on and a yes\nwould cost them, as `bill_costs` with `taken_up` finds it (one they\nsponsor first, then one they take up). A yes on it repays the\nfavour; a no breaks it (the characters domain applies,\n`Effect::CallIn`; nothing if none is owed or no bill costs).",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "call_in",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The role brings a measure of their own before the body of the\narc's jurisdiction: the local measure their values lean for most\namong those a yes would cost the player (the seat the player holds\nleans against it, or their party's line would be against it),\nsponsored by them if their post can propose one, else by the member\nwho can and whom they think most of (the policy domain applies,\n`Effect::Table`). Nothing when no such measure, nobody to table it,\nor that sponsor has a bill before the body already.",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "table",
               "type": "string"
             }
           },
