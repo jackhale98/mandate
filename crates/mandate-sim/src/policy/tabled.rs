@@ -171,7 +171,8 @@ fn table(
             municipality: town.0,
             sponsor: sponsor.0,
         },
-        cause,
+        // The sponsor's own act, prompted by the creditor's move.
+        crate::spine::Causes::from(crate::spine::actor(pol, sponsor)).and(cause),
     );
     st.instances.push(PolicyInstance {
         id: pid,

@@ -918,7 +918,7 @@ arc-streets-petition = The street lights in { $hood } stay out and the drains fl
 arc-streets-handed = The petition about the streets of { $hood } has been handed in. It wants money in next year's budget.
 arc-streets-funded = There is money for the streets of { $hood } in next year's budget.
 arc-streets-heard = The petition about { $hood } was read out and filed. There is no money for it, but you were seen to listen.
-arc-streets-filed = The petition about { $hood } was read out and filed. Nobody from the town went to see the streets.
+arc-streets-filed = The petition about { $hood } was read out and filed. Nobody came to see the streets for themselves.
 
 headline-arc-streets-handed = { $hood } residents hand in petition on broken streets
 headline-arc-streets-funded = Money for { $hood }'s streets in next year's budget
@@ -943,6 +943,6 @@ talk-arc-streets-answer-say = "The people of { $hood } have asked for their stre
 talk-arc-streets-answer-yes = "If the members back it, it goes in. Lights first, then the drains."
 talk-arc-streets-answer-no = "Every district wants its streets done. It waits its turn."
 
-skip-item-arc-streets-paper = { $organiser } took the petition about { $hood } to the paper. Nobody from the town had come to look.
+skip-item-arc-streets-paper = { $organiser } took the petition about { $hood } to the paper. Nobody in charge had come to look.
 
 legacy-arc-streets-funded = Found money for the streets of { $hood } when its people asked.
