@@ -30,8 +30,9 @@ use std::sync::Arc;
 /// developer, until audit fixes 4 and 7 moved its elections, 2026-12-02).
 const SEED: u64 = 2;
 /// A small world whose draft offers the developer (seed 2 did before audit
-/// fixes 4 and 7; 15 is the first of seeds 1 to 30 that does now).
-const DEVELOPER_SEED: u64 = 15;
+/// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
+/// towns; 27 is the first of seeds 1 to 30 that does now).
+const DEVELOPER_SEED: u64 = 27;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

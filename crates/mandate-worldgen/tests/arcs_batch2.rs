@@ -121,11 +121,13 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
     }
 }
 
-/// A small world (seed 28; seed 3 and its town 16 until audit fixes 4 and 7, 2026-12-02: the elections moved) where the
-/// draft offers the buyer in a town (town 22) whose region has another works
+/// A small world (seed 24; seed 3 and its town 16 until audit fixes 4 and 7, 2026-12-02: the elections moved; seed 28
+/// until housing by neighbourhood, 2026-12-02, moved the towns: of the
+/// seeds 1 to 23 whose draft offers the buyer, none holds) where the
+/// draft offers the buyer in a town (town 17) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (28, 22);
+const BUYER_FRAMED: (u64, u32) = (24, 17);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {
