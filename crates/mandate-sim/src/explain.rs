@@ -287,6 +287,7 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     ConcernOf::Town => "town",
                     ConcernOf::Speaker => "speaker's home",
                     ConcernOf::Here => "here",
+                    ConcernOf::AnyArea => "any neighbourhood",
                 };
                 put(
                     &format!("top {} ({by}, {of})", w.top),
@@ -813,8 +814,9 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     min: None,
                     max: None,
                 },
-                C::Housing { slot, .. } => C::Housing {
+                C::Housing { slot, tightest, .. } => C::Housing {
                     slot: slot.clone(),
+                    tightest: *tightest,
                     min_vacancy: None,
                     max_vacancy: None,
                     min_arrivals: None,

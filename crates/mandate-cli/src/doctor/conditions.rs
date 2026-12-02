@@ -137,6 +137,8 @@ pub(super) fn cond_discrete(c: &Condition, words: &[String]) -> Option<(String, 
                 ConcernOf::Town => "the town's",
                 ConcernOf::Speaker => "the speaker's",
                 ConcernOf::Here => "the neighbourhood's",
+                // Each neighbourhood its own top worry: none contradicts.
+                ConcernOf::AnyArea => return None,
             };
             let how = match w.by {
                 Worry::Felt => "",

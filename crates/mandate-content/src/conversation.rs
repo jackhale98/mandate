@@ -372,6 +372,11 @@ pub enum ConcernOf {
     /// The neighbourhood where it is said or done (a line heard, a
     /// conversation's place, a place visited).
     Here,
+    /// Any neighbourhood of the jurisdiction: the concern is among the top
+    /// worries of at least one (an arc's `raise` for a matter of a
+    /// neighbourhood, told where the worry is: an `area` role picked
+    /// `most_worried`).
+    AnyArea,
 }
 
 /// Which neighbourhood a subject names.

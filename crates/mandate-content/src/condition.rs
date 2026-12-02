@@ -66,8 +66,8 @@ pub enum Condition {
     /// One worry condition, felt or measured, of the town or a
     /// neighbourhood: one of the listed concerns (`concern`, or any of
     /// `concerns`) is among the `top` strongest worries `of` the town
-    /// (default), the speaker's home neighbourhood, or the neighbourhood
-    /// here, `by` how residents feel them (`felt`, as the notebook ranks
+    /// (default), the speaker's home neighbourhood, the neighbourhood here,
+    /// or any neighbourhood of the jurisdiction (`any_area`), `by` how residents feel them (`felt`, as the notebook ranks
     /// them) or by their measured levels (`measured`; the town's are its
     /// priorities, its three strongest, kept with its character). Defaults
     /// follow the spelling: with one `concern`, measured, top 3 (the dilemma
@@ -674,10 +674,18 @@ pub enum Condition {
     /// over the last year). With `slot`, an arc's role bound to an area
     /// (a neighbourhood): the homes standing empty, `$vacancy` and `$empty`
     /// are that area's (DEC-116: homes are kept by neighbourhood); the
-    /// arrivals and the outrun stay its towns'.
+    /// arrivals and the outrun stay its towns'. With `tightest` (and no
+    /// slot), the share standing empty is read in the neighbourhood of the
+    /// jurisdiction's towns with the smallest share (a matter of the
+    /// neighbourhood where homes are shortest, told there: an `area` role
+    /// picked `tightest`); `$vacancy` and `$empty` stay the towns' (the
+    /// text names the town), and `$area_vacancy` gives that
+    /// neighbourhood's.
     Housing {
         #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
         slot: Option<String>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        tightest: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         min_vacancy: Option<f64>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1103,7 +1111,7 @@ impl Condition {
             C::Concern { of, .. } => match of {
                 ConcernOf::Speaker => n.talk = true,
                 ConcernOf::Here => n.here = true,
-                ConcernOf::Town => {}
+                ConcernOf::Town | ConcernOf::AnyArea => {}
             },
             C::Occupation { .. }
             | C::Trait { .. }
@@ -1267,7 +1275,7 @@ impl Condition {
             C::Fiscal { .. } => set(&["step", "debt", "spread", "rate", "cut", "laws"]),
             C::Case { .. } => set(&["missing", "missing_share", "found", "inquiry", "finding"]),
             C::HiddenFact { is: true, .. } => set(&["fact_key"]),
-            C::Housing { .. } => set(&["vacancy", "empty", "arrivals"]),
+            C::Housing { .. } => set(&["vacancy", "empty", "arrivals", "area_vacancy"]),
             C::Investment { .. } => set(&["invest_jobs", "invest_share"]),
             C::WorksOpened { .. } => set(&["opened_jobs"]),
             C::Club { .. } => set(&["crowd", "crowd_share"]),
@@ -2072,13 +2080,20 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             }
         }
         C::Housing {
+            slot,
+            tightest,
             min_vacancy,
             max_vacancy,
             min_arrivals,
             max_arrivals,
             min_outrun,
-            ..
         } => {
+            if *tightest && slot.is_some() {
+                err(
+                    issues,
+                    "housing: `tightest` reads every neighbourhood, `slot` one: not both".into(),
+                );
+            }
             if min_outrun.is_some() {
                 range(
                     owner,

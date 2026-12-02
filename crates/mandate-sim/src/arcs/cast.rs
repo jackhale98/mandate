@@ -132,6 +132,24 @@ pub fn away(r: &Reads<'_>, area: Area) -> (u64, u64) {
     (away, home + away)
 }
 
+/// Where a concern (registry index) stands among an area's worries
+/// (measured, as `concern` conditions rank them; 0 the strongest, past the
+/// last where nobody worries about it) and its level there.
+fn worried(r: &Reads<'_>, area: Area, concern: Option<usize>) -> (i64, f64) {
+    let Some(i) = concern else {
+        return (i64::MAX, 0.0);
+    };
+    let hoods = area.hoods(r.world);
+    let ranking = crate::concerns::ranked(
+        r.population(),
+        r.content,
+        r.world,
+        crate::concerns::Scope::District(&hoods),
+        mandate_content::condition::Worry::Measured,
+    );
+    crate::concerns::place(&ranking, i).map_or((i64::MAX, 0.0), |(p, w)| (p as i64, w))
+}
+
 /// The player's mean approval among an area's residents.
 fn approval(r: &Reads<'_>, area: Area) -> f64 {
     let pop = r.population();
@@ -390,9 +408,11 @@ fn candidates(
         ArcCast::Area {
             pick,
             hazard,
+            concern,
             place,
         } => {
             let env = r.environment();
+            let worry = concern.as_deref().and_then(|k| r.content.concern_index(k));
             // The district of a cast place first, where one is named.
             let holds = place
                 .as_deref()
@@ -429,6 +449,17 @@ fn candidates(
                             (-worst, -(away(r, a).0 as i64), -exposure, a)
                         }
                         AreaPick::LeastPleased => ((approval(r, a) * 1e6) as i64, 0, 0, a),
+                        // Where the worry ranks highest, then is strongest.
+                        AreaPick::MostWorried => {
+                            let (place, level) = worried(r, a, worry);
+                            (place, -(level * 1e6) as i64, (approval(r, a) * 1e6) as i64, a)
+                        }
+                        // The smallest share of homes standing empty.
+                        AreaPick::Tightest => {
+                            let vacancy = crate::condition::homes_in(world, r.economy(), &a.hoods(world))
+                                .map_or(1.0, |(s, e)| e / s);
+                            ((vacancy * 1e6) as i64, (approval(r, a) * 1e6) as i64, 0, a)
+                        }
                         AreaPick::WorstKept => {
                             let (condition, open) = kept(r, a);
                             (

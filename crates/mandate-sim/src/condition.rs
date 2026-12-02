@@ -175,10 +175,11 @@ impl<'a> Ctx<'a> {
         crate::places::hood_of(self.st?, self.here?)
     }
 
-    /// The neighbourhood a worry condition reads (`None` for the town).
+    /// The neighbourhood a worry condition reads (`None` for the town, and
+    /// for any neighbourhood: `worry_held` reads each).
     fn worry_hood(&self, of: ConcernOf) -> Option<NeighborhoodId> {
         match of {
-            ConcernOf::Town => None,
+            ConcernOf::Town | ConcernOf::AnyArea => None,
             ConcernOf::Speaker => self.talk?.hood(HoodOf::SpeakerHome),
             ConcernOf::Here => self.here_hood(),
         }
@@ -216,6 +217,7 @@ fn in_range(v: f64, min: Option<f64>, max: Option<f64>) -> bool {
 fn housing_holds(
     cx: &Ctx<'_>,
     slot: Option<&str>,
+    tightest: bool,
     vacancy: [Option<f64>; 2],
     arrivals: [Option<f64>; 2],
     outrun: Option<f64>,
@@ -260,38 +262,31 @@ fn housing_holds(
         return false;
     }
     // With a slot, the area cast in it (DEC-116): its neighbourhoods' homes.
-    let town_empty = empty;
+    let (town_stock, town_empty) = (stock, empty);
     if let Some(role) = slot {
         let Some(crate::arcs::ArcActor::Area { area }) = cx.arc.and_then(|r| r.actor(role)) else {
             return false;
         };
-        let (mut s, mut e) = (0.0, 0.0);
-        for i in area.hoods(world) {
-            let Some(hood) = world.neighborhoods.get(i) else {
-                continue;
-            };
-            let Some(h) = econ
-                .munis
-                .get(hood.municipality.index())
-                .map(|x| &x.housing)
-            else {
-                continue;
-            };
-            // A town not split yet: its own figures stand for the area's.
-            let (hs, hv) = h.hood(hood.id).map_or_else(
-                || (h.stock / h.hoods.len().max(1) as f64, h.vacancy),
-                |x| (x.stock, x.vacancy),
-            );
-            s += hs.max(0.0);
-            e += (hs * hv).max(0.0);
-        }
-        if s <= 0.0 {
+        let Some((s, e)) = homes_in(world, econ, &area.hoods(world)) else {
             return false;
-        }
+        };
         stock = s;
         empty = e;
     }
-    let vac = empty / stock;
+    // The tightest neighbourhood: its share is read, the towns' is told.
+    let mut area_vac = None;
+    if tightest && slot.is_none() {
+        let Some(x) = at
+            .hoods(world)
+            .into_iter()
+            .filter_map(|h| homes_in(world, econ, &[h]).map(|(s, e)| e / s))
+            .reduce(|a, b| if b < a { b } else { a })
+        else {
+            return false;
+        };
+        area_vac = Some(x);
+    }
+    let vac = area_vac.unwrap_or(empty / stock);
     let arr = if adults > 0.0 { arrived / adults } else { 0.0 };
     if !in_range(vac, vacancy[0], vacancy[1])
         || !in_range(arr, arrivals[0], arrivals[1])
@@ -299,14 +294,51 @@ fn housing_holds(
     {
         return false;
     }
-    let tenths = (vac * 1000.0).round().max(0.0) as u64;
-    args.insert("vacancy".into(), format!("{}.{}", tenths / 10, tenths % 10));
+    let tenths = |x: f64| {
+        let t = (x * 1000.0).round().max(0.0) as u64;
+        format!("{}.{}", t / 10, t % 10)
+    };
+    if let Some(x) = area_vac {
+        args.insert("area_vacancy".into(), tenths(x));
+        (stock, empty) = (town_stock, town_empty);
+    }
+    args.insert("vacancy".into(), tenths(empty / stock));
     args.insert("empty".into(), (empty.round().max(0.0) as u64).to_string());
     args.insert(
         "arrivals".into(),
         (arrived.round().max(0.0) as u64).to_string(),
     );
     true
+}
+
+/// The homes of some neighbourhoods (world indices) and those standing
+/// empty (DEC-116); `None` where they have none. A town not split yet
+/// stands for each of its neighbourhoods with its own figures.
+pub(crate) fn homes_in(
+    world: &crate::world::World,
+    econ: &crate::economy::EconomyState,
+    hoods: &[usize],
+) -> Option<(f64, f64)> {
+    let (mut s, mut e) = (0.0, 0.0);
+    for &i in hoods {
+        let Some(hood) = world.neighborhoods.get(i) else {
+            continue;
+        };
+        let Some(h) = econ
+            .munis
+            .get(hood.municipality.index())
+            .map(|x| &x.housing)
+        else {
+            continue;
+        };
+        let (hs, hv) = h.hood(hood.id).map_or_else(
+            || (h.stock / h.hoods.len().max(1) as f64, h.vacancy),
+            |x| (x.stock, x.vacancy),
+        );
+        s += hs.max(0.0);
+        e += (hs * hv).max(0.0);
+    }
+    (s > 0.0).then_some((s, e))
 }
 
 /// `bill_costs`: the person in the slot has a bill before the body the
@@ -1402,6 +1434,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
         }
         C::Housing {
             slot,
+            tightest,
             min_vacancy,
             max_vacancy,
             min_arrivals,
@@ -1410,6 +1443,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
         } => housing_holds(
             cx,
             slot.as_deref(),
+            *tightest,
             [*min_vacancy, *max_vacancy],
             [*min_arrivals, *max_arrivals],
             *min_outrun,
@@ -1784,15 +1818,29 @@ fn concern(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
 pub(crate) fn worry_held(cx: &Ctx<'_>, c: &Condition) -> Option<usize> {
     let w = c.worry()?;
     let content = cx.v.content();
-    ranked_worries(cx, w.of, w.by)
-        .into_iter()
-        .take(w.top as usize)
-        .find(|i| {
+    let find = |ranked: Vec<usize>| {
+        ranked.into_iter().take(w.top as usize).find(|i| {
             content
                 .concerns
                 .get(*i)
                 .is_some_and(|x| w.concerns.contains(&&x.id))
         })
+    };
+    if w.of != ConcernOf::AnyArea {
+        return find(ranked_worries(cx, w.of, w.by));
+    }
+    // Any neighbourhood of the jurisdiction: the first (world order) where
+    // it holds.
+    let v = cx.v;
+    cx.at?.hoods(v.r.world).into_iter().find_map(|h| {
+        let scope = crate::concerns::Scope::Neighbourhood(NeighborhoodId(h as u32));
+        let ranking = crate::concerns::ranked(v.r.population(), content, v.r.world, scope, w.by);
+        find(
+            crate::concerns::top(&ranking, usize::MAX)
+                .map(|(i, _)| i)
+                .collect(),
+        )
+    })
 }
 
 fn remembers(cx: &Ctx<'_>, slot: &str, kinds: &[String], args: &mut Args) -> bool {
