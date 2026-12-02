@@ -95,20 +95,17 @@ pub const VISIBILITY_FLOOR: f64 = 0.4;
 pub const COVERAGE_SEEDS: u64 = 16;
 
 /// Stages and exits no stand-in visits yet, each with its reason (what the
-/// engine or the content needs before one can, as measured on 16 seeds on
-/// 2026-11-25): listed, so that coverage can be enforced for everything
-/// else. `(arc, stage, reason)`; a stage of `*` is every stage of the
-/// template.
+/// engine, the content or the worlds need before one can), as measured on
+/// 16 seeds (`arcs grade --seeds 16`, last on 2026-12-02 at f30ce2f):
+/// listed, so that coverage can be enforced for everything else. `(arc,
+/// stage, reason)`; a stage of `*` is every stage of the template. An entry
+/// a stand-in has since visited is reported by the grader
+/// (`coverage.listed_but_visited`), so that the list can be kept true.
 pub const UNVISITED: &[(&str, &str, &str)] = &[
     (
         "arc.budget_round",
-        "turn_hole",
-        "needs a treasury that closed its last year at least 1% of revenue short; every town graded closed over (the balanced-budget rule, STAGED_ARCS §13), so the hole comes only once a town's finances turn",
-    ),
-    (
-        "arc.budget_round",
         "late",
-        "needs the deal turn and heat of 0.6 on the day of the vote; the deal turn came in 5 of 16 worlds and the heat peaked at 0.58 (the contrarian's `whip` adds 0.15 and still falls short). The content's numbers: the tuning pass, or A6",
+        "needs the deal turn and heat of 0.6 on the day of the vote; on 2026-12-02 the deal turn came in 2 of 16 worlds (seeds 9 and 10) and the heat peaked at 0.53 (the contrarian's `whip` adds 0.15 and still falls short). The content's numbers: the tuning pass, or A6",
     ),
     (
         "arc.rival",
@@ -118,32 +115,62 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
     (
         "arc.favour_debt",
         "deferred",
-        "needs the call to come (a creditor's bill that a yes would cost the player: in 1 of 16 worlds on 2026-11-25) and the creditor to agree to wait (opinion 20, trust 0.6 or a kept promise remembered); the lab plants the debt (`Intervention::Favour`), not the bill",
+        "a stand-in limit more than a content one: deferred needs a player who asks the creditor to wait and then pays in no other coin before the call's clock runs out. The engaged and contrarian stand-ins take every lever: where the creditor would wait because they think well of the player (opinion 20), the stand-in has also accepted the creditor's own ask for a word in public (offered from opinion 0), and keeping it repays the debt, which wins over deferred. The creditor's other reasons to wait (trust 0.6, a kept promise remembered) with an opinion under 0, gave it in no world of 16. On 2026-12-02 the call came in 8 worlds of 16: the passive player's 8 (burned 7, repaid 1), the engaged stand-in's 2 (seed 13 burned, seed 16 repaid); elsewhere it repaid in the reminder or the debt settled",
     ),
     (
-        "arc.favour_debt",
-        "repaid",
-        "needs the player's yes on the creditor's bill while the debt is told; since term pacing (2026-12-02) the debt is told up to eight weeks after it is incurred (`stagger_days`), and in the one world of 16 that reached it before (seed 7, the engaged and contrarian stand-ins) the bill came and went in the wait",
+        "arc.fiscal_hole",
+        "hole",
+        "reached by the world: the town's books must fall from borrowing to the fiscal hole while the run lasts. On 2026-12-02 two worlds of 16 borrow at home (seeds 2 and 3), and in both the town stopped borrowing (eased) whatever the player did; the lab plants no fall in a town's finances",
+    ),
+    (
+        "arc.fiscal_hole",
+        "recovered",
+        "comes only after the hole (see `hole`): no world of 16 fell that far on 2026-12-02",
+    ),
+    (
+        "arc.fiscal_hole",
+        "administered",
+        "comes only after the hole, or a fall straight to administration: no world of 16 fell that far on 2026-12-02",
+    ),
+    (
+        "arc.fiscal_hole",
+        "endured",
+        "comes only after two years in the hole: no world of 16 fell that far on 2026-12-02",
     ),
     (
         "arc.institution",
-        "spared",
-        "reached by the world, not a player: the town's finances recover to `rates_up` while the hall is on the list (2026-12-01, arcs batch 1)",
+        "rota",
+        "reached where the cut stands at the vote and the regulars offered to run the hall (or it was handed to them). On 2026-12-02 two worlds of 16 raise it at home (they were 2 on 2026-12-01 too): in seed 2 the books recovered to `rates_up` before the vote (spared) and in seed 3 the room went along with the line (restored); the passive player lets it close",
+    ),
+    (
+        "arc.institution",
+        "volunteers",
+        "comes only after the rota (see `rota`)",
     ),
     (
         "arc.developer",
         "public_homes",
-        "reached by the world, not a player: an affordable-housing law comes into force while the application is open (2026-12-01, arcs batch 1)",
+        "reached by the world, not a player: an affordable-housing law comes into force while the application is open (2026-12-01, arcs batch 1; still so on 2026-12-02, in the 2 worlds of 16 that raise it)",
     ),
     (
         "arc.newcomers",
         "eased",
-        "reached by the world, not a player: vacancy recovers to 4.5% while the wait lasts (2026-12-01, arcs batch 1)",
+        "reached by the world, not a player: vacancy recovers to 4.5% while the wait lasts (2026-12-01, arcs batch 1; still so on 2026-12-02, in the 6 worlds of 16 that raise it)",
+    ),
+    (
+        "arc.team",
+        "lodgers",
+        "reached where a player backs a ground the room will not vote for, or offers the school's field. On 2026-12-02 two worlds of 16 raise it at home (seeds 3 and 11; 5 on 2026-12-01, before housing by neighbourhood and the election fixes moved the worlds), and in both the room went along with the ground (home)",
+    ),
+    (
+        "arc.team",
+        "folded",
+        "reached by a club drawing under 1,500 that nobody saves: both clubs raised at home on 2026-12-02 drew more, so the passive player's went to the other town (moved)",
     ),
     (
         "arc.buyer",
         "elsewhere",
-        "reached by the world: another town of the region must have a works waiting for a firm. The grader's one world that raises the buyer at home (seed 10) has none in its region; in openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs) (2026-12-01, arcs batch 2)",
+        "reached by the world: another town of the region must have a works waiting for a firm. On 2026-12-01 the grader's one world that raised the buyer at home (seed 10) had none in its region; on 2026-12-02 no world of 16 raises it at home. In openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs)",
     ),
 ];
 
@@ -793,6 +820,20 @@ pub fn grade(content: &Arc<ContentBundle>, def: &ArcDef, args: &GradeArgs) -> Ar
         .filter(|s| reason(s).is_none())
         .map(str::to_string)
         .collect();
+    // Listed as unvisited, and a stand-in visited it: the list is out of
+    // date (reported, not enforced).
+    let listed_but_visited: Vec<&str> = UNVISITED
+        .iter()
+        .filter(|x| x.0 == def.id && x.1 != "*")
+        .filter(|x| {
+            coverage
+                .stages
+                .iter()
+                .chain(&coverage.exits)
+                .any(|(id, who)| id == x.1 && !who.is_empty())
+        })
+        .map(|x| x.1)
+        .collect();
     let mut causes: BTreeMap<&str, u32> = BTreeMap::new();
     for w in &worlds {
         *causes.entry(w.cause).or_default() += 1;
@@ -840,6 +881,7 @@ pub fn grade(content: &Arc<ContentBundle>, def: &ArcDef, args: &GradeArgs) -> Ar
             "stages": who_map(&coverage.stages),
             "exits": who_map(&coverage.exits),
             "unvisited": unvisited,
+            "listed_but_visited": listed_but_visited,
             "enforced": enforced,
             "enforced_from_seeds": COVERAGE_SEEDS,
         },
@@ -1081,6 +1123,13 @@ pub fn text(grades: &[ArcGrade]) -> String {
                 cell(&u["id"]),
                 u["reason"].as_str().unwrap_or("NO REASON LISTED")
             );
+        }
+        for u in r["coverage"]["listed_but_visited"]
+            .as_array()
+            .into_iter()
+            .flatten()
+        {
+            let _ = writeln!(s, "    visited, and still listed in UNVISITED: {}", cell(u));
         }
         let turn = &r["turn"];
         let bars = r["bars"]
