@@ -141,6 +141,16 @@ pub const ALL: &[Requirement] = &[
         holds: town_worry_readings_differ,
     },
     Requirement {
+        name: "sinkhole_at_home_early",
+        needs: SINKHOLE_NEEDS,
+        holds: sinkhole_at_home_early,
+    },
+    Requirement {
+        name: "flood_damage_at_home_early",
+        needs: FLOOD_NEEDS,
+        holds: flood_damage_at_home_early,
+    },
+    Requirement {
         name: "fiscal_arc_early",
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
@@ -169,6 +179,62 @@ fn fiscal_arc_early(seed: u64) -> bool {
         }
     }
     false
+}
+
+/// Turns the disasters spec (`web/e2e/visible-disasters.spec.ts`) ends at most
+/// to see each disaster in the player's town.
+pub const DISASTER_TURNS: usize = 24;
+const SINKHOLE_NEEDS: &str = "a small idle world where, within 24 turns, the ground gives way under a neighbourhood of the player's town: its town state view shows a sinkhole there at the end of a turn";
+const FLOOD_NEEDS: &str = "a small idle world where, within 24 turns, a flood damages at least 1% of the homes of a neighbourhood of the player's town (its town state view at the end of a turn)";
+
+/// The first turn (1-based) at whose end the player's town's state view
+/// holds a neighbourhood passing `hit`, within `turns` turns of an idle game.
+pub fn first_turn_with(
+    seed: u64,
+    turns: usize,
+    hit: impl Fn(&mandate_protocol::TownHoodStateView) -> bool,
+) -> Option<usize> {
+    let mut e = small(seed);
+    let id = town(&e).0;
+    for t in 1..=turns {
+        if !end_turn(&mut e) {
+            return None;
+        }
+        let v = mandate_protocol::town::town_state_view(&e, id)?;
+        if v.neighborhoods.iter().any(&hit) {
+            return Some(t);
+        }
+    }
+    None
+}
+
+/// A sinkhole in a neighbourhood's view.
+pub fn sunk(h: &mandate_protocol::TownHoodStateView) -> bool {
+    h.scar.is_some()
+}
+
+/// Flood damage of at least 1% of a neighbourhood's homes.
+pub fn flooded(h: &mandate_protocol::TownHoodStateView) -> bool {
+    h.damage
+        .as_ref()
+        .is_some_and(|d| d.hazard == "flood" && d.damaged_pm >= 10)
+}
+
+fn sinkhole_at_home_early(seed: u64) -> bool {
+    // Only a town with old workings can sink: the rest are not played out.
+    let e = small(seed);
+    let began = mandate_sim::environment::play_began(&e.state().meta, e.content());
+    let st = e.state();
+    if mandate_sim::environment::workings(&st.world, &st.economy, e.content(), town(&e), began)
+        .is_none()
+    {
+        return false;
+    }
+    first_turn_with(seed, DISASTER_TURNS, sunk).is_some()
+}
+
+fn flood_damage_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, DISASTER_TURNS, flooded).is_some()
 }
 
 // ---- shared setup -------------------------------------------------------

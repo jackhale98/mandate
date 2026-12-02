@@ -117,11 +117,20 @@ fn the_cue_table_names_every_stage_of_the_sinkhole() {
     let mut table: Vec<&str> = SINKHOLE_STAGES.iter().map(|s| s.0).collect();
     stages.sort_unstable();
     table.sort_unstable();
-    assert_eq!(stages, table, "the scar's table follows arc.sinkhole's stages");
+    assert_eq!(
+        stages, table,
+        "the scar's table follows arc.sinkhole's stages"
+    );
     // Exits rebuilt on the town's money (or the owners') end as a new road,
     // the fill as a patch; the condemned street stays open, its homes boarded.
     for (id, _, after, boarded) in SINKHOLE_STAGES {
-        let exit = def.stages.iter().find(|s| s.id == *id).unwrap().exit.is_some();
+        let exit = def
+            .stages
+            .iter()
+            .find(|s| s.id == *id)
+            .unwrap()
+            .exit
+            .is_some();
         assert_eq!(*boarded, *id == "condemned", "{id}");
         if !exit {
             assert_eq!(*after, Some(CUE_OPEN), "{id}");
@@ -279,7 +288,11 @@ fn a_filled_street_shows_works_then_a_patch_for_good() {
     for _ in 0..(NEW_ROAD_MONTHS * 3) {
         kit::end_turn(&mut e);
     }
-    assert_eq!(hood(&e, at).scar.unwrap().cue, CUE_FILLED, "the patch stays");
+    assert_eq!(
+        hood(&e, at).scar.unwrap().cue,
+        CUE_FILLED,
+        "the patch stays"
+    );
 }
 
 #[test]
@@ -328,7 +341,10 @@ fn flood_damage_is_in_the_view_and_falls_as_repairs_proceed() {
         }
     }
     assert!(!struck.is_empty(), "the flood damaged homes");
-    assert!(struck.iter().all(|h| h.scar.is_none()), "a flood leaves no hole");
+    assert!(
+        struck.iter().all(|h| h.scar.is_none()),
+        "a flood leaves no hole"
+    );
     let h = struck
         .iter()
         .max_by_key(|h| h.damage.as_ref().unwrap().damaged_pm)

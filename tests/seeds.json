@@ -31,6 +31,10 @@
     "seed": 8,
     "needs": "a planted flood raises the arc, still running at month 3, and the idle game lets it exit by month 12"
   },
+  "flood_damage_at_home_early": {
+    "seed": 35,
+    "needs": "a small idle world where, within 24 turns, a flood damages at least 1% of the homes of a neighbourhood of the player's town (its town state view at the end of a turn)"
+  },
   "fresh_colleague_and_bill_before_council": {
     "seed": 53,
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
@@ -78,6 +82,10 @@
   "regional_capital_medium": {
     "seed": 7,
     "needs": "a medium world whose player's town has a regional assembly"
+  },
+  "sinkhole_at_home_early": {
+    "seed": 32,
+    "needs": "a small idle world where, within 24 turns, the ground gives way under a neighbourhood of the player's town: its town state view shows a sinkhole there at the end of a turn"
   },
   "town_with_a_factory": {
     "seed": 1,

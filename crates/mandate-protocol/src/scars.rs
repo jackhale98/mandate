@@ -19,8 +19,8 @@
 //! while the damage lasts.
 
 use crate::upkeep::FaultSpotView;
-use mandate_core::SimDate;
 use mandate_content::faults::SpotKind;
+use mandate_core::SimDate;
 use mandate_sim::Engine;
 use mandate_sim::arcs::ArcActor;
 use mandate_sim::environment::HazardKind;
