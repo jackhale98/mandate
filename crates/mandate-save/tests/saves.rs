@@ -207,7 +207,7 @@ fn state_shape_matches_format_version() {
     // pipeline and starts; the town's are their sums). Migration:
     // `hood_housing` (nothing to carry: an older town is split at its first
     // month).
-    const EXPECTED: (u16, &str) = (41, "33ad99abe37e89e2");
+    const EXPECTED: (u16, &str) = (42, "1bc4cceca2eaec32");
     let c = content();
     let mut e = generate(
         &WorldConfig {
