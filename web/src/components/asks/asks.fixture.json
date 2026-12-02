@@ -13,9 +13,11 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
         "days": "7",
         "history": "none",
+        "office_key": "talk-office-mayor",
         "player": "Mags Northby",
         "town": "Vellenbridge"
       },
@@ -150,9 +152,11 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
         "days": "25",
         "history": "none",
+        "office_key": "talk-office-mayor",
         "player": "Mags Northby",
         "town": "Vellenbridge"
       },
@@ -275,9 +279,11 @@
         "asker_hood": "Vellenbridge",
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
+        "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
         "days": "20",
         "history": "none",
+        "office_key": "talk-office-mayor",
         "player": "Mags Northby",
         "town": "Vellenbridge"
       },
@@ -384,10 +390,12 @@
         "need_key": "promise-answer-crisis-need",
         "args": {
           "answer_key": "policy-property-tax",
+          "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "number": "5",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
@@ -435,11 +443,13 @@
         "detail_key": "promise-town-halls-detail",
         "need_key": "promise-town-halls-need",
         "args": {
+          "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
           "number": "5",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
@@ -480,10 +490,12 @@
         "detail_key": "promise-clean-politics-detail",
         "need_key": "promise-clean-politics-need",
         "args": {
+          "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "number": "5",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
@@ -525,10 +537,12 @@
       "number": 5
     },
     "voters_args": {
+      "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
       "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
       "number": "5",
+      "office_key": "talk-office-mayor",
       "player": "Mags Northby",
       "town": "Vellenbridge"
     }
@@ -548,9 +562,11 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
           "days": "7",
           "history": "none",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
@@ -685,9 +701,11 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
           "days": "25",
           "history": "none",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
@@ -810,9 +828,11 @@
           "asker_hood": "Vellenbridge",
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
+          "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
           "days": "20",
           "history": "none",
+          "office_key": "talk-office-mayor",
           "player": "Mags Northby",
           "town": "Vellenbridge"
         },
