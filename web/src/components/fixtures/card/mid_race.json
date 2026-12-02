@@ -57,7 +57,7 @@
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 13
+          "margin_pm": 14
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 434
+            "margin_pm": 420
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 276
+            "margin_pm": 253
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 71
+            "margin_pm": 78
           }
         ]
       },
@@ -257,6 +257,63 @@
     },
     {
       "title": {
+        "key": "arc-streets",
+        "args": {
+          "backers": "6",
+          "clock_day": "26",
+          "clock_month_key": "month-10",
+          "day": "30",
+          "hood": "Crossside",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-8",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "proposer": "Halle Reedwood",
+          "proposer_role_key": "role-mayor",
+          "site": "Churchwood",
+          "town": "Norton",
+          "weeks": "5",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-streets-handed",
+        "args": {
+          "backers": "6",
+          "clock_day": "26",
+          "clock_month_key": "month-10",
+          "day": "30",
+          "hood": "Crossside",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-8",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "proposer": "Halle Reedwood",
+          "proposer_role_key": "role-mayor",
+          "site": "Churchwood",
+          "town": "Norton",
+          "weeks": "5",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737541,
+        "year": 2020,
+        "month": 8,
+        "day": 30
+      },
+      "under_way": true
+    },
+    {
+      "title": {
         "key": "arc-rival",
         "args": {
           "ally": "Kalinda Kemp",
@@ -265,9 +322,9 @@
           "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
-          "clock_day": "23",
+          "clock_day": "24",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -277,7 +334,7 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "year": "2020"
         }
       },
@@ -290,9 +347,9 @@
           "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
           "chair_role_key": "occupation-editor",
-          "clock_day": "23",
+          "clock_day": "24",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -302,15 +359,15 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737555,
+        "day_number": 737562,
         "year": 2020,
         "month": 9,
-        "day": 13
+        "day": 20
       },
       "under_way": true
     }
@@ -389,6 +446,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.H4Q6V.PM4",
-  "build": "0.1.0 · c9a73177"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.CL0OI.OGN",
+  "build": "0.1.0 · 926df3e4"
 }
