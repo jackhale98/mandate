@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Quiet checks: scripts/check.sh fast|affected|full [--e2e]
-#   fast      fmt, clippy, content validate, test seeds fresh, generated files up to date
+#   fast      fmt, clippy, content validate, test seeds fresh, generated files up to date,
+#             the docs' repo paths and commands (scripts/check-docs.mjs)
 #   affected  fast, plus tests of the crates changed against BASE (and their
 #             dependants), plus web typecheck/lint/test if web/ changed
 #   full      what CI's rust and web jobs run (Playwright only with --e2e)
@@ -39,6 +40,13 @@ run_fast() {
   step content-validate cargo run -q -p mandate-cli -- content validate
   step seeds cargo run -q -p mandate-cli -- seeds check
   sh_step generated 'cargo run -q -p mandate-cli -- content schema && git diff --exit-code content/schemas web/src/engine/protocol'
+  docs_step
+}
+
+# The paths and commands the architecture and development docs quote exist
+# (after `content validate` built mandate-cli, whose --help it reads).
+docs_step() {
+  if command -v node >/dev/null; then step docs node scripts/check-docs.mjs; else echo "SKIP docs (no node)"; fi
 }
 
 # Crates in dependency order, with the crates each depends on (static map).
@@ -100,6 +108,7 @@ run_full() {
   step cargo-test cargo test --workspace
   step content-validate cargo run -q -p mandate-cli -- content validate
   sh_step generated 'cargo run -q -p mandate-cli -- content schema && git diff --exit-code content/schemas web/src/engine/protocol'
+  docs_step
   step determinism cargo run -q --release -p mandate-cli -- determinism --seed 2026 --turns 80
   sh_step sweep 'cargo run -q --release -p mandate-cli -- sweep --seeds 8 --years 20 > /dev/null'
   sh_step bots 'cargo run -q --release -p mandate-cli -- bots --seeds 16 > target/check-logs/bots.json || { cat target/check-logs/bots.json; exit 1; }'

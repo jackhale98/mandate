@@ -179,7 +179,7 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
   - an offline playtest summary for testers.
 
 ## Release
-- **D1 docs:**
+- **D1 docs:** done (2026-12-02, `progress/2026-12-02-docs-d1.md`; the docs' paths and commands are checked by `scripts/check-docs.mjs` in `scripts/check.sh fast`):
   - OVERVIEW and DATA_MODEL;
   - EXTENDING (adding an office, a routine, a condition; writing for Mandate);
   - TEST_STRATEGY.
