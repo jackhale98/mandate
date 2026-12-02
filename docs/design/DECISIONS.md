@@ -115,7 +115,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-106](decisions/DEC-106.md) | More worries, faith communities with spread within each faith, and upkeep you can see | Accepted (direction) |
 | [DEC-107](decisions/DEC-107.md) | Parties that live: moving wings, membership choices (leave, switch, independent, expelled), real independents, coalitions and pacts | Proposed |
 | [DEC-108](decisions/DEC-108.md) | The causal spine: causes as bookkeeping on every event and effect, the log's retention rule, the outcome-unchanged proof | Accepted |
-| [DEC-109](decisions/DEC-109.md) | Staged arcs: one structure for crises, storylines and openings; simulated fuses; the standing budget round; the audition | Accepted |
+| [DEC-109](decisions/DEC-109.md) | Staged arcs: one structure for crises, storylines and openings; simulated fuses; the standing budget round; the audition | Accepted (amendment proposed 2026-12-02: the favour's call brought; opportunity arcs at quiet places) |
 | [DEC-110](decisions/DEC-110.md) | Specific industries and named plants: industries under sectors, demand per industry, closures by notice and date | Accepted |
 | [DEC-111](decisions/DEC-111.md) | The impact estimate: what a bill will probably do, from its mechanisms and lab-fitted pass-through; the honesty gate; members weigh their district's gain | Accepted |
 | [DEC-112](decisions/DEC-112.md) | Exchange scenes: an arc's turn is played (a debate, a negotiation, a hearing, a public meeting as one data-driven scene; never a single pop-up) | Accepted |
