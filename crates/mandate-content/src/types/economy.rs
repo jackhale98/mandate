@@ -637,6 +637,27 @@ pub struct HousingParams {
     /// Share of the vacancy signal builders still answer while a rent cap
     /// binds (a shortage promises no rise in rents they may charge).
     pub capped_vacancy_signal: f64,
+    /// Land for building, by neighbourhood kind (DEC-116): how much of the
+    /// town's building beyond replacement, and of its programmes with no
+    /// `area`, a neighbourhood draws against its share of the stock
+    /// (normalised over the town, so only the differences matter).
+    /// Omitted: even (every kind 1).
+    #[serde(default = "HousingParams::even_land")]
+    pub land: NeighborhoodLean,
+}
+
+impl HousingParams {
+    /// Every kind of neighbourhood with the same land for building.
+    pub fn even_land() -> NeighborhoodLean {
+        NeighborhoodLean {
+            core: 1.0,
+            inner: 1.0,
+            waterfront: 1.0,
+            industrial: 1.0,
+            suburb: 1.0,
+            rural: 1.0,
+        }
+    }
 }
 
 impl Default for HousingParams {
@@ -657,6 +678,7 @@ impl Default for HousingParams {
             starts_vacancy_response: 20.0,
             starts_max: 3.0,
             capped_vacancy_signal: 0.0,
+            land: HousingParams::even_land(),
         }
     }
 }

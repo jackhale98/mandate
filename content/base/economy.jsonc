@@ -35,6 +35,11 @@
       "starts_vacancy_response": 20.0,      // per unit vacancy below target
       "starts_max": 3.0,                    // × the baseline
       "capped_vacancy_signal": 0.5,         // share of the vacancy signal builders answer while a rent cap binds
+      // Land for building by neighbourhood kind (DEC-116): where the town's
+      // building beyond replacement, and programmes with no area, go against
+      // each district's share of the stock (only the differences matter).
+      // First guesses, for the tuning pass (TUNING_QUEUE).
+      "land": { "core": 0.8, "inner": 0.9, "waterfront": 0.9, "industrial": 0.8, "suburb": 1.2, "rural": 1.1 },
     },
     // Borrowing costs (finance::accrue): the tier's spread, plus per_ratio ×
     // (debt over a year's revenue − free_ratio), at most max_extra more. A

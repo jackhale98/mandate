@@ -454,6 +454,23 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
         "housing.capped_vacancy_signal",
         h.capped_vacancy_signal,
     );
+    let l = &h.land;
+    let land = [
+        l.core,
+        l.inner,
+        l.waterfront,
+        l.industrial,
+        l.suburb,
+        l.rural,
+    ];
+    if land.iter().any(|v| !(v.is_finite() && (0.0..=10.0).contains(v)))
+        || land.iter().all(|v| *v <= 0.0)
+    {
+        issues.push(Issue::error(
+            "economy",
+            "housing.land: each kind in [0, 10], at least one above 0",
+        ));
+    }
     let bw = &e.borrowing;
     for (i, v) in bw.spreads.iter().enumerate() {
         if !(0.0..=0.2).contains(v) {

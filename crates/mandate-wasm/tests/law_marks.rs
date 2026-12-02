@@ -260,8 +260,68 @@ fn a_homes_programme_shows_building_sites_where_it_builds_while_it_delivers() {
     assert!(with(&e, MARK_HOMES).is_empty(), "{:?}", marks(&e));
 }
 
+/// The home town's public homes started last month, by neighbourhood
+/// (DEC-116: housing is kept by neighbourhood).
+fn public_starts(e: &Engine) -> BTreeMap<u32, f64> {
+    e.state().economy.munis[kit::home(e).index()]
+        .housing
+        .hoods
+        .iter()
+        .map(|x| (x.hood.0, x.public_starts))
+        .collect()
+}
+
 #[test]
-fn a_homes_programme_with_no_area_builds_in_one_district_for_its_life() {
+fn a_homes_programme_with_an_area_builds_there_and_shows_there() {
+    // The economy's own delivery (DEC-116): the programme's homes start in
+    // its area and nowhere else, and its sites stand where they start.
+    let mut e = game();
+    let here = hood_of(&e, &[NeighborhoodKind::Suburb, NeighborhoodKind::Inner]);
+    let id = law(
+        &mut e,
+        "policy.affordable_housing",
+        &[("units", 300.0)],
+        Some(here),
+    );
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_HOMES)
+        .is_some()));
+    let started = public_starts(&e);
+    assert!(started[&here.0] > 0.0, "{started:?}");
+    assert!(
+        started.iter().all(|(h, v)| *h == here.0 || *v == 0.0),
+        "only its area builds: {started:?}"
+    );
+    assert_eq!(with(&e, MARK_HOMES), vec![here.0]);
+}
+
+/// Every neighbourhood with a homes site is one the programme's homes
+/// start in, and the one given most has one; returns them.
+fn sites_follow_starts(e: &Engine) -> Vec<u32> {
+    let started = public_starts(e);
+    let at = with(e, MARK_HOMES);
+    assert!(!at.is_empty());
+    for h in &at {
+        assert!(
+            started[h] > 0.0,
+            "a site where nothing starts: {h} {started:?}"
+        );
+    }
+    let most = started
+        .iter()
+        .max_by(|a, b| a.1.total_cmp(b.1).then(b.0.cmp(a.0)))
+        .map(|(h, _)| *h)
+        .unwrap();
+    assert!(at.contains(&most), "{most} not in {at:?} ({started:?})");
+    let m = marks(e);
+    for h in &at {
+        let mk = m[h].iter().find(|x| x.kind == MARK_HOMES).unwrap();
+        assert!((1..=4).contains(&mk.count), "{mk:?}");
+    }
+    at
+}
+
+#[test]
+fn a_homes_programme_with_no_area_shows_sites_where_its_homes_go() {
     let mut e = game();
     let id = law(
         &mut e,
@@ -270,30 +330,39 @@ fn a_homes_programme_with_no_area_builds_in_one_district_for_its_life() {
         None,
     );
     assert!(until(&mut e, id, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
-    let at = with(&e, MARK_HOMES);
-    assert_eq!(at.len(), 1, "one district: {at:?}");
-    let kind = e.state().world.neighborhoods[at[0] as usize].kind;
-    assert_ne!(
-        kind,
-        NeighborhoodKind::Industrial,
-        "homes go where people live"
-    );
+    let at = sites_follow_starts(&e);
     for _ in 0..4 {
         kit::end_turn(&mut e);
         fund(&mut e, id);
-        assert_eq!(with(&e, MARK_HOMES), at, "the pick never moves");
+        sites_follow_starts(&e);
     }
-    // The same world, again: the same district.
+    // The control: the same programme sent to another district (an area)
+    // builds there and leaves no site anywhere else.
     let mut f = game();
+    let other = hoods(&f)
+        .into_iter()
+        .map(|(h, _)| h)
+        .find(|h| !at.contains(&h.0))
+        .unwrap();
     let id2 = law(
         &mut f,
         "policy.affordable_housing",
         &[("units", 2000.0)],
+        Some(other),
+    );
+    assert!(until(&mut f, id2, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
+    assert_eq!(with(&f, MARK_HOMES), vec![other.0]);
+    // The same world again: the same sites.
+    let mut g = game();
+    let id3 = law(
+        &mut g,
+        "policy.affordable_housing",
+        &[("units", 2000.0)],
         None,
     );
-    assert_eq!(id, id2);
-    assert!(until(&mut f, id2, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
-    assert_eq!(with(&f, MARK_HOMES), at);
+    assert_eq!(id, id3);
+    assert!(until(&mut g, id3, WAIT, |e| !with(e, MARK_HOMES).is_empty()));
+    assert_eq!(with(&g, MARK_HOMES), at);
 }
 
 #[test]

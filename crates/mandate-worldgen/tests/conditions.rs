@@ -1076,6 +1076,28 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         assert!(on(r#"{ "type": "recovered", "slot": "hood" }"#).0);
         // A role the run does not have, or no run at all: never.
         assert!(!on(r#"{ "type": "displaced", "slot": "nowhere" }"#).0);
+        // `housing` with a slot (DEC-116): the homes standing empty in the
+        // area cast in it, not the town's.
+        {
+            let mut w4 = world();
+            assert_eq!((w4.town, w4.hood), (town, hood));
+            w4.e.setup(|st| {
+                let h = &mut st.economy.munis[town.index()].housing;
+                let x = h.hoods.iter_mut().find(|x| x.hood == hood).unwrap();
+                x.vacancy = 0.123;
+            });
+            let town_vac = w4.e.state().economy.munis[town.index()].housing.vacancy;
+            let (ok, a) = held(&w4.e, r#"{ "type": "housing", "slot": "hood" }"#, Some(&run), None);
+            assert!(ok && a["vacancy"] == "12.3", "{a:?}");
+            assert!(
+                held(&w4.e, r#"{ "type": "housing", "slot": "hood", "min_vacancy": 0.12 }"#, Some(&run), None).0
+            );
+            let (ok, a) = held(&w4.e, r#"{ "type": "housing" }"#, Some(&run), None);
+            let v: f64 = a["vacancy"].parse().unwrap();
+            assert!(ok && (v - town_vac * 100.0).abs() < 0.051, "{a:?}");
+            assert!(!held(&w4.e, r#"{ "type": "housing", "slot": "nowhere" }"#, Some(&run), None).0);
+            assert!(!held(&w4.e, r#"{ "type": "housing", "slot": "hood" }"#, None, None).0);
+        }
         for s in [
             r#"{ "type": "arc_mark", "mark": "seen" }"#,
             r#"{ "type": "arc_scene" }"#,

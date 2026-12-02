@@ -14,7 +14,8 @@
 //!   when the money or the law goes.
 //! - **homes** (a `housing_supply` mechanism: affordable homes, a rebuild):
 //!   building sites while the programme is delivering (in force, funded and
-//!   ramped up: the homes a year it adds now), more sites for more homes.
+//!   ramped up: the homes a year it adds now), where it delivers them
+//!   (DEC-116), more sites for more homes.
 //! - **rent** (a `rent_cap` mechanism: rent relief's freeze): a notice to
 //!   tenants on doors while the cap is in force.
 //! - **grants** (a `sector_subsidy` of a sector whose workplaces face the
@@ -31,9 +32,12 @@
 //! neighbourhood); every other mark falls on the law's area (an option's
 //! `area` clause) and, with no area, on the neighbourhoods its mechanism
 //! reaches: the whole town for a rent cap or a service, the districts whose
-//! workplaces the subsidised sector leans to for grants, and for a homes
-//! programme one district picked by a keyed draw on the law (the stock is
-//! kept town-wide; the pick is fixed for the law's life). The client turns
+//! workplaces the subsidised sector leans to for grants. A homes programme
+//! shows where the economy builds its homes (DEC-116, housing by
+//! neighbourhood): its area, else where the town's programmes with no area
+//! went last month (where builders would build: stock, land, local
+//! vacancy and zoning), in each neighbourhood given at least half a site's
+//! homes a year, else the one given most. The client turns
 //! a count of building sites, doors or shop fronts into plots and doorsteps
 //! of the plan, as it does a flood's marks.
 //!
@@ -179,29 +183,60 @@ fn live(engine: &Engine, p: &PolicyInstance, effect: f64) -> f64 {
     impact::scale(p, funded, effect)
 }
 
-/// The neighbourhood a homes programme with no area builds in: a keyed
-/// draw on the law among the town's districts where people live (any
-/// district when it has none), fixed for the law's life.
-fn homes_hood(engine: &Engine, hoods: &[NeighborhoodId], law: u32) -> Option<NeighborhoodId> {
-    let w = &engine.state().world;
-    let living: Vec<NeighborhoodId> = hoods
-        .iter()
-        .copied()
-        .filter(|h| {
-            w.neighborhoods
-                .get(h.index())
-                .is_some_and(|n| n.kind != NeighborhoodKind::Industrial)
-        })
-        .collect();
-    let from = if living.is_empty() { hoods } else { &living };
-    if from.is_empty() {
-        return None;
+/// Where a homes programme delivers (DEC-116), as homes a year by
+/// neighbourhood: one with an area builds there (shared evenly, as the
+/// economy builds it); one without builds where the town's programmes with
+/// no area went last month (each neighbourhood's `public_share`). Empty
+/// while the town's housing is not split by neighbourhood.
+pub fn homes_delivered(
+    engine: &Engine,
+    town: MunicipalityId,
+    area: Option<&[NeighborhoodId]>,
+    homes: f64,
+) -> Vec<(NeighborhoodId, f64)> {
+    let Some(h) = engine
+        .state()
+        .economy
+        .munis
+        .get(town.index())
+        .map(|e| &e.housing)
+    else {
+        return Vec::new();
+    };
+    match area.filter(|a| !a.is_empty()) {
+        Some(a) => a
+            .iter()
+            .filter(|id| h.hood(**id).is_some())
+            .map(|id| (*id, homes / a.len() as f64))
+            .collect(),
+        None => h
+            .hoods
+            .iter()
+            .map(|x| (x.hood, homes * x.public_share))
+            .collect(),
     }
-    let k = mandate_core::hash::derive_u64(
-        "law_marks.homes",
-        &[engine.state().meta.seed, u64::from(law)],
-    );
-    from.get((k % from.len() as u64) as usize).copied()
+}
+
+/// The neighbourhoods a homes programme shows building sites in: each
+/// where it delivers at least half a site's homes a year (one site per
+/// [`HOMES_PER_SITE`] or part of one, at most [`MAX_SITES`]), and where it delivers
+/// most if none does (ties to the lower id).
+fn homes_sites(delivered: &[(NeighborhoodId, f64)]) -> Vec<(NeighborhoodId, u32)> {
+    let sites = |homes: f64| ((homes / HOMES_PER_SITE).ceil() as u32).clamp(1, MAX_SITES);
+    let mut out: Vec<(NeighborhoodId, u32)> = delivered
+        .iter()
+        .filter(|(_, homes)| *homes >= HOMES_PER_SITE / 2.0)
+        .map(|(h, homes)| (*h, sites(*homes)))
+        .collect();
+    if out.is_empty()
+        && let Some((h, homes)) = delivered
+            .iter()
+            .filter(|(_, homes)| *homes > 0.0)
+            .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
+    {
+        out.push((*h, sites(*homes)));
+    }
+    out
 }
 
 /// Every law mark in a town, by neighbourhood (ascending), each list in
@@ -306,14 +341,9 @@ pub fn law_marks(
                 _ => {}
             }
         }
-        // Homes: building sites while the programme delivers.
+        // Homes: building sites where the programme delivers (DEC-116).
         if homes > 0.0 {
-            let at_hood = match &area {
-                Some(a) => a.first().copied(),
-                None => homes_hood(engine, &hoods, p.id.0),
-            };
-            if let Some(h) = at_hood {
-                let sites = ((homes / HOMES_PER_SITE).ceil() as u32).clamp(1, MAX_SITES);
+            for (h, sites) in homes_sites(&homes_delivered(engine, town, area.as_deref(), homes)) {
                 put(h, mark(MARK_HOMES, CUE_HOMES, sites));
             }
         }

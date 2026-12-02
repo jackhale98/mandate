@@ -202,6 +202,11 @@ fn state_shape_matches_format_version() {
     // v40 -> v41: audit fixes 4 and 7. An office gained `party_terms` (the
     // consecutive terms its holder's party has won; 0 in an older save,
     // read as a first term). Migration: `party_terms` (nothing to carry).
+    // v41 -> v42: housing by neighbourhood (DEC-116). A town's housing
+    // gained `hoods` (each neighbourhood's stock, households, vacancy,
+    // pipeline and starts; the town's are their sums). Migration:
+    // `hood_housing` (nothing to carry: an older town is split at its first
+    // month).
     const EXPECTED: (u16, &str) = (41, "33ad99abe37e89e2");
     let c = content();
     let mut e = generate(
@@ -221,6 +226,7 @@ fn state_shape_matches_format_version() {
     // leaves the assertion to the confirming run.
     if std::env::var_os("MANDATE_RECORD_PINS").is_some() {
         println!("REPIN shape {fp}");
+        println!("REPIN shape-version {SAVE_FORMAT_VERSION}");
         return;
     }
     assert_eq!(

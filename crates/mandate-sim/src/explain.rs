@@ -813,7 +813,8 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     min: None,
                     max: None,
                 },
-                C::Housing { .. } => C::Housing {
+                C::Housing { slot, .. } => C::Housing {
+                    slot: slot.clone(),
                     min_vacancy: None,
                     max_vacancy: None,
                     min_arrivals: None,

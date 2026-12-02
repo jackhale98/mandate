@@ -424,8 +424,53 @@ pub fn init(
             .sum();
         let mu = &mut st.munis[m];
         housing::settle_start(&mut mu.housing, adults, mu.class_income[1], e);
+        // By neighbourhood (DEC-116): each at the town's vacancy, by its adults.
+        split_housing(&mut mu.housing, world, pop, m);
     }
     st
+}
+
+/// Split a town's housing over its neighbourhoods by their adults
+/// (`housing::split`).
+fn split_housing(h: &mut Housing, world: &World, pop: &PopulationState, m: usize) {
+    let Some(mu) = world.municipalities.get(m) else {
+        return;
+    };
+    let adults = hood_adults(world, pop, m);
+    housing::split(h, &mu.neighborhoods, &adults);
+}
+
+/// The adults of each of a town's neighbourhoods, in its order.
+fn hood_adults(world: &World, pop: &PopulationState, m: usize) -> Vec<f64> {
+    world.municipalities.get(m).map_or(Vec::new(), |mu| {
+        mu.neighborhoods
+            .iter()
+            .map(|h| pop.hoods.get(h.index()).map_or(0.0, |x| x.adults() as f64))
+            .collect()
+    })
+}
+
+/// What a town's neighbourhoods bring to where homes are built this month
+/// (DEC-116): land by kind, and laws with an `area` (zoning, programmes).
+fn local_rules(
+    world: &World,
+    content: &ContentBundle,
+    mods: &crate::policy::PolicyMods,
+    m: usize,
+) -> Vec<housing::Local> {
+    world.municipalities.get(m).map_or(Vec::new(), |mu| {
+        mu.neighborhoods
+            .iter()
+            .map(|h| housing::Local {
+                land: world
+                    .neighborhoods
+                    .get(h.index())
+                    .map_or(1.0, |n| housing::land_of(&content.economy.housing, n.kind)),
+                starts_multiplier: mods.hood_starts_multiplier.get(&h.0).copied().unwrap_or(1.0),
+                public_units_per_year: mods.hood_housing_units.get(&h.0).copied().unwrap_or(0.0),
+            })
+            .collect()
+    })
 }
 
 /// Re-key per-municipality sector data to the content's sector registry
@@ -772,6 +817,21 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let fin = r.finance();
     let content = r.content;
     let nm = world.municipalities.len().min(econ.munis.len());
+    // How hard each neighbourhood was hit this month (DEC-090 D8; the
+    // population applies these, the economy only reads them): the
+    // town's damage falls on its homes by neighbourhood (DEC-116).
+    let hits: Vec<(u32, f64)> = out
+        .effects
+        .peek()
+        .filter_map(|e| match e {
+            Effect::HoodDisaster {
+                neighborhood,
+                relative,
+                ..
+            } => Some((*neighborhood, *relative)),
+            _ => None,
+        })
+        .collect();
     // Apply effects from other domains.
     for e in out.take(|e| {
         matches!(
@@ -788,7 +848,17 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 fraction,
             } => {
                 if let Some(mu) = econ.munis.get_mut(municipality as usize) {
-                    mu.housing.stock *= 1.0 - clamp(fraction, 0.0, 0.5);
+                    let here: Vec<(u32, f64)> = hits
+                        .iter()
+                        .copied()
+                        .filter(|(h, _)| {
+                            world
+                                .neighborhoods
+                                .get(*h as usize)
+                                .is_some_and(|n| n.municipality.0 == municipality)
+                        })
+                        .collect();
+                    housing::damage(&mut mu.housing, fraction, &here);
                     mu.months_since_disaster = 0;
                 }
             }
@@ -835,6 +905,13 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let public_index = fin.public_spending_index(m);
         let mods =
             crate::policy::mods_for(r.policy(), content, m as u32, &|id| fin.funded_share(id));
+        let local = local_rules(world, content, &mods, m);
+        // A town not yet split by neighbourhood (a save from before the
+        // split), or whose neighbourhoods changed: split it now.
+        if !housing::split_matches(&econ.munis[m].housing, &world.municipalities[m].neighborhoods)
+        {
+            split_housing(&mut econ.munis[m].housing, world, pop, m);
+        }
         let lf: f64 = pop
             .labour_force_by_class(world, MunicipalityId(m as u32))
             .iter()
@@ -1041,6 +1118,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 starts_multiplier: mods.starts_multiplier,
                 property_tax,
                 rent_cap: mods.rent_cap,
+                local,
             },
         );
     }
@@ -1054,13 +1132,15 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         settle_labour_and_incomes(econ, m, world, pop, content, fin.taxes.income, &mods);
         let price = econ.national.price_level;
         let mu = &mut econ.munis[m];
-        // Households form at this month's rent burden (next month's demand).
-        mu.housing.households = housing::households(
+        // Households form at this month's rent burden (next month's demand),
+        // placed by neighbourhood where the adults live (DEC-116).
+        let households = housing::households(
             adults,
             mu.housing.rent,
             mu.class_income[1],
             &content.economy.housing,
         );
+        housing::place_households(&mut mu.housing, households, &hood_adults(world, pop, m));
         mu.history.push(MuniSnapshot {
             day: r.date.0,
             unemployment: mu.unemployment as f32,

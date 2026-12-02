@@ -952,6 +952,25 @@ pub struct TownHoodStateView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub marks: Option<Vec<crate::law_marks::TownLawMarkView>>,
+    /// Its homes (DEC-116: housing is kept by neighbourhood), rounded as
+    /// the town's. Not written while the town's housing is not split.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub housing: Option<TownHoodHousingView>,
+}
+
+/// A neighbourhood's homes (DEC-116).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct TownHoodHousingView {
+    /// Dwellings now (rounded to 100 unless detailed).
+    pub stock: u32,
+    /// Vacant share of its stock, per mille.
+    pub vacancy_pm: u32,
+    /// Dwellings due to complete here in the coming months.
+    pub pipeline: u32,
+    /// The pipeline as a share of its stock, per mille.
+    pub pipeline_pm: u32,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -1126,6 +1145,15 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
                 sheltering: hz.as_ref().map_or(0, |h| count(h.sheltering as f64)),
                 scar: crate::scars::scar_in(engine, hb.id),
                 marks: marks.remove(&hb.id),
+                housing: econ.housing.hood(hb.id).map(|x| {
+                    let pipeline: f64 = x.pipeline.iter().sum();
+                    TownHoodHousingView {
+                        stock: count(x.stock),
+                        vacancy_pm: frac(x.vacancy.max(0.0)),
+                        pipeline: count(pipeline),
+                        pipeline_pm: share(pipeline, x.stock),
+                    }
+                }),
             }
         })
         .collect();

@@ -63,7 +63,7 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v41: audit fixes 4 and 7: each office counts the consecutive terms its
 /// holder's party has won (`OfficeHolder::party_terms`, time for a
 /// change); cohort trust moves (no change of shape).
-pub const SAVE_FORMAT_VERSION: u16 = 41;
+pub const SAVE_FORMAT_VERSION: u16 = 42;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -335,6 +335,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Audit fixes 4 and 7: an office's party terms are new (0 in an
         // older save: read as a first term until the next election).
         (40, party_terms),
+        // Housing by neighbourhood (DEC-116): a town's split is new and
+        // optional; an older save's town is split by its neighbourhoods'
+        // adults at its first month (`economy::markets`), so nothing is
+        // carried (the step names no version).
+        (41, hood_housing),
     ];
     let mut value = value;
     let mut v = from;
@@ -1210,6 +1215,10 @@ fn arc_waits(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// v40 → v41 (audit fixes 4 and 7): nothing to carry;
 /// `OfficeHolder::party_terms` defaults to 0, read as a first term.
 fn party_terms(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+fn hood_housing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

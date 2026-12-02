@@ -272,6 +272,9 @@ pub struct Reading {
     /// mean over the town's neighbourhoods.
     pub hood_approval: BTreeMap<u32, f64>,
     pub player_approval: f64,
+    /// Homes and vacancy by neighbourhood (DEC-116).
+    pub hood_homes: BTreeMap<u32, f64>,
+    pub hood_vacancy: BTreeMap<u32, f64>,
     pub power: Power,
     /// Laws of the town in force (enacted or in effect), by template.
     pub laws_in_force: Vec<String>,
@@ -486,6 +489,8 @@ impl Reading {
             gov_approval: r3(town.gov_approval),
             hood_approval,
             player_approval: r3(player_approval),
+            hood_homes: h.hoods.iter().map(|x| (x.hood.0, x.stock.round())).collect(),
+            hood_vacancy: h.hoods.iter().map(|x| (x.hood.0, r3(x.vacancy))).collect(),
             power,
             laws_in_force,
             street,
@@ -1092,6 +1097,31 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
             let homes_added: Vec<f64> = (0..n)
                 .map(|w| at(w, k).end.homes - at(w, b).end.homes)
                 .collect();
+            // Where the style built most against passive (DEC-116): that
+            // neighbourhood's homes and vacancy against passive's, beside
+            // the town's (worlds where the style added homes somewhere).
+            let mut local_homes = Vec::new();
+            let mut local_vacancy = Vec::new();
+            let mut town_homes = Vec::new();
+            let mut town_vacancy = Vec::new();
+            for w in 0..n {
+                let (x, y) = (&at(w, k).end, &at(w, b).end);
+                let best = x
+                    .hood_homes
+                    .iter()
+                    .filter_map(|(h, v)| y.hood_homes.get(h).map(|b| (*h, rel(*v, *b))))
+                    .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)));
+                if let Some((h, gain)) = best.filter(|(_, g)| *g > 0.0) {
+                    local_homes.push(gain * 100.0);
+                    local_vacancy.push(
+                        (x.hood_vacancy.get(&h).copied().unwrap_or(0.0)
+                            - y.hood_vacancy.get(&h).copied().unwrap_or(0.0))
+                            * 100.0,
+                    );
+                    town_homes.push(rel(x.homes, y.homes) * 100.0);
+                    town_vacancy.push((x.vacancy - y.vacancy) * 100.0);
+                }
+            }
             let unemployed: Vec<f64> = (0..n)
                 .map(|w| {
                     let (x, y) = (&at(w, k).end, &at(w, b).end);
@@ -1104,6 +1134,13 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
                 json!({
                     "measures": m,
                     "homes_added": spread(&homes_added),
+                    "where_built_most": {
+                        "worlds": local_homes.len(),
+                        "hood_homes_pct": spread(&local_homes),
+                        "hood_vacancy_pts": spread(&local_vacancy),
+                        "town_homes_pct": spread(&town_homes),
+                        "town_vacancy_pts": spread(&town_vacancy),
+                    },
                     "fewer_unemployed_people": spread(&unemployed),
                     "top_worry_differs": differ(&|x, y| x.end.top_worries.first().map(|v| &v.0) != y.end.top_worries.first().map(|v| &v.0)),
                     "executive_party_differs": differ(&|x, y| x.end.power.executive_party != y.end.power.executive_party),
@@ -1430,6 +1467,24 @@ pub fn text(v: &Value) -> String {
             o.push_str(&format!(
                 "{:>30}",
                 med(&v["against_passive"][st.as_str()][k])
+            ));
+        }
+        o.push('\n');
+    }
+    // Where the style built most (DEC-116): that neighbourhood against
+    // the town, with the worlds counted.
+    for (k, label) in [
+        ("hood_homes_pct", "built_most_hood_homes"),
+        ("town_homes_pct", "built_most_town_homes"),
+        ("hood_vacancy_pts", "built_most_hood_vac"),
+        ("town_vacancy_pts", "built_most_town_vac"),
+    ] {
+        o.push_str(&format!("{label:<24}"));
+        for st in &others {
+            let x = &v["against_passive"][st.as_str()]["where_built_most"];
+            o.push_str(&format!(
+                "{:>30}",
+                format!("{} ({})", med(&x[k]), f(&x["worlds"]))
             ));
         }
         o.push('\n');

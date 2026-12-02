@@ -306,6 +306,12 @@ impl EffectQueue {
     pub fn is_empty(&self) -> bool {
         self.pending.is_empty()
     }
+
+    /// The pending effects, in order, left in the queue (for a system that
+    /// reads another applier's requests without applying them).
+    pub fn peek(&self) -> impl Iterator<Item = &Effect> {
+        self.pending.iter().map(|r| &r.effect)
+    }
 }
 
 /// Read-only view of the state, minus the domain being written.

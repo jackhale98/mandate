@@ -504,9 +504,13 @@ pub fn household(
         1.0,
     );
 
-    // An empty home, by the town's vacancy (the same doors as it rises).
+    // An empty home, by the neighbourhood's vacancy (DEC-116; the town's
+    // before the split), the same doors as it rises.
     let vacancy = econ
-        .map(|e| clamp(e.housing.vacancy, 0.0, 0.6))
+        .map(|e| {
+            let v = e.housing.hood(hood).map_or(e.housing.vacancy, |x| x.vacancy);
+            clamp(v, 0.0, 0.6)
+        })
         .unwrap_or(0.0);
     let vacant = d(Part::Empty).next_f64() < vacancy;
 

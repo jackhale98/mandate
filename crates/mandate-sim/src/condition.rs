@@ -215,6 +215,7 @@ fn in_range(v: f64, min: Option<f64>, max: Option<f64>) -> bool {
 /// bounds.
 fn housing_holds(
     cx: &Ctx<'_>,
+    slot: Option<&str>,
     vacancy: [Option<f64>; 2],
     arrivals: [Option<f64>; 2],
     outrun: Option<f64>,
@@ -258,11 +259,39 @@ fn housing_holds(
     if stock <= 0.0 {
         return false;
     }
+    // With a slot, the area cast in it (DEC-116): its neighbourhoods' homes.
+    let town_empty = empty;
+    if let Some(role) = slot {
+        let Some(crate::arcs::ArcActor::Area { area }) = cx.arc.and_then(|r| r.actor(role)) else {
+            return false;
+        };
+        let (mut s, mut e) = (0.0, 0.0);
+        for i in area.hoods(world) {
+            let Some(hood) = world.neighborhoods.get(i) else {
+                continue;
+            };
+            let Some(h) = econ.munis.get(hood.municipality.index()).map(|x| &x.housing) else {
+                continue;
+            };
+            // A town not split yet: its own figures stand for the area's.
+            let (hs, hv) = h.hood(hood.id).map_or_else(
+                || (h.stock / h.hoods.len().max(1) as f64, h.vacancy),
+                |x| (x.stock, x.vacancy),
+            );
+            s += hs.max(0.0);
+            e += (hs * hv).max(0.0);
+        }
+        if s <= 0.0 {
+            return false;
+        }
+        stock = s;
+        empty = e;
+    }
     let vac = empty / stock;
     let arr = if adults > 0.0 { arrived / adults } else { 0.0 };
     if !in_range(vac, vacancy[0], vacancy[1])
         || !in_range(arr, arrivals[0], arrivals[1])
-        || outrun.is_some_and(|o| moved_in < o * empty.max(1.0))
+        || outrun.is_some_and(|o| moved_in < o * town_empty.max(1.0))
     {
         return false;
     }
@@ -1334,6 +1363,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             true
         }
         C::Housing {
+            slot,
             min_vacancy,
             max_vacancy,
             min_arrivals,
@@ -1341,6 +1371,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             min_outrun,
         } => housing_holds(
             cx,
+            slot.as_deref(),
             [*min_vacancy, *max_vacancy],
             [*min_arrivals, *max_arrivals],
             *min_outrun,
