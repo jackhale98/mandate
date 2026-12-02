@@ -965,7 +965,8 @@ const MIN_COOLDOWN_DAYS: u32 = 28;
 /// matters raised before it (a flood behind a zoning fight). At most
 /// `arcs_active` runs of a rank or above are live, so a jurisdiction
 /// follows at most that many crises, and a crisis beside full places of
-/// matters is one more.
+/// matters is one more. A run resting in a stage `aside` (the matter waits
+/// on the world: a debt until its creditor calls) holds no place.
 fn raise(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>) {
     let Some(pl) = v.player() else { return };
     let focus = pl.focus();
@@ -1053,12 +1054,16 @@ fn ready(
     if a.at(at).any(|x| x.template == def.id) {
         return Err(Held::Live);
     }
+    // A run resting in a stage aside (a debt until its creditor calls)
+    // waits on the world and holds no place.
     let others = a
         .at(at)
         .filter(|x| {
-            content
-                .arc(&x.template)
-                .is_none_or(|d| d.standing.is_none() && d.rank >= def.rank)
+            content.arc(&x.template).is_none_or(|d| {
+                d.standing.is_none()
+                    && d.rank >= def.rank
+                    && !d.stages.iter().any(|s| s.id == x.stage && s.aside)
+            })
         })
         .count();
     if def.standing.is_none() && others >= cap {

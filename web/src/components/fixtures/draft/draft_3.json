@@ -183,8 +183,8 @@
         "concern_talk_key": "talk-concern-housing",
         "day": "2",
         "developer": "Edda Barrowfield",
-        "hall": "Stationvale",
-        "hood": "Wharfend",
+        "hall": "Garton",
+        "hood": "Garton",
         "member": "Odile Carrwood",
         "member_cast": "yes",
         "month_key": "month-1",
@@ -253,7 +253,7 @@
       },
       "picture": {
         "kind": "hood",
-        "id": 201
+        "id": 200
       },
       "picture_caption_key": "pitch-zoning-picture"
     }

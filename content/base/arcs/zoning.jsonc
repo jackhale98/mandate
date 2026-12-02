@@ -4,17 +4,21 @@
 // fear what the street becomes. It goes to the members who make the rules,
 // and the player is pulled in.
 //
-// Raised by the town's own housing market: housing the town's strongest
-// worry as measured (rents against incomes, `concern.housing`), while no law
-// that loosens the rules or builds homes is in force. Once a term at most
+// Raised by the town's own housing market: housing the strongest worry, as
+// measured (rents against incomes, `concern.housing`), of a neighbourhood of
+// the town, while no law that loosens the rules or builds homes is in force.
+// The fight is told in that neighbourhood (arc reach, 2026-12-02: the raise
+// read the town's strongest worry and the cast the area least pleased with
+// the player, so the fight was raised only where housing led the whole
+// town, and told where it might not be what worried people). Once a term at most
 // (`cooldown_days`): how often it comes is the tuning pass's to settle
 // (`TUNING_QUEUE.md`). The builder's scheme is
 // the fiction of what the market already says: private building in the
 // simulation answers price and vacancy, scaled by zoning (`policy.upzoning`).
 // The rules are a law, and only a law changes them.
 //
-// The cast comes from live state: the area least pleased with the player
-// (where the squeeze bites), a business leader there as the builder, an
+// The cast comes from live state: the area where housing worries most
+// (where the squeeze bites; then the least pleased with the player), a business leader there as the builder, an
 // organiser, teacher or nurse who wants the homes, a resident or retiree who
 // fears the change, a hall near it, and a member of the body that makes the
 // rules from another party (found by a power, never by name; DEC-098).
@@ -42,13 +46,14 @@
   "items": [
     {
       "id": "arc.zoning", "title_key": "arc-zoning", "kind": "housing", "themes": ["scheme"],
-      // A town's matter: `concern` and `law_in_force` read a town.
+      // A town's matter: `concern` reads its neighbourhoods, `law_in_force`
+      // the town.
       "tiers": ["local"], "cooldown_days": 1460,
       "raise": [
-        { "type": "concern", "concern": "concern.housing", "top": 1 },
+        { "type": "concern", "of": "any_area", "concern": "concern.housing", "top": 1 },
         { "type": "law_in_force", "templates": ["policy.upzoning", "policy.affordable_housing"], "absent": true } ],
       "roles": [
-        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.housing" } },
         { "id": "developer", "cast": { "type": "occupation", "near": "hood",
             "occupations": ["occupation.business_leader", "occupation.hotel_manager"] } },
         { "id": "organiser", "cast": { "type": "occupation", "near": "hood",

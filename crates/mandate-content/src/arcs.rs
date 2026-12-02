@@ -334,6 +334,9 @@ pub enum ArcCast {
         /// The hazard `most_exposed` reads.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         hazard: Option<HazardKey>,
+        /// The concern `most_worried` reads.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        concern: Option<ContentKey>,
         /// With `place`, the area that holds the place cast in that earlier
         /// role comes first (a plant's own district), then `pick`.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -377,6 +380,15 @@ pub enum AreaPick {
     /// DEC-114 §3): the lowest condition, then the most faults open, then
     /// the least pleased with the player.
     WorstKept,
+    /// The area where `concern` ranks highest among its worries (measured,
+    /// as `concern` conditions read them), then where its level is
+    /// highest, then the least pleased with the player: a matter raised
+    /// by a worry of a neighbourhood (`of: any_area`) is told where it is.
+    MostWorried,
+    /// The area with the smallest share of its homes standing empty
+    /// (DEC-116), then the least pleased with the player: a matter raised
+    /// by the shortest homes (`housing` with `tightest`) is told there.
+    Tightest,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -464,6 +476,12 @@ pub struct StageDef {
     /// the first turn it reaches (`ArcRun::turn`).
     #[serde(default)]
     pub climax: bool,
+    /// The matter waits on the world here (a debt until its creditor
+    /// calls): a run resting in this stage holds no place for arcs
+    /// (`director.arcs_active`), so a matter raised meanwhile is not kept
+    /// out by it. It takes its place again when it moves on.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub aside: bool,
     /// A deadline set on entry; later stages keep it until one sets another.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub clock: Option<ClockDef>,
@@ -2018,6 +2036,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ArcCast::Area {
                     pick,
                     hazard,
+                    concern,
                     place,
                 } => {
                     if *pick == AreaPick::MostExposed && hazard.is_none() {
@@ -2025,6 +2044,28 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                             issues,
                             format!("role `{}`: `most_exposed` needs a hazard", r.id),
                         );
+                    }
+                    match (*pick == AreaPick::MostWorried, concern) {
+                        (true, None) => err(
+                            issues,
+                            format!("role `{}`: `most_worried` needs a concern", r.id),
+                        ),
+                        // A pack may remove a concern: the pick then goes by
+                        // the least pleased alone.
+                        (true, Some(k)) if b.concern_index(k).is_none() => {
+                            issues.push(Issue::warning(
+                                owner,
+                                &format!(
+                                    "role `{}`: unknown concern `{k}` (the area least pleased is picked)",
+                                    r.id
+                                ),
+                            ));
+                        }
+                        (false, Some(_)) => err(
+                            issues,
+                            format!("role `{}`: `concern` is read by `most_worried` only", r.id),
+                        ),
+                        _ => {}
                     }
                     if let Some(p) = place {
                         let ok = a
@@ -2539,6 +2580,18 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                     issues,
                     format!(
                         "stage `{}` has an edge on the clock, and no clock is in force there",
+                        s.id
+                    ),
+                );
+            }
+        }
+        // A stage aside waits on the world: never the turn, never an end.
+        for s in a.stages.iter().filter(|s| s.aside) {
+            if s.climax || s.exit.is_some() {
+                err(
+                    issues,
+                    format!(
+                        "stage `{}`: a stage aside is neither a turn nor an exit",
                         s.id
                     ),
                 );

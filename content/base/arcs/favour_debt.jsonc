@@ -91,7 +91,10 @@
         // A pleasant reminder. The call comes when the creditor has a bill
         // of their own before the body that the player would pay for
         // voting through.
-        { "id": "reminder", "key": "arc-favour-reminder", "rise": 0.005,
+        // Aside (arc reach, 2026-12-02): the debt waits on the creditor's
+        // call, up to 400 days, and holds no place for arcs meanwhile, so a
+        // matter of the town raised in those months is not kept out by it.
+        { "id": "reminder", "key": "arc-favour-reminder", "rise": 0.005, "aside": true,
           "beats": [
             // A colleague who knows them says what they are after.
             { "id": "after", "type": "talk", "with": "colleague",

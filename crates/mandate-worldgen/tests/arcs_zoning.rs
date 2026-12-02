@@ -2,7 +2,8 @@
 //! The zoning fight (`arcs/zoning.jsonc`; DEC-109, DEC-112): the pilot arc,
 //! written with the machinery the four X4 arcs left.
 //!
-//! - housing as the town's strongest worry raises it, with a builder, an
+//! - housing as the strongest worry of a neighbourhood raises it (the whole
+//!   town's until arc reach, 2026-12-02), told there, with a builder, an
 //!   organiser, a neighbour and a hall from live state;
 //! - a passive player sees the plans shelved; an engaged one who walks the
 //!   site, sees the drawings, keeps the organiser's ask (a real bill) and
@@ -66,7 +67,7 @@ fn housing_as_the_towns_strongest_worry_raises_the_fight_with_its_own_people() {
         .contains(&occupation(&e, nb).as_str())
     );
     // On the spine: no event made it true, so its root is the worry its
-    // `raise` read (housing, the town's strongest), with the arcs' rule;
+    // `raise` read (housing, a neighbourhood's strongest), with the arcs' rule;
     // and the stage continues the thread.
     let log = &st.events;
     let up = log

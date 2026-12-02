@@ -4,8 +4,9 @@
 // the street left as it is; the town's broker has a stake in what goes up
 // where; and the builder offers the player a "consultancy fee".
 //
-// Raised by the town's housing market: few homes standing empty (`housing`,
-// the economy's vacancy by stock) while the rules that would let a builder
+// Raised by the town's housing market: few homes standing empty in one of
+// its neighbourhoods (`housing` with `tightest`: DEC-116 keeps homes by
+// neighbourhood) while the rules that would let a builder
 // build higher are not loosened (no `policy.upzoning` in force). Builders in
 // the simulation answer vacancy and price, scaled by the rules: the
 // application is the fiction of what the market already says, and only a
@@ -21,8 +22,8 @@
 // own kind): money now, a debt to the builder, and a record that may come
 // out.
 //
-// Roles bind through live state (DEC-098): the neighbourhood least pleased
-// with the player (where the squeeze bites), a business leader there as
+// Roles bind through live state (DEC-098): the neighbourhood where homes are
+// shortest (the one the raise read), a business leader there as
 // the builder, a nurse, teacher or student waiting for a home, a
 // long-standing resident, the town's broker (if it has one), and a member
 // of the body that makes the rules from another party.
@@ -41,10 +42,12 @@
       // A town's matter: `law_in_force` and the broker are a town's.
       "tiers": ["local"], "cooldown_days": 1460,
       "raise": [
-        { "type": "housing", "max_vacancy": 0.03 },
+        // Homes are short in a neighbourhood of the town (DEC-116), and
+        // the application is for a plot there (arc reach, 2026-12-02).
+        { "type": "housing", "tightest": true, "max_vacancy": 0.03 },
         { "type": "law_in_force", "templates": ["policy.upzoning"], "absent": true } ],
       "roles": [
-        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "hood", "cast": { "type": "area", "pick": "tightest" } },
         { "id": "developer", "cast": { "type": "occupation", "near": "hood",
             "occupations": ["occupation.business_leader", "occupation.hotel_manager"] } },
         { "id": "tenant", "cast": { "type": "occupation", "near": "hood",

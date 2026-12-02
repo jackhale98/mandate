@@ -272,32 +272,32 @@ fn digests(
 /// without. The kind-by-kind counts above are from the recording before
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "e9d13cdf078b86b3", "eda9cfcbb6c62aae"), // 2449 events
-    (2026, "mixed", 96, "771c1a97fc319b1b", "ceeb1eed1d1a543b"), // 4054 events
-    (7, "idle", 96, "f87029476b71956f", "e636563a9fd5a89a"),    // 2353 events
-    (7, "corrupt", 96, "521c654e2052edee", "a7dacf7ddaa6b2d9"), // 3308 events
+    (2026, "idle", 96, "30214e1217b25ca2", "67a7431be2b2fa18"), // 2469 events
+    (2026, "mixed", 96, "6cb6180e89f1b7e2", "a49d5fc19ffde097"), // 4040 events
+    (7, "idle", 96, "c46213f5627a4f95", "783908ca639ef7e5"),    // 2364 events
+    (7, "corrupt", 96, "29105301bbfd67aa", "60ab6c21529dbab0"), // 3309 events
     (31, "idle", 96, "a994fded9e8616e4", "b4952c34bcd9892a"),   // 2653 events
     (
         31,
         "explorer_legislator",
         96,
-        "4887969f67ca2a6e",
-        "b477982a7a430836",
+        "33f8afe9a6eb9086",
+        "2f5caaa932af1c18",
     ), // 5035 events
     (
         2026,
         "mixed+prison",
         96,
-        "134f3ec069d89ba7",
-        "db05ae771fd3358e",
-    ), // 3091 events
+        "a14584aaec20d35a",
+        "6cc3a10932120b3b",
+    ), // 3097 events
     (
         2026,
         "idle+six_years",
         120,
-        "617597b1e2d88ae1",
-        "6fa26976232ae22c",
-    ), // 2921 events
+        "6247697cccce3c1e",
+        "2c51a14ca4bd2bf2",
+    ), // 2933 events
 ];
 
 #[test]

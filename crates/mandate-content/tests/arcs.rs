@@ -306,3 +306,40 @@ fn scene_windows_reads_of_scenes_and_ranks_are_checked() {
     let unread = mandate_content::arcs::unread_scenes(&b);
     assert_eq!(unread, vec![("arc.zoning", "meeting.room".to_string())]);
 }
+
+/// A neighbourhood's reads for a neighbourhood's matter (arc reach,
+/// 2026-12-02): an area picked `most_worried` names its concern, and only
+/// it; `housing` reads the tightest neighbourhood or a role's, not both; a
+/// stage aside is neither a turn nor an exit.
+#[test]
+fn reads_of_a_neighbourhood_and_stages_aside_are_checked() {
+    const ZONING: &str = "arcs/zoning.jsonc";
+    const DEVELOPER: &str = "arcs/developer.jsonc";
+    const FAVOUR: &str = "arcs/favour_debt.jsonc";
+    // The base pack loads them.
+    assert!(errors(ZONING, "\"most_worried\"", "\"most_worried\"").is_empty());
+    refused(
+        ZONING,
+        r#""pick": "most_worried", "concern": "concern.housing""#,
+        r#""pick": "most_worried""#,
+        "`most_worried` needs a concern",
+    );
+    refused(
+        ZONING,
+        r#""pick": "most_worried", "concern": "concern.housing""#,
+        r#""pick": "least_pleased", "concern": "concern.housing""#,
+        "`concern` is read by `most_worried` only",
+    );
+    refused(
+        DEVELOPER,
+        r#""facts": [ { "type": "housing" } ]"#,
+        r#""facts": [ { "type": "housing", "tightest": true, "slot": "hood" } ]"#,
+        "`tightest` reads every neighbourhood",
+    );
+    refused(
+        FAVOUR,
+        r#""rise": 0.005, "aside": true,"#,
+        r#""rise": 0.005, "aside": true, "climax": true,"#,
+        "a stage aside is neither a turn nor an exit",
+    );
+}
