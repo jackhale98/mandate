@@ -257,10 +257,33 @@ mod tests {
                 assert_eq!(bits(a.pmax(b)), bits(a.max(b)), "{a} {b}");
                 assert_eq!(bits(a.pmin(b)), bits(a.min(b)), "{a} {b}");
                 let (af, bf) = (a as f32, b as f32);
+                if af == 0.0 || bf == 0.0 {
+                    continue; // the subnormal f64s round to f32 zeros
+                }
                 assert_eq!(af.pmax(bf).to_bits(), af.max(bf).to_bits(), "{a} {b}");
                 assert_eq!(af.pmin(bf).to_bits(), af.min(bf).to_bits(), "{a} {b}");
             }
         }
+    }
+
+    /// std `clamp` stays allowed: it is documented as "max if self is
+    /// greater than max, min if less than min, otherwise self", comparisons
+    /// only, so a zero keeps its sign on every target.
+    #[test]
+    fn std_clamp_keeps_the_zero_it_is_given() {
+        use std::hint::black_box;
+        assert_eq!(
+            black_box(-0.0_f64).clamp(0.0, 1.0).to_bits(),
+            (-0.0_f64).to_bits()
+        );
+        assert_eq!(
+            black_box(0.0_f64).clamp(-1.0, -0.0).to_bits(),
+            0.0_f64.to_bits()
+        );
+        assert_eq!(
+            black_box(-0.0_f32).clamp(0.0, 1.0).to_bits(),
+            (-0.0_f32).to_bits()
+        );
     }
 
     #[test]
