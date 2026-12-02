@@ -12,6 +12,7 @@ import type { NotebookView } from "../../engine/protocol/NotebookView";
 import type { PeopleView } from "../../engine/protocol/PeopleView";
 import type { PocketView } from "../../engine/protocol/PocketView";
 import type { TownPlacesView } from "../../engine/protocol/TownPlacesView";
+import type { SpotView } from "../../engine/protocol/SpotView";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { useGame } from "../../state/gameStore";
 import { Notebook, NotebookTabs } from "./Notebook";
@@ -29,6 +30,7 @@ function setup(
     notebook?: NotebookView;
     notebook_new?: number;
     people?: PeopleView;
+    town?: TownPlacesView;
   } = {},
 ) {
   const seeNotebook = vi.fn(() => Promise.resolve());
@@ -49,7 +51,7 @@ function setup(
     notebookFresh: [],
     people: over.people ?? load<PeopleView>("people"),
     pocket,
-    town: load<TownPlacesView>("town"),
+    town: over.town ?? load<TownPlacesView>("town"),
     notebookTab: "people",
     notebookQuery: null,
     folds: {},
@@ -282,6 +284,27 @@ describe("the Notebook", () => {
     );
     expect(visit).toHaveBeenCalledWith(there?.location.location);
     expectNoKnowledgeCount(document.body);
+  });
+
+  it("Places: a neighbourhood's places are one line each, its first six shown, then the others on request", () => {
+    // The fixture town's first neighbourhood with a dozen places, none of which matters now.
+    const base = load<TownPlacesView>("town");
+    const h0 = base.neighborhoods[0];
+    expect(h0?.spots.length).toBeGreaterThan(0);
+    const first = (h0?.spots.find((s) => s.actions.length > 0) ?? h0?.spots[0]) as SpotView;
+    const { rank: _rank, ...spot } = { ...first, now: [], here: false };
+    const many = Array.from({ length: 10 }, () => ({ ...spot }));
+    const town = { ...base, neighborhoods: base.neighborhoods.map((h, i) => (i === 0 ? { ...h, spots: many } : { ...h, spots: h.spots.map((s) => ({ ...s, here: false, now: [] })) })) };
+    setup({ town });
+    fireEvent.click(screen.getByRole("tab", { name: /Places/ }));
+    const hood = screen.getAllByTestId("town-hood")[0] as HTMLElement;
+    const folded = within(hood).queryByRole("button", { expanded: false });
+    if (folded) fireEvent.click(folded);
+    expect(hood.querySelectorAll(".spot")).toHaveLength(6);
+    // One line: the kind and what can be done ride on the name's line.
+    for (const s of hood.querySelectorAll(".spot")) expect(s.querySelector(".rw-l2")).toBeNull();
+    fireEvent.click(within(hood).getByRole("button", { name: "Show the other 4" }));
+    expect(hood.querySelectorAll(".spot")).toHaveLength(10);
   });
 
   it("Town: the card without placeholders, and the loose ends (an arc only heard of is a lead with where)", () => {

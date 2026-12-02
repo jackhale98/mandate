@@ -52,7 +52,12 @@ export async function showPlaces(page: Page) {
   await expect(pocket.getByRole("tabpanel", { name: /Places/ })).toBeVisible();
   // The town's places have arrived (the panel is there from the first frame).
   await expect(pocket.getByTestId("town-hood").first()).toBeVisible();
-  for (const hood of await pocket.getByTestId("town-hood").all()) await openFold(hood.locator(".rw-fold"));
+  for (const hood of await pocket.getByTestId("town-hood").all()) {
+    await openFold(hood.locator(".rw-fold"));
+    // A neighbourhood shows its first places, then "Show the other N" (POCKET_REWORK §3.5).
+    const more = hood.locator("[data-testid^='hood-'][data-testid$='-more']");
+    if (await more.count()) await more.click();
+  }
   return pocket;
 }
 
