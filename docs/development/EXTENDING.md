@@ -6,6 +6,8 @@ How to add things to the game after release (DEC-075). There are three kinds of 
 2. **A code extension point.** New behaviour behind a closed enum. Each is one variant, one handler, and a test.
 3. **A save-format change.** Needed when the serialised state's shape changes.
 
+**Recipes with worked, tested examples:** an office ("Adding an office"), a routine ("Adding a routine"), a condition kind ("Adding a condition", under "Conditions"), an arc ("Adding an arc" and its worked example, the crossing), and text ("Writing for Mandate"). Every rule in this file is tier-generic (DEC-098): what belongs to a town, a region or the nation is keyed by `Jurisdiction`; offices and bodies are named only through constitution ids; code asks for the player's home, posts or focus (`player::home`, `player::posts`, `State::focus`), never `player.municipality`.
+
 ## Packs and load order
 
 - A pack is a folder under `content/` with a `pack.jsonc` manifest (`id`, `version`, `name_key`, `load_order`), JSONC files of any `kind`, and Fluent files under `locale/<lang>/`.
@@ -35,7 +37,7 @@ How to add things to the game after release (DEC-075). There are three kinds of 
 | Outlet (a newspaper, broadcaster, or social platform) | `outlets` | `id`, `name_key` (`$outlet_place`), `scope` (`town`, `region`, `nation`), `reach`, `audience` (`class` [3], `age` [4] weights), `credibility` [min, max], `lean_sd`, `finances` [min, max], `stories_per_week`; a town outlet's `place` (its home place kind, DEC-079); optional `social`, `interests` (concerns), `journalists` (occupations at its place) | A town outlet names a known place kind; ranges; known occupations; unknown concerns warn; the name exists in English | Outlets are generated when play begins (and on loading a save from before media) and stored with their template id; a removed template's outlets stay as they are |
 | Shady dilemma option | `dilemmas` (an option's `hidden` effect) | `kind` (Fluent `fact-<kind>`), `severity` (`ethics`, `misconduct`, `crime`), `evidence` (0..1); optional `discoverers`, `with_role` | Evidence in range; the kind is snake case and its `fact-<kind>` key exists; the option still needs a real benefit (the hidden fact is only a cost) | Hidden facts store their kind, fate, and window; nothing is refused |
 | Storyteller profile | `storytellers` | `id`, `name_key`, `desc_key`, `tension_curve`, `defer_hazards`, `hazard_rate`, `hold_recessions`, `budget_scale`; optional `crisis_cap` | Rates and scales in range; `director.default_profile` exists | `narrative.profile` names one; an unknown one falls back to the default |
-| Constitution | `constitution` | Tiers, bodies, offices, procedures, election calendars | Structural checks and Fluent keys | `meta.constitution`. Removing the save's constitution is refused. |
+| Constitution | `constitution` | Tiers, bodies, offices, procedures, election calendars, the career ladder ("Adding an office" below) | Structural checks, role words, Fluent keys | `meta.constitution`. Removing the save's constitution, or a post its people hold, is refused. |
 | Language | `locale/<lang>/*.ftl` | Translations of the English keys | Referenced keys are checked against English only. The web currently requests `en`, so choosing another language is a small UI change. | None |
 | Tuning, economy, politics parameters | `tuning`, `economy`, `politics` | One file of each across all packs | Ranges | Read live. A balance patch changes results from load onwards, and a `RulesUpdated` event is recorded. |
 | Balance parameter blocks | `opinion`, `actions`, `council`, `career`, `npc`, `characters`, `director`, `media`, `justice` | One file of each across all packs, every field written | Finite and in range (`validate::param_ranges`); `[min, max]` pairs ordered | Read live, as above. |
@@ -107,6 +109,44 @@ Example trait and occupation:
   "competencies": { "organising": 0.25 }, "expertise": "redistribution" }
 ```
 
+### Adding an office (the constitution, DEC-017, DEC-098)
+
+Offices, seats, powers, terms and calendars are read from the constitution (`content/base/constitutions/*.jsonc`, kind `constitution`; types in `mandate-content/src/types/constitution.rs`). No code names an office: the engine finds a tier's legislature and executive through the `ordinance` procedure (its first `vote` stage and its `sign` stage), and anything else asks who holds a power (`TierDef::holder_of`, the `post` cast, the `holds_power` condition). So an office is content: one entry in a tier's `offices`, and its words in English.
+
+Packs cannot patch another pack's constitution yet (a duplicate id is an error), so an office is added by editing the constitution, or by shipping a whole constitution of your own with its own id.
+
+**Worked example: a treasurer.** A town's second elected office, which draws up the budget beside the executive. In the local tier's `offices`:
+
+```jsonc
+{
+  "id": "treasurer", "name_key": "office-treasurer", "works_at": "town_hall",
+  "selection": { "type": "election", "rule": "plurality", "constituency": "at_large" },
+  "term_years": 4, "term_limit": 3,
+  "powers": ["propose_budget"]
+}
+```
+
+- `id` is the office's constitution id and its role word: unique across the constitution's tiers, `[a-z0-9_]`, not an occupation id or a keyword, at most `PostKey::MAX` bytes. Content that names a post (a routine's `post`, a conversation's `roles`, a `role_groups` entry, an `occupation` condition) uses this word.
+- `works_at` is a place kind from `places.jsonc`; the holder's routines send them there (`works`).
+- `selection`, `term_years` and `term_limit` give the office its own races; `calendar` (optional) elects it off the tier's cycle. Local at-large offices are elected now; regional and national tiers are defined but not instantiated (`politics::INSTANTIATED_TIERS`).
+- `powers` are `Power` values (`propose_ordinance`, `approve_ordinance`, `veto`, `override`, `propose_budget`, `approve_budget`, `appoint`, `set_local_taxes`). Content that casts by power reaches the new office with no change: an arc role `{ "type": "post", "power": "propose_budget" }` may now cast the treasurer, and a tier's `insolvency.removes` takes the post from whoever holds that power.
+- To make the new office the one that signs the tier's laws, name it in the `ordinance` procedure's `sign` stage; the engine then treats it as the executive (`TierDef::executive`).
+
+**Text** (English is the reference locale; DEC-054): `office-treasurer = Treasurer` (the office's name), `role-treasurer = Treasurer` (the role word shown beside a person: `role-<id>`, which the views name), and `talk-office-treasurer = the treasurer` (how conversations say it mid-sentence, `talk-<name_key>`). Validation requires the first and the last; the views name `role-<id>`, so write it too.
+
+**People in the new post.** Add the role word to an entry of `role_groups` in `conversations/params.jsonc` (here `group.officeholders`), or the doctor warns `role-ungrouped` and no conversation lines are written for them. Give the post a routine (next section); without one, the holder follows `routine.politician`.
+
+**Check it:**
+
+```text
+cargo run -p mandate-cli -- content validate
+cargo run -p mandate-cli -- content doctor --seeds 0
+cargo run -p mandate-cli -- run --seed 11 --size small --turns 60 --save /tmp/office.mndt
+cargo run -p mandate-cli -- routines --seed 11 --days 6 --text --all
+```
+
+Tested on 2026-12-02 with a copy of the base pack (`--content <dir>`): validation passes with the base pack's warnings only; the doctor reports what it reports for the base pack once the role is grouped; a small world for seed 11 seats a treasurer in each of its 30 towns and, by turn 60, has decided 90 races for the post (three elections, the history included); `routines` places the holder by their routine. Posts are seated when a world is generated (`politics::init`), so a game begun before the office has none. A save whose people hold a post the constitution no longer has is refused, naming it (`politics::missing_references`; tested by `a_post_the_constitution_lacks_refuses_the_save`). Tests to copy: `crates/mandate-save/tests/constitution_posts.rs` plays a renamed constitution through an election and a veto override.
+
 ### Adding a routine (DEC-031 daily routines)
 
 Where stored characters are through the day comes from `content/base/routines.jsonc` (`RoutineDef` in `mandate-content/src/routines.rs`). The engine derives it from the state and the turn's day (`mandate_sim::characters::routines`): nothing is stored, so a new routine needs no save change.
@@ -126,6 +166,20 @@ Example:
     { "parts": ["afternoon"], "at": [{ "to": "works", "weight": 3 }, { "to": "diner", "weight": 1 }] },
     { "at": [{ "to": "home_streets" }] } ] }
 ```
+
+A routine for a post names the post's role word, never an office's name in code: the treasurer of "Adding an office" above, at the legislature's sittings, the market on market day, and their desk otherwise (`event.market_day` is a calendar event of `calendar.jsonc`):
+
+```jsonc
+{ "id": "routine.treasurer", "post": "treasurer",
+  "rules": [
+    { "parts": ["afternoon"], "events": ["session"], "at": [{ "to": "legislature" }] },
+    { "parts": ["morning"], "events": ["event.market_day"], "chance": 0.5, "at": [{ "to": "market" }] },
+    { "parts": ["morning", "afternoon"], "at": [{ "to": "works" }] },
+    { "parts": ["evening"], "at": [{ "to": "home_streets", "weight": 3 }, { "to": "diner", "weight": 1 }] },
+    { "at": [{ "to": "home_streets" }] } ] }
+```
+
+Put it with the other posts' routines in `routines.jsonc`; the last rule has no condition, so there is always somewhere to be. Tested on 2026-12-02 with the treasurer added to a copy of the base pack: `content validate` passes, and `mandate-cli routines --seed 11 --days 6 --text --all` shows the holder at the market on market mornings, in the council chamber on session afternoons (the `legislature` spot) and at the town hall (`works`) otherwise. Without the routine the same person walked `routine.politician`'s streets. A test of where people are is the pattern of `crates/mandate-worldgen/tests/routines.rs`.
 
 Who is where is asked through `characters::routines` (`whereabouts`, `locate`, `present`) or `characters::ambient::stored_at`; a place's *regulars* (first-visit introductions, grants) stay `ambient::regulars_at`. The player's ledger notes sightings (`KnowledgeLedger::seen`, on arriving and when talking); two at the same place and part on different turns make a habit, shown as the lead `lead-usually-at`.
 
@@ -154,7 +208,7 @@ Example (the farm's verb):
     { "type": "awareness", "amount": 0.03 } ] }
 ```
 
-The panel lists a place's verbs (`PlacePanelView.verbs`: cost in half slots, whether it can be done now and why not, the risk), the town's spots name them (`SpotView.verbs`), and the bots use them through the same command: the coalition builder visits to learn and meet people while it explores (`bots.rs` `learning_visit`), and the campaigner takes a photo op at a ward works between elections when the shown risk is at most 15% (`photo_op`).
+The panel lists a place's verbs (`PlacePanelView.verbs`: cost in half slots, whether it can be done now and why not, the risk), the town's spots name them (`SpotView.verbs`), and the bots use them through the same command: the coalition builder visits to learn and meet people while it explores (`learning_visit` in `crates/mandate-cli/src/bots/learn.rs`), and the campaigner takes a photo op at a ward works between elections when the shown risk is at most 15% (`photo_op`, `bots/informed.rs`).
 
 ### Adding a directive, an interrupt or an ending (the act flow, DEC-012, DEC-006)
 
@@ -284,25 +338,118 @@ Read API for other systems: `AskState::due_within(date, days)` (the time skip's 
 
 ### Adding an arc (staged arcs, DEC-109)
 
-An arc is one matter in one jurisdiction that unfolds in stages: a cast bound to real people and places, a clock, a heat, marks, and exits with consequences. Design: `docs/design/STAGED_ARCS.md`. The engine is `mandate_sim::arcs` (its own domain, `State.arcs`); the content is one file an arc, `content/base/arcs/<name>.jsonc` (kind `arcs`), which also carries the dilemmas, asks, scenes and overheard lines its beats name (`dilemmas`, `asks`, `scenes`, `overheard`: they join the same registries, after every other file's items, so an arc never shifts the registry order that breaks ties and keys draws); the text is `locale/en/arcs.ftl`. Types: `mandate-content/src/arcs.rs`. The worked example is `arcs/flood.jsonc`.
+An arc is one matter in one jurisdiction that unfolds in stages: a cast bound to real people and places, a clock, a heat, marks, and exits with consequences. Design: `docs/design/STAGED_ARCS.md`. The engine is `mandate_sim::arcs` (its own domain, `State.arcs`); the content is one file an arc, `content/base/arcs/<name>.jsonc` (kind `arcs`), which also carries the dilemmas, asks, scenes and overheard lines its beats name (`dilemmas`, `asks`, `scenes`, `overheard`: they join the same registries, after every other file's items, so an arc never shifts the registry order that breaks ties and keys draws); the text is `locale/en/arcs.ftl`. Types: `mandate-content/src/arcs.rs`. The full worked examples are `arcs/streets.jsonc` (short: an opportunity a calm town raises, tested by `crates/mandate-worldgen/tests/story_gaps.rs`), `arcs/zoning.jsonc` (with an exchange scene, `arcs_zoning.rs`) and `arcs/flood.jsonc` (a crisis); a small one is worked through below.
 
 - **Transitions read; beats write.** A stage's `next` edges fire, in order, on conditions over simulated state, the run's marks, heat and days (`arc_mark`, `arc_heat`, `arc_days`), the scene it played (`arc_scene`: the outcome and the result of a finished scene, so where the ending is decided the turn counts), `after_days` in the stage, and `clock_within_days`. Nothing a player picks names a stage: a beat sets a mark (`sets`) and posts effects, and the edges read the result. Write every stage a drift edge (what happens when nobody acts) and a lever edge (a mark or a state change an act produces). The last edge of every stage is on time alone; validation refuses a stage that could last for ever.
-- **Raise and cast.** `raise` is conditions at a jurisdiction, never the ledger (it may be empty when `given` says what must hold of the cast: a debt raises the favour). `roles` bind in order, relative to the arc's jurisdiction: `occupation` (a named person there; `near` an area role), `post` (whoever holds a post with a power: never an office's name; `party`: prefer the player's party, or another), `rival`, `creditor`, `broker` (the town's power broker, as its character names them; a town's), `area` (one level down: `most_exposed` to a hazard, `least_pleased`), `place` (of a kind, `near` an area), `workplace` (`of` a cast person: where their post sits), `plant` (a named plant in one of the states asked for: the furthest on in its review, then the most jobs; bound to its place), `works` (a closed works waiting for a firm: a closed plant whose place no open plant has taken, of an industry that reopens by investment, in the town gathered furthest toward it), `workings` (the works over whose old galleries the ground gives way: the most recently closed of the works dug into the ground that closed before play began, as the environment's `workings` reads them; bound to its place), `jurisdiction` (`parent`: the tier above; `sibling`: another town of the region, one with a works waiting first, for a town's arc), `suspect` (whoever signed for the money missing from the jurisdiction's accounts: the open case's signer, never the player). One run a template runs in a jurisdiction, and at most `director.arcs_active` that are not standing arcs. Places go by `rank` (`matter`, the default, or `crisis`): a run holds a place against a template only if it ranks as high, so a flood is never kept out by a zoning fight raised before it. A raise that reads a standing worry (`concern`) and no event has that worry as its root on the spine (`Pressure::Worry`), so the Why panel names it. A role may be `optional`: beats and effects naming an empty role are skipped. `given` are conditions on the cast as bound (a flood that sent nobody from their home raises no arc). `tiers` lists where it may run, and every condition is checked against each: a local-only condition (`disaster`, `law_in_force`) keeps an arc local.
-- **Beats** (seven kinds, each on a system that exists):
+- **Raise and cast.** `raise` is conditions at a jurisdiction, never the ledger (it may be empty when `given` says what must hold of the cast: a debt raises the favour). `roles` bind in order, relative to the arc's jurisdiction: `occupation` (a named person there; `near` an area role), `post` (whoever holds a post with a power: never an office's name; `party`: prefer the player's party, or another), `rival`, `creditor`, `broker` (the town's power broker, as its character names them; a town's), `area` (one level down: `most_exposed` to a hazard, `least_pleased`, `worst_kept` (the upkeep domain's lowest condition), `most_worried` with a `concern` (where that worry ranks highest), `tightest` (the fewest empty homes)), `place` (of a kind, `near` an area), `workplace` (`of` a cast person: where their post sits), `plant` (a named plant in one of the states asked for: the furthest on in its review, then the most jobs; bound to its place), `works` (a closed works waiting for a firm: a closed plant whose place no open plant has taken, of an industry that reopens by investment, in the town gathered furthest toward it), `workings` (the works over whose old galleries the ground gives way: the most recently closed of the works dug into the ground that closed before play began, as the environment's `workings` reads them; bound to its place), `jurisdiction` (`parent`: the tier above; `sibling`: another town of the region, one with a works waiting first, for a town's arc), `suspect` (whoever signed for the money missing from the jurisdiction's accounts: the open case's signer, never the player). One run a template runs in a jurisdiction, and at most `director.arcs_active` that are not standing arcs. Places go by `rank` (`matter`, the default, or `crisis`): a run holds a place against a template only if it ranks as high, so a flood is never kept out by a zoning fight raised before it. A stage marked `aside` (a matter waiting on the world, as the favour's `reminder` waits for the creditor's call) holds no place while a run rests in it; it is never a turn or an exit (STAGED_ARCS correction 39; recorded as a proposed DEC-109 amendment). `stagger_days` ([least, most]) makes a template wait a keyed number of days after its `raise` first holds, so a calendar story does not begin on the same day in every world; a place quiet for `director.quiet_arc_turns` turns ends the wait at once. A raise that reads a standing worry (`concern`) and no event has that worry as its root on the spine (`Pressure::Worry`), so the Why panel names it. A role may be `optional`: beats and effects naming an empty role are skipped. `given` are conditions on the cast as bound (a flood that sent nobody from their home raises no arc). `tiers` lists where it may run, and every condition is checked against each: a local-only condition (`disaster`, `law_in_force`) keeps an arc local.
+- **Opportunities** (`"opportunity": true`; the director's power 3, a DEC-109 amendment proposed on 2026-12-02 and built): the weekly step never raises the template on its own. While its `raise` holds it waits (`ArcsState::waiting`), and the director brings it to a focus jurisdiction that has had no live story for `director.quiet_arc_turns` turns (logged `arc_opportunity`). An opportunity takes no `stagger_days` and is not a standing arc (validation). Use it for a story whose `raise` holds in most calm towns (the streets): as a matter it would crowd every year.
+- **Beats** (eight kinds, each on a system that exists):
   - `decision`: a dilemma, usually `arc_only: true`; the roles it shares with the arc are the run's (people and areas), and one it has alone (a bill) is cast as the decision opens, its triggers checked. `on` maps an option to a mark, a heat change and effects. A default at the deadline counts. The run asks; the director presents it (`weight`: `climax` for the turn's, which is the chapter's climax when the run leads). In a stage that ends on its clock the decision is due the day before, so leave a full turn between entering the stage and the clock (`clock_within_days` of 28 where turns are a fortnight).
   - `ask`: an ask template with `"from": ["arc"]`, offered from a cast person; the beat is done when the ask is kept.
   - `talk`: a `choice` in a conversation with a cast person (a talk hook): replies with conditions on `speaker`, `player`, the arc's roles and its marks; one that `agrees` does the beat.
   - `visit`: a verb at a cast place or on the streets of a cast neighbourhood. Its `verb_key` is a button: no arguments.
   - `press`: a headline the town's outlets may run. `heard`: an overheard line whose own conditions name the arc and the stage (`{ "type": "arc", "arc": …, "stages": […], "here": "<role>" }`). `move`: a cast person acts, a keyed weekly draw at `weight`, likelier for the bold and for someone who thinks little of the player.
+  - `exchange`: the turn played as a scene of a few rounds (a debate, a negotiation, a hearing, a public meeting; DEC-112). Its rounds, moves and audience are content in the arc and `exchange.jsonc`; design `docs/design/EXCHANGE_SCENES.md`; the zoning fight's meeting is the example.
   - A beat is offered while its stage lasts, its roles are cast and its `when` holds; `once` (default) means once a run; `relief` lowers heat when it is done.
-- **Effects** (`effects`, a stage's `enter`, an exit's): `opinion` (with a memory), `approval` (an area role), `favour`, `record`, `standing`, `recovery` (repairs in an area run `repair` times as fast for `months`), `displacement` (those still away leave for good), `budget` (a change voted into the jurisdiction's next budget: every line, or one `category`, × `factor` as the budget year turns), `treasury` (a lever on the jurisdiction's treasury: an asset sold, a bailout, or `recover`: part of what a thief an inquiry named took comes back), `inquiry` (an inquiry into the money missing from the jurisdiction's accounts: finance finds the case now if the audit has not, and reports weeks later whether it was taken), `expose` (the hidden fact of a `kind` about the person in `role` comes out as a story, aired `by` a role or the player; nothing if there is none), `plant_relief` (relief on the margin of the plant at a place role for `months`; the economy's review still decides), `close` (the place cast in `place` closes where it stands, as the day ends), `invest` (a firm's investment brought forward to the works waiting in the town of the role `at`, a place or a town cast as a jurisdiction: `share` of the smallest plant the town's class opens joins its investment pool, and the economy's monthly rule decides whether and what opens; what the town gave away for it is a law the arc's gates read), `awareness` (recognition of the player in an area role, by income class: being seen, or seen on the wrong side; the population applies it), `open` (a place of a registry kind opens in an area role, a place role's district or a town cast as a jurisdiction, as the day ends, unless the town has one of the kind open: a club given a ground), `learn`, `repay`, `heat` (the run's own). Each may be gated with `when` and `unless`. They are requests to the owning systems; an exit needs at least one, and at least three exits is the rule.
-- **Text** by kind: `arc-*` (a stage's story so far, an exit's ending: one or two sentences, present tense, a fact and a date), `headline-arc-*`, `visit-arc-*`, `outcome-arc-*`, `talk-arc-*`, `skip-item-arc-*` (a move), `legacy-arc-*`. Arguments: each role as `$<role>` (and a person's `$<role>_role` in what the view renders: stages, headlines, moves), `$place`, `$day` and `$month` (when it began), `$weeks`, `$clock_day`, and the arguments of the arc's `facts` (conditions evaluated for their arguments: `displaced` gives `$away`, `recovered` gives `$homes` and `$repaired`). Validation checks every key exists and uses only what the arc provides. Numbers arrive as strings: write so that 0 and 1 read, or make a condition (`given`, a beat's `when`) rule them out.
-- **Not yet.** `mandate_content::arcs::not_yet` lists what a template uses that the engine does not do yet (a `subject` cast, a clock read from the subject, `gov_approval`, `place_state`, any `requires`): such a template validates and is never raised. `inert` lists what is parsed for later tasks (`hidden`, `goals`, `teaches`, `sides`, `answers`, `opportunity`, `follow_up`, `legacy_key`).
+- **Effects** (`effects`, a stage's `enter`, an exit's): `opinion` (with a memory), `approval` (an area role), `favour`, `record`, `standing`, `recovery` (repairs in an area run `repair` times as fast for `months`), `displacement` (those still away leave for good), `budget` (a change voted into the jurisdiction's next budget: every line, or one `category`, × `factor` as the budget year turns), `treasury` (a lever on the jurisdiction's treasury: an asset sold, a bailout, or `recover`: part of what a thief an inquiry named took comes back), `inquiry` (an inquiry into the money missing from the jurisdiction's accounts: finance finds the case now if the audit has not, and reports weeks later whether it was taken), `expose` (the hidden fact of a `kind` about the person in `role` comes out as a story, aired `by` a role or the player; nothing if there is none), `plant_relief` (relief on the margin of the plant at a place role for `months`; the economy's review still decides), `close` (the place cast in `place` closes where it stands, as the day ends), `invest` (a firm's investment brought forward to the works waiting in the town of the role `at`, a place or a town cast as a jurisdiction: `share` of the smallest plant the town's class opens joins its investment pool, and the economy's monthly rule decides whether and what opens; what the town gave away for it is a law the arc's gates read), `awareness` (recognition of the player in an area role, by income class: being seen, or seen on the wrong side; the population applies it), `open` (a place of a registry kind opens in an area role, a place role's district or a town cast as a jurisdiction, as the day ends, unless the town has one of the kind open: a club given a ground), `learn`, `repay`, `call_in` (the role calls in a favour the player owes them on a bill a yes would cost the player: a yes repays it, a no breaks it), `table` (the role brings before the body the measure their values lean for most among those that would cost the player), `heat` (the run's own). Each may be gated with `when` and `unless`. They are requests to the owning systems; an exit needs at least one, and at least three exits is the rule.
+- **Text** by kind: `arc-*` (a stage's story so far, an exit's ending: one or two sentences, present tense, a fact and a date), `headline-arc-*`, `visit-arc-*`, `outcome-arc-*`, `talk-arc-*`, `skip-item-arc-*` (a move), `legacy-arc-*`. Arguments: each role as `$<role>` (and a person's `$<role>_role` in what the view renders: stages, headlines, moves), `$<role>_cast` (`yes` or `no`) for each optional role, so a line names an optional person only inside a select on it, with its own words for nobody ("Writing for Mandate", below), `$place`, `$day` and `$month` (when it began), `$weeks`, `$clock_day`, and the arguments of the arc's `facts` (conditions evaluated for their arguments: `displaced` gives `$away`, `recovered` gives `$homes` and `$repaired`). Validation checks every key exists and uses only what the arc provides. Counts arrive from the engine as strings of digits; the web passes them to Fluent as numbers ("Writing for fills", below), so a selector on them works, but a line must still read when the count is 0 or 1, or a condition (`given`, a beat's `when`) must rule that out.
+- **Not yet.** `mandate_content::arcs::not_yet` lists what a template uses that the engine does not do yet (a `subject` cast, a clock read from the subject, the `gov_approval` and `place_state` effects, any `requires`): such a template validates and is never raised. `inert` lists what is parsed for later tasks (`hidden`, `goals`, `teaches`, `sides` (read by the stand-ins only), `answers`, `follow_up`).
 - **The turn, clocks and standing arcs.** Mark the turn `climax: true`: a run records the first it enters, and when the run leads the chapter that is the chapter's climax. A clock is `days` from the stage's entry, `before_budget_year` ([least, most] days before the jurisdiction's budget year turns), or both (their overlap); `placed: true` makes it the director's, drawn inside the chapter's climax window where the range allows. `standing: "session"` or `"campaign"` marks an arc the calendar raises every chapter of that kind (the budget round, the rival): it runs beside the cap and leads when no material arc does. To give variants of a turn climax memory, branch to them with `arc_last_turn` (`budget_round.jsonc`).
 - **Conditions for the economy an arc reads** (tier-generic): `housing` (homes standing empty by stock within `min_vacancy`/`max_vacancy`, adults who moved in over the year by adults within `min_arrivals`/`max_arrivals`, and `min_outrun`, the households a year's arrivals make over the empty homes: `$vacancy`, `$empty`, `$arrivals`), `plant` (a named plant in one of the states asked for, with `slot` the plant at a place role: `$plant_key` and its name parts, `$jobs`, under notice the date), `investment` (the pool gathered toward a works waiting for a firm, as a share of the smallest plant the town's class opens, within `min`/`max`; with `slot`, in the town of a place role or of a town cast as a jurisdiction: `$invest_jobs`, `$invest_share`), `works_opened` (a works opened in the town cast as a jurisdiction in `slot` since the run was raised: `$opened_jobs`; it reads the run), `club` (a town's crowd: the adults who would come to a match, by the place registry's `club` kind's `attendance`, within `min_crowd`/`max_crowd` and as a share of its adults within `min_share`/`max_share`, with or without a `ground` of its own: `$crowd`, to the nearest ten, and `$crowd_share`). `plant` also gives `$founded` and, for a closed plant, `$closed_year`. The hazard `subsidence` (`disaster`, `area` `most_exposed`) is keyed to a town's extraction history, not its terrain: the ground over its works dug into the ground that closed before play began gives way (`economy.hazards.subsidence`, a keyed monthly draw: history alone decides whether), in the district over the most recently closed one; no law protects against it.
 - **Conditions for a body and its budget** (tier-generic): `case` (money missing from the jurisdiction's accounts, `finance::audit`: its latest open case, `found` by the audit or an inquiry, an `inquiry` called, the inquiry's `finding` (`pending`, `theft`, `error`), its share of a year's budget within `min`/`max`: `$missing` in thousands, `$missing_share`, `$found`, `$inquiry`, `$finding`), `hidden_fact` (a hidden fact of a `kind` about the person in `slot`, `is`, and `out`: a story broke from it; the truth, never the ledger: `$fact_key`), `budget_year` (days until the budget year turns), `budget_balance` (last year's balance over revenue: `$books`, `$gap`), `body_majority` (a party with more than half, or a `share`, of the posts that list a power), `body_support` (the share of the other holders of a power who would back the player: `$backers`, `$members`); and `last_race` (the player's last race, won or lost), `sponsors_bill` (a cast person has a bill the player can vote on).
 - **Scenes are on offer for a turn.** A stage holding a scene keeps its clock at least one turn's length (`tuning.turn_days` for the phase) from its entry, whatever its `days` say, so the player always has a turn to begin it; `content validate` warns (`exchange-window-short`) when a scene's clock range starts below the longest turn its tiers are played in.
 - **Check it.** `content validate` (the graph, the marks, the roles, the keys), then play it with the arc-test harness (`crates/mandate-testkit`): `only(&["arc.x"])` is the base pack with that arc alone, so no other arc reaches its tests and a new arc reaches no one else's; `world(&c, seed)`, `raised(&mut e, "arc.x")` (idle until live), `play(&mut e, "arc.x", Policy::BEST, turns)` and `meet(&mut e, "arc.x", Scene::Best)`, with the policies `PASSIVE`, `AWAY` (levers taken, the chair empty), `COLD` (no levers, the best line shown) and `BEST` (levers and the best line shown; the cautious stand-in's pick from the player's view), or `Scene::Lines(kinds)`; `exits(...)` plays one world under several policies. `arcs_zoning.rs` is the shortest worked example. What arcs do to each other (places, the lead, one scene a chapter) is tested once, in `mandate-worldgen/tests/director_arcs.rs`. `arcs::beats::offers(state, content)` lists what a player can do now as the command that does it.
+
+#### Worked example: the crossing
+
+The smallest arc that does the job: a matter with one stage, one turn and three exits. Parents near a school ask for a crossing while schools and health are among the town's three strongest worries. The drift edge (nobody acts: the clock runs out) ends it *ignored*; the levers are a visit (*heard*) and a talk with a member of the player's party who can carry a budget line if the room goes along (*painted*). Every role binds through live state and powers; nothing names an office. It is a file of its own in a pack's arcs folder (`arcs/crossing.jsonc`; not in the base pack):
+
+```jsonc
+// The crossing (EXTENDING, "Adding an arc": the worked example). Parents
+// near the school ask for a safe crossing while schools and health are among
+// the town's three strongest worries. Transitions read; beats write.
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.crossing", "title_key": "arc-crossing", "kind": "town_life", "themes": ["scheme"],
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [ { "type": "concern", "concern": "concern.schools_health", "top": 3 } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.schools_health" } },
+        { "id": "school", "cast": { "type": "place", "near": "hood", "kinds": ["school"] } },
+        { "id": "parent", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.resident", "occupation.teacher", "occupation.nurse"] } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_budget", "party": "same" } },
+      ],
+      "heat": { "start": 0.1 },
+      "stages": [
+        { "id": "petition", "key": "arc-crossing-petition", "climax": true, "rise": 0.01, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "watch", "type": "visit", "at": "school", "time": "half", "sets": "watched", "relief": 0.02,
+              "verb_key": "visit-arc-crossing-watch", "outcome_key": "outcome-arc-crossing-watch",
+              "effects": [ { "type": "opinion", "role": "parent", "delta": 3 } ] },
+            { "id": "line", "type": "talk", "with": "member",
+              "choice": { "label_key": "talk-arc-crossing-line", "say_key": "talk-arc-crossing-line-say",
+                "replies": [
+                  { "key": "talk-arc-crossing-line-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.01, "category": "infrastructure" } ] },
+                  { "key": "talk-arc-crossing-line-no" } ] } } ],
+          "next": [
+            { "to": "painted", "when": [ { "type": "arc_mark", "mark": "funded" } ] },
+            { "to": "heard", "when": [ { "type": "arc_mark", "mark": "watched" } ], "clock_within_days": 0 },
+            { "to": "ignored", "clock_within_days": 0 } ] },
+        { "id": "painted", "key": "arc-crossing-painted",
+          "exit": { "headline_key": "headline-arc-crossing-painted", "legacy_key": "legacy-arc-crossing-painted", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01 },
+            { "type": "opinion", "role": "parent", "delta": 5, "memory": "stood_with_me" } ] } },
+        { "id": "heard", "key": "arc-crossing-heard",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.004 },
+            { "type": "opinion", "role": "parent", "delta": 2 } ] } },
+        { "id": "ignored", "key": "arc-crossing-ignored",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01 },
+            { "type": "opinion", "role": "parent", "delta": -4, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+}
+```
+
+And its text, in the pack's `locale/en/` (here a file of its own). The optional member is named only inside a select on `$member_cast`:
+
+```text
+## The crossing (arc.crossing; EXTENDING's worked example). The member is
+## optional: `$member_cast`.
+arc-crossing = the crossing by { $school }
+arc-crossing-petition = Parents in { $hood } want a crossing outside { $school }. { $parent } has the names. { $member_cast ->
+        [yes] { $member } could put it in the budget.
+       *[no] Nobody in your party has a vote on the budget.
+    }
+arc-crossing-painted = There is money for a crossing outside { $school } in next year's budget.
+arc-crossing-heard = The crossing outside { $school } is not in the budget. The parents saw you came to look.
+arc-crossing-ignored = The crossing outside { $school } is not in the budget. Nobody came to look.
+headline-arc-crossing-painted = Crossing for { $hood } school in next year's budget
+legacy-arc-crossing-painted = Found money for a crossing outside { $school }.
+visit-arc-crossing-watch = Watch the road at home time
+outcome-arc-crossing-watch = You stood outside { $school } at home time with { $parent }. Three cars went through without slowing.
+talk-arc-crossing-line = Ask { $member } for a line for the crossing
+talk-arc-crossing-line-say = "A crossing outside { $school }. It's one line in the budget. Will you put it?"
+talk-arc-crossing-line-yes = "There are the votes. I'll put it if you second it."
+talk-arc-crossing-line-no = "I've counted. It won't carry this year."
+```
+
+**How it was tested** (2026-12-02, on a copy of the base pack with these two files added, `--content <dir>`):
+
+```text
+cargo run -p mandate-cli -- content validate                       # ok, the base pack's 5 warnings
+cargo run -p mandate-cli -- content doctor --seeds 0               # nothing about arc.crossing
+cargo run -p mandate-cli -- arcs grade --arc arc.crossing --seeds 8 --text
+```
+
+The grade: raised by itself in 7 of 8 worlds; the passive stand-in ends *ignored* every time, the engaged one *painted* (6 of 7) or *heard* (1); passive and engaged exits differ in 7 of 7; coverage 1.0. The first draft gave *heard* an opinion change alone, and the doctor warned (`arc-exit-flavour`: an exit needs a material effect), so it gained a small approval change. One report-only bar fails (*painted* takes over 0.7 of engaged runs), which is a tuning matter. A test in the repository then plays it with the harness above (`only(&["arc.crossing"])`, `raised`, `play` with `Policy::PASSIVE` and `Policy::BEST`), as `arcs_zoning.rs` does, and `arcs grade` checks it with every other template.
 
 ### Media, scandals, and the legal path (DEC-034, DEC-006)
 
@@ -443,12 +590,12 @@ Topics are in `content/base/conversations/topics.jsonc`, lines in `lines.jsonc`,
 
 ### Conditions (the one condition language, DEC-098 §5)
 
-Every condition content writes is one type, `Condition` (`mandate-content/src/condition.rs`): dilemma triggers, goal conditions, an arc's raise, edges and gates, policy unlocks, conversation topics, lines and voices, overheard lines, and visit verbs and their risk terms (asks and policy families will use it too). One evaluator decides it (`mandate_sim::condition::holds`) and one validator checks it (`condition::check`).
+Every condition content writes is one type, `Condition` (`mandate-content/src/condition.rs`): dilemma triggers, goal conditions, an arc's raise, edges and gates, policy unlocks, conversation topics, lines and voices, overheard lines, visit verbs and their risk terms, asks, policy-family triggers, and the town calendar (`ConditionUse` lists every use). One evaluator decides it (`mandate_sim::condition::holds`) and one validator checks it (`condition::check`).
 
 - **Where each variant is allowed** is a table: each use (`ConditionUse`) says what it binds (`provides`: a cast, a conversation's slots, the whole state, a place `here`, and whether it decides that something happens), and each variant says what it reads (`Condition::needs`). Validation refuses a variant where a need is not met, with the reason: `knows`, `player_knows` and `tells` where a condition decides whether something happens (DEC-091), a slot where none is bound, a conversation's reading (`voice`, `about`, `tells`, a speaker's worries) outside a conversation, a cast's bill outside a cast, the event log, routines or the clock (`plant_closure`, `present`, `day_part`) inside the simulation (dilemmas, goals, storylines), a place's reading (`dry`, `water: any`, `player_awareness`, `player_approval`, `shedding`, `present`, a worry `of: here`) where there is no place.
 - **Tiers (DEC-098):** each variant is tier-generic (the player, a person, the calendar, a conversation) or local-only (it reads a town's state). A local-only variant never holds for a region or the nation, and a non-local item (a regional policy template) may use tier-generic conditions only.
 - **Arguments:** each variant documents the Fluent arguments it gives when it holds (`Condition::provides`); validation checks a line's placeholders against them.
-- **Spellings:** `slot` and the older `role` are one field; `live_crisis` is a `crisis` without a `kind`. A worry is one condition: `{ "type": "concern", "concern": "concern.jobs", "top": 2 }` (measured, the town's priorities, default top 3) or `{ "type": "concern", "of": "speaker", "concerns": [...] }` (felt, default top 1), with `of` (`town`, `speaker`, `here`), `top` and `by` (`felt`, `measured`) to say it either way.
+- **Spellings:** `slot` and the older `role` are one field; `live_crisis` is a `crisis` without a `kind`. A worry is one condition: `{ "type": "concern", "concern": "concern.jobs", "top": 2 }` (measured, the town's priorities, default top 3) or `{ "type": "concern", "of": "speaker", "concerns": [...] }` (felt, default top 1), with `of` (`town`, `speaker`, `here`, `any_area`: among the `top` of at least one neighbourhood of the jurisdiction), `top` and `by` (`felt`, `measured`) to say it either way.
 
 | Variant | Tier | Allowed in |
 |---|---|---|
@@ -459,32 +606,33 @@ Every condition content writes is one type, `Condition` (`mandate-content/src/co
 | `is_broker`, `is_rival` | local | where slots are bound: dilemmas, goals, arcs, scenes, asks, conversations |
 | `day_part` | generic | outside the simulation's systems |
 | `phase`, `election_within`, `months_in_play`, `campaigning`, `office`, `holds_power`, `track`, `money`, `answered` (without `same_cast`), `sponsored_law` (without a slot) | generic | everywhere |
-| `occupation`, `trait`, `personality`, `goal`, `opinion`, `trust`, `remembers`, `favour`, `met`, `hidden_fact` | generic | where slots are bound |
+| `occupation`, `trait`, `personality`, `goal`, `opinion`, `trust`, `remembers`, `favour`, `bill_costs`, `met`, `familiar`, `sponsors_bill`, `hidden_fact` | generic | where slots are bound |
 | `party_line_against_ward`, `can_vote`, `answered` with `same_cast`, `sponsored_law` with a slot | generic | where a cast is bound: dilemmas, goals, arcs, scenes, asks |
 | `knows` | generic | framing only: scene variants, conversations, overheard lines |
 | `player_knows`, `tells` | generic | conversations only |
 | `voice`, `about`, `concern of: speaker` | generic | conversations only (`voice` not in a voice's own conditions) |
 | `arc` (a run of an arc is at one of these stages here) | generic | everywhere outside an arc's own conditions; with `here` (where a role of the run is), where there is a place |
-| `arc_mark`, `arc_scene`, `arc_heat`, `arc_days`, `displaced`, `recovered`, `works_opened`; `plant` and `investment` with a `slot` | generic | inside an arc only: its edges, its beats' and effects' gates, its `given` and `facts`, and the replies to its choice in a conversation |
-| `housing`, `plant`, `investment` (without a slot), `club`, `fiscal`, `case`, `budget_year`, `budget_balance`, `body_majority`, `body_support` | generic | everywhere |
+| `arc_mark`, `arc_scene`, `arc_heat`, `arc_days`, `arc_last_turn`, `displaced`, `recovered`, `works_opened`; `plant`, `investment` and `housing` with a `slot` | generic | inside an arc only: its edges, its beats' and effects' gates, its `given` and `facts`, and the replies to its choice in a conversation |
+| `housing` (`tightest`: read in the neighbourhood with the fewest empty homes), `plant`, `investment` (without a slot), `club`, `fiscal`, `case`, `budget_year`, `budget_balance`, `body_majority`, `body_support`, `last_race`, `proposal` | generic | everywhere |
+| `hood_concern`, `hood_hazard`, `sector_decline`, `place_open`, `place_closed` | local | policy-family triggers only (they name a family's slot) |
 | `disaster` with a `hazard` | local | as `disaster`; it reads the hazard's unrepaired damage, so a strike that damaged no home does not count |
 | `any` | its alternatives' | each alternative where it is allowed |
 
 #### Adding a condition
 
-One place for each part, all in two files:
+A new condition kind is code, in two crates and a test; content then uses it anywhere the table allows. Each step below names the place, and the worked example is `last_race` (the player's last decided race was won, or with `won: false` lost), a small tier-generic variant that is allowed everywhere. Search for `LastRace` to see every line it takes.
 
-1. **The variant**, with its fields and its doc comment naming the Fluent arguments it gives: `Condition` in `mandate-content/src/condition.rs`. Add its type tag to `Condition::key`.
-2. **Its tier flag:** `Condition::tier` (local-only if it reads a town's state).
-3. **Where it is allowed:** what it reads in `Condition::needs` (and, for a new kind of context, a field in `Provides` and the uses that provide it in `ConditionUse::provides`).
-4. **Its arguments:** `Condition::provides`.
-5. **Its validation:** an arm in `condition::fields` (real ids, sane ranges), and its slots in `Condition::slots` if it names one.
-6. **Its evaluation:** an arm in `mandate_sim::condition::holds` (`mandate-sim/src/condition.rs`), reading only through the context (`Ctx`: `at`, the cast or conversation, `here`, the whole state where there is one). Pure and deterministic: no stream draws; a chance is a keyed draw, as `sponsored_law`'s.
-7. **Its explanation:** an arm in `mandate_sim::explain::observe` (what the evaluator read, for display).
-8. **The doctor**, if it bounds a number or a discrete value (`doctor::cond_bound`, `cond_discrete`), names ids (`cond_refs`) or backs a worry (`cond_worries`).
-9. **Tests:** a probe in `crates/mandate-worldgen/tests/conditions.rs` (the test fails until every variant the schema lists is evaluated), and a refusal in `crates/mandate-content/tests/conditions.rs` if the table refuses it somewhere. Regenerate the schema (`content schema`).
+1. **The variant**, with its fields and a doc comment naming the Fluent arguments it gives: `Condition` in `crates/mandate-content/src/condition.rs`. `LastRace { #[serde(default = "yes")] won: bool }`. Add its type tag to `Condition::key` (`C::LastRace { .. } => "last_race"`).
+2. **Its tier:** `Condition::tier`. A variant that reads a town's state is `Local` (listed there); everything else falls through to `Generic`, as `last_race` does.
+3. **Where it is allowed:** what it reads, in `Condition::needs` (a slot, a cast, the whole state, a place `here`, a conversation, the ledger, an arc run). `last_race` reads none of these and needs nothing, so it is allowed everywhere. A new kind of context is a field in `Provides` and the uses that provide it in `ConditionUse::provides`.
+4. **Its arguments:** `Condition::provides` (`last_race` gives none). Name its slots in `Condition::slots` if it has any.
+5. **Its validation:** an arm in `condition::fields` (real ids, sane ranges). `last_race` has nothing to check and sits in the list of arms that do nothing.
+6. **Its evaluation:** an arm in `mandate_sim::condition::holds` (`crates/mandate-sim/src/condition.rs`), reading only through the context (`Ctx`: `at`, the cast or conversation, `here`, the whole state where there is one). Pure and deterministic: no stream draws (a chance is a keyed draw, as `sponsored_law`'s), and a state read through the views other code uses: `last_race` asks `v.player()` for the player and `characters::is_candidate` for a race under way, then reads the results. Keep the tier rule (DEC-098): key what belongs to a town, a region or the nation by `Jurisdiction`, and ask for the player's home, posts or focus, never `player.municipality`.
+7. **Its explanation:** an arm in the content workbench's explainer (`CondExplainer::observe` in `crates/mandate-sim/src/explain.rs`, behind the `explain` feature): what the evaluator read, for display. `last_race` shows nothing extra.
+8. **The doctor**, if it bounds a number or a discrete value (`cond_bound`, `cond_discrete` in `crates/mandate-cli/src/doctor/conditions.rs`), names ids (`cond_refs`, `doctor/references.rs`), backs a worry (`cond_worries`, `doctor/worry.rs`), or is a lever a player can push on in an arc's edges (`reads_lever`, `doctor/arcs.rs`, where `last_race` is listed).
+9. **Tests:** a probe in `crates/mandate-worldgen/tests/conditions.rs` that the condition holds exactly when the state says it should, and its type tag in that test's list of variants seen (the test fails until every variant the schema lists is evaluated); a refusal in `crates/mandate-content/tests/conditions.rs` if the table refuses it somewhere. Regenerate the schema (`cargo run -p mandate-cli -- content schema`) and commit `content/schemas/`.
 
-Conditions are content, not state: adding one needs no save change.
+Then run `scripts/check.sh affected` (clippy, the schema check, and the tests of the crates you changed). Conditions are content, not state: adding one needs no save change.
 
 ### Checking your content (the content workbench)
 
@@ -606,8 +754,26 @@ Every argument comes with a shape. Write the sentence around the shape.
 - **Memories** (`$subject`, `$subject_kind`, `$year`): every line that quotes one selects on `$subject_kind` (`bill`, `decision`, else none) and has a variant that leaves the subject out. A memory about nothing in particular must never read "over that business" or "pressed them on  and". On the character sheet `memory-…` is third person ("You stood with them…, 2020"); a speaker quoting one to the player's face uses `scene-quote-…`, first person, the year spoken, not bracketed.
 - **Labels** (tracks, goals, crises, storyline titles, support bands) are capitalised: after a colon only. "At stake: Health", "What Sofi Brook is after: Rallying the traders", not "Your Health is at stake".
 - **Headlines** (`headline-…`, and `$headline` in overheard lines) are third person, present tense, no full stop. A line that quotes one adds its own stop: "'{ $headline }.'".
-- **Numbers**: use a selector, `{ $n -> [one] a favour *[other] { $n } favours }`, never "1 days". Only `$n` arrives as a number; other counts are strings, so write around them ("{ $jobs } jobs gone" is fine; plural agreement on them is not).
+- **Numbers**: use a selector, `{ $n -> [one] a favour *[other] { $n } favours }`, never "1 days". The engine sends counts as strings of digits; the web passes every whole-number argument to Fluent as a number (`fluentArgs` in `web/src/i18n/fluent.ts`), so it is grouped for the locale ("16,857 jobs") and a plural selector works on it. Arguments that are labels made of digits are passed as text, unchanged: `year` and `*_year`, `seed`, `id` and `*_id`, `number`, `clock_*`, `date` ("2031", ward 1204). Money and signed or decimal figures arrive already formatted and pass as they are.
 - **Facts** (`$fact`) are noun phrases with their article ("a cash bribe").
+
+### Story text: the problem first
+
+Arc stages, exits, headlines, asks and dilemma situations tell the player what is going on in their town. Plain English, short sentences, the problem first (STYLE_BIBLE §1 to §3):
+
+- **The problem, then who wants what, then what it costs.** "Parents in { $hood } want a crossing outside { $school }. { $parent } has the names." Not "A road safety campaign has emerged in { $hood }."
+- **One fact a sentence, present tense, no jargon.** A crossing, a petition, a line in the budget; never "an intervention", "stakeholders", "funding mechanisms".
+- **Say what the engine knows, no more.** A stage's line is true whenever the run is in that stage, with any cast. An exit says what happened and who noticed; it adds no crowd, quote or number the engine did not produce (DEC-054: the engine sends facts and keys; every word is in the `.ftl`).
+- **Optional people: `$<role>_cast`.** An optional role may be empty, and is always empty when the player holds the post it would take. Every arc text that can name the person gets `$<role>_cast` (`yes` or `no`); name them only inside a select on it, with its own true words for nobody:
+
+  ```text
+  arc-crossing-petition = Parents in { $hood } want a crossing outside { $school }. { $parent } has the names. { $member_cast ->
+          [yes] { $member } could put it in the budget.
+         *[no] Nobody in your party has a vote on the budget.
+      }
+  ```
+
+  A talk beat's label may name the person it is with without a select: the beat is offered only when they are cast. The doctor flags an optional role named outside a select (`arc-role-uncast`) and a line that names an office or a body (`arc-names-office`): a post is named through `$<role>_role` or the constitution's words, and the business is "the vote", "the budget", never "the council".
 
 ### Stage directions and quotation
 
@@ -661,7 +827,7 @@ cargo run --release -p mandate-cli -- content doctor --corpus /tmp/corpus --seed
 cargo run --release -p mandate-cli -- content doctor --check-corpus /tmp/corpus   # re-check an existing corpus
 ```
 
-The text rules (`doctor.rs`, `text_problems`, `worry_checks`):
+The text rules (`crates/mandate-cli/src/doctor/`: `text_problems` in `text.rs`, `worry_checks` in `worry.rs`):
 
 - **`text-raw`**: a placeable or a missing key in the text (`{$policy}`, `⟦key⟧`).
 - **`text-empty-arg`**: an argument that came out empty: two spaces, a space before punctuation, empty brackets or quotes ("pressed them on  and got nowhere"). Only real fills show this, so it runs on the corpus.
@@ -686,7 +852,7 @@ Each of these is a closed enum by design, because new behaviour needs code. Addi
 
 | Extension point | Enum | Handler | Also update |
 |---|---|---|---|
-| Policy mechanism | `MechanismDef` (`mandate-content/src/types.rs`) | `policy::mods_for` and the domain model that reads the new modifier (finance reads `borrow` and `revenue`: `policy::borrow_share`, `policy::annual_revenue`) | Validation of its params (templates and `policy_family::validate`); `MechanismDef::param`, `sign`, `key`; the DEC-073 vector (`policy_family::tradeoff`) if it finances; the protocol's trade-off view if it is shown |
+| Policy mechanism | `MechanismDef` (`mandate-content/src/types/policy.rs`) | `policy::mods_for` and the domain model that reads the new modifier (finance reads `borrow` and `revenue`: `policy::borrow_share`, `policy::annual_revenue`) | Validation of its params (templates and `policy_family::validate`); `MechanismDef::param`, `sign`, `key`; the DEC-073 vector (`policy_family::tradeoff`) if it finances; the protocol's trade-off view if it is shown |
 | Family binding kind | `BindDef` (`mandate-content/src/policy_family.rs`) | `policy::families` (`Binder::bind_slot`, `binding_args`) | `BindDef::kind`, `refers`; `SlotKind`; `Bound`; validation (`bind_targets`); a test |
 | Family `pick` rule | `Pick` | `Binder::bind_slot` (its score) | Validation of which slot kinds may use it |
 | Sponsor price | `PriceDef` | `policy::drafting::adopt` | Validation (item 7); the preview's price view (F3) |
@@ -698,12 +864,12 @@ Each of these is a closed enum by design, because new behaviour needs code. Addi
 | Place kind worldgen generates | `world::PlaceKind` | Worldgen placement | A `places` entry (`places::registry_issues` checks that one exists); its web icon in `web/src/places/labels.ts`; the kind in `web/src/hub/testTowns.ts` so the town tests generate it. If the town layout changes with it, bump `LAYOUT_VERSION` (`web/src/hub/townLayout.ts`) and keep the old version callable, so a town in a saved run never rearranges (DEC-085) |
 | Place kind a run opens (a club's ground) | `world::PlaceKind` (never in worldgen's plan) | An effect that opens it (`Effect::PlaceOpen`, `World::open_place_once`; the arc effect `open`) | A `places` entry with a `layout` (an existing art kit until it has its own: the club's is the park lodge's); its web icon in `web/src/places/labels.ts` (else the generic pin) |
 | Hazard | `environment::HazardKind`, and `HazardKey` where content names it | Its roll and its fall in `environment::hazards` and `strike` (a keyed draw keeps every other strike where it was) | `cast::hazard_kind`; `HoodExposure::of`; protection in `policy` (or `HazardKey::protectable` false); `hazard-<kind>` and `hazard-text-<kind>` in English; the lab's planted hazard (`lab::runner`) |
-| Indicator (a measure of a town) | `Indicator` (`mandate-content/src/types.rs`) | `concerns::indicator` | `Indicator::ALL`; a test of its range. Concerns, crisis kinds, and (later) situational policies can then use it |
+| Indicator (a measure of a town) | `Indicator` (`mandate-content/src/types/concerns.rs`) | `concerns::indicator` | `Indicator::ALL`; a test of its range. Concerns, crisis kinds, and (later) situational policies can then use it |
 | Narrative cast or effect | `Cast`, `EffectDef` (`mandate-content/src/narrative.rs`) | `narrative::cast::candidates`, `narrative::resolve::apply_effect` | Validation in `narrative::validate`; `EffectDef::valence` (cost, benefit); the protocol's trade-off line (`protocol::narrative::preview`, `applied_line`); a test |
 | Condition (any use) | `Condition` (`mandate-content/src/condition.rs`) | `mandate_sim::condition::holds` | Its tier, needs, arguments and validation in `condition.rs`; `explain::observe`; a probe in the conditions test ("Adding a condition" above) |
 | Goal drive | `GoalDrive` | `characters::goals::refresh` (what it stores) and its reader in the NPC AI or council lean | Validation; a test that it changes the AI |
 | Director lever (exogenous) | `narrative::Chance` | The owning system that clamps it, logging `DirectorIntervention` | The spotlight-independence test; never an endogenous outcome |
-| Shady action | `actions::Action` (a variant), `SHADY_ACTIONS` (`mandate-content`) | `actions::shady` | `media.shady_actions` (payoff and hidden spec), `tuning.action_costs`, `PLACE_ACTIONS` (and `LATE_NIGHT_ACTIONS`, `LATE_ONLY_ACTIONS`), a place that offers it, `places::action_of`, the protocol `ActionDto` and the web `ActionForm` and routing |
+| Shady action | `actions::Action` (a variant), `SHADY_ACTIONS` (`mandate-content`) | `actions::misconduct::shady` | `media.shady_actions` (payoff and hidden spec), `tuning.action_costs`, `PLACE_ACTIONS` (and `LATE_NIGHT_ACTIONS`, `LATE_ONLY_ACTIONS`), a place that offers it, `places::action_of`, the protocol `ActionDto` and the web `ActionForm` and routing |
 | Discoverer | `mandate_content::Discoverer` | `media::exposure` (its access) | `media.discovery.access`; the scandal's breaking outlet in `media::open_scandal` |
 | Story source | `media::StorySource` | `media::candidates` (when it is news, and its weight) and `media::cover` | `media::audit_story` (it must trace to a fact), the protocol's `media::article` headline key, and a Fluent `headline-*` key |
 | Scandal or legal response | `ScandalResponseKind`, `LegalResponseKind` (`mandate-content`) | `media::respond`, `justice::respond` and `justice::charge_chance` | `media.responses` or `justice.responses`; the raised dilemma's options; the protocol's `effect-respond-*` / `effect-legal-*` lines; the bots' taste |
@@ -718,13 +884,13 @@ Rules for code changes:
 
 ## Save-format changes
 
-Current format: v13. Migrations exist from v9.
+Current format: v43 (`SAVE_FORMAT_VERSION` in `crates/mandate-save/src/lib.rs`; its doc comment says what each version added). Migrations exist from v9, one step per version.
 
-- If a serialised struct or enum changes shape, bump `SAVE_FORMAT_VERSION` (`mandate-save/src/lib.rs`) and update `EXPECTED` in `crates/mandate-save/tests/saves.rs`.
-- Until release, a bump may reject older development saves. After release, add a JSON-level step to `migrate` and a fixture save.
-- A purely additive field marked `#[serde(default)]` can keep the version.
+- If a serialised struct or enum changes shape, bump `SAVE_FORMAT_VERSION`, add a step to `migrate` (keyed by the version it starts from), and let `scripts/repin.sh` re-record `EXPECTED` in `crates/mandate-save/tests/saves.rs` (the version and the shape fingerprint). Say why in the commit message.
+- Before release (owner, 2026-11-24; AGENT_CONTEXT rule 9) a step is written when it is cheap: defaults, a rename, state regenerated from the seed or at the first month (v43's `hood_housing` carries nothing and splits an older town at its first month). When carrying an old save faithfully would cost real work, the step is left out and the save is refused with `migrate`'s clear message; the report says so. DEC-074 asks for migrations from M6 on; every bump so far has one.
+- A field added with `#[serde(default)]` and not written while empty (`skip_serializing_if`) keeps an older game's hash until it is used (`State::arcs`, `State::upkeep`, `FinanceState::cases`, `Favour::called`), and older saves load without a step, so it may keep the version (the comment on `EXPECTED` says when). The fingerprint is taken from a sample game, so a content or balance change can move it with no struct change: then, after checking the diff, only the hash is re-recorded. The practice since v38 is to bump for every new field and add a step that carries nothing.
 - Narrative state names templates (dilemmas, goals) but never needs them: `narrative::on_load` lapses decisions whose template was removed (v12); an arc run whose template or stage was removed ends at its next step with the exit `removed`.
 - Media and justice state (v13) name outlet templates and fact kinds but never need them; a save from before v13 gets its outlets on load (`media::on_load`) and starts with no scandals or cases. Hidden facts from before have no fate and never come out.
-- New registry-keyed state records its keys (as `sector_keys`, `attitude_keys`, `community_keys`, `concern_keys`, and `characters.crisis_keys` do), so that:
+- New registry-keyed state records its keys (as `sector_keys`, `industry_keys`, `market_keys`, `good_keys`, `attitude_keys`, `community_keys`, `concern_keys`, `characters.crisis_keys` and `policy.families.family_keys` do), so that:
   - `Engine::from_state` can remap the data by key;
   - `engine::missing_references` can refuse content that removed an entry the save needs.

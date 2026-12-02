@@ -42,6 +42,7 @@ const IGNORE = new Set([
   "corpus.jsonl", "corpus.md", "counts.json", "raw.jsonl", "bots.json",
   "/tmp/corpus", "/tmp/corpus/corpus.jsonl", "sw.js", "play/sw.js",
   "content.schema.json", // generated into content/schemas/ (checked by path there)
+  "arcs/crossing.jsonc", // EXTENDING's worked example arc, not in the base pack
 ]);
 
 const args = process.argv.slice(2);
