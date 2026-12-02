@@ -39,8 +39,11 @@ const SEED: u64 = 3;
 /// the 16 small worlds looks ahead; seed 72 is the first after them that
 /// does (two months on). Since audit fixes 4 and 7 (2026-12-02: the burn-in's
 /// elections moved) seed 72 drafts as play begins, and none of 70 to 266
-/// looks ahead; seed 267 does (two months on).
-const AHEAD: u64 = 267;
+/// looks ahead; seed 267 does (two months on). Since housing by
+/// neighbourhood (2026-12-02, DEC-116: the burn-in's towns moved) seed 267
+/// drafts as play begins, and none of 268 to 379 looks ahead; seed 380
+/// does (four months on).
+const AHEAD: u64 = 380;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.
