@@ -207,10 +207,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+      # Every case on the web package the app ships (names stripped), the
+      # long one on the Node build too; new games at both sizes over eight
+      # seeds, including 333 small (docs/development/progress/2026-12-02-wasm-parity.md).
+      # About a minute (TEST_STRATEGY, "Native = WASM parity").
       - name: Native = WASM parity (TEST-001)
-        run: |
-          NATIVE=$(cargo run -q --release -p mandate-cli -- run --seed 777 --size medium --turns 60 --hash-only)
-          node scripts/wasm-parity.mjs 777 60 "$NATIVE"
+        run: scripts/wasm-parity.sh
 
   web:
     runs-on: ubuntu-latest

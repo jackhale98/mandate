@@ -107,7 +107,7 @@ run_full() {
   cargo run -q --release -p mandate-cli -- content doctor --seeds 8 --years 2 >"$LOGS/content-doctor.log" 2>&1 \
     && echo "INFO content-doctor ok (report only)" || echo "INFO content-doctor has findings (report only, $LOGS/content-doctor.log)"
   if [[ -f web/src/engine/pkg/mandate_wasm.js && -f target/wasm-node/mandate_wasm.js ]]; then
-    sh_step wasm-parity 'N=$(cargo run -q --release -p mandate-cli -- run --seed 777 --size medium --turns 60 --hash-only) && node scripts/wasm-parity.mjs 777 60 "$N"'
+    sh_step wasm-parity scripts/wasm-parity.sh
   else
     echo "SKIP wasm-parity (build with scripts/build-wasm.sh first)"
   fi

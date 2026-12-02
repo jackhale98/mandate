@@ -86,14 +86,16 @@ Enforced by `clippy.toml` (`disallowed-types`, `disallowed-methods`) and by CI t
    - `Money` is `i64` minor units, with explicit rounding.
    - Population counts are integers, and people are conserved exactly (tested).
    - Continuous quantities are `f32` (most per-cohort and per-person values, to keep saves small) or `f64`, clamped where documented.
-   - Transcendentals (`exp`, `ln`, `powf`, trigonometry, `tanh`) go through `mandate_core::math` (`libm`); `mul_add` is disallowed.
+   - Transcendentals (`exp`, `ln`, `powf`, trigonometry, `tanh`) go through `mandate_core::math` (`libm`); `mul_add` is disallowed. Integer powers go through `mandate_core::math::powi` (fixed square-and-multiply order): `f64::powi` leaves its rounding to the platform and the optimiser. The lint covers the `f32` forms too (2026-12-02).
+   - Known gaps, not yet linted: `f32`/`f64` `max`/`min` may return either zero when given `+0.0` and `-0.0`, and NaN's sign bit is not fixed across targets (it shows in `total_cmp` and in hashes of saved floats). Neither has been seen to move a hash; `scripts/wasm-parity.sh` is the check (docs/development/progress/2026-12-02-wasm-parity.md).
    - JSON float round-trips are exact (`serde_json/float_roundtrip`), so save → load → continue matches.
 5. **RNG:** ChaCha (`rand_chacha`), keyed by the world seed.
    - **Named sequential streams:** worldgen, population, economy, environment, npc, elections, polling, director, dialogue, player, misc. Their states are saved.
    - **Keyed access** (`rng::keyed(seed, stream, parts)`) for order-independent draws: lazily updated Named characters, Ambient passers-by, the director, the global cycle, internal polls, scenario offsets. A view never advances a stream.
    - Hashing is a fixed portable function (BLAKE3), never `std::hash`.
+   - Nothing that keys a draw or reaches the state depends on the word size: the browser is 32-bit, native 64-bit (`usize::MAX as u64` differs; use `u64::MAX`).
 6. **IDs:** typed `u32` newtypes (`RegionId`, `MunicipalityId`, `NeighborhoodId`, `ConstituencyId`, `LinkId`, `PlaceId`, `PoliticianId`, `CharacterId`, `PartyId`, `PolicyInstanceId`, `EventId`, `DecisionId`, `ArcId`) from monotonic allocators, never reused. Content IDs are stable string keys (`policy.transit_frequency`).
-7. **CI checks:** the same seed and commands give the same state hash twice; native = WASM (Node) hash; save → load → continue equals an uninterrupted run (`mandate-cli determinism`, `scripts/wasm-parity.mjs`).
+7. **CI checks:** the same seed and commands give the same state hash twice; native = WASM hash, over new games at both sizes for eight seeds and two played runs, on the web package the app ships and on the Node build; save → load → continue equals an uninterrupted run (`mandate-cli determinism`, `scripts/wasm-parity.sh`).
 8. **Scope:** determinism is guaranteed within one (engine, content) version (DEC-074). A save loaded under updated rules continues under the new rules.
 9. **On the client:** the town layout (DEC-085) follows the same ideas in TypeScript: keyed seeded streams (`web/src/hub/rng.ts`), no `Math.random`, no clock, no functions that differ between JavaScript engines, and a layout version.
 

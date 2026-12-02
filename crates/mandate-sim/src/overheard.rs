@@ -152,7 +152,9 @@ fn draw(
                 .overheard
                 .iter()
                 .position(|d| d.id == l.id)
-                .unwrap_or(usize::MAX) as u64;
+                // Not `usize::MAX as u64`: a key must not hang on the word
+                // size (32 bits in the browser, 64 natively; DEC-041).
+                .map_or(u64::MAX, |i| i as u64);
             let mut rng = st.rng.keyed(
                 Stream::Dialogue,
                 &[

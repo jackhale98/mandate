@@ -43,6 +43,29 @@ pub fn floor(x: f64) -> f64 {
     libm::floor(x)
 }
 
+/// `x` to an integer power, by squaring and multiplying in a fixed order.
+/// `f64::powi` leaves its rounding unspecified ("may differ between
+/// platforms or Rust versions"; LLVM may fold it with the build machine's
+/// `pow`), so the engine uses this. The order is that of the runtime routine
+/// `powi` calls today (`__powidf2`), so results are those of before.
+#[inline]
+pub fn powi(x: f64, n: i32) -> f64 {
+    let mut base = x;
+    let mut e = n.unsigned_abs();
+    let mut acc = 1.0;
+    loop {
+        if e & 1 != 0 {
+            acc *= base;
+        }
+        e >>= 1;
+        if e == 0 {
+            break;
+        }
+        base *= base;
+    }
+    if n < 0 { 1.0 / acc } else { acc }
+}
+
 /// Round half away from zero (portable; avoids `f64::round` semantics drift).
 #[inline]
 pub fn round_half_away(x: f64) -> f64 {
@@ -115,5 +138,20 @@ mod tests {
         assert_eq!(round_half_away(-2.5), -3.0);
         assert_eq!(round_half_away(2.4999), 2.0);
         assert_eq!(clamp01(f64::NAN), 0.0);
+    }
+
+    /// The same bits as the runtime `powi` (exponent unknown at compile
+    /// time), so moving the engine onto `powi` moved no outcome.
+    #[test]
+    #[allow(clippy::disallowed_methods)]
+    fn powi_is_the_runtime_powi() {
+        use std::hint::black_box;
+        for &x in &[0.0, -0.0, 0.5, 0.85, 0.9, 1.1, -1.7, 3.0, 1e-3, 123.456] {
+            assert_eq!(powi(x, 2).to_bits(), (x * x).to_bits());
+            for n in -12..=40 {
+                let want = black_box(x).powi(black_box(n));
+                assert_eq!(powi(x, n).to_bits(), want.to_bits(), "{x}^{n}");
+            }
+        }
     }
 }

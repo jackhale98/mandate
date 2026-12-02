@@ -442,9 +442,10 @@ fn make_promise(
             && a.race != Some(race)
             && matches!(a.status, AskStatus::Kept { .. })
     });
-    let discount = p
-        .broken_discount
-        .powi(state.asks.broken_public_promises() as i32);
+    let discount = mandate_core::math::powi(
+        p.broken_discount,
+        state.asks.broken_public_promises() as i32,
+    );
     if !kept_before && persuade {
         for h in &hoods {
             let salience = match &option.concern {

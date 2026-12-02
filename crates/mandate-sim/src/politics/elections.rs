@@ -1584,7 +1584,8 @@ impl RaceCtx<'_> {
                 } else {
                     0.0
                 };
-                let wasted = v.strategic_weight * (1.0 - self.viability[k]).powi(2);
+                let wasted =
+                    v.strategic_weight * mandate_core::math::powi(1.0 - self.viability[k], 2);
                 aw * known
                     + if terms.party { partisan - wasted } else { 0.0 }
                     + if terms.record {
