@@ -309,6 +309,10 @@ export function Notebook({ panelRef }: { panelRef?: Ref<HTMLDivElement> }) {
   useEffect(() => () => useGame.getState().setFold("notebook-land", false), []);
 
   const body = () => {
+    // The Places tab is the text path to every place (DEC-051): the town's places are there from the start, so it
+    // does not wait for the notebook's own entries (they join it when they arrive). "Skip to Places" lands here and
+    // the next Tab must find a place.
+    if (pocket && !g && tab === "places" && q === null) return <PlaceList />;
     if (!g || !pocket) return <p className="muted small">…</p>;
     if (q !== null) return <SearchResults q={q} groups={g.groups} freshPeople={g.freshPeople} />;
     switch (tab) {
