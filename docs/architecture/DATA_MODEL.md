@@ -1,6 +1,6 @@
 # Mandate — Core Data Model
 
-**Status:** Describes the state on `claude/bold-brown-shyeug` as of 2026-12-02 (save format v43), derived from `crates/mandate-sim/src`. Field lists name the main fields, not every one; the Rust types are the source of truth. **Planned** marks entities that are decided but not built.
+**Status:** Describes the state on `claude/bold-brown-shyeug` as of 2026-12-02 (save format v44), derived from `crates/mandate-sim/src`. Field lists name the main fields, not every one; the Rust types are the source of truth. **Planned** marks entities that are decided but not built.
 **Conventions (DEC-041):**
 - Typed `u32` IDs, monotonic and never reused.
 - Content references use stable string keys (`ContentKey`, for example `sector.retail`).
@@ -159,7 +159,7 @@ Both run only while play is on (outlets exist), never in the history burn-in.
 
 | Entity | ID | Main fields |
 |---|---|---|
-| `ActState` | — | `directives` (the player's standing choices per lever, `Command::SetDirectives`), `records` (one `LegacyRecord` per act, the current one last: its `LegacyEntry`s with date, kind and source event; closed records never change, DEC-100), `ending` (the act's ending, once reached), the read cursor over the event log, `skip` (a time skip under way) and `last_skip` (its summary), `stepped_away` (the day the player ended the run by choice) |
+| `ActState` | — | `directives` (the player's standing choices per lever, `Command::SetDirectives`), `records` (one `LegacyRecord` per act, the current one last: its `LegacyEntry`s with date, kind and source event; closed records never change, DEC-100), `ending` (the act's ending, once reached), the read cursor over the event log, `skip` (a time skip under way) and `last_skip` (its summary), `stepped_away` (the day the player ended the run by choice), `hands` (the arc runs the player did a beat of, sorted, noted as the record reads each turn so a story's credit on the career card outlasts the log's four years of beats; absent while none, save v44) |
 
 ## 7. Engine
 
@@ -176,5 +176,5 @@ Both run only while play is on (outlets exist), never in the history burn-in.
 - The save payload is the JSON of `State` and the run log, DEFLATE-compressed, with a BLAKE3 hash in the metadata. Format version **43** (`SAVE_FORMAT_VERSION`; its doc comment says what each version added); a shape-fingerprint test (`crates/mandate-save/tests/saves.rs`) forces a bump on any change. A field added with `#[serde(default)]` and not written while empty (`arcs`, `upkeep`, `Treasury::voted`, `FinanceState::cases`) keeps an older game's hash unchanged until it is used.
 - Run metadata (`SaveMeta`): format version, `run_id`, `revision`, `parent_revision`, `device_id`, `saved_at`, engine version, content hash, protocol version, run mode (Ironman or Story), seed, simulation day, turn, payload hash.
 - Registry keys saved for remapping on load: `economy.sector_keys`, `economy.industry_keys`, `economy.market_keys` and `economy.good_keys` (the last two only grow), `population.attitude_keys`, `population.community_keys`, `population.concern_keys`, `politics.characters.crisis_keys`, `policy.families.family_keys`, and `meta.params.scenario`. How `Engine::from_state` uses them: OVERVIEW §6.
-- Migrations: one JSON step per version from v9 to v43 (`mandate_save::migrate`): from `v9 → v10` (scenario ids) to `v42 → v43` (housing by neighbourhood: nothing carried; an older town is split by its neighbourhoods' adults at its first month). Most later steps add a domain or a field with its default. A save older than v9 is refused with a clear message.
+- Migrations: one JSON step per version from v9 to v44 (`mandate_save::migrate`): from `v9 → v10` (scenario ids) to `v43 → v44` (the arc runs the player did a beat of: nothing carried; an older save credits the beats its log still keeps). Most later steps add a domain or a field with its default. A save older than v9 is refused with a clear message.
 - The web app's own run metadata (`RunRecord` in `web/src/persistence/`) sits beside the save bytes; the town layout version per run will be recorded there (DEC-085, **planned**).
