@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { colourCount, offPalette } from "../src/core/lint";
 import type { Indexed } from "../src/core/image";
-import { FALLBACK_CUES, FAULT_CUES, FLOOD_CUES, SINKHOLE_CUES } from "../art/mandate/faultCues";
+import { FALLBACK_CUES, FAULT_CUES, FLOOD_CUES, LAW_CUES, SINKHOLE_CUES, WORKS_STAGE_CUES } from "../art/mandate/faultCues";
 import { REPO_ROOT } from "../art/mandate/interiorsContent";
 import { jsoncToJson } from "../art/mandate/interiorsRecipes";
 import { buildPack } from "../art/mandate/pack";
@@ -101,5 +101,27 @@ describe("fault cues", () => {
         for (const b of list.slice(i + 1)) assert.ok(iou(shape(a), shape(b)) < 0.85, `${a} / ${b} silhouettes too alike (IoU ${iou(shape(a), shape(b)).toFixed(2)})`);
     // The hole and its works are bigger than a pothole: they read as more than a fault.
     for (const cue of ["sinkhole_open", "sinkhole_works"]) assert.ok(shape(cue).size > 2 * shape("pothole").size, cue);
+  });
+
+  it("draws the laws' marks, a works' stages told apart by shape", () => {
+    // Laws you can see in the street (M6 checklist, item 3): every cue the engine names is drawn, unlit, and listed with the rest.
+    const shape = (cue: string) => {
+      const p = pack.props[`cue_${cue}`]?.[0];
+      assert.ok(p, cue);
+      return silhouette(p.albedo, p.ax, p.ay);
+    };
+    for (const cue of LAW_CUES) {
+      assert.ok(FAULT_CUES.includes(cue), cue);
+      assert.equal(pack.props[`cue_${cue}`]?.some((p) => p.emissive !== null), false, `${cue} is not lit`);
+    }
+    for (const [i, a] of WORKS_STAGE_CUES.entries())
+      for (const b of WORKS_STAGE_CUES.slice(i + 1)) assert.ok(iou(shape(a), shape(b)) < 0.85, `${a} / ${b} silhouettes too alike (IoU ${iou(shape(a), shape(b)).toFixed(2)})`);
+    // Every law cue differs from every other, and from the fault cues that share its spots (a green's swings, a doorstep's flood marks).
+    const all = [...LAW_CUES, "swing_new", "swing_taped", ...FLOOD_CUES];
+    for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) assert.ok(iou(shape(a), shape(b)) < 0.85, `${a} / ${b}`);
+    // The engine's list (mandate-protocol `LAW_CUES`) names the same cues.
+    const engine = readFileSync(path.join(REPO_ROOT, "crates/mandate-protocol/src/law_marks.rs"), "utf8");
+    const named = [...engine.matchAll(/pub const CUE_[A-Z_]+: &str = "(law_[a-z_]+)";/g)].map((m) => m[1]);
+    assert.deepEqual([...named].sort(), [...LAW_CUES].sort());
   });
 });
