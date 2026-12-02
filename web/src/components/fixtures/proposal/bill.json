@@ -3,8 +3,8 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1765743.7123865793,
-  "expected_yes": 4.0,
+  "est_annual_cost": 1739111.1499675454,
+  "expected_yes": 6.0,
   "family": {
     "area": [],
     "args": {
@@ -36,7 +36,7 @@
     },
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.41000000000000003,
+      "budget_pct": 0.4,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1765743.7123865793,
+        "funded": 1739111.1499675454,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1765743.7123865793,
+        "needs": 1739111.1499675454,
         "paid_by": null,
-        "room": 17637103.15798866,
+        "room": 5191162.968266189,
         "unfunded": 0.0
       },
-      "yearly": 1765743.7123865793
+      "yearly": 1739111.1499675454
     },
     "groups": [
       {
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "undecided",
+    "lean": "sign",
     "office": {
       "at": {
         "id": 8,
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Silas Quill",
+  "sponsor_name": "Rosa Galloway",
   "status": "draft",
   "support": {
     "band": "popular",

@@ -14,7 +14,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -26,7 +26,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -41,7 +41,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -53,7 +53,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -68,7 +68,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -80,7 +80,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -93,7 +93,7 @@
     "chair_role_key": "occupation-editor",
     "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "20",
+    "day": "13",
     "hall": "Churchwood",
     "month_key": "month-9",
     "other": "Rolf Wareer",
@@ -105,7 +105,7 @@
     "second": "Ilse Leach",
     "town": "Norton",
     "ward": "Norton",
-    "weeks": "2",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
@@ -145,12 +145,12 @@
   },
   "days_left": 14,
   "other": {
-    "id": 755,
+    "id": 758,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -161,7 +161,7 @@
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -172,7 +172,7 @@
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true

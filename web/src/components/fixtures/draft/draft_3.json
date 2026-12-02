@@ -1,29 +1,35 @@
 {
   "openings": [
     {
-      "town": 5,
-      "town_name": "Rosiridge",
+      "town": 7,
+      "town_name": "Yarby",
       "town_class": "city",
-      "template": "arc.team",
-      "title_key": "arc-team",
+      "template": "arc.buyer",
+      "title_key": "arc-buyer",
       "args": {
-        "backers": "2",
-        "chair": "Quin Alderby",
-        "clock_day": "15",
+        "clock_day": "16",
         "clock_month_key": "month-2",
-        "crowd": "5320",
-        "crowd_share": "3",
+        "closed_year": "2009",
         "day": "2",
-        "fan": "Esme Wexlerson",
-        "hood": "Queensfield",
-        "member": "Tariq Reedwell",
-        "members": "8",
+        "founded": "1896",
+        "hood": "Bridge Cross",
+        "industry_key": "industry-metals",
+        "invest_jobs": "83",
+        "invest_share": "55",
+        "jobs": "2053",
+        "manager": "Ewan Dace",
         "month_key": "month-1",
-        "other": "Garton",
-        "pitch": "Queensfield",
-        "place": "Rosiridge",
-        "town": "Rosiridge",
+        "place": "Yarby",
+        "plant_key": "plant-name-family",
+        "product_key": "product-steel",
+        "ratepayer": "Jalen Prycewell",
+        "rival": "Wexaford",
+        "site": "Bridge Cross",
+        "stem": "Varga",
+        "steward": "Mirela Black",
+        "town": "Yarby",
         "weeks": "0",
+        "works_key": "works-steelworks",
         "year": "2020"
       },
       "live": false,
@@ -33,169 +39,78 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 5,
-          "name": "Rosiridge",
+          "id": 7,
+          "name": "Yarby",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 6,
+        "constituency_number": 8,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-team",
-      "standfirst_key": "pitch-team-standfirst",
+      "pitch_key": "pitch-buyer",
+      "standfirst_key": "pitch-buyer-standfirst",
       "paper": {
-        "id": 5,
+        "id": 7,
         "name_key": "outlet-local_paper",
-        "place": "The Rosiridge Ledger",
+        "place": "The Yarby Ledger",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "fan",
-          "id": 1582,
-          "name": "Esme Wexlerson",
-          "role_key": "occupation-shop_steward"
+          "role": "steward",
+          "id": 1282,
+          "name": "Mirela Black",
+          "role_key": "occupation-union_steward"
         },
         {
-          "role": "chair",
-          "id": 1270,
-          "name": "Quin Alderby",
-          "role_key": "occupation-business_leader"
+          "role": "manager",
+          "id": 1283,
+          "name": "Ewan Dace",
+          "role_key": "occupation-plant_manager"
         },
         {
-          "role": "member",
-          "id": 66,
-          "name": "Tariq Reedwell",
-          "role_key": "role-councillor"
+          "role": "ratepayer",
+          "id": 1276,
+          "name": "Jalen Prycewell",
+          "role_key": "occupation-shopkeeper"
         }
       ],
       "tag": {
-        "template": "arc.team",
-        "matter": "sector.manufacturing",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 95
-      },
-      "picture_caption_key": "pitch-team-picture"
-    },
-    {
-      "town": 4,
-      "town_name": "Fenaton",
-      "town_class": "city",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "6",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "5",
-        "day": "1",
-        "debt": "0",
-        "hood": "Southtown",
-        "laws": "3",
-        "member": "Dorian Kader",
-        "members": "8",
-        "month_key": "month-1",
-        "place": "Fenaton",
-        "proposer": "Frida Hartby",
-        "rate": "3",
-        "regular": "Valen Janssenson",
-        "site": "Southtown",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Fenaton",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 4,
-          "name": "Fenaton",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 7,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 4,
-        "name_key": "outlet-local_paper",
-        "place": "The Fenaton Courier",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1254,
-          "name": "Valen Janssenson",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "member",
-          "id": 54,
-          "name": "Dorian Kader",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 919,
-          "name": "Frida Hartby",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
+        "template": "arc.buyer",
         "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 77
+        "id": 131
       },
-      "picture_caption_key": "pitch-institution-picture"
+      "picture_caption_key": "pitch-buyer-picture"
     },
     {
-      "town": 1,
-      "town_name": "Pellenwick",
-      "town_class": "city",
-      "template": "arc.water",
-      "title_key": "arc-water",
+      "town": 24,
+      "town_name": "Quarroport",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
       "args": {
-        "clock_day": "8",
+        "clock_day": "11",
         "clock_month_key": "month-2",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "day": "1",
-        "doctor": "Abel Wexler",
-        "founded": "1978",
-        "hood": "Lowerrow",
-        "industry_key": "industry-food_processing",
-        "jobs": "17282",
-        "manager": "Una Rasku",
-        "month_key": "month-10",
-        "place": "Pellenwick",
-        "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Lowerrow",
-        "stem": "Albion",
-        "steward": "Edda Wareson",
-        "town": "Pellenwick",
-        "weeks": "65",
-        "works_key": "works-flour_mill",
-        "year": "2018"
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Kerstin Stoneer",
+        "hall": "Crossvale",
+        "hood": "Newvale",
+        "member": "Elio Warewood",
+        "month_key": "month-1",
+        "neighbour": "Tariq Quint",
+        "organiser": "Rafe Kempley",
+        "place": "Quarroport",
+        "town": "Quarroport",
+        "weeks": "0",
+        "year": "2020"
       },
       "live": false,
       "post": {
@@ -204,54 +119,142 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 1,
-          "name": "Pellenwick",
+          "id": 24,
+          "name": "Quarroport",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 11,
+        "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-water",
-      "standfirst_key": "pitch-water-standfirst",
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 1,
+        "id": 24,
         "name_key": "outlet-local_paper",
-        "place": "The Pellenwick Courier",
+        "place": "The Quarroport Courier",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
-          "role": "doctor",
-          "id": 1548,
-          "name": "Abel Wexler",
-          "role_key": "occupation-gp"
+          "role": "developer",
+          "id": 1473,
+          "name": "Kerstin Stoneer",
+          "role_key": "occupation-business_leader"
         },
         {
-          "role": "manager",
-          "id": 1227,
-          "name": "Una Rasku",
-          "role_key": "occupation-plant_manager"
+          "role": "organiser",
+          "id": 1470,
+          "name": "Rafe Kempley",
+          "role_key": "occupation-teacher"
         },
         {
-          "role": "steward",
-          "id": 1550,
-          "name": "Edda Wareson",
-          "role_key": "occupation-shop_steward"
+          "role": "neighbour",
+          "id": 1469,
+          "name": "Tariq Quint",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 1168,
+          "name": "Elio Warewood",
+          "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.water",
-        "matter": "sector.manufacturing",
+        "template": "arc.zoning",
+        "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 189
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
+      "town": 18,
+      "town_name": "Gariwick",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "4",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1870",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Ulric Tull",
+        "members": "4",
+        "month_key": "month-1",
+        "other": "Wexfield",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 18,
+          "name": "Gariwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
+      "paper": {
+        "id": 18,
+        "name_key": "outlet-local_paper",
+        "place": "The Gariwick Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "fan",
+          "id": 1399,
+          "name": "Selma Ever",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "chair",
+          "id": 1405,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "member",
+          "id": 165,
+          "name": "Ulric Tull",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.team",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 33
+        "id": 293
       },
-      "picture_caption_key": "pitch-water-picture"
+      "picture_caption_key": "pitch-team-picture"
     }
   ],
   "months_ahead": 0,

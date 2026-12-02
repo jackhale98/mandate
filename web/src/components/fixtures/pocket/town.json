@@ -30,17 +30,17 @@
       {
         "id": "concern.recovery",
         "name_key": "concern-recovery",
-        "weight": 0.5
+        "weight": 0.6000000000000001
       },
       {
-        "id": "concern.upkeep",
-        "name_key": "concern-upkeep",
-        "weight": 0.4
+        "id": "concern.development",
+        "name_key": "concern-development",
+        "weight": 0.5
       },
       {
         "id": "concern.housing",
         "name_key": "concern-housing",
-        "weight": 0.30000000000000004
+        "weight": 0.5
       }
     ],
     "priorities_knowledge": {
@@ -53,21 +53,21 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1236,
+      "id": 1223,
       "level": "heard",
-      "name": "Tam Pikeby",
-      "role_key": "occupation-diner_owner",
+      "name": "Selma Rookley",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
     "rival_plan": null
   },
-  "home_neighborhood": 86,
+  "home_neighborhood": 103,
   "location": {
-    "place": 99,
+    "place": 139,
     "type": "place"
   },
-  "municipality": "Pelldale",
+  "municipality": "Halobridge",
   "neighborhoods": [
     {
       "concern_knowledge": {
@@ -77,23 +77,15 @@
         "stale": false
       },
       "doors": 60,
-      "id": 81,
+      "id": 100,
       "in_ward": false,
       "is_home": false,
       "kind": "core",
-      "name": "Pelldale",
+      "name": "Halobridge",
       "name_args": {
-        "centre_town": "Pelldale"
+        "centre_town": "Halobridge"
       },
       "name_key": "ui-hood-centre",
-      "note": {
-        "args": {
-          "centre_town": "Pelldale",
-          "hood": "Pelldale",
-          "hood_key": "ui-hood-centre"
-        },
-        "key": "know-hood-worries"
-      },
       "spots": [
         {
           "actions": [
@@ -105,16 +97,318 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 81,
+              "neighborhood": 100,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 81,
+            "neighborhood": 100,
             "neighborhood_args": {
-              "centre_town": "Pelldale"
+              "centre_town": "Halobridge"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 2,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "draft",
+            "file",
+            "withdraw",
+            "casework"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "town_hall",
+            "location": {
+              "place": 132,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 3,
+          "services": [
+            "town_data_detailed",
+            "budget_papers"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor",
+            "introduce",
+            "amend",
+            "vote",
+            "withdraw"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "council_chamber",
+            "location": {
+              "place": 133,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 4,
+          "services": [
+            "whip_exact"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "dip_funds"
+          ],
+          "here": false,
+          "late_night": [
+            "fundraise"
+          ],
+          "location": {
+            "kind_key": "party_office",
+            "location": {
+              "place": 134,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 5,
+          "services": [
+            "internal_polls"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [
+            "lobby",
+            "trade_favor",
+            "take_bribe"
+          ],
+          "location": {
+            "kind_key": "diner",
+            "location": {
+              "place": 135,
+              "type": "place"
+            },
+            "name": "Rolf's",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 6,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "market",
+            "location": {
+              "place": 136,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 7,
+          "services": [
+            "overheard"
+          ],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "clinic",
+            "location": {
+              "place": 138,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 8,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "park",
+            "location": {
+              "place": 140,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 9,
+          "services": [],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [
+            "press",
+            "advertise",
+            "leak_file"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "news_office",
+            "location": {
+              "place": 141,
+              "type": "place"
+            },
+            "name": "The Halobridge Herald",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 10,
+          "services": [
+            "newspaper"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "business_association",
+            "location": {
+              "place": 142,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          },
+          "now": [],
+          "rank": 11,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 1
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 101,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "waterfront",
+      "name": "Orchardfield",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 101,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Orchardfield"
           },
           "now": [
             {
@@ -135,13 +429,13 @@
               "title": {
                 "args": {
                   "crisis_key": "crisis-disaster_recovery",
-                  "hood": "Pelldale",
-                  "official": "Bettina Haddad",
+                  "hood": "Orchardfield",
+                  "official": "Nadia Gallowaywood",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Petrovley",
-                  "organiser_role_key": "occupation-organiser",
-                  "player": "Damaris Abbot",
-                  "town": "Pelldale"
+                  "organiser": "Sana Vargawell",
+                  "organiser_role_key": "occupation-shopkeeper",
+                  "player": "Oona Harrow",
+                  "town": "Halobridge"
                 },
                 "key": "dilemma-flood-money"
               }
@@ -150,29 +444,253 @@
           "rank": 0,
           "services": [],
           "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 4
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 102,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "industrial",
+      "name": "Abbey Green",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 102,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Abbey Green"
+          },
+          "now": [],
+          "rank": 12,
+          "services": [],
+          "verbs": []
         },
         {
           "actions": [
-            "draft",
-            "file",
-            "withdraw",
-            "casework"
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 143,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Abbey Green"
+          },
+          "now": [],
+          "rank": 13,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 144,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Abbey Green"
+          },
+          "now": [],
+          "rank": 14,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 5
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "known",
+        "stale": false
+      },
+      "doors": 49,
+      "id": 103,
+      "in_ward": true,
+      "is_home": true,
+      "kind": "rural",
+      "name": "Wharfvale",
+      "spots": [
+        {
+          "actions": [
+            "rest"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "home",
+            "location": {
+              "type": "home"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Wharfvale"
+          },
+          "now": [],
+          "rank": 15,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 103,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Wharfvale"
+          },
+          "now": [],
+          "rank": 16,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "mine",
+            "location": {
+              "place": 145,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Wharfvale"
+          },
+          "now": [],
+          "rank": 17,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": "concern-environment",
+      "ward_number": 6
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "heard",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 104,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Bridgegate",
+      "spots": [
+        {
+          "actions": [
+            "canvass"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 104,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 104,
+            "neighborhood_name": "Bridgegate"
+          },
+          "now": [],
+          "rank": 18,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "school",
+            "location": {
+              "place": 137,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 104,
+            "neighborhood_name": "Bridgegate"
+          },
+          "now": [],
+          "rank": 19,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [
+            "town_hall"
           ],
           "here": true,
           "late_night": [],
           "location": {
-            "kind_key": "town_hall",
+            "kind_key": "community_centre",
             "location": {
-              "place": 99,
+              "place": 139,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
+            "neighborhood": 104,
+            "neighborhood_name": "Bridgegate"
           },
           "now": [
             {
@@ -180,11 +698,11 @@
               "args": {},
               "ask": null,
               "bill": null,
-              "days_left": 23,
+              "days_left": 20,
               "decision": null,
               "due": {
-                "day": 7,
-                "day_number": 737365,
+                "day": 4,
+                "day_number": 737362,
                 "month": 3,
                 "year": 2020
               },
@@ -192,24 +710,24 @@
               "kind": "arc",
               "title": {
                 "args": {
-                  "above": "Meravale",
-                  "away": "691",
-                  "clock_day": "7",
+                  "above": "Loreshire",
+                  "away": "370",
+                  "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
-                  "hall": "Pelldale",
-                  "homes": "553",
-                  "hood": "Pelldale",
+                  "hall": "Bridgegate",
+                  "homes": "266",
+                  "hood": "Orchardfield",
                   "month_key": "month-2",
-                  "official": "Bettina Haddad",
+                  "official": "Nadia Gallowaywood",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Petrovley",
-                  "organiser_role_key": "occupation-organiser",
-                  "place": "Pelldale",
-                  "player": "Damaris Abbot",
+                  "organiser": "Sana Vargawell",
+                  "organiser_role_key": "occupation-shopkeeper",
+                  "place": "Halobridge",
+                  "player": "Oona Harrow",
                   "repaired": "0",
-                  "town": "Pelldale",
+                  "town": "Halobridge",
                   "weeks": "1",
                   "year": "2020"
                 },
@@ -230,273 +748,14 @@
             }
           ],
           "rank": 1,
-          "services": [
-            "town_data_detailed",
-            "budget_papers"
-          ],
+          "services": [],
           "verbs": [
             "visit-arc-flood-box"
           ]
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor",
-            "introduce",
-            "amend",
-            "vote",
-            "withdraw"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "council_chamber",
-            "location": {
-              "place": 100,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 2,
-          "services": [
-            "whip_exact"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "dip_funds"
-          ],
-          "here": false,
-          "late_night": [
-            "fundraise"
-          ],
-          "location": {
-            "kind_key": "party_office",
-            "location": {
-              "place": 101,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 3,
-          "services": [
-            "internal_polls"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [
-            "lobby",
-            "trade_favor",
-            "take_bribe"
-          ],
-          "location": {
-            "kind_key": "diner",
-            "location": {
-              "place": 102,
-              "type": "place"
-            },
-            "name": "Anders's",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 4,
-          "services": [
-            "overheard"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "market",
-            "location": {
-              "place": 103,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 5,
-          "services": [
-            "overheard"
-          ],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "clinic",
-            "location": {
-              "place": 105,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 6,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "park",
-            "location": {
-              "place": 107,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 7,
-          "services": [],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [
-            "press",
-            "advertise",
-            "leak_file"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "news_office",
-            "location": {
-              "place": 108,
-              "type": "place"
-            },
-            "name": "The Pelldale Herald",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 8,
-          "services": [
-            "newspaper"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "business_association",
-            "location": {
-              "place": 109,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 9,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "regional_assembly",
-            "location": {
-              "place": 113,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 10,
-          "services": [],
-          "verbs": [
-            "verb-public_gallery"
-          ]
         }
       ],
-      "top_concern_key": null,
-      "ward_number": 1
+      "top_concern_key": "concern-development",
+      "ward_number": 2
     },
     {
       "concern_knowledge": {
@@ -506,409 +765,37 @@
         "stale": false
       },
       "doors": 60,
-      "id": 82,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "waterfront",
-      "name": "Upperend",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 82,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 82,
-            "neighborhood_name": "Upperend"
-          },
-          "now": [],
-          "rank": 11,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 5
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 83,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "industrial",
-      "name": "Westheath",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 83,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 12,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "union_hall",
-            "location": {
-              "place": 110,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 13,
-          "services": [
-            "overheard"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "factory",
-            "location": {
-              "place": 111,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 14,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 7
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 84,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Orchardheath",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 84,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 84,
-            "neighborhood_name": "Orchardheath"
-          },
-          "now": [],
-          "rank": 15,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "mine",
-            "location": {
-              "place": 112,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 84,
-            "neighborhood_name": "Orchardheath"
-          },
-          "now": [],
-          "rank": 16,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 7
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 85,
+      "id": 105,
       "in_ward": false,
       "is_home": false,
       "kind": "suburb",
-      "name": "Abbeyvale",
+      "name": "Churchfield",
       "spots": [
         {
           "actions": [
-            "canvass"
+            "canvass",
+            "town_hall"
           ],
           "here": false,
           "late_night": [],
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 85,
+              "neighborhood": 105,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
+            "neighborhood": 105,
+            "neighborhood_name": "Churchfield"
           },
           "now": [],
-          "rank": 17,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "school",
-            "location": {
-              "place": 104,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
-          },
-          "now": [],
-          "rank": 18,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "community_centre",
-            "location": {
-              "place": 106,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
-          },
-          "now": [],
-          "rank": 19,
+          "rank": 20,
           "services": [],
           "verbs": []
         }
       ],
       "top_concern_key": null,
       "ward_number": 3
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "known",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 86,
-      "in_ward": true,
-      "is_home": true,
-      "kind": "suburb",
-      "name": "Northtown",
-      "spots": [
-        {
-          "actions": [
-            "rest"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "home",
-            "location": {
-              "type": "home"
-            },
-            "name": "",
-            "neighborhood": 86,
-            "neighborhood_name": "Northtown"
-          },
-          "now": [],
-          "rank": 20,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 86,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 86,
-            "neighborhood_name": "Northtown"
-          },
-          "now": [],
-          "rank": 21,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": "concern-upkeep",
-      "ward_number": 4
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 87,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Lowergate",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 87,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 87,
-            "neighborhood_name": "Lowergate"
-          },
-          "now": [],
-          "rank": 22,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 6
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 88,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Upperlands",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 88,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 88,
-            "neighborhood_name": "Upperlands"
-          },
-          "now": [],
-          "rank": 23,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 2
     }
   ]
 }

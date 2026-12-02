@@ -25,12 +25,12 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1309,
+          "id": 1298,
           "ambient_slot": null,
-          "name": "Wilma Hale",
-          "role_key": "occupation-business_leader",
+          "name": "",
+          "role_key": "occupation-party_chair",
           "tier": "principal",
-          "level": "known",
+          "level": "unknown",
           "rumoured": false,
           "can_talk": true,
           "has_news": false
@@ -63,18 +63,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1309,
-        "ambient_slot": null,
-        "name": "Wilma Hale",
-        "role_key": "occupation-business_leader",
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1303,
+        "id": 1298,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -85,7 +74,18 @@
         "has_news": false
       },
       {
-        "id": 1311,
+        "id": 1304,
+        "ambient_slot": null,
+        "name": "Wilma Hale",
+        "role_key": "occupation-business_leader",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1306,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -96,7 +96,7 @@
         "has_news": false
       },
       {
-        "id": 1312,
+        "id": 1307,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -107,7 +107,7 @@
         "has_news": false
       },
       {
-        "id": 1313,
+        "id": 1308,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -119,8 +119,8 @@
       }
     ],
     "here_as": [
-      "presiding",
       "visitor",
+      "presiding",
       "visitor",
       "visitor",
       "visitor"
@@ -829,7 +829,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1601,
+        "id": 1596,
         "ambient_slot": null,
         "name": "Nell Yates",
         "role_key": "occupation-gp",
@@ -1470,7 +1470,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1306,
+        "id": 1301,
         "ambient_slot": null,
         "name": "Ivo Tamsin",
         "role_key": "occupation-teacher",
@@ -1481,7 +1481,7 @@
         "has_news": false
       },
       {
-        "id": 1600,
+        "id": 1595,
         "ambient_slot": null,
         "name": "Benno Nash",
         "role_key": "occupation-head_teacher",
@@ -2298,11 +2298,11 @@
       "town": "Mireenwick",
       "status": "short_time",
       "status_key": "plant-status-short_time",
-      "month": 12,
+      "month": 11,
       "year": 2019,
       "why_key": "plant-why-competitiveness",
       "upstream_key": null,
-      "jobs_about": 400
+      "jobs_about": 390
     },
     "actions": [],
     "services": [],
@@ -2335,7 +2335,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.065964819074505
+        "risk": 0.10554867867826342
       }
     ],
     "town_data": null,
@@ -2345,7 +2345,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1311,
+        "id": 1306,
         "ambient_slot": null,
         "name": "Jasper Garrow",
         "role_key": "occupation-plant_manager",
@@ -2354,10 +2354,22 @@
         "rumoured": false,
         "can_talk": true,
         "has_news": false
+      },
+      {
+        "id": 1598,
+        "ambient_slot": null,
+        "name": "Goran Kader",
+        "role_key": "occupation-shop_steward",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
       }
     ],
     "here_as": [
-      "presiding"
+      "presiding",
+      "works"
     ],
     "interior": {
       "also": [

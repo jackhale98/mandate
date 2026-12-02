@@ -175,6 +175,8 @@ How to read it. Win rates come from 12 seeds, so a ±8-point change is one seed 
 - **No single parameter quietly decides everything** (`dominant`: none). The vote's noise terms together do.
 - **No effect after the start:** `tech_growth`, `manufacturing_trend` and `construction_lag_months` change nothing when patched at month 0, because they are read only when the world is generated (into `national.tech_growth`, the trend and the pipeline's length); a balance patch to them reaches no running game. `partisan_discount` has no effect at all (also topic 8); `turnout.standalone` has none because the base constitution's local elections are concurrent; `player_approval_weight` has none here because the player is idle (it matters for bots: see the bots' own grid runs).
 
+**After fixes 4 and 7 (2026-12-02).** `partisan_discount` is a live term since fix 1 removed the record's hidden × 0.1 (switched off: 1,057 of 5,313 races go another way in ten years, re-election −2.1 points; topic 8). See "After fixes 4 and 7" below.
+
 ## 4. Towns diverging
 
 `cargo run --release -p mandate-cli -- audit diverge --seeds 4` (six worlds × 4 seeds × 30 years; spread across a world's towns, averaged over worlds).
@@ -192,6 +194,8 @@ Rank persistence from year 0 to 30 (Spearman): population 0.97, knowledge share 
 **Verdict: weak.** Economies stay distinct and keep their identity (industry mix 0.98 of its start, wage spread up 40%; towns' unemployment ranks reshuffle, which is healthy). Politics converge: the attitude spread between towns falls by a third and the share of towns not run by the dominant party falls from 39% to 16%. The rent spread is the runaway of topic 6, not character.
 
 **What would fix it.** Migrants carry attitudes (they do) but settle by adult count everywhere; sorting by neighbourhood and town character would keep places distinct. Party ID's governing credit (`party_id.governing_credit`) compounds the incumbent party's attachment; a counterweight (time-for-a-change, scandal fatigue, challenger quality from the record) would stop the lock (topic 6).
+
+**After fixes 4 and 7 (2026-12-02).** The counterweights are built (time for a change, a credible challenger, credit judged against the nation's approval). Same command, today's tree before and after: towns not run by the nation's top party fall from 0.43 to 0.12 over 30 years before, from 0.40 to 0.15 after; the attitude spread between towns still halves (0.072 → 0.033). The town's executive changes party more often (topic 6), but the nation still converges on one party: that is the attitudes' convergence, which these fixes do not touch.
 
 ## 5. Player leverage
 
@@ -242,6 +246,8 @@ A single run shows the rent runaway: `cargo run --release -p mandate-cli -- lab 
 **Cause.** `economy/housing.rs::step`: rent grows by `gap × 0.12 + inflation/12` a month while vacancy is below target, with no ceiling from incomes; vacancy is clamped at −5%, so a short town compounds at about 1.3% a month forever. Private starts depend only on price over build cost (`clamp(1 + (profit − 1/0.85) × 4, 0, 3)`), and build cost tracks the price level; where prices lag, starts are zero and stay zero. Households leave too slowly (migration's rent-burden response is −0.001% per point).
 
 **What would fix it.** Cap rent growth by affordability (rent burden pulls rent back, households double up or leave); let starts respond to vacancy and rent, not only to price over cost; a much stronger rent-burden push in migration; a sweep band on median real rent growth and on the rent-burden maximum. For parties: see topic 4.
+
+**After fixes 4 and 7 (2026-12-02).** `stuck --seeds 16` (2,880 towns), today's tree before and after: the executive's party never changes in 30 years in 33.1% of towns before (41.1% at 8 seeds on the tree of fix 3), 22.6% after; every other check unchanged (no debt spiral, runaway, drained town or pinned rate added). The cause and the rule: "After fixes 4 and 7" below.
 
 **After fix 2 (2026-11-23).** Households double up as the rent burden rises (adults per household 1.9 × (burden / 0.16)^0.6, within 1.2–6), so rent clears vacancy at a level incomes set; builders answer vacancy as well as price over cost, and the start is an equilibrium (`economy::housing`, `content/base/economy.jsonc` → `housing`). Migration shares movers, arrivals over a town's neighbourhoods and the displaced by the largest-remainder method (`population::apportion`): before, every origin's rounding remainder went to the last town in the list, which grew up to 15.4× over the burn-in (median town 1.0×) and dragged the mean attractiveness down until other towns' movers stopped leaving. Same command, same worlds, measured after merging the party-line change (W1 note 9):
 
@@ -338,6 +344,8 @@ Migration follows unemployment more strongly (`audit believe`: −0.17 points of
 | NPC turns everywhere | home town every turn, others every fourth | OVERVIEW §4.2; the home town is simulated more actively than the towns it is compared with |
 
 **Verdict: weak.** Most of the vote model's terms are used and visible. Directional voting is dead (polarisation never exceeds `polarization_low`, so β is always `beta_low`), the partisan filter has no visible effect, `trust` is decorative, and nine player-facing texts describe effects the engine does not compute.
+
+**After fixes 4 and 7 (2026-12-02).** Same command (`claims --seeds 8`), five rows added: directional voting now flips 1,317 races (β's thresholds set to the polarisation races see); the partisan filter 1,057 (alive since fix 1; kept as it is); cohort trust is read (turnout's duty: 146 races; its movement with the record and scandals: 6, through turnout); time for a change 809; the credible challenger 1,663; the player's coattails and ticket 0 with an idle player (by design; `lab impact-report` measures them). Incumbency still emerges from awareness and the record; challengers now judge the governing party's weakness. Details below.
 
 ---
 
@@ -455,6 +463,32 @@ Before, 11 templates lowered approval (10 significantly); after, 4 do (each |t| 
 Reworded to what the audit measured: `secondary-transit-congestion` "Better buses draw people in, and rents rise with them." (rent +0.6%, population +0.6%); `secondary-incubator-rents` "Subsidised start-ups hire people other employers wanted." (manufacturing −0.5%, public −0.6%, retail −0.7%); `secondary-rebuild-wait` "Rebuilding draws workers away from other employers in town." (knowledge −1.6%, manufacturing −1.6%). Kept: `secondary-upzoning-construction` (construction jobs +7.4%, t 5.5). The inspection: the region's pollution falls by 15% × the town's share of its polluting jobs and drifts back at the drift's pace; the town's largest polluting sector loses 8% of its demand for 12 months (requests applied by the environment's and the economy's own functions, the answer as cause). Police staffing: "Pay for more officers on the street, a service the town funds every year." Every template's `secondary_keys` must now name its backing (`secondary_backing`: a mechanism or side effect, `cost`, or `measured:<metric>`); validation refuses a line without one (families are not covered yet).
 
 Still open: the property tax does not raise rents within ten years (above); `knowledge_matters` and the win half of `skill_gap`; one-party lock moved from 38.5% to 41.1%; a services law and its NPC rival are near substitutes, so services laws are weaker than before (+1.2 to +1.5 against +2.9 to +3.1).
+
+## After fixes 4 and 7 (2026-12-02): control can change hands; the dead mechanisms work
+
+Rule and values: `docs/development/progress/2026-12-02-audit-fixes-4-7.md`. "Before" is the tree at the start of the task (`985f747`, with its own content); "after" is the final tree. Release build. A new topic, `audit turnover`, measures every executive race (an office of any tier) in baseline histories.
+
+**Why one party kept a town.** Before (`turnover --seeds 16`, 23,040 executive races): the governing party kept the office in 78.8% of races, by a median 44.8 points, party loyalty worth 23.5 points of a held margin. It kept 58% of races where its approval trailed the nation's and 93% where it led by 8.5 points; 63% after a term or less, 95% after 16 years. Nothing wore a party out, a weak one met the same challengers as a strong one (an ambitious member stood with chance ½; recruits drawn alike), party ID credited the governing party for approval above ½ rather than above the nation's, and the player had no channel into a race they were not in.
+
+**The rules (fix 4).** Each office counts its party's consecutive terms (`OfficeHolder::party_terms`, save v41). *Time for a change*: the holding party's candidate for an office pays `change_per_term` a term beyond the grace, capped, from voters in proportion to how little they are attached to it; a factor of its own on election night. *A credible challenger*: the holding party's weakness (approval against the nation's, terms beyond the grace) makes another party's ambitious member likelier to stand and its recruit abler. *The stain*: an outgoing holder's scandal follows their party's nominee (`governing_party_record` of it). *Credit against the nation*: party ID's governing credit reads approval minus the nation's approval. *The player*: coattails (their party's nominee for an office gains `coattail_weight` × awareness × approval of the player) and the ticket (their contact reaches that nominee at `ticket_share`).
+
+**The rules (fix 7).** β's thresholds are the polarisation races see (0.08 to 0.13; races run 0.07 to 0.14). The partisan filter is kept as it is (alive since fix 1). Cohort trust moves toward its class's base, up with approval above the nation's, down with the town's scandals, and turnout reads it as duty.
+
+| Check | Before | After |
+|---|---|---|
+| Executive party never changed in 30 years (`stuck --seeds 16`) | 33.1% | 22.6% |
+| Governing party keeps the office (`turnover --seeds 16`) | 78.8% | 72.8% |
+| … approval trailing the nation's / leading by 8.5+ points | 58.4% / 92.7% | 49.9% / 89.9% |
+| … held up to 4.5 years / over 16.5 | 62.7% / 94.6% | 60.4% / 93.7% |
+| Median winning margin in an executive race | 44.8 pts | 37.4 pts |
+| β across races (p5 / median / p95) | 0.15 / 0.15 / 0.15 | 0.15 / 0.30 / 0.57 |
+| Executive re-election when running (`believe --seeds 8`) | 75.3% | 70.8% (council 77.7% → 77.5%) |
+| Re-election gap, worst − best tercile | 26.7 pts | 29.1 pts |
+| `audit gate` | passes | passes |
+| Executive's party at the term's end differs from passive's (`lab impact-report`, 40 worlds) | 0–2 of 40 by style | 1–4 of 40 |
+| Enforced bot gates (`bots --seeds 16`) | pass | pass |
+
+Still open: a party 16 years in a town keeps it 94% of the time (its partisan base is worth 25 points of the margin; time for a change costs it about 9); the nation converges on one party (topic 4); the player's coattails and ticket exist but, at their first-guess weights, do not change the executive's party in more worlds than the term's other differences do (switched off, the counts are 5, 5, 2 of 40 for engaged, contrarian and the legislator against 4, 4, 3 on); an idle councillor now keeps the seat in 5% of terms (30% before). All in `TUNING_QUEUE.md`.
 
 ## Limits
 

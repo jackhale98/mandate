@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 498
+          "margin_pm": 504
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 42
+          "margin_pm": 46
         },
         {
-          "factor": "campaign",
-          "key": "factor-campaign",
-          "margin_pm": 27
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 13
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 438
+            "margin_pm": 434
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 269
+            "margin_pm": 276
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 56
+            "margin_pm": 71
           }
         ]
       },
@@ -137,26 +137,89 @@
   "arcs": [
     {
       "title": {
+        "key": "arc-team",
+        "args": {
+          "backers": "6",
+          "chair": "Arlo Marshfield",
+          "chair_role_key": "occupation-business_leader",
+          "clock_day": "19",
+          "clock_month_key": "month-3",
+          "crowd": "3220",
+          "crowd_share": "3",
+          "day": "4",
+          "fan": "Abel Tamsin",
+          "fan_role_key": "occupation-teacher",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "other": "Halgate",
+          "pitch": "Norton",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "town": "Norton",
+          "weeks": "10",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-team-moved",
+        "args": {
+          "backers": "6",
+          "chair": "Arlo Marshfield",
+          "chair_role_key": "occupation-business_leader",
+          "clock_day": "19",
+          "clock_month_key": "month-3",
+          "crowd": "3220",
+          "crowd_share": "3",
+          "day": "4",
+          "fan": "Abel Tamsin",
+          "fan_role_key": "occupation-teacher",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "other": "Halgate",
+          "pitch": "Norton",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "town": "Norton",
+          "weeks": "10",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737377,
+        "year": 2020,
+        "month": 3,
+        "day": 19
+      },
+      "under_way": false
+    },
+    {
+      "title": {
         "key": "arc-budget",
         "args": {
           "backers": "6",
-          "books": "level",
-          "clock_day": "9",
-          "clock_month_key": "month-8",
-          "day": "26",
-          "gap": "0",
+          "books": "over",
+          "clock_day": "17",
+          "clock_month_key": "month-7",
+          "day": "3",
+          "gap": "6",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-4",
+          "month_key": "month-5",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "15",
+          "weeks": "10",
           "year": "2020"
         }
       },
@@ -164,92 +227,33 @@
         "key": "arc-budget-passed",
         "args": {
           "backers": "6",
-          "books": "level",
-          "clock_day": "9",
-          "clock_month_key": "month-8",
-          "day": "26",
-          "gap": "0",
+          "books": "over",
+          "clock_day": "17",
+          "clock_month_key": "month-7",
+          "day": "3",
+          "gap": "6",
           "hall": "Norton",
           "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-4",
+          "month_key": "month-5",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "15",
+          "weeks": "10",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737520,
+        "day_number": 737497,
         "year": 2020,
-        "month": 8,
-        "day": 9
+        "month": 7,
+        "day": 17
       },
       "under_way": false
-    },
-    {
-      "title": {
-        "key": "arc-newcomers",
-        "args": {
-          "arrivals": "2553",
-          "clinic": "Norton",
-          "clock_day": "22",
-          "clock_month_key": "month-10",
-          "day": "6",
-          "doctor": "Marek Orme",
-          "doctor_role_key": "occupation-gp",
-          "empty": "2295",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
-          "member_role_key": "role-councillor",
-          "month_key": "month-9",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "town": "Norton",
-          "vacancy": "3.3",
-          "weeks": "4",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-newcomers-waits",
-        "args": {
-          "arrivals": "2553",
-          "clinic": "Norton",
-          "clock_day": "22",
-          "clock_month_key": "month-10",
-          "day": "6",
-          "doctor": "Marek Orme",
-          "doctor_role_key": "occupation-gp",
-          "empty": "2295",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
-          "member_role_key": "role-councillor",
-          "month_key": "month-9",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "town": "Norton",
-          "vacancy": "3.3",
-          "weeks": "4",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737548,
-        "year": 2020,
-        "month": 9,
-        "day": 6
-      },
-      "under_way": true
     },
     {
       "title": {
@@ -263,7 +267,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -273,7 +277,7 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -288,7 +292,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -298,15 +302,15 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737562,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 20
+        "day": 13
       },
       "under_way": true
     }
@@ -385,6 +389,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.848LS.50O",
-  "build": "0.1.0 · 705f094e"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.H4Q6V.PM4",
+  "build": "0.1.0 · c9a73177"
 }

@@ -14,7 +14,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -26,7 +26,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -41,7 +41,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -53,7 +53,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -68,7 +68,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -80,7 +80,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -93,7 +93,7 @@
     "chair_role_key": "occupation-editor",
     "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "20",
+    "day": "13",
     "hall": "Churchwood",
     "month_key": "month-9",
     "other": "Rolf Wareer",
@@ -105,7 +105,7 @@
     "second": "Ilse Leach",
     "town": "Norton",
     "ward": "Norton",
-    "weeks": "2",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
@@ -145,12 +145,12 @@
   },
   "days_left": 14,
   "other": {
-    "id": 755,
+    "id": 758,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -161,7 +161,7 @@
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -172,7 +172,7 @@
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -255,12 +255,12 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 755,
+      "id": 758,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
       "tier": "principal",
-      "level": "unknown",
+      "level": "heard",
       "rumoured": false,
       "can_talk": false,
       "has_news": true
@@ -278,7 +278,7 @@
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
@@ -291,7 +291,7 @@
         "size": "86",
         "town": "Norton",
         "ward": "Norton",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
@@ -326,10 +326,10 @@
   },
   "options": [
     {
-      "id": "heard:hood.100.c1",
-      "kind": "heard",
+      "id": "turn:record",
+      "kind": "turn",
       "label": {
-        "key": "exchange-label-heard",
+        "key": "exchange-label-turn",
         "args": {
           "ally": "Kalinda Kemp",
           "ally_role_key": "occupation-party_chair",
@@ -339,8 +339,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
-          "group": "Foundrytown",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -352,76 +351,156 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
-          "worry_key": "talk-concern-young-leaving",
+          "weeks": "3",
+          "worry_key": "",
           "year": "2020"
         }
       },
       "args": {
-        "group": "Foundrytown",
-        "worry_key": "talk-concern-young-leaving"
+        "other": "Rolf Wareer",
+        "worry_key": ""
       },
       "answers": false,
       "safe": false,
       "prep": false,
-      "target": "hood.100.c1",
-      "chance": null,
+      "target": null,
+      "chance": 40,
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -17,
-          "hi": -17,
-          "exact": true,
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c1",
-          "lo": -11,
-          "hi": -11,
-          "exact": true,
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -17,
-          "hi": -17,
-          "exact": true,
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
           "lo_steps": -2,
           "hi_steps": -2
         }
       ],
-      "fails": [],
+      "fails": [
+        {
+          "group": "hood.100.c0",
+          "lo": -44,
+          "hi": -44,
+          "exact": true,
+          "lo_steps": -3,
+          "hi_steps": -3
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -44,
+          "hi": -44,
+          "exact": true,
+          "lo_steps": -3,
+          "hi_steps": -3
+        },
+        {
+          "group": "hood.100.c2",
+          "lo": -44,
+          "hi": -44,
+          "exact": true,
+          "lo_steps": -3,
+          "hi_steps": -3
+        }
+      ],
       "tags": [
         {
           "group": "hood.100.c0",
-          "lo": -17,
-          "hi": -17,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -17,
-          "hi": -17,
-          "exact": true,
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c1",
-          "lo": -11,
-          "hi": -11,
-          "exact": true,
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c2",
+          "lo": -15,
+          "hi": -12,
+          "exact": false,
           "lo_steps": -2,
           "hi_steps": -2
         }
       ],
-      "notes": [],
-      "answer": "never",
-      "answer_key": null
+      "notes": [
+        {
+          "key": "exchange-cost-remembers",
+          "args": {
+            "ally": "Kalinda Kemp",
+            "ally_role_key": "occupation-party_chair",
+            "backer": "Ilse Leach",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Ulric Dunmoreby",
+            "chair_role_key": "occupation-editor",
+            "clock_day": "23",
+            "clock_month_key": "month-10",
+            "day": "13",
+            "hall": "Churchwood",
+            "month_key": "month-9",
+            "other": "Rolf Wareer",
+            "paper": "The Norton Herald",
+            "place": "Norton",
+            "player": "Aurel Achter",
+            "rival": "Rolf Wareer",
+            "rival_role_key": "role-candidate",
+            "second": "Ilse Leach",
+            "town": "Norton",
+            "ward": "Norton",
+            "weeks": "3",
+            "year": "2020"
+          }
+        },
+        {
+          "key": "exchange-risk-secondhand",
+          "args": {
+            "ally": "Kalinda Kemp",
+            "ally_role_key": "occupation-party_chair",
+            "backer": "Ilse Leach",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Ulric Dunmoreby",
+            "chair_role_key": "occupation-editor",
+            "clock_day": "23",
+            "clock_month_key": "month-10",
+            "day": "13",
+            "hall": "Churchwood",
+            "month_key": "month-9",
+            "other": "Rolf Wareer",
+            "paper": "The Norton Herald",
+            "place": "Norton",
+            "player": "Aurel Achter",
+            "rival": "Rolf Wareer",
+            "rival_role_key": "role-candidate",
+            "second": "Ilse Leach",
+            "town": "Norton",
+            "ward": "Norton",
+            "weeks": "3",
+            "year": "2020"
+          }
+        }
+      ],
+      "answer": "maybe",
+      "answer_key": "exchange-answer-maybe"
     },
     {
       "id": "promise:promise.clean_politics",
@@ -437,7 +516,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -450,7 +529,7 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
+          "weeks": "3",
           "worry_key": "",
           "year": "2020"
         }
@@ -529,7 +608,7 @@
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -543,7 +622,7 @@
             "second": "Ilse Leach",
             "town": "Norton",
             "ward": "Norton",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -552,7 +631,7 @@
       "answer_key": "exchange-answer-maybe"
     },
     {
-      "id": "promise:promise.town_halls",
+      "id": "promise:promise.jobs",
       "kind": "promise",
       "label": {
         "key": "exchange-label-promise",
@@ -565,27 +644,27 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
           "paper": "The Norton Herald",
           "place": "Norton",
           "player": "Aurel Achter",
-          "promise_key": "promise-town-halls",
+          "promise_key": "promise-jobs",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
-          "worry_key": "",
+          "weeks": "3",
+          "worry_key": "talk-concern-jobs",
           "year": "2020"
         }
       },
       "args": {
-        "promise_key": "promise-town-halls",
-        "worry_key": ""
+        "promise_key": "promise-jobs",
+        "worry_key": "talk-concern-jobs"
       },
       "answers": false,
       "safe": false,
@@ -657,7 +736,7 @@
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -671,7 +750,7 @@
             "second": "Ilse Leach",
             "town": "Norton",
             "ward": "Norton",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -693,7 +772,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -705,7 +784,7 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -780,7 +859,7 @@
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "other": "Rolf Wareer",
@@ -792,7 +871,7 @@
             "second": "Ilse Leach",
             "town": "Norton",
             "ward": "Norton",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         },
@@ -807,7 +886,7 @@
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -820,7 +899,7 @@
             "second": "Ilse Leach",
             "town": "Norton",
             "ward": "Norton",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -842,7 +921,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -854,7 +933,7 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -935,7 +1014,7 @@
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
@@ -947,7 +1026,7 @@
         "second": "Ilse Leach",
         "town": "Norton",
         "ward": "Norton",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     }

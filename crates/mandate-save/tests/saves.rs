@@ -202,7 +202,7 @@ fn state_shape_matches_format_version() {
     // v40 -> v41: audit fixes 4 and 7. An office gained `party_terms` (the
     // consecutive terms its holder's party has won; 0 in an older save,
     // read as a first term). Migration: `party_terms` (nothing to carry).
-    const EXPECTED: (u16, &str) = (40, "8fc14f94f20bf6ec");
+    const EXPECTED: (u16, &str) = (41, "33ad99abe37e89e2");
     let c = content();
     let mut e = generate(
         &WorldConfig {

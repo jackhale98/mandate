@@ -37,8 +37,10 @@ const SEED: u64 = 3;
 /// months on and seed 5 two; 13 is kept. Since arcs batch 3 (2026-12-01:
 /// the team, a new kind, qualifies in most worlds as play begins) none of
 /// the 16 small worlds looks ahead; seed 72 is the first after them that
-/// does (two months on).
-const AHEAD: u64 = 72;
+/// does (two months on). Since audit fixes 4 and 7 (2026-12-02: the burn-in's
+/// elections moved) seed 72 drafts as play begins, and none of 70 to 266
+/// looks ahead; seed 267 does (two months on).
+const AHEAD: u64 = 267;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.
