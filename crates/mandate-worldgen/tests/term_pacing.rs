@@ -33,6 +33,8 @@ struct World {
     first: BTreeMap<String, u32>,
     /// Stories a quiet home was given (`arc_quiet`).
     rescues: u32,
+    /// How each calendar story told in the term ended (`template:exit`).
+    exits: Vec<String>,
     log: Vec<String>,
 }
 
@@ -40,7 +42,19 @@ fn probe(seed: u64) -> World {
     let c = Arc::new(pack());
     let base = world(&c, seed);
     let d = audition::audition(base.state(), &c, Params::for_state(base.state())).unwrap();
-    let a = d.offered().next().expect("an opening");
+    // `TERM_PROBE_OPENINGS=arc.plant_closure,arc.developer,…` (one a seed,
+    // from seed 1): that template's opening where the draft offers it, so
+    // two builds are compared on the same stories.
+    let want = std::env::var("TERM_PROBE_OPENINGS").ok().and_then(|s| {
+        s.split(',')
+            .nth(usize::try_from(seed).ok()?.checked_sub(1)?)
+            .map(String::from)
+    });
+    let a = d
+        .offered()
+        .find(|a| want.as_deref() == Some(a.candidate.template.as_str()))
+        .or_else(|| d.offered().next())
+        .expect("an opening");
     let choice = OpeningChoice {
         months_ahead: d.months_ahead,
         town: a.candidate.town.0,
@@ -137,6 +151,15 @@ fn probe(seed: u64) -> World {
         w.log.push(line);
     }
     w.stories = seen.len();
+    for p in &e.state().arcs.past {
+        if p.at == home && seen.contains(&p.id.0) && CALENDAR.contains(&p.template.as_str()) {
+            w.exits.push(format!(
+                "{}:{}",
+                p.template.trim_start_matches("arc."),
+                p.exit
+            ));
+        }
+    }
     w
 }
 
@@ -189,6 +212,11 @@ fn a_term_of_stories_at_home() {
             distinct.len()
         );
     }
+    let mut exits: BTreeMap<&str, u32> = BTreeMap::new();
+    for x in all.iter().flat_map(|w| w.exits.iter()) {
+        *exits.entry(x.as_str()).or_insert(0) += 1;
+    }
+    println!("calendar stories' exits: {exits:?}");
     println!(
         "openings ended before turn 2: {} of {}",
         all.iter()

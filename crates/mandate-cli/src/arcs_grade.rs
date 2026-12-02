@@ -121,6 +121,11 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "needs the call to come (a creditor's bill that a yes would cost the player: in 1 of 16 worlds on 2026-11-25) and the creditor to agree to wait (opinion 20, trust 0.6 or a kept promise remembered); the lab plants the debt (`Intervention::Favour`), not the bill",
     ),
     (
+        "arc.favour_debt",
+        "repaid",
+        "needs the player's yes on the creditor's bill while the debt is told; since term pacing (2026-12-02) the debt is told up to eight weeks after it is incurred (`stagger_days`), and in the one world of 16 that reached it before (seed 7, the engaged and contrarian stand-ins) the bill came and went in the wait",
+    ),
+    (
         "arc.institution",
         "spared",
         "reached by the world, not a player: the town's finances recover to `rates_up` while the hall is on the list (2026-12-01, arcs batch 1)",

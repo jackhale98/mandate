@@ -17,10 +17,16 @@
 //! `Jurisdiction` (DEC-098). A run is raised as soon as its template's
 //! `raise` holds and its cast can be bound: one run a template in a
 //! jurisdiction, at most `director.arcs_active` there at once, standing
-//! arcs (the budget round, the rival) aside. The director never raises,
-//! blocks or ends a run (DEC-033): it chooses which leads the chapter,
-//! places the clocks that are its own (`ClockDef::placed`) and presents
-//! the decisions runs ask for (`ArcRun::open`), within its budgets.
+//! arcs (the budget round, the rival) aside; a template with a stagger
+//! (`stagger_days`) waits a keyed number of days first, so the calendar's
+//! stories do not begin on the same day in every world, and a place quiet
+//! for `director.quiet_arc_turns` turns has its best waiting story at once.
+//! A run reaches no exit before it has been live `director.arc_least_turns`
+//! turns (an `immediate` edge aside). The director never raises a run
+//! whose `raise` does not hold, blocks or ends one (DEC-033): it chooses
+//! which leads the chapter, places the clocks that are its own
+//! (`ClockDef::placed`) and presents the decisions runs ask for
+//! (`ArcRun::open`), within its budgets.
 //!
 //! **Saved, bounded, deterministic.** [`ArcsState`] holds the live runs
 //! (a few per focus jurisdiction), their cooldowns and the last
