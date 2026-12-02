@@ -22,6 +22,7 @@ pub mod audition;
 pub mod cli;
 pub mod fiscal;
 pub mod impact;
+pub mod impact_report;
 pub mod metrics;
 pub mod overrides;
 pub mod rate;
