@@ -52,13 +52,20 @@ export function shortNote(tr: Translator, n: TextView): string | null {
   return tr.has(key) ? tr.event(key, n.args) : null;
 }
 
-/** A row's accessible name: its label and its tags in words (§7.4). */
-export function optionName(tr: Translator, v: ArcSceneView, o: SceneOptionView): string {
-  const parts = [say(tr, o.label)];
-  for (const t of o.tags) parts.push(landsText(tr, v, t));
-  if (o.chance !== null) parts.push(tr.t("ui-scene-chance", { pct: o.chance }));
+/**
+ * What a row's accessible name adds to the words it shows: its tags in words, the chance and every cost (§7.4).
+ * The row's name is what it shows, in order, then this (WCAG 2.5.3: the name holds the visible words). The plain
+ * list already shows the tags and the chance in words and the first cost, so there it adds only the rest.
+ */
+export function optionDetail(tr: Translator, v: ArcSceneView, o: SceneOptionView, plain: boolean): string {
+  const parts: string[] = [];
+  if (!plain) {
+    for (const t of o.tags) parts.push(landsText(tr, v, t));
+    if (o.chance !== null) parts.push(tr.t("ui-scene-chance", { pct: o.chance }));
+  }
   const costs = o.notes.map((n) => shortNote(tr, n)).filter((x): x is string => x !== null);
-  parts.push(costs.length > 0 ? costs.join(". ") : tr.t("ui-scene-no-cost"));
+  if (costs.length === 0) parts.push(tr.t("ui-scene-no-cost"));
+  else parts.push(...(plain ? costs.slice(1) : costs));
   return parts.join(". ").replace(/\.\./g, ".");
 }
 

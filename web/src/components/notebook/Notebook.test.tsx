@@ -190,7 +190,7 @@ describe("the Notebook", () => {
       `${tr.t(`opinion-${awayRow.opinion_band}`)} · ${tr.t(`trust-${awayRow.trust_band}`)}`,
     );
     fireEvent.click(
-      within(opened).getByRole("button", { name: `Go to ${awayRow.name}` }),
+      within(opened).getByRole("button", { name: `Go to them: ${awayRow.name}` }),
     );
     expect(visit).toHaveBeenCalledWith(awayRow.go?.to?.location);
     fireEvent.click(

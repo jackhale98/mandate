@@ -4,7 +4,7 @@
 
 .map-body[data-testid="country-map"] .map-tools { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; border-bottom: 1px solid var(--border); background: var(--surface); }
 .map-body[data-testid="country-map"] .map-layer { min-width: 0; flex: 0 1 auto; }
-.map-body[data-testid="country-map"] .map-layer select { min-width: 0; max-width: 100%; min-height: 40px; font-weight: 600; }
+.map-body[data-testid="country-map"] .map-layer select { min-width: 0; max-width: 100%; min-height: 44px; font-weight: 600; }
 .map-body[data-testid="country-map"] .map-home { margin-left: auto; flex: 0 1 auto; max-width: 42%; }
 .map-list-toggle { flex: none; white-space: nowrap; }
 .map-list-toggle.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }

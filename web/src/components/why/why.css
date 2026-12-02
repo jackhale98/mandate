@@ -33,7 +33,7 @@
 
 /* The control. In a list row it sits to the right of the row's text. */
 .why-btn { flex: none; }
-.why-btn-inline { font-size: 0.85rem; color: var(--muted); min-height: 40px; padding: 0 4px; white-space: nowrap; }
+.why-btn-inline { font-size: 0.85rem; color: var(--muted); min-height: 44px; padding: 0 4px; white-space: nowrap; }
 .events li:has(> .why-btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; }
 .events li:has(> .why-btn) > :not(.why-btn) { grid-column: 1; min-width: 0; }
 .events li > .why-btn { grid-column: 2; grid-row: 1 / span 2; }

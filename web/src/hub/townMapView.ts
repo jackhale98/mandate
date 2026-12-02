@@ -48,8 +48,8 @@ interface Placed {
   chipRect: { x: number; y: number; w: number; h: number } | null;
 }
 
-/** Minimum hit size of a hotspot's button, CSS px. */
-const MIN_HIT = 22;
+/** Minimum hit size of a hotspot's button, CSS px: WCAG 2.5.8's 24 (the layer's list is the 44 px path, DEC-051). */
+const MIN_HIT = 24;
 /** Largest zoom, CSS px per tile (the walkable street is 48). */
 const MAX_ZOOM = 28;
 /** Fastest and slowest walk shown on the map, ms (DEC-079: short, skippable). */

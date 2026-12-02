@@ -1,5 +1,7 @@
 /* Design tokens (DEC-048). Dark is the default; light follows the OS unless
-   overridden with data-theme. Colour is never the only signal (DEC-051). */
+   overridden with data-theme. Colour is never the only signal (DEC-051).
+   Light's accent and focus blue are the landing page's text gold and focus
+   (4.5:1 on paper, white on the gold 5.9:1; the focus ring 3:1 or more). */
 :root {
   --bg: #11131a;
   --surface: #1a1d27;
@@ -30,8 +32,9 @@
     --border: #d9d2c3;
     --text: #1d1f27;
     --muted: #5d6273;
-    --accent: #a8721a;
+    --accent: #8a5a10;
     --accent-ink: #ffffff;
+    --info: #1f6fb8;
     --sheet: #ffffff;
     --sheet-2: #f3efe6;
     --sheet-border: #d9d2c3;
@@ -46,8 +49,9 @@
   --border: #d9d2c3;
   --text: #1d1f27;
   --muted: #5d6273;
-  --accent: #a8721a;
+  --accent: #8a5a10;
   --accent-ink: #ffffff;
+  --info: #1f6fb8;
   --sheet: #ffffff;
   --sheet-2: #f3efe6;
   --sheet-border: #d9d2c3;
@@ -159,6 +163,8 @@ h2 { font-size: 1.1rem; }
 /* Brand (DEC-081): logo B (poll-line M), loader C (career ladder). */
 :root { --logo-flag: #eb6834; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* What takes the focus without being a control (a sheet's title, a panel): a ring for the keyboard only. */
+:where([tabindex="-1"]:focus:not(:focus-visible)) { outline: none; }
 .title-hero .logo-mark { display: block; margin: 0 auto 12px; }
 .loader { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .loader-ladder { position: relative; display: flex; }
@@ -178,7 +184,7 @@ h2 { font-size: 1.1rem; }
 
 /* M1: tabs, map, sheets */
 .tabs { display: flex; gap: 4px; padding: 6px 16px 0; background: var(--surface); border-bottom: 1px solid var(--border); }
-.tab { min-height: 40px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.tab { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .tab-on { color: var(--text); border-bottom-color: var(--accent); }
 .tab:focus-visible { outline: 3px solid var(--info); }
 .map-body { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
@@ -237,7 +243,7 @@ h2 { font-size: 1.1rem; }
 .bar-good { background: #5fae6e; }
 .bar-risk { background: #d0704a; }
 .place-list { margin: 0; padding-left: 18px; columns: 2; font-size: 0.9rem; }
-.row-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
+.row-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; min-height: 44px; align-items: center; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
 .row-btn:focus-visible { outline: 3px solid var(--info); }
 .region-accordion > li { flex-direction: column; align-items: stretch; }
 .town-list { list-style: none; margin: 0 0 6px; padding: 0 0 0 12px; border-left: 2px solid var(--border); }
@@ -283,14 +289,15 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .meter-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .meters .num { text-align: right; }
 .map-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 16px 0; }
-.segmented-sm .seg { min-height: 36px; min-width: 96px; font-size: 0.85rem; }
+.segmented-sm .seg { min-height: 44px; min-width: 96px; font-size: 0.85rem; }
 .legend { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
 .legend-ramp { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ramp-lo), var(--ramp-hi)); }
 
 /* M3: office, bills, chamber */
 .small { font-size: 0.875rem; }
 .chip-muted { border-color: var(--border); color: var(--muted); }
-.btn-sm { min-height: 40px; padding: 0 12px; font-size: 0.875rem; }
+/* Small buttons are small in type, not in target: 44 px like every other (DEC-051). */
+.btn-sm { min-height: 44px; padding: 0 12px; font-size: 0.875rem; }
 .tabs { overflow-x: auto; scrollbar-width: none; }
 .tab { white-space: nowrap; }
 .bill-list { display: flex; flex-direction: column; gap: 12px; }
@@ -332,9 +339,9 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .whip-who { display: flex; flex-direction: column; min-width: 0; }
 .whip-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .lean { font-weight: 600; }
-.lean-yes::before, .lean-lean_yes::before { content: "▲ "; }
-.lean-no::before, .lean-lean_no::before { content: "▼ "; }
-.lean-undecided::before { content: "◆ "; }
+.lean-yes::before, .lean-lean_yes::before { content: "▲ "; content: "▲ " / ""; }
+.lean-no::before, .lean-lean_no::before { content: "▼ "; content: "▼ " / ""; }
+.lean-undecided::before { content: "◆ "; content: "◆ " / ""; }
 .member-side { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .toast {
   position: fixed; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 6;
@@ -367,7 +374,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .poll-chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
 .chart-tip { margin-top: 6px; font-size: 0.8rem; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .table-view { margin-top: 8px; font-size: 0.85rem; }
-.table-view summary { cursor: pointer; color: var(--muted); min-height: 32px; }
+.table-view summary { cursor: pointer; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
 .table-view table { width: 100%; border-collapse: collapse; }
 .table-view th, .table-view td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }
 .result-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -414,10 +421,11 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .pocket-bill { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .route { margin: 0; color: var(--muted); }
-.route::before { content: "→ "; }
+.route::before { content: "→ "; content: "→ " / ""; }
 .action-form { display: flex; flex-direction: column; gap: 4px; }
 .quotes li { font-style: italic; margin: 4px 0; }
 .table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .data-table th, .data-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .data-table td.num { text-align: right; }
@@ -449,6 +457,9 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .link-btn:hover:not(:disabled) { text-decoration-color: currentColor; }
 .link-btn:focus-visible { outline: 3px solid var(--info); }
 .link-btn:disabled { cursor: default; text-decoration: none; }
+/* A link-like button standing on its own (not inside a sentence): a 44 px target (DEC-051). */
+.link-btn-target, .link-btn.person { min-height: 44px; }
+.ask-details > summary { padding-block: 12px; }
 .people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .person { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
 .person-ambient { cursor: default; }
@@ -574,7 +585,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 
 /* Map layer picker: a dropdown, so more layers fit on phones (DEC-089 plan). */
 .map-layer { display: inline-flex; align-items: center; gap: 8px; }
-.map-layer select { min-height: 40px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+.map-layer select { min-height: 44px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
 /* Phones: the layer picker and "You" share one row; the legend gets its own. */
 .map-tools .legend { order: 3; flex-basis: 100%; }
 .map-home { min-width: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -621,7 +632,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 }
 .town-map-chip-streets.town-map-chip-here { background: #e8b44c; color: #1b1405; border: 2px solid #11131a; }
 .town-map-tools { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
-.town-map-tool { min-width: 40px; min-height: 40px; padding: 0; font-size: 1.1rem; line-height: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.town-map-tool { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.1rem; line-height: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
 .town-map-status, .town-street-status {
   position: absolute; left: 50%; top: 10px; z-index: 2; transform: translateX(-50%); max-width: calc(100% - 32px); margin: 0;
   padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -662,7 +673,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .town-map-overlay-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; }
 /* Town | Country, between the title and ✕; on phones the title gives way (its hint is for screen readers only). */
 .map-scope { flex: none; flex-wrap: nowrap; gap: 4px; }
-.map-scope .seg { flex: 0 0 auto; white-space: nowrap; min-width: 0; min-height: 36px; padding: 4px 14px; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; }
+.map-scope .seg { flex: 0 0 auto; white-space: nowrap; min-width: 0; min-height: 44px; padding: 4px 14px; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; }
 .map-scope .seg:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 @media (max-width: 520px) {
   .town-map-overlay-head h2 .muted { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -711,7 +722,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
   .gamebar-date { line-height: 1.15; }
   .gamebar-sub { font-size: 0.75rem; white-space: normal; overflow: visible; text-overflow: clip; }
   .gamebar-slots { letter-spacing: 0; white-space: nowrap; }
-  .gamebar-date-full { display: none; }
+  /* Read in full by a screen reader (the short date is hidden from it), shown short. */
+  .gamebar-date-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .gamebar-date-short { display: inline; }
   .pocket-btn { flex: 0 1 auto; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px 3px; padding: 2px 4px; min-width: 44px; max-width: 4.8rem; }
   .pocket-btn .badge { padding: 1px 4px; font-size: 0.68rem; }
@@ -723,7 +735,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 /* Skip link (DEC-051): hidden until focused, then the first thing on screen. */
 .skip-link {
   position: fixed; left: 8px; top: 8px; z-index: 11; padding: 10px 16px; border-radius: 10px;
-  background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; transform: translateY(-200%);
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; text-decoration: none; transform: translateY(-200%);
+  border: 0; min-height: 44px; cursor: pointer;
 }
 .skip-link:focus, .skip-link:focus-visible { transform: none; outline: 3px solid var(--info); outline-offset: 2px; }
 

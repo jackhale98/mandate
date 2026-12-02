@@ -771,13 +771,14 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
         </div>
       )}
 
-      <div className="dlg-box-wrap" ref={boxRef}>
+      {/* The dialog holds the name plate too, so its heading is read inside it. */}
+      <div className="dlg-box-wrap" ref={boxRef} role="dialog" aria-label={label} aria-busy={busy || undefined}>
         <div className="dlg-plate dlg-frame">
           <h2 className="dlg-name" id="dlg-name">
             {name}
           </h2>
         </div>
-        <section className="dlg-box dlg-frame" role="dialog" aria-label={label} aria-busy={busy || undefined} data-testid="talk-panel" data-leads={x?.leads.length ?? 0}>
+        <section className="dlg-box dlg-frame" data-testid="talk-panel" data-leads={x?.leads.length ?? 0}>
           <header className="dlg-head">
             <p className="dlg-sub">
               {role}

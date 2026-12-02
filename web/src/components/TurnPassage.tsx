@@ -7,8 +7,8 @@
 // the end. With reduced motion it is a quick fade of the card. The town map
 // and the street read the phase from the store (`passage`) for their light;
 // the List view gets the card alone. Whatever opens after a turn waits for
-// it (`afterPassage`). The date is announced (a live region); focus stays
-// where it was. What the turn changed because of the player (the engine's
+// it (`afterPassage`). The passage is told in words by the page's live
+// region (./Announcer) once the engine answers; focus stays where it was. What the turn changed because of the player (the engine's
 // impact lines, M6 checklist "The player's impact" item 3) is told under the
 // fortnight, and holds the night a little longer to be read.
 import { useEffect, useRef } from "react";
@@ -18,6 +18,7 @@ import { useGame, type Passage } from "../state/gameStore";
 import { impactLine } from "./card/cardText";
 import { Loader } from "./Brand";
 import { reducedMotion } from "../state/settings";
+import { announce } from "./Announcer";
 
 /** Phase lengths, ms: [dusk, the least time to dawn from the start, dawn]; quick: reduced motion. */
 export const PASSAGE_MS = { dusk: 800, night: 1300, dawn: 800 };
@@ -71,6 +72,13 @@ export function TurnPassage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [id, answered, finish]);
 
+  // Told once the engine has answered, by the page's live region (./Announcer): the card goes at dawn, and a
+  // region that arrives with its words is often not read.
+  const words = passage?.to ? passageWords(tr, passage) : null;
+  useEffect(() => {
+    if (words) announce(words);
+  }, [id, words]);
+
   if (!passage) return null;
   return (
     <div
@@ -78,13 +86,25 @@ export function TurnPassage() {
       data-testid="turn-passage"
       data-phase={passage.phase}
       data-quick={quick ? "1" : "0"}
+      // Seen, and told in words by the page's live region (above): not read a second time.
+      aria-hidden="true"
       onClick={() => answered && finish()}
     >
-      <div className="turn-passage-card" role="status" aria-live="polite" aria-atomic="true">
+      <div className="turn-passage-card">
         <PassageCard p={passage} tr={tr} />
       </div>
     </div>
   );
+}
+
+/** The passage in words, for the screen reader: how long, what the fortnight held, what the player changed, the new date. */
+export function passageWords(tr: Translator, p: Passage): string {
+  if (!p.to) return "";
+  const parts = [passageSpan(tr, p.days), ...p.fortnight.map((e) => tr.event(e.text_key, e.args))];
+  const impact = p.impact ?? [];
+  if (impact.length > 0) parts.push(tr.t("ui-mark-passage"), ...impact.map((l) => impactLine(tr, l)));
+  parts.push(formatDay(tr, p.to, p.toWeekday));
+  return parts.map((x) => x.trim().replace(/[.:]$/, "")).filter(Boolean).join(". ") + ".";
 }
 
 function PassageCard({ p, tr }: { p: Passage; tr: Translator }) {
