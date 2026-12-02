@@ -364,6 +364,10 @@ fn renamed() -> Arc<mandate_content::ContentBundle> {
         // Interior spot roles ("councillor" desks) are presentation words of
         // the art pack, not role words.
         if p.contains("locale/") || p.ends_with("interiors.jsonc") {
+            // A renamed post needs its holder's label (`role-<word>`).
+            if p.ends_with("en/base.ftl") {
+                s.text.push_str("\nrole-alderman = Alderman\nrole-reeve = Reeve\n");
+            }
             continue;
         }
         // The role words.
