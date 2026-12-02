@@ -2050,10 +2050,17 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                             issues,
                             format!("role `{}`: `most_worried` needs a concern", r.id),
                         ),
-                        (true, Some(k)) if b.concern_index(k).is_none() => err(
-                            issues,
-                            format!("role `{}`: unknown concern `{k}`", r.id),
-                        ),
+                        // A pack may remove a concern: the pick then goes by
+                        // the least pleased alone.
+                        (true, Some(k)) if b.concern_index(k).is_none() => {
+                            issues.push(Issue::warning(
+                                owner,
+                                &format!(
+                                    "role `{}`: unknown concern `{k}` (the area least pleased is picked)",
+                                    r.id
+                                ),
+                            ));
+                        }
                         (false, Some(_)) => err(
                             issues,
                             format!("role `{}`: `concern` is read by `most_worried` only", r.id),

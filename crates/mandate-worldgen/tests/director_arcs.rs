@@ -8,6 +8,8 @@
 //! - the places for arcs (`director.arcs_active`) go by rank (the arc
 //!   template's `rank`): a crisis is never kept out by matters raised
 //!   before it, and a matter is;
+//! - a run resting in a stage `aside` (the favour's debt waiting on its
+//!   call) holds no place (arc reach, 2026-12-02);
 //! - a crisis runs beside a standing arc and leads the chapter over it;
 //! - one scene a chapter.
 
@@ -47,16 +49,17 @@ fn owe_a_favour(e: &mut Engine) {
     });
 }
 
-/// Live runs at the player's home that hold a place (standing arcs aside).
+/// Live runs at the player's home that hold a place (standing arcs and
+/// runs resting in a stage aside left out).
 fn holding(e: &Engine) -> Vec<String> {
     let at: Jurisdiction = kit::town(e);
     e.state()
         .arcs
         .at(at)
         .filter(|r| {
-            e.content()
-                .arc(&r.template)
-                .is_some_and(|d| d.standing.is_none())
+            e.content().arc(&r.template).is_some_and(|d| {
+                d.standing.is_none() && !d.stages.iter().any(|s| s.id == r.stage && s.aside)
+            })
         })
         .map(|r| r.template.clone())
         .collect()
@@ -85,6 +88,42 @@ fn crowded_flood(c: &Arc<ContentBundle>) -> (bool, Vec<String>) {
     (false, full)
 }
 
+/// A debt waiting on its creditor's call (the favour's `reminder`, a stage
+/// `aside`) holds no place: the flood, ranked as a matter, is raised beside
+/// the zoning fight and the favour once the favour waits (arc reach,
+/// 2026-12-02: a reminder lasts up to 400 days, and kept other matters out
+/// of a town all that while).
+#[test]
+fn a_debt_waiting_on_its_call_holds_no_place() {
+    let c = kit::only(&[ZONING, FAVOUR, FLOOD]);
+    let mut b = (*c).clone();
+    b.arcs.iter_mut().find(|a| a.id == FLOOD).unwrap().rank = ArcRank::Matter;
+    let c = Arc::new(b);
+    let mut e = world(&c, ZONING_SEED);
+    kit::raised(&mut e, ZONING);
+    owe_a_favour(&mut e);
+    kit::raised(&mut e, FAVOUR);
+    for _ in 0..8 {
+        if run_of(&e, FAVOUR).is_some_and(|r| r.stage == "reminder") {
+            break;
+        }
+        end_turn(&mut e);
+    }
+    assert_eq!(run_of(&e, FAVOUR).map(|r| r.stage.as_str()), Some("reminder"));
+    assert!(run_of(&e, ZONING).is_some(), "the zoning fight still runs");
+    assert_eq!(holding(&e), vec![ZONING.to_string()]);
+    plant_flood(&mut e, 0.9);
+    let mut raised = false;
+    for _ in 0..4 {
+        end_turn(&mut e);
+        if run_of(&e, FLOOD).is_some() || summary_of(&e, FLOOD).is_some() {
+            raised = true;
+            break;
+        }
+    }
+    assert!(raised, "the flood was kept out beside a waiting debt");
+}
+
 #[test]
 fn a_crisis_is_never_kept_out_of_a_place_by_matters() {
     let c = kit::only(&[ZONING, FAVOUR, FLOOD]);
@@ -94,9 +133,14 @@ fn a_crisis_is_never_kept_out_of_a_place_by_matters() {
     assert!(raised, "the flood was kept out by {full:?}");
 
     // The same world with the flood ranked as a matter: the places are
-    // full, and it waits (its owning system resolves the water alone).
+    // full, and it waits (its owning system resolves the water alone). The
+    // favour's debt keeps its place while it waits for the call here (no
+    // stage aside), so the places stay full for the six turns.
     let mut b = (*c).clone();
     b.arcs.iter_mut().find(|a| a.id == FLOOD).unwrap().rank = ArcRank::Matter;
+    for s in &mut b.arcs.iter_mut().find(|a| a.id == FAVOUR).unwrap().stages {
+        s.aside = false;
+    }
     let (raised, _) = crowded_flood(&Arc::new(b));
     assert!(!raised, "a matter is held back when the places are full");
 }
