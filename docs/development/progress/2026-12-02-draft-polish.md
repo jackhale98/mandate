@@ -55,6 +55,19 @@ Used in:
 - `web/src/i18n/arcPresence.test.ts`: both lines rendered with the real English text, present and absent; no missing key, no bare argument.
 - `web/e2e/draft.spec.ts`: the five-person test above.
 
+## Measured
+
+| Check | Result |
+|---|---|
+| `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings` | clean |
+| `MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`, then `-p mandate-protocol -p mandate-save -p mandate-seeds`, `-p mandate-content --all-features`, `mandate-sim arcs::`, `mandate-cli doctor` | all pass; 12 fixtures gain `<role>_cast` and the build label |
+| `mandate-cli content validate` | ok, 5 warnings (as before) |
+| `mandate-cli content doctor` | no `arc-role-uncast` |
+| `mandate-cli seeds refresh` | one new requirement (`draft_paper_with_five_people`: 15); the other 30 unchanged |
+| `scripts/repin.sh --check` | every pin current |
+| web typecheck, lint, `npm test` | clean; 600 passed, 3 skipped |
+| `draft.spec.ts` (desktop and phone), `visible-disasters.spec.ts` | 6 passed, 2 skipped (phone only); 4 passed |
+
 ## Not done
 
 - The draft probe's 19 worlds never show a sinkhole; a spec that needs one should use seed 27 (small) or a seed requirement.
