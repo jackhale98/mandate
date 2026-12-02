@@ -119,7 +119,7 @@ function FrontPage({ o, index, count, opens, onChoose, busy }: { o: OpeningView;
       )}
       <TownPrint o={o} />
       {o.cast.length > 0 && (
-        <ul className="paper-cast" aria-label={tr.t("ui-paper-cast")} data-testid="paper-cast">
+        <ul className={o.cast.length > 4 ? "paper-cast many" : "paper-cast"} aria-label={tr.t("ui-paper-cast")} data-testid="paper-cast">
           {o.cast.map((c) => (
             <li key={`${c.role}-${c.id}`} className="paper-person">
               <Portrait variant={lookVariant(`c${c.id}`)} className="paper-face" />

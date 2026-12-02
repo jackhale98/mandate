@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { openPocket } from "./pocket";
+import { seedFor } from "./seeds";
 
 // The draft as front pages (DEC-101 §3; STAGED_ARCS A8; the owner's queue of
 // 2026-11-26): the title page's one button, Begin a career → the presses roll
@@ -205,4 +206,76 @@ test("an iPhone SE (375×667): every paper fits in 560 px, with up to five peopl
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
   }
   await page.screenshot({ path: info.outputPath("papers-iphone-se.png") });
+});
+
+// A five-person paper (the developer's: the builder, a tenant, a neighbour, the broker and a member)
+// on both phones the owner checks: an iPhone 13 (390×844, 664 px under Safari's bars) and an SE
+// (375×667, 560 px). A cast of five goes in one row, and when a page would still be taller than the
+// screen its picture is cropped lower; no person and no line of the story is dropped. Then the page is
+// pushed past any draft found (seeds 1–100, small and medium: 684 px at most before this change) with
+// a sixth person and the standfirst twice over, and must still fit, nothing reaching past its foot.
+test("a paper with five people fits an iPhone 13 and an SE, and a longer one still fits", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "the phones' screens");
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const fold = page.getByTestId("setup");
+  if (!(await fold.evaluate((d) => (d as HTMLDetailsElement).open))) await fold.locator("summary").click();
+  await page.getByPlaceholder("e.g. 20260").fill(seedFor("draft_paper_with_five_people"));
+  await page.getByText("Small", { exact: true }).click();
+  await page.getByRole("button", { name: "Begin a career" }).click();
+  const papers = page.getByRole("list", { name: "Front pages" }).getByTestId("draft-opening");
+  await expect(papers).toHaveCount(3, { timeout: 180_000 });
+  await expect(page.getByTestId("draft")).not.toContainText("⟦");
+  const counts = await papers.evaluateAll((els) => els.map((e) => e.querySelectorAll(".paper-person").length));
+  const five = counts.findIndex((n) => n >= 5);
+  expect(five).toBeGreaterThanOrEqual(0);
+  const paper = papers.nth(five);
+  await expect(paper.getByTestId("paper-photo")).toHaveAttribute("data-drawn", "1", { timeout: 60_000 });
+  // How tall each paper is, and how far anything in it reaches below its foot (never past it).
+  const measure = () =>
+    papers.evaluateAll((els) =>
+      els.map((e) => {
+        const box = e.getBoundingClientRect();
+        const reach = Math.max(...[...e.querySelectorAll("*")].map((c) => c.getBoundingClientRect().bottom));
+        return { h: Math.round(box.height), spill: Math.round(reach - box.bottom) };
+      }),
+    );
+  const fits = async (limit: number) => {
+    for (const m of await measure()) {
+      expect(m.h).toBeLessThanOrEqual(limit);
+      expect(m.spill).toBeLessThanOrEqual(0);
+    }
+    // The people in one row, each name and role within its column.
+    const cast = paper.getByTestId("paper-cast");
+    expect(await cast.evaluate((ul) => new Set([...ul.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)).toBe(1);
+    const out = await cast.evaluate((ul) =>
+      [...ul.querySelectorAll(".paper-person")].flatMap((li) => {
+        const box = li.getBoundingClientRect();
+        return [...li.children].map((c) => c.getBoundingClientRect()).filter((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5);
+      }).length,
+    );
+    expect(out).toBe(0);
+    await noSidewaysScroll(page);
+  };
+  await paper.scrollIntoViewIfNeeded();
+  await fits(664);
+  await paper.screenshot({ path: info.outputPath("five-iphone-13.png") });
+  await page.setViewportSize({ width: 375, height: 667 });
+  await fits(560);
+  await paper.screenshot({ path: info.outputPath("five-iphone-se.png") });
+  // Longer than any draft: a sixth person and the standfirst twice over. The picture gives way.
+  await paper.evaluate((li) => {
+    const ul = li.querySelector("[data-testid='paper-cast']");
+    const first = ul?.firstElementChild;
+    if (ul && first) ul.appendChild(first.cloneNode(true));
+    const p = li.querySelector("[data-testid='draft-standfirst']");
+    if (p) p.textContent = `${p.textContent ?? ""} ${p.textContent ?? ""}`;
+  });
+  await fits(560);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await fits(664);
+  await paper.screenshot({ path: info.outputPath("longer-iphone-13.png") });
+  await expect(paper.getByTestId("paper-photo")).toBeVisible();
 });

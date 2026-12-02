@@ -385,7 +385,7 @@ fn build(
         Speaker::Chair => out.chair,
         Speaker::Other => out.other,
     };
-    let mut pargs: Vec<(String, String)> = super::play::text_args(state, run);
+    let mut pargs: Vec<(String, String)> = super::play::text_args(state, content, run);
     pargs.extend(prompt_args(state, content, &prompt.attack));
     out.prompt = Some(PromptView {
         by: prompt.by,

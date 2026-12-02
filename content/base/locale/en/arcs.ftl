@@ -7,6 +7,13 @@
 ## `$above`; a person's role word as `$organiser_role` in what the view renders),
 ## `$place` (the jurisdiction), `$day` and `$month` (the day it began), `$weeks`
 ## since, and the arc's facts (`$away`, `$homes`, `$repaired`).
+## An optional role may be missing: `$<role>_cast` is `yes` when it is cast and
+## `no` when not. Name an optional person only inside a select on it, with a
+## line for when there is nobody:
+##   { $hand_cast ->
+##       [yes] { $hand } knows.
+##      *[no] Nobody knows.
+##   }
 
 ## Every arc
 event-arc-raised = A matter has opened in { $place }: { $title }.
@@ -110,9 +117,10 @@ arc-rival-won = You won the race you fought against { $rival }.
 arc-rival-lost = You lost the race you fought against { $rival }.
 arc-rival-cooled = The rivalry with { $rival } has cooled.
 
-## The favour (arc.favour_debt). Arguments: `$creditor`, `$colleague`, `$other`;
-## while their bill is up, `$law` (it) and `$bind` (`seat`, `party` or
-## `promise`: what a yes would cost); `$clock_day` and `$clock_month` (their day).
+## The favour (arc.favour_debt). Arguments: `$creditor`, `$colleague`, `$other`
+## (both optional: `$colleague_cast`, `$other_cast`); while their bill is up,
+## `$law` (it) and `$bind` (`seat`, `party` or `promise`: what a yes would
+## cost); `$clock_day` and `$clock_month` (their day).
 arc-favour = the favour
 arc-favour-debt = You owe { $creditor } a favour.
 arc-favour-reminder = { $creditor } has reminded you, pleasantly, of what you owe.
@@ -120,6 +128,9 @@ arc-favour-called-in = { $creditor } wants your vote for { $law } by { $clock_da
         [seat] Your own streets are against it.
         [party] Your party is against it.
        *[promise] It breaks a promise you made.
+    } { $colleague_cast ->
+        [yes] { $colleague }, of your own party, could give them a vote in your place.
+       *[no] Nobody else in your party has a vote to give them.
     }
 arc-favour-repaid = You paid { $creditor } back.
 arc-favour-deferred = { $creditor } has agreed to wait for another vote. The debt stands.
@@ -809,9 +820,13 @@ pitch-missing-money-standfirst = { $found ->
 pitch-missing-money-picture = Outside the town hall, { $place }
 ## The sinkhole (arc.sinkhole): a street over the old workings of a closed
 ## mine or quarry drops in the night. `$plant` is the works whose galleries
-## ran under it (never opening a sentence); `$above` keeps the old plans.
+## ran under it (never opening a sentence); `$above` keeps the old plans;
+## `$hand` (optional: `$hand_cast`) worked the seam.
 arc-sinkhole = the sinkhole in { $hood }
-arc-sinkhole-dropped = A street in { $hood } dropped into the old workings of { $plant } on { $day } { $month }. { $away } people are sleeping somewhere else.
+arc-sinkhole-dropped = A street in { $hood } dropped into the old workings of { $plant } on { $day } { $month }. { $away } people are sleeping somewhere else. { $hand_cast ->
+        [yes] { $hand } worked the seam, and knows where the galleries ran.
+       *[no] Nobody on the street remembers where the galleries ran.
+    }
 arc-sinkhole-street = The hole in { $hood } is shored up for now. The street wants to know whether it is coming back, and who pays for it.
 arc-sinkhole-settled = The street in { $hood } is being rebuilt on firm ground. The old plans put the galleries under the lease of { $plant }, and its owners are paying.
 arc-sinkhole-moved = The street in { $hood } is being rebuilt on firm ground, paid for out of the rates.

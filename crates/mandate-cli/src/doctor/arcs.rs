@@ -17,7 +17,8 @@
 //!   follow-up;
 //! - `arc-names-office`: text that names an office or a body, instead of
 //!   the role word the constitution gives it;
-//! - `arc-role-uncast`: text given to a stage that names an optional role;
+//! - `arc-role-uncast`: text given to a stage that names an optional role
+//!   without asking whether it is cast (a select on `$<role>_cast`);
 //! - `arc-no-kind`: an arc the draft may offer (it has a `frame`) with no
 //!   `kind` to tell its paper from the others by.
 //!
@@ -36,7 +37,7 @@
 //! ([`turn_findings`]).
 
 use super::{Out, Sev};
-use mandate_content::arcs::{ArcBeat, ArcDef, ArcEffect, BeatKind, StageDef};
+use mandate_content::arcs::{ArcBeat, ArcDef, ArcEffect, BeatKind, PRESENCE_SUFFIX, StageDef};
 use mandate_content::{Condition, ContentBundle};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -468,9 +469,16 @@ pub(super) fn static_checks(b: &ContentBundle, out: &mut Out) {
                         .collect()
                 })
                 .unwrap_or_default();
-            for a in arguments(text) {
-                let role = a.strip_suffix("_role").unwrap_or(&a);
-                if optional.contains(role) && (own || stage.is_none() || !guarded.contains(role)) {
+            let args = arguments(text);
+            // A line that asks whether the role is cast (a select on
+            // `$<role>_cast`) names them only when they are.
+            let asked = |role: &str| args.contains(&format!("{role}{PRESENCE_SUFFIX}"));
+            for a in &args {
+                let role = a.strip_suffix("_role").unwrap_or(a);
+                if optional.contains(role)
+                    && !asked(role)
+                    && (own || stage.is_none() || !guarded.contains(role))
+                {
                     out.add(
                         Sev::Warn,
                         "arc-role-uncast",

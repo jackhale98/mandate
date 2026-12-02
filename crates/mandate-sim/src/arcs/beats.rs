@@ -223,7 +223,8 @@ pub(crate) fn spend(state: &mut State, time: VisitTime) {
 }
 
 /// The names and dates a run's text is given from the simulation's side
-/// (a visit's outcome, a choice's lines): `COMMON_ARGS`, the cast, and the
+/// (a visit's outcome, a choice's lines): `COMMON_ARGS`, the cast (and
+/// whether each optional role is, `<role>_cast`), and the
 /// readings of its template's `facts` (a plant's name, its jobs).
 fn text_args(state: &State, content: &ContentBundle, run: &ArcRun) -> Vec<(String, String)> {
     let mut out = match content.arc(&run.template) {
@@ -233,6 +234,7 @@ fn text_args(state: &State, content: &ContentBundle, run: &ArcRun) -> Vec<(Strin
         _ => Vec::new(),
     };
     out.extend(cast::names(&state.politics, &state.world, &run.cast));
+    out.extend(cast::presence_of(content, &run.template, &run.cast));
     out.push((
         "place".into(),
         cast::jurisdiction_name(&state.world, run.at),

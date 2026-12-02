@@ -247,7 +247,8 @@ pub fn first_beat(state: &State, content: &ContentBundle, run: &ArcRun) -> bool 
 }
 
 /// The run's text arguments as they stand: its facts and dates, where it
-/// runs (`place`), the player's home (`town`) and its cast's names.
+/// runs (`place`), the player's home (`town`), its cast's names and
+/// whether each optional role is cast (`<role>_cast`).
 pub fn pitch_args(state: &State, content: &ContentBundle, def: &ArcDef, run: &ArcRun) -> Args {
     let mut args: Args = crate::condition::on_state(state, content, |v| cast::facts(v, def, run))
         .into_iter()
@@ -265,5 +266,6 @@ pub fn pitch_args(state: &State, content: &ContentBundle, def: &ArcDef, run: &Ar
     for (role, name) in cast::names(&state.politics, &state.world, &run.cast) {
         args.insert(role, name);
     }
+    args.extend(cast::presence(def, &run.cast));
     args
 }

@@ -15,7 +15,10 @@ use crate::condition::Args;
 use crate::narrative::cast::View;
 use crate::scheduler::Reads;
 use crate::world::{Area, Jurisdiction, NeighborhoodId, World};
-use mandate_content::arcs::{ArcCast, ArcDef, ArcRoleDef, AreaPick, JurisdictionPick};
+use mandate_content::ContentBundle;
+use mandate_content::arcs::{
+    ArcCast, ArcDef, ArcRoleDef, AreaPick, JurisdictionPick, PRESENCE_SUFFIX,
+};
 use mandate_content::{HazardKey, Power};
 use mandate_core::SimDate;
 
@@ -737,6 +740,36 @@ pub fn names(
         .collect()
 }
 
+/// Whether each optional role is cast (`<role>_cast`: `yes` or `no`), so
+/// a line can name an optional person when there is one and say something
+/// else when there is not (a Fluent select on `$<role>_cast`). A required
+/// role is always cast, and has no such argument.
+pub fn presence(def: &ArcDef, cast: &[ArcCastEntry]) -> Vec<(String, String)> {
+    def.roles
+        .iter()
+        .filter(|r| r.optional)
+        .map(|r| {
+            let cast = cast.iter().any(|c| c.role == r.id);
+            (
+                format!("{}{}", r.id, PRESENCE_SUFFIX),
+                if cast { "yes" } else { "no" }.to_string(),
+            )
+        })
+        .collect()
+}
+
+/// [`presence`] by the run's template, when the content has it.
+pub fn presence_of(
+    content: &ContentBundle,
+    template: &str,
+    cast: &[ArcCastEntry],
+) -> Vec<(String, String)> {
+    content
+        .arc(template)
+        .map(|d| presence(d, cast))
+        .unwrap_or_default()
+}
+
 /// A date's arguments: `<prefix>day` and `<prefix>month_key`.
 fn date_args(prefix: &str, d: SimDate, out: &mut Args) {
     let c = d.calendar();
@@ -776,4 +809,61 @@ pub fn facts(v: &View<'_>, def: &ArcDef, run: &ArcRun) -> Vec<(String, String)> 
         }
     }
     a.into_iter().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeMap;
+
+    fn content() -> ContentBundle {
+        let src = mandate_content::bundle::read_dir_sources(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content"),
+        )
+        .unwrap();
+        mandate_content::load(&src).unwrap().0
+    }
+
+    fn person(role: &str, id: u32) -> ArcCastEntry {
+        ArcCastEntry {
+            role: role.into(),
+            actor: ArcActor::Person {
+                id: CharacterId(id),
+            },
+        }
+    }
+
+    /// An optional role says whether it is cast (`<role>_cast`), so a line
+    /// can name the person when there is one and say something else when
+    /// not; a required role never carries it.
+    #[test]
+    fn presence_says_which_optional_roles_are_cast() {
+        let c = content();
+        let favour = c.arc("arc.favour_debt").unwrap();
+        let get = |cast: &[ArcCastEntry]| -> BTreeMap<String, String> {
+            presence(favour, cast).into_iter().collect()
+        };
+        let with = get(&[person("creditor", 1), person("colleague", 2)]);
+        assert_eq!(with.get("colleague_cast").map(String::as_str), Some("yes"));
+        assert_eq!(with.get("other_cast").map(String::as_str), Some("no"));
+        assert!(!with.contains_key("creditor_cast"), "{with:?}");
+        let without = get(&[person("creditor", 1)]);
+        assert_eq!(
+            without.get("colleague_cast").map(String::as_str),
+            Some("no")
+        );
+        // By the template's id, and nothing for one the content lacks.
+        assert_eq!(
+            presence_of(
+                &c,
+                "arc.favour_debt",
+                &[person("creditor", 1), person("other", 3)]
+            ),
+            vec![
+                ("colleague_cast".to_string(), "no".to_string()),
+                ("other_cast".to_string(), "yes".to_string()),
+            ]
+        );
+        assert!(presence_of(&c, "arc.nonesuch", &[]).is_empty());
+    }
 }
