@@ -59,6 +59,11 @@ pub struct OverviewView {
     /// What the turn just played held (its calendar occasions, with their
     /// dates): the turn's passage tells them.
     pub passage: Vec<EventView>,
+    /// What the turn just played changed because of the player
+    /// (`crate::mark`): at most `PASSAGE_LINES`; left out when none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub impact: Option<Vec<crate::mark::ImpactLineView>>,
     pub turn: u32,
     pub turn_days: u32,
     pub seed: String,
@@ -1071,6 +1076,7 @@ pub fn overview(engine: &Engine) -> OverviewView {
         day,
         weekday_key,
         passage: crate::calendar::passage(engine),
+        impact: Some(crate::mark::passage_impact(engine)).filter(|v| !v.is_empty()),
         act: s.player.as_ref().map(|_| crate::act_status(engine)),
         storyteller: profile.map(|p| p.id.clone()).unwrap_or_default(),
         storyteller_name_key: profile.map(|p| p.name_key.clone()).unwrap_or_default(),

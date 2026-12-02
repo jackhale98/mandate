@@ -1,8 +1,9 @@
 // The career card (M6 note 23), at the end of a run (in the epilogue): the
 // character and the world, the opening with its rating and the facts behind
 // it, each race with its rating at the time and its result, the highest post
-// and years served, the notable decisions and how each matter ended, how the
-// run ended, and wins against the wins the ratings expected; the world code
+// and years served, what the player changed in the town, the notable
+// decisions and how each matter ended, how the run ended, and wins against
+// the wins the ratings expected; the world code
 // and the build. "Copy" gives the text block; "Share" the share sheet with an
 // image, or saves the image and copies the text where sharing is missing.
 // The view is the engine's (`CareerCardView`); nothing is computed here.
@@ -11,7 +12,7 @@ import type { CareerCardView } from "../../engine/protocol/CareerCardView";
 import type { Translator } from "../../i18n/fluent";
 import { useGame } from "../../state/gameStore";
 import { cardImage } from "./cardImage";
-import { arcLines, cardText, decisionLines, endedWhen, endingText, endingTitle, figureText, highestText, openingPlace, raceHead, raceOutcome, ratingText, whoText, worldText, yearsText } from "./cardText";
+import { arcLines, cardText, decisionLines, impactLines, endedWhen, endingText, endingTitle, figureText, highestText, openingPlace, raceHead, raceOutcome, ratingText, whoText, worldText, yearsText } from "./cardText";
 import { copyText, shareCard, type Shared } from "./share";
 import "./card.css";
 
@@ -30,6 +31,7 @@ const SHARED_KEY: Record<Shared, string | null> = {
 export function CardBody({ tr, c }: { tr: Translator; c: CareerCardView }) {
   const decisions = decisionLines(tr, c);
   const arcs = arcLines(tr, c);
+  const impact = impactLines(tr, c);
   return (
     <div className="career-card" data-testid="career-card" data-unfinished={c.unfinished ? "true" : "false"}>
       <header className="career-card-head">
@@ -73,6 +75,22 @@ export function CardBody({ tr, c }: { tr: Translator; c: CareerCardView }) {
         <p data-testid="card-highest">
           {highestText(tr, c)} · {yearsText(tr, c)}
         </p>
+      </section>
+      <section>
+        <h4 className="sub">{tr.t("ui-mark-card")}</h4>
+        {impact.length === 0 ? (
+          <p className="muted" data-testid="card-impact-none">
+            {tr.t("ui-mark-card-none")}
+          </p>
+        ) : (
+          <ul className="plain-list small career-card-impact" data-testid="card-impact">
+            {c.impact.map((l, i) => (
+              <li key={i} data-kind={l.kind}>
+                {impact[i]}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
       <section>
         <h4 className="sub">{tr.t("ui-card-decisions")}</h4>

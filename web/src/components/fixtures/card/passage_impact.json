@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "homes",
+    "change": {
+      "key": "mark-homes-district",
+      "args": {
+        "count": "5",
+        "district": "Old Hill",
+        "policy_key": "policy-affordable-housing",
+        "town": "Belenmouth"
+      }
+    },
+    "cause": {
+      "key": "mark-by-sponsored",
+      "args": {
+        "policy_key": "policy-affordable-housing",
+        "town": "Belenmouth"
+      }
+    },
+    "law": 624,
+    "arc": null,
+    "hood": 102,
+    "count": 5,
+    "on": {
+      "day_number": 737300,
+      "year": 2020,
+      "month": 1,
+      "day": 1
+    }
+  }
+]

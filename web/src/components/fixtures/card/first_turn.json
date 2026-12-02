@@ -81,6 +81,7 @@
   "years_tenths": 0,
   "decisions": [],
   "arcs": [],
+  "impact": [],
   "ending": {
     "id": "ending.stepped_away",
     "title_key": "ending-stepped_away",
@@ -155,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.SJQQV.OO9",
-  "build": "0.1.0 · 0239e1d2"
+  "code": "M1.3.S0.-.B2GE.BR43.-.20IHN.TFT",
+  "build": "0.1.0 · c59e6609"
 }

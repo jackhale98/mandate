@@ -22,6 +22,7 @@ import type { LocationDto } from "../engine/protocol/LocationDto";
 import type { LocationView } from "../engine/protocol/LocationView";
 import type { DateView } from "../engine/protocol/DateView";
 import type { EventView } from "../engine/protocol/EventView";
+import type { ImpactLineView } from "../engine/protocol/ImpactLineView";
 import type { QueryDto } from "../engine/protocol/QueryDto";
 import type { NotebookView } from "../engine/protocol/NotebookView";
 import type { PeopleView } from "../engine/protocol/PeopleView";
@@ -91,6 +92,8 @@ export interface Passage {
   toWeekday: string;
   /** What the fortnight held (the engine's `OverviewView.passage`): told on the card. */
   fortnight: EventView[];
+  /** What the turn changed because of the player (the engine's `OverviewView.impact`): told on the card. */
+  impact?: ImpactLineView[];
   /** Days the turn spans (`OverviewView.turn_days`). */
   days: number;
   /** Counts passages (a new one restarts the timeline). */
@@ -1345,7 +1348,7 @@ export const useGame = create<GameState>((set, get) => {
         const night = lastDay !== null && lastDay !== before && (after?.results.length ?? 0) > 0;
         const p = get().passage;
         const ov = get().overview;
-        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage }, afterPassage: { electionNight: night } });
+        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [] }, afterPassage: { electionNight: night } });
         else if (night) set({ electionNight: true });
       } catch (e) {
         set({ error: errText(e), passage: null });

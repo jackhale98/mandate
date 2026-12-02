@@ -810,6 +810,10 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 }
 .turn-passage-date { font-family: var(--font-display); font-size: 1.35rem; }
 .turn-passage-span { font-weight: 600; color: var(--accent); }
+/* The player's mark (what the turn changed because of them): a short list, left-aligned, inside the card's width. */
+.turn-passage-mark { max-width: min(340px, calc(100vw - 64px)); text-align: left; border-top: 1px solid var(--sheet-border); padding-top: 6px; }
+.turn-passage-mark-head { display: block; font-weight: 600; color: var(--accent); text-align: center; }
+.turn-passage-mark ul { margin: 4px 0 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
 .turn-passage-quick, .turn-passage-quick.turn-passage-night { transition: none; animation: fade-in 120ms linear; }
 .turn-passage-quick.turn-passage-dawn { animation: fade-out 200ms linear forwards; }
 @keyframes fade-out { to { opacity: 0; } }

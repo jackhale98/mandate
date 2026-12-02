@@ -12,6 +12,7 @@ import { useGame } from "../../state/gameStore";
 import type { CareerCardView } from "../../engine/protocol/CareerCardView";
 import first from "../fixtures/card/first_turn.json";
 import midRace from "../fixtures/card/mid_race.json";
+import withImpact from "../fixtures/card/with_impact.json";
 import { CareerCard } from "./CareerCard";
 import { StepAway } from "./StepAway";
 import { cardText, pct, points, signed } from "./cardText";
@@ -19,6 +20,7 @@ import * as share from "./share";
 
 const firstTurn = first as CareerCardView;
 const mid = midRace as CareerCardView;
+const marked = withImpact as CareerCardView;
 const tr = englishTranslator();
 
 function setup(card: CareerCardView | null, over: Partial<ReturnType<typeof useGame.getState>> = {}) {
@@ -60,6 +62,27 @@ describe("the career card", () => {
     expect(walked?.textContent).toMatch(/rated \d+%/);
     expect(screen.getByTestId("card-arcs").textContent).toContain("still under way");
     expect(screen.getByTestId("career-card").textContent).not.toMatch(unfilled);
+  });
+
+  it("names what the player changed in the town, and nothing for a passive run", () => {
+    // A homes programme the player brought in for one district (crates/mandate-wasm/tests/player_mark.rs).
+    setup(marked);
+    render(<CareerCard />);
+    const homes = marked.impact.find((l) => l.kind === "homes");
+    expect(homes).toBeTruthy();
+    const list = screen.getByTestId("card-impact");
+    const line = list.querySelector('[data-kind="homes"]')?.textContent ?? "";
+    expect(line).toContain(`homes started in ${homes?.change.args.district ?? "?"}.`);
+    expect(line).toContain("You brought it in: Affordable housing programme.");
+    expect(list.textContent).not.toMatch(unfilled);
+    expect(cardText(tr, marked)).toContain(line);
+  });
+
+  it("says nothing changed because of a player who did nothing", () => {
+    setup(firstTurn);
+    render(<CareerCard />);
+    expect(firstTurn.impact).toEqual([]);
+    expect(screen.getByTestId("card-impact-none").textContent).toBe("Nothing in the town changed because of you.");
   });
 
   it("the text block holds the same facts, short, with the code and the build", () => {

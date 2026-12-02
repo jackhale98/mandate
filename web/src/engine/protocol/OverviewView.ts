@@ -2,6 +2,7 @@
 import type { ActStatusView } from "./ActStatusView";
 import type { DateView } from "./DateView";
 import type { EventView } from "./EventView";
+import type { ImpactLineView } from "./ImpactLineView";
 import type { NationalView } from "./NationalView";
 import type { RegionView } from "./RegionView";
 
@@ -19,7 +20,12 @@ day: DateView, weekday_key: string,
  * What the turn just played held (its calendar occasions, with their
  * dates): the turn's passage tells them.
  */
-passage: Array<EventView>, turn: number, turn_days: number, seed: string, content_hash: string, state_hash: string, total_population: number, regions: Array<RegionView>, recent_events: Array<EventView>, economy: NationalView, 
+passage: Array<EventView>, 
+/**
+ * What the turn just played changed because of the player
+ * (`crate::mark`): at most `PASSAGE_LINES`; left out when none.
+ */
+impact?: Array<ImpactLineView>, turn: number, turn_days: number, seed: string, content_hash: string, state_hash: string, total_population: number, regions: Array<RegionView>, recent_events: Array<EventView>, economy: NationalView, 
 /**
  * The run's storyteller profile (DEC-033): id and Fluent name key.
  */

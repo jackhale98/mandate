@@ -4,6 +4,8 @@
 .career-card p { margin: 0; overflow-wrap: anywhere; }
 .career-card h4 { margin: 0; }
 .career-card ul { margin: 0; }
+/* What the player changed: one line each, a little apart (each wraps to two or three). */
+.career-card-impact li + li { margin-top: 6px; }
 .career-card-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 .career-card-kicker { display: flex; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 .career-card-unfinished { border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; }

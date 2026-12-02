@@ -4,7 +4,7 @@
 // a canvas in the app's colours.
 import type { CareerCardView } from "../../engine/protocol/CareerCardView";
 import type { Translator } from "../../i18n/fluent";
-import { arcLines, decisionLines, endedWhen, endingTitle, figureText, highestText, openingPlace, raceHead, raceOutcome, ratingText, TEXT_LIST_MAX, whoText, worldText, yearsText } from "./cardText";
+import { arcLines, decisionLines, impactLines, endedWhen, endingTitle, figureText, highestText, openingPlace, raceHead, raceOutcome, ratingText, TEXT_LIST_MAX, whoText, worldText, yearsText } from "./cardText";
 
 const W = 1080;
 const PAD = 72;
@@ -34,6 +34,12 @@ function lines(tr: Translator, c: CareerCardView): Line[] {
   }
   head(tr.t("ui-card-highest"));
   body(`${highestText(tr, c)} · ${yearsText(tr, c)}`);
+  const m = impactLines(tr, c);
+  if (m.length) {
+    head(tr.t("ui-mark-card"));
+    for (const x of m.slice(0, TEXT_LIST_MAX)) body(x);
+    if (m.length > TEXT_LIST_MAX) body(tr.t("ui-card-more", { n: m.length - TEXT_LIST_MAX }), MUTED);
+  }
   const d = decisionLines(tr, c);
   if (d.length) {
     head(tr.t("ui-card-decisions"));

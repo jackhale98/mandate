@@ -8,17 +8,22 @@
 // and the street read the phase from the store (`passage`) for their light;
 // the List view gets the card alone. Whatever opens after a turn waits for
 // it (`afterPassage`). The date is announced (a live region); focus stays
-// where it was.
+// where it was. What the turn changed because of the player (the engine's
+// impact lines, M6 checklist "The player's impact" item 3) is told under the
+// fortnight, and holds the night a little longer to be read.
 import { useEffect, useRef } from "react";
 import { formatDay } from "../i18n/format";
 import type { Translator } from "../i18n/fluent";
 import { useGame, type Passage } from "../state/gameStore";
+import { impactLine } from "./card/cardText";
 import { Loader } from "./Brand";
 import { reducedMotion } from "../state/settings";
 
 /** Phase lengths, ms: [dusk, the least time to dawn from the start, dawn]; quick: reduced motion. */
 export const PASSAGE_MS = { dusk: 800, night: 1300, dawn: 800 };
 export const PASSAGE_QUICK_MS = { dusk: 120, night: 450, dawn: 200 };
+/** Extra night, ms, when the card tells what the player changed (time to read it). */
+export const PASSAGE_MARK_MS = 2200;
 
 
 /** How long the turn was, in words ("A week later"): the engine's `turn_days`, formatted. */
@@ -40,6 +45,7 @@ export function TurnPassage() {
   const phase = passage?.phase ?? null;
   const answered = passage?.to != null;
   const id = passage?.id ?? null;
+  const marked = (passage?.impact?.length ?? 0) > 0;
 
   // The timeline: dusk → night (held until the engine answers and the least time has passed) → dawn → done.
   useEffect(() => {
@@ -49,10 +55,10 @@ export function TurnPassage() {
     const ms = quick ? PASSAGE_QUICK_MS : PASSAGE_MS;
     let t = 0;
     if (phase === "dusk") t = window.setTimeout(() => setPhase("night"), ms.dusk);
-    else if (phase === "night" && answered) t = window.setTimeout(() => setPhase("dawn"), Math.max(0, ms.dusk + ms.night - (performance.now() - s.at)));
+    else if (phase === "night" && answered) t = window.setTimeout(() => setPhase("dawn"), Math.max(0, ms.dusk + ms.night + (marked ? PASSAGE_MARK_MS : 0) - (performance.now() - s.at)));
     else if (phase === "dawn") t = window.setTimeout(finish, ms.dawn);
     return () => window.clearTimeout(t);
-  }, [id, phase, answered, quick, setPhase, finish]);
+  }, [id, phase, answered, quick, marked, setPhase, finish]);
 
   // A tap, a click or a key skips to the end once the engine has answered (Tab and modifiers keep their jobs).
   useEffect(() => {
@@ -101,6 +107,19 @@ function PassageCard({ p, tr }: { p: Passage; tr: Translator }) {
             <li key={e.id}>{tr.event(e.text_key, e.args)}</li>
           ))}
         </ul>
+      )}
+      {/* What changed because of the player: the engine's lines, the change and then the act behind it. */}
+      {(p.impact?.length ?? 0) > 0 && (
+        <div className="turn-passage-mark" data-testid="turn-passage-mark">
+          <span className="turn-passage-mark-head small">{tr.t("ui-mark-passage")}</span>
+          <ul className="small">
+            {p.impact?.map((l, i) => (
+              <li key={i} data-kind={l.kind}>
+                {impactLine(tr, l)}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <strong className="turn-passage-date" data-testid="turn-passage-date">
         {formatDay(tr, p.to, p.toWeekday)}

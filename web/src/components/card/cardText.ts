@@ -4,6 +4,7 @@
 // only formats them (a thousandth as a percentage, a share of the margin as
 // points, tenths of a year).
 import type { CareerCardView } from "../../engine/protocol/CareerCardView";
+import type { ImpactLineView } from "../../engine/protocol/ImpactLineView";
 import type { CardRaceView } from "../../engine/protocol/CardRaceView";
 import type { PostDto } from "../../engine/protocol/PostDto";
 import type { RatingView } from "../../engine/protocol/RatingView";
@@ -119,6 +120,16 @@ export function arcLines(tr: Translator, c: CareerCardView): string[] {
   });
 }
 
+/** A line of the player's mark (`ImpactLineView`): the change, then the act behind it. */
+export function impactLine(tr: Translator, l: ImpactLineView): string {
+  return `${tr.event(l.change.key, l.change.args)} ${tr.event(l.cause.key, l.cause.args)}`;
+}
+
+/** What the player changed in the town (the engine's lines, largest and latest first). */
+export function impactLines(tr: Translator, c: CareerCardView): string[] {
+  return c.impact.map((l) => impactLine(tr, l));
+}
+
 /** A list cut to `max` lines, the rest counted. */
 function cut(tr: Translator, lines: string[], max: number): string[] {
   if (lines.length <= max) return lines;
@@ -136,6 +147,8 @@ export function cardText(tr: Translator, c: CareerCardView): string {
   if (c.races.length === 0) out.push(`· ${tr.t("ui-card-races-none")}`);
   for (const r of c.races) out.push(`· ${raceHead(tr, r)}: ${ratingText(tr, r.rating)}; ${raceOutcome(tr, r)}`);
   out.push(`${tr.t("ui-card-highest")}: ${highestText(tr, c)} · ${yearsText(tr, c)}`);
+  const impact = impactLines(tr, c);
+  out.push(`${tr.t("ui-mark-card")}: ${impact.length ? cut(tr, impact, TEXT_LIST_MAX).join(" · ") : tr.t("ui-mark-card-none")}`);
   const decisions = decisionLines(tr, c);
   out.push(`${tr.t("ui-card-decisions")}: ${decisions.length ? cut(tr, decisions, TEXT_LIST_MAX).join(" · ") : tr.t("ui-card-decisions-none")}`);
   const arcs = arcLines(tr, c);
