@@ -17,13 +17,24 @@
 // Cues are art props named `cue_<cue>` (tools/pixelkit/art/mandate/
 // faultCues.ts); a cue with no drawing yet shows its status's stand-in.
 //
+// Disasters (M6 checklist, "The player's impact", item 3): a sinkhole the
+// engine reports on a neighbourhood (`TownHoodStateView.scar`) stands on a
+// road spot named as a fault's (the slot after every pothole's, so a fault
+// never shares its cell) and draws the cue its story has reached; homes
+// damaged by a flood (`damage.damaged_pm`) show its marks on their doorsteps
+// (sandbags, a tide mark, a skip, a boarded door), as many as the damage
+// calls for, the lowest-lying homes first, fewer as repairs proceed; homes
+// whose people are away (`displaced_away`), and a condemned street's homes
+// about the hole, stand boarded. Every spot is a function of the plan.
+//
 // Works (DEC-099) join this registry when the engine sends works in a street
 // view; today the dress shows a closed works (`closedPlaces`) and building
 // sites (the pipeline) as before.
 import type { FaultView } from "../../engine/protocol/FaultView";
-import { Terrain, type PropKind, type TownProp } from "../townLayout";
+import type { TownHoodStateView } from "../../engine/protocol/TownHoodStateView";
+import { Terrain, type PlotState, type PropKind, type TownProp } from "../townLayout";
 import type { TownPlan } from "./plan";
-import { WaterKind } from "./work";
+import { WaterKind, type PlanPlot } from "./work";
 
 /** A fault as the dress reads it: where, and the cue to draw now. Only what the view says. */
 export interface DressFault {
@@ -62,6 +73,14 @@ export const DRAWN_CUES: readonly string[] = [
   "fault_open",
   "fault_repairing",
   "fault_new",
+  "sinkhole_open",
+  "sinkhole_works",
+  "sinkhole_filled",
+  "sinkhole_road",
+  "flood_sandbags",
+  "flood_tidemark",
+  "flood_skip",
+  "flood_boarded",
 ];
 const DRAWN = new Set(DRAWN_CUES);
 
@@ -330,4 +349,130 @@ export function placeCues(plan: TownPlan, faults: readonly DressFault[]): CuePla
     out.push({ fault: f.id, cell, status: f.status, prop: { kind: prop, x, y, blocks: false, variant, fault: f.id }, replaces: lamp ?? null });
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Disasters
+
+/** A neighbourhood's disaster as the dress reads it: only what the view says. */
+export interface DressHoodDisaster {
+  /** Engine neighbourhood id. */
+  hood: number;
+  /** Its unrepaired damage: the hazard (`flood`, `storm`, `subsidence`, …) and its share of homes, per mille. */
+  damage: { hazard: string; pm: number } | null;
+  /** Its residents away, and its residents now. */
+  away: number;
+  population: number;
+  /** A sinkhole's mark: its road spot and the cue to draw now; `boarded`: the homes about it stand boarded. */
+  scar: { spot: { kind: string; slot: number; slots: number }; cue: string; boarded: boolean } | null;
+}
+
+/** The dress state's disasters from the engine's neighbourhood views (only neighbourhoods with one). */
+export function dressDisasters(hoods: readonly TownHoodStateView[] | undefined): DressHoodDisaster[] {
+  return (hoods ?? [])
+    .map((h) => ({
+      hood: h.id,
+      damage: h.damage && h.damage.damaged_pm > 0 ? { hazard: h.damage.hazard, pm: h.damage.damaged_pm } : null,
+      away: h.displaced_away,
+      population: h.population,
+      scar: h.scar ? { spot: { kind: h.scar.spot.kind, slot: h.scar.spot.slot, slots: h.scar.spot.slots }, cue: h.scar.cue, boarded: h.scar.boarded } : null,
+    }))
+    .filter((d) => d.damage !== null || d.away > 0 || d.scar !== null);
+}
+
+/** A flood's marks on a home's doorstep, by the home's rank among the damaged (the art kit's `FLOOD_CUES`). */
+export const FLOOD_MARKS: readonly string[] = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"];
+/** Another hazard's marks (a storm, a fire): no sandbags, no tide line. */
+const OTHER_MARKS: readonly string[] = ["flood_skip", "flood_boarded"];
+/** Doorsteps marked per home damaged: the street shows a few homes for many (a plot stands for dozens of homes). */
+const MARK_SCALE = 4;
+/** At most this many doorsteps marked in a neighbourhood. */
+const MAX_MARKS = 8;
+/** Homes about a condemned street's hole that stand boarded. */
+const CONDEMNED_HOMES = 3;
+
+/** The plot kinds that are homes (as the dress's own choice of the player's house). */
+const HOMES = new Set(["house", "terrace", "farmhouse", "cottage"]);
+
+/** Where each disaster's mark stands, which plots stand boarded for it. */
+export interface DisasterPlacement {
+  props: TownProp[];
+  /** Plot index → the state the disaster gives it. */
+  boarded: Map<number, PlotState>;
+}
+
+/** A district's homes: its plots of a residential kind with a doorstep (not places or landmarks); a district with none, its other plain plots. */
+function homesOf(plan: TownPlan, district: number): number[] {
+  const plain = plan.plots.flatMap((p, i) => (p.district === district && p.place === null && !p.landmark && p.front >= 0 && p.front < plan.width * plan.height ? [i] : []));
+  const homes = plain.filter((i) => HOMES.has((plan.plots[i] as PlanPlot).kind));
+  return homes.length ? homes : plain;
+}
+
+/** A district's homes, the lowest-lying first (a flood's order), then by cell: a function of the plan. */
+function lowestFirst(plan: TownPlan, homes: number[]): number[] {
+  const lv = (i: number) => (plan.elevation?.[(plan.plots[i] as PlanPlot).front] as number | undefined) ?? 0;
+  return [...homes].sort((a, b) => lv(a) - lv(b) || (plan.plots[a] as PlanPlot).front - (plan.plots[b] as PlanPlot).front);
+}
+
+/** A district's homes, nearest a cell first. */
+function nearestFirst(plan: TownPlan, homes: number[], cell: number): number[] {
+  const W = plan.width;
+  const d = (i: number) => {
+    const f = (plan.plots[i] as PlanPlot).front;
+    return Math.abs((f % W) - (cell % W)) + Math.abs(Math.floor(f / W) - Math.floor(cell / W));
+  };
+  return [...homes].sort((a, b) => d(a) - d(b) || a - b);
+}
+
+/**
+ * The disasters' marks on the plan: each sinkhole's cue on its road spot
+ * (none where a fault's cue already stands: `taken`), each damaged
+ * neighbourhood's doorstep marks, and the homes boarded for the displaced
+ * and a condemned street. `built(i)` says whether plot i stands built now
+ * (only a standing home is boarded or marked).
+ */
+export function placeDisasters(plan: TownPlan, disasters: readonly DressHoodDisaster[], taken: ReadonlySet<number>, built: (i: number) => boolean): DisasterPlacement {
+  const W = plan.width;
+  const props: TownProp[] = [];
+  const boarded = new Map<number, PlotState>();
+  const used = new Set(taken);
+  for (const x of disasters) {
+    const d = plan.districts.find((k) => k.id === x.hood);
+    if (!d) continue;
+    const homes = homesOf(plan, d.index).filter(built);
+    // The sinkhole: its cue on its spot.
+    let hole: number | null = null;
+    if (x.scar) {
+      const cell = spotCells(plan, d.index, x.scar.spot.kind, Math.max(x.scar.spot.slots, x.scar.spot.slot + 1))[x.scar.spot.slot] ?? null;
+      if (cell !== null && !used.has(cell)) {
+        used.add(cell);
+        hole = cell;
+        props.push({ kind: cueProp(x.scar.cue, "open"), x: cell % W, y: Math.floor(cell / W), blocks: false, variant: 0, scar: x.hood });
+      }
+    }
+    // The order the disaster reaches the homes in: about the hole, else the lowest-lying.
+    const order = hole !== null ? nearestFirst(plan, homes, hole) : lowestFirst(plan, homes);
+    // Boarded: a condemned street's homes about the hole; and homes in proportion to those away.
+    let nBoard = x.scar?.boarded ? Math.min(CONDEMNED_HOMES, order.length) : 0;
+    if (x.away > 0 && order.length > 0) {
+      const share = x.away / Math.max(1, x.away + x.population);
+      nBoard = Math.max(nBoard, Math.min(Math.ceil(order.length / 3), Math.max(1, Math.round(order.length * share * MARK_SCALE))));
+    }
+    for (const i of order.slice(0, nBoard)) boarded.set(i, "boarded");
+    // A flood's (a storm's, a fire's) marks on doorsteps, in proportion to the damage; none for a sinkhole (the hole is its mark).
+    if (x.damage && x.damage.hazard !== "subsidence" && order.length > 0) {
+      const marks = x.damage.hazard === "flood" ? FLOOD_MARKS : OTHER_MARKS;
+      const n = Math.min(MAX_MARKS, order.length, Math.max(1, Math.ceil((order.length * x.damage.pm * MARK_SCALE) / 1000)));
+      let k = 0;
+      for (const i of order) {
+        if (k >= n) break;
+        const f = (plan.plots[i] as PlanPlot).front;
+        if (used.has(f)) continue;
+        used.add(f);
+        props.push({ kind: `cue_${marks[k % marks.length] as string}`, x: f % W, y: Math.floor(f / W), blocks: false, variant: 0, damage: x.hood });
+        k++;
+      }
+    }
+  }
+  return { props, boarded };
 }

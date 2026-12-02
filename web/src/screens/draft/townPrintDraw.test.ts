@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { TownMap } from "../../hub/townLayout";
 import { focusCell, focusPoint } from "./townPrintDraw";
 
-// Only what focusCell and focusPoint read: buildings (place, kind, footprint, front, district, state), districts, width, start.
+// Only what focusCell and focusPoint read: buildings (place, kind, footprint, front, district, state), districts, props (a sinkhole's), width, start.
 const map = {
   width: 10,
   start: 1,
@@ -18,7 +18,10 @@ const map = {
     { index: 1, id: 101, street: 21 },
     { index: 2, id: 102, street: 41 },
   ],
+  props: [{ kind: "lamp", x: 3, y: 3, blocks: false, variant: 0 }],
 } as unknown as TownMap;
+/** The same town with a sinkhole in neighbourhood 101, its cue on the road at (8, 2). */
+const sunk = { ...map, props: [...map.props, { kind: "cue_sinkhole_open", x: 8, y: 2, blocks: false, variant: 0, scar: 101 }] } as TownMap;
 
 describe("the front page's picture", () => {
   it("is of the story's place, at its door", () => {
@@ -27,6 +30,13 @@ describe("the front page's picture", () => {
   it("is of a plot being built on in the story's neighbourhood, else its streets", () => {
     expect(focusCell(map, { kind: "hood", id: 101 })).toEqual({ cell: 30, pictured: true });
     expect(focusCell(map, { kind: "hood", id: 102 })).toEqual({ cell: 41, pictured: true });
+  });
+  it("is of a sinkhole's hole in the story's neighbourhood, before any plot", () => {
+    expect(focusCell(sunk, { kind: "hood", id: 101 })).toEqual({ cell: 28, pictured: true });
+    expect(focusPoint(sunk, { kind: "hood", id: 101 })).toEqual({ x: 8.5, y: 2.5, pictured: true });
+    // Another neighbourhood's story is not about the hole; a place's neither.
+    expect(focusCell(sunk, { kind: "hood", id: 102 })).toEqual({ cell: 41, pictured: true });
+    expect(focusCell(sunk, { kind: "place", id: 9 })).toEqual({ cell: 20, pictured: true });
   });
   it("falls back to the town hall when the story has no spot, or the layout lacks it", () => {
     expect(focusCell(map, null)).toEqual({ cell: 10, pictured: false });

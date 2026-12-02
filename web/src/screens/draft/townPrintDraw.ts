@@ -30,6 +30,9 @@ function focusOf(map: TownMap, focus: PrintFocus): Focus {
   } else if (focus?.kind === "hood") {
     const d = map.districts.find((x) => x.id === focus.id);
     if (d) {
+      // A sinkhole in it: the hole is the story (the dress pass puts its cue on its road spot).
+      const hole = map.props.find((p) => p.scar === focus.id);
+      if (hole) return { building: null, cell: hole.y * map.width + hole.x, pictured: true };
       const plot = map.buildings.find((x) => x.district === d.index && x.front >= 0 && x.state !== undefined && PLOT_WORDS.has(x.state));
       if (plot) return { building: plot, cell: plot.front, pictured: true };
       if (d.street >= 0) return { building: null, cell: d.street, pictured: true };
@@ -41,7 +44,8 @@ function focusOf(map: TownMap, focus: PrintFocus): Focus {
 
 /**
  * The cell the story is reached at: the story's place at its door; else in
- * its neighbourhood, a plot being built on or boarded up, else its streets;
+ * its neighbourhood, a sinkhole's hole, else a plot being built on or boarded
+ * up, else its streets;
  * else (or when the layout has no such building) the town hall's front,
  * else where a visitor starts. `pictured` says whether the story's own
  * spot was found.

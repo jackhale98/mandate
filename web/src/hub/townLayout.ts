@@ -236,6 +236,10 @@ export interface TownProp {
   variant: number;
   /** A fault's cue: the engine's fault id (the dress pass adds these, B4). */
   fault?: number;
+  /** A sinkhole's cue: the engine's neighbourhood id (the dress pass adds these). */
+  scar?: number;
+  /** A disaster's mark on a damaged home's doorstep: the engine's neighbourhood id (the dress pass adds these). */
+  damage?: number;
 }
 
 export type WaterSide = "north" | "south" | "east" | "west";

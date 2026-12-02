@@ -13,6 +13,12 @@
 // Cues never block walking and never move: a spot's cell is a function of
 // the plan alone.
 //
+// Disasters (M6 checklist, "Disasters you can see in the street"): a
+// sinkhole's cue stands on its road spot, a flood's marks on the doorsteps
+// of the homes it damaged, and the homes whose people are away (and a
+// condemned street's) stand boarded, all placed by the registry
+// (./dressing) and gone as the engine's numbers fall.
+//
 // Stage A state comes from what the game sends today (see `stateFromViews`):
 // current neighbourhood populations, the town's vacancy and unemployment.
 // Gaps (TownStateView, §4.2, task E3): baselines (the plan's populations
@@ -23,7 +29,7 @@ import type { TownLocation } from "../townInput";
 import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDistrict, type TownMap } from "../townLayout";
 import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
-import { placeCues, type DressFault } from "./dressing";
+import { placeCues, placeDisasters, type DressFault, type DressHoodDisaster } from "./dressing";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
 
@@ -45,6 +51,8 @@ export interface TownState {
   closedPlaces?: number[];
   /** Faults on the town's streets (`TownStateView.faults`): each shows its cue on its spot. */
   faults?: DressFault[];
+  /** Neighbourhoods a disaster has marked (`TownStateView.neighborhoods`: damage, people away, a sinkhole). */
+  disasters?: DressHoodDisaster[];
 }
 
 /** The dress state from what the game sends today (stage A). */
@@ -96,6 +104,10 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
       else if (k < derelict + boarded) states[x.i] = "boarded";
     });
   }
+  // Disasters: the homes whose people are away, and a condemned street's, stand boarded (only standing homes).
+  const cues = state.faults?.length ? placeCues(plan, state.faults) : [];
+  const disasters = state.disasters?.length ? placeDisasters(plan, state.disasters, new Set(cues.map((c) => c.cell)), (i) => states[i] === "built") : null;
+  for (const [i, st] of disasters?.boarded ?? []) states[i] = st;
   // Closed places stand boarded up (a closed works: gates shut, no smoke).
   plan.plots.forEach((p, i) => {
     if (p.place !== null) states[i] = closed.has(p.place) ? "boarded" : "built";
@@ -180,13 +192,13 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     cells: d.cells,
     bounds: { ...d.bounds },
   }));
-  // Faults: each cue on its spot; a street light's cue stands in for its lamp.
+  // Faults: each cue on its spot; a street light's cue stands in for its lamp. Then the disasters' marks.
   let props = plan.props;
-  if (state.faults?.length) {
-    const cues = placeCues(plan, state.faults);
+  if (cues.length) {
     const gone = new Set(cues.map((c) => c.replaces).filter((i): i is number => i !== null));
     props = [...plan.props.filter((_, i) => !gone.has(i)), ...cues.map((c) => c.prop)];
   }
+  if (disasters?.props.length) props = [...props, ...disasters.props];
   const places = buildings
     .filter((b) => b.place !== null)
     .map((b) => ({ place: b.place as number, building: b.index }))
@@ -238,5 +250,7 @@ export function dressHash(map: TownMap): string {
   for (const p of map.props) feed(p.x * 31 + p.y);
   // Fault cues (B4): which drawing stands where (absent from every map without faults, so their hashes are as before).
   for (const p of map.props) if (p.fault !== undefined) for (let i = 0; i < p.kind.length; i++) feed(p.kind.charCodeAt(i) + p.variant * 256);
+  // Disasters' marks (likewise absent from every map without one).
+  for (const p of map.props) if (p.scar !== undefined || p.damage !== undefined) for (let i = 0; i < p.kind.length; i++) feed(p.kind.charCodeAt(i) + 512);
   return (h >>> 0).toString(16).padStart(8, "0");
 }

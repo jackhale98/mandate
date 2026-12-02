@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { colourCount, offPalette } from "../src/core/lint";
 import type { Indexed } from "../src/core/image";
-import { FALLBACK_CUES, FAULT_CUES } from "../art/mandate/faultCues";
+import { FALLBACK_CUES, FAULT_CUES, FLOOD_CUES, SINKHOLE_CUES } from "../art/mandate/faultCues";
 import { REPO_ROOT } from "../art/mandate/interiorsContent";
 import { jsoncToJson } from "../art/mandate/interiorsRecipes";
 import { buildPack } from "../art/mandate/pack";
@@ -82,5 +82,24 @@ describe("fault cues", () => {
       assert.ok(a && b, cue);
       assert.notDeepEqual(silhouette(a.albedo, a.ax, a.ay), silhouette(b.albedo, b.ax, b.ay));
     }
+  });
+
+  it("draws the disasters: a sinkhole through its story and a flood's marks, each told apart by shape", () => {
+    // Disasters you can see in the street (M6 checklist): every cue drawn, and listed with the rest.
+    for (const cue of [...SINKHOLE_CUES, ...FLOOD_CUES]) {
+      assert.ok(FAULT_CUES.includes(cue), cue);
+      assert.ok(pack.props[`cue_${cue}`]?.length, cue);
+      assert.equal(pack.props[`cue_${cue}`]?.some((p) => p.emissive !== null), false, `${cue} is not lit`);
+    }
+    const shape = (cue: string) => {
+      const p = pack.props[`cue_${cue}`]?.[0];
+      assert.ok(p, cue);
+      return silhouette(p.albedo, p.ax, p.ay);
+    };
+    for (const list of [SINKHOLE_CUES, FLOOD_CUES])
+      for (const [i, a] of list.entries())
+        for (const b of list.slice(i + 1)) assert.ok(iou(shape(a), shape(b)) < 0.85, `${a} / ${b} silhouettes too alike (IoU ${iou(shape(a), shape(b)).toFixed(2)})`);
+    // The hole and its works are bigger than a pothole: they read as more than a fault.
+    for (const cue of ["sinkhole_open", "sinkhole_works"]) assert.ok(shape(cue).size > 2 * shape("pothole").size, cue);
   });
 });

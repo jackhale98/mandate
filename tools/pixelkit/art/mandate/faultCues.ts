@@ -594,6 +594,262 @@ function faultNew(): CueDef {
   return c.def();
 }
 
+// ---------------------------------------------------------------------------
+// Disasters you can see in the street (M6 checklist, "The player's impact",
+// item 3): a sinkhole's road through its story, and the marks a flood leaves
+// on the homes it reached. The engine names the cue (`TownScarView.cue`); the
+// street's dress pass names the flood's (one per damaged home, on its
+// doorstep), and the homes the displaced left stand boarded (the plot state).
+//
+//   sinkhole (road):  sinkhole_open (the road fallen into a pit, its crust
+//     broken, a pipe in the far wall, barriers behind and tape in front, a
+//     hazard sign) · sinkhole_works (steel road plates over most of it, a
+//     small digger at its edge, cones) · sinkhole_filled (an irregular patch
+//     of fresh concrete over the same galleries, the road cracked round it) ·
+//     sinkhole_road (a new square of road on firm ground, clean seams)
+//   flood (doorstep): flood_sandbags (a wall of sandbags across the door, a
+//     muddy puddle) · flood_tidemark (the tide line on the wall, a ruined
+//     carpet rolled out front) · flood_skip (a skip of sodden carpet, a
+//     mattress and a chair) · flood_boarded (a ply sheet over the door, a
+//     notice on it)
+
+/** The pit's shape: inside an irregular ellipse round (8, 7), 1 at its edge, 0 at its middle; > 1 outside. */
+function pit(x: number, y: number, rx: number, ry: number): number {
+  return ((x - 8) / rx) ** 2 + ((y - 7) / ry) ** 2 + ((x * 7 + y * 13) % 5) * 0.04;
+}
+
+/** The hole: its far wall's layers (asphalt, soil, rock), dark depths, water at the bottom, broken crust round it. */
+function hole(c: Cue, rx: number, ry: number, plated = false) {
+  for (let y = -1; y < 16; y++) {
+    for (let x = -12; x < 29; x++) {
+      const d = pit(x, y, rx, ry);
+      if (d < 1) {
+        // The far wall shows its layers near the top of the pit.
+        const top = y - 7 + Math.sqrt(Math.max(0, 1 - ((x - 8) / rx) ** 2)) * ry;
+        c.set(x, y, top < 1.2 ? "Z" : top < 2.6 ? "U" : plated ? "O" : top < 3.6 ? "T" : d < 0.1 ? "_" : d < 0.22 ? "^" : d < 0.55 ? "O" : "x");
+      } else if (d < 1.25) c.set(x, y, (x + y) % 3 === 0 ? "d" : "Z");
+    }
+  }
+  // Slabs of the road's crust tipped into the pit, and the broken pipe in the far wall.
+  c.paste(-2, 3, `
+    zZZ.
+    .zZZ
+    ..zZ`);
+  c.paste(14, 6, `
+    .zzZ
+    zZZ.
+    ZZ..`);
+  if (!plated) {
+    c.rect(5, 3, 5, 2, "i");
+    c.rect(5, 3, 5, 1, "I");
+    c.rect(10, 3, 1, 2, "O");
+    c.set(10, 5, "^");
+  }
+  // Cracks running off into the road.
+  c.line(-10, 2, -13, 0, "x");
+  c.line(26, 12, 28, 14, "x");
+  c.line(20, 1, 23, -1, "x");
+}
+
+/** A road works sign on its legs, the sign's foot at (x, y). */
+function sign(c: Cue, x: number, y: number) {
+  c.paste(x - 4, y - 12, `
+    ....A....
+    ...AAA...
+    ...AcA...
+    ..AcxcA..
+    ..AcxcA..
+    .AcccccA.
+    .AccxccA.
+    AAAAAAAAA
+    ....i....
+    ...i.i...
+    ..i...i..
+    .i.....i.`);
+}
+
+function sinkholeOpen(): CueDef {
+  const c = new Cue(15, 15);
+  hole(c, 15, 6.5);
+  // Barriers behind it, tape round the front on two pins, a sign at the side.
+  barrier(c, -10, -4, 13);
+  barrier(c, 6, -5, 14);
+  for (const x of [-13, 29]) {
+    c.rect(x, 7, 1, 9, "i");
+    c.set(x, 6, "I");
+  }
+  tape(c, -13, 8, -10, -2);
+  tape(c, 29, 8, 19, -3);
+  tape(c, -13, 14, 29, 14);
+  tape(c, -13, 15, 29, 15);
+  sign(c, 24, 15);
+  return c.def({ shadow: { box: [-13, -2, 29, 15], height: 6 } });
+}
+
+/** A small yellow digger facing left, its tracks' foot at (x, y), its bucket down at its left. */
+function digger(c: Cue, x: number, y: number) {
+  c.rect(x, y - 3, 13, 3, "x");
+  c.rect(x + 1, y - 4, 11, 1, "I");
+  for (let k = x + 1; k < x + 12; k += 4) c.set(k + 1, y - 2, "i");
+  c.rect(x + 2, y - 9, 10, 5, "Y");
+  c.rect(x + 2, y - 9, 10, 1, "j");
+  c.rect(x + 2, y - 5, 10, 1, "y");
+  c.rect(x + 9, y - 10, 4, 5, "y");
+  // The cab, glazed.
+  c.rect(x + 3, y - 15, 6, 6, "Y");
+  c.rect(x + 4, y - 14, 4, 4, "g");
+  // The boom out to the left and the arm down into the hole, the bucket at its end.
+  c.line(x + 3, y - 8, x - 3, y - 14, "Y");
+  c.line(x + 3, y - 7, x - 3, y - 13, "y");
+  c.line(x - 3, y - 14, x - 6, y - 6, "Y");
+  c.line(x - 4, y - 14, x - 7, y - 6, "y");
+  c.rect(x - 9, y - 6, 5, 3, "i");
+  c.rect(x - 9, y - 6, 5, 1, "I");
+}
+
+function sinkholeWorks(): CueDef {
+  const c = new Cue(15, 15);
+  hole(c, 15, 6.5, true);
+  // Steel road plates over most of the pit, bolted, the gap at the digger's end still open.
+  for (const [px, py] of [
+    [-11, 1],
+    [-1, 0],
+    [-6, 7],
+    [4, 7],
+  ] as const) {
+    c.rect(px, py, 10, 7, "I");
+    c.rect(px, py + 6, 10, 1, "i");
+    c.rect(px + 9, py, 1, 7, "i");
+    for (const [bx, by] of [
+      [1, 2],
+      [7, 2],
+      [1, 5],
+      [7, 5],
+    ] as const) c.set(px + bx, py + by, "x");
+  }
+  barrier(c, -10, -5, 24);
+  digger(c, 17, 13);
+  for (const [x, y] of [
+    [-12, 15],
+    [-4, 15],
+    [4, 15],
+  ] as const) cone(c, x, y);
+  return c.def({ shadow: { box: [-13, -3, 29, 15], height: 12 } });
+}
+
+function sinkholeFilled(): CueDef {
+  const c = new Cue(15, 15);
+  // An irregular slab of fresh concrete over the hole, a darker sealed edge, the road cracked round it where it settled.
+  for (let y = -1; y < 16; y++) {
+    for (let x = -12; x < 29; x++) {
+      const d = pit(x, y, 14, 6.2);
+      if (d < 0.82) c.set(x, y, (x * 3 + y * 5) % 11 === 0 ? "P" : "q");
+      else if (d < 1) c.set(x, y, "Q");
+    }
+  }
+  for (const [x0, y0, x1, y1] of [
+    [-12, 4, -14, 3],
+    [-10, 12, -12, 14],
+    [26, 2, 28, 0],
+    [26, 12, 28, 13],
+  ] as const) c.line(x0, y0, x1, y1, "x");
+  // The new manhole cover over the shored shaft.
+  c.rect(6, 5, 5, 4, "i");
+  c.rect(6, 5, 5, 1, "I");
+  c.set(8, 7, "x");
+  return c.def();
+}
+
+function sinkholeRoad(): CueDef {
+  const c = new Cue(15, 15);
+  // A square of new road: smooth fresh tarmac, sealed seams, a few chips catching the light, square edges.
+  c.rect(-13, -2, 43, 18, "z");
+  c.rect(-12, -1, 41, 16, "Z");
+  for (let k = 0; k < 24; k++) c.set(-11 + ((k * 17) % 39), ((k * 7) % 15) - 1, "d");
+  c.rect(-12, -1, 41, 1, "z");
+  return c.def();
+}
+
+function floodSandbags(): CueDef {
+  const c = new Cue(2, 2);
+  // A little muddy water still lying in front of the step.
+  for (let y = 9; y < 15; y++) for (let x = 2; x < 15; x++) if (((x - 8) / 6.5) ** 2 + ((y - 12) / 3) ** 2 + ((x * 5 + y * 3) % 4) * 0.06 < 1) c.set(x, y, (x * 3 + y) % 7 === 0 ? "u" : "~");
+  // Two rows of plump hessian sandbags across the door, the upper row set back and staggered.
+  const bag = (x: number, y: number) =>
+    c.paste(x, y, `
+      .FFFF.
+      FffffS
+      fffffS
+      .SSSS.`);
+  for (const x of [1, 6, 11]) bag(x - 1, 0);
+  for (const x of [-1, 4, 9, 14]) bag(x - 1, 3);
+  return c.def();
+}
+
+function floodTidemark(): CueDef {
+  const c = new Cue(2, 2);
+  // The wall stained to the height the water reached, its tide line ragged, the door's foot with it.
+  for (let x = -2; x < 18; x++) {
+    const top = -7 + ((x * 5) % 3 === 0 ? 1 : 0);
+    c.set(x, top, "U");
+    for (let y = top + 1; y < 0; y++) c.set(x, y, (x + y) % 4 === 0 ? "U" : "u");
+  }
+  // A sodden carpet rolled out in front, and a ruined armchair.
+  c.rect(-1, 6, 12, 4, "8");
+  c.rect(-1, 6, 12, 1, "7");
+  c.rect(-1, 9, 12, 1, "9");
+  for (const x of [2, 6, 9]) c.set(x, 7, "u");
+  c.rect(11, 9, 6, 5, "v");
+  c.rect(11, 9, 6, 1, "r");
+  c.rect(11, 8, 1, 6, "u");
+  c.rect(16, 8, 1, 6, "u");
+  c.rect(12, 14, 4, 1, "U");
+  return c.def();
+}
+
+function floodSkip(): CueDef {
+  const c = new Cue(3, 3);
+  // A skip by the door, full of a household's wet things: carpet, a mattress on end, a chair's legs.
+  c.rect(-1, 6, 18, 7, "a");
+  c.rect(-2, 6, 20, 1, "r");
+  c.rect(-1, 12, 18, 1, "A");
+  c.rect(16, 6, 1, 7, "A");
+  c.rect(2, 8, 2, 3, "A");
+  c.rect(12, 8, 2, 3, "A");
+  c.rect(0, 13, 16, 1, "o");
+  c.rect(1, -3, 5, 9, "c");
+  c.rect(1, -3, 5, 1, "C");
+  c.set(3, 0, "u");
+  c.set(4, 2, "u");
+  c.rect(6, 3, 6, 3, "8");
+  c.rect(6, 3, 6, 1, "7");
+  c.line(12, 5, 15, 0, "w");
+  c.line(14, 5, 17, 1, "w");
+  c.rect(12, 1, 4, 2, "k");
+  return c.def();
+}
+
+function floodBoarded(): CueDef {
+  const c = new Cue(0, 0);
+  // A ply sheet over the door, screwed at its corners, a notice taped to it; on the step, a bag of rubbish.
+  c.rect(3, -14, 10, 16, "k");
+  c.rect(3, -14, 10, 1, "w");
+  c.rect(12, -14, 1, 16, "W");
+  for (const [x, y] of [
+    [4, -13],
+    [11, -13],
+    [4, 0],
+    [11, 0],
+  ] as const) c.set(x, y, "x");
+  c.rect(6, -9, 4, 5, "c");
+  c.rect(6, -9, 4, 1, "R");
+  c.rect(7, -7, 2, 1, "C");
+  c.rect(1, 9, 5, 5, "O");
+  c.set(3, 8, "O");
+  c.rect(1, 9, 2, 1, "o");
+  return c.def();
+}
+
 /**
  * Every cue the kit draws, by the name content uses (`faults.jsonc` `cue`);
  * the prop is `cue_<name>`. Variants: the cues with a van have a second,
@@ -620,11 +876,22 @@ export function faultCueProps(): Record<string, readonly CueDef[]> {
     fault_open: [faultOpen()],
     fault_repairing: [faultRepairing()],
     fault_new: [faultNew()],
+    sinkhole_open: [sinkholeOpen()],
+    sinkhole_works: [sinkholeWorks()],
+    sinkhole_filled: [sinkholeFilled()],
+    sinkhole_road: [sinkholeRoad()],
+    flood_sandbags: [floodSandbags()],
+    flood_tidemark: [floodTidemark()],
+    flood_skip: [floodSkip()],
+    flood_boarded: [floodBoarded()],
   };
   return Object.fromEntries(Object.entries(cues).map(([k, v]) => [`cue_${k}`, v]));
 }
 
 /** The cue names drawn (without the `cue_` prefix). */
 export const FAULT_CUES: readonly string[] = Object.keys(faultCueProps()).map((k) => k.slice(4));
+/** The disasters' cues: a sinkhole's road through its story (the engine names it), and a flood's marks on a home's doorstep (the street's dress pass names them, in this order by the home's rank). */
+export const SINKHOLE_CUES = ["sinkhole_open", "sinkhole_works", "sinkhole_filled", "sinkhole_road"] as const;
+export const FLOOD_CUES = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"] as const;
 /** The stand-ins for a cue with no drawing, by status. */
 export const FALLBACK_CUES = { open: "fault_open", repairing: "fault_repairing", fixed: "fault_new" } as const;
