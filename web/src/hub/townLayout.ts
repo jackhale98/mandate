@@ -240,6 +240,8 @@ export interface TownProp {
   scar?: number;
   /** A disaster's mark on a damaged home's doorstep: the engine's neighbourhood id (the dress pass adds these). */
   damage?: number;
+  /** A law's mark (works, building sites' board, a notice, a shop front, planters): the engine's neighbourhood id (the dress pass adds these). */
+  law?: number;
 }
 
 export type WaterSide = "north" | "south" | "east" | "west";

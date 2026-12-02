@@ -600,14 +600,14 @@ function faultNew(): CueDef {
 // them (`TownLawMarkView.cue`, mandate-protocol `law_marks`).
 //
 //   works (a green spot, or a place's door), by the project's stage:
-//     law_works_site (blue hoarding round the site, the council's board on
+//     law_works_site (blue hoarding round the site, the town's board on
 //     it, a tower crane's mast and jib over it, a cone) · law_works_stalled
 //     (the hoarding bare and gapped, the board faded, no crane, weeds at its
 //     foot) · law_works_abandoned (the panels down in the grass, one
 //     leaning, a buddleia, graffiti) · law_works_open (a plaque on a stone
 //     plinth, bunting on two poles, a young tree in its guard)
 //   homes (before the first building site): law_homes_board (a tall board
-//     on two posts, the council's blue head, a row of new homes)
+//     on two posts, the town's blue head, a row of new homes)
 //   rent (a home's doorstep): law_rent_notice (a notice board on a post, two
 //     sheets pinned, a red head)
 //   grants (a shop's doorstep): law_grant_open (an A-board chalked OPEN,
@@ -623,8 +623,8 @@ function hoardingPanel(c: Cue, x: number, y: number, w: number, foot: number, fa
   c.rect(x + w - 1, y, 1, foot - y + 1, edge);
 }
 
-/** The council's board: a white face with a blue head, lines of text, at (x, y), w wide. */
-function councilBoard(c: Cue, x: number, y: number, w: number, h: number, faded = false) {
+/** The town's board: a white face with a blue head, lines of text, at (x, y), w wide. */
+function townBoard(c: Cue, x: number, y: number, w: number, h: number, faded = false) {
   c.rect(x, y, w, h, faded ? "C" : "c");
   c.rect(x, y, w, 2, faded ? "l" : "b");
   for (let r = y + 3; r < y + h - 1; r += 2) c.rect(x + 1, r, w - 2 - ((r * 3) % 3), 1, faded ? "c" : "C");
@@ -675,9 +675,9 @@ function youngTree(c: Cue, x: number, y: number) {
 function lawWorksSite(): CueDef {
   const c = new Cue(6, 6);
   crane(c, 15, 2, -14, 16);
-  // The hoarding across the site, its panels jointed, the council's board on it.
+  // The hoarding across the site, its panels jointed, the town's board on it.
   for (let x = -6; x < 22; x += 7) hoardingPanel(c, x, 2, 7, 13);
-  councilBoard(c, 1, 4, 11, 7);
+  townBoard(c, 1, 4, 11, 7);
   cone(c, 19, 15);
   return c.def({ shadow: { box: [-6, 11, 21, 14], height: 12 } });
 }
@@ -689,7 +689,7 @@ function lawWorksStalled(): CueDef {
   c.rect(8, 6, 7, 8, "k");
   c.rect(8, 6, 1, 8, "W");
   c.line(9, 13, 14, 7, "W");
-  councilBoard(c, 1, 5, 9, 6, true);
+  townBoard(c, 1, 5, 9, 6, true);
   for (let x = -6; x < 22; x += 2) c.rect(x, 12 + ((x * 3) % 3), 1, 3 - ((x * 3) % 3), (x * 7) % 3 === 0 ? "N" : "n");
   return c.def({ shadow: { box: [-6, 11, 21, 14], height: 10 } });
 }
@@ -742,7 +742,7 @@ function lawWorksOpen(): CueDef {
 
 function lawHomesBoard(): CueDef {
   const c = new Cue(4, 4);
-  // A tall board on two posts: the council's blue head, a row of new homes, lines.
+  // A tall board on two posts: the town's blue head, a row of new homes, lines.
   for (const x of [0, 15]) c.rect(x, -2, 2, 17, "W");
   c.rect(-3, -14, 22, 13, "c");
   c.rect(-3, -14, 22, 3, "b");

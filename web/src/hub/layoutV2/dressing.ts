@@ -27,9 +27,17 @@
 // whose people are away (`displaced_away`), and a condemned street's homes
 // about the hole, stand boarded. Every spot is a function of the plan.
 //
-// Works (DEC-099) join this registry when the engine sends works in a street
-// view; today the dress shows a closed works (`closedPlaces`) and building
-// sites (the pipeline) as before.
+// Laws (M6 checklist, "The player's impact", item 3, "make it visible"): the
+// marks the engine reports a town's laws leave on a neighbourhood
+// (`TownHoodStateView.marks`, from the state each law changed: works by
+// their stage, a homes programme delivering, a rent cap in force, grants
+// paid, greens kept) stand where the engine says: a works or the planters on
+// a green spot named as a fault's (after every fault's slots), a works at a
+// place before its door; a homes programme's building sites on the
+// district's land kept for building (the board before the first); notices
+// on homes' doors and grants on shop fronts, nearest the streets first. Each
+// goes when the engine stops reporting it. Every spot is a function of the
+// plan.
 import type { FaultView } from "../../engine/protocol/FaultView";
 import type { TownHoodStateView } from "../../engine/protocol/TownHoodStateView";
 import { Terrain, type PlotState, type PropKind, type TownProp } from "../townLayout";
@@ -81,6 +89,14 @@ export const DRAWN_CUES: readonly string[] = [
   "flood_tidemark",
   "flood_skip",
   "flood_boarded",
+  "law_works_site",
+  "law_works_open",
+  "law_works_stalled",
+  "law_works_abandoned",
+  "law_homes_board",
+  "law_rent_notice",
+  "law_grant_open",
+  "law_planters",
 ];
 const DRAWN = new Set(DRAWN_CUES);
 
@@ -475,4 +491,133 @@ export function placeDisasters(plan: TownPlan, disasters: readonly DressHoodDisa
     }
   }
   return { props, boarded };
+}
+
+// ---------------------------------------------------------------------------
+// Laws
+
+/** A law's mark on a neighbourhood as the dress reads it: only what the view says (`TownHoodStateView.marks`). */
+export interface DressLawMark {
+  /** Engine neighbourhood id. */
+  hood: number;
+  /** `works`, `homes`, `rent`, `grants`, `kept`. */
+  kind: string;
+  /** The law (policy instance id). */
+  law: number;
+  /** The cue to draw (`law_*`). */
+  cue: string;
+  /** A green spot (works on a neighbourhood site, planters), as a fault's. */
+  spot: { kind: string; slot: number; slots: number } | null;
+  /** The place it stands before (works at a place). */
+  place: number | null;
+  /** Building sites (homes), doors (rent), shop fronts (grants). */
+  count: number;
+}
+
+/** The dress state's law marks from the engine's neighbourhood views. */
+export function dressLawMarks(hoods: readonly TownHoodStateView[] | undefined): DressLawMark[] {
+  return (hoods ?? []).flatMap((h) =>
+    (h.marks ?? []).map((m) => ({
+      hood: h.id,
+      kind: m.kind,
+      law: m.law,
+      cue: m.cue,
+      spot: m.spot ? { kind: m.spot.kind, slot: m.spot.slot, slots: m.spot.slots } : null,
+      place: m.place ?? null,
+      count: m.count,
+    })),
+  );
+}
+
+/** The cues the laws' marks name, drawn by the art kit (`LAW_CUES` in faultCues.ts and the engine's `LAW_CUES`; tests keep them equal). */
+export const LAW_CUES: readonly string[] = DRAWN_CUES.filter((c) => c.startsWith("law_"));
+const LAW_DRAWN = new Set(LAW_CUES);
+
+/** At most this many of a law's building sites, doors or shop fronts in a neighbourhood (the engine's caps are lower). */
+const MAX_LAW_COUNT = 4;
+
+/** Where each law's marks stand, and which plots stand as building sites for it. */
+export interface LawPlacement {
+  props: TownProp[];
+  /** Plot index → the state the law gives it (a homes programme's building sites). */
+  sites: Map<number, PlotState>;
+}
+
+/** A district's plain plots passing a test with a doorstep (not places or landmarks), nearest its streets' cell first. */
+function plotsNearStreet(plan: TownPlan, district: number, test: (p: PlanPlot) => boolean): number[] {
+  const W = plan.width;
+  const d = plan.districts[district];
+  if (!d) return [];
+  const sx = d.street % W;
+  const sy = Math.floor(d.street / W);
+  const k = (i: number) => {
+    const f = (plan.plots[i] as PlanPlot).front;
+    return Math.abs((f % W) - sx) + Math.abs(Math.floor(f / W) - sy);
+  };
+  return plan.plots
+    .flatMap((p, i) => (p.district === district && p.place === null && !p.landmark && p.front >= 0 && p.front < W * plan.height && test(p) ? [i] : []))
+    .sort((a, b) => k(a) - k(b) || a - b);
+}
+
+/**
+ * The laws' marks on the plan. Each stands where the engine says, by a rule
+ * over the plan alone, so a mark never moves while its law lasts:
+ *   - a works on a neighbourhood site, and the planters, on their green spot;
+ *     a works at a place before that place's door;
+ *   - a homes programme's building sites on the district's land kept for
+ *     building (its reserved plots by fill rank, the town's own growth
+ *     order), the town's board before the first (with no land left,
+ *     before the district's first home);
+ *   - a rent cap's notices on the doors of standing homes, nearest the
+ *     streets first;
+ *   - grants on standing shop fronts, nearest the streets first (a district
+ *     with no shop: homes' fronts, the corner shop).
+ * `state(i)` is plot i's state as dressed so far; `taken` holds the cells
+ * other cues stand on (none shares one).
+ */
+export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], taken: ReadonlySet<number>, state: (i: number) => PlotState): LawPlacement {
+  const W = plan.width;
+  const props: TownProp[] = [];
+  const sites = new Map<number, PlotState>();
+  const used = new Set(taken);
+  const at = (cell: number, cue: string, m: DressLawMark) => {
+    if (used.has(cell) || !LAW_DRAWN.has(cue)) return false;
+    used.add(cell);
+    props.push({ kind: `cue_${cue}`, x: cell % W, y: Math.floor(cell / W), blocks: false, variant: 0, law: m.hood });
+    return true;
+  };
+  /** Up to n marks on the fronts of standing plots, in order. */
+  const fronts = (order: number[], n: number, m: DressLawMark) => {
+    let k = 0;
+    for (const i of order) {
+      if (k >= n) break;
+      if (state(i) === "built" && at((plan.plots[i] as PlanPlot).front, m.cue, m)) k++;
+    }
+  };
+  for (const m of marks) {
+    const d = plan.districts.find((k) => k.id === m.hood);
+    if (!d) continue;
+    const n = Math.min(MAX_LAW_COUNT, Math.max(0, m.count));
+    if (m.spot) {
+      const cell = spotCells(plan, d.index, m.spot.kind, Math.max(m.spot.slots, m.spot.slot + 1))[m.spot.slot];
+      if (cell !== undefined) at(cell, m.cue, m);
+    } else if (m.place !== null) {
+      const p = plan.plots.find((x) => x.place === m.place);
+      if (p && p.front >= 0) at(p.front, m.cue, m);
+    } else if (m.kind === "homes") {
+      const land = plotsNearStreet(plan, d.index, () => true)
+        .filter((i) => state(i) === "reserved" && !sites.has(i))
+        .sort((a, b) => (plan.plots[a] as PlanPlot).fillRank - (plan.plots[b] as PlanPlot).fillRank || a - b)
+        .slice(0, n);
+      for (const i of land) sites.set(i, "construction");
+      const first = land[0] ?? homesOf(plan, d.index)[0];
+      if (first !== undefined) at((plan.plots[first] as PlanPlot).front, m.cue, m);
+    } else if (m.kind === "rent") {
+      fronts(plotsNearStreet(plan, d.index, (p) => HOMES.has(p.kind)), n, m);
+    } else if (m.kind === "grants") {
+      const shops = plotsNearStreet(plan, d.index, (p) => p.kind === "shop");
+      fronts(shops.length ? shops : plotsNearStreet(plan, d.index, (p) => HOMES.has(p.kind)), n, m);
+    }
+  }
+  return { props, sites };
 }
