@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { playTo, startRun } from "./midrun";
+import { seedFor } from "./seeds";
 import { openPeople, openPocket, openFold, openRow, pocketMenu } from "./pocket";
 import { useWideFont } from "./wide-font";
 
@@ -23,8 +24,8 @@ import { useWideFont } from "./wide-font";
 const W = 393;
 const H = 793;
 const SCREEN = Math.floor(H * 0.85);
-// 4242 until audit fixes 4 and 7 (2026-12-02): its budget round now reaches its positions after turn 10.
-const SEED = "4";
+// The budget round's positions on turn 10, from tests/seeds.json (`budget_round_positions_on_turn_ten`, found again when the world moves).
+const SEED = seedFor("budget_round_positions_on_turn_ten");
 const MID_CAREER = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "mid-career.mandate");
 
 test.describe.configure({ mode: "serial" });
