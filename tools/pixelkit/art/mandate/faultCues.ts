@@ -595,6 +595,233 @@ function faultNew(): CueDef {
 }
 
 // ---------------------------------------------------------------------------
+// Laws you can see in the street (M6 checklist, "The player's impact", item
+// 3, "make it visible"): the marks a town's laws leave, as the engine names
+// them (`TownLawMarkView.cue`, mandate-protocol `law_marks`).
+//
+//   works (a green spot, or a place's door), by the project's stage:
+//     law_works_site (blue hoarding round the site, the town's board on
+//     it, a tower crane's mast and jib over it, a cone) · law_works_stalled
+//     (the hoarding bare and gapped, the board faded, no crane, weeds at its
+//     foot) · law_works_abandoned (the panels down in the grass, one
+//     leaning, a buddleia, graffiti) · law_works_open (a plaque on a stone
+//     plinth, bunting on two poles, a young tree in its guard)
+//   homes (before the first building site): law_homes_board (a tall board
+//     on two posts, the town's blue head, a row of new homes)
+//   rent (a home's doorstep): law_rent_notice (a notice board on a post, two
+//     sheets pinned, a red head)
+//   grants (a shop's doorstep): law_grant_open (an A-board chalked OPEN,
+//     a bay tree in a pot, bunting over the door)
+//   kept (a green spot): law_planters (two timber planters in flower, a
+//     young tree in an iron guard)
+
+/** A blue ply hoarding panel from (x, y) to the ground row `foot`: its face, a darker base, a highlight at the top. */
+function hoardingPanel(c: Cue, x: number, y: number, w: number, foot: number, face = "b", edge = "B") {
+  c.rect(x, y, w, foot - y + 1, face);
+  c.rect(x, y, w, 1, face === "b" ? "l" : face);
+  c.rect(x, foot - 1, w, 2, edge);
+  c.rect(x + w - 1, y, 1, foot - y + 1, edge);
+}
+
+/** The town's board: a white face with a blue head, lines of text, at (x, y), w wide. */
+function townBoard(c: Cue, x: number, y: number, w: number, h: number, faded = false) {
+  c.rect(x, y, w, h, faded ? "C" : "c");
+  c.rect(x, y, w, 2, faded ? "l" : "b");
+  for (let r = y + 3; r < y + h - 1; r += 2) c.rect(x + 1, r, w - 2 - ((r * 3) % 3), 1, faded ? "c" : "C");
+}
+
+/** A tower crane: a yellow lattice mast at x from the ground row up to `top`, a jib to the left, a hook. */
+function crane(c: Cue, x: number, foot: number, top: number, jib: number) {
+  for (let y = top; y <= foot; y++) {
+    c.set(x, y, "Y");
+    c.set(x + 2, y, "y");
+    if ((y - top) % 3 === 0) c.set(x + 1, y, "y");
+  }
+  c.rect(x - jib, top - 2, jib + 6, 1, "Y");
+  c.rect(x - jib, top - 1, jib + 6, 1, "y");
+  c.rect(x + 3, top - 3, 3, 3, "i");
+  c.rect(x, top - 5, 3, 3, "j");
+  const hx = x - jib + 3;
+  c.rect(hx, top, 1, 6, "i");
+  c.rect(hx - 1, top + 6, 3, 1, "I");
+}
+
+/** Bunting on a line from (x0, y) to (x1, y): little flags in red, white and blue. */
+function bunting(c: Cue, x0: number, x1: number, y: number) {
+  const flags = ["R", "c", "b"];
+  for (let x = x0; x <= x1; x++) c.set(x, y + ((x - x0) % 6 === 3 ? 1 : 0), "i");
+  for (let x = x0 + 1, k = 0; x + 2 <= x1; x += 3, k++) {
+    const f = flags[k % flags.length] as string;
+    c.rect(x, y + 1, 2, 1, f);
+    c.set(x, y + 2, f);
+  }
+}
+
+/** A young tree in an iron guard, its foot at (x, y). */
+function youngTree(c: Cue, x: number, y: number) {
+  c.paste(x - 3, y - 15, `
+    ..mmm..
+    .mnnnm.
+    mnnMnnm
+    nnMnnNn
+    .nNnNn.
+    ..nNn..`);
+  c.rect(x, y - 9, 1, 9, "W");
+  for (const gx of [x - 2, x + 2]) c.rect(gx, y - 5, 1, 6, "i");
+  c.rect(x - 2, y - 5, 5, 1, "I");
+  c.rect(x - 2, y - 2, 5, 1, "i");
+}
+
+function lawWorksSite(): CueDef {
+  const c = new Cue(6, 6);
+  crane(c, 15, 2, -14, 16);
+  // The hoarding across the site, its panels jointed, the town's board on it.
+  for (let x = -6; x < 22; x += 7) hoardingPanel(c, x, 2, 7, 13);
+  townBoard(c, 1, 4, 11, 7);
+  cone(c, 19, 15);
+  return c.def({ shadow: { box: [-6, 11, 21, 14], height: 12 } });
+}
+
+function lawWorksStalled(): CueDef {
+  const c = new Cue(6, 6);
+  // The hoarding bare ply, a panel gone, the board faded; weeds along its foot.
+  for (const x of [-6, 1, 15]) hoardingPanel(c, x, 3, 7, 13, "w", "W");
+  c.rect(8, 6, 7, 8, "k");
+  c.rect(8, 6, 1, 8, "W");
+  c.line(9, 13, 14, 7, "W");
+  townBoard(c, 1, 5, 9, 6, true);
+  for (let x = -6; x < 22; x += 2) c.rect(x, 12 + ((x * 3) % 3), 1, 3 - ((x * 3) % 3), (x * 7) % 3 === 0 ? "N" : "n");
+  return c.def({ shadow: { box: [-6, 11, 21, 14], height: 10 } });
+}
+
+function lawWorksAbandoned(): CueDef {
+  const c = new Cue(6, 6);
+  // Panels down in long grass, one still leaning, graffiti on it, a buddleia gone wild.
+  for (let y = 8; y < 16; y++) for (let x = -6; x < 22; x++) if (y > 9 || (x * 5) % 3 !== 0) c.set(x, y, (x * 3 + y * 5) % 7 === 0 ? "N" : (x + y) % 5 === 0 ? "m" : "n");
+  c.rect(-5, 11, 9, 3, "w");
+  c.rect(-5, 13, 9, 1, "W");
+  c.rect(6, 13, 8, 2, "k");
+  c.rect(6, 14, 8, 1, "W");
+  c.line(14, 13, 19, 1, "w");
+  c.line(15, 13, 20, 1, "w");
+  c.line(16, 13, 21, 1, "W");
+  c.set(17, 7, "3");
+  c.set(18, 6, "4");
+  c.set(18, 5, "6");
+  c.paste(-4, -4, `
+    ..4.4..
+    .444.4.
+    4.4M44.
+    .MMnM..
+    ..nNn..
+    ...N...
+    ...N...
+    ...N...`);
+  return c.def({ shadow: { box: [-6, 11, 21, 14], height: 4 } });
+}
+
+function lawWorksOpen(): CueDef {
+  const c = new Cue(4, 4);
+  // Two poles with bunting between them.
+  for (const x of [-3, 18]) {
+    c.rect(x, -10, 1, 25, "i");
+    c.set(x, -11, "I");
+  }
+  bunting(c, -3, 18, -9);
+  // The plaque on its plinth: stone, a polished plate, a step.
+  c.rect(3, 3, 9, 10, "s");
+  c.rect(3, 3, 9, 1, "t");
+  c.rect(11, 3, 1, 10, "S");
+  c.rect(5, 5, 5, 5, "Y");
+  c.rect(5, 5, 5, 1, "j");
+  c.rect(6, 7, 3, 1, "y");
+  c.rect(2, 13, 11, 2, "T");
+  youngTree(c, 15, 15);
+  return c.def({ shadow: { box: [2, 11, 17, 14], height: 12 } });
+}
+
+function lawHomesBoard(): CueDef {
+  const c = new Cue(4, 4);
+  // A tall board on two posts: the town's blue head, a row of new homes, lines.
+  for (const x of [0, 15]) c.rect(x, -2, 2, 17, "W");
+  c.rect(-3, -14, 22, 13, "c");
+  c.rect(-3, -14, 22, 3, "b");
+  c.rect(-3, -11, 22, 1, "B");
+  for (const hx of [-1, 6, 13]) {
+    c.rect(hx + 1, -10, 2, 1, "K");
+    c.rect(hx, -9, 4, 1, "K");
+    c.rect(hx, -8, 4, 3, "L");
+    c.set(hx + 1, -7, "g");
+    c.set(hx + 2, -6, "x");
+  }
+  c.rect(-1, -4, 15, 1, "C");
+  c.rect(-3, -1, 22, 1, "C");
+  cone(c, 8, 15);
+  return c.def({ shadow: { box: [0, 12, 16, 14], height: 16 } });
+}
+
+function lawRentNotice(): CueDef {
+  const c = new Cue(0, 0);
+  // A notice board on a post by the door: a red head, two sheets pinned.
+  c.rect(10, -2, 2, 17, "W");
+  c.rect(3, -14, 15, 13, "k");
+  c.rect(3, -14, 15, 1, "w");
+  c.rect(17, -14, 1, 13, "W");
+  c.rect(4, -13, 13, 3, "R");
+  c.rect(4, -9, 7, 7, "c");
+  c.rect(12, -9, 5, 6, "c");
+  for (const y of [-7, -5, -3]) c.rect(5, y, 5, 1, "C");
+  c.rect(13, -7, 3, 1, "C");
+  c.rect(13, -5, 2, 1, "C");
+  c.set(7, -9, "R");
+  c.set(14, -9, "b");
+  return c.def({ shadow: { box: [10, 13, 12, 15], height: 16 } });
+}
+
+function lawGrantOpen(): CueDef {
+  const c = new Cue(2, 2);
+  // Bunting over the door, an A-board chalked OPEN on the step, a bay tree in a pot.
+  bunting(c, -2, 17, -14);
+  c.rect(1, 2, 8, 12, "W");
+  c.rect(2, 3, 6, 9, "x");
+  c.rect(3, 4, 4, 1, "c");
+  c.rect(3, 6, 1, 3, "c");
+  c.rect(6, 6, 1, 3, "c");
+  c.rect(3, 9, 4, 1, "c");
+  c.rect(3, 6, 4, 1, "c");
+  c.set(1, 14, "W");
+  c.set(8, 14, "W");
+  c.rect(11, 9, 5, 5, "v");
+  c.rect(11, 9, 5, 1, "u");
+  c.rect(12, 14, 3, 1, "U");
+  c.rect(13, 4, 1, 5, "W");
+  c.paste(10, -3, `
+    .MnM.
+    MnnnM
+    nnmnn
+    MnnnM
+    .MnM.`);
+  return c.def({ shadow: { box: [1, 12, 15, 14], height: 12 } });
+}
+
+function lawPlanters(): CueDef {
+  const c = new Cue(4, 4);
+  // Two timber planters in flower and a young tree between them.
+  for (const x of [-3, 11]) {
+    c.rect(x, 8, 9, 6, "w");
+    c.rect(x, 8, 9, 1, "k");
+    c.rect(x, 13, 9, 1, "W");
+    c.rect(x + 4, 9, 1, 5, "W");
+    for (let k = 0; k < 9; k++) {
+      c.set(x + k, 7, k % 2 === 0 ? "n" : "N");
+      c.set(x + k, 6 - (k % 3 === 0 ? 1 : 0), ["R", "4", "Y", "6", "c"][(k + x + 10) % 5] as string);
+    }
+  }
+  youngTree(c, 8, 15);
+  return c.def({ shadow: { box: [-3, 11, 19, 14], height: 8 } });
+}
+
+// ---------------------------------------------------------------------------
 // Disasters you can see in the street (M6 checklist, "The player's impact",
 // item 3): a sinkhole's road through its story, and the marks a flood leaves
 // on the homes it reached. The engine names the cue (`TownScarView.cue`); the
@@ -884,6 +1111,14 @@ export function faultCueProps(): Record<string, readonly CueDef[]> {
     flood_tidemark: [floodTidemark()],
     flood_skip: [floodSkip()],
     flood_boarded: [floodBoarded()],
+    law_works_site: [lawWorksSite()],
+    law_works_open: [lawWorksOpen()],
+    law_works_stalled: [lawWorksStalled()],
+    law_works_abandoned: [lawWorksAbandoned()],
+    law_homes_board: [lawHomesBoard()],
+    law_rent_notice: [lawRentNotice()],
+    law_grant_open: [lawGrantOpen()],
+    law_planters: [lawPlanters()],
   };
   return Object.fromEntries(Object.entries(cues).map(([k, v]) => [`cue_${k}`, v]));
 }
@@ -893,5 +1128,8 @@ export const FAULT_CUES: readonly string[] = Object.keys(faultCueProps()).map((k
 /** The disasters' cues: a sinkhole's road through its story (the engine names it), and a flood's marks on a home's doorstep (the street's dress pass names them, in this order by the home's rank). */
 export const SINKHOLE_CUES = ["sinkhole_open", "sinkhole_works", "sinkhole_filled", "sinkhole_road"] as const;
 export const FLOOD_CUES = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"] as const;
+/** The laws' marks (the engine names each: mandate-protocol `LAW_CUES`); the works' four follow a project's stage. */
+export const LAW_CUES = ["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_homes_board", "law_rent_notice", "law_grant_open", "law_planters"] as const;
+export const WORKS_STAGE_CUES = ["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned"] as const;
 /** The stand-ins for a cue with no drawing, by status. */
 export const FALLBACK_CUES = { open: "fault_open", repairing: "fault_repairing", fixed: "fault_new" } as const;

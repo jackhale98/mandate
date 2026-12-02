@@ -3,19 +3,22 @@
 //   node --import ./bin/hooks.mjs art/mandate/disasterSheets.ts [--out DIR]
 // Writes disasters.png: each sinkhole cue on a patch of road between
 // pavements, and each flood cue on a doorstep under a terrace's wall, by
-// day and at night, at 3×.
+// day and at night, at 3×. With `--laws`, writes laws.png instead: the
+// laws' marks (M6 checklist, item 3), the works' and planters' on grass, the
+// rest on a doorstep.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { hexToRgb } from "../../src/core/color";
 import { blank, blit, type Indexed } from "../../src/core/image";
 import { encodePng, type Rgba } from "../../src/node/png";
-import { FLOOD_CUES, SINKHOLE_CUES } from "./faultCues";
+import { FLOOD_CUES, LAW_CUES, SINKHOLE_CUES } from "./faultCues";
 import { buildPack } from "./pack";
 import { groundTile } from "./tiles";
 import { worksLegend } from "./worksParts";
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
+const laws = args.includes("--laws");
 const out = path.resolve(outIdx >= 0 ? (args[outIdx + 1] as string) : "target/pixelkit/disasters");
 mkdirSync(out, { recursive: true });
 
@@ -51,10 +54,13 @@ function scene(rows: string[], prop: string, row: number): { img: Indexed; lit: 
   return { img, lit };
 }
 
-const scenes = [
+const ON_GREEN = new Set(["law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_planters"]);
+const scenes = laws
+  ? LAW_CUES.map((c) => (ON_GREEN.has(c) ? scene(["pavement", "grass", "grass", "grass", "pavement"], `cue_${c}`, 2) : scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)))
+  : [
   ...SINKHOLE_CUES.map((c) => scene(["pavement", "road", "road", "road", "pavement"], `cue_${c}`, 2)),
   ...FLOOD_CUES.map((c) => scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)),
-];
+    ];
 const W = scenes[0]?.img.w ?? 0;
 const H = scenes[0]?.img.h ?? 0;
 const sheet: Rgba = { w: (W * SCALE + 8) * scenes.length, h: (H * SCALE + 8) * 2, data: new Uint8Array((W * SCALE + 8) * scenes.length * (H * SCALE + 8) * 2 * 4) };
@@ -78,5 +84,6 @@ scenes.forEach((s, i) => {
       }
   }
 });
-writeFileSync(path.join(out, "disasters.png"), encodePng(sheet));
-console.log(`wrote ${path.join(out, "disasters.png")} (${sheet.w}×${sheet.h})`);
+const file = path.join(out, laws ? "laws.png" : "disasters.png");
+writeFileSync(file, encodePng(sheet));
+console.log(`wrote ${file} (${sheet.w}×${sheet.h})`);

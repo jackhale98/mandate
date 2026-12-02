@@ -29,6 +29,31 @@ describe("Translator", () => {
     );
   });
 
+  it("groups large counts and amounts by the locale, from the engine's strings and the UI's numbers", () => {
+    const t4 = new Translator(
+      "en",
+      "lost = A plant closed: { $jobs } jobs lost.\nraised = You raised { $amount }.\nin = In { $year } the town had { $population } people.\nward = the voters of ward { $number }\nbig = { $n -> \n [one] one home\n *[other] { $n } homes\n}\nseed = Seed { $seed }, run { $run_id }\n",
+    );
+    expect(t4.event("lost", { jobs: "16857" })).toBe("A plant closed: 16,857 jobs lost.");
+    expect(t4.t("lost", { jobs: 16857 })).toBe("A plant closed: 16,857 jobs lost.");
+    expect(t4.event("raised", { amount: "1250000" })).toBe("You raised 1,250,000.");
+    expect(t4.event("lost", { jobs: "-1200" })).toBe("A plant closed: -1,200 jobs lost.");
+    expect(t4.event("big", { n: "2400" })).toBe("2,400 homes");
+    expect(t4.event("big", { n: "1" })).toBe("one home");
+    // Small numbers are as they were.
+    expect(t4.event("lost", { jobs: "120" })).toBe("A plant closed: 120 jobs lost.");
+    // Labels made of digits are written as they are: years, ward and house numbers, seeds and ids.
+    expect(t4.event("in", { year: "2031", population: "48210" })).toBe("In 2031 the town had 48,210 people.");
+    expect(t4.t("in", { year: 2031, population: 48210 })).toBe("In 2031 the town had 48,210 people.");
+    expect(t4.t("ward", { number: "1204" })).toBe("the voters of ward 1204");
+    expect(t4.t("seed", { seed: "20260", run_id: "123456" })).toBe("Seed 20260, run 123456");
+    // Money the UI already formatted, and figures with a sign or a point, are passed through: never formatted twice.
+    expect(t4.t("raised", { amount: "1,250,000" })).toBe("You raised 1,250,000.");
+    expect(t4.t("raised", { amount: "1.3M" })).toBe("You raised 1.3M.");
+    expect(t4.t("lost", { jobs: "+1500" })).toBe("A plant closed: +1500 jobs lost.");
+    expect(t4.t("lost", { jobs: "007" })).toBe("A plant closed: 007 jobs lost.");
+  });
+
   it("makes missing keys visible", () => {
     expect(tr.t("nope")).toBe("⟦nope⟧");
     expect(tr.has("hello")).toBe(true);

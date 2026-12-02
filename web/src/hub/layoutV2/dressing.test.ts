@@ -8,10 +8,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FAULT_CUES, FLOOD_CUES, SINKHOLE_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
+import { FAULT_CUES, FLOOD_CUES, LAW_CUES as ART_LAW_CUES, SINKHOLE_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
 import { townSeed, Terrain } from "../townLayout";
 import { checkTownV2 } from "./check";
-import { cueProp, DRAWN_CUES, dressDisasters, dressFaults, faultCell, FLOOD_MARKS, spotCells, SPOTS, type DressFault, type DressHoodDisaster } from "./dressing";
+import { cueProp, DRAWN_CUES, dressDisasters, dressFaults, dressLawMarks, faultCell, FLOOD_MARKS, LAW_CUES, spotCells, SPOTS, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
 import { GEO_FIXTURES, type GeoFixture } from "./fixtures";
 import { dressHash, dressTown, layoutTownV2, type TownState } from "./index";
 import { parseJsonc } from "./jsonc";
@@ -245,6 +245,128 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
       expect(checkTownV2(all, plan, f.input)).toEqual([]);
       // A map with no disaster hashes as before.
       expect(dressHash(dressTown(plan, { ...base, disasters: [] }))).toBe(dressHash(plain));
+    });
+  }
+});
+
+// Laws you can see in the street (M6 checklist, "The player's impact", item
+// 3): each mark the engine reports stands where the registry places it, on a
+// cell that never moves while the law lasts and that no fault or disaster
+// takes; a homes programme's building sites take only land kept for building;
+// nothing moves or blocks; a map with no mark hashes as before.
+const GREEN_BASE = Math.max(...KINDS.filter((k) => k.spot.kind === "green").map((k) => k.spot.slots));
+const green = (k: number) => ({ kind: "green", slot: GREEN_BASE + k, slots: GREEN_BASE + 4 });
+const law = (hood: number, kind: string, cue: string, over: Partial<DressLawMark> = {}): DressLawMark => ({ hood, kind, law: 1, cue, spot: null, place: null, count: 0, ...over });
+const lawProps = (props: readonly { kind: string; x: number; y: number; law?: number }[], W: number) => props.filter((p) => p.law !== undefined).map((p) => [p.y * W + p.x, p.kind] as const);
+
+describe("laws in the street: the registry", () => {
+  it("draws every law cue the engine names (the art kit's list and the engine's)", () => {
+    expect([...LAW_CUES].sort()).toEqual([...ART_LAW_CUES].sort());
+    const engine = readFileSync(path.resolve(here, "../../../../crates/mandate-protocol/src/law_marks.rs"), "utf8");
+    const named = [...engine.matchAll(/pub const CUE_[A-Z_]+: &str = "(law_[a-z_]+)";/g)].map((m) => m[1]);
+    expect(named.sort()).toEqual([...LAW_CUES].sort());
+  });
+
+  it("reads only the view's marks, by neighbourhood", () => {
+    const base = { population: 4000, population_pm: 1000, exposure: { flood_pm: 0, wildfire_pm: 0, storm_pm: 0 }, sheltering: 0, damage: null, displaced_away: 0 };
+    const views = [
+      { ...base, id: 1 },
+      { ...base, id: 2, marks: [{ kind: "homes", law: 9, policy: "policy.affordable_housing", cue: "law_homes_board", count: 2 }] },
+      { ...base, id: 3, marks: [{ kind: "kept", law: 4, policy: "policy.parks", cue: "law_planters", spot: { kind: "green", slot: 3, slots: 7 }, count: 0 }, { kind: "works", law: 5, policy: "family.market_licences", cue: "law_works_site", place: 12, count: 0 }] },
+    ];
+    expect(dressLawMarks(views)).toEqual([
+      { hood: 2, kind: "homes", law: 9, cue: "law_homes_board", spot: null, place: null, count: 2 },
+      { hood: 3, kind: "kept", law: 4, cue: "law_planters", spot: { kind: "green", slot: 3, slots: 7 }, place: null, count: 0 },
+      { hood: 3, kind: "works", law: 5, cue: "law_works_site", spot: null, place: 12, count: 0 },
+    ]);
+    expect(dressLawMarks(undefined)).toEqual([]);
+  });
+});
+
+describe.each(SEEDS.slice(0, 3))("laws in the street: seed %s", (seed) => {
+  for (const f of towns(seed)) {
+    it(`${f.input.municipality} (${f.source}): each law's mark keeps its place, clear of faults and disasters; building sites only on land kept for building`, () => {
+      const { plan } = layoutTownV2(f.input, f.geo, seedOf(f));
+      const base: TownState = { home: f.input.home, location: f.input.location };
+      const plain = dressTown(plan, base);
+      const W = plan.width;
+      let id = 1;
+      const every: DressFault[] = plan.districts.flatMap((d) => KINDS.flatMap((k) => Array.from({ length: k.spot.slots }, (_, slot) => fault(id++, d.id, k, slot, "open", k.cue.open))));
+      for (const d of plan.districts) {
+        const faultCells = new Set(KINDS.flatMap((k) => spotCells(plan, d.index, k.spot.kind, k.spot.slots)));
+        // On a green spot (planters, a works on a neighbourhood site): one fixed cell in the district, never a fault's, through every stage.
+        for (const [kind, cue, k] of [
+          ["kept", "law_planters", 0],
+          ["works", "law_works_site", 1],
+          ["works", "law_works_open", 1],
+          ["works", "law_works_stalled", 1],
+          ["works", "law_works_abandoned", 1],
+        ] as const) {
+          const map = dressTown(plan, { ...base, faults: every, laws: [law(d.id, kind, cue, { spot: green(k) })] });
+          const got = lawProps(map.props, W);
+          if (spotCells(plan, d.index, "green", GREEN_BASE + 4).length <= GREEN_BASE + k) continue;
+          expect(got, `${d.name}: ${cue}`).toHaveLength(1);
+          const [c, prop] = got[0] as readonly [number, string];
+          expect(prop).toBe(`cue_${cue}`);
+          expect(plan.district[c]).toBe(d.index);
+          expect(faultCells.has(c), `${d.name}: ${cue} on a fault's spot`).toBe(false);
+          expect(c).toBe(spotCells(plan, d.index, "green", GREEN_BASE + 4)[GREEN_BASE + k]);
+          expect(map.solid).toEqual(dressTown(plan, { ...base, faults: every }).solid);
+        }
+        // A homes programme: building sites on reserved land only, by fill rank, more for more; the board before the first.
+        const reserved = plain.buildings.filter((b) => b.district === d.index && b.state === "reserved").length;
+        const homes = (n: number) => dressTown(plan, { ...base, laws: [law(d.id, "homes", "law_homes_board", { count: n })] });
+        const sitesOf = (m: typeof plain) => m.buildings.filter((b, i) => b.state === "construction" && plain.buildings[i]?.state !== "construction");
+        const one = sitesOf(homes(1));
+        const four = sitesOf(homes(4));
+        expect(one.length).toBe(Math.min(1, reserved));
+        expect(four.length).toBe(Math.min(4, reserved));
+        for (const b of four) {
+          expect(b.district).toBe(d.index);
+          expect(plain.buildings[b.index]?.state).toBe("reserved");
+        }
+        for (const b of one) expect(four.map((x) => x.index)).toContain(b.index);
+        if (one[0]) expect(lawProps(homes(1).props, W)).toEqual([[plan.plots[one[0].index]?.front, "cue_law_homes_board"]]);
+        // Notices and shop fronts: on standing plots' doorsteps in the district, never on a fault or a flood's mark, at most as many as asked.
+        for (const [kind, cue] of [
+          ["rent", "law_rent_notice"],
+          ["grants", "law_grant_open"],
+        ] as const) {
+          const map = dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 300)], laws: [law(d.id, kind, cue, { count: 2 })] });
+          const got = lawProps(map.props, W);
+          expect(got.length).toBeLessThanOrEqual(2);
+          const taken = new Set(map.props.filter((p) => p.law === undefined && (p.fault !== undefined || p.damage !== undefined)).map((p) => p.y * W + p.x));
+          const fronts = new Set(plan.plots.filter((p) => p.district === d.index).map((p) => p.front));
+          for (const [c, prop] of got) {
+            expect(prop).toBe(`cue_${cue}`);
+            expect(fronts.has(c), `${d.name}: ${cue} off a doorstep`).toBe(true);
+            expect(taken.has(c), `${d.name}: ${cue} on another cue`).toBe(false);
+          }
+          expect(new Set(got.map((x) => x[0])).size).toBe(got.length);
+          expect(map.buildings.map((b) => b.state)).toEqual(dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 300)] }).buildings.map((b) => b.state));
+        }
+      }
+      // A works at a place: before its door.
+      const placed = plan.plots.find((p) => p.place !== null && p.front >= 0);
+      if (placed && placed.place !== null) {
+        const dd = plan.districts[placed.district];
+        const map = dressTown(plan, { ...base, laws: [law(dd?.id ?? 0, "works", "law_works_open", { place: placed.place })] });
+        expect(lawProps(map.props, W)).toEqual([[placed.front, "cue_law_works_open"]]);
+      }
+      // Every law in every district at once: still a valid town (T2); deterministic; no law hashes as before.
+      const laws: DressLawMark[] = plan.districts.flatMap((d) => [
+        law(d.id, "kept", "law_planters", { spot: green(0) }),
+        law(d.id, "works", "law_works_site", { spot: green(1) }),
+        law(d.id, "homes", "law_homes_board", { count: 4 }),
+        law(d.id, "rent", "law_rent_notice", { count: 2 }),
+        law(d.id, "grants", "law_grant_open", { count: 3 }),
+      ]);
+      const all = dressTown(plan, { ...base, faults: every, laws });
+      expect(checkTownV2(all, plan, f.input)).toEqual([]);
+      const cells = all.props.filter((p) => p.law !== undefined || p.fault !== undefined).map((p) => p.y * W + p.x);
+      expect(new Set(cells).size).toBe(cells.length);
+      expect(dressHash(dressTown(plan, { ...base, faults: every, laws }))).toBe(dressHash(all));
+      expect(dressHash(dressTown(plan, { ...base, laws: [] }))).toBe(dressHash(plain));
     });
   }
 });

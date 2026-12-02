@@ -156,6 +156,21 @@ pub const ALL: &[Requirement] = &[
         holds: flood_damage_at_home_early,
     },
     Requirement {
+        name: "law_mark_at_home_early",
+        needs: LAW_MARK_NEEDS,
+        holds: law_mark_at_home_early,
+    },
+    Requirement {
+        name: "homes_law_mark_at_home_early",
+        needs: HOMES_MARK_NEEDS,
+        holds: homes_law_mark_at_home_early,
+    },
+    Requirement {
+        name: "grants_law_mark_at_home_early",
+        needs: GRANTS_MARK_NEEDS,
+        holds: grants_law_mark_at_home_early,
+    },
+    Requirement {
         name: "fiscal_arc_early",
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
@@ -240,6 +255,60 @@ fn sinkhole_at_home_early(seed: u64) -> bool {
 
 fn flood_damage_at_home_early(seed: u64) -> bool {
     first_turn_with(seed, DISASTER_TURNS, flooded).is_some()
+}
+
+/// Turns the laws spec (`web/e2e/law-marks.spec.ts`) ends at most to see a
+/// law's mark in the player's town.
+pub const LAW_MARK_TURNS: usize = 16;
+const LAW_MARK_NEEDS: &str = "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)";
+const HOMES_MARK_NEEDS: &str = "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)";
+const GRANTS_MARK_NEEDS: &str = "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)";
+
+/// A law's mark in a neighbourhood's view.
+pub fn marked(h: &mandate_protocol::TownHoodStateView) -> bool {
+    h.marks.as_ref().is_some_and(|m| !m.is_empty())
+}
+
+/// The kinds of law mark in the player's town's view at the end of each of
+/// `turns` turns of an idle game (fewer if a turn fails), by turn.
+pub fn law_mark_kinds(seed: u64, turns: usize) -> Vec<Vec<String>> {
+    let mut e = small(seed);
+    let id = town(&e).0;
+    let mut out = Vec::new();
+    for _ in 0..turns {
+        if !end_turn(&mut e) {
+            break;
+        }
+        let Some(v) = mandate_protocol::town::town_state_view(&e, id) else {
+            break;
+        };
+        let mut kinds: Vec<String> = v
+            .neighborhoods
+            .iter()
+            .flat_map(|h| h.marks.iter().flatten().map(|m| m.kind.clone()))
+            .collect();
+        kinds.sort();
+        kinds.dedup();
+        out.push(kinds);
+    }
+    out
+}
+
+fn law_mark_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, LAW_MARK_TURNS, marked).is_some()
+}
+
+/// A law's mark of a kind in a neighbourhood's view.
+pub fn marked_with(kind: &str) -> impl Fn(&mandate_protocol::TownHoodStateView) -> bool + '_ {
+    move |h| h.marks.iter().flatten().any(|m| m.kind == kind)
+}
+
+fn homes_law_mark_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, LAW_MARK_TURNS, marked_with("homes")).is_some()
+}
+
+fn grants_law_mark_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, LAW_MARK_TURNS, marked_with("grants")).is_some()
 }
 
 // ---- shared setup -------------------------------------------------------

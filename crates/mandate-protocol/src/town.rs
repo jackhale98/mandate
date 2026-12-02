@@ -945,6 +945,13 @@ pub struct TownHoodStateView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scar: Option<crate::scars::TownScarView>,
+    /// The marks the town's laws leave on its streets (`crate::law_marks`):
+    /// works where they stand, building sites, notices, shop fronts,
+    /// planters, from the state they come from. On the street for anyone to
+    /// see: never rounded. Not written when there are none.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub marks: Option<Vec<crate::law_marks::TownLawMarkView>>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -1090,6 +1097,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
     let frac = |v: f64| share(v, 1.0);
 
     let today = st.calendar.date;
+    let mut marks = crate::law_marks::law_marks(engine, mid);
     let neighborhoods = baseline
         .neighborhoods
         .iter()
@@ -1117,6 +1125,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
                 displaced_away: hz.as_ref().map_or(0, |h| count(h.displaced_away as f64)),
                 sheltering: hz.as_ref().map_or(0, |h| count(h.sheltering as f64)),
                 scar: crate::scars::scar_in(engine, hb.id),
+                marks: marks.remove(&hb.id),
             }
         })
         .collect();

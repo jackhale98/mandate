@@ -2,6 +2,37 @@
 // content pack's .ftl files, fetched from the engine (single source, offline).
 import { FluentBundle, FluentResource, type FluentVariable } from "@fluent/bundle";
 
+/**
+ * Arguments that hold a label made of digits, not a quantity: a year, a
+ * seed, an id, a house or ward number, a clock. They are shown as written
+ * (no thousands separator: "2031", never "2,031").
+ */
+export function isLabelArg(name: string): boolean {
+  return name === "year" || name.endsWith("_year") || name === "seed" || name === "id" || name.endsWith("_id") || name === "number" || name.startsWith("clock_") || name === "date";
+}
+
+const WHOLE = /^-?(0|[1-9]\d*)$/;
+
+/**
+ * Arguments as Fluent formats them: a count or an amount (a whole number,
+ * whether it came as a number or, from the engine, as a string of digits)
+ * is passed as a number, so Fluent formats it for the locale (grouping:
+ * "16,857" in English) and plurals select on it; a label of digits
+ * (`isLabelArg`) is passed as text. Strings that are not plain whole numbers
+ * (money already formatted, "+3", "4.5") pass as they are, so nothing is
+ * formatted twice.
+ */
+export function fluentArgs(args: Record<string, FluentVariable> | undefined): Record<string, FluentVariable> | null {
+  if (!args) return null;
+  const out: Record<string, FluentVariable> = {};
+  for (const [k, v] of Object.entries(args)) {
+    if (isLabelArg(k)) out[k] = typeof v === "number" ? String(v) : v;
+    else if (typeof v === "string" && WHOLE.test(v) && Number.isSafeInteger(Number(v))) out[k] = Number(v);
+    else out[k] = v;
+  }
+  return out;
+}
+
 export class Translator {
   private bundle: FluentBundle;
   readonly errors: string[] = [];
@@ -20,12 +51,8 @@ export class Translator {
    * first and passed without the suffix (DEC-054). */
   event(key: string, args: Record<string, string>): string {
     const resolved: Record<string, FluentVariable> = {};
-    for (const [k, v] of Object.entries(args)) {
-      if (k.endsWith("_key")) continue;
-      // Counts select plural variants, which match numbers, not strings.
-      if (k === "n" && /^\d+$/.test(v)) resolved[k] = Number(v);
-      else resolved[k] = v;
-    }
+    // Counts select plural variants and take the locale's grouping, as numbers (`fluentArgs`).
+    for (const [k, v] of Object.entries(fluentArgs(args) ?? {})) if (!k.endsWith("_key")) resolved[k] = v;
     // Keys see the plain arguments too (an outlet's name takes its place),
     // and the other keys' text: a retold headline (`headline_key`) names a
     // policy of its own (`policy_key`). Two passes cover one level of nesting.
@@ -45,7 +72,7 @@ export class Translator {
     const msg = this.bundle.getMessage(key);
     if (!msg?.value) return `⟦${key}⟧`;
     const errors: Error[] = [];
-    const out = this.bundle.formatPattern(msg.value, args ?? null, errors);
+    const out = this.bundle.formatPattern(msg.value, fluentArgs(args), errors);
     return out;
   }
 }
