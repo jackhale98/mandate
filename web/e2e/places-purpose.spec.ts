@@ -1,14 +1,17 @@
 import { expect, test } from "@playwright/test";
-import { openFold, openPocket, showPlaces } from "./pocket";
+import { openFold, openPocket, quickMode, showPlaces } from "./pocket";
 
 // Places with purpose (DEC-079 note, PL1): the factory has things to do.
 // Walk there from the Places tab, tour the works (a verb of the generic
 // visit action, from content), and find what was learned in the notebook:
 // the town's manufacturing, in words, and the conditions at the works.
 // SEED's town has a factory (a medium world, as the title screen starts).
+// Quick mode keeps the panel (the works is walked into otherwise since round
+// 10: e2e/interiors-round10.spec.ts tours it from the shop floor).
 const SEED = "2";
 
 test("walk to the factory, tour the works, and see what was learned", async ({ page }) => {
+  await quickMode(page);
   await page.goto("./");
   await page.getByPlaceholder("e.g. 20260").fill(SEED);
   await page.getByRole("button", { name: "Begin", exact: true }).click();

@@ -90,7 +90,11 @@ fn base_recipes_load_and_places_name_them() {
             "{key}"
         );
     }
-    let works = b.interiors.iter().find(|r| r.id == "interior.works").unwrap();
+    let works = b
+        .interiors
+        .iter()
+        .find(|r| r.id == "interior.works")
+        .unwrap();
     assert_eq!(works.place, "factory");
     assert_eq!(works.also, ["mill", "mine", "port"]);
     // Places without a recipe keep the panel.

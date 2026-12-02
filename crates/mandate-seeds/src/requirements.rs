@@ -406,9 +406,14 @@ fn town_with_a_factory(seed: u64) -> bool {
 
 fn town_with_the_round_ten_rooms(seed: u64) -> bool {
     let e = small(seed);
-    [PlaceKind::Factory, PlaceKind::Mill, PlaceKind::Mine, PlaceKind::Port]
-        .into_iter()
-        .any(|k| place_in(&e, k))
+    [
+        PlaceKind::Factory,
+        PlaceKind::Mill,
+        PlaceKind::Mine,
+        PlaceKind::Port,
+    ]
+    .into_iter()
+    .any(|k| place_in(&e, k))
         && [
             PlaceKind::Clinic,
             PlaceKind::School,

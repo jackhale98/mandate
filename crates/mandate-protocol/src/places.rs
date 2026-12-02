@@ -1400,7 +1400,10 @@ fn here_as(
             }
             match c.named.as_deref() {
                 Some(n) if n.place == Some(pid) => {
-                    if content.occupation(&n.occupation).is_some_and(|o| o.leader || o.presides) {
+                    if content
+                        .occupation(&n.occupation)
+                        .is_some_and(|o| o.leader || o.presides)
+                    {
                         "presiding"
                     } else {
                         "works"

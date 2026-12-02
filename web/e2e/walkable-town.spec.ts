@@ -93,8 +93,8 @@ const tapBuilding = async (page: Page, info: TestInfo, which: "home" | "nearest-
     const v = s.view;
     const W = v.map.width;
     const p = v.scene.playerCell;
-    // Places that open their panel at the door (the chamber, the town hall, the diner and round 9's four are walked into: e2e/interiors*.spec.ts).
-    const active = ["market", "business_association", "hotel", "school", "clinic"];
+    // Places that open their panel at the door (the chamber, the town hall, the diner, round 9's and round 10's four are walked into: e2e/interiors*.spec.ts).
+    const active = ["market", "hotel", "park", "farm", "university", "tech_campus"];
     const score = (x: Building) => {
       if (mode === "home") return x.home ? 0 : 1e9;
       if (x.place === null || !active.includes(x.kind) || x.front === p) return 1e9;
