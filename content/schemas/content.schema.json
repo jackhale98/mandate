@@ -892,6 +892,13 @@
           "additionalProperties": false,
           "description": "An area one level down: of a town, a neighbourhood.",
           "properties": {
+            "concern": {
+              "description": "The concern `most_worried` reads.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "hazard": {
               "anyOf": [
                 {
@@ -1408,6 +1415,16 @@
         {
           "const": "worst_kept",
           "description": "The area whose streets are in the worst repair (the upkeep domain,\nDEC-114 §3): the lowest condition, then the most faults open, then\nthe least pleased with the player.",
+          "type": "string"
+        },
+        {
+          "const": "most_worried",
+          "description": "The area where `concern` ranks highest among its worries (measured,\nas `concern` conditions read them), then where its level is\nhighest, then the least pleased with the player: a matter raised\nby a worry of a neighbourhood (`of: any_area`) is told where it is.",
+          "type": "string"
+        },
+        {
+          "const": "tightest",
+          "description": "The area with the smallest share of its homes standing empty\n(DEC-116), then the least pleased with the player: a matter raised\nby the shortest homes (`housing` with `tightest`) is told there.",
           "type": "string"
         }
       ]
@@ -4289,6 +4306,11 @@
           "const": "here",
           "description": "The neighbourhood where it is said or done (a line heard, a\nconversation's place, a place visited).",
           "type": "string"
+        },
+        {
+          "const": "any_area",
+          "description": "Any neighbourhood of the jurisdiction: the concern is among the top\nworries of at least one (an arc's `raise` for a matter of a\nneighbourhood, told where the worry is: an `area` role picked\n`most_worried`).",
+          "type": "string"
         }
       ]
     },
@@ -4374,7 +4396,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "One worry condition, felt or measured, of the town or a\nneighbourhood: one of the listed concerns (`concern`, or any of\n`concerns`) is among the `top` strongest worries `of` the town\n(default), the speaker's home neighbourhood, or the neighbourhood\nhere, `by` how residents feel them (`felt`, as the notebook ranks\nthem) or by their measured levels (`measured`; the town's are its\npriorities, its three strongest, kept with its character). Defaults\nfollow the spelling: with one `concern`, measured, top 3 (the dilemma\nspelling); with `concerns`, felt, top 1 (the conversation spelling).\nGives `$concern_key` (the name) and `$concern_talk_key` (the noun\nphrase of talk) of the strongest listed worry that holds.",
+          "description": "One worry condition, felt or measured, of the town or a\nneighbourhood: one of the listed concerns (`concern`, or any of\n`concerns`) is among the `top` strongest worries `of` the town\n(default), the speaker's home neighbourhood, the neighbourhood here,\nor any neighbourhood of the jurisdiction (`any_area`), `by` how residents feel them (`felt`, as the notebook ranks\nthem) or by their measured levels (`measured`; the town's are its\npriorities, its three strongest, kept with its character). Defaults\nfollow the spelling: with one `concern`, measured, top 3 (the dilemma\nspelling); with `concerns`, felt, top 1 (the conversation spelling).\nGives `$concern_key` (the name) and `$concern_talk_key` (the noun\nphrase of talk) of the strongest listed worry that holds.",
           "properties": {
             "by": {
               "anyOf": [
@@ -6586,7 +6608,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "The housing of the jurisdiction's towns (the economy's market and\nthe population's flows; tier-generic): the share of their homes\nstanding empty within [`min_vacancy`, `max_vacancy`] (0..1, by\ntheir stock), and the adults who moved in from other towns over the\nlast year, as a share of their adults, within [`min_arrivals`,\n`max_arrivals`] (the `arrivals` indicator), and the households\nthey make (at the towns' own adults to a household) over the homes\nstanding empty at least `min_outrun` (1: a year's arrivals would\nfill every empty home). A bound left out always holds. Gives\n`$vacancy` (homes standing empty, per hundred, one decimal),\n`$empty` (homes standing empty) and `$arrivals` (adults who moved in\nover the last year). With `slot`, an arc's role bound to an area\n(a neighbourhood): the homes standing empty, `$vacancy` and `$empty`\nare that area's (DEC-116: homes are kept by neighbourhood); the\narrivals and the outrun stay its towns'.",
+          "description": "The housing of the jurisdiction's towns (the economy's market and\nthe population's flows; tier-generic): the share of their homes\nstanding empty within [`min_vacancy`, `max_vacancy`] (0..1, by\ntheir stock), and the adults who moved in from other towns over the\nlast year, as a share of their adults, within [`min_arrivals`,\n`max_arrivals`] (the `arrivals` indicator), and the households\nthey make (at the towns' own adults to a household) over the homes\nstanding empty at least `min_outrun` (1: a year's arrivals would\nfill every empty home). A bound left out always holds. Gives\n`$vacancy` (homes standing empty, per hundred, one decimal),\n`$empty` (homes standing empty) and `$arrivals` (adults who moved in\nover the last year). With `slot`, an arc's role bound to an area\n(a neighbourhood): the homes standing empty, `$vacancy` and `$empty`\nare that area's (DEC-116: homes are kept by neighbourhood); the\narrivals and the outrun stay its towns'. With `tightest` (and no\nslot), the share standing empty is read in the neighbourhood of the\njurisdiction's towns with the smallest share (a matter of the\nneighbourhood where homes are shortest, told there: an `area` role\npicked `tightest`); `$vacancy` and `$empty` stay the towns' (the\ntext names the town), and `$area_vacancy` gives that\nneighbourhood's.",
           "properties": {
             "max_arrivals": {
               "format": "double",
@@ -6634,6 +6656,9 @@
                 "string",
                 "null"
               ]
+            },
+            "tightest": {
+              "type": "boolean"
             },
             "type": {
               "const": "housing",
@@ -20926,6 +20951,10 @@
     "StageDef2": {
       "additionalProperties": false,
       "properties": {
+        "aside": {
+          "description": "The matter waits on the world here (a debt until its creditor\ncalls): a run resting in this stage holds no place for arcs\n(`director.arcs_active`), so a matter raised meanwhile is not kept\nout by it. It takes its place again when it moves on.",
+          "type": "boolean"
+        },
         "beats": {
           "items": {
             "$ref": "#/$defs/ArcBeat"
