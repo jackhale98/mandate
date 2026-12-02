@@ -35,7 +35,10 @@ The year-3 quiet stretch: before, a stretch within turns 56–65 was empty in 11
 
 ## Saves, pins, fixtures
 
-(Filled in below after `scripts/repin.sh`.)
+- **Save v40**: `ArcsState::waiting` (absent while none waits); migration `arc_waits` carries nothing. The state-shape fingerprint did not move (the sample game holds no wait on its last day).
+- **`scripts/repin.sh`**: all eight spine-proof games with arcs moved (exits held, the calendar stories staggered, quiet places given their story; events −143 to +11 a game); `BEFORE_ARCS`, the shape fingerprint, town geography, `tests/seeds.json` (24 requirements, all fresh) and the recorded fixtures did not.
+- **`MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`**: the rival's debate fixtures (`exchange/*.json`: in the fixture's world the rival turns up a week later, so the debate is on the 20th, two weeks out) and the career card's (`card/*.json`: the content hash in its code, the record's margin −440 → −444 per mille). The draft fixture (seed 3) did not move.
+- `content doctor --seeds 8 --years 2`: 22 errors before and after (the same `no-town-has` lines); among warnings, one new (`exchange-outcome-lopsided` for the rival's debate: `split` in most engaged scenes) and the `never-fired` / `too-often` lists shifted by a few dilemmas and lines.
 
 ## Left
 
