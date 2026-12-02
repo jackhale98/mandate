@@ -12,6 +12,9 @@
 //! - a passive player whose town passes laws has an empty card and passage;
 //! - the player's own bill, drafted and introduced as the town hall's panel
 //!   does, is named in the passage of the turn it passes, and on the card;
+//! - a story the player had a hand in is still theirs on the card more
+//!   than four years after it ended, when the log has forgotten its beats
+//!   (the Legacy record noted the run, `ActState::hands`);
 //! - every key a line names is in the English locale;
 //! - the web builds against the first test's card and the passage's lines
 //!   (`web/src/components/fixtures/card/with_impact.json`, `passage_impact.json`).
@@ -299,6 +302,7 @@ fn a_passive_player_s_card_names_nothing() {
         "the town passed no law: the test would prove nothing"
     );
     assert_eq!(impact_lines(&e), Vec::new());
+    assert_eq!(e.state().act.hands, Vec::<u32>::new(), "no story's beat");
     if !e.state().act.over() {
         e.apply(Command::StepAway).unwrap();
     }
@@ -430,4 +434,61 @@ fn a_story_the_player_saw_through_is_named_by_its_headline_and_one_left_alone_is
     );
     assert_eq!(played.exit.as_deref(), Some("condemned"));
     assert_eq!(impact_lines(&e), Vec::new());
+}
+
+#[test]
+fn a_story_the_player_had_a_hand_in_is_credited_on_the_card_for_the_whole_run() {
+    use mandate_sim::policy::backing;
+    use mandate_sim::spine::prune::ROUTINE_DAYS;
+    let mut e = sinkhole_world();
+    let played = kit::play(
+        &mut e,
+        mandate_protocol::SINKHOLE_ARC,
+        kit::Policy::BEST,
+        40,
+    );
+    let exit = played.exit.expect("the run ended");
+    assert!(["settled", "moved"].contains(&exit.as_str()), "{exit}");
+    let arc = played.run.expect("a run").0;
+    let ended = kit::summary_of(&e, mandate_protocol::SINKHOLE_ARC)
+        .expect("its summary")
+        .ended;
+    // The turn's end read the beats into the record.
+    kit::end_turn(&mut e);
+    assert_eq!(e.state().act.hands, vec![arc], "the record noted the run");
+    // On, passive, until the log has forgotten every beat of it (four
+    // years): its credit then rests on the record alone.
+    let mut turns = 0;
+    while backing::hand_in_arc(&e.state().events, arc)
+        || ended.days_until(e.state().calendar.date) <= ROUTINE_DAYS
+    {
+        kit::end_turn(&mut e);
+        turns += 1;
+        assert!(turns < 400, "the log still keeps a beat of the run");
+    }
+    if !e.state().act.over() {
+        e.apply(Command::StepAway).unwrap();
+    }
+    let c = career_card_view(
+        &e,
+        &CardInputs {
+            ratings: &[],
+            opening_rating: None,
+            opening: None,
+            code: None,
+        },
+    )
+    .unwrap();
+    let story = c
+        .impact
+        .iter()
+        .find(|l| l.kind == mandate_protocol::MARK_LINE_STORY)
+        .unwrap_or_else(|| panic!("no story line on the card: {:?}", c.impact));
+    assert_eq!(story.arc, Some(arc));
+    assert_eq!(story.cause.key, "mark-by-story");
+    assert_eq!(
+        story.change.args["headline_key"],
+        format!("headline-arc-sinkhole-{exit}")
+    );
+    assert_eq!(story.on, mandate_protocol::DateView::of(ended));
 }
