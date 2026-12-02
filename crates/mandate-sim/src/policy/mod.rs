@@ -22,6 +22,7 @@ pub mod drafting;
 pub mod families;
 pub mod impact;
 pub mod resolve;
+pub mod tabled;
 pub mod works;
 pub use resolve::{Resolved, resolve};
 
@@ -956,6 +957,9 @@ fn passes(rule: DecisionRule, yes: u32, total: u32) -> bool {
 
 /// Weekly: run due procedure stages (votes, signatures, overrides).
 pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    // Bills brought for someone (`Effect::Table`): before the week's
+    // stages, so a bill tabled today starts its deliberation today.
+    tabled::apply(st, r, out);
     let pol = r.politics();
     let pop = r.population();
     let seed = r.meta.seed;

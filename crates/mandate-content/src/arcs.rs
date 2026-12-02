@@ -72,8 +72,11 @@ pub struct ArcDef {
     /// Chapter themes it carries (`crisis`, `scheme`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub themes: Vec<String>,
-    /// An opportunity: the director times its arrival (parsed and inert:
-    /// no opportunity arc is written yet).
+    /// An opportunity (STAGED_ARCS §3 power 3): the director times its
+    /// arrival. Its `raise` holding (and every other rule) is never enough
+    /// on its own: it waits for a quiet place (`director.quiet_arc_turns`),
+    /// for as long as its `raise` holds, and arrives there. It takes no
+    /// `stagger_days` and is never a standing arc.
     #[serde(default)]
     pub opportunity: bool,
     /// A standing arc (DEC-109 §7): one the calendar raises every chapter
@@ -370,6 +373,10 @@ pub enum AreaPick {
     MostExposed,
     /// The area least pleased with the player (where a crisis bites).
     LeastPleased,
+    /// The area whose streets are in the worst repair (the upkeep domain,
+    /// DEC-114 §3): the lowest condition, then the most faults open, then
+    /// the least pleased with the player.
+    WorstKept,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -622,6 +629,22 @@ pub enum ArcEffect {
     /// One favour the player owes the role is paid off in another coin
     /// (the characters domain applies; nothing if none is owed).
     Repay { role: String },
+    /// The role calls in a favour the player owes them on their bill: the
+    /// first before the body that the player can still vote on and a yes
+    /// would cost them, as `bill_costs` with `taken_up` finds it (one they
+    /// sponsor first, then one they take up). A yes on it repays the
+    /// favour; a no breaks it (the characters domain applies,
+    /// `Effect::CallIn`; nothing if none is owed or no bill costs).
+    CallIn { role: String },
+    /// The role brings a measure of their own before the body of the
+    /// arc's jurisdiction: the local measure their values lean for most
+    /// among those a yes would cost the player (the seat the player holds
+    /// leans against it, or their party's line would be against it),
+    /// sponsored by them if their post can propose one, else by the member
+    /// who can and whom they think most of (the policy domain applies,
+    /// `Effect::Table`). Nothing when no such measure, nobody to table it,
+    /// or that sponsor has a bill before the body already.
+    Table { role: String },
     /// Approval of the jurisdiction's government in an area. Not yet: A5b.
     GovApproval { area: String, delta: f64 },
     /// A place's state for the dress pass (boarded, marked). Not yet: A5a.
@@ -679,7 +702,9 @@ impl ArcEffect {
         match self {
             ArcEffect::Opinion { role, .. }
             | ArcEffect::Favour { role, .. }
-            | ArcEffect::Repay { role } => {
+            | ArcEffect::Repay { role }
+            | ArcEffect::CallIn { role }
+            | ArcEffect::Table { role } => {
                 vec![(role.as_str(), RoleKind::Person)]
             }
             ArcEffect::Expose { role, by, .. } => std::iter::once(role)
@@ -715,6 +740,7 @@ impl ArcEffect {
             ArcEffect::Opinion { .. }
                 | ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
+                | ArcEffect::CallIn { .. }
                 | ArcEffect::Heat { .. }
         )
     }
@@ -734,6 +760,8 @@ impl ArcEffect {
             ArcEffect::Learn { .. } => "learn",
             ArcEffect::PlantRelief { .. } => "plant_relief",
             ArcEffect::Repay { .. } => "repay",
+            ArcEffect::CallIn { .. } => "call_in",
+            ArcEffect::Table { .. } => "table",
             ArcEffect::GovApproval { .. } => "gov_approval",
             ArcEffect::PlaceState { .. } => "place_state",
             ArcEffect::Close { .. } => "close",
@@ -1057,9 +1085,6 @@ pub fn not_yet(a: &ArcDef) -> Vec<String> {
 /// `climax` is not here: a run records its turn, and the director counts it.
 pub fn inert(a: &ArcDef) -> Vec<String> {
     let mut out = Vec::new();
-    if a.opportunity {
-        out.push("`opportunity`: the director times its arrival (with the first such arc)".into());
-    }
     if a.sides.is_some() {
         out.push("`sides`: for the stand-ins (A4)".to_string());
     }
@@ -1264,6 +1289,8 @@ impl Checker<'_> {
                 }
                 ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
+                | ArcEffect::CallIn { .. }
+                | ArcEffect::Table { .. }
                 | ArcEffect::Displacement { .. }
                 | ArcEffect::Treasury { .. }
                 | ArcEffect::PlaceState { .. }
@@ -1884,6 +1911,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             err(
                 issues,
                 "stagger_days is [least, most] days, at most 3650".into(),
+            );
+        }
+        if a.opportunity && (a.stagger_days.is_some() || a.standing.is_some()) {
+            err(
+                issues,
+                "an opportunity waits for a quiet place: it takes no stagger_days and is not a standing arc".into(),
             );
         }
         if !(0.0..=1.0).contains(&a.heat.start)

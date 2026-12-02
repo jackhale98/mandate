@@ -189,6 +189,26 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     out.requests.push(Effect::Repay { debtor, creditor });
                 }
             }
+            // A measure of the role's own before the body (the policy
+            // domain picks it from their values and the player's costs).
+            ArcEffect::Table { role } => {
+                if let Some(person) = run.person(role) {
+                    out.requests.push(Effect::Table { person, at: run.at });
+                }
+            }
+            // The creditor names the bill: the one `bill_costs` (with
+            // `taken_up`) finds, so the call is on the bill the edge read.
+            ArcEffect::CallIn { role } => {
+                if let (Some(creditor), Some(debtor)) = (run.person(role), me)
+                    && let Some((bill, _)) = crate::condition::costly_bill(v, creditor, true)
+                {
+                    out.requests.push(Effect::CallIn {
+                        debtor,
+                        creditor,
+                        bill,
+                    });
+                }
+            }
             // A place the town stops paying for closes where it stands
             // (the world applies it as the day ends, DEC-090 D3).
             ArcEffect::Close { place } => {
@@ -453,8 +473,9 @@ pub fn apply_now(
                 );
             }
             // A treasury's lever is applied by finance inside the scheduler
-            // (it records the treasury's news): held to the month's turn.
-            e if monthly(&e) || matches!(e, Effect::Treasury { .. }) => {
+            // (it records the treasury's news), and a bill brought for
+            // someone by policy: held to the month's turn.
+            e if monthly(&e) || matches!(e, Effect::Treasury { .. } | Effect::Table { .. }) => {
                 state.arcs.deferred.push(Request { effect: e, cause })
             }
             e => rest.push(Request { effect: e, cause }),

@@ -21,7 +21,16 @@ use std::sync::Arc;
 
 const SEEDS: std::ops::RangeInclusive<u64> = 1..=12;
 const TURNS: u32 = 104;
-const CALENDAR: [&str; 3] = ["arc.budget_round", "arc.rival", "arc.favour_debt"];
+const CALENDAR: [&str; 4] = [
+    "arc.budget_round",
+    "arc.rival",
+    "arc.favour_debt",
+    "arc.streets",
+];
+/// The third year's quiet stretch (story gaps, 2026-12-02): the turns
+/// before the third budget window opens, where no story's `raise` held
+/// (about turns 57 to 63 in most worlds; from 49 in seed 4).
+const YEAR_THREE: std::ops::RangeInclusive<u32> = 48..=66;
 
 #[derive(Default)]
 struct World {
@@ -33,6 +42,13 @@ struct World {
     first: BTreeMap<String, u32>,
     /// Stories a quiet home was given (`arc_quiet`).
     rescues: u32,
+    /// Opportunities the director brought to a quiet home
+    /// (`arc_opportunity`).
+    opportunities: u32,
+    /// Turns with no story at home in the third year's stretch, and the
+    /// longest run of them.
+    year_three_empty: u32,
+    year_three_gap: u32,
     /// How each calendar story told in the term ended (`template:exit`).
     exits: Vec<String>,
     log: Vec<String>,
@@ -70,6 +86,7 @@ fn probe(seed: u64) -> World {
     };
     let mut seen: Vec<u32> = Vec::new();
     let mut gap = 0;
+    let mut year_three_gap = 0;
     let mut career = Career::new(Kind::Engaged);
     for t in 0..TURNS {
         let from = e.state().calendar.date;
@@ -83,14 +100,17 @@ fn probe(seed: u64) -> World {
             break;
         }
         let st = e.state();
-        w.rescues += st
-            .events
-            .iter()
-            .filter(|ev| ev.date > from)
-            .filter(|ev| {
-                matches!(&ev.kind, mandate_sim::events::EventKind::DirectorIntervention { lever, .. } if lever == "arc_quiet")
-            })
-            .count() as u32;
+        let lever = |name: &str| {
+            st.events
+                .iter()
+                .filter(|ev| ev.date > from)
+                .filter(|ev| {
+                    matches!(&ev.kind, mandate_sim::events::EventKind::DirectorIntervention { lever, .. } if lever == name)
+                })
+                .count() as u32
+        };
+        w.rescues += lever("arc_quiet");
+        w.opportunities += lever("arc_opportunity");
         let mut now: Vec<(u32, String)> = at_start;
         now.extend(st.arcs.at(home).map(|r| (r.id.0, r.template.clone())));
         now.extend(
@@ -112,8 +132,14 @@ fn probe(seed: u64) -> World {
             w.empty += 1;
             gap += 1;
             w.longest_gap = w.longest_gap.max(gap);
+            if YEAR_THREE.contains(&t) {
+                w.year_three_empty += 1;
+                year_three_gap += 1;
+                w.year_three_gap = w.year_three_gap.max(year_three_gap);
+            }
         } else {
             gap = 0;
+            year_three_gap = 0;
         }
         for (id, tpl) in &now {
             if !seen.contains(id) {
@@ -170,13 +196,16 @@ fn a_term_of_stories_at_home() {
     for seed in SEEDS {
         let w = probe(seed);
         println!(
-            "seed {seed:>2}: opening {:<22} ended {:>4} stories {:>2} empty {:>3} gap {:>2} quiet {} first {:?}",
+            "seed {seed:>2}: opening {:<22} ended {:>4} stories {:>2} empty {:>3} gap {:>2} quiet {} opportunity {} year-3 empty {:>2} gap {:>2} first {:?}",
             w.opening,
             w.opening_ended.map_or("-".into(), |t| t.to_string()),
             w.stories,
             w.empty,
             w.longest_gap,
             w.rescues,
+            w.opportunities,
+            w.year_three_empty,
+            w.year_three_gap,
             w.first
         );
         if std::env::var("TERM_PROBE_LOG").is_ok() {
@@ -195,6 +224,17 @@ fn a_term_of_stories_at_home() {
         100.0 * mean(&|w| f64::from(w.empty)) / f64::from(TURNS),
         mean(&|w| f64::from(w.longest_gap)),
         all.iter().map(|w| w.longest_gap).max().unwrap_or(0)
+    );
+    println!(
+        "year 3 (turns {}..={}): turns with none {:.1} a world, worlds with any {}, longest gap mean {:.1} max {}; quiet {} opportunity {}",
+        YEAR_THREE.start(),
+        YEAR_THREE.end(),
+        mean(&|w| f64::from(w.year_three_empty)),
+        all.iter().filter(|w| w.year_three_empty > 0).count(),
+        mean(&|w| f64::from(w.year_three_gap)),
+        all.iter().map(|w| w.year_three_gap).max().unwrap_or(0),
+        all.iter().map(|w| w.rescues).sum::<u32>(),
+        all.iter().map(|w| w.opportunities).sum::<u32>()
     );
     for tpl in CALENDAR {
         let firsts: Vec<u32> = all

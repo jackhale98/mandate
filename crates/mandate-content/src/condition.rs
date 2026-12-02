@@ -328,14 +328,19 @@ pub enum Condition {
         #[serde(default = "yes", skip_serializing_if = "is_yes")]
         is: bool,
     },
-    /// The person in the slot sponsors a bill the player can still vote on,
-    /// and a yes would cost the player: their ward leans against it, their
-    /// party's line is against it, or a promise they hold forbids it (the
-    /// first such bill, the first bind that holds). `$law_key` (the bill's
-    /// template), `$bind` (`seat`, `party` or `promise`).
+    /// The person in the slot has a bill before the body that the player
+    /// can still vote on, and a yes would cost the player: their ward leans
+    /// against it, their party's line is against it, or a promise they hold
+    /// forbids it (the first bind that holds). Their bill is one they
+    /// sponsor (in id order) and, with `taken_up`, one they take up: a bill
+    /// of anyone's that they back (their values lean for it), the one they
+    /// want most first. The first such bill that costs. `$law_key` (the
+    /// bill's template), `$bind` (`seat`, `party` or `promise`).
     BillCosts {
         #[serde(alias = "role")]
         slot: String,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        taken_up: bool,
     },
     /// They have (or have not) met the player before now: talked with them
     /// (a line of theirs in the conversation guard), or met them on an
@@ -1190,7 +1195,7 @@ impl Condition {
             | C::Trust { slot, .. }
             | C::Remembers { slot, .. }
             | C::Favour { slot, .. }
-            | C::BillCosts { slot }
+            | C::BillCosts { slot, .. }
             | C::Met { slot, .. }
             | C::Familiar { slot, .. }
             | C::SponsorsBill { slot }
@@ -1911,7 +1916,7 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             }
         }
         C::Favour { slot, .. }
-        | C::BillCosts { slot }
+        | C::BillCosts { slot, .. }
         | C::Met { slot, .. }
         | C::Familiar { slot, .. }
         | C::IsBroker { slot, .. }

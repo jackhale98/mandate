@@ -256,6 +256,11 @@ pub struct Favour {
     pub context: String,
     pub subject: Option<Subject>,
     pub since: SimDate,
+    /// The bill the creditor has called it in on (the favour's turn,
+    /// `Effect::CallIn`): a yes on it repays the favour, a no breaks it.
+    /// Not written while none is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub called: Option<u32>,
 }
 
 /// Identity, values, and the politicians' axes for a character who is not a
@@ -828,10 +833,12 @@ pub fn owe(
         context: context.into(),
         subject,
         since: date,
+        called: None,
     });
 }
 
-/// Repay one favour (the oldest). Returns what it was for.
+/// Repay one favour (the oldest). Returns what it was for. A call on it
+/// is answered either way.
 pub fn repay(
     pol: &mut PoliticsState,
     debtor: CharacterId,
@@ -845,10 +852,49 @@ pub fn repay(
     let f = &mut pol.characters.favours[i];
     let out = f.clone();
     f.count = f.count.saturating_sub(1);
+    f.called = None;
     if f.count == 0 {
         pol.characters.favours.remove(i);
     }
     Some(out)
+}
+
+/// The creditor calls in the favour `debtor` owes them (the oldest) on a
+/// bill: a yes on it repays the favour (`Effect::CallIn`). Nothing if
+/// none is owed.
+pub fn call_in(pol: &mut PoliticsState, debtor: CharacterId, creditor: CharacterId, bill: u32) {
+    if let Some(f) = pol
+        .characters
+        .favours
+        .iter_mut()
+        .find(|f| f.debtor == debtor && f.creditor == creditor)
+    {
+        f.called = Some(bill);
+    }
+}
+
+/// Those who have called in a favour `debtor` owes them on this bill.
+pub fn called_on(pol: &PoliticsState, debtor: CharacterId, bill: u32) -> Vec<CharacterId> {
+    let mut out: Vec<CharacterId> = pol
+        .characters
+        .favours
+        .iter()
+        .filter(|f| f.debtor == debtor && f.called == Some(bill))
+        .map(|f| f.creditor)
+        .collect();
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// A character's values, one per attitude in registry order: a
+/// politician's attitudes, a named person's values.
+pub fn values_of(pol: &PoliticsState, id: CharacterId) -> Option<&[f32]> {
+    let c = pol.characters.get(id)?;
+    if let Some(p) = c.politician.and_then(|p| pol.get(p)) {
+        return Some(&p.attitudes);
+    }
+    c.named.as_deref().map(|n| n.values.as_slice())
 }
 
 // --- Memory --------------------------------------------------------------------------
@@ -1005,6 +1051,7 @@ pub fn apply_effects(
             Effect::Opinion { .. }
                 | Effect::Favour { .. }
                 | Effect::Repay { .. }
+                | Effect::CallIn { .. }
                 | Effect::Record { .. }
         )
     }) {
@@ -1083,6 +1130,11 @@ pub fn apply_ask_effect(
             };
             owe(pol, debtor, creditor, "favour-ask", None, date);
         }
+        Effect::CallIn {
+            debtor,
+            creditor,
+            bill,
+        } => call_in(pol, *debtor, *creditor, *bill),
         Effect::Repay { debtor, creditor } => {
             if let Some(f) = repay(pol, *debtor, *creditor) {
                 remember(

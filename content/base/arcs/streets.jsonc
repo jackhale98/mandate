@@ -1,0 +1,157 @@
+// Their streets (story gaps, 2026-12-02; STAGED_ARCS §3 power 3): a story a
+// calm town raises. The district whose streets are in the worst repair
+// gets up a petition: the lights that stay out, the drains that flood the
+// corner, the holes patched and patched again. Nothing is closing and
+// nobody is in danger; it is the kind of matter a quiet year is made of.
+//
+// An opportunity: the director times its arrival. Its `raise` (the town's
+// streets among its five strongest worries, as measured) holds in most
+// towns most of the time, so on its own it would crowd every year. As an
+// opportunity it is never raised by the weekly step: it waits for a quiet
+// place (`director.quiet_arc_turns` turns with no story at home) and
+// arrives there, for as long as its `raise` holds. Nothing is made up: the
+// district is the worst kept (the upkeep domain's condition, then its open
+// faults), its people are the town's, and the money is the budget's.
+//
+// Transitions read; beats write. The edges read the run's marks and its
+// clock. What the player can push on is real: a line for the streets voted
+// into the next budget (`budget`, finance applies; the upkeep domain's
+// repairs are paid from the Infrastructure line), carried only if the
+// members who approve the budget go along (`body_support`), and their own
+// time, an afternoon walking the streets with the people who signed.
+//
+// Roles bind through live state and powers (DEC-098): the district, someone
+// who lives there and organised the petition, a place there to meet, a
+// holder of the power to approve the budget (of the player's party first:
+// whoever would carry a line), and whoever proposes the budget.
+//
+// Marks: `walked` (an afternoon on the streets), `signed` (the player put
+// their name to it), `funded` (a line for the streets in the next budget,
+// the room agreeing).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.streets", "title_key": "arc-streets", "kind": "town_life", "themes": ["scheme"],
+      "opportunity": true,
+      // A town's matter: its streets and its budget line are a town's.
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [ { "type": "concern", "concern": "concern.upkeep", "top": 5 } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "worst_kept" } },
+        { "id": "organiser", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.organiser", "occupation.resident", "occupation.retiree", "occupation.shopkeeper", "occupation.teacher", "occupation.clergy"] } },
+        { "id": "site", "cast": { "type": "place", "near": "hood",
+            "kinds": ["community_centre", "diner", "market", "school", "clinic", "park"] } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_budget", "party": "same" } },
+        { "id": "proposer", "optional": true, "cast": { "type": "post", "power": "propose_budget" } },
+      ],
+      "facts": [ { "type": "body_support", "power": "approve_budget" } ],
+      "sides": { "ally": "organiser", "opponent": "proposer" },
+      "heat": { "start": 0.1 },
+      "stages": [
+        // The names are being collected.
+        { "id": "petition", "key": "arc-streets-petition", "rise": 0.01, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "talk", "type": "heard", "line": "overheard.streets.petition" },
+            { "id": "walk", "type": "visit", "at": "site", "time": "half", "sets": "walked", "relief": 0.02,
+              "verb_key": "visit-arc-streets-walk", "outcome_key": "outcome-arc-streets-walk",
+              "effects": [
+                { "type": "opinion", "role": "organiser", "delta": 3 },
+                { "type": "awareness", "area": "hood", "delta": 0.02 } ] },
+            // Their name on it, for someone who has walked the streets or
+            // whom the organiser thinks well of.
+            { "id": "sign", "type": "talk", "with": "organiser",
+              "choice": { "label_key": "talk-arc-streets-sign", "say_key": "talk-arc-streets-sign-say",
+                "replies": [
+                  { "key": "talk-arc-streets-sign-yes", "agrees": true, "sets": "signed",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "opinion", "slot": "speaker", "min": 0 } ] } ],
+                    "effects": [ { "type": "opinion", "role": "organiser", "delta": 2 } ] },
+                  { "key": "talk-arc-streets-sign-no" } ] } },
+            // A line for the streets in the next budget: only if the room
+            // goes along.
+            { "id": "line", "type": "talk", "with": "member",
+              "choice": { "label_key": "talk-arc-streets-line", "say_key": "talk-arc-streets-line-say",
+                "replies": [
+                  { "key": "talk-arc-streets-line-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.02, "category": "infrastructure" } ] },
+                  { "key": "talk-arc-streets-line-no" } ] } },
+            // Nobody from the town has come: the organiser takes it to the
+            // paper.
+            { "id": "paper", "type": "move", "actor": "organiser", "weight": 0.5,
+              "line_key": "skip-item-arc-streets-paper",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "walked", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "funded", "when": [ { "type": "arc_mark", "mark": "funded" } ] },
+            { "to": "handed", "clock_within_days": 0 } ] },
+
+        // The turn: the petition is handed in, and whoever proposes the
+        // budget answers it. The player can still carry the line, walk the
+        // streets, or let it be read and filed.
+        { "id": "handed", "key": "arc-streets-handed", "climax": true, "rise": 0.02, "clock": { "days": [14, 21] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-streets-handed" },
+            { "id": "answer", "type": "talk", "with": "proposer",
+              "when": [ { "type": "arc_mark", "mark": "funded", "is": false } ],
+              "choice": { "label_key": "talk-arc-streets-answer", "say_key": "talk-arc-streets-answer-say",
+                "replies": [
+                  { "key": "talk-arc-streets-answer-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 0 } ],
+                    "effects": [ { "type": "budget", "factor": 1.02, "category": "infrastructure" } ] },
+                  { "key": "talk-arc-streets-answer-no" } ] } },
+            { "id": "line", "type": "talk", "with": "member",
+              "when": [ { "type": "arc_mark", "mark": "funded", "is": false } ],
+              "choice": { "label_key": "talk-arc-streets-line", "say_key": "talk-arc-streets-line-say",
+                "replies": [
+                  { "key": "talk-arc-streets-line-yes", "agrees": true, "sets": "funded",
+                    "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ],
+                    "effects": [ { "type": "budget", "factor": 1.02, "category": "infrastructure" } ] },
+                  { "key": "talk-arc-streets-line-no" } ] } },
+            { "id": "walk", "type": "visit", "at": "site", "time": "half", "sets": "walked", "relief": 0.02,
+              "when": [ { "type": "arc_mark", "mark": "walked", "is": false } ],
+              "verb_key": "visit-arc-streets-walk", "outcome_key": "outcome-arc-streets-walk",
+              "effects": [
+                { "type": "opinion", "role": "organiser", "delta": 3 },
+                { "type": "awareness", "area": "hood", "delta": 0.02 } ] },
+          ],
+          "next": [
+            { "to": "funded", "when": [ { "type": "arc_mark", "mark": "funded" } ] },
+            { "to": "heard", "when": [ { "type": "any", "of": [
+                { "type": "arc_mark", "mark": "walked" }, { "type": "arc_mark", "mark": "signed" } ] } ],
+              "clock_within_days": 0 },
+            { "to": "filed", "clock_within_days": 0 } ] },
+
+        // A line for the streets is in next year's budget.
+        { "id": "funded", "key": "arc-streets-funded",
+          "exit": { "headline_key": "headline-arc-streets-funded", "legacy_key": "legacy-arc-streets-funded", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01 },
+            { "type": "record", "delta": 0.02 },
+            { "type": "opinion", "role": "organiser", "delta": 5, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "proposer", "delta": -2 } ] } },
+        // Heard, and nothing in the budget: the player was there, or put
+        // their name to it.
+        { "id": "heard", "key": "arc-streets-heard",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.004 },
+            { "type": "opinion", "role": "organiser", "delta": 2 } ] } },
+        // Read out, and filed.
+        { "id": "filed", "key": "arc-streets-filed",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01 },
+            { "type": "opinion", "role": "organiser", "delta": -5, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  // Heard in the district while the names are collected.
+  "overheard": [
+    { "id": "overheard.streets.petition", "key": "heard-streets-petition", "weight": 1.0,
+      "when": [ { "type": "arc", "arc": "arc.streets", "stages": ["petition", "handed"], "here": "hood" } ] },
+  ],
+}

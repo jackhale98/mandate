@@ -11,8 +11,9 @@
 //!    the chapter's budgets.
 //!
 //! It never raises a run, blocks or forces an edge, picks an exit or
-//! changes an effect: arcs run the same with the spotlight off. (The
-//! arrival of an opportunity arc waits for the first such arc.)
+//! changes an effect: arcs run the same with the spotlight off. The
+//! arrival of an opportunity arc (power 3) is the arcs' own step: an
+//! opportunity waits for a quiet place (`arcs::step::quiet`).
 
 use super::*;
 use crate::arcs::{ArcId, ArcRun, ArcsState};
@@ -101,6 +102,31 @@ fn can_lead(run: &ArcRun, def: &ArcDef, ch: &Chapter) -> bool {
     }
 }
 
+/// The previous chapter's climax, if it had one (climax memory: no turn
+/// comes in two chapters running).
+fn last_climax(n: &NarrativeState, ch: &Chapter) -> Option<String> {
+    n.climaxes
+        .iter()
+        .rev()
+        .find(|(c, _)| c + 1 == ch.index)
+        .map(|(_, k)| k.clone())
+}
+
+/// Every turn the run can give is the previous chapter's climax: the turn
+/// it reached, or, not yet turned, each `climax` stage of its template (a
+/// story with one turn, told again a year on, such as an opportunity at a
+/// quiet place; the budget round's variants differ).
+fn repeats(run: &ArcRun, def: &ArcDef, last: Option<&str>) -> bool {
+    let Some(last) = last else { return false };
+    match &run.turn {
+        Some(t) => turn_key(&run.template, &t.stage) == last,
+        None => {
+            let mut turns = def.stages.iter().filter(|s| s.climax).peekable();
+            turns.peek().is_some() && turns.all(|s| turn_key(&def.id, &s.id) == last)
+        }
+    }
+}
+
 /// The turn a run (live or ended) reached, with its template.
 fn turn_of(arcs: &ArcsState, id: u32) -> Option<(String, crate::arcs::ArcTurn)> {
     let id = ArcId(id);
@@ -149,13 +175,14 @@ pub(crate) fn lead(n: &mut NarrativeState, v: &View<'_>, out: &mut Outs<'_>, b: 
         return;
     }
     let focus = v.player().map(|p| p.focus()).unwrap_or_default();
+    let last = last_climax(n, &ch);
     let mut cands: Vec<(&ArcRun, Tier, f64)> = arcs
         .runs
         .iter()
         .filter(|r| focus.contains(&r.at))
         .filter_map(|r| {
             let def = content.arc(&r.template)?;
-            can_lead(r, def, &ch).then(|| {
+            (can_lead(r, def, &ch) && !repeats(r, def, last.as_deref())).then(|| {
                 let relevance = d.relevance.base + d.relevance.crisis * f64::from(r.heat);
                 (r, lead_tier(def, ch.kind), relevance)
             })
@@ -254,12 +281,15 @@ pub(super) fn settle_turn(n: &mut NarrativeState, v: &View<'_>, ch: &mut Chapter
         .past
         .iter()
         .map(|p| (p.id, &p.template, p.at, p.turn.as_ref()));
+    let last = last_climax(n, ch);
     let first = live
         .chain(past)
         .filter(|x| focus.contains(&x.2))
         .filter_map(|(id, template, _, turn)| {
             let t = turn.filter(|t| t.on >= ch.start)?;
-            Some((t.on, id, template, &t.stage))
+            // Not the previous chapter's turn again.
+            (last.as_deref() != Some(turn_key(template, &t.stage).as_str()))
+                .then_some((t.on, id, template, &t.stage))
         })
         .min_by_key(|x| (x.0, x.1));
     if let Some((_, id, template, stage)) = first {

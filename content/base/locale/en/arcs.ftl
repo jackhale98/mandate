@@ -136,10 +136,11 @@ arc-favour-repaid = You paid { $creditor } back.
 arc-favour-deferred = { $creditor } has agreed to wait for another vote. The debt stands.
 arc-favour-burned = { $creditor } called the favour in and did not get paid.
 arc-favour-settled = { $creditor } has stopped mentioning the favour.
+skip-item-arc-favour-bring = { $creditor } is asking members to bring a measure of theirs to the vote, and reminding people what you owe them.
 
 talk-arc-favour-want = Ask what they will want for the favour
 talk-arc-favour-want-say = "I know I owe you. What will you want for it?"
-talk-arc-favour-want-yes = "A vote, when it matters to me. I'll tell you which. You'll know it when you see my name on it."
+talk-arc-favour-want-yes = "A vote, when it matters to me. I'll tell you which. You'll know it when it comes up."
 talk-arc-favour-want-no = "You'll find out when I ask. That's how it works."
 talk-arc-favour-after = Ask what { $creditor } is after
 talk-arc-favour-after-say = "I owe { $creditor } one. What are they after, do you think?"
@@ -922,3 +923,41 @@ dilemma-team-ground-lapse-after = You said nothing yet. { $fan } took that as an
 pitch-team = { $place } Athletic may not see another season
 pitch-team-standfirst = { $crowd } come to watch on a Saturday, fewer every year as the young leave for work. { $chair } has an offer from { $other }, where there is a ground.
 pitch-team-picture = Saturday at the park in { $hood }
+
+## Their streets (arc.streets): the district whose streets are in the worst
+## repair gets up a petition. A story a calm town raises; the director
+## brings it to a quiet place. `$hood` (the district), `$organiser` (who got
+## it up), `$member` and `$proposer` (optional).
+arc-streets = the petition about the streets of { $hood }
+arc-streets-petition = The street lights in { $hood } stay out and the drains flood the corner. { $organiser } is collecting names on a petition.
+arc-streets-handed = The petition about the streets of { $hood } has been handed in. It wants money in next year's budget.
+arc-streets-funded = There is money for the streets of { $hood } in next year's budget.
+arc-streets-heard = The petition about { $hood } was read out and filed. There is no money for it, but you were seen to listen.
+arc-streets-filed = The petition about { $hood } was read out and filed. Nobody came to see the streets for themselves.
+
+headline-arc-streets-handed = { $hood } residents hand in petition on broken streets
+headline-arc-streets-funded = Money for { $hood }'s streets in next year's budget
+
+heard-streets-petition = "Third winter that light's been out. They patch the hole and it's back by March. Have you signed { $organiser }'s list?"
+
+visit-arc-streets-walk = Walk the streets with the people who signed
+outcome-arc-streets-walk = You walked { $hood } with { $organiser }: the dead lights, the blocked drains, the patch on the patch. People came out to show you their bit.
+
+talk-arc-streets-sign = Offer to sign the petition
+talk-arc-streets-sign-say = "Put my name on it. I've seen the streets."
+talk-arc-streets-sign-yes = "Then it's yours as much as ours. I'll make sure they know who signed."
+talk-arc-streets-sign-no = "Come and walk round first. Names are easy."
+
+talk-arc-streets-line = Ask for money for the streets
+talk-arc-streets-line-say = "Put a line for the streets of { $hood } in next year's budget. I'll find the votes with you."
+talk-arc-streets-line-yes = "There are votes for it. I'll put it if you second it."
+talk-arc-streets-line-no = "I've counted. It won't carry, and I'm not putting a line to be voted down."
+
+talk-arc-streets-answer = Ask them to answer the petition
+talk-arc-streets-answer-say = "The people of { $hood } have asked for their streets. Will you find the money?"
+talk-arc-streets-answer-yes = "If the members back it, it goes in. Lights first, then the drains."
+talk-arc-streets-answer-no = "Every district wants its streets done. It waits its turn."
+
+skip-item-arc-streets-paper = { $organiser } took the petition about { $hood } to the paper. Nobody in charge had come to look.
+
+legacy-arc-streets-funded = Found money for the streets of { $hood } when its people asked.

@@ -1,7 +1,8 @@
 // The favour (DEC-109; DEC-032's favour-debt storyline, folded into an arc;
 // EXCHANGE_SCENES §10.2): the player owes someone, is reminded of it, and
-// is asked to pay it back with a vote on that person's own bill, at a
-// moment when the vote would cost them.
+// is asked to pay it back with a vote on that person's bill (one they
+// sponsor, or one they take up), at a moment when the vote would cost
+// them.
 //
 // Raised by the debt itself: there is no condition on the town, only on
 // who the cast binds to (`given`: the player owes the creditor a favour).
@@ -10,11 +11,18 @@
 // an official who sent a crew after a flood.
 //
 // The bind is taken from live state (`bill_costs`): the call comes only
-// when the creditor sponsors a bill the player can still vote on and a yes
-// would cost them (their seat leans against it, their party's line is
-// against it, or a promise they gave forbids it). A bill that costs
-// nothing is paid by an ordinary vote (a yes on a creditor's bill repays a
-// favour), and the run ends at *repaid* with no turn.
+// when the creditor has a bill before the body that the player can still
+// vote on and a yes would cost them (their seat leans against it, their
+// party's line is against it, or a promise they gave forbids it). Their
+// bill is one they sponsor or, `taken_up`, one of anyone's that they back
+// (their values lean for it; the one they want most first): most
+// creditors hold no post and sponsor nothing (in 12 small worlds' terms,
+// 2 of 14 favours were owed to a member of the body), so a debt waited
+// out its reminder. Entering the turn, the creditor names the bill
+// (`call_in`): a yes on it pays the debt and a no breaks it, as a yes or
+// a no on their own bill does. A bill of their own that costs nothing is
+// paid by an ordinary vote (a yes on a creditor's bill repays a favour),
+// and the run ends at *repaid* with no turn.
 //
 // The turn is played with the game's own verbs, never a yes or no: pay in
 // another coin (a statement for the bill in public, which the creditor asks
@@ -56,7 +64,7 @@
         { "id": "other", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "other" } },
       ],
       "given": [ { "type": "favour", "slot": "creditor" } ],
-      "facts": [ { "type": "bill_costs", "slot": "creditor" } ],
+      "facts": [ { "type": "bill_costs", "slot": "creditor", "taken_up": true } ],
       "sides": { "ally": "colleague", "opponent": "creditor" },
       "heat": { "start": 0.1 },
       // The draft: the seat the player arrives in, and its line (A8).
@@ -93,10 +101,19 @@
                   { "key": "talk-arc-favour-after-yes", "agrees": true,
                     "when": [ { "type": "opinion", "slot": "speaker", "min": 0 } ] },
                   { "key": "talk-arc-favour-after-no" } ] } },
+            // The creditor brings the call: a measure of their own before
+            // the body, one their values lean for and a yes would cost the
+            // player (their seat or their party's line against it). Their
+            // own bill if their post can propose one, else a member's they
+            // think well of. Nothing is tabled if no measure would cost.
+            { "id": "bring", "type": "move", "actor": "creditor", "weight": 0.5,
+              "line_key": "skip-item-arc-favour-bring",
+              "when": [ { "type": "arc_days", "min": 28 }, { "type": "favour", "slot": "creditor" } ],
+              "effects": [ { "type": "table", "role": "creditor" } ] },
           ],
           "next": [
             { "to": "repaid", "when": [ { "type": "favour", "slot": "creditor", "is": false } ] },
-            { "to": "called_in", "when": [ { "type": "favour", "slot": "creditor" }, { "type": "bill_costs", "slot": "creditor" } ] },
+            { "to": "called_in", "when": [ { "type": "favour", "slot": "creditor" }, { "type": "bill_costs", "slot": "creditor", "taken_up": true } ] },
             { "to": "settled", "after_days": 400 } ] },
 
         // The turn: the vote the creditor wants, at a price. They give it
@@ -104,6 +121,9 @@
         // is paid, if it is.
         { "id": "called_in", "key": "arc-favour-called-in", "climax": true, "rise": 0.03,
           "clock": { "days": [14, 21] },
+          // The creditor names the bill: a yes on it pays the debt, a no
+          // breaks it (the characters domain keeps the call).
+          "enter": [ { "type": "call_in", "role": "creditor" } ],
           "beats": [
             // Another coin: a word for the bill in public, asked by a
             // creditor who thinks well enough of the player to take it.
@@ -184,7 +204,7 @@
   "asks": [
     { "id": "ask.favour_statement", "name_key": "ask-favour-statement", "from": ["arc"],
       "asker": { "type": "creditor" },
-      "roles": [ { "id": "bill", "cast": { "type": "bill", "sponsor": "other", "sponsored_by": "asker" } } ],
+      "roles": [ { "id": "bill", "cast": { "type": "bill", "sponsor": "other", "called_by": "asker" } } ],
       "triggers": [ { "type": "can_vote", "slot": "bill" } ],
       "needs": [ { "type": "statement", "about": { "type": "bill", "role": "bill" } } ],
       "deadline_days": [10, 14], "cooldown_days": 0,

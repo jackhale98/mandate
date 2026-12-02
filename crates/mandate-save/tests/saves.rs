@@ -202,7 +202,13 @@ fn state_shape_matches_format_version() {
     // v40 -> v41: audit fixes 4 and 7. An office gained `party_terms` (the
     // consecutive terms its holder's party has won; 0 in an older save,
     // read as a first term). Migration: `party_terms` (nothing to carry).
-    const EXPECTED: (u16, &str) = (41, "33ad99abe37e89e2");
+    // v41 -> v42: story gaps. A favour gained `called` (the bill it is
+    // called in on; absent while none is) and the requests `call_in` and
+    // `table`; an opportunity waits in `ArcsState::waiting` with no day of
+    // its own. Migration: `favour_calls` (nothing to carry). The sample
+    // game's contents moved (the streets and a tabled measure), not a
+    // struct.
+    const EXPECTED: (u16, &str) = (42, "497c15b8688e5f92");
     let c = content();
     let mut e = generate(
         &WorldConfig {

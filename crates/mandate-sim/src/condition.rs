@@ -276,57 +276,91 @@ fn housing_holds(
     true
 }
 
-/// `bill_costs`: the person in the slot sponsors a bill the player can
-/// still vote on, and a yes would cost the player: their ward leans
-/// against it, their party's line is against it, or a promise they hold
-/// forbids it. The first such bill in id order; the first bind that holds.
-fn bill_costs(cx: &Ctx<'_>, slot: &str, args: &mut Args) -> bool {
-    let v = cx.v;
+/// `bill_costs`: the person in the slot has a bill before the body the
+/// player can still vote on, and a yes would cost the player (see
+/// [`costly_bill`]).
+fn bill_costs(cx: &Ctx<'_>, slot: &str, taken_up: bool, args: &mut Args) -> bool {
     let Some(p) = cx.person(slot) else {
         return false;
     };
-    let promises: Vec<&str> =
-        v.r.asks()
-            .asks
-            .iter()
-            .filter(|a| matches!(a.status, crate::asks::AskStatus::Accepted { .. }))
-            .flat_map(|a| a.needs.iter())
-            .filter_map(|n| match n {
-                crate::asks::Need::VoteAgainstAll { tag } => Some(tag.as_str()),
-                _ => None,
-            })
-            .collect();
+    let Some((bill, bind)) = costly_bill(cx.v, p, taken_up) else {
+        return false;
+    };
+    if let Some(t) =
+        cx.v.r
+            .policy()
+            .get(crate::policy::PolicyInstanceId(bill))
+            .and_then(|b| cx.v.content().policies.get(&b.template))
+    {
+        args.insert("law_key".into(), t.name_key.clone());
+    }
+    args.insert("bind".into(), bind.into());
+    true
+}
+
+/// The bill a creditor calls a favour in on (the favour, DEC-109): one
+/// before the body that the player can still vote on and a yes would cost
+/// them (their ward leans against it, their party's line is against it,
+/// or a promise they hold forbids it; the first bind that holds). First
+/// the bills the person sponsors, in id order; then, with `taken_up`, the
+/// bills they take up: anyone else's that their values lean for (a
+/// positive alignment of the bill's signature with them), the one they
+/// want most first, then by id. Returns the bill and its bind (`seat`,
+/// `party` or `promise`).
+pub fn costly_bill(v: &View<'_>, p: CharacterId, taken_up: bool) -> Option<(u32, &'static str)> {
+    let mut theirs: Vec<(u32, i64)> = Vec::new();
+    let values = characters::values_of(v.pol, p);
     for b in &v.r.policy().instances {
-        if b.status != PolicyStatus::UnderConsideration
-            || !b
-                .sponsor
-                .and_then(|s| v.pol.get(s))
-                .is_some_and(|s| s.character == p)
-            || !v.can_vote(b.id.0)
-        {
+        if b.status != PolicyStatus::UnderConsideration || !v.can_vote(b.id.0) {
             continue;
         }
-        let bind = if v.ward_lean(b.id.0) < -0.02 {
-            Some("seat")
-        } else if v.party_line(b.id.0) < 0 {
-            Some("party")
-        } else if promises
-            .iter()
-            .any(|t| crate::asks::resolve::tagged(v.r, b.id.0, t))
-        {
-            Some("promise")
-        } else {
-            None
+        let sponsor = b
+            .sponsor
+            .and_then(|s| v.pol.get(s))
+            .is_some_and(|s| s.character == p);
+        if sponsor {
+            theirs.push((b.id.0, i64::MIN));
+            continue;
+        }
+        if !taken_up {
+            continue;
+        }
+        let Some(t) = crate::policy::resolve(v.content(), v.r.policy(), b) else {
+            continue;
         };
-        if let Some(bind) = bind {
-            if let Some(t) = v.content().policies.get(&b.template) {
-                args.insert("law_key".into(), t.name_key.clone());
-            }
-            args.insert("bind".into(), bind.into());
-            return true;
+        let want = values.map_or(0.0, |x| crate::politics::alignment(&t.signature_weights, x));
+        if want > 0.0 {
+            // Most wanted first: sorted ascending by the negated want.
+            theirs.push((b.id.0, -((want * 1e6).round() as i64)));
         }
     }
-    false
+    theirs.sort_by_key(|&(id, want)| (want, id));
+    theirs
+        .into_iter()
+        .find_map(|(bill, _)| bind_of(v, bill).map(|bind| (bill, bind)))
+}
+
+/// What a yes on the bill would cost the player, if anything: their ward
+/// leans against it (`seat`), their party's line is against it (`party`),
+/// or a promise they hold forbids it (`promise`); the first that holds.
+fn bind_of(v: &View<'_>, bill: u32) -> Option<&'static str> {
+    if v.ward_lean(bill) < -0.02 {
+        return Some("seat");
+    }
+    if v.party_line(bill) < 0 {
+        return Some("party");
+    }
+    v.r.asks()
+        .asks
+        .iter()
+        .filter(|a| matches!(a.status, crate::asks::AskStatus::Accepted { .. }))
+        .flat_map(|a| a.needs.iter())
+        .filter_map(|n| match n {
+            crate::asks::Need::VoteAgainstAll { tag } => Some(tag.as_str()),
+            _ => None,
+        })
+        .any(|t| crate::asks::resolve::tagged(v.r, bill, t))
+        .then_some("promise")
 }
 
 /// A named plant's state as content names it.
@@ -1006,7 +1040,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             args.insert("n".into(), n.to_string());
             true
         }
-        C::BillCosts { slot } => bill_costs(cx, slot, args),
+        C::BillCosts { slot, taken_up } => bill_costs(cx, slot, *taken_up, args),
         C::Met { slot, is } => {
             let (Some(p), Some(me)) = (cx.person(slot), cx.me()) else {
                 return false;
