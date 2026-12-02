@@ -715,7 +715,7 @@ mod tests {
             text: "arc-planted = The mayor and the water\n\
                    arc-planted-a = The water is in { $hood }.\n\
                    arc-planted-b = { $official } has not been seen in { $hood }.\n\
-                   arc-planted-c = The water stands.\n\
+                   arc-planted-c = The water stands. { $official_cast ->\n        [yes] { $official } has seen it.\n       *[no] Nobody has seen it.\n    }\n\
                    arc-planted-x = It ended one way.\n\
                    arc-planted-y = It ended another.\n\
                    pitch-planted = The water stands\n\
@@ -771,6 +771,9 @@ mod tests {
         assert!(!found("arc-no-lever", "stage `a`"), "{}", show());
         assert!(!found("arc-nothing-to-do", "stage `a`"), "{}", show());
         assert!(!found("arc-exit-flavour", "exit `y`"), "{}", show());
+        // Stage `c` names the optional official only in a select on
+        // `$official_cast`, with a line for when there is none.
+        assert!(!found("arc-role-uncast", "arc-planted-c"), "{}", show());
     }
 
     /// A turn's grade with every defect the dynamic scene lints name, and
