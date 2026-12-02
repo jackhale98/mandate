@@ -11,7 +11,7 @@ use super::*;
 /// A mechanism, where it is claimed, and the parameters that switch it off.
 type Claim = (&'static str, &'static str, &'static [(&'static str, f64)]);
 
-const CLAIMS: [Claim; 16] = [
+const CLAIMS: [Claim; 21] = [
     (
         "Directional voting rises with polarisation (β)",
         "SIMULATION_MODELS §1",
@@ -94,6 +94,38 @@ const CLAIMS: [Claim; 16] = [
         "Poll shared error (polls only)",
         "SIMULATION_MODELS §6",
         &[("politics.polls.shared_sd", 0.0)],
+    ),
+    // Audit fixes 4 and 7 (2026-12-02).
+    (
+        "Time for a change: a party long in an office pays for it",
+        "SIMULATION_AUDIT fix 4",
+        &[("politics.vote.change_per_term", 0.0)],
+    ),
+    (
+        "A credible challenger against a weak governing party",
+        "SIMULATION_AUDIT fix 4",
+        &[
+            ("politics.vote.challenger.record_scale", 0.0),
+            ("politics.vote.challenger.per_term", 0.0),
+        ],
+    ),
+    (
+        "The player's coattails and campaigning for the ticket",
+        "SIMULATION_AUDIT fix 4",
+        &[
+            ("politics.vote.coattail_weight", 0.0),
+            ("politics.campaign.ticket_share", 0.0),
+        ],
+    ),
+    (
+        "Trust in the town hall brings voters out (duty)",
+        "SIMULATION_MODELS §4, fix 7",
+        &[("politics.turnout.trust_duty", 0.0)],
+    ),
+    (
+        "Trust moves with the town hall's record and scandals",
+        "SIMULATION_AUDIT fix 7",
+        &[("opinion.trust.rate", 0.0)],
     ),
 ];
 

@@ -60,7 +60,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v40: term pacing (STAGED_ARCS corrections 30 to 33): the arcs' stories
 /// waiting out their stagger (`ArcsState::waiting`, absent while none
 /// waits).
-pub const SAVE_FORMAT_VERSION: u16 = 40;
+/// v41: audit fixes 4 and 7: each office counts the consecutive terms its
+/// holder's party has won (`OfficeHolder::party_terms`, time for a
+/// change); cohort trust moves (no change of shape).
+pub const SAVE_FORMAT_VERSION: u16 = 41;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -329,6 +332,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // and optional (none waits in an older save; a story whose `raise`
         // holds draws its wait at the next weekly step).
         (39, arc_waits),
+        // Audit fixes 4 and 7: an office's party terms are new (0 in an
+        // older save: read as a first term until the next election).
+        (40, party_terms),
     ];
     let mut value = value;
     let mut v = from;
@@ -1198,6 +1204,12 @@ fn audit_cases(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v39 → v40 (term pacing): nothing to carry; `ArcsState::waiting`
 /// defaults to empty.
 fn arc_waits(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v40 → v41 (audit fixes 4 and 7): nothing to carry;
+/// `OfficeHolder::party_terms` defaults to 0, read as a first term.
+fn party_terms(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

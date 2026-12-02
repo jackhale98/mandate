@@ -28,6 +28,23 @@ pub struct OpinionParams {
     /// How a neighbourhood's own conditions turn its town's indicators into
     /// its own concern levels.
     pub local_concerns: LocalConcernParams,
+    /// Trust in the town hall (audit fix 7).
+    pub trust: TrustParams,
+}
+
+/// A cohort's trust in the town hall (0..1; audit fix 7) moves each month
+/// `rate` of the way toward its class's `base` + `record` × (its approval
+/// of local government − the nation's mean) − `scandal` × the town's
+/// scandals (`concerns::scandals`, the trust worry's indicator). Turnout
+/// reads it as duty (`politics.turnout.trust_duty`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct TrustParams {
+    pub rate: f64,
+    /// By income class, low to high.
+    pub base: [f64; 3],
+    pub record: f64,
+    pub scandal: f64,
 }
 
 /// Neighbourhood concern levels: the town's indicators are measured per

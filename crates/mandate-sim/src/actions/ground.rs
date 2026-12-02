@@ -78,6 +78,10 @@ pub fn town_hall_risk(state: &State, content: &ContentBundle, hood: u32) -> f64 
 
 /// Apply campaign contact to the player's candidacy, if a race is running and
 /// covers the neighbourhood (`None` = every neighbourhood in the race).
+/// The player campaigns for the ticket too (audit fix 4): in a race for an
+/// office they do not stand in, their party's nominee gets
+/// `campaign.ticket_share` of the contact. `true` when their own
+/// candidacy was reached.
 pub(super) fn campaign_contact(
     state: &mut State,
     content: &ContentBundle,
@@ -87,16 +91,26 @@ pub(super) fn campaign_contact(
     let Some(me) = state.player.as_ref().map(|p| p.politician) else {
         return false;
     };
+    let party = state.politics.get(me).and_then(|p| p.party);
     let params = &content.politics.campaign;
     let mut touched = false;
     for race in state.politics.elections.races.iter_mut() {
-        let Some(c) = race.candidates.iter_mut().find(|c| c.politician == me) else {
-            continue;
+        let mine = race.candidates.iter().position(|c| c.politician == me);
+        let (k, scale) = match mine {
+            Some(k) => (k, scale),
+            None if race.seat.is_office() && params.ticket_share > 0.0 => {
+                match party.and_then(|p| race.candidates.iter().position(|c| c.party == Some(p))) {
+                    Some(k) => (k, scale * params.ticket_share),
+                    None => continue,
+                }
+            }
+            None => continue,
         };
+        let c = &mut race.candidates[k];
         for (i, h) in race.hoods.iter().enumerate() {
             if hood.is_none_or(|x| x == *h) {
                 crate::politics::elections::contact(c, i, params, scale);
-                touched = true;
+                touched |= mine.is_some();
             }
         }
     }

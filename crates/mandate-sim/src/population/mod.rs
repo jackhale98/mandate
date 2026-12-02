@@ -1594,8 +1594,15 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         }
         pop.last_election_seen = pol.elections.last_election;
     }
+    // The nation's approval of local government: the benchmark a town hall's
+    // credit (party ID) and trust in it are judged against (audit fixes 4, 7).
+    let national = crate::politics::elections::national_approval(pop);
+    let tr = &op.trust;
     for (m, mu) in r.world.municipalities.iter().enumerate() {
         let Some(e) = econ.munis.get(m) else { continue };
+        // Trust in the town hall falls with its scandals (the trust worry's
+        // indicator).
+        let scandals = crate::concerns::scandals(r, m);
         // The governing party: the town's executive's (DEC-098).
         let at = crate::world::Jurisdiction::town(crate::world::MunicipalityId(m as u32));
         let mayor_party = r
@@ -1773,8 +1780,18 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                     1.0,
                 ) as f32;
                 c.player_awareness = (c.player_awareness as f64 * awareness_keep) as f32;
+                // Trust (audit fix 7): toward the class's base, raised by a
+                // town hall that does better than the nation's, lowered by
+                // its scandals.
+                let trust_target = clamp(
+                    tr.base[class.min(2)] + tr.record * (c.gov_approval as f64 - national)
+                        - tr.scandal * scandals,
+                    0.0,
+                    1.0,
+                );
+                c.trust = (c.trust as f64 + tr.rate * (trust_target - c.trust as f64)) as f32;
                 if january {
-                    update_party_id(c, a, parties, params, mayor_party);
+                    update_party_id(c, a, parties, params, mayor_party, national);
                 }
             }
         }
@@ -1873,13 +1890,16 @@ pub fn delivered_credit(
 }
 
 /// Mover–stayer party attachment (DEC-071 §3): the mover share drifts toward
-/// ideological fit plus credit or blame for the party running the town hall.
+/// ideological fit plus credit or blame for the party running the town hall,
+/// judged against the nation's approval (`benchmark`; audit fix 4: an
+/// ordinary year earns it nothing).
 fn update_party_id(
     c: &mut Cohort,
     age_band: usize,
     parties: &[crate::politics::Party],
     params: &mandate_content::PoliticsParams,
     governing: Option<crate::politics::PartyId>,
+    benchmark: f64,
 ) {
     if parties.is_empty() {
         return;
@@ -1892,7 +1912,7 @@ fn update_party_id(
         && let Some(t) = target.get_mut(g.index())
     {
         *t = clamp(
-            *t as f64 * (1.0 + (c.gov_approval as f64 - 0.5) * p.governing_credit),
+            *t as f64 * (1.0 + (c.gov_approval as f64 - benchmark) * p.governing_credit),
             0.0,
             1.0,
         ) as f32;

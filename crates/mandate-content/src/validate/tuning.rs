@@ -152,6 +152,24 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("awareness_cap", v.awareness_cap, 0.0, 1.0),
         ("awareness_known", v.awareness_known, 0.0, 1.0),
         ("awareness_beyond", v.awareness_beyond, 0.0, 1.0),
+        ("change_per_term", v.change_per_term, 0.0, 5.0),
+        (
+            "change_grace_terms",
+            f64::from(v.change_grace_terms),
+            0.0,
+            20.0,
+        ),
+        ("change_cap_terms", f64::from(v.change_cap_terms), 0.0, 20.0),
+        ("coattail_weight", v.coattail_weight, 0.0, 10.0),
+        (
+            "challenger.record_scale",
+            v.challenger.record_scale,
+            0.0,
+            50.0,
+        ),
+        ("challenger.per_term", v.challenger.per_term, 0.0, 1.0),
+        ("challenger.member_runs", v.challenger.member_runs, 0.0, 1.0),
+        ("challenger.quality", v.challenger.quality, 0.0, 1.0),
     ] {
         r(&format!("politics.vote.{name}"), x, lo, hi);
     }
@@ -181,6 +199,8 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         0.0,
         1.0,
     );
+    r("politics.turnout.trust_duty", t.trust_duty, 0.0, 5.0);
+    r("politics.turnout.trust_mid", t.trust_mid, 0.0, 1.0);
     let c = &b.politics.campaign;
     r("politics.campaign.diminishing", c.diminishing, 0.0, 1.0);
     r(
@@ -196,6 +216,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         1.0,
     );
     r("politics.campaign.ad_saturation", c.ad_saturation, 0.0, 1.0);
+    r("politics.campaign.ticket_share", c.ticket_share, 0.0, 1.0);
     r(
         "politics.campaign.ad_persuasion_share",
         c.ad_persuasion_share,
@@ -210,6 +231,13 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
     );
 
     let o = &b.opinion;
+    let tr = &o.trust;
+    r("opinion.trust.rate", tr.rate, 0.0, 1.0);
+    for (i, x) in tr.base.iter().enumerate() {
+        r(&format!("opinion.trust.base[{i}]"), *x, 0.0, 1.0);
+    }
+    r("opinion.trust.record", tr.record, 0.0, 10.0);
+    r("opinion.trust.scandal", tr.scandal, 0.0, 10.0);
     let e = &o.experience;
     r(
         "opinion.experience.unemployment",

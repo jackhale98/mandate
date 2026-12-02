@@ -488,6 +488,26 @@ fn open_campaign(
                         && rng.chance(OFFICE_STANDS_AGAIN)
                 });
                 let strength = party_strength(pop, &all_hoods, np);
+                // A credible challenger (audit fix 4): the weaker the
+                // party holding the office (its approval against the
+                // nation's, its terms in it), the likelier another party
+                // fields a known member, and the better its recruit.
+                let gov_party = holder.and_then(|id| st.get(id)).and_then(|p| p.party);
+                let ch = &params.vote.challenger;
+                let weakness = match gov_party {
+                    Some(_) => {
+                        let held = super::party_terms(st, post)
+                            .saturating_sub(params.vote.change_grace_terms);
+                        clamp(
+                            ch.record_scale
+                                * (national_approval(pop) - approval_in(pop, &all_hoods))
+                                + ch.per_term * f64::from(held),
+                            0.0,
+                            1.0,
+                        )
+                    }
+                    None => 0.0,
+                };
                 let mut cands: Vec<PoliticianId> = Vec::new();
                 for pi in 0..np {
                     let pid = PartyId(pi as u32);
@@ -535,16 +555,33 @@ fn open_campaign(
                             };
                             s(a).total_cmp(&s(b))
                         })
-                        .filter(|_| rng.chance(0.5));
+                        .filter(|_| {
+                            let w = if Some(pid) == gov_party {
+                                0.0
+                            } else {
+                                weakness
+                            };
+                            rng.chance(ch.member_runs + (1.0 - ch.member_runs) * w)
+                        });
                     let id = match pick {
                         Some(id) => {
                             leaving.push(id);
                             id
                         }
-                        None => recruit(
-                            st, &mut rng, &given, &family, world, pop, &all_hoods, pid, year,
-                            r.content, seed,
-                        ),
+                        None => {
+                            let id = recruit(
+                                st, &mut rng, &given, &family, world, pop, &all_hoods, pid, year,
+                                r.content, seed,
+                            );
+                            if Some(pid) != gov_party
+                                && let Some(p) = st.get_mut(id)
+                            {
+                                let k = (ch.quality * weakness) as f32;
+                                p.oratory += k * (1.0 - p.oratory);
+                                p.integrity += k * (1.0 - p.integrity);
+                            }
+                            id
+                        }
                     };
                     cands.push(id);
                 }
@@ -1177,6 +1214,8 @@ struct Terms {
     record: bool,
     campaign: bool,
     shock: bool,
+    /// Time for a change (audit fix 4).
+    change: bool,
     /// Fraction of the hidden race shock visible (polls see part of it late on).
     shock_visible: f64,
 }
@@ -1188,6 +1227,7 @@ const ALL: Terms = Terms {
     record: true,
     campaign: true,
     shock: true,
+    change: true,
     shock_visible: 1.0,
 };
 
@@ -1211,6 +1251,17 @@ struct RaceCtx<'a> {
     /// How much the constituency's voters weigh each issue (mean 1; DEC-078
     /// decision 3, per constituency since N2).
     salience: Vec<f64>,
+    /// The party holding the post at the campaign's opening (the
+    /// incumbent's), and for an office the cost of its time in it (audit
+    /// fix 4: `change_per_term` × terms beyond the grace, capped).
+    gov_party: Option<PartyId>,
+    change: f64,
+    /// Scandal of the outgoing holder of an office, when they do not run
+    /// (their party's nominee carries `governing_party_record` of it).
+    stain: f64,
+    /// The player's party, when the player is not a candidate in this race
+    /// for an office (their coattails, audit fix 4).
+    coattail_party: Option<PartyId>,
 }
 
 /// Mean attitude standard deviation across a set of neighbourhoods (polarisation).
@@ -1231,9 +1282,22 @@ fn polarisation(pop: &PopulationState, hoods: &[u32], mean: &[f32]) -> f64 {
     mandate_core::math::sqrt(acc / w.max(1.0))
 }
 
+/// Approval of local government among a constituency's residents (½ when
+/// nobody lives there).
+fn approval_in(pop: &PopulationState, hoods: &[u32]) -> f64 {
+    let (mut s, mut n) = (0.0, 0.0);
+    for &h in hoods {
+        for c in &pop.hoods[h as usize].cohorts {
+            s += c.gov_approval as f64 * c.count as f64;
+            n += c.count as f64;
+        }
+    }
+    if n > 0.0 { s / n } else { 0.5 }
+}
+
 /// Approval of local government across the nation, weighted by residents
 /// (½ when nobody lives anywhere).
-fn national_approval(pop: &PopulationState) -> f64 {
+pub fn national_approval(pop: &PopulationState) -> f64 {
     let (mut s, mut n) = (0.0, 0.0);
     for h in &pop.hoods {
         for c in &h.cohorts {
@@ -1328,7 +1392,34 @@ fn race_ctx<'a>(st: &'a PoliticsState, r: &'a Reads<'_>, race: &'a Race) -> Race
         Some(s) => s.iter().map(|x| *x as f64).collect(),
         None => vec![1.0; mean.len()],
     };
+    let holder = race.incumbent.and_then(|id| st.get(id));
+    let gov_party = holder.and_then(|p| p.party);
+    let office = race.seat.is_office();
+    let change = if office && gov_party.is_some() {
+        let held = super::party_terms(st, race.seat).saturating_sub(v.change_grace_terms);
+        v.change_per_term * f64::from(held.min(v.change_cap_terms))
+    } else {
+        0.0
+    };
+    let holder_runs = race
+        .candidates
+        .iter()
+        .any(|c| Some(c.politician) == race.incumbent);
+    let stain = match holder {
+        Some(h) if office && !holder_runs => h.scandal as f64,
+        _ => 0.0,
+    };
+    let player = r.player.map(|p| p.politician);
+    let player_runs = race.candidates.iter().any(|c| Some(c.politician) == player);
+    let coattail_party = player
+        .filter(|_| office && !player_runs)
+        .and_then(|id| st.get(id))
+        .and_then(|p| p.party);
     RaceCtx {
+        gov_party,
+        change,
+        stain,
+        coattail_party,
         race,
         st,
         params,
@@ -1412,14 +1503,17 @@ impl RaceCtx<'_> {
                 };
                 // Record: incumbents (and the governing party's nominee, at half weight).
                 let incumbent = Some(cand.politician) == self.race.incumbent;
-                let gov_party = self
-                    .race
-                    .incumbent
-                    .and_then(|id| self.st.get(id))
-                    .and_then(|ip| ip.party);
+                let gov_party = self.gov_party;
+                let governing = cand.party.is_some() && cand.party == gov_party;
+                // The outgoing holder's scandal follows their party's nominee.
+                let quality = if governing && !incumbent {
+                    quality - v.valence_weight * v.governing_party_record * self.stain
+                } else {
+                    quality
+                };
                 let record_weight = if incumbent {
                     1.0
-                } else if cand.party.is_some() && cand.party == gov_party {
+                } else if governing {
                     v.governing_party_record
                 } else {
                     0.0
@@ -1441,6 +1535,21 @@ impl RaceCtx<'_> {
                 if Some(cand.politician) == self.player {
                     record += c.player_approval as f64 * v.player_approval_weight;
                 }
+                // The player's coattails (audit fix 4): what voters think of
+                // the player rubs off on their party's nominee for an office,
+                // as far as they know the player.
+                let coattail = if cand.party.is_some() && cand.party == self.coattail_party {
+                    v.coattail_weight * c.player_awareness as f64 * c.player_approval as f64
+                } else {
+                    0.0
+                };
+                // Time for a change (audit fix 4): voters not attached to
+                // the party long in an office tire of it.
+                let change = if governing {
+                    -self.change * (1.0 - pid_share).max(0.0)
+                } else {
+                    0.0
+                };
                 let aw = if terms.campaign {
                     cand.awareness[i] as f64
                 } else {
@@ -1478,7 +1587,12 @@ impl RaceCtx<'_> {
                 let wasted = v.strategic_weight * (1.0 - self.viability[k]).powi(2);
                 aw * known
                     + if terms.party { partisan - wasted } else { 0.0 }
-                    + if terms.record { absentee } else { 0.0 }
+                    + if terms.record {
+                        absentee + coattail
+                    } else {
+                        0.0
+                    }
+                    + if terms.change { change } else { 0.0 }
                     + shock
             })
             .collect()
@@ -1495,8 +1609,10 @@ impl RaceCtx<'_> {
         } else {
             0.0
         };
+        // Duty (audit fix 7): trust in the town hall brings people out.
+        let duty = (1.0 + t.trust_duty * (c.trust as f64 - t.trust_mid)).max(0.0);
         clamp(
-            (1.0 - t.habit) * c.turnout as f64 * self.turnout_mult
+            (1.0 - t.habit) * c.turnout as f64 * self.turnout_mult * duty
                 + t.habit * c.last_turnout as f64
                 + mob * t.mobilisation_max,
             0.02,
@@ -1681,7 +1797,9 @@ pub fn poll_average(st: &ElectionState, race: usize) -> Option<Vec<f32>> {
 
 // --- Election day ------------------------------------------------------------------
 
-const FACTORS: [&str; 6] = ["issues", "party", "valence", "record", "campaign", "shock"];
+const FACTORS: [&str; 7] = [
+    "issues", "party", "valence", "record", "campaign", "change", "shock",
+];
 
 fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let races = std::mem::take(&mut st.elections.races);
@@ -1710,6 +1828,9 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 let full = margin(&votes);
                 FACTORS
                     .iter()
+                    // No party holds a seat's term against it: only an
+                    // office's race has a "change" to explain.
+                    .filter(|f| **f != "change" || ctx.change > 0.0)
                     .map(|f| {
                         let mut t = ALL;
                         match *f {
@@ -1718,6 +1839,7 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                             "valence" => t.valence = false,
                             "record" => t.record = false,
                             "campaign" => t.campaign = false,
+                            "change" => t.change = false,
                             _ => t.shock = false,
                         }
                         let without = ctx.tally(t, &swing, false).0;
@@ -1782,7 +1904,26 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             .iter()
             .filter(|x| x.seat.is_office() == offices_pass)
         {
+            // An office's party keeps count of its terms (audit fix 4).
+            let party_of = |st: &PoliticsState, id: Option<PoliticianId>| {
+                id.and_then(|id| st.get(id)).and_then(|p| p.party)
+            };
+            let before = party_of(st, super::holder_of_post(st, r.world, res.seat));
+            let after = party_of(st, Some(res.winner));
+            let terms = super::party_terms(st, res.seat);
             super::seat_holder(st, r.world, res.seat, res.winner);
+            if let Post::Office { office, at } = res.seat
+                && let Some(o) = st
+                    .offices
+                    .iter_mut()
+                    .find(|o| o.at == at && o.office == office)
+            {
+                o.party_terms = if before.is_some() && before == after {
+                    terms.saturating_add(1)
+                } else {
+                    1
+                };
+            }
             set_role(st, res.winner, res.seat.into());
             new_holders.push(res.winner);
         }

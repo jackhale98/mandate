@@ -18,6 +18,7 @@ mod policy;
 mod readability;
 mod sensitivity;
 mod stuck;
+mod turnover;
 mod twins;
 mod worries;
 
@@ -30,7 +31,8 @@ pub struct AuditArgs {
     /// policy | believe | sensitivity | diverge | leverage | stuck |
     /// readability | ledgers | twins | claims | estimate (the impact
     /// estimate against twins) | gate (the nightly gate's cheap checks) |
-    /// worries (each worry's share of the strongest)
+    /// worries (each worry's share of the strongest) | turnover (who
+    /// runs the town and why: executive races, polarisation, trust)
     pub topic: String,
     /// Seeds per scenario (or per run set).
     #[arg(long, default_value_t = 8)]
@@ -116,6 +118,8 @@ pub fn run(content: Arc<ContentBundle>, args: AuditArgs) -> Result<Value, String
         // Part B of audit fix 8: the mechanisms that back the texts.
         "twins" => twins::run(&cx)?,
         "claims" => claims::run(&cx)?,
+        // Audit fixes 4 and 7: who runs the town, and why.
+        "turnover" => turnover::run(&cx)?,
         // Estimate honesty (DEC-111): what a bill said against its twin.
         "estimate" => estimate::run(&cx)?,
         "gate" => gate(&cx)?,

@@ -239,6 +239,37 @@ pub struct VoteParams {
     /// `awareness_beyond` of a point (being known is what matters).
     pub awareness_known: f64,
     pub awareness_beyond: f64,
+    /// Time for a change (audit fix 4): in a race for an office, the
+    /// candidate of the party that holds it pays this much utility per
+    /// consecutive term the party has won beyond `change_grace_terms`, at
+    /// most `change_cap_terms` terms' worth, from every voter but in
+    /// proportion to how little they are attached to that party.
+    pub change_per_term: f64,
+    pub change_grace_terms: u8,
+    pub change_cap_terms: u8,
+    /// The player's coattails (audit fix 4): in a race for an office where
+    /// the player is not a candidate, their party's nominee gains this ×
+    /// each cohort's awareness × approval of the player (negative when the
+    /// player is disliked).
+    pub coattail_weight: f64,
+    /// Who stands against a party that holds an office (audit fix 4).
+    pub challenger: ChallengerParams,
+}
+
+/// A credible challenger appears when the governing party is weak (audit
+/// fix 4). Its weakness `w` (0..1) = `record_scale` × (the nation's
+/// approval of local government − the jurisdiction's) + `per_term` × its
+/// consecutive terms beyond `change_grace_terms`, clamped. Then an
+/// ambitious member of another party runs for the office with chance
+/// `member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and
+/// a fresh recruit's oratory and integrity move `quality` × w of the way to 1.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ChallengerParams {
+    pub record_scale: f64,
+    pub per_term: f64,
+    pub member_runs: f64,
+    pub quality: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -255,6 +286,11 @@ pub struct TurnoutParams {
     /// (`habit_base` + `habit_propensity` × its own turnout propensity).
     pub habit_base: f64,
     pub habit_propensity: f64,
+    /// Duty (audit fix 7): a cohort's propensity scales by 1 +
+    /// `trust_duty` × (its trust in the town hall − `trust_mid`); those who
+    /// think "they are all the same" stay at home.
+    pub trust_duty: f64,
+    pub trust_mid: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -292,6 +328,10 @@ pub struct CampaignParams {
     pub ad_saturation: f64,
     /// Persuasion of one ad buy, as a share of one canvass contact's.
     pub ad_persuasion_share: f64,
+    /// The player campaigns for the ticket (audit fix 4): their contact in
+    /// a neighbourhood also reaches their party's nominee for an office
+    /// there, at this share, when the player is not a candidate for it.
+    pub ticket_share: f64,
 }
 
 /// Mover–stayer party attachment (DEC-071 §3).
@@ -307,6 +347,7 @@ pub struct PartyIdParams {
     /// Sharpness of attachment by ideological distance.
     pub sharpness: f64,
     /// Credit or blame for the party running the town hall: attachment to it
-    /// scales by 1 + (approval − 0.5) × this.
+    /// scales by 1 + (approval − the nation's mean approval) × this (audit
+    /// fix 4: an ordinary year earns the governing party nothing).
     pub governing_credit: f64,
 }

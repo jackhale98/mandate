@@ -28,6 +28,16 @@
     "gov_approval_rate": 0.08,     // monthly pull of government approval toward its target
     "player_approval_rate": 0.1,   // monthly pull of approval of the player toward reactions to their bills
     "player_reaction_scale": 1.5,
+    // Trust in the town hall (audit fix 7): each month a cohort's trust moves
+    // `rate` of the way to its class's base + record × (its approval − the
+    // nation's) − scandal × the town's scandals (the trust worry's
+    // indicator). Turnout reads it as duty (politics.turnout.trust_duty).
+    "trust": {
+      "rate": 0.03,
+      "base": [0.47, 0.55, 0.61],
+      "record": 1.0,
+      "scandal": 0.3,
+    },
 
     // Neighbourhood concerns: each district feels its town's indicators
     // through its own residents, homes and surroundings (concerns.jsonc reads

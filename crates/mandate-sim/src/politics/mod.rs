@@ -264,6 +264,24 @@ pub struct OfficeHolder {
     pub holder: Option<PoliticianId>,
     /// Where the holder is found (the office's `works_at`).
     pub works_at: Option<PlaceKind>,
+    /// Consecutive terms the holder's party has won this office (audit
+    /// fix 4: time for a change); a change of party starts again at 1.
+    /// 0: unknown (a save from before v41), read as a first term.
+    #[serde(default)]
+    pub party_terms: u8,
+}
+
+/// Consecutive terms the party holding `post` (an office) has won it, at
+/// least 1 while it is held; 0 for a seat or an empty office.
+pub fn party_terms(st: &PoliticsState, post: Post) -> u8 {
+    match post {
+        Post::Office { office, at } => st
+            .offices
+            .iter()
+            .find(|o| o.at == at && o.office == office && o.holder.is_some())
+            .map_or(0, |o| o.party_terms.max(1)),
+        Post::Seat { .. } => 0,
+    }
 }
 
 /// The officials found at a place kind of a jurisdiction (DEC-098: the
@@ -807,6 +825,7 @@ pub fn init(
                     at,
                     holder: Some(holder),
                     works_at: PlaceKind::from_key(&office.works_at),
+                    party_terms: 1,
                 });
             }
         }
@@ -816,6 +835,19 @@ pub fn init(
         p.record = 0.4;
         p.years_in_office = rng.range_i64(0, 12) as u8;
         p.terms_in_office = 1 + p.years_in_office / 4;
+    }
+    // Their party has held each office at least as long as they have.
+    let terms: Vec<u8> = st
+        .offices
+        .iter()
+        .map(|o| {
+            o.holder
+                .and_then(|id| st.get(id))
+                .map_or(1, |p| p.terms_in_office)
+        })
+        .collect();
+    for (o, t) in st.offices.iter_mut().zip(terms) {
+        o.party_terms = t;
     }
     st
 }

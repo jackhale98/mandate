@@ -723,6 +723,7 @@ factor-party = Party loyalty
 factor-valence = Candidate quality
 factor-record = Record in office
 factor-campaign = Campaigning
+factor-change = Time for a change
 factor-shock = Late swing and luck
 ui-you-won = You won.
 ui-you-lost = You lost.

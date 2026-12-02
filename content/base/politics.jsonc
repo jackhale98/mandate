@@ -33,8 +33,10 @@
       "issue_weight": 3.0,
       "beta_low": 0.15,
       "beta_high": 0.6,
-      "polarization_low": 0.2,
-      "polarization_high": 0.45,
+      // Attitude SD across a race's cohorts (audit fix 7: the range races
+      // see, 0.07 to 0.14, was below 0.2, so β never left beta_low).
+      "polarization_low": 0.08,
+      "polarization_high": 0.13,
       "party_weight": 1.4,
       "valence_weight": 1.0,
       "retrospective_weight": 5.0,     // the record: utility per unit of (approval − the nation's + economy), × executive × media
@@ -75,6 +77,21 @@
       // worth `awareness_beyond` of a point each.
       "awareness_known": 1.0,
       "awareness_beyond": 1.0,
+      // Time for a change (audit fix 4): the party holding an office pays
+      // this a term beyond its first, for at most four terms, from voters
+      // not attached to it (the "change" factor on election night).
+      "change_per_term": 0.15,
+      "change_grace_terms": 1,
+      "change_cap_terms": 4,
+      // The player's coattails in a race for an office they are not in.
+      "coattail_weight": 1.0,
+      // A credible challenger against a weak governing party (audit fix 4).
+      "challenger": {
+        "record_scale": 5.0,           // weakness per unit of approval below the nation's
+        "per_term": 0.15,              // weakness per term held beyond the grace
+        "member_runs": 0.5,            // an ambitious member's chance to run, at no weakness
+        "quality": 0.5,                // a recruit's oratory and integrity: this × weakness of the way to 1
+      },
     },
     "turnout": {
       "standalone": 0.55,
@@ -84,6 +101,9 @@
       // A cohort's habit: the neighbourhood's turnout × (base + propensity × its own).
       "habit_base": 0.6,
       "habit_propensity": 0.8,
+      // Duty (audit fix 7): propensity × (1 + trust_duty × (trust − trust_mid)).
+      "trust_duty": 1.0,
+      "trust_mid": 0.55,
     },
     "polls": {
       "pollsters": ["Civic Pulse", "Northgate Research", "Ledger & Co."],
@@ -106,6 +126,7 @@
       "contact_memory": 0.8,           // share of recent contacts remembered each week
       "ad_saturation": 0.7,            // each further ad in a turn is worth this much of the last
       "ad_persuasion_share": 0.05,     // an ad persuades this share of a canvass contact (M5d part 2: 0.25 → 0.05, BALANCE_LOG)
+      "ticket_share": 0.5,             // the player's contact reaches their party's nominee for an office at this share (audit fix 4)
     },
     "ai": {
       // Utility AI (DEC-030, DEC-071 §8). Score = weight × profile × Π curve(input).
@@ -156,7 +177,7 @@
       "stayer_share": 0.6,
       "mover_rate": 0.08,
       "sharpness": 4.0,
-      "governing_credit": 0.6,         // attachment to the town hall's party × (1 + (approval − 0.5) × this)
+      "governing_credit": 0.6,         // attachment to the town hall's party × (1 + (approval − the nation's) × this)
     },
   },
 }
