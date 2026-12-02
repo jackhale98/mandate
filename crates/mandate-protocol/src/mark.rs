@@ -22,7 +22,8 @@
 //!   (the town's rent is one market, DEC-019);
 //! - `grants`: a street-trade subsidy being paid, and the open businesses
 //!   of that trade where it applies;
-//! - `story`: a story's exit, by its headline;
+//! - `story`: a story's exit, by its headline (its cause the law of the
+//!   player's that the exit read, else their part in it);
 //! - `law`: a law with nothing of the above to count says what it does
 //!   (its name and description), never what it caused.
 //!
@@ -474,14 +475,24 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
         let (Some(headline), Some(_)) = (&x.headline_key, &x.legacy_key) else {
             continue;
         };
-        if !(backing::hand_in_arc(&st.events, *arc)
-            || backing::caused_by_backed_law(st, content, &e.causes))
-        {
+        // The law that settled it, else the player's own part in it.
+        let law = backing::backed_law_behind(st, content, &e.causes);
+        if law.is_none() && !backing::hand_in_arc(&st.events, *arc) {
             continue;
         }
         let mut args = crate::views::event_view(e, engine).args;
         args.remove("title_key");
-        let cause = TextView::of("mark-by-story", args.clone());
+        let named = law.and_then(|(p, _)| resolve(content, &st.policy, p).map(|t| (p, t)));
+        let cause = match named {
+            Some((p, t)) => {
+                let mut a: BTreeMap<String, String> = crate::proposals::bill_family(engine, p)
+                    .map(|f| f.args)
+                    .unwrap_or_else(|| t.args.clone());
+                a.insert("policy_key".into(), t.name_key.clone());
+                TextView::of("mark-by-story-law", a)
+            }
+            None => TextView::of("mark-by-story", BTreeMap::new()),
+        };
         args.insert("headline_key".into(), headline.clone());
         out.push(Ranked {
             tier: 0,
@@ -491,7 +502,7 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
                 kind: MARK_LINE_STORY.into(),
                 change: TextView::of("mark-story", args),
                 cause,
-                law: None,
+                law: law.map(|(p, _)| p.id.0),
                 arc: Some(*arc),
                 hood: None,
                 count: 0,

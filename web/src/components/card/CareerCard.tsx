@@ -83,7 +83,7 @@ export function CardBody({ tr, c }: { tr: Translator; c: CareerCardView }) {
             {tr.t("ui-mark-card-none")}
           </p>
         ) : (
-          <ul className="plain-list small" data-testid="card-impact">
+          <ul className="plain-list small career-card-impact" data-testid="card-impact">
             {c.impact.map((l, i) => (
               <li key={i} data-kind={l.kind}>
                 {impact[i]}

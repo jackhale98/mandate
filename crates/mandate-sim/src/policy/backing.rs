@@ -102,19 +102,21 @@ pub fn hand_in_arc(log: &EventLog, arc: u32) -> bool {
     })
 }
 
-/// Whether an event names, among its direct causes, the enactment of a
-/// law the player backed (an arc's exit that read the law).
-pub fn caused_by_backed_law(st: &State, content: &ContentBundle, event: &[Cause]) -> bool {
+/// The law the player backed whose enactment an event names among its
+/// direct causes (an arc's exit that read the law), if any.
+pub fn backed_law_behind<'a>(
+    st: &'a State,
+    content: &ContentBundle,
+    causes: &[Cause],
+) -> Option<(&'a PolicyInstance, Backing)> {
     let laws = backed_laws(st, content);
-    event.iter().any(|c| {
-        let Some((id, _)) = c.event() else {
-            return false;
-        };
+    causes.iter().find_map(|c| {
+        let (id, _) = c.event()?;
         match st.events.get(id).map(|e| &e.kind) {
             Some(EventKind::PolicyEnacted { policy, .. }) => {
-                laws.iter().any(|(p, _)| p.id.0 == *policy)
+                laws.iter().find(|(p, _)| p.id.0 == *policy).copied()
             }
-            _ => false,
+            _ => None,
         }
     })
 }

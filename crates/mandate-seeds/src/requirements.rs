@@ -191,9 +191,9 @@ pub const ALL: &[Requirement] = &[
         holds: fiscal_arc_early,
     },
     Requirement {
-        name: "player_homes_bill_enacted_early",
+        name: "player_homes_bill_builds_early",
         needs: PLAYER_BILL_NEEDS,
-        holds: player_homes_bill_enacted_early,
+        holds: player_homes_bill_builds_early,
     },
     Requirement {
         name: "draft_paper_with_five_people",
@@ -203,9 +203,11 @@ pub const ALL: &[Requirement] = &[
 ];
 
 /// Turns the player's-mark spec (`web/e2e/player-mark.spec.ts`) ends at
-/// most for the player's own homes bill to pass.
+/// most for the player's own homes bill to pass, and then for its first
+/// homes (paid for from the next budget year, then implemented over months).
 pub const PLAYER_BILL_TURNS: usize = 16;
-const PLAYER_BILL_NEEDS: &str = "a small world where the player drafts the affordable housing programme at its defaults on the first turn and introduces it (routed as the town hall's panel does), and, idle after that, it is enacted within 16 turns, the turn's passage naming it (`OverviewView.impact`)";
+pub const PLAYER_HOMES_TURNS: usize = 40;
+const PLAYER_BILL_NEEDS: &str = "a small world where the player drafts the affordable housing programme at its defaults on the first turn and introduces it (routed as the town hall's panel does), and, idle after that, it is enacted within 16 turns, the turn's passage naming it (`OverviewView.impact`), and its first homes are named in a passage within 40 turns more, before the player's act is over";
 
 /// The player's homes bill: drafted at its defaults on the first turn and
 /// introduced, each routed where the panel would send it; then idle turns
@@ -243,8 +245,29 @@ pub fn player_homes_bill(seed: u64, turns: usize) -> Option<(Engine, u32, usize)
     None
 }
 
-fn player_homes_bill_enacted_early(seed: u64) -> bool {
-    player_homes_bill(seed, PLAYER_BILL_TURNS).is_some()
+/// [`player_homes_bill`], then idle turns until a passage names its first
+/// homes (at most `turns` more, while the player's act lasts): the engine
+/// as that turn ended, the bill, and the turn (counted from its passing).
+pub fn player_homes_bill_homes(seed: u64, turns: usize) -> Option<(Engine, u32, usize)> {
+    let (mut e, id, _) = player_homes_bill(seed, PLAYER_BILL_TURNS)?;
+    for t in 1..=turns {
+        if e.state().act.over() || !end_turn(&mut e) || e.state().act.over() {
+            return None;
+        }
+        let homes = mandate_protocol::overview(&e)
+            .impact
+            .iter()
+            .flatten()
+            .any(|l| l.law == Some(id) && l.kind == mandate_protocol::MARK_LINE_HOMES);
+        if homes {
+            return Some((e, id, t));
+        }
+    }
+    None
+}
+
+fn player_homes_bill_builds_early(seed: u64) -> bool {
+    player_homes_bill_homes(seed, PLAYER_HOMES_TURNS).is_some()
 }
 
 fn draft_paper_with_five_people(seed: u64) -> bool {

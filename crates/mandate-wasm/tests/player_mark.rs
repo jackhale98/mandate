@@ -317,7 +317,7 @@ fn a_passive_player_s_card_names_nothing() {
 
 #[test]
 fn the_player_s_own_bill_is_named_the_turn_it_passes_and_on_the_card() {
-    let seed = mandate_seeds::seed("player_homes_bill_enacted_early");
+    let seed = mandate_seeds::seed("player_homes_bill_builds_early");
     let (mut e, id, _turn) = mandate_seeds::requirements::player_homes_bill(
         seed,
         mandate_seeds::requirements::PLAYER_BILL_TURNS,
@@ -348,6 +348,20 @@ fn the_player_s_own_bill_is_named_the_turn_it_passes_and_on_the_card() {
         "{:?}",
         c.impact
     );
+
+    // Played on: once paid for and under way, its first homes are news,
+    // across the town (the bill has no area), and on the card.
+    let (e, id, _turn) = mandate_seeds::requirements::player_homes_bill_homes(
+        seed,
+        mandate_seeds::requirements::PLAYER_HOMES_TURNS,
+    )
+    .unwrap();
+    let id = PolicyInstanceId(id);
+    let homes = line_of(&passage_impact(&e), id, MARK_LINE_HOMES).expect("the first homes");
+    assert_eq!(homes.change.key, "mark-homes-town");
+    assert_eq!(homes.cause.key, "mark-by-sponsored");
+    assert!(homes.count >= 1);
+    assert_eq!(line_of(&card_impact(&e), id, MARK_LINE_HOMES), Some(homes));
 }
 
 /// The sinkhole's arc alone, the ground giving way only where the test
