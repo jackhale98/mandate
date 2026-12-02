@@ -110,6 +110,15 @@ pub struct ArcDef {
     /// Days since play began before it may be raised.
     #[serde(default)]
     pub min_career_days: u32,
+    /// Once its `raise` holds, the run is raised this many days later, a
+    /// draw keyed on the world, the template, the jurisdiction and the day
+    /// it first held (STAGED_ARCS correction 31): a story the calendar
+    /// raises does not begin on the same day in every world. The wait ends
+    /// if the `raise` stops holding; a quiet place (`director.quiet_arc_turns`)
+    /// ends it early. Never for the opening the player chose. Omitted: raised
+    /// as soon as it holds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stagger_days: Option<[u32; 2]>,
     /// Engine features it needs (`parties.membership`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub requires: Vec<String>,
@@ -160,6 +169,12 @@ pub struct FrameDef {
 pub struct FramePicture {
     pub role: String,
     pub caption_key: String,
+    /// A plot in the role's neighbourhood, not its streets: the matter is
+    /// one piece of land (flats planned for a plot). The engine models no
+    /// plot, so the client picks one there that could be built on (land
+    /// set aside first, then a site, a derelict or boarded house).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub plot: bool,
 }
 
 /// The seat a frame puts the player in.
@@ -478,6 +493,11 @@ pub struct EdgeDef {
     /// The clock is at most this many days away (0: it has run out).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub clock_within_days: Option<u32>,
+    /// An edge to an exit that may be taken however young the run is: the
+    /// matter is over. Without it a run reaches no exit before it has been
+    /// live `director.arc_least_turns` turns (STAGED_ARCS correction 30).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub immediate: bool,
 }
 
 impl EdgeDef {
@@ -1852,6 +1872,14 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 "cooldown_days and min_career_days are out of range".into(),
             );
         }
+        if let Some([lo, hi]) = a.stagger_days
+            && (lo > hi || hi > 3650)
+        {
+            err(
+                issues,
+                "stagger_days is [least, most] days, at most 3650".into(),
+            );
+        }
         if !(0.0..=1.0).contains(&a.heat.start)
             || a.heat
                 .floor
@@ -2067,7 +2095,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ck.role("frame", &p.seat_for, RoleKind::Area, issues);
             }
             if let Some(p) = &f.picture {
-                ck.role("frame picture", &p.role, RoleKind::Spot, issues);
+                let kind = if p.plot {
+                    RoleKind::Area
+                } else {
+                    RoleKind::Spot
+                };
+                ck.role("frame picture", &p.role, kind, issues);
                 if !p.caption_key.starts_with("pitch-") {
                     err(
                         issues,

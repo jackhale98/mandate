@@ -3,4 +3,4 @@
 /**
  * Somewhere in the town for the front page's picture.
  */
-export type OpeningPictureDto = { "kind": "place", id: number, } | { "kind": "hood", id: number, };
+export type OpeningPictureDto = { "kind": "place", id: number, } | { "kind": "hood", id: number, } | { "kind": "plot", id: number, };

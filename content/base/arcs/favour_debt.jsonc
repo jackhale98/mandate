@@ -46,6 +46,9 @@
       "id": "arc.favour_debt", "title_key": "arc-favour", "kind": "politics", "themes": ["scheme"],
       // The debt is to someone in the town.
       "tiers": ["local"], "cooldown_days": 180,
+      // The creditor lets it be known within eight weeks of the debt, on a
+      // day keyed on the world (STAGED_ARCS correction 31).
+      "stagger_days": [0, 56],
       "raise": [],
       "roles": [
         { "id": "creditor", "cast": { "type": "creditor" } },

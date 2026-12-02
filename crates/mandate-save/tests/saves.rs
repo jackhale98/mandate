@@ -196,7 +196,10 @@ fn state_shape_matches_format_version() {
     // missing), the fiscal news `missing`, `inquiry`, `taken`, `error`,
     // `recovered`, and the requests `inquiry` and `hide`. Migration:
     // `audit_cases` (nothing to carry).
-    const EXPECTED: (u16, &str) = (39, "8fc14f94f20bf6ec");
+    // v39 -> v40: term pacing (STAGED_ARCS corrections 30 to 33). The arcs
+    // gained `waiting` (stories waiting out their stagger; absent while
+    // none waits). Migration: `arc_waits` (nothing to carry).
+    const EXPECTED: (u16, &str) = (40, "8fc14f94f20bf6ec");
     let c = content();
     let mut e = generate(
         &WorldConfig {

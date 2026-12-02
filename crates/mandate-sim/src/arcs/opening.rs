@@ -73,6 +73,9 @@ pub struct Arrival {
 pub enum Picture {
     Place(crate::world::PlaceId),
     Hood(NeighborhoodId),
+    /// A plot in the neighbourhood (`frame.picture.plot`): the client
+    /// picks which.
+    Plot(NeighborhoodId),
 }
 
 /// Advance the world `months` steps of [`SCAN_STEP_DAYS`], as the
@@ -180,9 +183,12 @@ pub fn arrive(
             })
             .unwrap_or_default(),
         picture: run.and_then(|r| {
-            let role = &def.frame.as_ref()?.picture.as_ref()?.role;
-            match r.cast.iter().find(|x| x.role == *role)?.actor {
+            let p = def.frame.as_ref()?.picture.as_ref()?;
+            match r.cast.iter().find(|x| x.role == p.role)?.actor {
                 ArcActor::Place { id } => Some(Picture::Place(id)),
+                ArcActor::Area {
+                    area: Area::Hood { id },
+                } if p.plot => Some(Picture::Plot(id)),
                 ArcActor::Area {
                     area: Area::Hood { id },
                 } => Some(Picture::Hood(id)),

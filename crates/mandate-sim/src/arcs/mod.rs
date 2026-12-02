@@ -70,6 +70,9 @@ define_id!(
 /// cast person's move.
 pub(crate) const KEY_CLOCK: u64 = 0xA2C5_0001;
 pub(crate) const KEY_MOVE: u64 = 0xA2C5_0002;
+/// A template's stagger (`ArcDef::stagger_days`; `exchange::attacks` holds
+/// 3 to 7).
+pub(crate) const KEY_STAGGER: u64 = 0xA2C5_0008;
 
 /// Ended runs kept as summaries.
 pub const PAST_CAP: usize = 40;
@@ -299,6 +302,16 @@ pub struct ArcCooldown {
     pub until: SimDate,
 }
 
+/// A template whose `raise` holds at a jurisdiction, waiting out its
+/// stagger (`ArcDef::stagger_days`) before its run is raised.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArcWait {
+    pub template: ContentKey,
+    pub at: Jurisdiction,
+    /// The day the run may be raised.
+    pub until: SimDate,
+}
+
 /// The arcs domain's state (`State.arcs`; save v27).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ArcsState {
@@ -313,6 +326,10 @@ pub struct ArcsState {
     /// here until the month's first day, so a save between loses nothing.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub deferred: Vec<crate::scheduler::Request>,
+    /// Templates waiting out their stagger, sorted by (template,
+    /// jurisdiction) (save v40; not written while none waits).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub waiting: Vec<ArcWait>,
 }
 
 impl ArcsState {
@@ -323,6 +340,7 @@ impl ArcsState {
             && self.past.is_empty()
             && self.cooldowns.is_empty()
             && self.deferred.is_empty()
+            && self.waiting.is_empty()
             && self.ids.peek_next() == 0
     }
 

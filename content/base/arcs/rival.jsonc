@@ -42,6 +42,9 @@
       "id": "arc.rival", "title_key": "arc-rival", "kind": "politics", "themes": ["scheme"], "standing": "campaign",
       // A town's rival until rivals are kept for a region.
       "tiers": ["local"], "cooldown_days": 60,
+      // The rival turns up in the first three weeks of the campaign, on a
+      // day keyed on the world and the town (STAGED_ARCS correction 31).
+      "stagger_days": [0, 21],
       "raise": [ { "type": "campaigning" } ],
       "roles": [
         { "id": "rival", "cast": { "type": "rival" } },

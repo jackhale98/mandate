@@ -50,6 +50,11 @@
     {
       "id": "arc.budget_round", "title_key": "arc-budget", "kind": "budget", "themes": ["budget"], "standing": "session",
       "tiers": ["local"], "cooldown_days": 200,
+      // The estimates come out on a day of the town's own within the
+      // window: up to twelve weeks after it opens, keyed on the world, the
+      // town and the year (STAGED_ARCS correction 31; a quiet town has them
+      // sooner).
+      "stagger_days": [0, 84],
       "raise": [ { "type": "budget_year", "min": 110, "max": 250 } ],
       "roles": [
         { "id": "proposer", "cast": { "type": "post", "power": "propose_budget" } },

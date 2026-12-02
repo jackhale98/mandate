@@ -168,6 +168,15 @@ pub struct DirectorParams {
     /// Arcs running at once in a focus jurisdiction (DEC-109: one lead and
     /// one background), standing arcs aside.
     pub arcs_active: u8,
+    /// A run reaches no exit before it has been live this many turns,
+    /// unless its edge is `immediate` (STAGED_ARCS correction 30): the
+    /// player who chose a story gets to play it.
+    pub arc_least_turns: u8,
+    /// A focus jurisdiction with no live arc this many turns: a story
+    /// waiting on its stagger (`ArcDef::stagger_days`) whose `raise` holds
+    /// there is raised now, the best by the prior, a kind that has not run
+    /// there lately first (STAGED_ARCS correction 32). 0: never.
+    pub quiet_arc_turns: u8,
     /// Resolved decisions kept for the story so far.
     pub history: u16,
     /// The pacing cycle (ENGAGEMENT §4.3).
@@ -1068,6 +1077,8 @@ pub(crate) fn director_ranges(d: &DirectorParams, out: &mut Vec<(String, f64, f6
         3650.0,
     );
     r("arcs_active", d.arcs_active.into(), 0.0, 10.0);
+    r("arc_least_turns", d.arc_least_turns.into(), 0.0, 12.0);
+    r("quiet_arc_turns", d.quiet_arc_turns.into(), 0.0, 52.0);
     r("history", d.history.into(), 1.0, 2000.0);
     for (k, c) in [
         ("session", &d.cycle.session),
