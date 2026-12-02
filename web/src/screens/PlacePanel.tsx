@@ -121,8 +121,9 @@ function TownData({ d }: { d: TownDataView }) {
           {tr.t("ui-communities")}: {d.communities.map((c) => `${tr.t(c.name_key)} ${formatPct(c.share, 0)}`).join(" · ")}
         </p>
       )}
-      <h3 className="sub">{tr.t("ui-by-neighbourhood")}</h3>
-      <div className="table-scroll">
+      <h3 className="sub" id="place-by-hood">{tr.t("ui-by-neighbourhood")}</h3>
+      {/* A table wider than a phone scrolls sideways: a named region the keyboard can reach and scroll. */}
+      <div className="table-scroll" role="region" aria-labelledby="place-by-hood" tabIndex={0}>
         <table className="data-table">
           <thead>
             <tr>

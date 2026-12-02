@@ -55,8 +55,8 @@
   font-family: var(--font-display); font-size: 1.2rem;
 }
 .front-setup > summary::-webkit-details-marker { display: none; }
-.front-setup > summary::after { content: "+"; font: 700 1.3rem var(--font); color: var(--accent); }
-.front-setup[open] > summary::after { content: "\2212"; }
+.front-setup > summary::after { content: "+"; content: "+" / ""; font: 700 1.3rem var(--font); color: var(--accent); }
+.front-setup[open] > summary::after { content: "\2212"; content: "\2212" / ""; }
 .front-setup > summary:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 .front-setup .hint { margin-top: 0; }
 .front-setup > .card { margin-bottom: 12px; }

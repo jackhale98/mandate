@@ -106,7 +106,7 @@ export function PersonCard({ tr, m, view, busy, onClose, onOpenCard, onGo }: Car
           </button>
         )}
         {!m.is_player && m.person.id !== null && (
-          <button type="button" className="btn btn-sm btn-primary" disabled={busy} aria-label={tr.t("ui-people-go-to", { name })} onClick={() => onGo(m)} data-testid="town-map-person-go">
+          <button type="button" className="btn btn-sm btn-primary" disabled={busy} aria-label={tr.t("ui-people-go-them", { name })} onClick={() => onGo(m)} data-testid="town-map-person-go">
             <span aria-hidden="true">📍 </span>
             {tr.t("ui-people-go")}
           </button>

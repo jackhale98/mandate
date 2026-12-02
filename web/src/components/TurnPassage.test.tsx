@@ -3,6 +3,7 @@ import { englishTranslator } from "../i18n/englishLocale";
 import { useGame } from "../state/gameStore";
 import type { ImpactLineView } from "../engine/protocol/ImpactLineView";
 import told from "./fixtures/card/passage_impact.json";
+import { Announcer } from "./Announcer";
 import { PASSAGE_MARK_MS, PASSAGE_MS, TurnPassage, passageSpan } from "./TurnPassage";
 
 const from = { day_number: 0, year: 2020, month: 1, day: 1 };
@@ -19,7 +20,12 @@ describe("the night between turns", () => {
 
   it("goes dusk → night → (the engine answers) → dawn → done, and only then opens what waited for it", () => {
     useGame.setState({ passage: { phase: "dusk", from, fromWeekday: "", to: null, toWeekday: "", fortnight: [], days: 14, id: 1 } });
-    render(<TurnPassage />);
+    render(
+      <>
+        <Announcer />
+        <TurnPassage />
+      </>,
+    );
     expect(screen.getByTestId("turn-passage").dataset.phase).toBe("dusk");
     act(() => vi.advanceTimersByTime(PASSAGE_MS.dusk));
     expect(useGame.getState().passage?.phase).toBe("night");
@@ -30,11 +36,13 @@ describe("the night between turns", () => {
     // It answers, and an election night is due: it waits for the passage.
     act(() => useGame.setState({ passage: { phase: "night", from, fromWeekday: "", to, toWeekday: "", fortnight: [], days: 14, id: 1 }, afterPassage: { electionNight: true } }));
     expect(screen.getByTestId("turn-passage-date").textContent).toBe("15 January 2020");
-    expect(screen.getByRole("status").textContent).toContain("2 weeks later");
     act(() => vi.advanceTimersByTime(0));
     expect(useGame.getState().passage?.phase).toBe("dawn");
     expect(useGame.getState().electionNight).toBe(false);
-    act(() => vi.advanceTimersByTime(PASSAGE_MS.dawn));
+    // The page's live region tells it, a moment after it is put there.
+    act(() => vi.advanceTimersByTime(100));
+    expect(screen.getByRole("status").textContent).toBe("2 weeks later. 15 January 2020.");
+    act(() => vi.advanceTimersByTime(PASSAGE_MS.dawn - 100));
     expect(useGame.getState().passage).toBeNull();
     expect(useGame.getState().electionNight).toBe(true);
     expect(screen.queryByTestId("turn-passage")).toBeNull();

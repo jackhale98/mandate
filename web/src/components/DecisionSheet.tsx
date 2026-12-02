@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { DecisionView } from "../engine/protocol/DecisionView";
 import type { EffectLineView } from "../engine/protocol/EffectLineView";
 import type { BeatView } from "../engine/protocol/BeatView";
@@ -53,6 +53,14 @@ export function DecisionSheet() {
   useLayoutEffect(() => {
     if (sheet.current) sheet.current.scrollTop = 0;
   }, [d?.id, d?.status]);
+  // The answer given: the option pressed is gone, so the keyboard goes to what happened (and it is read there).
+  const after = useRef<HTMLHeadingElement>(null);
+  const answered = d?.aftermath?.event ?? null;
+  useEffect(() => {
+    const at = document.activeElement;
+    if (answered === null || !(at === document.body || at === null || sheet.current?.contains(at))) return;
+    after.current?.focus({ preventScroll: true });
+  }, [answered]);
   if (!d) return null;
   const pending = d.status === "pending";
   const fallback = d.options.find((o) => o.id === d.default_option);
@@ -83,9 +91,11 @@ export function DecisionSheet() {
         </div>
         <div className="sheet-body">
           {d.aftermath && (
-            <section className="card aftermath" data-testid="decision-aftermath" aria-live="polite">
+            <section className="card aftermath" data-testid="decision-aftermath">
               <div className="why-row">
-                <h3 className="sub">{tr.t("ui-aftermath")}</h3>
+                <h3 ref={after} className="sub" tabIndex={-1}>
+                  {tr.t("ui-aftermath")}
+                </h3>
                 <WhyButton event={d.aftermath.event} about={capital(tr.event(d.title_key, d.args))} />
               </div>
               <p>

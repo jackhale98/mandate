@@ -138,7 +138,7 @@ describe("town map layer legend and cards", () => {
     expect(within(card).getByRole("heading")).toHaveTextContent("Ines Okafor");
     expect(card).toHaveTextContent(`${member} · Ward 3 · Civic Union`);
     expect(screen.getByTestId("town-map-person-where")).toHaveTextContent(`Found at ${chamber}`);
-    fireEvent.click(screen.getByRole("button", { name: "Go to Ines Okafor" }));
+    fireEvent.click(screen.getByRole("button", { name: "Go to them: Ines Okafor" }));
     expect(onGo).toHaveBeenCalledWith(ines);
     fireEvent.click(screen.getByRole("button", { name: "Open their card" }));
     expect(onOpenCard).toHaveBeenCalledWith(ines);

@@ -54,8 +54,6 @@ export interface RowProps {
   reason?: ReactNode | undefined;
   /** After the lines: when, and one action. Hidden while the row is open (the opened row has the full actions). */
   end?: ReactNode | undefined;
-  /** The accessible name of the row (its lines in a sentence). */
-  label?: string | undefined;
   /** Opens in place: the opened part is `children`. */
   open?: boolean | undefined;
   onToggle?: (() => void) | undefined;
@@ -69,9 +67,17 @@ export interface RowProps {
   disabled?: boolean | undefined;
 }
 
-/** One row: its lines are one button (the whole row is the target); an action may sit at its end. */
-export function Row({ mark, title, role, sub, reason, end, label, open, onToggle, onActivate, mainTestId, children, className = "", li = {}, disabled }: RowProps) {
+/** Read at the end of a row's line, so that its name is its lines in a sentence (§4.3); unseen. */
+function Stop({ comma = false }: { comma?: boolean }) {
+  return <span className="visually-hidden">{comma ? ", " : ". "}</span>;
+}
+
+/** One row: its lines are one button (the whole row is the target); an action may sit at its end. Its accessible
+ *  name is what it shows, in order, with a stop between lines (WCAG 2.5.3: the name holds the visible words). */
+export function Row({ mark, title, role, sub, reason, end, open, onToggle, onActivate, mainTestId, children, className = "", li = {}, disabled }: RowProps) {
   const expands = onToggle !== undefined;
+  // Lines after the first: the first ends with a stop.
+  const more = Boolean(sub || reason);
   return (
     <li className={["rw-li", open ? "rw-li-open" : "", className].filter(Boolean).join(" ")} {...li}>
       <div className="rw-row">
@@ -85,16 +91,28 @@ export function Row({ mark, title, role, sub, reason, end, label, open, onToggle
           className="rw-main"
           tabIndex={-1}
           aria-expanded={expands ? open === true : undefined}
-          aria-label={label}
           disabled={disabled}
           onClick={() => (expands ? onToggle?.() : onActivate?.())}
           data-testid={mainTestId}
         >
           <span className="rw-l1">
-            <strong className="rw-title">{title}</strong>
-            {role && <span className="rw-role">{role}</span>}
+            <strong className="rw-title">
+              {title}
+              {role ? <Stop comma /> : more && <Stop />}
+            </strong>
+            {role && (
+              <span className="rw-role">
+                {role}
+                {more && <Stop />}
+              </span>
+            )}
           </span>
-          {sub && <span className="rw-l2">{sub}</span>}
+          {sub && (
+            <span className="rw-l2">
+              {sub}
+              {reason && <Stop />}
+            </span>
+          )}
           {reason && <span className="rw-l3">{reason}</span>}
         </button>
         {end && !open && <span className="rw-end">{end}</span>}

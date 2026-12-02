@@ -60,8 +60,10 @@ describe("the scene's screen", () => {
     expect(rows).toHaveLength(v.options.length);
     v.options.forEach((o, i) => {
       const b = within(rows[i] as HTMLElement).getAllByRole("button")[0] as HTMLElement;
-      const name = b.getAttribute("aria-label") ?? "";
-      // The label, then its tags in words, then its chance and its cost.
+      // Named by what it shows (WCAG 2.5.3), then its tags in words, its chance and its cost (unseen).
+      expect(b.getAttribute("aria-label")).toBeNull();
+      const name = b.textContent ?? "";
+      expect(name.startsWith(String(i + 1))).toBe(true);
       expect(name).toMatch(/\. /);
       if (o.chance !== null) expect(name).toContain(`${o.chance}% chance`);
       for (const t of o.tags) expect((rows[i] as HTMLElement).textContent).toContain(arrows(t));

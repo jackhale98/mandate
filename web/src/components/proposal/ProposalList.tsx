@@ -29,7 +29,6 @@ function ProposalRow({ p }: { p: ProposalView }) {
       title={name}
       sub={sub}
       reason={p.reason_key ? tr.event(p.reason_key, p.args) : null}
-      label={`${name}. ${sub}`}
       onActivate={() => void openProposal({ proposal: p.id, family: p.family }, { opener: document.activeElement instanceof HTMLElement ? document.activeElement : null })}
       end={
         <button type="button" className="btn btn-sm rw-go" tabIndex={-1} aria-label={tr.t("ui-proposal-open-label", { name })} onClick={(e) => open(e)} data-testid={`open-proposal-${p.id}`}>

@@ -461,6 +461,8 @@ ui-people-count = { $n ->
 ui-people-empty = You don't know anyone here yet. People you meet are kept here.
 ui-people-go = Go to them
 ui-people-go-to = Go to { $name }
+# The opened row's "Go to them", named with who (it holds the words it shows, WCAG 2.5.3).
+ui-people-go-them = Go to them: { $name }
 ui-person-everything = Everything about { $name }
 ui-open-decision = Open the decision
 ui-open-ask = Open the ask

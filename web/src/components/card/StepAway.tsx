@@ -2,9 +2,13 @@
 // closes, unfinished, at any time: mid-turn, in a campaign, in a scene. The
 // engine closes the record (`CommandDto::StepAway`); the epilogue then opens
 // with the career card.
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { useGame } from "../../state/gameStore";
+import { useModalFocus } from "../modalFocus";
 import "./card.css";
+
+/** The ⋯ menu that offered it closes behind the question: the keyboard goes back to the ⋯ button, else the pocket's. */
+const backTo = () => document.querySelector<HTMLElement>("[data-testid='pocket-more']") ?? document.querySelector<HTMLElement>("[data-testid='pocket-button']");
 
 export function StepAway() {
   const tr = useGame((s) => s.tr);
@@ -16,9 +20,9 @@ export function StepAway() {
   const racing = useGame((s) => s.campaign?.races.some((r) => r.player_awareness !== null) ?? false);
   const id = useId();
   const keep = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (open) keep.current?.focus();
-  }, [open]);
+  const box = useRef<HTMLDivElement>(null);
+  // "Keep going" has the keyboard; Tab stays in the dialog; closing gives it back.
+  useModalFocus(box, open, keep, backTo);
   if (!open) return null;
   return (
     <div
@@ -27,7 +31,7 @@ export function StepAway() {
         if (e.key === "Escape") setOpen(false);
       }}
     >
-      <div className="modal step-away" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={`${id}-body`} data-testid="step-away-dialog">
+      <div ref={box} className="modal step-away" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={`${id}-body`} data-testid="step-away-dialog">
         <h2 id={`${id}-title`}>{tr.t("ui-step-away-title")}</h2>
         <p id={`${id}-body`}>{tr.t("ui-step-away-body")}</p>
         {racing && <p className="hint">{tr.t("ui-step-away-race")}</p>}
