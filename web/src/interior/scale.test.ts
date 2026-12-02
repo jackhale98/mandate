@@ -5,10 +5,10 @@ import { recipeFor } from "../../../tools/pixelkit/art/mandate/interiorsRecipes"
 import { iconSizes, ICONS } from "./labels";
 import { INTEGER_SHARE, MAX_CSS_PER_ART, roomZoom } from "./scale";
 
-// How big a room is drawn (M6 checklist, "Interiors: the room fills the phone"): round 9's four rooms on
+// How big a room is drawn (M6 checklist, "Interiors: the room fills the phone"): round 9's and round 10's rooms on
 // phones and desktops. The view is the stage between the where-you-are label and the List/Leave bar.
 const { palette, lightness } = paletteData();
-const ROOMS = ["news_office", "party_office", "community_centre", "union_hall"].map((k) => {
+const ROOMS = ["news_office", "party_office", "community_centre", "union_hall", "works", "clinic", "school", "business_association"].map((k) => {
   const r = recipeFor(RECIPES, `interior.${k}`);
   if (!r) throw new Error(k);
   return { k, room: composeInterior(r, interiorSeed(7, 4), palette, lightness) };
