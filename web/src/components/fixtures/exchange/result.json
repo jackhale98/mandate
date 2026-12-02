@@ -1,5 +1,5 @@
 {
-  "arc": 2,
+  "arc": 3,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
@@ -15,9 +15,9 @@
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
-      "clock_day": "23",
+      "clock_day": "24",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -31,7 +31,7 @@
       "town": "Norton",
       "ward": "Norton",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -47,9 +47,9 @@
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
-      "clock_day": "23",
+      "clock_day": "24",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -63,7 +63,7 @@
       "town": "Norton",
       "ward": "Norton",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -79,9 +79,9 @@
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
-      "clock_day": "23",
+      "clock_day": "24",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -95,7 +95,7 @@
       "town": "Norton",
       "ward": "Norton",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -109,9 +109,9 @@
     "chair": "Ulric Dunmoreby",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
-    "clock_day": "23",
+    "clock_day": "24",
     "clock_month_key": "month-10",
-    "day": "13",
+    "day": "20",
     "hall": "Churchwood",
     "month_key": "month-9",
     "other": "Rolf Wareer",
@@ -125,7 +125,7 @@
     "town": "Norton",
     "ward": "Norton",
     "ward_cast": "yes",
-    "weeks": "3",
+    "weeks": "2",
     "year": "2020"
   },
   "place": {
@@ -158,19 +158,19 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737594,
+    "day_number": 737595,
     "year": 2020,
     "month": 10,
-    "day": 22
+    "day": 23
   },
-  "days_left": 14,
+  "days_left": 15,
   "other": {
     "id": 758,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -181,7 +181,7 @@
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -192,7 +192,7 @@
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -279,9 +279,9 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-1",
-      "said_key": "exchange-debate-say-promise-2",
-      "option": "promise:promise.clean_politics",
+      "prompt_key": "exchange-debate-prompt-thin_record-2",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.jobs",
       "kind": "promise",
       "reply_key": null,
       "room_key": "exchange-room-flat",
@@ -303,13 +303,13 @@
           "points": -4
         }
       ],
-      "event": 3163
+      "event": 3168
     },
     {
       "round": 2,
       "prompt_key": "exchange-debate-prompt-top_worry-3",
-      "said_key": "exchange-debate-say-promise-2",
-      "option": "promise:promise.jobs",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
       "room_key": "exchange-room-some",
@@ -331,12 +331,12 @@
           "points": 0
         }
       ],
-      "event": 3165
+      "event": 3170
     },
     {
       "round": 3,
       "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-promise-1",
+      "said_key": "exchange-debate-say-promise-2",
       "option": "promise:promise.town_halls",
       "kind": "promise",
       "reply_key": null,
@@ -359,7 +359,7 @@
           "points": 4
         }
       ],
-      "event": 3167
+      "event": 3172
     }
   ],
   "result": {
@@ -377,9 +377,9 @@
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
-        "clock_day": "23",
+        "clock_day": "24",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "20",
         "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
@@ -393,7 +393,7 @@
         "town": "Norton",
         "ward": "Norton",
         "ward_cast": "yes",
-        "weeks": "3",
+        "weeks": "2",
         "year": "2020"
       }
     },
@@ -409,9 +409,9 @@
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
-        "clock_day": "23",
+        "clock_day": "24",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "20",
         "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
@@ -425,7 +425,7 @@
         "town": "Norton",
         "ward": "Norton",
         "ward_cast": "yes",
-        "weeks": "3",
+        "weeks": "2",
         "year": "2020"
       }
     },
@@ -483,7 +483,7 @@
       {
         "ask": 7,
         "title": {
-          "key": "promise-clean-politics",
+          "key": "promise-jobs",
           "args": {
             "constituency_key": "ask-constituency",
             "days": "1486",
@@ -503,7 +503,7 @@
       {
         "ask": 8,
         "title": {
-          "key": "promise-jobs",
+          "key": "promise-clean-politics",
           "args": {
             "constituency_key": "ask-constituency",
             "days": "1486",
@@ -541,6 +541,6 @@
         }
       }
     ],
-    "event": 3168
+    "event": 3173
   }
 }

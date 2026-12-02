@@ -1,6 +1,89 @@
 {
   "openings": [
     {
+      "town": 18,
+      "town_name": "Gariwick",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "4",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1870",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Ulric Tull",
+        "member_cast": "yes",
+        "members": "4",
+        "month_key": "month-1",
+        "other": "Wexfield",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 18,
+          "name": "Gariwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
+      "paper": {
+        "id": 18,
+        "name_key": "outlet-local_paper",
+        "place": "The Gariwick Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "fan",
+          "id": 1399,
+          "name": "Selma Ever",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "chair",
+          "id": 1405,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "member",
+          "id": 165,
+          "name": "Ulric Tull",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.team",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 293
+      },
+      "picture_caption_key": "pitch-team-picture"
+    },
+    {
       "town": 7,
       "town_name": "Yarby",
       "town_class": "city",
@@ -89,29 +172,35 @@
       "picture_caption_key": "pitch-buyer-picture"
     },
     {
-      "town": 24,
-      "town_name": "Quarroport",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "town": 6,
+      "town_name": "Elderford",
+      "town_class": "city",
+      "template": "arc.water",
+      "title_key": "arc-water",
       "args": {
-        "clock_day": "11",
+        "clock_day": "8",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Kerstin Stoneer",
-        "hall": "Crossvale",
-        "hood": "Newvale",
-        "member": "Elio Warewood",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Tariq Quint",
-        "organiser": "Rafe Kempley",
-        "place": "Quarroport",
-        "town": "Quarroport",
-        "weeks": "0",
-        "year": "2020"
+        "concern_key": "concern-environment",
+        "concern_talk_key": "talk-concern-environment",
+        "day": "1",
+        "doctor": "Pavel Farrow",
+        "founded": "1927",
+        "hood": "Orchard Hill",
+        "industry_key": "industry-food_processing",
+        "jobs": "4196",
+        "manager": "Juno Fenn",
+        "month_key": "month-8",
+        "place": "Elderford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-flour",
+        "site": "Orchard Hill",
+        "stem": "Beacon",
+        "steward": "Jasper Wren",
+        "steward_cast": "yes",
+        "town": "Elderford",
+        "weeks": "74",
+        "works_key": "works-flour_mill",
+        "year": "2018"
       },
       "live": false,
       "post": {
@@ -120,143 +209,54 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 24,
-          "name": "Quarroport",
+          "id": 6,
+          "name": "Elderford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 9,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-water",
+      "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 24,
+        "id": 6,
         "name_key": "outlet-local_paper",
-        "place": "The Quarroport Courier",
+        "place": "The Elderford Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
-          "role": "developer",
-          "id": 1473,
-          "name": "Kerstin Stoneer",
-          "role_key": "occupation-business_leader"
+          "role": "doctor",
+          "id": 1578,
+          "name": "Pavel Farrow",
+          "role_key": "occupation-gp"
         },
         {
-          "role": "organiser",
-          "id": 1470,
-          "name": "Rafe Kempley",
-          "role_key": "occupation-teacher"
+          "role": "manager",
+          "id": 1272,
+          "name": "Juno Fenn",
+          "role_key": "occupation-plant_manager"
         },
         {
-          "role": "neighbour",
-          "id": 1469,
-          "name": "Tariq Quint",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "member",
-          "id": 1168,
-          "name": "Elio Warewood",
-          "role_key": "role-councillor"
+          "role": "steward",
+          "id": 1580,
+          "name": "Jasper Wren",
+          "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.water",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "hood",
-        "id": 189
-      },
-      "picture_caption_key": "pitch-zoning-picture"
-    },
-    {
-      "town": 18,
-      "town_name": "Gariwick",
-      "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
-      "args": {
-        "backers": "4",
-        "chair": "Odile Rookson",
-        "clock_day": "15",
-        "clock_month_key": "month-2",
-        "crowd": "1870",
-        "crowd_share": "3",
-        "day": "2",
-        "fan": "Selma Ever",
-        "hood": "Gariwick",
-        "member": "Ulric Tull",
-        "member_cast": "yes",
-        "members": "4",
-        "month_key": "month-1",
-        "other": "Wexfield",
-        "pitch": "Gariwick",
-        "place": "Gariwick",
-        "town": "Gariwick",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 1,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-team",
-      "standfirst_key": "pitch-team-standfirst",
-      "paper": {
-        "id": 18,
-        "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "fan",
-          "id": 1399,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "chair",
-          "id": 1405,
-          "name": "Odile Rookson",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "member",
-          "id": 165,
-          "name": "Ulric Tull",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.team",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
+        "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 293
+        "id": 115
       },
-      "picture_caption_key": "pitch-team-picture"
+      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "months_ahead": 0,
