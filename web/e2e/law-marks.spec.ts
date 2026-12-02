@@ -151,6 +151,7 @@ async function untilSeen(page: Page, turns: number, kinds: number, kind?: string
 
 /** Walk the player to a neighbourhood's streets with a tap on its street cell (the camera looks there first), as a player would. */
 async function walkTo(page: Page, info: TestInfo, hood: number) {
+  await outside(page);
   const at = await page.evaluate((hood) => {
     const v = (window as unknown as Probes).__townStreet?.view;
     const d = v?.map.districts.find((x) => x.id === hood);
@@ -170,6 +171,18 @@ async function walkTo(page: Page, info: TestInfo, hood: number) {
   const walking = await page.evaluate(() => (window as unknown as Probes).__townStreet?.view.scene.player.walk != null);
   if (!walking) await page.evaluate((hood) => (window as unknown as Probes).__townStreet?.view.goToLocation({ type: "street", neighborhood: hood }, false), hood);
   await expect.poll(() => page.evaluate(() => (window as unknown as Probes).__townStreet?.view.scene.player.walk == null), { timeout: 60_000 }).toBe(true);
+  await outside(page);
+}
+
+/** If the player stands inside a building (a tap on its door walks in: the town hall by a central street), step out to the street. */
+async function outside(page: Page) {
+  const leave = page.getByRole("button", { name: "Leave", exact: true });
+  await page.waitForTimeout(300);
+  if (await leave.isVisible().catch(() => false)) {
+    await leave.click();
+    await expect(leave).toBeHidden({ timeout: 20_000 });
+    await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 20_000 });
+  }
 }
 
 /** Look at a cell and photograph the street, and the spot close up. */
