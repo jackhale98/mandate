@@ -1,5 +1,6 @@
 import { expect, test } from "./csp";
 import type { Locator, Page } from "@playwright/test";
+import { endTurnSettled } from "./midrun";
 import { pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
@@ -224,13 +225,10 @@ test("election night: a result's Why? shows the race's chain with the engine's f
   await page.getByPlaceholder("e.g. 20260").fill("4040");
   await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
-  const endTurnButton = page.getByRole("button", { name: "End turn" });
   const night = page.getByTestId("election-night");
   const epilogue = page.getByTestId("open-epilogue");
-  for (let i = 0; i < 45 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) {
-    await endTurnButton.click();
-    await expect(endTurnButton.or(epilogue)).toBeEnabled({ timeout: 30_000 });
-  }
+  // Each turn's night has passed before the next is ended: election night opens as it ends.
+  for (let i = 0; i < 45 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
   await expect(night).toBeVisible();
   // The player's own result: its card has the control, under the factors.
   const mine = night.getByTestId("my-result").first();

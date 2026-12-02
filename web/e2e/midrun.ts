@@ -30,3 +30,23 @@ export async function playTo(page: Page, n: number) {
     await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   }
 }
+
+/**
+ * End the turn and let its night pass. End turn is free again as soon as the
+ * engine has answered, while the night between turns still plays (a second
+ * press skips it, and shows first what waited for it); election night waits
+ * for the night to end and then covers the screen. So a loop that ends turns
+ * until election night must not press End turn again on the strength of the
+ * button alone: this returns once the night has gone, when whatever waited
+ * for it (election night) is open. A tap skips the rest of the night.
+ */
+export async function endTurnSettled(page: Page) {
+  const endTurn = page.getByRole("button", { name: "End turn" });
+  const epilogue = page.getByTestId("open-epilogue");
+  const passage = page.getByTestId("turn-passage");
+  await endTurn.click();
+  await expect(endTurn.or(epilogue)).toBeEnabled({ timeout: 30_000 });
+  // The engine has answered: a tap ends the night now (it may end on its own first, which is the same).
+  if ((await passage.count()) > 0) await passage.click({ timeout: 2_000 }).catch(() => undefined);
+  await expect(passage).toHaveCount(0, { timeout: 30_000 });
+}

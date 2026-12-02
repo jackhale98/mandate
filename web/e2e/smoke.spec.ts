@@ -1,5 +1,6 @@
 import { expect, test } from "./csp";
 import type { Page } from "@playwright/test";
+import { endTurnSettled } from "./midrun";
 import { openAgenda, openPocket, pocketMenu, quickMode, showPlaces } from "./pocket";
 
 // This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
@@ -183,10 +184,8 @@ test("a full local election", async ({ page }) => {
   await expect.poll(async () => route.includes(((await page.getByTestId("where-zone").textContent()) ?? "-").trim()), { timeout: 30_000 }).toBe(true);
   // A lost seat ends Act 1 (DEC-006, `endings.jsonc`): the bar then offers the epilogue instead of another turn.
   const epilogue = page.getByTestId("open-epilogue");
-  for (let i = 0; i < 12 && (await page.getByTestId("election-night").count()) === 0 && (await epilogue.count()) === 0; i++) {
-    await endTurn.click();
-    await expect(endTurn.or(epilogue)).toBeEnabled();
-  }
+  // Each turn's night has passed before the next is ended: election night opens as it ends.
+  for (let i = 0; i < 12 && (await page.getByTestId("election-night").count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
   const night = page.getByTestId("election-night");
   await expect(night).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { __overlap?: boolean }).__overlap)).toBe(false);
