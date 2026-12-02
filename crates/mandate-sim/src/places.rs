@@ -19,6 +19,7 @@ use crate::policy::PolicyStatus;
 use crate::state::State;
 use crate::world::{NeighborhoodId, PlaceId};
 use mandate_content::{ContentBundle, PLACE_ACTIONS, PLACE_SERVICES, PlaceKindDef};
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
 /// Where the player is in their town.
@@ -516,7 +517,7 @@ pub fn crowd(
                 * a.classes.get(class).copied().unwrap_or(0.0);
         }
     }
-    let crowd = (crowd * a.share).max(0.0);
+    let crowd = (crowd * a.share).pmax(0.0);
     Some(Crowd {
         town: m,
         crowd,

@@ -34,6 +34,7 @@ use crate::world::{Jurisdiction, NeighborhoodId};
 use mandate_content::ContentBundle;
 use mandate_content::exchange::{ArcExchangeDef, ExchangeParams, MoveKind, PrepRemoves};
 use mandate_content::knowledge::Level;
+use mandate_core::math::PortableFloat;
 
 /// A cost or a side effect of a line, as a key with its arguments. Always
 /// exact: what an action does is never gated by what the player knows.
@@ -367,8 +368,9 @@ pub fn options(
                                 pl.ground
                                     .visits_now(NeighborhoodId(h as u32), today, p.visits_keep)
                             })
-                            .fold(0.0, f64::max);
-                        let presence = (visits / p.visits_full.max(1e-6)).clamp(p.heard_floor, 1.0);
+                            .fold(0.0, f64::pmax);
+                        let presence =
+                            (visits / p.visits_full.pmax(1e-6)).clamp(p.heard_floor, 1.0);
                         let key = g.group.key();
                         let mut o = blank(
                             format!("heard:{key}"),
@@ -787,7 +789,7 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
     // Best first; ties to the kind earlier in the table, then the lower id
     // (the order `opts` is already in).
     let mut order: Vec<usize> = (0..opts.len()).collect();
-    order.sort_by(|a, b| scores[*b].total_cmp(&scores[*a]).then(a.cmp(b)));
+    order.sort_by(|a, b| scores[*b].pcmp(&scores[*a]).then(a.cmp(b)));
     let max = usize::from(p.list_max);
     let mut picked: Vec<usize> = Vec::new();
     let take = |i: Option<usize>, picked: &mut Vec<usize>| {
@@ -871,7 +873,7 @@ pub fn locked(
                         .iter()
                         .filter(|g| matches!(g.group, Group::Area { .. }))
                         .filter(|g| audience::worries_known(v, &g.group) == Level::Unknown)
-                        .max_by(|a, b| a.weight.total_cmp(&b.weight));
+                        .max_by(|a, b| a.weight.pcmp(&b.weight));
                     match g.and_then(|g| audience::name(v, &g.group)) {
                         Some(name) => ("heard", vec![("group".into(), name)]),
                         None => continue,

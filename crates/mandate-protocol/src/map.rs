@@ -4,6 +4,7 @@
 use mandate_content::map_layers::{
     MapLayerBreaks, MapLayerDef, MapLayerFormat, MapLayerMidpoint, MapLayerScale, MapLayerSource,
 };
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::world::{Cover, MunicipalityId};
 use serde::{Deserialize, Serialize};
@@ -118,7 +119,7 @@ pub fn map_view(engine: &Engine) -> Option<MapView> {
             if t.cover[i] == Cover::Sea {
                 continue;
             }
-            let d = t.elevation[i].max(0.0) - t.elevation[i - t.w - 1].max(0.0);
+            let d = t.elevation[i].pmax(0.0) - t.elevation[i - t.w - 1].pmax(0.0);
             shade[i] = (128.0 + (d as f64 / 120.0).clamp(-0.5, 0.5) * 200.0) as u8;
         }
     }
@@ -734,7 +735,7 @@ fn sequential_edges(sorted: &[f64], k: usize, breaks: MapLayerBreaks) -> Vec<f64
 fn diverging_edges(values: &[f64], mid: f64, k: usize) -> Vec<f64> {
     let arms = (k.max(3) - 1) / 2;
     let mut d: Vec<f64> = values.iter().map(|v| (v - mid).abs()).collect();
-    d.sort_by(f64::total_cmp);
+    d.sort_by(f64::pcmp);
     let spread = d
         .get((d.len().saturating_sub(1)) * 9 / 10)
         .copied()
@@ -851,7 +852,7 @@ fn layer_view(engine: &Engine, def: &MapLayerDef, towns: &[MapTownFigures]) -> M
                 diverging_edges(&nums, mid, k)
             } else {
                 let mut sorted = nums.clone();
-                sorted.sort_by(f64::total_cmp);
+                sorted.sort_by(f64::pcmp);
                 sequential_edges(
                     &sorted,
                     k,
@@ -941,7 +942,7 @@ pub fn map_town_figures(engine: &Engine) -> Vec<MapTownFigures> {
                 .zip(&mean)
                 .filter(|((_, v), _)| *v > 0.0)
                 .fold(None, |best: Option<(&str, f64, f64)>, ((k, v), avg)| {
-                    let score = v / avg.max(1e-6);
+                    let score = v / avg.pmax(1e-6);
                     match best {
                         Some((_, _, b)) if b >= score => best,
                         _ => Some((k, v, score)),

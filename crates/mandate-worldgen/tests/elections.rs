@@ -2,6 +2,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::politics::Role;
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
@@ -53,7 +54,7 @@ fn stats(e: &Engine) -> Stats {
         s.races += 1;
         s.turnout_sum += r.turnout as f64;
         let mut sh: Vec<f32> = r.candidates.iter().map(|c| c.share).collect();
-        sh.sort_by(|a, b| b.total_cmp(a));
+        sh.sort_by(|a, b| b.pcmp(a));
         s.margin_sum += (sh[0] - sh.get(1).copied().unwrap_or(0.0)) as f64;
         if let Some(i) = r.incumbent
             && r.candidates.iter().any(|c| c.politician == i)

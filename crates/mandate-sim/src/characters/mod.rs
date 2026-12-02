@@ -47,6 +47,7 @@ use crate::politics::{Politician, PoliticianId, PoliticsState};
 use crate::population::PopulationState;
 use crate::world::{PlaceId, World};
 use mandate_content::{CharacterParams, ContentBundle, ContentKey, TraitDef};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{IdAllocator, SimDate, SimRng, Stream, define_id};
 use serde::{Deserialize, Serialize};
@@ -582,7 +583,7 @@ pub fn politician_character(
         .attitudes
         .iter()
         .enumerate()
-        .max_by(|a, b| a.1.abs().total_cmp(&b.1.abs()).then(b.0.cmp(&a.0)))
+        .max_by(|a, b| a.1.abs().pcmp(&b.1.abs()).then(b.0.cmp(&a.0)))
         .and_then(|(i, _)| content.attitudes.get(i))
         .map(|a| a.key.clone())
         .unwrap_or_default();
@@ -979,7 +980,7 @@ fn trim(ms: &mut Vec<Memory>, cap: usize, on: SimDate, forget_below: f64) {
     while ms.len() > cap {
         let Some((i, _)) = ms.iter().enumerate().min_by(|a, b| {
             a.1.salience(on)
-                .total_cmp(&b.1.salience(on))
+                .pcmp(&b.1.salience(on))
                 .then(a.1.date.cmp(&b.1.date))
         }) else {
             break;
@@ -1007,7 +1008,7 @@ pub fn salient_memories(
         .collect();
     v.sort_by(|a, b| {
         b.salience(on)
-            .total_cmp(&a.salience(on))
+            .pcmp(&a.salience(on))
             .then(b.date.cmp(&a.date))
             .then(a.kind.cmp(&b.kind))
     });
@@ -1153,7 +1154,7 @@ pub fn apply_ask_effect(
             if *delta >= 0.0 {
                 crate::politics::add_record(pol, *politician, *delta as f32);
             } else if let Some(p) = pol.get_mut(*politician) {
-                p.record = (p.record + *delta as f32).max(0.0);
+                p.record = (p.record + *delta as f32).pmax(0.0);
             }
         }
         _ => {}
@@ -1227,7 +1228,7 @@ pub(crate) fn conditioned_values(
         }
     }
     acc.iter()
-        .map(|a| clamp(a / w.max(1.0) + r.normal(0.0, sd), -1.0, 1.0) as f32)
+        .map(|a| clamp(a / w.pmax(1.0) + r.normal(0.0, sd), -1.0, 1.0) as f32)
         .collect()
 }
 

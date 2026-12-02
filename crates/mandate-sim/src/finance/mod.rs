@@ -16,6 +16,7 @@ pub mod audit;
 mod ladder;
 pub use ladder::{TreasuryChange, extra_spread, hole_line, step_of};
 use ladder::{budget_news, culprits_of, ladder};
+use mandate_core::math::PortableFloat;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Category {
@@ -256,7 +257,7 @@ impl Treasury {
     /// Debt over a year's discretionary budget: the crisis registry's
     /// budget stress (`concerns`), and the ladder's measure (DEC-115).
     pub fn stress(&self) -> f64 {
-        self.debt.units() as f64 / (self.budget_total().units() as f64).max(1.0)
+        self.debt.units() as f64 / (self.budget_total().units() as f64).pmax(1.0)
     }
 
     /// Borrow to cover negative cash; repay debt from surplus cash.
@@ -462,7 +463,7 @@ pub fn init(
             let rev = f.sales_by_region[r] + f.population_by_region[r] * (g_nr - g_rl);
             Treasury::new(
                 TierKind::Regional,
-                Money::from_units(rev.max(0.0) as i64),
+                Money::from_units(rev.pmax(0.0) as i64),
                 e,
             )
         })
@@ -470,8 +471,8 @@ pub fn init(
     let total_pop: f64 = f.population_by_muni.iter().sum();
     let nat_rev = f.income_tax + f.business_tax;
     let nat_discretionary = (nat_rev - f.pensions - f.benefits - total_pop * (g_nr + g_nl)
-        + 0.015 * econ.national.gdp.max(0.0))
-    .max(0.0);
+        + 0.015 * econ.national.gdp.pmax(0.0))
+    .pmax(0.0);
     FinanceState {
         taxes,
         appropriations: Default::default(),
@@ -496,7 +497,7 @@ pub fn init(
                 .iter()
                 .map(|m| m.total_jobs())
                 .sum::<f64>()
-                .max(1.0),
+                .pmax(1.0),
         base_population: total_pop,
         cases: Vec::new(),
         next_case: 0,
@@ -522,7 +523,7 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let rate = econ.national.policy_rate;
     let m12 = |v: f64| Money::from_units((v / 12.0) as i64);
     // Grants are indexed to prices × productivity so they keep their real value.
-    let index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
+    let index = (econ.national.price_level * econ.national.productivity_index).pmax(0.1);
     let (g_nr, g_nl, g_rl) = (
         fin.grant_national_to_regional * index,
         fin.grant_national_to_local * index,
@@ -671,7 +672,7 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
 /// (`fiscal.contingency` of the budget).
 pub fn room(t: &Treasury, f: &mandate_content::FiscalParams) -> f64 {
     let budget = t.budget_total().units() as f64;
-    (t.last_year.revenue.units() as f64 - t.last_year.interest.units() as f64 - budget).max(0.0)
+    (t.last_year.revenue.units() as f64 - t.last_year.interest.units() as f64 - budget).pmax(0.0)
         + budget * f.contingency
 }
 
@@ -810,11 +811,11 @@ pub fn spread(b: &mandate_content::BorrowingParams, t: &Treasury) -> f64 {
     } else {
         t.budget_total()
     };
-    let ratio = t.debt.units() as f64 / (revenue.units() as f64).max(1.0);
+    let ratio = t.debt.units() as f64 / (revenue.units() as f64).pmax(1.0);
     base + clamp(
         (ratio - b.free_ratio[i]) * b.per_ratio,
         0.0,
-        b.max_extra.max(0.0),
+        b.max_extra.pmax(0.0),
     )
 }
 
@@ -832,8 +833,8 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
     let econ = r.economy();
     let gdp = econ.national.gdp;
     // Real public services held constant: index to prices × productivity.
-    let wage_index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
-    let pop_index = (r.population().total() as f64 / fin.base_population.max(1.0)).max(0.1);
+    let wage_index = (econ.national.price_level * econ.national.productivity_index).pmax(0.1);
+    let pop_index = (r.population().total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1);
     let f = &r.content.economy.fiscal;
     // The new budget adopts every enacted programme (DEC-024: appropriation is
     // yearly). Programmes may take `fiscal.programme_cap` of a town's
@@ -917,7 +918,7 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
                     0.0
                 };
                 if debt_ratio > 0.6 {
-                    target *= 1.0 - (debt_ratio - 0.6).min(0.8) * 0.25;
+                    target *= 1.0 - (debt_ratio - 0.6).pmin(0.8) * 0.25;
                 }
             }
         }
@@ -933,7 +934,7 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
                 .max(Money::ZERO);
             let allowance = Money::from_units((gdp * 0.02) as i64);
             let cap = revenue - entitlements - grants - t.interest_ytd + allowance;
-            let gap = (goal - cap).units() as f64 / gdp.max(1.0);
+            let gap = (goal - cap).units() as f64 / gdp.pmax(1.0);
             national_gap = Some(gap);
             if gap > 0.0 {
                 let trimmed = goal - (goal - cap).scale(0.5);
@@ -1030,13 +1031,13 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
         let rose = match tier {
             TierKind::Local => fin.taxes.property.get_mut(i).map(|rate| {
                 let was = *rate;
-                *rate = clamp(*rate * bump, 0.002, f.rate_cap.max(0.002));
-                *rate / was.max(1e-9) - 1.0
+                *rate = clamp(*rate * bump, 0.002, f.rate_cap.pmax(0.002));
+                *rate / was.pmax(1e-9) - 1.0
             }),
             TierKind::Regional => fin.taxes.sales.get_mut(i).map(|rate| {
                 let was = *rate;
                 *rate = clamp(*rate * bump, 0.01, 0.15);
-                *rate / was.max(1e-9) - 1.0
+                *rate / was.pmax(1e-9) - 1.0
             }),
             TierKind::National => None,
         };
@@ -1046,7 +1047,7 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
             TierKind::National => None,
         };
         if let (Some(t), Some(rose)) = (t, rose) {
-            t.strain.rate_rise = rose.max(0.0);
+            t.strain.rate_rise = rose.pmax(0.0);
         }
     }
     // A town with more cash in hand than `fiscal.reserve_cap` of its budget
@@ -1069,7 +1070,7 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
             f.rate_step,
         );
         if let Some(rate) = fin.taxes.property.get_mut(i) {
-            *rate = clamp(*rate * (1.0 - cut), 0.002, f.rate_cap.max(0.002));
+            *rate = clamp(*rate * (1.0 - cut), 0.002, f.rate_cap.pmax(0.002));
         }
     }
     // The year's news, town by town and region by region: what closing the

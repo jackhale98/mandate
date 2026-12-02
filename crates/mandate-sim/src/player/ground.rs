@@ -10,6 +10,7 @@ use crate::state::State;
 use crate::world::NeighborhoodId;
 use mandate_content::CanvassEffects;
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
 /// Per-neighbourhood canvass memory (player state; DEC-097 §1).
@@ -116,7 +117,7 @@ pub fn curve(fx: &CanvassEffects, visits: f64, campaign: bool, again: bool) -> C
         fresh,
         season,
         same_turn,
-        awareness: fresh.max(fx.awareness_floor),
+        awareness: fresh.pmax(fx.awareness_floor),
         approval: fresh * season * same_turn,
     }
 }

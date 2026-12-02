@@ -6,6 +6,7 @@
 //! with an `area` builds there (the control: the same programme with no
 //! area, and none).
 
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::economy::housing::Housing;
 use mandate_sim::policy::{Clause, PolicyInstance, PolicyInstanceId, PolicyStatus};
@@ -15,7 +16,7 @@ use mandate_testkit::{self as kit, no_arcs, world};
 const SEED: u64 = 3;
 
 fn sums_hold(h: &Housing) {
-    let close = |a: f64, b: f64| (a - b).abs() <= 1e-9 * a.abs().max(1.0);
+    let close = |a: f64, b: f64| (a - b).abs() <= 1e-9 * a.abs().pmax(1.0);
     assert!(close(h.stock, h.hoods.iter().map(|x| x.stock).sum()));
     assert!(close(
         h.households,
@@ -190,7 +191,7 @@ fn a_programme_with_an_area_changes_that_neighbourhood() {
         (0..hoods.len())
             .filter(|j| *j != i)
             .map(|j| grew(e, j))
-            .fold(f64::MIN, f64::max)
+            .fold(f64::MIN, f64::pmax)
     };
     eprintln!(
         "area: here {:.4} (vacancy {:.4}), elsewhere at most {:.4}; no area: here {:.4} (vacancy {:.4}); none: here {:.4} (vacancy {:.4}); town {:.4} / {:.4} / {:.4}",

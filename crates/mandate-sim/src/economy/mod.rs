@@ -17,6 +17,7 @@ use crate::world::{MunicipalityId, NeighborhoodKind, PlaceKind, SettlementClass,
 use housing::Housing;
 use industries::IndustryState;
 use mandate_content::{ContentBundle, ContentKey, ScenarioEconomy, SectorDriver};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp, ln, pow};
 use mandate_core::{IdAllocator, SimDate, Stream};
 use plants::Plant;
@@ -177,7 +178,7 @@ impl MuniEcon {
     }
     /// Share of jobs in knowledge-driven sectors.
     pub fn knowledge_share(&self, content: &ContentBundle) -> f64 {
-        let t = self.total_jobs().max(1.0);
+        let t = self.total_jobs().pmax(1.0);
         self.jobs_with(content, SectorDriver::Knowledge) / t
     }
     /// Jobs in all sectors with a driver.
@@ -312,7 +313,7 @@ pub fn init(
             .iter()
             .map(|s| s.base_weight * endowment(world, m, s.driver, &sc.economy))
             .collect();
-        let wsum: f64 = weights.iter().sum::<f64>().max(1e-9);
+        let wsum: f64 = weights.iter().sum::<f64>().pmax(1e-9);
         let target_jobs = lf * (1.0 - e.natural_unemployment);
         let sectors: Vec<SectorState> = content
             .sectors
@@ -494,8 +495,8 @@ pub fn remap_sectors(
         return false;
     }
     let sc = content.scenario_or_random(meta.params.scenario.as_deref());
-    let price = econ.national.price_level.max(0.01);
-    let productivity = econ.national.productivity_index.max(0.01);
+    let price = econ.national.price_level.pmax(0.01);
+    let productivity = econ.national.productivity_index.pmax(0.01);
     let old: Vec<Option<usize>> = keys
         .iter()
         .map(|k| econ.sector_keys.iter().position(|o| o == k))
@@ -510,7 +511,7 @@ pub fn remap_sectors(
             .iter()
             .map(|s| s.base_weight * endowment(world, m, s.driver, &sc.economy))
             .collect();
-        let wsum: f64 = weights.iter().sum::<f64>().max(1e-9);
+        let wsum: f64 = weights.iter().sum::<f64>().pmax(1e-9);
         let jobs = mu.total_jobs();
         let sectors = content
             .sectors
@@ -555,7 +556,7 @@ pub fn record_baselines(econ: &mut EconomyState) {
 
 /// A non-negative quantity rounded to whole units (saturating; NaN is 0).
 pub fn whole(x: f64) -> u32 {
-    x.max(0.0).round() as u32
+    x.pmax(0.0).round() as u32
 }
 
 // --- Systems --------------------------------------------------------------------
@@ -579,7 +580,7 @@ pub fn global(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             let shape = if t < 0.35 {
                 t / 0.35
             } else {
-                (1.0 - t).max(0.0) / 0.65
+                (1.0 - t).pmax(0.0) / 0.65
             };
             1.0 - rec.depth * shape
         }
@@ -684,7 +685,7 @@ pub fn global(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         1.3,
     );
     for (i, c) in g.commodities.iter_mut().enumerate() {
-        let mut lp = ln(c.max(0.05));
+        let mut lp = ln(c.pmax(0.05));
         lp += -0.04 * lp + rng.normal(0.0, p.commodity_volatility);
         if rng.chance(0.006) {
             let jump = rng.range_f64(0.18, 0.4) * if rng.chance(0.5) { 1.0 } else { -1.0 };
@@ -715,27 +716,30 @@ fn settle_labour_and_incomes(
     mods: &crate::policy::PolicyMods,
 ) {
     let e = &content.economy;
-    let price = econ.national.price_level.max(0.01);
+    let price = econ.national.price_level.pmax(0.01);
     // Higher real rates encourage saving over spending.
     let neutral = e.neutral_real_rate + e.inflation_target;
     let propensity = clamp(1.0 - 2.5 * (econ.national.policy_rate - neutral), 0.85, 1.1);
     let mid = MunicipalityId(m as u32);
     let mut lf_c = pop.labour_force_by_class(world, mid);
     for (c, v) in lf_c.iter_mut().enumerate() {
-        *v *= (1.0 + mods.labour_supply[c]).max(0.5);
+        *v *= (1.0 + mods.labour_supply[c]).pmax(0.5);
     }
     let groups = pop.municipality_groups(world, mid);
     let mu = &mut econ.munis[m];
-    let lf: f64 = lf_c.iter().sum::<f64>().max(1.0);
+    let lf: f64 = lf_c.iter().sum::<f64>().pmax(1.0);
     let demand = mu.total_jobs();
     // Frictional unemployment never falls below ~2.5%.
-    let employed = demand.min(lf * 0.975);
+    let employed = demand.pmin(lf * 0.975);
     let u = clamp(1.0 - employed / lf, 0.0, 0.6);
     let wage_bill: f64 = mu.sectors.iter().map(|s| s.jobs * s.wage).sum();
-    let mean_wage = wage_bill / demand.max(1.0);
+    let mean_wage = wage_bill / demand.pmax(1.0);
     // Class employment: weaker classes absorb more of the slack.
     let raw = [1.0 - u * 1.7, 1.0 - u * 0.85, 1.0 - u * 0.45].map(|x| clamp(x, 0.2, 1.0));
-    let implied: f64 = (0..CLASSES).map(|c| raw[c] * lf_c[c]).sum::<f64>().max(1.0);
+    let implied: f64 = (0..CLASSES)
+        .map(|c| raw[c] * lf_c[c])
+        .sum::<f64>()
+        .pmax(1.0);
     let scale = employed / implied;
     let rates = raw.map(|x| clamp(x * scale, 0.1, 1.0));
     let knowledge = mu.knowledge_share(content);
@@ -770,7 +774,7 @@ fn settle_labour_and_incomes(
     mu.mean_wage = mean_wage;
     mu.consumption = consumption;
     mu.output = wage_bill * 1.6;
-    let rent_burden = mu.housing.rent * 12.0 / class_income[1].max(1.0);
+    let rent_burden = mu.housing.rent * 12.0 / class_income[1].pmax(1.0);
     let capital_bonus = if world.capital == Some(mid) { 0.2 } else { 0.0 };
     let disaster = if mu.months_since_disaster < 24 {
         0.4 * (1.0 - mu.months_since_disaster as f64 / 24.0)
@@ -926,28 +930,28 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         mu.months_since_disaster = mu.months_since_disaster.saturating_add(1);
         // Domestic demand is measured in real terms; jobs needed fall as
         // productivity rises.
-        let price = nat.price_level.max(0.01);
+        let price = nat.price_level.pmax(0.01);
         // Real incomes grow with average productivity, so domestic demand is
         // normalised by it (balanced growth).
-        let jobs_now = mu.total_jobs().max(1.0);
+        let jobs_now = mu.total_jobs().pmax(1.0);
         let avg_prod = (mu
             .sectors
             .iter()
             .map(|x| x.jobs * x.productivity)
             .sum::<f64>()
             / jobs_now)
-            .max(0.01);
+            .pmax(0.01);
         let retail_driver = pow(
-            (mu.consumption / price / mu.base_consumption.max(1.0) / avg_prod).max(0.1),
+            (mu.consumption / price / mu.base_consumption.pmax(1.0) / avg_prod).pmax(0.1),
             0.9,
         );
         let public_index = public_index / price / avg_prod;
         // Unit labour costs: wages rising faster than prices × productivity
         // erode the competitiveness of traded sectors.
-        let ulc = (mu.mean_wage / (mu.base_mean_wage.max(1.0) * price * avg_prod)).max(0.2);
+        let ulc = (mu.mean_wage / (mu.base_mean_wage.pmax(1.0) * price * avg_prod)).pmax(0.2);
         let competitive = |elasticity: f64| pow(ulc, -elasticity);
-        let construction_driver =
-            pow(housing::starts_index(&mu.housing).max(0.1), 0.6) * pow(public_index.max(0.1), 0.3);
+        let construction_driver = pow(housing::starts_index(&mu.housing).pmax(0.1), 0.6)
+            * pow(public_index.pmax(0.1), 0.3);
         // Split sectors (DEC-110): their industries and plants, and the
         // sector totals, are the industries' step.
         let class = world.municipalities[m].class;
@@ -970,9 +974,9 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 local_wage: local_wage_factor(class),
                 local_consumption: (mu.consumption
                     / price
-                    / mu.base_consumption.max(1.0)
+                    / mu.base_consumption.pmax(1.0)
                     / avg_prod)
-                    .max(0.1),
+                    .pmax(0.1),
                 construction: construction_driver,
                 public: public_index,
             },
@@ -992,11 +996,11 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             let gcyc = pow(g.demand, def.cyclicality);
             let driver = match def.driver {
                 SectorDriver::LandBased => {
-                    gcyc * pow(g.commodities[0], 0.4) * pow(water.max(0.2), 0.5)
+                    gcyc * pow(g.commodities[0], 0.4) * pow(water.pmax(0.2), 0.5)
                 }
                 SectorDriver::Extraction => {
                     gcyc * pow(g.commodities[1] * 0.6 + g.commodities[2] * 0.4, 0.6)
-                        * pow(mineral_stock.max(0.05), 0.5)
+                        * pow(mineral_stock.pmax(0.05), 0.5)
                         * competitive(0.3)
                 }
                 SectorDriver::Industrial => {
@@ -1037,7 +1041,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             // Local services scale with the labour force; tradables drift with trends.
             match def.driver {
                 SectorDriver::LocalServices | SectorDriver::Public | SectorDriver::Building => {
-                    s.capacity *= 1.0 + clamp((lf / mu.labour_force.max(1.0)) - 1.0, -0.02, 0.02);
+                    s.capacity *= 1.0 + clamp((lf / mu.labour_force.pmax(1.0)) - 1.0, -0.02, 0.02);
                 }
                 SectorDriver::Industrial => s.capacity *= 1.0 + nat.manufacturing_trend / 12.0,
                 SectorDriver::LandBased => s.capacity *= 1.0 - 0.004 / 12.0,
@@ -1046,11 +1050,11 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             // Structural jobs a policy adds (`sector_capacity`, DEC-092): on
             // top of the sector's own capacity while the law runs.
             let target = match mods.capacity.get(k) {
-                Some(extra) => (s.capacity + extra).max(0.0) * driver * shock,
+                Some(extra) => (s.capacity + extra).pmax(0.0) * driver * shock,
                 None => s.capacity * driver * shock,
             };
             let speed = if target < s.jobs { 0.16 } else { 0.1 };
-            s.jobs = (s.jobs + (target - s.jobs) * speed).max(0.0);
+            s.jobs = (s.jobs + (target - s.jobs) * speed).pmax(0.0);
             let extra = if def.driver == SectorDriver::Knowledge {
                 nat.tech_growth - 0.02
             } else {
@@ -1152,7 +1156,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             unemployment: mu.unemployment as f32,
             rent: mu.housing.rent as f32,
             jobs: mu.total_jobs() as f32,
-            real_income: mu.class_income.map(|x| (x / price.max(0.01)) as f32),
+            real_income: mu.class_income.map(|x| (x / price.pmax(0.01)) as f32),
         });
         if mu.history.len() > 36 {
             mu.history.remove(0);
@@ -1169,7 +1173,7 @@ pub fn national(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         .iter()
         .map(|m| m.labour_force)
         .sum::<f64>()
-        .max(1.0);
+        .pmax(1.0);
     let emp: f64 = econ.munis.iter().map(|m| m.employed).sum();
     let gdp: f64 = econ.munis.iter().map(|m| m.output).sum();
     let wage_jobs: f64 = econ
@@ -1177,7 +1181,7 @@ pub fn national(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         .iter()
         .map(|m| m.total_jobs())
         .sum::<f64>()
-        .max(1.0);
+        .pmax(1.0);
     let n = &mut econ.national;
     let u = 1.0 - emp / lf;
     n.gdp_growth = if n.gdp > 0.0 { gdp / n.gdp - 1.0 } else { 0.0 };

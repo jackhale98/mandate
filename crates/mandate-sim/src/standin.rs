@@ -68,6 +68,7 @@ use mandate_content::arcs::{ArcEffect, BeatKind};
 use mandate_content::exchange::MoveKind;
 use mandate_content::{ContentBundle, EffectDef};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -200,8 +201,8 @@ pub fn swing(v: &SceneView, o: &OptionView) -> (f64, f64) {
     for (g, x) in v.groups.iter().enumerate() {
         let Some(s) = o.stands.get(g) else { continue };
         let f = o.fails.get(g).filter(|_| o.chance < 1.0).unwrap_or(s);
-        gap += f64::from(x.weight) * (s.hi.max(f.hi) - s.lo.min(f.lo));
-        best += f64::from(x.weight) * s.hi.max(f.hi);
+        gap += f64::from(x.weight) * (s.hi.pmax(f.hi) - s.lo.pmin(f.lo));
+        best += f64::from(x.weight) * s.hi.pmax(f.hi);
     }
     (gap, best)
 }
@@ -723,7 +724,7 @@ pub fn answer(st: &State, content: &ContentBundle, kind: Kind, decision: u32) ->
             (score, sets, order, o.id.as_str())
         })
         .collect();
-    scored.sort_by(|a, b| b.0.total_cmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
+    scored.sort_by(|a, b| b.0.pcmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
     scored.first().map(|x| x.3.to_string())
 }
 
@@ -1188,7 +1189,7 @@ impl Race {
         facts.sort_by(|a, b| {
             b.margin
                 .abs()
-                .total_cmp(&a.margin.abs())
+                .pcmp(&a.margin.abs())
                 .then(a.factor.cmp(&b.factor))
         });
         facts.truncate(FACTS);

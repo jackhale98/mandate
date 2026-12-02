@@ -25,6 +25,7 @@
 //! Pure: no draws, ties broken by cell index, so a seed always gives the
 //! same exposure.
 
+use mandate_core::math::PortableFloat;
 use mandate_sim::environment::HoodExposure;
 use mandate_sim::environment::exposure::per_mille;
 use mandate_sim::world::{Biome, COMPASS_NONE, Cover, NeighborhoodKind, TerrainData, World};
@@ -80,9 +81,9 @@ impl CellHazard {
 
     fn max(self, o: CellHazard) -> CellHazard {
         CellHazard {
-            flood: self.flood.max(o.flood),
-            wildfire: self.wildfire.max(o.wildfire),
-            storm: self.storm.max(o.storm),
+            flood: self.flood.pmax(o.flood),
+            wildfire: self.wildfire.pmax(o.wildfire),
+            storm: self.storm.pmax(o.storm),
         }
     }
 }
@@ -284,19 +285,20 @@ fn downstream(t: &TerrainData, i: usize) -> Option<usize> {
 /// A cell's flood, wildfire and storm indices, from the terrain.
 pub fn cell(t: &TerrainData, i: usize) -> CellHazard {
     let e = f64::from(t.elevation[i]);
-    let head = |f: f64, level: f64| f * (1.0 - (e - level).max(0.0) / FLOOD_HEAD_M).clamp(0.0, 1.0);
+    let head =
+        |f: f64, level: f64| f * (1.0 - (e - level).pmax(0.0) / FLOOD_HEAD_M).clamp(0.0, 1.0);
     // Flood: on the water, beside it, or draining to it nearby.
     let mut flood = water(t, i).map_or(0.0, |(f, _)| f);
     for j in neighbours(t, i) {
         if let Some((f, level)) = water(t, j) {
-            flood = flood.max(head(f, level));
+            flood = flood.pmax(head(f, level));
         }
     }
     let mut j = downstream(t, i);
     for _ in 0..FLOW_STEPS {
         let Some(c) = j else { break };
         if let Some((f, level)) = water(t, c) {
-            flood = flood.max(head(f, level));
+            flood = flood.pmax(head(f, level));
             break;
         }
         j = downstream(t, c);
@@ -317,7 +319,7 @@ pub fn cell(t: &TerrainData, i: usize) -> CellHazard {
     // Storm: wind and surge on low land by the sea.
     let coastal = neighbours(t, i).any(|j| t.cover[j] == Cover::Sea);
     let storm = if coastal {
-        0.35 + 0.65 * (1.0 - e.max(0.0) / 20.0).clamp(0.0, 1.0)
+        0.35 + 0.65 * (1.0 - e.pmax(0.0) / 20.0).clamp(0.0, 1.0)
     } else {
         0.15
     };

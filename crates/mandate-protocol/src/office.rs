@@ -5,6 +5,7 @@
 use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_support, gate_ward_support};
 use crate::views::DateView;
 use mandate_content::{ParamDef, TierKey};
+use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::policy::{
@@ -603,7 +604,7 @@ fn member_view(gate: &Gate<'_>, engine: &Engine, p: &Politician) -> MemberView {
     idx.sort_by(|a, b| {
         p.attitudes[*b]
             .abs()
-            .total_cmp(&p.attitudes[*a].abs())
+            .pcmp(&p.attitudes[*a].abs())
             .then(a.cmp(b))
     });
     let convictions = idx

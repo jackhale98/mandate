@@ -36,6 +36,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub use mandate_content::IMPACT_HORIZONS as HORIZONS;
+use mandate_core::math::PortableFloat;
 
 /// Years from its enactment an ended law keeps what it said when it passed.
 pub const KEPT_YEARS: u32 = 12;
@@ -50,7 +51,7 @@ pub fn scale(p: &PolicyInstance, funded: f64, effect_factor: f64) -> f64 {
 
 /// The share of a programme still being built (its disruption).
 pub fn building(p: &PolicyInstance, funded: f64) -> f64 {
-    (1.0 - p.progress as f64).max(0.0) * p.pilot_scale() * funded
+    (1.0 - p.progress as f64).pmax(0.0) * p.pilot_scale() * funded
 }
 
 /// A month's implementation progress: a programme of `months` takes
@@ -82,7 +83,7 @@ pub fn jobs_supported(capacity: f64, elasticity: f64, pct: f64, k: f64) -> f64 {
 /// A property-tax change of `points` percentage points as a rate: in force
 /// in full once enacted (no ramp, no funding).
 pub fn tax_delta(points: f64, pilot: f64) -> f64 {
-    points / 100.0 * pilot.max(1.0)
+    points / 100.0 * pilot.pmax(1.0)
 }
 
 /// A month's rent growth the market would bring (vacancy against its
@@ -167,7 +168,7 @@ pub fn book(
             // The private starts it brought: last month's private starts ×
             // extra ÷ (1 + extra), an estimate like what they add.
             if let Some(private) = b.private_starts {
-                let started = private * extra / (1.0 + extra).max(0.1);
+                let started = private * extra / (1.0 + extra).pmax(0.1);
                 super::record_homes(
                     ledger,
                     super::HomesStarted::Estimated(started),
@@ -192,7 +193,7 @@ pub fn book(
                     let held = if market > cap / 12.0 {
                         held + market - cap / 12.0
                     } else {
-                        (held - (market - infl).max(0.0)).max(0.0)
+                        (held - (market - infl).pmax(0.0)).pmax(0.0)
                     };
                     ledger.insert("rent_held_pct".into(), held * 100.0);
                 }
@@ -210,7 +211,7 @@ pub fn book(
         } => {
             ledger.insert(
                 "damage_reduction_pct".into(),
-                (linear(*per_unit, level(params, param), k) * 100.0).min(90.0),
+                (linear(*per_unit, level(params, param), k) * 100.0).pmin(90.0),
             );
         }
         MechanismDef::LocalTaxRate { param } => {
@@ -336,7 +337,7 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         stock: e.housing.stock,
         vacancy: e.housing.vacancy,
         home_price: e.housing.price,
-        private_starts: (e.housing.last_starts - public / 12.0).max(0.0),
+        private_starts: (e.housing.last_starts - public / 12.0).pmax(0.0),
         price_level: econ.national.price_level,
         inflation: econ.national.inflation,
         budget: treasury.budget_total().units() as f64,
@@ -559,7 +560,7 @@ pub fn project(
         funded_later,
         funded_without,
         paid_from,
-        room_left: (x.room - existing).max(0.0),
+        room_left: (x.room - existing).pmax(0.0),
         needs,
         // What this year's budget cannot fund: borrowed where the bill
         // borrows or the town has already cut services to pay its
@@ -644,7 +645,7 @@ pub fn project(
             demolition: e.housing.demolition_rate,
             net: &e.attribution,
             capacity: &capacity,
-            private_starts: Some(x.private_starts * (1.0 + extra).max(0.0)),
+            private_starts: Some(x.private_starts * (1.0 + extra).pmax(0.0)),
             rent_market: Some(market),
         };
         for (j, mech) in t.mechanisms.iter().enumerate() {
@@ -679,10 +680,10 @@ pub fn project(
             match mech {
                 MechanismDef::HousingSupply { .. } => add(
                     ImpactBasis::HousingSupply,
-                    get("homes_added") / x.stock.max(1.0),
+                    get("homes_added") / x.stock.pmax(1.0),
                 ),
                 MechanismDef::Zoning { .. } => {
-                    add(ImpactBasis::Zoning, get("homes_added") / x.stock.max(1.0))
+                    add(ImpactBasis::Zoning, get("homes_added") / x.stock.pmax(1.0))
                 }
                 MechanismDef::RentCap { .. } => {
                     add(ImpactBasis::RentCap, get("rent_held_pct") / 100.0)
@@ -690,7 +691,7 @@ pub fn project(
                 MechanismDef::SectorSubsidy { sector, .. }
                 | MechanismDef::SectorCapacity { sector, .. } => {
                     let v = get(&format!("jobs_added_{}", super::sector_key(sector)));
-                    add(ImpactBasis::JobsAdded, v / x.jobs.max(1.0));
+                    add(ImpactBasis::JobsAdded, v / x.jobs.pmax(1.0));
                     out.sector_added
                         .entry(sector.to_string())
                         .or_insert([0.0; 3])[h] += v;
@@ -701,7 +702,7 @@ pub fn project(
                 MechanismDef::Transfer { class, param } => add(
                     ImpactBasis::Transfer,
                     flat(p.param(param), k) * x.price_level
-                        / x.class_income[super::class_index(*class)].max(1.0),
+                        / x.class_income[super::class_index(*class)].pmax(1.0),
                 ),
                 MechanismDef::Service { .. } => {
                     add(ImpactBasis::Service, get("service_gain_pct") / 100.0)
@@ -709,7 +710,7 @@ pub fn project(
                 MechanismDef::LocalTaxRate { param } => add(
                     ImpactBasis::LocalTaxRate,
                     tax_delta(p.param(param), p.pilot_scale()) * x.home_price * x.stock
-                        / x.budget.max(1.0),
+                        / x.budget.pmax(1.0),
                 ),
                 MechanismDef::HazardProtection { .. }
                 | MechanismDef::Borrow { .. }
@@ -896,7 +897,7 @@ fn compose(
         any = true;
         let m = r.p50 * b;
         let (a, z) = (r.p10 * b, r.p90 * b);
-        let (lo, hi) = (a.min(z), a.max(z));
+        let (lo, hi) = (a.pmin(z), a.pmax(z));
         mid += m;
         below += (m - lo) * (m - lo);
         above += (hi - m) * (hi - m);
@@ -1049,7 +1050,7 @@ pub fn estimate(
                             "protection",
                             None,
                             std::array::from_fn(|h| {
-                                (linear(*per_unit, p.param(param), pr.k[h]) * 100.0).min(90.0)
+                                (linear(*per_unit, p.param(param), pr.k[h]) * 100.0).pmin(90.0)
                             }),
                         )
                     });
@@ -1210,7 +1211,7 @@ pub fn estimate(
             });
         }
     }
-    groups.sort_by(|a, b| b.size.total_cmp(&a.size));
+    groups.sort_by(|a, b| b.size.pcmp(&a.size));
 
     Estimate {
         at: x.at,

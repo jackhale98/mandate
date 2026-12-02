@@ -2,6 +2,7 @@
 //! M2 integration tests: accounting invariants, causal chains, determinism.
 
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
 use std::path::Path;
@@ -109,7 +110,7 @@ fn factory_closure_causal_chain() {
         .max_by(|a, b| {
             a.1.sectors[sector("sector.manufacturing")]
                 .jobs
-                .total_cmp(&b.1.sectors[sector("sector.manufacturing")].jobs)
+                .pcmp(&b.1.sectors[sector("sector.manufacturing")].jobs)
         })
         .map(|(i, _)| i)
         .unwrap();

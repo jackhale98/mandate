@@ -20,6 +20,7 @@ use crate::places::{Location, hood_of};
 use crate::state::State;
 use mandate_content::{Condition, ContentBundle, ContentKey, OverheardDef};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
 
 /// Lines drawn per visit.
@@ -88,7 +89,7 @@ fn candidates(st: &State, content: &ContentBundle, loc: Location) -> Vec<(f64, H
                     continue;
                 };
                 // A strongly felt concern is talked about more.
-                RANK[rank] * (0.4 + w.min(1.5))
+                RANK[rank] * (0.4 + w.pmin(1.5))
             }
             None => 0.6,
         };
@@ -166,12 +167,12 @@ fn draw(
                     index,
                 ],
             );
-            let u = rng.next_f64().max(1e-12);
+            let u = rng.next_f64().pmax(1e-12);
             (mandate_core::math::ln(u) / w, l)
         })
         .collect();
     // Best first; ties by registry order (the sort is stable).
-    scored.sort_by(|a, b| b.0.total_cmp(&a.0));
+    scored.sort_by(|a, b| b.0.pcmp(&a.0));
     let mut out: Vec<HeardLine> = Vec::new();
     let mut concerns: Vec<&ContentKey> = Vec::new();
     // Pass 1: fresh lines, one per concern; pass 2: fresh lines; pass 3: any.

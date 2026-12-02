@@ -5,6 +5,7 @@
 //! home, and all of it is deterministic.
 
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::Command;
 use mandate_sim::environment::exposure::{HoodHit, split};
 use mandate_sim::environment::{HazardKind, HoodExposure};
@@ -233,7 +234,7 @@ fn the_displaced_return_over_time() {
     let (m, hits) = flood_town(&st, &c, 0.0);
     let hit = hits
         .iter()
-        .max_by(|a, b| a.relative.total_cmp(&b.relative))
+        .max_by(|a, b| a.relative.pcmp(&b.relative))
         .unwrap()
         .clone();
     let home = NeighborhoodId(hit.neighborhood);

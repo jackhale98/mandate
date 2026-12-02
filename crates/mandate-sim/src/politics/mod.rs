@@ -16,6 +16,7 @@ use crate::world::{ConstituencyId, Jurisdiction, MunicipalityId, PlaceKind, Worl
 use mandate_content::{
     BodyDef, ConstitutionDef, ContentBundle, OfficeDef, PostKey, PostRef, Power, TierKey,
 };
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use mandate_core::{IdAllocator, SimRng, define_id};
 use serde::{Deserialize, Serialize};
@@ -352,7 +353,7 @@ pub enum Vote {
 /// Add visible work to a politician's record (DEC-076: inactivity is punished).
 pub fn add_record(st: &mut PoliticsState, id: PoliticianId, amount: f32) {
     if let Some(p) = st.get_mut(id) {
-        p.record = (p.record + amount).min(1.0);
+        p.record = (p.record + amount).pmin(1.0);
     }
 }
 
@@ -416,9 +417,9 @@ pub fn media_effects(
                     if let crate::justice::Sentence::Fine { amount }
                     | crate::justice::Sentence::Removed { amount } = sentence
                     {
-                        p.funds = (p.funds - amount).max(0.0);
+                        p.funds = (p.funds - amount).pmax(0.0);
                     }
-                    p.scandal = (p.scandal + 0.2).min(1.0);
+                    p.scandal = (p.scandal + 0.2).pmin(1.0);
                 }
             }
             _ => {}
@@ -712,7 +713,7 @@ pub fn mean_attitudes(pop: &PopulationState, hoods: &[usize]) -> Vec<f32> {
             w += weight;
         }
     }
-    acc.iter().map(|a| (a / w.max(1.0)) as f32).collect()
+    acc.iter().map(|a| (a / w.pmax(1.0)) as f32).collect()
 }
 
 /// A generated person's (given, family) name from the name pools.

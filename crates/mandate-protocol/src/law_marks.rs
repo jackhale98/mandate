@@ -65,6 +65,7 @@
 use crate::upkeep::FaultSpotView;
 use mandate_content::faults::SpotKind;
 use mandate_content::{BudgetCategory, MechanismDef, SectorDriver};
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::policy::families::Bound;
 use mandate_sim::policy::works::{WorksProject, WorksSite, WorksStage};
@@ -341,7 +342,7 @@ fn homes_sites(delivered: &[(NeighborhoodId, f64)]) -> Vec<(NeighborhoodId, u32)
         && let Some((h, homes)) = delivered
             .iter()
             .filter(|(_, homes)| *homes > 0.0)
-            .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
+            .max_by(|a, b| a.1.pcmp(&b.1).then(b.0.cmp(&a.0)))
     {
         out.push((*h, sites(*homes)));
     }

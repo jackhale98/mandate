@@ -2,6 +2,7 @@
 //! climax peak (DEC-109).
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 // --- The pacing cycle (ENGAGEMENT §4.3) ----------------------------------------------------
 
@@ -69,7 +70,7 @@ pub fn span(seed: u64, chapter: u32, cycle: u32, tag: u64, range: [u32; 2], scal
         &[super::super::KEY_PHASE, chapter as u64, cycle as u64, tag],
     )
     .next_f64();
-    let days = lo as f64 + (u * (hi - lo + 1) as f64).floor().min((hi - lo) as f64);
+    let days = lo as f64 + (u * (hi - lo + 1) as f64).floor().pmin((hi - lo) as f64);
     ((days * scale).round() as u32).max(1)
 }
 

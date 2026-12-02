@@ -12,6 +12,7 @@ use mandate_content::conversation::ConcernOf;
 use mandate_content::{
     Condition, ContentBundle, HeardSubject, Power, TrackKey, bundle::read_dir_sources, load,
 };
+use mandate_core::math::PortableFloat;
 use mandate_sim::characters::{self, CharacterId, MemoryKind, Relationship};
 use mandate_sim::condition::{self, Args, Ctx};
 use mandate_sim::narrative::cast::View;
@@ -914,10 +915,10 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         let st = w2.e.state();
         let levels = &st.population.hood_concerns[w2.hood.index()].levels;
         let top = (0..levels.len())
-            .max_by(|a, b| levels[*a].total_cmp(&levels[*b]).then(b.cmp(a)))
+            .max_by(|a, b| levels[*a].pcmp(&levels[*b]).then(b.cmp(a)))
             .unwrap();
         let low = (0..levels.len())
-            .min_by(|a, b| levels[*a].total_cmp(&levels[*b]))
+            .min_by(|a, b| levels[*a].pcmp(&levels[*b]))
             .unwrap();
         let concern = |i: usize, n: u8| {
             parse(&format!(
@@ -1448,7 +1449,7 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         assert!(
             !has(&format!(
                 r#"{{ "type": "body_support", "power": "approve_budget", "min": {} }}"#,
-                (share + 0.01).min(1.0) + 0.001
+                (share + 0.01).pmin(1.0) + 0.001
             )) || share >= 0.99
         );
         // An opinion nobody could hold: only the party and debts count.
@@ -1662,7 +1663,7 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         );
         assert_eq!(
             a["missing_share"],
-            ((case.share * 100.0).round().max(1.0) as u64).to_string()
+            ((case.share * 100.0).round().pmax(1.0) as u64).to_string()
         );
         assert!(a["missing"].parse::<u64>().unwrap() >= 1);
         let has = |e: &Engine, s: &str| held(e, s, &[]).0;

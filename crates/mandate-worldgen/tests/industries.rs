@@ -7,6 +7,7 @@
 use mandate_content::bundle::{Source, read_dir_sources};
 use mandate_content::{ContentBundle, PlantOpens, load};
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use mandate_sim::economy::ActiveShock;
 use mandate_sim::economy::industries::{self, Factor};
 use mandate_sim::economy::plants::{self, Plant, PlantId, PlantStatus};
@@ -53,7 +54,7 @@ fn quiet_plant() -> (u64, Plant) {
             // Quiet in the log too: no review of it the history still
             // keeps, so the steps the tests read are the shock's.
             .filter(|p| plant_events(&e, p.id).is_empty())
-            .max_by(|a, b| a.capacity.total_cmp(&b.capacity).then(b.id.cmp(&a.id)));
+            .max_by(|a, b| a.capacity.pcmp(&b.capacity).then(b.id.cmp(&a.id)));
         if let Some(p) = pick {
             return (seed, p.clone());
         }
@@ -396,11 +397,7 @@ fn towns_get_a_few_industries_by_geography_and_plants_at_their_works() {
                     assert!(w.coastal, "{} inland", d.id);
                 }
             }
-            if let Some(top) = mu
-                .industries
-                .iter()
-                .max_by(|a, b| a.jobs.total_cmp(&b.jobs))
-            {
+            if let Some(top) = mu.industries.iter().max_by(|a, b| a.jobs.pcmp(&b.jobs)) {
                 defining.insert(top.k);
             }
         }

@@ -30,6 +30,7 @@ use crate::state::State;
 use crate::world::{Area, Jurisdiction};
 use mandate_content::ContentBundle;
 use mandate_content::arcs::ArcDef;
+use mandate_core::math::PortableFloat;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Agency: the share of it that an exit the engaged player changed
@@ -303,7 +304,7 @@ impl Watch {
             return;
         };
         self.trace.turns = turn + 1;
-        self.trace.peak_heat = self.trace.peak_heat.max(run.heat);
+        self.trace.peak_heat = self.trace.peak_heat.pmax(run.heat);
         // A decision or an ask of the stage lies open: a Today item.
         if !run.open.is_empty()
             && let Some(e) = self
@@ -665,7 +666,7 @@ const OPINION_SPAN: f64 = 200.0;
 /// opinion scale.
 pub fn distance(a: &Vector, b: &Vector) -> f64 {
     let rel = |x: f64, y: f64| {
-        let m = x.abs().max(y.abs());
+        let m = x.abs().pmax(y.abs());
         if m > 0.0 { (x - y).abs() / m } else { 0.0 }
     };
     let n = a.opinions.len().min(b.opinions.len());
@@ -675,7 +676,7 @@ pub fn distance(a: &Vector, b: &Vector) -> f64 {
         a.opinions
             .iter()
             .zip(&b.opinions)
-            .map(|(x, y)| ((x - y).abs() / OPINION_SPAN).min(1.0))
+            .map(|(x, y)| ((x - y).abs() / OPINION_SPAN).pmin(1.0))
             .sum::<f64>()
             / n as f64
     };
@@ -683,10 +684,10 @@ pub fn distance(a: &Vector, b: &Vector) -> f64 {
         rel(a.jobs, b.jobs),
         rel(a.homes, b.homes),
         rel(a.away, b.away),
-        (a.gov_approval - b.gov_approval).abs().min(1.0),
-        ((a.player_approval - b.player_approval).abs() / 2.0).min(1.0),
+        (a.gov_approval - b.gov_approval).abs().pmin(1.0),
+        ((a.player_approval - b.player_approval).abs() / 2.0).pmin(1.0),
         opinions,
-        rel(a.treasury, b.treasury).min(1.0),
+        rel(a.treasury, b.treasury).pmin(1.0),
     ];
     parts.iter().sum::<f64>() / parts.len() as f64
 }

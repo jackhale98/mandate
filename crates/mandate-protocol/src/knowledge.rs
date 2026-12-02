@@ -21,6 +21,7 @@
 use crate::office::{ConcernView, SupportView, coarse};
 use crate::places::{LocationView, RouteView, location_view};
 use crate::views::DateView;
+use mandate_core::math::PortableFloat;
 use mandate_sim::characters::routines::DayPart;
 use mandate_sim::characters::{self, CharacterId};
 use mandate_sim::places::{self, Location};
@@ -833,12 +834,7 @@ pub(crate) fn rival_focus(engine: &Engine, rival: CharacterId) -> Option<String>
     let p = characters::profile(&st.politics, &st.world, rival)?;
     let n = p.values.len().min(content.attitudes.len());
     (0..n)
-        .max_by(|a, b| {
-            p.values[*a]
-                .abs()
-                .total_cmp(&p.values[*b].abs())
-                .then(b.cmp(a))
-        })
+        .max_by(|a, b| p.values[*a].abs().pcmp(&p.values[*b].abs()).then(b.cmp(a)))
         .map(|i| format!("issue-{}", content.attitudes[i].key))
 }
 

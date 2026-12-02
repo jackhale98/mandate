@@ -4,6 +4,7 @@
 
 use crate::scheduler::{Effect, Outs, Reads};
 use crate::world::{MunicipalityId, NeighborhoodKind, RegionId, SettlementClass, World};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, tanh};
 use mandate_core::{SimRng, Stream};
 use serde::{Deserialize, Serialize};
@@ -626,7 +627,7 @@ pub fn init(
         for (a, share_a) in ages.iter().enumerate() {
             for (c, share_c) in classes.iter().enumerate() {
                 groups[group_index(a, c)] =
-                    (adults * share_a * share_c / csum).round().max(0.0) as u32;
+                    (adults * share_a * share_c / csum).round().pmax(0.0) as u32;
             }
         }
         let split: Vec<Vec<u32>> = if ncom > 1 {
@@ -942,7 +943,7 @@ fn apportion(total: u64, weights: &[f64], origin: usize, shares: &mut [u64]) -> 
         }
     }
     // Largest fraction first; ties by position counted from the origin.
-    fracs.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    fracs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     let left = total.saturating_sub(given) as usize;
     for (_, pos) in fracs.iter().cycle().take(left) {
         shares[(pos + origin) % n] += 1;
@@ -1082,7 +1083,7 @@ pub fn demography(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) 
             }
             // Class mobility among working ages.
             for a in 0..3 {
-                let up_low = 0.02 * (1.0 - unemployment * 4.0).max(0.0) + 0.01 * knowledge;
+                let up_low = 0.02 * (1.0 - unemployment * 4.0).pmax(0.0) + 0.01 * knowledge;
                 let down_mid = 0.008 + unemployment * 0.08;
                 let up_mid = 0.006 + 0.03 * knowledge;
                 let down_high = 0.006 + unemployment * 0.03;
@@ -1205,7 +1206,7 @@ pub fn migration(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
     for (m, mu) in world.municipalities.iter().enumerate() {
         let push = rate * (1.0 - tanh((attract[m] - mean) * 1.5));
         for h in &mu.neighborhoods {
-            let out_share = (push + extra_out[m] + hood_out[h.index()]).min(0.5);
+            let out_share = (push + extra_out[m] + hood_out[h.index()]).pmin(0.5);
             let hp = &mut pop.hoods[h.index()];
             for &k in &mobile {
                 let n = draw(rng, hp.cohorts[k].count as f64 * out_share);
@@ -1229,7 +1230,7 @@ pub fn migration(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
             let room = housing_room(e.housing.vacancy);
             mandate_core::math::exp(2.0 * (attract[m] - mean))
                 * room
-                * mandate_core::math::sqrt(e.labour_force.max(1.0))
+                * mandate_core::math::sqrt(e.labour_force.pmax(1.0))
         })
         .collect();
     let d0 = gravity_scale(world);
@@ -1345,7 +1346,7 @@ fn shelter(pop: &mut PopulationState, world: &World, struck: &[(usize, f64, f64)
             .hoods_of(m)
             .filter(|&j| j != h)
             .map(|j| {
-                let spared = (1.0 - rel_of(j) / rel).max(0.0);
+                let spared = (1.0 - rel_of(j) / rel).pmax(0.0);
                 (j, pop.hoods[j].adults() as f64 * spared)
             })
             .filter(|(_, w)| *w > 0.0)
@@ -1480,12 +1481,12 @@ fn gravity_scale(world: &World) -> f64 {
         maxx = maxx.max(m.center.0);
         maxy = maxy.max(m.center.1);
     }
-    (maxx.saturating_sub(minx).max(maxy.saturating_sub(miny)) as f64 / 4.0).max(1.0)
+    (maxx.saturating_sub(minx).max(maxy.saturating_sub(miny)) as f64 / 4.0).pmax(1.0)
 }
 
 /// Room a vacancy offers movers (the gravity model's housing room).
 pub fn housing_room(vacancy: f64) -> f64 {
-    (vacancy + 0.01).max(0.002)
+    (vacancy + 0.01).pmax(0.002)
 }
 
 /// Spread arrivals across a municipality's neighbourhoods by adult count
@@ -1843,17 +1844,17 @@ impl Credit {
         w: &mandate_content::DeliveredWeights,
         local_homes: bool,
     ) {
-        self.jobs += w.jobs * d.jobs / e.labour_force.max(1.0);
+        self.jobs += w.jobs * d.jobs / e.labour_force.pmax(1.0);
         let homes = if local_homes {
             0.0
         } else {
-            w.homes * d.homes_per_year / e.housing.stock.max(1.0)
+            w.homes * d.homes_per_year / e.housing.stock.pmax(1.0)
         };
         // Tenants (the low and middle classes) keep what a cap holds back:
         // the rent held down as a share of their income.
         let rent = e.housing.rent * 12.0 * d.rent_held;
         for c in 0..2 {
-            self.by_class[c] += homes + w.income * rent / e.class_income[c].max(1.0);
+            self.by_class[c] += homes + w.income * rent / e.class_income[c].pmax(1.0);
         }
     }
 
@@ -1865,7 +1866,7 @@ impl Credit {
         stock: f64,
         w: &mandate_content::DeliveredWeights,
     ) {
-        let homes = w.homes * homes_per_year / stock.max(1.0);
+        let homes = w.homes * homes_per_year / stock.pmax(1.0);
         for c in 0..2 {
             self.by_class[c] += homes;
         }
@@ -1880,7 +1881,7 @@ impl Credit {
         price: f64,
     ) {
         for c in 0..CLASSES {
-            self.by_class[c] += w.income * d.paid[c] * price / e.class_income[c].max(1.0);
+            self.by_class[c] += w.income * d.paid[c] * price / e.class_income[c].pmax(1.0);
         }
         self.by_class[0] += w.income * d.low_income_share;
     }
@@ -1896,7 +1897,7 @@ pub fn delivered_credit(
     m: u32,
 ) -> (Credit, std::collections::BTreeMap<u32, Credit>) {
     let w = &r.content.opinion.experience.delivered;
-    let price = r.economy().national.price_level.max(0.01);
+    let price = r.economy().national.price_level.pmax(0.01);
     let mut town = Credit::default();
     let mut hoods: std::collections::BTreeMap<u32, Credit> = std::collections::BTreeMap::new();
     for p in policy

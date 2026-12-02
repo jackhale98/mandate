@@ -36,6 +36,7 @@ use crate::scheduler::{Effect, Outs};
 use crate::spine::{Cause, Causes, Link, Pressure, Process};
 use crate::world::{MunicipalityId, NeighborhoodId, PlaceId, SettlementClass, World};
 use mandate_content::{ContentBundle, ContentKey, IndustryDef, IndustryParams, PlantOpens};
+use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream, define_id, rng::keyed};
 use serde::{Deserialize, Serialize};
 
@@ -458,10 +459,10 @@ fn review_to_full_time(
     };
     let mut jobs_cut = 0;
     if cut > 0.0 && st.capacity > 0.0 {
-        let lost = st.jobs * (cut / st.capacity).min(1.0);
+        let lost = st.jobs * (cut / st.capacity).pmin(1.0);
         jobs_cut = whole(lost);
         st.jobs -= lost;
-        st.capacity = (st.capacity - cut).max(0.0);
+        st.capacity = (st.capacity - cut).pmax(0.0);
         plant.capacity -= cut;
     }
     plant.status = PlantStatus::Running;
@@ -525,9 +526,9 @@ fn shut(
     let jobs = jobs_of(plant, st);
     let (factor, _) = st.weakest();
     if st.capacity > 0.0 {
-        st.jobs -= st.jobs * (plant.capacity / st.capacity).min(1.0);
+        st.jobs -= st.jobs * (plant.capacity / st.capacity).pmin(1.0);
     }
-    st.capacity = (st.capacity - plant.capacity).max(st.small).max(0.0);
+    st.capacity = (st.capacity - plant.capacity).pmax(st.small).pmax(0.0);
     plant.status = PlantStatus::Closed {
         since: date,
         factor,
@@ -606,7 +607,7 @@ pub fn product_for(
             .industries
             .iter()
             .find(|s| s.k as usize == w)
-            .map_or(0.0, |s| s.jobs.max(s.capacity));
+            .map_or(0.0, |s| s.jobs.pmax(s.capacity));
         if jobs > 0.0 && best.is_none_or(|b| jobs > b.1) {
             best = Some((&x.id, jobs));
         }
@@ -781,7 +782,7 @@ pub fn place_all(
                 .normal(0.0, def.plants.margin_sd)
                 .clamp(-3.0 * def.plants.margin_sd, 3.0 * def.plants.margin_sd);
             let age = r.range_i64(def.plants.founded[0] as i64, def.plants.founded[1] as i64);
-            let size = (cap * share).min(p.max_town_share * town_jobs);
+            let size = (cap * share).pmin(p.max_town_share * town_jobs);
             if size < p.min_plant[class] {
                 continue;
             }
@@ -804,7 +805,7 @@ pub fn place_all(
                 .iter_mut()
                 .find(|s| s.k as usize == k)
             {
-                st.small = (st.small - size).max(0.0);
+                st.small = (st.small - size).pmax(0.0);
             }
             econ.plants.push(Plant {
                 id,
@@ -1052,8 +1053,8 @@ pub(super) fn invest(
         return;
     };
     let def = &content.industries[k];
-    let capacity = mu.prospect.min(p.max_town_share * town_jobs).max(1.0);
-    let left = (mu.prospect - capacity).max(0.0);
+    let capacity = mu.prospect.pmin(p.max_town_share * town_jobs).pmax(1.0);
+    let left = (mu.prospect - capacity).pmax(0.0);
     mu.prospect = 0.0;
     if !mu.industries.iter().any(|x| x.k as usize == k) {
         let productivity = mu
@@ -1145,7 +1146,7 @@ pub fn pool_share(
     let class = world.municipalities.get(m.index())?.class;
     let mu = econ.munis.get(m.index())?;
     let size = smallest_plant(&content.economy.industries, class);
-    (size > 0.0).then(|| mu.prospect.max(0.0) / size)
+    (size > 0.0).then(|| mu.prospect.pmax(0.0) / size)
 }
 
 /// A firm's investment brought forward to a town's waiting works
@@ -1169,7 +1170,7 @@ pub(super) fn bring_forward(
     let Some(class) = world.municipalities.get(town.index()).map(|x| x.class) else {
         return;
     };
-    let add = smallest_plant(&content.economy.industries, class) * share.min(1.0);
+    let add = smallest_plant(&content.economy.industries, class) * share.pmin(1.0);
     if let Some(mu) = econ.munis.get_mut(town.index()) {
         mu.prospect += add;
     }
@@ -1310,7 +1311,7 @@ pub fn facts(
         .flat_map(|i| i.plants.iter())
         .find(|p| p.plant == plant)
         .map_or(0, |p| p.jobs);
-    let total = mu.total_jobs().max(1.0);
+    let total = mu.total_jobs().pmax(1.0);
     let (factor, level) = match (pl.status, st) {
         (PlantStatus::Closed { factor, .. }, _) => (factor, 1.0),
         (_, Some(st)) => st.weakest(),

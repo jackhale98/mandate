@@ -15,6 +15,7 @@ use crate::state::State;
 use crate::world::NeighborhoodId;
 use mandate_content::{ContentBundle, EffectDef, RiderKind, Scope, VoteChoice};
 use mandate_core::Money;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 
 fn bad(msg: &str) -> EngineError {
@@ -209,7 +210,7 @@ fn apply_effect(
                 },
                 neighborhood: hood,
                 classes: classes.clone(),
-                delta: (acc / w.max(1.0)) as f32,
+                delta: (acc / w.pmax(1.0)) as f32,
             }
         }
         EffectDef::Awareness { scope, delta } => {
@@ -235,7 +236,7 @@ fn apply_effect(
                     Scope::Ward => "ward".into(),
                     Scope::Town => "town".into(),
                 },
-                delta: (acc / w.max(1.0)) as f32,
+                delta: (acc / w.pmax(1.0)) as f32,
             }
         }
         EffectDef::Money { amount } => {
@@ -243,7 +244,7 @@ fn apply_effect(
                 return skip("money");
             };
             let before = pl.money;
-            let after = (pl.money.units() as f64 + amount).max(0.0);
+            let after = (pl.money.units() as f64 + amount).pmax(0.0);
             pl.money = Money::from_units(after.round() as i64);
             Applied::Money {
                 amount: (pl.money - before).units() as f64,
@@ -276,7 +277,7 @@ fn apply_effect(
             if *delta >= 0.0 {
                 crate::politics::add_record(&mut state.politics, me, *delta as f32);
             } else if let Some(p) = state.politics.get_mut(me) {
-                p.record = (p.record + *delta as f32).max(0.0);
+                p.record = (p.record + *delta as f32).pmax(0.0);
             }
             let after = state.politics.get(me).map(|p| p.record).unwrap_or(0.0);
             Applied::Record {

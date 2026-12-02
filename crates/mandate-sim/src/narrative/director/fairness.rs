@@ -1,6 +1,7 @@
 //! Daily fairness warnings (DEC-006): the career's dangers.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 // --- Daily: fairness (DEC-006) ------------------------------------------------------------
 
@@ -11,8 +12,8 @@ pub fn track_dangers(r: &Reads<'_>) -> Vec<(&'static str, f32, bool, f64)> {
     };
     let f = &r.content.director.fairness;
     let t = &pl.tracks;
-    let low = |v: f32, warn: f64| ((warn - v as f64) / warn.max(1.0)).clamp(0.0, 1.0);
-    let high = |v: f32, warn: f64| ((v as f64 - warn) / (100.0 - warn).max(1.0)).clamp(0.0, 1.0);
+    let low = |v: f32, warn: f64| ((warn - v as f64) / warn.pmax(1.0)).clamp(0.0, 1.0);
+    let high = |v: f32, warn: f64| ((v as f64 - warn) / (100.0 - warn).pmax(1.0)).clamp(0.0, 1.0);
     vec![
         (
             "standing",

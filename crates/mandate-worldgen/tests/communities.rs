@@ -4,6 +4,7 @@
 //! neighbourhoods, with its own views and lower turnout) purely in content.
 
 use mandate_content::{ContentBundle, Source, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::Command;
 use mandate_sim::population::{
     AGE_BANDS, CLASSES, GROUPS, PopulationState, age_of, class_of, cohort_index, community_of,
@@ -168,7 +169,7 @@ fn a_first_nation_splits_cohorts_exactly_and_concentrates_in_rural_areas() {
                 w += c.count as f64;
             }
         }
-        acc / w.max(1.0)
+        acc / w.pmax(1.0)
     };
     assert!(
         turnout(nation) < turnout(general) - 0.05,

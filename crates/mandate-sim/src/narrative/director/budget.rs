@@ -1,6 +1,7 @@
 //! Budgets, the tension curve, relevance, tiers and cooldowns.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 // --- Weekly: the director ------------------------------------------------------------------
 
@@ -30,9 +31,9 @@ pub fn budget(d: &DirectorParams, p: Option<&StorytellerDef>) -> Budget {
 pub fn curve(d: &DirectorParams, x: f64) -> f64 {
     let t = &d.tension;
     if x <= t.peak_at {
-        t.start + (t.peak - t.start) * x / t.peak_at.max(1e-6)
+        t.start + (t.peak - t.start) * x / t.peak_at.pmax(1e-6)
     } else {
-        t.peak + (t.end - t.peak) * (x - t.peak_at) / (1.0 - t.peak_at).max(1e-6)
+        t.peak + (t.end - t.peak) * (x - t.peak_at) / (1.0 - t.peak_at).pmax(1e-6)
     }
 }
 
@@ -48,13 +49,13 @@ pub(super) fn world_tension(v: &View<'_>, chapter: Option<&Chapter>) -> f64 {
         .and_then(|c| c.crisis())
         .map(|c| c.severity as f64)
         .unwrap_or(0.0)
-        .max(super::arcs::heat(v));
+        .pmax(super::arcs::heat(v));
     let race = if v.campaigning() {
         0.5 + 0.5 * chapter.map(|c| c.progress(v.date())).unwrap_or(0.0)
     } else {
         0.0
     };
-    let danger = track_dangers(v.r).iter().map(|x| x.3).fold(0.0, f64::max);
+    let danger = track_dangers(v.r).iter().map(|x| x.3).fold(0.0, f64::pmax);
     t.crisis_weight * crisis + t.race_weight * race + t.danger_weight * danger
 }
 
@@ -66,7 +67,7 @@ pub(super) fn pending_load(n: &NarrativeState) -> f64 {
             Weight::Minor => 0.2,
         })
         .sum::<f64>()
-        .min(1.0)
+        .pmin(1.0)
 }
 
 fn jitter(seed: u64, date: SimDate, key: &str, cast: &[CastEntry]) -> f64 {
@@ -166,8 +167,8 @@ pub enum Tier {
 /// `max(floor, cooldown) × growth^(uses − 1)` days.
 pub fn cooldown_days(d: &DirectorParams, cooldown: u32, uses: u16) -> u32 {
     let base = cooldown.max(d.cooldown_floor_days) as f64;
-    let grow = mandate_core::math::pow(d.cooldown_growth.max(1.0), uses.saturating_sub(1) as f64);
-    (base * grow).round().min(36_500.0) as u32
+    let grow = mandate_core::math::pow(d.cooldown_growth.pmax(1.0), uses.saturating_sub(1) as f64);
+    (base * grow).round().pmin(36_500.0) as u32
 }
 
 #[cfg(test)]

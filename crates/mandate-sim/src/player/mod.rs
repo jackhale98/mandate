@@ -12,6 +12,7 @@ use crate::politics::PoliticianId;
 use crate::population::CLASSES;
 use crate::scheduler::{Outs, Reads};
 use crate::world::{ConstituencyId, MunicipalityId};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use mandate_core::{Money, SimDate};
 use serde::{Deserialize, Serialize};
@@ -162,10 +163,10 @@ pub fn effects(pl: &mut PlayerState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 t.standing = (t.standing + standing).clamp(0.0, 100.0);
                 t.viability = (t.viability + viability).clamp(0.0, 100.0);
                 if let Some(f) = legal_floor {
-                    t.legal_jeopardy = t.legal_jeopardy.max(f).min(100.0);
+                    t.legal_jeopardy = t.legal_jeopardy.pmax(f).pmin(100.0);
                 }
                 if money != 0.0 {
-                    let m = (pl.money.units() as f64 + money).max(0.0);
+                    let m = (pl.money.units() as f64 + money).pmax(0.0);
                     pl.money = Money::from_units(m.round() as i64);
                 }
             }
@@ -180,12 +181,12 @@ pub fn effects(pl: &mut PlayerState, r: &Reads<'_>, out: &mut Outs<'_>) {
                     Sentence::Fine { amount } | Sentence::Removed { amount } => amount,
                     _ => 0.0,
                 };
-                let m = (pl.money.units() as f64 - fine).max(0.0);
+                let m = (pl.money.units() as f64 - fine).pmax(0.0);
                 pl.money = Money::from_units(m.round() as i64);
-                pl.tracks.standing = (pl.tracks.standing - j.fine_standing as f32).max(0.0);
+                pl.tracks.standing = (pl.tracks.standing - j.fine_standing as f32).pmax(0.0);
                 if !matches!(sentence, Sentence::Fine { .. }) {
                     pl.tracks.viability =
-                        (pl.tracks.viability - j.removal_viability as f32).max(0.0);
+                        (pl.tracks.viability - j.removal_viability as f32).pmax(0.0);
                     pl.filing = None;
                 }
                 let years = sentence.prison_years();
@@ -233,9 +234,9 @@ pub fn effects(pl: &mut PlayerState, r: &Reads<'_>, out: &mut Outs<'_>) {
         && until <= r.date
     {
         pl.status = RunStatus::Active;
-        pl.tracks.standing = pl.tracks.standing.min(j.release_standing as f32);
-        pl.tracks.viability = pl.tracks.viability.min(j.release_viability as f32);
-        pl.tracks.legal_jeopardy = pl.tracks.legal_jeopardy.min(30.0);
+        pl.tracks.standing = pl.tracks.standing.pmin(j.release_standing as f32);
+        pl.tracks.viability = pl.tracks.viability.pmin(j.release_viability as f32);
+        pl.tracks.legal_jeopardy = pl.tracks.legal_jeopardy.pmin(30.0);
         // The term ran out (the log links the release to the sentence).
         let ev = out.events.record(
             r.date,
@@ -322,11 +323,11 @@ pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         0.0,
         100.0,
     ) as f32;
-    pl.tracks.health = (pl.tracks.health + k.health_recovery as f32).min(100.0);
+    pl.tracks.health = (pl.tracks.health + k.health_recovery as f32).pmin(100.0);
     // Legal Jeopardy eases while no case is open (a case holds its floor).
     if r.justice().open_against(pl.politician).next().is_none() {
         pl.tracks.legal_jeopardy =
-            (pl.tracks.legal_jeopardy - r.content.justice.track_decay as f32).max(0.0);
+            (pl.tracks.legal_jeopardy - r.content.justice.track_decay as f32).pmax(0.0);
     }
     // The party notices a passenger, and rewards a worker (DEC-076).
     let record = r
@@ -366,7 +367,7 @@ pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 .iter()
                 .filter(|c| c.politician != pl.politician)
                 .map(|c| c.share as f64)
-                .fold(0.0, f64::max);
+                .fold(0.0, f64::pmax);
             let margin = mine - best_other;
             if res.winner == pl.politician {
                 pl.mandate = clamp(
@@ -382,7 +383,7 @@ pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 pl.tracks.viability = clamp(
                     pl.tracks.viability as f64
                         + k.loss_viability
-                        + k.loss_viability_per_margin * margin.max(-0.5),
+                        + k.loss_viability_per_margin * margin.pmax(-0.5),
                     0.0,
                     100.0,
                 ) as f32;
