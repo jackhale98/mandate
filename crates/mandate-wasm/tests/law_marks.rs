@@ -283,8 +283,7 @@ fn a_homes_programme_with_an_area_builds_there_and_shows_there() {
         &[("units", 300.0)],
         Some(here),
     );
-    assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_HOMES)
-        .is_some()));
+    assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_HOMES).is_some()));
     let started = public_starts(&e);
     assert!(started[&here.0] > 0.0, "{started:?}");
     assert!(

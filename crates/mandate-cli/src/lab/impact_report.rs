@@ -489,7 +489,11 @@ impl Reading {
             gov_approval: r3(town.gov_approval),
             hood_approval,
             player_approval: r3(player_approval),
-            hood_homes: h.hoods.iter().map(|x| (x.hood.0, x.stock.round())).collect(),
+            hood_homes: h
+                .hoods
+                .iter()
+                .map(|x| (x.hood.0, x.stock.round()))
+                .collect(),
             hood_vacancy: h.hoods.iter().map(|x| (x.hood.0, r3(x.vacancy))).collect(),
             power,
             laws_in_force,

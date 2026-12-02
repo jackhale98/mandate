@@ -956,7 +956,7 @@ fn apportion(total: u64, weights: &[f64], origin: usize, shares: &mut [u64]) -> 
 fn hood_shares(share: u64, w: &[f64], k: usize) -> Vec<u64> {
     let mut out = vec![0u64; w.len()];
     if !w.is_empty() {
-        apportion(share, &w, k % w.len(), &mut out);
+        apportion(share, w, k % w.len(), &mut out);
     }
     out
 }
@@ -1859,7 +1859,12 @@ impl Credit {
 
     /// Homes a programme with an `area` builds in one neighbourhood a year,
     /// over its homes (DEC-116), felt by its low and middle classes.
-    fn add_local_homes(&mut self, homes_per_year: f64, stock: f64, w: &mandate_content::DeliveredWeights) {
+    fn add_local_homes(
+        &mut self,
+        homes_per_year: f64,
+        stock: f64,
+        w: &mandate_content::DeliveredWeights,
+    ) {
         let homes = w.homes * homes_per_year / stock.max(1.0);
         for c in 0..2 {
             self.by_class[c] += homes;

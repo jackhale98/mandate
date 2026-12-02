@@ -463,7 +463,9 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
         l.suburb,
         l.rural,
     ];
-    if land.iter().any(|v| !(v.is_finite() && (0.0..=10.0).contains(v)))
+    if land
+        .iter()
+        .any(|v| !(v.is_finite() && (0.0..=10.0).contains(v)))
         || land.iter().all(|v| *v <= 0.0)
     {
         issues.push(Issue::error(

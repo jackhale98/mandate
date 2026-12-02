@@ -1087,16 +1087,43 @@ fn every_variant_evaluates_in_a_synthetic_state() {
                 x.vacancy = 0.123;
             });
             let town_vac = w4.e.state().economy.munis[town.index()].housing.vacancy;
-            let (ok, a) = held(&w4.e, r#"{ "type": "housing", "slot": "hood" }"#, Some(&run), None);
+            let (ok, a) = held(
+                &w4.e,
+                r#"{ "type": "housing", "slot": "hood" }"#,
+                Some(&run),
+                None,
+            );
             assert!(ok && a["vacancy"] == "12.3", "{a:?}");
             assert!(
-                held(&w4.e, r#"{ "type": "housing", "slot": "hood", "min_vacancy": 0.12 }"#, Some(&run), None).0
+                held(
+                    &w4.e,
+                    r#"{ "type": "housing", "slot": "hood", "min_vacancy": 0.12 }"#,
+                    Some(&run),
+                    None
+                )
+                .0
             );
             let (ok, a) = held(&w4.e, r#"{ "type": "housing" }"#, Some(&run), None);
             let v: f64 = a["vacancy"].parse().unwrap();
             assert!(ok && (v - town_vac * 100.0).abs() < 0.051, "{a:?}");
-            assert!(!held(&w4.e, r#"{ "type": "housing", "slot": "nowhere" }"#, Some(&run), None).0);
-            assert!(!held(&w4.e, r#"{ "type": "housing", "slot": "hood" }"#, None, None).0);
+            assert!(
+                !held(
+                    &w4.e,
+                    r#"{ "type": "housing", "slot": "nowhere" }"#,
+                    Some(&run),
+                    None
+                )
+                .0
+            );
+            assert!(
+                !held(
+                    &w4.e,
+                    r#"{ "type": "housing", "slot": "hood" }"#,
+                    None,
+                    None
+                )
+                .0
+            );
         }
         for s in [
             r#"{ "type": "arc_mark", "mark": "seen" }"#,

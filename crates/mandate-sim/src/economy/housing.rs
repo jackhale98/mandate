@@ -473,13 +473,8 @@ fn build(
     let town_units = (rules.public_units_per_year - area_units).max(0.0);
     let wsum: f64 = want.iter().sum();
     for (i, x) in h.hoods.iter_mut().enumerate() {
-        x.public_share = if wsum > 0.0 {
-            want[i] / wsum
-        } else {
-            share[i]
-        };
-        let public =
-            (town_units * x.public_share + local(i).public_units_per_year.max(0.0)) / 12.0;
+        x.public_share = if wsum > 0.0 { want[i] / wsum } else { share[i] };
+        let public = (town_units * x.public_share + local(i).public_units_per_year.max(0.0)) / 12.0;
         let starts = private[i] + public;
         x.pipeline.push(starts);
         x.last_starts = starts;
@@ -774,7 +769,11 @@ mod tests {
             step(&mut h, neutral, e.inflation_target, pl, &e, &rules);
             let n = households(adults.iter().sum(), h.rent, income * pl, &e.housing);
             place_households(&mut h, n, &adults);
-            assert!((starts_index(&h) - 1.0).abs() < 0.02, "{}", starts_index(&h));
+            assert!(
+                (starts_index(&h) - 1.0).abs() < 0.02,
+                "{}",
+                starts_index(&h)
+            );
         }
         for x in &h.hoods {
             assert!((x.vacancy - e.target_vacancy).abs() < 0.003, "{x:?}");
@@ -805,14 +804,29 @@ mod tests {
         run(&mut c, &e, income, &control, 48);
         let grew = |h: &Housing, i: usize| h.hoods[i].stock / start.hoods[i].stock - 1.0;
         // The area's neighbourhood (the smallest) against the others.
-        assert!(grew(&a, 2) > grew(&a, 0) + 0.02, "{} vs {}", grew(&a, 2), grew(&a, 0));
+        assert!(
+            grew(&a, 2) > grew(&a, 0) + 0.02,
+            "{} vs {}",
+            grew(&a, 2),
+            grew(&a, 0)
+        );
         assert!(grew(&a, 2) > grew(&a, 1) + 0.02);
         assert!(a.hoods[2].vacancy > a.hoods[0].vacancy + 0.01, "{a:?}");
         // Against the control: more homes there, less pressure there, the
         // town's total about the same.
-        assert!(grew(&a, 2) > grew(&c, 2) + 0.02, "{} vs {}", grew(&a, 2), grew(&c, 2));
+        assert!(
+            grew(&a, 2) > grew(&c, 2) + 0.02,
+            "{} vs {}",
+            grew(&a, 2),
+            grew(&c, 2)
+        );
         assert!(a.hoods[2].vacancy > c.hoods[2].vacancy + 0.01);
-        assert!((a.stock / c.stock - 1.0).abs() < 0.01, "{} vs {}", a.stock, c.stock);
+        assert!(
+            (a.stock / c.stock - 1.0).abs() < 0.01,
+            "{} vs {}",
+            a.stock,
+            c.stock
+        );
         // Its homes were public starts there, none elsewhere.
         assert!(a.hoods[2].public_starts > 0.0);
         assert_eq!(a.hoods[0].public_starts, 0.0);
@@ -873,7 +887,13 @@ mod tests {
         let neutral = e.neutral_real_rate + e.inflation_target;
         step(&mut h, neutral, 0.0, 1.0, &e, &rules);
         let rate = |i: usize| h.hoods[i].last_starts / h.hoods[i].stock;
-        assert!(rate(2) > rate(1) && rate(1) > rate(0), "{} {} {}", rate(0), rate(1), rate(2));
+        assert!(
+            rate(2) > rate(1) && rate(1) > rate(0),
+            "{} {} {}",
+            rate(0),
+            rate(1),
+            rate(2)
+        );
     }
 
     /// A strike's damage falls where it hit (by the relative hit), and
@@ -888,6 +908,11 @@ mod tests {
         assert!((h.hoods[1].stock / before[1] - 0.7).abs() < 1e-9);
         let (mut g, _) = split_start(&e);
         damage(&mut g, 0.1, &[]);
-        assert!(g.hoods.iter().zip(&before).all(|(x, b)| (x.stock / b - 0.9).abs() < 1e-9));
+        assert!(
+            g.hoods
+                .iter()
+                .zip(&before)
+                .all(|(x, b)| (x.stock / b - 0.9).abs() < 1e-9)
+        );
     }
 }

@@ -270,7 +270,11 @@ fn housing_holds(
             let Some(hood) = world.neighborhoods.get(i) else {
                 continue;
             };
-            let Some(h) = econ.munis.get(hood.municipality.index()).map(|x| &x.housing) else {
+            let Some(h) = econ
+                .munis
+                .get(hood.municipality.index())
+                .map(|x| &x.housing)
+            else {
                 continue;
             };
             // A town not split yet: its own figures stand for the area's.

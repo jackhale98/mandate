@@ -466,7 +466,11 @@ fn local_rules(
                     .neighborhoods
                     .get(h.index())
                     .map_or(1.0, |n| housing::land_of(&content.economy.housing, n.kind)),
-                starts_multiplier: mods.hood_starts_multiplier.get(&h.0).copied().unwrap_or(1.0),
+                starts_multiplier: mods
+                    .hood_starts_multiplier
+                    .get(&h.0)
+                    .copied()
+                    .unwrap_or(1.0),
                 public_units_per_year: mods.hood_housing_units.get(&h.0).copied().unwrap_or(0.0),
             })
             .collect()
@@ -908,8 +912,10 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let local = local_rules(world, content, &mods, m);
         // A town not yet split by neighbourhood (a save from before the
         // split), or whose neighbourhoods changed: split it now.
-        if !housing::split_matches(&econ.munis[m].housing, &world.municipalities[m].neighborhoods)
-        {
+        if !housing::split_matches(
+            &econ.munis[m].housing,
+            &world.municipalities[m].neighborhoods,
+        ) {
             split_housing(&mut econ.munis[m].housing, world, pop, m);
         }
         let lf: f64 = pop

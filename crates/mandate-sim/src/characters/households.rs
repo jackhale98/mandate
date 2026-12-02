@@ -508,7 +508,10 @@ pub fn household(
     // before the split), the same doors as it rises.
     let vacancy = econ
         .map(|e| {
-            let v = e.housing.hood(hood).map_or(e.housing.vacancy, |x| x.vacancy);
+            let v = e
+                .housing
+                .hood(hood)
+                .map_or(e.housing.vacancy, |x| x.vacancy);
             clamp(v, 0.0, 0.6)
         })
         .unwrap_or(0.0);
