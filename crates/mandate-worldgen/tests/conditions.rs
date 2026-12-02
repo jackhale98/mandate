@@ -158,6 +158,7 @@ fn world() -> World {
             context: "favour-bill".into(),
             subject: None,
             since: date,
+            called: None,
         });
         // The player holds the town's executive office (its powers are the
         // constitution's).

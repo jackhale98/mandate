@@ -176,6 +176,21 @@ pub enum Effect {
         debtor: crate::characters::CharacterId,
         creditor: crate::characters::CharacterId,
     },
+    /// A person brings a measure of their own before the body of a
+    /// jurisdiction (policy applies, `policy::tabled`): the one their values
+    /// lean for most among those a yes would cost the player, sponsored by
+    /// them or by the member they think most of. Nothing if none would.
+    Table {
+        person: crate::characters::CharacterId,
+        at: crate::world::Jurisdiction,
+    },
+    /// The favour `debtor` owes `creditor` is called in on a bill before
+    /// the body (politics applies): a yes on it repays the favour.
+    CallIn {
+        debtor: crate::characters::CharacterId,
+        creditor: crate::characters::CharacterId,
+        bill: u32,
+    },
     /// Approval of the player in an area (population applies), × room, by
     /// income class (empty: all) and by community (registry indices;
     /// empty: all).

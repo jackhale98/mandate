@@ -1146,15 +1146,33 @@ pub fn held(
 /// Whether a template's stagger is over at `at` (`stagger_days`): on the
 /// first day its `raise` is found holding, the day it may be raised is
 /// drawn, keyed on the world, the template, the jurisdiction and that day.
+///
+/// An opportunity (`ArcDef::opportunity`, STAGED_ARCS §3 power 3) is never
+/// raised by the weekly step: it waits with no day of its own
+/// ([`super::ArcWait::ROOM`]) until the director has room for it, a quiet
+/// place ([`quiet`]), for as long as its `raise` holds.
 fn waited(a: &mut ArcsState, v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> bool {
+    let found = a
+        .waiting
+        .binary_search_by(|w| (w.template.as_str(), w.at).cmp(&(def.id.as_str(), at)));
+    if def.opportunity {
+        if let Err(i) = found {
+            a.waiting.insert(
+                i,
+                super::ArcWait {
+                    template: def.id.clone(),
+                    at,
+                    until: super::ArcWait::ROOM,
+                },
+            );
+        }
+        return false;
+    }
     let Some([lo, hi]) = def.stagger_days else {
         return true;
     };
     let today = v.date();
-    match a
-        .waiting
-        .binary_search_by(|w| (w.template.as_str(), w.at).cmp(&(def.id.as_str(), at)))
-    {
+    match found {
         Ok(i) => a.waiting[i].until <= today,
         Err(i) => {
             let days = mandate_core::rng::keyed(
@@ -1196,7 +1214,9 @@ fn unwait(a: &mut ArcsState, at: Jurisdiction, template: &str) {
 /// now, if one may be: the heat it would open at × its novelty there (a
 /// kind none of the last three runs there was about first, as the draft's
 /// variety). Nothing waits, nothing is raised: no story is made up, and
-/// every rule but the stagger still holds.
+/// every rule but the stagger still holds. An opportunity waiting there
+/// (STAGED_ARCS §3 power 3) arrives only this way: the director's room
+/// for it is a quiet place (logged `arc_opportunity`).
 fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) {
     let content = v.content();
     let turns = u32::from(content.director.quiet_arc_turns);
@@ -1257,7 +1277,14 @@ fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) 
     out.events.record(
         today,
         EventKind::DirectorIntervention {
-            lever: "arc_quiet".into(),
+            // An opportunity's arrival is the director's power 3; a
+            // stagger cut short, the quiet rule.
+            lever: if def.opportunity {
+                "arc_opportunity"
+            } else {
+                "arc_quiet"
+            }
+            .into(),
             municipality: at.municipality().map(|m| m.0).or(v.town()).unwrap_or(0),
         },
         Cause::Process(Process::Director),

@@ -395,6 +395,7 @@ fn every_picked_line_renders() {
                             context: "favour-bill".into(),
                             subject,
                             since: date,
+                            called: None,
                         });
                     }
                 });

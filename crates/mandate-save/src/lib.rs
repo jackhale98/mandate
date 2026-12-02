@@ -63,7 +63,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v41: audit fixes 4 and 7: each office counts the consecutive terms its
 /// holder's party has won (`OfficeHolder::party_terms`, time for a
 /// change); cohort trust moves (no change of shape).
-pub const SAVE_FORMAT_VERSION: u16 = 41;
+/// v42: story gaps: a favour called in on a bill (`Favour::called`,
+/// absent while none is) and the request `call_in`; opportunity arcs wait
+/// for a quiet place (`ArcsState::waiting`, no change of shape).
+pub const SAVE_FORMAT_VERSION: u16 = 42;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -335,6 +338,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Audit fixes 4 and 7: an office's party terms are new (0 in an
         // older save: read as a first term until the next election).
         (40, party_terms),
+        // Story gaps: a favour's call on a bill is new and optional (none
+        // is called in an older save; a run in its turn names the bill
+        // again only if it re-enters it). Renumber only this key if
+        // another bump merges first.
+        (41, favour_calls),
     ];
     let mut value = value;
     let mut v = from;
@@ -1210,6 +1218,12 @@ fn arc_waits(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// v40 → v41 (audit fixes 4 and 7): nothing to carry;
 /// `OfficeHolder::party_terms` defaults to 0, read as a first term.
 fn party_terms(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v41 → v42 (story gaps): nothing to carry; `Favour::called` defaults to
+/// none.
+fn favour_calls(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

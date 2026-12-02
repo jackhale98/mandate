@@ -147,6 +147,24 @@ fn approval(r: &Reads<'_>, area: Area) -> f64 {
     if n > 0.0 { acc / n } else { 0.0 }
 }
 
+/// An area's streets (the upkeep domain): the mean condition of its
+/// districts that are kept (1 where none is), and the faults open there.
+fn kept(r: &Reads<'_>, area: Area) -> (f64, i64) {
+    let Some(u) = r.upkeep() else {
+        return (1.0, 0);
+    };
+    let (mut acc, mut n, mut open) = (0.0, 0.0, 0i64);
+    for h in area.hoods(r.world) {
+        let id = NeighborhoodId(h as u32);
+        if let Some(c) = u.condition(id) {
+            acc += f64::from(c);
+            n += 1.0;
+        }
+        open += u.in_hood(id).filter(|f| !f.fixed()).count() as i64;
+    }
+    (if n > 0.0 { acc / n } else { 1.0 }, open)
+}
+
 /// A person's town (a named person's home, a politician's).
 fn town_of(v: &View<'_>, id: CharacterId) -> Option<u32> {
     v.town_of(id)
@@ -408,6 +426,15 @@ fn candidates(
                             (-worst, -(away(r, a).0 as i64), -exposure, a)
                         }
                         AreaPick::LeastPleased => ((approval(r, a) * 1e6) as i64, 0, 0, a),
+                        AreaPick::WorstKept => {
+                            let (condition, open) = kept(r, a);
+                            (
+                                (condition * 1e6) as i64,
+                                -open,
+                                (approval(r, a) * 1e6) as i64,
+                                a,
+                            )
+                        }
                     };
                     (away_from, x, y, z, a)
                 })

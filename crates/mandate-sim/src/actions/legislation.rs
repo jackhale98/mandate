@@ -319,6 +319,54 @@ pub(crate) fn declare_vote(
             Vote::Abstain => {}
         }
     }
+    // A favour called in on this bill by someone who did not sponsor it
+    // (the favour's turn: a bill they took up): a yes repays it, a no
+    // breaks it. The sponsor's own was answered above.
+    if let Some(me) = me {
+        let sponsor_char = sponsor
+            .and_then(|s| state.politics.get(s))
+            .map(|s| s.character);
+        for creditor in characters::called_on(&state.politics, me, *policy) {
+            if Some(creditor) == sponsor_char {
+                continue;
+            }
+            let pol = &mut state.politics;
+            match vote {
+                Vote::Yes => {
+                    if let Some(f) = characters::repay(pol, me, creditor) {
+                        characters::remember(
+                            pol,
+                            content,
+                            date,
+                            creditor,
+                            me,
+                            MemoryKind::KeptPromise,
+                            f.subject.or(subject),
+                            None,
+                        );
+                        if let Some(p) = characters::profile(pol, &state.world, creditor) {
+                            res.args
+                                .entry("repaid".into())
+                                .or_insert_with(|| p.full_name());
+                        }
+                    }
+                }
+                Vote::No => {
+                    characters::remember(
+                        pol,
+                        content,
+                        date,
+                        creditor,
+                        me,
+                        MemoryKind::BrokePromise,
+                        subject,
+                        Some(-fx.sponsor_no_owed),
+                    );
+                }
+                Vote::Abstain => {}
+            }
+        }
+    }
     // Breaking with the party line is noticed by party colleagues.
     if line != 0
         && *vote != Vote::Abstain

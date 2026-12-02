@@ -314,8 +314,15 @@ pub struct ArcCooldown {
 pub struct ArcWait {
     pub template: ContentKey,
     pub at: Jurisdiction,
-    /// The day the run may be raised.
+    /// The day the run may be raised; [`ArcWait::ROOM`] for an
+    /// opportunity, which waits for a quiet place.
     pub until: SimDate,
+}
+
+impl ArcWait {
+    /// An opportunity's wait (STAGED_ARCS §3 power 3): no day of its own;
+    /// only a quiet place raises it.
+    pub const ROOM: SimDate = SimDate(u32::MAX);
 }
 
 /// The arcs domain's state (`State.arcs`; save v27).

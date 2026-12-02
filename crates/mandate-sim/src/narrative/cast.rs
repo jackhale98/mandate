@@ -362,9 +362,13 @@ pub fn candidates(
         Cast::Bill {
             sponsor,
             sponsored_by,
+            called_by,
         } => {
             let player_pol = v.player().map(|p| p.politician);
             let by = sponsored_by
+                .as_deref()
+                .and_then(|r| super::person_of(so_far, r));
+            let caller = called_by
                 .as_deref()
                 .and_then(|r| super::person_of(so_far, r));
             let mut bills: Vec<&PolicyInstance> =
@@ -382,6 +386,14 @@ pub fn candidates(
                                 p.sponsor
                                     .and_then(|s| v.pol.get(s))
                                     .is_some_and(|s| s.character == c)
+                            })
+                    })
+                    .filter(|p| {
+                        called_by.is_none()
+                            || caller.zip(me).is_some_and(|(c, me)| {
+                                v.pol.characters.favours.iter().any(|f| {
+                                    f.debtor == me && f.creditor == c && f.called == Some(p.id.0)
+                                })
                             })
                     })
                     .collect();

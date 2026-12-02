@@ -313,6 +313,11 @@ pub enum Cast {
         /// Sponsored by the person cast in this role.
         #[serde(default)]
         sponsored_by: Option<String>,
+        /// One on which the person cast in this role has called in a
+        /// favour the player owes them (the favour's turn): theirs, or
+        /// one they took up.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        called_by: Option<String>,
     },
     /// The sponsor of the bill cast in `role`.
     SponsorOf { role: String },
@@ -1273,6 +1278,9 @@ pub(crate) fn check_roles<'a>(
             Cast::Bill {
                 sponsored_by: Some(s),
                 ..
+            }
+            | Cast::Bill {
+                called_by: Some(s), ..
             }
             | Cast::SponsorOf { role: s } => {
                 if !seen.contains(&s.as_str()) {
