@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openPocket, pocketMenu } from "./pocket";
+import { seedFor } from "./seeds";
 
 // M5c: the director spotlights a dilemma (DEC-077 §4). It is listed in the
 // pocket with a badge, opened from there, answered (each option shows its
@@ -10,7 +11,7 @@ test("a dilemma is opened from the pocket, answered, and explained", async ({
 }) => {
   test.setTimeout(120_000);
   await page.goto("./");
-  await page.getByPlaceholder("e.g. 20260").fill("777");
+  await page.getByPlaceholder("e.g. 20260").fill(seedFor("decision_waits_early"));
   await page.getByText("Small", { exact: true }).click();
   await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });

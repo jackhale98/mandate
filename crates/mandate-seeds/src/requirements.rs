@@ -176,6 +176,16 @@ pub const ALL: &[Requirement] = &[
         holds: works_site_at_home_early,
     },
     Requirement {
+        name: "budget_round_positions_on_turn_ten",
+        needs: BUDGET_ROUND_NEEDS,
+        holds: budget_round_positions_on_turn_ten,
+    },
+    Requirement {
+        name: "decision_waits_early",
+        needs: DECISION_NEEDS,
+        holds: decision_waits_early,
+    },
+    Requirement {
         name: "fiscal_arc_early",
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
@@ -334,7 +344,7 @@ fn grants_law_mark_at_home_early(seed: u64) -> bool {
 /// a flood wall approved in the player's town, and then its building begun.
 pub const WORKS_SITE_TURNS: usize = 12;
 pub const WORKS_BUILT_TURNS: usize = 40;
-const WORKS_SITE_NEEDS: &str = "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns";
+const WORKS_SITE_NEEDS: &str = "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over";
 
 /// The stage of a flood wall's site in a neighbourhood's view, if any.
 pub fn bank_works_stage(h: &mandate_protocol::TownHoodStateView) -> Option<String> {
@@ -353,7 +363,9 @@ pub fn bank_works_turns(seed: u64, turns: usize) -> (Option<usize>, Option<usize
     let id = town(&e).0;
     let (mut seen, mut built) = (None, None);
     for t in 1..=turns {
-        if !end_turn(&mut e) {
+        // The player's act over (an election lost, say), the game shows its
+        // epilogue and plays no further turn.
+        if e.state().act.over() || !end_turn(&mut e) {
             break;
         }
         let Some(v) = mandate_protocol::town::town_state_view(&e, id) else {
@@ -376,6 +388,89 @@ pub fn bank_works_turns(seed: u64, turns: usize) -> (Option<usize>, Option<usize
         }
     }
     (seen, built)
+}
+
+/// The budget round's positions on the run the pocket budget and the arc
+/// sheet specs play (`web/e2e/pocket-budget.spec.ts`, `arcs.spec.ts`).
+const BUDGET_ROUND_NEEDS: &str = "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)";
+
+fn budget_round_positions_on_turn_ten(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    for _ in 0..9 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    let at = Jurisdiction::town(town(&e));
+    let Some(id) = e
+        .state()
+        .arcs
+        .runs
+        .iter()
+        .filter(|r| r.template == "arc.budget_round" && r.at == at)
+        .map(|r| r.id.0)
+        .next_back()
+    else {
+        return false;
+    };
+    let Some(v) = mandate_protocol::arc_view(&e, id) else {
+        return false;
+    };
+    let visit = v
+        .beats
+        .iter()
+        .any(|b| b.kind == "visit" && b.available && b.verb.is_some());
+    let talk = v
+        .beats
+        .iter()
+        .any(|b| b.kind == "talk" && b.topic.is_some());
+    if !(visit && talk) || !end_turn(&mut e) {
+        return false;
+    }
+    let Some(v) = mandate_protocol::arc_view(&e, id) else {
+        return false;
+    };
+    let offered = v.beats.iter().filter_map(|b| b.ask).any(|a| {
+        e.state()
+            .asks
+            .get(mandate_sim::asks::AskId(a))
+            .is_some_and(|x| x.offered())
+    });
+    let decision = v.beats.iter().any(|b| b.kind == "decision");
+    let needs = mandate_protocol::needs_you(&e);
+    offered
+        && decision
+        && needs
+            .iter()
+            .any(|n| n.kind == mandate_protocol::NeedKind::AskOffer)
+        && needs
+            .iter()
+            .any(|n| n.kind == mandate_protocol::NeedKind::Decision)
+}
+
+/// Turns the decisions spec (`web/e2e/decisions.spec.ts`) ends at most.
+pub const DECISION_TURNS: usize = 10;
+const DECISION_NEEDS: &str = "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs";
+
+fn decision_waits_early(seed: u64) -> bool {
+    let mut e = small(seed);
+    for t in 0..=DECISION_TURNS {
+        if t > 0 && !end_turn(&mut e) {
+            return false;
+        }
+        let waits = mandate_protocol::needs_you(&e)
+            .iter()
+            .any(|n| n.kind == mandate_protocol::NeedKind::Decision);
+        if waits {
+            return mandate_protocol::pending_decisions(&e)
+                .first()
+                .is_some_and(|d| d.options.iter().any(|o| !o.costs.is_empty()));
+        }
+    }
+    false
 }
 
 fn works_site_at_home_early(seed: u64) -> bool {

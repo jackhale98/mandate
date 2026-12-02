@@ -7,9 +7,17 @@
     "seed": 50,
     "needs": "a town-hall ask and one other are offered within the first four turns (small world)"
   },
+  "budget_round_positions_on_turn_ten": {
+    "seed": 102,
+    "needs": "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)"
+  },
   "councillor_and_regular_at_a_place": {
     "seed": 16,
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
+  },
+  "decision_waits_early": {
+    "seed": 778,
+    "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_paper_with_five_people": {
     "seed": 38,
@@ -120,8 +128,8 @@
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
   },
   "works_site_at_home_early": {
-    "seed": 455,
-    "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns"
+    "seed": 86,
+    "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over"
   },
   "worries_noted_at_a_place": {
     "seed": 7321,

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { playTo, startRun } from "./midrun";
+import { seedFor } from "./seeds";
 import { openPocket, openRow, pocketMenu } from "./pocket";
 
 // The arc sheet (STAGED_ARCS A3; DEC-113 §3.9): every kind of beat the player
@@ -29,8 +30,8 @@ async function arcSheet(page: Page) {
 test("every beat kind is taken from the arc's sheet, without walking or the map", async ({ page }) => {
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  // 4242 until audit fixes 4 and 7 (2026-12-02): its budget round now reaches its positions after turn 10.
-  await startRun(page, "4");
+  // A run whose budget round takes its positions on turn 10 (tests/seeds.json, `budget_round_positions_on_turn_ten`).
+  await startRun(page, seedFor("budget_round_positions_on_turn_ten"));
   await playTo(page, 9);
   const taken = new Set<string>();
   // The map is never opened on the way.

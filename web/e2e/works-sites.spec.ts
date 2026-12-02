@@ -66,10 +66,18 @@ const endTurn = async (page: Page) => {
   const before = await page.locator(".gamebar-date strong").textContent();
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
-  await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The night passes by itself. Nothing the turn opened is answered or dismissed: the world stays the idle one
   // the seed cache describes (a decision put off or an ask declined is a command, and the world moves on another way).
   await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 30_000 });
+  // Election night covers the street until it is read: closing it is the screen's own (the engine is not asked).
+  const night = page.getByRole("dialog", { name: "Election night" });
+  const end = page.getByRole("button", { name: "End turn" });
+  await expect(end.or(night).first()).toBeVisible({ timeout: 30_000 });
+  if (await night.isVisible().catch(() => false)) {
+    await night.getByRole("button", { name: "Continue" }).last().click();
+    await expect(night).toHaveCount(0, { timeout: 10_000 });
+  }
+  await expect(end).toBeEnabled({ timeout: 30_000 });
 };
 
 /** The flood wall the state reports (its stage), and the site the street laid for it, once the street has caught up. */
