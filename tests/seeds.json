@@ -11,6 +11,10 @@
     "seed": 16,
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
   },
+  "draft_paper_with_five_people": {
+    "seed": 15,
+    "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
+  },
   "executive_post_open_to_file_for": {
     "seed": 1,
     "needs": "the town's executive post is open, not held by the player, and fileable"

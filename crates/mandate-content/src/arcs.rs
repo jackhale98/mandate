@@ -50,6 +50,12 @@ pub const COMMON_ARGS: [&str; 8] = [
     "clock_month",
 ];
 
+/// The suffix of an optional role's presence argument: `$<role>_cast` is
+/// `yes` when the role is cast and `no` when it is not, so a line can name
+/// an optional person when there is one and fall back when there is not
+/// (a Fluent select on it). Given for optional roles only.
+pub const PRESENCE_SUFFIX: &str = "_cast";
+
 /// An arc template.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -2035,11 +2041,15 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             }
         }
 
-        // What the text may use: the cast, the common arguments, the facts'.
+        // What the text may use: the cast (and whether an optional role is,
+        // `<role>_cast`), the common arguments, the facts'.
         let mut provided: BTreeSet<String> = COMMON_ARGS.iter().map(|s| s.to_string()).collect();
         let mut role_words = BTreeSet::new();
         for r in &a.roles {
             provided.insert(r.id.clone());
+            if r.optional {
+                provided.insert(format!("{}{PRESENCE_SUFFIX}", r.id));
+            }
             if r.cast.kind() == RoleKind::Person {
                 role_words.insert(format!("{}_role", r.id));
             }

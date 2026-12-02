@@ -340,11 +340,14 @@ fn people_of(c: &[ArcCastEntry]) -> Vec<CastEntry> {
 }
 
 /// The arguments of an arc's lines: its cast by role (a person with their
-/// role word, `<role>_role_key`), where it runs (`place`), the player's
-/// home (`town`) and the given readings. An arc the player knows names its
-/// cast, as its stages' lines do wherever they are told.
+/// role word, `<role>_role_key`), whether each optional role of its
+/// template is cast (`<role>_cast`: `yes` or `no`), where it runs
+/// (`place`), the player's home (`town`) and the given readings. An arc the
+/// player knows names its cast, as its stages' lines do wherever they are
+/// told.
 pub(crate) fn text_args(
     engine: &Engine,
+    template: &str,
     c: &[ArcCastEntry],
     at: Jurisdiction,
     facts: Vec<(String, String)>,
@@ -355,6 +358,7 @@ pub(crate) fn text_args(
     for (role, name) in cast::names(&st.politics, &st.world, c) {
         args.insert(role, name);
     }
+    args.extend(cast::presence_of(engine.content(), template, c));
     for (k, v) in crate::narrative::cast_args(engine, &people_of(c)) {
         args.insert(k, v);
     }
@@ -366,14 +370,14 @@ fn run_args(engine: &Engine, run: &ArcRun, def: &ArcDef) -> BTreeMap<String, Str
     let facts = mandate_sim::condition::on_state(engine.state(), engine.content(), |v| {
         cast::facts(v, def, run)
     });
-    text_args(engine, &run.cast, run.at, facts)
+    text_args(engine, &run.template, &run.cast, run.at, facts)
 }
 
 /// A live run's arguments, looked up by its template (a scene's view).
 pub(crate) fn live_args(engine: &Engine, run: &ArcRun) -> BTreeMap<String, String> {
     match engine.content().arc(&run.template) {
         Some(def) => run_args(engine, run, def),
-        None => text_args(engine, &run.cast, run.at, Vec::new()),
+        None => text_args(engine, &run.template, &run.cast, run.at, Vec::new()),
     }
 }
 
@@ -813,7 +817,7 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
         return None;
     }
     let mut v = blank(id.0, lv);
-    let args = text_args(engine, &past.cast, past.at, Vec::new());
+    let args = text_args(engine, &past.template, &past.cast, past.at, Vec::new());
     v.title = Some(TextView::of(def.title_key.clone(), args));
     v.at = Some(jurisdiction_dto(&st.world, past.at));
     v.began = Some(DateView::of(past.began));

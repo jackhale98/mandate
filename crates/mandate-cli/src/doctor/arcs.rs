@@ -17,7 +17,8 @@
 //!   follow-up;
 //! - `arc-names-office`: text that names an office or a body, instead of
 //!   the role word the constitution gives it;
-//! - `arc-role-uncast`: text given to a stage that names an optional role;
+//! - `arc-role-uncast`: text given to a stage that names an optional role
+//!   without asking whether it is cast (a select on `$<role>_cast`);
 //! - `arc-no-kind`: an arc the draft may offer (it has a `frame`) with no
 //!   `kind` to tell its paper from the others by.
 //!
@@ -36,7 +37,7 @@
 //! ([`turn_findings`]).
 
 use super::{Out, Sev};
-use mandate_content::arcs::{ArcBeat, ArcDef, ArcEffect, BeatKind, StageDef};
+use mandate_content::arcs::{ArcBeat, ArcDef, ArcEffect, BeatKind, PRESENCE_SUFFIX, StageDef};
 use mandate_content::{Condition, ContentBundle};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -468,9 +469,16 @@ pub(super) fn static_checks(b: &ContentBundle, out: &mut Out) {
                         .collect()
                 })
                 .unwrap_or_default();
-            for a in arguments(text) {
-                let role = a.strip_suffix("_role").unwrap_or(&a);
-                if optional.contains(role) && (own || stage.is_none() || !guarded.contains(role)) {
+            let args = arguments(text);
+            // A line that asks whether the role is cast (a select on
+            // `$<role>_cast`) names them only when they are.
+            let asked = |role: &str| args.contains(&format!("{role}{PRESENCE_SUFFIX}"));
+            for a in &args {
+                let role = a.strip_suffix("_role").unwrap_or(a);
+                if optional.contains(role)
+                    && !asked(role)
+                    && (own || stage.is_none() || !guarded.contains(role))
+                {
                     out.add(
                         Sev::Warn,
                         "arc-role-uncast",
@@ -707,7 +715,7 @@ mod tests {
             text: "arc-planted = The mayor and the water\n\
                    arc-planted-a = The water is in { $hood }.\n\
                    arc-planted-b = { $official } has not been seen in { $hood }.\n\
-                   arc-planted-c = The water stands.\n\
+                   arc-planted-c = The water stands. { $official_cast ->\n        [yes] { $official } has seen it.\n       *[no] Nobody has seen it.\n    }\n\
                    arc-planted-x = It ended one way.\n\
                    arc-planted-y = It ended another.\n\
                    pitch-planted = The water stands\n\
@@ -763,6 +771,9 @@ mod tests {
         assert!(!found("arc-no-lever", "stage `a`"), "{}", show());
         assert!(!found("arc-nothing-to-do", "stage `a`"), "{}", show());
         assert!(!found("arc-exit-flavour", "exit `y`"), "{}", show());
+        // Stage `c` names the optional official only in a select on
+        // `$official_cast`, with a line for when there is none.
+        assert!(!found("arc-role-uncast", "arc-planted-c"), "{}", show());
     }
 
     /// A turn's grade with every defect the dynamic scene lints name, and

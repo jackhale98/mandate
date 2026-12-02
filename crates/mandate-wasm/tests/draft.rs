@@ -336,6 +336,20 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
                     c.role
                 );
             }
+            // Each optional role says whether it is cast (`<role>_cast`),
+            // so the line can name them only when they are.
+            let def = content.arc(&o.template).unwrap();
+            for r in def.roles.iter().filter(|r| r.optional) {
+                let cast = o.args.contains_key(&r.id);
+                let flag = o.args.get(&format!("{}_cast", r.id)).map(String::as_str);
+                assert_eq!(
+                    flag,
+                    Some(if cast { "yes" } else { "no" }),
+                    "seed {seed}: {} `{}`",
+                    o.template,
+                    r.id
+                );
+            }
         }
         let json = serde_json::to_string(&v).unwrap();
         for word in [

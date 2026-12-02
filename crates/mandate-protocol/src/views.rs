@@ -291,12 +291,15 @@ fn arc_event(e: &DomainEvent, engine: &Engine) -> Option<(String, BTreeMap<Strin
         }
         _ => return None,
     };
-    let _ = template;
     args.insert("place".into(), cast::jurisdiction_name(&st.world, at));
     let id = ArcId(arc);
     if let Some(c) = st.arcs.cast_of(id) {
         for (role, name) in cast::names(&st.politics, &st.world, c) {
             args.entry(role).or_insert(name);
+        }
+        // Whether each optional role is cast (`<role>_cast`).
+        for (k, v) in cast::presence_of(engine.content(), template, c) {
+            args.entry(k).or_insert(v);
         }
         // People with their role words (and only as the player knows them).
         let people: Vec<mandate_sim::narrative::CastEntry> = c

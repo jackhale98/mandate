@@ -175,7 +175,21 @@ pub const ALL: &[Requirement] = &[
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
     },
+    Requirement {
+        name: "draft_paper_with_five_people",
+        needs: "a small world whose opening draft (no recent openings) offers a front page with five people in its cast",
+        holds: draft_paper_with_five_people,
+    },
 ];
+
+fn draft_paper_with_five_people(seed: u64) -> bool {
+    use mandate_sim::arcs::audition::{self, Params};
+    let e = small(seed);
+    let Ok(d) = audition::audition(e.state(), &content(), Params::for_state(e.state())) else {
+        return false;
+    };
+    d.offered().any(|a| a.arrival.cast.len() >= 5)
+}
 
 fn fiscal_arc_early(seed: u64) -> bool {
     let mut e = small(seed);

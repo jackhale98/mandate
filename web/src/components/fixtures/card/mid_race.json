@@ -151,6 +151,7 @@
           "fan_role_key": "occupation-teacher",
           "hood": "Norton",
           "member": "Bodil Eskerfield",
+          "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
@@ -178,6 +179,7 @@
           "fan_role_key": "occupation-teacher",
           "hood": "Norton",
           "member": "Bodil Eskerfield",
+          "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
@@ -260,10 +262,13 @@
         "key": "arc-rival",
         "args": {
           "ally": "Kalinda Kemp",
+          "ally_cast": "yes",
           "ally_role_key": "occupation-party_chair",
           "backer": "Ilse Leach",
+          "backer_cast": "yes",
           "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
+          "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
@@ -271,12 +276,14 @@
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
+          "paper_cast": "yes",
           "place": "Norton",
           "player": "Aurel Achter",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
+          "ward_cast": "yes",
           "weeks": "3",
           "year": "2020"
         }
@@ -285,10 +292,13 @@
         "key": "arc-rival-showdown",
         "args": {
           "ally": "Kalinda Kemp",
+          "ally_cast": "yes",
           "ally_role_key": "occupation-party_chair",
           "backer": "Ilse Leach",
+          "backer_cast": "yes",
           "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
+          "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
@@ -296,12 +306,14 @@
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
+          "paper_cast": "yes",
           "place": "Norton",
           "player": "Aurel Achter",
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
+          "ward_cast": "yes",
           "weeks": "3",
           "year": "2020"
         }
@@ -389,6 +401,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.H4Q6V.PM4",
-  "build": "0.1.0 · c9a73177"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.BXFKG.H8S",
+  "build": "0.1.0 · 4d6c56a1"
 }

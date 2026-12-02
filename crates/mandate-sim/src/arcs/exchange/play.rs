@@ -72,10 +72,15 @@ pub fn apply(
     }
 }
 
-/// The text arguments every result of a scene carries: the cast and the
-/// run's dates.
-pub(crate) fn text_args(state: &State, run: &ArcRun) -> Vec<(String, String)> {
+/// The text arguments every result of a scene carries: the cast (and
+/// whether each optional role is, `<role>_cast`) and the run's dates.
+pub(crate) fn text_args(
+    state: &State,
+    content: &ContentBundle,
+    run: &ArcRun,
+) -> Vec<(String, String)> {
     let mut out = cast::names(&state.politics, &state.world, &run.cast);
+    out.extend(cast::presence_of(content, &run.template, &run.cast));
     out.push((
         "place".into(),
         cast::jurisdiction_name(&state.world, run.at),
@@ -173,7 +178,7 @@ fn begin(
         outcome_key: format!("{}-open", sc.def.text),
         ..Default::default()
     };
-    res.args.extend(text_args(state, &run));
+    res.args.extend(text_args(state, content, &run));
     res.args.insert("run".into(), id.0.to_string());
     res.args.insert("beat".into(), sc.bref.key());
     Ok(res)
@@ -411,7 +416,7 @@ fn say(
         outcome_key: format!("{}-say-{}-{variant}", sc.def.text, o.kind.key()),
         ..Default::default()
     };
-    res.args.extend(text_args(state, &run_now));
+    res.args.extend(text_args(state, content, &run_now));
     res.args.extend(o.args.iter().cloned());
     res.args.insert("option".into(), o.id.clone());
     res.args.insert("round".into(), round.to_string());
@@ -445,7 +450,7 @@ fn leave(
         outcome_key: format!("{}-left", sc.def.text),
         ..Default::default()
     };
-    res.args.extend(text_args(state, &run_now));
+    res.args.extend(text_args(state, content, &run_now));
     if let Some(done) = run_now.played.last() {
         res.args.insert("outcome".into(), done.outcome.key().into());
     }

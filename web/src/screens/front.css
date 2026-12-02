@@ -101,7 +101,7 @@
 .paper-headline { margin: 0; font-family: var(--font-display); font-size: clamp(1.22rem, 5.4vw, 1.5rem); line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
 .paper-standfirst { margin: 0; font-size: 0.95rem; line-height: 1.34; overflow-wrap: anywhere; }
 .paper-photo { margin: 0; border: 1px solid var(--ink); background: var(--surface-2); }
-.paper-canvas { display: block; width: 100%; aspect-ratio: 2 / 1; image-rendering: pixelated; background: var(--surface-2); }
+.paper-canvas { display: block; width: 100%; aspect-ratio: 2 / 1; image-rendering: pixelated; background: var(--surface-2); object-fit: cover; }
 .paper-photo[data-drawn="0"] .paper-canvas { background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--newsprint) 8px 16px); }
 .paper-photo figcaption { padding: 2px 6px; font-size: 0.66rem; color: var(--ink-2); border-top: 1px solid var(--ink); }
 .paper-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
@@ -115,7 +115,7 @@
 .paper-person-name { font-size: 0.74rem; font-weight: 700; line-height: 1.2; overflow-wrap: break-word; }
 .paper-person-role { font-size: 0.68rem; color: var(--ink-2); line-height: 1.2; overflow-wrap: break-word; }
 .paper-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
-.paper-tags li + li::before { content: "\00b7"; padding: 0 6px; }
+.paper-tags li:not(:last-child)::after { content: "\00b7"; padding: 0 6px; }
 .paper-foot { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--ink); }
 .paper-seat { margin: 0; font-size: 0.86rem; font-weight: 700; }
 
@@ -146,12 +146,32 @@
 }
 :where(:root[data-motion="reduce"]) .paper.proof, :where(:root[data-motion="reduce"]) .paper.proof.landed { transition: none; transform: none; }
 
+/* A phone: a page fits what Safari shows under its bars (an iPhone 13: 664 px of 844), so one scroll
+   shows all of it, whatever its story. Two things give way, never the story's text or people:
+   - a cast of five or more goes in one row, each face above the name and role (two to a row, five
+     people would take three rows);
+   - the picture: when a page would still be taller than the screen, the picture is cropped lower
+     (it shrinks, its middle kept; `object-fit: cover`), never the text. */
+@media (max-width: 899px) {
+  .paper { max-height: min(664px, 100svh); }
+  .paper-photo { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; overflow: hidden; }
+  .paper-canvas { flex: 0 1 auto; min-height: 0; }
+  .paper-photo figcaption { flex: none; }
+  .paper-cast.many { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px 6px; }
+  .paper-cast.many .paper-person { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; justify-items: center; align-content: start; row-gap: 1px; text-align: center; }
+  .paper-cast.many .paper-person > .paper-face { grid-row: auto; }
+  .paper-cast.many :is(.paper-person-name, .paper-person-role) { align-self: auto; justify-self: stretch; overflow-wrap: anywhere; hyphens: auto; }
+  .paper-cast.many .paper-person-name { font-size: 0.66rem; line-height: 1.15; }
+  .paper-cast.many .paper-person-role { font-size: 0.6rem; line-height: 1.15; }
+}
+
 /* A short phone (an iPhone SE: 375 px wide, 548–568 px under Safari's bars, 667 px without them): a
    lower picture, a tighter masthead and headline, and the cast in one row (each face above the name and
-   role), so a page with four people still fits the screen (at most 560 px tall, draft.spec.ts). An
-   iPhone 13 (390 px wide, 664 px under its bars) keeps the full page. */
+   role, whatever the count), so a page with five people fits the screen (at most 560 px tall,
+   draft.spec.ts), the picture cropped lower if it must. An iPhone 13 (390 px wide, 664 px under its
+   bars) keeps the full page. */
 @media (max-height: 640px) and (max-width: 899px), (max-height: 720px) and (max-width: 380px) {
-  .paper { gap: 4px; padding: 8px 10px 10px; }
+  .paper { gap: 4px; padding: 8px 10px 10px; max-height: min(560px, 100svh); }
   .paper-name { font-size: 1.2rem; }
   .paper-dateline { margin-top: 2px; padding: 2px 0; }
   .paper-kicker { font-size: 0.62rem; }

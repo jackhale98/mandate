@@ -229,7 +229,7 @@ pub(crate) fn arc_ended_text(
                 .find(|p| p.id == ArcId(arc))
                 .map(|p| p.at);
             match (st.arcs.cast_of(ArcId(arc)), at) {
-                (Some(c), Some(at)) => crate::arcs::text_args(engine, c, at, Vec::new()),
+                (Some(c), Some(at)) => crate::arcs::text_args(engine, template, c, at, Vec::new()),
                 _ => Default::default(),
             }
         }
@@ -296,7 +296,7 @@ pub fn career_card_view(engine: &Engine, inp: &CardInputs<'_>) -> Option<CareerC
             (p, l) => p.or(l).map(|x| x.1),
         };
         let mut args = cast
-            .map(|c| crate::arcs::text_args(engine, c, at, Vec::new()))
+            .map(|c| crate::arcs::text_args(engine, &o.template, c, at, Vec::new()))
             .unwrap_or_default();
         args.remove("title_key");
         Some(TextView::of(def.title_key.clone(), args))
