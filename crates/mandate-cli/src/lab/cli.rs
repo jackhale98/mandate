@@ -25,7 +25,10 @@ use std::sync::Arc;
 
 #[derive(clap::Args, Clone)]
 pub struct LabCmd {
-    /// `run`, `twin`, `impact` (with `calibrate`), `fiscal` (DEC-115: can a
+    /// `run`, `twin`, `impact` (with `calibrate`), `impact-report` (twin
+    /// terms of one opening under several decision styles: `--seeds`,
+    /// `--medium`, `--first-seed`, `--styles`, `--turns`, `--text`;
+    /// report-only), `fiscal` (DEC-115: can a
     /// spendthrift break its town in a term, and a careful player never:
     /// `--seeds`, `--first-seed`, `--years`, default 4; report-only), `rate-start` (a start's rating, DEC-102 clause 6:
     /// `--seed`, `--post`, `--seeds-per-start`, `--after-months`,
@@ -145,6 +148,17 @@ pub struct LabCmd {
     /// `audition`: a table instead of JSON.
     #[arg(long)]
     pub text: bool,
+    /// `impact-report`: medium worlds, from `--first-seed` (default 4; small
+    /// ones are `--seeds`, default 8).
+    #[arg(long)]
+    pub medium: Option<u64>,
+    /// `impact-report`: the decision styles, comma-separated (default all:
+    /// `passive,engaged,contrarian,housing,business,spendthrift,careful,legislator`).
+    #[arg(long)]
+    pub styles: Option<String>,
+    /// `impact-report`: turns to play instead of the player's term.
+    #[arg(long)]
+    pub turns: Option<u32>,
     /// `audition`: the draft probe instead of one world: 16 small worlds
     /// and 3 medium (seeds 1-16, 11-13), timed, with the mix of templates
     /// and kinds drafted, the drafts short of three kinds, months ahead
@@ -254,6 +268,34 @@ fn interventions(c: &LabCmd, home: u32) -> Result<Vec<Intervention>, String> {
 pub fn run(content: Arc<ContentBundle>, c: LabCmd) -> Result<Value, String> {
     match c.mode.as_str() {
         "impact" => return super::impact::run(content, &c),
+        // How much the player's decisions change the town and the run
+        // (M6_CHECKLIST, "The player's impact"): twin terms of one opening
+        // under several styles. Report-only.
+        "impact-report" => {
+            let styles = match &c.styles {
+                Some(s) => s.split(',').map(|x| x.trim().to_string()).collect(),
+                None => super::impact_report::STYLES
+                    .iter()
+                    .map(|s| s.to_string())
+                    .collect(),
+            };
+            let args = super::impact_report::ReportArgs {
+                worlds: super::impact_report::ReportArgs::worlds(
+                    c.first_seed,
+                    c.seeds.unwrap_or(8),
+                    c.medium.unwrap_or(4),
+                ),
+                styles,
+                turns: c.turns,
+                quick: false,
+            };
+            let v = super::impact_report::run(&content, &args)?;
+            return Ok(if c.text {
+                Value::String(super::impact_report::text(&v))
+            } else {
+                v
+            });
+        }
         "rate-start" => {
             return super::rate::rate_start(
                 &content,
