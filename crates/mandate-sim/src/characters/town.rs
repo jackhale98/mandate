@@ -12,6 +12,7 @@ use crate::scheduler::Reads;
 use crate::world::{Jurisdiction, MunicipalityId, World};
 use mandate_content::{ConstitutionDef, ContentKey, SectorDriver};
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
 /// A crisis a town is living through.
@@ -57,7 +58,7 @@ impl TownCharacter {
         self.crises
             .iter()
             .enumerate()
-            .max_by(|a, b| a.1.severity.total_cmp(&b.1.severity).then(b.0.cmp(&a.0)))
+            .max_by(|a, b| a.1.severity.pcmp(&b.1.severity).then(b.0.cmp(&a.0)))
             .map(|(_, c)| c)
     }
 }
@@ -82,7 +83,7 @@ pub fn compute_all_from(
             }
         }
     }
-    let total_national: f64 = national.iter().sum::<f64>().max(1.0);
+    let total_national: f64 = national.iter().sum::<f64>().pmax(1.0);
     // Who lives and works in each town (one pass).
     let mut officeholders: Vec<Vec<PoliticianId>> = vec![Vec::new(); n];
     for p in &pol.politicians {
@@ -122,14 +123,14 @@ pub fn compute_all_from(
             // Defining industry: share × location quotient.
             let mut industry: Option<(usize, f64, f64)> = None;
             if let Some(mu) = econ.munis.get(m) {
-                let total = mu.total_jobs().max(1.0);
+                let total = mu.total_jobs().pmax(1.0);
                 for (i, (s, def)) in mu.sectors.iter().zip(&content.sectors).enumerate() {
                     if def.driver == SectorDriver::Public || s.jobs <= 0.0 {
                         continue;
                     }
                     let share = s.jobs / total;
                     let nat = national.get(i).copied().unwrap_or(0.0) / total_national;
-                    let score = share * share / nat.max(1e-6);
+                    let score = share * share / nat.pmax(1e-6);
                     if industry.is_none_or(|b| score > b.1) {
                         industry = Some((i, score, share));
                     }
@@ -312,7 +313,7 @@ pub fn rival(
                         .copied()
                         .unwrap_or(0.0)
                 };
-                s(a.0).total_cmp(&s(b.0)).then(b.0.cmp(&a.0))
+                s(a.0).pcmp(&s(b.0)).then(b.0.cmp(&a.0))
             })
             .map(|(_, c)| c.politician);
         if let Some(p) = best {
@@ -336,7 +337,7 @@ pub fn rival(
             .iter()
             .filter(|c| not_me(&c.politician))
             .collect();
-        cands.sort_by(|a, b| b.share.total_cmp(&a.share));
+        cands.sort_by(|a, b| b.share.pcmp(&a.share));
         if let Some(c) = cands.first() {
             return char_of(c.politician);
         }
@@ -346,7 +347,7 @@ pub fn rival(
         .iter()
         .filter(|p| p.in_office() && p.municipality() as usize == m && not_me(&p.id))
         .filter(|p| my_party.is_none() || p.party != my_party)
-        .max_by(|a, b| a.ambition.total_cmp(&b.ambition).then(b.id.cmp(&a.id)))
+        .max_by(|a, b| a.ambition.pcmp(&b.ambition).then(b.id.cmp(&a.id)))
         .map(|p| p.character)
 }
 

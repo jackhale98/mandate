@@ -1,6 +1,7 @@
 //! The ground game: town halls and canvassing, and the campaign contact they make.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 /// How well a canvass's worry fits the neighbourhood (DEC-091 "ignorance
 /// costs effectiveness, never fairness"; M6_ENGINE_CONTRACTS §1.6): the
@@ -66,8 +67,8 @@ pub fn town_hall_risk(state: &State, content: &ContentBundle, hood: u32) -> f64 
         gov += c.gov_approval as f64 * w;
         n += w;
     }
-    let ap = ap / n.max(1.0);
-    let gov = gov / n.max(1.0);
+    let ap = ap / n.pmax(1.0);
+    let gov = gov / n.pmax(1.0);
     let t = &content.actions.town_hall;
     clamp(
         t.risk_base - t.risk_approval * ap - t.risk_government * (gov - 0.5),

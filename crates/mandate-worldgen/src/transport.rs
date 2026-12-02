@@ -3,6 +3,7 @@
 
 use crate::grid::{Grid, HeapItem, N8, cell_dist};
 use crate::profile::CellProfile;
+use mandate_core::math::PortableFloat;
 use mandate_sim::world::Cover;
 use std::collections::BinaryHeap;
 
@@ -139,7 +140,7 @@ pub fn graph_dist(n: usize, edges: &[&RoadEdge], from: usize, to: usize) -> (f64
 
 /// MST over candidate edges plus shortcuts that cut detours by > 35%.
 pub fn select_network(n: usize, mut candidates: Vec<RoadEdge>) -> Vec<RoadEdge> {
-    candidates.sort_by(|x, y| x.cost.total_cmp(&y.cost).then((x.a, x.b).cmp(&(y.a, y.b))));
+    candidates.sort_by(|x, y| x.cost.pcmp(&y.cost).then((x.a, x.b).cmp(&(y.a, y.b))));
     let mut dsu = Dsu((0..n).collect());
     let mut chosen = Vec::new();
     let mut rest = Vec::new();

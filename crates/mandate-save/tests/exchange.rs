@@ -21,6 +21,7 @@
 use mandate_content::ContentBundle;
 use mandate_content::exchange::{MoveKind, Outcome};
 use mandate_content::knowledge::Level;
+use mandate_core::math::PortableFloat;
 use mandate_save::*;
 use mandate_sim::actions::{Action, PlayerCommand};
 use mandate_sim::arcs::beats::{self, BeatAction};
@@ -185,7 +186,7 @@ fn best(v: &SceneView) -> String {
         .filter(|o| !o.notes.iter().any(|n| n.key == "exchange-cost-aired"))
         .max_by(|a, b| {
             previewed(v, a)
-                .total_cmp(&previewed(v, b))
+                .pcmp(&previewed(v, b))
                 .then(b.kind.cmp(&a.kind))
         })
         .map(|o| o.id.clone())
@@ -204,8 +205,8 @@ fn worst(v: &SceneView) -> String {
         .filter(|o| !matches!(o.kind, MoveKind::Own | MoveKind::Pass))
         .max_by(|a, b| {
             wild(a)
-                .total_cmp(&wild(b))
-                .then(previewed(v, b).total_cmp(&previewed(v, a)))
+                .pcmp(&wild(b))
+                .then(previewed(v, b).pcmp(&previewed(v, a)))
         })
         .map_or_else(|| "pass".to_string(), |o| o.id.clone())
 }
@@ -1060,7 +1061,7 @@ fn the_unprepared_can_still_carry_a_room() {
                 .options
                 .iter()
                 .filter(|o| !o.notes.iter().any(|n| n.key == "exchange-cost-aired"))
-                .max_by(|a, b| worth(&a.id).total_cmp(&worth(&b.id)))
+                .max_by(|a, b| worth(&a.id).pcmp(&worth(&b.id)))
                 .map(|o| o.id.clone())
                 .unwrap();
             say(&mut t, &d, &o);

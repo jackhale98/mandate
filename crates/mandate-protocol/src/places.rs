@@ -10,6 +10,7 @@ use crate::office::{ConcernView, TracksView, bill_view, coarse, concerns_for};
 use crate::views::DateView;
 use mandate_content::{LATE_NIGHT_ACTIONS, PLACE_ACTIONS};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use mandate_sim::places::{self, Location, NEIGHBORHOOD_ACTIONS};
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::policy::PolicyStatus;
@@ -779,7 +780,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
             status: b.status,
             next_vote: b.next_vote,
             next_stage_key: b.next_stage_key,
-            about_yes: b.expected_yes.round().max(0.0) as u32,
+            about_yes: b.expected_yes.round().pmax(0.0) as u32,
             seats: b.seats,
             needed: b.needed,
             sponsor_is_player: b.sponsor_is_player,
@@ -1280,9 +1281,9 @@ fn internal_poll(engine: &Engine) -> Option<InternalPollView> {
         let truth = mandate_sim::politics::elections::expected_shares(&st.politics, &reads, r);
         let mut s: Vec<f64> = truth
             .iter()
-            .map(|p| (p + rr.normal(0.0, SD)).max(0.005))
+            .map(|p| (p + rr.normal(0.0, SD)).pmax(0.005))
             .collect();
-        let sum: f64 = s.iter().sum::<f64>().max(1e-9);
+        let sum: f64 = s.iter().sum::<f64>().pmax(1e-9);
         for v in s.iter_mut() {
             *v /= sum;
         }

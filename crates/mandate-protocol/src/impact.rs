@@ -7,6 +7,7 @@
 //! significant figures). Knowledge levels, sources and claims (the design's
 //! §4) gate and widen these ranges here, in this crate, when they are built.
 
+use mandate_core::math::PortableFloat;
 use mandate_sim::policy::PolicyInstance;
 use mandate_sim::policy::impact::{DirectLine, Estimate, HORIZONS, OutcomeLine, Range, Unit};
 use mandate_sim::{Engine, State};
@@ -361,7 +362,7 @@ pub fn impact_view(
     lines.sort_by_key(|l| !l.lead);
 
     let c = &e.cost;
-    let pct = |v: f64| mandate_core::math::round_half_away(v * 100.0).max(0.0) as u32;
+    let pct = |v: f64| mandate_core::math::round_half_away(v * 100.0).pmax(0.0) as u32;
     // A bill whose own levy pays for it asks nothing of the budget.
     let room: Option<BudgetRoomView> =
         (c.needs > 0.0 && c.paid_from != mandate_sim::policy::impact::PaidFrom::Levy).then(|| {
@@ -371,7 +372,7 @@ pub fn impact_view(
                 needs: c.needs,
                 funded_pct: pct(c.funded_first),
                 funded,
-                unfunded: (c.needs - funded).max(0.0),
+                unfunded: (c.needs - funded).pmax(0.0),
                 paid_by: c.rest_paid_by.map(|r| r.key().to_string()),
                 later_pct: pct(c.funded_later),
                 key: if c.funded_first > 0.005 {

@@ -13,6 +13,7 @@ use crate::spine::{Cause, Causes, Link, Process, Shock};
 use crate::state::WorldMeta;
 use crate::world::{NeighborhoodId, World};
 use mandate_content::{ContentBundle, SectorDriver};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use mandate_core::{SimDate, SimRng, Stream};
 use serde::{Deserialize, Serialize};
@@ -118,7 +119,7 @@ pub fn boost_repairs(
     }
     env.repairs.push(RepairBoost {
         neighborhood,
-        factor: factor.min(REPAIR_BOOST_MAX_FACTOR),
+        factor: factor.pmin(REPAIR_BOOST_MAX_FACTOR),
         until: today.add_days(u32::from(months.min(REPAIR_BOOST_MAX_MONTHS)) * 30),
     });
 }
@@ -134,7 +135,7 @@ pub fn abate(env: &mut EnvironmentState, region: usize, share: f64) {
         && share.is_finite()
         && share > 0.0
     {
-        e.pollution *= 1.0 - share.min(ABATE_MAX);
+        e.pollution *= 1.0 - share.pmin(ABATE_MAX);
     }
 }
 
@@ -254,10 +255,10 @@ pub fn drift(env: &mut EnvironmentState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             .iter()
             .filter(|b| b.neighborhood == d.neighborhood)
             .map(|b| b.factor)
-            .fold(1.0, f64::max);
-        let fixed = (f64::from(d.damaged_pm) * (rate * boost).min(1.0))
+            .fold(1.0, f64::pmax);
+        let fixed = (f64::from(d.damaged_pm) * (rate * boost).pmin(1.0))
             .ceil()
-            .max(1.0) as u16;
+            .pmax(1.0) as u16;
         d.damaged_pm = d.damaged_pm.saturating_sub(fixed);
     }
     env.hood_damage.retain(|d| d.damaged_pm > 0);
@@ -331,7 +332,7 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             (
                 HazardKind::Wildfire,
                 if summer {
-                    0.004 * g.wildfire * (1.0 + e.temp_anomaly) / e.water.max(0.3)
+                    0.004 * g.wildfire * (1.0 + e.temp_anomaly) / e.water.pmax(0.3)
                 } else {
                     0.0
                 },
@@ -530,7 +531,7 @@ pub fn workings(
         }
     }
     over.map(|(_, w)| Workings {
-        weight: weight.min(p.max_workings.max(0.0)),
+        weight: weight.pmin(p.max_workings.pmax(0.0)),
         ..w
     })
 }
@@ -812,7 +813,7 @@ fn regional_droughts(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'
             .sum::<f64>()
             / n;
         let rng = out.rng.get(Stream::Environment);
-        if !rng.chance(0.06 * mean / e.water.max(0.3)) {
+        if !rng.chance(0.06 * mean / e.water.pmax(0.3)) {
             continue;
         }
         let severity = rng.range_f64(0.3, 1.0);
@@ -848,7 +849,7 @@ fn regional_droughts(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'
                     r.content,
                     SectorDriver::LandBased,
                     m.0,
-                    1.0 - 0.45 * severity * g.drought.min(1.0),
+                    1.0 - 0.45 * severity * g.drought.pmin(1.0),
                     12,
                     Cause::caused_by(ev),
                 );
@@ -950,7 +951,7 @@ fn fall_on(
             Effect::HoodDisaster {
                 neighborhood: h.0,
                 relative: if here {
-                    (1.0 / share).min(params.max_relative.max(1.0))
+                    (1.0 / share).pmin(params.max_relative.pmax(1.0))
                 } else {
                     0.0
                 },

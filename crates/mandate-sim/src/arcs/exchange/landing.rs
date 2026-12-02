@@ -16,6 +16,7 @@
 //! and the answer's size, so its extremes are at the corners.
 
 use mandate_content::exchange::{CountNeeds, ExchangeParams, MoveKind, Outcome};
+use mandate_core::math::PortableFloat;
 
 /// A number the formula reads, with the ends it could take as far as the
 /// player knows (`lo == hi == value` when they know it).
@@ -38,8 +39,8 @@ impl Known {
     pub fn between(value: f64, lo: f64, hi: f64) -> Self {
         Known {
             value,
-            lo: lo.min(value),
-            hi: hi.max(value),
+            lo: lo.pmin(value),
+            hi: hi.pmax(value),
         }
     }
 
@@ -229,8 +230,8 @@ pub fn preview(p: &ExchangeParams, r: &RoundIn, line: &LineIn) -> Preview {
             for b in [fm.lo, fm.hi] {
                 for c in [an.lo, an.hi] {
                     let x = bounded(r.lean[g], raw(p, r, line, a, b, c, line.reach[g], stands));
-                    lo = lo.min(x);
-                    hi = hi.max(x);
+                    lo = lo.pmin(x);
+                    hi = hi.pmax(x);
                 }
             }
         }

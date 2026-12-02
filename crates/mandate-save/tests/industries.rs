@@ -7,6 +7,7 @@
 //! sector totals stay what they were, and it plays on.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::{bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_save::*;
 use mandate_sim::world::PlaceKind;
 use mandate_sim::{Command, Engine};
@@ -50,7 +51,7 @@ fn req() -> SaveRequest {
 }
 
 fn close(a: f64, b: f64) -> bool {
-    (a - b).abs() <= 1e-9 * a.abs().max(b.abs()).max(1.0)
+    (a - b).abs() <= 1e-9 * a.abs().pmax(b.abs()).pmax(1.0)
 }
 
 #[test]

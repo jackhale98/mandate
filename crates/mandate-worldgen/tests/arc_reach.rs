@@ -11,6 +11,7 @@
 //! gate.
 
 use mandate_content::Condition;
+use mandate_core::math::PortableFloat;
 use mandate_sim::arcs::step::{self, Held};
 use mandate_sim::condition::{self, Args, Ctx};
 use mandate_sim::events::EventKind;
@@ -70,11 +71,11 @@ impl Alt {
     }
     fn min(&mut self, k: &'static str, x: f64) {
         let e = self.ext.entry(k).or_insert(f64::INFINITY);
-        *e = e.min(x);
+        *e = e.pmin(x);
     }
     fn max(&mut self, k: &'static str, x: f64) {
         let e = self.ext.entry(k).or_insert(f64::NEG_INFINITY);
-        *e = e.max(x);
+        *e = e.pmax(x);
     }
 }
 
@@ -133,7 +134,7 @@ fn alternatives(c: &mandate_content::ContentBundle, st: &mandate_sim::state::Sta
 
 // HOODS
 fn hood_min_vacancy(h: &mandate_sim::economy::housing::Housing) -> f64 {
-    h.hoods.iter().map(|x| x.vacancy).fold(f64::INFINITY, f64::min)
+    h.hoods.iter().map(|x| x.vacancy).fold(f64::INFINITY, f64::pmin)
 }
 
 fn probe(seed: u64) -> (BTreeMap<&'static str, Row>, Vec<String>, Alt) {
@@ -250,8 +251,8 @@ fn figures(c: &mandate_content::ContentBundle, st: &mandate_sim::state::State, a
 // HOODS
 fn hood_vacancy(h: &mandate_sim::economy::housing::Housing) -> String {
     let v: Vec<f64> = h.hoods.iter().map(|x| x.vacancy).collect();
-    let lo = v.iter().copied().fold(f64::INFINITY, f64::min);
-    let hi = v.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    let lo = v.iter().copied().fold(f64::INFINITY, f64::pmin);
+    let hi = v.iter().copied().fold(f64::NEG_INFINITY, f64::pmax);
     format!("hoods {lo:.3}..{hi:.3}")
 }
 

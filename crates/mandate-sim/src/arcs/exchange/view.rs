@@ -26,6 +26,7 @@ use mandate_content::exchange::{Layout, MoveKind, Outcome, SourceKind, Speaker};
 use mandate_content::knowledge::Level;
 use mandate_content::visits::VisitTime;
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 
 /// Where a scene stands for the player.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -376,8 +377,8 @@ fn build(
             let at = |fit: f64| landing::bounded(seen_r.lean[g], -landing::bite(p, &seen_r, fit));
             let (a, b) = (at(f.lo), at(f.hi));
             Span {
-                lo: a.min(b),
-                hi: a.max(b),
+                lo: a.pmin(b),
+                hi: a.pmax(b),
             }
         })
         .collect();

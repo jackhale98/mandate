@@ -17,6 +17,7 @@ use crate::policy::{PolicyInstanceId, PolicyState, PolicyStatus};
 use crate::politics::PoliticianId;
 use crate::scheduler::{Outs, Reads};
 use crate::world::{Jurisdiction, NeighborhoodId, PlaceId};
+use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream, define_id};
 use serde::{Deserialize, Serialize};
 
@@ -228,7 +229,7 @@ pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                     };
                     continue;
                 }
-                w.progress = (w.progress + (funded / w.months.max(1) as f64) as f32).min(1.0);
+                w.progress = (w.progress + (funded / w.months.max(1) as f64) as f32).pmin(1.0);
                 if w.progress >= 1.0 {
                     w.stage = WorksStage::Open { since: today };
                 }
@@ -239,10 +240,10 @@ pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 }
             }
             WorksStage::Ageing { .. } => {
-                w.condition = (w.condition - wp.wear_per_month as f32).max(0.0);
+                w.condition = (w.condition - wp.wear_per_month as f32).pmax(0.0);
             }
             WorksStage::Stalled { since, cause } => {
-                w.condition = (w.condition - wp.decay_per_month as f32).max(0.0);
+                w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
                 if cause == StallCause::FundingCut && !ended && funded > 0.0 {
                     // The money came back in time: building resumes.
                     w.stage = WorksStage::Building;
@@ -255,7 +256,7 @@ pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 }
             }
             WorksStage::Abandoned { .. } => {
-                w.condition = (w.condition - wp.decay_per_month as f32).max(0.0);
+                w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
             }
         }
     }

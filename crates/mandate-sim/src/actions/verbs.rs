@@ -31,6 +31,7 @@ use super::*;
 use crate::characters::CharacterId;
 use crate::places::{Location, Offer};
 use crate::talk::hooks::{self, Choice, ChoiceCost, Done, Hook, Reply};
+use mandate_core::math::PortableFloat;
 
 /// One of the four verbs had in a conversation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -454,7 +455,7 @@ fn costs(
     let cost = content.tuning.action_cost(key);
     let mut out: Vec<(String, Vec<(String, String)>)> = Vec::new();
     if late {
-        let health = content.actions.late_night_health + cost.health.max(0.0);
+        let health = content.actions.late_night_health + cost.health.pmax(0.0);
         out.push((
             "verb-cost-late".into(),
             vec![("health".into(), format!("{}", health.round() as i64))],

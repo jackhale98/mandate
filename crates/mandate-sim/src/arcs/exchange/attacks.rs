@@ -27,6 +27,7 @@ use mandate_content::condition::Worry;
 use mandate_content::exchange::{ArcExchangeDef, ExchangeParams, MoveKind, SourceKind, Speaker};
 use mandate_content::{ContentBundle, PolicyTemplate};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 
 /// Keyed-draw tags (`Stream::Misc`; never reused), beside the arcs'
 /// `KEY_CLOCK` and `KEY_MOVE`.
@@ -127,7 +128,7 @@ pub fn delivery(v: &View<'_>, p: &ExchangeParams, inst: &PolicyInstance) -> Opti
                 inst.ledger.get(&r.key).copied().unwrap_or(0.0)
             };
             let full = if r.per_thousand {
-                r.full * (residents / 1000.0).max(1.0)
+                r.full * (residents / 1000.0).pmax(1.0)
             } else {
                 r.full
             };
@@ -456,7 +457,7 @@ pub fn attacks(
                                 && k.knower == crate::media::Knower::Person { id: speaker }
                         })
                         .map(|k| f64::from(k.evidence))
-                        .fold(None, |a: Option<f64>, e| Some(a.map_or(e, |x| x.max(e))))?;
+                        .fold(None, |a: Option<f64>, e| Some(a.map_or(e, |x| x.pmax(e))))?;
                     // Character (§4.2): integrity keeps a weak claim out;
                     // only the bold take the chance.
                     if held < p.deck.weak_evidence
@@ -513,7 +514,7 @@ pub fn attacks(
                     ..flat(
                         source,
                         What::Government,
-                        (p.size.governing_line - a) / p.size.governing_line.max(1e-6),
+                        (p.size.governing_line - a) / p.size.governing_line.pmax(1e-6),
                         None,
                     )
                 }],
@@ -650,8 +651,8 @@ pub fn deck(
         .filter(|a| a.size > 0.0)
         .map(|a| (weighted_bite(v, p, groups, opp, &a), a))
         .collect();
-    all.sort_by(|x, y| y.0.total_cmp(&x.0).then_with(|| x.1.key().cmp(&y.1.key())));
-    let n = (p.deck.base + (p.deck.per_skill * opp.skill).round()).max(1.0) as usize;
+    all.sort_by(|x, y| y.0.pcmp(&x.0).then_with(|| x.1.key().cmp(&y.1.key())));
+    let n = (p.deck.base + (p.deck.per_skill * opp.skill).round()).pmax(1.0) as usize;
     all.into_iter().take(n).map(|x| x.1).collect()
 }
 
@@ -778,7 +779,7 @@ pub fn answers(
                     let heaviest = groups
                         .iter()
                         .enumerate()
-                        .max_by(|x, y| x.1.weight.total_cmp(&y.1.weight).then(y.0.cmp(&x.0)))
+                        .max_by(|x, y| x.1.weight.pcmp(&y.1.weight).then(y.0.cmp(&x.0)))
                         .map(|x| x.0);
                     if heaviest.is_some_and(|g| ties[g].value < p.fit.top) {
                         out.push(held(*kind, None));
@@ -788,8 +789,8 @@ pub fn answers(
             _ => {}
         }
     }
-    let left = (p.deck.answers_base + (p.deck.answers_per_skill * opp.oratory).round()).max(0.0);
-    (out, left.min(20.0) as u8)
+    let left = (p.deck.answers_base + (p.deck.answers_per_skill * opp.oratory).round()).pmax(0.0);
+    (out, left.pmin(20.0) as u8)
 }
 
 /// The round's prompt (§4.2): the first of the round's sources that gives

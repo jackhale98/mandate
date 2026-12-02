@@ -24,6 +24,7 @@
 
 use crate::world::{Municipality, NeighborhoodId, SettlementClass};
 use mandate_content::{EconomyParams, HousingParams};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, pow};
 use serde::{Deserialize, Serialize};
 
@@ -115,7 +116,7 @@ impl Housing {
 /// A vacancy from households and stock (guarded).
 fn vacancy_of(households: f64, stock: f64) -> f64 {
     clamp(
-        1.0 - households / stock.max(1.0),
+        1.0 - households / stock.pmax(1.0),
         VACANCY_BOUNDS.0,
         VACANCY_BOUNDS.1,
     )
@@ -133,7 +134,7 @@ pub fn land_of(p: &HousingParams, kind: crate::world::NeighborhoodKind) -> f64 {
         K::Suburb => l.suburb,
         K::Rural => l.rural,
     }
-    .max(0.0)
+    .pmax(0.0)
 }
 
 /// Share a town's housing out to its neighbourhoods by the adults living
@@ -145,10 +146,10 @@ pub fn split(h: &mut Housing, hoods: &[NeighborhoodId], adults: &[f64]) {
         h.hoods.clear();
         return;
     }
-    let sum: f64 = adults.iter().map(|a| a.max(0.0)).sum();
+    let sum: f64 = adults.iter().map(|a| a.pmax(0.0)).sum();
     let share = |i: usize| {
         if sum > 0.0 {
-            adults.get(i).copied().unwrap_or(0.0).max(0.0) / sum
+            adults.get(i).copied().unwrap_or(0.0).pmax(0.0) / sum
         } else {
             1.0 / hoods.len() as f64
         }
@@ -185,14 +186,14 @@ pub fn place_households(h: &mut Housing, households: f64, adults: &[f64]) {
     if h.hoods.is_empty() {
         return;
     }
-    let sum: f64 = adults.iter().map(|a| a.max(0.0)).sum();
-    let stock: f64 = h.hoods.iter().map(|x| x.stock.max(0.0)).sum();
+    let sum: f64 = adults.iter().map(|a| a.pmax(0.0)).sum();
+    let stock: f64 = h.hoods.iter().map(|x| x.stock.pmax(0.0)).sum();
     let n = h.hoods.len() as f64;
     for (i, x) in h.hoods.iter_mut().enumerate() {
         let s = if sum > 0.0 {
-            adults.get(i).copied().unwrap_or(0.0).max(0.0) / sum
+            adults.get(i).copied().unwrap_or(0.0).pmax(0.0) / sum
         } else if stock > 0.0 {
-            x.stock.max(0.0) / stock
+            x.stock.pmax(0.0) / stock
         } else {
             1.0 / n
         };
@@ -217,7 +218,7 @@ pub fn damage(h: &mut Housing, fraction: f64, relative: &[(u32, f64)]) {
             relative
                 .iter()
                 .find(|(id, _)| *id == x.hood.0)
-                .map_or(0.0, |(_, r)| r.max(0.0))
+                .map_or(0.0, |(_, r)| r.pmax(0.0))
         };
         x.stock *= 1.0 - clamp(f * rel, 0.0, 0.9);
     }
@@ -227,11 +228,11 @@ pub fn damage(h: &mut Housing, fraction: f64, relative: &[(u32, f64)]) {
 /// Households `adults` form when a year's `rent` is set against a
 /// middle-class income: fewer (doubling up) as the burden rises.
 pub fn households(adults: f64, rent: f64, middle_income: f64, p: &HousingParams) -> f64 {
-    let burden = (rent * 12.0 / middle_income.max(1.0)).max(1e-3);
-    let ratio = burden / p.reference_burden.max(1e-3);
+    let burden = (rent * 12.0 / middle_income.pmax(1.0)).pmax(1e-3);
+    let ratio = burden / p.reference_burden.pmax(1e-3);
     let per = p.adults_per_household * pow(ratio, p.headship_elasticity);
     let [lo, hi] = p.adults_per_household_range;
-    adults / clamp(per, lo, hi.max(lo)).max(0.1)
+    adults / clamp(per, lo, hi.pmax(lo)).pmax(0.1)
 }
 
 /// Prices, rent and build cost from geography; stock and households follow
@@ -255,7 +256,7 @@ pub fn init(mu: &Municipality, adults: f64, e: &EconomyParams, wealth: f64) -> H
         ..Housing::default()
     };
     // Until incomes are known, households form at the reference rate.
-    let per = p.adults_per_household.max(0.1);
+    let per = p.adults_per_household.pmax(0.1);
     size_stock(&mut h, adults / per, e);
     h
 }
@@ -279,7 +280,7 @@ fn size_stock(h: &mut Housing, households: f64, e: &EconomyParams) {
 }
 
 pub fn starts_index(h: &Housing) -> f64 {
-    h.last_starts / h.base_starts.max(1e-9)
+    h.last_starts / h.base_starts.pmax(1e-9)
 }
 
 /// What the town's rules ask of its housing market this month.
@@ -377,8 +378,8 @@ pub fn step(
     // neutral rate's and the content's tax rate (at which a year's rent is
     // `rent_yield` of the price). A higher tax lowers what a home is worth
     // at once. Expected prices keep up with inflation; the gap closes slowly.
-    let real_rate = (policy_rate - inflation).max(-0.02);
-    let user_cost = |r: f64, tax: f64| (r + p.risk_premium + tax.max(0.0)).max(0.02);
+    let real_rate = (policy_rate - inflation).pmax(-0.02);
+    let user_cost = |r: f64, tax: f64| (r + p.risk_premium + tax.pmax(0.0)).pmax(0.02);
     let multiple = user_cost(e.neutral_real_rate, e.taxes.property)
         / user_cost(real_rate, rules.property_tax)
         / p.rent_yield;
@@ -387,7 +388,7 @@ pub fn step(
     h.price += (target_price - h.price) * p.price_adjustment;
     // Builders: price over build cost (1 at the start) and vacancy; a
     // shortage under a binding cap promises them no higher rents.
-    let q = h.price * p.build_cost_share / (h.build_cost * price_level).max(1.0);
+    let q = h.price * p.build_cost_share / (h.build_cost * price_level).pmax(1.0);
     let neutral_rate = e.neutral_real_rate + e.inflation_target;
     let rate_factor = clamp(1.0 - (policy_rate - neutral_rate) * 8.0, 0.3, 1.6);
     // How far builders would go beyond the baseline at a vacancy gap: the
@@ -433,13 +434,13 @@ fn build(
     let p = &e.housing;
     let n = h.hoods.len();
     let local = |i: usize| rules.local.get(i).copied().unwrap_or_default();
-    let stock: f64 = h.hoods.iter().map(|x| x.stock.max(0.0)).sum();
+    let stock: f64 = h.hoods.iter().map(|x| x.stock.pmax(0.0)).sum();
     let share: Vec<f64> = h
         .hoods
         .iter()
         .map(|x| {
             if stock > 0.0 {
-                x.stock.max(0.0) / stock
+                x.stock.pmax(0.0) / stock
             } else {
                 1.0 / n as f64
             }
@@ -465,16 +466,17 @@ fn build(
             * rules.starts_multiplier
             * l.starts_multiplier;
         // Where a programme with no area builds: where builders would.
-        want[i] = share[i] * (1.0 + extra).max(0.0) * land(i) * l.starts_multiplier.max(0.0);
+        want[i] = share[i] * (1.0 + extra).pmax(0.0) * land(i) * l.starts_multiplier.pmax(0.0);
     }
     let area_units: f64 = (0..n)
-        .map(|i| local(i).public_units_per_year.max(0.0))
+        .map(|i| local(i).public_units_per_year.pmax(0.0))
         .sum();
-    let town_units = (rules.public_units_per_year - area_units).max(0.0);
+    let town_units = (rules.public_units_per_year - area_units).pmax(0.0);
     let wsum: f64 = want.iter().sum();
     for (i, x) in h.hoods.iter_mut().enumerate() {
         x.public_share = if wsum > 0.0 { want[i] / wsum } else { share[i] };
-        let public = (town_units * x.public_share + local(i).public_units_per_year.max(0.0)) / 12.0;
+        let public =
+            (town_units * x.public_share + local(i).public_units_per_year.pmax(0.0)) / 12.0;
         let starts = private[i] + public;
         x.pipeline.push(starts);
         x.last_starts = starts;
@@ -684,7 +686,7 @@ mod tests {
     }
 
     fn sums_hold(h: &Housing) {
-        let close = |a: f64, b: f64| (a - b).abs() <= 1e-9 * a.abs().max(1.0);
+        let close = |a: f64, b: f64| (a - b).abs() <= 1e-9 * a.abs().pmax(1.0);
         assert!(close(h.stock, h.hoods.iter().map(|x| x.stock).sum()));
         assert!(close(
             h.households,

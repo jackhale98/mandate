@@ -14,6 +14,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use mandate_content::{ContentBundle, Source};
+use mandate_core::math::PortableFloat;
 use mandate_protocol::*;
 use mandate_sim::actions::PlayerCommand;
 use mandate_sim::places::Location;
@@ -251,7 +252,8 @@ fn each_option_is_the_package_with_it_swapped_in() {
     // Clawback pays three quarters of the wage aid.
     let claw = option(&v, "terms", "clawback");
     assert!(
-        (claw.est_annual_cost - 0.75 * v.est_annual_cost).abs() < 1e-6 * v.est_annual_cost.max(1.0)
+        (claw.est_annual_cost - 0.75 * v.est_annual_cost).abs()
+            < 1e-6 * v.est_annual_cost.pmax(1.0)
     );
     // Each option is the package with only it changed: the same as a
     // preview with that option chosen.

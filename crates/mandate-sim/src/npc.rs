@@ -18,6 +18,7 @@ use crate::spine::{Causes, Link};
 use crate::state::State;
 use crate::world::{MunicipalityId, Tier};
 use mandate_content::{AiAction, AiInput, ContentBundle, Curve, Power, TierKey};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{SimRng, Stream};
 use std::collections::BTreeMap;
@@ -209,12 +210,12 @@ fn inputs_memo(
                 .enumerate()
                 .filter(|(k, _)| *k != ci)
                 .map(|(_, v)| *v)
-                .fold(0.0, f64::max);
+                .fold(0.0, f64::pmax);
             x.race_closeness = clamp(1.0 - (own - best_other).abs() / n.close_margin, 0.0, 1.0);
         }
     }
     x.funds = clamp(
-        me.funds / (params.campaign.ad_cost as f64 * n.funds_in_ads).max(1.0),
+        me.funds / (params.campaign.ad_cost as f64 * n.funds_in_ads).pmax(1.0),
         0.0,
         1.0,
     );
@@ -306,7 +307,7 @@ fn inputs_memo(
                 } else {
                     (needed - n.insurance_votes) - yes
                 };
-                x.bill_closeness = clamp(1.0 - gap.max(0.0) / n.safe_gap, 0.0, 1.0)
+                x.bill_closeness = clamp(1.0 - gap.pmax(0.0) / n.safe_gap, 0.0, 1.0)
                     * if gap < 0.0 { 1.0 } else { n.comfortable_weight };
             }
         }
@@ -458,7 +459,7 @@ fn family_idea(
                     s,
                 )
             })
-            .max_by(|a, b| a.0.total_cmp(&b.0))
+            .max_by(|a, b| a.0.pcmp(&b.0))
             .map(|(_, s)| s.sponsor.clone());
         let Ok(p) = crate::policy::drafting::prepare(
             state,
@@ -597,10 +598,10 @@ fn party_guess(state: &State, race: &elections::Race) -> Vec<f64> {
                     n += w;
                 }
             }
-            acc / n.max(1.0) + 0.05
+            acc / n.pmax(1.0) + 0.05
         })
         .collect();
-    let s: f64 = v.iter().sum::<f64>().max(1e-9);
+    let s: f64 = v.iter().sum::<f64>().pmax(1e-9);
     for x in v.iter_mut() {
         *x /= s;
     }
@@ -628,7 +629,7 @@ pub fn score(content: &ContentBundle, profile: &str, x: &Inputs) -> Vec<(AiActio
         })
         .filter(|(a, _)| feasible(*a, x))
         .collect();
-    out.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+    out.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
     out
 }
 
@@ -729,7 +730,7 @@ pub fn take_turn(state: &mut State, content: &ContentBundle, m: u32, full: bool)
                     x.funds = clamp(
                         funds
                             / (content.politics.campaign.ad_cost as f64 * content.npc.funds_in_ads)
-                                .max(1.0),
+                                .pmax(1.0),
                         0.0,
                         1.0,
                     );
@@ -766,7 +767,7 @@ pub fn tempt(state: &mut State, content: &ContentBundle, id: PoliticianId, scale
         return;
     }
     let chance = t.chance
-        * mandate_core::math::pow((1.0 - p.integrity as f64).max(0.0), t.integrity_power)
+        * mandate_core::math::pow((1.0 - p.integrity as f64).pmax(0.0), t.integrity_power)
         * (t.ambition_base + p.ambition as f64)
         * scale;
     let mut rng = mandate_core::rng::keyed(
@@ -796,7 +797,7 @@ pub fn tempt(state: &mut State, content: &ContentBundle, id: PoliticianId, scale
                 .is_some_and(|c| c.politician != Some(id))
         });
     if let Some(p) = state.politics.get_mut(id) {
-        p.funds += def.money.max(0.0);
+        p.funds += def.money.pmax(0.0);
     }
     let actors = briber
         .map(|b| crate::narrative::Actor::Person { id: b })
@@ -840,7 +841,7 @@ fn act(
                         adults * (1.05 - c.awareness[i] as f64) / (1.0 + c.contacts[i] as f64),
                     )
                 })
-                .max_by(|a, b| a.1.total_cmp(&b.1))
+                .max_by(|a, b| a.1.pcmp(&b.1))
                 .map(|(i, _)| i);
             if let Some(i) = best {
                 let th = &content.actions.town_hall;
@@ -861,7 +862,7 @@ fn act(
             if let Some(p) = state.politics.get_mut(id) {
                 p.funds -= cost;
             }
-            let per = params.awareness_per_ad / params.awareness_per_canvass.max(1e-6);
+            let per = params.awareness_per_ad / params.awareness_per_canvass.pmax(1e-6);
             if let Some(race) = state.politics.elections.races.get_mut(ri) {
                 let c = &mut race.candidates[ci];
                 c.spent += cost;
@@ -899,7 +900,7 @@ fn act(
                     let room = if dir > 0.0 { 1.0 - y } else { y };
                     (*p, room * (1.0 - (y - 0.5).abs()))
                 })
-                .max_by(|a, b| a.1.total_cmp(&b.1))
+                .max_by(|a, b| a.1.pcmp(&b.1))
                 .map(|(p, _)| p);
             let Some(target) = target else { return };
             // The player's rules (DEC-030): the plain pitch, through the

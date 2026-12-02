@@ -31,6 +31,7 @@ use mandate_content::condition::{CondTier, Phase, Worry};
 use mandate_content::conversation::{ConcernOf, HoodOf};
 use mandate_content::routines::DayPart;
 use mandate_content::{Condition, HeardSubject, LawStatus, WaterFeature};
+use mandate_core::math::PortableFloat;
 use std::cell::Cell;
 use std::collections::BTreeMap;
 
@@ -243,8 +244,8 @@ fn housing_holds(
         if !inside {
             continue;
         }
-        stock += h.stock.max(0.0);
-        empty += (h.stock * h.vacancy).max(0.0);
+        stock += h.stock.pmax(0.0);
+        empty += (h.stock * h.vacancy).pmax(0.0);
         if let Some(p) = pop {
             let town: f64 = p.municipality_groups(world, mu.id).iter().sum();
             let came = p
@@ -254,7 +255,7 @@ fn housing_holds(
             adults += town;
             arrived += came;
             if town > 0.0 {
-                moved_in += came * h.households.max(0.0) / town;
+                moved_in += came * h.households.pmax(0.0) / town;
             }
         }
     }
@@ -290,12 +291,12 @@ fn housing_holds(
     let arr = if adults > 0.0 { arrived / adults } else { 0.0 };
     if !in_range(vac, vacancy[0], vacancy[1])
         || !in_range(arr, arrivals[0], arrivals[1])
-        || outrun.is_some_and(|o| moved_in < o * town_empty.max(1.0))
+        || outrun.is_some_and(|o| moved_in < o * town_empty.pmax(1.0))
     {
         return false;
     }
     let tenths = |x: f64| {
-        let t = (x * 1000.0).round().max(0.0) as u64;
+        let t = (x * 1000.0).round().pmax(0.0) as u64;
         format!("{}.{}", t / 10, t % 10)
     };
     if let Some(x) = area_vac {
@@ -303,10 +304,10 @@ fn housing_holds(
         (stock, empty) = (town_stock, town_empty);
     }
     args.insert("vacancy".into(), tenths(empty / stock));
-    args.insert("empty".into(), (empty.round().max(0.0) as u64).to_string());
+    args.insert("empty".into(), (empty.round().pmax(0.0) as u64).to_string());
     args.insert(
         "arrivals".into(),
-        (arrived.round().max(0.0) as u64).to_string(),
+        (arrived.round().pmax(0.0) as u64).to_string(),
     );
     true
 }
@@ -335,8 +336,8 @@ pub(crate) fn homes_in(
             || (h.stock / h.hoods.len().max(1) as f64, h.vacancy),
             |x| (x.stock, x.vacancy),
         );
-        s += hs.max(0.0);
-        e += (hs * hv).max(0.0);
+        s += hs.pmax(0.0);
+        e += (hs * hv).pmax(0.0);
     }
     (s > 0.0).then_some((s, e))
 }
@@ -490,7 +491,7 @@ fn plant_holds(
     }
     // A closed plant keeps its last size: the jobs that went with it.
     let jobs = match p.status {
-        PlantStatus::Closed { .. } => p.capacity.round().max(0.0) as u32,
+        PlantStatus::Closed { .. } => p.capacity.round().pmax(0.0) as u32,
         _ => plants::facts(econ, world, v.content(), p.id).map_or(0, |f| f.jobs),
     };
     args.insert("jobs".into(), jobs.to_string());
@@ -571,11 +572,11 @@ fn investment_holds(
     let jobs = econ.munis.get(m.index()).map_or(0.0, |x| x.prospect);
     args.insert(
         "invest_jobs".into(),
-        (jobs.round().max(0.0) as u64).to_string(),
+        (jobs.round().pmax(0.0) as u64).to_string(),
     );
     args.insert(
         "invest_share".into(),
-        ((share * 100.0).round().max(0.0) as u64).to_string(),
+        ((share * 100.0).round().pmax(0.0) as u64).to_string(),
     );
     true
 }
@@ -599,7 +600,7 @@ fn works_opened_holds(cx: &Ctx<'_>, slot: &str, args: &mut Args) -> bool {
     };
     args.insert(
         "opened_jobs".into(),
-        (p.capacity.round().max(0.0) as u64).to_string(),
+        (p.capacity.round().pmax(0.0) as u64).to_string(),
     );
     true
 }
@@ -636,11 +637,11 @@ fn club_holds(
             _ => Some(x),
         });
     let Some(c) = best else { return false };
-    let tens = (c.crowd / 10.0).round().max(0.0) as u64 * 10;
+    let tens = (c.crowd / 10.0).round().pmax(0.0) as u64 * 10;
     args.insert("crowd".into(), tens.to_string());
     args.insert(
         "crowd_share".into(),
-        ((c.share * 100.0).round().max(0.0) as u64).to_string(),
+        ((c.share * 100.0).round().pmax(0.0) as u64).to_string(),
     );
     true
 }
@@ -673,7 +674,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                         kind.as_ref().is_none_or(|k| &x.kind == k)
                             && x.severity as f64 >= *min_severity
                     })
-                    .max_by(|a, b| a.severity.total_cmp(&b.severity))
+                    .max_by(|a, b| a.severity.pcmp(&b.severity))
             }) else {
                 return false;
             };
@@ -1304,7 +1305,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                 return false;
             };
             let base = s.baseline_jobs as f64;
-            base > 0.0 && ((base - s.jobs) / base).max(0.0) >= *min
+            base > 0.0 && ((base - s.jobs) / base).pmax(0.0) >= *min
         }
         C::PlaceOpen { slot } | C::PlaceClosed { slot } => {
             use crate::policy::families::Bound;
@@ -1463,7 +1464,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             {
                 return false;
             }
-            let pct = |x: f64| ((x * 100.0).max(0.0).round() as u64).to_string();
+            let pct = |x: f64| ((x * 100.0).pmax(0.0).round() as u64).to_string();
             let spread = crate::finance::extra_spread(&content.economy.borrowing, t);
             args.insert("step".into(), step.key().into());
             args.insert("debt".into(), pct(stress));
@@ -1495,11 +1496,11 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             let yes = |b: bool| if b { "yes" } else { "no" }.to_string();
             args.insert(
                 "missing".into(),
-                ((c.amount.units() as f64 / 1000.0).round().max(1.0) as u64).to_string(),
+                ((c.amount.units() as f64 / 1000.0).round().pmax(1.0) as u64).to_string(),
             );
             args.insert(
                 "missing_share".into(),
-                ((c.share * 100.0).round().max(1.0) as u64).to_string(),
+                ((c.share * 100.0).round().pmax(1.0) as u64).to_string(),
             );
             args.insert("found".into(), yes(c.found.is_some()));
             args.insert("inquiry".into(), yes(c.inquiry.is_some()));

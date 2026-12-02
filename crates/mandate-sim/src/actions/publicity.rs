@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::spine::{Cause, PlayerAct};
+use mandate_core::math::PortableFloat;
 
 /// Chance a press statement turns into a gaffe (shown before acting).
 pub fn press_gaffe_risk(state: &State, content: &ContentBundle) -> f64 {
@@ -106,10 +107,10 @@ pub(super) fn fundraise(
     if let Some(p) = state.player.as_mut() {
         p.money += money;
         // The party likes a fundraiser; late-night money invites scrutiny.
-        p.tracks.standing = (p.tracks.standing + fx.standing as f32).min(100.0);
+        p.tracks.standing = (p.tracks.standing + fx.standing as f32).pmin(100.0);
         if *late_night {
             p.tracks.legal_jeopardy =
-                (p.tracks.legal_jeopardy + fx.late_night_legal as f32).min(100.0);
+                (p.tracks.legal_jeopardy + fx.late_night_legal as f32).pmin(100.0);
         }
     }
     if *late_night {

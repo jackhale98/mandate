@@ -1,6 +1,7 @@
 //! Depression filling, flow routing, rivers, and lakes (worldgen step 2).
 
 use crate::grid::{Grid, HeapItem};
+use mandate_core::math::PortableFloat;
 use mandate_sim::world::Cover;
 use std::collections::BinaryHeap;
 
@@ -103,10 +104,10 @@ pub fn route(
     let mean_p =
         land_cells.iter().map(|&i| precip.data[i]).sum::<f64>() / land_cells.len().max(1) as f64;
     let mut order = land_cells;
-    order.sort_by(|&a, &b| filled.data[b].total_cmp(&filled.data[a]).then(a.cmp(&b)));
+    order.sort_by(|&a, &b| filled.data[b].pcmp(&filled.data[a]).then(a.cmp(&b)));
     let mut acc = Grid::new(elev.w, elev.h, 0.0);
     for &i in &order {
-        let here = acc.data[i] + precip.data[i] / mean_p.max(1.0);
+        let here = acc.data[i] + precip.data[i] / mean_p.pmax(1.0);
         acc.set(i, here);
         let d = downstream[i];
         if d != usize::MAX {
@@ -114,7 +115,7 @@ pub fn route(
         }
     }
 
-    let scale = (elev.len() as f64 / 38_400.0).max(0.25);
+    let scale = (elev.len() as f64 / 38_400.0).pmax(0.25);
     let (t1, t2, t3) = (70.0 * scale, 260.0 * scale, 900.0 * scale);
     let mut river = Grid::new(elev.w, elev.h, 0u8);
     for i in 0..n {

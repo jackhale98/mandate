@@ -15,6 +15,7 @@
 //!   data the player is not entitled to).
 
 use crate::DateView;
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::world::{
     Biome, COMPASS_NONE, Cover, LinkMode, MunicipalityId, PlaceStatus, SettlementClass, TerrainData,
@@ -897,7 +898,7 @@ pub fn town_geography_view(engine: &Engine, id: u32) -> Option<TownGeographyView
         },
         climate: TownClimateView {
             temperature_c: g.temperature_c.round() as i32,
-            precipitation_mm: g.precipitation_mm.max(0.0).round() as u32,
+            precipitation_mm: g.precipitation_mm.pmax(0.0).round() as u32,
             biome: g.dominant_biome.map(|b| snake(&b)).unwrap_or_default(),
             snow: g.temperature_c < 2.0,
         },
@@ -1093,25 +1094,25 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
     let detailed =
         home && mandate_sim::places::player_has_service(st, content, "town_data_detailed");
     let count = |v: f64| -> u32 {
-        let v = v.max(0.0).round();
+        let v = v.pmax(0.0).round();
         let v = if detailed {
             v
         } else {
             (v / 100.0).round() * 100.0
         };
-        v.min(f64::from(u32::MAX)) as u32
+        v.pmin(f64::from(u32::MAX)) as u32
     };
     let share = |num: f64, den: f64| -> u32 {
         if den <= 0.0 {
             return 1000;
         }
-        let v = (num.max(0.0) * 1000.0 / den).round();
+        let v = (num.pmax(0.0) * 1000.0 / den).round();
         let v = if detailed {
             v
         } else {
             (v / 10.0).round() * 10.0
         };
-        v.min(f64::from(u32::MAX)) as u32
+        v.pmin(f64::from(u32::MAX)) as u32
     };
     let frac = |v: f64| share(v, 1.0);
 
@@ -1149,7 +1150,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
                     let pipeline: f64 = x.pipeline.iter().sum();
                     TownHoodHousingView {
                         stock: count(x.stock),
-                        vacancy_pm: frac(x.vacancy.max(0.0)),
+                        vacancy_pm: frac(x.vacancy.pmax(0.0)),
                         pipeline: count(pipeline),
                         pipeline_pm: share(pipeline, x.stock),
                     }

@@ -43,6 +43,7 @@ use crate::scheduler::{Outs, Reads};
 use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind, World};
 use mandate_content::condition::Worry;
 use mandate_content::{BudgetCategory, ContentBundle, Indicator, NeighborhoodLean, SectorDriver};
+use mandate_core::math::PortableFloat;
 use mandate_core::math::pow;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -87,12 +88,12 @@ pub fn budget_index(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f
     let Some(t) = fin.local.get(m) else {
         return 1.0;
     };
-    let wage_index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
+    let wage_index = (econ.national.price_level * econ.national.productivity_index).pmax(0.1);
     let pop_index = pop
-        .map(|p| (p.total() as f64 / fin.base_population.max(1.0)).max(0.1))
+        .map(|p| (p.total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1))
         .unwrap_or(1.0);
     let need = t.base_budget_total.units() as f64 * wage_index * pop_index;
-    t.budget_total().units() as f64 / need.max(1.0)
+    t.budget_total().units() as f64 / need.pmax(1.0)
 }
 
 /// The lines of the budget that schools and health care read
@@ -113,9 +114,9 @@ const SERVICE_EXCLUDED: [BudgetCategory; 3] = [
 fn need_index(r: &Reads<'_>, pop: Option<&PopulationState>) -> f64 {
     let econ = r.economy();
     let fin = r.finance();
-    let wage_index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
+    let wage_index = (econ.national.price_level * econ.national.productivity_index).pmax(0.1);
     let pop_index = pop
-        .map(|p| (p.total() as f64 / fin.base_population.max(1.0)).max(0.1))
+        .map(|p| (p.total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1))
         .unwrap_or(1.0);
     wage_index * pop_index
 }
@@ -135,7 +136,7 @@ fn lines_against_need(
         TierKind::Regional => &ts.regional,
         TierKind::National => &ts.national,
     };
-    let total: f64 = shares.iter().sum::<f64>().max(1e-9);
+    let total: f64 = shares.iter().sum::<f64>().pmax(1e-9);
     let (mut have, mut share) = (0.0, 0.0);
     for (i, b) in t.budget.iter().enumerate().filter(|(i, _)| lines(*i)) {
         have += b.units() as f64;
@@ -222,13 +223,13 @@ pub fn upkeep_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) 
     };
     let infra = crate::policy::category_index(BudgetCategory::Infrastructure);
     let (have, need) = lines_against_need(r, t, &|i| i == infra, need_index(r, pop));
-    let cap = r.content.upkeep.params.maintain_cap.max(1.0);
+    let cap = r.content.upkeep.params.maintain_cap.pmax(1.0);
     let ratio = if need > 0.0 {
-        have.max(0.0) / need
+        have.pmax(0.0) / need
     } else {
         1.0
     };
-    1.0 - ratio.min(cap)
+    1.0 - ratio.pmin(cap)
 }
 
 /// A neighbourhood's streets' wear (`Indicator::StreetWear`): the
@@ -253,7 +254,7 @@ fn town_wear(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f64 {
     }
     let (mut sum, mut w) = (0.0, 0.0);
     for &h in &mu.neighborhoods {
-        let n = pop.map_or(1.0, |p| (p.hood_total(h.index()) as f64).max(1.0));
+        let n = pop.map_or(1.0, |p| (p.hood_total(h.index()) as f64).pmax(1.0));
         sum += n * hood_wear(r, h);
         w += n;
     }
@@ -268,7 +269,7 @@ pub fn scandals(r: &Reads<'_>, m: usize) -> f64 {
     use mandate_content::Gravity;
     let sg = &r.content.opinion.local_concerns.signals;
     let days = f64::from(sg.scandal_days.max(1));
-    let fade = |d: mandate_core::SimDate| (1.0 - f64::from(d.days_until(r.date)) / days).max(0.0);
+    let fade = |d: mandate_core::SimDate| (1.0 - f64::from(d.days_until(r.date)) / days).pmax(0.0);
     let gravity = |g: Gravity| {
         Gravity::ALL
             .iter()
@@ -378,7 +379,7 @@ pub fn indicator_with(
     let Some(e) = econ.munis.get(m) else {
         return 0.0;
     };
-    let typical_income = e.class_income[1].max(1.0);
+    let typical_income = e.class_income[1].pmax(1.0);
     match which {
         Indicator::Unemployment => e.unemployment,
         Indicator::UnemploymentRise => match (
@@ -407,22 +408,22 @@ pub fn indicator_with(
             let mods = crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| {
                 fin.funded_share(id)
             });
-            e.housing.price * (rate + mods.property_tax_delta).max(0.0) / typical_income
+            e.housing.price * (rate + mods.property_tax_delta).pmax(0.0) / typical_income
         }
         Indicator::BudgetStress => r
             .finance()
             .local
             .get(m)
-            .map(|t| t.debt.units() as f64 / (t.budget_total().units() as f64).max(1.0))
+            .map(|t| t.debt.units() as f64 / (t.budget_total().units() as f64).pmax(1.0))
             .unwrap_or(0.0),
         Indicator::ServiceShortfall => service_shortfall(r, pop, m),
-        Indicator::RecentDisaster => (1.0 - e.months_since_disaster as f64 / 24.0).max(0.0),
+        Indicator::RecentDisaster => (1.0 - e.months_since_disaster as f64 / 24.0).pmax(0.0),
         Indicator::JobLoss => match (
             e.history.last(),
             e.history.get(e.history.len().saturating_sub(13)),
         ) {
             (Some(now), Some(then)) if then.jobs > 0.0 => {
-                ((then.jobs - now.jobs) as f64 / then.jobs as f64).max(0.0)
+                ((then.jobs - now.jobs) as f64 / then.jobs as f64).pmax(0.0)
             }
             _ => 0.0,
         },
@@ -476,7 +477,7 @@ pub fn indicator_with(
         Indicator::Scandals => scandals(r, m),
         Indicator::Construction => {
             let h = &e.housing;
-            h.pipeline.iter().sum::<f64>().max(0.0) / h.stock.max(1.0)
+            h.pipeline.iter().sum::<f64>().pmax(0.0) / h.stock.pmax(1.0)
         }
         Indicator::WorksDisruption => {
             let fin = r.finance();
@@ -486,7 +487,7 @@ pub fn indicator_with(
             let local = r.world.municipalities.get(m).map_or(0.0, |mu| {
                 let (mut sum, mut w) = (0.0, 0.0);
                 for h in &mu.neighborhoods {
-                    let n = pop.map_or(1.0, |p| (p.hood_total(h.index()) as f64).max(1.0));
+                    let n = pop.map_or(1.0, |p| (p.hood_total(h.index()) as f64).pmax(1.0));
                     sum += n * mods.disruption_at(h.0);
                     w += n;
                 }
@@ -638,14 +639,14 @@ fn hood_indicators(
             .zip(&e.sectors)
             .map(|(d, s)| {
                 let decline = if s.baseline_jobs > 0 {
-                    (1.0 - s.jobs / s.baseline_jobs as f64).max(0.0)
+                    (1.0 - s.jobs / s.baseline_jobs as f64).pmax(0.0)
                 } else {
                     0.0
                 };
                 Sector {
                     driver: d.driver,
-                    jobs: s.jobs.max(0.0),
-                    cyclicality: d.cyclicality.max(0.0),
+                    jobs: s.jobs.pmax(0.0),
+                    cyclicality: d.cyclicality.pmax(0.0),
                     decline,
                 }
             })
@@ -727,7 +728,7 @@ fn hood_indicators(
                 _ => econ.map_or(0.0, |e| e.unemployment),
             };
             // The jobs its sectors lost beyond the town's share, as a rate.
-            (u + lc.jobs_sector_tilt * (d - decline_mean)).max(0.0)
+            (u + lc.jobs_sector_tilt * (d - decline_mean)).pmax(0.0)
         })
         .collect();
     let unemployment = relative(&unemployment, &w);
@@ -770,12 +771,12 @@ fn hood_indicators(
             let n: f64 = adults.iter().sum();
             let burden = match econ {
                 Some(e) if n > 0.0 => (0..CLASSES)
-                    .map(|c| adults[c] / n / e.class_income[c].max(1.0))
+                    .map(|c| adults[c] / n / e.class_income[c].pmax(1.0))
                     .sum::<f64>(),
-                Some(e) => 1.0 / e.class_income[1].max(1.0),
+                Some(e) => 1.0 / e.class_income[1].pmax(1.0),
                 None => 1.0,
             };
-            by_kind(&lc.rent, kind(h)).max(0.0) * pow(growth, lc.rent_growth) * burden
+            by_kind(&lc.rent, kind(h)).pmax(0.0) * pow(growth, lc.rent_growth) * burden
         })
         .collect();
     let rent = relative(&rent, &w);
@@ -792,7 +793,7 @@ fn hood_indicators(
                 .map(|d| driver_slot(*d))
                 .fold((0.0, 0.0), |(a, b), di| (a + here[di], b + next[di]));
             let flood = env.exposure(h).map_or(0.0, |x| f64::from(x.flood) / 1000.0);
-            by_kind(&lc.pollution, kind(h)).max(0.0)
+            by_kind(&lc.pollution, kind(h)).pmax(0.0)
                 + lc.pollution_workplace * inside
                 + lc.pollution_next_door * near
                 + lc.pollution_floodplain * flood
@@ -935,13 +936,13 @@ fn compute_town(
                 .map(|(c, tl)| {
                     let level = if c.indicator == Indicator::RecentDisaster {
                         // Felt by how hard the disaster hit here (DEC-090 D8).
-                        (tl * pop.impact(h.index())).min(1.0)
+                        (tl * pop.impact(h.index())).pmin(1.0)
                     } else {
                         c.level_from(|i| v[slot(i)])
                     };
                     let add = faults_felt(r, h, c);
                     if add > 0.0 {
-                        (level + add).min(c.level.max.max(level))
+                        (level + add).pmin(c.level.max.pmax(level))
                     } else {
                         level
                     }
@@ -1129,7 +1130,7 @@ fn town_political_levels(
             .zip(&tc.levels)
             .zip(&content.concerns)
             .map(|(((m, h), t), c)| {
-                let (lo, hi) = (c.level.min, c.level.max.max(c.level.min));
+                let (lo, hi) = (c.level.min, c.level.max.pmax(c.level.min));
                 (m + h - *t as f64).clamp(lo, hi)
             })
             .collect(),
@@ -1226,7 +1227,7 @@ pub fn levels_in(
                     let tl = town[i];
                     match content.concerns.get(i) {
                         Some(c) if c.indicator == Indicator::RecentDisaster => {
-                            (tl * pop.impact(h)).min(1.0)
+                            (tl * pop.impact(h)).pmin(1.0)
                         }
                         _ => tl,
                     }
@@ -1274,12 +1275,12 @@ impl Scope<'_> {
     }
 }
 
-/// The one order of worries: the stronger first (`f64::total_cmp` on the
+/// The one order of worries: the stronger first (`PortableFloat::pcmp` on the
 /// weights); worries of exactly equal weight keep registry order (the
 /// lower index first, the order of `content/base/concerns.jsonc`). Nothing
 /// else breaks a tie: not a name, a cached order or the caller.
 fn order(v: &mut [(usize, f64)]) {
-    v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+    v.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
 }
 
 /// One town's levels for some of its neighbourhoods (registry order): the

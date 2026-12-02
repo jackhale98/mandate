@@ -16,6 +16,7 @@
 
 use mandate_content::ContentBundle;
 use mandate_content::arcs::{ArcEffect, BeatKind, GatedEffect};
+use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{Action, PlayerCommand};
 use mandate_sim::arcs::beats::{self, BeatAction, BeatOffer};
 use mandate_sim::arcs::exchange::{self, ExchangeAct};
@@ -98,7 +99,7 @@ fn approval(e: &Engine, h: NeighborhoodId) -> f64 {
     cs.iter()
         .map(|c| f64::from(c.player_approval) * f64::from(c.count))
         .sum::<f64>()
-        / n.max(1.0)
+        / n.pmax(1.0)
 }
 
 fn me(e: &Engine) -> CharacterId {

@@ -1,6 +1,7 @@
 //! Candidates and the keyed pick (relevance x novelty within a band), and scene places.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 /// A situation ready to be spotlighted.
 pub(crate) struct Candidate<'c> {
@@ -182,12 +183,12 @@ pub(crate) fn pick_index(
     let best = pool
         .iter()
         .map(|&i| items[i].relevance)
-        .fold(f64::NEG_INFINITY, f64::max);
+        .fold(f64::NEG_INFINITY, f64::pmax);
     let pool: Vec<usize> = pool
         .into_iter()
         .filter(|&i| items[i].relevance >= best - band)
         .collect();
-    let weight = |i: usize| items[i].relevance.max(1e-6) * items[i].novelty;
+    let weight = |i: usize| items[i].relevance.pmax(1e-6) * items[i].novelty;
     let total: f64 = pool.iter().map(|&i| weight(i)).sum();
     let mut at = u.clamp(0.0, 1.0) * total;
     for &i in &pool {

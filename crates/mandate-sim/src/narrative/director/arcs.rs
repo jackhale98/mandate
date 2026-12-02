@@ -19,6 +19,7 @@ use super::*;
 use crate::arcs::{ArcId, ArcRun, ArcsState};
 use crate::spine::{Cause, Process};
 use mandate_content::arcs::{ArcDef, ArcRank, Standing};
+use mandate_core::math::PortableFloat;
 
 /// Draw salt of the lead's pick (`KEY_PICK`).
 const SALT_LEAD: u64 = 7;
@@ -310,7 +311,7 @@ pub(super) fn heat(v: &View<'_>) -> f64 {
         .iter()
         .filter(|r| focus.contains(&r.at))
         .map(|r| f64::from(r.heat))
-        .fold(0.0, f64::max)
+        .fold(0.0, f64::pmax)
 }
 
 /// The dilemmas the live runs name as decision beats: the spotlight never

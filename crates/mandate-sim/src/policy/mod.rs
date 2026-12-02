@@ -24,6 +24,7 @@ pub mod impact;
 pub mod resolve;
 pub mod tabled;
 pub mod works;
+use mandate_core::math::PortableFloat;
 pub use resolve::{Resolved, resolve};
 
 define_id!(
@@ -337,7 +338,7 @@ impl PolicyMods {
             HazardKey::Subsidence => 0.0,
         };
         match self.hood_protection.get(&hood) {
-            Some(v) => (town + v[i]).min(0.9),
+            Some(v) => (town + v[i]).pmin(0.9),
             None => town,
         }
     }
@@ -462,7 +463,7 @@ pub fn mods_for(
                     per_unit,
                 } => {
                     if let Some(cap) = rent_cap_of(p.param(param), *loosest, *per_unit) {
-                        out.rent_cap = Some(out.rent_cap.map_or(cap, |c: f64| c.min(cap)));
+                        out.rent_cap = Some(out.rent_cap.map_or(cap, |c: f64| c.pmin(cap)));
                     }
                 }
                 MechanismDef::SectorSubsidy {
@@ -526,12 +527,12 @@ pub fn mods_for(
             }
         }
     }
-    out.flood_protection = out.flood_protection.min(0.9);
-    out.storm_protection = out.storm_protection.min(0.9);
-    out.wildfire_protection = out.wildfire_protection.min(0.9);
+    out.flood_protection = out.flood_protection.pmin(0.9);
+    out.storm_protection = out.storm_protection.pmin(0.9);
+    out.wildfire_protection = out.wildfire_protection.pmin(0.9);
     for v in out.hood_protection.values_mut() {
         for x in v.iter_mut() {
-            *x = x.min(0.9);
+            *x = x.pmin(0.9);
         }
     }
     out
@@ -1177,7 +1178,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.next_stage_on = None;
             p.enacted_on = Some(r.date);
             p.estimate = frozen;
-            p.awareness = (p.awareness + r.content.council.enactment_awareness as f32).min(1.0);
+            p.awareness = (p.awareness + r.content.council.enactment_awareness as f32).pmin(1.0);
             let ev = out.events.record(
                 r.date,
                 EventKind::PolicyEnacted {
@@ -1228,7 +1229,7 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             let e = econ.munis.get(m as usize)?;
             let public =
                 mods_for(st, r.content, m, &|id| fin.funded_share(id)).housing_units_per_year;
-            Some((m, (e.housing.last_starts - public / 12.0).max(0.0)))
+            Some((m, (e.housing.last_starts - public / 12.0).pmax(0.0)))
         })
         .collect();
     for i in 0..st.instances.len() {
@@ -1238,7 +1239,7 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             continue;
         };
         let p = &mut st.instances[i];
-        p.awareness = (p.awareness * (1.0 - r.content.council.awareness_fade) as f32).max(0.0);
+        p.awareness = (p.awareness * (1.0 - r.content.council.awareness_fade) as f32).pmax(0.0);
         match p.status {
             PolicyStatus::Enacted | PolicyStatus::InEffect => {
                 let funded = fin.funded_share(p.id.0);
@@ -1358,7 +1359,7 @@ pub fn record_homes(
         HomesStarted::Estimated(n) => n,
     };
     let building = ledger.get("homes_building").copied().unwrap_or(0.0) + started;
-    let done = building / lag.max(1.0);
+    let done = building / lag.pmax(1.0);
     ledger.insert("homes_building".into(), building - done);
     let added =
         ledger.get("homes_added").copied().unwrap_or(0.0) * (1.0 - demolition / 12.0) + done * net;

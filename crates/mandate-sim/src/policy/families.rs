@@ -28,6 +28,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub use crate::player::knowledge::FamilyInstanceId;
+use mandate_core::math::PortableFloat;
 
 /// Keyed-draw tags (`Stream::Policy`).
 pub const TAG_DECK: u64 = 0xDEC0;
@@ -344,7 +345,7 @@ impl<'a> Binder<'a> {
         if base <= 0.0 {
             0.0
         } else {
-            ((base - jobs) / base).max(0.0)
+            ((base - jobs) / base).pmax(0.0)
         }
     }
 
@@ -399,7 +400,7 @@ impl<'a> Binder<'a> {
                 .filter_map(|x| self.r.world.neighborhoods.get(*x))
                 .filter_map(|n| self.r.world.municipalities.get(n.municipality.index()))
                 .map(|mu| geo_of(&mu.geo, h))
-                .fold(0.0, f64::max);
+                .fold(0.0, f64::pmax);
         };
         self.r
             .world
@@ -701,7 +702,7 @@ impl<'a> Binder<'a> {
                     t.crises
                         .iter()
                         .filter(|c| kinds.is_empty() || kinds.contains(&c.kind))
-                        .max_by(|a, b| a.severity.total_cmp(&b.severity))
+                        .max_by(|a, b| a.severity.pcmp(&b.severity))
                 })
                 .map(|c| Bound::Crisis {
                     kind: c.kind.clone(),
@@ -977,7 +978,7 @@ fn run(fam: &mut FamilyState, r: &Reads<'_>, st: &PolicyState, out: &mut Outs<'_
                 ready.push((f.draw.weight, reg, f, bindings));
             }
         }
-        ready.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+        ready.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
         for (_, _, f, bindings) in ready {
             if open_now >= params.max_open_per_jurisdiction as usize {
                 break;

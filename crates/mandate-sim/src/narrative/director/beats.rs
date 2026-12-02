@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::spine::{Cause, Causes, Link, Process};
+use mandate_core::math::PortableFloat;
 
 /// Setbacks (ENGAGEMENT §4.3, RimWorld's adaptation) since the last weekly
 /// step: an election lost, Standing or viability warned about. (A scandal
@@ -170,7 +171,7 @@ pub(super) fn rescue(n: &mut NarrativeState, v: &View<'_>, out: &mut Outs<'_>, b
         .filter(|f| still_grounded(v, &f.kind))
         .max_by(|a, b| {
             a.newsworthiness
-                .total_cmp(&b.newsworthiness)
+                .pcmp(&b.newsworthiness)
                 .then(a.id.cmp(&b.id))
         })
         .cloned()
@@ -319,7 +320,7 @@ pub(super) fn developments(
     }
     n.seen.last_event = newest;
     // The most newsworthy first; ties: oldest first.
-    found.sort_by(|a, b| b.2.total_cmp(&a.2));
+    found.sort_by(|a, b| b.2.pcmp(&a.2));
     n.seen.crises = crises;
     n.seen.goals = goals;
     n.seen.rival = rival;

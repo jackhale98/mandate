@@ -30,6 +30,12 @@ disallowed-methods = [
   { path = "f32::atan2", reason = "use mandate_core::math (libm)" },
   { path = "f32::tanh", reason = "use mandate_core::math (libm)" },
   { path = "f32::mul_add", reason = "fused multiply-add is not portable-deterministic" },
+  { path = "f64::max", reason = "the zero's sign is unspecified for max(+0.0, -0.0); use mandate_core::math::PortableFloat::pmax (DEC-041)" },
+  { path = "f64::min", reason = "the zero's sign is unspecified for min(+0.0, -0.0); use mandate_core::math::PortableFloat::pmin (DEC-041)" },
+  { path = "f32::max", reason = "the zero's sign is unspecified for max(+0.0, -0.0); use mandate_core::math::PortableFloat::pmax (DEC-041)" },
+  { path = "f32::min", reason = "the zero's sign is unspecified for min(+0.0, -0.0); use mandate_core::math::PortableFloat::pmin (DEC-041)" },
+  { path = "f64::total_cmp", reason = "orders NaNs by their sign bit, which differs across hardware; use mandate_core::math::PortableFloat::pcmp (DEC-041)" },
+  { path = "f32::total_cmp", reason = "orders NaNs by their sign bit, which differs across hardware; use mandate_core::math::PortableFloat::pcmp (DEC-041)" },
 ]
 allow-expect-in-tests = true
 allow-unwrap-in-tests = true

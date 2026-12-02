@@ -27,6 +27,7 @@ use mandate_content::routines::DayPart;
 use mandate_content::visits::{VisitAmong, VisitEffect, VisitReach, VisitTime, VisitVerbDef};
 use mandate_content::{Condition, ContentBundle, PlaceKindDef};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 
 /// Keyed-RNG tag of a visit's risk roll (DEC-041): never reused.
@@ -249,7 +250,7 @@ pub fn shedding(state: &State, content: &ContentBundle, town: MunicipalityId, se
     let o = &content.actions.visit.outlook;
     let u = sector_use(state, content, town, sector);
     clamp(
-        (o.shedding - u) / (o.shedding - o.shed_full).max(1e-6),
+        (o.shedding - u) / (o.shedding - o.shed_full).pmax(1e-6),
         0.0,
         1.0,
     )

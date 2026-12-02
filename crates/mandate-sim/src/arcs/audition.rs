@@ -77,6 +77,7 @@ use crate::{Command, Engine};
 use mandate_content::arcs::ArcDef;
 use mandate_content::{ContentBundle, TierKey};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -352,7 +353,7 @@ fn opening_heat(state: &State, content: &ContentBundle, def: &ArcDef, town: Muni
         let r = crate::scheduler::Reads::of_state(state, content);
         (crate::concerns::indicator(&r, town.index(), f.indicator) * f.scale).clamp(0.0, 1.0)
     });
-    def.heat.start.clamp(0.0, 1.0).max(floor as f32)
+    def.heat.start.clamp(0.0, 1.0).pmax(floor as f32)
 }
 
 /// The arguments a template's `raise` conditions give at a jurisdiction
@@ -377,7 +378,7 @@ pub fn prior(c: &Candidate) -> f64 {
 
 fn by_prior(a: &Candidate, b: &Candidate) -> std::cmp::Ordering {
     prior(b)
-        .total_cmp(&prior(a))
+        .pcmp(&prior(a))
         .then_with(|| b.material.cmp(&a.material))
         .then_with(|| {
             matches!(b.situation, Situation::Live { .. })
@@ -1235,7 +1236,7 @@ impl Audition {
                 Score::of(&a.candidate, def, &a.forks).map(|s| (i, s.first_pass * s.variety))
             })
             .collect();
-        order.sort_by(|x, y| y.1.total_cmp(&x.1).then(x.0.cmp(&y.0)));
+        order.sort_by(|x, y| y.1.pcmp(&x.1).then(x.0.cmp(&y.0)));
         let of = |i: usize| &self.auditioned[i].candidate;
         // The best of each kind, best first.
         let mut best: Vec<(usize, f64)> = Vec::new();
@@ -1335,7 +1336,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
         .filter_map(|(i, a)| a.score.as_ref().map(|s| (i, s)))
         .filter(|(_, s)| s.escalates && (!params.enforce_floors || s.floors.met()))
         .collect();
-    eligible.sort_by(|x, y| y.1.total.total_cmp(&x.1.total).then(x.0.cmp(&y.0)));
+    eligible.sort_by(|x, y| y.1.total.pcmp(&x.1.total).then(x.0.cmp(&y.0)));
     let (first, rest): (Ranked, Ranked) = eligible
         .into_iter()
         .partition(|(i, _)| !all[*i].candidate.last_resort);
@@ -1363,7 +1364,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
             .last_resort
             .cmp(&b.candidate.last_resort)
             .then(b.second_pass().cmp(&a.second_pass()))
-            .then(total(*y).total_cmp(&total(*x)))
+            .then(total(*y).pcmp(&total(*x)))
             .then(x.cmp(y))
     });
     fill(&mut out, relaxed.iter().copied(), params.draft, kind);
@@ -1425,7 +1426,7 @@ pub fn draw_kinds(best: &[(usize, f64)], n: usize, rng: &mut mandate_core::SimRn
     let mut left: Vec<(usize, f64)> = best.to_vec();
     let mut chosen: Vec<usize> = Vec::new();
     while chosen.len() < n && !left.is_empty() {
-        let weights: Vec<f64> = left.iter().map(|x| x.1.max(0.0)).collect();
+        let weights: Vec<f64> = left.iter().map(|x| x.1.pmax(0.0)).collect();
         let k = rng.weighted_index(&weights).unwrap_or(0);
         chosen.push(left.remove(k).0);
     }

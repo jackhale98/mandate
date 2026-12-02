@@ -30,6 +30,7 @@ use crate::state::GamePhase;
 use crate::world::Jurisdiction;
 use mandate_content::Condition;
 use mandate_content::arcs::{ArcBeat, ArcDef, BeatKind, GatedEffect, StageDef};
+use mandate_core::math::PortableFloat;
 use mandate_core::{Cadence, SimDate, Stream};
 
 /// The evaluator's context for a run: its jurisdiction, its people as
@@ -178,7 +179,7 @@ fn tick(
             && let Some(m) = run.at.municipality()
         {
             let floor = crate::concerns::indicator(v.r, m.index(), f.indicator) * f.scale;
-            run.heat = run.heat.max(floor.clamp(0.0, 1.0) as f32);
+            run.heat = run.heat.pmax(floor.clamp(0.0, 1.0) as f32);
         }
         settle(deferred, run, def, v, out);
         offer(deferred, run, def, stage, v, out);
@@ -1271,8 +1272,8 @@ fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) 
             }
             _ => 0.0,
         };
-        let heat = f64::from(def.heat.start.clamp(0.0, 1.0)).max(floor);
-        let score = heat.max(0.05) * novelty;
+        let heat = f64::from(def.heat.start.clamp(0.0, 1.0)).pmax(floor);
+        let score = heat.pmax(0.05) * novelty;
         // Ties: the first waiting (by template id).
         if best.is_none_or(|(b, _)| score > b) {
             best = Some((score, def));

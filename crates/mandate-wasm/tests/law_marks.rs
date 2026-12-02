@@ -12,6 +12,7 @@
 //! would leave it short, as the policy families' tests do.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+use mandate_core::math::PortableFloat;
 use mandate_protocol::{
     CUE_CLINIC, CUE_GRANTS, CUE_HOMES, CUE_KEPT, CUE_RENT, CUE_TRANSIT, CUE_WORKS_ABANDONED,
     CUE_WORKS_APPROVED, CUE_WORKS_OPEN, CUE_WORKS_SITE, CUE_WORKS_STALLED, LAW_CUES, MARK_CLINIC,
@@ -325,7 +326,7 @@ fn sites_follow_starts(e: &Engine) -> Vec<u32> {
     }
     let most = started
         .iter()
-        .max_by(|a, b| a.1.total_cmp(b.1).then(b.0.cmp(a.0)))
+        .max_by(|a, b| a.1.pcmp(b.1).then(b.0.cmp(a.0)))
         .map(|(h, _)| *h)
         .unwrap();
     assert!(at.contains(&most), "{most} not in {at:?} ({started:?})");

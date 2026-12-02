@@ -4,6 +4,7 @@
 use crate::grid::{Grid, HeapItem, cell_dist};
 use crate::profile::CellProfile;
 use mandate_core::SimRng;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::{pow, sqrt};
 use mandate_sim::world::{Biome, Cover, SettlementClass};
 use std::collections::{BTreeSet, BinaryHeap};
@@ -32,10 +33,10 @@ pub fn site_score(
     let mut water: f64 = 0.0;
     let mut lake = false;
     for j in cover.neighbors8(i) {
-        water = water.max(river.data[j] as f64 * 0.22);
+        water = water.pmax(river.data[j] as f64 * 0.22);
         lake |= cover.data[j] == Cover::Lake;
     }
-    water = water.max(river.data[i] as f64 * 0.22);
+    water = water.pmax(river.data[i] as f64 * 0.22);
     let coast = if prof.coastal.data[i] { 0.45 } else { 0.0 };
     let harbor = if prof.coastal.data[i] && prof.slope.data[i] < 0.2 {
         0.25
@@ -43,8 +44,8 @@ pub fn site_score(
         0.0
     };
     let resources = prof.minerals.data[i]
-        .max(prof.timber.data[i] * 0.6)
-        .max(prof.energy.data[i] * 0.7)
+        .pmax(prof.timber.data[i] * 0.6)
+        .pmax(prof.energy.data[i] * 0.7)
         * 0.3;
     Some(
         1.1 * prof.fertility.data[i]
@@ -54,7 +55,7 @@ pub fn site_score(
             + if lake { 0.25 } else { 0.0 }
             + resources
             + 0.3 * (1.0 - prof.slope.data[i])
-            - (elev.data[i] / 2_000.0).min(0.6)
+            - (elev.data[i] / 2_000.0).pmin(0.6)
             - 0.25 * prof.flood.data[i],
     )
 }
@@ -71,7 +72,7 @@ pub fn choose_sites(
         .iter()
         .map(|&(i, s)| (i, s + rng.range_f64(0.0, 0.25)))
         .collect();
-    cands.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+    cands.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
     let mut spacing = sqrt(country_cells as f64 / count.max(1) as f64) * 0.72;
     let dummy: Grid<u8> = Grid {
         w: grid_w,
@@ -102,7 +103,7 @@ pub fn populations(rng: &mut SimRng, n: usize, total: u64) -> Vec<u64> {
         .collect();
     let sum: f64 = raw.iter().sum();
     raw.iter()
-        .map(|v| ((v / sum) * total as f64).max(1_500.0) as u64)
+        .map(|v| ((v / sum) * total as f64).pmax(1_500.0) as u64)
         .collect()
 }
 

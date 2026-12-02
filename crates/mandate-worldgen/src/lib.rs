@@ -242,7 +242,7 @@ pub fn generate_world(
         .collect();
     let mut sites = settle::choose_sites(rng, &scores, d.w, country_cells, d.municipalities);
     let score_of: BTreeMap<usize, f64> = scores.iter().copied().collect();
-    sites.sort_by(|a, b| score_of[b].total_cmp(&score_of[a]).then(a.cmp(b)));
+    sites.sort_by(|a, b| score_of[b].pcmp(&score_of[a]).then(a.cmp(b)));
     let pops = settle::populations(rng, sites.len(), total_pop);
     let n_m = sites.len();
 
@@ -365,7 +365,7 @@ pub fn generate_world(
             b: MunicipalityId(e.b as u32),
             mode,
             length_km: (km * 10.0).round() / 10.0,
-            cost: ((km / speed) * (e.cost / e.length_cells.max(1.0)) * 100.0).round() / 100.0,
+            cost: ((km / speed) * (e.cost / e.length_cells.pmax(1.0)) * 100.0).round() / 100.0,
             path: e.path.clone(),
         });
     }
@@ -621,7 +621,7 @@ fn aggregate(
     let mean = |g: &Grid<f64>| cells.iter().map(|&i| g.data[i]).sum::<f64>() / n;
     let peak = |g: &Grid<f64>| {
         let mut v: Vec<f64> = cells.iter().map(|&i| g.data[i]).collect();
-        v.sort_by(|a, b| b.total_cmp(a));
+        v.sort_by(|a, b| b.pcmp(a));
         let top = (v.len() / 5).max(1);
         v.iter().take(top).sum::<f64>() / top as f64
     };
@@ -636,7 +636,7 @@ fn aggregate(
     let r3 = |v: f64| (v * 1000.0).round() / 1000.0;
     GeoProfile {
         elevation_m: mean(elev).round(),
-        ruggedness: r3(mean(&prof.slope) * 2.0).min(1.0),
+        ruggedness: r3(mean(&prof.slope) * 2.0).pmin(1.0),
         temperature_c: (mean(&clim.temperature) * 10.0).round() / 10.0,
         precipitation_mm: mean(&clim.precipitation).round(),
         forest_share: r3(cells.iter().filter(|&&i| prof.timber.data[i] > 0.5).count() as f64 / n),
@@ -674,10 +674,10 @@ fn assign_regions(
                 let dmin = seeds
                     .iter()
                     .map(|&s| cell_dist(elev, center(&ms[i]), center(&ms[s])))
-                    .fold(f64::MAX, f64::min);
+                    .fold(f64::MAX, f64::pmin);
                 dmin * mandate_core::math::pow(pops[i] as f64, 0.15)
             };
-            score(a).total_cmp(&score(b)).then(b.cmp(&a))
+            score(a).pcmp(&score(b)).then(b.cmp(&a))
         });
         match next {
             Some(i) => seeds.push(i),
@@ -689,7 +689,7 @@ fn assign_regions(
         let base = cell_dist(elev, ca, cb);
         let (ax, ay) = elev.xy(ca);
         let (bx, by) = elev.xy(cb);
-        let steps = base.ceil().max(1.0) as usize;
+        let steps = base.ceil().pmax(1.0) as usize;
         let mut max_e: f64 = 0.0;
         let mut crosses = 0.0;
         for s in 0..=steps {
@@ -697,7 +697,7 @@ fn assign_regions(
             let x = (ax as f64 + (bx as f64 - ax as f64) * t).round() as usize;
             let y = (ay as f64 + (by as f64 - ay as f64) * t).round() as usize;
             let i = elev.idx(x.min(elev.w - 1), y.min(elev.h - 1));
-            max_e = max_e.max(elev.data[i]);
+            max_e = max_e.pmax(elev.data[i]);
             if river.data[i] >= 3 {
                 crosses = 1.0;
             }
@@ -943,6 +943,7 @@ pub fn generate_with_progress(
     Ok(engine)
 }
 
+use mandate_core::math::PortableFloat;
 pub use mandate_sim::player::start::{Selector, Start, StartPost};
 
 /// Seat the player in their start post in the default town: the largest

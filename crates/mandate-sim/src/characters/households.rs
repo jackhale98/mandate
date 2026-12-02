@@ -33,6 +33,7 @@ use crate::state::State;
 use crate::world::NeighborhoodId;
 use mandate_content::{ContentBundle, ContentKey, HouseholdParams};
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use serde::{Deserialize, Serialize};
 
@@ -433,16 +434,16 @@ pub fn household(
             })
             .collect();
         let sectors = econ.map(|e| e.sectors.as_slice()).unwrap_or(&[]);
-        let mut w: Vec<f64> = plants.iter().map(|pl| pl.capacity.max(0.0)).collect();
+        let mut w: Vec<f64> = plants.iter().map(|pl| pl.capacity.pmax(0.0)).collect();
         // A sector's jobs, less the plants' (which are in it).
         let in_plants: f64 = w.iter().sum();
-        let jobs: f64 = sectors.iter().map(|s| s.jobs.max(0.0)).sum();
+        let jobs: f64 = sectors.iter().map(|s| s.jobs.pmax(0.0)).sum();
         let scale = if jobs > 0.0 {
-            ((jobs - in_plants).max(0.0) / jobs).max(0.0)
+            ((jobs - in_plants).pmax(0.0) / jobs).pmax(0.0)
         } else {
             0.0
         };
-        w.extend(sectors.iter().map(|s| s.jobs.max(0.0) * scale));
+        w.extend(sectors.iter().map(|s| s.jobs.pmax(0.0) * scale));
         match wr.weighted_index(&w) {
             Some(i) if i < plants.len() => Work::Plant {
                 plant: plants[i].id.0,
@@ -487,7 +488,7 @@ pub fn household(
             };
             let mine = lean(&def.attitude_weights, &c.attitudes);
             let theirs = lean(&def.attitude_weights, &mean);
-            level.max(0.0) * (1.0 + clamp(mine - theirs, -0.5, 0.5))
+            level.pmax(0.0) * (1.0 + clamp(mine - theirs, -0.5, 0.5))
         })
         .collect();
     let worry = d(Part::Worry)

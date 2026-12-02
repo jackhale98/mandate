@@ -14,6 +14,7 @@ use crate::politics::{PoliticianId, PoliticsState, holder_of, members_of};
 use crate::population::PopulationState;
 use crate::world::{ConstituencyId, Jurisdiction, MunicipalityId, NeighborhoodId, World};
 use mandate_content::{ConstitutionDef, ContentBundle, TierKey};
+use mandate_core::math::PortableFloat;
 
 /// What the player starts as (EXTENSIBILITY_AUDIT §3.9): a constitution
 /// post, by id, and which of its seats.
@@ -106,7 +107,7 @@ pub fn choose_seat(
             .find(|r| r.winner == id)
             .map(|r| {
                 let mut s: Vec<f32> = r.candidates.iter().map(|c| c.share).collect();
-                s.sort_by(|a, b| b.total_cmp(a));
+                s.sort_by(|a, b| b.pcmp(a));
                 s[0] - s.get(1).copied().unwrap_or(0.0)
             })
             .unwrap_or(0.5)
@@ -135,7 +136,7 @@ pub fn choose_seat(
             .get(*id)
             .is_some_and(|p| p.party.is_some_and(|x| x.0 < 2))
     };
-    let by_margin = |a: &PoliticianId, b: &PoliticianId| margin_of(*a).total_cmp(&margin_of(*b));
+    let by_margin = |a: &PoliticianId, b: &PoliticianId| margin_of(*a).pcmp(&margin_of(*b));
     let picked = match start.constituency {
         Selector::Marginal => members.iter().copied().filter(major).min_by(by_margin),
         Selector::Safe => members.iter().copied().filter(major).max_by(by_margin),

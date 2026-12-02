@@ -7,6 +7,7 @@
 
 use mandate_content::ContentBundle;
 use mandate_core::SimDate;
+use mandate_core::math::PortableFloat;
 use mandate_sim::economy::industries;
 use mandate_sim::economy::plants::{self, Plant, PlantId, PlantStatus, ReviewOutcome};
 use mandate_sim::events::{DomainEvent, EventKind};
@@ -38,7 +39,7 @@ fn quiet_plant(c: &Arc<ContentBundle>) -> (Engine, Plant) {
             // Quiet in the log too: no review of it the history still
             // keeps, so the steps the tests read are their own.
             .filter(|p| plant_events(&e, p.id).is_empty())
-            .max_by(|a, b| a.capacity.total_cmp(&b.capacity).then(b.id.cmp(&a.id)))
+            .max_by(|a, b| a.capacity.pcmp(&b.capacity).then(b.id.cmp(&a.id)))
             .cloned();
         if let Some(p) = pick {
             return (e, p);

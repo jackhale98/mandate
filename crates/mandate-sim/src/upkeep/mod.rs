@@ -43,6 +43,7 @@ use crate::spine::{Cause, Causes, Link, Process};
 use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId};
 use mandate_content::faults::FaultDef;
 use mandate_content::{BudgetCategory, ContentBundle, ContentKey};
+use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream};
 use serde::{Deserialize, Serialize};
 
@@ -250,12 +251,12 @@ fn line(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> Option<(f64, f64
     let have = t.budget.get(i)?.units() as f64;
     let shares = &r.content.economy.treasury_shares.local;
     let total: f64 = shares.iter().sum();
-    let share = shares.get(i).copied().unwrap_or(0.0) / total.max(1e-9);
+    let share = shares.get(i).copied().unwrap_or(0.0) / total.pmax(1e-9);
     let econ = r.economy();
-    let wage_index = (econ.national.price_level * econ.national.productivity_index).max(0.1);
+    let wage_index = (econ.national.price_level * econ.national.productivity_index).pmax(0.1);
     let pop_index = r
         .population_opt()
-        .map(|p| (p.total() as f64 / fin.base_population.max(1.0)).max(0.1))
+        .map(|p| (p.total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1))
         .unwrap_or(1.0);
     let need = t.base_budget_total.units() as f64 * share * wage_index * pop_index;
     Some((have, need))
@@ -263,13 +264,13 @@ fn line(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> Option<(f64, f64
 
 /// What a fault's repair costs now.
 pub fn repair_cost(r: &Reads<'_>, d: &FaultDef) -> f64 {
-    d.repair.cost * r.economy().national.price_level.max(0.1)
+    d.repair.cost * r.economy().national.price_level.pmax(0.1)
 }
 
 /// The money a town's queue for a budget line has this month.
 pub fn monthly_fund(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> f64 {
     line(r, m, c).map_or(0.0, |(have, _)| {
-        have.max(0.0) / 12.0 * r.content.upkeep.params.repair_share
+        have.pmax(0.0) / 12.0 * r.content.upkeep.params.repair_share
     })
 }
 
@@ -433,8 +434,8 @@ fn wear(u: &mut UpkeepState, r: &Reads<'_>, m: MunicipalityId) {
         return;
     };
     let index = line(r, m, BudgetCategory::Infrastructure)
-        .map_or(1.0, |(have, need)| have.max(0.0) / need.max(1.0))
-        .min(p.maintain_cap.max(0.0));
+        .map_or(1.0, |(have, need)| have.pmax(0.0) / need.pmax(1.0))
+        .pmin(p.maintain_cap.pmax(0.0));
     for &h in &mu.neighborhoods {
         let i = match u.hoods.binary_search_by_key(&h, |x| x.hood) {
             Ok(i) => i,
@@ -481,7 +482,7 @@ fn raise(u: &mut UpkeepState, r: &Reads<'_>, out: &mut Outs<'_>, m: Municipality
             if open >= p.max_open as usize {
                 break;
             }
-            let below = d.raise.below.max(1e-9);
+            let below = d.raise.below.pmax(1e-9);
             let mut chance = d.raise.chance * ((below - cond) / below).clamp(0.0, 1.0);
             if in_winter(date) {
                 chance *= d.raise.winter;
@@ -495,7 +496,7 @@ fn raise(u: &mut UpkeepState, r: &Reads<'_>, out: &mut Outs<'_>, m: Municipality
                 Stream::Policy,
                 &[KEY_RAISE, u64::from(date.0), u64::from(h.0), kind],
             )
-            .chance(chance.min(1.0));
+            .chance(chance.pmin(1.0));
             if !hit {
                 continue;
             }

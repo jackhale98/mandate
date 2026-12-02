@@ -14,6 +14,7 @@ use crate::narrative::{Actor, actor_of, person_of};
 use crate::scheduler::{Effect, Reads};
 use crate::world::{Area, Jurisdiction, NeighborhoodId};
 use mandate_content::{ContentBundle, EffectDef, Scope};
+use mandate_core::math::PortableFloat;
 
 /// The memory kind a content key names.
 pub fn memory_kind(key: &str) -> Option<MemoryKind> {
@@ -239,7 +240,7 @@ pub fn apply_now(
                 if let Some(p) = state.player.as_mut() {
                     p.tracks.standing = (p.tracks.standing + standing).clamp(0.0, 100.0);
                     if money != 0.0 {
-                        let m = (p.money.units() as f64 + money).max(0.0);
+                        let m = (p.money.units() as f64 + money).pmax(0.0);
                         p.money = mandate_core::Money::from_units(m.round() as i64);
                     }
                 }
