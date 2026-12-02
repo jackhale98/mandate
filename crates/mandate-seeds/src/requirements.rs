@@ -171,6 +171,11 @@ pub const ALL: &[Requirement] = &[
         holds: grants_law_mark_at_home_early,
     },
     Requirement {
+        name: "works_site_at_home_early",
+        needs: WORKS_SITE_NEEDS,
+        holds: works_site_at_home_early,
+    },
+    Requirement {
         name: "fiscal_arc_early",
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
@@ -323,6 +328,58 @@ fn homes_law_mark_at_home_early(seed: u64) -> bool {
 
 fn grants_law_mark_at_home_early(seed: u64) -> bool {
     first_turn_with(seed, LAW_MARK_TURNS, marked_with("grants")).is_some()
+}
+
+/// Turns the works spec (`web/e2e/works-sites.spec.ts`) ends at most to see
+/// a flood wall approved in the player's town, and then its building begun.
+pub const WORKS_SITE_TURNS: usize = 12;
+pub const WORKS_BUILT_TURNS: usize = 40;
+const WORKS_SITE_NEEDS: &str = "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns";
+
+/// The stage of a flood wall's site in a neighbourhood's view, if any.
+pub fn bank_works_stage(h: &mandate_protocol::TownHoodStateView) -> Option<String> {
+    h.marks
+        .iter()
+        .flatten()
+        .filter_map(|m| m.works.as_ref())
+        .find(|w| w.ground == "bank")
+        .map(|w| w.stage.clone())
+}
+
+/// The turn (1-based) a flood wall's site is first reported in the player's
+/// town, and the turn its building begins, within `turns` of an idle game.
+pub fn bank_works_turns(seed: u64, turns: usize) -> (Option<usize>, Option<usize>) {
+    let mut e = small(seed);
+    let id = town(&e).0;
+    let (mut seen, mut built) = (None, None);
+    for t in 1..=turns {
+        if !end_turn(&mut e) {
+            break;
+        }
+        let Some(v) = mandate_protocol::town::town_state_view(&e, id) else {
+            break;
+        };
+        let stages: Vec<String> = v
+            .neighborhoods
+            .iter()
+            .filter_map(bank_works_stage)
+            .collect();
+        if seen.is_none() && !stages.is_empty() {
+            seen = Some(t);
+        }
+        if seen.is_some() && stages.iter().any(|s| s == "building") {
+            built = Some(t);
+            break;
+        }
+        if seen.is_none() && t >= WORKS_SITE_TURNS {
+            break;
+        }
+    }
+    (seen, built)
+}
+
+fn works_site_at_home_early(seed: u64) -> bool {
+    matches!(bank_works_turns(seed, WORKS_BUILT_TURNS), (Some(s), Some(_)) if s <= WORKS_SITE_TURNS)
 }
 
 // ---- shared setup -------------------------------------------------------

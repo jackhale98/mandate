@@ -577,7 +577,11 @@ fn a_flood_wall_carries_its_site_on_the_bank_by_its_stage() {
     assert!(built > 0 && built < 100);
     assert!(until(&mut f, id, 4, |e| site_in(e, there)
         .is_some_and(|s| s.months >= 1)));
-    assert_eq!(site_in(&f, there).unwrap().progress, built, "it got no further");
+    assert_eq!(
+        site_in(&f, there).unwrap().progress,
+        built,
+        "it got no further"
+    );
     let abandon = f.content().policy_family_params.works.abandon_after_months as u32;
     assert!(until(&mut f, id, 6 * (abandon + 2), |e| site_in(e, there)
         .is_some_and(|s| s.stage == "abandoned")));
@@ -693,7 +697,9 @@ fn clinic_hours_are_posted_on_the_door_of_the_place_they_extend() {
             .world
             .places
             .iter()
-            .filter(|p| p.is_open() && st.world.neighborhoods[p.neighborhood.index()].municipality == town)
+            .filter(|p| {
+                p.is_open() && st.world.neighborhoods[p.neighborhood.index()].municipality == town
+            })
             .min_by_key(|p| (p.kind.key() != "clinic", p.id.0))
             .expect("an open place in town");
         (p.id, p.neighborhood)

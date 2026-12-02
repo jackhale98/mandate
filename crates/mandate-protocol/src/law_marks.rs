@@ -65,9 +65,7 @@ use mandate_sim::Engine;
 use mandate_sim::policy::families::Bound;
 use mandate_sim::policy::works::{WorksProject, WorksSite, WorksStage};
 use mandate_sim::policy::{PolicyInstance, PolicyStatus, impact, rent_cap_of, resolve};
-use mandate_sim::world::{
-    Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind, PlaceId,
-};
+use mandate_sim::world::{Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind, PlaceId};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use ts_rs::TS;
