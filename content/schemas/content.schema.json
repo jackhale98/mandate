@@ -1154,6 +1154,20 @@
           },
           "type": "array"
         },
+        "stagger_days": {
+          "description": "Once its `raise` holds, the run is raised this many days later, a\ndraw keyed on the world, the template, the jurisdiction and the day\nit first held (STAGED_ARCS correction 31): a story the calendar\nraises does not begin on the same day in every world. The wait ends\nif the `raise` stops holding; a quiet place (`director.quiet_arc_turns`)\nends it early. Never for the opening the player chose. Omitted: raised\nas soon as it holds.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "standing": {
           "anyOf": [
             {
@@ -7935,6 +7949,13 @@
       "additionalProperties": false,
       "description": "The narrative director (DEC-033): one file across all packs.",
       "properties": {
+        "arc_least_turns": {
+          "description": "A run reaches no exit before it has been live this many turns,\nunless its edge is `immediate` (STAGED_ARCS correction 30): the\nplayer who chose a story gets to play it.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
         "arcs_active": {
           "description": "Arcs running at once in a focus jurisdiction (DEC-109: one lead and\none background), standing arcs aside.",
           "format": "uint8",
@@ -8024,6 +8045,13 @@
           "minimum": 0,
           "type": "integer"
         },
+        "quiet_arc_turns": {
+          "description": "A focus jurisdiction with no live arc this many turns: a story\nwaiting on its stagger (`ArcDef::stagger_days`) whose `raise` holds\nthere is raised now, the best by the prior, a kind that has not run\nthere lately first (STAGED_ARCS correction 32). 0: never.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
         "quiet_days": {
           "description": "Nothing for the player this long (governing, campaigning): a minor\nbeat is spotlighted at once, in any phase (the quiet rescue).",
           "format": "uint32",
@@ -8089,6 +8117,8 @@
         "fairness",
         "chance",
         "arcs_active",
+        "arc_least_turns",
+        "quiet_arc_turns",
         "history",
         "cycle",
         "post_climax_significant",
@@ -8970,6 +9000,10 @@
             "integer",
             "null"
           ]
+        },
+        "immediate": {
+          "description": "An edge to an exit that may be taken however young the run is: the\nmatter is over. Without it a run reaches no exit before it has been\nlive `director.arc_least_turns` turns (STAGED_ARCS correction 30).",
+          "type": "boolean"
         },
         "to": {
           "type": "string"
@@ -11423,6 +11457,10 @@
       "properties": {
         "caption_key": {
           "type": "string"
+        },
+        "plot": {
+          "description": "A plot in the role's neighbourhood, not its streets: the matter is\none piece of land (flats planned for a plot). The engine models no\nplot, so the client picks one there that could be built on (land\nset aside first, then a site, a derelict or boarded house).",
+          "type": "boolean"
         },
         "role": {
           "type": "string"

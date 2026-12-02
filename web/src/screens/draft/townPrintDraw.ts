@@ -15,10 +15,26 @@ export const PRINT_ZOOM = 1;
 const NOON = 12 * 60;
 
 /** Where the story is, by the engine's ids (the opening's `picture`). */
-export type PrintFocus = { kind: "place"; id: number } | { kind: "hood"; id: number } | null;
+export type PrintFocus = { kind: "place"; id: number } | { kind: "hood"; id: number } | { kind: "plot"; id: number } | null;
 
 /** The plots a neighbourhood's story is most likely about: building, set aside, boarded. */
 const PLOT_WORDS: ReadonlySet<string> = new Set(["construction", "reserved", "boarded", "derelict"]);
+
+/**
+ * A plot that could be built on, best first (the engine models no plot: a
+ * story about one, flats planned for a plot, pictures the likeliest): land
+ * set aside, a site, a derelict house, a boarded one, then any ordinary plot.
+ */
+const BUILDABLE: readonly (string | undefined)[] = ["reserved", "construction", "derelict", "boarded"];
+
+function buildable(map: TownMap, district: number): TownBuilding | undefined {
+  const plots = map.buildings.filter((x) => x.district === district && x.front >= 0 && x.place === null && !x.landmark && !x.home);
+  for (const st of BUILDABLE) {
+    const b = plots.find((x) => x.state === st);
+    if (b) return b;
+  }
+  return plots[0];
+}
 
 /** The building the picture shows and its door's front cell, or a street cell; whether it is the story's own spot. */
 type Focus = { building: TownBuilding | null; cell: number; pictured: boolean };
@@ -27,6 +43,13 @@ function focusOf(map: TownMap, focus: PrintFocus): Focus {
   if (focus?.kind === "place") {
     const b = map.buildings.find((x) => x.place === focus.id && x.front >= 0);
     if (b) return { building: b, cell: b.front, pictured: true };
+  } else if (focus?.kind === "plot") {
+    const d = map.districts.find((x) => x.id === focus.id);
+    if (d) {
+      const plot = buildable(map, d.index);
+      if (plot) return { building: plot, cell: plot.front, pictured: true };
+      if (d.street >= 0) return { building: null, cell: d.street, pictured: true };
+    }
   } else if (focus?.kind === "hood") {
     const d = map.districts.find((x) => x.id === focus.id);
     if (d) {

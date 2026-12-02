@@ -17,10 +17,16 @@
 //! `Jurisdiction` (DEC-098). A run is raised as soon as its template's
 //! `raise` holds and its cast can be bound: one run a template in a
 //! jurisdiction, at most `director.arcs_active` there at once, standing
-//! arcs (the budget round, the rival) aside. The director never raises,
-//! blocks or ends a run (DEC-033): it chooses which leads the chapter,
-//! places the clocks that are its own (`ClockDef::placed`) and presents
-//! the decisions runs ask for (`ArcRun::open`), within its budgets.
+//! arcs (the budget round, the rival) aside; a template with a stagger
+//! (`stagger_days`) waits a keyed number of days first, so the calendar's
+//! stories do not begin on the same day in every world, and a place quiet
+//! for `director.quiet_arc_turns` turns has its best waiting story at once.
+//! A run reaches no exit before it has been live `director.arc_least_turns`
+//! turns (an `immediate` edge aside). The director never raises a run
+//! whose `raise` does not hold, blocks or ends one (DEC-033): it chooses
+//! which leads the chapter, places the clocks that are its own
+//! (`ClockDef::placed`) and presents the decisions runs ask for
+//! (`ArcRun::open`), within its budgets.
 //!
 //! **Saved, bounded, deterministic.** [`ArcsState`] holds the live runs
 //! (a few per focus jurisdiction), their cooldowns and the last
@@ -70,6 +76,9 @@ define_id!(
 /// cast person's move.
 pub(crate) const KEY_CLOCK: u64 = 0xA2C5_0001;
 pub(crate) const KEY_MOVE: u64 = 0xA2C5_0002;
+/// A template's stagger (`ArcDef::stagger_days`; `exchange::attacks` holds
+/// 3 to 7).
+pub(crate) const KEY_STAGGER: u64 = 0xA2C5_0008;
 
 /// Ended runs kept as summaries.
 pub const PAST_CAP: usize = 40;
@@ -299,6 +308,16 @@ pub struct ArcCooldown {
     pub until: SimDate,
 }
 
+/// A template whose `raise` holds at a jurisdiction, waiting out its
+/// stagger (`ArcDef::stagger_days`) before its run is raised.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArcWait {
+    pub template: ContentKey,
+    pub at: Jurisdiction,
+    /// The day the run may be raised.
+    pub until: SimDate,
+}
+
 /// The arcs domain's state (`State.arcs`; save v27).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ArcsState {
@@ -313,6 +332,10 @@ pub struct ArcsState {
     /// here until the month's first day, so a save between loses nothing.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub deferred: Vec<crate::scheduler::Request>,
+    /// Templates waiting out their stagger, sorted by (template,
+    /// jurisdiction) (save v40; not written while none waits).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub waiting: Vec<ArcWait>,
 }
 
 impl ArcsState {
@@ -323,6 +346,7 @@ impl ArcsState {
             && self.past.is_empty()
             && self.cooldowns.is_empty()
             && self.deferred.is_empty()
+            && self.waiting.is_empty()
             && self.ids.peek_next() == 0
     }
 

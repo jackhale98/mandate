@@ -14,7 +14,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -26,7 +26,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -41,7 +41,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -53,7 +53,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -68,7 +68,7 @@
       "chair_role_key": "occupation-editor",
       "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
       "other": "Rolf Wareer",
@@ -80,7 +80,7 @@
       "second": "Ilse Leach",
       "town": "Norton",
       "ward": "Norton",
-      "weeks": "3",
+      "weeks": "2",
       "year": "2020"
     }
   },
@@ -93,7 +93,7 @@
     "chair_role_key": "occupation-editor",
     "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "13",
+    "day": "20",
     "hall": "Churchwood",
     "month_key": "month-9",
     "other": "Rolf Wareer",
@@ -105,7 +105,7 @@
     "second": "Ilse Leach",
     "town": "Norton",
     "ward": "Norton",
-    "weeks": "3",
+    "weeks": "2",
     "year": "2020"
   },
   "place": {
@@ -266,7 +266,7 @@
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "20",
         "hall": "Churchwood",
         "month_key": "month-9",
         "other": "Rolf Wareer",
@@ -279,7 +279,7 @@
         "size": "30",
         "town": "Norton",
         "ward": "Norton",
-        "weeks": "3",
+        "weeks": "2",
         "worry_key": "talk-concern-young-leaving",
         "year": "2020"
       }
@@ -328,7 +328,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -341,7 +341,7 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "worry_key": "",
           "year": "2020"
         }
@@ -420,7 +420,7 @@
             "chair_role_key": "occupation-editor",
             "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "13",
+            "day": "20",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "2",
@@ -434,7 +434,7 @@
             "second": "Ilse Leach",
             "town": "Norton",
             "ward": "Norton",
-            "weeks": "3",
+            "weeks": "2",
             "year": "2020"
           }
         }
@@ -456,7 +456,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "other": "Rolf Wareer",
@@ -468,7 +468,7 @@
           "second": "Ilse Leach",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "year": "2020"
         }
       },
@@ -549,7 +549,7 @@
         "chair_role_key": "occupation-editor",
         "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "20",
         "group": "Foundrytown",
         "hall": "Churchwood",
         "month_key": "month-9",
@@ -562,7 +562,7 @@
         "second": "Ilse Leach",
         "town": "Norton",
         "ward": "Norton",
-        "weeks": "3",
+        "weeks": "2",
         "year": "2020"
       }
     }
@@ -594,7 +594,7 @@
           "points": null
         }
       ],
-      "event": 3104
+      "event": 3105
     }
   ],
   "result": null

@@ -95,8 +95,17 @@ pub struct OpeningView {
 #[ts(export)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum OpeningPictureDto {
-    Place { id: u32 },
-    Hood { id: u32 },
+    Place {
+        id: u32,
+    },
+    Hood {
+        id: u32,
+    },
+    /// A plot in the neighbourhood: the client picks one that could be
+    /// built on (the engine models no plot).
+    Plot {
+        id: u32,
+    },
 }
 
 /// Someone in an opening's matter, named in full (the line names them).
@@ -197,6 +206,7 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         picture: a.arrival.picture.map(|p| match p {
             Picture::Place(id) => OpeningPictureDto::Place { id: id.0 },
             Picture::Hood(id) => OpeningPictureDto::Hood { id: id.0 },
+            Picture::Plot(id) => OpeningPictureDto::Plot { id: id.0 },
         }),
         picture_caption_key: a
             .arrival

@@ -63,6 +63,8 @@
       "discovery_days": [60, 540],    // when a hidden fact may come to light
     },
     "arcs_active": 2,                 // arcs running at once in a jurisdiction (a lead and a background), standing arcs aside
+    "arc_least_turns": 2,             // a run reaches no exit before it has been live this many turns (an edge marked "immediate" aside)
+    "quiet_arc_turns": 3,             // a place with no live arc this many turns: a story waiting on its stagger is raised now (0: never)
     "history": 120,
     // The pacing cycle (ENGAGEMENT §4.3): build-up → peak (one significant
     // decision, until answered) → peak fade (until nothing significant is

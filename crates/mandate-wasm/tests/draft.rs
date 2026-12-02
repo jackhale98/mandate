@@ -296,7 +296,7 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
                 Some(OpeningPictureDto::Place { id }) => {
                     w.places.get(id as usize).map(|p| p.municipality.0)
                 }
-                Some(OpeningPictureDto::Hood { id }) => {
+                Some(OpeningPictureDto::Hood { id } | OpeningPictureDto::Plot { id }) => {
                     w.neighborhoods.get(id as usize).map(|h| h.municipality.0)
                 }
                 None => Some(o.town),

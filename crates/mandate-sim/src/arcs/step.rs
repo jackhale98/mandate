@@ -81,7 +81,7 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 && let Some(def) = r.content.arc(&template)
                 && v.player().is_some_and(|p| p.focus().contains(&at))
             {
-                raise_one(a, &v, out, at, def);
+                raise_one(a, &v, out, at, def, How::Opening);
             }
         }
     }
@@ -276,8 +276,10 @@ fn edges(
         };
         let people = run.narrative_cast();
         let days = run.days_in_stage(today);
+        let young = too_young(v, run);
         let next = stage.next.iter().find(|e| {
             days >= e.after_days
+                && !(young && !e.immediate && def.stage(&e.to).is_some_and(|t| t.exit.is_some()))
                 && e.clock_within_days
                     .is_none_or(|d| run.clock.is_some_and(|c| today.add_days(d) >= c))
                 && holds(v, run, &people, &e.when)
@@ -297,6 +299,21 @@ fn edges(
         offer(deferred, run, def, stage, v, out);
     }
     None
+}
+
+/// A run too young to end (STAGED_ARCS correction 30): live no more than
+/// `director.arc_least_turns` turns of today's length. Its edges to an
+/// exit wait (one marked `immediate` aside), so a story is on offer for a
+/// turn the player can act in, and still there on the next, before it
+/// ends: the opening the player chose, and any run, however its first
+/// stage's edges stand on the day it is raised or a first lever lands.
+fn too_young(v: &View<'_>, run: &ArcRun) -> bool {
+    let turns = u32::from(v.content().director.arc_least_turns);
+    let today = v.date();
+    turns > 0
+        && today >= run.started
+        && run.started.days_until(today)
+            <= turns * crate::characters::routines::turn_days_in(v.r.calendar.phase, v.content())
 }
 
 /// The enactment of the law a `law_in_force` edge read, if the log still
@@ -950,24 +967,73 @@ const MIN_COOLDOWN_DAYS: u32 = 28;
 /// matters is one more.
 fn raise(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>) {
     let Some(pl) = v.player() else { return };
-    for at in pl.focus() {
+    let focus = pl.focus();
+    // A wait where the player no longer looks is forgotten.
+    a.waiting.retain(|w| focus.contains(&w.at));
+    for at in focus {
         for def in &v.content().arcs {
-            raise_one(a, v, out, at, def);
+            raise_one(a, v, out, at, def, How::Weekly);
         }
+        quiet(a, v, out, at);
     }
 }
 
-/// Raise and cast a run of `def` at `at` if it may be raised there now
-/// (the weekly step's rule for one template; the opening the player chose
-/// is raised by it on the first day, `Effect::OpenArc`). Returns the run
-/// raised (it may have ended on entry).
-fn raise_one(
-    a: &mut ArcsState,
+/// How a run comes to be raised.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum How {
+    /// The weekly step, as soon as its `raise` holds and its stagger is
+    /// over.
+    Weekly,
+    /// The opening the player chose (`Effect::OpenArc`): now.
+    Opening,
+    /// A quiet place (`director.quiet_arc_turns`): the stagger cut short.
+    Quiet,
+}
+
+/// Why a template is not raised at a jurisdiction now: the first rule
+/// that keeps it out ([`held`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Held {
+    /// Its tiers do not include the jurisdiction's.
+    Tier,
+    /// Too early in the career (`min_career_days`).
+    Career,
+    /// A run of it is live there.
+    Live,
+    /// The places for arcs there are taken (`director.arcs_active`).
+    Full,
+    /// Its cooldown there has not passed.
+    Cooldown,
+    /// Its `raise` does not hold there.
+    Raise,
+    /// It needs what the engine does not do yet.
+    NotYet,
+    /// The matter was told already (its root event raised a run, or a
+    /// template that reads no event ended there lately).
+    Told,
+    /// Its cast cannot be bound.
+    Cast,
+    /// Its cast as bound is too small a matter (`given`).
+    Given,
+    /// Waiting out its stagger (`stagger_days`).
+    Waiting,
+}
+
+/// A run that may be raised now: built, not yet allocated or entered.
+struct Ready {
+    run: ArcRun,
+    root: Option<(EventId, SimDate)>,
+}
+
+/// Every rule a run of `def` at `at` must pass but its stagger, and the
+/// run it would be.
+fn ready(
+    a: &ArcsState,
     v: &View<'_>,
-    out: &mut Outs<'_>,
+    log: &crate::events::EventLog,
     at: Jurisdiction,
     def: &ArcDef,
-) -> Option<ArcId> {
+) -> Result<Ready, Held> {
     let content = v.content();
     let today = v.date();
     let began = v.play_began();
@@ -977,11 +1043,14 @@ fn raise_one(
         0
     };
     let cap = usize::from(content.director.arcs_active);
-    if !def.tiers.contains(&at.tier()) || career < def.min_career_days {
-        return None;
+    if !def.tiers.contains(&at.tier()) {
+        return Err(Held::Tier);
+    }
+    if career < def.min_career_days {
+        return Err(Held::Career);
     }
     if a.at(at).any(|x| x.template == def.id) {
-        return None;
+        return Err(Held::Live);
     }
     let others = a
         .at(at)
@@ -992,23 +1061,23 @@ fn raise_one(
         })
         .count();
     if def.standing.is_none() && others >= cap {
-        return None;
+        return Err(Held::Full);
     }
     if a.cooldowns
         .iter()
         .any(|c| c.template == def.id && c.at == at && c.until > today)
     {
-        return None;
+        return Err(Held::Cooldown);
     }
     let cx = Ctx::new(v, None, Some(at));
     if !crate::condition::all_hold(&cx, &def.raise, &mut Args::new()) {
-        return None;
+        return Err(Held::Raise);
     }
     // Parsed and validated, never raised (STAGED_ARCS §9).
     if !super::not_yet(def).is_empty() {
-        return None;
+        return Err(Held::NotYet);
     }
-    let root = root_event(out.events, at, &def.raise, today);
+    let root = root_event(log, at, &def.raise, today);
     let last = a
         .past
         .iter()
@@ -1020,13 +1089,12 @@ fn raise_one(
         Some((id, _)) => p.root == Some(id),
         None => p.ended.days_until(today) < MIN_COOLDOWN_DAYS,
     }) {
-        return None;
+        return Err(Held::Told);
     }
-    let cast = cast::cast(v, at, def)?;
-    let first = def.stages.first()?;
-    let id = ArcId(a.ids.peek_next());
-    let mut run = ArcRun {
-        id,
+    let cast = cast::cast(v, at, def).ok_or(Held::Cast)?;
+    let first = def.stages.first().ok_or(Held::Cast)?;
+    let run = ArcRun {
+        id: ArcId(a.ids.peek_next()),
         template: def.id.clone(),
         at,
         base: cast::base_readings(v.r, &cast),
@@ -1048,8 +1116,185 @@ fn raise_one(
     };
     // A matter too small to tell raises nothing (`given`).
     if !holds(v, &run, &run.narrative_cast(), &def.given) {
+        return Err(Held::Given);
+    }
+    Ok(Ready { run, root })
+}
+
+/// Why `template` would not be raised at `at` in this state, if it would
+/// not (the term probe's reading of the weekly step's rules).
+pub fn held(
+    state: &crate::state::State,
+    content: &mandate_content::ContentBundle,
+    at: Jurisdiction,
+    template: &str,
+) -> Option<Held> {
+    let def = content.arc(template)?;
+    crate::condition::on_state(state, content, |v| {
+        match ready(&state.arcs, v, &state.events, at, def) {
+            Err(h) => Some(h),
+            Ok(_) => state
+                .arcs
+                .waiting
+                .iter()
+                .any(|w| w.template == def.id && w.at == at && w.until > state.calendar.date)
+                .then_some(Held::Waiting),
+        }
+    })
+}
+
+/// Whether a template's stagger is over at `at` (`stagger_days`): on the
+/// first day its `raise` is found holding, the day it may be raised is
+/// drawn, keyed on the world, the template, the jurisdiction and that day.
+fn waited(a: &mut ArcsState, v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> bool {
+    let Some([lo, hi]) = def.stagger_days else {
+        return true;
+    };
+    let today = v.date();
+    match a
+        .waiting
+        .binary_search_by(|w| (w.template.as_str(), w.at).cmp(&(def.id.as_str(), at)))
+    {
+        Ok(i) => a.waiting[i].until <= today,
+        Err(i) => {
+            let days = mandate_core::rng::keyed(
+                v.r.meta.seed,
+                Stream::Misc,
+                &[
+                    super::KEY_STAGGER,
+                    mandate_core::hash::derive_u64(&def.id, &[]),
+                    at.tier_index(),
+                    u64::from(at.raw()),
+                    u64::from(today.0),
+                ],
+            )
+            .range_i64(i64::from(lo), i64::from(hi));
+            if days <= 0 {
+                return true;
+            }
+            a.waiting.insert(
+                i,
+                super::ArcWait {
+                    template: def.id.clone(),
+                    at,
+                    until: today.add_days(days as u32),
+                },
+            );
+            false
+        }
+    }
+}
+
+fn unwait(a: &mut ArcsState, at: Jurisdiction, template: &str) {
+    a.waiting
+        .retain(|w| !(w.at == at && w.template == template));
+}
+
+/// A quiet place (STAGED_ARCS correction 32): a focus jurisdiction with no
+/// live arc for `director.quiet_arc_turns` turns (since its last run ended,
+/// or play began) has the best story waiting out its stagger there raised
+/// now, if one may be: the heat it would open at × its novelty there (a
+/// kind none of the last three runs there was about first, as the draft's
+/// variety). Nothing waits, nothing is raised: no story is made up, and
+/// every rule but the stagger still holds.
+fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) {
+    let content = v.content();
+    let turns = u32::from(content.director.quiet_arc_turns);
+    if turns == 0 || a.at(at).next().is_some() || !a.waiting.iter().any(|w| w.at == at) {
+        return;
+    }
+    let today = v.date();
+    let began = v.play_began();
+    let since = a
+        .past
+        .iter()
+        .filter(|p| p.at == at)
+        .map(|p| p.ended)
+        .max()
+        .map_or(began, |e| e.max(began));
+    let turn = crate::characters::routines::turn_days_in(v.r.calendar.phase, content);
+    if today < since || since.days_until(today) < turns * turn {
+        return;
+    }
+    let recent: Vec<&str> = a
+        .past
+        .iter()
+        .rev()
+        .filter(|p| p.at == at)
+        .take(3)
+        .map(|p| p.template.as_str())
+        .collect();
+    let kind_of = |t: &str| content.arc(t).map(|d| d.kind());
+    let mut best: Option<(f64, &ArcDef)> = None;
+    for w in a.waiting.iter().filter(|w| w.at == at) {
+        let Some(def) = content.arc(&w.template) else {
+            continue;
+        };
+        if ready(a, v, out.events, at, def).is_err() {
+            continue;
+        }
+        let novelty = if recent.contains(&def.id.as_str()) {
+            0.25
+        } else if recent.iter().any(|t| kind_of(t) == Some(def.kind())) {
+            0.5
+        } else {
+            1.0
+        };
+        let floor = match (&def.heat.floor, at.municipality()) {
+            (Some(f), Some(m)) => {
+                (crate::concerns::indicator(v.r, m.index(), f.indicator) * f.scale).clamp(0.0, 1.0)
+            }
+            _ => 0.0,
+        };
+        let heat = f64::from(def.heat.start.clamp(0.0, 1.0)).max(floor);
+        let score = heat.max(0.05) * novelty;
+        // Ties: the first waiting (by template id).
+        if best.is_none_or(|(b, _)| score > b) {
+            best = Some((score, def));
+        }
+    }
+    let Some((_, def)) = best else { return };
+    out.events.record(
+        today,
+        EventKind::DirectorIntervention {
+            lever: "arc_quiet".into(),
+            municipality: at.municipality().map(|m| m.0).or(v.town()).unwrap_or(0),
+        },
+        Cause::Process(Process::Director),
+    );
+    raise_one(a, v, out, at, def, How::Quiet);
+}
+
+/// Raise and cast a run of `def` at `at` if it may be raised there now
+/// (the weekly step's rule for one template; the opening the player chose
+/// is raised by it on the first day, `Effect::OpenArc`, and a quiet place
+/// cuts a stagger short). Returns the run raised (it may have ended on
+/// entry).
+fn raise_one(
+    a: &mut ArcsState,
+    v: &View<'_>,
+    out: &mut Outs<'_>,
+    at: Jurisdiction,
+    def: &ArcDef,
+    how: How,
+) -> Option<ArcId> {
+    let Ready { mut run, root } = match ready(a, v, out.events, at, def) {
+        Ok(r) => r,
+        Err(h) => {
+            // The wait ends with the matter.
+            if h == Held::Raise {
+                unwait(a, at, &def.id);
+            }
+            return None;
+        }
+    };
+    if how == How::Weekly && !waited(a, v, at, def) {
         return None;
     }
+    unwait(a, at, &def.id);
+    let today = v.date();
+    let id = run.id;
+    let first = def.stages.first()?;
     a.ids.alloc_raw();
     // The event that made it true is the arc's root on the spine;
     // where none did, the standing worry its `raise` read (housing

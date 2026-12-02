@@ -57,7 +57,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v39: the missing money (STAGED_ARCS §8 item 7): money missing from a
 /// treasury's accounts (`FinanceState::cases`, absent while none has gone
 /// missing), its `fiscal` news, and the requests `inquiry` and `hide`.
-pub const SAVE_FORMAT_VERSION: u16 = 39;
+/// v40: term pacing (STAGED_ARCS corrections 30 to 33): the arcs' stories
+/// waiting out their stagger (`ArcsState::waiting`, absent while none
+/// waits).
+pub const SAVE_FORMAT_VERSION: u16 = 40;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -322,6 +325,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // new and optional (none has gone missing); the previous format to
         // the next (the step names no version).
         (38, audit_cases),
+        // Term pacing (STAGED_ARCS correction 31): the arcs' waits are new
+        // and optional (none waits in an older save; a story whose `raise`
+        // holds draws its wait at the next weekly step).
+        (39, arc_waits),
     ];
     let mut value = value;
     let mut v = from;
@@ -1185,6 +1192,12 @@ fn told_marker(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v38 → v39 (the missing money): nothing to carry; `FinanceState::cases`
 /// defaults to empty (nothing has gone missing yet).
 fn audit_cases(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v39 → v40 (term pacing): nothing to carry; `ArcsState::waiting`
+/// defaults to empty.
+fn arc_waits(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

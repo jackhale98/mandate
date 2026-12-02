@@ -47,12 +47,12 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 504
+          "margin_pm": 498
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 41
+          "margin_pm": 42
         },
         {
           "factor": "campaign",
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 437
+            "margin_pm": 438
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 267
+            "margin_pm": 269
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 57
+            "margin_pm": 56
           }
         ]
       },
@@ -263,7 +263,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -273,7 +273,7 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "year": "2020"
         }
       },
@@ -288,7 +288,7 @@
           "chair_role_key": "occupation-editor",
           "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "20",
           "hall": "Churchwood",
           "month_key": "month-9",
           "paper": "The Norton Herald",
@@ -298,15 +298,15 @@
           "rival_role_key": "role-candidate",
           "town": "Norton",
           "ward": "Norton",
-          "weeks": "3",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737555,
+        "day_number": 737562,
         "year": 2020,
         "month": 9,
-        "day": 13
+        "day": 20
       },
       "under_way": true
     }
@@ -385,6 +385,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.BK2QS.54H",
-  "build": "0.1.0 · f80cf72a"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.VP67N.9UW",
+  "build": "0.1.0 · 77fd7c99"
 }
