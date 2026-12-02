@@ -134,10 +134,7 @@ impl Window {
         Some(Window {
             after: prev.map(|e| e.id),
             before: last.id,
-            from: prev.map_or(
-                backing::arrived(st, engine.content()),
-                |e| e.date,
-            ),
+            from: prev.map_or(backing::arrived(st, engine.content()), |e| e.date),
             to: last.date,
         })
     }
@@ -152,7 +149,10 @@ impl Window {
 
     /// A month began in the turn (the policies' monthly books ran).
     fn month_booked(&self) -> bool {
-        Cadence::Monthly.boundaries(self.from, self.to).next().is_some()
+        Cadence::Monthly
+            .boundaries(self.from, self.to)
+            .next()
+            .is_some()
     }
 }
 
@@ -339,7 +339,10 @@ fn law_lines(
                     continue;
                 }
                 // One line per law: the trades it pays, counted once.
-                if out[before..].iter().any(|r| r.line.kind == MARK_LINE_GRANTS) {
+                if out[before..]
+                    .iter()
+                    .any(|r| r.line.kind == MARK_LINE_GRANTS)
+                {
                     continue;
                 }
                 let drivers: Vec<SectorDriver> = t
@@ -425,9 +428,7 @@ fn law_lines(
     // Nothing counted: what the law does, while it is law.
     if out.len() == before && matches!(p.status, PolicyStatus::Enacted | PolicyStatus::InEffect) {
         let mut l = line(MARK_LINE_LAW, "mark-law", &[], None, 0, enacted);
-        l.change
-            .args
-            .insert("desc_key".into(), t.desc_key.clone());
+        l.change.args.insert("desc_key".into(), t.desc_key.clone());
         l.cause.key = format!("mark-by-{}-it", how.key());
         out.push(Ranked {
             tier: 3,
@@ -448,6 +449,7 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
         return;
     };
     let focus = pl.focus();
+    let since = backing::arrived(st, content);
     for e in st.events.iter() {
         let EventKind::ArcEnded {
             arc,
@@ -459,7 +461,7 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
         else {
             continue;
         };
-        if !focus.contains(at) || e.date < backing::arrived(st, content) {
+        if !focus.contains(at) || e.date < since {
             continue;
         }
         let Some(x) = content

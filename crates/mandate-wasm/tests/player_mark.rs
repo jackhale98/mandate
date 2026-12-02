@@ -231,10 +231,7 @@ fn a_homes_law_the_player_brings_in_names_the_homes_started_in_its_district() {
     }
 
     // The overview carries the passage's lines; the card the card's.
-    assert_eq!(
-        overview(&e).impact.unwrap_or_default(),
-        passage_impact(&e)
-    );
+    assert_eq!(overview(&e).impact.unwrap_or_default(), passage_impact(&e));
     e.apply(Command::StepAway).unwrap();
     let c = career_card_view(
         &e,
@@ -346,5 +343,77 @@ fn the_player_s_own_bill_is_named_the_turn_it_passes_and_on_the_card() {
         },
     )
     .unwrap();
-    assert!(c.impact.iter().any(|l| l.law == Some(id.0)), "{:?}", c.impact);
+    assert!(
+        c.impact.iter().any(|l| l.law == Some(id.0)),
+        "{:?}",
+        c.impact
+    );
+}
+
+/// The sinkhole's arc alone, the ground giving way only where the test
+/// plants it (as `scars.rs` plays it).
+fn sinkhole_world() -> Engine {
+    let mut b = (*kit::only(&[mandate_protocol::SINKHOLE_ARC])).clone();
+    b.economy.hazards.subsidence.chance = 0.0;
+    let mut e = world(&std::sync::Arc::new(b), 4);
+    let town = kit::home(&e).0;
+    let max = e.content().director.chance.hazard_max_defer_days;
+    e.setup(|st| {
+        let drawn = mandate_core::SimDate(st.calendar.date.0.saturating_sub(max + 1));
+        st.environment
+            .deferred
+            .push(mandate_sim::environment::DeferredHazard {
+                municipality: town,
+                kind: mandate_sim::environment::HazardKind::Subsidence,
+                severity: 0.9,
+                drawn,
+                hold_event: None,
+            });
+    });
+    kit::raised(&mut e, mandate_protocol::SINKHOLE_ARC);
+    e
+}
+
+#[test]
+fn a_story_the_player_saw_through_is_named_by_its_headline_and_one_left_alone_is_not() {
+    // Engaged: the street is rebuilt (an exit with a Legacy line), and the
+    // player took the story's levers.
+    let mut e = sinkhole_world();
+    let played = kit::play(
+        &mut e,
+        mandate_protocol::SINKHOLE_ARC,
+        kit::Policy::BEST,
+        40,
+    );
+    let exit = played.exit.expect("the run ended");
+    assert!(["settled", "moved"].contains(&exit.as_str()), "{exit}");
+    let lines = impact_lines(&e);
+    let story = lines
+        .iter()
+        .find(|l| l.kind == mandate_protocol::MARK_LINE_STORY)
+        .unwrap_or_else(|| panic!("no story line: {lines:?}"));
+    assert_eq!(story.arc, played.run.map(|r| r.0));
+    assert_eq!(story.change.key, "mark-story");
+    assert_eq!(
+        story.change.args["headline_key"],
+        format!("headline-arc-sinkhole-{exit}")
+    );
+    assert_eq!(story.cause.key, "mark-by-story");
+    assert!(
+        card_impact(&e).contains(story),
+        "a story's exit ranks first"
+    );
+    assert_in_locale(&e, &lines);
+
+    // Left alone: the street is condemned (no Legacy line), and nothing is
+    // the player's.
+    let mut e = sinkhole_world();
+    let played = kit::play(
+        &mut e,
+        mandate_protocol::SINKHOLE_ARC,
+        kit::Policy::PASSIVE,
+        40,
+    );
+    assert_eq!(played.exit.as_deref(), Some("condemned"));
+    assert_eq!(impact_lines(&e), Vec::new());
 }
