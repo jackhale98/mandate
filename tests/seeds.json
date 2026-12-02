@@ -39,6 +39,14 @@
     "seed": 53,
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
+  "grants_law_mark_at_home_early": {
+    "seed": 52,
+    "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
+  },
+  "homes_law_mark_at_home_early": {
+    "seed": 33,
+    "needs": "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)"
+  },
   "introduction_ask_offered_early": {
     "seed": 63,
     "needs": "an ask.introduce_me is offered within the first four turns (small world), and its official thinks well enough of the player to agree (the spec's \"Of course\" or \"Ten minutes\")"
@@ -50,6 +58,10 @@
   "law_lapses_in_first_skip": {
     "seed": 59,
     "needs": "the first NextSession skip lists a lapsed law, with its policy named"
+  },
+  "law_mark_at_home_early": {
+    "seed": 21,
+    "needs": "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)"
   },
   "notebook_talk_reply_has_an_outcome": {
     "seed": 7312,

@@ -161,9 +161,14 @@ pub const ALL: &[Requirement] = &[
         holds: law_mark_at_home_early,
     },
     Requirement {
-        name: "two_law_marks_at_home_early",
-        needs: TWO_LAW_MARKS_NEEDS,
-        holds: two_law_marks_at_home_early,
+        name: "homes_law_mark_at_home_early",
+        needs: HOMES_MARK_NEEDS,
+        holds: homes_law_mark_at_home_early,
+    },
+    Requirement {
+        name: "grants_law_mark_at_home_early",
+        needs: GRANTS_MARK_NEEDS,
+        holds: grants_law_mark_at_home_early,
     },
     Requirement {
         name: "fiscal_arc_early",
@@ -256,7 +261,8 @@ fn flood_damage_at_home_early(seed: u64) -> bool {
 /// law's mark in the player's town.
 pub const LAW_MARK_TURNS: usize = 16;
 const LAW_MARK_NEEDS: &str = "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)";
-const TWO_LAW_MARKS_NEEDS: &str = "a small idle world where, within 24 turns, laws passed since play began leave marks of two kinds in the player's town (its town state view at the end of a turn)";
+const HOMES_MARK_NEEDS: &str = "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)";
+const GRANTS_MARK_NEEDS: &str = "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)";
 
 /// A law's mark in a neighbourhood's view.
 pub fn marked(h: &mandate_protocol::TownHoodStateView) -> bool {
@@ -292,8 +298,17 @@ fn law_mark_at_home_early(seed: u64) -> bool {
     first_turn_with(seed, LAW_MARK_TURNS, marked).is_some()
 }
 
-fn two_law_marks_at_home_early(seed: u64) -> bool {
-    law_mark_kinds(seed, 24).iter().any(|k| k.len() >= 2)
+/// A law's mark of a kind in a neighbourhood's view.
+pub fn marked_with(kind: &str) -> impl Fn(&mandate_protocol::TownHoodStateView) -> bool + '_ {
+    move |h| h.marks.iter().flatten().any(|m| m.kind == kind)
+}
+
+fn homes_law_mark_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, LAW_MARK_TURNS, marked_with("homes")).is_some()
+}
+
+fn grants_law_mark_at_home_early(seed: u64) -> bool {
+    first_turn_with(seed, LAW_MARK_TURNS, marked_with("grants")).is_some()
 }
 
 // ---- shared setup -------------------------------------------------------

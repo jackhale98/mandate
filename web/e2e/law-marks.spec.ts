@@ -8,7 +8,8 @@ import { seedFor } from "./seeds";
 // 3, "make it visible"). Real worlds: the seeds come from tests/seeds.json,
 // which the Rust side checks (`law_mark_at_home_early`: a law passed since
 // play began leaves a mark on a neighbourhood of the player's town within
-// the turns it names; `two_law_marks_at_home_early`: marks of two kinds). The
+// the turns it names; `homes_law_mark_at_home_early`,
+// `grants_law_mark_at_home_early`: a mark of that kind). The
 // spec ends turns until the engine's town state (`window.__townPlan.state`)
 // reports a law's mark (only a law passed since play began and its state
 // leave one: `crates/mandate-wasm/tests/law_marks.rs`),
@@ -128,8 +129,8 @@ async function seen(page: Page): Promise<Seen[]> {
 
 const reported = (page: Page) => page.evaluate(() => (window as unknown as Probes).__townPlan?.state?.hoods.some((h) => (h.marks?.length ?? 0) > 0) ?? false);
 
-/** End turns until the street draws law marks of at least `kinds` kinds. */
-async function untilSeen(page: Page, turns: number, kinds: number): Promise<Seen[]> {
+/** End turns until the street draws law marks of at least `kinds` kinds (and one of `kind`, if named). */
+async function untilSeen(page: Page, turns: number, kinds: number, kind?: string): Promise<Seen[]> {
   for (let t = 0; t < turns; t++) {
     await endTurn(page);
     let got: Seen[] = [];
@@ -143,9 +144,9 @@ async function untilSeen(page: Page, turns: number, kinds: number): Promise<Seen
         { timeout: 20_000 },
       )
       .toBe(true);
-    if (new Set(got.map((s) => s.mark.kind)).size >= kinds) return got;
+    if (new Set(got.map((s) => s.mark.kind)).size >= kinds && (kind === undefined || got.some((s) => s.mark.kind === kind))) return got;
   }
-  throw new Error(`no law marks of ${kinds} kinds in the player's town within ${turns} turns`);
+  throw new Error(`no law marks (${kind ?? `${kinds} kinds`}) in the player's town within ${turns} turns`);
 }
 
 /** Walk the player to a neighbourhood's streets with a tap on its street cell (the camera looks there first), as a player would. */
@@ -232,20 +233,30 @@ test("a law passed in the player's town leaves its mark in the street, where the
   if (p !== page) await p.context().close();
 });
 
-test("two laws' marks of different kinds, each in its own neighbourhood's street", async ({ browser, page }, info) => {
-  test.setTimeout(900_000);
-  const REQ = "two_law_marks_at_home_early";
-  expect(turnsOf(REQ), `the turn limit in tests/seeds.json's ${REQ}`).toBeGreaterThan(0);
-  const p = await pageFor(browser, page, info);
-  await start(p, seedFor(REQ));
-  const all = await untilSeen(p, turnsOf(REQ), 2);
-  const kinds = [...new Set(all.map((s) => s.mark.kind))].slice(0, 2);
-  for (const kind of kinds) {
+for (const [kind, REQ, what] of [
+  ["homes", "homes_law_mark_at_home_early", "a homes programme's building sites and board"],
+  ["grants", "grants_law_mark_at_home_early", "business grants' shop fronts"],
+] as const) {
+  test(`${what} show in the street of the district the engine names`, async ({ browser, page }, info) => {
+    test.setTimeout(600_000);
+    expect(turnsOf(REQ), `the turn limit in tests/seeds.json's ${REQ}`).toBeGreaterThan(0);
+    const p = await pageFor(browser, page, info);
+    await start(p, seedFor(REQ));
+    const all = await untilSeen(p, turnsOf(REQ), 1, kind);
     const s = all.find((x) => x.mark.kind === kind) as Seen;
     await drawnAsReported(p, s);
+    if (kind === "homes") {
+      // The programme's building sites stand in its district (land kept for building, turned to sites).
+      const sites = await p.evaluate((hood) => {
+        const map = (window as unknown as { __townStreet?: { view: { map: { districts: { id: number; index: number }[]; buildings: { district: number; state?: string }[] } } } }).__townStreet?.view.map;
+        const d = map?.districts.find((x) => x.id === hood);
+        return map && d ? map.buildings.filter((b) => b.district === d.index && b.state === "construction").length : 0;
+      }, s.hood);
+      expect(sites).toBeGreaterThan(0);
+    }
     await walkTo(p, info, s.hood);
     const shot = s.props[0] as Prop;
-    await photograph(p, info, `law-two-${kind}`, shot.x, shot.y);
-  }
-  if (p !== page) await p.context().close();
-});
+    await photograph(p, info, `law-${kind}`, shot.x, shot.y);
+    if (p !== page) await p.context().close();
+  });
+}
