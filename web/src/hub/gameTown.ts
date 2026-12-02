@@ -103,7 +103,12 @@ export function dressStateOf(v: TownStateView, home: number | null): TownState {
   const c: TownStateView = v.detailed
     ? {
         ...v,
-        neighborhoods: v.neighborhoods.map((h) => ({ ...h, population: coarse(h.population, 100) })),
+        neighborhoods: v.neighborhoods.map((h) => ({
+          ...h,
+          population: coarse(h.population, 100),
+          displaced_away: coarse(h.displaced_away, 100),
+          damage: h.damage ? { ...h.damage, damaged_pm: coarse(h.damage.damaged_pm, 10) } : null,
+        })),
         housing: { ...v.housing, vacancy_pm: coarse(v.housing.vacancy_pm, 10), stock_pm: coarse(v.housing.stock_pm, 10), pipeline_pm: coarse(v.housing.pipeline_pm, 10) },
         unemployment_pm: coarse(v.unemployment_pm, 10),
       }
@@ -114,7 +119,7 @@ export function dressStateOf(v: TownStateView, home: number | null): TownState {
 
 /** A key for what the dress reads (the same key: the same map). */
 export function dressKey(s: TownState): string {
-  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue])]);
+  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue]), s.disasters]);
 }
 
 const dressed = new WeakMap<TownPlan, { key: string; map: TownMap }>();

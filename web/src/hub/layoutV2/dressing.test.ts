@@ -8,10 +8,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FAULT_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
+import { FAULT_CUES, FLOOD_CUES, SINKHOLE_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
 import { townSeed, Terrain } from "../townLayout";
 import { checkTownV2 } from "./check";
-import { cueProp, DRAWN_CUES, dressFaults, faultCell, spotCells, SPOTS, type DressFault } from "./dressing";
+import { cueProp, DRAWN_CUES, dressDisasters, dressFaults, faultCell, FLOOD_MARKS, spotCells, SPOTS, type DressFault, type DressHoodDisaster } from "./dressing";
 import { GEO_FIXTURES, type GeoFixture } from "./fixtures";
 import { dressHash, dressTown, layoutTownV2, type TownState } from "./index";
 import { parseJsonc } from "./jsonc";
@@ -128,6 +128,123 @@ describe.each(SEEDS)("street dressing: seed %s", (seed) => {
       expect(cueCells.length).toBe(all.length);
       expect(new Set(cueCells).size).toBe(cueCells.length);
       expect(checkTownV2(busy, plan, f.input)).toEqual([]);
+    });
+  }
+});
+
+// Disasters you can see in the street (M6 checklist, "The player's impact",
+// item 3): a sinkhole's cue on its road spot (the slot after every pothole's),
+// a flood's marks on damaged homes' doorsteps in proportion to the damage,
+// boarded homes for the people away; all fixed for the run and gone with
+// the engine's numbers.
+const HOLE_SLOT = Math.max(...KINDS.filter((k) => k.spot.kind === "road").map((k) => k.spot.slots));
+const hole = (hood: number, cue: string, boarded = false): DressHoodDisaster => ({ hood, damage: { hazard: "subsidence", pm: 45 }, away: 300, population: 4000, scar: { spot: { kind: "road", slot: HOLE_SLOT, slots: HOLE_SLOT + 1 }, cue, boarded } });
+const flood = (hood: number, pm: number, away = 0): DressHoodDisaster => ({ hood, damage: pm > 0 ? { hazard: "flood", pm } : null, away, population: 4000, scar: null });
+const marksOf = (props: readonly { kind: string; x: number; y: number; damage?: number }[], W: number) => props.filter((p) => p.damage !== undefined).map((p) => [p.y * W + p.x, p.kind] as const);
+
+describe("disasters in the street: the registry", () => {
+  it("draws every disaster cue, listed with the faults' (the art kit's list)", () => {
+    for (const cue of [...SINKHOLE_CUES, ...FLOOD_CUES]) expect(DRAWN_CUES).toContain(cue);
+    expect([...FLOOD_MARKS].sort()).toEqual([...FLOOD_CUES].sort());
+    expect(cueProp("sinkhole_works", "open")).toBe("cue_sinkhole_works");
+  });
+
+  it("reads only the view's damage, people away and scar, and only neighbourhoods with one", () => {
+    const base = { population: 4000, population_pm: 1000, exposure: { flood_pm: 0, wildfire_pm: 0, storm_pm: 0 }, sheltering: 0 };
+    const views = [
+      { ...base, id: 1, damage: null, displaced_away: 0 },
+      { ...base, id: 2, damage: { hazard: "flood", months_ago: 1, damaged_pm: 60 }, displaced_away: 200 },
+      { ...base, id: 3, damage: { hazard: "subsidence", months_ago: 0, damaged_pm: 40 }, displaced_away: 100, scar: { kind: "sinkhole", spot: { kind: "road", slot: 5, slots: 6 }, cue: "sinkhole_open", boarded: false } },
+      { ...base, id: 4, damage: { hazard: "flood", months_ago: 9, damaged_pm: 0 }, displaced_away: 0 },
+    ];
+    expect(dressDisasters(views)).toEqual([
+      { hood: 2, damage: { hazard: "flood", pm: 60 }, away: 200, population: 4000, scar: null },
+      { hood: 3, damage: { hazard: "subsidence", pm: 40 }, away: 100, population: 4000, scar: { spot: { kind: "road", slot: 5, slots: 6 }, cue: "sinkhole_open", boarded: false } },
+    ]);
+    expect(dressDisasters(undefined)).toEqual([]);
+  });
+});
+
+describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
+  for (const f of towns(seed)) {
+    it(`${f.input.municipality} (${f.source}): the hole keeps its road spot through its story, clear of every fault; a flood's marks fall with the damage`, () => {
+      const { plan } = layoutTownV2(f.input, f.geo, seedOf(f));
+      const base: TownState = { home: f.input.home, location: f.input.location };
+      const plain = dressTown(plan, base);
+      const W = plan.width;
+      let id = 1;
+      const every: DressFault[] = plan.districts.flatMap((d) => KINDS.flatMap((k) => Array.from({ length: k.spot.slots }, (_, slot) => fault(id++, d.id, k, slot, "open", k.cue.open))));
+      for (const d of plan.districts) {
+        const faultCells = new Set(KINDS.flatMap((k) => spotCells(plan, d.index, k.spot.kind, k.spot.slots)));
+        // The hole: one fixed cell on the district's road, no fault's, the same cue there through the story.
+        const cells = new Set<number>();
+        for (const cue of SINKHOLE_CUES) {
+          const map = dressTown(plan, { ...base, disasters: [hole(d.id, cue)] });
+          const scars = map.props.filter((p) => p.scar !== undefined);
+          expect(scars, `${d.name}: ${cue}`).toHaveLength(1);
+          const c = (scars[0]?.y ?? -1) * W + (scars[0]?.x ?? -1);
+          expect(scars[0]?.kind).toBe(`cue_${cue}`);
+          expect(scars[0]?.scar).toBe(d.id);
+          expect(scars[0]?.blocks).toBe(false);
+          expect(plan.district[c]).toBe(d.index);
+          expect(faultCells.has(c), `${d.name}: the hole on a fault's spot`).toBe(false);
+          expect([Terrain.Road, Terrain.Dirt, Terrain.Field]).toContain(plan.terrain[c]);
+          // The ground and the walking are as planned: a cue never blocks.
+          expect(map.terrain).toEqual(dressTown(plan, { ...base, disasters: [{ ...hole(d.id, cue), away: 0 }] }).terrain);
+          expect(map.solid).toEqual(plain.solid);
+          cells.add(c);
+        }
+        expect(cells.size, `${d.name}: the hole never moves`).toBe(1);
+        // With every fault open at once, the hole still stands, on its own cell.
+        const busy = dressTown(plan, { ...base, faults: every, disasters: [hole(d.id, "sinkhole_open")] });
+        const busyCells = busy.props.filter((p) => p.fault !== undefined || p.scar !== undefined).map((p) => p.y * W + p.x);
+        expect(new Set(busyCells).size).toBe(busyCells.length);
+        expect(busyCells).toContain([...cells][0]);
+        // A condemned street: the homes about the hole stand boarded; open, none for it.
+        const condemned = dressTown(plan, { ...base, disasters: [{ ...hole(d.id, "sinkhole_open", true), away: 0 }] });
+        const open = dressTown(plan, { ...base, disasters: [{ ...hole(d.id, "sinkhole_open"), away: 0 }] });
+        const boardedIn = (m: typeof plain) => m.buildings.filter((b, i) => b.district === d.index && b.state === "boarded" && plain.buildings[i]?.state !== "boarded").length;
+        expect(boardedIn(open)).toBe(0);
+        if (plain.buildings.some((b) => b.district === d.index && b.place === null && !b.landmark && b.state === "built" && !b.home)) expect(boardedIn(condemned)).toBeGreaterThan(0);
+        // A sinkhole has no doorstep marks: the hole is its mark.
+        expect(marksOf(open.props, W)).toEqual([]);
+
+        // A flood: marks on homes' doorsteps, more for more damage, the same doorsteps first, none once repaired.
+        const heavy = dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 300)] });
+        const light = dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 40)] });
+        const none = dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 0)] });
+        const h = marksOf(heavy.props, W);
+        const l = marksOf(light.props, W);
+        const fronts = new Set(plan.plots.filter((p) => p.district === d.index).map((p) => p.front));
+        if (fronts.size === 0) continue;
+        expect(l.length, `${d.name}: a light flood shows`).toBeGreaterThan(0);
+        expect(h.length).toBeGreaterThanOrEqual(l.length);
+        expect(h.slice(0, l.length)).toEqual(l);
+        expect(marksOf(none.props, W)).toEqual([]);
+        expect(none.props).toEqual(dressTown(plan, { ...base, faults: every }).props);
+        const taken = new Set(heavy.props.filter((p) => p.fault !== undefined).map((p) => p.y * W + p.x));
+        for (const [c, kind] of h) {
+          expect(fronts.has(c), `${d.name}: a mark off a doorstep`).toBe(true);
+          expect(taken.has(c), `${d.name}: a mark on a fault`).toBe(false);
+          expect(FLOOD_CUES.map((x) => `cue_${x}`)).toContain(kind);
+        }
+        expect(new Set(h.map((x) => x[0])).size).toBe(h.length);
+        // Deterministic.
+        expect(dressHash(dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 300)] }))).toBe(dressHash(heavy));
+        // People away: homes boarded, more for more away, none once they are back.
+        const away = (n: number) => dressTown(plan, { ...base, disasters: [flood(d.id, 0, n)] }).buildings.filter((b, i) => b.state === "boarded" && plain.buildings[i]?.state !== "boarded");
+        const few = away(200);
+        const many = away(2000);
+        expect(away(0)).toEqual([]);
+        expect(many.length).toBeGreaterThanOrEqual(few.length);
+        for (const b of many) expect(b.district).toBe(d.index);
+        for (const b of few) expect(many.map((x) => x.index)).toContain(b.index);
+      }
+      // Every district's disaster at once: still a valid town (T2).
+      const all = dressTown(plan, { ...base, faults: every, disasters: plan.districts.map((d, i) => (i % 2 ? flood(d.id, 300, 500) : hole(d.id, "sinkhole_works"))) });
+      expect(checkTownV2(all, plan, f.input)).toEqual([]);
+      // A map with no disaster hashes as before.
+      expect(dressHash(dressTown(plan, { ...base, disasters: [] }))).toBe(dressHash(plain));
     });
   }
 });

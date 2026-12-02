@@ -939,6 +939,12 @@ pub struct TownHoodStateView {
     pub displaced_away: u32,
     /// Residents of other neighbourhoods staying here for now.
     pub sheltering: u32,
+    /// A disaster's mark on its streets (a sinkhole): its spot and the cue
+    /// to draw now. On the street for anyone to see: never rounded. Not
+    /// written when there is none.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scar: Option<crate::scars::TownScarView>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -1110,6 +1116,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
                     }),
                 displaced_away: hz.as_ref().map_or(0, |h| count(h.displaced_away as f64)),
                 sheltering: hz.as_ref().map_or(0, |h| count(h.sheltering as f64)),
+                scar: crate::scars::scar_in(engine, hb.id),
             }
         })
         .collect();

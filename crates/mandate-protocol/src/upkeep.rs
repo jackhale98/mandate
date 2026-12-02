@@ -19,7 +19,7 @@ use ts_rs::TS;
 
 /// Where on the neighbourhood's streets: a spot kind and its slot (the
 /// client maps them to a cell of the street, as it does doors).
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct FaultSpotView {
     /// `road`, `pavement`, `kerb`, `stop`, `green`.

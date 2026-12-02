@@ -18,8 +18,8 @@ interface PlanProbe {
   loads: { source: PlanSource; ms: number; planMs: number | null; key: string }[];
   /** The last dress pass, ms. */
   dress: { ms: number };
-  /** The town state the street is dressed for: its turn key and the faults it reports (B4: the cues come from these). */
-  state?: { key: string; faults: TownStateView["faults"] };
+  /** The town state the street is dressed for: its turn key, the faults it reports (B4: the cues come from these) and its neighbourhoods (their damage, people away and any sinkhole). */
+  state?: { key: string; faults: TownStateView["faults"]; hoods: TownStateView["neighborhoods"] };
 }
 declare global {
   interface Window {
@@ -66,7 +66,7 @@ export function useTownLayout(town: TownPlacesView): TownLayout {
     townState(municipality)
       .then((view) => {
         if (!live) return;
-        probe().state = { key: stateFor, faults: view.faults };
+        probe().state = { key: stateFor, faults: view.faults, hoods: view.neighborhoods };
         setState({ key: stateFor, view });
       })
       .catch((e: unknown) => live && setError(e instanceof Error ? e.message : String(e)));
