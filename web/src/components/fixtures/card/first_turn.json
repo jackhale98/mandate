@@ -47,7 +47,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -440
+          "margin_pm": -444
         },
         {
           "factor": "valence",
@@ -155,6 +155,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.EW8NS.SFP",
-  "build": "0.1.0 · 9f94c297"
+  "code": "M1.3.S0.-.B2GE.BR43.-.VP67N.674",
+  "build": "0.1.0 · 77fd7c99"
 }
