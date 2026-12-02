@@ -29,7 +29,8 @@ async function arcSheet(page: Page) {
 test("every beat kind is taken from the arc's sheet, without walking or the map", async ({ page }) => {
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await startRun(page, "4242");
+  // 4242 until audit fixes 4 and 7 (2026-12-02): its budget round now reaches its positions after turn 10.
+  await startRun(page, "4");
   await playTo(page, 9);
   const taken = new Set<string>();
   // The map is never opened on the way.

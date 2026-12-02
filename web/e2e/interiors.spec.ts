@@ -281,7 +281,9 @@ const walkers = (page: Page) => probe(page, (w) => [...(w.__interior?.view.crowd
 test("time passes: a newcomer walks in from the door to their spot and someone gone walks out through it", async ({ page }, info) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
-  await start(page, "31337");
+  // Seed 1: since audit fixes 4 and 7 (2026-12-02) moved its world, 31337's
+  // diner no longer has the leaver among the room's walkers.
+  await start(page, "1");
   await tapPlace(page, info, "diner");
   await inside(page, "interior.diner");
   await expect.poll(() => probe(page, (w) => w.__interior?.view.asleep ?? false), { timeout: 10_000 }).toBe(true);
