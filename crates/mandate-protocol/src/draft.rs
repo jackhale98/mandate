@@ -95,11 +95,17 @@ pub struct OpeningView {
 #[ts(export)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum OpeningPictureDto {
-    Place { id: u32 },
-    Hood { id: u32 },
+    Place {
+        id: u32,
+    },
+    Hood {
+        id: u32,
+    },
     /// A plot in the neighbourhood: the client picks one that could be
     /// built on (the engine models no plot).
-    Plot { id: u32 },
+    Plot {
+        id: u32,
+    },
 }
 
 /// Someone in an opening's matter, named in full (the line names them).

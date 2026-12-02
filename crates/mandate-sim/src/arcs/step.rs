@@ -1186,7 +1186,8 @@ fn waited(a: &mut ArcsState, v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> bo
 }
 
 fn unwait(a: &mut ArcsState, at: Jurisdiction, template: &str) {
-    a.waiting.retain(|w| !(w.at == at && w.template == template));
+    a.waiting
+        .retain(|w| !(w.at == at && w.template == template));
 }
 
 /// A quiet place (STAGED_ARCS correction 32): a focus jurisdiction with no

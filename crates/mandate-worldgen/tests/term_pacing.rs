@@ -109,7 +109,12 @@ fn probe(seed: u64) -> World {
                 }
             }
         }
-        let short = |t: &str| t.trim_start_matches("arc.").chars().take(4).collect::<String>();
+        let short = |t: &str| {
+            t.trim_start_matches("arc.")
+                .chars()
+                .take(4)
+                .collect::<String>()
+        };
         let mut line = now
             .iter()
             .map(|(_, t)| short(t))
