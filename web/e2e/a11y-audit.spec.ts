@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { audit } from "./axe";
-import { playTo, startRun } from "./midrun";
+import { endTurnSettled, playTo, startRun } from "./midrun";
 import { officeFigures, openPeople, openPocket, openRow, pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 
@@ -163,11 +163,9 @@ test("a decision and an ask", async ({ page }, info) => {
   };
   for (let turn = 1; turn <= 10 && !(await decisionWaits()); turn++) {
     await closePocket(page);
-    await page.getByRole("button", { name: "End turn" }).click();
-    await expect(page.getByText(`Turn ${turn}`, { exact: false }).first()).toBeVisible();
-    await expect(page.getByTestId("end-turn")).toBeEnabled();
     // The night has passed (its card is not part of the screen being audited).
-    await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 30_000 });
+    await endTurnSettled(page);
+    await expect(page.getByText(`Turn ${turn}`, { exact: false }).first()).toBeVisible();
   }
   const pocket = await openPocket(page);
   await audit(page, info, "pocket-needs");
@@ -185,9 +183,8 @@ test("a decision and an ask", async ({ page }, info) => {
   for (let i = 0; i < 4 && (await offers()) === 0; i++) {
     await closePocket(page);
     const before = await page.locator(".gamebar-date strong").textContent();
-    await page.getByRole("button", { name: "End turn" }).click();
+    await endTurnSettled(page);
     await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
-    await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   }
   const today = await openPocket(page, "today");
   const ask = today.locator('li[data-need="ask_offer"]').first();

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { endTurnSettled } from "./midrun";
 import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 
@@ -59,11 +60,8 @@ test("vote, see the signer's lean, file for the executive office and see its rac
   await showPlaces(page);
   await page.getByTestId("spot-party_office").first().click();
   await expect(panel.getByTestId("internal-poll")).toBeVisible({ timeout: 30_000 });
-  const endTurn = page.getByRole("button", { name: "End turn" });
-  for (let i = 0; i < 30 && (await page.getByTestId("my-race").count()) === 0; i++) {
-    await endTurn.click();
-    await expect(endTurn).toBeEnabled();
-  }
+  // Each turn's night passes before the next is ended (the engine's turn may take more than 5 s on a busy machine).
+  for (let i = 0; i < 30 && (await page.getByTestId("my-race").count()) === 0; i++) await endTurnSettled(page);
   const race = page.getByTestId("my-race");
   await expect(race).toBeVisible();
   await expect(race.getByRole("heading", { name: "Mayor" })).toBeVisible();

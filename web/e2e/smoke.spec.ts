@@ -166,10 +166,8 @@ test("a full local election", async ({ page }) => {
       if (document.querySelector("[data-testid='election-night']") && document.querySelector("[data-testid='turn-passage']")) w.__overlap = true;
     }).observe(document.body, { childList: true, subtree: true });
   });
-  for (let i = 0; i < 30 && (await page.getByTestId("my-race").count()) === 0; i++) {
-    await endTurn.click();
-    await expect(endTurn).toBeEnabled();
-  }
+  // The same turn loop (the engine's turn may take more than the default 5 s when the machine is busy).
+  for (let i = 0; i < 30 && (await page.getByTestId("my-race").count()) === 0; i++) await endTurnSettled(page);
   await expect(page.getByTestId("my-race")).toBeVisible();
   await expect(page.getByText("Campaign season", { exact: true })).toBeVisible();
   // Campaign: one canvass from the agenda (it walks to the streets), then let the weeks run.
