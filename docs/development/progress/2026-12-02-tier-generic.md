@@ -49,10 +49,10 @@ Design: DEC-098 (offices from the constitution; the player's home, posts or focu
 | Check | Result |
 |---|---|
 | `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features -D warnings` | clean |
-| `cargo test --workspace --all-features` | pass (after the fixes below) |
-| `determinism --seed 2026 --turns 80` | one hash, `49b43b38…aab1d0`, twice and through save/load |
-| `scripts/repin.sh --check` | spine proof (with and without arcs), state shape, seeds, geography, v18 save fixture, layout registry: unchanged. `asks.fixture.json` moved (the ask views' new arguments only) and was re-recorded |
+| `cargo test --workspace --all-features` | pass on the merged head (after the fixes below) |
+| `determinism --seed 2026 --turns 80` | one hash, `9b38635a…82c79a` on the merged head (lead 801be16), twice and through save/load |
+| `scripts/repin.sh --check` | spine proof (with and without arcs), state shape, seeds, geography, v18 save fixture, layout registry: unchanged. `asks.fixture.json` moved (the ask views' new arguments only) and was re-recorded; on the merged head every pin is current |
 | `content validate` | ok |
-| Browser suite (`npx playwright test`, a build of this branch) | 277 passed, 98 skipped, 1 failed under machine load (`fault-cues` on the phone, a 10-minute timeout); passed on its own run (2 of 2) |
+| Browser suite (`npx playwright test`, a build of this branch before merging lead 801be16) | 277 passed, 98 skipped, 1 failed under machine load (`fault-cues` on the phone, a 10-minute timeout); passed on its own run (2 of 2) |
 
 Tests that needed changing: the four renamed-constitution helpers (`act_flow`, `constitution_posts`, `policy_families`, wasm `visits`) now give `alderman` and `reeve` their `role-` labels, which the new check requires (the wasm `posts` helper already did); fixtures re-written with `MANDATE_WRITE_FIXTURES=1` (`card/*.json`, `exchange/*.json`) and `MANDATE_UPDATE_FIXTURES=1` (`asks.fixture.json`): each adds `office_key`/`chamber_key` to cast arguments, and the card's build string and run code follow the content hash.
