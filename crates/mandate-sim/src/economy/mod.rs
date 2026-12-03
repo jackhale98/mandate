@@ -848,6 +848,8 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 | Effect::SectorShock { .. }
                 | Effect::PlantRelief { .. }
                 | Effect::Investment { .. }
+                | Effect::Stoppage { .. }
+                | Effect::PayRise { .. }
         )
     }) {
         match e.effect {
@@ -896,6 +898,8 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 municipality,
                 share,
             } => plants::bring_forward(econ, content, world, municipality, share),
+            Effect::Stoppage { plant, months } => plants::stoppage(econ, content, plant, months),
+            Effect::PayRise { plant, share } => plants::pay_rise(econ, content, plant, share),
             _ => {}
         }
     }

@@ -451,6 +451,7 @@ fn plant_holds(
     slot: Option<&str>,
     status: &[mandate_content::condition::PlantState],
     closes_within_days: Option<u32>,
+    strained: Option<bool>,
     args: &mut Args,
 ) -> bool {
     use crate::economy::plants::{self, PlantStatus};
@@ -459,7 +460,8 @@ fn plant_holds(
     let world = v.r.world;
     let today = v.date();
     let fits = |p: &plants::Plant| {
-        (status.is_empty() || status.contains(&plant_state(&p.status)))
+        strained.is_none_or(|s| plant_strained(p) == s)
+            && (status.is_empty() || status.contains(&plant_state(&p.status)))
             && closes_within_days.is_none_or(|d| match p.status {
                 PlantStatus::Threatened { closes_on, .. } => {
                     closes_on <= today || today.days_until(closes_on) <= d
@@ -505,6 +507,117 @@ fn plant_holds(
         args.insert("closes_month_key".into(), format!("month-{}", c.month));
         args.insert("closes_year".into(), c.year.to_string());
     }
+    true
+}
+
+/// Whether a firm is under strain (`plant` with `strained`): its demand
+/// this month under the line that puts a works on short time, or under
+/// the notice line (the economy's own counters), or on short time or
+/// under notice already.
+pub fn plant_strained(p: &crate::economy::plants::Plant) -> bool {
+    use crate::economy::plants::PlantStatus as P;
+    match p.status {
+        P::Running => p.turn > 0 || p.strain > 0,
+        P::ShortTime { .. } | P::Threatened { .. } => true,
+        P::Closed { .. } => false,
+    }
+}
+
+/// A town's unions' strength (`economy.union`): the share of its jobs in
+/// organised sectors, × `no_hall` where no union hall is open in it.
+pub fn union_strength(r: &crate::scheduler::Reads<'_>, m: MunicipalityId) -> f64 {
+    let p = &r.content.economy.union;
+    let Some(mu) = r.economy().munis.get(m.index()) else {
+        return 0.0;
+    };
+    let total = mu.total_jobs();
+    if total <= 0.0 || p.organised.is_empty() {
+        return 0.0;
+    }
+    let organised: f64 = p
+        .organised
+        .iter()
+        .map(|d| mu.jobs_with(r.content, *d))
+        .sum();
+    let hall = r.world.places.iter().any(|pl| {
+        pl.municipality == m && pl.is_open() && pl.kind == crate::world::PlaceKind::UnionHall
+    });
+    let share = (organised / total).clamp(0.0, 1.0);
+    if hall {
+        share
+    } else {
+        share * p.no_hall.clamp(0.0, 1.0)
+    }
+}
+
+/// `union`: the strongest unions of the towns the slot or the
+/// jurisdiction names, within their bounds.
+fn union_holds(
+    cx: &Ctx<'_>,
+    slot: Option<&str>,
+    min: Option<f64>,
+    max: Option<f64>,
+    args: &mut Args,
+) -> bool {
+    let r = cx.v.r;
+    let best = towns_of(cx, slot)
+        .into_iter()
+        .map(|m| union_strength(r, m))
+        .filter(|x| in_range(*x, min, max))
+        .fold(None, |b: Option<f64>, x| match b {
+            Some(b) if b >= x => Some(b),
+            _ => Some(x),
+        });
+    let Some(x) = best else { return false };
+    args.insert(
+        "union_share".into(),
+        ((x * 100.0).round().pmax(0.0) as u64).to_string(),
+    );
+    true
+}
+
+/// `heatwave`: the latest spell of heat of the towns the slot or the
+/// jurisdiction names, at a phase asked for, its care within bounds.
+fn heat_holds(
+    cx: &Ctx<'_>,
+    slot: Option<&str>,
+    phase: &[mandate_content::HeatPhase],
+    care: [Option<f64>; 2],
+    args: &mut Args,
+) -> bool {
+    use crate::environment::HeatPhase as P;
+    use mandate_content::HeatPhase as C;
+    let r = cx.v.r;
+    let today = cx.v.date();
+    let env = r.environment();
+    let best = towns_of(cx, slot)
+        .into_iter()
+        .filter_map(|m| crate::environment::heat_in(env, m.0))
+        .filter(|h| {
+            let now = match h.phase(today) {
+                P::Forecast => C::Forecast,
+                P::On => C::On,
+                // Over once its toll is counted (the day it ends).
+                P::Over if h.deaths.is_some() => C::Over,
+                P::Over => C::On,
+            };
+            (phase.is_empty() || phase.contains(&now)) && in_range(h.care, care[0], care[1])
+        })
+        .max_by_key(|h| (h.forecast, std::cmp::Reverse(h.municipality)));
+    let Some(h) = best else { return false };
+    let c = h.begins.calendar();
+    args.insert("heat_day".into(), c.day.to_string());
+    args.insert("heat_month_key".into(), format!("month-{}", c.month));
+    args.insert("heat_days".into(), h.days().to_string());
+    let old = r.population_opt().map_or(0, |pop| {
+        crate::environment::old_residents(
+            r.world,
+            pop,
+            crate::world::MunicipalityId(h.municipality),
+        )
+    });
+    args.insert("heat_old".into(), old.to_string());
+    args.insert("heat_deaths".into(), h.deaths.unwrap_or(0).to_string());
     true
 }
 
@@ -1610,7 +1723,22 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             slot,
             status,
             closes_within_days,
-        } => plant_holds(cx, slot.as_deref(), status, *closes_within_days, args),
+            strained,
+        } => plant_holds(
+            cx,
+            slot.as_deref(),
+            status,
+            *closes_within_days,
+            *strained,
+            args,
+        ),
+        C::Union { slot, min, max } => union_holds(cx, slot.as_deref(), *min, *max, args),
+        C::Heatwave {
+            slot,
+            phase,
+            min_care,
+            max_care,
+        } => heat_holds(cx, slot.as_deref(), phase, [*min_care, *max_care], args),
         C::Investment { slot, min, max } => investment_holds(cx, slot.as_deref(), *min, *max, args),
         C::WorksOpened { slot } => works_opened_holds(cx, slot, args),
         C::Club {

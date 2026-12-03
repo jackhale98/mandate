@@ -389,6 +389,9 @@ pub enum AreaPick {
     /// (DEC-116), then the least pleased with the player: a matter raised
     /// by the shortest homes (`housing` with `tightest`) is told there.
     Tightest,
+    /// The area where the largest share of adults are 65 and over, then
+    /// the least pleased with the player: where a heatwave's cost falls.
+    Oldest,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -712,6 +715,21 @@ pub enum ArcEffect {
     /// world applies it as the day ends; nothing opens where the town has
     /// one of the kind open already.
     Open { kind: String, at: String },
+    /// The works at the place cast in `place` stops for `months` (a
+    /// walkout): its industry in the town loses the works' share of its
+    /// output while it lasts, a disruption the closure rule does not read
+    /// as a fall in demand (the economy applies it, `Effect::Stoppage`).
+    Stoppage { place: String, months: u16 },
+    /// The pay at the works cast in `place` rises by `share` (a claim
+    /// paid): its industry's wage in the town, which the market then
+    /// carries as it carries any wage (the economy applies it,
+    /// `Effect::PayRise`). What the firm pays for it is `plant_relief`.
+    PayRise { place: String, share: f64 },
+    /// Care against the spell of heat in the arc's town (a hall opened as
+    /// a cool room, people checked on): `share` more of its toll is
+    /// spared, up to `heatwave.max_care` (the environment applies it,
+    /// `Effect::HeatCare`; nothing when no spell is forecast or on).
+    Cooling { share: f64 },
 }
 
 impl ArcEffect {
@@ -729,7 +747,10 @@ impl ArcEffect {
                 .chain(by.iter())
                 .map(|r| (r.as_str(), RoleKind::Person))
                 .collect(),
-            ArcEffect::PlantRelief { place, .. } | ArcEffect::Close { place } => {
+            ArcEffect::PlantRelief { place, .. }
+            | ArcEffect::Close { place }
+            | ArcEffect::Stoppage { place, .. }
+            | ArcEffect::PayRise { place, .. } => {
                 vec![(place.as_str(), RoleKind::Place)]
             }
             ArcEffect::Approval { area, .. }
@@ -746,6 +767,7 @@ impl ArcEffect {
             | ArcEffect::Budget { .. }
             | ArcEffect::Treasury { .. }
             | ArcEffect::Inquiry
+            | ArcEffect::Cooling { .. }
             | ArcEffect::Heat { .. } => Vec::new(),
         }
     }
@@ -788,6 +810,9 @@ impl ArcEffect {
             ArcEffect::Expose { .. } => "expose",
             ArcEffect::Awareness { .. } => "awareness",
             ArcEffect::Open { .. } => "open",
+            ArcEffect::Stoppage { .. } => "stoppage",
+            ArcEffect::PayRise { .. } => "pay_rise",
+            ArcEffect::Cooling { .. } => "cooling",
         }
     }
 }
@@ -1292,6 +1317,13 @@ impl Checker<'_> {
                     !(-0.5..=0.5).contains(relief) || *months == 0 || *months > 36
                 }
                 ArcEffect::Invest { share, .. } => {
+                    !(share.is_finite() && *share > 0.0 && *share <= 1.0)
+                }
+                ArcEffect::Stoppage { months, .. } => *months == 0 || *months > 12,
+                ArcEffect::PayRise { share, .. } => {
+                    !(share.is_finite() && *share > 0.0 && *share <= 0.3)
+                }
+                ArcEffect::Cooling { share } => {
                     !(share.is_finite() && *share > 0.0 && *share <= 1.0)
                 }
                 ArcEffect::Awareness { delta, classes, .. } => {

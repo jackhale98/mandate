@@ -1426,6 +1426,11 @@
           "const": "tightest",
           "description": "The area with the smallest share of its homes standing empty\n(DEC-116), then the least pleased with the player: a matter raised\nby the shortest homes (`housing` with `tightest`) is told there.",
           "type": "string"
+        },
+        {
+          "const": "oldest",
+          "description": "The area where the largest share of adults are 65 and over, then\nthe least pleased with the player: where a heatwave's cost falls.",
+          "type": "string"
         }
       ]
     },
@@ -6672,7 +6677,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "A named plant in one of these states (none given: any): with `slot`,\nthe plant at the place cast in that role of an arc (the open one,\nelse the last that closed there); without, any plant in the\njurisdiction's towns. With `closes_within_days`, under notice with\nits date at most that many days off. `$plant_key`, `$stem`,\n`$works_key`, `$product_key`, `$jobs`, `$founded` (the year);\nclosed, `$closed_year`; under notice also `$closes_day`,\n`$closes_month_key`, `$closes_year` (the date).",
+          "description": "A named plant in one of these states (none given: any): with `slot`,\nthe plant at the place cast in that role of an arc (the open one,\nelse the last that closed there); without, any plant in the\njurisdiction's towns. With `closes_within_days`, under notice with\nits date at most that many days off. `$plant_key`, `$stem`,\n`$works_key`, `$product_key`, `$jobs`, `$founded` (the year);\nclosed, `$closed_year`; under notice also `$closes_day`,\n`$closes_month_key`, `$closes_year` (the date). With `strained`,\nwhether the firm is under strain (`true`: its demand is under the\nline that puts a works on short time, or it is on short time or\nunder notice already; `false`: a works running clear of it), as\nthe economy reads it this month: whether it could pay a rise.",
           "properties": {
             "closes_within_days": {
               "format": "uint32",
@@ -6699,6 +6704,12 @@
                 "$ref": "#/$defs/PlantState"
               },
               "type": "array"
+            },
+            "strained": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
             "type": {
               "const": "plant",
@@ -6822,6 +6833,92 @@
             },
             "type": {
               "const": "club",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The strength of a town's unions (`economy.union`): the share of its\njobs in organised sectors, less where it has no union hall open,\nwithin [`min`, `max`]. With `slot`, the town of the place cast in\nthat role of an arc (or a town cast as a jurisdiction); without, the\njurisdiction's towns, the strongest that holds first. Gives\n`$union_share` (per hundred).",
+          "properties": {
+            "max": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "union",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A spell of heat in a town (the environment's `heat`), at one of\nthese phases (none given: any): `forecast` (it has not begun),\n`on`, or `over` (ended within `environment::HEAT_OVER_DAYS`). With\n`min_care`/`max_care`, the care given against it (0..1, as the\nenvironment counts it). With `slot`, the town of the place cast in\nthat role of an arc; without, the jurisdiction's towns, the latest\nspell first. Gives `$heat_day`, `$heat_month_key` (when it begins),\n`$heat_days` (how long it lasts), `$heat_old` (the town's residents\naged 65 and over) and, once over, `$heat_deaths` (those it killed).",
+          "properties": {
+            "max_care": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_care": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "phase": {
+              "items": {
+                "$ref": "#/$defs/HeatPhase"
+              },
+              "type": "array"
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "heatwave",
               "type": "string"
             }
           },
@@ -8737,6 +8834,22 @@
         "hazards": {
           "$ref": "#/$defs/HazardParams",
           "default": {
+            "heatwave": {
+              "chance": 0.0,
+              "days": [
+                0,
+                0
+              ],
+              "lead_days": [
+                0,
+                0
+              ],
+              "max_care": 0.0,
+              "months": [],
+              "shortfall": 0.0,
+              "toll": 0.0,
+              "warmth": 0.0
+            },
             "leave_share": 0.25,
             "max_hood_damage": 0.35,
             "max_relative": 4.0,
@@ -8950,6 +9063,14 @@
           "description": "Unemployment benefit and pension as a share of the mean wage.",
           "format": "double",
           "type": "number"
+        },
+        "union": {
+          "$ref": "#/$defs/UnionParams",
+          "default": {
+            "no_hall": 0.0,
+            "organised": []
+          },
+          "description": "A town's unions: what makes them strong (the strike)."
         }
       },
       "required": [
@@ -12022,6 +12143,70 @@
             "at"
           ],
           "type": "object"
+        },
+        {
+          "description": "The works at the place cast in `place` stops for `months` (a\nwalkout): its industry in the town loses the works' share of its\noutput while it lasts, a disruption the closure rule does not read\nas a fall in demand (the economy applies it, `Effect::Stoppage`).",
+          "properties": {
+            "months": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "place": {
+              "type": "string"
+            },
+            "type": {
+              "const": "stoppage",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "place",
+            "months"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The pay at the works cast in `place` rises by `share` (a claim\npaid): its industry's wage in the town, which the market then\ncarries as it carries any wage (the economy applies it,\n`Effect::PayRise`). What the firm pays for it is `plant_relief`.",
+          "properties": {
+            "place": {
+              "type": "string"
+            },
+            "share": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "pay_rise",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "place",
+            "share"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Care against the spell of heat in the arc's town (a hall opened as\na cool room, people checked on): `share` more of its toll is\nspared, up to `heatwave.max_care` (the environment applies it,\n`Effect::HeatCare`; nothing when no spell is forecast or on).",
+          "properties": {
+            "share": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "cooling",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "share"
+          ],
+          "type": "object"
         }
       ],
       "properties": {
@@ -12486,6 +12671,26 @@
       "additionalProperties": false,
       "description": "Where a hazard falls within a town (DEC-090 D8). The town-level rolls and\ndamage are unchanged; these set how they are shared by neighbourhood\nexposure, who is displaced, and how fast a neighbourhood recovers.",
       "properties": {
+        "heatwave": {
+          "$ref": "#/$defs/HeatwaveParams",
+          "default": {
+            "chance": 0.0,
+            "days": [
+              0,
+              0
+            ],
+            "lead_days": [
+              0,
+              0
+            ],
+            "max_care": 0.0,
+            "months": [],
+            "shortfall": 0.0,
+            "toll": 0.0,
+            "warmth": 0.0
+          },
+          "description": "A heatwave (STAGED_ARCS §8 item 6): a hazard with a forecast and\nno rubble, whose cost falls on the oldest residents."
+        },
         "leave_share": {
           "description": "Share of a neighbourhood's damage whose mobile adults leave the town\nfor good (floods, storms and earthquakes; wildfires displace only for\na while).",
           "format": "double",
@@ -12595,6 +12800,99 @@
       "required": [
         "indicator",
         "scale"
+      ],
+      "type": "object"
+    },
+    "HeatPhase": {
+      "description": "Where a spell of heat stands (`heatwave`).",
+      "oneOf": [
+        {
+          "const": "forecast",
+          "description": "Forecast: it has not begun.",
+          "type": "string"
+        },
+        {
+          "const": "on",
+          "description": "The heat is on.",
+          "type": "string"
+        },
+        {
+          "const": "over",
+          "description": "It has ended, lately.",
+          "type": "string"
+        }
+      ]
+    },
+    "HeatwaveParams": {
+      "additionalProperties": false,
+      "description": "A heatwave (`HazardKind::Heatwave`): a spell of heat forecast some days\nahead, with no damage to homes. In the summer `months`, each town has a\nmonthly chance `chance` × (1 + `warmth` × its region's warming, in °C)\n× (½ + its dryness, at most 1), drawn by key (never from the\nenvironment's sequence, so no other strike moves), in play only (the\nhistory is as it was). A spell is forecast `lead_days` ahead and lasts\n`days` (each a keyed draw in the range). As it ends it takes `toll` ×\nits severity × its days × (1 − the care given, at most `max_care`) ×\n(1 + `shortfall` × the town's care shortfall) of the town's residents\naged 65 and over: those it kills (the population applies).",
+      "properties": {
+        "chance": {
+          "format": "double",
+          "type": "number"
+        },
+        "days": {
+          "default": [
+            0,
+            0
+          ],
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lead_days": {
+          "default": [
+            0,
+            0
+          ],
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "max_care": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "months": {
+          "default": [],
+          "description": "Calendar months (1–12) a spell may be forecast in.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "shortfall": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "toll": {
+          "default": 0.0,
+          "description": "A day's share of the 65s and over the heat kills at severity 1,\nwith no care given.",
+          "format": "double",
+          "type": "number"
+        },
+        "warmth": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "chance"
       ],
       "type": "object"
     },
@@ -23235,6 +23533,25 @@
         "trust_duty",
         "trust_mid"
       ],
+      "type": "object"
+    },
+    "UnionParams": {
+      "additionalProperties": false,
+      "description": "A town's unions (STAGED_ARCS §8 item 5, the strike): their strength is\nthe share of its jobs in sectors whose driver is `organised` (where a\nunion steward has a stake), × `no_hall` where the town has no union\nhall open (the members have nowhere to meet).",
+      "properties": {
+        "no_hall": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "organised": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SectorDriver"
+          },
+          "type": "array"
+        }
+      },
       "type": "object"
     },
     "UpkeepDef": {

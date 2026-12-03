@@ -252,6 +252,9 @@ pub struct EconomyParams {
     /// budget categories at the start (DEC-098: content, not code).
     #[serde(default)]
     pub treasury_shares: TreasuryShares,
+    /// A town's unions: what makes them strong (the strike).
+    #[serde(default)]
+    pub union: UnionParams,
     /// The town housing market: household formation, rents, prices and
     /// private building (`economy::housing`).
     #[serde(default)]
@@ -730,6 +733,10 @@ pub struct HazardParams {
     /// extraction history lies under its streets.
     #[serde(default)]
     pub subsidence: SubsidenceParams,
+    /// A heatwave (STAGED_ARCS §8 item 6): a hazard with a forecast and
+    /// no rubble, whose cost falls on the oldest residents.
+    #[serde(default)]
+    pub heatwave: HeatwaveParams,
 }
 
 impl Default for HazardParams {
@@ -742,6 +749,7 @@ impl Default for HazardParams {
             return_rate: 0.12,
             repair_rate: 0.08,
             subsidence: SubsidenceParams::default(),
+            heatwave: HeatwaveParams::default(),
         }
     }
 }
@@ -772,6 +780,78 @@ impl Default for SubsidenceParams {
             chance: 0.0,
             max_workings: 0.0,
             damage: 0.0,
+        }
+    }
+}
+
+/// A heatwave (`HazardKind::Heatwave`): a spell of heat forecast some days
+/// ahead, with no damage to homes. In the summer `months`, each town has a
+/// monthly chance `chance` × (1 + `warmth` × its region's warming, in °C)
+/// × (½ + its dryness, at most 1), drawn by key (never from the
+/// environment's sequence, so no other strike moves), in play only (the
+/// history is as it was). A spell is forecast `lead_days` ahead and lasts
+/// `days` (each a keyed draw in the range). As it ends it takes `toll` ×
+/// its severity × its days × (1 − the care given, at most `max_care`) ×
+/// (1 + `shortfall` × the town's care shortfall) of the town's residents
+/// aged 65 and over: those it kills (the population applies).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HeatwaveParams {
+    pub chance: f64,
+    #[serde(default)]
+    pub warmth: f64,
+    /// Calendar months (1–12) a spell may be forecast in.
+    #[serde(default)]
+    pub months: Vec<u32>,
+    #[serde(default)]
+    pub lead_days: [u32; 2],
+    #[serde(default)]
+    pub days: [u32; 2],
+    /// A day's share of the 65s and over the heat kills at severity 1,
+    /// with no care given.
+    #[serde(default)]
+    pub toll: f64,
+    #[serde(default)]
+    pub max_care: f64,
+    #[serde(default)]
+    pub shortfall: f64,
+}
+
+impl Default for HeatwaveParams {
+    /// No heatwaves: a pack that names none has none.
+    fn default() -> Self {
+        HeatwaveParams {
+            chance: 0.0,
+            warmth: 0.0,
+            months: Vec::new(),
+            lead_days: [0, 0],
+            days: [0, 0],
+            toll: 0.0,
+            max_care: 0.0,
+            shortfall: 0.0,
+        }
+    }
+}
+
+/// A town's unions (STAGED_ARCS §8 item 5, the strike): their strength is
+/// the share of its jobs in sectors whose driver is `organised` (where a
+/// union steward has a stake), × `no_hall` where the town has no union
+/// hall open (the members have nowhere to meet).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct UnionParams {
+    #[serde(default)]
+    pub organised: Vec<SectorDriver>,
+    #[serde(default)]
+    pub no_hall: f64,
+}
+
+impl Default for UnionParams {
+    /// No unions: a pack that names none has none.
+    fn default() -> Self {
+        UnionParams {
+            organised: Vec::new(),
+            no_hall: 0.0,
         }
     }
 }

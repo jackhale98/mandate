@@ -168,7 +168,19 @@
       // strike takes `damage` × its severity of the homes of the district
       // over the most recently closed one, and nowhere else.
       "subsidence": { "chance": 0.01, "max_workings": 2.0, "damage": 0.05 },
+      // A spell of heat (STAGED_ARCS §8 item 6, the heatwave): in June to
+      // August, a monthly chance per town × (1 + warmth × the region's
+      // warming in °C) × (½ + the town's dryness), in play only; forecast
+      // `lead_days` ahead, lasting `days`. As it ends it kills `toll` ×
+      // severity × its days of the town's 65s and over, less the care
+      // given (at most `max_care` of it), more where care falls short.
+      "heatwave": { "chance": 0.1, "warmth": 1.0, "months": [6, 7, 8], "lead_days": [14, 21], "days": [6, 12],
+                    "toll": 0.0004, "max_care": 0.8, "shortfall": 1.0 },
     },
+    // What makes a town's unions strong (the strike): the share of its jobs
+    // in the sectors where a steward has a stake, halved where the town has
+    // no union hall for the members to meet in.
+    "union": { "organised": ["industrial", "extraction", "building", "public"], "no_hall": 0.5 },
     // Each tier's treasury splits its discretionary budget across the
     // budget categories at the start (DEC-098: data, not code), in order:
     // administration, education, health, safety, infrastructure, social,

@@ -610,6 +610,19 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             put("severity", severity_pct.to_string());
             "event-disaster"
         }
+        EventKind::HeatForecast {
+            municipality,
+            begins,
+            days,
+            ..
+        } => {
+            put("town", muni_name(engine, *municipality));
+            let c = mandate_core::SimDate(*begins).calendar();
+            put("day", c.day.to_string());
+            put("month_key", format!("month-{}", c.month));
+            put("days", days.to_string());
+            "event-heat-forecast"
+        }
         EventKind::PolicyIntroduced {
             policy,
             municipality,

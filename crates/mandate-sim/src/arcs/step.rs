@@ -882,6 +882,19 @@ fn root_event(
         return Some((e.id, e.date));
     }
     let town = at.municipality()?.0;
+    // A spell of heat (STAGED_ARCS §8 item 6): its forecast.
+    if all.iter().any(|c| matches!(c, Condition::Heatwave { .. }))
+        && let Some(e) = log
+            .iter()
+            .rev()
+            .take_while(|e| e.date.days_until(today) <= 120 || e.date > today)
+            .find(|e| {
+                matches!(&e.kind, EventKind::HeatForecast { municipality, .. }
+                if *municipality == town)
+            })
+    {
+        return Some((e.id, e.date));
+    }
     let mut best: Option<(EventId, SimDate)> = None;
     for c in all {
         // A plant's review (DEC-110): the latest step of one in the town

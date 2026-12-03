@@ -230,6 +230,20 @@ pub enum Effect {
         politician: crate::politics::PoliticianId,
         delta: f64,
     },
+    /// A works stops for `months` (a walkout, STAGED_ARCS §8 item 5): its
+    /// industry in its town loses the works' share of its demand while it
+    /// lasts, a disruption the closure rule does not read (the economy
+    /// applies).
+    Stoppage { plant: u32, months: u16 },
+    /// The pay at a works rises by `share` (a claim paid): its industry's
+    /// wage in its town (the economy applies; the market carries it on).
+    PayRise { plant: u32, share: f64 },
+    /// Care against a town's spell of heat: `share` more of its toll
+    /// spared (the environment applies).
+    HeatCare { municipality: u32, share: f64 },
+    /// A spell of heat ends: `share` of the town's residents aged 65 and
+    /// over die of it (the population applies).
+    HeatToll { municipality: u32, share: f64 },
     /// Damaged homes in a neighbourhood are repaired `factor` times as
     /// fast for `months` months (the environment applies; DEC-109).
     Recovery {

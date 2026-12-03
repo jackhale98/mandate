@@ -140,8 +140,17 @@ pub fn apply_awareness(
 /// other domains asked for (`Effect::Approval`: asks kept, broken and
 /// declined, an arc's effects; `Effect::Awareness`: a scene's audience).
 pub fn effects(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
-    for e in out.take(|e| matches!(e, Effect::Approval { .. } | Effect::Awareness { .. })) {
+    for e in out.take(|e| {
+        matches!(
+            e,
+            Effect::Approval { .. } | Effect::Awareness { .. } | Effect::HeatToll { .. }
+        )
+    }) {
         match e.effect {
+            Effect::HeatToll {
+                municipality,
+                share,
+            } => heat_toll(pop, r.world, MunicipalityId(municipality), share),
             Effect::Approval {
                 scope,
                 delta,
@@ -155,6 +164,30 @@ pub fn effects(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 communities,
             } => apply_awareness(pop, r.world, scope, delta, &classes, &communities),
             _ => {}
+        }
+    }
+}
+
+/// A spell of heat ends (`Effect::HeatToll`): `share` of each cohort of
+/// the town aged 65 and over dies of it, by neighbourhood, rounded to the
+/// person (no draw: the environment counted the toll).
+pub fn heat_toll(pop: &mut PopulationState, world: &World, m: MunicipalityId, share: f64) {
+    if !share.is_finite() || share <= 0.0 {
+        return;
+    }
+    let share = share.pmin(1.0);
+    let Some(mu) = world.municipalities.get(m.index()) else {
+        return;
+    };
+    for h in &mu.neighborhoods {
+        let Some(hp) = pop.hoods.get_mut(h.index()) else {
+            continue;
+        };
+        for (ci, c) in hp.cohorts.iter_mut().enumerate() {
+            if age_of(ci) == AGE_BANDS - 1 {
+                let d = (f64::from(c.count) * share).round() as u32;
+                c.count = c.count.saturating_sub(d);
+            }
         }
     }
 }

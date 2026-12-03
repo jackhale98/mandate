@@ -232,6 +232,12 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
                 .unwrap_or_else(|| "flood".into()),
             severity: PLANT_SEVERITY,
         }),
+        // A spell of heat: the lab plants one, forecast at once.
+        Condition::Heatwave { .. } => Some(Intervention::Disaster {
+            town,
+            hazard: "heatwave".into(),
+            severity: PLANT_SEVERITY,
+        }),
         Condition::Crisis { kind: Some(k), .. } if k == "crisis.plant_closure" => {
             Some(Intervention::PlantClosure {
                 town,
