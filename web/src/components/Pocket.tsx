@@ -162,7 +162,6 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
         mark={NEED_MARK.decision}
         title={title}
         sub={sub}
-        label={`${title}. ${sub}`}
         onActivate={() => void openDecision(id)}
         end={
           <>
@@ -184,7 +183,6 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
         mark={NEED_MARK.scene}
         title={title}
         sub={sub}
-        label={`${title}. ${sub}`}
         onActivate={open}
         end={
           <button type="button" className="btn btn-sm btn-primary rw-go" tabIndex={-1} disabled={busy} aria-label={`${tr.t("ui-go")}: ${title}`} onClick={open} data-testid={`open-scene-${run}`}>
@@ -205,7 +203,6 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
         mark={NEED_MARK.vote}
         title={title}
         sub={sub}
-        label={`${title}. ${sub}`}
         onActivate={() => route?.to && void visit(route.to.location)}
         end={dueWhen(tr, n.days_left, n.due)}
         li={{ "data-testid": `need-vote-${t.id}`, "data-need": n.kind }}
@@ -219,7 +216,6 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
       mark={NEED_MARK[n.kind] ?? "⏳"}
       title={title}
       sub={arcTitle ?? undefined}
-      label={[title, arcTitle].filter(Boolean).join(". ")}
       onActivate={() => arcId !== null && void openArc(arcId)}
       end={dueWhen(tr, n.days_left, n.due)}
       li={{ "data-testid": `need-beat-${arcId ?? 0}`, "data-need": n.kind }}
@@ -240,7 +236,6 @@ export function ArcRow({ a }: { a: ArcSummaryView }) {
       title={title}
       role={a.place}
       sub={stage}
-      label={[title, a.place, stage, todo].filter(Boolean).join(". ")}
       onActivate={() => void openArc(a.id)}
       end={todo || a.clock ? <When top={todo ?? (a.clock ? tr.t("ui-days-left", { n: a.clock.days_left }) : "")} under={todo && a.clock ? tr.t("ui-days-left", { n: a.clock.days_left }) : null} /> : undefined}
       li={{ "data-testid": `arc-row-${a.id}`, "data-arc": String(a.id) }}
@@ -320,7 +315,7 @@ function CalendarRow({ e }: { e: CalendarEventView }) {
   if (!e.today) {
     // Not on the day played: it went ahead on its own date, and is told, never shown as today.
     const sub = tr.t("ui-cal-went-ahead", { weekday: tr.t(e.weekday_key), day: e.date.day, month: tr.t(`month-${e.date.month}`) });
-    return <Row mark={CAL_MARK} title={title} sub={sub} label={`${title}. ${sub}`} li={{ "data-testid": `cal-${e.id}`, "data-cal": "reported" }} />;
+    return <Row mark={CAL_MARK} title={title} sub={sub} li={{ "data-testid": `cal-${e.id}`, "data-cal": "reported" }} />;
   }
   const line = tr.t("ui-cal-row", { part: e.part_key ? tr.t(e.part_key) : "", place: where });
   const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : e.now ? tr.t("ui-cal-here-now") : null;
@@ -331,7 +326,6 @@ function CalendarRow({ e }: { e: CalendarEventView }) {
       mark={CAL_MARK}
       title={title}
       sub={sub}
-      label={`${title}. ${sub}`}
       onActivate={e.here ? undefined : go}
       end={
         e.here ? undefined : (
@@ -697,10 +691,13 @@ export function Pocket() {
         <div className="sheet-body pocket-body">
           {showing === "today" ? (
             <div ref={panelRef} role={wide ? "region" : "tabpanel"} id={pocketPanelId("today")} aria-labelledby={wide ? undefined : pocketTabId("today")} aria-label={wide ? tr.t("ui-pocket-tab-today") : undefined} tabIndex={-1} className="pocket-panel" data-testid="pocket-panel-today">
+              {/* The side's name as a heading, over its sections' (the pocket is walked by heading, §4.3). */}
+              <h2 className="visually-hidden">{tr.t("ui-pocket-tab-today")}</h2>
               <Today p={p} />
             </div>
           ) : (
             <div role="tabpanel" id={pocketPanelId("notebook")} aria-labelledby={pocketTabId("notebook")} className="pocket-panel" data-testid="pocket-panel-notebook">
+              <h2 className="visually-hidden">{tr.t("ui-pocket-tab-notebook")}</h2>
               <Notebook panelRef={panelRef} />
             </div>
           )}

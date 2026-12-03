@@ -94,7 +94,7 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 4. **The first new worries,** with upkeep you can see.
 5. **Structure and quality:** the structure-only refactor; fallible answers FA1–FA5 (five owner questions first); text pass 2.
 6. **May slip to M7:** E3–E5 and E9–E13; V1; difficulty presets and the DEC-102 gates enforced.
-7. **End of M6:** the tuning pass over `TUNING_QUEUE.md`; settings, accessibility with a screen-reader test, PWA, docs, the tutorial; the tester checkpoint.
+7. **End of M6:** the tuning pass over `TUNING_QUEUE.md`; settings, accessibility with a screen-reader test (the layer and its automated checks done 2026-12-02; the real playtest at the checkpoint, `A11Y_PLAYTEST.md`), PWA, docs, the tutorial; the tester checkpoint.
    - **The in-game menus in the landing page's style** (owner, 2026-12-01): discuss with the owner at the end of M6, and plan before building. First a look agreed with the owner (palette and type from the landing page and the front pages, what each kind of surface gets: masthead, kicker, rules, or plain; contrast in light and dark) with mock-ups of a few screens; then an implementation plan; only then a builder. Estimate: one batch (the theme is already shared variables in `web/src/styles.css`, about 60 hard-coded colours elsewhere; the front pages' parts exist in `front.css`).
 
 - **Interiors: name tags crowd out hotspots** (found in CI, 2026-12-01; **fixed 2026-12-01**, `progress/2026-12-01-small-fixes-1.md`). A person's name tag over a hotspot's tile takes the tap, and the room hides the hotspot's marker where it would overlap a tag, so on some fonts (CI's) the party office's accounts cannot be tapped at all. A hotspot must always stay reachable by a tap: its marker wins over a tag, or tags do not take taps on hotspot tiles. Now both: a hotspot's tiles win over a figure reaching over them, a tag over a hotspot its person is not at gives the tap to the hotspot (`interior/tap.ts`), and markers are never hidden (drawn over tags). The spec's fallback and its `crowded-hotspot` note are gone.
@@ -168,7 +168,7 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
 
 ## Quality and tooling
 - **Text read-through, pass 2,** after the story content lands.
-- **The accessibility layer, plus a real screen-reader playtest** (VoiceOver/TalkBack) at the tester checkpoint.
+- **The accessibility layer, plus a real screen-reader playtest** (VoiceOver/TalkBack) at the tester checkpoint. **Layer done 2026-12-02** (`progress/2026-12-02-a11y.md`): axe-core over the key screens on phone and desktop in both themes with no serious or critical violation, a keyboard-only turn, a screen-reader smoke test, contrast, 44 px targets, focus into and back from sheets and dialogs, one live region for results and the turn's passage. The playtest itself waits for the checkpoint: its checklist is `A11Y_PLAYTEST.md`.
 - **PWA polish.**
 - **Performance:** a budget re-baseline and the React Compiler evaluation.
 - **Saves:** migrations for every format change (DEC-074), and a corpus of old saves loaded in CI.
@@ -179,7 +179,7 @@ Done since 2026-11-24 (live): the power broker (note 27), conversations narrowed
   - an offline playtest summary for testers.
 
 ## Release
-- **D1 docs:**
+- **D1 docs:** done (2026-12-02, `progress/2026-12-02-docs-d1.md`; the docs' paths and commands are checked by `scripts/check-docs.mjs` in `scripts/check.sh fast`):
   - OVERVIEW and DATA_MODEL;
   - EXTENDING (adding an office, a routine, a condition; writing for Mandate);
   - TEST_STRATEGY.

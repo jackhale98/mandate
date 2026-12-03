@@ -87,7 +87,6 @@ function Beat({ b, arc }: { b: ArcBeatView; arc: number }) {
       mark={BEAT_MARK[b.kind] ?? "•"}
       title={label}
       sub={sub}
-      label={`${label}. ${sub}`}
       onActivate={act?.run}
       disabled={!act || busy}
       end={
@@ -121,7 +120,6 @@ function Cast({ c }: { c: ArcCastView }) {
         mark={<Face id={id} />}
         title={name}
         sub={tr.t(p.role_key)}
-        label={`${name}. ${tr.t(p.role_key)}`}
         onActivate={() => void openTalk({ type: "person", person: id })}
         end={
           <button type="button" className="btn btn-sm rw-go" tabIndex={-1} disabled={busy} aria-label={tr.t("ui-talk-to", { name })} onClick={() => void openTalk({ type: "person", person: id })}>

@@ -37,7 +37,7 @@ import { useGame } from "../../state/gameStore";
 import { Portrait } from "../portrait/Portrait";
 import { lookVariant } from "../portrait/look";
 import { WhyButton } from "../why/WhyButton";
-import { arrows, chipName, groupName, landsText, leanText, optionName, pointsText, resultChange, say, shortNote } from "./sceneText";
+import { arrows, chipName, groupName, landsText, leanText, optionDetail, pointsText, resultChange, say, shortNote } from "./sceneText";
 import { usePlain, useScene, type Said } from "./sceneStore";
 import "./exchange.css";
 import { reducedMotion } from "../../state/settings";
@@ -270,7 +270,7 @@ function Scene({ v }: { v: ArcSceneView }) {
           </span>
         ) : (
           <span key={t.group} className="scn-tag" data-range={t.exact ? undefined : "true"}>
-            <b>{arrows(t)}</b> {groupName(tr, v, t.group, true)}
+            <b aria-hidden="true">{arrows(t)}</b> {groupName(tr, v, t.group, true)}
           </span>
         ),
       );
@@ -294,7 +294,6 @@ function Scene({ v }: { v: ArcSceneView }) {
         className="dlg-choice scn-opt"
         data-choice={o.id}
         tabIndex={active === i ? 0 : -1}
-        aria-label={optionName(tr, v, o)}
         aria-disabled={busy || undefined}
         aria-keyshortcuts={String(i + 1)}
         onFocus={() => setActive(i)}
@@ -303,15 +302,15 @@ function Scene({ v }: { v: ArcSceneView }) {
         <span className="scn-opt-text">
           <span className="scn-opt-label">
             {!plain && (
-              <span className="scn-num" aria-hidden="true">
+              <span className="scn-num">
                 {i + 1}
+                <span className="visually-hidden">. </span>
               </span>
             )}
             {say(tr, o.label)}
           </span>
-          <span className="scn-tags" aria-hidden="true">
-            {tagsOf(o, plain)}
-          </span>
+          <span className="scn-tags">{tagsOf(o, plain)}</span>
+          {optionDetail(tr, v, o, plain) && <span className="visually-hidden">. {optionDetail(tr, v, o, plain)}</span>}
         </span>
       </button>
       <button type="button" className="scn-more" tabIndex={-1} aria-label={tr.t("ui-scene-more", { line: say(tr, o.label) })} onClick={() => setStep({ kind: "more", id: o.id })} data-testid="scene-more">

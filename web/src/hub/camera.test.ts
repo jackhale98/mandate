@@ -199,6 +199,48 @@ describe("whole steps follow the direction of travel", () => {
     settle();
     expect(Math.round(cam.state.zoom * 3)).toBe(start);
   });
+
+  it("says when the zoom has come to rest on its step, whatever the frame rate", () => {
+    for (const dt of [1 / 120, 1 / 60, 1 / 10]) {
+      const cam = make({ integerZoom: true, zoomStep: 1 / 3, minZoom: 1 / 3 });
+      cam.update(dt);
+      expect(cam.zoomSettled).toBe(true);
+      const moves = cam.moves;
+      cam.wheel({ x: 200, y: 400 }, -40);
+      expect(cam.moves).toBe(moves + 1);
+      // Moved off its step: not at rest until the easing lands, however many frames that takes.
+      expect(cam.zoomSettled).toBe(false);
+      let frames = 0;
+      while (!cam.zoomSettled && frames < 10_000) {
+        cam.update(dt);
+        frames++;
+      }
+      expect(cam.zoomSettled).toBe(true);
+      expect(cam.state.zoom * 3).toBeCloseTo(10, 9);
+      // At rest it stays put, and the next notch steps on from there.
+      cam.update(dt);
+      expect(cam.state.zoom * 3).toBeCloseTo(10, 9);
+      cam.wheel({ x: 200, y: 400 }, -40);
+      while (!cam.zoomSettled) cam.update(dt);
+      expect(cam.state.zoom * 3).toBeCloseTo(11, 9);
+    }
+  });
+
+  it("is not at rest while a finger is down, and a pinch counts as a move", () => {
+    const cam = make({ integerZoom: true });
+    cam.update(1 / 60);
+    expect(cam.zoomSettled).toBe(true);
+    const moves = cam.moves;
+    cam.pointerDown({ id: 1, x: 150, y: 400 });
+    cam.pointerDown({ id: 2, x: 250, y: 400 });
+    expect(cam.zoomSettled).toBe(false);
+    cam.pointerMove({ id: 2, x: 270, y: 400 }); // fingers 100 → 120 px: zoom 3 → 3.6, settling up on 4
+    expect(cam.moves).toBeGreaterThan(moves);
+    cam.pointerUp({ id: 1, x: 150, y: 400 });
+    cam.pointerUp({ id: 2, x: 270, y: 400 });
+    while (!cam.zoomSettled) cam.update(1 / 60);
+    expect(cam.state.zoom).toBe(4);
+  });
 });
 
 describe("pan, tap, wheel", () => {

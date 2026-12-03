@@ -11,21 +11,37 @@ const DPR = 3;
 const MAX_ZOOM = 6;
 
 interface StreetProbe {
-  __townStreet?: { view: { camera: { state: { zoom: number } } } } | null;
+  __townStreet?: { view: { camera: { state: { zoom: number }; moves: number; zoomSettled: boolean } } } | null;
 }
 
-const zoom = (page: Page) => page.evaluate(() => (window as unknown as StreetProbe).__townStreet?.view.camera.state.zoom ?? -1);
+const camera = (page: Page) =>
+  page.evaluate(() => {
+    const c = (window as unknown as StreetProbe).__townStreet?.view.camera;
+    return c ? { zoom: c.state.zoom, moves: c.moves } : { zoom: -1, moves: -1 };
+  });
 
-/** The zoom once the camera has settled (easing done): two equal reads in a row. */
-async function settled(page: Page): Promise<number> {
-  let last = await zoom(page);
-  for (let i = 0; i < 40; i++) {
-    await page.waitForTimeout(60);
-    const z = await zoom(page);
-    if (Math.abs(z - last) < 1e-6) return z;
-    last = z;
-  }
-  return last;
+/**
+ * The zoom once the camera has come to rest (the camera says so: no finger down and the easing landed on its step),
+ * after at least `moves` inputs have moved it. Waits on the camera's state, checked every frame: how long the easing
+ * takes depends on the machine's frame rate, and an input may reach the page after the call that sent it returns.
+ */
+async function settled(page: Page, moves = 0): Promise<number> {
+  await page.waitForFunction(
+    (n) => {
+      const c = (window as unknown as StreetProbe).__townStreet?.view.camera;
+      return !!c && c.moves >= n && c.zoomSettled;
+    },
+    moves,
+    { timeout: 10_000 },
+  );
+  return (await camera(page)).zoom;
+}
+
+/** Do something that moves the camera (a wheel notch, a pinch), then the zoom it comes to rest on. */
+async function zoomBy(page: Page, act: () => Promise<void>): Promise<number> {
+  const { moves } = await camera(page);
+  await act();
+  return settled(page, moves + 1);
 }
 
 /** Whole steps of 1/DPR. */
@@ -83,8 +99,7 @@ test.describe("street zoom on a phone at DPR 3", () => {
 
     // Small wheel deltas in: each takes one step up, to the maximum.
     for (let i = 0; i < 40 && z < MAX_ZOOM - 1e-6; i++) {
-      await page.mouse.wheel(0, -40);
-      const next = await settled(page);
+      const next = await zoomBy(page, () => page.mouse.wheel(0, -40));
       expect(next, `wheel in from ${z}`).toBeGreaterThan(z + 1e-6);
       expect(onStep(next)).toBe(true);
       z = next;
@@ -93,8 +108,7 @@ test.describe("street zoom on a phone at DPR 3", () => {
     expect(z).toBeCloseTo(MAX_ZOOM, 5);
     // Small wheel deltas out: each takes one step down, to one device pixel per art pixel.
     for (let i = 0; i < 40 && z > 1 / DPR + 1e-6; i++) {
-      await page.mouse.wheel(0, 40);
-      const next = await settled(page);
+      const next = await zoomBy(page, () => page.mouse.wheel(0, 40));
       expect(next, `wheel out from ${z}`).toBeLessThan(z - 1e-6);
       expect(onStep(next)).toBe(true);
       z = next;
@@ -105,12 +119,10 @@ test.describe("street zoom on a phone at DPR 3", () => {
     expect(levels.size).toBeGreaterThanOrEqual(10);
 
     // A small pinch out takes a step in, a small pinch in a step out.
-    await pinch(page, cx, cy, 120, 150);
-    const pinchedIn = await settled(page);
+    const pinchedIn = await zoomBy(page, () => pinch(page, cx, cy, 120, 150));
     expect(pinchedIn).toBeGreaterThan(z + 1e-6);
     expect(onStep(pinchedIn)).toBe(true);
-    await pinch(page, cx, cy, 150, 120);
-    expect(await settled(page)).toBeLessThan(pinchedIn - 1e-6);
+    expect(await zoomBy(page, () => pinch(page, cx, cy, 150, 120))).toBeLessThan(pinchedIn - 1e-6);
   });
 });
 
@@ -144,8 +156,7 @@ for (const [dpr, step, states] of [
       levels.add(z);
       // Small deltas in to the maximum, then out to the minimum: one step each.
       for (let i = 0; i < 60 && z < MAX_ZOOM - 1e-6; i++) {
-        await page.mouse.wheel(0, -40);
-        const next = await settled(page);
+        const next = await zoomBy(page, () => page.mouse.wheel(0, -40));
         expect(next, `in from ${z}`).toBeGreaterThan(z + 1e-6);
         expect(onLattice(next)).toBe(true);
         z = next;
@@ -153,8 +164,7 @@ for (const [dpr, step, states] of [
       }
       expect(z).toBeCloseTo(MAX_ZOOM, 5);
       for (let i = 0; i < 60 && z > 1 / dpr + 1e-6; i++) {
-        await page.mouse.wheel(0, 40);
-        const next = await settled(page);
+        const next = await zoomBy(page, () => page.mouse.wheel(0, 40));
         expect(next, `out from ${z}`).toBeLessThan(z - 1e-6);
         expect(onLattice(next)).toBe(true);
         z = next;
@@ -163,13 +173,9 @@ for (const [dpr, step, states] of [
       expect(z).toBeCloseTo(1 / dpr, 5);
       expect(levels.size).toBe(states);
       // A full notch (100) in the middle moves between one step and a quarter of the zoom.
-      for (let i = 0; i < 5; i++) {
-        await page.mouse.wheel(0, -40);
-        await settled(page);
-      }
+      for (let i = 0; i < 5; i++) await zoomBy(page, () => page.mouse.wheel(0, -40));
       const before = await settled(page);
-      await page.mouse.wheel(0, -100);
-      const after = await settled(page);
+      const after = await zoomBy(page, () => page.mouse.wheel(0, -100));
       expect(after).toBeGreaterThan(before + step - 1e-3);
       expect(after / before).toBeLessThanOrEqual(1.26);
     });

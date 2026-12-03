@@ -13,7 +13,7 @@
 // (../interior); the Places tab still opens the panel (DEC-051: nothing only by walking).
 // Loaded on demand (the renderer and the art are a chunk of their own); the
 // pack itself is built in the town worker.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { LocationDto } from "../engine/protocol/LocationDto";
 import type { TownPlacesView } from "../engine/protocol/TownPlacesView";
 import { DayClock } from "../hub/dayCycle";
@@ -81,7 +81,6 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
   const tr = useGame((s) => s.tr);
   const pocket = useGame((s) => s.pocket);
   const busy = useGame((s) => s.busy);
-  const command = useGame((s) => s.command);
   const walking = useGame((s) => s.walking);
   const passage = useGame((s) => s.passage?.phase ?? null);
   const inCampaign = useGame((s) => s.pocket?.in_campaign ?? false);
@@ -118,6 +117,23 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
 
   // The latest values the view's callbacks read (it is made once per map).
   const latest = useRef({ minutes, here, busy, walking: walking !== null && walking !== undefined });
+  // A move to a neighbourhood's streets that the street itself asks the engine for (a walk by the keys come to rest
+  // away from the engine's location, a tap on open ground, a knock): the player walked there, so the engine's answer
+  // must not stand them anywhere. On a slow machine the answer can come after they have walked on, and it put them
+  // back across the border they had just crossed (keyboard-walk.spec.ts, 2026-12-02).
+  const ownMove = useRef<LocationDto | null>(null);
+  const moveStreet = useCallback(async (loc: LocationDto) => {
+    const from = useGame.getState().pocket?.location.location ?? null;
+    ownMove.current = loc;
+    try {
+      return await useGame.getState().command({ type: "move_to", location: loc });
+    } finally {
+      // Refused, not sent (another command was running) or already there: no move will come to recognise.
+      const now = useGame.getState().pocket?.location.location ?? null;
+      const moved = now !== null && sameLocation(now, loc) && !(from !== null && sameLocation(from, loc));
+      if (ownMove.current === loc && !moved) ownMove.current = null;
+    }
+  }, []);
   const arrive = useRef<(b: TownBuilding | null) => void>(() => {});
   const arriveAt = useRef<(loc: LocationDto) => void>(() => {});
   useEffect(() => {
@@ -138,7 +154,7 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
         const street: LocationDto = { type: "street", neighborhood: spot.hood };
         setStatus(null);
         void (async () => {
-          if (!sameLocation(street, latest.current.here)) await command({ type: "move_to", location: street });
+          if (!sameLocation(street, latest.current.here)) await moveStreet(street);
           await openDoor(spot.hood, spot.door);
         })();
         return;
@@ -159,7 +175,7 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
       if (probe) probe.arrivals++;
       if (loc.type === "street") {
         setStatus(null);
-        if (!sameLocation(loc, latest.current.here)) void command({ type: "move_to", location: loc });
+        if (!sameLocation(loc, latest.current.here)) void moveStreet(loc);
         return;
       }
       // As on the map and in the list: a place with nothing to do yet says so.
@@ -401,13 +417,13 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
       if (rested.current === 2 && hood !== null) {
         const loc: LocationDto = { type: "street", neighborhood: hood };
         v.walkedByKeys = false;
-        if (!sameLocation(loc, latest.current.here)) void useGame.getState().command({ type: "move_to", location: loc });
+        if (!sameLocation(loc, latest.current.here)) void moveStreet(loc);
       }
     };
     read();
     const id = window.setInterval(read, 250);
     return () => window.clearInterval(id);
-  }, [ready]);
+  }, [ready, moveStreet]);
   const engineAt = pocket?.location ?? null;
   // A neighbourhood as named to the player: the centre (it has its town's name) as the town centre.
   const hoodName = (id: number | null) => {
@@ -476,12 +492,18 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
 
   // The engine moved the player some other way (a skipped walk, an action elsewhere): stand there. On a
   // neighbourhood's streets, anywhere in it will do: a tap on open ground walks there and then moves the
-  // engine to those streets, and the player stays where they walked to.
+  // engine to those streets, and the player stays where they walked to (or walks on from: the answer to the
+  // street's own move, `ownMove`, never stands them anywhere, however late it comes).
   const hereKey = JSON.stringify(here);
   useEffect(() => {
+    const loc = JSON.parse(hereKey) as LocationDto;
+    const own = ownMove.current;
+    if (own && sameLocation(own, loc)) {
+      ownMove.current = null;
+      return;
+    }
     const v = viewRef.current;
     if (!v || !ready || v.scene.playerMoving) return;
-    const loc = JSON.parse(hereKey) as LocationDto;
     if (atLocation(v.map, loc, v.scene.playerCell)) return;
     const cell = locationCell(v.map, loc);
     if (cell !== null && cell !== v.scene.playerCell) {
@@ -504,7 +526,8 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
       <div className="town-top">
         {/* Where you are: the neighbourhood, and the place once you stand at it (never blocks taps). */}
         <p className="town-where" data-testid="where">
-          <strong className="town-where-zone" data-testid="where-zone">
+          {/* data-hood: the neighbourhood the label names, so a test can wait for the label to catch up with the player. */}
+          <strong className="town-where-zone" data-testid="where-zone" data-hood={zoneHood ?? undefined}>
             {zone}
           </strong>
           {ward && (

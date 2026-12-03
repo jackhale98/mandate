@@ -168,7 +168,6 @@ export function AskRow({ a, mark = "🤝" }: { a: AskView; mark?: string | undef
       end={live ? <When top={tr.t("ui-days-left", { n: a.days_left })} under={shortDate(tr, due)} /> : <When top={askStatusText(tr, a)} under={a.resolved_on ? shortDate(tr, a.resolved_on) : null} />}
       open={open}
       onToggle={() => setOpen(!open)}
-      label={[title, who, sub].join(". ")}
       li={{ "data-testid": `ask-${a.id}`, "data-status": a.status, "data-template": a.template, "data-need": offered ? "ask_offer" : undefined }}
     >
       <AskBody a={a} />

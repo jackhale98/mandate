@@ -8,6 +8,7 @@ import { UpdatePrompt } from "./components/UpdatePrompt";
 import { Loader } from "./components/Brand";
 import { ReportDialog } from "./components/report/ReportDialog";
 import { QuickModeOffer, SettingsDialog } from "./components/settings/Settings";
+import { Announcer } from "./components/Announcer";
 
 export function App() {
   const screen = useGame((s) => s.screen);
@@ -38,6 +39,7 @@ export function App() {
       {/* Settings (from the title or the game's menu) and quick mode's first-run offer (DEC-088). */}
       <SettingsDialog />
       <QuickModeOffer />
+      <Announcer />
     </div>
   );
 }

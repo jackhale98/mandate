@@ -9,6 +9,8 @@ import { PartyChip, PollChart, ResultBars, WhyBars } from "./ElectionCharts";
 import { postTitle } from "./posts";
 import { WhyButton } from "./why/WhyButton";
 import { useWhy } from "./why/whyStore";
+import { useRef } from "react";
+import { useModalFocus } from "./modalFocus";
 
 export function Calendar({ c }: { c: CampaignView }) {
   const tr = useGame((s) => s.tr);
@@ -246,6 +248,9 @@ export function ElectionNight() {
   const close = useGame((s) => s.closeElectionNight);
   // The "Why?" panel opens over the night: while it is up it has the keyboard (Escape closes it), not this dialog.
   const whyOpen = useWhy((s) => s.open !== null);
+  const box = useRef<HTMLDivElement>(null);
+  // Tab stays in the night (not while "Why?" is over it); closing gives the keyboard back.
+  useModalFocus(box, open && c !== null);
   if (!open || !c) return null;
   const mine = c.results.filter((r) => r.player_ran);
   // The rest of the night: the offices' results (the town's headline races).
@@ -253,7 +258,7 @@ export function ElectionNight() {
   const seats = c.results.filter((r) => !r.player_ran && r.post.kind !== "office");
   const outcome = c.seat_outcome;
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal={whyOpen ? "false" : "true"} aria-labelledby="election-night-title" data-testid="election-night">
+    <div ref={box} className="modal-backdrop" role="dialog" aria-modal={whyOpen ? "false" : "true"} aria-labelledby="election-night-title" data-testid="election-night">
       <div className="modal">
         <div className="sheet-head">
           <h2 id="election-night-title">{tr.t("ui-election-night")}</h2>

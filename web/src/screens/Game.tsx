@@ -151,17 +151,10 @@ export function Game() {
   const needs = pocket?.needs_count ?? 0;
   return (
     <div className={cls}>
-      <a
-        href="#notebook-panel-places"
-        className="skip-link"
-        data-testid="skip-to-places"
-        onClick={(e) => {
-          e.preventDefault();
-          openPocket("places", true);
-        }}
-      >
+      {/* The skip to Places (DEC-051): a button, as it opens the pocket (the Places tab is not there to link to until then). */}
+      <button type="button" className="skip-link" data-testid="skip-to-places" onClick={() => openPocket("places", true)}>
         {tr.t("ui-skip-places")}
-      </a>
+      </button>
 
       {view !== "town" && (
         <div className="viewbar">

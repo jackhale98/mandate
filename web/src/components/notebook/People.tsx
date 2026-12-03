@@ -152,14 +152,14 @@ function Opened({ p, item }: { p: PersonRowView; item: NotebookItem | null }) {
       <div className="rw-acts">
         <TalkButton person={p.id} name={p.name} />
         {!p.here && (
-          <button type="button" className="btn btn-sm" disabled={busy} aria-label={tr.t("ui-people-go-to", { name })} onClick={() => go(p)} data-testid="notebook-go-to">
+          <button type="button" className="btn btn-sm" disabled={busy} aria-label={tr.t("ui-people-go-them", { name })} onClick={() => go(p)} data-testid="notebook-go-to">
             <span aria-hidden="true">📍 </span>
             {tr.t("ui-people-go")}
           </button>
         )}
       </div>
       <p>
-        <button type="button" className="link-btn" disabled={busy} onClick={() => void openCharacter(p.id)} data-testid="notebook-person-name">
+        <button type="button" className="link-btn link-btn-target" disabled={busy} onClick={() => void openCharacter(p.id)} data-testid="notebook-person-name">
           {tr.t("ui-person-everything", { name })}
         </button>
       </p>
@@ -176,8 +176,6 @@ export function PersonRow({ p, item, open, onToggle, isNew }: { p: PersonRowView
   const role = roleLine(tr, p);
   const first = p.now[0];
   const reason = first ? reasonText(tr, first) : p.note && p.group !== "now" ? tr.event(p.note.key, p.note.args) : null;
-  const stance = stanceText(tr, p);
-  const label = [name, role, tr.t(`opinion-${p.opinion_band}`), p.is_rival ? tr.t("ui-rival-line") : null, first ? reasonText(tr, first) : null, isNew ? tr.t("ui-notebook-new") : null].filter(Boolean).join(". ");
   const end = p.here && p.can_talk ? (
     <TalkButton person={p.id} name={p.name} />
   ) : (
@@ -200,13 +198,15 @@ export function PersonRow({ p, item, open, onToggle, isNew }: { p: PersonRowView
       }
       sub={
         <>
-          <span className="rw-stance">{stance}</span>
+          <span className="rw-stance">
+            <span aria-hidden="true">{stanceMark(p.stance.shape)} </span>
+            {tr.t(`ui-stance-${p.stance.band}`)}
+          </span>
           {p.is_rival && <> · {tr.t("ui-rival-line")}</>} · {role}
         </>
       }
       reason={reason}
       end={end}
-      label={label}
       open={open}
       onToggle={onToggle}
       li={{ "data-testid": "notebook-person", "data-person": String(p.id), "data-group": p.group, "data-office": p.group === "office" ? "true" : undefined, "data-rival": p.is_rival ? "true" : undefined, "data-new": isNew ? "true" : undefined }}

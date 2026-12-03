@@ -626,8 +626,9 @@ export class InteriorView {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "hub-label interior-spot-tag";
+      // Out of the Tab order (arrows and Enter walk to it; the room's List has what it offers), but a button a
+      // screen reader finds and presses like the people's tags: a room has few (DEC-051).
       el.tabIndex = -1;
-      el.setAttribute("aria-hidden", "true");
       el.dataset.hotspot = h.id;
       Object.assign(el.style, { position: "absolute", left: "0", top: "0", pointerEvents: "auto", whiteSpace: "nowrap" });
       // Always named (a room has few): people's labels give way to it (./labels).
@@ -647,7 +648,6 @@ export class InteriorView {
       el.type = "button";
       el.className = "hub-label interior-door-tag";
       el.tabIndex = -1;
-      el.setAttribute("aria-hidden", "true");
       el.dataset.door = "1";
       Object.assign(el.style, { position: "absolute", left: "0", top: "0", pointerEvents: "auto", whiteSpace: "nowrap" });
       el.textContent = this.opts.doorLabel;

@@ -62,11 +62,55 @@ export function registerSheet(el: HTMLElement, close: () => void): () => void {
   openSheets.push(entry);
   if (openSheets.length === 1) document.addEventListener("keydown", onKeyDown);
   const detach = attachSwipe(el, close);
+  const unfocus = focusSheet(el);
   return () => {
     detach();
+    unfocus();
     const i = openSheets.indexOf(entry);
     if (i >= 0) openSheets.splice(i, 1);
     if (openSheets.length === 0) document.removeEventListener("keydown", onKeyDown);
+  };
+}
+
+/** Where a sheet puts the keyboard when it opens: its own pick, its title, else the sheet. */
+function focusTarget(el: HTMLElement): HTMLElement {
+  const own = el.querySelector<HTMLElement>("[data-sheet-focus]");
+  if (own) return own;
+  const by = el.getAttribute("aria-labelledby");
+  const title = (by ? document.getElementById(by.split(" ")[0] ?? "") : null) ?? el.querySelector<HTMLElement>(":scope > .sheet-head h2, :scope > .sheet-head h3");
+  return title && el.contains(title) ? title : el;
+}
+
+/**
+ * The keyboard follows a sheet (DEC-051; WCAG 2.4.3): when one opens it takes the focus (its title, read as it
+ * lands) unless the sheet has put it somewhere inside already, and when it closes the focus goes back to what
+ * opened it, if that is still there and the focus was not put somewhere else meanwhile. Sheets are not modal
+ * (the bar stays in reach above them), so Tab is not held inside one; Escape closes the top one.
+ */
+function focusSheet(el: HTMLElement): () => void {
+  if (typeof document === "undefined") return () => {};
+  const active = document.activeElement;
+  const opener = active instanceof HTMLElement && active !== document.body && !el.contains(active) ? active : null;
+  // Two frames: a sheet's own effects (which may focus a part of it) run first.
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!el.isConnected || el.contains(document.activeElement)) return;
+      // An open modal dialog keeps the keyboard.
+      if (document.querySelector('[aria-modal="true"]')) return;
+      const target = focusTarget(el);
+      if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+  });
+  return () => {
+    if (frame) cancelAnimationFrame(frame);
+    // After the sheet has gone: give the keyboard back if it was left nowhere (on the page body or a removed node).
+    window.setTimeout(() => {
+      const now = document.activeElement;
+      const lost = !now || now === document.body || !now.isConnected || el.contains(now);
+      if (lost && opener?.isConnected) opener.focus({ preventScroll: true });
+    }, 0);
   };
 }
 

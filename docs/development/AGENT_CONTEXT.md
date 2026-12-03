@@ -18,17 +18,19 @@ One page. It replaces opening large documents. `AGENTS.md` is binding; this summ
 
 ## Code map
 - `crates/mandate-core`: typed IDs, calendar, money, deterministic math, RNG streams, stable hashing.
-- `crates/mandate-content`: JSONC loading, schemas, validation, the embedded base pack.
-- `crates/mandate-sim`: the simulation (state, systems, scheduler, commands, player actions).
+- `crates/mandate-content`: JSONC loading, schemas, validation, the one condition language (`condition.rs`), the base pack as text for tests.
+- `crates/mandate-sim`: the simulation (state, systems, scheduler, commands, player actions, the causal spine).
 - `crates/mandate-worldgen`: generates a country (geography, towns, people) from a seed.
 - `crates/mandate-protocol`: worker DTOs and views; the source of the TypeScript types (`web/src/engine/protocol`) and knowledge redaction.
-- `crates/mandate-save`: versioned saves, migrations, run logs, golden fixtures.
-- `crates/mandate-cli`: the lab (`mandate-cli`): validate, run, sweeps, bots, story, doctor.
-- `crates/mandate-wasm`: the only browser adapter; wasm-bindgen, `dev-tools` feature.
+- `crates/mandate-save`: versioned saves (v43), migrations, run logs, golden fixtures.
+- `crates/mandate-cli`: the lab (`mandate-cli`): validate, doctor, run, determinism, sweeps, bots, story, routines, seeds, audit, lab, arcs grade, policies, replay. Its folders: `bots/`, `doctor/`, `lab/` (runner, spine proof, impact report, audition), `audit/`.
+- `crates/mandate-wasm`: the only browser adapter; wasm-bindgen, `dev-tools` feature; the base pack stored deflated (`build.rs`, `src/embedded.rs`).
+- `crates/mandate-seeds` (dev-only): the cached test seeds (`tests/seeds.json`, `src/requirements.rs`).
+- `crates/mandate-testkit` (dev-only): the arc-test harness.
 
-`mandate-sim/src` folders: `asks` (asks and promises), `characters` (people, relationships, memory), `economy` (cycle, macro, sectors), `environment` (climate, resources, hazards), `finance` (budgets, debt), `narrative` (director, decisions, storylines), `player` (slots, resources, knowledge), `policy` (policy lifecycle), `politics` (bodies, parties, elections), `population` (cohorts per neighbourhood), `talk` (conversations). Others (`types`, `validate`, `actions`, `director`, `bots`, `doctor`) are being split into folders of the same names; look for the folder first.
+`mandate-sim/src` folders: `actions` (player actions), `arcs` (staged arcs, exchange scenes in `arcs/exchange`, the audition and openings), `asks` (asks and promises), `career` (the career card), `characters` (people, relationships, memory, routines, the calendar, households), `economy` (cycle, macro, sectors, housing, industries, plants), `environment` (climate, resources, hazards, exposure), `finance` (budgets, debt, the fiscal ladder, the audit), `narrative` (director in `narrative/director`, decisions, the facts log), `player` (slots, resources, knowledge, the ground game, the start), `policy` (lifecycle, families, works, the impact estimate, backing), `politics` (bodies, offices, parties, elections), `population` (cohorts per neighbourhood), `spine` (the causal spine), `talk` (conversations), `upkeep` (condition and faults). Single files: `act`, `skip`, `proxy`, `legacy`, `endings` (the act flow), `media`, `justice`, `concerns`, `condition` (the one evaluator), `visits`, `overheard`, `places`, `npc`, `standin`, `world`, `state`, `engine`, `scheduler`, `systems`, `commands`, `events`, `explain` (feature `explain`).
 
-`web/src` folders: `components` (UI pieces), `screens` (Title, Game, Town, PlacePanel), `engine` (worker client, messages, generated protocol types), `hub` (walkable street renderer, layout v2, camera), `interior` (rooms), `map` (country map and layers), `i18n` (Fluent), `persistence` (IndexedDB, run files), `state` (stores, routing, device prefs), `places`, `dev` (designer page, `?dev=1`). Also `web/e2e` (Playwright), `landing/`, `tools/pixelkit` (pixel art).
+`web/src` folders: `components` (UI pieces and sheets), `screens` (Title, Draft, Game, Town, PlacePanel), `engine` (worker client, messages, generated protocol types), `hub` (walkable street renderer, layout v2, camera, the town worker), `interior` (rooms), `map` (country map and layers), `i18n` (Fluent), `persistence` (IndexedDB, run files), `state` (stores, routing, device prefs), `places`, `dev` (designer page, `?dev=1`). Also `web/e2e` (Playwright; `seeds.ts` reads `tests/seeds.json`), `web/landing/`, `tools/pixelkit` (pixel art).
 
 ## Where content lives
 - `content/base/**`: the base pack, JSONC (parameters, actions, dilemmas, conversations, policies, layout, constitutions, scenarios).
@@ -37,18 +39,22 @@ One page. It replaces opening large documents. `AGENTS.md` is binding; this summ
 - Add content by data first (`docs/development/EXTENDING.md`); code only for a new mechanism.
 
 ## Commands
-- `scripts/check.sh fast`: fmt, clippy, content validate, generated files current (quiet; logs in `target/check-logs/`).
+- `scripts/check.sh fast`: fmt, clippy, content validate, seeds fresh, generated files current, the docs' paths and commands (`node scripts/check-docs.mjs`) (quiet; logs in `target/check-logs/`).
 - `scripts/check.sh affected`: fast, plus tests of changed crates and their dependants, plus web checks if `web/` changed.
 - `scripts/check.sh full [--e2e]`: what CI runs.
 - `cargo run -p mandate-cli -- determinism --seed 2026 --turns 80`: twice and through save/load, one hash.
-- `node scripts/wasm-parity.mjs <seed> <turns> <hash>` (after `scripts/build-wasm.sh`): native = WASM.
+- `scripts/build-wasm.sh`, then `scripts/wasm-parity.sh`: native = WASM over 18 worlds on the shipped web package (about 90 s); `node scripts/wasm-parity.mjs <seed> <turns> <hash> [size]` checks one.
 - `... -- bots --seeds 16`: bot strategies play; the gate ladder must hold. `--grid key=a,b` and `--set` tune.
 - `... -- sweep --seeds 8 --years 20`: Monte Carlo health of NPC-only worlds.
 - `... -- story --seed N --metrics`: the director's pacing and variety metrics.
+- `... -- arcs grade --seeds 16 [--arc arc.x] [--text]`: the stand-ins play every arc (or one): the scorer's terms, coverage, passive and engaged exits.
+- `... -- routines --seed N --days D --text`: where the town's people are, part by part.
+- `... -- lab impact-report --text`: what the player's styles change in the town (report only).
 - `... -- content doctor --seeds 8 --years 2`: dead, over-firing, contradictory or too-long content; `--strict`, `--corpus`.
 - `... -- act-length`: turns and minutes for Act 1, with and without time skips.
 - `scripts/repin.sh [--check]`: after a commit that changes outcomes or the state's shape on purpose, re-records every pin (spine proof, state-shape fingerprint, fixtures, town geography) and `tests/seeds.json`, and prints old and new; `--check` lists what is stale and changes nothing. Say why in the commit message.
-- Tests that need a world with a feature take their seed from `tests/seeds.json` (`mandate_seeds::seed("name")`; browser specs: `web/e2e/seeds.ts`): found again if the world moved; `mandate-cli seeds check|refresh`.
+- Tests that need a world with a feature take their seed from `tests/seeds.json` (`mandate_seeds::seed("name")`; browser specs: `web/e2e/seeds.ts`): found again if the world moved. `... -- seeds check` fails naming a stale requirement; `... -- seeds refresh` rewrites the file (`repin.sh` runs it). A new requirement is a predicate in `crates/mandate-seeds/src/requirements.rs`, then `seeds refresh`.
+- `MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`: re-record the view fixtures the web tests read (career card, draft, pocket, scenes, proposals, interiors); they move with the content hash.
 - `scripts/new-entry.sh progress|balance "<title>"`: a log entry (one file each); do not edit shared tables.
 
 ## Build hygiene
