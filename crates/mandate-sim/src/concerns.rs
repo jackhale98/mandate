@@ -579,8 +579,8 @@ fn relative(raw: &[f64], w: &[f64]) -> Vec<f64> {
 
 /// For each district of a town (`hoods` order), the jobs of the named
 /// plants that closed there within `economy.industries.worry_months`, over
-/// the district's labour force: a plant's own district counts it whole,
-/// the districts next door half (at most 1 each).
+/// the town's labour force: a plant's own district counts it whole, the
+/// districts next door half (at most 1 each).
 fn closed_plant_loss(
     r: &Reads<'_>,
     m: usize,
@@ -593,8 +593,7 @@ fn closed_plant_loss(
         return out;
     }
     let econ = r.economy();
-    let town = crate::world::MunicipalityId(m as u32);
-    for pl in crate::economy::plants::of_town(econ, town) {
+    for pl in crate::economy::plants::of_town(econ, MunicipalityId(m as u32)) {
         let crate::economy::plants::PlantStatus::Closed { since, .. } = pl.status else {
             continue;
         };
@@ -620,8 +619,11 @@ fn closed_plant_loss(
             out[i] += w * pl.capacity.pmax(0.0);
         }
     }
-    for (o, (_, lf)) in out.iter_mut().zip(classes) {
-        let force: f64 = lf.iter().sum();
+    // Over the town's labour force, so the works' own district always
+    // feels it most (a small district next door would feel more over its
+    // own).
+    let force: f64 = classes.iter().map(|(_, lf)| lf.iter().sum::<f64>()).sum();
+    for o in out.iter_mut() {
         *o = if force > 0.0 {
             (*o / force).pmin(1.0)
         } else {
