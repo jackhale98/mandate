@@ -193,7 +193,7 @@ fn situational_policies_unlock_with_the_situation() {
         .into_iter()
         .map(|seed| {
             let mut e = world(seed);
-            let m = e.state().player.as_ref().unwrap().municipality;
+            let m = e.state().player.as_ref().unwrap().home();
             e.setup(|s| s.politics.characters.towns[m.index()].crises.clear());
             (e, m)
         })
@@ -257,7 +257,7 @@ fn situational_policies_unlock_with_the_situation() {
 fn a_plant_closure_opens_the_closure_package() {
     let content = content();
     let mut e = world(7);
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let t = &content.policies["policy.closure_response"];
     e.setup(|s| s.politics.characters.towns[m.index()].crises.clear());
     let job_loss = mandate_sim::concerns::indicator(
@@ -432,7 +432,7 @@ fn no_river_no_river_talk() {
     let mut checked_wet = 0;
     for seed in [1u64, 2, 3, 5, 8, 13, 21, 34, 55, 89] {
         let mut e = world(seed);
-        let m = e.state().player.as_ref().unwrap().municipality;
+        let m = e.state().player.as_ref().unwrap().home();
         let on_river = e.state().world.municipalities[m.index()].on_river;
         for loc in overheard_spots(&e) {
             assert_eq!(

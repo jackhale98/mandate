@@ -160,6 +160,22 @@ pub(super) fn validate_fluent_refs(b: &ContentBundle, issues: &mut Vec<Issue>) {
     for (owner, key) in &convictions {
         referenced.push((owner, key));
     }
+    // A post's holder is labelled by its role word (`role-<member_key>` for a
+    // seat, `role-<office id>` for an office; protocol `post.rs`), as its
+    // name (`office-<id>`) and its mid-sentence name (`talk-office-<id>`) are.
+    let role_keys: Vec<(&str, String)> = b
+        .constitutions
+        .values()
+        .flat_map(|c| {
+            c.tiers
+                .iter()
+                .flat_map(|t| t.posts())
+                .map(|p| (c.id.as_str(), format!("role-{}", p.word())))
+        })
+        .collect();
+    for (owner, key) in &role_keys {
+        referenced.push((owner, key));
+    }
     // Residents name a town's industry in overheard talk (`talk-<name key>`).
     for s in &b.sectors {
         if let Some(k) = &s.talk_key {

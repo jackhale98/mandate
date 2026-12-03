@@ -173,3 +173,24 @@ fn content_names_posts_by_role_word() {
         "{e}"
     );
 }
+
+#[test]
+fn every_post_has_its_role_label() {
+    // An office's holder is labelled `role-<office id>` in English, as the
+    // office is named `office-<id>` and `talk-office-<id>` mid-sentence.
+    let e = errors_with("base/locale/en/base.ftl", "role-governor = Governor\n", "");
+    assert!(
+        e.contains("missing Fluent key `role-governor` in locale en"),
+        "{e}"
+    );
+    // A seat's holder by the body's member word: a new word needs its label.
+    let e = errors_with(
+        CONSTITUTION,
+        r#""member_key": "senator""#,
+        r#""member_key": "elder""#,
+    );
+    assert!(
+        e.contains("missing Fluent key `role-elder` in locale en"),
+        "{e}"
+    );
+}

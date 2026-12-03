@@ -54,7 +54,7 @@ fn me(e: &Engine) -> CharacterId {
 }
 
 fn town(e: &Engine) -> mandate_sim::world::MunicipalityId {
-    e.state().player.as_ref().unwrap().municipality
+    e.state().player.as_ref().unwrap().home()
 }
 
 fn go(e: &mut Engine, loc: Location) {
@@ -505,7 +505,7 @@ fn voices_choose_the_closers() {
         let ctx = Ctx {
             st,
             content: &c,
-            town: pl.municipality,
+            town: pl.home(),
             me: me(e),
             speaker: s,
             about: None,
@@ -590,7 +590,7 @@ fn people_never_repeat_a_line_while_another_holds() {
             let ctx = Ctx {
                 st,
                 content: &c,
-                town: pl.municipality,
+                town: pl.home(),
                 me,
                 speaker: s,
                 about: about.as_ref(),

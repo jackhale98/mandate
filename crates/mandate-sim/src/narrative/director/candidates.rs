@@ -218,7 +218,7 @@ pub fn scene_place(v: &View<'_>, scene: &ScenePlace, cast: &[CastEntry]) -> Opti
                 })
                 .or_else(|| {
                     v.player().and_then(|pl| {
-                        crate::policy::ward_hoods(v.r.world, pl.ward)
+                        crate::policy::ward_hoods(v.r.world, pl.district())
                             .first()
                             .map(|h| *h as u32)
                     })

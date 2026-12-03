@@ -251,8 +251,8 @@ pub struct BondParams {
 }
 
 /// Personality in opinion changes (DEC-031): the same rules for the player
-/// and NPCs. (Loyalty in votes is `council.loyalty_discipline`; integrity
-/// against lobbying is `council.lobby.integrity`.)
+/// and NPCs. (Loyalty in votes is `legislature.loyalty_discipline`; integrity
+/// against lobbying is `legislature.lobby.integrity`.)
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct PersonalityAiParams {

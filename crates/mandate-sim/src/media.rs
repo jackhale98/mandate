@@ -1468,7 +1468,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
     // outlet covering the player's town names is heard of. An effect
     // request to the player domain, posted only when there is a player.
     if let Some(pl) = r.player {
-        let town = pl.municipality.0;
+        let town = pl.home().0;
         for s in &ran {
             let covers = m
                 .outlets

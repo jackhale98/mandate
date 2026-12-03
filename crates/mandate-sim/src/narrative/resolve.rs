@@ -57,8 +57,8 @@ fn hoods(state: &State, scope: Scope, hood: Option<u32>) -> Vec<usize> {
         return Vec::new();
     };
     match scope {
-        Scope::Ward => crate::policy::ward_hoods(&state.world, pl.ward),
-        Scope::Town => state.world.hoods_of(pl.municipality).collect(),
+        Scope::Ward => crate::policy::ward_hoods(&state.world, pl.district()),
+        Scope::Town => state.world.hoods_of(pl.home()).collect(),
     }
 }
 
@@ -398,7 +398,7 @@ fn apply_effect(
                         .find(|p| p.character == c)
                         .and_then(|p| p.role.constituency())
                 }),
-                None => state.player.as_ref().map(|p| p.ward),
+                None => state.player.as_ref().map(|p| p.district()),
             };
             let Some(ward) = ward else {
                 return skip("rider");

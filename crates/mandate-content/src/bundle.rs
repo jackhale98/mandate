@@ -60,7 +60,7 @@ pub struct ContentBundle {
     /// Balance parameter blocks (DEC-078 decision 1), one file each.
     pub opinion: OpinionParams,
     pub actions: ActionParams,
-    pub council: CouncilParams,
+    pub legislature: LegislatureParams,
     pub career: CareerParams,
     pub npc: NpcParams,
     /// Character trait tags (DEC-031), in load order.
@@ -458,7 +458,7 @@ fn assemble(
     let mut politics: Option<(PoliticsParams, String)> = None;
     let mut opinion: Option<(OpinionParams, String)> = None;
     let mut actions: Option<(ActionParams, String)> = None;
-    let mut council: Option<(CouncilParams, String)> = None;
+    let mut legislature: Option<(LegislatureParams, String)> = None;
     let mut career: Option<(CareerParams, String)> = None;
     let mut npc: Option<(NpcParams, String)> = None;
     let mut characters: Option<(CharacterParams, String)> = None;
@@ -593,9 +593,13 @@ fn assemble(
             ContentFile::Actions { value } => {
                 once(&mut actions, *value, "actions", &src.path, &mut issues)
             }
-            ContentFile::Council { value } => {
-                once(&mut council, value, "council", &src.path, &mut issues)
-            }
+            ContentFile::Legislature { value } => once(
+                &mut legislature,
+                value,
+                "legislature",
+                &src.path,
+                &mut issues,
+            ),
             ContentFile::Career { value } => {
                 once(&mut career, value, "career", &src.path, &mut issues)
             }
@@ -1005,7 +1009,7 @@ fn assemble(
     let (
         Some((opinion, _)),
         Some((actions, _)),
-        Some((council, _)),
+        Some((legislature, _)),
         Some((career, _)),
         Some((npc, _)),
         Some((characters, _)),
@@ -1013,12 +1017,20 @@ fn assemble(
         Some((media, _)),
         Some((justice, _)),
     ) = (
-        opinion, actions, council, career, npc, characters, director, media, justice,
+        opinion,
+        actions,
+        legislature,
+        career,
+        npc,
+        characters,
+        director,
+        media,
+        justice,
     )
     else {
         issues.push(Issue::error(
             "<content>",
-            "the opinion, actions, council, career, npc, characters, director, media, and justice parameter files are all required",
+            "the opinion, actions, legislature, career, npc, characters, director, media, and justice parameter files are all required",
         ));
         return Err(issues);
     };
@@ -1138,7 +1150,7 @@ fn assemble(
         politics,
         opinion,
         actions,
-        council,
+        legislature,
         career,
         npc,
         traits,

@@ -96,7 +96,7 @@ fn fallbacks(e: &Engine, topic: &str) -> Vec<String> {
 /// Every place in the player's town, and its streets.
 fn spots(e: &Engine) -> Vec<Location> {
     let st = e.state();
-    let town = st.player.as_ref().unwrap().municipality;
+    let town = st.player.as_ref().unwrap().home();
     let mut v: Vec<Location> = st
         .world
         .places
@@ -183,7 +183,7 @@ fn asked_about_their_own_workplace_people_answer_from_inside_it() {
 fn asked_about_a_place_people_talk_about_the_place() {
     let e0 = game(44);
     let st = e0.state();
-    let town = st.player.as_ref().unwrap().municipality;
+    let town = st.player.as_ref().unwrap().home();
     let place = st
         .world
         .places
@@ -224,7 +224,7 @@ fn the_worries_spoken_are_the_worries_noted() {
     for seed in [7, 44, 2026] {
         let base = game(seed);
         let st = base.state();
-        let town = st.player.as_ref().unwrap().municipality;
+        let town = st.player.as_ref().unwrap().home();
         let hoods: Vec<u32> = st.world.hoods_of(town).map(|h| h as u32).collect();
         let safe = fallbacks(&base, "topic.worries");
         for (here, who) in people(&base) {

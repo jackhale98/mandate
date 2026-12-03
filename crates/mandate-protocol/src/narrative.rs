@@ -153,8 +153,38 @@ fn put(args: &mut BTreeMap<String, String>, k: &str, v: String) {
     args.insert(k.to_string(), v);
 }
 
+/// The visible power in a town, in its constitution's words (DEC-098): the
+/// office that signs its laws (`office_key`, mid-sentence: "the mayor") and
+/// the body that votes on them (`chamber_key`: "the council"), as every
+/// conversation line has them (`talk::context`). Text names the office or
+/// body through these, never by a word of its own.
+pub fn power_args(engine: &Engine, town: u32) -> Vec<(&'static str, String)> {
+    use mandate_content::conversation::{body_talk_key, post_talk_key};
+    let mut out = Vec::new();
+    let Some(c) = engine
+        .content()
+        .constitutions
+        .get(&engine.state().meta.constitution)
+    else {
+        return out;
+    };
+    let tier =
+        mandate_sim::world::Jurisdiction::town(mandate_sim::world::MunicipalityId(town)).tier();
+    if let Some(o) = mandate_sim::politics::executive(c, tier) {
+        out.push((
+            "office_key",
+            post_talk_key(mandate_content::types::PostRef::Office(o)),
+        ));
+    }
+    if let Some(b) = mandate_sim::politics::legislature(c, tier) {
+        out.push(("chamber_key", body_talk_key(b)));
+    }
+    out
+}
+
 /// Fluent arguments for a cast: `$<role>` names (a bill or law by its
-/// policy name), `$<role>_role` a person's role, plus town, crisis, player.
+/// policy name), `$<role>_role` a person's role, plus town, crisis, player,
+/// and the town's `$office` and `$chamber` ([`power_args`]).
 pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String> {
     let st = engine.state();
     let content = engine.content();
@@ -185,8 +215,11 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
         }
     }
     if let Some(pl) = st.player.as_ref() {
-        if let Some(m) = st.world.municipalities.get(pl.municipality.index()) {
+        if let Some(m) = st.world.municipalities.get(pl.home().index()) {
             put(&mut a, "town", m.name.clone());
+        }
+        for (k, v) in power_args(engine, pl.home().0) {
+            put(&mut a, k, v);
         }
         if let Some(p) = st.politics.get(pl.politician) {
             put(&mut a, "player", p.full_name());
@@ -195,7 +228,7 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
             .politics
             .characters
             .towns
-            .get(pl.municipality.index())
+            .get(pl.home().index())
             .and_then(|t| t.crisis())
             .and_then(|c| content.crises.iter().find(|d| d.id == c.kind))
         {
@@ -1154,7 +1187,7 @@ pub fn fact_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<E
     let town = st
         .player
         .as_ref()
-        .and_then(|p| st.world.municipalities.get(p.municipality.index()))
+        .and_then(|p| st.world.municipalities.get(p.home().index()))
         .map(|m| m.name.clone())
         .unwrap_or_default();
     let key: String = match &f.kind {

@@ -48,7 +48,7 @@ fn turn(e: &mut mandate_sim::Engine) {
     let hood = {
         let st = e.state();
         let pl = st.player.as_ref().unwrap();
-        mandate_sim::policy::ward_hoods(&st.world, pl.ward)[0] as u32
+        mandate_sim::policy::ward_hoods(&st.world, pl.district())[0] as u32
     };
     let c = e.route(PlayerCommand::Act {
         action: Action::Canvass {

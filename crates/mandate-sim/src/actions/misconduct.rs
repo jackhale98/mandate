@@ -8,7 +8,7 @@ use mandate_core::math::PortableFloat;
 /// business leader or plant manager (a Named person who wants something).
 pub fn briber(state: &State) -> Option<characters::CharacterId> {
     let pl = state.player.as_ref()?;
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     let me = characters::player_character(state);
     let town = state.politics.characters.towns.get(m as usize);
     town.and_then(|t| t.broker)
@@ -49,7 +49,7 @@ pub fn leak_target(state: &State) -> Option<PoliticianId> {
         .politics
         .characters
         .towns
-        .get(pl.municipality.index())?
+        .get(pl.home().index())?
         .rival?;
     state.politics.characters.get(rival)?.politician
 }

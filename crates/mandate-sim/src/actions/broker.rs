@@ -238,7 +238,7 @@ pub fn preview(
             p.owe = !owed_by_broker;
             let c = content.constitutions.get(&state.meta.constitution)?;
             let leans = crate::policy::legislature_leans(
-                &content.council,
+                &content.legislature,
                 &content.politics.party_line,
                 c,
                 &state.world,
@@ -272,8 +272,8 @@ pub fn preview(
                 if amount <= 0.0 {
                     continue;
                 }
-                p.votes += yes_probability(&content.council, lean + amount)
-                    - yes_probability(&content.council, lean);
+                p.votes += yes_probability(&content.legislature, lean + amount)
+                    - yes_probability(&content.legislature, lean);
                 p.sway.push((id, amount));
             }
             if p.sway.is_empty() {

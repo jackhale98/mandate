@@ -68,7 +68,7 @@ pub(super) fn pays_in_ward(
     let Some(pl) = st.player.as_ref() else {
         return false;
     };
-    let ward: Vec<usize> = ward_hoods(&st.world, pl.ward);
+    let ward: Vec<usize> = ward_hoods(&st.world, pl.district());
     let keep = match content.ask(&a.template) {
         Some(t) => &t.keep,
         None => return true,
@@ -253,7 +253,7 @@ pub(super) fn make_promises(e: &mut Engine, content: &ContentBundle, strategy: &
             let k = Knowing::of(e);
             let st = e.state();
             if let Some(pl) = st.player.as_ref() {
-                for h in ward_hoods(&st.world, pl.ward) {
+                for h in ward_hoods(&st.world, pl.district()) {
                     if let Some(w) = k.top_worry(NeighborhoodId(h as u32)) {
                         *known.entry(w).or_default() += 1;
                     }

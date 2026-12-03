@@ -112,7 +112,7 @@ fn act(e: &mut Engine, a: Action) {
 fn ward_hood(e: &Engine) -> NeighborhoodId {
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    NeighborhoodId(mandate_sim::policy::ward_hoods(&st.world, pl.ward)[0] as u32)
+    NeighborhoodId(mandate_sim::policy::ward_hoods(&st.world, pl.district())[0] as u32)
 }
 
 fn kept(s: &AskStatus) -> bool {

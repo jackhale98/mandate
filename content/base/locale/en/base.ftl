@@ -353,8 +353,14 @@ secondary-property-tax-owners = Homeowners feel it first: homes are worth less, 
 
 ## Office (M3)
 ui-office = Office
+# A post's holder by its role word (`role-<member_key>`, `role-<office id>`).
 role-councillor = Councillor
 role-mayor = Mayor
+role-assembly_member = Assembly member
+role-governor = Governor
+role-representative = Representative
+role-senator = Senator
+role-president = President
 role-private = Out of office
 ui-ward = Ward { $n }
 ui-mandate = Mandate
@@ -633,8 +639,8 @@ category-education = Education
 category-health = Health
 event-policy-introduced = A new bill in { $town }: { $policy }.
 event-policy-enacted = { $town } passed the { $policy } bill.
-event-policy-override = { $town } overrode the mayor's veto of the { $policy } bill ({ $yes }–{ $no }).
-event-policy-vetoed = The mayor of { $town } vetoed the { $policy } bill.
+event-policy-override = { $town } overrode { $office }'s veto of the { $policy } bill ({ $yes }–{ $no }).
+event-policy-vetoed = In { $town }, { $office } vetoed the { $policy } bill.
 event-policy-defeated = { $town } voted down the { $policy } bill ({ $yes }–{ $no }).
 event-policy-expired = The { $policy } law expired in { $town }.
 event-policy-withdrawn = The { $policy } bill was withdrawn in { $town }.

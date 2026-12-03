@@ -46,7 +46,7 @@ fn level(e: &Engine, s: &Subject) -> Level {
 
 fn town_places(e: &Engine) -> Vec<(PlaceId, PlaceKind)> {
     let st = e.state();
-    let town = st.player.as_ref().unwrap().municipality;
+    let town = st.player.as_ref().unwrap().home();
     st.world
         .places
         .iter()
@@ -131,13 +131,13 @@ fn canvassing_a_neighbourhood_raises_its_concerns() {
     let mut e = game(32, &c);
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let ward: Vec<NeighborhoodId> = mandate_sim::policy::ward_hoods(&st.world, pl.ward)
+    let ward: Vec<NeighborhoodId> = mandate_sim::policy::ward_hoods(&st.world, pl.district())
         .into_iter()
         .map(|h| NeighborhoodId(h as u32))
         .collect();
     let outside = st
         .world
-        .hoods_of(pl.municipality)
+        .hoods_of(pl.home())
         .map(|h| NeighborhoodId(h as u32))
         .find(|h| !ward.contains(h))
         .expect("a neighbourhood outside the ward");
@@ -259,7 +259,7 @@ fn inject(e: &mut Engine, template: &str, cast: Vec<CastEntry>) -> DecisionId {
 fn strangers(e: &Engine) -> (CharacterId, CharacterId, NeighborhoodId) {
     let st = e.state();
     let pl = st.player.as_ref().unwrap();
-    let town = pl.municipality;
+    let town = pl.home();
     let people: Vec<CharacterId> = st
         .politics
         .characters
@@ -273,7 +273,7 @@ fn strangers(e: &Engine) -> (CharacterId, CharacterId, NeighborhoodId) {
         .filter(|id| ledger(e).level(&Subject::Person { person: *id }) < Level::Known)
         .take(2)
         .collect();
-    let hood = mandate_sim::policy::ward_hoods(&st.world, pl.ward)[0];
+    let hood = mandate_sim::policy::ward_hoods(&st.world, pl.district())[0];
     (people[0], people[1], NeighborhoodId(hood as u32))
 }
 
@@ -300,7 +300,7 @@ fn a_dilemma_learn_effect_and_its_scene_teach() {
             },
         ],
     );
-    let town = e.state().player.as_ref().unwrap().municipality;
+    let town = e.state().player.as_ref().unwrap().home();
     assert_eq!(level(&e, &Subject::Broker { town }), Level::Unknown);
     e.apply(Command::Player(PlayerCommand::Answer {
         decision: id.0,
@@ -415,7 +415,7 @@ fn the_knows_condition_gates() {
     assert!(!holds(&e, &broker));
     assert!(holds(&e, &ward), "the sitting councillor knows the ward");
     assert!(!holds(&e, &missing));
-    let town = e.state().player.as_ref().unwrap().municipality;
+    let town = e.state().player.as_ref().unwrap().home();
     e.setup(|st| {
         knowledge::teach_one(st, Subject::Person { person: p }, Level::Heard, Source::Lab);
         knowledge::teach_one(st, Subject::Broker { town }, Level::Heard, Source::Lab);
@@ -478,7 +478,7 @@ fn content_with_tip() -> Arc<ContentBundle> {
 fn reveal_place_and_learn_effects_from_content() {
     let c = content_with_tip();
     let mut e = game(44, &c);
-    let town = e.state().player.as_ref().unwrap().municipality;
+    let town = e.state().player.as_ref().unwrap().home();
     // A neighbourhood with places in it.
     let hood = {
         let st = e.state();
@@ -574,11 +574,7 @@ fn learning_is_deterministic_and_changes_nothing_else() {
             }));
             let st = e.state();
             let pl = st.player.as_ref().unwrap();
-            let hoods: Vec<u32> = st
-                .world
-                .hoods_of(pl.municipality)
-                .map(|h| h as u32)
-                .collect();
+            let hoods: Vec<u32> = st.world.hoods_of(pl.home()).map(|h| h as u32).collect();
             let h = hoods[t as usize % hoods.len()];
             let cmd = e.route(PlayerCommand::Act {
                 action: Action::Canvass {

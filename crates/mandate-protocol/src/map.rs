@@ -343,7 +343,7 @@ fn snake(s: &str) -> String {
 /// show their public figures.
 fn precise_figures(engine: &Engine, id: u32) -> bool {
     let st = engine.state();
-    let home = st.player.as_ref().is_some_and(|p| p.municipality.0 == id);
+    let home = st.player.as_ref().is_some_and(|p| p.home().0 == id);
     !home || mandate_sim::places::player_has_service(st, engine.content(), "town_data_detailed")
 }
 

@@ -151,7 +151,7 @@ impl<'a> Gate<'a> {
 
     /// The player's town (their zone of local knowledge).
     pub fn town(&self) -> Option<MunicipalityId> {
-        self.st().player.as_ref().map(|p| p.municipality)
+        self.st().player.as_ref().map(|p| p.home())
     }
 
     /// What the player knows of a person: themselves fully (the player is

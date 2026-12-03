@@ -3,7 +3,7 @@
 //! sweep or bot tournament can try a balance number without editing files.
 //!
 //! A path starts with a content kind. For a single-value kind (`tuning`,
-//! `economy`, `politics`, `opinion`, `actions`, `council`, `career`, `npc`)
+//! `economy`, `politics`, `opinion`, `actions`, `legislature`, `career`, `npc`)
 //! it continues into the file's `value`: `politics.vote.party_weight`. For
 //! a registry kind it names an entry by id in brackets:
 //! `sectors[sector.retail].base_wage`, `concerns[concern.jobs].slope`.

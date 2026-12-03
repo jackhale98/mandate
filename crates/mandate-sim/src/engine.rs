@@ -901,16 +901,23 @@ impl Engine {
         self.refresh_day();
     }
 
-    /// NPC turns before the calendar advances: the player's town in full
-    /// every turn, other towns' legislative work every fourth turn.
+    /// NPC turns before the calendar advances: the towns in the player's
+    /// focus (DEC-098; in M6, their home town) in full every turn, other
+    /// towns' legislative work every fourth turn.
     fn npc_turns(&mut self) {
-        let home = self.state.player.as_ref().map(|p| p.municipality.0);
-        if let Some(m) = home {
+        let focus: Vec<u32> = self
+            .state
+            .focus()
+            .into_iter()
+            .filter_map(crate::world::Jurisdiction::municipality)
+            .map(|m| m.0)
+            .collect();
+        for &m in &focus {
             crate::npc::take_turn(&mut self.state, &self.content, m, true);
         }
         if self.state.calendar.turn.is_multiple_of(4) {
             let n = self.state.world.municipalities.len() as u32;
-            for m in (0..n).filter(|m| Some(*m) != home) {
+            for m in (0..n).filter(|m| !focus.contains(m)) {
                 crate::npc::take_turn(&mut self.state, &self.content, m, false);
             }
         }

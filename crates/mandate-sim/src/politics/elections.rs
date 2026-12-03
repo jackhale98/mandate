@@ -2108,7 +2108,7 @@ pub fn seat_filing(state: &crate::State, content: &ContentBundle) -> Option<Fili
     let pl = state.player.as_ref()?;
     let c = content.constitutions.get(&state.meta.constitution)?;
     let at = Jurisdiction::town(pl.home());
-    let post = super::legislature_seat(c, at, pl.ward)?;
+    let post = super::legislature_seat(c, at, pl.district())?;
     Some(Filing::Stand { post })
 }
 

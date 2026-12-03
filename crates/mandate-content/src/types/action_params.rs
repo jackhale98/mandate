@@ -58,7 +58,7 @@ pub struct IntroduceEffects {
     pub awareness: f64,
 }
 
-/// The player's lobbying (the odds and the sway gained are in `council.lobby`).
+/// The player's lobbying (the odds and the sway gained are in `legislature.lobby`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LobbyEffects {
@@ -76,7 +76,7 @@ pub struct LobbyEffects {
 
 /// The arguments of a lobbying conversation (M6 note 29). Each replaces
 /// the plain pitch's ties term (the member's opinion of the player /
-/// `council.lobby.opinion_scale`) in the lobbying logit with its own.
+/// `legislature.lobby.opinion_scale`) in the lobbying logit with its own.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LobbyArguments {

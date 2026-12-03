@@ -104,7 +104,7 @@ fn legislature_leans(
         return Vec::new();
     };
     crate::policy::legislature_leans(
-        &content.council,
+        &content.legislature,
         &content.politics.party_line,
         c,
         &state.world,
@@ -292,7 +292,7 @@ fn inputs_memo(
                 let v = (
                     leans
                         .iter()
-                        .map(|(_, l)| crate::policy::yes_probability(&content.council, *l))
+                        .map(|(_, l)| crate::policy::yes_probability(&content.legislature, *l))
                         .sum(),
                     leans.len().max(1) as f64,
                 );
@@ -896,7 +896,7 @@ fn act(
                 .filter(|(p, _)| *p != id && state.politics.get(*p).is_some_and(|q| !q.is_player))
                 .filter(|(p, _)| !crate::actions::lobbying::settled(state, *p, bill))
                 .map(|(p, l)| {
-                    let y = crate::policy::yes_probability(&content.council, *l);
+                    let y = crate::policy::yes_probability(&content.legislature, *l);
                     let room = if dir > 0.0 { 1.0 - y } else { y };
                     (*p, room * (1.0 - (y - 0.5).abs()))
                 })

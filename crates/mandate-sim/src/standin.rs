@@ -328,7 +328,7 @@ pub fn post_named(state: &State, content: &ContentBundle, id: &str) -> Result<Po
                     "nobody sits in `{id}` there: its tier is not elected yet"
                 ));
             }
-            let ward = crate::policy::ward_hoods(&state.world, pl.ward);
+            let ward = crate::policy::ward_hoods(&state.world, pl.district());
             let constituency = at
                 .constituencies(&state.world)
                 .find(|x| x.neighborhoods.iter().any(|h| ward.contains(&h.index())))

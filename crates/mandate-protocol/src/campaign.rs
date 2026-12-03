@@ -224,7 +224,7 @@ pub fn fileable_posts(engine: &Engine) -> Vec<Post> {
     let hood = st
         .world
         .constituencies
-        .get(pl.ward.index())
+        .get(pl.district().index())
         .and_then(|w| w.neighborhoods.first().copied());
     let mut chain = Vec::new();
     let mut j = Some(home);

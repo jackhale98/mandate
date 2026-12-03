@@ -258,7 +258,7 @@ pub(crate) fn declare_vote(
         pls.tracks.standing = clamp(pls.tracks.standing as f64 + d, 0.0, 100.0) as f32;
     }
     // The ward: voters who care reward or punish the stand; dodging costs a little.
-    for h in crate::policy::ward_hoods(&state.world, pl.ward) {
+    for h in crate::policy::ward_hoods(&state.world, pl.district()) {
         for c in state.population.hoods[h].cohorts.iter_mut() {
             let a = crate::politics::alignment(&sig, &c.attitudes);
             let room = 1.0 - (c.player_approval as f64).abs();
@@ -415,7 +415,7 @@ pub(crate) fn draft(
         .as_ref()
         .ok_or_else(|| bad("no player"))?
         .clone();
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     let t = content
         .policies
         .get(template)

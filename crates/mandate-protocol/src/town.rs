@@ -1090,7 +1090,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
     let mid = MunicipalityId(id);
     let baseline = st.town_baseline(mid)?;
     let econ = st.economy.munis.get(id as usize)?;
-    let home = st.player.as_ref().is_some_and(|p| p.municipality == mid);
+    let home = st.player.as_ref().is_some_and(|p| p.home() == mid);
     let detailed =
         home && mandate_sim::places::player_has_service(st, content, "town_data_detailed");
     let count = |v: f64| -> u32 {

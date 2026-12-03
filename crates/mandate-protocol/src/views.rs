@@ -629,6 +629,9 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             put("yes", yes.to_string());
             put("no", no.to_string());
             if *overrode_veto {
+                for (k, v) in crate::narrative::power_args(engine, *municipality) {
+                    put(k, v);
+                }
                 "event-policy-override"
             } else {
                 "event-policy-enacted"
@@ -645,6 +648,9 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             put("yes", yes.to_string());
             put("no", no.to_string());
             if *vetoed {
+                for (k, v) in crate::narrative::power_args(engine, *municipality) {
+                    put(k, v);
+                }
                 "event-policy-vetoed"
             } else {
                 "event-policy-defeated"

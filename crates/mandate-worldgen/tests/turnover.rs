@@ -574,7 +574,7 @@ fn ticket_contact(content: Arc<ContentBundle>) -> Option<(f32, f32)> {
     }
     let hood = {
         let st = e.state();
-        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().ward)[0] as u32
+        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().district())[0] as u32
     };
     let contact = |st: &State| -> Option<f32> {
         let me = st.player.as_ref()?.politician;

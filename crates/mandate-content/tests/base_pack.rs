@@ -177,7 +177,7 @@ fn balance_parameter_blocks_are_validated() {
     // are reported with their path.
     let b = load(&base_sources()).unwrap().0;
     assert_eq!(b.opinion.gov_approval_rate, 0.08);
-    assert_eq!(b.council.lobby.gain, [0.2, 0.35]);
+    assert_eq!(b.legislature.lobby.gain, [0.2, 0.35]);
     assert_eq!(b.career.record_gain.introduce, 0.12);
     assert_eq!(b.npc.bill_sunset_years, [4, 8]);
 
@@ -191,11 +191,14 @@ fn balance_parameter_blocks_are_validated() {
         "{e}"
     );
     let e = errors(&edited(
-        "base/council.jsonc",
+        "base/legislature.jsonc",
         "\"gain\": [0.2, 0.35]",
         "\"gain\": [0.35, 0.2]",
     ));
-    assert!(e.contains("council.lobby.gain must be [min, max]"), "{e}");
+    assert!(
+        e.contains("legislature.lobby.gain must be [min, max]"),
+        "{e}"
+    );
     let e = errors(&edited(
         "base/actions.jsonc",
         "\"contact\": 1.6,",

@@ -71,7 +71,7 @@ fn home_id(s: &Session) -> u32 {
         .player
         .as_ref()
         .unwrap()
-        .municipality
+        .home()
         .0
 }
 

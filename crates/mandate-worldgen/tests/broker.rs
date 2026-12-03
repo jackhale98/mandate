@@ -119,7 +119,7 @@ fn the_broker_leans_on_bills_in_their_interest_and_not_on_others() {
     let leans = |t: &PolicyTemplate, pull| {
         let inst = probe(t, m, &Default::default());
         mandate_sim::policy::legislature_leans(
-            &c.council,
+            &c.legislature,
             &c.politics.party_line,
             constitution,
             &st.world,
@@ -171,7 +171,9 @@ fn the_broker_leans_on_bills_in_their_interest_and_not_on_others() {
     }
     assert!(moved > 0, "the broker moved somebody");
     let yes = |l: &[(mandate_sim::politics::PoliticianId, f64)]| -> f64 {
-        l.iter().map(|(_, x)| yes_probability(&c.council, *x)).sum()
+        l.iter()
+            .map(|(_, x)| yes_probability(&c.legislature, *x))
+            .sum()
     };
     assert!(yes(&with) > yes(&without));
     // Someone who loathes the broker does not go along at all.

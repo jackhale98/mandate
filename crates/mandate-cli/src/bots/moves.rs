@@ -39,7 +39,7 @@ pub(super) fn canvass(e: &mut Engine, hood: u32) -> bool {
 pub(super) fn coldest_hood(e: &Engine) -> Option<u32> {
     let st = e.state();
     let pl = st.player.as_ref()?;
-    ward_hoods(&st.world, pl.ward)
+    ward_hoods(&st.world, pl.district())
         .into_iter()
         .min_by(|a, b| {
             let aw = |h: usize| {
@@ -172,7 +172,7 @@ pub(super) fn known_proposals(e: &Engine, content: &ContentBundle) -> Vec<(f64, 
     };
     let k = Knowing::of(e);
     let focus = st.focus();
-    let hoods = ward_hoods(&st.world, pl.ward);
+    let hoods = ward_hoods(&st.world, pl.district());
     let mut out = Vec::new();
     for inst in st
         .policy
@@ -208,7 +208,7 @@ pub(super) fn known_proposals(e: &Engine, content: &ContentBundle) -> Vec<(f64, 
         let v = mandate_sim::policy::public_support(&t, &st.population, &hoods);
         let support = |policy: PolicyRef| {
             k.level(&Subject::PolicySupport {
-                town: pl.municipality,
+                town: pl.home(),
                 policy,
             })
         };
@@ -240,7 +240,7 @@ pub(super) fn legislate(e: &mut Engine, content: &ContentBundle) {
             let k = Knowing::of(e);
             let taken: Vec<&str> = st
                 .policy
-                .in_municipality(pl.municipality.0)
+                .in_municipality(pl.home().0)
                 .filter(|p| !matches!(p.status, PolicyStatus::Ended))
                 .map(|p| p.template.as_str())
                 .collect();
@@ -252,7 +252,7 @@ pub(super) fn legislate(e: &mut Engine, content: &ContentBundle) {
                 .filter(|t| {
                     k.on_menu(t)
                         && !taken.contains(&t.id.as_str())
-                        && mandate_sim::policy::unlocked(st, content, t, pl.municipality.0)
+                        && mandate_sim::policy::unlocked(st, content, t, pl.home().0)
                 })
                 .map(|t| (known_ward_support(e, &t.id), t))
                 .max_by(|a, b| a.0.total_cmp(&b.0))

@@ -30,7 +30,7 @@ fn dilemma(options: &str, roles: &str) -> String {
     )
 }
 
-const ROLE: &str = r#"{"id":"who","cast":{"type":"mayor"}}"#;
+const ROLE: &str = r#"{"id":"who","cast":{"type":"office"}}"#;
 
 fn opt(id: &str, default: bool, effects: &str) -> String {
     format!(
@@ -68,6 +68,17 @@ fn an_option_without_a_cost_is_an_error() {
         ROLE,
     ));
     assert!(e.iter().any(|x| x.contains("at least one cost")), "{e:?}");
+}
+
+#[test]
+fn a_cast_names_no_office_by_a_word_of_its_own() {
+    // DEC-098: the executive is `{ "type": "office" }` (or an office by
+    // constitution id); the old `{ "type": "mayor" }` is refused.
+    let both = r#"{"type":"opinion","role":"who","delta":-5},{"type":"money","amount":500}"#;
+    let options = [opt("a", true, both), opt("b", false, both)].join(",");
+    assert!(with(&dilemma(&options, ROLE)).is_empty());
+    let old = r#"{"id":"who","cast":{"type":"mayor"}}"#;
+    assert!(!with(&dilemma(&options, old)).is_empty());
 }
 
 #[test]

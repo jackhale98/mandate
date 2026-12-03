@@ -9,10 +9,10 @@ mod action_params;
 mod characters;
 mod concerns;
 mod constitution;
-mod council;
 mod economy;
 mod files;
 mod impact;
+mod legislature;
 mod opinion;
 mod places;
 mod policy;
@@ -24,10 +24,10 @@ pub use action_params::*;
 pub use characters::*;
 pub use concerns::*;
 pub use constitution::*;
-pub use council::*;
 pub use economy::*;
 pub(crate) use files::*;
 pub use impact::*;
+pub use legislature::*;
 pub use opinion::*;
 pub use places::*;
 pub use policy::*;
@@ -78,8 +78,10 @@ pub enum ContentFile {
     Opinion { value: OpinionParams },
     /// Player action effects and risks (DEC-073, DEC-078).
     Actions { value: Box<ActionParams> },
-    /// Council leans, mayoral signatures, and lobbying odds (DEC-026, DEC-078).
-    Council { value: CouncilParams },
+    /// How a legislature's members lean, how the signing office signs, and
+    /// lobbying odds (DEC-026, DEC-078). The kind names no body or office
+    /// (DEC-098): the bodies and offices are the constitution's.
+    Legislature { value: LegislatureParams },
     /// Records, Standing, Mandate, and name recognition (DEC-011, DEC-076, DEC-078).
     Career { value: CareerParams },
     /// NPC AI balance numbers beside the utility curves in `politics.ai` (DEC-030, DEC-078).

@@ -281,7 +281,7 @@ fn apply_command(
         .as_ref()
         .ok_or_else(|| bad("no player"))?
         .clone();
-    let m = pl.municipality.0;
+    let m = pl.home().0;
     let mut res = ActionResult::default();
     // In prison, or the career is over (DEC-006): nothing to do but wait.
     match pl.status {

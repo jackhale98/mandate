@@ -28,7 +28,7 @@ fn world(seed: u64) -> Engine {
 
 fn place_of(e: &Engine, kind: PlaceKind) -> Option<Location> {
     let st = e.state();
-    let m = st.player.as_ref().unwrap().municipality;
+    let m = st.player.as_ref().unwrap().home();
     st.world.municipalities[m.index()]
         .places
         .iter()
@@ -71,7 +71,7 @@ fn players_start_at_home_and_move_for_free() {
     assert_eq!(location(&e), chamber);
     assert_eq!(e.state().player.as_ref().unwrap().slots_left(), slots);
     // Another town's places are out of reach (travel is a later milestone).
-    let me = e.state().player.as_ref().unwrap().municipality;
+    let me = e.state().player.as_ref().unwrap().home();
     let elsewhere = e
         .state()
         .world
@@ -122,7 +122,7 @@ fn actions_are_done_where_they_are_offered() {
     );
     // Lobbying is a conversation (M6 note 29): the one-tap lobby is
     // refused, and meeting after hours is had from the list, with no walk.
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let target = mayor_of(e.state(), m.index()).unwrap().0;
     let late = PlayerCommand::Act {
         action: Action::Lobby {
@@ -156,7 +156,7 @@ fn cannot_vote_from_home_but_can_in_the_chamber() {
     let mut e = world(53);
     // A colleague's bill before the council.
     let me = e.state().player.as_ref().unwrap().politician;
-    let m = e.state().player.as_ref().unwrap().municipality;
+    let m = e.state().player.as_ref().unwrap().home();
     let colleague = *council_members(e.state(), m.index())
         .iter()
         .find(|p| **p != me)
@@ -188,7 +188,7 @@ fn go_moves_and_acts_in_one_command_and_keeps_the_move_on_failure() {
     let mut e = world(54);
     let hood = {
         let st = e.state();
-        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().ward)[0] as u32
+        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().district())[0] as u32
     };
     let canvass = PlayerCommand::Act {
         action: Action::Canvass {
@@ -248,7 +248,7 @@ fn every_town_offers_every_action_somewhere() {
         let e = world(seed);
         let st = e.state();
         let c = e.content();
-        let m = st.player.as_ref().unwrap().municipality;
+        let m = st.player.as_ref().unwrap().home();
         for key in mandate_content::PLACE_ACTIONS {
             if places::NEIGHBORHOOD_ACTIONS.contains(&key) {
                 for h in st.world.hoods_of(m) {
@@ -297,7 +297,8 @@ fn routed_play_is_deterministic() {
         let mut e = world(55);
         let hood = {
             let st = e.state();
-            mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().ward)[0] as u32
+            mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().district())[0]
+                as u32
         };
         for _ in 0..6 {
             e.apply(e.route(PlayerCommand::Act {

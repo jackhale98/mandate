@@ -47,12 +47,10 @@ fn renamed() -> Arc<ContentBundle> {
                 }
                 continue;
             }
-            if p.ends_with("council.jsonc") || p.ends_with("interiors.jsonc") {
+            if p.ends_with("interiors.jsonc") {
                 continue;
             }
-            let mut t = s
-                .text
-                .replace(r#"{ "type": "mayor" }"#, r#"{ "type": "office" }"#);
+            let mut t = s.text.clone();
             t = t.replace("\"councillor\"", "\"alderman\"");
             t = t.replace("\"mayor\"", "\"reeve\"");
             if p.contains("constitutions/") {

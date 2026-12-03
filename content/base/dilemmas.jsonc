@@ -130,7 +130,7 @@
       "id": "dilemma.fiscal_hole", "category": "significant",
       "title_key": "dilemma-fiscal-hole", "situation_key": "dilemma-fiscal-hole-situation",
       "roles": [
-        { "id": "mayor", "cast": { "type": "mayor" } },
+        { "id": "mayor", "cast": { "type": "office" } },
         { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.teacher", "occupation.nurse"] } },
       ],
       "triggers": [ { "type": "crisis", "kind": "crisis.fiscal_hole", "min_severity": 0.05 }, { "type": "office", "role": "councillor" } ],
@@ -161,7 +161,7 @@
       "title_key": "dilemma-tax-revolt", "situation_key": "dilemma-tax-revolt-situation",
       "roles": [
         { "id": "trader", "cast": { "type": "occupation", "occupations": ["occupation.shopkeeper", "occupation.business_leader", "occupation.diner_owner", "occupation.retiree"] } },
-        { "id": "mayor", "cast": { "type": "mayor" } },
+        { "id": "mayor", "cast": { "type": "office" } },
       ],
       "triggers": [ { "type": "concern", "concern": "concern.taxes", "top": 2 }, { "type": "months_in_play", "min": 2 } ],
       "deadline_days": 35, "cooldown_days": 400, "scene": "scene.tax_revolt",
