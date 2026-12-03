@@ -30,7 +30,8 @@ test("a dilemma is opened from the pocket, answered, and explained", async ({
     if (await decisionWaits()) break;
     if ((await page.getByTestId("pocket").count()) > 0) {
       await page.keyboard.press("Escape");
-      await expect(page.getByTestId("pocket")).toHaveCount(0);
+      // The pocket slides away on a timer, which a loaded machine has been seen to hold up for over 4 s.
+      await expect(page.getByTestId("pocket")).toHaveCount(0, { timeout: 30_000 });
     }
     // The pocket and desk refresh before the button is free again; the night passes before the next look.
     await endTurnSettled(page);

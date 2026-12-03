@@ -29,7 +29,8 @@ const begin = async (page: Page, seed: string) => {
 const closePocket = async (page: Page) => {
   if ((await page.getByTestId("pocket").count()) === 0) return;
   await page.keyboard.press("Escape");
-  await expect(page.getByTestId("pocket")).toHaveCount(0);
+  // The pocket slides away on a timer, which a loaded machine has been seen to hold up for over 4 s.
+  await expect(page.getByTestId("pocket")).toHaveCount(0, { timeout: 30_000 });
 };
 
 /** Sheets slide in; axe reads colours, so let them land. */
