@@ -122,7 +122,10 @@ fn metadata_longer_than_its_cap_is_refused_before_it_is_read() {
         f.extend_from_slice(&SAVE_FORMAT_VERSION.to_le_bytes());
         f.extend_from_slice(&len.to_le_bytes());
         f.extend(std::iter::repeat_n(b' ', MAX_META_BYTES + 16));
-        assert!(matches!(read_meta(&f), Err(SaveError::TooLarge(_))), "{len}");
+        assert!(
+            matches!(read_meta(&f), Err(SaveError::TooLarge(_))),
+            "{len}"
+        );
         assert!(matches!(decode(&f), Err(SaveError::TooLarge(_))), "{len}");
         // The text reads as a corrupted file in the web import.
         assert!(decode(&f).unwrap_err().to_string().contains("malformed"));
@@ -166,7 +169,10 @@ fn deeply_nested_json_is_refused_without_overflowing_the_stack() {
     text.extend(std::iter::repeat_n('[', depth));
     text.extend(std::iter::repeat_n(']', depth));
     text.push('}');
-    for (version, says) in [(SAVE_FORMAT_VERSION, "missing field `state`"), (27, "recursion")] {
+    for (version, says) in [
+        (SAVE_FORMAT_VERSION, "missing field `state`"),
+        (27, "recursion"),
+    ] {
         let f = forge(version, &meta, text.as_bytes(), None);
         match decode_caught(&f) {
             Ok(Err(SaveError::Data(m))) => assert!(m.contains(says), "v{version}: {m}"),
@@ -213,7 +219,7 @@ fn out_of_range_numbers_strings_and_arrays_are_refused() {
 fn truncated_flipped_and_random_bytes_never_panic() {
     let c = content();
     let good = real_save(&c);
-    let mut rng = Rng(0x5eed_0f_ba5e);
+    let mut rng = Rng(0x005e_ed0f_ba5e);
     let mut refused = 0;
     for case in 0..300 {
         let mut f = good.clone();
@@ -309,10 +315,9 @@ fn mutate(v: &mut Value, rng: &mut Rng) {
 #[test]
 fn mutated_payloads_with_a_valid_hash_never_panic() {
     let c = content();
-    let old = std::fs::read(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v27_town.mndt"),
-    )
-    .unwrap();
+    let old =
+        std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v27_town.mndt"))
+            .unwrap();
     let mut rng = Rng(0x00c0_ffee);
     let mut outcomes = [0usize; 3]; // refused by decode, refused by the engine, loaded
     for (file, cases) in [(real_save(&c), 120), (old, 24)] {
@@ -325,14 +330,20 @@ fn mutated_payloads_with_a_valid_hash_never_panic() {
             }
             let text = v.to_string();
             let f = forge(version, &meta, text.as_bytes(), None);
-            let decoded = catch_unwind(AssertUnwindSafe(|| decode(&f)))
-                .unwrap_or_else(|p| panic!("v{version} case {case}: decode panicked: {}", panic_text(p)));
+            let decoded = catch_unwind(AssertUnwindSafe(|| decode(&f))).unwrap_or_else(|p| {
+                panic!("v{version} case {case}: decode panicked: {}", panic_text(p))
+            });
             let Ok((state, _)) = decoded else {
                 outcomes[0] += 1;
                 continue;
             };
             let started = catch_unwind(AssertUnwindSafe(|| Engine::from_state(state, c.clone())))
-                .unwrap_or_else(|p| panic!("v{version} case {case}: the engine panicked: {}", panic_text(p)));
+                .unwrap_or_else(|p| {
+                    panic!(
+                        "v{version} case {case}: the engine panicked: {}",
+                        panic_text(p)
+                    )
+                });
             outcomes[if started.is_ok() { 2 } else { 1 }] += 1;
         }
     }

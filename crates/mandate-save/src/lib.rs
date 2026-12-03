@@ -271,8 +271,7 @@ pub fn decode_with_log(bytes: &[u8]) -> Result<(State, Option<RunLog>, SaveMeta)
 pub fn inflate_limit(compressed_len: usize) -> usize {
     compressed_len
         .saturating_mul(MAX_INFLATE_RATIO)
-        .max(MIN_RATIO_CHECKED_BYTES)
-        .min(MAX_PAYLOAD_BYTES)
+        .clamp(MIN_RATIO_CHECKED_BYTES, MAX_PAYLOAD_BYTES)
 }
 
 /// Inflate a payload, stopping at its limit (`inflate_limit`): a bomb costs
