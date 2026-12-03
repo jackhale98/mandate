@@ -217,7 +217,12 @@ fn state_shape_matches_format_version() {
     // act gained `hands` (the arc runs the player did a beat of; absent
     // while none, as in this sample game, which plays no beat). Migration:
     // `arc_hands` (nothing to carry).
-    const EXPECTED: (u16, &str) = (44, "770991cb8ca7cecf");
+    // v44 -> v45: arcs batch 4 (the strike and the heatwave). The
+    // environment gained `heat` (spells of heat: forecast, on, or lately
+    // over; absent while none) and the requests `stoppage`, `pay_rise`,
+    // `heat_care` and `heat_toll`. Migration: `heat_spells` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (45, "770991cb8ca7cecf");
     let c = content();
     let mut e = generate(
         &WorldConfig {

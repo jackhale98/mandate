@@ -23,7 +23,7 @@ use mandate_sim::arcs::{ArcActor, beats};
 use mandate_sim::economy::plants;
 use mandate_sim::environment::{self, DeferredHazard, HazardKind};
 use mandate_sim::events::EventKind;
-use mandate_sim::world::{Area, Jurisdiction, PlaceKind};
+use mandate_sim::world::{Area, PlaceKind};
 use mandate_testkit::{self as kit, Policy, no_arcs, only, world};
 
 /// Turns enough for either arc's longest path (three clocks of up to 42,
@@ -395,5 +395,4 @@ fn heat_is_forecast_in_summer_in_play_only_and_strikes_as_forecast() {
             .iter()
             .all(|d| d.hazard != HazardKind::Heatwave)
     );
-    let _ = Jurisdiction::Nation;
 }
