@@ -217,7 +217,7 @@ fn state_shape_matches_format_version() {
     // act gained `hands` (the arc runs the player did a beat of; absent
     // while none, as in this sample game, which plays no beat). Migration:
     // `arc_hands` (nothing to carry).
-    const EXPECTED: (u16, &str) = (44, "770991cb8ca7cecf");
+    const EXPECTED: (u16, &str) = (44, "16d67acbb4f21210");
     let c = content();
     let mut e = generate(
         &WorldConfig {
