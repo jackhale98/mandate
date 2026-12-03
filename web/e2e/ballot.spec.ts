@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { endTurnSettled } from "./midrun";
 import { quickMode, showPlaces } from "./pocket";
 
 // This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
@@ -30,13 +31,10 @@ test("election night when the player was on no ballot", async ({ page }, info) =
   }
   await cal.getByTestId("file-retire").click();
   await expect(cal.getByTestId("file-retire").locator("input")).toBeChecked();
-  const endTurn = page.getByRole("button", { name: "End turn" });
   const night = page.getByTestId("election-night");
   const epilogue = page.getByTestId("open-epilogue");
-  for (let i = 0; i < 40 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) {
-    await endTurn.click();
-    await expect(endTurn.or(epilogue)).toBeEnabled({ timeout: 30_000 });
-  }
+  // Each turn's night has passed before the next is ended: election night opens as it ends.
+  for (let i = 0; i < 40 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
   await expect(night).toBeVisible();
   await expect(night.getByTestId("night-not-running")).toHaveText("You were not on the ballot.");
   await expect(night.getByTestId("night-seat")).toContainText("the post you held");
