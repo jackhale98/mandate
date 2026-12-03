@@ -1569,7 +1569,7 @@ mod tests {
     fn the_base_conversations_load() {
         let (b, w) = load(&base()).unwrap();
         assert!(w.is_empty(), "{w:?}");
-        assert_eq!(b.talk_topics.len(), 8);
+        assert_eq!(b.talk_topics.len(), 9);
         let mechanics: BTreeSet<TalkMechanic> = b.talk_topics.iter().map(|t| t.mechanic).collect();
         assert_eq!(mechanics.len(), 6, "every mechanic has a topic");
         assert!(

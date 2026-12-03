@@ -202,7 +202,9 @@ fn every_topic_works() {
         ("topic.small_talk", None),
         ("topic.open", None),
     ];
-    assert_eq!(c.talk_topics.len(), 8, "the eight base topics");
+    // The ninth, a former officeholder's time in office, is offered only to
+    // someone out of office who held a post: `mandate-wasm/tests/last_post.rs`.
+    assert_eq!(c.talk_topics.len(), 9, "the nine base topics");
     for (i, (topic, about)) in topics.into_iter().enumerate() {
         if i % 2 == 0 {
             e.apply(Command::EndTurn).unwrap();
