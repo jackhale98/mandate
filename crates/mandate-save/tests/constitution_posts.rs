@@ -366,7 +366,8 @@ fn renamed() -> Arc<mandate_content::ContentBundle> {
         if p.contains("locale/") || p.ends_with("interiors.jsonc") {
             // A renamed post needs its holder's label (`role-<word>`).
             if p.ends_with("en/base.ftl") {
-                s.text.push_str("\nrole-alderman = Alderman\nrole-reeve = Reeve\n");
+                s.text
+                    .push_str("\nrole-alderman = Alderman\nrole-reeve = Reeve\n");
             }
             continue;
         }
