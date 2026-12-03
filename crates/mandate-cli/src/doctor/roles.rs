@@ -43,6 +43,13 @@ pub(super) fn role_coverage_checks(b: &ContentBundle, out: &mut Out) {
         .talk_topics
         .iter()
         .filter(|t| t.mechanic == TalkMechanic::Inform)
+        // Offered only to someone out of office who held a post: they have
+        // no talk role (no trade, no post), so no group's lines are theirs.
+        .filter(|t| {
+            !t.offered.when.iter().any(|c| {
+                matches!(c, mandate_content::Condition::FormerOfficeholder { slot, is: true } if slot == "speaker")
+            })
+        })
     {
         for g in groups {
             let covered = b.talk_lines.iter().any(|l| {

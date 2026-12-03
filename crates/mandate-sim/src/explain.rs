@@ -656,6 +656,17 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 put("bill", "none of theirs that a yes would cost".into());
             }
         }
+        C::FormerOfficeholder { slot, .. } => {
+            if let Some(p) = who(slot) {
+                let former = crate::characters::knows::former_post(pol, p);
+                put(
+                    "last post",
+                    former
+                        .map(|(l, y)| format!("{} ({y} years)", l.post.id()))
+                        .unwrap_or_else(|| "none".into()),
+                );
+            }
+        }
         C::Met { slot, .. } => {
             if let (Some(p), Some(me)) = (who(slot), me) {
                 let talked = v.player().is_some_and(|pl| pl.talk.used.contains_key(&p));

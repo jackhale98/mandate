@@ -79,6 +79,7 @@ talk-topic-pitch = Pitch a policy
 talk-topic-support = Ask for support
 talk-topic-favour = Trade a favour
 talk-topic-small-talk = Small talk
+talk-topic-past-office = Your time in office
 # The subject step: everything the person has no particular reason to know.
 ui-dlg-something-else = Something else…
 ui-dlg-something-else-hint = Anything else you know of. They may not know much about it.
@@ -346,6 +347,11 @@ talk-mind-gossip = "Since you ask: { $person }. I've known them a while. I'd get
 talk-mind-gossip-crooked = "Keep this to yourself: I don't trust { $person }. Nothing I could prove. I've just learned to count my change."
 talk-mind-gossip-ambitious = "It's { $person } I keep thinking about. They want something bigger than what they've got, and they're not patient about it."
 talk-mind-gossip-grudge = "A word about { $person }: they're still angry about something, and they don't let go. I'd find out what before you need them."
+talk-mind-gossip-former = { $former_years ->
+    [0] "Did you know { $person } was { $former_post } once? Not for long. They still talk as if they were."
+    [one] "Did you know { $person } was { $former_post } once? For a year. They still talk as if they were."
+   *[other] "Did you know { $person } was { $former_post } once? For { $former_years } years. They still talk as if they were."
+}
 talk-mind-gossip-warm = "I've been meaning to say: { $person } is one of the good ones. If you need a kindness done quietly, start there."
 
 ## Who really runs things.
@@ -420,6 +426,17 @@ talk-runs-broker-cool = "Ask the voters. I'm told that's how it works."
 # Deflections, by role.
 talk-about-shrug = "Can't say I know much about that."
 talk-about-dunno = "You'd have to ask someone else. I wouldn't know where to start."
+
+## Their time in office (M6 note 16): $former_post ("a councillor", "the
+## mayor") and $former_years; of someone still in office, $person.
+talk-past-shrug = "That's behind me now. Ask someone who still sits there."
+talk-past-self = { $former_years ->
+    [0] "I was { $former_post } for less than a year. Long enough to learn who listens and who only waits to speak."
+    [one] "I was { $former_post } for a year. Long enough to learn who listens and who only waits to speak."
+   *[other] "I was { $former_post } for { $former_years } years. You learn who listens and who only waits to speak."
+}
+talk-past-person = "{ $person }? We sat in the same room for long enough. I know how they vote, and who they listen to."
+talk-past-person-detailed = "{ $person }? I know who they owe, and who owes them. Since it's you, I'll tell you. Write it down."
 talk-about-fb-politician = "I'll not be quoted on that. Not by you."
 talk-about-fb-party = "The branch has no view on that. Officially."
 talk-about-fb-workers = "I've opinions on that. You haven't earned them yet."
@@ -447,6 +464,11 @@ talk-about-person-charmer = "{ $person } could talk the birds out of the trees, 
 talk-about-person-vain = "{ $person } likes seeing their own name in the paper more than most people like their dinner."
 talk-about-person-cautious = "{ $person } won't commit to the weather without checking first."
 talk-about-person-reformer = "{ $person } wants to change everything. Some of it even needs changing."
+talk-about-person-former = { $former_years ->
+    [0] "{ $person } was { $former_post } for less than a year. People still stop them in the street to complain."
+    [one] "{ $person } was { $former_post } for a year. People still stop them in the street to complain."
+   *[other] "{ $person } was { $former_post } for { $former_years } years. People still stop them in the street to complain."
+}
 talk-about-person-maverick = "{ $person } does whatever they like, and lets everyone else catch up."
 
 # A neighbourhood or a place (the speaker's own end of town).

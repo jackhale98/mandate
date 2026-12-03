@@ -5652,6 +5652,42 @@
         },
         {
           "additionalProperties": false,
+          "description": "The person in the slot is (or is not) a former officeholder: out of\noffice now, having held a post of the constitution before (M6 note\n16; any tier). When they are: `$former_post_key` (their last post as\ntalk names it, \"a councillor\", \"the mayor\"), `$former_role_key`\n(its role word, `role-<word>`) and `$former_years` (their years in\nelected office in all).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "is": {
+              "default": true,
+              "type": "boolean"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "former_officeholder",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "The player's party line on the bill cast in `slot` runs against the\nmood of the player's ward.",
           "oneOf": [
             {
@@ -14602,7 +14638,7 @@
         },
         {
           "const": "council",
-          "description": "The councillors and the mayor, as people.",
+          "description": "The people in office, as people, and those who held a post before\n(out of office now; M6 note 16).",
           "type": "string"
         },
         {
@@ -14699,6 +14735,11 @@
         {
           "const": "works_there",
           "description": "Someone whose workplace (their own place, or where their post sits)\nis in the subject's neighbourhood.",
+          "type": "string"
+        },
+        {
+          "const": "former_officeholder",
+          "description": "Someone out of office who held a post before (M6 note 16): they sat\nwith the people still in office, and know who owes whom.",
           "type": "string"
         }
       ]

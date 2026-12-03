@@ -6,6 +6,7 @@ import type { LastPostView } from "./LastPostView";
 import type { LocationView } from "./LocationView";
 import type { MemoryView } from "./MemoryView";
 import type { SeenView } from "./SeenView";
+import type { TextView } from "./TextView";
 
 /**
  * A character sheet (DEC-031), as far as the player knows them (DEC-091):
@@ -77,4 +78,13 @@ last_seen?: SeenView, usually?: SeenView,
  * The last post they held, for someone out of office (M6 note 16):
  * from `known` on, like the rest of who they are.
  */
-last_post?: LastPostView, };
+last_post?: LastPostView, 
+/**
+ * Where a politician out of office plies their trade (INDUSTRIES I9),
+ * from `heard` on, like where to find someone: `sheet-trade-at`
+ * ("Works at the Garrowby cannery.") or, once the place has closed,
+ * `sheet-trade-laid-off`, with `place` (a proper name) or `place_key`
+ * (a plant's name, with `stem` and `works_key`; or the place's kind
+ * as talk names it, "the clinic").
+ */
+trade_at?: TextView, };

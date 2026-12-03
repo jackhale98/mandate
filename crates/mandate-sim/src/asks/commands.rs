@@ -238,8 +238,10 @@ fn felt(state: &State, hoods: &[u32], concern: &str) -> f64 {
     }
 }
 
-/// The race's top worries (measured across its constituency:
-/// `concerns::ranked`), strongest first.
+/// The race's top worries as its residents feel them (across its
+/// constituency: `concerns::ranked`, felt, as the notebook ranks them; M6
+/// note 22), strongest first: a promise answers what voters say worries
+/// them.
 fn top_worries(state: &State, content: &ContentBundle, hoods: &[u32], n: usize) -> Vec<String> {
     let hoods: Vec<usize> = hoods.iter().map(|h| *h as usize).collect();
     let ranking = crate::concerns::ranked(
@@ -247,7 +249,7 @@ fn top_worries(state: &State, content: &ContentBundle, hoods: &[u32], n: usize) 
         content,
         &state.world,
         crate::concerns::Scope::District(&hoods),
-        mandate_content::condition::Worry::Measured,
+        mandate_content::condition::Worry::Felt,
     );
     crate::concerns::top(&ranking, n)
         .filter_map(|(i, _)| content.concerns.get(i).map(|c| c.id.clone()))

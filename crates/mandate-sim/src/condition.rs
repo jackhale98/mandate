@@ -1151,6 +1151,29 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             }
             yes == *is
         }
+        C::FormerOfficeholder { slot, is } => {
+            let Some(p) = cx.person(slot) else {
+                return false;
+            };
+            let former = characters::knows::former_post(pol, p);
+            if let Some((last, years)) = former
+                && *is
+            {
+                let Some(c) = content.constitutions.get(&v.r.meta.constitution) else {
+                    return false;
+                };
+                let (Some(d), Some(word)) = (last.post.def(c), last.post.word(c)) else {
+                    return false;
+                };
+                args.insert(
+                    "former_post_key".into(),
+                    mandate_content::conversation::post_talk_key(d),
+                );
+                args.insert("former_role_key".into(), format!("role-{word}"));
+                args.insert("former_years".into(), years.to_string());
+            }
+            former.is_some() == *is
+        }
         C::PartyLineAgainstWard { slot } => match crate::narrative::actor_of(cx.cast, slot) {
             Some(Actor::Policy { id }) => {
                 let line = v.party_line(id);

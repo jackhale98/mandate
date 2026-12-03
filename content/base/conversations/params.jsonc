@@ -78,6 +78,9 @@
       { "who": "sponsor", "subject": "sponsored_proposals", "level": "detailed" },
       { "who": "workplace", "subject": "workplace_proposals", "level": "known" },
       { "who": "workplace", "subject": "workplace_people", "level": "known" },
+      // Someone who held a post sat with those still in office: they know
+      // who owes whom (M6 note 16).
+      { "who": "former_officeholder", "subject": "council", "level": "detailed" },
     ],
     "memory_lines": 12,
     "log_cap": 40,

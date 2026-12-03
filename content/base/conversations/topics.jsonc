@@ -28,5 +28,10 @@
       "about": ["bill"], "about_required": true,
       "offered": { "roles": ["councillor", "mayor"] } },
     { "id": "topic.small_talk", "name_key": "talk-topic-small-talk", "mechanic": "small_talk" },
+    // Someone out of office who held a post (M6 note 16): their time in
+    // office, and who owes whom among those still in it.
+    { "id": "topic.past_office", "name_key": "talk-topic-past-office", "mechanic": "inform",
+      "about": ["person"],
+      "offered": { "when": [ { "type": "former_officeholder", "slot": "speaker" } ] } },
   ],
 }
