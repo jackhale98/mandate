@@ -27,4 +27,7 @@ No change of shape: v44 stays. Outcomes move where talk picks lines (a new line 
 
 ## Evidence
 
-RESULTS
+- `crates/mandate-wasm/tests/last_post.rs`: the post and years from `known`, nothing of them at `unknown` or `heard`; every out-of-office politician's workplace is a place of their town hosting their trade, stable, "laid off" once it shuts; the talk lines name the post (`$former_post`, `$former_role`, `$former_years`); the topic is offered to a former officeholder and not to someone in office, tells who owes whom to a trusted player, and only the safe answer when cool; the web fixture `fixtures/pocket/character-former.json`.
+- `web/src/components/CharacterSheet.test.tsx` (the sheet's lines from that fixture) and `web/e2e/former-officeholder.spec.ts` (seed 4040 with local knowledge, played to the first election: an incumbent who lost reads "Former Councillor, 12 years." and "Works at the community centre.", phone and desktop).
+- `scripts/repin.sh`: only the spine proof's pins moved (talk and the felt ranking; event counts within ±4 of 2,280 to 3,881); seeds, the state's shape, the town geography and the recorded fixtures held. View fixtures re-recorded (`MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm`).
+- Full e2e on a build of this branch: 299 passed, 101 skipped. fmt, clippy (workspace, all targets; sim and cli with all features), content validate, check-docs: clean.
