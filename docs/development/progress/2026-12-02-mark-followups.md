@@ -39,9 +39,22 @@ The race behind the flake was the one the deflake work fixed (the late answer to
 
 | Check | Result |
 |---|---|
-MEASURED
+| `cargo test -p mandate-wasm --all-features --test player_mark` | 6 passed (the new test fails with the log-only check: no story line on the card) |
+| `cargo test --workspace --all-features --no-fail-fast` | 1,320 passed, 0 failed, 14 ignored (run in two parts: the first hit its 90-minute limit on a machine at load 15 to 27, after 1,290; the rest of `mandate-worldgen`'s tests run after) |
+| `scripts/repin.sh` | the spine proof's state hash moved for the four games whose player does a story's beat (2026 mixed, 2026 mixed+prison, 7 corrupt, 31 explorer_legislator); every event stream hash and count unchanged, so no outcome moved; idle games, seeds, shape fingerprint, geography and fixtures unchanged |
+| state-shape fingerprint | `770991cb8ca7cecf`, unchanged; version 43 → 44 |
+| `determinism --seed 2026 --turns 80` | one hash (`9918d6b4…`) twice and through save and load |
+| clippy `--workspace --all-targets -- -D warnings`, `cargo fmt --check` | clean (`--all-features` too) |
+| Engine (`scripts/build-wasm.sh`) | 9,871,216 bytes raw, 2,703,635 gzipped (+1,336 raw over the base build); budget 9,961,472 |
+| `keyboard-walk.spec.ts --repeat-each 20 --workers 4`, both projects, a build of this branch | twice (before and after merging be3894c): 80 passed each time, 0 failed (the phone project skips the spec: keyboard walking is desktop-only); load average 9 to 27 on 4 cores with cargo tests running |
+| the restored test alone, `-g "held arrows" --repeat-each 40 --workers 4` | 40 passed, 0 failed (load 12 to 14) |
+| restored check, total | 80 runs, 0 failures |
+
+The restored check does not itself reproduce the race at this load: against a build without the `ownMove` guard it passed 20 of 20 (it waits for the label to name the near side before walking, which gives an earlier move time to be answered). The deflake work's own test ("walking on before the engine answers …") is the one that fails without the guard (10 of 10).
 
 ## Not done
 
 - The door check of note 25 ("walk up to a door, Enter, the place panel opens", `test.fixme`) is still set aside.
 - A beat is credited for the run, but a story still needs its exit in the player's focus when the card is read (as before).
+- The full browser suite was not run: nothing a spec reaches moved (the card's story line differs only in runs longer than four years after a story; the card and passage fixtures are unchanged).
+- AGENT_CONTEXT, OVERVIEW, EXTENDING and TEST_STRATEGY still say save v43 (outside this task's files).
