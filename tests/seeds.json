@@ -20,7 +20,7 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_paper_with_five_people": {
-    "seed": 38,
+    "seed": 46,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "executive_post_open_to_file_for": {
