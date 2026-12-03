@@ -46,7 +46,8 @@ export async function endTurnSettled(page: Page) {
   const passage = page.getByTestId("turn-passage");
   await endTurn.click();
   await expect(endTurn.or(epilogue)).toBeEnabled({ timeout: 30_000 });
-  // The engine has answered: a tap ends the night now (it may end on its own first, which is the same).
-  if ((await passage.count()) > 0) await passage.click({ timeout: 2_000 }).catch(() => undefined);
+  // The engine has answered: a tap ends the night now (it may end on its own first, which is the same). Sent as
+  // the event itself: a pointer click would first wait for the fading card to hold still.
+  if ((await passage.count()) > 0) await passage.dispatchEvent("click", undefined, { timeout: 1_000 }).catch(() => undefined);
   await expect(passage).toHaveCount(0, { timeout: 30_000 });
 }
