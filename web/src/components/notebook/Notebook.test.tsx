@@ -231,6 +231,17 @@ describe("the Notebook", () => {
     expectNoKnowledgeCount(document.body);
   });
 
+  it("Places does not wait for the notebook's entries: every place is a button before they arrive, the first in the Tab order", () => {
+    setup();
+    act(() => useGame.setState({ notebook: null, people: null }));
+    fireEvent.click(screen.getByRole("tab", { name: /Places/ }));
+    const panel = screen.getByRole("tabpanel", { name: /Places/ });
+    const spots = within(panel).getAllByTestId(/^spot-/);
+    expect(spots.length).toBeGreaterThan(0);
+    // Each list of places is one Tab stop; the first place is one.
+    expect(spots[0]?.tabIndex).toBe(0);
+  });
+
   it("Places: what matters now first in the engine's order with its reasons; each neighbourhood a row with how many places, the one you are in open", () => {
     const { visit } = setup();
     fireEvent.click(screen.getByRole("tab", { name: /Places/ }));
