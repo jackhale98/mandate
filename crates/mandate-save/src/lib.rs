@@ -74,7 +74,22 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// the Legacy record reads each turn.
 pub const SAVE_FORMAT_VERSION: u16 = 44;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
-pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
+/// A save is read whole into memory, inflated and parsed (into a
+/// `serde_json::Value` too when it is migrated, several times its text), on a
+/// phone's WASM heap, so the cap is a measured multiple of the largest real
+/// save, not a round large number: SECURITY_REVIEW.md section 5 has the
+/// figures.
+pub const MAX_PAYLOAD_BYTES: usize = 64 * 1024 * 1024;
+/// Refuse a payload that inflates more than this many times its compressed
+/// size (a decompression bomb: zeros deflate about 1000 to 1). A real save
+/// inflates about 5.2 times (every fixture, 2026-12-03). Below
+/// `MIN_RATIO_CHECKED_BYTES` of output the ratio is not checked.
+pub const MAX_INFLATE_RATIO: usize = 32;
+/// Output up to which the inflate ratio is not checked (a tiny save is not
+/// a bomb).
+pub const MIN_RATIO_CHECKED_BYTES: usize = 1024 * 1024;
+/// Refuse a metadata block longer than this (a real one is under 1 KiB).
+pub const MAX_META_BYTES: usize = 64 * 1024;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -138,6 +153,11 @@ pub enum SaveError {
     Integrity,
     #[error("save data error: {0}")]
     Data(String),
+    /// Bigger than any real save may be (a corrupt or hostile file); refused
+    /// before the memory is spent. The text says "malformed" so the web
+    /// import reads it as a corrupted file.
+    #[error("save file is malformed: {0}")]
+    TooLarge(String),
 }
 
 /// Encode a save file from the current state.
@@ -195,6 +215,11 @@ fn split(bytes: &[u8]) -> Result<(u16, &[u8], &[u8]), SaveError> {
     }
     let version = u16::from_le_bytes([bytes[4], bytes[5]]);
     let meta_len = u32::from_le_bytes([bytes[6], bytes[7], bytes[8], bytes[9]]) as usize;
+    if meta_len > MAX_META_BYTES {
+        return Err(SaveError::TooLarge(format!(
+            "its metadata is {meta_len} bytes (at most {MAX_META_BYTES})"
+        )));
+    }
     let meta_end = 10usize.checked_add(meta_len).ok_or(SaveError::Malformed)?;
     if meta_end > bytes.len() {
         return Err(SaveError::Malformed);
@@ -220,8 +245,7 @@ pub fn decode(bytes: &[u8]) -> Result<(State, SaveMeta), SaveError> {
 pub fn decode_with_log(bytes: &[u8]) -> Result<(State, Option<RunLog>, SaveMeta), SaveError> {
     let meta = read_meta(bytes)?;
     let (version, _, compressed) = split(bytes)?;
-    let payload = miniz_oxide::inflate::decompress_to_vec_with_limit(compressed, MAX_PAYLOAD_BYTES)
-        .map_err(|_| SaveError::Malformed)?;
+    let payload = inflate(compressed)?;
     if StableHash::of_bytes(&payload).hex() != meta.payload_hash {
         return Err(SaveError::Integrity);
     }
@@ -239,6 +263,33 @@ pub fn decode_with_log(bytes: &[u8]) -> Result<(State, Option<RunLog>, SaveMeta)
     }
     .map_err(|e| SaveError::Data(e.to_string()))?;
     Ok((p.state, p.log, meta))
+}
+
+/// The payload's inflate limit: `MAX_PAYLOAD_BYTES`, and no more than
+/// `MAX_INFLATE_RATIO` times the compressed size above
+/// `MIN_RATIO_CHECKED_BYTES`.
+pub fn inflate_limit(compressed_len: usize) -> usize {
+    compressed_len
+        .saturating_mul(MAX_INFLATE_RATIO)
+        .max(MIN_RATIO_CHECKED_BYTES)
+        .min(MAX_PAYLOAD_BYTES)
+}
+
+/// Inflate a payload, stopping at its limit (`inflate_limit`): a bomb costs
+/// at most the limit, never what it claims.
+fn inflate(compressed: &[u8]) -> Result<Vec<u8>, SaveError> {
+    use miniz_oxide::inflate::TINFLStatus;
+    let limit = inflate_limit(compressed.len());
+    miniz_oxide::inflate::decompress_to_vec_with_limit(compressed, limit).map_err(|e| {
+        if e.status == TINFLStatus::HasMoreOutput {
+            SaveError::TooLarge(format!(
+                "its {} compressed bytes inflate past {limit} bytes",
+                compressed.len()
+            ))
+        } else {
+            SaveError::Malformed
+        }
+    })
 }
 
 /// One migration step from format `vN` to `vN+1`.
