@@ -1270,7 +1270,93 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             assert!(held(&w3.e, r#"{ "type": "club", "ground": true }"#, None, None).0);
             assert!(!held(&w3.e, r#"{ "type": "club", "ground": false }"#, None, None).0);
         }
+        // `union` and `heatwave` (arcs batch 4): a town's unions' strength
+        // (its jobs in organised sectors, less without a union hall), and a
+        // spell of heat at each phase, with the care given against it.
+        {
+            let strength = {
+                let st = w3.e.state();
+                let r = mandate_sim::scheduler::Reads::of_state(st, &content);
+                mandate_sim::condition::union_strength(&r, town)
+            };
+            assert!(strength > 0.0 && strength <= 1.0, "{strength}");
+            let (ok, a) = held(&w3.e, r#"{ "type": "union" }"#, None, None);
+            assert!(ok);
+            let pct: u64 = a["union_share"].parse().unwrap();
+            assert_eq!(pct, (strength * 100.0).round() as u64);
+            assert!(!held(&w3.e, r#"{ "type": "union", "max": 0.0 }"#, None, None).0);
+            // No spell yet, then one forecast for the town.
+            assert!(!held(&w3.e, r#"{ "type": "heatwave" }"#, None, None).0);
+            let today = w3.e.state().calendar.date;
+            let spell = |forecast: u32, begins: u32, ends: u32, deaths: Option<u32>| {
+                mandate_sim::environment::HeatSpell {
+                    municipality: town.0,
+                    forecast: mandate_core::SimDate(forecast),
+                    begins: mandate_core::SimDate(begins),
+                    ends: mandate_core::SimDate(ends),
+                    severity: 0.5,
+                    care: 0.3,
+                    deaths,
+                    event: None,
+                    struck: None,
+                }
+            };
+            let t = today.0;
+            w3.e.setup(|st| st.environment.heat = vec![spell(t, t + 10, t + 17, None)]);
+            let (ok, a) = held(
+                &w3.e,
+                r#"{ "type": "heatwave", "phase": ["forecast"], "min_care": 0.2 }"#,
+                None,
+                None,
+            );
+            assert!(ok);
+            assert_eq!(a["heat_days"], "7");
+            assert_eq!(a["heat_deaths"], "0");
+            assert!(a.contains_key("heat_day") && a.contains_key("heat_month_key"));
+            assert!(a.contains_key("heat_old"));
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "heatwave", "phase": ["on", "over"] }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "heatwave", "min_care": 0.5 }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            // On, then over with its toll counted.
+            w3.e.setup(|st| st.environment.heat = vec![spell(t - 20, t - 2, t + 5, None)]);
+            assert!(
+                held(
+                    &w3.e,
+                    r#"{ "type": "heatwave", "phase": ["on"] }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            w3.e.setup(|st| st.environment.heat = vec![spell(t - 30, t - 12, t - 5, Some(4))]);
+            let (ok, a) = held(
+                &w3.e,
+                r#"{ "type": "heatwave", "phase": ["over"] }"#,
+                None,
+                None,
+            );
+            assert!(ok);
+            assert_eq!(a["heat_deaths"], "4");
+            w3.e.setup(|st| st.environment.heat.clear());
+        }
         for k in [
+            "union",
+            "heatwave",
             "club",
             "investment",
             "works_opened",

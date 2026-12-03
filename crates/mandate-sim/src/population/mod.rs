@@ -179,17 +179,25 @@ pub fn heat_toll(pop: &mut PopulationState, world: &World, m: MunicipalityId, sh
     let Some(mu) = world.municipalities.get(m.index()) else {
         return;
     };
+    let mut pop_deaths = 0u64;
     for h in &mu.neighborhoods {
         let Some(hp) = pop.hoods.get_mut(h.index()) else {
             continue;
         };
         for (ci, c) in hp.cohorts.iter_mut().enumerate() {
             if age_of(ci) == AGE_BANDS - 1 {
-                let d = (f64::from(c.count) * share).round() as u32;
-                c.count = c.count.saturating_sub(d);
+                let d = ((f64::from(c.count) * share).round() as u32).min(c.count);
+                c.count -= d;
+                pop_deaths += u64::from(d);
             }
         }
     }
+    // The year's record counts them with its deaths.
+    pop.heat_deaths_ytd += pop_deaths;
+}
+
+fn is_zero_u64(x: &u64) -> bool {
+    *x == 0
 }
 
 /// The community (registry index) of a cohort index.
@@ -300,6 +308,10 @@ pub struct PopulationState {
     pub hoods: Vec<HoodPop>,
     /// Internal moves accumulated this year.
     pub moves_ytd: u64,
+    /// Deaths from heat this year (`heat_toll`), added to the year's
+    /// deaths as it is recorded. Not written while none.
+    #[serde(default, skip_serializing_if = "is_zero_u64")]
+    pub heat_deaths_ytd: u64,
     pub history: Vec<DemographyYear>,
     /// The last election whose turnout has been folded into habits.
     #[serde(default)]
@@ -733,6 +745,7 @@ pub fn init(
         community_keys: communities.iter().map(|c| c.id.clone()).collect(),
         hoods,
         moves_ytd: 0,
+        heat_deaths_ytd: 0,
         history: Vec::new(),
         last_election_seen: None,
         // Computed by the engine when it takes over the state.
@@ -1158,6 +1171,8 @@ pub fn demography(pop: &mut PopulationState, r: &Reads<'_>, out: &mut Outs<'_>) 
     }
     year.internal_moves = pop.moves_ytd;
     pop.moves_ytd = 0;
+    year.deaths += pop.heat_deaths_ytd;
+    pop.heat_deaths_ytd = 0;
     year.population = pop.total();
     pop.history.push(year);
     if pop.history.len() > 60 {

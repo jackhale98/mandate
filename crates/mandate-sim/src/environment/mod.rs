@@ -549,6 +549,13 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             drawn.push((HazardKind::Heatwave, severity));
         }
         for (kind, severity) in drawn {
+            // Heat is forecast weeks ahead, as weather is, and never held
+            // or missed (as a region's drought is not): whether a town has
+            // a spell then depends on nothing the director timed.
+            if kind == HazardKind::Heatwave {
+                strike(env, r, out, m as u32, kind, severity, &mods, None);
+                continue;
+            }
             // The director's levers (DEC-033 B) apply to the player's town:
             // a held strike waits (timing only); under a thinner profile some
             // strikes miss. Neither draws from this stream.
