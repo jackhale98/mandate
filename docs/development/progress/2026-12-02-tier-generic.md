@@ -1,7 +1,7 @@
 # Tier-generic: the player's town read through its accessors, no office named in casts, kinds or text
 
 **Date:** 2026-12-02
-**Status:** built (DEC-098 compliance; the divergences the docs pass found, EXTENSIBILITY_AUDIT §5.1). A refactor: no outcome, no state and no save format change; RESULTS_PLACEHOLDER
+**Status:** built (DEC-098 compliance; the divergences the docs pass found, EXTENSIBILITY_AUDIT §5.1). A refactor: no outcome, no state and no save format change; no world pin moved (spine proof, state shape, seeds, geography, the v18 save fixture). View fixtures gained the `office_key`/`chamber_key` arguments and the new content hash.
 
 Design: DEC-098 (offices from the constitution; the player's home, posts or focus, never `player.municipality`), DEC-041, DEC-053, DEC-054.
 
@@ -31,7 +31,7 @@ Design: DEC-098 (offices from the constitution; the player's home, posts or focu
   - New arguments on every cast's text (`protocol::narrative::power_args`, the same as every conversation line's): `$office` (`talk-office-<id>` of the town's executive, "the mayor") and `$chamber` (`talk-body-<id>` of its legislature, "the council"). Used in `dilemma-fiscal-hole-cuts`, `-refuse-after`, `dilemma-tax-revolt-cut-after`, `-defend-after`, `dilemma-plant-layoffs-situation`, `dilemma-building-protest-residents`, `-residents-after`, `dilemma-favour-called-in-situation`, `dilemma-consultancy-fee-situation`, `scene-plant-owner`. The doctor's argument check knows them.
   - Events: `event-policy-vetoed` and `event-policy-override` get `$office` ("In Dunford, the mayor vetoed …").
   - Conversation lines (which already had `$chamber`): `talk-runs-nobody`, `talk-runs-named-2`, `talk-worries-trade-tax`, `talk-about-place-own-press-2`, `-own-business`, `talk-about-place-business`.
-  - Rendered text is unchanged under the base constitution.
+  - Under the base constitution the text reads as before, except four lines reworded (three so the name is not the first word of a sentence): `event-policy-vetoed` ("In Dunford, the mayor vetoed …"), `talk-runs-nobody` ("Supposedly the council. …"), `talk-runs-named-2` ("Officially, the council. …"), and `dilemma-fiscal-hole-refuse-after` ("a member of the council" for "a councillor"; the constitution gives no plain member noun).
 - **Judged fine:** keys named by a constitution id carry that post's own text (`office-mayor`, `role-mayor`, `body-council`, `stage-vote-council`, `stage-sign-mayor`, `outcome-filed-*`, `event-mayor-*`, `event-councillor-*`, `headline-mayor-*`, `headline-councillor-*`, `talk-office-mayor`, `talk-body-council*`, `talk-small-mayor`, `talk-about-place-own-mayor`/`-councillor`); `place-council_chamber` and "the council chamber" name a place kind (a building, audit S36); the `council` grant subject and `learned-council` (a grant word documented as not a body id; `Source::Council` is saved in the ledger).
 - **Left, for a later pass (outside this brief's files or needing the web):**
   - `ui-*` strings the web renders without arguments (`ui-gov-approval`, `ui-introduce`, `ui-no-pending`, `status-under_consideration`, `ui-whip-in-chamber`, `ui-catalog-help`, `ui-agenda-*`, `ui-odds-in-chamber`, the pending-votes count, `ui-proposal-draft-help`, `ui-proposal-done`, `ui-front-headline`): R2's web half.
@@ -46,4 +46,13 @@ Design: DEC-098 (offices from the constitution; the player's home, posts or focu
 
 ## Measured
 
-MEASURED_PLACEHOLDER
+| Check | Result |
+|---|---|
+| `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features -D warnings` | clean |
+| `cargo test --workspace --all-features` | pass (after the fixes below) |
+| `determinism --seed 2026 --turns 80` | one hash, `49b43b38…aab1d0`, twice and through save/load |
+| `scripts/repin.sh --check` | spine proof (with and without arcs), state shape, seeds, geography, v18 save fixture, layout registry: unchanged. `asks.fixture.json` moved (the ask views' new arguments only) and was re-recorded |
+| `content validate` | ok |
+| Browser suite (`npx playwright test`, a build of this branch) | 277 passed, 98 skipped, 1 failed under machine load (`fault-cues` on the phone, a 10-minute timeout); passed on its own run (2 of 2) |
+
+Tests that needed changing: the four renamed-constitution helpers (`act_flow`, `constitution_posts`, `policy_families`, wasm `visits`) now give `alderman` and `reeve` their `role-` labels, which the new check requires (the wasm `posts` helper already did); fixtures re-written with `MANDATE_WRITE_FIXTURES=1` (`card/*.json`, `exchange/*.json`) and `MANDATE_UPDATE_FIXTURES=1` (`asks.fixture.json`): each adds `office_key`/`chamber_key` to cast arguments, and the card's build string and run code follow the content hash.
