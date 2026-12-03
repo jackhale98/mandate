@@ -203,6 +203,7 @@ headline-plant-reviewed-cut = Full hours again at { $plant }, but { $cut } jobs 
 headline-plant-reprieved = Reprieve for { $plant }: { $jobs } jobs stay in { $town }
 headline-plant-closed = Gates shut at { $plant }: { $jobs } jobs gone in { $town }
 headline-plant-opened = New { $works } for { $town }: { $jobs } jobs
+headline-plant-reopened = Work again at { $plant }: { $jobs } jobs back in { $town }
 
 skip-item-plant-short-time = Short time began at { $plant }.
 skip-item-plant-threatened = A closure notice was served at { $plant }: { $jobs } jobs, to go in { $month } { $year }.

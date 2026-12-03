@@ -577,6 +577,60 @@ fn relative(raw: &[f64], w: &[f64]) -> Vec<f64> {
     }
 }
 
+/// For each district of a town (`hoods` order), the jobs of the named
+/// plants that closed there within `economy.industries.worry_months`, over
+/// the district's labour force: a plant's own district counts it whole,
+/// the districts next door half (at most 1 each).
+fn closed_plant_loss(
+    r: &Reads<'_>,
+    m: usize,
+    hoods: &[NeighborhoodId],
+    classes: &[([f64; CLASSES], [f64; CLASSES])],
+) -> Vec<f64> {
+    let mut out = vec![0.0; hoods.len()];
+    let months = r.content.economy.industries.worry_months as u32;
+    if months == 0 {
+        return out;
+    }
+    let econ = r.economy();
+    let town = crate::world::MunicipalityId(m as u32);
+    for pl in crate::economy::plants::of_town(econ, town) {
+        let crate::economy::plants::PlantStatus::Closed { since, .. } = pl.status else {
+            continue;
+        };
+        if crate::economy::industries::add_months(since, months) <= r.date {
+            continue;
+        }
+        let Some(h) = r.world.places.get(pl.place.index()).map(|p| p.neighborhood) else {
+            continue;
+        };
+        let next: &[NeighborhoodId] = r
+            .world
+            .neighborhoods
+            .get(h.index())
+            .map_or(&[], |n| n.neighbors.as_slice());
+        for (i, x) in hoods.iter().enumerate() {
+            let w = if *x == h {
+                1.0
+            } else if next.contains(x) {
+                0.5
+            } else {
+                continue;
+            };
+            out[i] += w * pl.capacity.pmax(0.0);
+        }
+    }
+    for (o, (_, lf)) in out.iter_mut().zip(classes) {
+        let force: f64 = lf.iter().sum();
+        *o = if force > 0.0 {
+            (*o / force).pmin(1.0)
+        } else {
+            0.0
+        };
+    }
+    out
+}
+
 /// Every indicator (`Indicator::ALL` order) for each neighbourhood of a
 /// town, in `Municipality::neighborhoods` order, with the residents that
 /// weigh it: the town's value × the neighbourhood's relative factor.
@@ -706,6 +760,16 @@ fn hood_indicators(
             }
         })
         .unzip();
+    // A named plant that closed lately is felt most where its workers live
+    // (DEC-110 I8): its jobs over the labour force of its own district, and
+    // half over the districts next door, join their decline and job losses.
+    let plant_loss = closed_plant_loss(r, m, hoods, &classes);
+    let decline: Vec<f64> = decline.iter().zip(&plant_loss).map(|(d, p)| d + p).collect();
+    let losses: Vec<f64> = losses
+        .iter()
+        .zip(&plant_loss)
+        .map(|(l, p)| l + lc.job_loss_decline * p)
+        .collect();
     // Unemployment: the town's employment rate by income class over the
     // district's labour force, plus the jobs its workers' sectors have lost
     // since play began beyond the town's average (the plant's estate).

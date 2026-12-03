@@ -96,3 +96,15 @@ pub fn plan(rng: &mut SimRng, c: &Ctx<'_>) -> Vec<PlacePlan> {
     }
     out
 }
+
+/// The kind of district a works of this kind stands in (as `plan` puts the
+/// first): a factory in the industrial district, a mine, mill or farm in
+/// the countryside. `None` for every other kind, the port among them (a
+/// town has one harbour): worldgen opens no second one (DEC-110 I2).
+pub fn works_area(kind: PlaceKind) -> Option<NeighborhoodKind> {
+    match kind {
+        PlaceKind::Factory => Some(NeighborhoodKind::Industrial),
+        PlaceKind::Mine | PlaceKind::Mill | PlaceKind::Farm => Some(NeighborhoodKind::Rural),
+        _ => None,
+    }
+}

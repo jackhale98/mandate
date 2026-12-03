@@ -13,6 +13,7 @@ mod believe;
 mod claims;
 mod diverge;
 mod estimate;
+mod industries;
 mod leverage;
 mod policy;
 mod readability;
@@ -32,7 +33,9 @@ pub struct AuditArgs {
     /// readability | ledgers | twins | claims | estimate (the impact
     /// estimate against twins) | gate (the nightly gate's cheap checks) |
     /// worries (each worry's share of the strongest) | turnover (who
-    /// runs the town and why: executive races, polarisation, trust)
+    /// runs the town and why: executive races, polarisation, trust) |
+    /// industries (each industry over the run: dead or runaway, closures
+    /// explained, openings, the mix of towns)
     pub topic: String,
     /// Seeds per scenario (or per run set).
     #[arg(long, default_value_t = 8)]
@@ -112,6 +115,8 @@ pub fn run(content: Arc<ContentBundle>, args: AuditArgs) -> Result<Value, String
         "diverge" => diverge::run(&cx)?,
         "leverage" => leverage::run(&cx)?,
         "stuck" => stuck::run(&cx)?,
+        // DEC-110 §8 (I7): each industry over the run, closures explained.
+        "industries" => industries::run(&cx)?,
         "readability" => readability::run(&cx)?,
         // The ledger-against-twin rows of readability alone (audit fix 5).
         "ledgers" => readability::ledgers(&cx)?,

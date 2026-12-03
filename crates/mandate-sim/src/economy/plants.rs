@@ -34,7 +34,9 @@ use super::{EconomyState, MuniEcon, whole};
 use crate::events::{EventId, EventKind};
 use crate::scheduler::{Effect, Outs};
 use crate::spine::{Cause, Causes, Link, Pressure, Process};
-use crate::world::{MunicipalityId, NeighborhoodId, PlaceId, SettlementClass, World};
+use crate::world::{
+    MunicipalityId, NeighborhoodId, NeighborhoodKind, PlaceId, PlaceKind, SettlementClass, World,
+};
 use mandate_content::{ContentBundle, ContentKey, IndustryDef, IndustryParams, PlantOpens};
 use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream, define_id, rng::keyed};
@@ -188,6 +190,7 @@ const KEY_PLANT: u64 = 0x1D11;
 const KEY_PLANT_NAME: u64 = 0x1D12;
 const KEY_PRODUCT_REGION: u64 = 0x1D13;
 const KEY_PRODUCT_TOWN: u64 = 0x1D14;
+const KEY_WORKS_COUNT: u64 = 0x1D15;
 
 fn class_index(c: SettlementClass) -> usize {
     match c {
@@ -818,6 +821,180 @@ pub fn place_all(
                 capacity: size,
                 margin: margin as f32,
                 founded: year - age as i32,
+                status: PlantStatus::Running,
+                strain: 0,
+                turn: 0,
+                relief: 0.0,
+                relief_months: 0,
+            });
+        }
+    }
+}
+
+/// Several works a town (DEC-110 §4–5, I2). After [`place_all`] has named
+/// the works a new world's town began with, each town gets more named
+/// plants, up to a keyed number by settlement class
+/// (`industries.plants_per_town`), each at a new place of its industry's
+/// kind in a district of the kind that hosts it (`area`; none: no new
+/// works of that kind). Each industry of the town without a named works
+/// may get one; the one with the largest plant its unnamed firms can give
+/// (at least the class's smallest plant, at most `max_town_share` of the
+/// town's jobs) goes first, so a city's works are its few largest
+/// industries, each named for what it makes. Only worldgen calls
+/// this, before history: the new places are appended to the world (after
+/// every place the towns began with, so no id moves) and stand as play
+/// begins. Every draw is keyed by town and industry.
+pub fn found_works(
+    econ: &mut EconomyState,
+    world: &mut World,
+    content: &ContentBundle,
+    seed: u64,
+    date: SimDate,
+    area: impl Fn(PlaceKind) -> Option<NeighborhoodKind>,
+) {
+    let p = &content.economy.industries;
+    let year = date.calendar().year as i32;
+    let kind_of = |key: &str| PlaceKind::ALL.into_iter().find(|k| k.key() == key);
+    for m in 0..world.municipalities.len().min(econ.munis.len()) {
+        let class = class_index(world.municipalities[m].class);
+        let [lo, hi] = p.plants_per_town[class];
+        let mut r = keyed(seed, Stream::Worldgen, &[KEY_WORKS_COUNT, m as u64]);
+        let target = r.range_i64(lo as i64, hi as i64).max(0) as usize;
+        let town_jobs = econ.munis[m].total_jobs();
+        let town = world.municipalities[m].id;
+        loop {
+            let open = econ
+                .plants
+                .iter()
+                .filter(|x| x.municipality == town && x.is_open())
+                .count();
+            if open >= target {
+                break;
+            }
+            // The industry with the largest works it can still give here.
+            struct Pick {
+                k: usize,
+                size: f64,
+                kind: PlaceKind,
+                hood: NeighborhoodId,
+                margin: f64,
+                age: i64,
+            }
+            let mut pick: Option<Pick> = None;
+            for st in &econ.munis[m].industries {
+                let k = st.k as usize;
+                let Some(def) = content.industries.get(k) else {
+                    continue;
+                };
+                let Some(kind) = def.plants.place_kind.as_deref().and_then(kind_of) else {
+                    continue;
+                };
+                let Some(hk) = area(kind) else {
+                    continue;
+                };
+                // The district of that kind with the fewest places of it.
+                let hood = world.municipalities[m]
+                    .neighborhoods
+                    .iter()
+                    .copied()
+                    .filter(|h| world.neighborhoods.get(h.index()).is_some_and(|x| x.kind == hk))
+                    .min_by_key(|h| {
+                        let n = world
+                            .places
+                            .iter()
+                            .filter(|x| x.neighborhood == *h && x.kind == kind)
+                            .count();
+                        (n, h.0)
+                    });
+                let Some(hood) = hood else {
+                    continue;
+                };
+                // One named works an industry in a town: a second works of
+                // the defining industry left too little to its unnamed firms
+                // (a probe on 48 worlds: vehicles ended 30 years at 0.31 of
+                // its jobs, against 0.43 with one works each).
+                if econ
+                    .plants
+                    .iter()
+                    .any(|x| x.municipality == town && x.industry == def.id)
+                {
+                    continue;
+                }
+                let mut d = keyed(
+                    seed,
+                    Stream::Worldgen,
+                    &[KEY_PLANT, m as u64, industries::key_of(&def.id), 1],
+                );
+                let share = d.range_f64(def.plants.named_share[0], def.plants.named_share[1]);
+                let margin = d
+                    .normal(0.0, def.plants.margin_sd)
+                    .clamp(-3.0 * def.plants.margin_sd, 3.0 * def.plants.margin_sd);
+                let age = d.range_i64(def.plants.founded[0] as i64, def.plants.founded[1] as i64);
+                let size = (st.small * share).pmin(p.max_town_share * town_jobs);
+                if size < p.min_plant[class] || size < 1.0 {
+                    continue;
+                }
+                if pick.as_ref().is_none_or(|b| size > b.size) {
+                    pick = Some(Pick {
+                        k,
+                        size,
+                        kind,
+                        hood,
+                        margin,
+                        age,
+                    });
+                }
+            }
+            let Some(pk) = pick else {
+                break;
+            };
+            let def = &content.industries[pk.k];
+            let product = product_for(content, seed, world, &econ.munis[m], m, def);
+            let good = good_of(&econ.good_keys, content, &product);
+            let Ok(raw) = u32::try_from(world.places.len()) else {
+                return;
+            };
+            let place = PlaceId(raw);
+            world.places.push(crate::world::Place {
+                id: place,
+                kind: pk.kind,
+                municipality: town,
+                neighborhood: pk.hood,
+                name: String::new(),
+                status: crate::world::PlaceStatus::Open,
+                opened: None,
+            });
+            world.municipalities[m].places.push(place);
+            let id = PlantId(econ.plant_ids.alloc_raw());
+            let name = name_for(
+                content,
+                seed,
+                world,
+                &econ.plants,
+                m,
+                pk.hood,
+                def,
+                &product,
+                id.0,
+            );
+            if let Some(st) = econ.munis[m]
+                .industries
+                .iter_mut()
+                .find(|s| s.k as usize == pk.k)
+            {
+                st.small = (st.small - pk.size).pmax(0.0);
+            }
+            econ.plants.push(Plant {
+                id,
+                municipality: town,
+                place,
+                industry: def.id.clone(),
+                product,
+                good,
+                name,
+                capacity: pk.size,
+                margin: pk.margin as f32,
+                founded: year - pk.age as i32,
                 status: PlantStatus::Running,
                 strain: 0,
                 turn: 0,
