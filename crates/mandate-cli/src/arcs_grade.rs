@@ -173,11 +173,6 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "reached where a player backs a ground the room will not vote for, or offers the school's field. On 2026-12-02 two worlds of 16 raise it at home (seeds 3 and 11; 5 on 2026-12-01, before housing by neighbourhood and the election fixes moved the worlds), and in both the room went along with the ground (home)",
     ),
     (
-        "arc.team",
-        "folded",
-        "reached by a club drawing under 1,500 that nobody saves: both clubs raised at home on 2026-12-02 drew more, so the passive player's went to the other town (moved)",
-    ),
-    (
         "arc.buyer",
         "elsewhere",
         "reached by the world: another town of the region must have a works waiting for a firm. On 2026-12-01 the grader's one world that raised the buyer at home (seed 10) had none in its region; on 2026-12-02 no world of 16 raises it at home. In openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs)",
