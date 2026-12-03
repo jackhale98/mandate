@@ -101,7 +101,11 @@ fn towns_hold_several_works_each_at_a_place_of_its_kind() {
                     PlaceKind::Mine | PlaceKind::Mill | PlaceKind::Farm => NeighborhoodKind::Rural,
                     k => panic!("seed {seed}: a second {} in town {}", k.key(), mu.id.0),
                 };
-                assert_eq!(hood, want, "seed {seed}: place {} in a {hood:?} district", id.0);
+                assert_eq!(
+                    hood, want,
+                    "seed {seed}: place {} in a {hood:?} district",
+                    id.0
+                );
             }
             if matches!(mu.class, SettlementClass::City | SettlementClass::Metro) {
                 big += 1;
@@ -142,15 +146,11 @@ fn worldgen_works_stay_within_the_class() {
                 .iter()
                 .filter(|id| {
                     open.iter().any(|p| p.place == **id)
-                        && mu
-                            .places
-                            .iter()
-                            .position(|x| x == *id)
-                            .is_some_and(|i| {
-                                !mu.places[..i]
-                                    .iter()
-                                    .any(|x| st.world.places[x.index()].kind == st.world.places[id.index()].kind)
+                        && mu.places.iter().position(|x| x == *id).is_some_and(|i| {
+                            !mu.places[..i].iter().any(|x| {
+                                st.world.places[x.index()].kind == st.world.places[id.index()].kind
                             })
+                        })
                 })
                 .count();
             let cap = (most[class_index(mu.class)][1] as usize).max(began);
@@ -164,7 +164,12 @@ fn worldgen_works_stay_within_the_class() {
             inds.sort();
             let n = inds.len();
             inds.dedup();
-            assert_eq!(inds.len(), n, "seed {seed}, town {}: two works of one industry", mu.id.0);
+            assert_eq!(
+                inds.len(),
+                n,
+                "seed {seed}, town {}: two works of one industry",
+                mu.id.0
+            );
         }
     }
 }
@@ -178,8 +183,10 @@ fn worldgen_works_stay_within_the_class() {
 fn each_stock_is_drawn_by_the_industries_that_name_it() {
     let c = content();
     let k = |id: &str| c.industry_index(id).unwrap() as u16;
-    let mut mu = MuniEcon::default();
-    mu.sectors = vec![Default::default(); c.sectors.len()];
+    let mut mu = MuniEcon {
+        sectors: vec![Default::default(); c.sectors.len()],
+        ..Default::default()
+    };
     for (id, jobs) in [
         ("industry.quarrying", 1000.0),
         ("industry.fishing", 300.0),
@@ -208,7 +215,11 @@ fn each_stock_is_drawn_by_the_industries_that_name_it() {
 #[test]
 fn a_closure_is_felt_most_in_the_works_district() {
     let c = content();
-    let jobs = c.concerns.iter().position(|x| x.id == "concern.jobs").unwrap();
+    let jobs = c
+        .concerns
+        .iter()
+        .position(|x| x.id == "concern.jobs")
+        .unwrap();
     let mut checked = 0;
     for seed in 1..=6u64 {
         let e = kit::world(&c, seed);
@@ -221,7 +232,12 @@ fn a_closure_is_felt_most_in_the_works_district() {
             .plants
             .iter()
             .filter(|p| p.is_open())
-            .filter(|p| st.world.municipalities[p.municipality.index()].neighborhoods.len() >= 3)
+            .filter(|p| {
+                st.world.municipalities[p.municipality.index()]
+                    .neighborhoods
+                    .len()
+                    >= 3
+            })
             .filter(|p| p.capacity < 0.04 * st.economy.munis[p.municipality.index()].total_jobs())
             .max_by(|a, b| a.capacity.pcmp(&b.capacity).then(b.id.cmp(&a.id)))
             .cloned()
@@ -245,7 +261,8 @@ fn a_closure_is_felt_most_in_the_works_district() {
             month(&mut kept);
         }
         for h in &hoods {
-            let level = |e: &Engine| e.state().population.hood_concerns[h.index()].levels[jobs] as f64;
+            let level =
+                |e: &Engine| e.state().population.hood_concerns[h.index()].levels[jobs] as f64;
             rel.push((*h, level(&shut) - level(&kept)));
         }
         let top = rel

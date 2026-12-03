@@ -766,7 +766,11 @@ fn hood_indicators(
     // (DEC-110 I8): its jobs over the labour force of its own district, and
     // half over the districts next door, join their decline and job losses.
     let plant_loss = closed_plant_loss(r, m, hoods, &classes);
-    let decline: Vec<f64> = decline.iter().zip(&plant_loss).map(|(d, p)| d + p).collect();
+    let decline: Vec<f64> = decline
+        .iter()
+        .zip(&plant_loss)
+        .map(|(d, p)| d + p)
+        .collect();
     let losses: Vec<f64> = losses
         .iter()
         .zip(&plant_loss)

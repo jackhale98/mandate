@@ -897,7 +897,12 @@ pub fn found_works(
                     .neighborhoods
                     .iter()
                     .copied()
-                    .filter(|h| world.neighborhoods.get(h.index()).is_some_and(|x| x.kind == hk))
+                    .filter(|h| {
+                        world
+                            .neighborhoods
+                            .get(h.index())
+                            .is_some_and(|x| x.kind == hk)
+                    })
                     .min_by_key(|h| {
                         let n = world
                             .places

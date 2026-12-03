@@ -98,7 +98,11 @@ fn ranks(v: &[f64]) -> Vec<f64> {
 fn world_run(cx: &Ctx, scenario: &Option<String>, seed: u64, years: u32) -> Result<Run, String> {
     let content = &cx.content;
     let n = content.industries.len();
-    let mut g = Game::new(content, &Setup::small(seed, scenario.as_deref()), Driver::Idle)?;
+    let mut g = Game::new(
+        content,
+        &Setup::small(seed, scenario.as_deref()),
+        Driver::Idle,
+    )?;
     let range = content.economy.industries.world_range;
     let split: Vec<bool> = (0..content.sectors.len())
         .map(|k| content.is_split(k))
@@ -257,13 +261,12 @@ fn world_run(cx: &Ctx, scenario: &Option<String>, seed: u64, years: u32) -> Resu
 pub fn run(cx: &Ctx) -> Result<Value, String> {
     let years = cx.years(30);
     let worlds = cx.worlds();
-    let runs: Vec<Run> = crate::lab::runner::par_map(
-        &worlds,
-        crate::lab::runner::threads(),
-        |(s, k)| world_run(cx, s, *k, years),
-    )
-    .into_iter()
-    .collect::<Result<_, _>>()?;
+    let runs: Vec<Run> =
+        crate::lab::runner::par_map(&worlds, crate::lab::runner::threads(), |(s, k)| {
+            world_run(cx, s, *k, years)
+        })
+        .into_iter()
+        .collect::<Result<_, _>>()?;
     let content = &cx.content;
     let mut rows: BTreeMap<String, Value> = BTreeMap::new();
     let mut outside = Vec::new();

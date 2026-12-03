@@ -306,8 +306,7 @@ pub fn drift(env: &mut EnvironmentState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             1.0,
         );
         e.fish_stock = clamp(
-            e.fish_stock + 0.004 * e.fish_stock * (1.0 - e.fish_stock)
-                - fish_jobs * scale * 0.0005,
+            e.fish_stock + 0.004 * e.fish_stock * (1.0 - e.fish_stock) - fish_jobs * scale * 0.0005,
             0.05,
             1.0,
         );
