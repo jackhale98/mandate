@@ -1,5 +1,5 @@
 {
-  "arc": 3,
+  "arc": 2,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
@@ -16,9 +16,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -31,9 +31,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -50,9 +50,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -65,9 +65,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -84,9 +84,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -99,9 +99,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -116,9 +116,9 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "20",
+    "day": "13",
     "hall": "Churchwood",
     "month_key": "month-9",
     "office_key": "talk-office-mayor",
@@ -131,9 +131,9 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Norton",
+    "ward": "Oldfield",
     "ward_cast": "yes",
-    "weeks": "2",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
@@ -166,41 +166,41 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737594,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 22
   },
-  "days_left": 15,
+  "days_left": 14,
   "other": {
-    "id": 759,
+    "id": 755,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1263,
+    "id": 1268,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1265,
+    "id": 1270,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -222,13 +222,13 @@
       "person": null,
       "size": 3,
       "lean": {
-        "step": -1,
-        "points": -11,
-        "key": "exchange-lean-against-1"
+        "step": 1,
+        "points": 16,
+        "key": "exchange-lean-with-1"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-with-1",
+      "moved_steps": 1,
+      "moved_points": 4
     },
     {
       "key": "hood.100.c1",
@@ -246,13 +246,13 @@
       "person": null,
       "size": 3,
       "lean": {
-        "step": -1,
-        "points": -11,
-        "key": "exchange-lean-against-1"
+        "step": 1,
+        "points": 9,
+        "key": "exchange-lean-with-1"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-with-1",
+      "moved_steps": 1,
+      "moved_points": 4
     },
     {
       "key": "hood.100.c2",
@@ -270,13 +270,13 @@
       "person": null,
       "size": 2,
       "lean": {
-        "step": 0,
-        "points": -4,
-        "key": "exchange-lean-even"
+        "step": -1,
+        "points": -20,
+        "key": "exchange-lean-against-1"
       },
-      "lean_key": "exchange-lean-even",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-against-1",
+      "moved_steps": 1,
+      "moved_points": 4
     }
   ],
   "round": 0,
@@ -287,94 +287,94 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-2",
-      "said_key": "exchange-debate-say-promise-2",
-      "option": "promise:promise.clean_politics",
+      "prompt_key": "exchange-debate-prompt-failed_law-1",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.jobs",
       "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "room_key": "exchange-room-some",
       "stood": true,
       "moved": [
         {
           "group": "hood.100.c0",
-          "steps": -1,
-          "points": -4
+          "steps": 1,
+          "points": 6
         },
         {
           "group": "hood.100.c1",
-          "steps": -1,
-          "points": -4
+          "steps": 1,
+          "points": 6
         },
         {
           "group": "hood.100.c2",
-          "steps": -1,
-          "points": -4
+          "steps": -2,
+          "points": -16
         }
       ],
-      "event": 3243
+      "event": 3200
     },
     {
       "round": 2,
       "prompt_key": "exchange-debate-prompt-top_worry-3",
-      "said_key": "exchange-debate-say-heard-2",
-      "option": "heard:hood.100.c2",
-      "kind": "heard",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.clean_politics",
+      "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "room_key": "exchange-room-some",
       "stood": true,
       "moved": [
         {
           "group": "hood.100.c0",
-          "steps": -1,
-          "points": -5
+          "steps": 0,
+          "points": 0
         },
         {
           "group": "hood.100.c1",
-          "steps": -1,
-          "points": -5
+          "steps": 0,
+          "points": 0
         },
         {
           "group": "hood.100.c2",
           "steps": 0,
-          "points": 2
+          "points": 0
         }
       ],
-      "event": 3245
+      "event": 3202
     },
     {
       "round": 3,
       "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-pass-2",
-      "option": "pass",
-      "kind": "pass",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.town_halls",
+      "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "room_key": "exchange-room-some",
       "stood": true,
       "moved": [
         {
           "group": "hood.100.c0",
-          "steps": -1,
-          "points": -4
+          "steps": 1,
+          "points": 4
         },
         {
           "group": "hood.100.c1",
-          "steps": -1,
-          "points": -4
+          "steps": 1,
+          "points": 4
         },
         {
           "group": "hood.100.c2",
-          "steps": -1,
-          "points": -4
+          "steps": 1,
+          "points": 4
         }
       ],
-      "event": 3246
+      "event": 3204
     }
   ],
   "result": {
-    "outcome": "lost",
-    "outcome_key": "exchange-outcome-lost",
+    "outcome": "split",
+    "outcome_key": "exchange-outcome-split",
     "text": {
-      "key": "exchange-debate-result-lost",
+      "key": "exchange-debate-result-split",
       "args": {
         "ally": "Kalinda Kemp",
         "ally_cast": "yes",
@@ -386,9 +386,9 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
@@ -401,14 +401,14 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Oldfield",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "headline": {
-      "key": "exchange-debate-headline-lost",
+      "key": "exchange-debate-headline-split",
       "args": {
         "ally": "Kalinda Kemp",
         "ally_cast": "yes",
@@ -420,9 +420,9 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
@@ -435,9 +435,9 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Oldfield",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
@@ -445,55 +445,77 @@
       {
         "group": "hood.100.c0",
         "before": {
-          "step": 0,
-          "points": 2,
-          "key": "exchange-lean-even"
+          "step": 1,
+          "points": 5,
+          "key": "exchange-lean-with-1"
         },
         "after": {
-          "step": -1,
-          "points": -11,
-          "key": "exchange-lean-against-1"
+          "step": 1,
+          "points": 16,
+          "key": "exchange-lean-with-1"
         },
-        "steps": -2,
-        "points": -13,
-        "moved_key": "exchange-moved-against-much"
+        "steps": 2,
+        "points": 11,
+        "moved_key": "exchange-moved-with-much"
       },
       {
         "group": "hood.100.c1",
         "before": {
           "step": 0,
-          "points": 2,
+          "points": -1,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": -1,
-          "points": -11,
-          "key": "exchange-lean-against-1"
+          "step": 1,
+          "points": 9,
+          "key": "exchange-lean-with-1"
         },
-        "steps": -2,
-        "points": -13,
-        "moved_key": "exchange-moved-against-much"
+        "steps": 2,
+        "points": 11,
+        "moved_key": "exchange-moved-with-much"
       },
       {
         "group": "hood.100.c2",
         "before": {
-          "step": 0,
-          "points": 2,
-          "key": "exchange-lean-even"
+          "step": -1,
+          "points": -8,
+          "key": "exchange-lean-against-1"
         },
         "after": {
-          "step": 0,
-          "points": -4,
-          "key": "exchange-lean-even"
+          "step": -1,
+          "points": -20,
+          "key": "exchange-lean-against-1"
         },
-        "steps": -1,
-        "points": -6,
-        "moved_key": "exchange-moved-against"
+        "steps": -2,
+        "points": -12,
+        "moved_key": "exchange-moved-against-much"
       }
     ],
     "promises": [
       {
-        "ask": 8,
+        "ask": 9,
+        "title": {
+          "key": "promise-jobs",
+          "args": {
+            "chamber_key": "talk-body-council",
+            "constituency_key": "ask-constituency",
+            "days": "1486",
+            "history": "none",
+            "number": "7",
+            "office_key": "talk-office-mayor",
+            "player": "Aurel Achter",
+            "town": "Norton"
+          }
+        },
+        "due": {
+          "day_number": 739066,
+          "year": 2024,
+          "month": 11,
+          "day": 3
+        }
+      },
+      {
+        "ask": 10,
         "title": {
           "key": "promise-clean-politics",
           "args": {
@@ -513,8 +535,30 @@
           "month": 11,
           "day": 3
         }
+      },
+      {
+        "ask": 11,
+        "title": {
+          "key": "promise-town-halls",
+          "args": {
+            "chamber_key": "talk-body-council",
+            "constituency_key": "ask-constituency",
+            "days": "206",
+            "history": "none",
+            "number": "7",
+            "office_key": "talk-office-mayor",
+            "player": "Aurel Achter",
+            "town": "Norton"
+          }
+        },
+        "due": {
+          "day_number": 737786,
+          "year": 2021,
+          "month": 5,
+          "day": 2
+        }
       }
     ],
-    "event": 3247
+    "event": 3205
   }
 }

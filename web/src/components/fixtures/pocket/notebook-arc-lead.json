@@ -459,12 +459,12 @@
     },
     {
       "args": {
-        "rival": "Oona Harrow",
+        "rival": "Selma Rookley",
         "town": "Halobridge"
       },
       "lead": {
         "args": {
-          "rival": "Oona Harrow",
+          "rival": "Selma Rookley",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office",
           "town": "Halobridge"
@@ -1147,10 +1147,6 @@
           "lead": null,
           "level": "heard",
           "new_this_turn": true,
-          "note": {
-            "args": {},
-            "key": "know-person-name-only"
-          },
           "seen": {
             "args": {
               "kind_key": "place-community_centre",
@@ -1179,7 +1175,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1422,
+            "person": 1425,
             "type": "person"
           },
           "title_key": "notebook-person"

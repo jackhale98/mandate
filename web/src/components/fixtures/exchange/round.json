@@ -1,5 +1,5 @@
 {
-  "arc": 3,
+  "arc": 2,
   "beat": "showdown.debate",
   "phase": "under_way",
   "layout": "crowd",
@@ -16,9 +16,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -31,9 +31,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -50,9 +50,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -65,9 +65,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -84,9 +84,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "20",
+      "day": "13",
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
@@ -99,9 +99,9 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Oldfield",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
@@ -116,9 +116,9 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "20",
+    "day": "13",
     "hall": "Churchwood",
     "month_key": "month-9",
     "office_key": "talk-office-mayor",
@@ -131,9 +131,9 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Norton",
+    "ward": "Oldfield",
     "ward_cast": "yes",
-    "weeks": "2",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
@@ -166,41 +166,41 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737594,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 22
   },
-  "days_left": 15,
+  "days_left": 14,
   "other": {
-    "id": 759,
+    "id": 755,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1263,
+    "id": 1268,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1265,
+    "id": 1270,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -222,11 +222,11 @@
       "person": null,
       "size": 3,
       "lean": {
-        "step": 0,
-        "points": 2,
-        "key": "exchange-lean-even"
+        "step": 1,
+        "points": 5,
+        "key": "exchange-lean-with-1"
       },
-      "lean_key": "exchange-lean-even",
+      "lean_key": "exchange-lean-with-1",
       "moved_steps": null,
       "moved_points": null
     },
@@ -247,7 +247,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": -1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -270,11 +270,11 @@
       "person": null,
       "size": 2,
       "lean": {
-        "step": 0,
-        "points": 2,
-        "key": "exchange-lean-even"
+        "step": -1,
+        "points": -8,
+        "key": "exchange-lean-against-1"
       },
-      "lean_key": "exchange-lean-even",
+      "lean_key": "exchange-lean-against-1",
       "moved_steps": null,
       "moved_points": null
     }
@@ -283,20 +283,20 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 759,
+      "id": 755,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
       "tier": "principal",
-      "level": "unknown",
+      "level": "heard",
       "rumoured": false,
       "can_talk": false,
       "has_news": true
     },
     "by": "other",
-    "source": "thin_record",
+    "source": "failed_law",
     "text": {
-      "key": "exchange-debate-prompt-thin_record-2",
+      "key": "exchange-debate-prompt-failed_law-1",
       "args": {
         "ally": "Kalinda Kemp",
         "ally_cast": "yes",
@@ -308,10 +308,11 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
+        "law_key": "policy-property-tax",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
         "other": "Rolf Wareer",
@@ -322,149 +323,45 @@
         "rival": "Rolf Wareer",
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
-        "size": "86",
+        "size": "100",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Oldfield",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
+        "worry_key": "talk-concern-taxes",
         "year": "2020"
       }
     },
-    "event": null,
+    "event": 2851,
     "stood": true,
     "bites": [
       {
         "group": "hood.100.c0",
-        "lo": -19,
-        "hi": -19,
+        "lo": -9,
+        "hi": -9,
         "exact": true,
-        "lo_steps": -2,
-        "hi_steps": -2
+        "lo_steps": -1,
+        "hi_steps": -1
       },
       {
         "group": "hood.100.c1",
-        "lo": -19,
-        "hi": -19,
+        "lo": -9,
+        "hi": -9,
         "exact": true,
-        "lo_steps": -2,
-        "hi_steps": -2
+        "lo_steps": -1,
+        "hi_steps": -1
       },
       {
         "group": "hood.100.c2",
-        "lo": -19,
-        "hi": -19,
+        "lo": -22,
+        "hi": -22,
         "exact": true,
-        "lo_steps": -2,
-        "hi_steps": -2
+        "lo_steps": -3,
+        "hi_steps": -3
       }
     ]
   },
   "options": [
-    {
-      "id": "heard:hood.100.c1",
-      "kind": "heard",
-      "label": {
-        "key": "exchange-label-heard",
-        "args": {
-          "ally": "Kalinda Kemp",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "chamber_key": "talk-body-council",
-          "clock_day": "24",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "group": "Foundrytown",
-          "hall": "Churchwood",
-          "month_key": "month-9",
-          "office_key": "talk-office-mayor",
-          "other": "Rolf Wareer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "rival": "Rolf Wareer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Norton",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "talk-concern-young-leaving",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "group": "Foundrytown",
-        "worry_key": "talk-concern-young-leaving"
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": "hood.100.c1",
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.100.c0",
-          "lo": -16,
-          "hi": -16,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -10,
-          "hi": -10,
-          "exact": true,
-          "lo_steps": -1,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -16,
-          "hi": -16,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.100.c0",
-          "lo": -16,
-          "hi": -16,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -16,
-          "hi": -16,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -10,
-          "hi": -10,
-          "exact": true,
-          "lo_steps": -1,
-          "hi_steps": -1
-        }
-      ],
-      "notes": [],
-      "answer": "never",
-      "answer_key": null
-    },
     {
       "id": "promise:promise.clean_politics",
       "kind": "promise",
@@ -481,9 +378,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -497,9 +394,9 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "worry_key": "",
           "year": "2020"
         }
@@ -516,24 +413,24 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
+          "lo": -15,
+          "hi": -6,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -542,28 +439,28 @@
       "fails": [],
       "tags": [
         {
-          "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
+          "group": "hood.100.c2",
+          "lo": -15,
+          "hi": -6,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
+        },
+        {
+          "group": "hood.100.c0",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         }
       ],
       "notes": [
@@ -580,9 +477,9 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -597,9 +494,151 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Oldfield",
             "ward_cast": "yes",
-            "weeks": "2",
+            "weeks": "3",
+            "year": "2020"
+          }
+        }
+      ],
+      "answer": "maybe",
+      "answer_key": "exchange-answer-maybe"
+    },
+    {
+      "id": "promise:promise.jobs",
+      "kind": "promise",
+      "label": {
+        "key": "exchange-label-promise",
+        "args": {
+          "ally": "Kalinda Kemp",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-party_chair",
+          "backer": "Ilse Leach",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-union_steward",
+          "chair": "Ulric Dunmoreby",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-editor",
+          "chamber_key": "talk-body-council",
+          "clock_day": "23",
+          "clock_month_key": "month-10",
+          "day": "13",
+          "hall": "Churchwood",
+          "month_key": "month-9",
+          "office_key": "talk-office-mayor",
+          "other": "Rolf Wareer",
+          "paper": "The Norton Herald",
+          "paper_cast": "yes",
+          "place": "Norton",
+          "player": "Aurel Achter",
+          "promise_key": "promise-jobs",
+          "rival": "Rolf Wareer",
+          "rival_role_key": "role-candidate",
+          "second": "Ilse Leach",
+          "town": "Norton",
+          "ward": "Oldfield",
+          "ward_cast": "yes",
+          "weeks": "3",
+          "worry_key": "talk-concern-jobs",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "promise_key": "promise-jobs",
+        "worry_key": "talk-concern-jobs"
+      },
+      "answers": false,
+      "safe": false,
+      "prep": false,
+      "target": null,
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.100.c0",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
+        },
+        {
+          "group": "hood.100.c2",
+          "lo": -20,
+          "hi": -15,
+          "exact": false,
+          "lo_steps": -2,
+          "hi_steps": -2
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.100.c2",
+          "lo": -20,
+          "hi": -15,
+          "exact": false,
+          "lo_steps": -2,
+          "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c0",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
+        },
+        {
+          "group": "hood.100.c1",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
+        }
+      ],
+      "notes": [
+        {
+          "key": "exchange-cost-promise",
+          "args": {
+            "ally": "Kalinda Kemp",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-party_chair",
+            "backer": "Ilse Leach",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Ulric Dunmoreby",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-editor",
+            "chamber_key": "talk-body-council",
+            "clock_day": "23",
+            "clock_month_key": "month-10",
+            "day": "13",
+            "hall": "Churchwood",
+            "month_key": "month-9",
+            "n": "1",
+            "of": "3",
+            "office_key": "talk-office-mayor",
+            "other": "Rolf Wareer",
+            "paper": "The Norton Herald",
+            "paper_cast": "yes",
+            "place": "Norton",
+            "player": "Aurel Achter",
+            "rival": "Rolf Wareer",
+            "rival_role_key": "role-candidate",
+            "second": "Ilse Leach",
+            "town": "Norton",
+            "ward": "Oldfield",
+            "ward_cast": "yes",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -623,9 +662,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -639,9 +678,9 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "worry_key": "",
           "year": "2020"
         }
@@ -658,24 +697,24 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
+          "lo": -15,
+          "hi": -6,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -684,28 +723,28 @@
       "fails": [],
       "tags": [
         {
-          "group": "hood.100.c0",
-          "lo": -12,
-          "hi": -3,
+          "group": "hood.100.c2",
+          "lo": -15,
+          "hi": -6,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
+        },
+        {
+          "group": "hood.100.c0",
+          "lo": -2,
+          "hi": 7,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -3,
+          "lo": -2,
+          "hi": 7,
           "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -12,
-          "hi": -3,
-          "exact": false,
-          "lo_steps": -2,
-          "hi_steps": -1
+          "lo_steps": 0,
+          "hi_steps": 1
         }
       ],
       "notes": [
@@ -722,9 +761,9 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -739,9 +778,9 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Oldfield",
             "ward_cast": "yes",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -765,9 +804,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -780,9 +819,9 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -795,24 +834,24 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -8,
-          "hi": -8,
+          "lo": -4,
+          "hi": -4,
           "exact": true,
           "lo_steps": -1,
           "hi_steps": -1
         },
         {
           "group": "hood.100.c1",
-          "lo": -8,
-          "hi": -8,
+          "lo": -4,
+          "hi": -4,
           "exact": true,
           "lo_steps": -1,
           "hi_steps": -1
         },
         {
           "group": "hood.100.c2",
-          "lo": -8,
-          "hi": -8,
+          "lo": -9,
+          "hi": -9,
           "exact": true,
           "lo_steps": -1,
           "hi_steps": -1
@@ -821,25 +860,25 @@
       "fails": [],
       "tags": [
         {
+          "group": "hood.100.c2",
+          "lo": -9,
+          "hi": -9,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
           "group": "hood.100.c0",
-          "lo": -8,
-          "hi": -8,
+          "lo": -4,
+          "hi": -4,
           "exact": true,
           "lo_steps": -1,
           "hi_steps": -1
         },
         {
           "group": "hood.100.c1",
-          "lo": -8,
-          "hi": -8,
-          "exact": true,
-          "lo_steps": -1,
-          "hi_steps": -1
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -8,
-          "hi": -8,
+          "lo": -4,
+          "hi": -4,
           "exact": true,
           "lo_steps": -1,
           "hi_steps": -1
@@ -859,9 +898,9 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "office_key": "talk-office-mayor",
@@ -874,9 +913,9 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Oldfield",
             "ward_cast": "yes",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         },
@@ -893,9 +932,9 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "23",
             "clock_month_key": "month-10",
-            "day": "20",
+            "day": "13",
             "hall": "Churchwood",
             "month_key": "month-9",
             "n": "1",
@@ -909,9 +948,9 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Oldfield",
             "ward_cast": "yes",
-            "weeks": "2",
+            "weeks": "3",
             "year": "2020"
           }
         }
@@ -935,9 +974,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -950,9 +989,9 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -965,24 +1004,24 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -15,
+          "lo": -8,
+          "hi": -8,
           "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
+          "lo_steps": -1,
+          "hi_steps": -1
         },
         {
           "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -15,
+          "lo": -8,
+          "hi": -8,
           "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
+          "lo_steps": -1,
+          "hi_steps": -1
         },
         {
           "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -15,
+          "lo": -18,
+          "hi": -18,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -991,28 +1030,28 @@
       "fails": [],
       "tags": [
         {
-          "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -15,
+          "group": "hood.100.c2",
+          "lo": -18,
+          "hi": -18,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
+        },
+        {
+          "group": "hood.100.c0",
+          "lo": -8,
+          "hi": -8,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
         },
         {
           "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -15,
+          "lo": -8,
+          "hi": -8,
           "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -15,
-          "exact": true,
-          "lo_steps": -2,
-          "hi_steps": -2
+          "lo_steps": -1,
+          "hi_steps": -1
         }
       ],
       "notes": [],
@@ -1035,9 +1074,9 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "20",
+        "day": "13",
         "hall": "Churchwood",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
@@ -1050,9 +1089,9 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Oldfield",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     }

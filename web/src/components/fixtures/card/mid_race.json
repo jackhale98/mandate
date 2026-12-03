@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 586
+          "margin_pm": 441
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 31
+          "margin_pm": 52
         },
         {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": -9
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 18
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 486
+            "margin_pm": 393
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 273
+            "margin_pm": 262
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 49
+            "margin_pm": 78
           }
         ]
       },
@@ -137,70 +137,64 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-team",
+        "key": "arc-zoning",
         "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "crowd": "3310",
-          "crowd_share": "3",
+          "clock_day": "2",
+          "clock_month_key": "month-6",
           "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "developer": "Arlo Marshfield",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Churchwood",
+          "hood": "Oldfield",
+          "member": "Karim Wareley",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Benno Dornefield",
+          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "other": "Dunahaven",
-          "pitch": "Norton",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
           "place": "Norton",
           "player": "Aurel Achter",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "21",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-team-moved",
+        "key": "arc-zoning-shelved",
         "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "crowd": "3310",
-          "crowd_share": "3",
+          "clock_day": "2",
+          "clock_month_key": "month-6",
           "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "developer": "Arlo Marshfield",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Churchwood",
+          "hood": "Oldfield",
+          "member": "Karim Wareley",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Benno Dornefield",
+          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "other": "Dunahaven",
-          "pitch": "Norton",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
           "place": "Norton",
           "player": "Aurel Achter",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "21",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737377,
+        "day_number": 737452,
         "year": 2020,
-        "month": 3,
-        "day": 19
+        "month": 6,
+        "day": 2
       },
       "under_way": false
     },
@@ -211,23 +205,23 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "day": "3",
-          "gap": "4",
+          "clock_day": "4",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "7",
           "hall": "Norton",
-          "hood": "Norton",
+          "hood": "Oldfield",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "8",
           "year": "2020"
         }
       },
@@ -237,98 +231,33 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "day": "3",
-          "gap": "4",
+          "clock_day": "4",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "7",
           "hall": "Norton",
-          "hood": "Norton",
+          "hood": "Oldfield",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "8",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737497,
-        "year": 2020,
-        "month": 7,
-        "day": 17
-      },
-      "under_way": false
-    },
-    {
-      "title": {
-        "key": "arc-streets",
-        "args": {
-          "backers": "6",
-          "chamber_key": "talk-body-council",
-          "clock_day": "26",
-          "clock_month_key": "month-10",
-          "day": "30",
-          "hood": "Crossside",
-          "member": "Bodil Eskerfield",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-8",
-          "office_key": "talk-office-mayor",
-          "organiser": "Bettina Birchfield",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "proposer": "Halle Reedwood",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "site": "Churchwood",
-          "town": "Norton",
-          "weeks": "5",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-streets-handed",
-        "args": {
-          "backers": "6",
-          "chamber_key": "talk-body-council",
-          "clock_day": "26",
-          "clock_month_key": "month-10",
-          "day": "30",
-          "hood": "Crossside",
-          "member": "Bodil Eskerfield",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-8",
-          "office_key": "talk-office-mayor",
-          "organiser": "Bettina Birchfield",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Norton",
-          "player": "Aurel Achter",
-          "proposer": "Halle Reedwood",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "site": "Churchwood",
-          "town": "Norton",
-          "weeks": "5",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737541,
+        "day_number": 737515,
         "year": 2020,
         "month": 8,
-        "day": 30
+        "day": 4
       },
-      "under_way": true
+      "under_way": false
     },
     {
       "title": {
@@ -344,9 +273,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -357,9 +286,9 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
@@ -376,9 +305,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "20",
+          "day": "13",
           "hall": "Churchwood",
           "month_key": "month-9",
           "office_key": "talk-office-mayor",
@@ -389,17 +318,17 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Oldfield",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737562,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 20
+        "day": 13
       },
       "under_way": true
     }
@@ -479,6 +408,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.CR14E.FLR",
-  "build": "0.1.0 · 6b2909a8"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.QNU13.NY3",
+  "build": "0.1.0 · b3364e68"
 }

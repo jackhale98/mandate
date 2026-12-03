@@ -4,32 +4,33 @@
       "town": 2,
       "town_name": "Fenimoor",
       "town_class": "city",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
+      "template": "arc.buyer",
+      "title_key": "arc-buyer",
       "args": {
-        "backers": "9",
-        "clock_day": "13",
+        "clock_day": "16",
         "clock_month_key": "month-2",
-        "cut": "4",
+        "closed_year": "2013",
         "day": "1",
-        "debt": "0",
-        "hood": "Crossfield",
-        "laws": "3",
-        "member": "Sana Thorneson",
-        "member_cast": "yes",
-        "members": "10",
-        "month_key": "month-1",
+        "founded": "2009",
+        "hood": "Queensrow",
+        "industry_key": "industry-vehicles",
+        "invest_jobs": "97",
+        "invest_share": "64",
+        "jobs": "138",
+        "manager": "Wren Alder",
+        "month_key": "month-7",
         "place": "Fenimoor",
-        "proposer": "Flora Esker",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Bea Loweer",
-        "site": "Crossfield",
-        "spread": "0",
-        "step": "services_cut",
+        "plant_key": "plant-name-place",
+        "product_key": "product-motor_vehicles",
+        "ratepayer": "Imre Cobbfield",
+        "rival": "Ashgate",
+        "site": "Queensrow",
+        "stem": "Fenimoor",
+        "steward": "Senna Bakrson",
         "town": "Fenimoor",
-        "weeks": "0",
-        "year": "2020"
+        "weeks": "26",
+        "works_key": "works-motor_works",
+        "year": "2019"
       },
       "live": false,
       "post": {
@@ -42,12 +43,12 @@
           "name": "Fenimoor",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 3,
+        "constituency_number": 6,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
+      "pitch_key": "pitch-buyer",
+      "standfirst_key": "pitch-buyer-standfirst",
       "paper": {
         "id": 2,
         "name_key": "outlet-local_paper",
@@ -57,35 +58,35 @@
       },
       "cast": [
         {
-          "role": "regular",
-          "id": 1236,
-          "name": "Bea Loweer",
-          "role_key": "occupation-organiser"
+          "role": "steward",
+          "id": 1561,
+          "name": "Senna Bakrson",
+          "role_key": "occupation-shop_steward"
         },
         {
-          "role": "member",
-          "id": 736,
-          "name": "Sana Thorneson",
-          "role_key": "role-councillor"
+          "role": "manager",
+          "id": 1235,
+          "name": "Wren Alder",
+          "role_key": "occupation-plant_manager"
         },
         {
-          "role": "proposer",
-          "id": 1061,
-          "name": "Flora Esker",
-          "role_key": "role-mayor"
+          "role": "ratepayer",
+          "id": 1228,
+          "name": "Imre Cobbfield",
+          "role_key": "occupation-shopkeeper"
         }
       ],
       "tag": {
-        "template": "arc.institution",
+        "template": "arc.buyer",
         "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 44
+        "id": 49
       },
-      "picture_caption_key": "pitch-institution-picture"
+      "picture_caption_key": "pitch-buyer-picture"
     },
     {
       "town": 21,
@@ -94,20 +95,20 @@
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "2",
+        "backers": "0",
         "chair": "Petra Birch",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1070",
+        "crowd": "1100",
         "crowd_share": "3",
         "day": "2",
-        "fan": "Pia Pikeley",
+        "fan": "Pia Cobb",
         "hood": "Brinmoor",
-        "member": "Birgit Achter",
+        "member": "Felix Harrow",
         "member_cast": "yes",
         "members": "3",
         "month_key": "month-1",
-        "other": "Oakaridge",
+        "other": "Stratherwick",
         "pitch": "Brinmoor",
         "place": "Brinmoor",
         "town": "Brinmoor",
@@ -141,20 +142,20 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1681,
-          "name": "Pia Pikeley",
+          "id": 1683,
+          "name": "Pia Cobb",
           "role_key": "occupation-park_keeper"
         },
         {
           "role": "chair",
-          "id": 1451,
+          "id": 1446,
           "name": "Petra Birch",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 1170,
-          "name": "Birgit Achter",
+          "id": 1169,
+          "name": "Felix Harrow",
           "role_key": "role-councillor"
         }
       ],
@@ -171,27 +172,33 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 27,
-      "town_name": "Garton",
+      "town": 9,
+      "town_name": "Correnport",
       "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
       "args": {
-        "clock_day": "11",
+        "backers": "4",
+        "clock_day": "13",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Edda Barrowfield",
-        "hall": "Garton",
-        "hood": "Garton",
-        "member": "Odile Carrwood",
+        "cut": "0",
+        "day": "1",
+        "debt": "0",
+        "hood": "Southside",
+        "laws": "3",
+        "member": "Dagny Beck",
         "member_cast": "yes",
+        "members": "6",
         "month_key": "month-1",
-        "neighbour": "Ysolde Janssenfield",
-        "organiser": "Pia Lindqvistson",
-        "place": "Garton",
-        "town": "Garton",
+        "place": "Correnport",
+        "proposer": "Bianca Ibarrafield",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Ida Barrowson",
+        "site": "Southside",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Correnport",
         "weeks": "0",
         "year": "2020"
       },
@@ -202,60 +209,54 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 27,
-          "name": "Garton",
+          "id": 9,
+          "name": "Correnport",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
       "paper": {
-        "id": 26,
+        "id": 9,
         "name_key": "outlet-local_paper",
-        "place": "The Garton Post",
+        "place": "The Correnport Gazette",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
-          "role": "developer",
-          "id": 1518,
-          "name": "Edda Barrowfield",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1514,
-          "name": "Pia Lindqvistson",
-          "role_key": "occupation-teacher"
-        },
-        {
-          "role": "neighbour",
-          "id": 1516,
-          "name": "Ysolde Janssenfield",
-          "role_key": "occupation-clergy"
+          "role": "regular",
+          "id": 1309,
+          "name": "Ida Barrowson",
+          "role_key": "occupation-organiser"
         },
         {
           "role": "member",
-          "id": 213,
-          "name": "Odile Carrwood",
+          "id": 953,
+          "name": "Dagny Beck",
           "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 1110,
+          "name": "Bianca Ibarrafield",
+          "role_key": "role-mayor"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.institution",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
-        "kind": "hood",
-        "id": 200
+        "kind": "place",
+        "id": 157
       },
-      "picture_caption_key": "pitch-zoning-picture"
+      "picture_caption_key": "pitch-institution-picture"
     }
   ],
   "months_ahead": 0,
