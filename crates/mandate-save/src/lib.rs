@@ -69,7 +69,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v43: housing by neighbourhood (DEC-116): a town's housing gained
 /// `hoods` (each neighbourhood's stock, households, vacancy, pipeline and
 /// starts; the town's are their sums).
-pub const SAVE_FORMAT_VERSION: u16 = 43;
+/// v44: a story's credit for the run (the player's mark): the arc runs the
+/// player did a beat of (`ActState::hands`, absent while none), noted as
+/// the Legacy record reads each turn.
+pub const SAVE_FORMAT_VERSION: u16 = 44;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 pub const MAX_PAYLOAD_BYTES: usize = 256 * 1024 * 1024;
 
@@ -351,6 +354,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // adults at its first month (`economy::markets`), so nothing is
         // carried (the step names no version).
         (42, hood_housing),
+        // A story's credit for the run (the player's mark): the runs the
+        // player did a beat of are new and optional; an older save credits
+        // the beats its log still keeps (the step names no version).
+        (43, arc_hands),
     ];
     let mut value = value;
     let mut v = from;
@@ -1238,6 +1245,12 @@ fn favour_calls(value: serde_json::Value) -> Result<serde_json::Value, SaveError
 /// v42 → v43 (housing by neighbourhood): nothing to carry; an older town
 /// is split at its first month.
 fn hood_housing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v43 → v44 (a story's credit for the run): nothing to carry;
+/// `ActState::hands` starts empty, and the beats the log keeps are read.
+fn arc_hands(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

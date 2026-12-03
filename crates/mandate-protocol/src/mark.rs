@@ -6,7 +6,10 @@
 //! **What counts as the player's act** (`mandate_sim::policy::backing`): a
 //! law they sponsored or declared a vote for, enacted since they arrived;
 //! a story whose run they did a beat of (or whose exit read a law they
-//! backed) and whose exit the content credits (it has a Legacy line).
+//! backed) and whose exit the content credits (it has a Legacy line). A
+//! beat is credited for the whole run: the Legacy record notes the run as
+//! it reads the turn (`ActState::hands`), after which the log may forget
+//! the beat (`backing::had_hand`).
 //!
 //! **What is measured** is only what the engine keeps for the law or the
 //! story, never a counterfactual (the twin-world comparison of `lab
@@ -441,8 +444,10 @@ fn law_lines(
 }
 
 /// The lines of the stories the player had a hand in, in the player's
-/// focus, whose exit has a headline and a Legacy line, while the log keeps
-/// the exit.
+/// focus, whose exit has a headline and a Legacy line. The log keeps the
+/// exit for the run (the Legacy record's entry holds it); the player's part
+/// is the record's note of the runs they did a beat of (`ActState::hands`,
+/// kept for the run), else the beats the log still keeps (four years).
 fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
     let st = engine.state();
     let content = engine.content();
@@ -477,7 +482,7 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
         };
         // The law that settled it, else the player's own part in it.
         let law = backing::backed_law_behind(st, content, &e.causes);
-        if law.is_none() && !backing::hand_in_arc(&st.events, *arc) {
+        if law.is_none() && !backing::had_hand(st, *arc) {
             continue;
         }
         let mut args = crate::views::event_view(e, engine).args;

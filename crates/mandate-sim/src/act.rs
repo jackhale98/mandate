@@ -48,6 +48,12 @@ pub struct ActState {
     /// `Command::StepAway`): the run is over, unfinished.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stepped_away: Option<SimDate>,
+    /// The arc runs the player did a beat of (`policy::backing::hand_of`),
+    /// sorted: noted as the record reads each turn's events, so a story's
+    /// credit on the career card outlasts the log's four years of beats
+    /// (save v44; not written while empty).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hands: Vec<u32>,
 }
 
 impl ActState {

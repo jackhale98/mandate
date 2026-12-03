@@ -258,9 +258,15 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
         })
     };
     let mut last = cursor;
+    // The arc runs the player did a beat of (kept for the run: the log
+    // forgets a beat after four years).
+    let mut hands: Vec<u32> = Vec::new();
     for ev in state.events.iter().filter(|e| e.id.0 >= cursor) {
         last = ev.id.0 + 1;
         reading.set(Some(ev.id));
+        if let Some(arc) = crate::policy::backing::hand_of(&state.events, ev) {
+            hands.push(arc);
+        }
         match &ev.kind {
             EventKind::RaceDecided {
                 player_ran: true,
@@ -488,6 +494,11 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
             .position(|e| matches!(e.kind, LegacyKind::Decision { .. }))
             .unwrap_or(0);
         rec.entries.remove(i);
+    }
+    for arc in hands {
+        if let Err(i) = state.act.hands.binary_search(&arc) {
+            state.act.hands.insert(i, arc);
+        }
     }
     state.act.cursor = last;
     state.act.scanned_to = Some(date);
