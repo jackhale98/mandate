@@ -4,7 +4,7 @@
 // crates/mandate-wasm/tests/last_post.rs): "Former <post word>, N years"
 // once the player knows them well, and where they work; nothing of the post
 // below "known" (the engine leaves it out).
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,14 +48,19 @@ describe("a former officeholder's sheet", () => {
   });
 
   it("reads the years in plain words, and a closed workplace as laid off", () => {
-    const post = { ...(fixture.last_post as NonNullable<CharacterView["last_post"]>).post, role_key: "role-councillor" };
+    const last = fixture.last_post as NonNullable<CharacterView["last_post"]>;
+    // The post word comes from the constitution's label (DEC-098).
+    const word = englishTranslator().t(last.post.role_key);
     show({
       ...fixture,
-      last_post: { post, years_in_office: 8, ended: fixture.last_post?.ended ?? { day_number: 0, year: 2030, month: 1, day: 1 } },
+      last_post: { ...last, years_in_office: 8 },
       trade_at: { key: "sheet-trade-laid-off", args: { place_key: "talk-place-clinic" } },
-    } as CharacterView);
-    expect(screen.getByTestId("character-former").textContent).toBe("Former Councillor, 8 years.");
+    });
+    expect(screen.getByTestId("character-former").textContent).toBe(`Former ${word}, 8 years.`);
     expect(screen.getByTestId("character-trade-at").textContent).toBe("Laid off when the clinic closed.");
+    cleanup();
+    show({ ...fixture, last_post: { ...last, years_in_office: 1 } });
+    expect(screen.getByTestId("character-former").textContent).toBe(`Former ${word}, one year.`);
   });
 
   it("says nothing of a post when the engine leaves it out (not known well)", () => {
