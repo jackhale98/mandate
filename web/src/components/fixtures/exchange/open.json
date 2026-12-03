@@ -1,5 +1,5 @@
 {
-  "arc": 3,
+  "arc": 4,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -31,7 +31,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -50,7 +50,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -65,7 +65,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -99,7 +99,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -116,7 +116,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "21",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -131,7 +131,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Norton",
+    "ward": "Foundryside",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -166,12 +166,12 @@
   "available": true,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 20
   },
-  "days_left": 15,
+  "days_left": 12,
   "other": {
     "id": 759,
     "ambient_slot": null,
