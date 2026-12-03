@@ -47,7 +47,7 @@
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -190
+          "margin_pm": -188
         },
         {
           "factor": "valence",
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.F4XVJ.B7Q",
-  "build": "0.1.0 · 9bae2c96"
+  "code": "M1.3.S0.-.B2GE.BR43.-.OVWXF.XXU",
+  "build": "0.1.0 · 9ff83c2f"
 }
