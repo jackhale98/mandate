@@ -272,7 +272,7 @@ fn digests(
 /// without. The kind-by-kind counts above are from the recording before
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "30214e1217b25ca2", "67a7431be2b2fa18"), // 2469 events
+    (2026, "idle", 96, "f5b0ffe679edbf1e", "82877746a63b339a"), // 2471 events
     (2026, "mixed", 96, "6cb6180e89f1b7e2", "ee5a2e33c69614d5"), // 4040 events
     (7, "idle", 96, "c46213f5627a4f95", "783908ca639ef7e5"),    // 2364 events
     (7, "corrupt", 96, "29105301bbfd67aa", "411fe6dbe21621a8"), // 3309 events
@@ -288,9 +288,9 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
         2026,
         "mixed+prison",
         96,
-        "a14584aaec20d35a",
-        "3bf4843b16923507",
-    ), // 3097 events
+        "8827a14363aa1b95",
+        "fd3dfe4c362e95dc",
+    ), // 3100 events
     (
         2026,
         "idle+six_years",
@@ -370,11 +370,11 @@ fn the_spine_changes_no_outcome() {
 /// `SPINE_PROOF_NO_ARCS=all` plays and checks all eight, `=print` prints
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "9db9553a4f8ad9a0", "19443044907a6c50"), // 2280 events
-    (2026, "mixed", 96, "c3ea71b162c7c411", "56d2320f6f7f7d3d"), // 3881 events
+    (2026, "idle", 96, "9d6e1b500c502ffa", "12de6607aa0de618"), // 2282 events
+    (2026, "mixed", 96, "1a19a0b8bb5a9872", "0405552e6f7abf6c"), // 3880 events
     (7, "idle", 96, "c0cd602c1efbcfdd", "3766735dfa40b78b"),    // 2169 events
     (7, "corrupt", 96, "a6b29802a5f507c2", "b9bdb7ba76c015f2"), // 3714 events
-    (31, "idle", 96, "15f008d6fcfc65d6", "bd5eae34c10500e7"),   // 2406 events
+    (31, "idle", 96, "3e0ac723a0586b64", "82b6a8677b0fa7d3"),   // 2402 events
     (
         31,
         "explorer_legislator",

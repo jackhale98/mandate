@@ -34,11 +34,12 @@
       "personality": { "warmth": [0.6, 1.0], "boldness": [0.5, 1.0] },
       "conditions": [ { "type": "live_crisis", "min_severity": 0.3 } ],
       "drive": { "type": "champion", "bonus": 0.3 }, "ask": "ask.second_my_bill", "max_days": 365 },
-    // Traders worried about jobs → want the player at their meeting.
+    // Traders worried about jobs → want the player at their meeting. The
+    // worry as residents feel it (M6 note 22): what they ask for follows it.
     { "id": "goal.traders_help", "name_key": "goal-traders-help",
       "holder": { "occupations": ["occupation.shopkeeper", "occupation.diner_owner", "occupation.business_leader"] },
       "personality": { "warmth": [0.4, 1.0], "ambition": [0.4, 1.0] },
-      "conditions": [ { "type": "concern", "concern": "concern.jobs", "top": 1 }, { "type": "months_in_play", "min": 3 } ],
+      "conditions": [ { "type": "concern", "concern": "concern.jobs", "top": 1, "by": "felt" }, { "type": "months_in_play", "min": 3 } ],
       "drive": { "type": "none" }, "ask": "ask.attend_meeting", "max_days": 300 },
   ],
 }

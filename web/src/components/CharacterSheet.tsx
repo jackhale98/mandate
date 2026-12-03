@@ -82,6 +82,16 @@ export function CharacterSheet() {
           <section className="card">
             <h3 className="sub">{tr.t("ui-character")}</h3>
             <p className="small">{tr.t("ui-age-home", { age: c.age, hood: c.home_neighborhood })}</p>
+            {c.last_post && (
+              <p className="small" data-testid="character-former">
+                {tr.t("sheet-former-post", { role: tr.t(c.last_post.post.role_key), years: c.last_post.years_in_office })}
+              </p>
+            )}
+            {c.trade_at && (
+              <p className="small" data-testid="character-trade-at">
+                {tr.event(c.trade_at.key, c.trade_at.args)}
+              </p>
+            )}
             {c.party !== null && campaign && <PartyChip parties={campaign.parties} party={c.party} />}
             {c.place && (
               <p className="small">

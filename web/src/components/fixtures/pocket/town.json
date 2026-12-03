@@ -56,7 +56,7 @@
       "id": 1041,
       "level": "detailed",
       "name": "Oona Harrow",
-      "role_key": "occupation-clergy",
+      "role_key": "occupation-diner_owner",
       "rumoured": false,
       "tier": "named"
     },
@@ -428,8 +428,10 @@
               "kind": "decision",
               "title": {
                 "args": {
+                  "chamber_key": "talk-body-council",
                   "crisis_key": "crisis-disaster_recovery",
                   "hood": "Orchardfield",
+                  "office_key": "talk-office-mayor",
                   "official": "Nadia Gallowaywood",
                   "official_role_key": "role-mayor",
                   "organiser": "Sana Vargawell",
@@ -712,6 +714,7 @@
                 "args": {
                   "above": "Loreshire",
                   "away": "374",
+                  "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
@@ -720,6 +723,7 @@
                   "homes": "270",
                   "hood": "Orchardfield",
                   "month_key": "month-2",
+                  "office_key": "talk-office-mayor",
                   "official": "Nadia Gallowaywood",
                   "official_cast": "yes",
                   "official_role_key": "role-mayor",

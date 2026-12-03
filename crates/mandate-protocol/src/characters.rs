@@ -156,6 +156,15 @@ pub struct CharacterView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub last_post: Option<LastPostView>,
+    /// Where a politician out of office plies their trade (INDUSTRIES I9),
+    /// from `heard` on, like where to find someone: `sheet-trade-at`
+    /// ("Works at the Garrowby cannery.") or, once the place has closed,
+    /// `sheet-trade-laid-off`, with `place` (a proper name) or `place_key`
+    /// (a plant's name, with `stem` and `works_key`; or the place's kind
+    /// as talk names it, "the clinic").
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub trade_at: Option<crate::pocket::TextView>,
 }
 
 /// A post someone held and left.
@@ -682,7 +691,39 @@ pub fn character_view(engine: &Engine, id: u32) -> Option<CharacterView> {
                     ended: crate::DateView::of(last.ended),
                 })
             }),
+        trade_at: (level >= Level::Heard)
+            .then(|| trade_at(engine, id))
+            .flatten(),
     })
+}
+
+/// Where a politician out of office works (INDUSTRIES I9), as a sheet line:
+/// open, or closed since (laid off). A plant is named as the town names it.
+fn trade_at(engine: &Engine, id: CharacterId) -> Option<crate::pocket::TextView> {
+    use mandate_sim::economy::plants;
+    let st = engine.state();
+    let place = characters::knows::trade_place(st, engine.content(), id)?;
+    let plant = plants::at_place(&st.economy, place.id);
+    let open = place.is_open() && plant.is_none_or(|p| p.is_open());
+    let mut t = crate::pocket::TextView::new(if open {
+        "sheet-trade-at"
+    } else {
+        "sheet-trade-laid-off"
+    });
+    if let Some(p) = plant {
+        for (k, v) in plants::text_args(&st.economy, engine.content(), p.id) {
+            let k = if k == "plant_key" { "place_key" } else { k };
+            t.args.insert(k.into(), v);
+        }
+    } else if place.name.is_empty() {
+        t.args.insert(
+            "place_key".into(),
+            mandate_sim::talk::context::place_talk_key(place.kind),
+        );
+    } else {
+        t.args.insert("place".into(), place.name.clone());
+    }
+    Some(t)
 }
 
 /// People at a location: stored characters there, then passers-by.

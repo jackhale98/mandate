@@ -236,7 +236,8 @@
     // Services are stretched: say so in public.
     { "id": "ask.fund_the_school", "name_key": "ask-fund-the-school",
       "asker": { "type": "occupation", "occupations": ["occupation.teacher", "occupation.nurse", "occupation.head_teacher", "occupation.gp"] },
-      "triggers": [ { "type": "concern", "concern": "concern.services", "top": 3 } ],
+      // What residents feel (M6 note 22), as the notebook ranks it.
+      "triggers": [ { "type": "concern", "concern": "concern.services", "top": 3, "by": "felt" } ],
       "needs": [ { "type": "statement", "about": { "type": "concern", "concern": "concern.services" } } ],
       "deadline_days": [21, 35], "cooldown_days": 180,
       "keep": [

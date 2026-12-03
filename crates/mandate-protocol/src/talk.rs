@@ -634,6 +634,12 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
         {
             continue;
         }
+        // Nor whom it is offered to by its conditions (someone who held a
+        // post, for their time in office): away, as `Talk` would refuse it
+        // there (`talk-why-not-now`, never listed).
+        if !here && !ctx.all_hold(&t.offered.when, &mut Default::default()) {
+            continue;
+        }
         let asked = talk::asked_this_week(st, id, &t.id);
         // The open question takes no subject: the engine chooses.
         let mut about = if t.mechanic == TalkMechanic::Open {

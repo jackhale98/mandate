@@ -444,6 +444,16 @@ seen-usually-on-2 = Usually at { $place } on { $day1 } and { $day2 }, { $part }.
 lead-usually-at = Usually at { $to_place } ({ $to_kind }) { $part }.
 lead-usually-at-kind = Usually at { $to_place } { $part }.
 seen-place-home = home
+# A character sheet: the last post held, for someone out of office (from
+# "known"; M6 note 16; $role is the post's role word), and where they work
+# (INDUSTRIES I9; $place, a name or "the clinic").
+sheet-former-post = { $years ->
+    [0] Former { $role }, under a year.
+    [one] Former { $role }, one year.
+   *[other] Former { $role }, { $years } years.
+}
+sheet-trade-at = Works at { $place }.
+sheet-trade-laid-off = Laid off when { $place } closed.
 seen-place-unknown = a place you have not named
 lead-usually-on-streets = Usually on the streets of { $to_hood } { $part }.
 

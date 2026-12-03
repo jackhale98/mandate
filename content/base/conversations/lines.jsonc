@@ -725,6 +725,12 @@
                 { "type": "trait", "slot": "about", "traits": ["trait.grudge_holder"] },
                 { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "known" } ],
       "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "known" } ] },
+    { "id": "line.mind.gossip.former", "part": "substance", "topic": "topic.open", "weight": 3,
+      "key": "talk-mind-gossip-former",
+      "when": [ { "type": "about", "kinds": ["person"] },
+                { "type": "former_officeholder", "slot": "about" },
+                { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "known" } ],
+      "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "known" } ] },
     { "id": "line.mind.gossip.warm", "part": "substance", "topic": "topic.open", "weight": 3,
       "key": "talk-mind-gossip-warm",
       "when": [ { "type": "about", "kinds": ["person"] },
@@ -1046,6 +1052,32 @@
                 { "type": "tells", "subject": { "type": "broker" }, "min": "detailed" } ],
       "teaches": [ { "subject": { "type": "broker" }, "level": "detailed" } ] },
 
+    // --- Their time in office (M6 note 16) ----------------------------------------------
+    // Asked of someone out of office who held a post. Of themselves: the
+    // post and the years. Of someone still in office, the speaker sat with
+    // them and knows who owes whom (`speaker_knows`: `former_officeholder`,
+    // detailed), told as far as their trust goes.
+    { "id": "line.past.shrug", "part": "substance", "topic": "topic.past_office",
+      "key": "talk-past-shrug", "fallback": true },
+    { "id": "line.past.self", "part": "substance", "topic": "topic.past_office",
+      "key": "talk-past-self",
+      "when": [ { "type": "about", "is": false },
+                { "type": "former_officeholder", "slot": "speaker" },
+                { "type": "tells", "subject": { "type": "person", "slot": "speaker" }, "min": "known" } ],
+      "teaches": [ { "subject": { "type": "person", "slot": "speaker" }, "level": "known" } ] },
+    { "id": "line.past.person", "part": "substance", "topic": "topic.past_office",
+      "key": "talk-past-person",
+      "when": [ { "type": "about", "kinds": ["person"] },
+                { "type": "former_officeholder", "slot": "speaker" },
+                { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "known" } ],
+      "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "known" } ] },
+    { "id": "line.past.person.detailed", "part": "substance", "topic": "topic.past_office",
+      "key": "talk-past-person-detailed",
+      "when": [ { "type": "about", "kinds": ["person"] },
+                { "type": "former_officeholder", "slot": "speaker" },
+                { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "detailed" } ],
+      "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "detailed" } ] },
+
     // --- About a subject ---------------------------------------------------------------
     // The safe answers (they fit a person, a place, a neighbourhood or a bill).
     { "id": "line.about.shrug", "part": "substance", "topic": "topic.about",
@@ -1180,6 +1212,13 @@
       "key": "talk-about-person-maverick",
       "when": [ { "type": "is_rival", "slot": "about", "is": false },
                 { "type": "trait", "slot": "about", "traits": ["trait.maverick"] },
+                { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "known" } ],
+      "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "known" } ] },
+    // Someone who held a post and is out of office now (M6 note 16).
+    { "id": "line.about.person.former", "part": "substance", "topic": "topic.about", "weight": 4,
+      "key": "talk-about-person-former",
+      "when": [ { "type": "is_rival", "slot": "about", "is": false },
+                { "type": "former_officeholder", "slot": "about" },
                 { "type": "tells", "subject": { "type": "person", "slot": "about" }, "min": "known" } ],
       "teaches": [ { "subject": { "type": "person", "slot": "about" }, "level": "known" } ] },
     // A neighbourhood: only the speaker's own end of town (a place is asked

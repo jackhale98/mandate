@@ -516,6 +516,9 @@ pub enum KnowsWho {
     /// Someone whose workplace (their own place, or where their post sits)
     /// is in the subject's neighbourhood.
     WorksThere,
+    /// Someone out of office who held a post before (M6 note 16): they sat
+    /// with the people still in office, and know who owes whom.
+    FormerOfficeholder,
 }
 
 /// What a rule knows.
@@ -531,7 +534,8 @@ pub enum KnownSubject {
     /// The worries of any neighbourhood (`who` says whose: an officeholder's
     /// jurisdiction, where someone works).
     HoodConcerns,
-    /// The councillors and the mayor, as people.
+    /// The people in office, as people, and those who held a post before
+    /// (out of office now; M6 note 16).
     Council,
     Broker,
     RivalPlans,
@@ -937,7 +941,8 @@ pub fn reads_about(cs: &[Condition]) -> bool {
             | U::Trait { slot, .. }
             | U::Personality { slot, .. }
             | U::IsRival { slot, is: true }
-            | U::IsBroker { slot, is: true } => slot == "about",
+            | U::IsBroker { slot, is: true }
+            | U::FormerOfficeholder { slot, is: true } => slot == "about",
             U::Any { of } => !of.is_empty() && of.iter().all(one),
             _ => false,
         }
@@ -1564,7 +1569,7 @@ mod tests {
     fn the_base_conversations_load() {
         let (b, w) = load(&base()).unwrap();
         assert!(w.is_empty(), "{w:?}");
-        assert_eq!(b.talk_topics.len(), 8);
+        assert_eq!(b.talk_topics.len(), 9);
         let mechanics: BTreeSet<TalkMechanic> = b.talk_topics.iter().map(|t| t.mechanic).collect();
         assert_eq!(mechanics.len(), 6, "every mechanic has a topic");
         assert!(

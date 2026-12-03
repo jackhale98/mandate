@@ -380,6 +380,18 @@ pub enum Condition {
         #[serde(default = "yes")]
         is: bool,
     },
+    /// The person in the slot is (or is not) a former officeholder: out of
+    /// office now, having held a post of the constitution before (M6 note
+    /// 16; any tier). When they are: `$former_post_key` (their last post as
+    /// talk names it, "a councillor", "the mayor"), `$former_role_key`
+    /// (its role word, `role-<word>`) and `$former_years` (their years in
+    /// elected office in all).
+    FormerOfficeholder {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default = "yes")]
+        is: bool,
+    },
     /// The player's party line on the bill cast in `slot` runs against the
     /// mood of the player's ward.
     PartyLineAgainstWard {
@@ -1018,6 +1030,7 @@ impl Condition {
             C::Familiar { .. } => "familiar",
             C::IsBroker { .. } => "is_broker",
             C::IsRival { .. } => "is_rival",
+            C::FormerOfficeholder { .. } => "former_officeholder",
             C::PartyLineAgainstWard { .. } => "party_line_against_ward",
             C::CanVote { .. } => "can_vote",
             C::Tells { .. } => "tells",
@@ -1127,7 +1140,8 @@ impl Condition {
             | C::SponsorsBill { .. }
             | C::HiddenFact { .. }
             | C::IsBroker { .. }
-            | C::IsRival { .. } => n.slot = true,
+            | C::IsRival { .. }
+            | C::FormerOfficeholder { .. } => n.slot = true,
             C::PartyLineAgainstWard { .. } | C::CanVote { .. } => {
                 n.slot = true;
                 n.cast = true;
@@ -1217,6 +1231,7 @@ impl Condition {
             | C::HiddenFact { slot, .. }
             | C::IsBroker { slot, .. }
             | C::IsRival { slot, .. }
+            | C::FormerOfficeholder { slot, .. }
             | C::PartyLineAgainstWard { slot }
             | C::CanVote { slot }
             | C::HoodConcern { slot, .. }
@@ -1269,6 +1284,9 @@ impl Condition {
             C::BillCosts { .. } => set(&["law_key", "bind"]),
             C::IsBroker { is: true, .. } => set(&["broker", "broker_place", "stake_key"]),
             C::IsRival { is: true, .. } => set(&["rival"]),
+            C::FormerOfficeholder { is: true, .. } => {
+                set(&["former_post_key", "former_role_key", "former_years"])
+            }
             C::Displaced { .. } => set(&["away"]),
             C::Recovered { .. } => set(&["homes", "repaired"]),
             C::BudgetBalance { .. } => set(&["books", "gap"]),
@@ -1936,7 +1954,8 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         | C::Met { slot, .. }
         | C::Familiar { slot, .. }
         | C::IsBroker { slot, .. }
-        | C::IsRival { slot, .. } => not_player(slot, issues),
+        | C::IsRival { slot, .. }
+        | C::FormerOfficeholder { slot, .. } => not_player(slot, issues),
         C::Tells { min, .. } => {
             if *min == Level::Unknown {
                 err(

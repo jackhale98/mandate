@@ -1,0 +1,69 @@
+{
+  "id": 97,
+  "name": "Ursel Galloway",
+  "role_key": "occupation-teacher",
+  "ward_number": null,
+  "party": 1,
+  "tier": "named",
+  "age": 72,
+  "home_neighborhood": "Lowerwood",
+  "place": null,
+  "personality": [
+    "personality-ambition-high",
+    "personality-boldness-high",
+    "personality-loyalty-high"
+  ],
+  "traits": [
+    "trait-reformer",
+    "trait-charmer"
+  ],
+  "expertise_key": "issue-social_liberalism",
+  "opinion_band": "neutral",
+  "trust_band": "some",
+  "familiar_key": null,
+  "bonds": [],
+  "owes_you": 0,
+  "you_owe": 0,
+  "favours": [],
+  "memories": [],
+  "is_player": false,
+  "is_rival": false,
+  "is_broker": false,
+  "goals": [],
+  "favours_with_others": [],
+  "knowledge": {
+    "level": "detailed",
+    "as_of": null,
+    "stale": false,
+    "lead": null
+  },
+  "last_post": {
+    "post": {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 8,
+        "name": "Pellmoor",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 2,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    },
+    "years_in_office": 24,
+    "ended": {
+      "day_number": 737606,
+      "year": 2020,
+      "month": 11,
+      "day": 3
+    }
+  },
+  "trade_at": {
+    "key": "sheet-trade-at",
+    "args": {
+      "place_key": "talk-place-school"
+    }
+  }
+}
