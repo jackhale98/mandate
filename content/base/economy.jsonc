@@ -174,7 +174,7 @@
       // `lead_days` ahead, lasting `days`. As it ends it kills `toll` ×
       // severity × its days of the town's 65s and over, less the care
       // given (at most `max_care` of it), more where care falls short.
-      "heatwave": { "chance": 0.1, "warmth": 1.0, "months": [6, 7, 8], "lead_days": [14, 21], "days": [6, 12],
+      "heatwave": { "chance": 0.1, "warmth": 1.0, "months": [6, 7, 8], "lead_days": [21, 35], "days": [7, 14],
                     "toll": 0.0004, "max_care": 0.8, "shortfall": 1.0 },
     },
     // What makes a town's unions strong (the strike): the share of its jobs

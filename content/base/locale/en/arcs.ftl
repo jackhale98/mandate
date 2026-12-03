@@ -1023,20 +1023,20 @@ arc-strike = the pay claim at { $plant }
 arc-strike-claim = Pay at { $plant } has not kept up with prices this year. { $steward } has put in a claim for the members; { $manager } says the firm cannot meet it.
 arc-strike-walkout = The members at { $plant } have walked out, and the works stands idle. { $steward } is on the gate. { $manager } says nothing moves until they are back.
 arc-strike-table = { $steward } and { $manager } have agreed to sit down. { $official_cast ->
-        [yes] { $official }, who draws up the budget, wants to know whether the town puts money in.
-       *[no] Both want to know whether the town puts money in.
+        [yes] { $official }, who draws up the budget, wants to know whether there is public money for a deal.
+       *[no] Both want to know whether there is public money for a deal.
     }
-arc-strike-settled = The members at { $plant } are back on half their claim. The town's money helps the firm pay it.
+arc-strike-settled = The members at { $plant } are back on half their claim. Public money helps the firm pay it.
 arc-strike-won = The members at { $plant } are back with their claim paid in full. { $manager } says the firm will find the money somewhere.
 arc-strike-broken = The members at { $plant } are back at work with nothing. The claim is where it started.
 
 headline-arc-strike-claim = Pay claim at { $plant } as prices outrun wages
 headline-arc-strike-walkout = Walkout at { $plant }: the works stands idle
-headline-arc-strike-settled = Deal at { $plant }: half the claim, and the town helps pay
+headline-arc-strike-settled = Deal at { $plant }: half the claim, with public money to help
 headline-arc-strike-won = Members at { $plant } win their claim in full
 headline-arc-strike-broken = Pay claim at { $plant } ends with nothing gained
 
-heard-strike-claim = "Everything's gone up but the wage. The rent went up in the spring, the shop's dearer every week, and the payslip says what it said last year."
+heard-strike-claim = "Everything's gone up but the wage. The shop's dearer every week, and the payslip says what it said last year."
 
 visit-arc-strike-meeting = Go to the members' meeting
 outcome-arc-strike-meeting = You sat at the back of the members' meeting at { $hall }. { $steward } read out the claim, and the room went quiet when someone pointed you out.
@@ -1054,17 +1054,17 @@ talk-arc-strike-books-no = "That's between me and the union. Go and hear them ou
 visit-arc-strike-picket = Stand on the picket line
 outcome-arc-strike-picket = You stood with the pickets at the gate of { $plant }. { $steward } shook your hand where the office windows could see it.
 
-skip-item-arc-strike-ballot = { $steward } called a ballot at { $plant }. Nobody from the town had sat down with both sides.
+skip-item-arc-strike-ballot = { $steward } called a ballot at { $plant }. Nobody had sat the two sides down together.
 
-legacy-arc-strike-settled = Brought both sides at { $plant } to a deal, with the town's money on the table.
+legacy-arc-strike-settled = Brought both sides at { $plant } to a deal, with public money on the table.
 legacy-arc-strike-won = Backed the members at { $plant } until their claim was paid in full.
 
-scene-strike-offer-steward = "Prices went up and the wage stood still. We're not asking for the moon. We're asking whose side the town is on."
+scene-strike-offer-steward = "Prices went up and the wage stood still. We're not asking for the moon. We're asking whose side you're on."
 
 dilemma-strike-offer = the pay claim at the works
 dilemma-strike-offer-situation = Pay at the works has fallen behind prices. { $steward } ({ $steward_role }) wants the claim met in full. { $manager } ({ $manager_role }) says the firm can pay half, and only with help.
-dilemma-strike-offer-meet = Put the town's money in for a deal at half the claim
-dilemma-strike-offer-meet-after = You offered the town's money for a deal at half the claim. { $steward } will put it to the members. { $manager } said yes, for now.
+dilemma-strike-offer-meet = Put public money in for a deal at half the claim
+dilemma-strike-offer-meet-after = You offered public money for a deal at half the claim. { $steward } will put it to the members. { $manager } called it a start.
 dilemma-strike-offer-claim = Back the claim in full
 dilemma-strike-offer-claim-after = You backed the claim in full. { $steward } was pleased. { $manager } asked where the money comes from.
 dilemma-strike-offer-firm = Back the firm: it cannot pay
@@ -1105,7 +1105,7 @@ arc-heatwave-toll = The heat has broken. No hall was opened and nobody knocked o
        *[other] { $heat_deaths } old people died of it, most of them alone.
     }
 
-headline-arc-heatwave-forecast = Heat on the way: { $heat_days } days from { $heat_day } { $heat_month }
+headline-arc-heatwave-forecast = { $heat_days } days of heat on the way
 headline-arc-heatwave-spared = Cool room and door-knocking see { $hood } through the heat
 headline-arc-heatwave-eased = Clinic stretched as the heat breaks in { $hood }
 headline-arc-heatwave-toll = { $heat_deaths ->
@@ -1137,8 +1137,8 @@ legacy-arc-heatwave-spared = Opened the halls and had the doors knocked when the
 scene-heatwave-nights-nurse = "The days we can manage. It's the nights. They won't open a window, and the house holds the heat. Keep the hall open and I'll bring them."
 
 dilemma-heatwave-nights = the hall through the nights
-dilemma-heatwave-nights-situation = The heat is close. { $nurse } ({ $nurse_role }) wants a hall open through the nights for the old people who cannot cool their homes. It needs staff, and the town would pay them.
-dilemma-heatwave-nights-nights = Keep the hall open through the nights, at the town's cost
+dilemma-heatwave-nights-situation = The heat is close. { $nurse } ({ $nurse_role }) wants a hall open through the nights for the old people who cannot cool their homes. It needs staff, paid from public money.
+dilemma-heatwave-nights-nights = Keep the hall open through the nights, at public cost
 dilemma-heatwave-nights-nights-after = You kept the hall open through the nights. { $nurse } is bringing the first of them over tonight.
 dilemma-heatwave-nights-clinic = Leave the nights to the clinic
 dilemma-heatwave-nights-clinic-after = You left the nights to the clinic. { $nurse } said the clinic shuts at six.

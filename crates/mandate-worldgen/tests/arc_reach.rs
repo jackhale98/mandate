@@ -20,13 +20,15 @@ use mandate_testkit::{end_turn, pack, world};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-const TEMPLATES: [&str; 6] = [
+const TEMPLATES: [&str; 8] = [
     "arc.zoning",
     "arc.buyer",
     "arc.team",
     "arc.institution",
     "arc.fiscal_hole",
     "arc.developer",
+    "arc.strike",
+    "arc.heatwave",
 ];
 /// A term of fortnightly turns.
 const TURNS: u32 = 104;

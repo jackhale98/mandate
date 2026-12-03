@@ -544,7 +544,8 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
         if let Some(severity) = subsidence_roll(r, m as u32) {
             drawn.push((HazardKind::Subsidence, severity));
         }
-        if let Some(severity) = heat_roll(r, m as u32, e.temp_anomaly) {
+        let busy = heat_in(env, m as u32).is_some_and(|h| h.phase(r.date) != HeatPhase::Over);
+        if let Some(severity) = heat_roll(r, m as u32, e.temp_anomaly, busy) {
             drawn.push((HazardKind::Heatwave, severity));
         }
         for (kind, severity) in drawn {
@@ -774,13 +775,14 @@ const KEY_HEAT_SPAN: u64 = 0x5B53;
 /// was), at `heatwave.chance` × (1 + `warmth` × the region's warming) ×
 /// (½ + the town's dryness), and never while the town has a spell
 /// forecast or on.
-fn heat_roll(r: &Reads<'_>, m: u32, warming: f64) -> Option<f64> {
+fn heat_roll(r: &Reads<'_>, m: u32, warming: f64, busy: bool) -> Option<f64> {
     let p = &r.content.economy.hazards.heatwave;
     let month = r.date.calendar().month;
-    if p.chance <= 0.0 || !p.months.contains(&month) || r.date < play_began(r.meta, r.content) {
-        return None;
-    }
-    if heat_in(r.environment(), m).is_some_and(|h| h.phase(r.date) != HeatPhase::Over) {
+    if busy
+        || p.chance <= 0.0
+        || !p.months.contains(&month)
+        || r.date < play_began(r.meta, r.content)
+    {
         return None;
     }
     let g = &r.world.municipalities.get(m as usize)?.geo;
