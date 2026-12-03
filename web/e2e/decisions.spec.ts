@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { endTurnSettled } from "./midrun";
 import { openPocket, pocketMenu } from "./pocket";
 import { seedFor } from "./seeds";
 
@@ -29,14 +30,14 @@ test("a dilemma is opened from the pocket, answered, and explained", async ({
     if (await decisionWaits()) break;
     if ((await page.getByTestId("pocket").count()) > 0) {
       await page.keyboard.press("Escape");
-      await expect(page.getByTestId("pocket")).toHaveCount(0);
+      // The pocket slides away on a timer, which a loaded machine has been seen to hold up for over 4 s.
+      await expect(page.getByTestId("pocket")).toHaveCount(0, { timeout: 30_000 });
     }
-    await page.getByRole("button", { name: "End turn" }).click();
+    // The pocket and desk refresh before the button is free again; the night passes before the next look.
+    await endTurnSettled(page);
     await expect(
       page.getByText(`Turn ${turn}`, { exact: false }).first(),
     ).toBeVisible();
-    // The pocket and desk refresh before the button is free again.
-    await expect(page.getByTestId("end-turn")).toBeEnabled();
   }
   await expect(page.getByTestId("needs-badge")).toBeVisible();
   const pocket = await openPocket(page);

@@ -11,13 +11,16 @@
 //! - a story the player **had a hand in**: a beat of its run the player
 //!   did (an `ArcBeat` done, or an exchange round, whose nearest root is
 //!   one of the player's commands other than letting a decision pass), or
-//!   an exit the log links to a law the player backed.
+//!   an exit the log links to a law the player backed. The log keeps a
+//!   beat four years (`spine::prune::ROUTINE_DAYS`); the Legacy record
+//!   notes each run the player did a beat of as it reads the turn
+//!   (`ActState::hands`), so the credit lasts the run ([`had_hand`]).
 //!
 //! Only laws enacted since the player arrived count. Nothing here decides
 //! what a law did: that is the policy's ledger and the state it changed.
 
 use super::{PolicyInstance, PolicyStatus};
-use crate::events::{EventKind, EventLog};
+use crate::events::{DomainEvent, EventKind, EventLog};
 use crate::spine::{Cause, PlayerAct, graph};
 use crate::state::State;
 use mandate_content::ContentBundle;
@@ -87,19 +90,34 @@ pub fn backed_laws<'a>(
 /// decision's beat: the answer, then the command).
 const HAND_DEPTH: u8 = 2;
 
-/// Whether the player did a beat of an arc run that the log still keeps:
-/// a beat done (or an exchange round said) whose nearest root is one of
-/// the player's commands, letting a decision pass excepted.
+/// The arc run an event is the player's beat of, if it is one: a beat
+/// done (or an exchange round said) whose nearest root within
+/// [`HAND_DEPTH`] links is one of the player's commands, letting a
+/// decision pass excepted. Read while the event's causes are in the log.
+pub fn hand_of(log: &EventLog, e: &DomainEvent) -> Option<u32> {
+    let arc = match &e.kind {
+        EventKind::ArcBeat { arc, ok: true, .. } => *arc,
+        EventKind::ArcExchange { arc, option, .. } if !option.is_empty() => *arc,
+        _ => return None,
+    };
+    graph::nearest_player_act(log, e.id, HAND_DEPTH)
+        .is_some_and(|b| b.act != PlayerAct::LetPass)
+        .then_some(arc)
+}
+
+/// Whether the player did a beat of an arc run that the log still keeps.
 pub fn hand_in_arc(log: &EventLog, arc: u32) -> bool {
     log.iter().any(|e| {
-        let ours = match &e.kind {
-            EventKind::ArcBeat { arc: a, ok, .. } => *a == arc && *ok,
-            EventKind::ArcExchange { arc: a, option, .. } => *a == arc && !option.is_empty(),
-            _ => false,
-        };
-        ours && graph::nearest_player_act(log, e.id, HAND_DEPTH)
-            .is_some_and(|b| b.act != PlayerAct::LetPass)
+        matches!(&e.kind, EventKind::ArcBeat { arc: a, .. } | EventKind::ArcExchange { arc: a, .. } if *a == arc)
+            && hand_of(log, e) == Some(arc)
     })
+}
+
+/// Whether the player did a beat of an arc run, this run: as the Legacy
+/// record noted it (`ActState::hands`, kept for the run), else as the log
+/// still shows it (a beat of the turn not yet read into the record).
+pub fn had_hand(st: &State, arc: u32) -> bool {
+    st.act.hands.binary_search(&arc).is_ok() || hand_in_arc(&st.events, arc)
 }
 
 /// The law the player backed whose enactment an event names among its

@@ -61,23 +61,27 @@ const tabToStreet = async (page: Page) => {
   await expect(street(page)).toBeFocused();
 };
 
-/** A border between two neighbourhoods on an open row: two cells of one (`from`, from `at`), then two of the other (`to`). */
-const findBorder = async (page: Page) => {
-  const border = await page.evaluate(() => {
+/** A border between two neighbourhoods on an open row: two cells of one (`from`, from `at`), then two of the other (`to`).
+ *  `awayFromHome`: one whose far side is not home's neighbourhood. */
+const findBorder = async (page: Page, awayFromHome = false) => {
+  const border = await page.evaluate((away) => {
     const v = (window as unknown as Probes).__townStreet?.view;
     if (!v) return null;
     const { width: W, district, districts } = v.map;
     const cost = v.scene.grid.cost;
     const hood = (i: number) => districts[district[i] ?? -1]?.id ?? null;
     const open = (i: number) => (cost[i] ?? 0) > 0;
+    const home = v.map.buildings.find((b) => b.home);
+    const homeHood = home ? hood(home.front) : null;
     for (let i = 0; i < cost.length - 4; i++) {
       if (i % W > W - 5 || [0, 1, 2, 3].some((k) => !open(i + k))) continue;
       const a = hood(i);
       const b = hood(i + 2);
+      if (away && b === homeHood) continue;
       if (a !== null && b !== null && a !== b && hood(i + 1) === a && hood(i + 3) === b) return { at: i, from: a, to: b };
     }
     return null;
-  });
+  }, awayFromHome);
   expect(border).not.toBeNull();
   return border as { at: number; from: number; to: number };
 };
@@ -160,8 +164,8 @@ test("held arrows walk the player; the camera follows and the zone label changes
   expect(onScreen.y).toBeGreaterThan(40);
   expect(onScreen.y).toBeLessThan((box?.height ?? 0) - 40);
 
-  // A border between two neighbourhoods on an open row: stand on one side, walk right across it.
-  const border = await findBorder(page);
+  // A border between two neighbourhoods on an open row, leading out of home's: stand on one side, walk right across it.
+  const border = await findBorder(page, true);
   await standAt(page, border.at);
   const zone = page.getByTestId("where-zone");
   await expect.poll(() => page.evaluate((c) => (window as unknown as Probes).__townStreet?.view.scene.playerCell === c, border.at)).toBe(true);
@@ -171,10 +175,18 @@ test("held arrows walk the player; the camera follows and the zone label changes
   await walkRightPast(page, border.at);
   await expect(zone).toHaveAttribute("data-hood", String(border.to));
   await expect(zone).not.toHaveText(before);
-  await expect(page.getByTestId("where-announce")).toContainText(((await zone.textContent()) ?? "").trim());
+  const now = ((await zone.textContent()) ?? "").trim();
+  await expect(page.getByTestId("where-announce")).toContainText(now);
 
-  // (Whether the pocket follows a walk across a border is the street's rest rule, which needs the walk to come to
-  // rest on CI's slower machines; it is checked by hand for now: M6_CHECKLIST note 25.)
+  // Having stopped there, the pocket and the label agree (owner, 2026-11-25: the two disagreed after a walk by
+  // keys): out of home's neighbourhood, the player is on the new one's streets. The street sends the engine there
+  // once the walk has come to rest (the rest rule); the pocket names where the engine has the player once it answers.
+  // (Set aside as flaky on CI, M6_CHECKLIST note 25: the engine's late answer to an earlier move stood the player
+  // back across the border; fixed by the street's `ownMove`, 2026-12-02.)
+  await restMoveSent(page);
+  await openPocket(page);
+  await expect(page.getByTestId("pocket-location")).toContainText(now, { timeout: 10_000 });
+  await expect(zone).toHaveAttribute("data-hood", String(border.to));
 });
 
 // The street moves the engine to the neighbourhood a walk by the keys comes to rest in. On a slow machine the engine's

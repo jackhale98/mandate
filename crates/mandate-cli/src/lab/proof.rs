@@ -273,23 +273,23 @@ fn digests(
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "30214e1217b25ca2", "67a7431be2b2fa18"), // 2469 events
-    (2026, "mixed", 96, "6cb6180e89f1b7e2", "a49d5fc19ffde097"), // 4040 events
+    (2026, "mixed", 96, "6cb6180e89f1b7e2", "ee5a2e33c69614d5"), // 4040 events
     (7, "idle", 96, "c46213f5627a4f95", "783908ca639ef7e5"),    // 2364 events
-    (7, "corrupt", 96, "29105301bbfd67aa", "60ab6c21529dbab0"), // 3309 events
+    (7, "corrupt", 96, "29105301bbfd67aa", "411fe6dbe21621a8"), // 3309 events
     (31, "idle", 96, "a994fded9e8616e4", "b4952c34bcd9892a"),   // 2653 events
     (
         31,
         "explorer_legislator",
         96,
         "33f8afe9a6eb9086",
-        "2f5caaa932af1c18",
+        "9a43df03aa8c4474",
     ), // 5035 events
     (
         2026,
         "mixed+prison",
         96,
         "a14584aaec20d35a",
-        "6cc3a10932120b3b",
+        "3bf4843b16923507",
     ), // 3097 events
     (
         2026,
