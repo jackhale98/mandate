@@ -19,10 +19,15 @@ import { randomHex, type RunRecord, type RunStatus, type SaveStore } from "./sav
 export const RUN_FILE_MAGIC = "MANDATE RUN EXPORT";
 export const RUN_FILE_FORMAT = 1;
 export const RUN_FILE_EXTENSION = ".mandate";
-/** Refuse larger files before reading them (corrupt or hostile input). */
-export const MAX_RUN_FILE_BYTES = 64 * 1024 * 1024;
-/** The engine's save inside the file: base64 adds a third, so this fits the file cap. The engine caps the inflated size itself. */
-export const MAX_SAVE_BYTES = 40 * 1024 * 1024;
+/**
+ * Refuse larger files before reading them (corrupt or hostile input). The
+ * largest real save measured is 4.3 MB (a large world played 1,000 turns,
+ * 2026-12-03; SECURITY_REVIEW.md section 5), so these caps are about four
+ * times that: a phone never reads a hostile file of hundreds of megabytes.
+ */
+export const MAX_RUN_FILE_BYTES = 24 * 1024 * 1024;
+/** The engine's save inside the file: base64 adds a third, so this fits the file cap. The engine caps the inflated size itself (`mandate-save` `MAX_PAYLOAD_BYTES`). */
+export const MAX_SAVE_BYTES = 16 * 1024 * 1024;
 /** The header is a few hundred bytes; anything bigger is not one of ours. */
 export const MAX_HEADER_BYTES = 16 * 1024;
 /** Longest text field accepted in a header (town names, versions, ids). */

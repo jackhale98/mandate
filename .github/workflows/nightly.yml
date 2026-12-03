@@ -5,9 +5,10 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
-# Least privilege; nothing here needs more than reading the code.
-permissions:
-  contents: read
+# Least privilege: the token has no permission unless a job names one; every
+# job here only reads the code. Actions are pinned to commit shas (the tag is
+# in the comment), as in ci.yml.
+permissions: {}
 
 env:
   CARGO_TERM_COLOR: always
@@ -16,12 +17,16 @@ jobs:
   # Monte Carlo health sweep across every canonical world (DEC-059).
   sweep:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         scenario: ["", industrial_decline, wealthy_coast, tech_growth, drought_farmland, resource_frontier]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Sweep ${{ matrix.scenario || 'none' }}
         run: |
@@ -41,8 +46,12 @@ jobs:
   # never wins (DEC-091). The omniscient baseline shows what knowledge is worth.
   bots:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Tournament
         run: cargo run -q --release -p mandate-cli -- bots --seeds 32 > bots.json || (cat bots.json; exit 1)
@@ -70,9 +79,35 @@ jobs:
 
   long-property-tests:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo test --workspace --release
         env:
           PROPTEST_CASES: "256"
+
+  # Dependency advisories, as ci.yml's `audit` job: advisories are published
+  # without a push, so the nightly run catches one on a quiet day.
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: npm audit (web, every dependency, high and above)
+        working-directory: web
+        run: npm audit --audit-level=high
+      - uses: taiki-e/install-action@0fd46367812ee04360509b4169d9f659d6892bb2 # v2.79.15
+        with:
+          tool: cargo-audit
+      - name: cargo audit
+        run: cargo audit

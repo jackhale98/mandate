@@ -12,13 +12,13 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Least privilege: every job gets a read-only token unless it asks for more.
-# Nothing here uses repository secrets; pull requests from forks get a
-# read-only token and no secrets by default, and this workflow never uses
-# pull_request_target. Third-party actions are pinned to a commit sha (the
-# version is in the comment); bump them deliberately, or with Dependabot.
-permissions:
-  contents: read
+# Least privilege (docs/development/SECURITY_REVIEW.md): the workflow's token
+# has no permission at all, and each job names the few it needs. Nothing here
+# uses repository secrets; pull requests from forks get a read-only token and
+# no secrets by default, and this workflow never uses pull_request_target.
+# Every action is pinned to a commit sha (the tag is in the comment; checked
+# against the tag with `git ls-remote`, 2026-12-03); bump them deliberately.
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -35,8 +35,7 @@ jobs:
   verified:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      actions: read
+      actions: read # list this workflow's earlier runs; nothing is checked out
     outputs:
       ok: ${{ steps.check.outputs.ok }}
     steps:
@@ -56,10 +55,14 @@ jobs:
   # Build the engine to WASM once; cached by a hash of every input (DEC-066).
   wasm:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - id: key
         # Cargo.toml holds the release-wasm profile, so it is an input too.
         run: echo "key=engine-pkg-v2-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'crates/**', 'content/**', 'scripts/build-wasm.sh') }}" >> "$GITHUB_OUTPUT"
@@ -124,10 +127,14 @@ jobs:
 
   rust:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [wasm, verified]
     if: needs.verified.outputs.ok != 'true'
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
@@ -144,6 +151,8 @@ jobs:
   # step of the `rest` group fails if a crate is in none).
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [verified]
     if: needs.verified.outputs.ok != 'true'
     strategy:
@@ -158,6 +167,8 @@ jobs:
             packages: -p mandate-core -p mandate-content -p mandate-sim -p mandate-protocol -p mandate-save -p mandate-seeds -p mandate-testkit
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: test-${{ matrix.group }}
@@ -174,10 +185,14 @@ jobs:
   # determinism, the sweep, the bots, parity.
   lab:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [wasm, verified]
     if: needs.verified.outputs.ok != 'true'
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: lab
@@ -216,12 +231,16 @@ jobs:
 
   web:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [wasm, verified]
     defaults:
       run:
         working-directory: web
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: engine-pkg
@@ -268,6 +287,8 @@ jobs:
   # itself, so the shards start beside the web job and not after it.
   e2e:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     needs: [wasm, verified]
     if: needs.verified.outputs.ok != 'true'
     strategy:
@@ -279,6 +300,8 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: engine-pkg
@@ -303,32 +326,65 @@ jobs:
         run: npx playwright install-deps chromium
       - run: npx playwright test --trace off --shard=${{ matrix.shard }}/4
 
-  # Dependency advisories (SECURITY_REVIEW.md). Report only for now, so a new
-  # advisory in a dev tool cannot block a deploy.
-  # TODO(security): make this blocking (drop continue-on-error) before the
-  # first public or store release, once `npm audit --omit=dev` and
-  # `cargo audit` are clean and any accepted advisory is listed in
-  # .cargo/audit.toml (or an npm override) with a reason.
+  # Dependency advisories (SECURITY_REVIEW.md, section 2). Blocking: a high or
+  # critical npm advisory in any web dependency (build tools included), or any
+  # RustSec vulnerability in Cargo.lock, fails the run. Not in deploy's needs:
+  # an advisory published upstream should turn the check red, not stop a fix
+  # from shipping. An advisory that must be accepted is listed with a reason:
+  # cargo in .cargo/audit.toml (`[advisories] ignore`), npm by an `overrides`
+  # entry in web/package.json. The nightly workflow repeats this job, since
+  # advisories appear without a push.
   audit:
     runs-on: ubuntu-latest
-    continue-on-error: true
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false # no job pushes: the token stays out of the clone's config
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: npm audit (shipped dependencies, high and above)
+      - name: npm audit (web, every dependency, high and above)
         working-directory: web
-        run: npm audit --omit=dev --audit-level=high
-      - name: npm audit (everything, including build tools; report only)
-        working-directory: web
-        continue-on-error: true
         run: npm audit --audit-level=high
+      - name: npm audit (pixel-art tool; no dependencies today)
+        working-directory: tools/pixelkit
+        run: if [ -f package-lock.json ]; then npm audit --audit-level=high; else echo "no lockfile, no dependencies"; fi
       - uses: taiki-e/install-action@0fd46367812ee04360509b4169d9f659d6892bb2 # v2.79.15
         with:
           tool: cargo-audit
+      # Fails on any vulnerability (RustSec does not grade every advisory, so
+      # there is no "high" threshold to set); unmaintained and yanked crates
+      # are warnings.
       - name: cargo audit
         run: cargo audit
+
+  # A secret scan of the whole history (all branches the clone has), with the
+  # values redacted from the log. gitleaks is downloaded from its release and
+  # checked against the sha256 recorded here (no third-party action).
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$f"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+      - name: gitleaks (history and merges, redacted)
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts="--all" .
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts="--all --merges --remerge-diff" .
 
   # Deploy main to GitHub Pages (DEC-064): the landing page at the base, the game
   # at play/, the hub spike at spike-hub/ (DEC-083), all from the web-dist artifact.
@@ -341,12 +397,12 @@ jobs:
        (needs.rust.result == 'success' && needs.test.result == 'success' && needs.lab.result == 'success' && needs.e2e.result == 'success'))
     needs: [verified, rust, test, lab, web, e2e]
     runs-on: ubuntu-latest
+    # Only what deploy-pages needs: publish to Pages (`pages`) and prove this
+    # run's identity to Pages (`id-token`). Nothing is checked out, and both
+    # artifacts move with the run's own artifact credentials, not this token.
     permissions:
-      contents: read
       pages: write
       id-token: write
-      # Only to delete this run's own stale Pages artifact (the first step).
-      actions: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -354,24 +410,18 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      # A re-run of this job uploads a second "github-pages" artifact to the
-      # same run, and deploy-pages refuses a run that has two ("Multiple
-      # artifacts named github-pages"). Remove any left by an earlier attempt.
-      - name: Remove Pages artifacts left by an earlier attempt
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate \
-            --jq '.artifacts[] | select(.name == "github-pages") | .id' |
-            while read -r id; do
-              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
-            done
+      # A re-run of this job uploads another Pages artifact to the same run,
+      # and deploy-pages refuses a run with two of one name ("Multiple
+      # artifacts named github-pages"), so each attempt names its own (this
+      # replaced a step that deleted the old one, which needed `actions:
+      # write`).
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: web-dist
           path: dist
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       # deploy-pages lists the run's artifacts at once, and the list can lag
       # the upload by a moment ("No artifacts named github-pages were found",
@@ -380,3 +430,5 @@ jobs:
         run: sleep 10
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
