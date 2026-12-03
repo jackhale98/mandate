@@ -634,8 +634,7 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             // Whether the speaker once held a post, as the record says.
             parse(r#"{ "type": "former_officeholder", "slot": "speaker", "is": false }"#),
             At::Talk(None),
-            mandate_sim::characters::knows::former_post(&w.e.state().politics, w.speaker)
-                .is_none(),
+            mandate_sim::characters::knows::former_post(&w.e.state().politics, w.speaker).is_none(),
         ),
         (
             parse(r#"{ "type": "trait", "slot": "speaker", "traits": ["trait.vain"] }"#),
