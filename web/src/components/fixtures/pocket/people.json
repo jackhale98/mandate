@@ -76,9 +76,11 @@
               "asker_hood": "Orchardfield",
               "asker_occupation": "shopkeeper",
               "asker_role_key": "occupation-shopkeeper",
+              "chamber_key": "talk-body-council",
               "crisis_key": "ask-crisis-disaster_recovery",
               "days": "9",
               "history": "none",
+              "office_key": "talk-office-mayor",
               "official": "Nadia Gallowaywood",
               "official_role_key": "role-mayor",
               "player": "Selma Rookley",
@@ -104,8 +106,10 @@
           "kind": "decision",
           "title": {
             "args": {
+              "chamber_key": "talk-body-council",
               "crisis_key": "crisis-disaster_recovery",
               "hood": "Orchardfield",
+              "office_key": "talk-office-mayor",
               "official": "Nadia Gallowaywood",
               "official_role_key": "role-mayor",
               "organiser": "Sana Vargawell",
@@ -188,9 +192,11 @@
               "asker_hood": "Orchardfield",
               "asker_occupation": "shopkeeper",
               "asker_role_key": "occupation-shopkeeper",
+              "chamber_key": "talk-body-council",
               "crisis_key": "ask-crisis-disaster_recovery",
               "days": "9",
               "history": "none",
+              "office_key": "talk-office-mayor",
               "official": "Nadia Gallowaywood",
               "official_role_key": "role-mayor",
               "player": "Selma Rookley",
@@ -216,8 +222,10 @@
           "kind": "decision",
           "title": {
             "args": {
+              "chamber_key": "talk-body-council",
               "crisis_key": "crisis-disaster_recovery",
               "hood": "Orchardfield",
+              "office_key": "talk-office-mayor",
               "official": "Nadia Gallowaywood",
               "official_role_key": "role-mayor",
               "organiser": "Sana Vargawell",
@@ -584,7 +592,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 0,
-      "role_key": "occupation-farmhand",
+      "role_key": "occupation-teacher",
       "stance": {
         "band": "warm",
         "shape": "up"
@@ -674,7 +682,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 2,
-      "role_key": "occupation-dean",
+      "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -717,7 +725,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 3,
-      "role_key": "occupation-software_engineer",
+      "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -807,7 +815,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 5,
-      "role_key": "occupation-shop_steward",
+      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -987,7 +995,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 9,
-      "role_key": "occupation-software_engineer",
+      "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1077,7 +1085,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 11,
-      "role_key": "occupation-organiser",
+      "role_key": "occupation-diner_owner",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1124,7 +1132,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 12,
-      "role_key": "occupation-farmhand",
+      "role_key": "occupation-park_keeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1265,7 +1273,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 15,
-      "role_key": "occupation-hotel_manager",
+      "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1308,7 +1316,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 16,
-      "role_key": "occupation-clergy",
+      "role_key": "occupation-diner_owner",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1355,7 +1363,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 17,
-      "role_key": "occupation-organiser",
+      "role_key": "occupation-nurse",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1402,7 +1410,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 18,
-      "role_key": "occupation-farmhand",
+      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1488,7 +1496,7 @@
       "owes_you": 0,
       "party": 0,
       "rank": 20,
-      "role_key": "occupation-hotel_manager",
+      "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -2259,7 +2267,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 2,
-      "role_key": "occupation-diner_owner",
+      "role_key": "occupation-nurse",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -2345,7 +2353,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 4,
-      "role_key": "occupation-hotel_manager",
+      "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -2482,7 +2490,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 7,
-      "role_key": "occupation-shopkeeper",
+      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -2529,7 +2537,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 8,
-      "role_key": "occupation-diner_owner",
+      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"

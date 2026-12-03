@@ -720,7 +720,7 @@
         {
           "args": {
             "name": "Birgit Mercerwell",
-            "role_key": "occupation-diner_owner"
+            "role_key": "occupation-nurse"
           },
           "as_of": null,
           "history": [
@@ -793,7 +793,7 @@
           "args": {
             "cares_key": "issue-tax_tolerance",
             "name": "Tobias Petrov",
-            "role_key": "occupation-hotel_manager"
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -877,7 +877,7 @@
         {
           "args": {
             "name": "Aurel Garrowby",
-            "role_key": "occupation-farmhand"
+            "role_key": "occupation-teacher"
           },
           "as_of": null,
           "history": [
@@ -1004,7 +1004,7 @@
         {
           "args": {
             "name": "Hal Farrow",
-            "role_key": "occupation-dean"
+            "role_key": "occupation-teacher"
           },
           "as_of": null,
           "history": [
@@ -1047,7 +1047,7 @@
           "args": {
             "cares_key": "issue-social_liberalism",
             "name": "Rolf Bakr",
-            "role_key": "occupation-software_engineer"
+            "role_key": "occupation-teacher"
           },
           "as_of": null,
           "history": [
@@ -1190,7 +1190,7 @@
           "args": {
             "cares_key": "issue-reform_appetite",
             "name": "Rosa Thatcher",
-            "role_key": "occupation-shop_steward"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -1371,7 +1371,7 @@
         {
           "args": {
             "name": "Goran Vargawood",
-            "role_key": "occupation-software_engineer"
+            "role_key": "occupation-teacher"
           },
           "as_of": null,
           "history": [
@@ -1444,7 +1444,7 @@
           "args": {
             "cares_key": "issue-law_and_order",
             "name": "Celia Novakfield",
-            "role_key": "occupation-shopkeeper"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -1498,7 +1498,7 @@
         {
           "args": {
             "name": "Felix Oakwood",
-            "role_key": "occupation-organiser"
+            "role_key": "occupation-diner_owner"
           },
           "as_of": null,
           "history": [
@@ -1528,7 +1528,7 @@
         {
           "args": {
             "name": "Felix Dornewood",
-            "role_key": "occupation-farmhand"
+            "role_key": "occupation-park_keeper"
           },
           "as_of": null,
           "history": [
@@ -1629,7 +1629,7 @@
         {
           "args": {
             "name": "Vic Gold",
-            "role_key": "occupation-diner_owner"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -1845,7 +1845,7 @@
           "args": {
             "cares_key": "issue-tax_tolerance",
             "name": "Wim North",
-            "role_key": "occupation-hotel_manager"
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -1992,7 +1992,7 @@
           "args": {
             "cares_key": "issue-law_and_order",
             "name": "Oona Harrow",
-            "role_key": "occupation-clergy"
+            "role_key": "occupation-diner_owner"
           },
           "as_of": null,
           "history": [
@@ -2046,7 +2046,7 @@
         {
           "args": {
             "name": "Bettina Yarrow",
-            "role_key": "occupation-organiser"
+            "role_key": "occupation-nurse"
           },
           "as_of": null,
           "history": [
@@ -2076,7 +2076,7 @@
         {
           "args": {
             "name": "Enzo Ashson",
-            "role_key": "occupation-farmhand"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -2173,7 +2173,7 @@
         {
           "args": {
             "name": "Tariq Vaneley",
-            "role_key": "occupation-hotel_manager"
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
