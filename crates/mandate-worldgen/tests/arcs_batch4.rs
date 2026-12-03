@@ -18,6 +18,7 @@
 //! grader's `arcs grade --seeds 16`); a world that moves is chosen again
 //! by what the test needs, never by loosening what it asserts.
 
+use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::arcs::{ArcActor, beats};
 use mandate_sim::economy::plants;
@@ -267,9 +268,8 @@ fn a_forecast_raises_the_heatwave_where_the_old_live() {
     let best = st
         .world
         .hoods_of(home)
-        .into_iter()
         .map(|x| old_share(&e, x))
-        .fold(0.0, f64::max);
+        .fold(0.0, f64::pmax);
     assert!((old_share(&e, hood.index()) - best).abs() < 1e-12);
     assert!(matches!(r.actor("hall"), Some(ArcActor::Place { .. })));
     assert!(r.person("nurse").is_some());
