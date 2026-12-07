@@ -80,9 +80,10 @@ const BUYER: &str = "arc.buyer";
 /// gathered toward it (three quarters of a plant's size, and no more
 /// coming) from the start, and no other works waiting in its region (the
 /// grader's seed 10 until audit fixes 4 and 7, 2026-12-02: the elections moved; of seeds 1 to 102, 27 and 31 raise the buyer
-/// but have a works waiting elsewhere in the region; 103 holds every
-/// buyer test).
-const BUYER_SEED: u64 = 103;
+/// but have a works waiting elsewhere in the region; 103 held every
+/// buyer test until industries 2, 2026-12-03, moved the worlds; 206 is the
+/// first that does now).
+const BUYER_SEED: u64 = 206;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {
@@ -121,13 +122,15 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
     }
 }
 
-/// A small world (seed 24; seed 3 and its town 16 until audit fixes 4 and 7, 2026-12-02: the elections moved; seed 28
+/// A small world (seed 2; seed 3 and its town 16 until audit fixes 4 and 7, 2026-12-02: the elections moved; seed 28
 /// until housing by neighbourhood, 2026-12-02, moved the towns: of the
-/// seeds 1 to 23 whose draft offers the buyer, none holds) where the
-/// draft offers the buyer in a town (town 17) whose region has another works
-/// waiting, with more gathered toward it: the other town's bid can land.
+/// seeds 1 to 23 whose draft offers the buyer, none holds; seed 24 and its
+/// town 17 until industries 2, 2026-12-03, moved the worlds: the first
+/// pair, by seed and town, that holds) where the buyer opens in a town
+/// (town 9) whose region has another works waiting, with more gathered
+/// toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (24, 17);
+const BUYER_FRAMED: (u64, u32) = (2, 9);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

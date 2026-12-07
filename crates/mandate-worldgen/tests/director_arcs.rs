@@ -28,7 +28,7 @@ const ROUND: &str = "arc.budget_round";
 /// A world whose home town has housing as its strongest worry from the
 /// start: the zoning fight is raised in the first turns (the zoning fight's
 /// own seed, `arcs_zoning.rs`).
-const ZONING_SEED: u64 = 22;
+const ZONING_SEED: u64 = 2;
 
 /// The player owes a favour to a member of the town's body: the favour arc
 /// (a matter) is raised.

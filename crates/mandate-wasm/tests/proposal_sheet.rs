@@ -94,9 +94,9 @@ fn world() -> (u64, Engine, FamilyInstanceId) {
             // An option the player can still choose that costs otherwise,
             // and a bill the budget pays for (the room line).
             let varied = fam.axes.iter().any(|a| {
-                a.options.iter().any(|o| {
-                    !o.chosen && o.available && o.est_annual_cost != v.est_annual_cost
-                })
+                a.options
+                    .iter()
+                    .any(|o| !o.chosen && o.available && o.est_annual_cost != v.est_annual_cost)
             });
             let room = v.impact.as_ref().is_some_and(|i| i.cost.room.is_some());
             if fam.axes.len() >= 2

@@ -12,133 +12,133 @@
     },
     {
      "id": 195,
-     "name": "Orchardrow",
+     "name": "Cross Quarter",
      "kind": "waterfront"
     },
     {
      "id": 196,
-     "name": "Bridgevale",
+     "name": "Orchardrow",
      "kind": "industrial"
     },
     {
      "id": 197,
-     "name": "Cross Quarter",
+     "name": "Queensheath",
      "kind": "rural"
     },
     {
      "id": 198,
-     "name": "Queensheath",
-     "kind": "suburb"
-    },
-    {
-     "id": 199,
      "name": "Eastvale",
      "kind": "suburb"
     },
     {
-     "id": 200,
+     "id": 199,
      "name": "Castle Green",
+     "kind": "suburb"
+    },
+    {
+     "id": 200,
+     "name": "Old Green",
      "kind": "rural"
     },
     {
      "id": 201,
-     "name": "Old Green",
+     "name": "Hillvale",
      "kind": "suburb"
     }
    ],
    "places": [
     {
-     "id": 240,
+     "id": 238,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 241,
+     "id": 239,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 242,
+     "id": 240,
      "kind": "party_office",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 243,
+     "id": 241,
      "kind": "diner",
      "name": "Vera's",
      "neighborhood": 194
     },
     {
-     "id": 244,
+     "id": 242,
      "kind": "market",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 246,
+     "id": 244,
      "kind": "clinic",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 248,
+     "id": 246,
      "kind": "park",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 249,
+     "id": 247,
      "kind": "news_office",
      "name": "The Larkobridge Chronicle",
      "neighborhood": 194
     },
     {
-     "id": 250,
+     "id": 248,
      "kind": "business_association",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 253,
+     "id": 251,
      "kind": "port",
      "name": "",
      "neighborhood": 195
     },
     {
-     "id": 251,
+     "id": 249,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 252,
+     "id": 250,
      "kind": "factory",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 254,
+     "id": 252,
      "kind": "mine",
      "name": "",
      "neighborhood": 197
     },
     {
-     "id": 245,
+     "id": 243,
      "kind": "school",
      "name": "",
      "neighborhood": 198
     },
     {
-     "id": 247,
+     "id": 245,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 198
     }
    ],
-   "home": 196,
+   "home": 198,
    "location": {
     "type": "home"
    }
@@ -149,13 +149,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 139924,
+   "baseline_population": 148421,
    "neighborhoods": [
     {
      "id": 194,
      "name": "Larkobridge",
      "kind": "core",
-     "baseline_population": 24036,
+     "baseline_population": 31933,
      "adjacent": [
       195,
       196,
@@ -167,9 +167,9 @@
     },
     {
      "id": 195,
-     "name": "Orchardrow",
+     "name": "Cross Quarter",
      "kind": "waterfront",
-     "baseline_population": 13175,
+     "baseline_population": 18503,
      "adjacent": [
       194,
       196,
@@ -178,9 +178,9 @@
     },
     {
      "id": 196,
-     "name": "Bridgevale",
+     "name": "Orchardrow",
      "kind": "industrial",
-     "baseline_population": 8779,
+     "baseline_population": 11674,
      "adjacent": [
       194,
       195,
@@ -189,9 +189,9 @@
     },
     {
      "id": 197,
-     "name": "Cross Quarter",
+     "name": "Queensheath",
      "kind": "rural",
-     "baseline_population": 9638,
+     "baseline_population": 7456,
      "adjacent": [
       194,
       196,
@@ -200,9 +200,9 @@
     },
     {
      "id": 198,
-     "name": "Queensheath",
+     "name": "Eastvale",
      "kind": "suburb",
-     "baseline_population": 24980,
+     "baseline_population": 26075,
      "adjacent": [
       194,
       197,
@@ -211,9 +211,9 @@
     },
     {
      "id": 199,
-     "name": "Eastvale",
+     "name": "Castle Green",
      "kind": "suburb",
-     "baseline_population": 18523,
+     "baseline_population": 15891,
      "adjacent": [
       194,
       198,
@@ -222,9 +222,9 @@
     },
     {
      "id": 200,
-     "name": "Castle Green",
+     "name": "Old Green",
      "kind": "rural",
-     "baseline_population": 11124,
+     "baseline_population": 11792,
      "adjacent": [
       194,
       199,
@@ -233,9 +233,9 @@
     },
     {
      "id": 201,
-     "name": "Old Green",
+     "name": "Hillvale",
      "kind": "suburb",
-     "baseline_population": 29669,
+     "baseline_population": 25097,
      "adjacent": [
       195,
       200
@@ -244,91 +244,91 @@
    ],
    "places": [
     {
-     "id": 240,
+     "id": 238,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 241,
+     "id": 239,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 242,
+     "id": 240,
      "kind": "party_office",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 243,
+     "id": 241,
      "kind": "diner",
      "name": "Vera's",
      "neighborhood": 194
     },
     {
-     "id": 244,
+     "id": 242,
      "kind": "market",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 246,
+     "id": 244,
      "kind": "clinic",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 248,
+     "id": 246,
      "kind": "park",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 249,
+     "id": 247,
      "kind": "news_office",
      "name": "The Larkobridge Chronicle",
      "neighborhood": 194
     },
     {
-     "id": 250,
+     "id": 248,
      "kind": "business_association",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 253,
+     "id": 251,
      "kind": "port",
      "name": "",
      "neighborhood": 195
     },
     {
-     "id": 251,
+     "id": 249,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 252,
+     "id": 250,
      "kind": "factory",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 254,
+     "id": 252,
      "kind": "mine",
      "name": "",
      "neighborhood": 197
     },
     {
-     "id": 245,
+     "id": 243,
      "kind": "school",
      "name": "",
      "neighborhood": 198
     },
     {
-     "id": 247,
+     "id": 245,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 198
@@ -338,42 +338,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 2052
+     "jobs": 2382
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 2219
+     "jobs": 2024
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 11333
+     "jobs": 11248
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1323
+     "jobs": 4084
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 18600
+     "jobs": 19055
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 2596
+     "jobs": 2725
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 7427
+     "jobs": 7240
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 18350
+     "jobs": 20939
     }
    ],
    "river": null,
@@ -440,40 +440,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.06,
-   "unemployment": 0.05,
+   "vacancy": 0.04,
+   "unemployment": 0.03,
    "hoods": [
     {
      "id": 194,
-     "population": 24000
+     "population": 31900
     },
     {
      "id": 195,
-     "population": 13200
-    },
-    {
-     "id": 196,
-     "population": 8800
-    },
-    {
-     "id": 197,
-     "population": 9600
-    },
-    {
-     "id": 198,
-     "population": 25000
-    },
-    {
-     "id": 199,
      "population": 18500
     },
     {
+     "id": 196,
+     "population": 11700
+    },
+    {
+     "id": 197,
+     "population": 7500
+    },
+    {
+     "id": 198,
+     "population": 26100
+    },
+    {
+     "id": 199,
+     "population": 15900
+    },
+    {
      "id": 200,
-     "population": 11100
+     "population": 11800
     },
     {
      "id": 201,
-     "population": 29700
+     "population": 25100
     }
    ]
   }
@@ -715,6 +715,24 @@
      "kind": "executive_residence",
      "name": "",
      "neighborhood": 2
+    },
+    {
+     "id": 814,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
+    },
+    {
+     "id": 815,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
+    },
+    {
+     "id": 816,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
     }
    ],
    "home": null,
@@ -729,13 +747,13 @@
    "class": "metro",
    "regional_capital": true,
    "national_capital": true,
-   "baseline_population": 3128293,
+   "baseline_population": 3167056,
    "neighborhoods": [
     {
      "id": 0,
      "name": "Fenoport",
      "kind": "core",
-     "baseline_population": 181933,
+     "baseline_population": 187434,
      "adjacent": [
       1,
       2,
@@ -749,7 +767,7 @@
      "id": 1,
      "name": "Uppertown",
      "kind": "industrial",
-     "baseline_population": 51822,
+     "baseline_population": 53067,
      "adjacent": [
       0,
       2,
@@ -760,7 +778,7 @@
      "id": 2,
      "name": "Park Cross",
      "kind": "inner",
-     "baseline_population": 175795,
+     "baseline_population": 180928,
      "adjacent": [
       0,
       1,
@@ -771,7 +789,7 @@
      "id": 3,
      "name": "East Hill",
      "kind": "inner",
-     "baseline_population": 149260,
+     "baseline_population": 153771,
      "adjacent": [
       0,
       2,
@@ -782,7 +800,7 @@
      "id": 4,
      "name": "Westgate",
      "kind": "inner",
-     "baseline_population": 141759,
+     "baseline_population": 146075,
      "adjacent": [
       0,
       3,
@@ -793,7 +811,7 @@
      "id": 5,
      "name": "Lowerlands",
      "kind": "inner",
-     "baseline_population": 179878,
+     "baseline_population": 185063,
      "adjacent": [
       0,
       4,
@@ -804,7 +822,7 @@
      "id": 6,
      "name": "East Cross",
      "kind": "inner",
-     "baseline_population": 158152,
+     "baseline_population": 162844,
      "adjacent": [
       0,
       5,
@@ -815,7 +833,7 @@
      "id": 7,
      "name": "Foundrytown",
      "kind": "inner",
-     "baseline_population": 132351,
+     "baseline_population": 136457,
      "adjacent": [
       6,
       8
@@ -825,7 +843,7 @@
      "id": 8,
      "name": "Kings Hill",
      "kind": "inner",
-     "baseline_population": 140445,
+     "baseline_population": 144741,
      "adjacent": [
       7,
       9
@@ -835,7 +853,7 @@
      "id": 9,
      "name": "Upperrow",
      "kind": "inner",
-     "baseline_population": 192285,
+     "baseline_population": 197843,
      "adjacent": [
       8,
       10
@@ -845,7 +863,7 @@
      "id": 10,
      "name": "Abbeygate",
      "kind": "inner",
-     "baseline_population": 191451,
+     "baseline_population": 196951,
      "adjacent": [
       9,
       11
@@ -855,7 +873,7 @@
      "id": 11,
      "name": "Wharfvale",
      "kind": "suburb",
-     "baseline_population": 125076,
+     "baseline_population": 125678,
      "adjacent": [
       10,
       12
@@ -865,7 +883,7 @@
      "id": 12,
      "name": "South Quarter",
      "kind": "suburb",
-     "baseline_population": 110780,
+     "baseline_population": 111370,
      "adjacent": [
       11,
       13
@@ -875,7 +893,7 @@
      "id": 13,
      "name": "Abbey Quarter",
      "kind": "suburb",
-     "baseline_population": 164255,
+     "baseline_population": 164785,
      "adjacent": [
       12,
       14
@@ -885,7 +903,7 @@
      "id": 14,
      "name": "Queensvale",
      "kind": "suburb",
-     "baseline_population": 156832,
+     "baseline_population": 157428,
      "adjacent": [
       13,
       15
@@ -895,7 +913,7 @@
      "id": 15,
      "name": "Queenstown",
      "kind": "suburb",
-     "baseline_population": 167318,
+     "baseline_population": 167840,
      "adjacent": [
       14,
       16
@@ -905,7 +923,7 @@
      "id": 16,
      "name": "Newheath",
      "kind": "suburb",
-     "baseline_population": 125902,
+     "baseline_population": 126537,
      "adjacent": [
       15,
       17
@@ -915,7 +933,7 @@
      "id": 17,
      "name": "Hill Cross",
      "kind": "suburb",
-     "baseline_population": 93709,
+     "baseline_population": 94338,
      "adjacent": [
       16,
       18
@@ -925,7 +943,7 @@
      "id": 18,
      "name": "Kingslands",
      "kind": "suburb",
-     "baseline_population": 95329,
+     "baseline_population": 95985,
      "adjacent": [
       17,
       19
@@ -935,7 +953,7 @@
      "id": 19,
      "name": "Greentown",
      "kind": "suburb",
-     "baseline_population": 93188,
+     "baseline_population": 93798,
      "adjacent": [
       18,
       20
@@ -945,7 +963,7 @@
      "id": 20,
      "name": "Churchtown",
      "kind": "suburb",
-     "baseline_population": 129083,
+     "baseline_population": 129708,
      "adjacent": [
       19,
       21
@@ -955,7 +973,7 @@
      "id": 21,
      "name": "Quarryend",
      "kind": "suburb",
-     "baseline_population": 171690,
+     "baseline_population": 154415,
      "adjacent": [
       1,
       20
@@ -1082,48 +1100,66 @@
      "kind": "executive_residence",
      "name": "",
      "neighborhood": 2
+    },
+    {
+     "id": 814,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
+    },
+    {
+     "id": 815,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
+    },
+    {
+     "id": 816,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 1
     }
    ],
    "baseline_sectors": [
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 3885
+     "jobs": 4136
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 4232
+     "jobs": 4021
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 191076
+     "jobs": 178798
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 17387
+     "jobs": 59673
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 264990
+     "jobs": 257455
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 26433
+     "jobs": 25814
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 490608
+     "jobs": 479113
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 418226
+     "jobs": 445755
     }
    ],
    "river": {
@@ -1230,95 +1266,95 @@
   },
   "state": {
    "vacancy": 0.04,
-   "unemployment": 0.06,
+   "unemployment": 0.05,
    "hoods": [
     {
      "id": 0,
-     "population": 181900
+     "population": 187400
     },
     {
      "id": 1,
-     "population": 51800
+     "population": 53100
     },
     {
      "id": 2,
-     "population": 175800
+     "population": 180900
     },
     {
      "id": 3,
-     "population": 149300
+     "population": 153800
     },
     {
      "id": 4,
-     "population": 141800
+     "population": 146100
     },
     {
      "id": 5,
-     "population": 179900
+     "population": 185100
     },
     {
      "id": 6,
-     "population": 158200
+     "population": 162800
     },
     {
      "id": 7,
-     "population": 132400
+     "population": 136500
     },
     {
      "id": 8,
-     "population": 140400
+     "population": 144700
     },
     {
      "id": 9,
-     "population": 192300
+     "population": 197800
     },
     {
      "id": 10,
-     "population": 191500
+     "population": 197000
     },
     {
      "id": 11,
-     "population": 125100
+     "population": 125700
     },
     {
      "id": 12,
-     "population": 110800
+     "population": 111400
     },
     {
      "id": 13,
-     "population": 164300
+     "population": 164800
     },
     {
      "id": 14,
-     "population": 156800
+     "population": 157400
     },
     {
      "id": 15,
-     "population": 167300
+     "population": 167800
     },
     {
      "id": 16,
-     "population": 125900
+     "population": 126500
     },
     {
      "id": 17,
-     "population": 93700
+     "population": 94300
     },
     {
      "id": 18,
-     "population": 95300
+     "population": 96000
     },
     {
      "id": 19,
-     "population": 93200
+     "population": 93800
     },
     {
      "id": 20,
-     "population": 129100
+     "population": 129700
     },
     {
      "id": 21,
-     "population": 171700
+     "population": 154400
     }
    ]
   }
@@ -1352,73 +1388,73 @@
    ],
    "places": [
     {
-     "id": 766,
+     "id": 764,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 767,
+     "id": 765,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 768,
+     "id": 766,
      "kind": "party_office",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 769,
+     "id": 767,
      "kind": "diner",
      "name": "Dagny's",
      "neighborhood": 387
     },
     {
-     "id": 770,
+     "id": 768,
      "kind": "market",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 771,
+     "id": 769,
      "kind": "school",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 772,
+     "id": 770,
      "kind": "clinic",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 773,
+     "id": 771,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 774,
+     "id": 772,
      "kind": "park",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 775,
+     "id": 773,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 388
     },
     {
-     "id": 776,
+     "id": 774,
      "kind": "factory",
      "name": "",
      "neighborhood": 388
     },
     {
-     "id": 777,
+     "id": 775,
      "kind": "mine",
      "name": "",
      "neighborhood": 389
@@ -1436,13 +1472,13 @@
    "class": "rural",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 32465,
+   "baseline_population": 34206,
    "neighborhoods": [
     {
      "id": 387,
      "name": "Marford",
      "kind": "core",
-     "baseline_population": 13393,
+     "baseline_population": 15046,
      "adjacent": [
       388,
       389,
@@ -1453,7 +1489,7 @@
      "id": 388,
      "name": "Quarryend",
      "kind": "industrial",
-     "baseline_population": 8414,
+     "baseline_population": 9481,
      "adjacent": [
       387,
       389,
@@ -1464,7 +1500,7 @@
      "id": 389,
      "name": "Westlands",
      "kind": "rural",
-     "baseline_population": 3563,
+     "baseline_population": 4570,
      "adjacent": [
       387,
       388,
@@ -1475,7 +1511,7 @@
      "id": 390,
      "name": "Millrow",
      "kind": "rural",
-     "baseline_population": 7095,
+     "baseline_population": 5109,
      "adjacent": [
       387,
       388,
@@ -1485,73 +1521,73 @@
    ],
    "places": [
     {
-     "id": 766,
+     "id": 764,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 767,
+     "id": 765,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 768,
+     "id": 766,
      "kind": "party_office",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 769,
+     "id": 767,
      "kind": "diner",
      "name": "Dagny's",
      "neighborhood": 387
     },
     {
-     "id": 770,
+     "id": 768,
      "kind": "market",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 771,
+     "id": 769,
      "kind": "school",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 772,
+     "id": 770,
      "kind": "clinic",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 773,
+     "id": 771,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 774,
+     "id": 772,
      "kind": "park",
      "name": "",
      "neighborhood": 387
     },
     {
-     "id": 775,
+     "id": 773,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 388
     },
     {
-     "id": 776,
+     "id": 774,
      "kind": "factory",
      "name": "",
      "neighborhood": 388
     },
     {
-     "id": 777,
+     "id": 775,
      "kind": "mine",
      "name": "",
      "neighborhood": 389
@@ -1561,27 +1597,27 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 975
+     "jobs": 1136
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 670
+     "jobs": 373
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 2138
+     "jobs": 1663
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 363
+     "jobs": 1314
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 3821
+     "jobs": 4655
     },
     {
      "sector": "sector.tourism",
@@ -1591,12 +1627,12 @@
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 1109
+     "jobs": 1069
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 4825
+     "jobs": 5241
     }
    ],
    "river": {
@@ -1713,24 +1749,24 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.13,
-   "unemployment": 0.1,
+   "vacancy": 0.05,
+   "unemployment": 0.05,
    "hoods": [
     {
      "id": 387,
-     "population": 13400
+     "population": 15000
     },
     {
      "id": 388,
-     "population": 8400
+     "population": 9500
     },
     {
      "id": 389,
-     "population": 3600
+     "population": 4600
     },
     {
      "id": 390,
-     "population": 7100
+     "population": 5100
     }
    ]
   }
@@ -1748,115 +1784,121 @@
     },
     {
      "id": 176,
-     "name": "Crossside",
-     "kind": "suburb"
-    },
-    {
-     "id": 177,
      "name": "Harbourheath",
      "kind": "suburb"
     },
     {
-     "id": 178,
+     "id": 177,
      "name": "Orchardlands",
+     "kind": "suburb"
+    },
+    {
+     "id": 178,
+     "name": "Greenrow",
      "kind": "rural"
     },
     {
      "id": 179,
-     "name": "Greenrow",
-     "kind": "suburb"
-    },
-    {
-     "id": 180,
      "name": "Newside",
      "kind": "suburb"
     },
     {
-     "id": 181,
+     "id": 180,
      "name": "Marketgate",
+     "kind": "suburb"
+    },
+    {
+     "id": 181,
+     "name": "Southvale",
      "kind": "rural"
     },
     {
      "id": 182,
-     "name": "Southvale",
+     "name": "Church Quarter",
      "kind": "suburb"
     }
    ],
    "places": [
     {
-     "id": 215,
+     "id": 214,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 216,
+     "id": 215,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 217,
+     "id": 216,
      "kind": "party_office",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 218,
+     "id": 217,
      "kind": "diner",
-     "name": "Sunniva's",
+     "name": "Mirela's",
      "neighborhood": 175
     },
     {
-     "id": 219,
+     "id": 218,
      "kind": "market",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 221,
+     "id": 220,
      "kind": "clinic",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 223,
+     "id": 222,
      "kind": "park",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 224,
+     "id": 223,
      "kind": "news_office",
-     "name": "The Strathowick Herald",
+     "name": "The Strathowick Gazette",
      "neighborhood": 175
     },
     {
-     "id": 225,
+     "id": 224,
      "kind": "business_association",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 226,
+     "id": 225,
      "kind": "regional_assembly",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 220,
+     "id": 219,
      "kind": "school",
      "name": "",
      "neighborhood": 176
     },
     {
-     "id": 222,
+     "id": 221,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 176
+    },
+    {
+     "id": 810,
+     "kind": "mine",
+     "name": "",
+     "neighborhood": 178
     }
    ],
-   "home": 182,
+   "home": 177,
    "location": {
     "type": "home"
    }
@@ -1867,13 +1909,13 @@
    "class": "town",
    "regional_capital": true,
    "national_capital": false,
-   "baseline_population": 130453,
+   "baseline_population": 154675,
    "neighborhoods": [
     {
      "id": 175,
      "name": "Strathowick",
      "kind": "core",
-     "baseline_population": 16212,
+     "baseline_population": 25435,
      "adjacent": [
       176,
       177,
@@ -1885,9 +1927,9 @@
     },
     {
      "id": 176,
-     "name": "Crossside",
+     "name": "Harbourheath",
      "kind": "suburb",
-     "baseline_population": 22027,
+     "baseline_population": 17907,
      "adjacent": [
       175,
       177,
@@ -1896,9 +1938,9 @@
     },
     {
      "id": 177,
-     "name": "Harbourheath",
+     "name": "Orchardlands",
      "kind": "suburb",
-     "baseline_population": 22401,
+     "baseline_population": 20466,
      "adjacent": [
       175,
       176,
@@ -1907,9 +1949,9 @@
     },
     {
      "id": 178,
-     "name": "Orchardlands",
+     "name": "Greenrow",
      "kind": "rural",
-     "baseline_population": 7502,
+     "baseline_population": 11121,
      "adjacent": [
       175,
       177,
@@ -1918,9 +1960,9 @@
     },
     {
      "id": 179,
-     "name": "Greenrow",
+     "name": "Newside",
      "kind": "suburb",
-     "baseline_population": 14527,
+     "baseline_population": 20993,
      "adjacent": [
       175,
       178,
@@ -1929,9 +1971,9 @@
     },
     {
      "id": 180,
-     "name": "Newside",
+     "name": "Marketgate",
      "kind": "suburb",
-     "baseline_population": 16630,
+     "baseline_population": 19898,
      "adjacent": [
       175,
       179,
@@ -1940,9 +1982,9 @@
     },
     {
      "id": 181,
-     "name": "Marketgate",
+     "name": "Southvale",
      "kind": "rural",
-     "baseline_population": 8392,
+     "baseline_population": 10670,
      "adjacent": [
       175,
       180,
@@ -1951,9 +1993,9 @@
     },
     {
      "id": 182,
-     "name": "Southvale",
+     "name": "Church Quarter",
      "kind": "suburb",
-     "baseline_population": 22762,
+     "baseline_population": 28185,
      "adjacent": [
       176,
       181
@@ -1962,118 +2004,124 @@
    ],
    "places": [
     {
-     "id": 215,
+     "id": 214,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 216,
+     "id": 215,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 217,
+     "id": 216,
      "kind": "party_office",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 218,
+     "id": 217,
      "kind": "diner",
-     "name": "Sunniva's",
+     "name": "Mirela's",
      "neighborhood": 175
     },
     {
-     "id": 219,
+     "id": 218,
      "kind": "market",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 221,
+     "id": 220,
      "kind": "clinic",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 223,
+     "id": 222,
      "kind": "park",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 224,
+     "id": 223,
      "kind": "news_office",
-     "name": "The Strathowick Herald",
+     "name": "The Strathowick Gazette",
      "neighborhood": 175
     },
     {
-     "id": 225,
+     "id": 224,
      "kind": "business_association",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 226,
+     "id": 225,
      "kind": "regional_assembly",
      "name": "",
      "neighborhood": 175
     },
     {
-     "id": 220,
+     "id": 219,
      "kind": "school",
      "name": "",
      "neighborhood": 176
     },
     {
-     "id": 222,
+     "id": 221,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 176
+    },
+    {
+     "id": 810,
+     "kind": "mine",
+     "name": "",
+     "neighborhood": 178
     }
    ],
    "baseline_sectors": [
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 1976
+     "jobs": 1959
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 1170
+     "jobs": 1182
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 4453
+     "jobs": 4545
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1216
+     "jobs": 3824
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 15135
+     "jobs": 20907
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1341
+     "jobs": 1230
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 9259
+     "jobs": 8391
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 19760
+     "jobs": 28181
     }
    ],
    "river": {
@@ -2158,40 +2206,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.12,
-   "unemployment": 0.1,
+   "vacancy": 0.06,
+   "unemployment": 0.07,
    "hoods": [
     {
      "id": 175,
-     "population": 16200
+     "population": 25400
     },
     {
      "id": 176,
-     "population": 22000
+     "population": 17900
     },
     {
      "id": 177,
-     "population": 22400
+     "population": 20500
     },
     {
      "id": 178,
-     "population": 7500
+     "population": 11100
     },
     {
      "id": 179,
-     "population": 14500
+     "population": 21000
     },
     {
      "id": 180,
-     "population": 16600
+     "population": 19900
     },
     {
      "id": 181,
-     "population": 8400
+     "population": 10700
     },
     {
      "id": 182,
-     "population": 22800
+     "population": 28200
     }
    ]
   }
@@ -2209,37 +2257,37 @@
     },
     {
      "id": 177,
-     "name": "Hill Quarter",
+     "name": "Westfield",
      "kind": "industrial"
     },
     {
      "id": 178,
-     "name": "Westfield",
+     "name": "Abbeygate",
      "kind": "suburb"
     },
     {
      "id": 179,
-     "name": "Abbeygate",
+     "name": "Station Cross",
      "kind": "rural"
     },
     {
      "id": 180,
-     "name": "Station Cross",
-     "kind": "suburb"
-    },
-    {
-     "id": 181,
      "name": "Harbourvale",
      "kind": "suburb"
     },
     {
-     "id": 182,
+     "id": 181,
      "name": "Queens Quarter",
+     "kind": "suburb"
+    },
+    {
+     "id": 182,
+     "name": "Lowertown",
      "kind": "rural"
     },
     {
      "id": 183,
-     "name": "Lowertown",
+     "name": "Foundrytown",
      "kind": "suburb"
     }
    ],
@@ -2265,7 +2313,7 @@
     {
      "id": 220,
      "kind": "diner",
-     "name": "Valen's",
+     "name": "Tess's",
      "neighborhood": 176
     },
     {
@@ -2289,7 +2337,7 @@
     {
      "id": 226,
      "kind": "news_office",
-     "name": "The Hollindale Ledger",
+     "name": "The Hollindale Herald",
      "neighborhood": 176
     },
     {
@@ -2329,7 +2377,7 @@
      "neighborhood": 179
     }
    ],
-   "home": 181,
+   "home": 176,
    "location": {
     "type": "home"
    }
@@ -2340,13 +2388,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 137672,
+   "baseline_population": 156474,
    "neighborhoods": [
     {
      "id": 176,
      "name": "Hollindale",
      "kind": "core",
-     "baseline_population": 15582,
+     "baseline_population": 19826,
      "adjacent": [
       177,
       178,
@@ -2358,9 +2406,9 @@
     },
     {
      "id": 177,
-     "name": "Hill Quarter",
+     "name": "Westfield",
      "kind": "industrial",
-     "baseline_population": 8759,
+     "baseline_population": 9562,
      "adjacent": [
       176,
       178,
@@ -2369,9 +2417,9 @@
     },
     {
      "id": 178,
-     "name": "Westfield",
+     "name": "Abbeygate",
      "kind": "suburb",
-     "baseline_population": 25288,
+     "baseline_population": 29024,
      "adjacent": [
       176,
       177,
@@ -2380,9 +2428,9 @@
     },
     {
      "id": 179,
-     "name": "Abbeygate",
+     "name": "Station Cross",
      "kind": "rural",
-     "baseline_population": 6096,
+     "baseline_population": 11830,
      "adjacent": [
       176,
       178,
@@ -2391,9 +2439,9 @@
     },
     {
      "id": 180,
-     "name": "Station Cross",
+     "name": "Harbourvale",
      "kind": "suburb",
-     "baseline_population": 14769,
+     "baseline_population": 30043,
      "adjacent": [
       176,
       179,
@@ -2402,9 +2450,9 @@
     },
     {
      "id": 181,
-     "name": "Harbourvale",
+     "name": "Queens Quarter",
      "kind": "suburb",
-     "baseline_population": 25436,
+     "baseline_population": 26680,
      "adjacent": [
       176,
       180,
@@ -2413,9 +2461,9 @@
     },
     {
      "id": 182,
-     "name": "Queens Quarter",
+     "name": "Lowertown",
      "kind": "rural",
-     "baseline_population": 9638,
+     "baseline_population": 12265,
      "adjacent": [
       176,
       181,
@@ -2424,9 +2472,9 @@
     },
     {
      "id": 183,
-     "name": "Lowertown",
+     "name": "Foundrytown",
      "kind": "suburb",
-     "baseline_population": 32104,
+     "baseline_population": 17244,
      "adjacent": [
       177,
       182
@@ -2455,7 +2503,7 @@
     {
      "id": 220,
      "kind": "diner",
-     "name": "Valen's",
+     "name": "Tess's",
      "neighborhood": 176
     },
     {
@@ -2479,7 +2527,7 @@
     {
      "id": 226,
      "kind": "news_office",
-     "name": "The Hollindale Ledger",
+     "name": "The Hollindale Herald",
      "neighborhood": 176
     },
     {
@@ -2523,42 +2571,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 2272
+     "jobs": 2383
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 2131
+     "jobs": 2222
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 12943
+     "jobs": 11335
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1130
+     "jobs": 4489
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 14872
+     "jobs": 17075
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1866
+     "jobs": 1844
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 8985
+     "jobs": 8894
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 14932
+     "jobs": 20359
     }
    ],
    "river": {
@@ -2661,40 +2709,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.12,
-   "unemployment": 0.08,
+   "vacancy": 0.04,
+   "unemployment": 0.09,
    "hoods": [
     {
      "id": 176,
-     "population": 15600
+     "population": 19800
     },
     {
      "id": 177,
-     "population": 8800
-    },
-    {
-     "id": 178,
-     "population": 25300
-    },
-    {
-     "id": 179,
-     "population": 6100
-    },
-    {
-     "id": 180,
-     "population": 14800
-    },
-    {
-     "id": 181,
-     "population": 25400
-    },
-    {
-     "id": 182,
      "population": 9600
     },
     {
+     "id": 178,
+     "population": 29000
+    },
+    {
+     "id": 179,
+     "population": 11800
+    },
+    {
+     "id": 180,
+     "population": 30000
+    },
+    {
+     "id": 181,
+     "population": 26700
+    },
+    {
+     "id": 182,
+     "population": 12300
+    },
+    {
      "id": 183,
-     "population": 32100
+     "population": 17200
     }
    ]
   }
@@ -2712,127 +2760,127 @@
     },
     {
      "id": 195,
-     "name": "Westlands",
+     "name": "Station Cross",
      "kind": "waterfront"
     },
     {
      "id": 196,
-     "name": "Abbeyfield",
+     "name": "Markettown",
      "kind": "industrial"
     },
     {
      "id": 197,
-     "name": "Station Cross",
+     "name": "Westgate",
      "kind": "rural"
     },
     {
      "id": 198,
-     "name": "Markettown",
+     "name": "Hillwood",
      "kind": "suburb"
     },
     {
      "id": 199,
-     "name": "Westgate",
+     "name": "Orchardwood",
      "kind": "suburb"
     },
     {
      "id": 200,
-     "name": "Hillwood",
+     "name": "Wharfside",
      "kind": "rural"
     },
     {
      "id": 201,
-     "name": "Orchardwood",
+     "name": "Bridgeside",
      "kind": "suburb"
     }
    ],
    "places": [
     {
-     "id": 239,
+     "id": 244,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 240,
+     "id": 245,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 241,
+     "id": 246,
      "kind": "party_office",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 242,
+     "id": 247,
      "kind": "diner",
-     "name": "Thea's",
+     "name": "Wilma's",
      "neighborhood": 194
     },
     {
-     "id": 243,
+     "id": 248,
      "kind": "market",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 245,
+     "id": 250,
      "kind": "clinic",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 247,
+     "id": 252,
      "kind": "park",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 248,
+     "id": 253,
      "kind": "news_office",
-     "name": "The Hollinerton Courier",
+     "name": "The Hollinerton Post",
      "neighborhood": 194
     },
     {
-     "id": 249,
+     "id": 254,
      "kind": "business_association",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 250,
+     "id": 255,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 251,
+     "id": 256,
      "kind": "factory",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 252,
+     "id": 257,
      "kind": "mine",
      "name": "",
      "neighborhood": 197
     },
     {
-     "id": 244,
+     "id": 249,
      "kind": "school",
      "name": "",
      "neighborhood": 198
     },
     {
-     "id": 246,
+     "id": 251,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 198
     }
    ],
-   "home": 201,
+   "home": 194,
    "location": {
     "type": "home"
    }
@@ -2843,13 +2891,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 139429,
+   "baseline_population": 155422,
    "neighborhoods": [
     {
      "id": 194,
      "name": "Hollinerton",
      "kind": "core",
-     "baseline_population": 28781,
+     "baseline_population": 28257,
      "adjacent": [
       195,
       196,
@@ -2861,9 +2909,9 @@
     },
     {
      "id": 195,
-     "name": "Westlands",
+     "name": "Station Cross",
      "kind": "waterfront",
-     "baseline_population": 14880,
+     "baseline_population": 18630,
      "adjacent": [
       194,
       196,
@@ -2872,9 +2920,9 @@
     },
     {
      "id": 196,
-     "name": "Abbeyfield",
+     "name": "Markettown",
      "kind": "industrial",
-     "baseline_population": 11288,
+     "baseline_population": 16364,
      "adjacent": [
       194,
       195,
@@ -2883,9 +2931,9 @@
     },
     {
      "id": 197,
-     "name": "Station Cross",
+     "name": "Westgate",
      "kind": "rural",
-     "baseline_population": 7113,
+     "baseline_population": 9838,
      "adjacent": [
       194,
       196,
@@ -2894,9 +2942,9 @@
     },
     {
      "id": 198,
-     "name": "Markettown",
+     "name": "Hillwood",
      "kind": "suburb",
-     "baseline_population": 25065,
+     "baseline_population": 23576,
      "adjacent": [
       194,
       197,
@@ -2905,9 +2953,9 @@
     },
     {
      "id": 199,
-     "name": "Westgate",
+     "name": "Orchardwood",
      "kind": "suburb",
-     "baseline_population": 20255,
+     "baseline_population": 20070,
      "adjacent": [
       194,
       198,
@@ -2916,9 +2964,9 @@
     },
     {
      "id": 200,
-     "name": "Hillwood",
+     "name": "Wharfside",
      "kind": "rural",
-     "baseline_population": 7719,
+     "baseline_population": 14214,
      "adjacent": [
       194,
       199,
@@ -2927,9 +2975,9 @@
     },
     {
      "id": 201,
-     "name": "Orchardwood",
+     "name": "Bridgeside",
      "kind": "suburb",
-     "baseline_population": 24328,
+     "baseline_population": 24473,
      "adjacent": [
       195,
       200
@@ -2938,85 +2986,85 @@
    ],
    "places": [
     {
-     "id": 239,
+     "id": 244,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 240,
+     "id": 245,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 241,
+     "id": 246,
      "kind": "party_office",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 242,
+     "id": 247,
      "kind": "diner",
-     "name": "Thea's",
+     "name": "Wilma's",
      "neighborhood": 194
     },
     {
-     "id": 243,
+     "id": 248,
      "kind": "market",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 245,
+     "id": 250,
      "kind": "clinic",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 247,
+     "id": 252,
      "kind": "park",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 248,
+     "id": 253,
      "kind": "news_office",
-     "name": "The Hollinerton Courier",
+     "name": "The Hollinerton Post",
      "neighborhood": 194
     },
     {
-     "id": 249,
+     "id": 254,
      "kind": "business_association",
      "name": "",
      "neighborhood": 194
     },
     {
-     "id": 250,
+     "id": 255,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 251,
+     "id": 256,
      "kind": "factory",
      "name": "",
      "neighborhood": 196
     },
     {
-     "id": 252,
+     "id": 257,
      "kind": "mine",
      "name": "",
      "neighborhood": 197
     },
     {
-     "id": 244,
+     "id": 249,
      "kind": "school",
      "name": "",
      "neighborhood": 198
     },
     {
-     "id": 246,
+     "id": 251,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 198
@@ -3026,42 +3074,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 1354
+     "jobs": 1361
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 2321
+     "jobs": 2263
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 12161
+     "jobs": 11532
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1141
+     "jobs": 5535
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 15304
+     "jobs": 18363
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 4422
+     "jobs": 4188
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 8705
+     "jobs": 7953
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 15862
+     "jobs": 19962
     }
    ],
    "river": null,
@@ -3149,40 +3197,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.07,
-   "unemployment": 0.07,
+   "vacancy": 0.05,
+   "unemployment": 0.06,
    "hoods": [
     {
      "id": 194,
-     "population": 28800
+     "population": 28300
     },
     {
      "id": 195,
-     "population": 14900
+     "population": 18600
     },
     {
      "id": 196,
-     "population": 11300
+     "population": 16400
     },
     {
      "id": 197,
-     "population": 7100
+     "population": 9800
     },
     {
      "id": 198,
-     "population": 25100
+     "population": 23600
     },
     {
      "id": 199,
-     "population": 20300
+     "population": 20100
     },
     {
      "id": 200,
-     "population": 7700
+     "population": 14200
     },
     {
      "id": 201,
-     "population": 24300
+     "population": 24500
     }
    ]
   }
@@ -3331,13 +3379,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 133452,
+   "baseline_population": 162388,
    "neighborhoods": [
     {
      "id": 184,
      "name": "Garbridge",
      "kind": "core",
-     "baseline_population": 20474,
+     "baseline_population": 26723,
      "adjacent": [
       185,
       186,
@@ -3351,7 +3399,7 @@
      "id": 185,
      "name": "Abbeyheath",
      "kind": "industrial",
-     "baseline_population": 9617,
+     "baseline_population": 12633,
      "adjacent": [
       184,
       186,
@@ -3362,7 +3410,7 @@
      "id": 186,
      "name": "Marketheath",
      "kind": "suburb",
-     "baseline_population": 16375,
+     "baseline_population": 20573,
      "adjacent": [
       184,
       185,
@@ -3373,7 +3421,7 @@
      "id": 187,
      "name": "Foundrygate",
      "kind": "rural",
-     "baseline_population": 9820,
+     "baseline_population": 13001,
      "adjacent": [
       184,
       186,
@@ -3384,7 +3432,7 @@
      "id": 188,
      "name": "Hilltown",
      "kind": "suburb",
-     "baseline_population": 22416,
+     "baseline_population": 27728,
      "adjacent": [
       184,
       187,
@@ -3395,7 +3443,7 @@
      "id": 189,
      "name": "Bridgewood",
      "kind": "suburb",
-     "baseline_population": 16044,
+     "baseline_population": 20049,
      "adjacent": [
       184,
       188,
@@ -3406,7 +3454,7 @@
      "id": 190,
      "name": "Orchardlands",
      "kind": "rural",
-     "baseline_population": 10449,
+     "baseline_population": 13792,
      "adjacent": [
       184,
       189,
@@ -3417,7 +3465,7 @@
      "id": 191,
      "name": "Wharfheath",
      "kind": "suburb",
-     "baseline_population": 28257,
+     "baseline_population": 27889,
      "adjacent": [
       185,
       190
@@ -3514,42 +3562,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 2761
+     "jobs": 2713
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 1899
+     "jobs": 1713
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 12109
+     "jobs": 9500
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1970
+     "jobs": 7803
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 14049
+     "jobs": 22235
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1513
+     "jobs": 1388
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 8340
+     "jobs": 7959
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 14845
+     "jobs": 22548
     }
    ],
    "river": {
@@ -3631,40 +3679,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.09,
-   "unemployment": 0.07,
+   "vacancy": 0.06,
+   "unemployment": 0.05,
    "hoods": [
     {
      "id": 184,
-     "population": 20500
+     "population": 26700
     },
     {
      "id": 185,
-     "population": 9600
+     "population": 12600
     },
     {
      "id": 186,
-     "population": 16400
+     "population": 20600
     },
     {
      "id": 187,
-     "population": 9800
+     "population": 13000
     },
     {
      "id": 188,
-     "population": 22400
+     "population": 27700
     },
     {
      "id": 189,
-     "population": 16000
+     "population": 20000
     },
     {
      "id": 190,
-     "population": 10400
+     "population": 13800
     },
     {
      "id": 191,
-     "population": 28300
+     "population": 27900
     }
    ]
   }
@@ -3906,6 +3954,12 @@
      "kind": "executive_residence",
      "name": "",
      "neighborhood": 3
+    },
+    {
+     "id": 817,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 2
     }
    ],
    "home": null,
@@ -3920,13 +3974,13 @@
    "class": "metro",
    "regional_capital": true,
    "national_capital": true,
-   "baseline_population": 3358644,
+   "baseline_population": 3429013,
    "neighborhoods": [
     {
      "id": 0,
      "name": "Belstead",
      "kind": "core",
-     "baseline_population": 140209,
+     "baseline_population": 145341,
      "adjacent": [
       1,
       2,
@@ -3940,7 +3994,7 @@
      "id": 1,
      "name": "Castleend",
      "kind": "waterfront",
-     "baseline_population": 117400,
+     "baseline_population": 122244,
      "adjacent": [
       0,
       2,
@@ -3951,7 +4005,7 @@
      "id": 2,
      "name": "Market Quarter",
      "kind": "industrial",
-     "baseline_population": 93989,
+     "baseline_population": 96345,
      "adjacent": [
       0,
       1,
@@ -3962,7 +4016,7 @@
      "id": 3,
      "name": "Parktown",
      "kind": "inner",
-     "baseline_population": 160986,
+     "baseline_population": 166585,
      "adjacent": [
       0,
       2,
@@ -3973,7 +4027,7 @@
      "id": 4,
      "name": "Church Cross",
      "kind": "inner",
-     "baseline_population": 166461,
+     "baseline_population": 172161,
      "adjacent": [
       0,
       3,
@@ -3984,7 +4038,7 @@
      "id": 5,
      "name": "Upperfield",
      "kind": "inner",
-     "baseline_population": 229196,
+     "baseline_population": 236861,
      "adjacent": [
       0,
       4,
@@ -3995,7 +4049,7 @@
      "id": 6,
      "name": "Wharfheath",
      "kind": "inner",
-     "baseline_population": 194806,
+     "baseline_population": 201414,
      "adjacent": [
       0,
       5,
@@ -4006,7 +4060,7 @@
      "id": 7,
      "name": "Marketvale",
      "kind": "inner",
-     "baseline_population": 200935,
+     "baseline_population": 207998,
      "adjacent": [
       6,
       8
@@ -4016,7 +4070,7 @@
      "id": 8,
      "name": "Wharfside",
      "kind": "inner",
-     "baseline_population": 231269,
+     "baseline_population": 238861,
      "adjacent": [
       7,
       9
@@ -4026,7 +4080,7 @@
      "id": 9,
      "name": "Stationfield",
      "kind": "inner",
-     "baseline_population": 134104,
+     "baseline_population": 139439,
      "adjacent": [
       8,
       10
@@ -4036,7 +4090,7 @@
      "id": 10,
      "name": "Marketside",
      "kind": "inner",
-     "baseline_population": 211330,
+     "baseline_population": 219640,
      "adjacent": [
       9,
       11
@@ -4046,7 +4100,7 @@
      "id": 11,
      "name": "Millvale",
      "kind": "suburb",
-     "baseline_population": 108543,
+     "baseline_population": 110121,
      "adjacent": [
       10,
       12
@@ -4056,7 +4110,7 @@
      "id": 12,
      "name": "Lowerfield",
      "kind": "suburb",
-     "baseline_population": 181593,
+     "baseline_population": 183652,
      "adjacent": [
       11,
       13
@@ -4066,7 +4120,7 @@
      "id": 13,
      "name": "Marketend",
      "kind": "suburb",
-     "baseline_population": 179980,
+     "baseline_population": 181992,
      "adjacent": [
       12,
       14
@@ -4076,7 +4130,7 @@
      "id": 14,
      "name": "Quarryheath",
      "kind": "suburb",
-     "baseline_population": 115358,
+     "baseline_population": 116970,
      "adjacent": [
       13,
       15
@@ -4086,7 +4140,7 @@
      "id": 15,
      "name": "Cross Quarter",
      "kind": "suburb",
-     "baseline_population": 135666,
+     "baseline_population": 138259,
      "adjacent": [
       14,
       16
@@ -4096,7 +4150,7 @@
      "id": 16,
      "name": "Westlands",
      "kind": "suburb",
-     "baseline_population": 118532,
+     "baseline_population": 120209,
      "adjacent": [
       15,
       17
@@ -4106,7 +4160,7 @@
      "id": 17,
      "name": "Castle Green",
      "kind": "suburb",
-     "baseline_population": 172809,
+     "baseline_population": 175509,
      "adjacent": [
       16,
       18
@@ -4116,7 +4170,7 @@
      "id": 18,
      "name": "Wharffield",
      "kind": "suburb",
-     "baseline_population": 120662,
+     "baseline_population": 122776,
      "adjacent": [
       17,
       19
@@ -4126,7 +4180,7 @@
      "id": 19,
      "name": "East Hill",
      "kind": "suburb",
-     "baseline_population": 114508,
+     "baseline_population": 116512,
      "adjacent": [
       18,
       20
@@ -4136,7 +4190,7 @@
      "id": 20,
      "name": "Southtown",
      "kind": "suburb",
-     "baseline_population": 105869,
+     "baseline_population": 107797,
      "adjacent": [
       19,
       21
@@ -4146,7 +4200,7 @@
      "id": 21,
      "name": "Quarrylands",
      "kind": "suburb",
-     "baseline_population": 124439,
+     "baseline_population": 108327,
      "adjacent": [
       1,
       20
@@ -4273,48 +4327,54 @@
      "kind": "executive_residence",
      "name": "",
      "neighborhood": 3
+    },
+    {
+     "id": 817,
+     "kind": "factory",
+     "name": "",
+     "neighborhood": 2
     }
    ],
    "baseline_sectors": [
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 4188
+     "jobs": 4239
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 4655
+     "jobs": 4394
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 189856
+     "jobs": 197736
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 19583
+     "jobs": 73557
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 282435
+     "jobs": 276576
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 41916
+     "jobs": 40595
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 522146
+     "jobs": 485472
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 469936
+     "jobs": 501520
     }
    ],
    "river": {
@@ -4431,91 +4491,91 @@
    "hoods": [
     {
      "id": 0,
-     "population": 140200
+     "population": 145300
     },
     {
      "id": 1,
-     "population": 117400
+     "population": 122200
     },
     {
      "id": 2,
-     "population": 94000
+     "population": 96300
     },
     {
      "id": 3,
-     "population": 161000
+     "population": 166600
     },
     {
      "id": 4,
-     "population": 166500
+     "population": 172200
     },
     {
      "id": 5,
-     "population": 229200
+     "population": 236900
     },
     {
      "id": 6,
-     "population": 194800
+     "population": 201400
     },
     {
      "id": 7,
-     "population": 200900
+     "population": 208000
     },
     {
      "id": 8,
-     "population": 231300
+     "population": 238900
     },
     {
      "id": 9,
-     "population": 134100
+     "population": 139400
     },
     {
      "id": 10,
-     "population": 211300
+     "population": 219600
     },
     {
      "id": 11,
-     "population": 108500
+     "population": 110100
     },
     {
      "id": 12,
-     "population": 181600
+     "population": 183700
     },
     {
      "id": 13,
-     "population": 180000
+     "population": 182000
     },
     {
      "id": 14,
-     "population": 115400
+     "population": 117000
     },
     {
      "id": 15,
-     "population": 135700
+     "population": 138300
     },
     {
      "id": 16,
-     "population": 118500
+     "population": 120200
     },
     {
      "id": 17,
-     "population": 172800
+     "population": 175500
     },
     {
      "id": 18,
-     "population": 120700
+     "population": 122800
     },
     {
      "id": 19,
-     "population": 114500
+     "population": 116500
     },
     {
      "id": 20,
-     "population": 105900
+     "population": 107800
     },
     {
      "id": 21,
-     "population": 124400
+     "population": 108300
     }
    ]
   }
@@ -4584,7 +4644,7 @@
     {
      "id": 225,
      "kind": "diner",
-     "name": "Noor's",
+     "name": "Milo's",
      "neighborhood": 184
     },
     {
@@ -4608,7 +4668,7 @@
     {
      "id": 231,
      "kind": "news_office",
-     "name": "The Strathport Post",
+     "name": "The Strathport Ledger",
      "neighborhood": 184
     },
     {
@@ -4628,9 +4688,15 @@
      "kind": "community_centre",
      "name": "",
      "neighborhood": 185
+    },
+    {
+     "id": 826,
+     "kind": "farm",
+     "name": "",
+     "neighborhood": 187
     }
    ],
-   "home": 188,
+   "home": 186,
    "location": {
     "type": "home"
    }
@@ -4641,13 +4707,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 137560,
+   "baseline_population": 150550,
    "neighborhoods": [
     {
      "id": 184,
      "name": "Strathport",
      "kind": "core",
-     "baseline_population": 19332,
+     "baseline_population": 22968,
      "adjacent": [
       185,
       186,
@@ -4661,7 +4727,7 @@
      "id": 185,
      "name": "Churchheath",
      "kind": "suburb",
-     "baseline_population": 28924,
+     "baseline_population": 32073,
      "adjacent": [
       184,
       186,
@@ -4672,7 +4738,7 @@
      "id": 186,
      "name": "Park Cross",
      "kind": "suburb",
-     "baseline_population": 20722,
+     "baseline_population": 23308,
      "adjacent": [
       184,
       185,
@@ -4683,7 +4749,7 @@
      "id": 187,
      "name": "Market Quarter",
      "kind": "rural",
-     "baseline_population": 10797,
+     "baseline_population": 12839,
      "adjacent": [
       184,
       186,
@@ -4694,7 +4760,7 @@
      "id": 188,
      "name": "Churchgate",
      "kind": "suburb",
-     "baseline_population": 20417,
+     "baseline_population": 22965,
      "adjacent": [
       184,
       187,
@@ -4705,7 +4771,7 @@
      "id": 189,
      "name": "Upperrow",
      "kind": "suburb",
-     "baseline_population": 23409,
+     "baseline_population": 26093,
      "adjacent": [
       184,
       188,
@@ -4716,7 +4782,7 @@
      "id": 190,
      "name": "Kingstown",
      "kind": "rural",
-     "baseline_population": 13959,
+     "baseline_population": 10304,
      "adjacent": [
       184,
       185,
@@ -4746,7 +4812,7 @@
     {
      "id": 225,
      "kind": "diner",
-     "name": "Noor's",
+     "name": "Milo's",
      "neighborhood": 184
     },
     {
@@ -4770,7 +4836,7 @@
     {
      "id": 231,
      "kind": "news_office",
-     "name": "The Strathport Post",
+     "name": "The Strathport Ledger",
      "neighborhood": 184
     },
     {
@@ -4790,48 +4856,54 @@
      "kind": "community_centre",
      "name": "",
      "neighborhood": 185
+    },
+    {
+     "id": 826,
+     "kind": "farm",
+     "name": "",
+     "neighborhood": 187
     }
    ],
    "baseline_sectors": [
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 1959
+     "jobs": 2014
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 1242
+     "jobs": 1296
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 4027
+     "jobs": 3685
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1526
+     "jobs": 6413
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 22275
+     "jobs": 23620
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1849
+     "jobs": 1960
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 8227
+     "jobs": 8441
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 25806
+     "jobs": 25417
     }
    ],
    "river": {
@@ -4914,31 +4986,31 @@
    "hoods": [
     {
      "id": 184,
-     "population": 19300
+     "population": 23000
     },
     {
      "id": 185,
-     "population": 28900
+     "population": 32100
     },
     {
      "id": 186,
-     "population": 20700
+     "population": 23300
     },
     {
      "id": 187,
-     "population": 10800
+     "population": 12800
     },
     {
      "id": 188,
-     "population": 20400
+     "population": 23000
     },
     {
      "id": 189,
-     "population": 23400
+     "population": 26100
     },
     {
      "id": 190,
-     "population": 14000
+     "population": 10300
     }
    ]
   }
@@ -4956,127 +5028,127 @@
     },
     {
      "id": 188,
-     "name": "Kings Cross",
+     "name": "Wharfend",
      "kind": "industrial"
     },
     {
      "id": 189,
-     "name": "Millwood",
-     "kind": "suburb"
-    },
-    {
-     "id": 190,
-     "name": "Station Hill",
-     "kind": "rural"
-    },
-    {
-     "id": 191,
-     "name": "Wharfend",
-     "kind": "suburb"
-    },
-    {
-     "id": 192,
      "name": "Harbourvale",
      "kind": "suburb"
     },
     {
-     "id": 193,
+     "id": 190,
      "name": "Northside",
      "kind": "rural"
     },
     {
-     "id": 194,
+     "id": 191,
      "name": "Abbey Quarter",
+     "kind": "suburb"
+    },
+    {
+     "id": 192,
+     "name": "Lower Quarter",
+     "kind": "suburb"
+    },
+    {
+     "id": 193,
+     "name": "Oldfield",
+     "kind": "rural"
+    },
+    {
+     "id": 194,
+     "name": "Stationfield",
      "kind": "suburb"
     }
    ],
    "places": [
     {
-     "id": 233,
+     "id": 235,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 234,
+     "id": 236,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 235,
+     "id": 237,
      "kind": "party_office",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 236,
+     "id": 238,
      "kind": "diner",
-     "name": "Mina's",
+     "name": "Gabe's",
      "neighborhood": 187
     },
     {
-     "id": 237,
+     "id": 239,
      "kind": "market",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 239,
+     "id": 241,
      "kind": "clinic",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 241,
+     "id": 243,
      "kind": "park",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 242,
+     "id": 244,
      "kind": "news_office",
-     "name": "The Halomouth Ledger",
+     "name": "The Halomouth Gazette",
      "neighborhood": 187
     },
     {
-     "id": 243,
+     "id": 245,
      "kind": "business_association",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 244,
+     "id": 246,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 188
     },
     {
-     "id": 245,
+     "id": 247,
      "kind": "factory",
      "name": "",
      "neighborhood": 188
     },
     {
-     "id": 238,
+     "id": 240,
      "kind": "school",
      "name": "",
      "neighborhood": 189
     },
     {
-     "id": 240,
+     "id": 242,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 189
     },
     {
-     "id": 246,
+     "id": 248,
      "kind": "mine",
      "name": "",
      "neighborhood": 190
     }
    ],
-   "home": 187,
+   "home": 188,
    "location": {
     "type": "home"
    }
@@ -5087,13 +5159,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 149599,
+   "baseline_population": 147474,
    "neighborhoods": [
     {
      "id": 187,
      "name": "Halomouth",
      "kind": "core",
-     "baseline_population": 27546,
+     "baseline_population": 21644,
      "adjacent": [
       188,
       189,
@@ -5105,9 +5177,9 @@
     },
     {
      "id": 188,
-     "name": "Kings Cross",
+     "name": "Wharfend",
      "kind": "industrial",
-     "baseline_population": 12087,
+     "baseline_population": 11486,
      "adjacent": [
       187,
       189,
@@ -5116,9 +5188,9 @@
     },
     {
      "id": 189,
-     "name": "Millwood",
+     "name": "Harbourvale",
      "kind": "suburb",
-     "baseline_population": 16279,
+     "baseline_population": 29735,
      "adjacent": [
       187,
       188,
@@ -5127,9 +5199,9 @@
     },
     {
      "id": 190,
-     "name": "Station Hill",
+     "name": "Northside",
      "kind": "rural",
-     "baseline_population": 9337,
+     "baseline_population": 8426,
      "adjacent": [
       187,
       189,
@@ -5138,9 +5210,9 @@
     },
     {
      "id": 191,
-     "name": "Wharfend",
+     "name": "Abbey Quarter",
      "kind": "suburb",
-     "baseline_population": 24415,
+     "baseline_population": 20118,
      "adjacent": [
       187,
       190,
@@ -5149,9 +5221,9 @@
     },
     {
      "id": 192,
-     "name": "Harbourvale",
+     "name": "Lower Quarter",
      "kind": "suburb",
-     "baseline_population": 21254,
+     "baseline_population": 25446,
      "adjacent": [
       187,
       191,
@@ -5160,9 +5232,9 @@
     },
     {
      "id": 193,
-     "name": "Northside",
+     "name": "Oldfield",
      "kind": "rural",
-     "baseline_population": 8616,
+     "baseline_population": 8429,
      "adjacent": [
       187,
       192,
@@ -5171,9 +5243,9 @@
     },
     {
      "id": 194,
-     "name": "Abbey Quarter",
+     "name": "Stationfield",
      "kind": "suburb",
-     "baseline_population": 30065,
+     "baseline_population": 22190,
      "adjacent": [
       188,
       193
@@ -5182,85 +5254,85 @@
    ],
    "places": [
     {
-     "id": 233,
+     "id": 235,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 234,
+     "id": 236,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 235,
+     "id": 237,
      "kind": "party_office",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 236,
+     "id": 238,
      "kind": "diner",
-     "name": "Mina's",
+     "name": "Gabe's",
      "neighborhood": 187
     },
     {
-     "id": 237,
+     "id": 239,
      "kind": "market",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 239,
+     "id": 241,
      "kind": "clinic",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 241,
+     "id": 243,
      "kind": "park",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 242,
+     "id": 244,
      "kind": "news_office",
-     "name": "The Halomouth Ledger",
+     "name": "The Halomouth Gazette",
      "neighborhood": 187
     },
     {
-     "id": 243,
+     "id": 245,
      "kind": "business_association",
      "name": "",
      "neighborhood": 187
     },
     {
-     "id": 244,
+     "id": 246,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 188
     },
     {
-     "id": 245,
+     "id": 247,
      "kind": "factory",
      "name": "",
      "neighborhood": 188
     },
     {
-     "id": 238,
+     "id": 240,
      "kind": "school",
      "name": "",
      "neighborhood": 189
     },
     {
-     "id": 240,
+     "id": 242,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 189
     },
     {
-     "id": 246,
+     "id": 248,
      "kind": "mine",
      "name": "",
      "neighborhood": 190
@@ -5270,42 +5342,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 3878
+     "jobs": 4065
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 1787
+     "jobs": 1793
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 11912
+     "jobs": 11157
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1303
+     "jobs": 1442
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 18575
+     "jobs": 16660
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1188
+     "jobs": 1313
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 7826
+     "jobs": 8705
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 20081
+     "jobs": 17898
     }
    ],
    "river": {
@@ -5394,40 +5466,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.07,
-   "unemployment": 0.07,
+   "vacancy": 0.06,
+   "unemployment": 0.1,
    "hoods": [
     {
      "id": 187,
-     "population": 27500
+     "population": 21600
     },
     {
      "id": 188,
-     "population": 12100
+     "population": 11500
     },
     {
      "id": 189,
-     "population": 16300
+     "population": 29700
     },
     {
      "id": 190,
-     "population": 9300
+     "population": 8400
     },
     {
      "id": 191,
-     "population": 24400
+     "population": 20100
     },
     {
      "id": 192,
-     "population": 21300
+     "population": 25400
     },
     {
      "id": 193,
-     "population": 8600
+     "population": 8400
     },
     {
      "id": 194,
-     "population": 30100
+     "population": 22200
     }
    ]
   }
@@ -5445,122 +5517,122 @@
     },
     {
      "id": 173,
-     "name": "Quarrygate",
+     "name": "Abbeyvale",
      "kind": "industrial"
     },
     {
      "id": 174,
-     "name": "Northlands",
-     "kind": "suburb"
-    },
-    {
-     "id": 175,
-     "name": "Abbeyvale",
-     "kind": "rural"
-    },
-    {
-     "id": 176,
      "name": "Queenswood",
      "kind": "suburb"
     },
     {
-     "id": 177,
+     "id": 175,
      "name": "Upper Green",
+     "kind": "rural"
+    },
+    {
+     "id": 176,
+     "name": "Orchard Green",
+     "kind": "suburb"
+    },
+    {
+     "id": 177,
+     "name": "Abbey Cross",
      "kind": "suburb"
     },
     {
      "id": 178,
-     "name": "Orchard Green",
+     "name": "Hilllands",
      "kind": "rural"
     }
    ],
    "places": [
     {
-     "id": 223,
+     "id": 221,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 224,
+     "id": 222,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 225,
+     "id": 223,
      "kind": "party_office",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 226,
+     "id": 224,
      "kind": "diner",
      "name": "Mirela's",
      "neighborhood": 172
     },
     {
-     "id": 227,
+     "id": 225,
      "kind": "market",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 229,
+     "id": 227,
      "kind": "clinic",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 231,
+     "id": 229,
      "kind": "park",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 232,
+     "id": 230,
      "kind": "news_office",
      "name": "The Garenmoor Chronicle",
      "neighborhood": 172
     },
     {
-     "id": 233,
+     "id": 231,
      "kind": "business_association",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 234,
+     "id": 232,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 173
     },
     {
-     "id": 235,
+     "id": 233,
      "kind": "factory",
      "name": "",
      "neighborhood": 173
     },
     {
-     "id": 228,
+     "id": 226,
      "kind": "school",
      "name": "",
      "neighborhood": 174
     },
     {
-     "id": 230,
+     "id": 228,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 174
     },
     {
-     "id": 236,
+     "id": 234,
      "kind": "mine",
      "name": "",
      "neighborhood": 175
     }
    ],
-   "home": 173,
+   "home": 172,
    "location": {
     "type": "home"
    }
@@ -5571,13 +5643,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 136047,
+   "baseline_population": 143146,
    "neighborhoods": [
     {
      "id": 172,
      "name": "Garenmoor",
      "kind": "core",
-     "baseline_population": 25109,
+     "baseline_population": 27683,
      "adjacent": [
       173,
       174,
@@ -5589,9 +5661,9 @@
     },
     {
      "id": 173,
-     "name": "Quarrygate",
+     "name": "Abbeyvale",
      "kind": "industrial",
-     "baseline_population": 10948,
+     "baseline_population": 12188,
      "adjacent": [
       172,
       174,
@@ -5600,9 +5672,9 @@
     },
     {
      "id": 174,
-     "name": "Northlands",
+     "name": "Queenswood",
      "kind": "suburb",
-     "baseline_population": 24431,
+     "baseline_population": 26060,
      "adjacent": [
       172,
       173,
@@ -5611,9 +5683,9 @@
     },
     {
      "id": 175,
-     "name": "Abbeyvale",
+     "name": "Upper Green",
      "kind": "rural",
-     "baseline_population": 10922,
+     "baseline_population": 9526,
      "adjacent": [
       172,
       174,
@@ -5622,9 +5694,9 @@
     },
     {
      "id": 176,
-     "name": "Queenswood",
+     "name": "Orchard Green",
      "kind": "suburb",
-     "baseline_population": 25987,
+     "baseline_population": 30886,
      "adjacent": [
       172,
       175,
@@ -5633,9 +5705,9 @@
     },
     {
      "id": 177,
-     "name": "Upper Green",
+     "name": "Abbey Cross",
      "kind": "suburb",
-     "baseline_population": 23796,
+     "baseline_population": 26591,
      "adjacent": [
       172,
       176,
@@ -5644,9 +5716,9 @@
     },
     {
      "id": 178,
-     "name": "Orchard Green",
+     "name": "Hilllands",
      "kind": "rural",
-     "baseline_population": 14854,
+     "baseline_population": 10212,
      "adjacent": [
       172,
       173,
@@ -5656,85 +5728,85 @@
    ],
    "places": [
     {
-     "id": 223,
+     "id": 221,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 224,
+     "id": 222,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 225,
+     "id": 223,
      "kind": "party_office",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 226,
+     "id": 224,
      "kind": "diner",
      "name": "Mirela's",
      "neighborhood": 172
     },
     {
-     "id": 227,
+     "id": 225,
      "kind": "market",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 229,
+     "id": 227,
      "kind": "clinic",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 231,
+     "id": 229,
      "kind": "park",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 232,
+     "id": 230,
      "kind": "news_office",
      "name": "The Garenmoor Chronicle",
      "neighborhood": 172
     },
     {
-     "id": 233,
+     "id": 231,
      "kind": "business_association",
      "name": "",
      "neighborhood": 172
     },
     {
-     "id": 234,
+     "id": 232,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 173
     },
     {
-     "id": 235,
+     "id": 233,
      "kind": "factory",
      "name": "",
      "neighborhood": 173
     },
     {
-     "id": 228,
+     "id": 226,
      "kind": "school",
      "name": "",
      "neighborhood": 174
     },
     {
-     "id": 230,
+     "id": 228,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 174
     },
     {
-     "id": 236,
+     "id": 234,
      "kind": "mine",
      "name": "",
      "neighborhood": 175
@@ -5744,42 +5816,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 2515
+     "jobs": 2666
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 1858
+     "jobs": 1017
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 10110
+     "jobs": 6356
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 1281
+     "jobs": 3263
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 18930
+     "jobs": 19103
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 1954
+     "jobs": 2414
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 6714
+     "jobs": 8014
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 20625
+     "jobs": 20113
     }
    ],
    "river": {
@@ -5864,36 +5936,36 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.03,
-   "unemployment": 0.03,
+   "vacancy": 0.06,
+   "unemployment": 0.09,
    "hoods": [
     {
      "id": 172,
-     "population": 25100
+     "population": 27700
     },
     {
      "id": 173,
-     "population": 10900
+     "population": 12200
     },
     {
      "id": 174,
-     "population": 24400
+     "population": 26100
     },
     {
      "id": 175,
-     "population": 10900
+     "population": 9500
     },
     {
      "id": 176,
-     "population": 26000
+     "population": 30900
     },
     {
      "id": 177,
-     "population": 23800
+     "population": 26600
     },
     {
      "id": 178,
-     "population": 14900
+     "population": 10200
     }
    ]
   }
@@ -5947,91 +6019,91 @@
    ],
    "places": [
     {
-     "id": 232,
+     "id": 231,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 233,
+     "id": 232,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 234,
+     "id": 233,
      "kind": "party_office",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 235,
+     "id": 234,
      "kind": "diner",
-     "name": "Ursel's",
+     "name": "Rania's",
      "neighborhood": 184
     },
     {
-     "id": 236,
+     "id": 235,
      "kind": "market",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 238,
+     "id": 237,
      "kind": "clinic",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 240,
+     "id": 239,
      "kind": "park",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 241,
+     "id": 240,
      "kind": "news_office",
-     "name": "The Hollinigate Ledger",
+     "name": "The Hollinigate Courier",
      "neighborhood": 184
     },
     {
-     "id": 242,
+     "id": 241,
      "kind": "business_association",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 243,
+     "id": 242,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 185
     },
     {
-     "id": 244,
+     "id": 243,
      "kind": "factory",
      "name": "",
      "neighborhood": 185
     },
     {
-     "id": 237,
+     "id": 236,
      "kind": "school",
      "name": "",
      "neighborhood": 186
     },
     {
-     "id": 239,
+     "id": 238,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 186
     },
     {
-     "id": 245,
+     "id": 244,
      "kind": "mine",
      "name": "",
      "neighborhood": 187
     }
    ],
-   "home": 189,
+   "home": 191,
    "location": {
     "type": "home"
    }
@@ -6042,13 +6114,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 148793,
+   "baseline_population": 173173,
    "neighborhoods": [
     {
      "id": 184,
      "name": "Hollinigate",
      "kind": "core",
-     "baseline_population": 25115,
+     "baseline_population": 30868,
      "adjacent": [
       185,
       186,
@@ -6062,7 +6134,7 @@
      "id": 185,
      "name": "Abbeytown",
      "kind": "industrial",
-     "baseline_population": 12195,
+     "baseline_population": 14924,
      "adjacent": [
       184,
       186,
@@ -6073,7 +6145,7 @@
      "id": 186,
      "name": "Eastlands",
      "kind": "suburb",
-     "baseline_population": 22824,
+     "baseline_population": 27224,
      "adjacent": [
       184,
       185,
@@ -6084,7 +6156,7 @@
      "id": 187,
      "name": "Crosslands",
      "kind": "rural",
-     "baseline_population": 7478,
+     "baseline_population": 9767,
      "adjacent": [
       184,
       186,
@@ -6095,7 +6167,7 @@
      "id": 188,
      "name": "Lowerwood",
      "kind": "suburb",
-     "baseline_population": 18215,
+     "baseline_population": 21947,
      "adjacent": [
       184,
       187,
@@ -6106,7 +6178,7 @@
      "id": 189,
      "name": "Orchardheath",
      "kind": "suburb",
-     "baseline_population": 24979,
+     "baseline_population": 29591,
      "adjacent": [
       184,
       188,
@@ -6117,7 +6189,7 @@
      "id": 190,
      "name": "Millvale",
      "kind": "rural",
-     "baseline_population": 10564,
+     "baseline_population": 13322,
      "adjacent": [
       184,
       189,
@@ -6128,7 +6200,7 @@
      "id": 191,
      "name": "Newvale",
      "kind": "suburb",
-     "baseline_population": 27423,
+     "baseline_population": 25530,
      "adjacent": [
       185,
       190
@@ -6137,85 +6209,85 @@
    ],
    "places": [
     {
-     "id": 232,
+     "id": 231,
      "kind": "town_hall",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 233,
+     "id": 232,
      "kind": "council_chamber",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 234,
+     "id": 233,
      "kind": "party_office",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 235,
+     "id": 234,
      "kind": "diner",
-     "name": "Ursel's",
+     "name": "Rania's",
      "neighborhood": 184
     },
     {
-     "id": 236,
+     "id": 235,
      "kind": "market",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 238,
+     "id": 237,
      "kind": "clinic",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 240,
+     "id": 239,
      "kind": "park",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 241,
+     "id": 240,
      "kind": "news_office",
-     "name": "The Hollinigate Ledger",
+     "name": "The Hollinigate Courier",
      "neighborhood": 184
     },
     {
-     "id": 242,
+     "id": 241,
      "kind": "business_association",
      "name": "",
      "neighborhood": 184
     },
     {
-     "id": 243,
+     "id": 242,
      "kind": "union_hall",
      "name": "",
      "neighborhood": 185
     },
     {
-     "id": 244,
+     "id": 243,
      "kind": "factory",
      "name": "",
      "neighborhood": 185
     },
     {
-     "id": 237,
+     "id": 236,
      "kind": "school",
      "name": "",
      "neighborhood": 186
     },
     {
-     "id": 239,
+     "id": 238,
      "kind": "community_centre",
      "name": "",
      "neighborhood": 186
     },
     {
-     "id": 245,
+     "id": 244,
      "kind": "mine",
      "name": "",
      "neighborhood": 187
@@ -6225,42 +6297,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 2632
+     "jobs": 2685
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 2033
+     "jobs": 1362
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 11824
+     "jobs": 10569
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 3288
+     "jobs": 9891
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 19453
+     "jobs": 24817
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 2703
+     "jobs": 2688
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 7645
+     "jobs": 7365
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 19793
+     "jobs": 25391
     }
    ],
    "river": {
@@ -6352,40 +6424,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.06,
-   "unemployment": 0.04,
+   "vacancy": 0.04,
+   "unemployment": 0.03,
    "hoods": [
     {
      "id": 184,
-     "population": 25100
+     "population": 30900
     },
     {
      "id": 185,
-     "population": 12200
+     "population": 14900
     },
     {
      "id": 186,
-     "population": 22800
+     "population": 27200
     },
     {
      "id": 187,
-     "population": 7500
+     "population": 9800
     },
     {
      "id": 188,
-     "population": 18200
+     "population": 21900
     },
     {
      "id": 189,
-     "population": 25000
+     "population": 29600
     },
     {
      "id": 190,
-     "population": 10600
+     "population": 13300
     },
     {
      "id": 191,
-     "population": 27400
+     "population": 25500
     }
    ]
   }
@@ -6403,37 +6475,37 @@
     },
     {
      "id": 178,
-     "name": "Northwood",
+     "name": "Quarryend",
      "kind": "waterfront"
     },
     {
      "id": 179,
-     "name": "Quarryend",
+     "name": "Mill Green",
      "kind": "industrial"
     },
     {
      "id": 180,
-     "name": "Mill Green",
+     "name": "Abbey Hill",
      "kind": "rural"
     },
     {
      "id": 181,
-     "name": "Abbey Hill",
-     "kind": "suburb"
-    },
-    {
-     "id": 182,
      "name": "Churchend",
      "kind": "suburb"
     },
     {
-     "id": 183,
+     "id": 182,
      "name": "Castlegate",
+     "kind": "suburb"
+    },
+    {
+     "id": 183,
+     "name": "Southside",
      "kind": "rural"
     },
     {
      "id": 184,
-     "name": "Southside",
+     "name": "Orchardgate",
      "kind": "suburb"
     }
    ],
@@ -6459,7 +6531,7 @@
     {
      "id": 226,
      "kind": "diner",
-     "name": "Basil's",
+     "name": "Aurel's",
      "neighborhood": 177
     },
     {
@@ -6535,7 +6607,7 @@
      "neighborhood": 181
     }
    ],
-   "home": 183,
+   "home": 178,
    "location": {
     "type": "home"
    }
@@ -6546,13 +6618,13 @@
    "class": "town",
    "regional_capital": false,
    "national_capital": false,
-   "baseline_population": 137875,
+   "baseline_population": 147234,
    "neighborhoods": [
     {
      "id": 177,
      "name": "Belton",
      "kind": "core",
-     "baseline_population": 19207,
+     "baseline_population": 28480,
      "adjacent": [
       178,
       179,
@@ -6564,9 +6636,9 @@
     },
     {
      "id": 178,
-     "name": "Northwood",
+     "name": "Quarryend",
      "kind": "waterfront",
-     "baseline_population": 12993,
+     "baseline_population": 18717,
      "adjacent": [
       177,
       179,
@@ -6575,9 +6647,9 @@
     },
     {
      "id": 179,
-     "name": "Quarryend",
+     "name": "Mill Green",
      "kind": "industrial",
-     "baseline_population": 10611,
+     "baseline_population": 10258,
      "adjacent": [
       177,
       178,
@@ -6586,9 +6658,9 @@
     },
     {
      "id": 180,
-     "name": "Mill Green",
+     "name": "Abbey Hill",
      "kind": "rural",
-     "baseline_population": 10276,
+     "baseline_population": 14601,
      "adjacent": [
       177,
       179,
@@ -6597,9 +6669,9 @@
     },
     {
      "id": 181,
-     "name": "Abbey Hill",
+     "name": "Churchend",
      "kind": "suburb",
-     "baseline_population": 24256,
+     "baseline_population": 24472,
      "adjacent": [
       177,
       180,
@@ -6608,9 +6680,9 @@
     },
     {
      "id": 182,
-     "name": "Churchend",
+     "name": "Castlegate",
      "kind": "suburb",
-     "baseline_population": 17954,
+     "baseline_population": 24127,
      "adjacent": [
       177,
       181,
@@ -6619,9 +6691,9 @@
     },
     {
      "id": 183,
-     "name": "Castlegate",
+     "name": "Southside",
      "kind": "rural",
-     "baseline_population": 13322,
+     "baseline_population": 8570,
      "adjacent": [
       177,
       182,
@@ -6630,9 +6702,9 @@
     },
     {
      "id": 184,
-     "name": "Southside",
+     "name": "Orchardgate",
      "kind": "suburb",
-     "baseline_population": 29256,
+     "baseline_population": 18009,
      "adjacent": [
       178,
       183
@@ -6661,7 +6733,7 @@
     {
      "id": 226,
      "kind": "diner",
-     "name": "Basil's",
+     "name": "Aurel's",
      "neighborhood": 177
     },
     {
@@ -6741,42 +6813,42 @@
     {
      "sector": "sector.agriculture",
      "driver": "land_based",
-     "jobs": 3539
+     "jobs": 3951
     },
     {
      "sector": "sector.resources",
      "driver": "extraction",
-     "jobs": 2705
+     "jobs": 2322
     },
     {
      "sector": "sector.manufacturing",
      "driver": "industrial",
-     "jobs": 12128
+     "jobs": 11518
     },
     {
      "sector": "sector.construction",
      "driver": "building",
-     "jobs": 2797
+     "jobs": 2035
     },
     {
      "sector": "sector.retail",
      "driver": "local_services",
-     "jobs": 13633
+     "jobs": 15748
     },
     {
      "sector": "sector.tourism",
      "driver": "visitor",
-     "jobs": 2768
+     "jobs": 2938
     },
     {
      "sector": "sector.knowledge",
      "driver": "knowledge",
-     "jobs": 8205
+     "jobs": 7871
     },
     {
      "sector": "sector.public",
      "driver": "public",
-     "jobs": 14350
+     "jobs": 18323
     }
    ],
    "river": {
@@ -6862,40 +6934,40 @@
    "era": null
   },
   "state": {
-   "vacancy": 0.11,
-   "unemployment": 0.08,
+   "vacancy": 0.05,
+   "unemployment": 0.09,
    "hoods": [
     {
      "id": 177,
-     "population": 19200
+     "population": 28500
     },
     {
      "id": 178,
-     "population": 13000
+     "population": 18700
     },
     {
      "id": 179,
-     "population": 10600
-    },
-    {
-     "id": 180,
      "population": 10300
     },
     {
+     "id": 180,
+     "population": 14600
+    },
+    {
      "id": 181,
-     "population": 24300
+     "population": 24500
     },
     {
      "id": 182,
-     "population": 18000
+     "population": 24100
     },
     {
      "id": 183,
-     "population": 13300
+     "population": 8600
     },
     {
      "id": 184,
-     "population": 29300
+     "population": 18000
     }
    ]
   }
