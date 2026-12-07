@@ -158,8 +158,17 @@ impl Session {
                 .collect::<Vec<_>>()
                 .join("\n")
         })?;
-        Ok(Session {
-            content: Arc::new(content),
+        Ok(Session::with_content(Arc::new(content)))
+    }
+
+    /// A session on a pack the caller loaded, not the embedded one: a test
+    /// hook (the draft's look-ahead is tested on the base pack without the
+    /// strike, `tests/draft.rs`). Never exported to the browser (only
+    /// `WasmSession` is), and the shipped app always calls [`Session::new`].
+    #[doc(hidden)]
+    pub fn with_content(content: Arc<ContentBundle>) -> Self {
+        Session {
+            content,
             engine: None,
             progress: None,
             layout: None,
@@ -169,7 +178,7 @@ impl Session {
             unratable: Vec::new(),
             opening_unratable: false,
             start_ratings: None,
-        })
+        }
     }
 
     pub fn set_progress(&mut self, f: ProgressFn) {
