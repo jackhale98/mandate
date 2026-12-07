@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 595
+          "margin_pm": 441
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 29
+          "margin_pm": 52
         },
         {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": -8
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 17
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 473
+            "margin_pm": 404
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 283
+            "margin_pm": 268
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 51
+            "margin_pm": 74
           }
         ]
       },
@@ -137,147 +137,64 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-strike",
+        "key": "arc-zoning",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "8",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1910",
-          "hall": "Crossside",
-          "hood": "Crossside",
-          "industry_key": "industry-food_processing",
-          "jobs": "2944",
-          "manager": "Arlo Marshfield",
-          "manager_role_key": "occupation-business_leader",
-          "month_key": "month-3",
-          "office_key": "talk-office-mayor",
-          "official": "Halle Reedwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Norton",
-          "plant_key": "plant-name-place",
-          "player": "Aurel Achter",
-          "product_key": "product-canned_fish",
-          "stem": "Norton",
-          "steward": "Teo Uedason",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Norton",
-          "union_share": "55",
-          "weeks": "105",
-          "works": "Crossside",
-          "works_key": "works-cannery",
-          "year": "2018"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-strike-won",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "8",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1910",
-          "hall": "Crossside",
-          "hood": "Crossside",
-          "industry_key": "industry-food_processing",
-          "jobs": "2944",
-          "manager": "Arlo Marshfield",
-          "manager_role_key": "occupation-business_leader",
-          "month_key": "month-3",
-          "office_key": "talk-office-mayor",
-          "official": "Halle Reedwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Norton",
-          "plant_key": "plant-name-place",
-          "player": "Aurel Achter",
-          "product_key": "product-canned_fish",
-          "stem": "Norton",
-          "steward": "Teo Uedason",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Norton",
-          "union_share": "55",
-          "weeks": "105",
-          "works": "Crossside",
-          "works_key": "works-cannery",
-          "year": "2018"
-        }
-      },
-      "on": {
-        "day_number": 737366,
-        "year": 2020,
-        "month": 3,
-        "day": 8
-      },
-      "under_way": false
-    },
-    {
-      "title": {
-        "key": "arc-team",
-        "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
-          "chamber_key": "talk-body-council",
-          "clock_day": "22",
-          "clock_month_key": "month-3",
-          "crowd": "3310",
-          "crowd_share": "3",
+          "clock_day": "2",
+          "clock_month_key": "month-6",
           "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "developer": "Arlo Marshfield",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Churchwood",
+          "hood": "Oldfield",
+          "member": "Karim Wareley",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Benno Dornefield",
+          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "other": "Dunahaven",
-          "pitch": "Norton",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
           "place": "Norton",
           "player": "Aurel Achter",
           "town": "Norton",
-          "weeks": "11",
+          "weeks": "21",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-team-moved",
+        "key": "arc-zoning-shelved",
         "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "22",
-          "clock_month_key": "month-3",
-          "crowd": "3310",
-          "crowd_share": "3",
+          "clock_day": "2",
+          "clock_month_key": "month-6",
           "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "developer": "Arlo Marshfield",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Churchwood",
+          "hood": "Oldfield",
+          "member": "Karim Wareley",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Benno Dornefield",
+          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "other": "Dunahaven",
-          "pitch": "Norton",
+          "organiser": "Bettina Birchfield",
+          "organiser_role_key": "occupation-organiser",
           "place": "Norton",
           "player": "Aurel Achter",
           "town": "Norton",
-          "weeks": "11",
+          "weeks": "21",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737380,
+        "day_number": 737452,
         "year": 2020,
-        "month": 3,
-        "day": 22
+        "month": 6,
+        "day": 2
       },
       "under_way": false
     },
@@ -288,23 +205,23 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "29",
-          "clock_month_key": "month-7",
-          "day": "3",
-          "gap": "4",
+          "clock_day": "4",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "7",
           "hall": "Norton",
-          "hood": "Norton",
+          "hood": "Oldfield",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "12",
+          "weeks": "8",
           "year": "2020"
         }
       },
@@ -314,31 +231,31 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "29",
-          "clock_month_key": "month-7",
-          "day": "3",
-          "gap": "4",
+          "clock_day": "4",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "7",
           "hall": "Norton",
-          "hood": "Norton",
+          "hood": "Oldfield",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
           "player": "Aurel Achter",
           "proposer": "Halle Reedwood",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "12",
+          "weeks": "8",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737509,
+        "day_number": 737515,
         "year": 2020,
-        "month": 7,
-        "day": 29
+        "month": 8,
+        "day": 4
       },
       "under_way": false
     },
@@ -347,7 +264,7 @@
         "key": "arc-heatwave",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "5",
+          "clock_day": "7",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -355,7 +272,7 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32944",
+          "heat_old": "32913",
           "hood": "Foundryside",
           "month_key": "month-8",
           "nurse": "Elio Whiter",
@@ -378,7 +295,7 @@
         "key": "arc-heatwave-toll",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "5",
+          "clock_day": "7",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -386,7 +303,7 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32944",
+          "heat_old": "32913",
           "hood": "Foundryside",
           "month_key": "month-8",
           "nurse": "Elio Whiter",
@@ -406,10 +323,10 @@
         }
       },
       "on": {
-        "day_number": 737547,
+        "day_number": 737549,
         "year": 2020,
         "month": 9,
-        "day": 5
+        "day": 7
       },
       "under_way": false
     },
@@ -427,7 +344,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "21",
+          "clock_day": "24",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -440,7 +357,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -459,7 +376,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "21",
+          "clock_day": "24",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -472,7 +389,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -562,6 +479,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.6ZBMC.3HI",
-  "build": "0.1.0 · 7e7afc26"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.Z1TW3.MNL",
+  "build": "0.1.0 · 0e3184c7"
 }

@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Aurel Stonewood",
-  "party": "New Dawn League",
+  "name": "Thea Wade",
+  "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -34,8 +34,8 @@
     },
     "rating": {
       "plays": 4,
-      "wins": 0,
-      "win_pm": 0,
+      "wins": 2,
+      "win_pm": 500,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -188
+          "margin_pm": 171
         },
         {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 78
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": -90
         },
         {
-          "factor": "shock",
-          "key": "factor-shock",
-          "margin_pm": -31
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -56
         }
       ]
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.6ZBMC.3TK",
-  "build": "0.1.0 · 7e7afc26"
+  "code": "M1.3.S0.-.B2GE.BR43.-.Z1TW3.3S2",
+  "build": "0.1.0 · 0e3184c7"
 }
