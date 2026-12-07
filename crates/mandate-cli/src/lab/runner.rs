@@ -165,6 +165,15 @@ pub enum Intervention {
     /// whether it was taken (`None`: the draw decides). Found by the audit
     /// as the budget year turns, or sooner by an inquiry.
     Shortfall { town: u32, theft: Option<bool> },
+    /// The town's latest race the player did not stand in, whose winner
+    /// still holds the post, is decided again today by `gap` of the votes
+    /// (a share), the winner unchanged (`politics::recount::plant`): a
+    /// race inside the recount margin.
+    CloseRace { town: u32, gap: f64 },
+    /// A colleague of the player's party who holds a post in the town
+    /// makes a donor deal out of sight, fated to come out within one to
+    /// three months (`narrative::plant_secret`).
+    PartySecret { town: u32 },
 }
 
 /// A game in progress under a driver.
@@ -668,6 +677,25 @@ impl Game {
                 let content = self.content.clone();
                 self.e.setup(|st| {
                     mandate_sim::finance::audit::plant(st, &content, at, *theft);
+                });
+            }
+            Intervention::CloseRace { town, gap } => {
+                town_ok(*town)?;
+                let at = mandate_sim::world::Jurisdiction::town(
+                    mandate_sim::world::MunicipalityId(*town),
+                );
+                self.e.setup(|st| {
+                    mandate_sim::politics::recount::plant(st, at, *gap);
+                });
+            }
+            Intervention::PartySecret { town } => {
+                town_ok(*town)?;
+                let at = mandate_sim::world::Jurisdiction::town(
+                    mandate_sim::world::MunicipalityId(*town),
+                );
+                let content = self.content.clone();
+                self.e.setup(|st| {
+                    mandate_sim::narrative::plant_secret(st, &content, at);
                 });
             }
             Intervention::Recession { depth, months } => {

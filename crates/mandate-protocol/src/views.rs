@@ -730,6 +730,29 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                 (false, _, false, false) => "event-councillor-elected",
             }
         }
+        EventKind::Recount {
+            municipality,
+            winner,
+            stage,
+            ..
+        } => {
+            put("town", muni_name(engine, *municipality));
+            let name = engine
+                .state()
+                .politics
+                .get(mandate_sim::politics::PoliticianId(*winner))
+                .map(|p| p.full_name())
+                .unwrap_or_default();
+            put("name", name);
+            match stage.as_str() {
+                "asked" => "event-recount-asked",
+                "confirmed" => "event-recount-confirmed",
+                "overturned" => "event-recount-overturned",
+                "dismissed" => "event-recount-dismissed",
+                "ordered" => "event-recount-ordered",
+                _ => "event-recount-rerun",
+            }
+        }
         EventKind::ElectionHeld { races } => {
             put("races", races.to_string());
             "event-election-held"

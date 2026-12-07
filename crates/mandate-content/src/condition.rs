@@ -814,6 +814,86 @@ pub enum Condition {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         max_care: Option<f64>,
     },
+    // --- A count and a recount (STAGED_ARCS §8 item 11; tier-generic) -------------
+    /// A race for a post of the jurisdiction declared inside the recount
+    /// margin of its election law (the constitution's `recount.margin`:
+    /// the winner's share over the runner-up's), the player standing in it
+    /// not; the latest such race kept (the narrowest of a day first), and
+    /// where its recount stands (`stage`, any if empty): `declared`
+    /// (nothing asked, and the rule's `request_days` not yet run out),
+    /// `asked` (a recount asked for, not yet held), `counted` (held, no
+    /// court has ruled), `dismissed` (a petition dismissed), `ordered` (a
+    /// re-run ordered, not yet held) or `rerun` (held). With `overturned`,
+    /// whether the seat went to another than the count declared (by the
+    /// recount or the re-run); with `disputed`, whether the ballots in
+    /// dispute at the recount were at least the margin it found (`false`
+    /// before one is held). Gives `$seat_area` (the neighbourhood the
+    /// seat's district is named for, else the jurisdiction), `$post_key`
+    /// (the post as talk names it), `$declared_votes`, `$runner_votes`,
+    /// `$margin` (votes between them as declared), `$count_day`,
+    /// `$count_month_key` (the recount's day, once asked), `$recount_margin`
+    /// and `$doubtful` (votes between them and ballots in dispute, once
+    /// counted), `$rerun_day`, `$rerun_month_key` (once ordered) and
+    /// `$overturned` (`yes` or `no`).
+    Recount {
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        stage: Vec<RecountStage>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        overturned: Option<bool>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        disputed: Option<bool>,
+    },
+    // --- The party's own (STAGED_ARCS §7.3; tier-generic) ---------------------------
+    /// A hidden fact (DEC-034) about a holder of a post of the jurisdiction
+    /// of the player's party (never the player); with `slot`, about the
+    /// person cast there. `out: false`: still hidden, and fated to be found
+    /// (the media's own draw, settled as it happened) by the end of its
+    /// window, which closes within `within_days` when given; `out: true`: a
+    /// story about it has broken. Omitted, either. Reads the facts as they
+    /// are, never what the player knows. Gives `$fact_key`.
+    PartySecret {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        within_days: Option<u32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        out: Option<bool>,
+    },
+    /// The party group of the person in the slot (the holders of posts of
+    /// the jurisdiction of their party, they aside): the share whose
+    /// opinion of them is at most `max` (default −10), within [`min_share`,
+    /// `max_share`]. The player, when one of the group, counts as against
+    /// them where the run carries `mark` (their vote; inside an arc only).
+    /// Gives `$against` (those against), `$group_n` (the group) and
+    /// `$needed` (more than half of it).
+    GroupOpinion {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_share: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_share: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mark: Option<String>,
+    },
+    /// The person in the slot holds a post (any; `is: false`: none).
+    HoldsPost {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default = "yes")]
+        is: bool,
+    },
+    /// The person in the slot (a politician) faces charges (DEC-006): a case
+    /// against them charged, adjourned or ended in a conviction (`is:
+    /// false`: none is).
+    Charges {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default = "yes")]
+        is: bool,
+    },
     // --- Policy families (DEC-092; tier-generic) -----------------------------------
     /// An open proposal of this policy family is on the table in the
     /// jurisdiction: `$proposal_<slot>` for each of its place and
@@ -923,6 +1003,39 @@ pub enum HeatPhase {
     On,
     /// It has ended, lately.
     Over,
+}
+
+/// Where a race's recount stands (`recount`).
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum RecountStage {
+    /// Declared inside the margin; nothing asked, and there is still time.
+    Declared,
+    /// A recount is asked for and not yet held.
+    Asked,
+    /// The recount is held; no court has ruled.
+    Counted,
+    /// A court dismissed a petition: the count stands.
+    Dismissed,
+    /// A court ordered the election re-run; it is not yet held.
+    Ordered,
+    /// The re-run is held.
+    Rerun,
+}
+
+impl RecountStage {
+    pub fn key(self) -> &'static str {
+        match self {
+            RecountStage::Declared => "declared",
+            RecountStage::Asked => "asked",
+            RecountStage::Counted => "counted",
+            RecountStage::Dismissed => "dismissed",
+            RecountStage::Ordered => "ordered",
+            RecountStage::Rerun => "rerun",
+        }
+    }
 }
 
 /// What an inquiry into a case in the accounts found (`case`).
@@ -1120,6 +1233,11 @@ impl Condition {
             C::Club { .. } => "club",
             C::Union { .. } => "union",
             C::Heatwave { .. } => "heatwave",
+            C::Recount { .. } => "recount",
+            C::PartySecret { .. } => "party_secret",
+            C::GroupOpinion { .. } => "group_opinion",
+            C::HoldsPost { .. } => "holds_post",
+            C::Charges { .. } => "charges",
             C::Proposal { .. } => "proposal",
             C::Any { .. } => "any",
         }
@@ -1198,7 +1316,15 @@ impl Condition {
             | C::HiddenFact { .. }
             | C::IsBroker { .. }
             | C::IsRival { .. }
-            | C::FormerOfficeholder { .. } => n.slot = true,
+            | C::FormerOfficeholder { .. }
+            | C::HoldsPost { .. }
+            | C::Charges { .. } => n.slot = true,
+            C::PartySecret { slot, .. } => n.slot = slot.is_some(),
+            // The player's vote is the run's mark.
+            C::GroupOpinion { mark, .. } => {
+                n.slot = true;
+                n.arc = mark.is_some();
+            }
             C::PartyLineAgainstWard { .. } | C::CanVote { .. } => {
                 n.slot = true;
                 n.cast = true;
@@ -1291,6 +1417,9 @@ impl Condition {
             | C::IsBroker { slot, .. }
             | C::IsRival { slot, .. }
             | C::FormerOfficeholder { slot, .. }
+            | C::GroupOpinion { slot, .. }
+            | C::HoldsPost { slot, .. }
+            | C::Charges { slot, .. }
             | C::PartyLineAgainstWard { slot }
             | C::CanVote { slot }
             | C::HoodConcern { slot, .. }
@@ -1307,7 +1436,8 @@ impl Condition {
             | C::Investment { slot, .. }
             | C::Housing { slot, .. }
             | C::Union { slot, .. }
-            | C::Heatwave { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
+            | C::Heatwave { slot, .. }
+            | C::PartySecret { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
             C::WorksOpened { slot } => vec![slot.as_str()],
             _ => Vec::new(),
         }
@@ -1366,6 +1496,22 @@ impl Condition {
                 "heat_old",
                 "heat_deaths",
             ]),
+            C::Recount { .. } => set(&[
+                "seat_area",
+                "post_key",
+                "declared_votes",
+                "runner_votes",
+                "margin",
+                "count_day",
+                "count_month_key",
+                "recount_margin",
+                "doubtful",
+                "rerun_day",
+                "rerun_month_key",
+                "overturned",
+            ]),
+            C::PartySecret { .. } => set(&["fact_key"]),
+            C::GroupOpinion { .. } => set(&["against", "group_n", "needed"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -2253,6 +2399,52 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         } => {
             if min_care.is_some() || max_care.is_some() {
                 range(owner, "heatwave care", min_care, max_care, 0.0, 1.0, issues);
+            }
+        }
+        C::Recount { .. } => {
+            let ruled = b
+                .constitutions
+                .values()
+                .flat_map(|c| c.tiers.iter())
+                .any(|t| {
+                    t.elections
+                        .iter()
+                        .chain(t.posts().filter_map(|p| p.calendar()))
+                        .any(|cal| cal.recount.is_some())
+                });
+            if !ruled {
+                err(
+                    issues,
+                    "a `recount` condition needs a constitution whose election law has a `recount` rule"
+                        .into(),
+                );
+            }
+        }
+        C::PartySecret { .. } | C::HoldsPost { .. } | C::Charges { .. } => {}
+        C::GroupOpinion {
+            max,
+            min_share,
+            max_share,
+            ..
+        } => {
+            if let Some(m) = max
+                && !(-100.0..=100.0).contains(m)
+            {
+                err(
+                    issues,
+                    format!("a `group_opinion` max must be in -100..100, got {m}"),
+                );
+            }
+            if min_share.is_some() || max_share.is_some() {
+                range(
+                    owner,
+                    "group_opinion share",
+                    min_share,
+                    max_share,
+                    0.0,
+                    1.0,
+                    issues,
+                );
             }
         }
         C::Club {

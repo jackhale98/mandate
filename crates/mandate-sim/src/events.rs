@@ -189,6 +189,18 @@ pub enum EventKind {
     ElectionHeld {
         races: u32,
     },
+    /// A recount of a race decided on `decided` (STAGED_ARCS §8 item 11):
+    /// `stage` is `asked`, `confirmed`, `overturned` (the count), `ordered`,
+    /// `dismissed` (a petition's ruling) or `rerun`; `winner` holds the
+    /// post after it.
+    Recount {
+        /// The jurisdiction's raw id (the town, for a local race).
+        municipality: u32,
+        post: crate::politics::Post,
+        decided: SimDate,
+        stage: String,
+        winner: u32,
+    },
     /// The player's party refused to renominate them (Standing too low).
     PlayerDeselected,
     /// The player filed for a post they do not hold and their party did not

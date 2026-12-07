@@ -227,7 +227,11 @@ fn state_shape_matches_format_version() {
     // text of asks dropped from the history while the log keeps their
     // events; absent while none). Migration: `why_left` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (46, "b7a9284cee6d7127");
+    // v46 -> v47: arcs batch 5 (the recount and the party row). Elections
+    // gained `recounts` (absent while none, as in this sample game) and
+    // the requests `recount`, `scrutiny`, `petition` and `faction_shift`,
+    // the event `recount`. Migration: `recounts` (nothing to carry).
+    const EXPECTED: (u16, &str) = (47, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {

@@ -18,7 +18,12 @@
         // A town that cannot pay (DEC-115): the region sends an
         // administrator, and whoever proposes the budget loses the post.
         "insolvency": { "by": "regional", "administrator": "governor", "removes": "propose_budget" },
-        "elections": { "month": 11, "day": 3, "cycle_offset": 0, "campaign_weeks": 8, "timing": "concurrent", "partisan_ballot": true },
+        "elections": { "month": 11, "day": 3, "cycle_offset": 0, "campaign_weeks": 8, "timing": "concurrent", "partisan_ballot": true,
+          // The recount rule (STAGED_ARCS §8 item 11): a candidate beaten by under a
+          // point may ask within three weeks; the votes are counted again a fortnight
+          // later; within three weeks of that count a court may order the seat fought
+          // again (four weeks on) where the ballots in dispute could have changed it.
+          "recount": { "margin": 0.01, "request_days": 21, "count_days": 14, "petition_days": 21, "rerun_days": 28 } },
         "bodies": [
           {
             "id": "council", "name_key": "body-council", "member_key": "councillor", "works_at": "council_chamber",
@@ -56,7 +61,9 @@
         "tier": "regional",
         "balanced_budget": true,
         "insolvency": { "by": "national", "administrator": "president", "removes": "propose_budget" },
-        "elections": { "month": 11, "day": 3, "cycle_offset": 2, "campaign_weeks": 10, "timing": "concurrent", "partisan_ballot": true },
+        "elections": { "month": 11, "day": 3, "cycle_offset": 2, "campaign_weeks": 10, "timing": "concurrent", "partisan_ballot": true,
+          // The same recount rule.
+          "recount": { "margin": 0.01, "request_days": 21, "count_days": 14, "petition_days": 21, "rerun_days": 28 } },
         "bodies": [
           {
             "id": "assembly", "name_key": "body-regional-assembly", "member_key": "assembly_member", "works_at": "regional_assembly",
@@ -93,7 +100,9 @@
       {
         "tier": "national",
         "balanced_budget": false,
-        "elections": { "month": 11, "day": 3, "cycle_offset": 0, "campaign_weeks": 12, "timing": "concurrent", "partisan_ballot": true },
+        "elections": { "month": 11, "day": 3, "cycle_offset": 0, "campaign_weeks": 12, "timing": "concurrent", "partisan_ballot": true,
+          // The same recount rule.
+          "recount": { "margin": 0.01, "request_days": 21, "count_days": 14, "petition_days": 21, "rerun_days": 28 } },
         "bodies": [
           {
             "id": "house", "name_key": "body-house", "member_key": "representative", "works_at": "parliament",

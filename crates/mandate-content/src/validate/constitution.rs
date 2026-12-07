@@ -16,6 +16,42 @@ pub(super) fn validate_posts(
     let mut ids: Vec<&str> = Vec::new();
     let mut words: Vec<&str> = Vec::new();
     for t in &c.tiers {
+        // A recount rule (STAGED_ARCS §8 item 11): its margin a share of the
+        // votes, its days at least one, and the count's error held under its
+        // margin, so a recount can change no result declared by more.
+        let rules = t
+            .elections
+            .iter()
+            .chain(t.posts().filter_map(|p| p.calendar()))
+            .filter_map(|cal| cal.recount.as_ref());
+        for r in rules {
+            if !(r.margin > 0.0 && r.margin < 0.5) {
+                err(
+                    issues,
+                    format!(
+                        "{:?} tier: a recount margin must be in (0, 0.5), got {}",
+                        t.tier, r.margin
+                    ),
+                );
+            }
+            if r.request_days == 0 || r.count_days == 0 || r.petition_days == 0 || r.rerun_days == 0
+            {
+                err(
+                    issues,
+                    format!("{:?} tier: a recount rule's days are at least 1", t.tier),
+                );
+            }
+            let e = b.politics.count.error_max;
+            if !(e >= 0.0 && e < r.margin) {
+                err(
+                    issues,
+                    format!(
+                        "{:?} tier: `politics.count.error_max` ({e}) must be under the recount margin ({}), so a recount never changes a result declared by more",
+                        t.tier, r.margin
+                    ),
+                );
+            }
+        }
         // The engine's procedures (a contract: law-making runs `ordinance`).
         for needed in crate::types::ENGINE_PROCEDURES {
             if t.procedure(needed).is_none() {

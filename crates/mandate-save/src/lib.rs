@@ -81,7 +81,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// PlantClosure}::event`, absent in an older summary), and the asks
 /// domain keeps the text of asks dropped from its history while the log
 /// keeps their events (`AskState::past`, absent while none).
-pub const SAVE_FORMAT_VERSION: u16 = 46;
+/// v47: arcs batch 5 (the recount and the party row): the recounts asked
+/// for (`ElectionState::recounts`, absent while none), the requests
+/// `recount`, `scrutiny`, `petition` and `faction_shift`, and the event
+/// `recount`.
+pub const SAVE_FORMAT_VERSION: u16 = 47;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -426,6 +430,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // ask dropped before is not kept). Renumber only this key if
         // another bump merges first (the step names no version).
         (45, why_left),
+        // Arcs batch 5: recounts are new and optional; an older save has
+        // none (the step names no version).
+        (46, recounts),
     ];
     let mut value = value;
     let mut v = from;
@@ -1332,6 +1339,8 @@ fn heat_spells(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// saved before names no event for its elections, disasters and closures,
 /// and `AskState::past` starts empty (asks dropped before are gone).
 fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+/// v46 → v47 (arcs batch 5): nothing to carry; no recount was asked for.
+fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

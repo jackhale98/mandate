@@ -18,6 +18,30 @@ pub struct PoliticsParams {
     pub ai: AiParams,
     /// How a party takes a position on a bill (the party line, DEC-027).
     pub party_line: PartyLineParams,
+    /// How well votes are counted, as a recount finds (STAGED_ARCS §8 item
+    /// 11): the model a constitution's recount rule is read against.
+    pub count: CountParams,
+}
+
+/// The count-error model (STAGED_ARCS §8 item 11). A count as declared is
+/// what the tally gave; a recount reads each candidate's pile again and
+/// finds it out by a keyed draw, a normal share of the pile (`error_sd`)
+/// held within `error_max` either way; a share of all the ballots
+/// (`doubtful_sd`, a half-normal, within `error_max`) is in dispute at the
+/// recount, times `1 + scrutiny` where a side had scrutineers there to
+/// challenge them. `error_max` is under every recount rule's `margin`
+/// (validated), so a recount can change no result declared by more than
+/// the margin. A re-run moves each candidate's share by a keyed normal
+/// draw (`rerun_sd`), at `rerun_turnout` of the first poll's turnout.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CountParams {
+    pub error_sd: f64,
+    pub error_max: f64,
+    pub doubtful_sd: f64,
+    pub scrutiny: f64,
+    pub rerun_sd: f64,
+    pub rerun_turnout: f64,
 }
 
 /// The party line: one rule for the player's whip and for NPC members

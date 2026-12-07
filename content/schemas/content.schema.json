@@ -1021,6 +1021,59 @@
             "type"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A candidate in the race a `recount` condition reads at the\njurisdiction (the latest declared inside its margin, the player not\nstanding): the winner the count declared, or the runner-up.",
+          "properties": {
+            "side": {
+              "$ref": "#/$defs/ContenderSide"
+            },
+            "type": {
+              "const": "contender",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "side"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The subject of a hidden fact a `party_secret` condition reads: a\nholder of a post there of the player's party, never the player; the\none whose fact is fated to come out soonest first, then the one\nwhose story broke last.",
+          "properties": {
+            "type": {
+              "const": "accused",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A colleague of the person cast in `of`: a holder of a post there of\ntheir party, never the player nor them, of their wing (`same`), of\nthe other (`other`) or either (`any`; the party's wing whose\nposition is nearest their views), the most ambitious first.",
+          "properties": {
+            "of": {
+              "type": "string"
+            },
+            "type": {
+              "const": "party_colleague",
+              "type": "string"
+            },
+            "wing": {
+              "$ref": "#/$defs/WingRel"
+            }
+          },
+          "required": [
+            "type",
+            "of"
+          ],
+          "type": "object"
         }
       ]
     },
@@ -1430,6 +1483,11 @@
         {
           "const": "oldest",
           "description": "The area where the largest share of adults are 65 and over, then\nthe least pleased with the player: where a heatwave's cost falls.",
+          "type": "string"
+        },
+        {
+          "const": "contested",
+          "description": "The area of the seat a `recount` condition reads (its district, or\nthe whole jurisdiction for an office) where the winner the count\ndeclared did worst: where the count was closest.",
           "type": "string"
         }
       ]
@@ -6965,6 +7023,209 @@
         },
         {
           "additionalProperties": false,
+          "description": "A race for a post of the jurisdiction declared inside the recount\nmargin of its election law (the constitution's `recount.margin`:\nthe winner's share over the runner-up's), the player standing in it\nnot; the latest such race kept (the narrowest of a day first), and\nwhere its recount stands (`stage`, any if empty): `declared`\n(nothing asked, and the rule's `request_days` not yet run out),\n`asked` (a recount asked for, not yet held), `counted` (held, no\ncourt has ruled), `dismissed` (a petition dismissed), `ordered` (a\nre-run ordered, not yet held) or `rerun` (held). With `overturned`,\nwhether the seat went to another than the count declared (by the\nrecount or the re-run); with `disputed`, whether the ballots in\ndispute at the recount were at least the margin it found (`false`\nbefore one is held). Gives `$seat_area` (the neighbourhood the\nseat's district is named for, else the jurisdiction), `$post_key`\n(the post as talk names it), `$declared_votes`, `$runner_votes`,\n`$margin` (votes between them as declared), `$count_day`,\n`$count_month_key` (the recount's day, once asked), `$recount_margin`\nand `$doubtful` (votes between them and ballots in dispute, once\ncounted), `$rerun_day`, `$rerun_month_key` (once ordered) and\n`$overturned` (`yes` or `no`).",
+          "properties": {
+            "disputed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "overturned": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "stage": {
+              "items": {
+                "$ref": "#/$defs/RecountStage"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "recount",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A hidden fact (DEC-034) about a holder of a post of the jurisdiction\nof the player's party (never the player); with `slot`, about the\nperson cast there. `out: false`: still hidden, and fated to be found\n(the media's own draw, settled as it happened) by the end of its\nwindow, which closes within `within_days` when given; `out: true`: a\nstory about it has broken. Omitted, either. Reads the facts as they\nare, never what the player knows. Gives `$fact_key`.",
+          "properties": {
+            "out": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "party_secret",
+              "type": "string"
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The party group of the person in the slot (the holders of posts of\nthe jurisdiction of their party, they aside): the share whose\nopinion of them is at most `max` (default −10), within [`min_share`,\n`max_share`]. The player, when one of the group, counts as against\nthem where the run carries `mark` (their vote; inside an arc only).\nGives `$against` (those against), `$group_n` (the group) and\n`$needed` (more than half of it).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "mark": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "max": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_share": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_share": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "group_opinion",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The person in the slot holds a post (any; `is: false`: none).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "is": {
+              "default": true,
+              "type": "boolean"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "holds_post",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The person in the slot (a politician) faces charges (DEC-006): a case\nagainst them charged, adjourned or ended in a conviction (`is:\nfalse`: none is).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "is": {
+              "default": true,
+              "type": "boolean"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "charges",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "An open proposal of this policy family is on the table in the\njurisdiction: `$proposal_<slot>` for each of its place and\nneighbourhood slots (their names), `$proposal_<slot>_key` for its\nsector, crisis and hazard slots. People are never named.",
           "properties": {
             "family": {
@@ -7156,6 +7417,21 @@
       ],
       "type": "object"
     },
+    "ContenderSide": {
+      "description": "Which candidate of a contested race (`contender`).",
+      "oneOf": [
+        {
+          "const": "declared",
+          "description": "The winner the count declared.",
+          "type": "string"
+        },
+        {
+          "const": "runner_up",
+          "description": "The candidate it declared second.",
+          "type": "string"
+        }
+      ]
+    },
     "CostDef": {
       "additionalProperties": false,
       "properties": {
@@ -7268,6 +7544,45 @@
           "type": "string"
         }
       ]
+    },
+    "CountParams": {
+      "additionalProperties": false,
+      "description": "The count-error model (STAGED_ARCS §8 item 11). A count as declared is\nwhat the tally gave; a recount reads each candidate's pile again and\nfinds it out by a keyed draw, a normal share of the pile (`error_sd`)\nheld within `error_max` either way; a share of all the ballots\n(`doubtful_sd`, a half-normal, within `error_max`) is in dispute at the\nrecount, times `1 + scrutiny` where a side had scrutineers there to\nchallenge them. `error_max` is under every recount rule's `margin`\n(validated), so a recount can change no result declared by more than\nthe margin. A re-run moves each candidate's share by a keyed normal\ndraw (`rerun_sd`), at `rerun_turnout` of the first poll's turnout.",
+      "properties": {
+        "doubtful_sd": {
+          "format": "double",
+          "type": "number"
+        },
+        "error_max": {
+          "format": "double",
+          "type": "number"
+        },
+        "error_sd": {
+          "format": "double",
+          "type": "number"
+        },
+        "rerun_sd": {
+          "format": "double",
+          "type": "number"
+        },
+        "rerun_turnout": {
+          "format": "double",
+          "type": "number"
+        },
+        "scrutiny": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "error_sd",
+        "error_max",
+        "doubtful_sd",
+        "scrutiny",
+        "rerun_sd",
+        "rerun_turnout"
+      ],
+      "type": "object"
     },
     "CoverageParams": {
       "additionalProperties": false,
@@ -9738,6 +10053,17 @@
           "description": "Party labels appear on the ballot (otherwise a nonpartisan race).",
           "type": "boolean"
         },
+        "recount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecountRuleDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The election law's recount rule (STAGED_ARCS §8 item 11): who may\nask for the votes to be counted again, and what a court does with a\ncount too close to tell. Without one, a count stands as declared."
+        },
         "timing": {
           "$ref": "#/$defs/ElectionTiming"
         }
@@ -11696,7 +12022,7 @@
       "description": "An effect, applied when every `when` holds and no `unless` does (the\nrun's marks, heat and days; simulated state).",
       "oneOf": [
         {
-          "description": "The role's opinion of the player, remembered as `memory` if given.",
+          "description": "The role's opinion of the player (or, with `toward`, of the person\ncast in that role), remembered as `memory` if given.",
           "properties": {
             "delta": {
               "format": "double",
@@ -11710,6 +12036,12 @@
             },
             "role": {
               "type": "string"
+            },
+            "toward": {
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "type": {
               "const": "opinion",
@@ -11920,6 +12252,131 @@
           },
           "required": [
             "type",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The runner-up of the race a `recount` condition reads asks for its\nvotes to be counted again (politics applies, `Effect::Recount`, by\nthe election law: nothing outside its margin or its days, or once\nasked).",
+          "properties": {
+            "type": {
+              "const": "recount",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Scrutineers at that race's recount, there to challenge the doubtful\nballots: more are set aside in dispute (`politics.count.scrutiny`;\npolitics applies; nothing once it is counted).",
+          "properties": {
+            "type": {
+              "const": "scrutiny",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A petition to the court against that race's count (politics applies\nby the election law: a re-run ordered where the ballots in dispute\nat the recount were at least the margin it found, else dismissed;\nnothing before the recount, once ruled, or after `petition_days`).",
+          "properties": {
+            "type": {
+              "const": "petition",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The wing of the person cast in `role` gains `delta` of its party's\nweight (politics applies; the platform, and so the party line,\nfollow).",
+          "properties": {
+            "delta": {
+              "format": "double",
+              "type": "number"
+            },
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "faction_shift",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The person cast in `role` leaves their post, and their party fills\nit (politics applies, `Effect::Removal`; nothing if they hold none).",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "removal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The scandal valence of the person cast in `role` (politics applies,\n`Effect::Valence`; below zero it eases).",
+          "properties": {
+            "delta": {
+              "format": "float",
+              "type": "number"
+            },
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "valence",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The colleagues of the person cast in `role` (their party group in\nthe jurisdiction, the player aside), of a wing, change their opinion\nof them by `delta` (the characters domain applies).",
+          "properties": {
+            "delta": {
+              "format": "double",
+              "type": "number"
+            },
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "colleagues",
+              "type": "string"
+            },
+            "wing": {
+              "$ref": "#/$defs/WingRel"
+            }
+          },
+          "required": [
+            "type",
+            "role",
             "delta"
           ],
           "type": "object"
@@ -18898,6 +19355,10 @@
         "campaign": {
           "$ref": "#/$defs/CampaignParams"
         },
+        "count": {
+          "$ref": "#/$defs/CountParams",
+          "description": "How well votes are counted, as a recount finds (STAGED_ARCS §8 item\n11): the model a constitution's recount rule is read against."
+        },
         "party_count": {
           "description": "Parties generated per world under plurality rules (two majors plus minors).",
           "format": "uint8",
@@ -18934,7 +19395,8 @@
         "campaign",
         "party_id",
         "ai",
-        "party_line"
+        "party_line",
+        "count"
       ],
       "type": "object"
     },
@@ -19622,6 +20084,84 @@
         "law_enacted"
       ],
       "type": "object"
+    },
+    "RecountRuleDef": {
+      "additionalProperties": false,
+      "description": "A recount rule (the election law, as data): a candidate beaten by less\nthan `margin` of the votes cast may ask, within `request_days` of the\ncount, for the votes to be counted again; the recount is held\n`count_days` after it is asked for. Once it is counted, a candidate may\npetition a court within `petition_days`: the court orders the election\nre-run where the ballots in dispute at the recount are at least the\nmargin between the two (the count cannot tell who won), and the seat is\nfought again `rerun_days` after the order. Else it dismisses the\npetition, and the count stands.",
+      "properties": {
+        "count_days": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "margin": {
+          "description": "The largest margin a recount may be asked for, as a share of the\nvotes cast (0..1): 0.01 is a point.",
+          "format": "double",
+          "type": "number"
+        },
+        "petition_days": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "request_days": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rerun_days": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "margin",
+        "request_days",
+        "count_days",
+        "petition_days",
+        "rerun_days"
+      ],
+      "type": "object"
+    },
+    "RecountStage": {
+      "description": "Where a race's recount stands (`recount`).",
+      "oneOf": [
+        {
+          "const": "declared",
+          "description": "Declared inside the margin; nothing asked, and there is still time.",
+          "type": "string"
+        },
+        {
+          "const": "asked",
+          "description": "A recount is asked for and not yet held.",
+          "type": "string"
+        },
+        {
+          "const": "counted",
+          "description": "The recount is held; no court has ruled.",
+          "type": "string"
+        },
+        {
+          "const": "dismissed",
+          "description": "A court dismissed a petition: the count stands.",
+          "type": "string"
+        },
+        {
+          "const": "ordered",
+          "description": "A court ordered the election re-run; it is not yet held.",
+          "type": "string"
+        },
+        {
+          "const": "rerun",
+          "description": "The re-run is held.",
+          "type": "string"
+        }
+      ]
     },
     "RelevanceWeights": {
       "additionalProperties": false,
@@ -24692,6 +25232,15 @@
         "weight"
       ],
       "type": "object"
+    },
+    "WingRel": {
+      "description": "A wing of a party relative to someone's (`colleague`, `colleagues`).",
+      "enum": [
+        "any",
+        "same",
+        "other"
+      ],
+      "type": "string"
     },
     "WorksDef": {
       "additionalProperties": false,

@@ -489,6 +489,26 @@ fn candidates(
                             };
                             (-(share * 1e6) as i64, (approval(r, a) * 1e6) as i64, 0, a)
                         }
+                        // Where the winner the count declared did worst
+                        // (the seat's district first).
+                        AreaPick::Contested => {
+                            let shares = contested_shares(v, at);
+                            let hoods = a.hoods(world);
+                            let worst = shares
+                                .iter()
+                                .filter(|(h, _)| hoods.contains(&(*h as usize)))
+                                .map(|(_, s)| f64::from(*s))
+                                .fold(None, |b: Option<f64>, x| match b {
+                                    Some(b) if b <= x => Some(b),
+                                    _ => Some(x),
+                                });
+                            (
+                                i64::from(worst.is_none()),
+                                (worst.unwrap_or(1.0) * 1e6) as i64,
+                                (approval(r, a) * 1e6) as i64,
+                                a,
+                            )
+                        }
                         AreaPick::WorstKept => {
                             let (condition, open) = kept(r, a);
                             (
@@ -664,10 +684,120 @@ fn candidates(
             })
             .map(|w| ArcActor::Place { id: w.place })
             .collect(),
+        // A candidate in the race a recount reads there.
+        ArcCast::Contender { side } => {
+            use mandate_content::arcs::ContenderSide;
+            let Some(c) = v.content().constitutions.get(&v.r.meta.constitution) else {
+                return Vec::new();
+            };
+            let player = v.player().map(|p| p.politician);
+            crate::politics::recount::contenders(v.pol, c, at, v.date(), player)
+                .map(|(d, ru, _)| match side {
+                    ContenderSide::Declared => d,
+                    ContenderSide::RunnerUp => ru,
+                })
+                .and_then(|p| v.pol.get(p))
+                .map(|p| p.character)
+                .filter(|c| Some(*c) != me)
+                .map(|id| ArcActor::Person { id })
+                .into_iter()
+                .collect()
+        }
+        // The subject of a party secret there: soonest to come out first,
+        // then the one whose story broke last.
+        ArcCast::Accused => {
+            let mut out: Vec<ArcActor> = Vec::new();
+            for (p, _) in crate::condition::party_secrets(v, at, None, None, None) {
+                if let Some(id) = v.pol.get(p).map(|p| p.character)
+                    && Some(id) != me
+                    && !out.contains(&ArcActor::Person { id })
+                {
+                    out.push(ArcActor::Person { id });
+                }
+            }
+            out
+        }
+        // A colleague of a cast person, of a wing: the most ambitious
+        // first.
+        ArcCast::PartyColleague { of, wing } => {
+            let Some(p) = so_far
+                .iter()
+                .find(|c| &c.role == of)
+                .and_then(|c| match c.actor {
+                    ArcActor::Person { id } => v.pol.characters.get(id),
+                    _ => None,
+                })
+                .and_then(|c| c.politician)
+            else {
+                return Vec::new();
+            };
+            let mut group: Vec<(i64, u32, CharacterId)> = party_group(v, at, p, *wing)
+                .into_iter()
+                .filter_map(|id| v.pol.get(id))
+                .map(|x| (-((x.ambition * 1000.0) as i64), x.id.0, x.character))
+                .collect();
+            group.sort();
+            group
+                .into_iter()
+                .map(|x| ArcActor::Person { id: x.2 })
+                .collect()
+        }
         // Not yet (`mandate_content::arcs::not_yet`): never raised.
         ArcCast::Subject => Vec::new(),
     };
     out.retain(|a| !taken(a));
+    out
+}
+
+/// The winner's share per neighbourhood in the race a recount reads at a
+/// jurisdiction (empty without one).
+fn contested_shares(v: &View<'_>, at: Jurisdiction) -> Vec<(u32, f32)> {
+    let Some(c) = v.content().constitutions.get(&v.r.meta.constitution) else {
+        return Vec::new();
+    };
+    let player = v.player().map(|p| p.politician);
+    crate::politics::recount::contenders(v.pol, c, at, v.date(), player)
+        .map(|(.., res)| res.hood_winner_share.clone())
+        .unwrap_or_default()
+}
+
+/// The party group of a politician at a jurisdiction: the holders of its
+/// posts of their party, they and the player aside, each once; of their
+/// wing (`same`), of another (`other`) or either, as each leans within the
+/// group (`politics::lean_at`).
+pub fn party_group(
+    v: &View<'_>,
+    at: Jurisdiction,
+    of: crate::politics::PoliticianId,
+    wing: mandate_content::arcs::WingRel,
+) -> Vec<crate::politics::PoliticianId> {
+    use mandate_content::arcs::WingRel;
+    let Some(p) = v.pol.get(of) else {
+        return Vec::new();
+    };
+    if p.party.is_none() {
+        return Vec::new();
+    }
+    let theirs = crate::politics::lean_at(v.pol, at, of);
+    let player = v.player().map(|pl| pl.politician);
+    let mut out = Vec::new();
+    for id in crate::politics::officials_at(v.pol, at) {
+        if id == of || Some(id) == player || out.contains(&id) {
+            continue;
+        }
+        let Some(x) = v.pol.get(id).filter(|x| x.party == p.party) else {
+            continue;
+        };
+        let same = crate::politics::lean_at(v.pol, at, x.id) == theirs;
+        let fits = match wing {
+            WingRel::Any => true,
+            WingRel::Same => same,
+            WingRel::Other => !same,
+        };
+        if fits {
+            out.push(id);
+        }
+    }
     out
 }
 

@@ -54,6 +54,82 @@ impl Party {
         }
         self.platform = p;
     }
+
+    /// The wing nearest someone's views (index into `factions`): the
+    /// least squared distance from its position, then the lower index.
+    pub fn wing_of(&self, attitudes: &[f32]) -> Option<usize> {
+        let dist = |f: &Faction| -> f64 {
+            f.position
+                .iter()
+                .zip(attitudes)
+                .map(|(a, b)| f64::from(a - b) * f64::from(a - b))
+                .sum()
+        };
+        self.factions
+            .iter()
+            .enumerate()
+            .min_by(|a, b| dist(a.1).pcmp(&dist(b.1)).then(a.0.cmp(&b.0)))
+            .map(|x| x.0)
+    }
+
+    /// The wing someone leans to within a group of the party's (STAGED_ARCS
+    /// §7.3): the wing nearest their views moved by the group's own lean,
+    /// so read against the wings' centre where the group's is (`group`:
+    /// the members' attitudes, them among them). A group that leans as a
+    /// whole to one wing still has members either side of its middle.
+    pub fn lean_within(&self, attitudes: &[f32], group: &[&[f32]]) -> Option<usize> {
+        if group.is_empty() || self.factions.is_empty() {
+            return self.wing_of(attitudes);
+        }
+        let n = group.len() as f32;
+        let k = self.factions.len() as f32;
+        let moved: Vec<f32> = attitudes
+            .iter()
+            .enumerate()
+            .map(|(i, x)| {
+                let mean = group
+                    .iter()
+                    .map(|g| g.get(i).copied().unwrap_or(0.0))
+                    .sum::<f32>()
+                    / n;
+                let centre = self
+                    .factions
+                    .iter()
+                    .map(|f| f.position.get(i).copied().unwrap_or(0.0))
+                    .sum::<f32>()
+                    / k;
+                x - mean + centre
+            })
+            .collect();
+        self.wing_of(&moved)
+    }
+
+    /// A wing gains `delta` of the party's weight (STAGED_ARCS §7.3,
+    /// `faction_shift`), within 5% to 95%; the others give it up in
+    /// proportion, and the platform follows.
+    pub fn shift_wing(&mut self, wing: usize, delta: f64) {
+        if wing >= self.factions.len() || self.factions.len() < 2 {
+            return;
+        }
+        let total: f64 = self
+            .factions
+            .iter()
+            .map(|f| f64::from(f.strength))
+            .sum::<f64>()
+            .pmax(1e-6);
+        let own = f64::from(self.factions[wing].strength) / total;
+        let new = (own + delta).clamp(0.05, 0.95);
+        let rest = (1.0 - own).pmax(1e-6);
+        for (i, f) in self.factions.iter_mut().enumerate() {
+            let share = f64::from(f.strength) / total;
+            f.strength = if i == wing {
+                new as f32
+            } else {
+                (share / rest * (1.0 - new)) as f32
+            };
+        }
+        self.recompute_platform();
+    }
 }
 
 /// A weighted attitude sample (one neighbourhood cohort).

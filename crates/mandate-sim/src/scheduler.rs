@@ -271,6 +271,18 @@ pub enum Effect {
     /// (finance applies; `finance::audit`): it finds the open case now if
     /// the audit has not, and reports what it found weeks later.
     Inquiry { at: crate::world::Jurisdiction },
+    /// The race at a jurisdiction that may still be recounted is counted
+    /// again (politics applies by the election law, `politics::recount`:
+    /// nothing outside its margin or days, or once asked).
+    Recount { at: crate::world::Jurisdiction },
+    /// Scrutineers at the recount asked for there (politics applies).
+    Scrutiny { at: crate::world::Jurisdiction },
+    /// A petition against the recount there (politics applies, and the
+    /// law rules on it at once).
+    Petition { at: crate::world::Jurisdiction },
+    /// A party's wing (index into its factions) gains `delta` of its weight
+    /// (politics applies; the platform follows).
+    FactionShift { party: u32, wing: u32, delta: f64 },
     /// Something done out of sight by someone other than the player
     /// (DEC-030, DEC-034): the narrative records it as a hidden fact about
     /// `subject`, of the `media.npc_acts` entry `act`, its fate settled as

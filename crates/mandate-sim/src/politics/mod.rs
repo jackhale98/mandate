@@ -7,6 +7,7 @@
 pub mod elections;
 pub mod parties;
 pub mod party_line;
+pub mod recount;
 
 pub use parties::{Party, PartyId};
 
@@ -368,7 +369,10 @@ pub fn media_effects(
     use crate::scheduler::Effect;
     let player = r.player.map(|p| p.politician);
     for e in out.take(|e| match e {
-        Effect::Valence { .. } | Effect::Remember { .. } | Effect::Removal { .. } => true,
+        Effect::Valence { .. }
+        | Effect::Remember { .. }
+        | Effect::Removal { .. }
+        | Effect::FactionShift { .. } => true,
         Effect::Sentenced { politician, .. } => Some(*politician) != player,
         _ => false,
     }) {
@@ -406,6 +410,11 @@ pub fn media_effects(
                 {
                     // In prison: no candidacy (the party will not recruit them).
                     p.ambition = 0.0;
+                }
+            }
+            Effect::FactionShift { party, wing, delta } => {
+                if let Some(p) = st.parties.get_mut(party as usize) {
+                    p.shift_wing(wing as usize, delta);
                 }
             }
             Effect::Sentenced {
@@ -480,6 +489,26 @@ pub fn officials_at(st: &PoliticsState, at: Jurisdiction) -> Vec<PoliticianId> {
                 .filter_map(|o| o.holder),
         )
         .collect()
+}
+
+/// The wing of their party a politician leans to within its group at a
+/// jurisdiction (`Party::lean_within`): the holders of its posts there of
+/// that party, and the politician, each once. `None` without a party.
+pub fn lean_at(st: &PoliticsState, at: Jurisdiction, who: PoliticianId) -> Option<usize> {
+    let p = st.get(who)?;
+    let party = p.party.and_then(|x| st.party(x))?;
+    let mut ids = vec![who];
+    for id in officials_at(st, at) {
+        if !ids.contains(&id) && st.get(id).is_some_and(|x| x.party == p.party) {
+            ids.push(id);
+        }
+    }
+    let group: Vec<&[f32]> = ids
+        .iter()
+        .filter_map(|id| st.get(*id))
+        .map(|x| x.attitudes.as_slice())
+        .collect();
+    party.lean_within(&p.attitudes, &group)
 }
 
 /// The members of a jurisdiction's bodies, in constitution order.

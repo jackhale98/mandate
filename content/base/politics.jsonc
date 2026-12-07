@@ -29,6 +29,22 @@
       "free_band": 0.25,
       "npc_pull": 0.6,
     },
+    // How well votes are counted (STAGED_ARCS §8 item 11): a recount reads
+    // each pile again and finds it out by a normal share of itself (sd
+    // error_sd, never beyond error_max either way); a half-normal share of
+    // all ballots (sd doubtful_sd, within error_max) is in dispute, × (1 +
+    // scrutiny) where a side had scrutineers watching. error_max stays
+    // under every constitution's recount margin (validated). A re-run moves
+    // each share by a normal draw (sd rerun_sd), at rerun_turnout of the
+    // first poll's turnout.
+    "count": {
+      "error_sd": 0.0015,
+      "error_max": 0.004,
+      "doubtful_sd": 0.002,
+      "scrutiny": 1.0,
+      "rerun_sd": 0.02,
+      "rerun_turnout": 0.8,
+    },
     "vote": {
       "issue_weight": 3.0,
       "beta_low": 0.15,
