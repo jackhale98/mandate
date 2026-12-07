@@ -26,6 +26,7 @@ use crate::world::{MunicipalityId, Place, PlaceId};
 use mandate_content::routines::DayPart;
 use mandate_content::visits::{VisitAmong, VisitEffect, VisitReach, VisitTime, VisitVerbDef};
 use mandate_content::{Condition, ContentBundle, PlaceKindDef};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
@@ -120,7 +121,7 @@ pub fn verbs_at<'a>(
         .and_then(|p| kind_of(content, p))
         .map(|k| k.verbs.iter().map(String::as_str).collect())
         .unwrap_or_default();
-    ids.sort_by_key(|id| own.iter().position(|x| x == id).unwrap_or(usize::MAX));
+    ids.stable_sort_by_key(|id| own.iter().position(|x| x == id).unwrap_or(usize::MAX));
     ids.into_iter()
         .filter_map(|id| content.actions.visit.verb(id))
         .collect()

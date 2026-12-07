@@ -10,6 +10,7 @@
 use crate::ContentBundle;
 use crate::types::ContentKey;
 use crate::validate::Issue;
+use mandate_core::StableSort;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -671,7 +672,7 @@ pub fn hidden_kinds(b: &ContentBundle) -> Vec<String> {
             }
         }
     }
-    v.sort();
+    v.stable_sort();
     v.dedup();
     v
 }

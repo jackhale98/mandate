@@ -34,6 +34,7 @@ use mandate_content::town_map_layers::{
     TownLayerFilter, TownLayerScale, TownLayerSource, TownMapLayerDef,
 };
 use mandate_content::{Constituency, Selection};
+use mandate_core::StableSort;
 use mandate_sim::characters::{self, CharacterId, routines};
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{Level, Subject};
@@ -431,7 +432,7 @@ fn districts(cx: &Ctx<'_>) -> TownLayerDataView {
             })
         })
         .collect();
-    areas.sort_by_key(|a| a.number);
+    areas.stable_sort_by_key(|a| a.number);
     let mut legend = party_legend(
         st,
         areas
@@ -603,7 +604,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
             counts[*i] += 1;
         }
         let mut by_count: Vec<usize> = (0..counts.len()).filter(|i| counts[*i] > 0).collect();
-        by_count.sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
+        by_count.stable_sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
         let mut named: Vec<usize> = by_count.iter().take(def.categories()).copied().collect();
         named.sort_unstable();
         let other = named.len() as u8;

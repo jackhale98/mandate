@@ -7,6 +7,7 @@ use crate::spine::{Cause, PlayerAct, Process};
 use crate::state::{GamePhase, State};
 use crate::systems::default_systems;
 use mandate_content::ContentBundle;
+use mandate_core::StableSort;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -530,7 +531,7 @@ impl Engine {
                         None => dirs.push((d.clone(), o.clone())),
                     }
                 }
-                dirs.sort();
+                dirs.stable_sort();
                 CommandOutcome {
                     days_advanced: 0,
                     turn: self.state.calendar.turn,

@@ -20,6 +20,7 @@
 
 use crate::bundle::Source;
 use crate::jsonc::to_strict_json;
+use mandate_core::StableSort;
 use serde_json::Value;
 
 /// One `path=value` override.
@@ -233,7 +234,7 @@ fn apply_one(sources: &mut [Source], o: &Override) -> Result<(), String> {
         src.text = serde_json::to_string_pretty(&root).map_err(|e| e.to_string())?;
         return Ok(());
     }
-    kinds.sort();
+    kinds.stable_sort();
     match segs.first() {
         Some(Seg::Bracket(id)) if !seen_kind => Err(format!(
             "no content of kind `{kind}` defines `{id}` (kinds: {})",

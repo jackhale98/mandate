@@ -33,6 +33,7 @@ use crate::pocket::{TextView, route_to};
 use crate::views::DateView;
 use mandate_content::exchange::MoveKind;
 use mandate_content::visits::VisitTime;
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::arcs::exchange::landing::Span;
 use mandate_sim::arcs::exchange::moves::AnswerSeen;
@@ -635,7 +636,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
             // (ties in the groups' order).
             let mut order: Vec<usize> = (0..stands.len()).collect();
             let reach = |c: &SceneChangeView| c.lo.abs().max(c.hi.abs());
-            order.sort_by_key(|i| std::cmp::Reverse(reach(&stands[*i])));
+            order.stable_sort_by_key(|i| std::cmp::Reverse(reach(&stands[*i])));
             let tags: Vec<SceneChangeView> = order
                 .into_iter()
                 .filter(|i| reach(&stands[*i]) > 0)

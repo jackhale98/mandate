@@ -24,6 +24,7 @@
 use crate::arcs::OptionOutcome;
 use crate::types::{ContentKey, Power, TierKey};
 use crate::visits::VisitTime;
+use mandate_core::StableSort;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -637,7 +638,7 @@ impl ArcExchangeDef {
                 }
             }
         }
-        out.sort();
+        out.stable_sort();
         out.dedup();
         out
     }
@@ -1256,7 +1257,7 @@ mod tests {
         }
         // And the list order is the table's.
         let mut sorted = MoveKind::ALL;
-        sorted.sort();
+        sorted.stable_sort();
         assert_eq!(sorted, MoveKind::ALL);
     }
 

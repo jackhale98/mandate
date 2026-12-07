@@ -32,6 +32,7 @@ use crate::narrative::CastEntry;
 use crate::politics::{PartyId, Post, Vote};
 use crate::world::{ConstituencyId, Jurisdiction, NeighborhoodId, PlaceId};
 use mandate_content::ContentKey;
+use mandate_core::StableSort;
 use mandate_core::{IdAllocator, SimDate};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -507,7 +508,7 @@ impl AskState {
             .open()
             .filter(|a| a.next_date().is_some_and(|d| d <= until))
             .collect();
-        v.sort_by_key(|a| (a.next_date(), a.id));
+        v.stable_sort_by_key(|a| (a.next_date(), a.id));
         v
     }
 

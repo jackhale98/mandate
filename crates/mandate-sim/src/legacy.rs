@@ -12,6 +12,7 @@ use crate::politics::Post;
 use mandate_content::ContentBundle;
 use mandate_content::act::{EndingDef, EndingFact, EndingTone, WeightKey};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use serde::{Deserialize, Serialize};
 
 /// What one Legacy entry records.
@@ -483,7 +484,7 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
     }
     rec.holding = posts;
     // Same-day entries in a stable order: as found (events, memories, posts).
-    new.sort_by_key(|e| e.date);
+    new.stable_sort_by_key(|e| e.date);
     rec.entries.extend(new);
     // Bounded: the oldest notable decisions go first, then the oldest entries.
     let cap = legacy.max_entries.max(1) as usize;

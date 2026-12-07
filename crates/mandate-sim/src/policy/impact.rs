@@ -31,6 +31,7 @@ use mandate_content::{
     MechanismDef, SideEffectDef,
 };
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::math::{clamp, sqrt};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -1211,7 +1212,7 @@ pub fn estimate(
             });
         }
     }
-    groups.sort_by(|a, b| b.size.pcmp(&a.size));
+    groups.stable_sort_by(|a, b| b.size.pcmp(&a.size));
 
     Estimate {
         at: x.at,

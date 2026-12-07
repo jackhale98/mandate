@@ -9,6 +9,7 @@
 
 use super::{Cause, Link, PlayerAct};
 use crate::events::{DomainEvent, EventId, EventLog};
+use mandate_core::StableSort;
 
 /// One event reached by a walk.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -180,7 +181,7 @@ impl Forward {
                 })
             })
             .collect();
-        edges.sort();
+        edges.stable_sort();
         Forward { edges }
     }
 
@@ -305,6 +306,6 @@ fn within(fwd: &Forward, from: EventId, links: u8, via: Option<Link>) -> Vec<(Ev
             }
         }
     }
-    hits.sort();
+    hits.stable_sort();
     hits
 }

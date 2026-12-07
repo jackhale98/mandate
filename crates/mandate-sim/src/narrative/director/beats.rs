@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::spine::{Cause, Causes, Link, Process};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// Setbacks (ENGAGEMENT §4.3, RimWorld's adaptation) since the last weekly
@@ -57,7 +58,7 @@ pub(super) fn record_answers(n: &mut NarrativeState) {
             })
         })
         .collect();
-    fresh.sort_by_key(|a| (a.date, a.decision));
+    fresh.stable_sort_by_key(|a| (a.date, a.decision));
     n.answers.extend(fresh);
     if n.answers.len() > super::super::ANSWERS_CAP {
         let drop = n.answers.len() - super::super::ANSWERS_CAP;
@@ -320,7 +321,7 @@ pub(super) fn developments(
     }
     n.seen.last_event = newest;
     // The most newsworthy first; ties: oldest first.
-    found.sort_by(|a, b| b.2.pcmp(&a.2));
+    found.stable_sort_by(|a, b| b.2.pcmp(&a.2));
     n.seen.crises = crises;
     n.seen.goals = goals;
     n.seen.rival = rival;

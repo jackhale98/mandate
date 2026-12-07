@@ -40,6 +40,7 @@
 use crate::{DateView, TextView};
 use mandate_content::{MechanismDef, SectorDriver};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::time::Cadence;
 use mandate_sim::Engine;
 use mandate_sim::arcs::cast::jurisdiction_name;
@@ -551,7 +552,7 @@ fn ranked(engine: &Engine) -> Vec<Ranked> {
         );
     }
     story_lines(engine, w.as_ref(), &mut out);
-    out.sort_by(|a, b| {
+    out.stable_sort_by(|a, b| {
         a.tier
             .cmp(&b.tier)
             .then(b.line.count.cmp(&a.line.count))

@@ -37,6 +37,7 @@ use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId, PlaceId, PlaceK
 use mandate_content::ContentBundle;
 use mandate_content::routines::{RoutineDay, RoutineDef, RoutineEvent, RoutineRole, Season};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 
 pub use mandate_content::routines::DayPart;
 
@@ -694,6 +695,6 @@ pub fn present(
             (if own { 1 } else { 2 }, 0, id)
         })
         .collect();
-    here.sort();
+    here.stable_sort();
     here.into_iter().map(|x| x.2).collect()
 }

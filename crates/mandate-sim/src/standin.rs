@@ -67,6 +67,7 @@ use mandate_content::act::SkipTargetKind;
 use mandate_content::arcs::{ArcEffect, BeatKind};
 use mandate_content::exchange::MoveKind;
 use mandate_content::{ContentBundle, EffectDef};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
@@ -360,7 +361,7 @@ pub fn full_directives(content: &ContentBundle) -> Directives {
             choices.push((d.id.clone(), id.to_string()));
         }
     }
-    choices.sort();
+    choices.stable_sort();
     Directives { choices }
 }
 
@@ -595,7 +596,7 @@ impl Turn {
         }
         // What was promised is worked, soonest due first.
         let mut accepted: Vec<&Ask> = st.asks.asks.iter().filter(|a| a.accepted()).collect();
-        accepted.sort_by_key(|a| (a.due, a.id));
+        accepted.stable_sort_by_key(|a| (a.due, a.id));
         for a in accepted {
             let key = format!("ask.{}.{}", a.id.0, a.step);
             if self.tried.contains(&key) {
@@ -724,7 +725,7 @@ pub fn answer(st: &State, content: &ContentBundle, kind: Kind, decision: u32) ->
             (score, sets, order, o.id.as_str())
         })
         .collect();
-    scored.sort_by(|a, b| b.0.pcmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
+    scored.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
     scored.first().map(|x| x.3.to_string())
 }
 
@@ -1141,7 +1142,7 @@ impl Race {
             (Some(r), Some(_)) => {
                 let mut order: Vec<&crate::politics::elections::CandidateResult> =
                     r.candidates.iter().collect();
-                order.sort_by_key(|c| std::cmp::Reverse(c.votes));
+                order.stable_sort_by_key(|c| std::cmp::Reverse(c.votes));
                 let second = order.get(1).is_some_and(|x| x.politician == me);
                 if won || second {
                     let sign = if won { 1.0 } else { -1.0 };
@@ -1186,7 +1187,7 @@ impl Race {
                 margin: sum / n.max(1) as f64,
             })
             .collect();
-        facts.sort_by(|a, b| {
+        facts.stable_sort_by(|a, b| {
             b.margin
                 .abs()
                 .pcmp(&a.margin.abs())

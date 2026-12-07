@@ -24,6 +24,7 @@
 use crate::places::{RouteView, TownHoodView};
 use crate::views::DateView;
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::arcs::beats::BeatAction;
 use mandate_sim::asks::{Asker, Need};
@@ -219,7 +220,7 @@ impl NowReasonView {
 /// ask keeps the stronger line (the earlier in [`NowLine::ALL`]).
 fn tidy(mut v: Vec<NowReasonView>) -> Vec<NowReasonView> {
     let line = |r: &NowReasonView| NowLine::ALL.iter().position(|l| l.key() == r.key);
-    v.sort_by(|a, b| a.weight().cmp(&b.weight()).then(line(a).cmp(&line(b))));
+    v.stable_sort_by(|a, b| a.weight().cmp(&b.weight()).then(line(a).cmp(&line(b))));
     let mut out: Vec<NowReasonView> = Vec::new();
     for r in v {
         let same = |x: &NowReasonView| {
@@ -539,7 +540,7 @@ pub(crate) fn rank_spots(engine: &Engine, hoods: &mut [TownHoodView]) {
             order.push((s.now.is_empty(), order_key(&s.now, s.here), hi, si));
         }
     }
-    order.sort();
+    order.stable_sort();
     for (rank, (_, _, hi, si)) in order.into_iter().enumerate() {
         hoods[hi].spots[si].rank = rank as u32;
     }
@@ -746,7 +747,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
             Some(arc),
         );
     }
-    out.sort_by_key(|a| (a.0, a.1, a.2));
+    out.stable_sort_by_key(|a| (a.0, a.1, a.2));
     out.into_iter().map(|x| x.3).collect()
 }
 
@@ -904,7 +905,7 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
     {
         push(NextKind::Election, NowLine::NextElection, 0, day, None);
     }
-    out.sort_by_key(|a| (a.0, a.1, a.2));
+    out.stable_sort_by_key(|a| (a.0, a.1, a.2));
     out.into_iter().next().map(|x| x.3)
 }
 

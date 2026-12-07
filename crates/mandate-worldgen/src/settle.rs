@@ -4,6 +4,7 @@
 use crate::grid::{Grid, HeapItem, cell_dist};
 use crate::profile::CellProfile;
 use mandate_core::SimRng;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{pow, sqrt};
 use mandate_sim::world::{Biome, Cover, SettlementClass};
@@ -72,7 +73,7 @@ pub fn choose_sites(
         .iter()
         .map(|&(i, s)| (i, s + rng.range_f64(0.0, 0.25)))
         .collect();
-    cands.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
+    cands.stable_sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
     let mut spacing = sqrt(country_cells as f64 / count.max(1) as f64) * 0.72;
     let dummy: Grid<u8> = Grid {
         w: grid_w,

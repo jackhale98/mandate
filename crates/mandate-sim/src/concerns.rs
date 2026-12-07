@@ -43,6 +43,7 @@ use crate::scheduler::{Outs, Reads};
 use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind, World};
 use mandate_content::condition::Worry;
 use mandate_content::{BudgetCategory, ContentBundle, Indicator, NeighborhoodLean, SectorDriver};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::pow;
 use serde::{Deserialize, Serialize};
@@ -1280,7 +1281,7 @@ impl Scope<'_> {
 /// lower index first, the order of `content/base/concerns.jsonc`). Nothing
 /// else breaks a tie: not a name, a cached order or the caller.
 fn order(v: &mut [(usize, f64)]) {
-    v.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
+    v.stable_sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
 }
 
 /// One town's levels for some of its neighbourhoods (registry order): the

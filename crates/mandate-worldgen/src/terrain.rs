@@ -3,6 +3,7 @@
 use crate::grid::{Grid, N4};
 use crate::noise::Noise2;
 use mandate_core::SimRng;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{exp, pow, sqrt};
 use mandate_sim::world::Cover;
@@ -121,7 +122,7 @@ pub fn generate(rng: &mut SimRng, w: usize, h: usize, p: &TerrainParams) -> Terr
 
     // Sea level at the requested quantile.
     let mut sorted: Vec<f64> = raw.data.clone();
-    sorted.sort_by(|a, b| a.pcmp(b));
+    sorted.stable_sort_by(|a, b| a.pcmp(b));
     let sea_idx = ((sorted.len() as f64 * p.sea_fraction) as usize).min(sorted.len() - 1);
     let sea = sorted[sea_idx];
     let max = sorted[sorted.len() - 1].pmax(sea + 1e-6);

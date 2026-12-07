@@ -24,6 +24,7 @@ use crate::state::{Calendar, State, WorldMeta};
 use crate::upkeep::UpkeepState;
 use crate::world::World;
 use mandate_content::{ContentBundle, ContentKey};
+use mandate_core::StableSort;
 use mandate_core::{Cadence, RngStreams, SimDate};
 use serde::{Deserialize, Serialize};
 
@@ -513,7 +514,7 @@ pub struct Schedule {
 
 impl Schedule {
     pub fn new(mut systems: Vec<SystemDef>) -> Self {
-        systems.sort_by_key(|s| s.phase); // stable: keeps registration order
+        systems.stable_sort_by_key(|s| s.phase); // stable: keeps registration order
         Schedule { systems }
     }
 

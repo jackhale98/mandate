@@ -15,6 +15,7 @@
 //!   data the player is not entitled to).
 
 use crate::DateView;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::world::{
@@ -802,7 +803,7 @@ pub fn town_geography_view(engine: &Engine, id: u32) -> Option<TownGeographyView
             add(l.mode, &p[..=i], false, l.a);
         }
     }
-    links.sort_by_key(|l| (l.bearing, l.mode, l.to));
+    links.stable_sort_by_key(|l| (l.bearing, l.mode, l.to));
 
     let snake = |v: &dyn std::fmt::Debug| crate::office::snake(&v);
     let neighborhoods = baseline

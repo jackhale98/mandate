@@ -51,6 +51,7 @@ use mandate_content::conversation::{
     AboutKind, LeadToDef, TalkCost, TalkEffectDef, TalkMechanic, TopicDef,
 };
 use mandate_content::{ContentBundle, ContentKey, TierKey};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, sigmoid};
 use mandate_core::{SimDate, Stream};
@@ -449,7 +450,7 @@ pub fn told_now(
             }
         }
     }
-    out.sort();
+    out.stable_sort();
     out
 }
 

@@ -34,6 +34,7 @@ use mandate_content::{
     ContentBundle, ContentKey, GatewayKind, GeoTerm, HomeSource, IndustryDef, PlantOpens,
     ResourceStock, SectorDriver, SiteFlag,
 };
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp, ln, pow};
 use mandate_core::{SimDate, Stream, define_id, rng::keyed};
@@ -359,7 +360,7 @@ pub fn shares(
     // The strongest few (ties to the lower index).
     let keep = p.max_industries[class_index(class)].max(1) as usize;
     let mut order: Vec<usize> = (0..w.len()).collect();
-    order.sort_by(|a, b| w[*b].1.pcmp(&w[*a].1).then(a.cmp(b)));
+    order.stable_sort_by(|a, b| w[*b].1.pcmp(&w[*a].1).then(a.cmp(b)));
     for &o in order.iter().skip(keep) {
         w[o].1 = 0.0;
     }
@@ -406,7 +407,7 @@ pub fn apportion(total: u32, parts: &[f64]) -> Vec<u32> {
             fracs.push((exact - whole, i));
         }
     }
-    fracs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+    fracs.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     let left = total.saturating_sub(given) as usize;
     for (_, i) in fracs.iter().cycle().take(left) {
         out[*i] += 1;
@@ -496,7 +497,7 @@ pub(super) fn split_town(
         }
     }
     if added {
-        mu.industries.sort_by_key(|x| x.k);
+        mu.industries.stable_sort_by_key(|x| x.k);
     }
     added
 }
@@ -598,7 +599,7 @@ pub fn remap(
                     }
                     None => false,
                 });
-            mu.industries.sort_by_key(|x| x.k);
+            mu.industries.stable_sort_by_key(|x| x.k);
         }
         for mk in &mut econ.markets {
             mk.index = keys

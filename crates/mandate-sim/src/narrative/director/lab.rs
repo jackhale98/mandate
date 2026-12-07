@@ -1,6 +1,7 @@
 //! Lab hooks (ENGAGEMENT 7.4): the week's candidates for metrics.
 
 use super::*;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 // --- The lab (ENGAGEMENT §7.4) -------------------------------------------------------------
@@ -52,7 +53,7 @@ pub fn week_candidates(state: &crate::State, content: &ContentBundle) -> Vec<Can
             opportunity: c.def.opportunity,
         })
         .collect();
-    out.sort_by(|a, b| {
+    out.stable_sort_by(|a, b| {
         a.tier
             .cmp(&b.tier)
             .then(b.relevance.pcmp(&a.relevance))

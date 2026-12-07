@@ -1,6 +1,7 @@
 //! Contiguous, population-balanced partitioning of a unit graph into `k`
 //! districts (worldgen step 10). Used for wards and legislative districts.
 
+use mandate_core::StableSort;
 use std::collections::{BTreeSet, VecDeque};
 
 pub struct PartitionInput<'a> {
@@ -64,7 +65,7 @@ pub fn partition(inp: &PartitionInput<'_>, k: usize) -> Vec<usize> {
     let mut remaining = n - k;
     while remaining > 0 {
         let mut order: Vec<usize> = (0..k).collect();
-        order.sort_by_key(|&d| (totals[d], d));
+        order.stable_sort_by_key(|&d| (totals[d], d));
         let mut progressed = false;
         for d in order {
             let frontier: BTreeSet<usize> = (0..n)

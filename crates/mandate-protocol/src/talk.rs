@@ -28,6 +28,7 @@ use crate::places::{LocationView, RouteView, location_view};
 use crate::views::DateView;
 use mandate_content::conversation::{AboutKind, TalkMechanic};
 use mandate_content::{ContentBundle, TierKey};
+use mandate_core::StableSort;
 use mandate_sim::characters::{self, CharacterId, ambient};
 use mandate_sim::commands::EngineError;
 use mandate_sim::places::{self, Location};
@@ -663,7 +664,7 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
                 (level, c)
             })
             .collect();
-        ranked.sort_by_key(|(l, _)| std::cmp::Reverse(*l));
+        ranked.stable_sort_by_key(|(l, _)| std::cmp::Reverse(*l));
         let mut about: Vec<AboutChoiceView> = ranked.into_iter().map(|(_, c)| c).collect();
         let judge = |a: Option<&AboutRef>| -> (Option<f64>, bool, Option<&'static str>) {
             if !here {

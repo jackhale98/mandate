@@ -19,6 +19,7 @@ use crate::politics::{PoliticianId, alignment};
 use crate::scheduler::{Effect, Outs, Reads};
 use crate::world::{Jurisdiction, MunicipalityId};
 use mandate_content::{Power, TierKey};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use std::collections::BTreeMap;
 
@@ -58,7 +59,7 @@ fn sponsor_for(r: &Reads<'_>, person: CharacterId, at: Jurisdiction) -> Option<P
             Some((-((f64::from(op) * 1000.0).round() as i64), id))
         })
         .collect();
-    holders.sort();
+    holders.stable_sort();
     holders.first().map(|h| h.1)
 }
 

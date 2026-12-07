@@ -19,6 +19,7 @@
 use crate::places::{Location, hood_of};
 use crate::state::State;
 use mandate_content::{Condition, ContentBundle, ContentKey, OverheardDef};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
@@ -172,7 +173,7 @@ fn draw(
         })
         .collect();
     // Best first; ties by registry order (the sort is stable).
-    scored.sort_by(|a, b| b.0.pcmp(&a.0));
+    scored.stable_sort_by(|a, b| b.0.pcmp(&a.0));
     let mut out: Vec<HeardLine> = Vec::new();
     let mut concerns: Vec<&ContentKey> = Vec::new();
     // Pass 1: fresh lines, one per concern; pass 2: fresh lines; pass 3: any.

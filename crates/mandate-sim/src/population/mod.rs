@@ -4,6 +4,7 @@
 
 use crate::scheduler::{Effect, Outs, Reads};
 use crate::world::{MunicipalityId, NeighborhoodKind, RegionId, SettlementClass, World};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, tanh};
 use mandate_core::{SimRng, Stream};
@@ -943,7 +944,7 @@ fn apportion(total: u64, weights: &[f64], origin: usize, shares: &mut [u64]) -> 
         }
     }
     // Largest fraction first; ties by position counted from the origin.
-    fracs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+    fracs.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     let left = total.saturating_sub(given) as usize;
     for (_, pos) in fracs.iter().cycle().take(left) {
         shares[(pos + origin) % n] += 1;

@@ -18,6 +18,7 @@ use crate::spine::{Causes, Link};
 use crate::state::State;
 use crate::world::{MunicipalityId, Tier};
 use mandate_content::{AiAction, AiInput, ContentBundle, Curve, Power, TierKey};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{SimRng, Stream};
@@ -629,7 +630,7 @@ pub fn score(content: &ContentBundle, profile: &str, x: &Inputs) -> Vec<(AiActio
         })
         .filter(|(a, _)| feasible(*a, x))
         .collect();
-    out.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
+    out.stable_sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
     out
 }
 

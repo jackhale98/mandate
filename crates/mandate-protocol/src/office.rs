@@ -5,6 +5,7 @@
 use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_support, gate_ward_support};
 use crate::views::DateView;
 use mandate_content::{ParamDef, TierKey};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
@@ -601,7 +602,7 @@ fn member_view(gate: &Gate<'_>, engine: &Engine, p: &Politician) -> MemberView {
     // Convictions iterate the attitude registry (DEC-075).
     let n = p.attitudes.len().min(content.attitudes.len());
     let mut idx: Vec<usize> = (0..n).collect();
-    idx.sort_by(|a, b| {
+    idx.stable_sort_by(|a, b| {
         p.attitudes[*b]
             .abs()
             .pcmp(&p.attitudes[*a].abs())
@@ -1249,7 +1250,7 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
         .in_municipality(m.0)
         .filter_map(|p| bill_view(engine, p))
         .collect();
-    bills.sort_by_key(|b| (b.status == "ended", std::cmp::Reverse(b.id)));
+    bills.stable_sort_by_key(|b| (b.status == "ended", std::cmp::Reverse(b.id)));
     let constitution = content.constitutions.get(&st.meta.constitution);
     let at = mandate_sim::world::Jurisdiction::town(m);
     let detailed = mandate_sim::places::player_has_service(st, content, "town_data_detailed");

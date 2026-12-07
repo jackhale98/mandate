@@ -11,6 +11,7 @@
 
 pub mod runlog;
 
+use mandate_core::StableSort;
 use mandate_core::hash::StableHash;
 use mandate_sim::State;
 use serde::{Deserialize, Serialize};
@@ -1695,7 +1696,7 @@ fn storylines_to_arcs(mut value: serde_json::Value) -> Result<serde_json::Value,
                 pair[0] = json!(a);
             }
         }
-        uses.sort_by(|a, b| {
+        uses.stable_sort_by(|a, b| {
             let k = |x: &Value| x.get(0).and_then(|k| k.as_str()).unwrap_or("").to_string();
             k(a).cmp(&k(b))
         });
@@ -1712,7 +1713,7 @@ fn storylines_to_arcs(mut value: serde_json::Value) -> Result<serde_json::Value,
         log.iter_mut().for_each(&mut strip);
     }
     // The arcs domain is written only when it holds something.
-    cooldowns.sort_by(|a, b| {
+    cooldowns.stable_sort_by(|a, b| {
         let k = |x: &Value| {
             (
                 x.get("template")
