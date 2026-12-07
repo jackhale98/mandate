@@ -48,7 +48,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 
 **Stories**
 - **Opportunity arcs, medium (after (a) 1):** the developer, the buyer, the team and the institution as `opportunity` arcs that wait for a quiet place.
-- **The dozen's rest (STAGED_ARCS §8), medium each with its engine piece:** the strike (public pay against prices, a service-level indicator), the heatwave (a hazard kind with an effect on older cohorts), the recount (a count-error model, a recount rule in the constitution); the party row (§7.3) without its split until DEC-107.
+- **The dozen's rest (STAGED_ARCS §8), medium each with its engine piece:** **done.** The strike and the heatwave (arcs batch 4, `progress/2026-12-03-arcs-batch-4.md`); the recount (a count-error model, a recount rule in each election calendar) and the party row (§7.3) with four exits and no split until DEC-107 (arcs batch 5, 2026-12-07, `progress/2026-12-07-arcs-batch-5.md`; STAGED_ARCS corrections 42 and 43).
 - **Today's crises as arcs (A6), medium:** the four in `content/base/crises.jsonc` rewritten with endings, so the career card says how each ended.
 - **Exchange scenes left, large:** the negotiation table (the favour's table, the plant's second scene) and the hearing (`docs/design/EXCHANGE_SCENES.md`).
 - **A frame's `secret`, medium (with or after E9):** a hidden fact to uncover, so a plant on short time can be drafted.
