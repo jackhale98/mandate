@@ -172,6 +172,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::unnecessary_sort_by)] // `sort_by` itself is what is compared
     fn matches_the_standard_stable_sort() {
         let mut seed = 7;
         for len in (0..70).chain([127, 128, 129, 500, 1000, 4097]) {
