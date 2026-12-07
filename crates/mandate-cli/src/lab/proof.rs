@@ -275,7 +275,7 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "e7042a15383297bc", "d52b7f16c6ba628e"), // 2716 events
     (2026, "mixed", 96, "2f9f59cbe835f744", "942b78c55649b992"), // 4260 events
     (7, "idle", 96, "322a9d4b70c587d8", "da7145ae7d5b586a"),    // 2639 events
-    (7, "corrupt", 96, "657bb32b1b37aa4a", "e91f206cb598b1f9"), // 3599 events
+    (7, "corrupt", 96, "0bc91fb86248f521", "5f5e799689cff05e"), // 3610 events
     (31, "idle", 96, "9c746e309f5bcbf1", "a05d506d3354f718"),   // 2899 events
     (
         31,
@@ -288,9 +288,9 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
         2026,
         "mixed+prison",
         96,
-        "50d9bde4abd11c1e",
-        "ae48562860cbb437",
-    ), // 3309 events
+        "a059528ac6533e04",
+        "3fba0600c9277a44",
+    ), // 3307 events
     (
         2026,
         "idle+six_years",
