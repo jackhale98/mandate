@@ -450,6 +450,9 @@ pub struct BrokerParams {
     pub standing_exposed: f64,
     pub standing_opposed: f64,
     pub standing_keep: f64,
+    /// The broker in place keeps the role until someone's score beats
+    /// theirs by this much (so it changes hands, not flickers).
+    pub standing_hold: f64,
     /// Open opposition (DEC-096 §3): the broker works against a politician
     /// they regard (as for backing) at or below `oppose_regard`. In a race
     /// they put `rival_money` a week behind that politician's strongest

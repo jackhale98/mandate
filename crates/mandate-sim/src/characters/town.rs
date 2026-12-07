@@ -190,7 +190,14 @@ pub fn compute_all_from(
                 .filter_map(|(i, _)| content.concerns.get(i).map(|c| c.id.clone()))
                 .collect(),
             };
-            t.broker = broker(pol, r, &t, &officeholders[m], &leaders[m]);
+            t.broker = broker(
+                pol,
+                r,
+                &t,
+                &officeholders[m],
+                &leaders[m],
+                old.and_then(|o| o.broker),
+            );
             t
         })
         .collect()
@@ -203,16 +210,19 @@ pub fn compute_all(pol: &PoliticsState, r: &Reads<'_>) -> Vec<TownCharacter> {
 /// The power broker: the organisation leader with the most weight and stake
 /// in the defining industry or the live crisis, or else the most senior
 /// officeholder (an office counts double a seat); each with the standing
-/// they have won or lost as broker (DEC-096 §4), so the role changes hands.
+/// they have won or lost as broker (DEC-096 §4), so the role changes hands,
+/// and the broker in place with `standing_hold` more (so it does not flicker).
 fn broker(
     pol: &PoliticsState,
     r: &Reads<'_>,
     t: &TownCharacter,
     officeholders: &[PoliticianId],
     leaders: &[CharacterId],
+    holder: Option<CharacterId>,
 ) -> Option<CharacterId> {
     let content = r.content;
     let k = &content.characters.town;
+    let hold = content.characters.broker.standing_hold;
     let driver = t
         .industry
         .as_deref()
@@ -221,6 +231,7 @@ fn broker(
     let crisis = t.crisis().map(|c| c.kind.as_str());
     let mut best: Option<(CharacterId, f64)> = None;
     let mut consider = |id: CharacterId, score: f64| {
+        let score = score + if Some(id) == holder { hold } else { 0.0 };
         if best.is_none_or(|b| score > b.1 || (score == b.1 && id < b.0)) {
             best = Some((id, score));
         }

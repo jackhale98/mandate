@@ -744,9 +744,10 @@ const KEY_RUMOUR: u64 = 0xB20C_E502;
 /// passed (its expected votes over `npc_votes_full`; not when the broker
 /// would refuse them, as they refuse the player); a favour while they
 /// campaign without the broker's backing (worth more in a close race); a
-/// stand when they loathe the broker beyond `npc_stand_loathing` (an
-/// exposé when a paper covers the town and the odds favour it, else open
-/// opposition). The best worth wins.
+/// stand when they loathe the broker beyond `npc_stand_loathing` and
+/// nobody has stood against them within `cooldown_days` (an exposé when a
+/// paper covers the town and the odds favour it, else open opposition).
+/// The best worth wins.
 pub fn npc_best(
     state: &State,
     content: &ContentBundle,
@@ -789,8 +790,16 @@ pub fn npc_best(
             consider(Opening::Favour, 0.3 + 0.5 * x.race_closeness);
         }
     }
+    // A town has one fight with its broker at a time: no NPC stands while
+    // anyone's stand is within `cooldown_days` (the AI's choice of when,
+    // not a rule the player lacks).
     let loathing = -(characters::opinion(&state.politics, me, b) as f64) / 100.0;
-    if loathing > k.npc_stand_loathing {
+    let fought = state.politics.characters.get(b).is_some_and(|c| {
+        c.memories.iter().any(|m| {
+            m.kind == MemoryKind::StoodAgainstMe && m.date.days_until(state.calendar.date) < k.cooldown_days
+        })
+    });
+    if loathing > k.npc_stand_loathing && !fought {
         let paper = state
             .media
             .outlets

@@ -399,6 +399,7 @@ fn without(c: &ContentBundle) -> ContentBundle {
     k.standing_opposed = 0.0;
     k.rival_money = 0.0;
     k.rumour_chance = 0.0;
+    k.standing_hold = 0.0;
     off
 }
 
@@ -430,13 +431,12 @@ fn probe() {
         .and_then(|s| s.parse().ok())
         .unwrap_or(100);
     println!(
-        "seed  lobby favour oppose expose  changed funded rumours  start-diff end-diff posts"
+        "seed  lobby favour oppose expose  changed (off) funded rumours  start-diff end-diff played-diff posts"
     );
-    let (mut with_deals, mut with_change, mut sum_end, mut sum_posts) = (0, 0, 0, 0);
+    let (mut with_deals, mut with_change, mut sum_end, mut sum_posts, mut sum_played) =
+        (0, 0, 0, 0, 0);
     for seed in 1..=16u64 {
-        let play = |content: &Arc<ContentBundle>| {
-            let mut e =
-                generate(&WorldConfig::new(seed, WorldSize::Small), content.clone()).unwrap();
+        let run = |mut e: Engine| {
             let start = holders(&e);
             let first = e.state().events.next_id();
             for _ in 0..turns {
@@ -446,8 +446,16 @@ fn probe() {
             }
             (e, start, first)
         };
-        let (a, a0, first) = play(&c);
-        let (z, z0, _) = play(&off);
+        let world = |content: &Arc<ContentBundle>| {
+            generate(&WorldConfig::new(seed, WorldSize::Small), content.clone()).unwrap()
+        };
+        let a = world(&c);
+        // The same starting world, played with the mechanisms off.
+        let y = Engine::from_state(a.state().clone(), off.clone()).unwrap();
+        let (a, a0, first) = run(a);
+        let (y, _, _) = run(y);
+        // A world generated and played with them off (its history differs too).
+        let (z, z0, zfirst) = run(world(&off));
         let mut n = [0u32; 4];
         let (mut changed, mut funded, mut rumours) = (0, 0, 0);
         let st = a.state();
@@ -472,13 +480,20 @@ fn probe() {
                 _ => {}
             }
         }
+        let changed_off = z
+            .state()
+            .events
+            .iter()
+            .filter(|x| x.id >= zfirst && matches!(x.kind, EventKind::BrokerChanged { .. }))
+            .count();
         let diff = |x: &[(String, String)], y: &[(String, String)]| {
             x.iter().filter(|p| !y.contains(p)).count()
         };
         let (h, hz) = (holders(&a), holders(&z));
         let end = diff(&h, &hz);
+        let played = diff(&h, &holders(&y));
         println!(
-            "{seed:>4}  {:>5} {:>6} {:>6} {:>6}  {changed:>7} {funded:>6} {rumours:>7}  {:>10} {end:>8} {:>5}",
+            "{seed:>4}  {:>5} {:>6} {:>6} {:>6}  {changed:>7} {changed_off:>5} {funded:>6} {rumours:>7}  {:>10} {end:>8} {played:>11} {:>5}",
             n[0],
             n[1],
             n[2],
@@ -489,9 +504,10 @@ fn probe() {
         with_deals += (n.iter().sum::<u32>() > 0) as u32;
         with_change += (changed > 0) as u32;
         sum_end += end;
+        sum_played += played;
         sum_posts += h.len();
     }
     println!(
-        "worlds with NPC openings: {with_deals}/16; with a change of broker: {with_change}/16; posts held by someone else at the end: {sum_end}/{sum_posts}"
+        "worlds with NPC openings: {with_deals}/16; with a change of broker: {with_change}/16; posts held by someone else at the end: {sum_end}/{sum_posts} (generated and played without), {sum_played}/{sum_posts} (the same start, played without)"
     );
 }

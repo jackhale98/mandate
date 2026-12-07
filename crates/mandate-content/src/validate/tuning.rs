@@ -797,6 +797,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("standing_exposed", k.standing_exposed, 0.0, 5.0),
         ("standing_opposed", k.standing_opposed, 0.0, 5.0),
         ("standing_keep", k.standing_keep, 0.0, 1.0),
+        ("standing_hold", k.standing_hold, 0.0, 10.0),
         ("oppose_regard", k.oppose_regard, -100.0, 0.0),
         ("rival_money", k.rival_money, 0.0, 1.0e6),
         ("rumour_chance", k.rumour_chance, 0.0, 1.0),
