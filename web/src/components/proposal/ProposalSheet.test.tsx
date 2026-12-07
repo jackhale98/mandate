@@ -138,6 +138,22 @@ describe("the proposal sheet", () => {
     noRawText(sheet);
   });
 
+  it("names an option with its proposal's arguments (an option named for a place reads the place, not a raw argument)", async () => {
+    setup();
+    const fam = preview.family;
+    if (!fam || fam.axes.length === 0 || fam.axes[0].options.length === 0) throw new Error("no options in the preview");
+    // An option's name that takes the proposal's place, as clean air's "opt-air-hood" does.
+    const named: PolicyPreviewView = structuredClone(preview);
+    const nf = named.family as NonNullable<PolicyPreviewView["family"]>;
+    nf.proposal.args = { ...nf.proposal.args, hood: "Testhollow" };
+    nf.axes[0].options[0].name_key = "opt-air-hood";
+    request.mockImplementation(() => Promise.resolve({ kind: "policy_preview", payload: named }));
+    const sheet = await openKnown();
+    const row = within(sheet).getByTestId(`proposal-option-${nf.axes[0].id}-${nf.axes[0].options[0].id}`);
+    expect(row).toHaveTextContent("Testhollow");
+    noRawText(sheet);
+  });
+
   it("asks the engine again when an option is chosen, and shows its answer", async () => {
     setup();
     const sheet = await openKnown();

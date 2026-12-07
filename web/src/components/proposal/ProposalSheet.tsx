@@ -88,7 +88,7 @@ function termsText(tr: Tr, fam: FamilyPreviewView, s: SponsorTermsView): string 
   const opts = s.preset.map((c) => {
     const axis = fam.axes.find((a) => a.id === c.axis);
     const o = axis?.options.find((x) => x.id === c.option);
-    return o ? tr.t(o.name_key) : "";
+    return o ? tr.event(o.name_key, fam.proposal.args) : "";
   });
   const sliders = s.params.map((v) => {
     const d = fam.param_defs.find((x) => x.id === v.id);
@@ -104,7 +104,7 @@ function whoText(tr: Tr, s: Pick<SponsorTermsView, "person">): string {
 
 // --- The parts of the sheet -----------------------------------------------------------
 
-function Option({ o, axis, name, busy, onPick }: { o: OptionPreviewView; axis: AxisPreviewView; name: string; busy: boolean; onPick: () => void }) {
+function Option({ o, axis, args, name, busy, onPick }: { o: OptionPreviewView; axis: AxisPreviewView; args: Record<string, string>; name: string; busy: boolean; onPick: () => void }) {
   const tr = useGame((s) => s.tr);
   const lead = o.impact?.lines.find((l) => l.lead) ?? null;
   const why = !o.available && o.unavailable_key ? tr.event(o.unavailable_key, o.unavailable_args) : null;
@@ -115,7 +115,7 @@ function Option({ o, axis, name, busy, onPick }: { o: OptionPreviewView; axis: A
         <input type="radio" name={name} value={o.id} checked={o.chosen} disabled={busy || (!o.available && !o.chosen)} onChange={onPick} />
         <span className="pp-opt-lines">
           <span className="pp-opt-l1">
-            <strong>{tr.t(o.name_key)}</strong>
+            <strong>{tr.event(o.name_key, args)}</strong>
             {/* An option that cannot be combined is no package: no figures for it. */}
             {o.available && (
               <span className="num" data-testid="option-cost">
@@ -143,16 +143,16 @@ function Option({ o, axis, name, busy, onPick }: { o: OptionPreviewView; axis: A
   );
 }
 
-function Axis({ a, busy }: { a: AxisPreviewView; busy: boolean }) {
+function Axis({ a, args, busy }: { a: AxisPreviewView; args: Record<string, string>; busy: boolean }) {
   const tr = useGame((s) => s.tr);
   const choose = useProposal((s) => s.choose);
   const name = useId();
   return (
     <fieldset className="pp-axis" data-testid={`proposal-axis-${a.id}`}>
-      <legend className="sub">{tr.t(a.name_key)}</legend>
+      <legend className="sub">{tr.event(a.name_key, args)}</legend>
       <ul className="pp-opts">
         {a.options.map((o) => (
-          <Option key={o.id} o={o} axis={a} name={name} busy={busy} onPick={() => void choose(a.id, o.id)} />
+          <Option key={o.id} o={o} axis={a} args={args} name={name} busy={busy} onPick={() => void choose(a.id, o.id)} />
         ))}
       </ul>
     </fieldset>
@@ -406,7 +406,7 @@ function Body({ v }: { v: PolicyPreviewView }) {
       )}
       <Package v={v} stale={o.busy} />
       {fam.axes.map((a) => (
-        <Axis key={a.id} a={a} busy={o.busy && o.view === null} />
+        <Axis key={a.id} a={a} args={p.args} busy={o.busy && o.view === null} />
       ))}
       {fam.param_defs.length > 0 && (
         <section className="pp-sec" data-testid="proposal-sliders">
