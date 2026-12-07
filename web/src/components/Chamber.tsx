@@ -8,6 +8,7 @@ import { ImpactLines } from "./BillCard";
 import { personName } from "./Knowing";
 import { legislature, signerText } from "./posts";
 import { useTalkFocus } from "./talk/focus";
+import { WhyButton } from "./why/WhyButton";
 
 /** Someone in office: name (opens their sheet), role, stances as known, and how they stand with you. */
 export function Member({ m, children }: { m: MemberView; children?: ReactNode }) {
@@ -42,6 +43,43 @@ export function Member({ m, children }: { m: MemberView; children?: ReactNode })
         </div>
       )}
     </li>
+  );
+}
+
+/**
+ * The body's votes on bills at home in the past year, newest first (M6 note 24): each law passed or voted down
+ * with its recorded vote and date, and "Why?" on how it came to that. The engine lists them (`OfficeView.decided`);
+ * a bill drafted from a proposal takes the proposal's arguments in its name, as on its card.
+ */
+export function DecidedLately() {
+  const tr = useGame((s) => s.tr);
+  const o = useGame((s) => s.office);
+  if (!o) return null;
+  const rows = (o.decided ?? []).flatMap((d) => {
+    const b = o.bills.find((x) => x.id === d.bill);
+    if (!b) return [];
+    const name = b.family ? tr.event(b.name_key, b.family.args) : tr.t(b.name_key);
+    return [{ d, name: name.charAt(0).toUpperCase() + name.slice(1) }];
+  });
+  return (
+    <section className="card" data-testid="decided-lately">
+      <h2>{tr.t("ui-decided-lately")}</h2>
+      {rows.length === 0 ? (
+        <p className="muted">{tr.t("ui-decided-none")}</p>
+      ) : (
+        <ol className="events small">
+          {rows.map(({ d, name }) => (
+            <li key={d.event} data-testid="decided-bill" data-outcome={d.outcome}>
+              <time className="muted">{formatDate(tr, d.date)}</time>
+              <span>
+                <strong>{name}</strong> · {tr.t(`decided-${d.outcome}`, { yes: d.yes, no: d.no })}
+              </span>
+              <WhyButton event={d.event} about={name} inline />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
 
@@ -202,6 +240,7 @@ export function ChamberWhip() {
           </>
         )}
       </section>
+      <DecidedLately />
       <section className="card" data-testid="members">
         <h2>{tr.t("ui-members")}</h2>
         <ul className="member-list">

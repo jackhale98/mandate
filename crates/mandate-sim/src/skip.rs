@@ -251,6 +251,18 @@ pub enum SummaryItem {
     },
 }
 
+impl SummaryItem {
+    /// It keeps the log event it reports ([`SkipRun::events`]).
+    pub fn keeps_event(&self) -> bool {
+        matches!(
+            self,
+            SummaryItem::Election { .. }
+                | SummaryItem::Disaster { .. }
+                | SummaryItem::PlantClosure { .. }
+        )
+    }
+}
+
 /// Why a skip stopped.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -289,6 +301,13 @@ pub struct SkipRun {
     /// starts it, reporting nothing).
     #[serde(default)]
     pub crises: Option<Vec<String>>,
+    /// The log events of the items that keep one
+    /// ([`SummaryItem::keeps_event`]: an election's result, a disaster or
+    /// a plant closure at home, for its "Why?"), in item order (M6 note
+    /// 24). They belong to the last `events.len()` such items: in a skip
+    /// saved before they were kept, the earlier items have none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub events: Vec<u32>,
 }
 
 /// Where a skip has got to (for a progress indicator).
@@ -330,6 +349,9 @@ pub struct SkipSummary {
     pub turns: u32,
     pub stop: SkipStop,
     pub items: Vec<SummaryItem>,
+    /// [`SkipRun::events`]: the log events of the items that keep one.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub events: Vec<u32>,
 }
 
 /// Summary items kept.
@@ -764,6 +786,7 @@ pub fn start(
         cursor: state.events.iter().last().map_or(0, |e| e.id.0 + 1),
         items: Vec::new(),
         crises: Some(home_crises(state)),
+        events: Vec::new(),
     })
 }
 
@@ -1016,6 +1039,9 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
             _ => None,
         };
         if let Some(i) = item {
+            if i.keeps_event() {
+                run.events.push(ev.id.0);
+            }
             push(run, i);
         }
     }
@@ -1045,6 +1071,7 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
 }
 
 /// Add an item, keeping the newest `ITEMS_CAP` (chapters go first).
+/// An item that keeps its event has it pushed to `run.events` first.
 pub fn push(run: &mut SkipRun, item: SummaryItem) {
     run.items.push(item);
     while run.items.len() > ITEMS_CAP {
@@ -1053,7 +1080,13 @@ pub fn push(run: &mut SkipRun, item: SummaryItem) {
             .iter()
             .position(|x| matches!(x, SummaryItem::Chapter { .. }))
             .unwrap_or(0);
-        run.items.remove(i);
+        // The first item to keep an event goes with the first event, if
+        // it had one.
+        if run.items.remove(i).keeps_event()
+            && run.items.iter().filter(|x| x.keeps_event()).count() < run.events.len()
+        {
+            run.events.remove(0);
+        }
     }
 }
 
@@ -1071,5 +1104,6 @@ pub fn finish(
         turns: run.turns,
         stop,
         items: run.items,
+        events: run.events,
     }
 }

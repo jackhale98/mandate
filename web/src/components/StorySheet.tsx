@@ -3,6 +3,7 @@ import { formatDate } from "../i18n/format";
 import { useSheetClose } from "./useSheetClose";
 import { capital } from "./DecisionSheet";
 import { StoryPromises } from "./asks/Asks";
+import { WhyButton } from "./why/WhyButton";
 
 /** The story so far (DEC-033): the chapter and its tension, the arcs (DEC-109: storylines are arcs), and what happened. */
 export function StorySheet() {
@@ -49,14 +50,16 @@ export function StorySheet() {
                   <h4 className="sub">
                     {/* Each arc reopens its sheet (A3), running or ended; one the player knows nothing of opens nothing. */}
                     <button type="button" className="link-btn" onClick={() => void openArc(s.arc)} data-testid="story-open-arc">
-                      {tr.t(s.title_key)}
+                      {/* The title names what its stages name (the works of "the brook below { $plant }"). */}
+                      {tr.event(s.title_key, Object.assign({}, ...s.stages.map((e) => e.args), s.args))}
                     </button>
                   </h4>
                   <ol className="events small">
                     {s.stages.map((e, j) => (
-                      <li key={j}>
+                      <li key={j} data-testid="story-stage">
                         <time className="muted">{formatDate(tr, e.date)}</time>
                         <span>{tr.event(e.text_key, e.args)}</span>
+                        <WhyButton event={e.event} about={tr.event(e.text_key, e.args)} inline />
                       </li>
                     ))}
                   </ol>
@@ -83,10 +86,12 @@ export function StorySheet() {
           <section className="card">
             <h3 className="sub">{tr.t("ui-recent")}</h3>
             <ol className="events small" data-testid="story-entries">
+              {/* Each line is a fact; "Why?" asks about the event it was recorded with (M6 note 24). */}
               {story.entries.map((e) => (
-                <li key={e.id}>
+                <li key={e.id} data-testid="story-entry">
                   <time className="muted">{formatDate(tr, e.date)}</time>
                   <span>{tr.event(e.text_key, e.args)}</span>
+                  <WhyButton event={e.event} about={tr.event(e.text_key, e.args)} inline />
                 </li>
               ))}
             </ol>

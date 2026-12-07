@@ -76,6 +76,16 @@ pub const ALL: &[Requirement] = &[
         holds: law_lapses_in_first_skip,
     },
     Requirement {
+        name: "chamber_decides_a_law_early",
+        needs: "a small idle world where, within four turns, the chamber lists a bill passed or voted down at home lately, with the vote's event (M6 note 24)",
+        holds: chamber_decides_a_law_early,
+    },
+    Requirement {
+        name: "skip_names_a_disaster_closure_or_election",
+        needs: "a small world where, one turn in, at most six NextSession skips (skipping again at each stop) list a disaster, a plant closure or the player's election at home, with its event (M6 note 24)",
+        holds: skip_names_a_disaster_closure_or_election,
+    },
+    Requirement {
         name: "notebook_talk_reply_has_an_outcome",
         needs: "the first key figure answers topic.who_runs with a spoken reply",
         holds: notebook_talk_reply_has_an_outcome,
@@ -644,6 +654,36 @@ fn plant_in_trouble_listed_early(seed: u64) -> bool {
                     "event-plant-closed",
                 ],
             )
+    })
+}
+
+fn chamber_decides_a_law_early(seed: u64) -> bool {
+    let mut e = small(seed);
+    (0..4).any(|_| {
+        end_turn(&mut e) && mandate_protocol::office_view(&e).is_some_and(|o| !o.decided.is_empty())
+    })
+}
+
+/// The browser spec skips to the next session again at each stop (an
+/// interrupt), ending a turn when no skip is offered.
+fn skip_names_a_disaster_closure_or_election(seed: u64) -> bool {
+    let mut e = small(seed);
+    if !end_turn(&mut e) {
+        return false;
+    }
+    (0..6).any(|_| {
+        if !skip_next_session(&mut e) {
+            end_turn(&mut e);
+            return false;
+        }
+        skip_summary_view(&e).is_some_and(|s| {
+            s.items.iter().any(|l| {
+                l.event.is_some()
+                    && (l.text_key.starts_with("skip-item-election-")
+                        || l.text_key == "skip-item-disaster"
+                        || l.text_key == "skip-item-plant-closure")
+            })
+        })
     })
 }
 

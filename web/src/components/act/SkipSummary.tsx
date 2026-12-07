@@ -92,7 +92,7 @@ export function SkipSummary() {
             ) : (
               <ol className="events small" data-testid="skip-items">
                 {s.items.map((l, i) => (
-                  <li key={i}>
+                  <li key={i} data-key={l.text_key}>
                     {l.decision !== null ? (
                       <button
                         type="button"

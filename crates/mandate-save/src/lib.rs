@@ -76,7 +76,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// of heat (`EnvironmentState::heat`, absent while none), the requests
 /// `stoppage`, `pay_rise`, `heat_care` and `heat_toll`, and the event
 /// `heat_forecast`.
-pub const SAVE_FORMAT_VERSION: u16 = 45;
+/// v46: "Why?" left (M6 note 24): a skip summary's election, disaster and
+/// closure keep their event (`SummaryItem::{Election, Disaster,
+/// PlantClosure}::event`, absent in an older summary), and the asks
+/// domain keeps the text of asks dropped from its history while the log
+/// keeps their events (`AskState::past`, absent while none).
+pub const SAVE_FORMAT_VERSION: u16 = 46;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -416,6 +421,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // has none until the next summer's roll (the step names no
         // version).
         (44, heat_spells),
+        // "Why?" left: a summary line's event and an old ask's text are new
+        // and optional (an older summary's lines name no event; an older
+        // ask dropped before is not kept). Renumber only this key if
+        // another bump merges first (the step names no version).
+        (45, why_left),
     ];
     let mut value = value;
     let mut v = from;
@@ -1315,6 +1325,13 @@ fn arc_hands(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// v44 → v45 (arcs batch 4): nothing to carry; a town has no spell of heat
 /// until the summer's roll forecasts one.
 fn heat_spells(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v45 → v46 ("Why?" left, M6 note 24): nothing to carry; a summary
+/// saved before names no event for its elections, disasters and closures,
+/// and `AskState::past` starts empty (asks dropped before are gone).
+fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

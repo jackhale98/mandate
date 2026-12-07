@@ -1258,6 +1258,7 @@ pub fn fact_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<E
                 date: v.date,
                 text_key: v.text_key,
                 args: v.args,
+                event: None,
             });
         }
         FactKind::DecisionLapsed { .. } | FactKind::Discoverable { .. } => return None,
@@ -1267,7 +1268,50 @@ pub fn fact_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<E
         date: DateView::of(f.date),
         text_key: key,
         args,
+        event: None,
     })
+}
+
+/// The event a fact was recorded with (M6 note 24, the fact-to-event
+/// lookup): a story-so-far line is a fact, and "Why?" asks about events.
+/// Every spotlit fact is recorded with an event the same day: news of the
+/// town is the event it names; a decision opened or answered, a chapter
+/// and a warning have their own; a development (a crisis, a goal, a rival)
+/// is the storyteller's spotlight on it. `None` once the log no longer
+/// keeps it. Read-only.
+pub(crate) fn recorded_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<u32> {
+    use mandate_sim::events::EventKind as K;
+    let log = &engine.state().events;
+    if let FactKind::TownEvent { event } = &f.kind {
+        return crate::why::askable(log, *event);
+    }
+    let mut spotlight = None;
+    for e in log.iter().rev() {
+        if e.date > f.date {
+            continue;
+        }
+        if e.date < f.date {
+            break;
+        }
+        let own = match (&f.kind, &e.kind) {
+            (FactKind::DecisionOpened { decision }, K::DecisionOpened { decision: d, .. })
+            | (
+                FactKind::DecisionResolved { decision, .. },
+                K::DecisionResolved { decision: d, .. },
+            ) => *d == decision.0,
+            (FactKind::ChapterBegan { index, .. }, K::ChapterBegan { index: i, .. }) => i == index,
+            (FactKind::TrackWarning { track, .. }, K::TrackWarning { track: t, .. }) => t == track,
+            (_, K::StoryDevelopment { fact, .. }) if *fact == f.id => {
+                spotlight = spotlight.or(Some(e.id));
+                false
+            }
+            _ => false,
+        };
+        if own && let Some(id) = crate::why::askable(log, e.id) {
+            return Some(id);
+        }
+    }
+    crate::why::askable(log, spotlight?)
 }
 
 /// The arcs as the story sheet lists them, newest first (storylines are
@@ -1303,7 +1347,11 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
                         EventKind::ArcStage { arc, .. } | EventKind::ArcEnded { arc, .. }
                             if *arc == id.0)
                 })
-                .map(|e| crate::views::event_view(e, engine))
+                .map(|e| {
+                    let mut v = crate::views::event_view(e, engine);
+                    v.event = crate::why::askable(&st.events, e.id);
+                    v
+                })
                 .collect();
             let args = stages.last().map(|e| e.args.clone()).unwrap_or_default();
             Some(StorylineView {
@@ -1351,7 +1399,11 @@ pub fn story_view(engine: &Engine) -> StoryView {
             .iter()
             .rev()
             .filter(|f| f.spotlit)
-            .filter_map(|f| fact_event(engine, f))
+            .filter_map(|f| {
+                let mut v = fact_event(engine, f)?;
+                v.event = recorded_event(engine, f);
+                Some(v)
+            })
             .take(40)
             .collect(),
         past: n

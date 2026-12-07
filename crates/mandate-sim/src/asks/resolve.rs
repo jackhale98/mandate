@@ -535,18 +535,30 @@ pub(crate) fn template_effects(
 }
 
 /// Keep `history` resolved asks (and every open one), oldest dropped first.
-pub(crate) fn trim(a: &mut AskState, history: usize) {
+/// A dropped ask is kept as its text ([`super::Ask::slim`]) while the log
+/// may still hold its events (M6 note 24): one opened before the log's
+/// oldest event is let go, and at most [`super::PAST_KEPT`] are kept.
+pub(crate) fn trim(a: &mut AskState, history: usize, log: &crate::events::EventLog) {
     let resolved = a.asks.iter().filter(|x| !x.open()).count();
     if resolved <= history {
         return;
     }
     let mut drop = resolved - history;
-    a.asks.retain(|x| {
-        if drop > 0 && !x.open() {
-            drop -= 1;
-            false
-        } else {
-            true
+    let mut i = 0;
+    while drop > 0 && i < a.asks.len() {
+        if a.asks[i].open() {
+            i += 1;
+            continue;
         }
-    });
+        a.past.push(a.asks.remove(i).slim());
+        drop -= 1;
+    }
+    let oldest = log.iter().next().map_or(SimDate(0), |e| e.date);
+    while a
+        .past
+        .first()
+        .is_some_and(|p| p.opened < oldest || a.past.len() > super::PAST_KEPT)
+    {
+        a.past.remove(0);
+    }
 }

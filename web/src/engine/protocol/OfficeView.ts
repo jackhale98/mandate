@@ -2,6 +2,7 @@
 import type { BillView } from "./BillView";
 import type { BodyView } from "./BodyView";
 import type { DateView } from "./DateView";
+import type { DecidedBillView } from "./DecidedBillView";
 import type { MemberView } from "./MemberView";
 import type { PlayerView } from "./PlayerView";
 import type { ProposalView } from "./ProposalView";
@@ -15,6 +16,13 @@ export type OfficeView = { player: PlayerView, catalog: Array<TemplateView>,
  * opened: a stub below `known`.
  */
 proposals: Array<ProposalView>, bills: Array<BillView>, 
+/**
+ * The home body's votes of the last [`DECIDED_DAYS`] days, newest
+ * first, at most [`DECIDED_KEPT`] (the chamber's "Decided lately",
+ * M6 note 24): each a bill of `bills` with the event that decided
+ * it, so its "Why?" shows once it is law or voted down.
+ */
+decided?: Array<DecidedBillView>, 
 /**
  * The bodies of the player's focus jurisdictions, in constitution
  * order, each with its members (DEC-098).

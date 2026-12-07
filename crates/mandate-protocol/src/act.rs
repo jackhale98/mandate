@@ -7,6 +7,7 @@
 use crate::DateView;
 use mandate_content::act::{DirectiveLever, SkipTargetKind};
 use mandate_sim::Engine;
+use mandate_sim::events::EventId;
 use mandate_sim::legacy::{LegacyKind, LegacyRecord};
 use mandate_sim::politics::Post;
 use mandate_sim::skip::{SkipProgress, SkipStop, SkipSummary, Snapshot, SummaryItem};
@@ -205,8 +206,9 @@ pub struct ActLineView {
     /// A decision this line is about (to open it).
     pub decision: Option<u32>,
     /// The event the line records, to ask "Why?" about (`QueryDto::Why`):
-    /// a Legacy entry's source event; a summary item's, where the log's
-    /// threads name it (a law, a decision, an ask, a story, a case).
+    /// a Legacy entry's source event; a summary item's, where the summary
+    /// kept it (an election, a disaster, a closure) or the log's threads
+    /// name it (a law, a decision, an ask, a story, a case).
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event: Option<u32>,
@@ -326,10 +328,13 @@ fn ask_args(
         .map(|t| t.name_key.clone())
         .or_else(|| content.promise(template).map(|t| t.name_key.clone()))
         .unwrap_or_default();
-    let found = engine
-        .state()
-        .asks
-        .get(mandate_sim::asks::AskId(ask))
+    let asks = &engine.state().asks;
+    let id = mandate_sim::asks::AskId(ask);
+    // An ask no longer among those kept reads from what is kept of its
+    // text (M6 note 24).
+    let found = asks
+        .get(id)
+        .or_else(|| asks.past(id))
         .filter(|a| a.template == template);
     if let Some(a) = found {
         let mut a_args = crate::narrative::ask_args(engine, a);
@@ -349,7 +354,7 @@ fn ask_args(
     })
 }
 
-fn item_line(engine: &Engine, it: &SummaryItem) -> ActLineView {
+fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLineView {
     let mut args = BTreeMap::new();
     let mut decision = None;
     let key = match it {
@@ -502,16 +507,21 @@ fn item_line(engine: &Engine, it: &SummaryItem) -> ActLineView {
         text_key: key.into(),
         args,
         decision,
-        event: item_event(engine, it),
+        event: item_event(engine, it, kept),
     }
 }
 
-/// The event a summary item is about, where a thread of the log names it
-/// and its latest event is still the one the item reports.
-fn item_event(engine: &Engine, it: &SummaryItem) -> Option<u32> {
+/// The event a summary item is about: the one the summary kept for it
+/// (an election, a disaster, a closure), or where a thread of the log
+/// names it and its latest event is still the one the item reports. None
+/// once the log no longer keeps it.
+fn item_event(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> Option<u32> {
     use mandate_sim::events::EventKind as K;
     use mandate_sim::spine::Thread;
     let log = &engine.state().events;
+    if let Some(id) = kept {
+        return crate::why::askable(log, id);
+    }
     let at = |thread: Thread, is: fn(&K) -> bool| crate::why::thread_event(log, thread, is);
     match it {
         SummaryItem::LawEnacted { policy, .. } => at(Thread::Bill(*policy), |k| {
@@ -600,7 +610,22 @@ fn summary_view(engine: &Engine, s: &SkipSummary) -> SkipSummaryView {
         .find(|t| t.target == s.target)
         .map(|t| t.name_key.clone())
         .unwrap_or_default();
-    let mut items: Vec<ActLineView> = s.items.iter().map(|i| item_line(engine, i)).collect();
+    // The kept events belong to the last items that keep one.
+    let mut unkept = s.items.iter().filter(|i| i.keeps_event()).count();
+    unkept = unkept.saturating_sub(s.events.len());
+    let mut kept = s.events.iter();
+    let mut items = Vec::new();
+    for i in &s.items {
+        let mut event = None;
+        if i.keeps_event() {
+            if unkept > 0 {
+                unkept -= 1;
+            } else {
+                event = kept.next().map(|e| EventId(*e));
+            }
+        }
+        items.push(item_line(engine, i, event));
+    }
     if s.start.executive != s.end.executive
         && let Some(p) = s
             .end

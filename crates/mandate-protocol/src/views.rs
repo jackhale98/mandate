@@ -45,6 +45,14 @@ pub struct EventView {
     /// Fluent message key, e.g. `event-year-began`.
     pub text_key: String,
     pub args: BTreeMap<String, String>,
+    /// The event to ask "Why?" about (`QueryDto::Why`) where `id` is not
+    /// one the log keeps for it: a story-so-far line (a fact) names the
+    /// event it was recorded with, and an arc's stage its own event (note
+    /// 24). Absent elsewhere (an overview line's `id` is its event) and
+    /// once the log no longer keeps it.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event: Option<u32>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -367,6 +375,7 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             date: DateView::of(e.date),
             text_key,
             args,
+            event: None,
         };
     }
     let mut args = BTreeMap::new();
@@ -792,6 +801,7 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                     date: DateView::of(e.date),
                     text_key: v.text_key,
                     args: v.args,
+                    event: None,
                 };
             }
             "event-storyline-advanced"
@@ -1023,6 +1033,7 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
         date: DateView::of(e.date),
         text_key: key.into(),
         args,
+        event: None,
     }
 }
 

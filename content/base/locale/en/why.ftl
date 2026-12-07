@@ -115,3 +115,11 @@ ui-why-branch = And “{ $step }”
 ui-why-more = More lies further back.
 ui-why-further = Go further back
 ui-why-name-unknown = someone you have not heard of
+
+## Votes on bills at home in the past year (M6 note 24): a law passed or voted
+## down, with its recorded vote; "Why?" beside it reads back how it came to that.
+ui-decided-lately = Decided lately
+ui-decided-none = No bill has been decided here in the past year.
+decided-enacted = Passed { $yes }–{ $no }
+decided-defeated = Voted down { $yes }–{ $no }
+decided-vetoed = Passed { $yes }–{ $no }, then vetoed

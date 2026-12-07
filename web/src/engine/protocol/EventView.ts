@@ -5,4 +5,12 @@ export type EventView = { id: number, date: DateView,
 /**
  * Fluent message key, e.g. `event-year-began`.
  */
-text_key: string, args: { [key in string]: string }, };
+text_key: string, args: { [key in string]: string }, 
+/**
+ * The event to ask "Why?" about (`QueryDto::Why`) where `id` is not
+ * one the log keeps for it: a story-so-far line (a fact) names the
+ * event it was recorded with, and an arc's stage its own event (note
+ * 24). Absent elsewhere (an overview line's `id` is its event) and
+ * once the log no longer keeps it.
+ */
+event?: number, };
