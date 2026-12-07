@@ -6,25 +6,29 @@
     "axes": [],
     "choices": [
       {
-        "axis": "protect",
-        "option": "poorest"
+        "axis": "form",
+        "option": "payments"
       },
       {
-        "axis": "who_pays",
-        "option": "flat"
+        "axis": "where",
+        "option": "town"
+      },
+      {
+        "axis": "pay",
+        "option": "budget"
       }
     ],
     "months": 0,
     "param_defs": [],
     "proposal": {
       "args": {
-        "business": "Wilma Hale",
-        "union": ""
+        "hood": "Bridgeside",
+        "landlords": "Rolf Norther"
       },
       "at": {
-        "id": 8,
+        "id": 6,
         "kind": "municipality",
-        "name": "Mireenwick",
+        "name": "Vellenbridge",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -32,10 +36,10 @@
       "bindings": [],
       "blocked_key": "proposal-blocked-heard",
       "can_draft": false,
-      "category": "administration",
-      "desc_key": "family-fiscal-bridge-desc",
+      "category": "housing",
+      "desc_key": "family-rent-relief-desc",
       "est_annual_cost": null,
-      "family": "family.fiscal_bridge",
+      "family": "family.rent_relief",
       "id": 0,
       "knowledge": {
         "as_of": null,
@@ -46,7 +50,7 @@
       "lapse_reason": null,
       "level": "heard",
       "months": null,
-      "name_key": "family-fiscal-bridge",
+      "name_key": "family-rent-relief",
       "opened": {
         "day": 1,
         "day_number": 737331,
@@ -56,9 +60,9 @@
       "proposers": [
         {
           "at": {
-            "id": 8,
+            "id": 6,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Vellenbridge",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -70,9 +74,9 @@
         },
         {
           "at": {
-            "id": 8,
+            "id": 6,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Vellenbridge",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -83,34 +87,19 @@
           "role_key": "role-mayor"
         }
       ],
-      "reason_key": "reason-fiscal-bridge",
+      "reason_key": "reason-rent-relief",
       "requires": "propose_ordinance",
       "sponsors": [
         {
-          "id": "union",
-          "name_key": "sponsor-union-version",
+          "id": "landlords",
+          "name_key": "sponsor-landlords-version",
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1312,
-            "level": "unknown",
-            "name": "",
-            "role_key": "occupation-union_steward",
-            "rumoured": false,
-            "tier": "principal"
-          }
-        },
-        {
-          "id": "business",
-          "name_key": "sponsor-business-version",
-          "person": {
-            "ambient_slot": null,
-            "can_talk": false,
-            "has_news": false,
-            "id": 1311,
+            "has_news": true,
+            "id": 1293,
             "level": "heard",
-            "name": "Wilma Hale",
+            "name": "Rolf Norther",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
@@ -133,5 +122,5 @@
     "middle": null,
     "overall": null
   },
-  "template": "family.fiscal_bridge"
+  "template": "family.rent_relief"
 }

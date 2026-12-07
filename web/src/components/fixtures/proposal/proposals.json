@@ -1,13 +1,13 @@
 [
   {
     "args": {
-      "business": "Wilma Hale",
-      "union": ""
+      "hood": "Bridgeside",
+      "landlords": "Rolf Norther"
     },
     "at": {
-      "id": 8,
+      "id": 6,
       "kind": "municipality",
-      "name": "Mireenwick",
+      "name": "Vellenbridge",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
@@ -15,10 +15,10 @@
     "bindings": [],
     "blocked_key": "proposal-blocked-heard",
     "can_draft": false,
-    "category": "administration",
-    "desc_key": "family-fiscal-bridge-desc",
+    "category": "housing",
+    "desc_key": "family-rent-relief-desc",
     "est_annual_cost": null,
-    "family": "family.fiscal_bridge",
+    "family": "family.rent_relief",
     "id": 0,
     "knowledge": {
       "as_of": null,
@@ -29,7 +29,7 @@
     "lapse_reason": null,
     "level": "heard",
     "months": null,
-    "name_key": "family-fiscal-bridge",
+    "name_key": "family-rent-relief",
     "opened": {
       "day": 1,
       "day_number": 737331,
@@ -39,9 +39,9 @@
     "proposers": [
       {
         "at": {
-          "id": 8,
+          "id": 6,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Vellenbridge",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -53,9 +53,9 @@
       },
       {
         "at": {
-          "id": 8,
+          "id": 6,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Vellenbridge",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -66,34 +66,19 @@
         "role_key": "role-mayor"
       }
     ],
-    "reason_key": "reason-fiscal-bridge",
+    "reason_key": "reason-rent-relief",
     "requires": "propose_ordinance",
     "sponsors": [
       {
-        "id": "union",
-        "name_key": "sponsor-union-version",
+        "id": "landlords",
+        "name_key": "sponsor-landlords-version",
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1312,
-          "level": "unknown",
-          "name": "",
-          "role_key": "occupation-union_steward",
-          "rumoured": false,
-          "tier": "principal"
-        }
-      },
-      {
-        "id": "business",
-        "name_key": "sponsor-business-version",
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": false,
-          "id": 1311,
+          "has_news": true,
+          "id": 1293,
           "level": "heard",
-          "name": "Wilma Hale",
+          "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -104,85 +89,64 @@
   },
   {
     "args": {
-      "hood": "Quarryrow",
-      "industry_key": "industry-metals",
-      "owner": "Jasper Garrow",
-      "plant_key": "plant-name-place",
-      "product_key": "product-steel",
-      "stem": "Mireenwick",
-      "works_key": "works-steelworks"
+      "business": "Rolf Norther",
+      "union": "Farah Ferrantewell"
     },
     "at": {
-      "id": 8,
+      "id": 6,
       "kind": "municipality",
-      "name": "Mireenwick",
+      "name": "Vellenbridge",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
     "bills": [
-      613
+      661
     ],
     "bindings": [
       {
-        "kind": "place",
-        "location": {
-          "kind_key": "factory",
-          "location": {
-            "place": 148,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 99,
-          "neighborhood_name": "Quarryrow"
-        },
-        "name": "",
-        "name_key": "plant-name-place",
-        "person": null,
-        "slot": "plant"
-      },
-      {
-        "kind": "neighborhood",
-        "location": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 99,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 99,
-          "neighborhood_name": "Quarryrow"
-        },
-        "name": "Quarryrow",
-        "name_key": null,
-        "person": null,
-        "slot": "hood"
-      },
-      {
         "kind": "person",
         "location": null,
-        "name": "Jasper Garrow",
+        "name": "Farah Ferrantewell",
         "name_key": null,
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1313,
+          "id": 1605,
           "level": "unknown",
-          "name": "Jasper Garrow",
-          "role_key": "occupation-plant_manager",
+          "name": "Farah Ferrantewell",
+          "role_key": "occupation-shop_steward",
+          "rumoured": false,
+          "tier": "named"
+        },
+        "slot": "union"
+      },
+      {
+        "kind": "person",
+        "location": null,
+        "name": "Rolf Norther",
+        "name_key": null,
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1293,
+          "level": "heard",
+          "name": "Rolf Norther",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
         },
-        "slot": "owner"
+        "slot": "business"
       }
     ],
     "blocked_key": null,
     "can_draft": true,
-    "category": "environment",
-    "desc_key": "family-clean-air-desc",
-    "est_annual_cost": 261712.34076645283,
-    "family": "family.clean_air",
-    "id": 1,
+    "category": "administration",
+    "desc_key": "family-living-wage-desc",
+    "est_annual_cost": 433010.7112392854,
+    "family": "family.living_wage_deal",
+    "id": 2,
     "knowledge": {
       "as_of": null,
       "lead": null,
@@ -191,8 +155,8 @@
     },
     "lapse_reason": null,
     "level": "known",
-    "months": 7,
-    "name_key": "family-clean-air",
+    "months": 6,
+    "name_key": "family-living-wage",
     "opened": {
       "day": 1,
       "day_number": 737331,
@@ -202,9 +166,9 @@
     "proposers": [
       {
         "at": {
-          "id": 8,
+          "id": 6,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Vellenbridge",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -216,9 +180,9 @@
       },
       {
         "at": {
-          "id": 8,
+          "id": 6,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Vellenbridge",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -229,20 +193,35 @@
         "role_key": "role-mayor"
       }
     ],
-    "reason_key": "reason-clean-air",
+    "reason_key": "reason-living-wage",
     "requires": "propose_ordinance",
     "sponsors": [
       {
-        "id": "owner",
-        "name_key": "sponsor-owner-version",
+        "id": "union",
+        "name_key": "sponsor-union-version",
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1313,
+          "id": 1605,
           "level": "unknown",
-          "name": "Jasper Garrow",
-          "role_key": "occupation-plant_manager",
+          "name": "Farah Ferrantewell",
+          "role_key": "occupation-shop_steward",
+          "rumoured": false,
+          "tier": "named"
+        }
+      },
+      {
+        "id": "business",
+        "name_key": "sponsor-business-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1293,
+          "level": "heard",
+          "name": "Rolf Norther",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
         }
