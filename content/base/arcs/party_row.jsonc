@@ -1,0 +1,300 @@
+// The party row (STAGED_ARCS §7.3): a colleague in the player's own party
+// group has done something out of sight, and it is going to come out. When
+// it does, the other wing wants them gone and their own wants them kept;
+// the branch decides, and the player's vote is one vote.
+//
+// Raised by the facts as they are, never by what the player knows: a
+// hidden fact (DEC-034) about a holder of a post of the town of the
+// player's party, fated to be found (the media's own draw, settled as it
+// happened) within four months (`party_secret`, `out: false`).
+//
+// Transitions read; beats write. The edges read whether the story has
+// broken (`party_secret` about the accused, `out: true`), whether they
+// still hold a post (`holds_post`), whether a case has charged them
+// (`charges`), the share of their party group against them
+// (`group_opinion`: colleagues' opinions of them; the player's vote,
+// `voted_against`, counts as one), the run's marks and the clock. The
+// levers are real: a resignation (`removal`, politics applies, the party
+// fills the seat), a story that lands softer on someone warned
+// (`valence`), the other wing turned against them by a letter
+// (`colleagues`, the characters domain applies), a colleague talked round
+// (`opinion` toward the accused), and the wing's weight in the party,
+// which moves its platform and so its line on the next bills
+// (`faction_shift`, politics applies).
+//
+// The design's fifth exit, `split` (the other wing walking out with the
+// challenger), waits for party membership (DEC-107): it is not built, and
+// nothing here stands in for it.
+//
+// Roles bind through the party (DEC-098): the accused (opponent), a
+// colleague of the other wing who would lead the letter (ally), one of
+// their own wing (optional), the party's chair and a reporter (both
+// optional), and the district least pleased with the player.
+//
+// Marks: `asked` (the reporter was asked what they have), `warned` (the
+// player warned the accused), `stood_by` and `called` (the player's line
+// for the paper), `letter` (the challenger's letter is out), `signed`
+// (the player signed it), `lobbied` (a colleague talked into signing),
+// `held` (a colleague talked into waiting), `voted_against` and
+// `voted_for` (the player's vote at the branch).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.party_row", "title_key": "arc-row", "kind": "politics", "themes": ["scheme"],
+      // A town's matter: the party group is the town's.
+      "tiers": ["local"], "cooldown_days": 900,
+      "raise": [ { "type": "party_secret", "out": false, "within_days": 120 } ],
+      "roles": [
+        { "id": "accused", "cast": { "type": "accused" } },
+        { "id": "challenger", "cast": { "type": "party_colleague", "of": "accused", "wing": "other" } },
+        { "id": "colleague", "optional": true, "cast": { "type": "party_colleague", "of": "accused", "wing": "same" } },
+        { "id": "chair", "optional": true, "cast": { "type": "occupation", "occupations": ["occupation.party_chair"] } },
+        { "id": "reporter", "optional": true, "cast": { "type": "occupation",
+            "occupations": ["occupation.journalist", "occupation.editor"] } },
+        { "id": "district", "cast": { "type": "area", "pick": "least_pleased" } },
+      ],
+      "facts": [
+        { "type": "party_secret", "slot": "accused" },
+        { "type": "group_opinion", "slot": "accused", "mark": "voted_against" } ],
+      "sides": { "ally": "challenger", "opponent": "accused" },
+      "heat": { "start": 0.1 },
+      "stages": [
+        // Whispers: someone is asking questions. Nothing is printed yet,
+        // and the player hears it only if they listen.
+        { "id": "whispers", "key": "arc-row-whispers", "hidden": true, "clock": { "days": [150, 180] },
+          "beats": [
+            { "id": "asking", "type": "heard", "line": "overheard.row.asking" },
+            { "id": "working", "type": "talk", "with": "reporter",
+              "choice": { "label_key": "talk-arc-row-working", "say_key": "talk-arc-row-working-say",
+                "replies": [
+                  { "key": "talk-arc-row-working-yes", "agrees": true, "sets": "asked",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ],
+                    "effects": [ { "type": "learn", "role": "accused", "level": "detailed" } ] },
+                  { "key": "talk-arc-row-working-no", "sets": "asked",
+                    "effects": [ { "type": "learn", "role": "accused", "level": "known" } ] } ] } },
+            { "id": "warn", "type": "talk", "with": "accused", "sets": "warned",
+              "when": [ { "type": "arc_mark", "mark": "asked" } ],
+              "effects": [ { "type": "opinion", "role": "accused", "delta": 12, "memory": "stood_with_me" } ],
+              "choice": { "label_key": "talk-arc-row-warn", "say_key": "talk-arc-row-warn-say",
+                "replies": [ { "key": "talk-arc-row-warn-reply", "agrees": true } ] } },
+            // Warned, a cautious accused stands down before anything is
+            // printed.
+            { "id": "go_quietly", "type": "move", "actor": "accused", "weight": 0.5,
+              "line_key": "skip-item-arc-row-quiet",
+              "when": [ { "type": "arc_mark", "mark": "warned" },
+                { "type": "personality", "slot": "accused", "axis": "boldness", "max": 0.4 } ],
+              "effects": [ { "type": "removal", "role": "accused" } ] },
+          ],
+          "next": [
+            { "to": "quiet", "when": [ { "type": "holds_post", "slot": "accused", "is": false } ], "immediate": true },
+            { "to": "story", "when": [ { "type": "party_secret", "slot": "accused", "out": true } ] },
+            // Nothing came out after all: the accused keeps their place.
+            { "to": "stayed", "clock_within_days": 0 } ] },
+
+        // The story: the paper has it. The branch will meet on it.
+        { "id": "story", "key": "arc-row-story", "rise": 0.03, "clock": { "days": [14, 21] },
+          "enter": [ { "when": [ { "type": "arc_mark", "mark": "warned" } ], "type": "valence", "role": "accused", "delta": -0.15 } ],
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-row-story" },
+            { "id": "line", "type": "decision", "dilemma": "dilemma.row_line", "weight": "significant",
+              "on": {
+                "stand_by": { "sets": "stood_by", "heat": 0.05 },
+                "go": { "sets": "called", "heat": 0.05 },
+                "lapse": {} } },
+            { "id": "hold", "type": "ask", "template": "ask.row_hold", "asker": "chair" },
+            // The other wing's letter: its members think less of the
+            // accused for it.
+            { "id": "letter", "type": "move", "actor": "challenger", "weight": 0.8, "sets": "letter",
+              "line_key": "skip-item-arc-row-letter",
+              "when": [ { "type": "arc_days", "min": 3 } ],
+              "effects": [
+                { "type": "colleagues", "role": "accused", "wing": "other", "delta": -6 },
+                { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [
+            { "to": "went", "when": [ { "type": "holds_post", "slot": "accused", "is": false } ], "immediate": true },
+            { "to": "charged", "when": [ { "type": "charges", "slot": "accused" } ], "immediate": true },
+            { "to": "sides", "when": [ { "type": "arc_mark", "mark": "letter" } ] },
+            { "to": "meeting", "clock_within_days": 3 } ] },
+
+        // Sides: the letter is going round the group. Each name on it, or
+        // held back from it, is a conversation.
+        { "id": "sides", "key": "arc-row-sides", "rise": 0.04, "clock": { "days": [14, 18] },
+          "beats": [
+            { "id": "sign", "type": "talk", "with": "challenger", "sets": "signed",
+              "effects": [
+                { "type": "opinion", "role": "challenger", "delta": 6 },
+                { "type": "opinion", "role": "accused", "delta": -8, "memory": "stood_against_me" } ],
+              "choice": { "label_key": "talk-arc-row-sign", "say_key": "talk-arc-row-sign-say",
+                "replies": [ { "key": "talk-arc-row-sign-reply", "agrees": true } ] } },
+            { "id": "lobby", "type": "talk", "with": "colleague",
+              "choice": { "label_key": "talk-arc-row-lobby", "say_key": "talk-arc-row-lobby-say",
+                "replies": [
+                  { "key": "talk-arc-row-lobby-yes", "agrees": true, "sets": "lobbied",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true },
+                      { "type": "opinion", "slot": "speaker", "min": 20 } ] } ],
+                    "effects": [ { "type": "opinion", "role": "colleague", "toward": "accused", "delta": -15 } ] },
+                  { "key": "talk-arc-row-lobby-no" } ] } },
+            { "id": "wait", "type": "talk", "with": "colleague",
+              "choice": { "label_key": "talk-arc-row-wait", "say_key": "talk-arc-row-wait-say",
+                "replies": [
+                  { "key": "talk-arc-row-wait-yes", "agrees": true, "sets": "held",
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "opinion", "role": "colleague", "toward": "accused", "delta": 12 } ] },
+                  { "key": "talk-arc-row-wait-no" } ] } },
+            { "id": "count", "type": "press", "headline_key": "headline-arc-row-letter",
+              "when": [ { "type": "group_opinion", "slot": "accused", "min_share": 0.3, "mark": "signed" } ] },
+            { "id": "resign", "type": "move", "actor": "accused", "weight": 0.6,
+              "line_key": "skip-item-arc-row-resign",
+              "when": [ { "type": "group_opinion", "slot": "accused", "min_share": 0.5, "mark": "signed" },
+                { "type": "arc_heat", "min": 0.5 } ],
+              "effects": [ { "type": "removal", "role": "accused" } ] },
+          ],
+          "next": [
+            { "to": "went", "when": [ { "type": "holds_post", "slot": "accused", "is": false } ], "immediate": true },
+            { "to": "charged", "when": [ { "type": "charges", "slot": "accused" } ], "immediate": true },
+            { "to": "meeting", "clock_within_days": 3 } ] },
+
+        // The meeting: the branch votes on whether the accused keeps the
+        // party's backing. The player's vote is read out with the rest.
+        // Called a little over a fortnight ahead, so a member can be there.
+        { "id": "meeting", "key": "arc-row-meeting", "climax": true, "rise": 0.03, "clock": { "days": [15, 18] },
+          "beats": [
+            { "id": "vote", "type": "decision", "dilemma": "dilemma.row_vote", "weight": "climax",
+              "on": {
+                "against": { "sets": "voted_against", "heat": 0.05 },
+                "for": { "sets": "voted_for", "heat": -0.05 },
+                "lapse": {} } },
+            // The last hours before the vote: one more name, one way or
+            // the other.
+            { "id": "lobby", "type": "talk", "with": "colleague",
+              "when": [ { "type": "arc_mark", "mark": "lobbied", "is": false }, { "type": "arc_mark", "mark": "held", "is": false } ],
+              "choice": { "label_key": "talk-arc-row-lobby", "say_key": "talk-arc-row-lobby-say",
+                "replies": [
+                  { "key": "talk-arc-row-lobby-yes", "agrees": true, "sets": "lobbied",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true },
+                      { "type": "opinion", "slot": "speaker", "min": 20 } ] } ],
+                    "effects": [ { "type": "opinion", "role": "colleague", "toward": "accused", "delta": -15 } ] },
+                  { "key": "talk-arc-row-lobby-no" } ] } },
+            { "id": "wait", "type": "talk", "with": "colleague",
+              "when": [ { "type": "arc_mark", "mark": "lobbied", "is": false }, { "type": "arc_mark", "mark": "held", "is": false } ],
+              "choice": { "label_key": "talk-arc-row-wait", "say_key": "talk-arc-row-wait-say",
+                "replies": [
+                  { "key": "talk-arc-row-wait-yes", "agrees": true, "sets": "held",
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "opinion", "role": "colleague", "toward": "accused", "delta": 12 } ] },
+                  { "key": "talk-arc-row-wait-no" } ] } },
+            { "id": "resign", "type": "move", "actor": "accused", "weight": 1.0,
+              "line_key": "skip-item-arc-row-resign",
+              "when": [ { "type": "group_opinion", "slot": "accused", "min_share": 0.5, "mark": "voted_against" } ],
+              "effects": [ { "type": "removal", "role": "accused" } ] },
+          ],
+          "next": [
+            { "to": "went", "when": [ { "type": "holds_post", "slot": "accused", "is": false } ], "immediate": true },
+            { "to": "charged", "when": [ { "type": "charges", "slot": "accused" } ], "immediate": true },
+            // The branch withdraws its backing: they go.
+            { "to": "went", "when": [ { "type": "group_opinion", "slot": "accused", "min_share": 0.5, "mark": "voted_against" } ], "clock_within_days": 0 },
+            { "to": "stayed", "clock_within_days": 0 } ] },
+
+        // They went: resigned, or the branch withdrew its backing and the
+        // party filled the post. Their wing loses weight.
+        { "id": "went", "key": "arc-row-went",
+          "exit": { "headline_key": "headline-arc-row-went", "legacy_key": "legacy-arc-row-went", "effects": [
+            { "when": [ { "type": "holds_post", "slot": "accused" } ], "type": "removal", "role": "accused" },
+            { "type": "faction_shift", "role": "accused", "delta": -0.08 },
+            { "when": [ { "type": "arc_mark", "mark": "signed" } ], "type": "favour", "role": "challenger", "owed_to_player": true },
+            { "when": [ { "type": "arc_mark", "mark": "lobbied" } ], "type": "opinion", "role": "challenger", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "stood_by" } ], "type": "standing", "delta": -3 } ] } },
+        // The branch kept them: their wing gains weight.
+        { "id": "stayed", "key": "arc-row-stayed",
+          "exit": { "headline_key": "headline-arc-row-stayed", "effects": [
+            { "type": "faction_shift", "role": "accused", "delta": 0.05 },
+            { "when": [ { "type": "arc_mark", "mark": "signed" } ], "type": "opinion", "role": "chair", "delta": -10, "memory": "broke_ranks" },
+            { "when": [ { "type": "arc_mark", "mark": "held" } ], "type": "favour", "role": "accused", "owed_to_player": true },
+            { "when": [ { "type": "arc_mark", "mark": "voted_for" } ], "type": "opinion", "role": "accused", "delta": 4 } ] } },
+        // A case overtook the branch: prosecutors charged them.
+        { "id": "charged", "key": "arc-row-charged",
+          "exit": { "headline_key": "headline-arc-row-charged", "effects": [
+            { "type": "faction_shift", "role": "accused", "delta": -0.12 },
+            { "when": [ { "type": "arc_mark", "mark": "stood_by" } ], "type": "approval", "area": "district", "delta": -0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "called" } ], "type": "record", "delta": 0.03 } ] } },
+        // They stood down before anything was printed.
+        { "id": "quiet", "key": "arc-row-quiet",
+          "exit": { "effects": [
+            { "type": "faction_shift", "role": "accused", "delta": -0.03 },
+            { "type": "favour", "role": "accused", "owed_to_player": true } ] } },
+      ],
+    },
+  ],
+
+  // The player's line for the paper, and their vote at the branch.
+  "dilemmas": [
+    {
+      "id": "dilemma.row_line", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-row-line", "situation_key": "dilemma-row-line-situation",
+      "roles": [
+        { "id": "accused", "cast": { "type": "colleague" } },
+        { "id": "challenger", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 7, "cooldown_days": 0,
+      "options": [
+        { "id": "stand_by", "label_key": "dilemma-row-line-stand-by", "aftermath_key": "dilemma-row-line-stand-by-after",
+          "effects": [
+            { "type": "opinion", "role": "accused", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "challenger", "delta": -4 } ] },
+        { "id": "go", "label_key": "dilemma-row-line-go", "aftermath_key": "dilemma-row-line-go-after",
+          "effects": [
+            { "type": "opinion", "role": "accused", "delta": -8, "memory": "stood_against_me" },
+            { "type": "opinion", "role": "challenger", "delta": 5 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-row-line-lapse", "aftermath_key": "dilemma-row-line-lapse-after",
+          "effects": [ { "type": "opinion", "role": "accused", "delta": -1 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    {
+      "id": "dilemma.row_vote", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-row-vote", "situation_key": "dilemma-row-vote-situation",
+      "roles": [
+        { "id": "accused", "cast": { "type": "colleague" } },
+        { "id": "challenger", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 7, "cooldown_days": 0,
+      "options": [
+        { "id": "against", "label_key": "dilemma-row-vote-against", "aftermath_key": "dilemma-row-vote-against-after",
+          "effects": [
+            { "type": "opinion", "role": "accused", "delta": -10, "memory": "stood_against_me" },
+            { "type": "opinion", "role": "challenger", "delta": 6 } ] },
+        { "id": "for", "label_key": "dilemma-row-vote-for", "aftermath_key": "dilemma-row-vote-for-after",
+          "effects": [
+            { "type": "opinion", "role": "accused", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "challenger", "delta": -6 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-row-vote-lapse", "aftermath_key": "dilemma-row-vote-lapse-after",
+          "effects": [ { "type": "opinion", "role": "challenger", "delta": -2 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  // The chair's ask: nothing said to the press before the branch meets.
+  "asks": [
+    { "id": "ask.row_hold", "name_key": "ask-row-hold", "from": ["arc"],
+      "asker": { "type": "colleague" },
+      "roles": [ { "id": "accused", "cast": { "type": "colleague" } } ],
+      "needs": [ { "type": "quiet", "role": "accused" } ],
+      "deadline_days": [10, 14], "cooldown_days": 0,
+      "keep": [ { "type": "opinion", "role": "asker", "delta": 6, "memory": "kept_promise" } ],
+      "break": [ { "type": "opinion", "role": "asker", "delta": -10, "memory": "broke_promise" } ],
+      "decline": [ { "type": "opinion", "role": "asker", "delta": -3 } ],
+      "detail_key": "ask-row-hold-detail", "need_key": "ask-row-hold-need",
+      "kept_key": "ask-row-hold-kept", "broken_key": "ask-row-hold-broken" },
+  ],
+
+  // Heard in the district while someone is asking questions.
+  "overheard": [
+    { "id": "overheard.row.asking", "key": "heard-row-asking", "weight": 1.2,
+      "when": [ { "type": "arc", "arc": "arc.party_row", "stages": ["whispers"], "here": "district" } ] },
+  ],
+}

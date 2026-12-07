@@ -76,7 +76,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// of heat (`EnvironmentState::heat`, absent while none), the requests
 /// `stoppage`, `pay_rise`, `heat_care` and `heat_toll`, and the event
 /// `heat_forecast`.
-pub const SAVE_FORMAT_VERSION: u16 = 45;
+/// v46: arcs batch 5 (the recount and the party row): the recounts asked
+/// for (`ElectionState::recounts`, absent while none), the requests
+/// `recount`, `scrutiny`, `petition` and `faction_shift`, and the event
+/// `recount`.
+pub const SAVE_FORMAT_VERSION: u16 = 46;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -416,6 +420,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // has none until the next summer's roll (the step names no
         // version).
         (44, heat_spells),
+        // Arcs batch 5: recounts are new and optional; an older save has
+        // none (the step names no version).
+        (45, recounts),
     ];
     let mut value = value;
     let mut v = from;
@@ -1315,6 +1322,11 @@ fn arc_hands(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// v44 → v45 (arcs batch 4): nothing to carry; a town has no spell of heat
 /// until the summer's roll forecasts one.
 fn heat_spells(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v45 → v46 (arcs batch 5): nothing to carry; no recount was asked for.
+fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

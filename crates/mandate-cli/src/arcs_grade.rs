@@ -177,6 +177,16 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "elsewhere",
         "reached by the world: another town of the region must have a works waiting for a firm. On 2026-12-01 the grader's one world that raised the buyer at home (seed 10) had none in its region; on 2026-12-02 no world of 16 raises it at home. In openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs)",
     ),
+    (
+        "arc.party_row",
+        "charged",
+        "reached by the world: a case must charge the accused while the row lasts (tests/arcs_batch5.rs reaches it with a charged case). On 2026-12-07 the lab's planted secret (a donor deal) came out in the 12 worlds of 16 that raise the row at home, and in none did a case charge its subject before the branch met",
+    ),
+    (
+        "arc.party_row",
+        "quiet",
+        "needs a cautious accused (boldness 0.4 or under) the player has warned, which needs the reporter asked first, in a stage the player hears of only by listening. On 2026-12-07 the engaged stand-in warned the accused in every world that raised the row, and none went quietly: the lab plants the secret on an ambitious colleague, seldom a cautious one (tests/arcs_batch5.rs reaches it with a cautious accused)",
+    ),
 ];
 
 /// The listed reason a stage or exit of a template goes unvisited.
@@ -199,6 +209,11 @@ pub const PLANT_SHARES: [f64; 3] = [0.15, 0.3, 0.5];
 /// market lifts); and how long it lasts, so a notice falls inside it.
 pub const PLANT_FACTORS: [f64; 3] = [0.85, 0.72, 0.6];
 pub const PLANT_SHOCK_MONTHS: u16 = 30;
+/// A planted close race (the recount's), by seed: the winner's lead as a
+/// share of the votes cast. Inside the count's error, where a recount can
+/// turn it over; at its edge; and past the count's largest error, where it
+/// cannot (base pack: `politics.count.error_max` 0.004).
+pub const PLANT_GAPS: [f64; 3] = [0.0005, 0.0015, 0.005];
 
 /// The lab's intervention that plants a template's cause in a town, if
 /// its `raise` reads one the lab can plant, or its cast needs a debt of
@@ -234,6 +249,14 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
         // Money missing from the accounts: the lab plants a case (the
         // draw decides whether it was taken).
         Condition::Case { .. } => Some(Intervention::Shortfall { town, theft: None }),
+        // A race inside the recount margin: the lab decides the town's
+        // latest one again, by a lead of the seed's gap.
+        Condition::Recount { .. } => Some(Intervention::CloseRace {
+            town,
+            gap: PLANT_GAPS[(seed % PLANT_GAPS.len() as u64) as usize],
+        }),
+        // A colleague's secret fated to come out: the lab plants one.
+        Condition::PartySecret { .. } => Some(Intervention::PartySecret { town }),
         Condition::Disaster { hazard, .. } => Some(Intervention::Disaster {
             town,
             hazard: hazard

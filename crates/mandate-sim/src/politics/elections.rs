@@ -125,6 +125,10 @@ pub struct ElectionState {
     /// Campaign window of the current/next local election.
     pub campaign_open: Option<SimDate>,
     pub next_day: Option<SimDate>,
+    /// Recounts asked for (STAGED_ARCS §8 item 11), kept while their
+    /// results are.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub recounts: Vec<super::recount::Recount>,
 }
 
 impl ElectionState {
@@ -244,6 +248,7 @@ pub fn next_election_day(cal: &ElectionCalendarDef, term: u32, after: SimDate) -
 /// Politics domain, Elections phase, daily: open campaigns, campaign weekly,
 /// publish polls, and hold elections on their day.
 pub fn daily(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    super::recount::daily(st, r, out);
     let Some(c) = constitution(r) else {
         return;
     };
@@ -2056,7 +2061,7 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let _ = new_holders;
 }
 
-fn set_role(st: &mut PoliticsState, id: PoliticianId, role: Role) {
+pub(super) fn set_role(st: &mut PoliticsState, id: PoliticianId, role: Role) {
     if let Some(p) = st.get_mut(id) {
         p.role = role;
     }

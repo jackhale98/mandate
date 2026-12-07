@@ -1862,6 +1862,276 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             seen.insert(k.into());
         }
     }
+    // --- The recount and the party row (arcs batch 5): `recount` (a race
+    // inside the election law's margin, and where its recount stands),
+    // `party_secret`, `group_opinion`, `holds_post` and `charges`.
+    {
+        use mandate_sim::politics::recount::{self, Recount};
+        let mut w5 = world();
+        let content = w5.e.content_arc();
+        let at = Jurisdiction::town(w5.town);
+        let held = |e: &Engine, s: &str, cast: &[CastEntry]| {
+            let st = e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let mut cx = Ctx::new(&v, Some(st), Some(at));
+            cx.cast = cast;
+            let mut a = Args::new();
+            (condition::holds(&cx, &parse(s), &mut a), a)
+        };
+        let rc = |e: &Engine, s: &str| held(e, s, &[]).0;
+        // Play begins long after the last count: nothing to recount.
+        assert!(!rc(&w5.e, r#"{ "type": "recount" }"#));
+        w5.e.setup(|st| assert!(recount::plant(st, at, 0.002)));
+        let (ok, a) = held(
+            &w5.e,
+            r#"{ "type": "recount", "stage": ["declared"] }"#,
+            &[],
+        );
+        assert!(
+            ok,
+            "a race two votes in a thousand apart is inside the margin"
+        );
+        let dv: u64 = a["declared_votes"].parse().unwrap();
+        let rv: u64 = a["runner_votes"].parse().unwrap();
+        assert!(dv > rv && a["margin"] == (dv - rv).to_string(), "{a:?}");
+        assert!(a.contains_key("seat_area") && a.contains_key("post_key"));
+        assert_eq!(a["overturned"], "no");
+        assert!(!rc(&w5.e, r#"{ "type": "recount", "stage": ["asked"] }"#));
+        assert!(!rc(&w5.e, r#"{ "type": "recount", "overturned": true }"#));
+        // The law's days run out: nothing may be asked.
+        let today = w5.e.state().calendar.date;
+        let st = w5.e.state();
+        let res = st.politics.elections.results.last().unwrap().clone();
+        let (_, wi, ri) = recount::margin(&res).unwrap();
+        let mut x = Recount {
+            seat: res.seat,
+            date: res.date,
+            declared: res.candidates[wi].politician,
+            runner_up: res.candidates[ri].politician,
+            as_declared: (res.candidates[wi].votes, res.candidates[ri].votes),
+            asked: today,
+            count_on: today.add_days(3),
+            scrutiny: false,
+            counted: Vec::new(),
+            doubtful: 0,
+            overturned: false,
+            ruling: None,
+            rerun_on: None,
+            rerun_held: false,
+        };
+        // Asked: the declared race is no longer open to a request.
+        let x1 = x.clone();
+        w5.e.setup(|st| st.politics.elections.recounts.push(x1));
+        assert!(!rc(
+            &w5.e,
+            r#"{ "type": "recount", "stage": ["declared"] }"#
+        ));
+        let (ok, a) = held(&w5.e, r#"{ "type": "recount", "stage": ["asked"] }"#, &[]);
+        assert!(ok && a.contains_key("count_day") && a.contains_key("count_month_key"));
+        // Counted, the runner-up ahead: overturned; then the ballots in
+        // dispute against the margin found.
+        let mut votes: Vec<u64> = res.candidates.iter().map(|c| c.votes).collect();
+        votes.swap(wi, ri);
+        x.counted = votes.clone();
+        x.doubtful = votes[ri].abs_diff(votes[wi]);
+        x.overturned = true;
+        let (x2, res2) = (x.clone(), res.seat);
+        w5.e.setup(|st| {
+            st.politics.elections.recounts = vec![x2];
+            let r = st
+                .politics
+                .elections
+                .results
+                .iter_mut()
+                .rev()
+                .find(|r| r.seat == res2)
+                .unwrap();
+            for (c, v) in r.candidates.iter_mut().zip(&votes) {
+                c.votes = *v;
+            }
+            r.winner = r.candidates[ri].politician;
+        });
+        let (ok, a) = held(
+            &w5.e,
+            r#"{ "type": "recount", "stage": ["counted"], "overturned": true, "disputed": true }"#,
+            &[],
+        );
+        assert!(ok, "{a:?}");
+        assert_eq!(a["overturned"], "yes");
+        assert!(a.contains_key("recount_margin") && a.contains_key("doubtful"));
+        assert!(!rc(&w5.e, r#"{ "type": "recount", "disputed": false }"#));
+        // Ruled: a re-run ordered, then held.
+        x.ruling = Some((today, true));
+        x.rerun_on = Some(today.add_days(28));
+        let x3 = x.clone();
+        w5.e.setup(|st| st.politics.elections.recounts = vec![x3]);
+        let (ok, a) = held(&w5.e, r#"{ "type": "recount", "stage": ["ordered"] }"#, &[]);
+        assert!(ok && a.contains_key("rerun_day") && a.contains_key("rerun_month_key"));
+        x.rerun_held = true;
+        let x4 = x.clone();
+        w5.e.setup(|st| st.politics.elections.recounts = vec![x4]);
+        assert!(rc(&w5.e, r#"{ "type": "recount", "stage": ["rerun"] }"#));
+        x.rerun_held = false;
+        x.ruling = Some((today, false));
+        x.rerun_on = None;
+        let x5 = x.clone();
+        w5.e.setup(|st| st.politics.elections.recounts = vec![x5]);
+        assert!(rc(
+            &w5.e,
+            r#"{ "type": "recount", "stage": ["dismissed"] }"#
+        ));
+        assert!(!rc(
+            &w5.e,
+            r#"{ "type": "recount", "stage": ["ordered", "rerun"] }"#
+        ));
+        // The region's races are not the town's.
+        {
+            let st = w5.e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let region = st.world.municipalities[w5.town.index()].region;
+            let cx = Ctx::new(&v, Some(st), Some(Jurisdiction::Region { id: region }));
+            assert!(!condition::holds(
+                &cx,
+                &parse(r#"{ "type": "recount" }"#),
+                &mut Args::new()
+            ));
+        }
+
+        // The party row: everyone holding a post in the town is of the
+        // player's party, and one of them has a secret fated to come out.
+        assert!(!rc(&w5.e, r#"{ "type": "party_secret" }"#));
+        w5.e.setup(|st| {
+            let party = st.politics.parties[0].id;
+            let pid = st.player.as_ref().unwrap().politician;
+            let officials = mandate_sim::politics::officials_at(&st.politics, at);
+            for id in officials.into_iter().chain([pid]) {
+                st.politics.get_mut(id).unwrap().party = Some(party);
+            }
+        });
+        let c3 = content.clone();
+        let mut fact = None;
+        w5.e.setup(|st| fact = mandate_sim::narrative::plant_secret(st, &c3, at));
+        let fact = fact.expect("a colleague to plant a secret on");
+        let (ok, a) = held(
+            &w5.e,
+            r#"{ "type": "party_secret", "out": false, "within_days": 120 }"#,
+            &[],
+        );
+        assert!(ok, "fated to come out within three months");
+        assert!(a["fact_key"].starts_with("fact-"));
+        assert!(!rc(
+            &w5.e,
+            r#"{ "type": "party_secret", "out": false, "within_days": 20 }"#
+        ));
+        assert!(!rc(&w5.e, r#"{ "type": "party_secret", "out": true }"#));
+        let st = w5.e.state();
+        let h = st.narrative.hidden.iter().find(|h| h.id == fact).unwrap();
+        let subject = h.subject.unwrap();
+        let accused = st.politics.get(subject).unwrap().character;
+        let cast = vec![CastEntry {
+            role: "who".into(),
+            actor: Actor::Person { id: accused },
+        }];
+        assert!(held(&w5.e, r#"{ "type": "party_secret", "slot": "who" }"#, &cast).0);
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "party_secret", "slot": "nobody" }"#,
+                &cast
+            )
+            .0
+        );
+        w5.e.setup(|st| {
+            st.media.discovered.insert(fact);
+        });
+        assert!(
+            held(
+                &w5.e,
+                r#"{ "type": "party_secret", "slot": "who", "out": true }"#,
+                &cast
+            )
+            .0
+        );
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "party_secret", "slot": "who", "out": false }"#,
+                &cast
+            )
+            .0
+        );
+        // The group: every colleague's opinion is at most 100, none at most
+        // −100.
+        let (ok, a) = held(
+            &w5.e,
+            r#"{ "type": "group_opinion", "slot": "who", "max": 100, "min_share": 0.5 }"#,
+            &cast,
+        );
+        assert!(ok, "{a:?}");
+        let n: usize = a["group_n"].parse().unwrap();
+        assert!(n >= 1 && a["needed"] == (n / 2 + 1).to_string());
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "group_opinion", "slot": "who", "max": -100, "min_share": 0.01 }"#,
+                &cast
+            )
+            .0
+        );
+        // In office, and not charged; then charged.
+        assert!(held(&w5.e, r#"{ "type": "holds_post", "slot": "who" }"#, &cast).0);
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "holds_post", "slot": "who", "is": false }"#,
+                &cast
+            )
+            .0
+        );
+        assert!(!held(&w5.e, r#"{ "type": "charges", "slot": "who" }"#, &cast).0);
+        assert!(
+            held(
+                &w5.e,
+                r#"{ "type": "charges", "slot": "who", "is": false }"#,
+                &cast
+            )
+            .0
+        );
+        w5.e.setup(|st| {
+            let date = st.calendar.date;
+            st.justice.cases.push(mandate_sim::justice::Case {
+                id: 9999,
+                scandal: 0,
+                hidden: fact,
+                subject,
+                kind: "donor_deal".into(),
+                severity: mandate_content::Gravity::Misconduct,
+                evidence: 0.5,
+                town: w5.town.0,
+                by: mandate_content::Discoverer::Journalist,
+                opened: date,
+                stage: mandate_sim::justice::Stage::Charged,
+                next_on: date.add_days(30),
+                response: None,
+                responded: None,
+                ally: None,
+                history: Vec::new(),
+                sentence: None,
+            });
+        });
+        assert!(held(&w5.e, r#"{ "type": "charges", "slot": "who" }"#, &cast).0);
+        for k in [
+            "recount",
+            "party_secret",
+            "group_opinion",
+            "holds_post",
+            "charges",
+        ] {
+            seen.insert(k.into());
+        }
+    }
     // Every variant was evaluated.
     let missing: Vec<String> = every_variant().difference(&seen).cloned().collect();
     assert!(missing.is_empty(), "not evaluated: {missing:?}");

@@ -49,8 +49,15 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                 role,
                 delta,
                 memory,
+                toward,
             } => {
-                if let (Some(holder), Some(toward)) = (run.person(role), me) {
+                // Toward another cast person (never themselves), else the
+                // player.
+                let toward = match toward {
+                    Some(t) => run.person(t).filter(|t| Some(*t) != run.person(role)),
+                    None => me,
+                };
+                if let (Some(holder), Some(toward)) = (run.person(role), toward) {
                     out.requests.push(Effect::Opinion {
                         holder,
                         toward,
@@ -339,11 +346,88 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     });
                 }
             }
+            // The race the run's recount reads: counted again, watched,
+            // petitioned against (politics applies, by the election law).
+            ArcEffect::Recount => out.requests.push(Effect::Recount { at: run.at }),
+            ArcEffect::Scrutiny => out.requests.push(Effect::Scrutiny { at: run.at }),
+            ArcEffect::Petition => out.requests.push(Effect::Petition { at: run.at }),
+            // A cast person's wing of their party.
+            ArcEffect::FactionShift { role, delta } => {
+                if let Some(p) = politician(v, run, role)
+                    && let Some(party) = p.party.and_then(|x| v.pol.party(x))
+                    && let Some(wing) = crate::politics::lean_at(v.pol, run.at, p.id)
+                {
+                    out.requests.push(Effect::FactionShift {
+                        party: party.id.0,
+                        wing: wing as u32,
+                        delta: *delta,
+                    });
+                }
+            }
+            ArcEffect::Removal { role } => {
+                if let Some(p) = politician(v, run, role).filter(|p| p.in_office()) {
+                    out.requests.push(Effect::Removal {
+                        politician: p.id,
+                        barred: false,
+                    });
+                }
+            }
+            ArcEffect::Valence { role, delta } => {
+                if let Some(p) = politician(v, run, role) {
+                    out.requests.push(Effect::Valence {
+                        politician: p.id,
+                        delta: *delta,
+                    });
+                }
+            }
+            // The cast person's party group there, of a wing: each changes
+            // their opinion of them.
+            ArcEffect::Colleagues { role, delta, wing } => {
+                let Some(p) = politician(v, run, role) else {
+                    continue;
+                };
+                for c in super::cast::party_group(v, run.at, p.id, *wing) {
+                    if let Some(holder) = v.pol.get(c).map(|x| x.character) {
+                        out.requests.push(Effect::Opinion {
+                            holder,
+                            toward: p.character,
+                            delta: *delta,
+                            memory: None,
+                        });
+                    }
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
     }
     out
+}
+
+/// The politician a person role is cast to.
+fn politician<'a>(
+    v: &View<'a>,
+    run: &ArcRun,
+    role: &str,
+) -> Option<&'a crate::politics::Politician> {
+    let c = run.person(role)?;
+    let p = v.pol.characters.get(c)?.politician?;
+    v.pol.get(p)
+}
+
+/// A request politics applies as the next day begins when a player's
+/// command asks for it (outside the scheduler, the arcs domain holds it
+/// a day; politics' own appliers take it inside).
+pub fn next_day(e: &Effect) -> bool {
+    matches!(
+        e,
+        Effect::Recount { .. }
+            | Effect::Scrutiny { .. }
+            | Effect::Petition { .. }
+            | Effect::FactionShift { .. }
+            | Effect::Removal { .. }
+            | Effect::Valence { .. }
+    )
 }
 
 /// Where a town puts a new ground: its suburb, else its first district.
@@ -525,7 +609,10 @@ pub fn apply_now(
             // A treasury's lever is applied by finance inside the scheduler
             // (it records the treasury's news), and a bill brought for
             // someone by policy: held to the month's turn.
-            e if monthly(&e) || matches!(e, Effect::Treasury { .. } | Effect::Table { .. }) => {
+            e if monthly(&e)
+                || next_day(&e)
+                || matches!(e, Effect::Treasury { .. } | Effect::Table { .. }) =>
+            {
                 state.arcs.deferred.push(Request { effect: e, cause })
             }
             e => rest.push(Request { effect: e, cause }),

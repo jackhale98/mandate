@@ -66,8 +66,15 @@ fn active(a: &ArcsState, r: &Reads<'_>) -> bool {
 /// applier go out as the month turns, and a run whose clock runs out today
 /// takes its edge today.
 pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
-    if !a.deferred.is_empty() && Cadence::Monthly.hits(r.date) {
-        for q in std::mem::take(&mut a.deferred) {
+    if !a.deferred.is_empty() {
+        // Held for a monthly applier: as the month turns; held a day for
+        // politics (a player's beat): today.
+        let month = Cadence::Monthly.hits(r.date);
+        let (now, keep): (Vec<_>, Vec<_>) = std::mem::take(&mut a.deferred)
+            .into_iter()
+            .partition(|q| month || super::effects::next_day(&q.effect));
+        a.deferred = keep;
+        for q in now {
             out.effects.push_request(q);
         }
     }
@@ -877,6 +884,20 @@ fn root_event(
             .find(|e| {
                 matches!(&e.kind, EventKind::Fiscal { at: x, news, .. }
                 if *x == at && matches!(news, crate::finance::FiscalNews::Missing))
+            })
+    {
+        return Some((e.id, e.date));
+    }
+    // A race inside the recount margin (STAGED_ARCS §8 item 11): its
+    // result, on election day.
+    if all.iter().any(|c| matches!(c, Condition::Recount { .. }))
+        && let Some(e) = log
+            .iter()
+            .rev()
+            .take_while(|e| e.date.days_until(today) <= 120)
+            .find(|e| {
+                matches!(&e.kind, EventKind::RaceDecided { municipality, post: Some(p), .. }
+                if *municipality == at.raw() && p.at() == at)
             })
     {
         return Some((e.id, e.date));

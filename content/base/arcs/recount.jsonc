@@ -1,0 +1,238 @@
+// The recount (STAGED_ARCS §8 item 11): a race for a post of the town
+// ended inside the recount margin of the constitution's election law. The
+// runner-up can ask for the ballots to be counted again, then go to court
+// over the ones in dispute; the question is whether the count stands.
+//
+// Raised by the election itself, never by a calendar: a race decided by
+// less than the law's margin (`recount`, stage `declared`: the winner's
+// share over the runner-up's, the player not standing in it), while the
+// law's days to ask for a recount have not run out. A race nobody contests
+// keeps its count, and nothing is drawn.
+//
+// Transitions read; beats write. The edges read the recount as politics
+// keeps it (`recount`: asked, counted, dismissed, ordered, re-run; whether
+// the count went the other way, and whether the ballots in dispute were at
+// least the margin the recount found) and the clock. What the player can
+// push on is real and lawful: a recount asked for (`recount`, politics
+// applies by the law: nothing outside its margin or days), scrutineers at
+// the count (`scrutiny`: more ballots set aside in dispute), a petition to
+// the court (`petition`: the law orders a re-run where the ballots in
+// dispute are at least the margin the recount found, and dismisses it
+// otherwise). The count's own errors are politics' model, keyed on the
+// race: whether the result turns over is decided by the ballots, never by
+// the player.
+//
+// Roles bind through the race (DEC-098): the winner the count declared
+// (opponent) and the runner-up (ally), the district where the count was
+// closest, the hall where the ballots are counted, and a reporter
+// (optional). Offices are never named: the post is `$post`, the role
+// words `$declared_role` and `$runner_up_role`.
+//
+// Marks: `backed` (the player called for a recount), `accepted` (the
+// player said the count should stand), `watched` (the player was at the
+// count), `petitioned` (the player backed the court
+// petition), `settled` (the player said the recount settles it),
+// `canvassed` (the player knocked doors for the re-run).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.recount", "title_key": "arc-recount", "kind": "politics", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the race and its count are the town's.
+      "tiers": ["local"], "cooldown_days": 300,
+      "raise": [ { "type": "recount", "stage": ["declared"] } ],
+      "roles": [
+        { "id": "declared", "cast": { "type": "contender", "side": "declared" } },
+        { "id": "runner_up", "cast": { "type": "contender", "side": "runner_up" } },
+        { "id": "district", "cast": { "type": "area", "pick": "contested" } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["town_hall", "community_centre", "school"], "near": "district" } },
+        { "id": "reporter", "optional": true, "cast": { "type": "occupation",
+            "occupations": ["occupation.journalist", "occupation.editor"] } },
+      ],
+      "facts": [ { "type": "recount" } ],
+      "sides": { "ally": "runner_up", "opponent": "declared" },
+      "heat": { "start": 0.2 },
+      "stages": [
+        // The count: too close to call. The runner-up has days to ask for
+        // a recount, and wants to know whether anyone will say it should
+        // be held.
+        { "id": "count", "key": "arc-recount-count", "climax": true, "rise": 0.04, "clock": { "days": [18, 20] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-recount-count" },
+            { "id": "talk", "type": "heard", "line": "overheard.recount.close" },
+            // What the runner-up means to do.
+            { "id": "plan", "type": "talk", "with": "runner_up",
+              "effects": [ { "type": "learn", "role": "runner_up", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-recount-plan", "say_key": "talk-arc-recount-plan-say",
+                "replies": [
+                  { "key": "talk-arc-recount-plan-yes", "agrees": true,
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 5 } ] } ],
+                    "effects": [ { "type": "opinion", "role": "runner_up", "delta": 3 } ] },
+                  { "key": "talk-arc-recount-plan-no" } ] } },
+            // Where the player stands: for a recount, or for the count.
+            { "id": "call", "type": "decision", "dilemma": "dilemma.recount_call", "weight": "climax",
+              "on": {
+                "back": { "sets": "backed", "heat": 0.05, "effects": [ { "type": "recount" } ] },
+                "accept": { "sets": "accepted", "heat": -0.1 },
+                "lapse": { "heat": 0.05 } } },
+            // With nobody saying the count should stand, the runner-up asks
+            // for the recount alone.
+            { "id": "ask", "type": "move", "actor": "runner_up", "weight": 0.5,
+              "line_key": "skip-item-arc-recount-asked",
+              "when": [ { "type": "arc_days", "min": 2 }, { "type": "arc_mark", "mark": "accepted", "is": false } ],
+              "effects": [ { "type": "recount" } ] },
+            // Asked for before the stage has turned: the count can be
+            // watched from here.
+            { "id": "watch", "type": "visit", "at": "hall", "time": "half", "sets": "watched", "relief": 0.03,
+              "when": [ { "type": "recount", "stage": ["asked"] } ],
+              "verb_key": "visit-arc-recount-watch", "outcome_key": "outcome-arc-recount-watch",
+              "effects": [
+                { "type": "scrutiny" },
+                { "type": "opinion", "role": "runner_up", "delta": 4 },
+                { "type": "opinion", "role": "declared", "delta": -3 },
+                { "type": "awareness", "area": "district", "delta": 0.03 } ] },
+          ],
+          "next": [
+            { "to": "recount", "when": [ { "type": "recount", "stage": ["asked", "counted"] } ] },
+            { "to": "confirmed", "clock_within_days": 0 } ] },
+
+        // The recount: the ballots are counted again, at the hall, with
+        // whoever wants to watch.
+        { "id": "recount", "key": "arc-recount-recount", "rise": 0.03, "clock": { "days": [16, 18] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-recount-recount" },
+            // At the count: the runner-up's scrutineers challenge the
+            // doubtful ballots, and set more of them aside.
+            { "id": "watch", "type": "visit", "at": "hall", "time": "half", "sets": "watched", "relief": 0.03,
+              "when": [ { "type": "recount", "stage": ["asked"] } ],
+              "verb_key": "visit-arc-recount-watch", "outcome_key": "outcome-arc-recount-watch",
+              "effects": [
+                { "type": "scrutiny" },
+                { "type": "opinion", "role": "runner_up", "delta": 4 },
+                { "type": "opinion", "role": "declared", "delta": -3 },
+                { "type": "awareness", "area": "district", "delta": 0.03 } ] },
+          ],
+          "next": [
+            { "to": "overturned", "when": [ { "type": "recount", "stage": ["counted"], "overturned": true } ], "immediate": true },
+            { "to": "court", "when": [ { "type": "recount", "stage": ["counted"], "disputed": true } ] },
+            { "to": "confirmed", "when": [ { "type": "recount", "stage": ["counted"] } ], "immediate": true },
+            { "to": "confirmed", "clock_within_days": 0 } ] },
+
+        // The court: the count stood by fewer votes than the ballots in
+        // dispute. The runner-up can petition for the race to be run again.
+        { "id": "court", "key": "arc-recount-court", "rise": 0.03, "clock": { "days": [18, 20] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-recount-court" },
+            { "id": "petition", "type": "decision", "dilemma": "dilemma.recount_court", "weight": "significant",
+              "on": {
+                "back": { "sets": "petitioned", "heat": 0.05, "effects": [ { "type": "petition" } ] },
+                "settle": { "sets": "settled", "heat": -0.1 },
+                "lapse": {} } },
+            { "id": "file", "type": "move", "actor": "runner_up", "weight": 0.5,
+              "line_key": "skip-item-arc-recount-petition",
+              "when": [ { "type": "arc_days", "min": 3 }, { "type": "arc_mark", "mark": "settled", "is": false } ],
+              "effects": [ { "type": "petition" } ] },
+          ],
+          "next": [
+            { "to": "again", "when": [ { "type": "recount", "stage": ["ordered"] } ] },
+            { "to": "confirmed", "when": [ { "type": "recount", "stage": ["dismissed"] } ], "immediate": true },
+            { "to": "confirmed", "clock_within_days": 0 } ] },
+
+        // The re-run: the court has ordered the race run again, and the
+        // district votes a second time.
+        { "id": "again", "key": "arc-recount-again", "rise": 0.03, "clock": { "days": [30, 35] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-recount-again" },
+            { "id": "canvass", "type": "visit", "at": "district", "time": "half", "sets": "canvassed", "relief": 0.03,
+              "verb_key": "visit-arc-recount-canvass", "outcome_key": "outcome-arc-recount-canvass",
+              "effects": [
+                { "type": "opinion", "role": "runner_up", "delta": 4 },
+                { "type": "awareness", "area": "district", "delta": 0.05 } ] },
+          ],
+          "next": [
+            { "to": "rerun", "when": [ { "type": "recount", "stage": ["rerun"] } ], "immediate": true },
+            { "to": "rerun", "clock_within_days": 0 } ] },
+
+        // The count stands: the recount found the same winner, or nobody
+        // asked, or the court would not order it run again.
+        { "id": "confirmed", "key": "arc-recount-confirmed",
+          "exit": { "headline_key": "headline-arc-recount-confirmed", "effects": [
+            { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "approval", "area": "district", "delta": 0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "opinion", "role": "declared", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "declared", "delta": -4, "memory": "stood_against_me" },
+            { "unless": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "backed" }, { "type": "arc_mark", "mark": "watched" } ] } ],
+              "type": "opinion", "role": "runner_up", "delta": -2 } ] } },
+        // The recount turned it over: the seat goes to the runner-up.
+        { "id": "overturned", "key": "arc-recount-overturned",
+          "exit": { "headline_key": "headline-arc-recount-overturned", "legacy_key": "legacy-arc-recount-overturned", "effects": [
+            { "type": "awareness", "area": "district", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "standing", "delta": 2 },
+            { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "runner_up", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "declared", "delta": -6, "memory": "stood_against_me" } ] } },
+        // Run again: the second vote decided it.
+        { "id": "rerun", "key": "arc-recount-rerun",
+          "exit": { "headline_key": "headline-arc-recount-rerun", "legacy_key": "legacy-arc-recount-rerun", "effects": [
+            { "type": "awareness", "area": "district", "delta": 0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "canvassed" } ], "type": "approval", "area": "district", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "petitioned" } ], "type": "opinion", "role": "runner_up", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "petitioned" } ], "type": "opinion", "role": "declared", "delta": -6, "memory": "stood_against_me" } ] } },
+      ],
+    },
+  ],
+
+  // Where the player stands on the count, and on the court.
+  "dilemmas": [
+    {
+      "id": "dilemma.recount_call", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-recount-call", "situation_key": "dilemma-recount-call-situation",
+      "roles": [
+        { "id": "declared", "cast": { "type": "colleague" } },
+        { "id": "runner_up", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 7, "cooldown_days": 0,
+      "options": [
+        { "id": "back", "label_key": "dilemma-recount-call-back", "aftermath_key": "dilemma-recount-call-back-after",
+          "effects": [
+            { "type": "opinion", "role": "runner_up", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "declared", "delta": -6, "memory": "stood_against_me" } ] },
+        { "id": "accept", "label_key": "dilemma-recount-call-accept", "aftermath_key": "dilemma-recount-call-accept-after",
+          "effects": [
+            { "type": "opinion", "role": "declared", "delta": 6 },
+            { "type": "opinion", "role": "runner_up", "delta": -6 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-recount-call-lapse", "aftermath_key": "dilemma-recount-call-lapse-after",
+          "effects": [ { "type": "opinion", "role": "runner_up", "delta": -2 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    {
+      "id": "dilemma.recount_court", "category": "significant", "arc_only": true,
+      "title_key": "dilemma-recount-court", "situation_key": "dilemma-recount-court-situation",
+      "roles": [
+        { "id": "declared", "cast": { "type": "colleague" } },
+        { "id": "runner_up", "cast": { "type": "colleague" } },
+      ],
+      "deadline_days": 7, "cooldown_days": 0,
+      "options": [
+        { "id": "back", "label_key": "dilemma-recount-court-back", "aftermath_key": "dilemma-recount-court-back-after",
+          "effects": [
+            { "type": "opinion", "role": "runner_up", "delta": 6, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "declared", "delta": -6, "memory": "stood_against_me" } ] },
+        { "id": "settle", "label_key": "dilemma-recount-court-settle", "aftermath_key": "dilemma-recount-court-settle-after",
+          "effects": [
+            { "type": "opinion", "role": "declared", "delta": 5 },
+            { "type": "opinion", "role": "runner_up", "delta": -5 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-recount-court-lapse", "aftermath_key": "dilemma-recount-court-lapse-after",
+          "effects": [ { "type": "opinion", "role": "runner_up", "delta": -1 }, { "type": "health", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  // Heard in the district while the count is in doubt.
+  "overheard": [
+    { "id": "overheard.recount.close", "key": "heard-recount-close", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.recount", "stages": ["count", "recount", "court"], "here": "district" } ] },
+  ],
+}

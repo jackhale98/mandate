@@ -517,6 +517,7 @@ pub fn thread(kind: &EventKind, date: SimDate) -> Option<(Thread, Role)> {
         K::GlobalRecoveryBegan => (Thread::Recession, Role::Closes),
         K::CampaignOpened { election_day } => (Thread::Election(election_day.0), Role::Opens),
         K::RaceDecided { .. } => (Thread::Election(date.0), Role::Notes),
+        K::Recount { decided, .. } => (Thread::Election(decided.0), Role::Notes),
         K::ElectionHeld { .. } => (Thread::Election(date.0), Role::Closes),
         K::PlantOpened { plant, .. } | K::PlantShortTime { plant, .. } => {
             (Thread::Plant(*plant), Role::Opens)
@@ -636,6 +637,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ArcStage { .. }
         | K::ArcEnded { .. }
         | K::ArcExchangeEnded { .. }
+        | K::Recount { .. }
         | K::Fiscal { .. }
         | K::AskResolved { .. } => Salience::Notable,
         K::GameStarted { .. }
@@ -690,6 +692,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::CampaignOpened { .. } => "campaign_opened",
         K::PollsPublished { .. } => "polls_published",
         K::RaceDecided { .. } => "race_decided",
+        K::Recount { .. } => "recount",
         K::ElectionHeld { .. } => "election_held",
         K::PlayerDeselected => "player_deselected",
         K::NominationRefused { .. } => "nomination_refused",

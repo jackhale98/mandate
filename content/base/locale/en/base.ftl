@@ -656,6 +656,12 @@ event-mayor-elected = { $name } was elected mayor of { $town }.
 event-councillor-ousted = { $name } unseated a sitting councillor in { $town }.
 event-councillor-elected = { $name } won a council seat in { $town }.
 event-election-held = Local elections were held ({ $races } races).
+event-recount-asked = A recount was asked for in a race in { $town } that { $name } won by a handful of votes.
+event-recount-confirmed = The recount in { $town } confirmed { $name } as the winner.
+event-recount-overturned = The recount in { $town } turned the result over: { $name } won after all.
+event-recount-dismissed = The court dismissed the petition against the count in { $town }. { $name } keeps the post.
+event-recount-ordered = The court ordered a race in { $town } run again.
+event-recount-rerun = The race in { $town } was run again, and { $name } won it.
 
 ## Campaign (M4)
 ui-campaign = Campaign

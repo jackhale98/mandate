@@ -1846,6 +1846,124 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             }
             true
         }
+        C::Recount {
+            stage,
+            overturned,
+            disputed,
+        } => recount_holds(cx, stage, *overturned, *disputed, args),
+        C::PartySecret {
+            slot,
+            within_days,
+            out,
+        } => {
+            let Some(at) = cx.at else { return false };
+            let subject = match slot {
+                Some(s) => match cx
+                    .person(s)
+                    .and_then(|c| pol.characters.get(c))
+                    .and_then(|c| c.politician)
+                {
+                    Some(p) => Some(p),
+                    None => return false,
+                },
+                None => None,
+            };
+            let Some((_, h)) = party_secrets(v, at, subject, *within_days, *out)
+                .into_iter()
+                .next()
+            else {
+                return false;
+            };
+            args.insert(
+                "fact_key".into(),
+                format!("fact-{}", h.kind.replace('_', "-")),
+            );
+            true
+        }
+        C::GroupOpinion {
+            slot,
+            max,
+            min_share,
+            max_share,
+            mark,
+        } => {
+            let Some(at) = cx.at else { return false };
+            let Some(p) = cx
+                .person(slot)
+                .and_then(|c| pol.characters.get(c))
+                .and_then(|c| c.politician)
+                .and_then(|p| pol.get(p))
+            else {
+                return false;
+            };
+            let Some(party) = p.party else { return false };
+            let player = v.player().map(|pl| pl.politician);
+            let line = max.unwrap_or(-10.0);
+            let mut group: Vec<crate::politics::PoliticianId> = Vec::new();
+            for id in crate::politics::officials_at(pol, at) {
+                if id != p.id
+                    && !group.contains(&id)
+                    && pol.get(id).is_some_and(|x| x.party == Some(party))
+                {
+                    group.push(id);
+                }
+            }
+            let n = group.len();
+            if n == 0 {
+                return false;
+            }
+            let voted = mark
+                .as_deref()
+                .is_some_and(|m| cx.arc.is_some_and(|r| r.has_mark(m)));
+            let against = group
+                .iter()
+                .filter(|id| {
+                    if Some(**id) == player {
+                        return voted;
+                    }
+                    pol.get(**id).is_some_and(|x| {
+                        f64::from(characters::opinion(pol, x.character, p.character)) <= line
+                    })
+                })
+                .count();
+            let share = against as f64 / n as f64;
+            if !in_range(share, *min_share, *max_share) {
+                return false;
+            }
+            args.insert("against".into(), against.to_string());
+            args.insert("group_n".into(), n.to_string());
+            args.insert("needed".into(), (n / 2 + 1).to_string());
+            true
+        }
+        C::HoldsPost { slot, is } => {
+            let Some(p) = cx
+                .person(slot)
+                .and_then(|c| pol.characters.get(c))
+                .and_then(|c| c.politician)
+                .and_then(|p| pol.get(p))
+            else {
+                return false;
+            };
+            p.in_office() == *is
+        }
+        C::Charges { slot, is } => {
+            use crate::justice::Stage;
+            let Some(p) = cx
+                .person(slot)
+                .and_then(|c| pol.characters.get(c))
+                .and_then(|c| c.politician)
+            else {
+                return false;
+            };
+            let charged = v.r.justice().cases.iter().any(|c| {
+                c.subject == p
+                    && matches!(
+                        c.stage,
+                        Stage::Charged | Stage::Adjourned | Stage::Convicted
+                    )
+            });
+            charged == *is
+        }
         // --- Composition -------------------------------------------------------------
         C::Any { of } => {
             for x in of {
@@ -1858,6 +1976,182 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             false
         }
     }
+}
+
+/// The hidden facts about holders of posts at a jurisdiction of the
+/// player's party, never the player (with `subject`, about them alone,
+/// wherever they sit now): `out: false`, still hidden and fated to be found
+/// by the end of a window closing within `within` days; `out: true`, out;
+/// either when omitted. Those soonest to come out first, then the latest
+/// out.
+pub fn party_secrets<'a>(
+    v: &View<'a>,
+    at: Jurisdiction,
+    subject: Option<crate::politics::PoliticianId>,
+    within: Option<u32>,
+    out: Option<bool>,
+) -> Vec<(
+    crate::politics::PoliticianId,
+    &'a crate::narrative::HiddenFact,
+)> {
+    type Found<'a> = (
+        bool,
+        i64,
+        u32,
+        crate::politics::PoliticianId,
+        &'a crate::narrative::HiddenFact,
+    );
+    let pol = v.pol;
+    let today = v.date();
+    let media = v.r.media();
+    let player = v.player().map(|p| p.politician);
+    let mine = player.and_then(|p| pol.get(p)).and_then(|p| p.party);
+    let mut found: Vec<Found<'a>> = Vec::new();
+    for h in &v.r.narrative().hidden {
+        let Some(p) = h.subject else { continue };
+        if Some(p) == player {
+            continue;
+        }
+        match subject {
+            Some(s) if s != p => continue,
+            Some(_) => {}
+            None => {
+                let ok = mine.is_some()
+                    && pol.get(p).is_some_and(|x| {
+                        x.party == mine
+                            && crate::politics::posts_of(pol, p)
+                                .iter()
+                                .any(|post| post.at() == at)
+                    });
+                if !ok {
+                    continue;
+                }
+            }
+        }
+        let is_out = media.is_out(h.id);
+        let fated = !is_out
+            && h.fate.as_ref().is_some_and(|f| f.discovered)
+            && h.window[1] >= today
+            && within.is_none_or(|d| h.window[1] <= today.add_days(d));
+        let fits = match out {
+            Some(true) => is_out,
+            Some(false) => fated,
+            None => is_out || fated,
+        };
+        if !fits {
+            continue;
+        }
+        let when = if is_out {
+            -i64::from(h.date.0)
+        } else {
+            i64::from(h.window[1].0)
+        };
+        found.push((is_out, when, h.id, p, h));
+    }
+    found.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+    found.into_iter().map(|x| (x.3, x.4)).collect()
+}
+
+/// `recount`: the race a recount at the jurisdiction reads, and where it
+/// stands.
+fn recount_holds(
+    cx: &Ctx<'_>,
+    stage: &[mandate_content::RecountStage],
+    overturned: Option<bool>,
+    disputed: Option<bool>,
+    args: &mut Args,
+) -> bool {
+    use crate::politics::recount::{self, Stage};
+    use mandate_content::RecountStage as S;
+    let v = cx.v;
+    let pol = v.pol;
+    let world = v.r.world;
+    let Some(at) = cx.at else { return false };
+    let Some(c) = v.content().constitutions.get(&v.r.meta.constitution) else {
+        return false;
+    };
+    let today = v.date();
+    let player = v.player().map(|p| p.politician);
+    let wants = |s: S| stage.is_empty() || stage.contains(&s);
+    // A race still open to a recount, else the latest asked for.
+    let (res, x, now) = match recount::declared(pol, c, at, today, player) {
+        Some(res) if wants(S::Declared) => (res, None, S::Declared),
+        _ => {
+            let Some((x, res)) = recount::latest(pol, at) else {
+                return false;
+            };
+            let now = match x.stage() {
+                Stage::Asked => S::Asked,
+                Stage::Counted => S::Counted,
+                Stage::Dismissed => S::Dismissed,
+                Stage::Ordered => S::Ordered,
+                Stage::Rerun => S::Rerun,
+            };
+            (res, Some(x), now)
+        }
+    };
+    if !wants(now) {
+        return false;
+    }
+    let declared = x.map_or(res.winner, |x| x.declared);
+    let turned = res.winner != declared;
+    let disputes = x.is_some_and(|x| x.disputed(res));
+    if overturned.is_some_and(|o| o != turned) || disputed.is_some_and(|d| d != disputes) {
+        return false;
+    }
+    let Some((_, w, ru)) = recount::margin(res) else {
+        return false;
+    };
+    // As the count declared them (a recount restates the result).
+    let (dv, rv) = match x {
+        Some(x) => x.as_declared,
+        None => (res.candidates[w].votes, res.candidates[ru].votes),
+    };
+    let area = match res
+        .seat
+        .constituency()
+        .and_then(|k| world.constituencies.get(k.index()))
+    {
+        Some(k) => k
+            .neighborhoods
+            .first()
+            .and_then(|h| world.neighborhoods.get(h.index()))
+            .map(|n| n.name.clone())
+            .unwrap_or_default(),
+        None => crate::arcs::cast::jurisdiction_name(world, at),
+    };
+    args.insert("seat_area".into(), area);
+    if let Some(d) = res.seat.def(c) {
+        args.insert(
+            "post_key".into(),
+            mandate_content::conversation::post_talk_key(d),
+        );
+    }
+    if dv + rv > 0 {
+        args.insert("declared_votes".into(), dv.to_string());
+        args.insert("runner_votes".into(), rv.to_string());
+        args.insert("margin".into(), dv.abs_diff(rv).to_string());
+    }
+    let day = |args: &mut Args, prefix: &str, d: mandate_core::SimDate| {
+        let k = d.calendar();
+        args.insert(format!("{prefix}_day"), k.day.to_string());
+        args.insert(format!("{prefix}_month_key"), format!("month-{}", k.month));
+    };
+    if let Some(x) = x {
+        day(args, "count", x.count_on);
+        if let Some(m) = x.recounted_margin(res).filter(|_| !x.counted.is_empty()) {
+            args.insert("recount_margin".into(), m.to_string());
+            args.insert("doubtful".into(), x.doubtful.to_string());
+        }
+        if let Some(d) = x.rerun_on {
+            day(args, "rerun", d);
+        }
+    }
+    args.insert(
+        "overturned".into(),
+        if turned { "yes" } else { "no" }.into(),
+    );
+    true
 }
 
 /// Whether what is said or done here is where a role of an arc run is: its

@@ -806,6 +806,8 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
         | C::WorksOpened { .. }
         | C::Union { .. }
         | C::Heatwave { .. }
+        | C::Recount { .. }
+        | C::GroupOpinion { .. }
         | C::Club { .. } => {
             let mut a = condition::Args::new();
             let unbounded = match c {
@@ -860,6 +862,21 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     min_care: None,
                     max_care: None,
                 },
+                // The recount as it stands, whatever stage was asked.
+                C::Recount { .. } => C::Recount {
+                    stage: Vec::new(),
+                    overturned: None,
+                    disputed: None,
+                },
+                C::GroupOpinion {
+                    slot, max, mark, ..
+                } => C::GroupOpinion {
+                    slot: slot.clone(),
+                    max: *max,
+                    min_share: None,
+                    max_share: None,
+                    mark: mark.clone(),
+                },
                 C::BodySupport { power, opinion, .. } => C::BodySupport {
                     power: *power,
                     opinion: *opinion,
@@ -874,7 +891,21 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 }
             }
         }
-        C::LastRace { .. } | C::SponsorsBill { .. } | C::Proposal { .. } => {}
+        C::LastRace { .. }
+        | C::SponsorsBill { .. }
+        | C::Proposal { .. }
+        | C::HoldsPost { .. }
+        | C::Charges { .. } => {}
+        // The party's secrets there, hidden and out (the truth).
+        C::PartySecret { .. } => {
+            if let Some(at) = cx.at {
+                let all = condition::party_secrets(v, at, None, None, None);
+                put("secrets", all.len().to_string());
+                if let Some((_, h)) = all.first() {
+                    put("first", format!("{} until {:?}", h.kind, h.window[1]));
+                }
+            }
+        }
         // The facts of the kind about the person, and which are out
         // (the truth: a run's own reading, never the player's ledger).
         C::HiddenFact { slot, kind, .. } => {

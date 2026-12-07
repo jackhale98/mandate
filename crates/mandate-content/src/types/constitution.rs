@@ -203,6 +203,32 @@ pub struct ElectionCalendarDef {
     pub timing: ElectionTiming,
     /// Party labels appear on the ballot (otherwise a nonpartisan race).
     pub partisan_ballot: bool,
+    /// The election law's recount rule (STAGED_ARCS §8 item 11): who may
+    /// ask for the votes to be counted again, and what a court does with a
+    /// count too close to tell. Without one, a count stands as declared.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recount: Option<RecountRuleDef>,
+}
+
+/// A recount rule (the election law, as data): a candidate beaten by less
+/// than `margin` of the votes cast may ask, within `request_days` of the
+/// count, for the votes to be counted again; the recount is held
+/// `count_days` after it is asked for. Once it is counted, a candidate may
+/// petition a court within `petition_days`: the court orders the election
+/// re-run where the ballots in dispute at the recount are at least the
+/// margin between the two (the count cannot tell who won), and the seat is
+/// fought again `rerun_days` after the order. Else it dismisses the
+/// petition, and the count stands.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RecountRuleDef {
+    /// The largest margin a recount may be asked for, as a share of the
+    /// votes cast (0..1): 0.01 is a point.
+    pub margin: f64,
+    pub request_days: u16,
+    pub count_days: u16,
+    pub petition_days: u16,
+    pub rerun_days: u16,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]

@@ -30,7 +30,7 @@ pub mod visits;
 pub mod embedded;
 
 pub use bundle::{ContentBundle, Source, load, load_trusted};
-pub use condition::{CaseFinding, Condition, HeardSubject, HeatPhase, WaterFeature};
+pub use condition::{CaseFinding, Condition, HeardSubject, HeatPhase, RecountStage, WaterFeature};
 pub use media::*;
 pub use narrative::*;
 pub use types::*;

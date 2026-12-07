@@ -222,7 +222,11 @@ fn state_shape_matches_format_version() {
     // over; absent while none) and the requests `stoppage`, `pay_rise`,
     // `heat_care` and `heat_toll`. Migration: `heat_spells` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (45, "770991cb8ca7cecf");
+    // v45 -> v46: arcs batch 5 (the recount and the party row). Elections
+    // gained `recounts` (absent while none, as in this sample game) and
+    // the requests `recount`, `scrutiny`, `petition` and `faction_shift`,
+    // the event `recount`. Migration: `recounts` (nothing to carry).
+    const EXPECTED: (u16, &str) = (46, "770991cb8ca7cecf");
     let c = content();
     let mut e = generate(
         &WorldConfig {

@@ -1148,3 +1148,159 @@ dilemma-heatwave-nights-lapse-after = You said you would wait and see. { $nurse 
 pitch-heatwave = Heat on the way, and { $hood } is where the old live
 pitch-heatwave-standfirst = { $heat_days } days of heat from { $heat_day } { $heat_month }. { $heat_old } people in { $place } are 65 or over. { $nurse } has a list of those who live alone, and nobody to knock on their doors.
 pitch-heatwave-picture = { $hall }, the blinds down
+
+## The recount (arc.recount): a race for a post of the town ended inside
+## the recount margin of the election law. `$declared` is the winner the
+## count declared, `$runner_up` the candidate second; `$district` is where
+## the count was closest, `$hall` where the ballots are counted again,
+## `$reporter` optional (`$reporter_cast`). The race: `$seat_area` (the
+## district the seat is for, else the town), `$declared_votes`,
+## `$runner_votes` and `$margin` (as declared); once asked `$count_day` and
+## `$count_month` (the recount's day); once counted `$recount_margin` and
+## `$doubtful` (ballots in dispute); once ordered `$rerun_day` and
+## `$rerun_month`; `$overturned` (`yes` or `no`). Offices are never named.
+arc-recount = the count in { $seat_area }
+arc-recount-count = { $declared } won the race in { $seat_area } by { $margin ->
+        [one] a single vote
+       *[other] { $margin } votes
+    }, { $declared_votes } to { $runner_votes }. { $runner_up } has days to ask for the ballots to be counted again, and wants to know who will say they should be.
+arc-recount-recount = The ballots in { $seat_area } are counted again at { $hall } on { $count_day } { $count_month }. Each side may have people there to challenge the doubtful ones.
+arc-recount-court = The recount kept { $declared } ahead by { $recount_margin }, with { $doubtful } ballots set aside in dispute. { $runner_up } can ask the court to have the race run again.
+arc-recount-again = The court has ordered the race in { $seat_area } run again on { $rerun_day } { $rerun_month }. { $declared } and { $runner_up } are back on the doorsteps of { $district }.
+arc-recount-confirmed = The count in { $seat_area } stands. { $declared } keeps the seat { $runner_up } wanted counted again.
+arc-recount-overturned = The recount turned the race in { $seat_area } over. { $runner_up } takes the seat, and { $declared } loses it to the same ballots.
+arc-recount-rerun = The race in { $seat_area } has been run again, and { $overturned ->
+        [yes] { $runner_up } won it this time.
+       *[no] { $declared } won it a second time.
+    }
+
+headline-arc-recount-count = Too close to call in { $seat_area }: { $margin } votes in it
+headline-arc-recount-recount = Ballots in { $seat_area } to be counted again
+headline-arc-recount-court = { $runner_up } takes the count in { $seat_area } to court
+headline-arc-recount-again = Court orders { $seat_area } to vote again
+headline-arc-recount-confirmed = Recount confirms { $declared } in { $seat_area }
+headline-arc-recount-overturned = Recount hands { $seat_area } to { $runner_up }
+headline-arc-recount-rerun = { $seat_area } votes again, and { $overturned ->
+        [yes] { $runner_up } wins
+       *[no] { $declared } holds on
+    }
+
+heard-recount-close = "My sister didn't vote because it was raining. She's not speaking to me now, because I told her it was her fault."
+
+talk-arc-recount-plan = Ask { $runner_up } what they will do
+talk-arc-recount-plan-say = "{ $margin } votes. Are you going to ask for a recount?"
+talk-arc-recount-plan-yes = "If anyone with a name will say it should be counted again, I'll ask. On my own it looks like sour grapes."
+talk-arc-recount-plan-no = "That's between me and my agent. You'll read it in the paper with everyone else."
+
+visit-arc-recount-watch = Watch the count
+outcome-arc-recount-watch = You stood behind the tables at { $hall } while the ballots were counted again. { $runner_up }'s people challenged every one that was not plain.
+
+visit-arc-recount-canvass = Knock doors for the re-run
+outcome-arc-recount-canvass = You went round { $district } with { $runner_up }'s leaflets. Most doors knew there was a second vote; some had not heard there was a first.
+
+skip-item-arc-recount-asked = { $runner_up } asked for the ballots in { $seat_area } to be counted again.
+skip-item-arc-recount-petition = { $runner_up } asked the court to have the race in { $seat_area } run again.
+
+legacy-arc-recount-overturned = Saw the count in { $seat_area } turned over on a recount.
+legacy-arc-recount-rerun = Saw { $seat_area } vote a second time when the court ordered it.
+
+dilemma-recount-call = a recount
+dilemma-recount-call-situation = { $declared } won by a handful of votes. { $runner_up } can ask for them to be counted again, and wants someone to say they should be. { $declared } says the count was fair and should stand.
+dilemma-recount-call-back = Say the ballots should be counted again
+dilemma-recount-call-back-after = You said the count was too close to let stand. { $runner_up } asked for the recount within the hour.
+dilemma-recount-call-accept = Say the count should stand
+dilemma-recount-call-accept-after = You said the count was fair and should stand. { $declared } thanked you; { $runner_up } did not.
+dilemma-recount-call-lapse = Say nothing
+dilemma-recount-call-lapse-after = You said nothing. Both of them noticed.
+
+dilemma-recount-court = the court
+dilemma-recount-court-situation = The recount kept { $declared } ahead, but by fewer votes than the ballots set aside in dispute. { $runner_up } can ask the court to have the race run again, and wants your name on the petition.
+dilemma-recount-court-back = Put your name to the petition
+dilemma-recount-court-back-after = You put your name to { $runner_up }'s petition. The court will rule on it this week.
+dilemma-recount-court-settle = Say the recount settles it
+dilemma-recount-court-settle-after = You said the recount settled it. { $declared } said so too, in more words.
+dilemma-recount-court-lapse = Stay out of the court
+dilemma-recount-court-lapse-after = You stayed out of it. The lawyers did not.
+
+## The party row (arc.party_row): a colleague in the player's party group
+## has done something out of sight, and it is coming out. `$accused` is
+## them, `$challenger` a colleague of the other wing, `$colleague` one of
+## their own wing, `$chair` the party's chair and `$reporter` (all three
+## optional: `$colleague_cast`, `$chair_cast`, `$reporter_cast`),
+## `$district` the district least pleased with the player. `$fact` is what
+## they did; `$against`, `$group_n` and `$needed` count the party group
+## against them, its size, and more than half of it. Offices are never
+## named: `$accused_role` is their role word.
+arc-row = the questions about { $accused }
+arc-row-whispers = { $reporter_cast ->
+        [yes] { $reporter } is asking people about { $accused }.
+       *[no] Someone is asking people about { $accused }.
+    } Nothing has been printed.
+arc-row-story = The paper has run a story on { $accused } over { $fact }. The party's branch will meet on it.
+arc-row-sides = { $challenger } has a letter asking { $accused } to go. { $against } of { $group_n } in the group are against them; it carries with { $needed }.
+arc-row-meeting = The branch votes on whether { $accused } keeps the party's backing. { $against } of { $group_n } are against them; it carries with { $needed }.
+arc-row-went = { $accused } has gone, and the party has named someone in their place.
+arc-row-stayed = The branch kept { $accused }. { $challenger } let the letter drop.
+arc-row-charged = Prosecutors charged { $accused } over { $fact }. The branch never voted.
+arc-row-quiet = { $accused } stood down before anything was printed.
+
+headline-arc-row-story = { $accused } faces questions over { $fact }
+headline-arc-row-letter = { $against } party colleagues want { $accused } to go
+headline-arc-row-went = { $accused } goes after the branch turns
+headline-arc-row-stayed = Party branch backs { $accused }
+headline-arc-row-charged = { $accused } charged over { $fact }
+
+heard-row-asking = "That reporter was in again, asking who { $accused } has lunch with. I said I only see who pays."
+
+talk-arc-row-working = Ask { $reporter } what they are working on
+talk-arc-row-working-say = "You've been asking about { $accused }."
+talk-arc-row-working-yes = "I have it from one person who'll put their name to it. I need two. On the record or off?"
+talk-arc-row-working-no = "I ask about everybody. This week it's { $accused }. Next week it might be you."
+
+talk-arc-row-warn = Warn { $accused }
+talk-arc-row-warn-say = "Someone from the paper is asking about you. I thought you should hear it from me."
+talk-arc-row-warn-reply = "Then they've rung the wrong people. Who told you? No. Don't tell me. Thank you."
+
+talk-arc-row-sign = Sign { $challenger }'s letter
+talk-arc-row-sign-say = "Give me the letter. I'll sign it."
+talk-arc-row-sign-reply = "I'd hoped you would. Your name goes near the top, where people will see it."
+
+talk-arc-row-lobby = Ask { $colleague } to sign the letter
+talk-arc-row-lobby-say = "{ $challenger } has a letter. It would carry more with your name on it."
+talk-arc-row-lobby-yes = "I'd have signed on Monday if anyone had asked. Give it here."
+talk-arc-row-lobby-no = "Not on a newspaper's say-so. Bring me something that isn't a cutting."
+
+talk-arc-row-wait = Ask { $colleague } to wait for the meeting
+talk-arc-row-wait-say = "Don't sign anything yet. Let the branch hear { $accused } out first."
+talk-arc-row-wait-yes = "Till the meeting, then. Not a day after it."
+talk-arc-row-wait-no = "I've waited. So have the people who voted for me, and they read the paper."
+
+skip-item-arc-row-quiet = { $accused } stood down, before anything was printed.
+skip-item-arc-row-letter = { $challenger } began collecting names on a letter asking { $accused } to go.
+skip-item-arc-row-resign = { $accused } resigned after losing the branch.
+
+legacy-arc-row-went = Was in the branch the week { $accused } went.
+
+ask-row-hold = Nothing before the meeting
+ask-row-hold-detail = { $asker } ({ $asker_role }) is trying to keep the branch in one piece until it meets. They want your word that you will brief nobody about { $accused } before then.
+ask-row-hold-need = Say nothing to the press about { $accused } until the branch meets
+ask-row-hold-kept = You said nothing before the meeting. { $asker } told the branch so from the chair.
+ask-row-hold-broken = You gave { $asker } your word and then went to the press about { $accused }. { $asker } read your name out.
+
+dilemma-row-line = a line for the paper
+dilemma-row-line-situation = The paper has run a story on { $accused } ({ $accused_role }). The reporter wants a line from you by six. Anyone in the party who speaks now will be quoted ahead of the branch's meeting.
+dilemma-row-line-stand-by = Stand by { $accused } in print
+dilemma-row-line-stand-by-after = You stood by { $accused } in print. { $accused } thanked you. { $challenger } did not.
+dilemma-row-line-go = Say { $accused } should consider their position
+dilemma-row-line-go-after = You said { $accused } should consider their position. { $challenger } rang to say well done.
+dilemma-row-line-lapse = Say nothing: the paper will print that you were asked
+dilemma-row-line-lapse-after = The paper printed that you were asked and said nothing.
+
+dilemma-row-vote = the vote at the branch
+dilemma-row-vote-situation = The branch votes tonight on whether { $accused } keeps the party's backing. { $challenger } has a letter asking them to go. Your vote is counted with the rest, and read out.
+dilemma-row-vote-against = Vote to withdraw the party's backing
+dilemma-row-vote-against-after = You voted to withdraw the party's backing. { $accused } watched you put your hand up.
+dilemma-row-vote-for = Vote to keep { $accused }
+dilemma-row-vote-for-after = You voted to keep { $accused }. { $challenger } wrote your name down.
+dilemma-row-vote-lapse = Abstain
+dilemma-row-vote-lapse-after = You abstained. Nobody on either side thanked you for it.

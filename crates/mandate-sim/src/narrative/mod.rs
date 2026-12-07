@@ -75,6 +75,66 @@ pub fn hidden_acts(
     }
 }
 
+/// The lab's party secret (`arcs grade`, `lab::Intervention::PartySecret`):
+/// a holder of a post at `at` of the player's party (never the player)
+/// makes a donor deal out of sight (`media.npc_acts`, the first act where
+/// it has none), fated to come out within one to three months: one with a
+/// colleague of another wing of the party at `at` first, then the most
+/// ambitious. The fact's id, or `None` where nobody fits.
+pub fn plant_secret(
+    state: &mut crate::State,
+    content: &mandate_content::ContentBundle,
+    at: crate::world::Jurisdiction,
+) -> Option<u32> {
+    let me = state.player.as_ref().map(|p| p.politician)?;
+    let pol = &state.politics;
+    let mine = pol.get(me).and_then(|p| p.party)?;
+    let group: Vec<&crate::politics::Politician> = crate::politics::officials_at(pol, at)
+        .into_iter()
+        .filter(|id| *id != me)
+        .filter_map(|id| pol.get(id))
+        .filter(|p| p.party == Some(mine))
+        .collect();
+    let rival = |a: &crate::politics::Politician| {
+        let w = crate::politics::lean_at(pol, at, a.id);
+        group
+            .iter()
+            .any(|b| b.id != a.id && crate::politics::lean_at(pol, at, b.id) != w)
+    };
+    let subject = group
+        .iter()
+        .max_by(|a, b| {
+            use mandate_core::math::PortableFloat;
+            rival(a)
+                .cmp(&rival(b))
+                .then(a.ambition.pcmp(&b.ambition))
+                .then(b.id.cmp(&a.id))
+        })
+        .map(|p| p.id)?;
+    let def = content
+        .media
+        .npc_acts
+        .get("donor_deal")
+        .or_else(|| content.media.npc_acts.values().next())?
+        .clone();
+    let id = crate::media::hide(
+        state,
+        content,
+        &def.hidden,
+        subject,
+        Vec::new(),
+        crate::spine::Cause::Lab,
+    );
+    let today = state.calendar.date;
+    let h = state.narrative.hidden.iter_mut().find(|h| h.id == id)?;
+    if let Some(f) = h.fate.as_mut() {
+        f.discovered = true;
+    }
+    h.window = [today.add_days(30), today.add_days(90)];
+    h.discoverable_on = None;
+    Some(id)
+}
+
 /// The latest hidden fact of a kind about a politician (DEC-034).
 pub fn hidden_about<'a>(
     n: &'a NarrativeState,

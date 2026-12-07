@@ -361,6 +361,48 @@ pub enum ArcCast {
     /// post whose powers reach the accounts, never the player. Suspected
     /// whether they took it or not.
     Suspect,
+    /// A candidate in the race a `recount` condition reads at the
+    /// jurisdiction (the latest declared inside its margin, the player not
+    /// standing): the winner the count declared, or the runner-up.
+    Contender { side: ContenderSide },
+    /// The subject of a hidden fact a `party_secret` condition reads: a
+    /// holder of a post there of the player's party, never the player; the
+    /// one whose fact is fated to come out soonest first, then the one
+    /// whose story broke last.
+    Accused,
+    /// A colleague of the person cast in `of`: a holder of a post there of
+    /// their party, never the player nor them, of their wing (`same`), of
+    /// the other (`other`) or either (`any`; the party's wing whose
+    /// position is nearest their views), the most ambitious first.
+    PartyColleague {
+        of: String,
+        #[serde(default, skip_serializing_if = "is_any_wing")]
+        wing: WingRel,
+    },
+}
+
+fn is_any_wing(w: &WingRel) -> bool {
+    *w == WingRel::Any
+}
+
+/// Which candidate of a contested race (`contender`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ContenderSide {
+    /// The winner the count declared.
+    Declared,
+    /// The candidate it declared second.
+    RunnerUp,
+}
+
+/// A wing of a party relative to someone's (`colleague`, `colleagues`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum WingRel {
+    #[default]
+    Any,
+    Same,
+    Other,
 }
 
 fn is_any(p: &crate::narrative::PartyRel) -> bool {
@@ -392,6 +434,10 @@ pub enum AreaPick {
     /// The area where the largest share of adults are 65 and over, then
     /// the least pleased with the player: where a heatwave's cost falls.
     Oldest,
+    /// The area of the seat a `recount` condition reads (its district, or
+    /// the whole jurisdiction for an office) where the winner the count
+    /// declared did worst: where the count was closest.
+    Contested,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -587,12 +633,15 @@ pub enum DisplacedOf {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ArcEffect {
-    /// The role's opinion of the player, remembered as `memory` if given.
+    /// The role's opinion of the player (or, with `toward`, of the person
+    /// cast in that role), remembered as `memory` if given.
     Opinion {
         role: String,
         delta: f64,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         memory: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        toward: Option<String>,
     },
     /// Approval of the player in an area role (−1..1), by income class
     /// (empty: all).
@@ -636,6 +685,39 @@ pub enum ArcEffect {
     Treasury { act: crate::types::TreasuryAct },
     /// The run's own heat.
     Heat { delta: f32 },
+    /// The runner-up of the race a `recount` condition reads asks for its
+    /// votes to be counted again (politics applies, `Effect::Recount`, by
+    /// the election law: nothing outside its margin or its days, or once
+    /// asked).
+    Recount,
+    /// Scrutineers at that race's recount, there to challenge the doubtful
+    /// ballots: more are set aside in dispute (`politics.count.scrutiny`;
+    /// politics applies; nothing once it is counted).
+    Scrutiny,
+    /// A petition to the court against that race's count (politics applies
+    /// by the election law: a re-run ordered where the ballots in dispute
+    /// at the recount were at least the margin it found, else dismissed;
+    /// nothing before the recount, once ruled, or after `petition_days`).
+    Petition,
+    /// The wing of the person cast in `role` gains `delta` of its party's
+    /// weight (politics applies; the platform, and so the party line,
+    /// follow).
+    FactionShift { role: String, delta: f64 },
+    /// The person cast in `role` leaves their post, and their party fills
+    /// it (politics applies, `Effect::Removal`; nothing if they hold none).
+    Removal { role: String },
+    /// The scandal valence of the person cast in `role` (politics applies,
+    /// `Effect::Valence`; below zero it eases).
+    Valence { role: String, delta: f32 },
+    /// The colleagues of the person cast in `role` (their party group in
+    /// the jurisdiction, the player aside), of a wing, change their opinion
+    /// of them by `delta` (the characters domain applies).
+    Colleagues {
+        role: String,
+        delta: f64,
+        #[serde(default, skip_serializing_if = "is_any_wing")]
+        wing: WingRel,
+    },
     /// The player learns of a cast person, or of the worries of a cast
     /// area, to a level (the player applies; never lowered).
     Learn { role: String, level: Level },
@@ -736,11 +818,18 @@ impl ArcEffect {
     /// The roles it names, with the kind of thing each must be.
     pub fn roles(&self) -> Vec<(&str, RoleKind)> {
         match self {
-            ArcEffect::Opinion { role, .. }
-            | ArcEffect::Favour { role, .. }
+            ArcEffect::Opinion { role, toward, .. } => std::iter::once(role)
+                .chain(toward.iter())
+                .map(|r| (r.as_str(), RoleKind::Person))
+                .collect(),
+            ArcEffect::Favour { role, .. }
             | ArcEffect::Repay { role }
             | ArcEffect::CallIn { role }
-            | ArcEffect::Table { role } => {
+            | ArcEffect::Table { role }
+            | ArcEffect::FactionShift { role, .. }
+            | ArcEffect::Removal { role }
+            | ArcEffect::Valence { role, .. }
+            | ArcEffect::Colleagues { role, .. } => {
                 vec![(role.as_str(), RoleKind::Person)]
             }
             ArcEffect::Expose { role, by, .. } => std::iter::once(role)
@@ -768,6 +857,9 @@ impl ArcEffect {
             | ArcEffect::Treasury { .. }
             | ArcEffect::Inquiry
             | ArcEffect::Cooling { .. }
+            | ArcEffect::Recount
+            | ArcEffect::Scrutiny
+            | ArcEffect::Petition
             | ArcEffect::Heat { .. } => Vec::new(),
         }
     }
@@ -781,6 +873,7 @@ impl ArcEffect {
                 | ArcEffect::Favour { .. }
                 | ArcEffect::Repay { .. }
                 | ArcEffect::CallIn { .. }
+                | ArcEffect::Colleagues { .. }
                 | ArcEffect::Heat { .. }
         )
     }
@@ -813,6 +906,13 @@ impl ArcEffect {
             ArcEffect::Stoppage { .. } => "stoppage",
             ArcEffect::PayRise { .. } => "pay_rise",
             ArcEffect::Cooling { .. } => "cooling",
+            ArcEffect::Recount => "recount",
+            ArcEffect::Scrutiny => "scrutiny",
+            ArcEffect::Petition => "petition",
+            ArcEffect::FactionShift { .. } => "faction_shift",
+            ArcEffect::Removal { .. } => "removal",
+            ArcEffect::Valence { .. } => "valence",
+            ArcEffect::Colleagues { .. } => "colleagues",
         }
     }
 }
@@ -844,7 +944,10 @@ impl ArcCast {
             | ArcCast::Rival
             | ArcCast::Creditor
             | ArcCast::Broker
-            | ArcCast::Suspect => RoleKind::Person,
+            | ArcCast::Suspect
+            | ArcCast::Contender { .. }
+            | ArcCast::Accused
+            | ArcCast::PartyColleague { .. } => RoleKind::Person,
             ArcCast::Area { .. } => RoleKind::Area,
             ArcCast::Place { .. }
             | ArcCast::Workplace { .. }
@@ -1172,8 +1275,14 @@ fn marks_read<'a>(cs: &'a [Condition], out: &mut BTreeSet<&'a str>) {
     let mut all = Vec::new();
     crate::condition::walk(cs, &mut all);
     for c in all {
-        if let Condition::ArcMark { mark, .. } = c {
-            out.insert(mark.as_str());
+        match c {
+            Condition::ArcMark { mark, .. }
+            | Condition::GroupOpinion {
+                mark: Some(mark), ..
+            } => {
+                out.insert(mark.as_str());
+            }
+            _ => {}
         }
     }
 }
@@ -1326,6 +1435,9 @@ impl Checker<'_> {
                 ArcEffect::Cooling { share } => {
                     !(share.is_finite() && *share > 0.0 && *share <= 1.0)
                 }
+                ArcEffect::FactionShift { delta, .. } => !(-0.5..=0.5).contains(delta),
+                ArcEffect::Valence { delta, .. } => !(-1.0..=1.0).contains(delta),
+                ArcEffect::Colleagues { delta, .. } => !(-100.0..=100.0).contains(delta),
                 ArcEffect::Awareness { delta, classes, .. } => {
                     !(-1.0..=1.0).contains(delta) || classes.iter().any(|c| *c > 2)
                 }
@@ -1345,6 +1457,10 @@ impl Checker<'_> {
                 | ArcEffect::Treasury { .. }
                 | ArcEffect::PlaceState { .. }
                 | ArcEffect::Inquiry
+                | ArcEffect::Recount
+                | ArcEffect::Scrutiny
+                | ArcEffect::Petition
+                | ArcEffect::Removal { .. }
                 | ArcEffect::Close { .. } => false,
                 ArcEffect::Expose { kind, .. } => kind.is_empty(),
             };
@@ -1512,6 +1628,9 @@ pub fn unread_scenes(b: &ContentBundle) -> Vec<(&str, String)> {
                         | ArcEffect::Budget { .. }
                         | ArcEffect::Treasury { .. }
                         | ArcEffect::Inquiry
+                        | ArcEffect::Recount
+                        | ArcEffect::Scrutiny
+                        | ArcEffect::Petition
                         | ArcEffect::Expose { .. }
                 )
             });
@@ -2113,7 +2232,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                         }
                     }
                 }
-                ArcCast::Workplace { of } => {
+                ArcCast::Workplace { of } | ArcCast::PartyColleague { of, .. } => {
                     let ok = a
                         .roles
                         .iter()
@@ -2134,6 +2253,8 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 | ArcCast::Plant { .. }
                 | ArcCast::Works
                 | ArcCast::Suspect
+                | ArcCast::Contender { .. }
+                | ArcCast::Accused
                 | ArcCast::Workings
                 | ArcCast::Subject => {}
             }
