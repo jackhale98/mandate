@@ -100,7 +100,9 @@ jobs:
       # (budget 9.25 MiB); 10,353,769 on 2026-12-01 after five days of
       # features merged before the size pass was (budget 10.25 MiB);
       # 9,606,008 later that day, the content pack stored deflated (budget
-      # 9.5 MiB);
+      # 9.5 MiB); 9,884,632 on 2026-12-07 after a week of features, then
+      # 9,284,699 with sorts and ordered-map building compiled once
+      # (budget still 9.5 MiB);
       # docs/development/TEST_STRATEGY.md ("Engine download size") says how
       # to find what grew and when the budget may be raised.
       - name: Engine size budget

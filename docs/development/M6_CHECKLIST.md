@@ -88,7 +88,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 ### (c) The end-of-M6 tuning pass and the tester checkpoint
 1. **The tuning pass**, large, over `TUNING_QUEUE.md` (about 70 rows) in its order: re-run the audit and the bots at 16 and 32 seeds; tune one system at a time from the vote model outward, each change with a balance entry; re-fit what is fitted (the impact estimate's coefficients, the start ratings, the arc scorer and the audition); re-enforce every gate made report-only (`ladder_learned`, `knowledge_matters`, `skill_gap`, `audit gate`, `fiscal_spendthrift_breaks`, DEC-102's skip bars, the impact report's thresholds) and re-pin. It settles (a) 6, the arcs' raise rates and the third year's gap, the draft's draw among kinds, lobbying's party argument, the short-time review, the streets' cooldown.
 2. **The menus restyle**, (a) 5, at the end of M6.
-3. **Before the checkpoint:** the engine under its 9.5 MiB budget (the CI guard); the landing page shipped; the offline playtest summary.
+3. **Before the checkpoint:** the engine under its 9.5 MiB budget (the CI guard); the landing page shipped; the offline playtest summary. The engine back under 9.5 MiB **done 2026-12-07** (`progress/2026-12-07-size-pass-2.md`: 9,884,632 to 9,284,699 bytes raw, 2.71 to 2.58 MB gzipped, sorts and ordered-map building compiled once; budget and guard 9.5 MiB); staying under it stays open to the checkpoint.
 4. **The tester checkpoint:** the owner plus 3–5 testers with the §29.3 questions and the engagement questions ("did you care about anyone?"); the real VoiceOver/TalkBack playtest (`docs/development/A11Y_PLAYTEST.md`). M7 starts only on approval.
 
 ## The player's impact (owner, 2026-12-01; a standing goal)
