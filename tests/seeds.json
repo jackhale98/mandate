@@ -11,6 +11,10 @@
     "seed": 102,
     "needs": "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)"
   },
+  "chamber_decides_a_law_early": {
+    "seed": 1,
+    "needs": "a small idle world where, within four turns, the chamber lists a bill passed or voted down at home lately, with the vote's event (M6 note 24)"
+  },
   "councillor_and_regular_at_a_place": {
     "seed": 16,
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
@@ -114,6 +118,10 @@
   "sinkhole_at_home_early": {
     "seed": 32,
     "needs": "a small idle world where, within 24 turns, the ground gives way under a neighbourhood of the player's town: its town state view shows a sinkhole there at the end of a turn"
+  },
+  "skip_names_a_disaster_closure_or_election": {
+    "seed": 14,
+    "needs": "a small world where, one turn in, at most six NextSession skips (skipping again at each stop) list a disaster, a plant closure or the player's election at home, with its event (M6 note 24)"
   },
   "town_with_a_factory": {
     "seed": 1,
