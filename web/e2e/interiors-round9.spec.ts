@@ -67,10 +67,10 @@ const watchErrors = (page: Page) => {
 };
 
 /** A new game in a town with all four places (the first of a few seeds that has them: worlds move with worldgen).
- * 20260 first since audit fixes 4 and 7 (2026-12-02): in 4242 the party office's crowd no longer has anyone out on
- * the floor to stand beside. */
+ * 20260 first since audit fixes 4 and 7 (2026-12-02): in 4242 the party office's crowd no longer had anyone out on
+ * the floor to stand beside. 4242 first again since industries 2 (2026-12-03), which moved 20260's crowd the same way. */
 async function start(page: Page) {
-  for (const seed of ["20260", "4242", "7", "11", "13"]) {
+  for (const seed of ["4242", "20260", "7", "11", "13"]) {
     await page.goto("./");
     await page.getByPlaceholder("e.g. 20260").fill(seed);
     await page.getByRole("button", { name: "Begin", exact: true }).click();
