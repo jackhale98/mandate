@@ -76,6 +76,69 @@ pub struct AskState {
     /// Whole-career counts (the history above is bounded).
     #[serde(default)]
     pub tally: AskTally,
+    /// Asks dropped from `asks` whose events the log still keeps, oldest
+    /// first: only what their text names (M6 note 24), so a "Why?" on an
+    /// old ask still reads in full. Pruned with the log's own retention
+    /// (an ask none of whose events it keeps is dropped), at most
+    /// [`PAST_KEPT`].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub past: Vec<PastAsk>,
+}
+
+/// The most [`AskState::past`] holds (a backstop: the log's retention
+/// prunes it first).
+pub const PAST_KEPT: usize = 400;
+
+/// An ended ask no longer among those kept, as its text names it: who
+/// asked, the cast, how the asker's last ask ended, the needs that name a
+/// place, a concern or a fault, the promise's answer, and how it ended.
+/// Nothing the simulation reads.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PastAsk {
+    pub id: AskId,
+    pub template: ContentKey,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub promise: bool,
+    pub asker: Asker,
+    pub cast: Vec<CastEntry>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub needs: Vec<Need>,
+    #[serde(default)]
+    pub history: History,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answer: Option<ContentKey>,
+    pub status: AskStatus,
+}
+
+impl PastAsk {
+    /// The part of an ended ask its text reads.
+    pub fn of(a: &Ask) -> Self {
+        PastAsk {
+            id: a.id,
+            template: a.template.clone(),
+            promise: a.promise,
+            asker: a.asker,
+            cast: a.cast.clone(),
+            needs: a
+                .needs
+                .iter()
+                .filter(|n| {
+                    matches!(
+                        n,
+                        Need::Visit { .. }
+                            | Need::Fixed { .. }
+                            | Need::Statement {
+                                about: StatementNeed::Concern { .. }
+                            }
+                    )
+                })
+                .cloned()
+                .collect(),
+            history: a.history,
+            answer: a.answer.clone(),
+            status: a.status.clone(),
+        }
+    }
 }
 
 /// Whole-career counts: offers, answers and outcomes, asks and promises.
@@ -469,6 +532,14 @@ impl AskState {
         self.asks.iter().find(|a| a.id == id)
     }
 
+    /// An ask dropped from those kept, while the log keeps its events.
+    pub fn past(&self, id: AskId) -> Option<&PastAsk> {
+        self.past
+            .binary_search_by_key(&id, |p| p.id)
+            .ok()
+            .and_then(|i| self.past.get(i))
+    }
+
     pub(crate) fn get_mut(&mut self, id: AskId) -> Option<&mut Ask> {
         self.asks.iter_mut().find(|a| a.id == id)
     }
@@ -561,7 +632,7 @@ pub fn daily(
     let news = resolve::read_events(a, r, out);
     resolve::resolve_all(a, r, out, &news);
     offers::from_deeds(a, r, out, &news.deeds);
-    resolve::trim(a, r.content.ask_params.history as usize);
+    resolve::trim(a, r.content.ask_params.history as usize, out.events);
 }
 
 /// The daily step, run at once after a player command (M6 note 12): a

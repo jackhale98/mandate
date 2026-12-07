@@ -222,7 +222,12 @@ fn state_shape_matches_format_version() {
     // over; absent while none) and the requests `stoppage`, `pay_rise`,
     // `heat_care` and `heat_toll`. Migration: `heat_spells` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (45, "770991cb8ca7cecf");
+    // v45 -> v46: "Why?" left (M6 note 24). A skip summary's election,
+    // disaster and closure gained `event`, and the asks gained `past` (the
+    // text of asks dropped from the history while the log keeps their
+    // events; absent while none). Migration: `why_left` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (46, "770991cb8ca7cecf");
     let c = content();
     let mut e = generate(
         &WorldConfig {

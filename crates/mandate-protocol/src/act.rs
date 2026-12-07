@@ -205,8 +205,9 @@ pub struct ActLineView {
     /// A decision this line is about (to open it).
     pub decision: Option<u32>,
     /// The event the line records, to ask "Why?" about (`QueryDto::Why`):
-    /// a Legacy entry's source event; a summary item's, where the log's
-    /// threads name it (a law, a decision, an ask, a story, a case).
+    /// a Legacy entry's source event; a summary item's, where the summary
+    /// kept it (an election, a disaster, a closure) or the log's threads
+    /// name it (a law, a decision, an ask, a story, a case).
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event: Option<u32>,
@@ -326,21 +327,27 @@ fn ask_args(
         .map(|t| t.name_key.clone())
         .or_else(|| content.promise(template).map(|t| t.name_key.clone()))
         .unwrap_or_default();
-    let found = engine
-        .state()
-        .asks
-        .get(mandate_sim::asks::AskId(ask))
-        .filter(|a| a.template == template);
-    if let Some(a) = found {
-        let mut a_args = crate::narrative::ask_args(engine, a);
-        // The days left mean nothing once it is over.
-        a_args.remove("days");
-        args.extend(a_args);
-    }
+    let asks = &engine.state().asks;
+    let id = mandate_sim::asks::AskId(ask);
+    // An ask no longer among those kept reads from what is kept of its
+    // text (M6 note 24).
+    let (a_args, status) = match asks.get(id).filter(|a| a.template == template) {
+        Some(a) => {
+            let mut a_args = crate::narrative::ask_args(engine, a);
+            // The days left mean nothing once it is over.
+            a_args.remove("days");
+            (a_args, Some(&a.status))
+        }
+        None => match asks.past(id).filter(|p| p.template == template) {
+            Some(p) => (crate::narrative::past_ask_args(engine, p), Some(&p.status)),
+            None => (BTreeMap::new(), None),
+        },
+    };
+    args.extend(a_args);
     args.insert("ask_key".into(), title);
-    found.is_some_and(|a| {
+    status.is_some_and(|s| {
         matches!(
-            a.status,
+            s,
             mandate_sim::asks::AskStatus::Declined {
                 unanswered: true,
                 ..
@@ -353,7 +360,7 @@ fn item_line(engine: &Engine, it: &SummaryItem) -> ActLineView {
     let mut args = BTreeMap::new();
     let mut decision = None;
     let key = match it {
-        SummaryItem::Election { post, won } => {
+        SummaryItem::Election { post, won, .. } => {
             args.insert("post_key".into(), post_key(engine, *post));
             if *won {
                 "skip-item-election-won"
@@ -396,11 +403,11 @@ fn item_line(engine: &Engine, it: &SummaryItem) -> ActLineView {
             args.insert("kind_key".into(), format!("chapter-kind-{kind}"));
             "skip-item-chapter"
         }
-        SummaryItem::Disaster { hazard } => {
+        SummaryItem::Disaster { hazard, .. } => {
             args.insert("hazard".into(), hazard.clone());
             "skip-item-disaster"
         }
-        SummaryItem::PlantClosure { sector, jobs } => {
+        SummaryItem::PlantClosure { sector, jobs, .. } => {
             args.insert("jobs".into(), jobs.to_string());
             if let Some(s) = engine.content().sector(sector) {
                 args.insert("sector_key".into(), s.name_key.clone());
@@ -506,14 +513,21 @@ fn item_line(engine: &Engine, it: &SummaryItem) -> ActLineView {
     }
 }
 
-/// The event a summary item is about, where a thread of the log names it
-/// and its latest event is still the one the item reports.
+/// The event a summary item is about: the one the summary kept (an
+/// election, a disaster, a closure), or where a thread of the log names it
+/// and its latest event is still the one the item reports. None once the
+/// log no longer keeps it.
 fn item_event(engine: &Engine, it: &SummaryItem) -> Option<u32> {
     use mandate_sim::events::EventKind as K;
     use mandate_sim::spine::Thread;
     let log = &engine.state().events;
     let at = |thread: Thread, is: fn(&K) -> bool| crate::why::thread_event(log, thread, is);
     match it {
+        SummaryItem::Election { event, .. }
+        | SummaryItem::Disaster { event, .. }
+        | SummaryItem::PlantClosure { event, .. } => {
+            event.and_then(|id| crate::why::askable(log, id))
+        }
         SummaryItem::LawEnacted { policy, .. } => at(Thread::Bill(*policy), |k| {
             matches!(k, K::PolicyEnacted { .. })
         }),

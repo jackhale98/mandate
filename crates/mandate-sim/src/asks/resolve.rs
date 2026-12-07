@@ -535,18 +535,44 @@ pub(crate) fn template_effects(
 }
 
 /// Keep `history` resolved asks (and every open one), oldest dropped first.
-pub(crate) fn trim(a: &mut AskState, history: usize) {
+/// A dropped ask is kept as its text ([`super::PastAsk`]) while the log
+/// keeps any of its events (M6 note 24): pruned here, when one is dropped,
+/// by the log's own retention, and at most [`super::PAST_KEPT`].
+pub(crate) fn trim(a: &mut AskState, history: usize, log: &crate::events::EventLog) {
     let resolved = a.asks.iter().filter(|x| !x.open()).count();
     if resolved <= history {
         return;
     }
     let mut drop = resolved - history;
+    let mut dropped = Vec::new();
     a.asks.retain(|x| {
         if drop > 0 && !x.open() {
             drop -= 1;
+            dropped.push(super::PastAsk::of(x));
             false
         } else {
             true
         }
     });
+    for p in dropped {
+        if let Err(at) = a.past.binary_search_by_key(&p.id, |x| x.id) {
+            a.past.insert(at, p);
+        }
+    }
+    // The asks the log still names.
+    use crate::events::EventKind as K;
+    let named: std::collections::BTreeSet<u32> = log
+        .iter()
+        .filter_map(|e| match &e.kind {
+            K::AskOffered { ask, .. } | K::AskAccepted { ask, .. } | K::AskResolved { ask, .. } => {
+                Some(*ask)
+            }
+            _ => None,
+        })
+        .collect();
+    a.past.retain(|p| named.contains(&p.id.0));
+    if a.past.len() > super::PAST_KEPT {
+        let over = a.past.len() - super::PAST_KEPT;
+        a.past.drain(..over);
+    }
 }

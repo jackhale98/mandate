@@ -246,11 +246,49 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
 /// `concern_key` (a statement's worry), and `constituency_key` with
 /// `number` (a promise's voters).
 pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String, String> {
+    let mut args = ask_text_args(
+        engine,
+        &a.cast,
+        a.history,
+        &a.needs,
+        a.answer.as_ref(),
+        a.asker,
+    );
+    let until = if a.offered() { a.respond_by } else { a.due };
+    put(
+        &mut args,
+        "days",
+        engine.state().calendar.date.days_until(until).to_string(),
+    );
+    args
+}
+
+/// An ask no longer among those kept (M6 note 24): the arguments its text
+/// takes, as [`ask_args`] gives them (no days left: it is over).
+pub fn past_ask_args(engine: &Engine, p: &mandate_sim::asks::PastAsk) -> BTreeMap<String, String> {
+    ask_text_args(
+        engine,
+        &p.cast,
+        p.history,
+        &p.needs,
+        p.answer.as_ref(),
+        p.asker,
+    )
+}
+
+fn ask_text_args(
+    engine: &Engine,
+    cast: &[CastEntry],
+    history: mandate_sim::asks::History,
+    needs: &[mandate_sim::asks::Need],
+    answer: Option<&mandate_content::ContentKey>,
+    asker: mandate_sim::asks::Asker,
+) -> BTreeMap<String, String> {
     use mandate_sim::asks::{Asker, Need, StatementNeed};
     let st = engine.state();
     let content = engine.content();
-    let mut args = cast_args(engine, &a.cast);
-    for e in &a.cast {
+    let mut args = cast_args(engine, cast);
+    for e in cast {
         if let Actor::Person { id } = e.actor
             && let Some(n) = st
                 .politics
@@ -262,13 +300,7 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
             put(&mut args, &format!("{}_occupation", e.role), occ);
         }
     }
-    put(&mut args, "history", a.history.key().into());
-    let until = if a.offered() { a.respond_by } else { a.due };
-    put(
-        &mut args,
-        "days",
-        st.calendar.date.days_until(until).to_string(),
-    );
+    put(&mut args, "history", history.key().into());
     // The crisis mid-sentence: `ask-crisis-<kind>` ("the job losses").
     if let Some(k) = args.get("crisis_key").cloned() {
         let kind = content
@@ -288,7 +320,7 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
             put(&mut args, "crisis_key", key);
         }
     }
-    for n in &a.needs {
+    for n in needs {
         match n {
             Need::Visit { place } => {
                 if let Some(p) = st.world.places.get(place.index()) {
@@ -332,10 +364,10 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
             _ => {}
         }
     }
-    if let Some(t) = a.answer.as_deref().and_then(|t| content.policies.get(t)) {
+    if let Some(t) = answer.and_then(|t| content.policies.get(t.as_str())) {
         put(&mut args, "answer_key", t.name_key.clone());
     }
-    match a.asker {
+    match asker {
         Asker::Constituency { id } => {
             put(&mut args, "constituency_key", "ask-constituency".into());
             if let Some(c) = st.world.constituencies.get(id.index()) {
@@ -1258,6 +1290,7 @@ pub fn fact_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<E
                 date: v.date,
                 text_key: v.text_key,
                 args: v.args,
+                event: None,
             });
         }
         FactKind::DecisionLapsed { .. } | FactKind::Discoverable { .. } => return None,
@@ -1267,7 +1300,74 @@ pub fn fact_event(engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<E
         date: DateView::of(f.date),
         text_key: key,
         args,
+        event: None,
     })
+}
+
+/// What a fact was recorded with in the event log, by the fact's kind.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Recorded {
+    /// The storyteller's spotlight on it (`StoryDevelopment`), by fact id.
+    Spotlight(u32),
+    DecisionOpened(u32),
+    DecisionResolved(u32),
+    ChapterBegan(u32),
+    /// A track's warning, by track and day.
+    TrackWarning(String, mandate_core::SimDate),
+}
+
+/// The fact-to-event lookup (note 24): a story-so-far line is a fact, and
+/// "Why?" asks about events. Every spotlit fact is recorded with an event
+/// the same day: news of the town is the event it names; a decision opened
+/// or answered, a chapter and a warning have their own; a development
+/// (a crisis, a goal, a rival) is the storyteller's spotlight on it. One
+/// pass over the log; read-only.
+pub(crate) struct FactEvents(BTreeMap<Recorded, mandate_sim::events::EventId>);
+
+impl FactEvents {
+    pub(crate) fn of(engine: &Engine) -> Self {
+        use mandate_sim::events::EventKind as K;
+        let mut m = BTreeMap::new();
+        for e in engine.state().events.iter() {
+            let k = match &e.kind {
+                K::StoryDevelopment { fact, .. } => Recorded::Spotlight(*fact),
+                K::DecisionOpened { decision, .. } => Recorded::DecisionOpened(*decision),
+                K::DecisionResolved { decision, .. } => Recorded::DecisionResolved(*decision),
+                K::ChapterBegan { index, .. } => Recorded::ChapterBegan(*index),
+                K::TrackWarning { track, .. } => Recorded::TrackWarning(track.clone(), e.date),
+                _ => continue,
+            };
+            m.insert(k, e.id);
+        }
+        FactEvents(m)
+    }
+
+    /// The event a fact was recorded with, if the log keeps it and the
+    /// player may ask about it.
+    pub(crate) fn event(&self, engine: &Engine, f: &mandate_sim::narrative::Fact) -> Option<u32> {
+        let log = &engine.state().events;
+        let own = match &f.kind {
+            FactKind::TownEvent { event } => Some(*event),
+            FactKind::DecisionOpened { decision } => {
+                self.0.get(&Recorded::DecisionOpened(decision.0)).copied()
+            }
+            FactKind::DecisionResolved { decision, .. } => {
+                self.0.get(&Recorded::DecisionResolved(decision.0)).copied()
+            }
+            FactKind::ChapterBegan { index, .. } => {
+                self.0.get(&Recorded::ChapterBegan(*index)).copied()
+            }
+            FactKind::TrackWarning { track, .. } => self
+                .0
+                .get(&Recorded::TrackWarning(track.clone(), f.date))
+                .copied(),
+            _ => None,
+        };
+        own.and_then(|id| crate::why::askable(log, id)).or_else(|| {
+            let id = self.0.get(&Recorded::Spotlight(f.id))?;
+            crate::why::askable(log, *id)
+        })
+    }
 }
 
 /// The arcs as the story sheet lists them, newest first (storylines are
@@ -1303,7 +1403,11 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
                         EventKind::ArcStage { arc, .. } | EventKind::ArcEnded { arc, .. }
                             if *arc == id.0)
                 })
-                .map(|e| crate::views::event_view(e, engine))
+                .map(|e| {
+                    let mut v = crate::views::event_view(e, engine);
+                    v.event = crate::why::askable(&st.events, e.id);
+                    v
+                })
                 .collect();
             let args = stages.last().map(|e| e.args.clone()).unwrap_or_default();
             Some(StorylineView {
@@ -1331,6 +1435,7 @@ pub fn story_view(engine: &Engine) -> StoryView {
     let n = &st.narrative;
     let on = st.calendar.date;
     let storylines = arc_stories(engine);
+    let recorded = FactEvents::of(engine);
     StoryView {
         profile_key: n
             .profile(content)
@@ -1351,7 +1456,11 @@ pub fn story_view(engine: &Engine) -> StoryView {
             .iter()
             .rev()
             .filter(|f| f.spotlit)
-            .filter_map(|f| fact_event(engine, f))
+            .filter_map(|f| {
+                let mut v = fact_event(engine, f)?;
+                v.event = recorded.event(engine, f);
+                Some(v)
+            })
             .take(40)
             .collect(),
         past: n

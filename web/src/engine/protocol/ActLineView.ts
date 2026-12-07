@@ -11,7 +11,8 @@ export type ActLineView = { date: DateView | null, text_key: string, args: { [ke
 decision: number | null, 
 /**
  * The event the line records, to ask "Why?" about (`QueryDto::Why`):
- * a Legacy entry's source event; a summary item's, where the log's
- * threads name it (a law, a decision, an ask, a story, a case).
+ * a Legacy entry's source event; a summary item's, where the summary
+ * kept it (an election, a disaster, a closure) or the log's threads
+ * name it (a law, a decision, an ask, a story, a case).
  */
 event?: number, };

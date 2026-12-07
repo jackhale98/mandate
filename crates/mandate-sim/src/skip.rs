@@ -10,6 +10,7 @@
 //! (the safe point). The summary is facts and Fluent keys (DEC-054); it is
 //! also the homecoming summary after an absence (REQ-010).
 
+use crate::events::EventId;
 use crate::politics::{PoliticianId, Post};
 use mandate_content::ContentBundle;
 use mandate_content::act::{
@@ -135,10 +136,14 @@ pub struct Snapshot {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum SummaryItem {
-    /// An election the player stood in.
+    /// An election the player stood in. `event`: the result's event (the
+    /// log's `race_decided`), to ask "Why?" about; absent in a summary
+    /// saved before it was kept.
     Election {
         post: Post,
         won: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        event: Option<EventId>,
     },
     /// A law enacted at home (`mine`: the player sponsored it).
     LawEnacted {
@@ -170,14 +175,18 @@ pub enum SummaryItem {
         index: u32,
         kind: String,
     },
-    /// A disaster struck the home town.
+    /// A disaster struck the home town (`event`: the log's `disaster`).
     Disaster {
         hazard: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        event: Option<EventId>,
     },
-    /// A plant closed at home.
+    /// A plant closed at home (`event`: the log's `plant_closure`).
     PlantClosure {
         sector: String,
         jobs: u32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        event: Option<EventId>,
     },
     /// The player declared a vote on a bill.
     Voted {
@@ -878,6 +887,7 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
             } => Some(SummaryItem::Election {
                 post: *post,
                 won: *player_won,
+                event: Some(ev.id),
             }),
             K::PolicyEnacted {
                 policy,
@@ -922,6 +932,7 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
                 ..
             } if *municipality == home => Some(SummaryItem::Disaster {
                 hazard: format!("{hazard:?}").to_lowercase(),
+                event: Some(ev.id),
             }),
             K::PlantClosure {
                 municipality,
@@ -931,6 +942,7 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
             } if *municipality == home => Some(SummaryItem::PlantClosure {
                 sector: sector.clone(),
                 jobs: *jobs,
+                event: Some(ev.id),
             }),
             K::PolicyExpired {
                 policy,

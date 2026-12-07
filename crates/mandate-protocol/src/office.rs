@@ -525,6 +525,71 @@ pub struct TownView {
     pub town_hall_risk: Vec<f64>,
 }
 
+/// A vote that decided a bill at home: passed, voted down, or vetoed.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DecidedBillView {
+    /// The bill (`OfficeView::bills`), for its name.
+    pub bill: u32,
+    /// `enacted` | `defeated` | `vetoed`; Fluent `decided-<outcome>`.
+    pub outcome: String,
+    /// The recorded vote.
+    pub yes: u32,
+    pub no: u32,
+    pub date: DateView,
+    /// The event of the vote (`policy_enacted`, `policy_failed`), to ask
+    /// "Why?" about (`QueryDto::Why`).
+    pub event: u32,
+}
+
+/// How far back the chamber's "Decided lately" looks, and how many it lists.
+pub const DECIDED_DAYS: u32 = 365;
+pub const DECIDED_KEPT: usize = 6;
+
+/// The home body's recent votes on bills, newest first (the log's
+/// `policy_enacted` and `policy_failed` at home, while it keeps them).
+fn decided_lately(engine: &Engine, town: MunicipalityId) -> Vec<DecidedBillView> {
+    use mandate_sim::events::EventKind as K;
+    let st = engine.state();
+    let since = mandate_core::SimDate(st.calendar.date.0.saturating_sub(DECIDED_DAYS));
+    st.events
+        .iter()
+        .rev()
+        .take_while(|e| e.date >= since)
+        .filter_map(|e| {
+            let (bill, outcome, yes, no) = match &e.kind {
+                K::PolicyEnacted {
+                    policy,
+                    municipality,
+                    yes,
+                    no,
+                    ..
+                } if *municipality == town.0 => (*policy, "enacted", *yes, *no),
+                K::PolicyFailed {
+                    policy,
+                    municipality,
+                    vetoed,
+                    yes,
+                    no,
+                } if *municipality == town.0 => {
+                    let o = if *vetoed { "vetoed" } else { "defeated" };
+                    (*policy, o, *yes, *no)
+                }
+                _ => return None,
+            };
+            Some(DecidedBillView {
+                bill,
+                outcome: outcome.into(),
+                yes,
+                no,
+                date: DateView::of(e.date),
+                event: crate::why::askable(&st.events, e.id)?,
+            })
+        })
+        .take(DECIDED_KEPT)
+        .collect()
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct OfficeView {
@@ -535,6 +600,13 @@ pub struct OfficeView {
     /// opened: a stub below `known`.
     pub proposals: Vec<crate::proposals::ProposalView>,
     pub bills: Vec<BillView>,
+    /// The home body's votes of the last [`DECIDED_DAYS`] days, newest
+    /// first, at most [`DECIDED_KEPT`] (the chamber's "Decided lately",
+    /// M6 note 24): each a bill of `bills` with the event that decided
+    /// it, so its "Why?" shows once it is law or voted down.
+    #[ts(as = "Option<Vec<DecidedBillView>>", optional)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub decided: Vec<DecidedBillView>,
     /// The bodies of the player's focus jurisdictions, in constitution
     /// order, each with its members (DEC-098).
     pub bodies: Vec<BodyView>,
@@ -1338,6 +1410,10 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
         },
         catalog,
         proposals: crate::proposals::proposals(engine),
+        decided: decided_lately(engine, m)
+            .into_iter()
+            .filter(|d| bills.iter().any(|b| b.id == d.bill))
+            .collect(),
         bills,
         bodies,
         mayor: executive.clone(),
