@@ -17,6 +17,12 @@ pub(super) fn validate_characters(b: &ContentBundle, issues: &mut Vec<Issue>) {
             ));
         }
     }
+    if !b.media.npc_acts.contains_key(&ch.broker.rumour_act) {
+        issues.push(Issue::error(
+            "characters.broker.rumour_act",
+            &format!("`{}` is not in media.npc_acts", ch.broker.rumour_act),
+        ));
+    }
     for k in MEMORY_KINDS {
         if !ch.memories.contains_key(k) {
             issues.push(Issue::error(

@@ -80,6 +80,11 @@
     },
     // NPCs' acts (DEC-030): the same exposure model; money goes to their war chest.
     "npc_acts": {
+      // A broker's press contacts spread a rumour (M6 note 27): what the
+      // player's leak leaves, theirs.
+      "leak_file": { "money": 0,
+        "hidden": { "kind": "leaked_file", "severity": "misconduct", "evidence": 0.35,
+                    "discoverers": ["journalist", "rival", "investigator"] } },
       "take_bribe": { "money": 4000,
         "hidden": { "kind": "bribe", "severity": "crime", "evidence": 0.45 } },
       "donor_deal": { "money": 2500,

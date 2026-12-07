@@ -606,6 +606,8 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::StorylineStage { .. }
         | K::RumourSpread { .. }
         | K::RumourCorrected { .. }
+        | K::BrokerDealt { .. }
+        | K::BrokerFundedRival { .. }
         | K::AskOffered { .. }
         | K::AskAccepted { .. }
         | K::ProposalOpened { .. }
@@ -628,6 +630,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::Disaster { .. }
         | K::PolicyEnacted { .. }
         | K::PolicyFailed { .. }
+        | K::BrokerChanged { .. }
         | K::DecisionResolved { .. }
         | K::ChapterBegan { .. }
         | K::ScandalBroke { .. }
@@ -710,6 +713,9 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::CareerEnded { .. } => "career_ended",
         K::RumourSpread { .. } => "rumour_spread",
         K::RumourCorrected { .. } => "rumour_corrected",
+        K::BrokerChanged { .. } => "broker_changed",
+        K::BrokerDealt { .. } => "broker_dealt",
+        K::BrokerFundedRival { .. } => "broker_funded_rival",
         K::PlayerDeed { .. } => "player_deed",
         K::AskOffered { .. } => "ask_offered",
         K::AskAccepted { .. } => "ask_accepted",

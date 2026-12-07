@@ -190,16 +190,25 @@
       "type": "object"
     },
     "AiAction": {
-      "enum": [
-        "canvass",
-        "town_hall",
-        "advertise",
-        "fundraise",
-        "lobby",
-        "propose_bill",
-        "rest"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "enum": [
+            "canvass",
+            "town_hall",
+            "advertise",
+            "fundraise",
+            "lobby",
+            "propose_bill",
+            "rest"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "broker",
+          "description": "Take an opening the power broker offers (M6 note 27, DEC-030).",
+          "type": "string"
+        }
+      ]
     },
     "AiActionDef": {
       "additionalProperties": false,
@@ -276,6 +285,11 @@
         {
           "const": "council_free",
           "description": "1 when the council has few bills pending.",
+          "type": "string"
+        },
+        {
+          "const": "broker_opening",
+          "description": "Worth of the NPC's best opening with the power broker\n(`characters.broker.npc_*`).",
           "type": "string"
         },
         {
@@ -2780,6 +2794,19 @@
           "format": "double",
           "type": "number"
         },
+        "npc_stand_loathing": {
+          "format": "double",
+          "type": "number"
+        },
+        "npc_valence_per_approval": {
+          "format": "double",
+          "type": "number"
+        },
+        "npc_votes_full": {
+          "description": "NPC politicians take the openings (DEC-030): the AI input\n`broker_opening` is the best opening's worth (0..1). Lobbying the\nbroker is worth its expected votes over `npc_votes_full`; a favour,\na candidate's want of the broker's backing; a stand (opposing,\nexposing), how far they loathe the broker beyond `npc_stand_loathing`\n(−opinion / 100). An NPC's approval in an opening is scandal valence:\n`npc_valence_per_approval` × the change (with the opposite sign),\n× the share of the classes it reaches.",
+          "format": "double",
+          "type": "number"
+        },
         "officeholder_influence": {
           "description": "The influence of a broker with no organisation (an officeholder),\nin place of an occupation's `influence`.",
           "format": "double",
@@ -2797,6 +2824,11 @@
           "format": "double",
           "type": "number"
         },
+        "oppose_regard": {
+          "description": "Open opposition (DEC-096 §3): the broker works against a politician\nthey regard (as for backing) at or below `oppose_regard`. In a race\nthey put `rival_money` a week behind that politician's strongest\nopponent; in a turn, with chance `rumour_chance`, their press\ncontacts spread a rumour about them, the act `rumour_act` of\n`media.npc_acts` (a hidden fact of the broker's, as a leak is the\nplayer's).",
+          "format": "double",
+          "type": "number"
+        },
         "oppose_resent_approval": {
           "description": "Opposing them openly: approval among those who resent them and those\nwho depend on them; their opinion of the player; and the opinion of\nthe player of each member who likes them (× their liking, 0..1).",
           "format": "double",
@@ -2808,6 +2840,38 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "rival_money": {
+          "format": "double",
+          "type": "number"
+        },
+        "rumour_act": {
+          "type": "string"
+        },
+        "rumour_chance": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing_exposed": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing_keep": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing_loss": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing_opposed": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing_win": {
+          "description": "The broker's standing (DEC-096 §4; added to the score that names a\ntown's broker and to their influence, never below none): won when a\nbill they leaned on goes their way or a candidate they backed wins,\nlost when it does not; lost when they are exposed or opposed in the\nopen; × `standing_keep` each month.",
+          "format": "double",
+          "type": "number"
         },
         "vote_pull": {
           "description": "The vote model's `broker` term: the pull on a member's lean on a\nbill in the broker's interest, × the broker's influence × how far\nthe member goes along with them (0 when they loathe the broker, 1\nwhen they admire them; ½ when indifferent).",
@@ -2835,7 +2899,19 @@
         "expose_opinion",
         "expose_gaffe_approval",
         "cooldown_days",
-        "press_occupations"
+        "press_occupations",
+        "standing_win",
+        "standing_loss",
+        "standing_exposed",
+        "standing_opposed",
+        "standing_keep",
+        "oppose_regard",
+        "rival_money",
+        "rumour_chance",
+        "rumour_act",
+        "npc_votes_full",
+        "npc_stand_loathing",
+        "npc_valence_per_approval"
       ],
       "type": "object"
     },

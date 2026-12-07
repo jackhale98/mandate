@@ -213,6 +213,10 @@ headline-policy-enacted = { $policy } bill passes in { $town }
 headline-policy-override = { $town } overrides the veto on the { $policy } bill, { $yes }–{ $no }
 headline-policy-vetoed = { $policy } bill vetoed in { $town }
 headline-policy-defeated = { $policy } bill voted down in { $town }, { $yes }–{ $no }
+headline-broker-dealt-oppose = { $name } takes on { $broker }
+headline-broker-dealt-expose = { $name } accuses { $broker } of running { $town }
+headline-broker-dealt-expose-misfired = { $name }'s claims about { $broker } fall flat
+headline-broker-funded-rival = { $broker } money flows to { $name } in race against { $against }
 headline-player-elected = { $name } wins in { $town }
 headline-player-elected-mayor = { $name } elected mayor of { $town }
 headline-player-defeated = { $name } wins in { $town }
@@ -255,6 +259,16 @@ event-player-released = You were released from prison.
 event-career-ended = Your career is over: { $reason }.
 event-rumour-spread = A rumour about { $name } began to spread.
 event-rumour-corrected = The rumour about { $name } was corrected.
+# The power broker (M6 note 27): who runs things changed hands, others'
+# dealings with them, their money against someone.
+event-broker-changed = Power in { $town } has shifted: people now go to { $broker }, not { $was }.
+event-broker-changed-unknown = Word is that power in { $town } has changed hands.
+event-broker-dealt-lobby = { $name } got { $broker } to lean on members over the { $policy } bill.
+event-broker-dealt-favour = { $name } did { $broker } a favour.
+event-broker-dealt-oppose = { $name } came out against { $broker } in { $town }.
+event-broker-dealt-expose = { $name } went to the press about { $broker }.
+event-broker-dealt-expose-misfired = { $name } went to the press about { $broker }, and the story fell apart.
+event-broker-funded-rival = { $broker } is putting money behind { $name } against { $against }.
 
 ## The newspaper, the pocket, and the end of a run (web).
 ui-newspaper-empty = Nothing about your town this week.

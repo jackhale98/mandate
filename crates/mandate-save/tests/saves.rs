@@ -227,6 +227,11 @@ fn state_shape_matches_format_version() {
     // text of asks dropped from the history while the log keeps their
     // events; absent while none). Migration: `why_left` (nothing to
     // carry).
+    // v46 -> v47: the broker, the rest (M6 note 27). The characters gained
+    // `standing` (brokers' standing; absent while none), the request
+    // `broker_standing` and the events `broker_changed`, `broker_dealt` and
+    // `broker_funded_rival`. Migration: `broker_standing` (nothing to
+    // carry).
     const EXPECTED: (u16, &str) = (46, "770991cb8ca7cecf");
     let c = content();
     let mut e = generate(

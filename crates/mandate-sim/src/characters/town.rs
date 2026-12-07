@@ -202,7 +202,8 @@ pub fn compute_all(pol: &PoliticsState, r: &Reads<'_>) -> Vec<TownCharacter> {
 
 /// The power broker: the organisation leader with the most weight and stake
 /// in the defining industry or the live crisis, or else the most senior
-/// officeholder (an office counts double a seat).
+/// officeholder (an office counts double a seat); each with the standing
+/// they have won or lost as broker (DEC-096 §4), so the role changes hands.
 fn broker(
     pol: &PoliticsState,
     r: &Reads<'_>,
@@ -236,7 +237,7 @@ fn broker(
         let stake = driver.is_some_and(|d| o.stake.drivers.contains(&d)) as u8 as f64
             + crisis.is_some_and(|c| o.stake.crises.iter().any(|x| x == c)) as u8 as f64;
         if stake > 0.0 {
-            consider(id, o.influence + k.broker_stake * stake);
+            consider(id, o.influence + k.broker_stake * stake + standing(pol, id));
         }
     }
     for &pid in officeholders {
@@ -244,7 +245,8 @@ fn broker(
         // Seniority by post (DEC-098): a single-holder office counts double.
         let office = p.role.post().is_some_and(|q| q.is_office());
         let score = k.broker_seniority * p.years_in_office as f64 * if office { 2.0 } else { 1.0 }
-            + if office { 0.3 } else { 0.0 };
+            + if office { 0.3 } else { 0.0 }
+            + standing(pol, p.character);
         consider(p.character, score);
     }
     best.map(|b| b.0)
@@ -391,6 +393,30 @@ pub fn broker_of(
     pol.characters.towns.get(m.index())?.broker
 }
 
+/// A broker's standing (DEC-096 §4): what they have won or lost as broker.
+pub fn standing(pol: &PoliticsState, who: CharacterId) -> f64 {
+    pol.characters.standing.get(&who.0).copied().unwrap_or(0.0) as f64
+}
+
+/// Add to a broker's standing (the politics domain's own write, or an
+/// `Effect::BrokerStanding` request).
+pub fn add_standing(pol: &mut PoliticsState, who: CharacterId, delta: f64) {
+    if delta == 0.0 {
+        return;
+    }
+    let s = pol.characters.standing.entry(who.0).or_default();
+    *s += delta as f32;
+}
+
+/// Monthly: standing fades (× `standing_keep`); what is left near nothing
+/// is dropped.
+pub fn fade_standing(pol: &mut PoliticsState, keep: f64) {
+    pol.characters.standing.retain(|_, s| {
+        *s *= keep as f32;
+        s.abs() >= 1e-3
+    });
+}
+
 /// What a broker speaks for: their organisation's stake (its sector drivers,
 /// and the crises it is drawn into that the town is living through), with
 /// its influence; a broker with no organisation (an officeholder) speaks
@@ -424,7 +450,7 @@ pub fn stake_of(
                 .filter(|c| o.stake.crises.contains(&c.kind))
                 .map(|c| c.kind.clone())
                 .collect(),
-            influence: o.influence,
+            influence: (o.influence + standing(pol, broker)).pmax(0.0),
         },
         None => Stake {
             drivers: town
@@ -435,7 +461,9 @@ pub fn stake_of(
                 .into_iter()
                 .collect(),
             crises: town.crisis().map(|c| c.kind.clone()).into_iter().collect(),
-            influence: content.characters.broker.officeholder_influence,
+            influence: (content.characters.broker.officeholder_influence
+                + standing(pol, broker))
+            .pmax(0.0),
         },
     }
 }

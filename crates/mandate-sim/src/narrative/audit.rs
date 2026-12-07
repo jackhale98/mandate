@@ -134,7 +134,10 @@ pub fn fact(state: &State, content: &ContentBundle, f: &super::Fact) -> Vec<Stri
             | Some(EventKind::PolicyIntroduced { municipality, .. })
             | Some(EventKind::PolicyEnacted { municipality, .. })
             | Some(EventKind::PolicyFailed { municipality, .. })
-            | Some(EventKind::RaceDecided { municipality, .. }) => {
+            | Some(EventKind::RaceDecided { municipality, .. })
+            | Some(EventKind::BrokerChanged { municipality, .. })
+            | Some(EventKind::BrokerDealt { municipality, .. })
+            | Some(EventKind::BrokerFundedRival { municipality, .. }) => {
                 if Some(*municipality) == v.town() {
                     Vec::new()
                 } else {

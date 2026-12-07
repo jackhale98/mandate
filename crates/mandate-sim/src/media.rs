@@ -27,7 +27,7 @@ use crate::events::{EventId, EventKind};
 use crate::narrative::{Actor, Fate, HiddenFact};
 use crate::politics::PoliticianId;
 use crate::scheduler::{Effect, Outs, Reads};
-use crate::spine::{Cause, Causes, Link, PlayerAct, Process, Thread};
+use crate::spine::{Cause, Causes, Link, Process, Thread};
 use crate::state::State;
 use crate::world::{MunicipalityId, PlaceId};
 use mandate_content::{
@@ -1310,7 +1310,17 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
             }
             | EventKind::RaceDecided {
                 municipality: x, ..
+            }
+            // The power broker in the open (M6 note 27): their money
+            // against someone, a stand against them.
+            | EventKind::BrokerFundedRival {
+                municipality: x, ..
             } => news.push((e.id, *x)),
+            EventKind::BrokerDealt {
+                municipality: x,
+                opening,
+                ..
+            } if opening == "oppose" || opening == "expose" => news.push((e.id, *x)),
             // An arc's story (DEC-109): a press beat, or an exit with a
             // headline, in the town it is about.
             EventKind::ArcBeat { at, kind, .. } if kind == "press" => {
@@ -1662,10 +1672,11 @@ pub enum Leak {
 }
 
 /// Leak a rival's file to a reporter (the player's shady act at the
-/// newspaper): if the rival has a hidden fact still unknown, it comes out
-/// now; otherwise a rumour starts. Either way the leak is itself a hidden
-/// fact of the leaker (recorded by the caller first, as `leak`).
-pub fn leak(state: &mut State, rival: PoliticianId, leak: u32) -> Option<Leak> {
+/// newspaper, or a broker's press contacts, M6 note 27): if the rival has
+/// a hidden fact still unknown, it comes out now; otherwise a rumour
+/// starts. Either way the leak is itself a hidden fact of the leaker
+/// (recorded by the caller first, as `leak`); `cause` is the leaker's act.
+pub fn leak(state: &mut State, rival: PoliticianId, leak: u32, cause: Cause) -> Option<Leak> {
     let date = state.calendar.date;
     let secret = state
         .narrative
@@ -1674,11 +1685,6 @@ pub fn leak(state: &mut State, rival: PoliticianId, leak: u32) -> Option<Leak> {
         .find(|h| h.subject == Some(rival) && !state.media.discovered.contains(&h.id))
         .cloned();
     if let Some(h) = secret {
-        let who = state
-            .player
-            .as_ref()
-            .and_then(|p| state.politics.get(p.politician))
-            .map(|p| p.character);
         let id = open_scandal(
             &mut state.media,
             &state.politics,
@@ -1689,16 +1695,12 @@ pub fn leak(state: &mut State, rival: PoliticianId, leak: u32) -> Option<Leak> {
             date,
             true,
         )?;
-        let _ = who;
-        // The player's leak brought the rival's hidden fact out.
+        // The leak brought the rival's hidden fact out.
         // (And the rival's own act, which the leak only exposed.)
-        let cause = h
+        let causes = h
             .cause
             .into_iter()
-            .fold(
-                Causes::from(Cause::Player(PlayerAct::LeakFile)),
-                Causes::and,
-            )
+            .fold(Causes::from(cause), Causes::and)
             .and_event(state.events.head(Thread::Hidden(h.id)), Link::Revealed);
         state.events.record(
             date,
@@ -1709,7 +1711,7 @@ pub fn leak(state: &mut State, rival: PoliticianId, leak: u32) -> Option<Leak> {
                 severity: h.severity.key().into(),
                 kind: h.kind.clone(),
             },
-            cause,
+            causes,
         );
         return Some(Leak::Exposed { scandal: id });
     }
@@ -1726,7 +1728,6 @@ pub fn leak(state: &mut State, rival: PoliticianId, leak: u32) -> Option<Leak> {
         harm: 0.0,
         corrected: None,
     });
-    let cause = Cause::Player(PlayerAct::LeakFile);
     state.events.record(
         date,
         EventKind::RumourSpread {
@@ -1882,7 +1883,9 @@ pub fn audit_story(state: &State, s: &Story) -> Vec<String> {
             | Some(EventKind::Disaster { municipality, .. })
             | Some(EventKind::PolicyEnacted { municipality, .. })
             | Some(EventKind::PolicyFailed { municipality, .. })
-            | Some(EventKind::RaceDecided { municipality, .. }) => {
+            | Some(EventKind::RaceDecided { municipality, .. })
+            | Some(EventKind::BrokerFundedRival { municipality, .. })
+            | Some(EventKind::BrokerDealt { municipality, .. }) => {
                 if *municipality != s.town {
                     bad("the event is in another town".into());
                 }

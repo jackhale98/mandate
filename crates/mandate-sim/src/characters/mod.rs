@@ -340,6 +340,11 @@ pub struct CharactersState {
     /// character and the canvass under way (`households`).
     #[serde(default, skip_serializing_if = "households::Households::is_empty")]
     pub households: households::Households,
+    /// Power brokers' standing by character (M6 note 27, DEC-096 §4): won
+    /// and lost as broker, fading monthly (`characters.broker.standing_*`).
+    /// Absent while nobody has any.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub standing: BTreeMap<u32, f32>,
 }
 
 impl CharactersState {
@@ -1054,6 +1059,7 @@ pub fn apply_effects(
                 | Effect::Repay { .. }
                 | Effect::CallIn { .. }
                 | Effect::Record { .. }
+                | Effect::BrokerStanding { .. }
         )
     }) {
         apply_ask_effect(pol, r.content, r.meta.seed, r.date, &e.effect);
@@ -1150,6 +1156,7 @@ pub fn apply_ask_effect(
                 );
             }
         }
+        Effect::BrokerStanding { broker, delta } => town::add_standing(pol, *broker, *delta),
         Effect::Record { politician, delta } => {
             if *delta >= 0.0 {
                 crate::politics::add_record(pol, *politician, *delta as f32);
@@ -1167,10 +1174,27 @@ pub fn apply_ask_effect(
 pub fn monthly(
     pol: &mut PoliticsState,
     r: &crate::scheduler::Reads<'_>,
-    _out: &mut crate::scheduler::Outs<'_>,
+    out: &mut crate::scheduler::Outs<'_>,
 ) {
     upkeep(pol, r.content, r.date);
+    town::fade_standing(pol, r.content.characters.broker.standing_keep);
     let towns = town::compute_all(pol, r);
+    // The role changes hands (DEC-096 §4): a fact for the log and the press.
+    for (m, (old, new)) in pol.characters.towns.iter().zip(&towns).enumerate() {
+        if let (Some(was), Some(now)) = (old.broker, new.broker)
+            && was != now
+        {
+            out.events.record(
+                r.date,
+                crate::events::EventKind::BrokerChanged {
+                    municipality: m as u32,
+                    broker: now.0,
+                    was: Some(was.0),
+                },
+                crate::spine::Cause::Actor(now),
+            );
+        }
+    }
     pol.characters.towns = towns;
     pol.characters.crisis_keys = r.content.crisis_keys().cloned().collect();
     goals::refresh(pol, r);

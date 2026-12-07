@@ -1161,7 +1161,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 EndReason::Defeated
             });
             p.next_stage_on = None;
-            out.events.record(
+            let ev = out.events.record(
                 r.date,
                 EventKind::PolicyFailed {
                     policy: p.id.0,
@@ -1173,6 +1173,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 with_broker(Causes::from(Cause::Process(Process::Lawmaking)), broker)
                     .and_event(p.cause, Link::Ended),
             );
+            broker_standing(r.content, out, broker, false, ev);
             continue;
         }
         p.stage += 1;
@@ -1198,6 +1199,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                     .and_event(p.cause, Link::Continues),
             );
             p.cause = Some(ev);
+            broker_standing(r.content, out, broker, true, ev);
         }
     }
 }
@@ -1209,6 +1211,31 @@ fn with_broker(causes: Causes, broker: Option<crate::characters::town::BrokerPul
         Some(b) => causes.and(Cause::Actor(b.broker)),
         None => causes,
     }
+}
+
+/// A bill the broker leaned on was decided: their standing rises when it
+/// went their way and falls when it did not (DEC-096 §4; politics applies).
+fn broker_standing(
+    content: &ContentBundle,
+    out: &mut Outs<'_>,
+    broker: Option<crate::characters::town::BrokerPull>,
+    passed: bool,
+    ev: crate::events::EventId,
+) {
+    let Some(b) = broker else { return };
+    let k = &content.characters.broker;
+    let delta = if passed == (b.pull > 0.0) {
+        k.standing_win
+    } else {
+        -k.standing_loss
+    };
+    out.effects.push(
+        crate::scheduler::Effect::BrokerStanding {
+            broker: b.broker,
+            delta,
+        },
+        Cause::caused_by(ev),
+    );
 }
 
 /// Monthly: implementation progress, sunsets, awareness decay, attribution.
