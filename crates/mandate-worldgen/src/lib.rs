@@ -812,7 +812,18 @@ pub fn generate_with_progress(
         &content.attitudes,
         &content.communities,
     );
-    let economy = mandate_sim::economy::init(&world, &population, &content, &meta);
+    let mut economy = mandate_sim::economy::init(&world, &population, &content, &meta);
+    // Several works a town (DEC-110 I2): named plants beyond the works the
+    // town began with, at new places, before history runs on them.
+    let mut world = world;
+    mandate_sim::economy::plants::found_works(
+        &mut economy,
+        &mut world,
+        &content,
+        config.seed,
+        start_date,
+        places::works_area,
+    );
     let finance = mandate_sim::finance::init(&world, &population, &economy, &content.economy);
     let mut environment =
         mandate_sim::environment::init(&world, &meta, &content, rng.get(Stream::Environment));

@@ -8974,6 +8974,24 @@
               4,
               9
             ],
+            "plants_per_town": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ],
             "pool_share": 0.5,
             "reprieve_line": 0.84,
             "reprieve_months": 2,
@@ -8989,7 +9007,8 @@
             "world_range": [
               0.6,
               1.5
-            ]
+            ],
+            "worry_months": 36
           },
           "description": "Industries and named plants (DEC-110): the closure process, plant\nsizes and siting numbers every industry shares."
         },
@@ -14139,6 +14158,41 @@
           "minItems": 2,
           "type": "array"
         },
+        "plants_per_town": {
+          "default": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "description": "Named plants a new world's town holds, [least, most] by settlement\nclass (rural, town, city, metro): worldgen adds works places until\nthe town has its keyed number, or no industry is big enough for\nanother (I2).",
+          "items": {
+            "items": {
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
         "pool_share": {
           "description": "While a closed works waits to reopen, the share of what idle labour\ndraws each month that gathers toward it; the rest grows the unnamed\nfirms at once, so a town's recovery does not wait for the works.",
           "format": "double",
@@ -14213,6 +14267,14 @@
           "maxItems": 2,
           "minItems": 2,
           "type": "array"
+        },
+        "worry_months": {
+          "default": 36,
+          "description": "A named plant that closed is felt in the jobs worries of its own\ndistrict (whole) and the districts next door (half) for this many\nmonths (I8); 0 turns it off.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [

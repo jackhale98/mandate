@@ -25,7 +25,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1310,
+          "id": 1305,
           "ambient_slot": null,
           "name": "",
           "role_key": "occupation-party_chair",
@@ -63,7 +63,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1310,
+        "id": 1305,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -74,7 +74,7 @@
         "has_news": false
       },
       {
-        "id": 1316,
+        "id": 1311,
         "ambient_slot": null,
         "name": "Wilma Hale",
         "role_key": "occupation-business_leader",
@@ -85,7 +85,7 @@
         "has_news": false
       },
       {
-        "id": 1318,
+        "id": 1313,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -96,7 +96,7 @@
         "has_news": false
       },
       {
-        "id": 1319,
+        "id": 1314,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -107,7 +107,7 @@
         "has_news": false
       },
       {
-        "id": 1320,
+        "id": 1315,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1470,7 +1470,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1313,
+        "id": 1308,
         "ambient_slot": null,
         "name": "Ivo Tamsin",
         "role_key": "occupation-teacher",
@@ -2296,10 +2296,10 @@
       "product_key": "product-steel",
       "industry_key": "industry-metals",
       "town": "Mireenwick",
-      "status": "threatened",
-      "status_key": "plant-status-threatened",
-      "month": 5,
-      "year": 2020,
+      "status": "short_time",
+      "status_key": "plant-status-short_time",
+      "month": 11,
+      "year": 2019,
       "why_key": "plant-why-competitiveness",
       "upstream_key": null,
       "jobs_about": 390
@@ -2335,7 +2335,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.135441720516125
+        "risk": 0.11626704585539047
       }
     ],
     "town_data": null,
@@ -2345,7 +2345,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1318,
+        "id": 1313,
         "ambient_slot": null,
         "name": "Jasper Garrow",
         "role_key": "occupation-plant_manager",

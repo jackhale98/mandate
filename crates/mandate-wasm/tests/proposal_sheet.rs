@@ -75,8 +75,9 @@ fn open_here(e: &Engine) -> Vec<FamilyInstanceId> {
 }
 
 /// A small world whose home town has, within two months, an open proposal
-/// with sponsors, two axes or more, sliders and options that cost
-/// differently: the first seed from 1 with all of it.
+/// with sponsors, two axes or more, sliders, an option still open to choose
+/// that costs differently, and a cost the budget pays, for the living wage:
+/// the first seed from 1 with all of it.
 fn world() -> (u64, Engine, FamilyInstanceId) {
     let c = Arc::new(
         mandate_content::load(&mandate_content::embedded::sources())
@@ -90,15 +91,26 @@ fn world() -> (u64, Engine, FamilyInstanceId) {
             teach(&mut e, id, Level::Known);
             let v = preview(&e, id, Vec::new(), &[]);
             let fam = v.family.as_ref().unwrap();
+            // An option the player can still choose that costs otherwise,
+            // and a bill the budget pays for (the room line).
             let varied = fam.axes.iter().any(|a| {
                 a.options
                     .iter()
-                    .any(|o| o.est_annual_cost != v.est_annual_cost)
+                    .any(|o| !o.chosen && o.available && o.est_annual_cost != v.est_annual_cost)
             });
+            let room = v.impact.as_ref().is_some_and(|i| i.cost.room.is_some());
+            // The living wage, as before industries 2: the sheet names an
+            // option by its key alone, and the clean air family's options
+            // name its district (`opt-air-hood = { $hood }`), which the web
+            // sheet does not pass yet (`ProposalSheet.tsx`, flagged to the
+            // lead), so its fixture would print `{$hood}`.
+            let family = fam.proposal.family.as_str() == "family.living_wage_deal";
             if fam.axes.len() >= 2
                 && !fam.sponsors.is_empty()
                 && !fam.param_defs.is_empty()
                 && varied
+                && room
+                && family
             {
                 return (seed, e, id);
             }

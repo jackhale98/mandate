@@ -29,9 +29,10 @@ const ZONING: &str = "arc.zoning";
 /// A small world whose home town has housing as its strongest worry from
 /// the start (measured on 2026-11-25 with the base pack; the grader's seed
 /// 2 until audit fixes 4 and 7, 2026-12-02: the elections moved; seed 9 is the first that holds every zoning test;
-/// since housing by neighbourhood, 2026-12-02, the towns moved and seed 22 is the first that does): the
+/// since housing by neighbourhood, 2026-12-02, the towns moved and seed 22 is the first that does;
+/// since industries 2, 2026-12-03, several works a town moved them again and seed 2 is): the
 /// arc is raised in the first turns.
-const ZONING_SEED: u64 = 22;
+const ZONING_SEED: u64 = 2;
 
 /// Turns enough for any path of the fight.
 const TURNS: u32 = 80;

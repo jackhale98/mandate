@@ -281,6 +281,23 @@ fn the_director_shifts_when_never_whether() {
             }
         }
         let (x, y) = (&on.state().narrative.hidden, &off.state().narrative.hidden);
+        // The two worlds are the same until the first fact the director
+        // timed differently comes out in one of them; after that a later
+        // fact's chance can differ for reasons of its own (a journalist
+        // busy with that story in one world, free in the other: seed 7
+        // since industries 2). Fates are compared for facts before then.
+        let diverged = x
+            .iter()
+            .filter_map(|h| {
+                let g = y.iter().find(|g| g.id == h.id)?;
+                (g.discoverable_on != h.discoverable_on).then(|| {
+                    [g.discoverable_on, h.discoverable_on]
+                        .into_iter()
+                        .flatten()
+                        .min()
+                })?
+            })
+            .min();
         for h in x {
             if let Some(d) = h.discoverable_on {
                 assert!(
@@ -292,6 +309,9 @@ fn the_director_shifts_when_never_whether() {
                 continue;
             };
             if g.date != h.date || g.kind != h.kind || g.subject != h.subject {
+                continue;
+            }
+            if diverged.is_some_and(|d| h.date >= d) {
                 continue;
             }
             compared += 1;

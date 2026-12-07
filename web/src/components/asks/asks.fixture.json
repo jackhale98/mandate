@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 13,
+      "id": 15,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -18,7 +18,7 @@
         "days": "7",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Mags Northby",
+        "player": "Hugo Ibarrafield",
         "town": "Vellenbridge"
       },
       "asker": {
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 14,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -157,7 +157,7 @@
         "days": "25",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Mags Northby",
+        "player": "Hugo Ibarrafield",
         "town": "Vellenbridge"
       },
       "asker": {
@@ -267,7 +267,7 @@
   ],
   "asks_recent": [
     {
-      "id": 11,
+      "id": 13,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -284,7 +284,7 @@
         "days": "20",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Mags Northby",
+        "player": "Hugo Ibarrafield",
         "town": "Vellenbridge"
       },
       "asker": {
@@ -394,9 +394,9 @@
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "5",
+          "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -436,6 +436,52 @@
         ]
       },
       {
+        "template": "promise.no_tax_rise",
+        "answer": null,
+        "concern": "concern.taxes",
+        "title_key": "promise-no-tax-rise",
+        "detail_key": "promise-no-tax-rise-detail",
+        "need_key": "promise-no-tax-rise-need",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
+          "history": "none",
+          "number": "1",
+          "office_key": "talk-office-mayor",
+          "player": "Hugo Ibarrafield",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-budget-year",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
+      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -448,9 +494,9 @@
           "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
-          "number": "5",
+          "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-days",
@@ -494,9 +540,9 @@
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "5",
+          "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -534,23 +580,23 @@
     "voters": {
       "type": "constituency",
       "name_key": "ask-constituency",
-      "number": 5
+      "number": 1
     },
     "voters_args": {
       "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
       "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
-      "number": "5",
+      "number": "1",
       "office_key": "talk-office-mayor",
-      "player": "Mags Northby",
+      "player": "Hugo Ibarrafield",
       "town": "Vellenbridge"
     }
   },
   "asks": {
     "open": [
       {
-        "id": 13,
+        "id": 15,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -567,7 +613,7 @@
           "days": "7",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "asker": {
@@ -689,7 +735,7 @@
         ]
       },
       {
-        "id": 12,
+        "id": 14,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -706,7 +752,7 @@
           "days": "25",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "asker": {
@@ -816,7 +862,7 @@
     ],
     "recent": [
       {
-        "id": 11,
+        "id": 13,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -833,7 +879,7 @@
           "days": "20",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Mags Northby",
+          "player": "Hugo Ibarrafield",
           "town": "Vellenbridge"
         },
         "asker": {
@@ -929,13 +975,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 11,
+      "offered": 13,
       "accepted": 0,
-      "declined": 11,
-      "lapsed": 11,
+      "declined": 12,
+      "lapsed": 12,
       "kept": 0,
       "broken": 0,
-      "void": 0,
+      "void": 1,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

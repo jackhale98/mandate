@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1041,
-      "level": "detailed",
-      "name": "Oona Harrow",
-      "role_key": "occupation-diner_owner",
+      "id": 1223,
+      "level": "heard",
+      "name": "Selma Rookley",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -436,7 +436,7 @@
                   "official_role_key": "role-mayor",
                   "organiser": "Sana Vargawell",
                   "organiser_role_key": "occupation-shopkeeper",
-                  "player": "Selma Rookley",
+                  "player": "Oona Harrow",
                   "town": "Halobridge"
                 },
                 "key": "dilemma-flood-money"
@@ -713,7 +713,7 @@
               "title": {
                 "args": {
                   "above": "Loreshire",
-                  "away": "374",
+                  "away": "375",
                   "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
@@ -730,7 +730,7 @@
                   "organiser": "Sana Vargawell",
                   "organiser_role_key": "occupation-shopkeeper",
                   "place": "Halobridge",
-                  "player": "Selma Rookley",
+                  "player": "Oona Harrow",
                   "repaired": "0",
                   "town": "Halobridge",
                   "weeks": "1",

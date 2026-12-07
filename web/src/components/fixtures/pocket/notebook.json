@@ -298,12 +298,12 @@
     },
     {
       "args": {
-        "rival": "Oona Harrow",
+        "rival": "Selma Rookley",
         "town": "Halobridge"
       },
       "lead": {
         "args": {
-          "rival": "Oona Harrow",
+          "rival": "Selma Rookley",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office",
           "town": "Halobridge"
@@ -1991,8 +1991,8 @@
         {
           "args": {
             "cares_key": "issue-law_and_order",
-            "name": "Oona Harrow",
-            "role_key": "occupation-diner_owner"
+            "name": "Bettina Yarrow",
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -2038,14 +2038,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1041,
+            "person": 1219,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Bettina Yarrow",
+            "name": "Enzo Ashson",
             "role_key": "occupation-nurse"
           },
           "as_of": null,
@@ -2068,14 +2068,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1216,
+            "person": 1220,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Enzo Ashson",
+            "name": "Ilka Kemp",
             "role_key": "occupation-clergy"
           },
           "as_of": null,
@@ -2110,16 +2110,16 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1217,
+            "person": 1221,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Ilka Kemp",
-            "role_key": "occupation-clergy"
+            "cares_key": "issue-tax_tolerance",
+            "name": "Tariq Vaneley",
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -2165,15 +2165,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1218,
+            "person": 1222,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Tariq Vaneley",
-            "role_key": "occupation-shopkeeper"
+            "name": "Selma Rookley",
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -2195,7 +2195,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1219,
+            "person": 1223,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2237,7 +2237,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1418,
+            "person": 1421,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2292,7 +2292,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1419,
+            "person": 1422,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2329,7 +2329,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1420,
+            "person": 1423,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2371,7 +2371,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1421,
+            "person": 1424,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2454,7 +2454,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1422,
+            "person": 1425,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2486,7 +2486,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1423,
+            "person": 1426,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2528,7 +2528,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1424,
+            "person": 1427,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2583,7 +2583,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1425,
+            "person": 1428,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2613,7 +2613,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1426,
+            "person": 1429,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2655,7 +2655,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1427,
+            "person": 1430,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2710,7 +2710,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1428,
+            "person": 1431,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2740,7 +2740,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1716,
+            "person": 1722,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2782,7 +2782,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1717,
+            "person": 1723,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2837,7 +2837,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1718,
+            "person": 1724,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2867,7 +2867,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1719,
+            "person": 1725,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2909,7 +2909,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1720,
+            "person": 1726,
             "type": "person"
           },
           "title_key": "notebook-person"

@@ -464,24 +464,32 @@ pub fn drift(env: &mut EnvironmentState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             1.4,
         );
         e.storm_multiplier = clamp(e.storm_multiplier + t.storminess / 12.0, 0.5, 3.0);
-        let (mut resource_jobs, mut industry) = (0.0, 0.0);
+        // Each stock is drawn down by the jobs of the industries that name
+        // it (DEC-110 I8): the pits and wells take the minerals, the crews
+        // the timber, the boats the fish.
+        let (mut stock_jobs, mut industry) = ([0.0; 3], 0.0);
         for m in &reg.municipalities {
             if let Some(me) = econ.munis.get(m.index()) {
                 let extraction = me.jobs_with(r.content, SectorDriver::Extraction);
-                resource_jobs += extraction;
+                for (a, b) in stock_jobs
+                    .iter_mut()
+                    .zip(crate::economy::industries::stock_jobs(me, r.content))
+                {
+                    *a += b;
+                }
                 industry += me.jobs_with(r.content, SectorDriver::Industrial) + extraction;
             }
         }
+        let [mineral_jobs, timber_jobs, fish_jobs] = stock_jobs;
         let scale = 1.0 / 60_000.0;
-        e.mineral_stock = clamp(e.mineral_stock - resource_jobs * scale * 0.002, 0.0, 1.0);
+        e.mineral_stock = clamp(e.mineral_stock - mineral_jobs * scale * 0.002, 0.0, 1.0);
         e.timber_stock = clamp(
-            e.timber_stock + 0.002 - resource_jobs * scale * 0.0015,
+            e.timber_stock + 0.002 - timber_jobs * scale * 0.0015,
             0.0,
             1.0,
         );
         e.fish_stock = clamp(
-            e.fish_stock + 0.004 * e.fish_stock * (1.0 - e.fish_stock)
-                - resource_jobs * scale * 0.0005,
+            e.fish_stock + 0.004 * e.fish_stock * (1.0 - e.fish_stock) - fish_jobs * scale * 0.0005,
             0.05,
             1.0,
         );

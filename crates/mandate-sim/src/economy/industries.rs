@@ -234,6 +234,40 @@ fn has_flag(world: &World, m: usize, f: SiteFlag) -> bool {
     }
 }
 
+/// The jobs in a town that draw on each regional stock (`[mineral, timber,
+/// fish]`, DEC-110 §2, I8): an industry draws on the stock its exposure
+/// names, and nothing else, so a quarry town leaves the fish alone. An
+/// extraction sector with no industries (content that does not split it)
+/// draws on all three, as every extraction job did before industries.
+pub fn stock_jobs(mu: &MuniEcon, content: &ContentBundle) -> [f64; 3] {
+    let mut out = [0.0; 3];
+    for x in &mu.industries {
+        let Some(s) = content
+            .industries
+            .get(x.k as usize)
+            .and_then(|d| d.exposure.stock.as_ref())
+        else {
+            continue;
+        };
+        let i = match s.of {
+            ResourceStock::Mineral => 0,
+            ResourceStock::Timber => 1,
+            ResourceStock::Fish => 2,
+        };
+        out[i] += x.jobs.pmax(0.0);
+    }
+    for (k, _) in content.sectors_with(SectorDriver::Extraction) {
+        if content.is_split(k) {
+            continue;
+        }
+        let jobs = mu.sectors.get(k).map_or(0.0, |s| s.jobs.pmax(0.0));
+        for o in out.iter_mut() {
+            *o += jobs;
+        }
+    }
+    out
+}
+
 /// A town's gateways (DEC-110): its open places of a kind the content
 /// marks as one, where trade passes.
 pub fn gateways(

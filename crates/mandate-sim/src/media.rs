@@ -1283,7 +1283,20 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
     for e in out.events.iter().filter(|e| e.id.0 > m.last_event) {
         last = last.max(e.id.0);
         match &e.kind {
+            // A named plant's notice, reprieve and opening are news in its
+            // town beside its closure (DEC-110): the paper prints the
+            // event's own headline (`headline-plant-*`), with the plant's
+            // name parts as arguments.
             EventKind::PlantClosure {
+                municipality: x, ..
+            }
+            | EventKind::PlantThreatened {
+                municipality: x, ..
+            }
+            | EventKind::PlantReprieved {
+                municipality: x, ..
+            }
+            | EventKind::PlantOpened {
                 municipality: x, ..
             }
             | EventKind::Disaster {
@@ -1863,6 +1876,9 @@ pub fn audit_story(state: &State, s: &Story) -> Vec<String> {
         }
         StorySource::Town { event } => match state.events.get(*event).map(|e| &e.kind) {
             Some(EventKind::PlantClosure { municipality, .. })
+            | Some(EventKind::PlantThreatened { municipality, .. })
+            | Some(EventKind::PlantReprieved { municipality, .. })
+            | Some(EventKind::PlantOpened { municipality, .. })
             | Some(EventKind::Disaster { municipality, .. })
             | Some(EventKind::PolicyEnacted { municipality, .. })
             | Some(EventKind::PolicyFailed { municipality, .. })

@@ -1418,6 +1418,25 @@ pub struct IndustryParams {
     /// draws each month that gathers toward it; the rest grows the unnamed
     /// firms at once, so a town's recovery does not wait for the works.
     pub pool_share: f64,
+    /// A named plant that closed is felt in the jobs worries of its own
+    /// district (whole) and the districts next door (half) for this many
+    /// months (I8); 0 turns it off.
+    #[serde(default = "default_worry_months")]
+    pub worry_months: u16,
+    /// Named plants a new world's town holds, [least, most] by settlement
+    /// class (rural, town, city, metro): worldgen adds works places until
+    /// the town has its keyed number, or no industry is big enough for
+    /// another (I2).
+    #[serde(default = "default_plants_per_town")]
+    pub plants_per_town: [[u8; 2]; 4],
+}
+
+fn default_plants_per_town() -> [[u8; 2]; 4] {
+    [[0, 1], [1, 2], [2, 4], [3, 6]]
+}
+
+fn default_worry_months() -> u16 {
+    36
 }
 
 impl Default for IndustryParams {
@@ -1454,6 +1473,8 @@ impl Default for IndustryParams {
             works_words: Vec::new(),
             new_plant_margin: 0.05,
             pool_share: 0.5,
+            worry_months: default_worry_months(),
+            plants_per_town: default_plants_per_town(),
         }
     }
 }

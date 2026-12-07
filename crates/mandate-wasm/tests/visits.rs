@@ -327,7 +327,11 @@ fn named_people_work_at_these_places_and_routines_bring_them_there() {
             found.push((*p, s));
         }
         let mut met: std::collections::BTreeSet<_> = Default::default();
-        for _ in 0..6 {
+        // Twelve turns: a business leader who is also the town's broker
+        // keeps the broker's rounds and spends market days at the market
+        // (seed 1's, since industries 2 moved the world, is first at the
+        // business association on turn 11; six turns were enough before).
+        for _ in 0..12 {
             for used in [0u8, 1] {
                 e.setup(|s| s.player.as_mut().unwrap().slots_used = used);
                 let now = Now::of(e.state(), &c);
