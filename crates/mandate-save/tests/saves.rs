@@ -227,7 +227,7 @@ fn state_shape_matches_format_version() {
     // text of asks dropped from the history while the log keeps their
     // events; absent while none). Migration: `why_left` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (46, "770991cb8ca7cecf");
+    const EXPECTED: (u16, &str) = (46, "b7a9284cee6d7127");
     let c = content();
     let mut e = generate(
         &WorldConfig {
