@@ -162,7 +162,8 @@ fn the_npc_ai_names_the_opening_its_wants_call_for() {
         "{scored:?}"
     );
     // Taking it applies the same preview.
-    let taken = e.setup(|s| broker::npc_take(s, &c, npc, at, o));
+    let mut taken = false;
+    e.setup(|s| taken = broker::npc_take(s, &c, npc, at, o));
     assert!(taken);
     assert!(broker::preview_by(e.state(), &c, me, o, b, at).is_none());
 }
@@ -337,17 +338,24 @@ fn the_broker_spreads_rumours_about_those_they_oppose() {
         leak.actors
             .contains(&mandate_sim::narrative::Actor::Person { id: me })
     );
-    // Not again while that one spreads.
-    let rumours = st.media.rumours.iter().filter(|u| u.about == npc).count();
-    e.apply(Command::EndTurn).unwrap();
-    let again = e
-        .state()
-        .media
-        .rumours
-        .iter()
-        .filter(|u| u.about == npc)
-        .count();
-    assert!(again <= rumours.max(1));
+    // Not again while one about them is still spreading.
+    let at = Jurisdiction::town(home(&e));
+    e.setup(|s| {
+        if !s.media.rumours.iter().any(|u| u.about == npc) {
+            // The first came out as a scandal: spread a rumour now.
+            broker::rumour_turn(s, &loud, at, 1.0);
+        }
+        for u in s.media.rumours.iter_mut().filter(|u| u.about == npc) {
+            u.weeks = 0;
+            u.corrected = None;
+        }
+    });
+    let count = |e: &Engine| e.state().media.rumours.iter().filter(|u| u.about == npc).count();
+    let before = count(&e);
+    if before > 0 {
+        e.setup(|s| broker::rumour_turn(s, &loud, at, 1.0));
+        assert_eq!(count(&e), before);
+    }
 }
 
 /// NPC turns that take the openings and the broker's moves replay exactly,
@@ -407,7 +415,7 @@ fn holders(e: &Engine) -> Vec<(String, String)> {
     v
 }
 
-/// The probe for the acceptance figures (report only): 16 standard worlds,
+/// The probe for the acceptance figures (report only): 16 small worlds (as the bots),
 /// the player idle for `MANDATE_PROBE_TURNS` turns (default 100, about four
 /// years). Counts what NPCs and brokers did, and how far who holds what
 /// differs from the same seeds with these mechanisms off.
@@ -428,7 +436,7 @@ fn probe() {
     for seed in 1..=16u64 {
         let play = |content: &Arc<ContentBundle>| {
             let mut e =
-                generate(&WorldConfig::new(seed, WorldSize::Standard), content.clone()).unwrap();
+                generate(&WorldConfig::new(seed, WorldSize::Small), content.clone()).unwrap();
             let start = holders(&e);
             let first = e.state().events.next_id();
             for _ in 0..turns {

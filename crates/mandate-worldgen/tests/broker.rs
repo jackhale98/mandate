@@ -155,7 +155,11 @@ fn the_broker_leans_on_bills_in_their_interest_and_not_on_others() {
         .named
         .as_deref()
         .unwrap();
-    let influence = c.occupation(&occ.occupation).unwrap().influence;
+    // The organisation's influence, with the standing the broker has won
+    // or lost (DEC-096 §4).
+    let influence = (c.occupation(&occ.occupation).unwrap().influence
+        + town::standing(&st.politics, b))
+    .pmax(0.0);
     assert!((pull.pull - c.characters.broker.vote_pull * influence).abs() < 1e-12);
     let with = leans(inside, Some(pull));
     let without = leans(inside, None);
