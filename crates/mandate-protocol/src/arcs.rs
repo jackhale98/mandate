@@ -34,6 +34,7 @@ use crate::views::{DateView, EventView, event_view};
 use mandate_content::Condition;
 use mandate_content::arcs::{ArcBeat, ArcDef, BeatKind};
 use mandate_content::visits::VisitTime;
+use mandate_core::CollectBTree;
 use mandate_core::SimDate;
 use mandate_core::StableSort;
 use mandate_sim::Engine;
@@ -354,7 +355,7 @@ pub(crate) fn text_args(
     facts: Vec<(String, String)>,
 ) -> BTreeMap<String, String> {
     let st = engine.state();
-    let mut args: BTreeMap<String, String> = facts.into_iter().collect();
+    let mut args: BTreeMap<String, String> = facts.into_iter().collect_map();
     args.insert("place".into(), cast::jurisdiction_name(&st.world, at));
     for (role, name) in cast::names(&st.politics, &st.world, c) {
         args.insert(role, name);

@@ -22,6 +22,7 @@ pub mod transport;
 
 use grid::{Grid, HeapItem, cell_dist};
 use mandate_content::ContentBundle;
+use mandate_core::CollectBTree;
 use mandate_core::StableSort;
 use mandate_core::hash::StableHash;
 use mandate_core::{ENGINE_VERSION, RngStreams, SimDate, SimRng, Stream};
@@ -242,7 +243,7 @@ pub fn generate_world(
         })
         .collect();
     let mut sites = settle::choose_sites(rng, &scores, d.w, country_cells, d.municipalities);
-    let score_of: BTreeMap<usize, f64> = scores.iter().copied().collect();
+    let score_of: BTreeMap<usize, f64> = scores.iter().copied().collect_map();
     sites.stable_sort_by(|a, b| score_of[b].pcmp(&score_of[a]).then(a.cmp(b)));
     let pops = settle::populations(rng, sites.len(), total_pop);
     let n_m = sites.len();

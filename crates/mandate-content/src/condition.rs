@@ -33,6 +33,7 @@ use crate::policy_family::SlotKind;
 use crate::routines::DayPart;
 use crate::types::{ContentKey, HazardKey, Indicator, Power, SectorDriver, TierKey};
 use crate::validate::Issue;
+use mandate_core::CollectBTree;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -1268,7 +1269,7 @@ impl Condition {
     /// (a retold story brings its headline's own).
     pub fn provides(&self) -> Option<BTreeSet<String>> {
         use Condition as C;
-        let set = |xs: &[&str]| Some(xs.iter().map(|x| x.to_string()).collect());
+        let set = |xs: &[&str]| Some(xs.iter().map(|x| x.to_string()).collect_set());
         match self {
             C::Crisis { .. } => set(&["crisis_key"]),
             C::Concern { .. } => set(&["concern_key", "concern_talk_key"]),

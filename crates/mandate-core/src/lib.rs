@@ -1,6 +1,7 @@
 //! Mandate core primitives: typed IDs, calendar, money, deterministic math,
 //! RNG streams, and stable hashing. No browser or platform dependencies.
 
+pub mod collect;
 pub mod hash;
 pub mod ids;
 pub mod math;
@@ -10,6 +11,7 @@ pub mod serde_util;
 pub mod sort;
 pub mod time;
 
+pub use collect::CollectBTree;
 pub use hash::{StableHash, stable_hash_json};
 pub use ids::IdAllocator;
 pub use money::Money;

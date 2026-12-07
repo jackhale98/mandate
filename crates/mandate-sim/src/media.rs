@@ -33,6 +33,7 @@ use crate::world::{MunicipalityId, PlaceId};
 use mandate_content::{
     ContentBundle, ContentKey, Discoverer, Gravity, HiddenSpec, OutletScope, ScandalResponseKind,
 };
+use mandate_core::CollectBTree;
 use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
@@ -833,7 +834,7 @@ pub fn weekly(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         m.stories.drain(..drop);
     }
     // Hidden facts trimmed from the narrative no longer need remembering.
-    let live: BTreeSet<u32> = r.narrative().hidden.iter().map(|h| h.id).collect();
+    let live: BTreeSet<u32> = r.narrative().hidden.iter().map(|h| h.id).collect_set();
     m.discovered.retain(|id| live.contains(id));
 }
 

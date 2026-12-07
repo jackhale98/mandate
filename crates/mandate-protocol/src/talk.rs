@@ -28,6 +28,7 @@ use crate::places::{LocationView, RouteView, location_view};
 use crate::views::DateView;
 use mandate_content::conversation::{AboutKind, TalkMechanic};
 use mandate_content::{ContentBundle, TierKey};
+use mandate_core::CollectBTree;
 use mandate_core::StableSort;
 use mandate_sim::characters::{self, CharacterId, ambient};
 use mandate_sim::commands::EngineError;
@@ -951,7 +952,7 @@ fn exchange_view_of(engine: &Engine, e: &Exchange) -> Option<ExchangeView> {
         .as_ref()
         .map(|a| about_label(engine, a))
         .unwrap_or((None, None));
-    let mut outcome_args: BTreeMap<String, String> = e.outcome_args.iter().cloned().collect();
+    let mut outcome_args: BTreeMap<String, String> = e.outcome_args.iter().cloned().collect_map();
     outcome_args.insert("name".into(), speaker.name.clone());
     let outcome_key = match (&e.outcome, e.repeat) {
         (Some(k), _) => k.clone(),

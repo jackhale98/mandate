@@ -1,6 +1,7 @@
 //! Contiguous, population-balanced partitioning of a unit graph into `k`
 //! districts (worldgen step 10). Used for wards and legislative districts.
 
+use mandate_core::CollectBTree;
 use mandate_core::StableSort;
 use std::collections::{BTreeSet, VecDeque};
 
@@ -19,8 +20,12 @@ pub fn partition(inp: &PartitionInput<'_>, k: usize) -> Vec<usize> {
         return Vec::new();
     }
     let k = k.clamp(1, n);
-    let pos: std::collections::BTreeMap<usize, usize> =
-        inp.units.iter().enumerate().map(|(i, u)| (*u, i)).collect();
+    let pos: std::collections::BTreeMap<usize, usize> = inp
+        .units
+        .iter()
+        .enumerate()
+        .map(|(i, u)| (*u, i))
+        .collect_map();
     let adj: Vec<Vec<usize>> = inp
         .units
         .iter()
@@ -72,7 +77,7 @@ pub fn partition(inp: &PartitionInput<'_>, k: usize) -> Vec<usize> {
                 .filter(|&i| assign[i] == d)
                 .flat_map(|i| adj[i].iter().copied())
                 .filter(|&j| assign[j] == usize::MAX)
-                .collect();
+                .collect_set();
             if let Some(&take) = frontier.iter().min_by_key(|&&j| (pop[j], j)) {
                 assign[take] = d;
                 totals[d] += pop[take];

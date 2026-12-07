@@ -28,6 +28,7 @@ use crate::post::{JurisdictionDto, PostDto, jurisdiction_dto, post_dto};
 use crate::views::DateView;
 use mandate_content::policy_family::{PolicyFamilyDef, PriceDef};
 use mandate_content::{ContentBundle, ParamDef, PostKey};
+use mandate_core::CollectBTree;
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{Level, PolicyRef, Subject};
 use mandate_sim::policy::PolicyInstance;
@@ -754,7 +755,7 @@ pub fn family_preview(
     let budget = mandate_sim::finance::treasury(&st.finance, inst.at)
         .map(|t| t.budget_total().units() as f64)
         .unwrap_or(0.0);
-    let given: BTreeMap<String, f64> = params.iter().map(|p| (p.id.clone(), p.value)).collect();
+    let given: BTreeMap<String, f64> = params.iter().map(|p| (p.id.clone(), p.value)).collect_map();
     let mut chosen: BTreeMap<String, String> = BTreeMap::new();
     for a in &f.axes {
         let id = choices

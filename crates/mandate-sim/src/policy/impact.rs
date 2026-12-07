@@ -30,6 +30,7 @@ use mandate_content::{
     AttributionParams, ClassKey, ContentBundle, HazardKey, ImpactBasis, ImpactOutcome, ImpactTable,
     MechanismDef, SideEffectDef,
 };
+use mandate_core::CollectBTree;
 use mandate_core::SimDate;
 use mandate_core::StableSort;
 use mandate_core::math::{clamp, sqrt};
@@ -302,7 +303,7 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         .hoods(r.world)
         .into_iter()
         .map(|h| (h as u32, pop.hood_total(h) as f64))
-        .collect();
+        .collect_map();
     let by_sector = |f: &dyn Fn(&crate::economy::SectorState) -> f64| -> BTreeMap<String, f64> {
         econ.sector_keys
             .iter()

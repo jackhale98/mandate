@@ -8,6 +8,7 @@
 //! Sampling helpers are implemented here (not via `rand` distributions) so a
 //! dependency upgrade can never silently change simulation outcomes.
 
+use crate::CollectBTree;
 use crate::hash::{derive_seed, derive_u64};
 use rand_chacha::ChaCha12Rng;
 use rand_core::{Rng, SeedableRng};
@@ -217,7 +218,7 @@ impl RngStreams {
                     SimRng::from_seed_bytes(derive_seed(world_seed, s.tag())),
                 )
             })
-            .collect();
+            .collect_map();
         RngStreams {
             world_seed,
             streams,
@@ -240,7 +241,10 @@ impl RngStreams {
     }
 
     pub fn states(&self) -> BTreeMap<Stream, RngState> {
-        self.streams.iter().map(|(k, v)| (*k, v.state())).collect()
+        self.streams
+            .iter()
+            .map(|(k, v)| (*k, v.state()))
+            .collect_map()
     }
 
     pub fn from_states(world_seed: u64, states: &BTreeMap<Stream, RngState>) -> Option<Self> {

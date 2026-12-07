@@ -5,6 +5,7 @@
 use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_support, gate_ward_support};
 use crate::views::DateView;
 use mandate_content::{ParamDef, TierKey};
+use mandate_core::CollectBTree;
 use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
@@ -689,7 +690,6 @@ fn whip_reasons(
     t: &mandate_content::PolicyTemplate,
     broker: Option<mandate_sim::characters::town::BrokerPull>,
 ) -> Vec<ReasonView> {
-    use std::collections::BTreeMap;
     let st = engine.state();
     let content = engine.content();
     let mut out = Vec::new();
@@ -699,7 +699,7 @@ fn whip_reasons(
             args: args
                 .iter()
                 .map(|(k, v)| (k.to_string(), v.clone()))
-                .collect::<BTreeMap<_, _>>(),
+                .collect_map(),
         })
     };
     if let Some(w) = settled_word(st, m, p) {
@@ -1124,7 +1124,7 @@ pub fn policy_preview(
     let t = content.policies.get(template)?;
     let m = mandate_sim::player::home(st)?;
     let given: std::collections::BTreeMap<String, f64> =
-        params.iter().map(|p| (p.id.clone(), p.value)).collect();
+        params.iter().map(|p| (p.id.clone(), p.value)).collect_map();
     let probe = mandate_sim::policy::probe(t, m.0, &given);
     let residents = st.population.municipality_total(&st.world, m) as f64;
     let price = st.economy.national.price_level;
