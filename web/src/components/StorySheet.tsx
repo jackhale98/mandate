@@ -50,7 +50,8 @@ export function StorySheet() {
                   <h4 className="sub">
                     {/* Each arc reopens its sheet (A3), running or ended; one the player knows nothing of opens nothing. */}
                     <button type="button" className="link-btn" onClick={() => void openArc(s.arc)} data-testid="story-open-arc">
-                      {tr.t(s.title_key)}
+                      {/* The title names what its stages name (the works of "the brook below { $plant }"). */}
+                      {tr.event(s.title_key, Object.assign({}, ...s.stages.map((e) => e.args), s.args))}
                     </button>
                   </h4>
                   <ol className="events small">

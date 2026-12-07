@@ -128,6 +128,13 @@ fn a_summary_keeps_its_disasters_and_closures() {
         .map(|t| t.target)
         .expect("a point to skip to");
     let mut run = mandate_sim::skip::start(&st, &content, target).unwrap();
+    // An item from before the events were kept (a skip saved at v45): it
+    // has none, and those after line up all the same.
+    let old = mandate_sim::skip::SummaryItem::Disaster {
+        hazard: "storm".into(),
+    };
+    mandate_sim::skip::push(&mut run, old);
+    assert!(run.events.is_empty());
     // A flood and a closure at home, recorded as the systems record them.
     let date = st.calendar.date;
     let flood = st.events.record(
@@ -154,16 +161,7 @@ fn a_summary_keeps_its_disasters_and_closures() {
         Cause::Exogenous(Shock::WorldEconomy),
     );
     mandate_sim::skip::observe(&mut run, &st);
-    let kept: Vec<_> = run
-        .items
-        .iter()
-        .filter_map(|i| match i {
-            mandate_sim::skip::SummaryItem::Disaster { event, .. }
-            | mandate_sim::skip::SummaryItem::PlantClosure { event, .. } => *event,
-            _ => None,
-        })
-        .collect();
-    assert_eq!(kept, vec![flood, closure]);
+    assert_eq!(run.events, vec![flood.0, closure.0]);
     // Saved with the summary, and named by its line.
     let summary =
         mandate_sim::skip::finish(run, &st, &content, mandate_sim::skip::SkipStop::Reached);
@@ -175,8 +173,11 @@ fn a_summary_keeps_its_disasters_and_closures() {
     st.act.last_skip = Some(summary);
     let e = Engine::from_state(st, content).unwrap();
     let s = skip_summary_view(&e).unwrap();
-    let line = |key: &str| s.items.iter().find(|l| l.text_key == key).unwrap();
+    let line = |key: &str| s.items.iter().rfind(|l| l.text_key == key).unwrap();
     assert_eq!(line("skip-item-disaster").event, Some(flood.0));
+    let first = s.items.iter().find(|l| l.text_key == "skip-item-disaster");
+    assert_eq!(first.unwrap().args.get("hazard").unwrap(), "storm");
+    assert_eq!(first.unwrap().event, None);
     assert_eq!(line("skip-item-plant-closure").event, Some(closure.0));
     assert_eq!(
         why_view(&e, flood.0, None).unwrap().chain[0].kind,
@@ -188,12 +189,21 @@ fn a_summary_keeps_its_disasters_and_closures() {
     );
     // A summary saved before the field was kept still loads; its lines
     // name no event.
-    let old = r#"{"type":"disaster","hazard":"flood"}"#;
-    let item: mandate_sim::skip::SummaryItem = serde_json::from_str(old).unwrap();
-    assert!(matches!(
-        item,
-        mandate_sim::skip::SummaryItem::Disaster { event: None, .. }
-    ));
+    let mut old: serde_json::Value = serde_json::from_str(&json).unwrap();
+    old.as_object_mut().unwrap().remove("events").unwrap();
+    let old: mandate_sim::skip::SkipSummary = serde_json::from_value(old).unwrap();
+    assert!(old.events.is_empty());
+    let mut st = e.state().clone();
+    st.act.last_skip = Some(old);
+    let e = Engine::from_state(st, e.content_arc()).unwrap();
+    let s = skip_summary_view(&e).unwrap();
+    assert!(
+        s.items
+            .iter()
+            .all(|l| !l.text_key.starts_with("skip-item-disaster")
+                && !l.text_key.starts_with("skip-item-plant-closure")
+                || l.event.is_none())
+    );
 }
 
 /// A real skip through an election: the line of the player's race names
@@ -340,18 +350,23 @@ fn an_old_ask_still_explains_itself() {
     }
     assert!(checked >= 10, "{checked} old ask events checked");
     let st = e.state();
-    // Bounded by the log: every ask kept as text still has an event there.
+    // Bounded by the log: the first ask kept as text opened no earlier
+    // than its oldest event, and the newest still has an event there.
     assert!(!st.asks.past.is_empty());
     assert!(st.asks.past.len() <= mandate_sim::asks::PAST_KEPT);
+    let oldest = st.events.iter().next().map(|ev| ev.date).unwrap();
+    assert!(st.asks.past[0].opened >= oldest, "an ask outlived the log");
     for p in &st.asks.past {
         assert!(st.asks.get(p.id).is_none());
-        assert!(
-            st.events.iter().any(|ev| ask_of(&ev.kind) == Some(p.id.0)),
-            "ask {} is kept with no event in the log",
-            p.id.0
-        );
     }
-    assert!(st.asks.past.windows(2).all(|w| w[0].id < w[1].id));
+    let last = st.asks.past.last().unwrap();
+    assert!(
+        st.events
+            .iter()
+            .any(|ev| ask_of(&ev.kind) == Some(last.id.0)),
+        "ask {} is kept with no event in the log",
+        last.id.0
+    );
 }
 
 /// At least one ask seen named someone or somewhere (its text takes

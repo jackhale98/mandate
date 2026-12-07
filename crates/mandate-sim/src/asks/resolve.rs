@@ -535,44 +535,30 @@ pub(crate) fn template_effects(
 }
 
 /// Keep `history` resolved asks (and every open one), oldest dropped first.
-/// A dropped ask is kept as its text ([`super::PastAsk`]) while the log
-/// keeps any of its events (M6 note 24): pruned here, when one is dropped,
-/// by the log's own retention, and at most [`super::PAST_KEPT`].
+/// A dropped ask is kept as its text ([`super::Ask::slim`]) while the log
+/// may still hold its events (M6 note 24): one opened before the log's
+/// oldest event is let go, and at most [`super::PAST_KEPT`] are kept.
 pub(crate) fn trim(a: &mut AskState, history: usize, log: &crate::events::EventLog) {
     let resolved = a.asks.iter().filter(|x| !x.open()).count();
     if resolved <= history {
         return;
     }
     let mut drop = resolved - history;
-    let mut dropped = Vec::new();
-    a.asks.retain(|x| {
-        if drop > 0 && !x.open() {
-            drop -= 1;
-            dropped.push(super::PastAsk::of(x));
-            false
-        } else {
-            true
+    let mut i = 0;
+    while drop > 0 && i < a.asks.len() {
+        if a.asks[i].open() {
+            i += 1;
+            continue;
         }
-    });
-    for p in dropped {
-        if let Err(at) = a.past.binary_search_by_key(&p.id, |x| x.id) {
-            a.past.insert(at, p);
-        }
+        a.past.push(a.asks.remove(i).slim());
+        drop -= 1;
     }
-    // The asks the log still names.
-    use crate::events::EventKind as K;
-    let named: std::collections::BTreeSet<u32> = log
-        .iter()
-        .filter_map(|e| match &e.kind {
-            K::AskOffered { ask, .. } | K::AskAccepted { ask, .. } | K::AskResolved { ask, .. } => {
-                Some(*ask)
-            }
-            _ => None,
-        })
-        .collect();
-    a.past.retain(|p| named.contains(&p.id.0));
-    if a.past.len() > super::PAST_KEPT {
-        let over = a.past.len() - super::PAST_KEPT;
-        a.past.drain(..over);
+    let oldest = log.iter().next().map_or(SimDate(0), |e| e.date);
+    while a
+        .past
+        .first()
+        .is_some_and(|p| p.opened < oldest || a.past.len() > super::PAST_KEPT)
+    {
+        a.past.remove(0);
     }
 }

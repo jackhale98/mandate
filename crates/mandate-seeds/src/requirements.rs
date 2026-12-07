@@ -660,8 +660,7 @@ fn plant_in_trouble_listed_early(seed: u64) -> bool {
 fn chamber_decides_a_law_early(seed: u64) -> bool {
     let mut e = small(seed);
     (0..4).any(|_| {
-        end_turn(&mut e)
-            && mandate_protocol::office_view(&e).is_some_and(|o| !o.decided.is_empty())
+        end_turn(&mut e) && mandate_protocol::office_view(&e).is_some_and(|o| !o.decided.is_empty())
     })
 }
 

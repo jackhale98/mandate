@@ -426,17 +426,21 @@ fn args_of(engine: &Engine, a: &Ask) -> BTreeMap<String, String> {
 /// Fluent arguments for the outcome of an ask's own command (the toast):
 /// the ask's, under the outcome's own.
 /// An ask no longer among those kept reads from what the asks domain keeps
-/// of its text while the log keeps its events (M6 note 24).
+/// of its text while the log keeps its events (M6 note 24); the days left
+/// mean nothing then.
 pub fn outcome_args(engine: &Engine, ask: u32, args: &mut BTreeMap<String, String>) {
     let asks = &engine.state().asks;
-    let found = match asks.get(AskId(ask)) {
-        Some(a) => args_of(engine, a),
+    let (a, past) = match asks.get(AskId(ask)) {
+        Some(a) => (a, false),
         None => match asks.past(AskId(ask)) {
-            Some(p) => crate::narrative::past_ask_args(engine, p),
+            Some(a) => (a, true),
             None => return,
         },
     };
-    for (k, v) in found {
+    for (k, v) in args_of(engine, a) {
+        if past && k == "days" {
+            continue;
+        }
         args.entry(k).or_insert(v);
     }
 }

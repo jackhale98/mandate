@@ -76,70 +76,20 @@ pub struct AskState {
     /// Whole-career counts (the history above is bounded).
     #[serde(default)]
     pub tally: AskTally,
-    /// Asks dropped from `asks` whose events the log still keeps, oldest
-    /// first: only what their text names (M6 note 24), so a "Why?" on an
-    /// old ask still reads in full. Pruned with the log's own retention
-    /// (an ask none of whose events it keeps is dropped), at most
-    /// [`PAST_KEPT`].
+    /// Asks dropped from `asks` whose events the log may still keep, in
+    /// the order dropped: only what their text names (M6 note 24,
+    /// [`Ask::slim`]), so a "Why?" on an old ask still reads in full.
+    /// Pruned with the log (the first, once opened before its oldest
+    /// event, is let go), at most [`PAST_KEPT`]. Nothing the simulation
+    /// reads.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub past: Vec<PastAsk>,
+    pub past: Vec<Ask>,
 }
 
 /// The most [`AskState::past`] holds (a backstop: the log's retention
-/// prunes it first).
-pub const PAST_KEPT: usize = 400;
-
-/// An ended ask no longer among those kept, as its text names it: who
-/// asked, the cast, how the asker's last ask ended, the needs that name a
-/// place, a concern or a fault, the promise's answer, and how it ended.
-/// Nothing the simulation reads.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PastAsk {
-    pub id: AskId,
-    pub template: ContentKey,
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub promise: bool,
-    pub asker: Asker,
-    pub cast: Vec<CastEntry>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub needs: Vec<Need>,
-    #[serde(default)]
-    pub history: History,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub answer: Option<ContentKey>,
-    pub status: AskStatus,
-}
-
-impl PastAsk {
-    /// The part of an ended ask its text reads.
-    pub fn of(a: &Ask) -> Self {
-        PastAsk {
-            id: a.id,
-            template: a.template.clone(),
-            promise: a.promise,
-            asker: a.asker,
-            cast: a.cast.clone(),
-            needs: a
-                .needs
-                .iter()
-                .filter(|n| {
-                    matches!(
-                        n,
-                        Need::Visit { .. }
-                            | Need::Fixed { .. }
-                            | Need::Statement {
-                                about: StatementNeed::Concern { .. }
-                            }
-                    )
-                })
-                .cloned()
-                .collect(),
-            history: a.history,
-            answer: a.answer.clone(),
-            status: a.status.clone(),
-        }
-    }
-}
+/// prunes it first, its ended asks being kept twelve years, about 15 a
+/// year when idle; measured 134 after 14 years, 3.3 KB of a 1.1 MB save).
+pub const PAST_KEPT: usize = 240;
 
 /// Whole-career counts: offers, answers and outcomes, asks and promises.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -202,6 +152,29 @@ pub struct Ask {
 }
 
 impl Ask {
+    /// An ended ask as [`AskState::past`] keeps it: what its text names
+    /// (who asked, the cast, how the asker's last ask ended, the needs
+    /// that name a place, a concern or a fault, a promise's answer, how it
+    /// ended), the rest cleared.
+    pub fn slim(mut self) -> Ask {
+        self.needs.retain(|n| {
+            matches!(
+                n,
+                Need::Visit { .. }
+                    | Need::Fixed { .. }
+                    | Need::Statement {
+                        about: StatementNeed::Concern { .. }
+                    }
+            )
+        });
+        self.step = 0;
+        self.done = Vec::new();
+        self.race = None;
+        self.tries = 0;
+        self.arc = None;
+        self
+    }
+
     pub fn open(&self) -> bool {
         matches!(self.status, AskStatus::Offered | AskStatus::Accepted { .. })
     }
@@ -533,11 +506,8 @@ impl AskState {
     }
 
     /// An ask dropped from those kept, while the log keeps its events.
-    pub fn past(&self, id: AskId) -> Option<&PastAsk> {
-        self.past
-            .binary_search_by_key(&id, |p| p.id)
-            .ok()
-            .and_then(|i| self.past.get(i))
+    pub fn past(&self, id: AskId) -> Option<&Ask> {
+        self.past.iter().find(|a| a.id == id)
     }
 
     pub(crate) fn get_mut(&mut self, id: AskId) -> Option<&mut Ask> {

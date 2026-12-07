@@ -548,46 +548,54 @@ pub const DECIDED_KEPT: usize = 6;
 
 /// The home body's recent votes on bills, newest first (the log's
 /// `policy_enacted` and `policy_failed` at home, while it keeps them).
-fn decided_lately(engine: &Engine, town: MunicipalityId) -> Vec<DecidedBillView> {
+fn decided_lately(
+    engine: &Engine,
+    town: MunicipalityId,
+    bills: &[BillView],
+) -> Vec<DecidedBillView> {
     use mandate_sim::events::EventKind as K;
     let st = engine.state();
-    let since = mandate_core::SimDate(st.calendar.date.0.saturating_sub(DECIDED_DAYS));
-    st.events
-        .iter()
-        .rev()
-        .take_while(|e| e.date >= since)
-        .filter_map(|e| {
-            let (bill, outcome, yes, no) = match &e.kind {
-                K::PolicyEnacted {
-                    policy,
-                    municipality,
-                    yes,
-                    no,
-                    ..
-                } if *municipality == town.0 => (*policy, "enacted", *yes, *no),
-                K::PolicyFailed {
-                    policy,
-                    municipality,
-                    vetoed,
-                    yes,
-                    no,
-                } if *municipality == town.0 => {
-                    let o = if *vetoed { "vetoed" } else { "defeated" };
-                    (*policy, o, *yes, *no)
-                }
-                _ => return None,
-            };
-            Some(DecidedBillView {
+    let since = st.calendar.date.0.saturating_sub(DECIDED_DAYS);
+    let mut out = Vec::new();
+    for e in st.events.iter().rev() {
+        if e.date.0 < since || out.len() == DECIDED_KEPT {
+            break;
+        }
+        let (bill, outcome, yes, no, at) = match &e.kind {
+            K::PolicyEnacted {
+                policy,
+                municipality,
+                yes,
+                no,
+                ..
+            } => (*policy, "enacted", *yes, *no, *municipality),
+            K::PolicyFailed {
+                policy,
+                municipality,
+                vetoed,
+                yes,
+                no,
+            } => {
+                let o = if *vetoed { "vetoed" } else { "defeated" };
+                (*policy, o, *yes, *no, *municipality)
+            }
+            _ => continue,
+        };
+        if at != town.0 || !bills.iter().any(|b| b.id == bill) {
+            continue;
+        }
+        if let Some(event) = crate::why::askable(&st.events, e.id) {
+            out.push(DecidedBillView {
                 bill,
                 outcome: outcome.into(),
                 yes,
                 no,
                 date: DateView::of(e.date),
-                event: crate::why::askable(&st.events, e.id)?,
-            })
-        })
-        .take(DECIDED_KEPT)
-        .collect()
+                event,
+            });
+        }
+    }
+    out
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -1410,10 +1418,7 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
         },
         catalog,
         proposals: crate::proposals::proposals(engine),
-        decided: decided_lately(engine, m)
-            .into_iter()
-            .filter(|d| bills.iter().any(|b| b.id == d.bill))
-            .collect(),
+        decided: decided_lately(engine, m, &bills),
         bills,
         bodies,
         mayor: executive.clone(),
