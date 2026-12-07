@@ -804,6 +804,8 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
         | C::Housing { .. }
         | C::Investment { .. }
         | C::WorksOpened { .. }
+        | C::Union { .. }
+        | C::Heatwave { .. }
         | C::Club { .. } => {
             let mut a = condition::Args::new();
             let unbounded = match c {
@@ -845,6 +847,18 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                     min_share: None,
                     max_share: None,
                     ground: *ground,
+                },
+                C::Union { slot, .. } => C::Union {
+                    slot: slot.clone(),
+                    min: None,
+                    max: None,
+                },
+                // The spell as it stands, whatever phase or care was asked.
+                C::Heatwave { slot, .. } => C::Heatwave {
+                    slot: slot.clone(),
+                    phase: Vec::new(),
+                    min_care: None,
+                    max_care: None,
                 },
                 C::BodySupport { power, opinion, .. } => C::BodySupport {
                     power: *power,
@@ -897,6 +911,7 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 slot: slot.clone(),
                 status: Vec::new(),
                 closes_within_days: None,
+                strained: None,
             };
             if condition::holds(cx, &any, &mut a) {
                 for k in ["stem", "jobs", "closes_day", "closes_year"] {

@@ -1,5 +1,5 @@
 {
-  "arc": 3,
+  "arc": 4,
   "beat": "showdown.debate",
   "phase": "under_way",
   "layout": "crowd",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -31,7 +31,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -50,7 +50,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -65,7 +65,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -99,7 +99,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -116,7 +116,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "21",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -131,7 +131,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Norton",
+    "ward": "Foundryside",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -166,12 +166,12 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 20
   },
-  "days_left": 15,
+  "days_left": 12,
   "other": {
     "id": 759,
     "ambient_slot": null,
@@ -296,7 +296,7 @@
     "by": "other",
     "source": "thin_record",
     "text": {
-      "key": "exchange-debate-prompt-thin_record-2",
+      "key": "exchange-debate-prompt-thin_record-3",
       "args": {
         "ally": "Kalinda Kemp",
         "ally_cast": "yes",
@@ -308,7 +308,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -322,9 +322,9 @@
         "rival": "Rolf Wareer",
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
-        "size": "86",
+        "size": "88",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Foundryside",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -335,24 +335,24 @@
     "bites": [
       {
         "group": "hood.100.c0",
-        "lo": -19,
-        "hi": -19,
+        "lo": -20,
+        "hi": -20,
         "exact": true,
         "lo_steps": -2,
         "hi_steps": -2
       },
       {
         "group": "hood.100.c1",
-        "lo": -19,
-        "hi": -19,
+        "lo": -20,
+        "hi": -20,
         "exact": true,
         "lo_steps": -2,
         "hi_steps": -2
       },
       {
         "group": "hood.100.c2",
-        "lo": -19,
-        "hi": -19,
+        "lo": -20,
+        "hi": -20,
         "exact": true,
         "lo_steps": -2,
         "hi_steps": -2
@@ -376,7 +376,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "group": "Foundrytown",
@@ -392,7 +392,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "talk-concern-young-leaving",
@@ -411,8 +411,8 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -16,
-          "hi": -16,
+          "lo": -17,
+          "hi": -17,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -427,8 +427,8 @@
         },
         {
           "group": "hood.100.c2",
-          "lo": -16,
-          "hi": -16,
+          "lo": -17,
+          "hi": -17,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -438,16 +438,16 @@
       "tags": [
         {
           "group": "hood.100.c0",
-          "lo": -16,
-          "hi": -16,
+          "lo": -17,
+          "hi": -17,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -16,
-          "hi": -16,
+          "lo": -17,
+          "hi": -17,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -481,7 +481,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -497,7 +497,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -517,7 +517,7 @@
         {
           "group": "hood.100.c0",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -525,7 +525,7 @@
         {
           "group": "hood.100.c1",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -533,7 +533,7 @@
         {
           "group": "hood.100.c2",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -544,7 +544,7 @@
         {
           "group": "hood.100.c0",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -552,7 +552,7 @@
         {
           "group": "hood.100.c1",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -560,7 +560,7 @@
         {
           "group": "hood.100.c2",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -580,7 +580,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "21",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -597,7 +597,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Foundryside",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -623,7 +623,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -639,7 +639,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -659,7 +659,7 @@
         {
           "group": "hood.100.c0",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -667,7 +667,7 @@
         {
           "group": "hood.100.c1",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -675,7 +675,7 @@
         {
           "group": "hood.100.c2",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -686,7 +686,7 @@
         {
           "group": "hood.100.c0",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -694,7 +694,7 @@
         {
           "group": "hood.100.c1",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -702,7 +702,7 @@
         {
           "group": "hood.100.c2",
           "lo": -12,
-          "hi": -3,
+          "hi": -4,
           "exact": false,
           "lo_steps": -2,
           "hi_steps": -1
@@ -722,7 +722,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "21",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -739,7 +739,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Foundryside",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -765,7 +765,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -780,7 +780,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -859,7 +859,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "21",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -874,7 +874,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Foundryside",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -893,7 +893,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "21",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -909,7 +909,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Norton",
+            "ward": "Foundryside",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -935,7 +935,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -950,7 +950,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -965,24 +965,24 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -992,24 +992,24 @@
       "tags": [
         {
           "group": "hood.100.c0",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c1",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
         },
         {
           "group": "hood.100.c2",
-          "lo": -15,
-          "hi": -15,
+          "lo": -16,
+          "hi": -16,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -1035,7 +1035,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -1050,7 +1050,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Foundryside",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"

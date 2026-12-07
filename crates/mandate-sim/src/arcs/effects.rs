@@ -306,6 +306,39 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     out.requests.push(Effect::PlaceOpen { kind, neighborhood });
                 }
             }
+            // A walkout at the works at a place role (the economy applies
+            // it as the month turns), and a claim paid there.
+            ArcEffect::Stoppage { place, months } => {
+                if let Some(super::ArcActor::Place { id }) = run.actor(place)
+                    && let Some(p) = crate::economy::plants::at_place(r.economy(), id)
+                    && p.is_open()
+                {
+                    out.requests.push(Effect::Stoppage {
+                        plant: p.id.0,
+                        months: *months,
+                    });
+                }
+            }
+            ArcEffect::PayRise { place, share } => {
+                if let Some(super::ArcActor::Place { id }) = run.actor(place)
+                    && let Some(p) = crate::economy::plants::at_place(r.economy(), id)
+                    && p.is_open()
+                {
+                    out.requests.push(Effect::PayRise {
+                        plant: p.id.0,
+                        share: *share,
+                    });
+                }
+            }
+            // Care against the spell of heat in the run's town.
+            ArcEffect::Cooling { share } => {
+                if let Some(m) = run.at.municipality() {
+                    out.requests.push(Effect::HeatCare {
+                        municipality: m.0,
+                        share: *share,
+                    });
+                }
+            }
             // Not yet (`mandate_content::arcs::not_yet`): never raised.
             ArcEffect::GovApproval { .. } | ArcEffect::PlaceState { .. } => {}
         }
@@ -363,7 +396,11 @@ fn still_away(v: &View<'_>, area: Area) -> Vec<Effect> {
 pub fn monthly(e: &Effect) -> bool {
     matches!(
         e,
-        Effect::Displacement { .. } | Effect::PlantRelief { .. } | Effect::Investment { .. }
+        Effect::Displacement { .. }
+            | Effect::PlantRelief { .. }
+            | Effect::Investment { .. }
+            | Effect::Stoppage { .. }
+            | Effect::PayRise { .. }
     )
 }
 
@@ -411,6 +448,19 @@ pub fn apply_now(
             } => {
                 state.events.note_effect(&cause);
                 crate::finance::vote_budget(&mut state.finance, at, category, factor);
+            }
+            Effect::HeatCare {
+                municipality,
+                share,
+            } => {
+                state.events.note_effect(&cause);
+                crate::environment::give_care(
+                    &mut state.environment,
+                    content,
+                    state.calendar.date,
+                    municipality,
+                    share,
+                );
             }
             Effect::Awareness {
                 scope,

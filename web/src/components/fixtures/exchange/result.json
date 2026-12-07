@@ -1,5 +1,5 @@
 {
-  "arc": 3,
+  "arc": 4,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -31,7 +31,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -50,7 +50,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -65,7 +65,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -99,7 +99,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Norton",
+      "ward": "Foundryside",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -116,7 +116,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "21",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -131,7 +131,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Norton",
+    "ward": "Foundryside",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -166,12 +166,12 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 20
   },
-  "days_left": 15,
+  "days_left": 12,
   "other": {
     "id": 759,
     "ambient_slot": null,
@@ -287,8 +287,8 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-2",
-      "said_key": "exchange-debate-say-promise-2",
+      "prompt_key": "exchange-debate-prompt-thin_record-3",
+      "said_key": "exchange-debate-say-promise-1",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
@@ -311,12 +311,12 @@
           "points": -4
         }
       ],
-      "event": 3243
+      "event": 3279
     },
     {
       "round": 2,
-      "prompt_key": "exchange-debate-prompt-top_worry-3",
-      "said_key": "exchange-debate-say-heard-2",
+      "prompt_key": "exchange-debate-prompt-top_worry-2",
+      "said_key": "exchange-debate-say-heard-1",
       "option": "heard:hood.100.c2",
       "kind": "heard",
       "reply_key": null,
@@ -339,12 +339,12 @@
           "points": 2
         }
       ],
-      "event": 3245
+      "event": 3281
     },
     {
       "round": 3,
       "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-pass-2",
+      "said_key": "exchange-debate-say-pass-1",
       "option": "pass",
       "kind": "pass",
       "reply_key": null,
@@ -367,7 +367,7 @@
           "points": -4
         }
       ],
-      "event": 3246
+      "event": 3282
     }
   ],
   "result": {
@@ -386,7 +386,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -401,7 +401,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Foundryside",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -420,7 +420,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -435,7 +435,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Norton",
+        "ward": "Foundryside",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -487,7 +487,7 @@
           "key": "exchange-lean-even"
         },
         "steps": -1,
-        "points": -6,
+        "points": -7,
         "moved_key": "exchange-moved-against"
       }
     ],
@@ -515,6 +515,6 @@
         }
       }
     ],
-    "event": 3247
+    "event": 3283
   }
 }

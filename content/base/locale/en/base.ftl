@@ -268,6 +268,7 @@ hazard-wildfire = Wildfire
 hazard-storm = A storm
 hazard-earthquake = An earthquake
 hazard-subsidence = A sinkhole
+hazard-heatwave = A heatwave
 
 event-history-began = Recorded history begins in { $year }.
 event-global-recession = A global recession begins (demand down { $depth }%).
@@ -278,6 +279,7 @@ event-plant-closure = { $sector } layoffs in { $town }: { $jobs } jobs lost.
 event-rate-rise = The central bank raises rates to { $rate }%.
 event-rate-cut = The central bank cuts rates to { $rate }%.
 event-disaster = { $hazard } strikes { $town } (severity { $severity }%).
+event-heat-forecast = Heat is forecast for { $town }: { $days } days from { $day } { $month }.
 event-budget-surplus = The { $year } national budget closed in surplus. Debt is { $debt }% of output.
 event-budget-deficit = The { $year } national budget closed in deficit. Debt is { $debt }% of output.
 progress-history = Living through twenty years of history…

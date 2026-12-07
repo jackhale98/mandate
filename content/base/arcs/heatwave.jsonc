@@ -1,0 +1,198 @@
+// The heatwave (STAGED_ARCS §8 item 6): a spell of heat is forecast, with
+// no rubble and a clock in days. The cost falls on the oldest residents,
+// most of all those who live alone, and on the clinic. The levers are
+// small and close at hand: open a hall as a cool room, find out who lives
+// alone, get people to knock on their doors.
+//
+// Raised by the environment: a spell of heat forecast for the town
+// (`heatwave`, the environment's `heat`: a keyed monthly draw in summer,
+// likelier as the region warms and where the land is dry), never by a
+// calendar. The run is told where the largest share of adults are 65 and
+// over (`oldest`).
+//
+// Transitions read; beats write. The edges read the spell (`heatwave`:
+// forecast, on, over; the care given against it) and the run's marks.
+// What the player can push on is real: every hall opened and every round
+// of doors knocked is care against the spell (`cooling`, the environment
+// applies it), and as the spell ends the environment counts its toll among
+// the town's 65s and over, less the care given and more where the clinic
+// and the schools fall short (the population takes it). The exits read the
+// care the town gave, so the same play spares more in one town than
+// another.
+//
+// Roles bind through live state and powers (DEC-098): the district with
+// the most old people, a hall near it (a community centre, the union hall,
+// else the town hall), a nurse or a doctor there (ally), someone who would
+// organise the knocking (optional), and whoever proposes the budget
+// (opponent, optional: the hall open nights is the town's money).
+//
+// Marks: `hall` (the hall opened as a cool room), `list` (the nurse said
+// who lives alone), `rounds` (the volunteers knock on doors), `walked`
+// (the player went round with them), `nights` (the hall open through the
+// nights at the town's cost), `clinic` (left to the clinic), `warned` (the
+// nurse went to the paper).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.heatwave", "title_key": "arc-heatwave", "kind": "hazard", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the heat, its halls and its old people are a town's.
+      "tiers": ["local"], "cooldown_days": 300,
+      "raise": [ { "type": "heatwave", "phase": ["forecast"] } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "oldest" } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["community_centre", "union_hall", "town_hall"], "near": "hood" } },
+        { "id": "nurse", "cast": { "type": "occupation", "near": "hood", "occupations": ["occupation.nurse", "occupation.gp"] } },
+        { "id": "volunteer", "optional": true, "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.organiser", "occupation.clergy", "occupation.retiree", "occupation.resident"] } },
+        { "id": "official", "optional": true, "cast": { "type": "post", "power": "propose_budget" } },
+      ],
+      "facts": [ { "type": "heatwave" } ],
+      "sides": { "ally": "nurse", "opponent": "official" },
+      "heat": { "start": 0.3, "floor": { "indicator": "old_age_share", "scale": 2.0 } },
+      "answers": ["family.clinic_hours"],
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "picture": { "role": "hall", "caption_key": "pitch-heatwave-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-heatwave", "standfirst_key": "pitch-heatwave-standfirst" },
+      "stages": [
+        // The forecast: the heat comes in days. Everything that helps is
+        // small and has to be done before it does.
+        { "id": "forecast", "key": "arc-heatwave-forecast", "rise": 0.04, "clock": { "days": [5, 8] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-heatwave-forecast" },
+            { "id": "talk", "type": "heard", "line": "overheard.heatwave.forecast" },
+            // The hall opened as a cool room: chairs, water, the blinds down.
+            { "id": "hall", "type": "visit", "at": "hall", "time": "half", "sets": "hall", "relief": 0.05,
+              "verb_key": "visit-arc-heatwave-hall", "outcome_key": "outcome-arc-heatwave-hall",
+              "effects": [
+                { "type": "cooling", "share": 0.25 },
+                { "type": "opinion", "role": "nurse", "delta": 4 },
+                { "type": "awareness", "area": "hood", "delta": 0.04 } ] },
+            // Who lives alone: the clinic knows.
+            { "id": "list", "type": "talk", "with": "nurse", "sets": "list",
+              "effects": [ { "type": "opinion", "role": "nurse", "delta": 2 } ],
+              "choice": { "label_key": "talk-arc-heatwave-list", "say_key": "talk-arc-heatwave-list-say",
+                "replies": [ { "key": "talk-arc-heatwave-list-yes", "agrees": true } ] } },
+            // Someone to knock on those doors, once the list is out.
+            { "id": "rounds", "type": "talk", "with": "volunteer",
+              "choice": { "label_key": "talk-arc-heatwave-rounds", "say_key": "talk-arc-heatwave-rounds-say",
+                "replies": [
+                  { "key": "talk-arc-heatwave-rounds-yes", "agrees": true, "sets": "rounds",
+                    "when": [ { "type": "arc_mark", "mark": "list" } ],
+                    "effects": [
+                      { "type": "cooling", "share": 0.2 },
+                      { "type": "opinion", "role": "volunteer", "delta": 3 } ] },
+                  { "key": "talk-arc-heatwave-rounds-no" } ] } },
+            // With no hall open, the nurse goes to the paper.
+            { "id": "warned", "type": "move", "actor": "nurse", "weight": 0.5, "sets": "warned",
+              "line_key": "skip-item-arc-heatwave-warned",
+              "when": [ { "type": "arc_days", "min": 5 }, { "type": "arc_mark", "mark": "hall", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          // A few days out, ready or not. A town with the hall open and the
+          // doors being knocked has the question put to it sooner.
+          "next": [
+            { "to": "heat", "when": [ { "type": "arc_mark", "mark": "hall" }, { "type": "arc_mark", "mark": "rounds" } ], "after_days": 3 },
+            { "to": "heat", "when": [ { "type": "heatwave", "phase": ["on", "over"] } ] },
+            { "to": "heat", "clock_within_days": 0 } ] },
+
+        // The turn: the heat is close, then on. Whether the hall stays open
+        // through the nights, at the town's cost, or the clinic is left to
+        // cope.
+        { "id": "heat", "key": "arc-heatwave-heat", "climax": true, "rise": 0.05, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "nights", "type": "decision", "dilemma": "dilemma.heatwave_nights", "weight": "climax",
+              "on": {
+                "nights": { "sets": "nights", "heat": -0.15, "effects": [
+                  { "type": "cooling", "share": 0.2 },
+                  { "type": "budget", "factor": 1.01, "category": "social" } ] },
+                "clinic": { "sets": "clinic", "heat": 0.05 },
+                "lapse": { "heat": 0.1 } } },
+            // A round of the doors with the volunteers, in the heat.
+            { "id": "walk", "type": "visit", "at": "hood", "time": "half", "sets": "walked", "relief": 0.05,
+              "verb_key": "visit-arc-heatwave-walk", "outcome_key": "outcome-arc-heatwave-walk",
+              "effects": [
+                { "type": "cooling", "share": 0.1 },
+                { "type": "opinion", "role": "volunteer", "delta": 4 },
+                { "type": "awareness", "area": "hood", "delta": 0.06 } ] },
+            { "id": "hall", "type": "visit", "at": "hall", "time": "half", "sets": "hall", "relief": 0.05,
+              "when": [ { "type": "arc_mark", "mark": "hall", "is": false } ],
+              "verb_key": "visit-arc-heatwave-hall", "outcome_key": "outcome-arc-heatwave-hall",
+              "effects": [
+                { "type": "cooling", "share": 0.15 },
+                { "type": "opinion", "role": "nurse", "delta": 4 },
+                { "type": "awareness", "area": "hood", "delta": 0.04 } ] },
+          ],
+          // As the heat breaks the toll is counted: the exits read the
+          // care the town gave against it.
+          "next": [
+            { "to": "spared", "when": [ { "type": "heatwave", "phase": ["over"], "min_care": 0.5 },
+                { "type": "arc_mark", "mark": "nights" } ] },
+            { "to": "eased", "when": [ { "type": "heatwave", "phase": ["over"], "min_care": 0.2 } ] },
+            { "to": "toll", "when": [ { "type": "heatwave", "phase": ["over"] } ] },
+            { "to": "toll", "clock_within_days": 0 } ] },
+
+        // The hall stayed open through the nights and the doors were
+        // knocked: the heat took few of those it could have.
+        { "id": "spared", "key": "arc-heatwave-spared",
+          "exit": { "headline_key": "headline-arc-heatwave-spared", "legacy_key": "legacy-arc-heatwave-spared", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02 },
+            { "type": "record", "delta": 0.03 },
+            { "type": "opinion", "role": "nurse", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "volunteer", "delta": 4 },
+            { "type": "opinion", "role": "official", "delta": -2 } ] } },
+        // Something was done, not all of it: the clinic carried the rest.
+        { "id": "eased", "key": "arc-heatwave-eased",
+          "exit": { "headline_key": "headline-arc-heatwave-eased", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "type": "opinion", "role": "nurse", "delta": 2 },
+            // Seen knocking on doors in the heat: the district noticed.
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "clinic" } ], "type": "opinion", "role": "nurse", "delta": -4 } ] } },
+        // Nothing was opened and nobody knocked: the heat took its toll.
+        { "id": "toll", "key": "arc-heatwave-toll",
+          "exit": { "headline_key": "headline-arc-heatwave-toll", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.03 },
+            { "type": "record", "delta": -0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "warned" } ], "type": "awareness", "area": "hood", "delta": -0.04 },
+            { "unless": [ { "type": "arc_mark", "mark": "hall" } ], "type": "opinion", "role": "nurse", "delta": -8, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  // Whether the hall stays open through the nights.
+  "dilemmas": [
+    {
+      "id": "dilemma.heatwave_nights", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-heatwave-nights", "situation_key": "dilemma-heatwave-nights-situation",
+      "roles": [
+        { "id": "nurse", "cast": { "type": "occupation", "occupations": ["occupation.nurse", "occupation.gp"] } },
+      ],
+      "deadline_days": 14, "cooldown_days": 0, "scene": "scene.heatwave_nights",
+      "options": [
+        { "id": "nights", "label_key": "dilemma-heatwave-nights-nights", "aftermath_key": "dilemma-heatwave-nights-nights-after",
+          "effects": [
+            { "type": "opinion", "role": "nurse", "delta": 8, "memory": "stood_with_me" },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "clinic", "label_key": "dilemma-heatwave-nights-clinic", "aftermath_key": "dilemma-heatwave-nights-clinic-after",
+          "effects": [
+            { "type": "opinion", "role": "nurse", "delta": -4 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-heatwave-nights-lapse", "aftermath_key": "dilemma-heatwave-nights-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "nurse", "delta": -6, "memory": "ignored_me" },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.heatwave_nights", "place": { "type": "workplace", "role": "nurse", "fallback": "clinic" },
+      "beats": [ { "speaker": "nurse", "line": "scene-heatwave-nights-nurse" } ] },
+  ],
+
+  // Heard in the district while the heat is coming or on.
+  "overheard": [
+    { "id": "overheard.heatwave.forecast", "key": "heard-heatwave-forecast", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.heatwave", "stages": ["forecast", "heat"], "here": "hood" } ] },
+  ],
+}

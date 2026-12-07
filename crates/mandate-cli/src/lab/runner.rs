@@ -645,6 +645,7 @@ impl Game {
                     "wildfire" => HazardKind::Wildfire,
                     "earthquake" => HazardKind::Earthquake,
                     "subsidence" => HazardKind::Subsidence,
+                    "heatwave" => HazardKind::Heatwave,
                     h => return Err(format!("unknown hazard `{h}`")),
                 };
                 let max = content.director.chance.hazard_max_defer_days;

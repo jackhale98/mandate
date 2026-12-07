@@ -32,9 +32,10 @@ const SEED: u64 = 2;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
 /// towns; 27 until arc reach, 2026-12-02, read the shortage in the tightest
-/// neighbourhood and moved the drafts; seed 2, the first of seeds 1 to 80
-/// that does now).
-const DEVELOPER_SEED: u64 = 2;
+/// neighbourhood and moved the drafts; 2 until arcs batch 4, 2026-12-03,
+/// whose strike takes a place in most drafts; seed 10, the first of seeds 1
+/// to 80 that does now).
+const DEVELOPER_SEED: u64 = 10;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

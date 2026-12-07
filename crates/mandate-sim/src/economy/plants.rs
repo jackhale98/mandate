@@ -1187,6 +1187,79 @@ pub(super) fn relieve(plants: &mut [Plant], plant: u32, relief: f64, months: u16
     }
 }
 
+/// A works stops for `months` (a walkout, `Effect::Stoppage`): its
+/// industry in its town loses the works' share of its capacity while it
+/// lasts, as a disruption (lost output, which the closure rule does not
+/// read as a fall in demand). Nothing for a works that has shut.
+pub(super) fn stoppage(econ: &mut EconomyState, content: &ContentBundle, plant: u32, months: u16) {
+    let Some(pl) = econ.plants.get(plant as usize).filter(|p| p.is_open()) else {
+        return;
+    };
+    let (m, cap, industry) = (pl.municipality.index(), pl.capacity, pl.industry.clone());
+    let (Some(def), Some(k)) = (
+        content.industry(&industry),
+        content.industry_index(&industry),
+    ) else {
+        return;
+    };
+    let Some(sector) = content.sectors.get(def.sector_index).map(|s| s.id.clone()) else {
+        return;
+    };
+    let Some(mu) = econ.munis.get_mut(m) else {
+        return;
+    };
+    // Against its industry here, or its whole sector where the sector is
+    // not split into industries in this town.
+    let whole = mu
+        .industries
+        .iter()
+        .find(|x| x.k as usize == k)
+        .map(|x| x.capacity)
+        .or_else(|| mu.sectors.get(def.sector_index).map(|s| s.capacity))
+        .unwrap_or(0.0);
+    if whole <= 0.0 || months == 0 {
+        return;
+    }
+    mu.shocks.push(super::ActiveShock {
+        sector,
+        factor: 1.0 - (cap / whole).clamp(0.0, 0.9),
+        months_left: months.min(12),
+        industry: Some(industry),
+        demand: false,
+    });
+}
+
+/// The pay at a works rises by `share` (a claim paid, `Effect::PayRise`):
+/// its industry's wage in its town (its sector's where the sector is not
+/// split here). The market carries it on from there, as it does any wage.
+pub(super) fn pay_rise(econ: &mut EconomyState, content: &ContentBundle, plant: u32, share: f64) {
+    let Some(pl) = econ.plants.get(plant as usize).filter(|p| p.is_open()) else {
+        return;
+    };
+    if !share.is_finite() || share <= 0.0 {
+        return;
+    }
+    let (m, industry) = (pl.municipality.index(), pl.industry.clone());
+    let (Some(def), Some(k)) = (
+        content.industry(&industry),
+        content.industry_index(&industry),
+    ) else {
+        return;
+    };
+    let Some(mu) = econ.munis.get_mut(m) else {
+        return;
+    };
+    let up = 1.0 + share.pmin(0.3);
+    match mu.industries.iter_mut().find(|x| x.k as usize == k) {
+        Some(st) => st.wage *= up,
+        None => {
+            if let Some(s) = mu.sectors.get_mut(def.sector_index) {
+                s.wage *= up;
+            }
+        }
+    }
+}
+
 // --- Whole numbers and facts -----------------------------------------------------------
 
 /// A plant's whole jobs on a town's sheet.

@@ -1013,3 +1013,138 @@ talk-arc-streets-answer-no = "Every district wants its streets done. It waits it
 skip-item-arc-streets-paper = { $organiser } took the petition about { $hood } to the paper. Nobody in charge had come to look.
 
 legacy-arc-streets-funded = Found money for the streets of { $hood } when its people asked.
+
+## The strike (arc.strike): pay at a town's works has fallen behind prices,
+## and the members put in a claim. `$plant` is the works (never opening a
+## sentence), `$jobs` its jobs, `$steward` the members' steward, `$manager`
+## its manager, `$hall` where the members meet; `$official` (whoever draws
+## up the budget) is optional (`$official_cast`).
+arc-strike = the pay claim at { $plant }
+arc-strike-claim = Pay at { $plant } has not kept up with prices this year. { $steward } has put in a claim for the members; { $manager } says the firm cannot meet it.
+arc-strike-walkout = The members at { $plant } have walked out, and the works stands idle. { $steward } is on the gate. { $manager } says nothing moves until they are back.
+arc-strike-table = { $steward } and { $manager } have agreed to sit down. { $official_cast ->
+        [yes] { $official }, who draws up the budget, wants to know whether there is public money for a deal.
+       *[no] Both want to know whether there is public money for a deal.
+    }
+arc-strike-settled = The members at { $plant } are back on half their claim. Public money helps the firm pay it.
+arc-strike-won = The members at { $plant } are back with their claim paid in full. { $manager } says the firm will find the money somewhere.
+arc-strike-broken = The members at { $plant } are back at work with nothing. The claim is where it started.
+
+headline-arc-strike-claim = Pay claim at { $plant } as prices outrun wages
+headline-arc-strike-walkout = Walkout at { $plant }: the works stands idle
+headline-arc-strike-settled = Deal at { $plant }: half the claim, with public money to help
+headline-arc-strike-won = Members at { $plant } win their claim in full
+headline-arc-strike-broken = Pay claim at { $plant } ends with nothing gained
+
+heard-strike-claim = "Everything's gone up but the wage. The shop's dearer every week, and the payslip says what it said last year."
+
+visit-arc-strike-meeting = Go to the members' meeting
+outcome-arc-strike-meeting = You sat at the back of the members' meeting at { $hall }. { $steward } read out the claim, and the room went quiet when someone pointed you out.
+
+talk-arc-strike-claim = Ask what the members want
+talk-arc-strike-claim-say = "What are the members asking for?"
+talk-arc-strike-claim-yes = "Pay that keeps up with what things cost. Prices went up and the wage didn't. That's the whole claim."
+
+talk-arc-strike-books = Ask what the firm can pay
+talk-arc-strike-books-say = "What can { $plant } actually pay?"
+talk-arc-strike-books-tight = "Orders are down. If I pay the whole claim, I cut hours by the summer. Half, with some help, I could do."
+talk-arc-strike-books-yes = "Something. Not the whole claim, not this year, and not with a picket on the gate."
+talk-arc-strike-books-no = "That's between me and the union. Go and hear them out first."
+
+visit-arc-strike-picket = Stand on the picket line
+outcome-arc-strike-picket = You stood with the pickets at the gate of { $plant }. { $steward } shook your hand where the office windows could see it.
+
+skip-item-arc-strike-ballot = { $steward } called a ballot at { $plant }. Nobody had sat the two sides down together.
+
+legacy-arc-strike-settled = Brought both sides at { $plant } to a deal, with public money on the table.
+legacy-arc-strike-won = Backed the members at { $plant } until their claim was paid in full.
+
+scene-strike-offer-steward = "Prices went up and the wage stood still. We're not asking for the moon. We're asking whose side you're on."
+
+dilemma-strike-offer = the pay claim at the works
+dilemma-strike-offer-situation = Pay at the works has fallen behind prices. { $steward } ({ $steward_role }) wants the claim met in full. { $manager } ({ $manager_role }) says the firm can pay half, and only with help.
+dilemma-strike-offer-meet = Put public money in for a deal at half the claim
+dilemma-strike-offer-meet-after = You offered public money for a deal at half the claim. { $steward } will put it to the members. { $manager } called it a start.
+dilemma-strike-offer-claim = Back the claim in full
+dilemma-strike-offer-claim-after = You backed the claim in full. { $steward } was pleased. { $manager } asked where the money comes from.
+dilemma-strike-offer-firm = Back the firm: it cannot pay
+dilemma-strike-offer-firm-after = You said the firm cannot pay. { $manager } thanked you, and { $steward } told the members who had said it.
+dilemma-strike-offer-lapse = Leave it to the two of them
+dilemma-strike-offer-lapse-after = You left it to the two of them. { $steward } noticed who stayed away.
+
+pitch-strike = Pay at { $plant } falls behind prices
+pitch-strike-standfirst = { $jobs } people work at { $plant }, and their pay has not kept up this year. { $steward } has put in a claim; { $manager } says the firm cannot meet it.
+pitch-strike-picture = At the gate of { $plant }
+
+## The heatwave (arc.heatwave): a spell of heat is forecast. Its cost falls
+## on the oldest residents. `$hood` is where most of them live, `$hall` a
+## hall near it, `$nurse` a nurse or doctor there; `$volunteer` and
+## `$official` (whoever draws up the budget) are optional (`$volunteer_cast`,
+## `$official_cast`). The spell: `$heat_day` and `$heat_month` (when it
+## begins), `$heat_days`, `$heat_old` (the town's 65s and over) and, once it
+## has broken, `$heat_deaths`.
+arc-heatwave = the heat in { $hood }
+arc-heatwave-forecast = { $heat_days } days of heat are forecast from { $heat_day } { $heat_month }. { $heat_old } people in { $place } are 65 or over, and { $hood } has more of them than anywhere. { $nurse } wants the ones who live alone found before it comes.
+arc-heatwave-heat = The heat runs from { $heat_day } { $heat_month } for { $heat_days } days. { $nurse } wants { $hall } open through the nights. { $official_cast ->
+        [yes] { $official }, who draws up the budget, has not said who pays.
+       *[no] Nobody has said who pays.
+    }
+arc-heatwave-spared = The heat has broken. { $hall } stayed open through the nights, and the doors in { $hood } were knocked. { $heat_deaths ->
+        [0] Nobody died of it.
+        [one] One person died of it, fewer than it could have taken.
+       *[other] { $heat_deaths } people died of it, fewer than it could have taken.
+    }
+arc-heatwave-eased = The heat has broken. Some doors in { $hood } were knocked, and the clinic carried the rest. { $heat_deaths ->
+        [0] Nobody died of it.
+        [one] One person died of it.
+       *[other] { $heat_deaths } people died of it.
+    }
+arc-heatwave-toll = The heat has broken. No hall was opened and nobody knocked on the doors in { $hood }. { $heat_deaths ->
+        [0] Nobody died of it, this time.
+        [one] One old person died of it, alone.
+       *[other] { $heat_deaths } old people died of it, most of them alone.
+    }
+
+headline-arc-heatwave-forecast = { $heat_days } days of heat on the way
+headline-arc-heatwave-spared = Cool room and door-knocking see { $hood } through the heat
+headline-arc-heatwave-eased = Clinic stretched as the heat breaks in { $hood }
+headline-arc-heatwave-toll = { $heat_deaths ->
+        [0] Heat breaks in { $hood }, and nobody went to check
+       *[other] Heat leaves { $heat_deaths } dead in { $place }
+    }
+
+heard-heatwave-forecast = "My mother won't open a window at night, she thinks someone'll come in. She's ninety-one. Who's going to sit with her when it's thirty-five degrees?"
+
+visit-arc-heatwave-hall = Open the hall as a cool room
+outcome-arc-heatwave-hall = You opened { $hall } as a cool room: chairs, water, the blinds down. { $nurse } put a notice in the clinic window.
+
+talk-arc-heatwave-list = Ask who lives alone
+talk-arc-heatwave-list-say = "Who in { $hood } lives on their own and won't cope with the heat?"
+talk-arc-heatwave-list-yes = "I've a list. Forty names in { $hood } alone, and half of them won't ring anyone. Someone has to knock."
+
+talk-arc-heatwave-rounds = Ask for people to knock on the doors
+talk-arc-heatwave-rounds-say = "The clinic has a list of people living alone. Can you find people to knock on their doors?"
+talk-arc-heatwave-rounds-yes = "Give me the list and I'll have the street sorted by tonight. Twice a day while it lasts."
+talk-arc-heatwave-rounds-no = "Knock on whose doors? Get the list from the clinic first."
+
+visit-arc-heatwave-walk = Go round the doors with the volunteers
+outcome-arc-heatwave-walk = You went round { $hood } in the heat, knocking. Two people needed water; one needed the clinic, and got there.
+
+skip-item-arc-heatwave-warned = { $nurse } went to the paper: the heat is days away and no hall is open.
+
+legacy-arc-heatwave-spared = Opened the halls and had the doors knocked when the heat came to { $hood }.
+
+scene-heatwave-nights-nurse = "The days we can manage. It's the nights. They won't open a window, and the house holds the heat. Keep the hall open and I'll bring them."
+
+dilemma-heatwave-nights = the hall through the nights
+dilemma-heatwave-nights-situation = The heat is close. { $nurse } ({ $nurse_role }) wants a hall open through the nights for the old people who cannot cool their homes. It needs staff, paid from public money.
+dilemma-heatwave-nights-nights = Keep the hall open through the nights, at public cost
+dilemma-heatwave-nights-nights-after = You kept the hall open through the nights. { $nurse } is bringing the first of them over tonight.
+dilemma-heatwave-nights-clinic = Leave the nights to the clinic
+dilemma-heatwave-nights-clinic-after = You left the nights to the clinic. { $nurse } said the clinic shuts at six.
+dilemma-heatwave-nights-lapse = Wait to see how hot it gets
+dilemma-heatwave-nights-lapse-after = You said you would wait and see. { $nurse } did not wait.
+
+pitch-heatwave = Heat on the way, and { $hood } is where the old live
+pitch-heatwave-standfirst = { $heat_days } days of heat from { $heat_day } { $heat_month }. { $heat_old } people in { $place } are 65 or over. { $nurse } has a list of those who live alone, and nobody to knock on their doors.
+pitch-heatwave-picture = { $hall }, the blinds down

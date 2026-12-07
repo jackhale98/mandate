@@ -72,7 +72,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v44: a story's credit for the run (the player's mark): the arc runs the
 /// player did a beat of (`ActState::hands`, absent while none), noted as
 /// the Legacy record reads each turn.
-pub const SAVE_FORMAT_VERSION: u16 = 44;
+/// v45: arcs batch 4 (the strike and the heatwave): the environment's spells
+/// of heat (`EnvironmentState::heat`, absent while none), the requests
+/// `stoppage`, `pay_rise`, `heat_care` and `heat_toll`, and the event
+/// `heat_forecast`.
+pub const SAVE_FORMAT_VERSION: u16 = 45;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -408,6 +412,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // player did a beat of are new and optional; an older save credits
         // the beats its log still keeps (the step names no version).
         (43, arc_hands),
+        // Arcs batch 4: spells of heat are new and optional; an older save
+        // has none until the next summer's roll (the step names no
+        // version).
+        (44, heat_spells),
     ];
     let mut value = value;
     let mut v = from;
@@ -1301,6 +1309,12 @@ fn hood_housing(value: serde_json::Value) -> Result<serde_json::Value, SaveError
 /// v43 → v44 (a story's credit for the run): nothing to carry;
 /// `ActState::hands` starts empty, and the beats the log keeps are read.
 fn arc_hands(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v44 → v45 (arcs batch 4): nothing to carry; a town has no spell of heat
+/// until the summer's roll forecasts one.
+fn heat_spells(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

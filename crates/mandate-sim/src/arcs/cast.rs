@@ -466,6 +466,29 @@ fn candidates(
                                     .map_or(1.0, |(s, e)| e / s);
                             ((vacancy * 1e6) as i64, (approval(r, a) * 1e6) as i64, 0, a)
                         }
+                        // The largest share of adults aged 65 and over.
+                        AreaPick::Oldest => {
+                            let pop = r.population();
+                            let (old, adults) = a
+                                .hoods(world)
+                                .iter()
+                                .filter_map(|h| pop.hoods.get(*h))
+                                .flat_map(|h| h.cohorts.iter().enumerate())
+                                .fold((0u64, 0u64), |(o, n), (ci, c)| {
+                                    let old = crate::population::age_of(ci)
+                                        == crate::population::AGE_BANDS - 1;
+                                    (
+                                        o + if old { u64::from(c.count) } else { 0 },
+                                        n + u64::from(c.count),
+                                    )
+                                });
+                            let share = if adults > 0 {
+                                old as f64 / adults as f64
+                            } else {
+                                0.0
+                            };
+                            (-(share * 1e6) as i64, (approval(r, a) * 1e6) as i64, 0, a)
+                        }
                         AreaPick::WorstKept => {
                             let (condition, open) = kept(r, a);
                             (

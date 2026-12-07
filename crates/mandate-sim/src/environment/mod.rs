@@ -51,6 +51,9 @@ pub enum HazardKind {
     /// The ground over old workings gives way (a sinkhole): keyed to a
     /// town's extraction history, not its terrain (`workings`).
     Subsidence,
+    /// A spell of heat: forecast days ahead, no damage to homes; its cost
+    /// falls on the oldest residents (`heat`).
+    Heatwave,
 }
 
 /// A hazard the director held back (DEC-033 B: timing only). It strikes at
@@ -88,6 +91,117 @@ pub struct EnvironmentState {
     /// the order asked. Not written while there are none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub repairs: Vec<RepairBoost>,
+    /// Spells of heat (STAGED_ARCS §8 item 6), at most one a town:
+    /// forecast, on, or over within [`HEAT_OVER_DAYS`], by town
+    /// (ascending). Not written while there are none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub heat: Vec<HeatSpell>,
+}
+
+/// A spell of heat in a town: forecast on `forecast`, on from `begins`
+/// until `ends`, and the care given against it (a share of its toll
+/// spared). As it ends the environment counts its toll (`deaths`) and
+/// asks the population to take it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct HeatSpell {
+    pub municipality: u32,
+    pub forecast: SimDate,
+    pub begins: SimDate,
+    pub ends: SimDate,
+    pub severity: f64,
+    /// Care given against it so far (0..`heatwave.max_care`).
+    #[serde(default)]
+    pub care: f64,
+    /// Residents aged 65 and over it killed, once it is over.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deaths: Option<u32>,
+    /// The forecast's event (what its beginning continues).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event: Option<crate::events::EventId>,
+    /// The event of its beginning (the disaster; what its toll is caused
+    /// by).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub struck: Option<crate::events::EventId>,
+}
+
+/// Where a spell of heat stands on a day.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HeatPhase {
+    Forecast,
+    On,
+    Over,
+}
+
+impl HeatSpell {
+    pub fn phase(&self, today: SimDate) -> HeatPhase {
+        if today < self.begins {
+            HeatPhase::Forecast
+        } else if today < self.ends {
+            HeatPhase::On
+        } else {
+            HeatPhase::Over
+        }
+    }
+    /// Its length in days.
+    pub fn days(&self) -> u32 {
+        self.begins.days_until(self.ends)
+    }
+}
+
+/// Days a spell of heat is kept once over (what a story reads of it).
+pub const HEAT_OVER_DAYS: u32 = 60;
+
+/// The most of a town's 65s and over one spell can take.
+pub const HEAT_MAX_TOLL: f64 = 0.05;
+
+/// A town's spell of heat, if it has one.
+pub fn heat_in(env: &EnvironmentState, municipality: u32) -> Option<&HeatSpell> {
+    env.heat
+        .binary_search_by_key(&municipality, |h| h.municipality)
+        .ok()
+        .and_then(|i| env.heat.get(i))
+}
+
+/// Care against a town's spell of heat, forecast or on (a hall opened as
+/// a cool room, people checked on): `share` more of its toll spared, up to
+/// `heatwave.max_care`. The environment's own change: the applier of
+/// `Effect::HeatCare`, and of the commands that ask for it.
+pub fn give_care(
+    env: &mut EnvironmentState,
+    content: &ContentBundle,
+    today: SimDate,
+    municipality: u32,
+    share: f64,
+) {
+    let max = content.economy.hazards.heatwave.max_care.clamp(0.0, 1.0);
+    if let Ok(i) = env
+        .heat
+        .binary_search_by_key(&municipality, |h| h.municipality)
+        && let Some(h) = env.heat.get_mut(i)
+        && h.phase(today) != HeatPhase::Over
+        && share.is_finite()
+        && share > 0.0
+    {
+        h.care = (h.care + share).pmin(max);
+    }
+}
+
+/// A town's residents aged 65 and over, where they live now.
+pub fn old_residents(
+    world: &World,
+    pop: &crate::population::PopulationState,
+    m: crate::world::MunicipalityId,
+) -> u64 {
+    let Some(mu) = world.municipalities.get(m.index()) else {
+        return 0;
+    };
+    mu.neighborhoods
+        .iter()
+        .filter_map(|h| pop.hoods.get(h.index()))
+        .flat_map(|h| h.cohorts.iter().enumerate())
+        .filter(|(ci, _)| crate::population::age_of(*ci) == crate::population::AGE_BANDS - 1)
+        .map(|(_, c)| u64::from(c.count))
+        .sum()
 }
 
 /// Damaged homes in a neighbourhood are repaired `factor` times as fast
@@ -139,18 +253,86 @@ pub fn abate(env: &mut EnvironmentState, region: usize, share: f64) {
     }
 }
 
-/// Environment domain, daily: repairs other domains asked for.
+/// Environment domain, daily: repairs and care other domains asked for;
+/// spells of heat begin and end.
 pub fn effects(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
-    for q in out.take(|e| matches!(e, Effect::Recovery { .. })) {
-        if let Effect::Recovery {
-            neighborhood,
-            factor,
-            months,
-        } = q.effect
-        {
-            boost_repairs(env, r.date, neighborhood, factor, months);
+    for q in out.take(|e| matches!(e, Effect::Recovery { .. } | Effect::HeatCare { .. })) {
+        match q.effect {
+            Effect::Recovery {
+                neighborhood,
+                factor,
+                months,
+            } => boost_repairs(env, r.date, neighborhood, factor, months),
+            Effect::HeatCare {
+                municipality,
+                share,
+            } => give_care(env, r.content, r.date, municipality, share),
+            _ => {}
         }
     }
+    heat_daily(env, r, out);
+}
+
+/// A spell of heat begins (the disaster), and as it ends its toll is
+/// counted and the population asked to take it: `heatwave.toll` × its
+/// severity × its days × (1 − the care given) × (1 + `shortfall` × the
+/// town's care shortfall) of its 65s and over. One long over is dropped.
+fn heat_daily(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    if env.heat.is_empty() {
+        return;
+    }
+    let today = r.date;
+    let p = &r.content.economy.hazards.heatwave;
+    env.heat
+        .retain(|h| h.deaths.is_none() || h.ends.add_days(HEAT_OVER_DAYS) > today);
+    let mut struck = 0;
+    for h in env.heat.iter_mut() {
+        if h.struck.is_none() && h.begins <= today {
+            let ev = out.events.record(
+                today,
+                EventKind::Disaster {
+                    municipality: h.municipality,
+                    hazard: HazardKind::Heatwave,
+                    severity_pct: (h.severity * 100.0).round() as u32,
+                },
+                Causes::from(Cause::Exogenous(Shock::Hazard)).and_event(h.event, Link::Continues),
+            );
+            if h.severity > 0.7 {
+                out.events.pin(ev);
+            }
+            h.struck = Some(ev);
+            struck += 1;
+        }
+        if h.deaths.is_none() && h.ends <= today {
+            let m = crate::world::MunicipalityId(h.municipality);
+            let old = old_residents(r.world, r.population(), m);
+            let shortfall =
+                crate::concerns::indicator(r, m.index(), mandate_content::Indicator::CareShortfall)
+                    .pmax(0.0);
+            let care = h.care.clamp(0.0, p.max_care.clamp(0.0, 1.0));
+            let share = (p.toll.pmax(0.0)
+                * h.severity
+                * f64::from(h.days())
+                * (1.0 - care)
+                * (1.0 + p.shortfall.pmax(0.0) * shortfall))
+                .clamp(0.0, HEAT_MAX_TOLL);
+            h.deaths = Some((old as f64 * share).round() as u32);
+            if share > 0.0 {
+                let cause = match h.struck {
+                    Some(ev) => Cause::caused_by(ev),
+                    None => Cause::Exogenous(Shock::Hazard),
+                };
+                out.effects.push(
+                    Effect::HeatToll {
+                        municipality: h.municipality,
+                        share,
+                    },
+                    cause,
+                );
+            }
+        }
+    }
+    env.disasters_total += struck;
 }
 
 impl EnvironmentState {
@@ -240,6 +422,7 @@ pub fn init(
         exposure: Vec::new(),
         hood_damage: Vec::new(),
         repairs: Vec::new(),
+        heat: Vec::new(),
     }
 }
 
@@ -361,7 +544,18 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
         if let Some(severity) = subsidence_roll(r, m as u32) {
             drawn.push((HazardKind::Subsidence, severity));
         }
+        let busy = heat_in(env, m as u32).is_some_and(|h| h.phase(r.date) != HeatPhase::Over);
+        if let Some(severity) = heat_roll(r, m as u32, e.temp_anomaly, busy) {
+            drawn.push((HazardKind::Heatwave, severity));
+        }
         for (kind, severity) in drawn {
+            // Heat is forecast weeks ahead, as weather is, and never held
+            // or missed (as a region's drought is not): whether a town has
+            // a spell then depends on nothing the director timed.
+            if kind == HazardKind::Heatwave {
+                strike(env, r, out, m as u32, kind, severity, &mods, None);
+                continue;
+            }
             // The director's levers (DEC-033 B) apply to the player's town:
             // a held strike waits (timing only); under a thinner profile some
             // strikes miss. Neither draws from this stream.
@@ -579,6 +773,94 @@ fn subsidence_roll(r: &Reads<'_>, m: u32) -> Option<f64> {
     k.chance(p.chance * w).then(|| k.range_f64(0.3, 1.0))
 }
 
+/// Keyed-draw tags of the heat roll and a spell's span (DEC-041).
+const KEY_HEAT: u64 = 0x5B52;
+const KEY_HEAT_SPAN: u64 = 0x5B53;
+
+/// This month's spell of heat in a town, if one is forecast: its severity.
+/// A keyed draw in the summer months, in play only (the history is as it
+/// was), at `heatwave.chance` × (1 + `warmth` × the region's warming) ×
+/// (½ + the town's dryness), and never while the town has a spell
+/// forecast or on.
+fn heat_roll(r: &Reads<'_>, m: u32, warming: f64, busy: bool) -> Option<f64> {
+    let p = &r.content.economy.hazards.heatwave;
+    let month = r.date.calendar().month;
+    if busy
+        || p.chance <= 0.0
+        || !p.months.contains(&month)
+        || r.date < play_began(r.meta, r.content)
+    {
+        return None;
+    }
+    let g = &r.world.municipalities.get(m as usize)?.geo;
+    let chance =
+        p.chance * (1.0 + p.warmth * warming).pmax(0.0) * (0.5 + g.drought.clamp(0.0, 1.0));
+    let mut k = mandate_core::rng::keyed(
+        r.meta.seed,
+        Stream::Environment,
+        &[KEY_HEAT, r.date.0 as u64, m as u64],
+    );
+    k.chance(chance).then(|| k.range_f64(0.3, 1.0))
+}
+
+/// A spell of heat is forecast for a town: its span drawn by key, the
+/// forecast recorded (`late`: the director's lever that moved its date).
+/// A town with a spell forecast or on gets no second one.
+fn forecast(
+    env: &mut EnvironmentState,
+    r: &Reads<'_>,
+    out: &mut Outs<'_>,
+    municipality: u32,
+    severity: f64,
+    late: Option<crate::events::EventId>,
+) {
+    let today = r.date;
+    if heat_in(env, municipality).is_some_and(|h| h.phase(today) != HeatPhase::Over) {
+        return;
+    }
+    let p = &r.content.economy.hazards.heatwave;
+    let mut k = mandate_core::rng::keyed(
+        r.meta.seed,
+        Stream::Environment,
+        &[KEY_HEAT_SPAN, today.0 as u64, municipality as u64],
+    );
+    let span = |k: &mut SimRng, [a, b]: [u32; 2]| {
+        let (a, b) = (a.min(b), a.max(b));
+        k.range_i64(i64::from(a), i64::from(b)).max(0) as u32
+    };
+    let lead = span(&mut k, p.lead_days).max(1);
+    let days = span(&mut k, p.days).max(1);
+    let begins = today.add_days(lead);
+    let ev = out.events.record(
+        today,
+        EventKind::HeatForecast {
+            municipality,
+            severity_pct: (severity * 100.0).round() as u32,
+            begins: begins.0,
+            days,
+        },
+        Causes::from(Cause::Exogenous(Shock::Hazard)).and_event(late, Link::Continues),
+    );
+    let spell = HeatSpell {
+        municipality,
+        forecast: today,
+        begins,
+        ends: begins.add_days(days),
+        severity,
+        care: 0.0,
+        deaths: None,
+        event: Some(ev),
+        struck: None,
+    };
+    match env
+        .heat
+        .binary_search_by_key(&municipality, |h| h.municipality)
+    {
+        Ok(i) => env.heat[i] = spell,
+        Err(i) => env.heat.insert(i, spell),
+    }
+}
+
 enum Lever {
     None,
     Hold,
@@ -651,6 +933,11 @@ fn strike(
     mods: &crate::policy::PolicyMods,
     late: Option<crate::events::EventId>,
 ) {
+    // Heat is forecast first: it strikes when it begins (`heat_daily`).
+    if kind == HazardKind::Heatwave {
+        forecast(env, r, out, municipality, severity, late);
+        return;
+    }
     // The ground gives way only over old workings (a planted strike may
     // name a town with none): nothing happens elsewhere.
     let over = match kind {
@@ -741,6 +1028,8 @@ fn strike(
             );
             bill(out.effects, municipality, town, cause);
         }
+        // Forecast above; never here.
+        HazardKind::Heatwave => {}
         HazardKind::Drought => {
             // Felt evenly across the town.
             fall(env, r, out, municipality, kind, 0.0, &|_| 0.0, false, cause);

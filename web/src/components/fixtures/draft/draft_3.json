@@ -1,6 +1,93 @@
 {
   "openings": [
     {
+      "town": 23,
+      "town_name": "Ashgate",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
+      "args": {
+        "clock_day": "11",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Stellan Mercerwell",
+        "hall": "Ashgate",
+        "hood": "Ashgate",
+        "member": "Ines Harrowley",
+        "member_cast": "yes",
+        "month_key": "month-1",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
+        "place": "Ashgate",
+        "town": "Ashgate",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 23,
+          "name": "Ashgate",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 2,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 23,
+        "name_key": "outlet-local_paper",
+        "place": "The Ashgate Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1695,
+          "name": "Stellan Mercerwell",
+          "role_key": "occupation-hotel_manager"
+        },
+        {
+          "role": "organiser",
+          "id": 1472,
+          "name": "Elan Janssen",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1469,
+          "name": "Bram Holliser",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 1176,
+          "name": "Ines Harrowley",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.zoning",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 184
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
       "town": 2,
       "town_name": "Fenimoor",
       "town_class": "city",
@@ -169,93 +256,6 @@
         "id": 337
       },
       "picture_caption_key": "pitch-team-picture"
-    },
-    {
-      "town": 27,
-      "town_name": "Garton",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
-      "args": {
-        "clock_day": "11",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Edda Barrowfield",
-        "hall": "Garton",
-        "hood": "Garton",
-        "member": "Odile Carrwood",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Ysolde Janssenfield",
-        "organiser": "Pia Lindqvistson",
-        "place": "Garton",
-        "town": "Garton",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 27,
-          "name": "Garton",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 1,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
-      "paper": {
-        "id": 26,
-        "name_key": "outlet-local_paper",
-        "place": "The Garton Post",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1518,
-          "name": "Edda Barrowfield",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1514,
-          "name": "Pia Lindqvistson",
-          "role_key": "occupation-teacher"
-        },
-        {
-          "role": "neighbour",
-          "id": 1516,
-          "name": "Ysolde Janssenfield",
-          "role_key": "occupation-clergy"
-        },
-        {
-          "role": "member",
-          "id": 213,
-          "name": "Odile Carrwood",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.zoning",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "hood",
-        "id": 200
-      },
-      "picture_caption_key": "pitch-zoning-picture"
     }
   ],
   "months_ahead": 0,

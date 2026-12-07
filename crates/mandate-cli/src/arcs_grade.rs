@@ -173,11 +173,6 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "reached where a player backs a ground the room will not vote for, or offers the school's field. On 2026-12-02 two worlds of 16 raise it at home (seeds 3 and 11; 5 on 2026-12-01, before housing by neighbourhood and the election fixes moved the worlds), and in both the room went along with the ground (home)",
     ),
     (
-        "arc.team",
-        "folded",
-        "reached by a club drawing under 1,500 that nobody saves: both clubs raised at home on 2026-12-02 drew more, so the passive player's went to the other town (moved)",
-    ),
-    (
         "arc.buyer",
         "elsewhere",
         "reached by the world: another town of the region must have a works waiting for a firm. On 2026-12-01 the grader's one world that raised the buyer at home (seed 10) had none in its region; on 2026-12-02 no world of 16 raises it at home. In openings framed where one does (seed 3, town 16) the passive player reaches it (tests/arcs_batch2.rs)",
@@ -217,11 +212,25 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
         return Some(Intervention::Favour { town });
     }
     def.raise.iter().find_map(|c| match c {
-        Condition::Plant { slot: None, .. } => Some(Intervention::PlantShock {
-            town,
-            factor: PLANT_FACTORS[(seed % PLANT_FACTORS.len() as u64) as usize],
-            months: PLANT_SHOCK_MONTHS,
-        }),
+        // A plant's review (short time, a notice); never for a works at
+        // work (the strike's), which a fall in demand would not raise.
+        Condition::Plant {
+            slot: None, status, ..
+        } if status.is_empty()
+            || status.iter().any(|s| {
+                matches!(
+                    s,
+                    mandate_content::condition::PlantState::ShortTime
+                        | mandate_content::condition::PlantState::Threatened
+                )
+            }) =>
+        {
+            Some(Intervention::PlantShock {
+                town,
+                factor: PLANT_FACTORS[(seed % PLANT_FACTORS.len() as u64) as usize],
+                months: PLANT_SHOCK_MONTHS,
+            })
+        }
         // Money missing from the accounts: the lab plants a case (the
         // draw decides whether it was taken).
         Condition::Case { .. } => Some(Intervention::Shortfall { town, theft: None }),
@@ -230,6 +239,12 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
             hazard: hazard
                 .map(|h| format!("{h:?}").to_lowercase())
                 .unwrap_or_else(|| "flood".into()),
+            severity: PLANT_SEVERITY,
+        }),
+        // A spell of heat: the lab plants one, forecast at once.
+        Condition::Heatwave { .. } => Some(Intervention::Disaster {
+            town,
+            hazard: "heatwave".into(),
             severity: PLANT_SEVERITY,
         }),
         Condition::Crisis { kind: Some(k), .. } if k == "crisis.plant_closure" => {

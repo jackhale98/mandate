@@ -352,7 +352,10 @@ fn the_crisis_cap_holds_hazards_back_and_only_shifts_them() {
                         hazard,
                         severity_pct,
                     } if *municipality == m
-                        && *hazard != mandate_sim::environment::HazardKind::Drought =>
+                        // A region's drought and a forecast heat are never
+                        // held (`environment::hazards`).
+                        && *hazard != mandate_sim::environment::HazardKind::Drought
+                        && *hazard != mandate_sim::environment::HazardKind::Heatwave =>
                     {
                         struck_c.push((ev.date, *hazard, *severity_pct));
                         let active = hold.is_some_and(|(t, until)| t == m && ev.date < until);
@@ -377,6 +380,7 @@ fn the_crisis_cap_holds_hazards_back_and_only_shifts_them() {
                 } = &ev.kind
                     && *municipality == m
                     && *hazard != mandate_sim::environment::HazardKind::Drought
+                    && *hazard != mandate_sim::environment::HazardKind::Heatwave
                 {
                     struck_u.push((ev.date, *hazard, *severity_pct));
                 }

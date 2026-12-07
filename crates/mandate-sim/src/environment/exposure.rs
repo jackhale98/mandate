@@ -47,7 +47,10 @@ impl HoodExposure {
             HazardKind::Storm => Some(self.storm),
             // Subsidence falls where the workings are (`environment`),
             // not by the lie of the land.
-            HazardKind::Drought | HazardKind::Earthquake | HazardKind::Subsidence => None,
+            HazardKind::Drought
+            | HazardKind::Earthquake
+            | HazardKind::Subsidence
+            | HazardKind::Heatwave => None,
         }
     }
 }

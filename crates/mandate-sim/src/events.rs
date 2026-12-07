@@ -125,6 +125,15 @@ pub enum EventKind {
         hazard: crate::environment::HazardKind,
         severity_pct: u32,
     },
+    /// A spell of heat is forecast for a town (STAGED_ARCS §8 item 6): it
+    /// begins on `begins` (a day number) and lasts `days`. When it begins
+    /// it is a `Disaster` like any strike.
+    HeatForecast {
+        municipality: u32,
+        severity_pct: u32,
+        begins: u32,
+        days: u32,
+    },
     NationalBudget {
         year: u32,
         balance: i64,

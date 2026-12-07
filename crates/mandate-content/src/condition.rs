@@ -717,7 +717,11 @@ pub enum Condition {
     /// its date at most that many days off. `$plant_key`, `$stem`,
     /// `$works_key`, `$product_key`, `$jobs`, `$founded` (the year);
     /// closed, `$closed_year`; under notice also `$closes_day`,
-    /// `$closes_month_key`, `$closes_year` (the date).
+    /// `$closes_month_key`, `$closes_year` (the date). With `strained`,
+    /// whether the firm is under strain (`true`: its demand is under the
+    /// line that puts a works on short time, or it is on short time or
+    /// under notice already; `false`: a works running clear of it), as
+    /// the economy reads it this month: whether it could pay a rise.
     Plant {
         #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
         slot: Option<String>,
@@ -725,6 +729,8 @@ pub enum Condition {
         status: Vec<PlantState>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         closes_within_days: Option<u32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        strained: Option<bool>,
     },
     /// Investment gathering toward a works that waits for a firm (DEC-110
     /// §3, the economy's pool): a closed plant whose place no open plant
@@ -772,6 +778,41 @@ pub enum Condition {
         max_share: Option<f64>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         ground: Option<bool>,
+    },
+    // --- A town's unions (STAGED_ARCS §8 item 5; tier-generic) --------------------
+    /// The strength of a town's unions (`economy.union`): the share of its
+    /// jobs in organised sectors, less where it has no union hall open,
+    /// within [`min`, `max`]. With `slot`, the town of the place cast in
+    /// that role of an arc (or a town cast as a jurisdiction); without, the
+    /// jurisdiction's towns, the strongest that holds first. Gives
+    /// `$union_share` (per hundred).
+    Union {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f64>,
+    },
+    // --- A heatwave (STAGED_ARCS §8 item 6; tier-generic) --------------------------
+    /// A spell of heat in a town (the environment's `heat`), at one of
+    /// these phases (none given: any): `forecast` (it has not begun),
+    /// `on`, or `over` (ended within `environment::HEAT_OVER_DAYS`). With
+    /// `min_care`/`max_care`, the care given against it (0..1, as the
+    /// environment counts it). With `slot`, the town of the place cast in
+    /// that role of an arc; without, the jurisdiction's towns, the latest
+    /// spell first. Gives `$heat_day`, `$heat_month_key` (when it begins),
+    /// `$heat_days` (how long it lasts), `$heat_old` (the town's residents
+    /// aged 65 and over) and, once over, `$heat_deaths` (those it killed).
+    Heatwave {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        phase: Vec<HeatPhase>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        min_care: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_care: Option<f64>,
     },
     // --- Policy families (DEC-092; tier-generic) -----------------------------------
     /// An open proposal of this policy family is on the table in the
@@ -868,6 +909,20 @@ impl PlantState {
             PlantState::Closed => "closed",
         }
     }
+}
+
+/// Where a spell of heat stands (`heatwave`).
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum HeatPhase {
+    /// Forecast: it has not begun.
+    Forecast,
+    /// The heat is on.
+    On,
+    /// It has ended, lately.
+    Over,
 }
 
 /// What an inquiry into a case in the accounts found (`case`).
@@ -1063,6 +1118,8 @@ impl Condition {
             C::Investment { .. } => "investment",
             C::WorksOpened { .. } => "works_opened",
             C::Club { .. } => "club",
+            C::Union { .. } => "union",
+            C::Heatwave { .. } => "heatwave",
             C::Proposal { .. } => "proposal",
             C::Any { .. } => "any",
         }
@@ -1179,9 +1236,11 @@ impl Condition {
             | C::ArcLastTurn { .. } => n.arc = true,
             C::Arc { here, .. } => n.here = here.is_some(),
             // With a slot it reads a run's role.
-            C::Plant { slot, .. } | C::Investment { slot, .. } | C::Housing { slot, .. } => {
-                n.arc = slot.is_some()
-            }
+            C::Plant { slot, .. }
+            | C::Investment { slot, .. }
+            | C::Housing { slot, .. }
+            | C::Union { slot, .. }
+            | C::Heatwave { slot, .. } => n.arc = slot.is_some(),
             // It reads the run's readings as it was raised.
             C::WorksOpened { .. } => n.arc = true,
             _ => {}
@@ -1246,7 +1305,9 @@ impl Condition {
             C::SponsoredLaw { slot, .. }
             | C::Plant { slot, .. }
             | C::Investment { slot, .. }
-            | C::Housing { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
+            | C::Housing { slot, .. }
+            | C::Union { slot, .. }
+            | C::Heatwave { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
             C::WorksOpened { slot } => vec![slot.as_str()],
             _ => Vec::new(),
         }
@@ -1297,6 +1358,14 @@ impl Condition {
             C::Investment { .. } => set(&["invest_jobs", "invest_share"]),
             C::WorksOpened { .. } => set(&["opened_jobs"]),
             C::Club { .. } => set(&["crowd", "crowd_share"]),
+            C::Union { .. } => set(&["union_share"]),
+            C::Heatwave { .. } => set(&[
+                "heat_day",
+                "heat_month_key",
+                "heat_days",
+                "heat_old",
+                "heat_deaths",
+            ]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
                 "plant_key",
@@ -2168,6 +2237,24 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
             }
         }
         C::WorksOpened { .. } => {}
+        C::Union { min, max, .. } => {
+            if min.is_some() || max.is_some() {
+                range(owner, "union", min, max, 0.0, 1.0, issues);
+            }
+            if b.economy.union.organised.is_empty() {
+                err(
+                    issues,
+                    "a `union` condition needs `economy.union.organised` sectors".into(),
+                );
+            }
+        }
+        C::Heatwave {
+            min_care, max_care, ..
+        } => {
+            if min_care.is_some() || max_care.is_some() {
+                range(owner, "heatwave care", min_care, max_care, 0.0, 1.0, issues);
+            }
+        }
         C::Club {
             min_crowd,
             max_crowd,

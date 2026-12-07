@@ -1,0 +1,269 @@
+// The strike (STAGED_ARCS §8 item 5): pay at a town's works has fallen
+// behind prices, the union is strong enough to say so, and the members
+// put in a claim. Left alone they ballot and walk out, and the works
+// stands idle; the question is who pays, and whether the firm can.
+//
+// Raised by the town's works and workforce, never by a calendar: a works
+// at work (`plant`, running), real incomes falling over the year
+// (`indicator`, `cost_of_living`: wages and benefits against prices), and
+// unions strong enough to make a claim of it (`union`: the share of the
+// town's jobs in organised sectors, halved where no union hall is open).
+//
+// Transitions read; beats write. The edges read the run's marks, the
+// firm's strain as the economy keeps it (`plant` with `strained`: whether
+// its demand is under the line that cuts hours), the unions' strength, a
+// living wage deal in force (`law_in_force`) and the clock. What the
+// player can push on is real: a walkout stops the works (`stoppage`, the
+// economy applies it: its industry in the town loses the works' output);
+// a claim paid raises its pay (`pay_rise`) and costs the firm
+// (`plant_relief` below zero, which a strained works may not bear: the
+// economy's own rule decides its hours); a deal the town brokers puts its
+// money on the table (`budget`, finance applies; relief on the firm's
+// margin while it lasts).
+//
+// Roles bind through live state and powers (DEC-098): the works (the
+// largest running one), its shop steward (ally), its manager (opponent),
+// the district it stands in, the union hall (else a hall) where the
+// members meet, and whoever proposes the budget (optional).
+//
+// Marks: `claim` (the steward said what the members want), `books` (the
+// manager said what the firm can pay), `heard_out` (at the members'
+// meeting), `ballot` (the steward called the vote), `picket` (the player
+// stood on the picket line), `met` (the player put a deal on the table),
+// `backed` (the player backed the claim in full), `firm` (the player
+// backed the firm).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.strike", "title_key": "arc-strike", "kind": "works", "themes": ["crisis"],
+      // A town's matter: its works, its pay and its unions are a town's.
+      "tiers": ["local"], "cooldown_days": 1095,
+      "raise": [
+        { "type": "plant", "status": ["running"] },
+        { "type": "indicator", "indicator": "cost_of_living", "min": 0.0 },
+        { "type": "union", "min": 0.35 } ],
+      "roles": [
+        { "id": "works", "cast": { "type": "plant", "status": ["running"] } },
+        { "id": "steward", "cast": { "type": "occupation", "at": "works",
+            "occupations": ["occupation.shop_steward", "occupation.union_steward"] } },
+        { "id": "manager", "cast": { "type": "occupation", "at": "works",
+            "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased", "place": "works" } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["union_hall", "community_centre", "town_hall"], "near": "hood" } },
+        { "id": "official", "optional": true, "cast": { "type": "post", "power": "propose_budget" } },
+      ],
+      "facts": [
+        { "type": "plant", "slot": "works" },
+        { "type": "union", "slot": "works" } ],
+      "sides": { "ally": "steward", "opponent": "manager" },
+      "heat": { "start": 0.2, "floor": { "indicator": "cost_of_living", "scale": 6.0 } },
+      "answers": ["family.living_wage_deal"],
+      // The draft: the seat the player arrives in, and its line.
+      "frame": { "picture": { "role": "works", "caption_key": "pitch-strike-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-strike", "standfirst_key": "pitch-strike-standfirst" },
+      "stages": [
+        // The claim: the members want pay that keeps up, and the firm says
+        // it cannot. Asking both sides now, before any ballot, is cheap.
+        { "id": "claim", "key": "arc-strike-claim", "rise": 0.03, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-strike-claim" },
+            { "id": "talk", "type": "heard", "line": "overheard.strike.claim" },
+            // The members' meeting at the hall: be seen to listen.
+            { "id": "meeting", "type": "visit", "at": "hall", "time": "half", "sets": "heard_out", "relief": 0.04,
+              "verb_key": "visit-arc-strike-meeting", "outcome_key": "outcome-arc-strike-meeting",
+              "effects": [
+                { "type": "opinion", "role": "steward", "delta": 5 },
+                { "type": "awareness", "area": "hood", "delta": 0.04, "classes": [0, 1] },
+                { "type": "learn", "role": "steward", "level": "known" } ] },
+            // What the members want, to anyone who asks.
+            { "id": "claim", "type": "talk", "with": "steward", "sets": "claim",
+              "choice": { "label_key": "talk-arc-strike-claim", "say_key": "talk-arc-strike-claim-say",
+                "replies": [ { "key": "talk-arc-strike-claim-yes", "agrees": true } ] } },
+            // What the firm can pay, to someone the manager trusts or who
+            // came to hear the members out.
+            { "id": "books", "type": "talk", "with": "manager",
+              "choice": { "label_key": "talk-arc-strike-books", "say_key": "talk-arc-strike-books-say",
+                "replies": [
+                  { "key": "talk-arc-strike-books-tight", "agrees": true, "sets": "books",
+                    "when": [ { "type": "plant", "slot": "works", "strained": true },
+                      { "type": "any", "of": [
+                        { "type": "trust", "slot": "speaker", "min": 0.5 },
+                        { "type": "opinion", "slot": "speaker", "min": 5 },
+                        { "type": "arc_mark", "mark": "heard_out" } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-strike-books-yes", "agrees": true, "sets": "books",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 5 },
+                      { "type": "arc_mark", "mark": "heard_out" } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-strike-books-no" } ] } },
+            // With nobody from the town between them, the steward calls a
+            // ballot.
+            { "id": "ballot", "type": "move", "actor": "steward", "weight": 0.4, "sets": "ballot",
+              "line_key": "skip-item-arc-strike-ballot",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "books", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          // Both sides heard before any ballot: the town can put them at
+          // one table without a walkout.
+          "next": [
+            { "to": "table", "when": [ { "type": "arc_mark", "mark": "claim" }, { "type": "arc_mark", "mark": "books" } ], "after_days": 14 },
+            { "to": "walkout", "when": [ { "type": "arc_mark", "mark": "ballot" } ] },
+            { "to": "walkout", "clock_within_days": 0 } ] },
+
+        // The walkout: the gates are picketed and the works stands idle.
+        // The firm loses its output for as long as it lasts, and the
+        // members their pay.
+        { "id": "walkout", "key": "arc-strike-walkout", "rise": 0.05, "clock": { "days": [21, 35] },
+          "enter": [ { "type": "stoppage", "place": "works", "months": 1 } ],
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-strike-walkout" },
+            // On the picket line: the members see it, and so does the firm.
+            { "id": "picket", "type": "visit", "at": "works", "time": "half", "sets": "picket", "relief": 0.03,
+              "verb_key": "visit-arc-strike-picket", "outcome_key": "outcome-arc-strike-picket",
+              "effects": [
+                { "type": "opinion", "role": "steward", "delta": 6, "memory": "stood_with_me" },
+                { "type": "opinion", "role": "manager", "delta": -4 },
+                { "type": "awareness", "area": "hood", "delta": 0.06 } ] },
+            { "id": "claim", "type": "talk", "with": "steward", "sets": "claim",
+              "when": [ { "type": "arc_mark", "mark": "claim", "is": false } ],
+              "choice": { "label_key": "talk-arc-strike-claim", "say_key": "talk-arc-strike-claim-say",
+                "replies": [ { "key": "talk-arc-strike-claim-yes", "agrees": true } ] } },
+            { "id": "books", "type": "talk", "with": "manager",
+              "when": [ { "type": "arc_mark", "mark": "books", "is": false } ],
+              "choice": { "label_key": "talk-arc-strike-books", "say_key": "talk-arc-strike-books-say",
+                "replies": [
+                  { "key": "talk-arc-strike-books-tight", "agrees": true, "sets": "books",
+                    "when": [ { "type": "plant", "slot": "works", "strained": true },
+                      { "type": "any", "of": [
+                        { "type": "trust", "slot": "speaker", "min": 0.5 },
+                        { "type": "opinion", "slot": "speaker", "min": 5 },
+                        { "type": "arc_mark", "mark": "heard_out" } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-strike-books-yes", "agrees": true, "sets": "books",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.5 },
+                      { "type": "opinion", "slot": "speaker", "min": 5 },
+                      { "type": "arc_mark", "mark": "heard_out" } ] } ],
+                    "effects": [ { "type": "learn", "role": "manager", "level": "detailed" } ] },
+                  { "key": "talk-arc-strike-books-no" } ] } },
+          ],
+          // Both sides heard: talks open sooner.
+          "next": [
+            { "to": "table", "when": [ { "type": "arc_mark", "mark": "claim" }, { "type": "arc_mark", "mark": "books" } ], "after_days": 7 },
+            { "to": "table", "clock_within_days": 0 } ] },
+
+        // The turn: the firm and the union sit down, and the town has to
+        // say where it stands before either signs.
+        { "id": "table", "key": "arc-strike-table", "climax": true, "rise": 0.03, "clock": { "days": [21, 28] },
+          "beats": [
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.strike_offer", "weight": "climax",
+              "on": {
+                "meet": { "sets": "met", "heat": -0.15, "effects": [
+                  { "type": "budget", "factor": 1.01, "category": "economic_development" } ] },
+                "claim": { "sets": "backed", "heat": -0.05 },
+                "firm": { "sets": "firm", "heat": 0.05 },
+                "lapse": { "heat": 0.05 } } },
+            { "id": "picket", "type": "visit", "at": "works", "time": "half", "sets": "picket", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "picket", "is": false }, { "type": "arc_mark", "mark": "ballot" } ],
+              "verb_key": "visit-arc-strike-picket", "outcome_key": "outcome-arc-strike-picket",
+              "effects": [
+                { "type": "opinion", "role": "steward", "delta": 6, "memory": "stood_with_me" },
+                { "type": "opinion", "role": "manager", "delta": -4 },
+                { "type": "awareness", "area": "hood", "delta": 0.06 } ] },
+          ],
+          "next": [
+            // A living wage deal in force answers the claim for every
+            // employer in town: the two sides settle on it.
+            { "to": "settled", "when": [ { "type": "law_in_force", "templates": ["family.living_wage_deal"] } ] },
+            { "to": "settled", "when": [ { "type": "arc_mark", "mark": "met" } ] },
+            { "to": "won", "when": [ { "type": "arc_mark", "mark": "backed" } ] },
+            { "to": "broken", "when": [ { "type": "arc_mark", "mark": "firm" } ] },
+            // Left to the two of them: a firm clear of strain gives in to
+            // strong unions; a strained one cannot, and the members drift
+            // back with nothing.
+            { "to": "won", "when": [ { "type": "plant", "slot": "works", "strained": false },
+                { "type": "union", "slot": "works", "min": 0.5 } ], "clock_within_days": 0 },
+            { "to": "broken", "clock_within_days": 0 } ] },
+
+        // A deal at the table: half the claim, with the town's money on the
+        // table to help the firm pay it.
+        { "id": "settled", "key": "arc-strike-settled",
+          "exit": { "headline_key": "headline-arc-strike-settled", "legacy_key": "legacy-arc-strike-settled", "effects": [
+            { "type": "pay_rise", "place": "works", "share": 0.03 },
+            { "unless": [ { "type": "law_in_force", "templates": ["family.living_wage_deal"] } ],
+              "type": "plant_relief", "place": "works", "relief": 0.03, "months": 12 },
+            { "type": "approval", "area": "hood", "delta": 0.02, "classes": [0, 1] },
+            { "type": "record", "delta": 0.03 },
+            { "type": "opinion", "role": "steward", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "books" } ], "type": "opinion", "role": "manager", "delta": 4 },
+            { "type": "opinion", "role": "official", "delta": -2 } ] } },
+        // The firm pays the claim in full, and carries the cost: a works
+        // under strain may cut its hours to pay it.
+        { "id": "won", "key": "arc-strike-won",
+          "exit": { "headline_key": "headline-arc-strike-won", "legacy_key": "legacy-arc-strike-won", "effects": [
+            { "type": "pay_rise", "place": "works", "share": 0.06 },
+            { "type": "plant_relief", "place": "works", "relief": -0.04, "months": 12 },
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "steward", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "manager", "delta": -6, "memory": "stood_against_me" },
+            { "unless": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "steward", "delta": -2 } ] } },
+        // The members drift back with nothing: the works lost its output,
+        // they lost their pay, and the claim is where it was.
+        { "id": "broken", "key": "arc-strike-broken",
+          "exit": { "headline_key": "headline-arc-strike-broken", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.02, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "firm" } ], "type": "awareness", "area": "hood", "delta": 0.06 },
+            { "when": [ { "type": "arc_mark", "mark": "firm" } ], "type": "opinion", "role": "steward", "delta": -10, "memory": "stood_against_me" },
+            { "when": [ { "type": "arc_mark", "mark": "firm" } ], "type": "opinion", "role": "manager", "delta": 4 },
+            { "unless": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "picket" }, { "type": "arc_mark", "mark": "firm" } ] } ],
+              "type": "opinion", "role": "steward", "delta": -8, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  // Where the town stands at the table.
+  "dilemmas": [
+    {
+      "id": "dilemma.strike_offer", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-strike-offer", "situation_key": "dilemma-strike-offer-situation",
+      "roles": [
+        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.shop_steward", "occupation.union_steward"] } },
+        { "id": "manager", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.strike_offer",
+      "options": [
+        { "id": "meet", "label_key": "dilemma-strike-offer-meet", "aftermath_key": "dilemma-strike-offer-meet-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "manager", "delta": 2 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "claim", "label_key": "dilemma-strike-offer-claim", "aftermath_key": "dilemma-strike-offer-claim-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": 5 },
+            { "type": "opinion", "role": "manager", "delta": -2 } ] },
+        { "id": "firm", "label_key": "dilemma-strike-offer-firm", "aftermath_key": "dilemma-strike-offer-firm-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -8, "memory": "stood_against_me" },
+            { "type": "opinion", "role": "manager", "delta": 6 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "lapse", "default": true, "label_key": "dilemma-strike-offer-lapse", "aftermath_key": "dilemma-strike-offer-lapse-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -4, "memory": "ignored_me" },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.strike_offer", "place": { "type": "workplace", "role": "steward", "fallback": "town_hall" },
+      "beats": [ { "speaker": "steward", "line": "scene-strike-offer-steward" } ] },
+  ],
+
+  // Heard in the district while the claim is open.
+  "overheard": [
+    { "id": "overheard.strike.claim", "key": "heard-strike-claim", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.strike", "stages": ["claim", "walkout", "table"], "here": "hood" } ] },
+  ],
+}

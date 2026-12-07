@@ -594,6 +594,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         K::CommodityShock { .. }
         | K::IndustryShock { .. }
         | K::PlantShortTime { .. }
+        | K::HeatForecast { .. }
         | K::NationalBudget { .. }
         | K::PolicyIntroduced { .. }
         | K::PolicyWithdrawn { .. }
@@ -679,6 +680,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::IndustryShock { .. } => "industry_shock",
         K::InterestRateMove { .. } => "interest_rate_move",
         K::Disaster { .. } => "disaster",
+        K::HeatForecast { .. } => "heat_forecast",
         K::NationalBudget { .. } => "national_budget",
         K::PolicyIntroduced { .. } => "policy_introduced",
         K::PolicyEnacted { .. } => "policy_enacted",
