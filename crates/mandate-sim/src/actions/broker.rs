@@ -662,10 +662,9 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
     }
     crate::asks::effects::apply_now(state, content, reqs);
     if let Some(id) = npc {
-        let municipality = p
-            .at
-            .and_then(|a| a.municipality())
-            .map_or(u32::MAX, |m| m.0);
+        let municipality =
+            p.at.and_then(|a| a.municipality())
+                .map_or(u32::MAX, |m| m.0);
         state.events.record(
             date,
             crate::events::EventKind::BrokerDealt {
@@ -796,7 +795,8 @@ pub fn npc_best(
     let loathing = -(characters::opinion(&state.politics, me, b) as f64) / 100.0;
     let fought = state.politics.characters.get(b).is_some_and(|c| {
         c.memories.iter().any(|m| {
-            m.kind == MemoryKind::StoodAgainstMe && m.date.days_until(state.calendar.date) < k.cooldown_days
+            m.kind == MemoryKind::StoodAgainstMe
+                && m.date.days_until(state.calendar.date) < k.cooldown_days
         })
     });
     if loathing > k.npc_stand_loathing && !fought {

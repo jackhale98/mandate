@@ -472,9 +472,8 @@ pub fn stake_of(
                 .into_iter()
                 .collect(),
             crises: town.crisis().map(|c| c.kind.clone()).into_iter().collect(),
-            influence: (content.characters.broker.officeholder_influence
-                + standing(pol, broker))
-            .pmax(0.0),
+            influence: (content.characters.broker.officeholder_influence + standing(pol, broker))
+                .pmax(0.0),
         },
     }
 }

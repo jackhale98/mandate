@@ -803,7 +803,12 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("rumour_chance", k.rumour_chance, 0.0, 1.0),
         ("npc_votes_full", k.npc_votes_full, 0.1, 20.0),
         ("npc_stand_loathing", k.npc_stand_loathing, 0.0, 1.0),
-        ("npc_valence_per_approval", k.npc_valence_per_approval, 0.0, 50.0),
+        (
+            "npc_valence_per_approval",
+            k.npc_valence_per_approval,
+            0.0,
+            50.0,
+        ),
     ] {
         r(&format!("characters.broker.{name}"), v, lo, hi);
     }

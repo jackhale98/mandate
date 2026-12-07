@@ -103,7 +103,10 @@ fn an_npc_does_the_broker_a_favour_as_the_player_would() {
             opening,
             ..
         } => {
-            assert_eq!((*politician, *broker, opening.as_str()), (npc.0, b.0, "favour"));
+            assert_eq!(
+                (*politician, *broker, opening.as_str()),
+                (npc.0, b.0, "favour")
+            );
         }
         _ => unreachable!(),
     }
@@ -321,11 +324,7 @@ fn the_broker_spreads_rumours_about_those_they_oppose() {
             _ => false,
         })
         .expect("a rumour or a secret came out about them");
-    assert!(
-        ev.causes.iter().any(|c| *c == Cause::Actor(b)),
-        "{:?}",
-        ev.causes
-    );
+    assert!(ev.causes.contains(&Cause::Actor(b)), "{:?}", ev.causes);
     // The leak is a hidden fact of the broker's, naming the target.
     let leak = st
         .narrative
@@ -350,7 +349,14 @@ fn the_broker_spreads_rumours_about_those_they_oppose() {
             u.corrected = None;
         }
     });
-    let count = |e: &Engine| e.state().media.rumours.iter().filter(|u| u.about == npc).count();
+    let count = |e: &Engine| {
+        e.state()
+            .media
+            .rumours
+            .iter()
+            .filter(|u| u.about == npc)
+            .count()
+    };
     let before = count(&e);
     if before > 0 {
         e.setup(|s| broker::rumour_turn(s, &loud, at, 1.0));
