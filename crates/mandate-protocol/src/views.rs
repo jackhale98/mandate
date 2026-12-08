@@ -948,6 +948,52 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                 S::Fixed => "event-fault-fixed",
             }
         }
+        // A works project (DEC-099): its kind as a noun, its neighbourhood
+        // and town, the law that builds it, and a stall's cause.
+        EventKind::Works {
+            kind,
+            hood,
+            at,
+            policy,
+            stage,
+            cause,
+            ..
+        } => {
+            let st = engine.state();
+            put("kind_key", crate::mark::works_noun(kind));
+            put(
+                "hood",
+                st.world
+                    .neighborhoods
+                    .get(*hood as usize)
+                    .map(|n| n.name.clone())
+                    .unwrap_or_default(),
+            );
+            put(
+                "place",
+                mandate_sim::arcs::cast::jurisdiction_name(&st.world, *at),
+            );
+            let key = st
+                .policy
+                .instances
+                .get(*policy as usize)
+                .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
+                .map(|t| t.name_key.clone())
+                .unwrap_or_default();
+            put("policy_key", key);
+            use mandate_sim::policy::works::{StallCause as C, WorksNews as N};
+            match (stage, cause) {
+                (N::Approved, _) => "event-works-approved",
+                (N::Began, _) => "event-works-began",
+                (N::Resumed, _) => "event-works-resumed",
+                (N::Opened, _) => "event-works-opened",
+                (N::Abandoned, _) => "event-works-abandoned",
+                (N::Stalled, Some(C::FundingCut)) => "event-works-stalled-funding",
+                (N::Stalled, Some(C::Repealed | C::Cancelled)) => "event-works-stalled-law",
+                (N::Stalled, Some(C::ContractorFailed)) => "event-works-stalled-contractor",
+                (N::Stalled, None) => "event-works-stalled",
+            }
+        }
         EventKind::RulesUpdated { to_engine, .. } => {
             put("version", to_engine.clone());
             "event-rules-updated"

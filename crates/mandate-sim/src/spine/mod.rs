@@ -172,6 +172,9 @@ pub enum Process {
     /// Upkeep: streets wear, faults open where they are worn, repairs are
     /// finished (DEC-114).
     Upkeep,
+    /// Works projects: building as the money allows, a contractor failing
+    /// (a keyed risk), an idle site given up (DEC-099).
+    Works,
     /// The game's rules were updated under a running career.
     Update,
 }
@@ -456,6 +459,9 @@ pub enum Thread {
     Plant(u32),
     /// A fault (DEC-114): opened, moved up, repaired, put back, fixed.
     Fault(u32),
+    /// A works project (DEC-099): approved, building, stalled, opened or
+    /// given up.
+    Works(u32),
 }
 
 /// What an event does to its thread.
@@ -548,6 +554,15 @@ pub fn thread(kind: &EventKind, date: SimDate) -> Option<(Thread, Role)> {
                 _ => Role::Advances,
             },
         ),
+        K::Works { works, stage, .. } => (
+            Thread::Works(*works),
+            match stage {
+                crate::policy::works::WorksNews::Approved => Role::Opens,
+                crate::policy::works::WorksNews::Opened
+                | crate::policy::works::WorksNews::Abandoned => Role::Closes,
+                _ => Role::Advances,
+            },
+        ),
         K::PlayerImprisoned { .. } => (Thread::Sentence, Role::Opens),
         K::PlayerReleased => (Thread::Sentence, Role::Closes),
         K::DirectorIntervention { lever, .. } => match lever.as_str() {
@@ -615,6 +630,11 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ArcBeat { .. }
         | K::ArcExchange { .. }
         | K::Fault { .. }
+        | K::Works {
+            stage: crate::policy::works::WorksNews::Began
+                | crate::policy::works::WorksNews::Resumed,
+            ..
+        }
         | K::CaseDeveloped { .. } => Salience::Routine,
         K::RaceDecided {
             player_ran: false, ..
@@ -639,6 +659,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ArcExchangeEnded { .. }
         | K::Recount { .. }
         | K::Fiscal { .. }
+        | K::Works { .. }
         | K::AskResolved { .. } => Salience::Notable,
         K::GameStarted { .. }
         | K::HistoryBegan { .. }
@@ -727,6 +748,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::ArcExchange { .. } => "arc_exchange",
         K::ArcExchangeEnded { .. } => "arc_exchange_ended",
         K::Fault { .. } => "fault",
+        K::Works { .. } => "works",
         K::Fiscal { .. } => "fiscal",
     }
 }
