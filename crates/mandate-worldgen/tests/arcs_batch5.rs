@@ -267,6 +267,10 @@ const ROW: &str = "arc.party_row";
 /// A world whose branch keeps the accused for a passive player and drops
 /// them for an engaged one (the grader's seed 3).
 const ROW_SEED: u64 = 3;
+/// A world where the branch splits on the player: a passive player sees the
+/// accused stay, an engaged one sees them go (re-chosen at the merge with
+/// industries and why-left, where seed 3 has both players see them go).
+const BRANCH_SEED: u64 = 2;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -351,7 +355,7 @@ fn a_passive_player_sees_the_branch_keep_them_and_an_engaged_one_votes_them_out(
     };
     let played = kit::exits(
         &c,
-        ROW_SEED,
+        BRANCH_SEED,
         ROW,
         &prepare,
         &[Policy::PASSIVE, Policy::BEST],
@@ -361,14 +365,14 @@ fn a_passive_player_sees_the_branch_keep_them_and_an_engaged_one_votes_them_out(
         played[0].exit.clone().unwrap(),
         played[1].exit.clone().unwrap(),
     );
-    println!("seed {ROW_SEED}: passive {p}, engaged {g}");
+    println!("seed {BRANCH_SEED}: passive {p}, engaged {g}");
     assert_eq!(p, "stayed");
     assert_eq!(g, "went");
     // The difference is in the world: the engaged player's accused holds
     // no post, and their wing has lost weight in the party where the
     // passive player's has gained it.
     let play = |policy: Policy| {
-        let mut e = world(&c, ROW_SEED);
+        let mut e = world(&c, BRANCH_SEED);
         let accused = secret(&mut e);
         let r = kit::raised(&mut e, ROW);
         let wing = politics::lean_at(&e.state().politics, r.at, accused).unwrap();
