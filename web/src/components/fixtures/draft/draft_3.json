@@ -1,34 +1,28 @@
 {
   "openings": [
     {
-      "town": 7,
-      "town_name": "Yarby",
-      "town_class": "city",
-      "template": "arc.strike",
-      "title_key": "arc-strike",
+      "town": 20,
+      "town_name": "Thornridge",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
       "args": {
-        "clock_day": "30",
-        "clock_month_key": "month-1",
+        "clock_day": "11",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "founded": "1918",
-        "hall": "Yarby",
-        "hood": "Yarby",
-        "industry_key": "industry-timber_paper",
-        "jobs": "969",
-        "manager": "Odile Leach",
+        "developer": "Benno Warewood",
+        "hall": "Foundryheath",
+        "hood": "Crosslands",
+        "member": "Lena Sallow",
+        "member_cast": "yes",
         "month_key": "month-1",
-        "official": "Tam Tamsinby",
-        "official_cast": "yes",
-        "place": "Yarby",
-        "plant_key": "plant-name-place",
-        "product_key": "product-sawn_timber",
-        "stem": "Yarby",
-        "steward": "Birgit Haddadson",
-        "town": "Yarby",
-        "union_share": "44",
+        "neighbour": "Yara Thatchwell",
+        "organiser": "Nell Hart",
+        "place": "Thornridge",
+        "town": "Thornridge",
         "weeks": "0",
-        "works": "Yarby",
-        "works_key": "works-sawmill",
         "year": "2020"
       },
       "live": false,
@@ -38,54 +32,60 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 7,
-          "name": "Yarby",
+          "id": 20,
+          "name": "Thornridge",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 4,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-strike",
-      "standfirst_key": "pitch-strike-standfirst",
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 7,
+        "id": 20,
         "name_key": "outlet-local_paper",
-        "place": "The Yarby Ledger",
+        "place": "The Thornridge Courier",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "steward",
-          "id": 1609,
-          "name": "Birgit Haddadson",
-          "role_key": "occupation-shop_steward"
+          "role": "developer",
+          "id": 1440,
+          "name": "Benno Warewood",
+          "role_key": "occupation-business_leader"
         },
         {
-          "role": "manager",
-          "id": 1297,
-          "name": "Odile Leach",
-          "role_key": "occupation-plant_manager"
+          "role": "organiser",
+          "id": 1437,
+          "name": "Nell Hart",
+          "role_key": "occupation-nurse"
         },
         {
-          "role": "official",
-          "id": 1098,
-          "name": "Tam Tamsinby",
-          "role_key": "role-mayor"
+          "role": "neighbour",
+          "id": 1436,
+          "name": "Yara Thatchwell",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 660,
+          "name": "Lena Sallow",
+          "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.strike",
-        "matter": "sector.knowledge",
+        "template": "arc.zoning",
+        "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
       },
       "picture": {
-        "kind": "place",
-        "id": 133
+        "kind": "hood",
+        "id": 171
       },
-      "picture_caption_key": "pitch-strike-picture"
+      "picture_caption_key": "pitch-zoning-picture"
     },
     {
       "town": 12,
@@ -175,8 +175,8 @@
       "picture_caption_key": "pitch-institution-picture"
     },
     {
-      "town": 1,
-      "town_name": "Pellenwick",
+      "town": 6,
+      "town_name": "Elderford",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -186,22 +186,22 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Abel Wexler",
-        "founded": "1978",
-        "hood": "Lowerrow",
+        "doctor": "Pavel Farrow",
+        "founded": "1927",
+        "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "17476",
-        "manager": "Una Rasku",
-        "month_key": "month-12",
-        "place": "Pellenwick",
+        "jobs": "4228",
+        "manager": "Juno Fenn",
+        "month_key": "month-10",
+        "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
-        "site": "Lowerrow",
-        "stem": "Albion",
-        "steward": "Edda Wareson",
+        "site": "Orchard Hill",
+        "stem": "Beacon",
+        "steward": "Jasper Wren",
         "steward_cast": "yes",
-        "town": "Pellenwick",
-        "weeks": "56",
+        "town": "Elderford",
+        "weeks": "65",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -212,52 +212,52 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 1,
-          "name": "Pellenwick",
+          "id": 6,
+          "name": "Elderford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 11,
+        "constituency_number": 9,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 1,
+        "id": 6,
         "name_key": "outlet-local_paper",
-        "place": "The Pellenwick Courier",
+        "place": "The Elderford Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1558,
-          "name": "Abel Wexler",
+          "id": 1598,
+          "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1230,
-          "name": "Una Rasku",
+          "id": 1285,
+          "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1560,
-          "name": "Edda Wareson",
+          "id": 1600,
+          "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.manufacturing",
+        "matter": "sector.retail",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 33
+        "id": 115
       },
       "picture_caption_key": "pitch-water-picture"
     }
