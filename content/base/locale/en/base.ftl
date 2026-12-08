@@ -514,16 +514,29 @@ whip-why-settled = { $how ->
     [abstain] committed: abstaining
    *[yes] committed: yes
 }
+# $points: by how much the reason moves their chance of a yes (whole points), $dir which way (up, down).
 whip-why-party = { $line ->
-    [yes] party for it
-    [no] party against it
+    [yes] party for it ({ $dir ->
+        [down] −
+       *[up] +
+    }{ $points } points)
+    [no] party against it ({ $dir ->
+        [down] −
+       *[up] +
+    }{ $points } points)
    *[free] free vote
 }
-whip-why-ward = ward { $lean }
+whip-why-ward = ward { $lean } ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
 whip-why-broker = { $broker } leaning on them { $way ->
     [against] against it
    *[for] for it
-}
+} ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
 whip-why-owes-you = owes you { $n ->
     [one] a favour
    *[other] { $n } favours
