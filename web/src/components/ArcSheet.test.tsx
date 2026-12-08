@@ -104,6 +104,28 @@ describe("the arc sheet", () => {
     expect(sheet.textContent).not.toContain("water");
   });
 
+  it("a scheme whose plans you know shows its next move and when it is likely (E4)", () => {
+    const v = load<ArcView>("arc-scheme");
+    setup(v);
+    const sheet = screen.getByTestId("arc-sheet");
+    expect(sheet.textContent).not.toContain("⟦");
+    expect(sheet.textContent).not.toMatch(/\{\s*\$/);
+    const next = within(screen.getByTestId("arc-next-move"));
+    const row = next.getByTestId("arc-next-row");
+    expect(row).toHaveAttribute("data-deed", v.next?.deed ?? "");
+    expect(row).toHaveAttribute("data-stage", v.next?.stage ?? "");
+    expect(row.textContent).toContain(v.next?.text.args["broker"] ?? "?");
+    expect(row.textContent).toMatch(/likely /i);
+    // It is not something to do: no button.
+    expect(row.querySelector("button.rw-go")).toBeNull();
+  });
+
+  it("a scheme only heard of is a lead, with no move (E4)", () => {
+    setup(load<ArcView>("arc-scheme-heard"));
+    expect(screen.getByTestId("arc-lead-only")).toBeTruthy();
+    expect(screen.queryByTestId("arc-next-move")).toBeNull();
+  });
+
   it("an ended arc says how it ended, and offers nothing to do", () => {
     setup(load<ArcView>("arc-ended"));
     expect(screen.getByTestId("arc-ended").textContent).toMatch(/Ended /);

@@ -2,6 +2,7 @@ import { useGame } from "../state/gameStore";
 import { formatDate } from "../i18n/format";
 import { useSheetClose } from "./useSheetClose";
 import { capital } from "./DecisionSheet";
+import { moveWindow } from "./ArcSheet";
 import { StoryPromises } from "./asks/Asks";
 import { WhyButton } from "./why/WhyButton";
 
@@ -63,6 +64,12 @@ export function StorySheet() {
                       </li>
                     ))}
                   </ol>
+                  {/* A scheme's next move (E4): the engine sends it only once the player knows the schemer's plans. */}
+                  {s.next && (
+                    <p className="small muted" data-testid="story-next-move">
+                      🕵️ {capital(tr.event(s.next.text.key, s.next.text.args))} · {moveWindow(tr, s.next)}
+                    </p>
+                  )}
                 </div>
               ))}
             </section>

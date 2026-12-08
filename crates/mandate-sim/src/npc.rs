@@ -12,11 +12,11 @@
 
 use crate::events::EventKind;
 use crate::policy::{PolicyInstance, PolicyStatus};
+use crate::politics::deeds::NpcDeed;
 use crate::politics::elections::{self, Seat};
 use crate::politics::{PoliticianId, alignment};
 use crate::spine::{Causes, Link};
 use crate::state::State;
-use crate::politics::deeds::NpcDeed;
 use crate::world::{Jurisdiction, MunicipalityId, Tier};
 use mandate_content::condition::NpcDeedKind;
 use mandate_content::{AiAction, AiInput, ContentBundle, Curve, Power, TierKey};

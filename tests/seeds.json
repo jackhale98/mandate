@@ -28,7 +28,7 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_paper_with_five_people": {
-    "seed": 138,
+    "seed": 175,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "executive_post_open_to_file_for": {
@@ -44,7 +44,7 @@
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
   },
   "favour_called_on_a_bill_taken_up": {
-    "seed": 20,
+    "seed": 24,
     "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "fiscal_arc_early": {

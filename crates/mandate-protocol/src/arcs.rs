@@ -864,18 +864,22 @@ pub fn next_move_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Option<Arc
 /// ending in a hidden stage too: the scheme was theirs to know); any other
 /// arc, `known` unless it ended in a hidden stage. No lead is kept for an
 /// ending.
-pub fn past_level(
-    engine: &Engine,
-    past: &mandate_sim::arcs::ArcSummary,
-    def: &ArcDef,
-) -> Level {
+pub fn past_level(engine: &Engine, past: &mandate_sim::arcs::ArcSummary, def: &ArcDef) -> Level {
     let st = engine.state();
-    if st.player.as_ref().is_none_or(|p| p.knowledge.lab_omniscient) {
+    if st
+        .player
+        .as_ref()
+        .is_none_or(|p| p.knowledge.lab_omniscient)
+    {
         return Level::Detailed;
     }
     if def.scheme.is_some() {
         let lv = mandate_sim::arcs::scheme::plans_level(st, def, past.at);
-        return if lv >= Level::Known { lv } else { Level::Unknown };
+        return if lv >= Level::Known {
+            lv
+        } else {
+            Level::Unknown
+        };
     }
     if def.stage(&past.exit).is_some_and(|s| s.hidden) {
         Level::Unknown

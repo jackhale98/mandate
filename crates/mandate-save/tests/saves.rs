@@ -242,7 +242,11 @@ fn state_shape_matches_format_version() {
     // v49 -> v50: works you can see, the rest. The event `works`; this
     // sample game (idle) logs none. Migration: `works_news` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (50, "8526e6aabb128334");
+    // v50 -> v53: NPC schemes (E4; v51 and v52 are other branches'). The
+    // politics state's `npc_deeds` (not written while empty), the arc
+    // templates' `scheme` and `move_key`; the sample game's NPCs now log
+    // deeds and run the schemes. Migration: `npc_deeds` (nothing to carry).
+    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
     let c = content();
     let mut e = generate(
         &WorldConfig {

@@ -1566,11 +1566,9 @@ impl Condition {
             | C::Heatwave { slot, .. }
             | C::PartySecret { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
             C::WorksOpened { slot } => vec![slot.as_str()],
-            C::NpcDid { slot, with, .. } => slot
-                .iter()
-                .chain(with.iter())
-                .map(|s| s.as_str())
-                .collect(),
+            C::NpcDid { slot, with, .. } => {
+                slot.iter().chain(with.iter()).map(|s| s.as_str()).collect()
+            }
             _ => Vec::new(),
         }
     }

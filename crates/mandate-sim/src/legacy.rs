@@ -426,13 +426,13 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
                     .is_some_and(|s| s.hidden) =>
             {
                 push(
-                ev.date,
-                LegacyKind::ArcEnded {
-                    arc: *arc,
-                    template: template.clone(),
-                    exit: exit.clone(),
-                },
-            )
+                    ev.date,
+                    LegacyKind::ArcEnded {
+                        arc: *arc,
+                        template: template.clone(),
+                        exit: exit.clone(),
+                    },
+                )
             }
             // Campaign promises (an ask's to a person is remembered by them,
             // below).

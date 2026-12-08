@@ -1352,7 +1352,9 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
         .filter(|x| x.3 >= Level::Known)
         .filter_map(|(id, template, exit, level, run)| {
             let def = content.arc(template)?;
-            let shown = |stage: &str| level >= Level::Detailed || def.stage(stage).is_none_or(|s| !s.hidden);
+            let shown = |stage: &str| {
+                level >= Level::Detailed || def.stage(stage).is_none_or(|s| !s.hidden)
+            };
             let stages: Vec<EventView> = st
                 .events
                 .iter()

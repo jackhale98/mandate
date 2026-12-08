@@ -120,7 +120,12 @@ mod tests {
             record(
                 &mut st,
                 &focus,
-                NpcDeed::new(SimDate(10 + d), CharacterId(d), NpcDeedKind::LobbyFor, at(0)),
+                NpcDeed::new(
+                    SimDate(10 + d),
+                    CharacterId(d),
+                    NpcDeedKind::LobbyFor,
+                    at(0),
+                ),
             );
         }
         // A deed logged late for an earlier day goes in its place.
@@ -138,6 +143,10 @@ mod tests {
             .unwrap();
         assert_eq!(st.npc_deeds[i - 1].on, SimDate(100));
         assert_eq!(st.npc_deeds[i + 1].on, SimDate(101));
-        assert!(since(&st, SimDate(250)).iter().all(|d| d.on >= SimDate(250)));
+        assert!(
+            since(&st, SimDate(250))
+                .iter()
+                .all(|d| d.on >= SimDate(250))
+        );
     }
 }

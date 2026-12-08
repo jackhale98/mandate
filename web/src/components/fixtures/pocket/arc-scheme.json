@@ -1,0 +1,251 @@
+{
+  "at": {
+    "id": 8,
+    "kind": "municipality",
+    "name": "Halobridge",
+    "name_key": "jurisdiction-municipality",
+    "tier": "local"
+  },
+  "beats": [
+    {
+      "ask": null,
+      "available": true,
+      "beat": "ask",
+      "blocked_key": null,
+      "days_left": null,
+      "decision": null,
+      "due": null,
+      "kind": "talk",
+      "label": {
+        "args": {
+          "ally": "Nils Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "role-councillor",
+          "broker": "Goran Brackenwood",
+          "broker_role_key": "occupation-business_leader",
+          "chamber_key": "talk-body-council",
+          "day": "1",
+          "month_key": "month-11",
+          "office_key": "talk-office-mayor",
+          "place": "Halobridge",
+          "player": "Selma Rookley",
+          "reporter": "Imre Rasku",
+          "reporter_cast": "yes",
+          "reporter_role_key": "occupation-journalist",
+          "town": "Halobridge",
+          "weeks": "0",
+          "year": "2020"
+        },
+        "key": "talk-arc-broker-scheme-ask"
+      },
+      "needs": {
+        "halves": 1,
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1040,
+          "level": "known",
+          "name": "Nils Teagueer",
+          "role_key": "role-councillor",
+          "rumoured": false,
+          "tier": "principal"
+        },
+        "place": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 101,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
+        },
+        "power": null
+      },
+      "route": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 101,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 101,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
+        }
+      },
+      "stage": "dealing",
+      "topic": "choice.arc.6.dealing.ask",
+      "verb": null
+    }
+  ],
+  "began": {
+    "day": 1,
+    "day_number": 737604,
+    "month": 11,
+    "year": 2020
+  },
+  "cast": [
+    {
+      "at": null,
+      "kind": "person",
+      "name": "Goran Brackenwood",
+      "person": {
+        "ambient_slot": null,
+        "can_talk": false,
+        "has_news": true,
+        "id": 1419,
+        "level": "heard",
+        "name": "Goran Brackenwood",
+        "role_key": "occupation-business_leader",
+        "rumoured": false,
+        "tier": "principal"
+      },
+      "role": "broker"
+    },
+    {
+      "at": null,
+      "kind": "person",
+      "name": "Nils Teagueer",
+      "person": {
+        "ambient_slot": null,
+        "can_talk": false,
+        "has_news": true,
+        "id": 1040,
+        "level": "known",
+        "name": "Nils Teagueer",
+        "role_key": "role-councillor",
+        "rumoured": false,
+        "tier": "principal"
+      },
+      "role": "ally"
+    },
+    {
+      "at": null,
+      "kind": "person",
+      "name": "Imre Rasku",
+      "person": {
+        "ambient_slot": null,
+        "can_talk": false,
+        "has_news": true,
+        "id": 1418,
+        "level": "unknown",
+        "name": "Imre Rasku",
+        "role_key": "occupation-journalist",
+        "rumoured": false,
+        "tier": "named"
+      },
+      "role": "reporter"
+    }
+  ],
+  "clock": null,
+  "days": 4,
+  "ended": null,
+  "headline": null,
+  "history": [],
+  "id": 6,
+  "lead": null,
+  "level": "known",
+  "next": {
+    "deed": "talk_to",
+    "from": {
+      "day": 5,
+      "day_number": 737608,
+      "month": 11,
+      "year": 2020
+    },
+    "stage": "favours",
+    "target": null,
+    "text": {
+      "args": {
+        "ally": "Nils Teagueer",
+        "ally_cast": "yes",
+        "ally_role_key": "role-councillor",
+        "broker": "Goran Brackenwood",
+        "broker_role_key": "occupation-business_leader",
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "month_key": "month-11",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "reporter": "Imre Rasku",
+        "reporter_cast": "yes",
+        "reporter_role_key": "occupation-journalist",
+        "town": "Halobridge",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "key": "arc-broker-scheme-move-favours"
+    },
+    "until": {
+      "day": 29,
+      "day_number": 737844,
+      "month": 6,
+      "year": 2021
+    }
+  },
+  "stage": {
+    "event": 3566,
+    "id": "dealing",
+    "since": {
+      "day": 1,
+      "day_number": 737604,
+      "month": 11,
+      "year": 2020
+    },
+    "text": {
+      "args": {
+        "ally": "Nils Teagueer",
+        "ally_cast": "yes",
+        "ally_role_key": "role-councillor",
+        "broker": "Goran Brackenwood",
+        "broker_role_key": "occupation-business_leader",
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "month_key": "month-11",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "reporter": "Imre Rasku",
+        "reporter_cast": "yes",
+        "reporter_role_key": "occupation-journalist",
+        "town": "Halobridge",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "key": "arc-broker-scheme-dealing"
+    }
+  },
+  "title": {
+    "args": {
+      "ally": "Nils Teagueer",
+      "ally_cast": "yes",
+      "ally_role_key": "role-councillor",
+      "broker": "Goran Brackenwood",
+      "broker_role_key": "occupation-business_leader",
+      "chamber_key": "talk-body-council",
+      "day": "1",
+      "month_key": "month-11",
+      "office_key": "talk-office-mayor",
+      "place": "Halobridge",
+      "player": "Selma Rookley",
+      "reporter": "Imre Rasku",
+      "reporter_cast": "yes",
+      "reporter_role_key": "occupation-journalist",
+      "town": "Halobridge",
+      "weeks": "0",
+      "year": "2020"
+    },
+    "key": "arc-broker-scheme"
+  },
+  "turn": {
+    "on": null,
+    "state": "ahead"
+  }
+}

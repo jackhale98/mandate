@@ -10,6 +10,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ArcBeatView } from "../engine/protocol/ArcBeatView";
 import type { ArcCastView } from "../engine/protocol/ArcCastView";
+import type { ArcNextMoveView } from "../engine/protocol/ArcNextMoveView";
 import type { ArcView } from "../engine/protocol/ArcView";
 import { formatDate } from "../i18n/format";
 import { placeIcon, placeName } from "../places/labels";
@@ -156,6 +157,38 @@ function Cast({ c }: { c: ArcCastView }) {
   );
 }
 
+/** Whom a schemer's next move is likely aimed at, in a few words. */
+export function moveTarget(tr: ReturnType<typeof useGame.getState>["tr"], n: ArcNextMoveView): string | null {
+  const t = n.target;
+  if (!t) return null;
+  if (t.kind === "player") return tr.t("ui-arc-next-at-you");
+  const name = t.kind === "bill" ? (t.name_key ? tr.t(t.name_key) : "") : personName(tr, t.name);
+  return name ? tr.t("ui-arc-next-at", { name }) : null;
+}
+
+/** When a schemer's next move is likely to come, in a few words. */
+export function moveWindow(tr: ReturnType<typeof useGame.getState>["tr"], n: ArcNextMoveView): string {
+  const from = shortDate(tr, n.from);
+  return n.until ? tr.t("ui-arc-next-window", { from, until: shortDate(tr, n.until) }) : tr.t("ui-arc-next-from", { from });
+}
+
+/**
+ * A scheme's next move (E4): shown only once the player knows the schemer's
+ * plans (the engine sends it from "known"). A view of what may come; it
+ * changes nothing and the scheme does not wait for it.
+ */
+function NextMove({ n }: { n: ArcNextMoveView }) {
+  const tr = useGame((s) => s.tr);
+  const sub = [moveTarget(tr, n), moveWindow(tr, n)].filter(Boolean).join(" · ");
+  return (
+    <Section id="arc-next" title={tr.t("ui-arc-next")} testId="arc-next-move">
+      <RowList>
+        <Row mark="🕵️" title={capital(tr.event(n.text.key, n.text.args))} sub={capital(sub)} disabled li={{ "data-testid": "arc-next-row", "data-deed": n.deed, "data-stage": n.stage }} />
+      </RowList>
+    </Section>
+  );
+}
+
 function Body({ v }: { v: ArcView }) {
   const tr = useGame((s) => s.tr);
   // Below "known": a lead, and nothing else (A3).
@@ -189,6 +222,7 @@ function Body({ v }: { v: ArcView }) {
   return (
     <>
       {content}
+      {!v.ended && v.next && <NextMove n={v.next} />}
       {!v.ended && (
         <Section id="arc-do" title={tr.t("ui-arc-can-do")} testId="arc-beats">
           {v.beats.length === 0 && !v.turn ? (

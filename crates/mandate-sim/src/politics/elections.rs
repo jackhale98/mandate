@@ -14,12 +14,12 @@ use super::{
     INSTANTIATED_TIERS, PoliticianId, PoliticsState, Post, Role, body_members_at, holder_of,
     mean_attitudes, members_of, new_politician,
 };
-use mandate_content::condition::NpcDeedKind;
 use crate::events::EventKind;
 use crate::population::{Cohort, PopulationState};
 use crate::scheduler::{Outs, Reads};
 use crate::spine::{Cause, Causes, Link, Pressure, Process, Shock, Thread};
 use crate::world::{Jurisdiction, MunicipalityId, World};
+use mandate_content::condition::NpcDeedKind;
 use mandate_content::{
     ConstitutionDef, ContentBundle, ElectionCalendarDef, ElectionTiming, PoliticsParams, PostKey,
     PostRef,
@@ -1228,9 +1228,9 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let (opened, at) = (race.opened, race.seat.at());
         // The broker's backing, logged once a race (the deeds log, E4).
         if let Some(w) = st.get(who).map(|p| p.character)
-            && !super::deeds::since(st, opened).iter().any(|d| {
-                d.by == broker && d.deed == NpcDeedKind::Endorse && d.person == Some(w)
-            })
+            && !super::deeds::since(st, opened)
+                .iter()
+                .any(|d| d.by == broker && d.deed == NpcDeedKind::Endorse && d.person == Some(w))
         {
             let d = super::deeds::NpcDeed::new(r.date, broker, NpcDeedKind::Endorse, at).person(w);
             super::deeds::record(st, &focus, d);
@@ -1291,14 +1291,9 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 st.get(funded).map(|p| p.character),
                 st.get(against).map(|p| p.character),
             ) {
-                let d = super::deeds::NpcDeed::new(
-                    r.date,
-                    broker,
-                    NpcDeedKind::Fund,
-                    at,
-                )
-                .person(f)
-                .against(a);
+                let d = super::deeds::NpcDeed::new(r.date, broker, NpcDeedKind::Fund, at)
+                    .person(f)
+                    .against(a);
                 super::deeds::record(st, &focus, d);
             }
             // Funding is on the record: the one worked against knows.

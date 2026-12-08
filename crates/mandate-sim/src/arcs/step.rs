@@ -1384,10 +1384,7 @@ fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) 
     // An NPC's scheme (E4) runs beside the rest: it neither fills a place
     // nor ends its quiet.
     let told = |t: &str| content.arc(t).is_none_or(|d| d.scheme.is_none());
-    if turns == 0
-        || a.at(at).any(|r| told(&r.template))
-        || !a.waiting.iter().any(|w| w.at == at)
-    {
+    if turns == 0 || a.at(at).any(|r| told(&r.template)) || !a.waiting.iter().any(|w| w.at == at) {
         return;
     }
     let today = v.date();

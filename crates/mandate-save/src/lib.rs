@@ -454,6 +454,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Works you can see: the event `works` is new; an older save has
         // none (the step names no version).
         (49, works_news),
+        // v51 and v52 belong to other branches: until they merge, these
+        // keys pass a save on unchanged so the chain reaches v53. At the
+        // merge, take their steps in place of these two lines.
+        (50, held_for_merge),
+        (51, held_for_merge),
         // NPC schemes (E4): the deeds log is new and optional; an older
         // save has none (the step names no version). Renumber only this
         // key if another bump merges first.
@@ -1393,6 +1398,13 @@ fn works_news(value: serde_json::Value) -> Result<serde_json::Value, SaveError> 
 /// v52 → v53 (E4, NPC schemes): nothing to carry; no NPC deed was logged
 /// before, and the log starts empty.
 fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v50 → v51 and v51 → v52 on this branch only. Those formats are other
+/// branches' (E4's brief), and this passes a save on unchanged until their
+/// steps merge in its place.
+fn held_for_merge(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

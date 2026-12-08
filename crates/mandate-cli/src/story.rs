@@ -23,6 +23,9 @@ struct Seen {
     raised: bool,
 }
 
+/// A deed counted once: (day, doer, kind, policy, person, against).
+type DeedSeen = (u32, u32, String, Option<u32>, Option<u32>, Option<u32>);
+
 /// Everything a career's metrics need, gathered as the career is played.
 #[derive(Default)]
 pub struct Collector {
@@ -51,7 +54,7 @@ pub struct Collector {
     /// rival); the day of the latest one counted.
     deeds: BTreeMap<String, u32>,
     deeds_rival: BTreeMap<String, u32>,
-    deeds_seen: BTreeSet<(u32, u32, String, Option<u32>, Option<u32>, Option<u32>)>,
+    deeds_seen: BTreeSet<DeedSeen>,
 }
 
 impl Collector {
@@ -103,7 +106,8 @@ impl Collector {
         }
         let me = st.player.as_ref().map(|p| p.politician);
         // NPC schemes (E4), outside a campaign.
-        let campaigning = me.is_some_and(|m| mandate_sim::characters::is_candidate(&st.politics, m));
+        let campaigning =
+            me.is_some_and(|m| mandate_sim::characters::is_candidate(&st.politics, m));
         for r in &st.arcs.runs {
             let Some(def) = e.content().arc(&r.template).filter(|d| d.scheme.is_some()) else {
                 continue;

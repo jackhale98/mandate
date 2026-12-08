@@ -2242,14 +2242,12 @@ pub fn npc_deed<'a>(
     let me = cx.me();
     let here = cx.at;
     let mine = |policy: u32| {
-        let sponsor = v
-            .r
-            .policy()
-            .instances
-            .get(policy as usize)
-            .and_then(|b| b.sponsor);
-        v.player()
-            .is_some_and(|pl| sponsor == Some(pl.politician))
+        let sponsor =
+            v.r.policy()
+                .instances
+                .get(policy as usize)
+                .and_then(|b| b.sponsor);
+        v.player().is_some_and(|pl| sponsor == Some(pl.politician))
     };
     pol.npc_deeds
         .iter()

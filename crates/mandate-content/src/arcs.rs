@@ -2325,7 +2325,10 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ),
             }
             if a.standing.is_some() || a.opportunity {
-                err(issues, "a scheme is neither standing nor an opportunity".into());
+                err(
+                    issues,
+                    "a scheme is neither standing nor an opportunity".into(),
+                );
             }
         }
 
