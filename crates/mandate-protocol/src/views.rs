@@ -214,6 +214,17 @@ fn arc_event(e: &DomainEvent, engine: &Engine) -> Option<(String, BTreeMap<Strin
         EventKind::ArcRaised { arc, template, at } => {
             let title = content.arc(template).map(|a| a.title_key.clone());
             args.insert("title_key".into(), title.unwrap_or_default());
+            // The title names what the first stage names (the plant of
+            // "the brook below { $plant }"): its facts, as the log keeps them.
+            if let Some(EventKind::ArcStage { facts, .. }) = st
+                .events
+                .iter()
+                .filter(|x| x.id > e.id)
+                .map(|x| &x.kind)
+                .find(|k| matches!(k, EventKind::ArcStage { arc: a, .. } if a == arc))
+            {
+                args.extend(facts.iter().cloned());
+            }
             (*arc, template, *at, "event-arc-raised".to_string())
         }
         EventKind::ArcStage {

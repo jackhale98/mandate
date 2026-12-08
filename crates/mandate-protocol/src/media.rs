@@ -42,6 +42,11 @@ pub struct ArticleView {
     pub framing: String,
     /// About the player.
     pub about_you: bool,
+    /// A line under the headline in the outlet's own slant (the player's
+    /// work, E5: `story-work-…`), with `args` (`framing` among them).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text_key: Option<String>,
     /// The event the story reports (a town event, the scandal breaking,
     /// the case's step, the rumour), to ask "Why?" about
     /// (`QueryDto::Why`); none for a statement, or once the log no longer
@@ -180,9 +185,9 @@ fn story_event(engine: &Engine, s: &Story) -> Option<u32> {
     use mandate_sim::spine::Thread;
     let log = &engine.state().events;
     match &s.source {
-        StorySource::Town { event } | StorySource::Exchange { event } => {
-            crate::why::askable(log, *event)
-        }
+        StorySource::Town { event }
+        | StorySource::Exchange { event }
+        | StorySource::Work { event, .. } => crate::why::askable(log, *event),
         StorySource::Scandal { id }
         | StorySource::Response { scandal: id, .. }
         | StorySource::Backfire { scandal: id } => {
@@ -224,6 +229,14 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
     let content = engine.content();
     let o = st.media.outlet(s.outlet)?;
     let mut args = BTreeMap::new();
+    let framing = if s.framing < -0.25 {
+        "hostile"
+    } else if s.framing > 0.25 {
+        "sympathetic"
+    } else {
+        "straight"
+    };
+    let mut text_key = None;
     if let Some(p) = s.subject {
         args.insert("name".into(), name(engine, p));
     }
@@ -301,6 +314,19 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
             args.extend(v.args);
             v.text_key.replacen("-result-", "-headline-", 1)
         }
+        // The player's work (E5): the deed's own arguments (the law and
+        // its vote, the ask, the fault and its neighbourhood) beside the
+        // story's (the player's name, the town), and the outlet's slant.
+        StorySource::Work { event, kind } => {
+            let e = st.events.get(*event)?;
+            for (k, v) in event_view(e, engine).args {
+                args.entry(k).or_insert(v);
+            }
+            args.insert("framing".into(), framing.into());
+            let k = kind.key().replace('_', "-");
+            text_key = Some(format!("story-work-{k}"));
+            format!("headline-work-{k}")
+        }
     };
     Some(ArticleView {
         event: story_event(engine, s),
@@ -309,14 +335,8 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
         date: DateView::of(s.date),
         headline_key,
         args,
-        framing: if s.framing < -0.25 {
-            "hostile"
-        } else if s.framing > 0.25 {
-            "sympathetic"
-        } else {
-            "straight"
-        }
-        .into(),
+        framing: framing.into(),
+        text_key,
         about_you: s.subject.is_some() && s.subject == st.player.as_ref().map(|p| p.politician),
     })
 }

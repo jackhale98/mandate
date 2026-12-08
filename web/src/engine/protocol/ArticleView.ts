@@ -19,6 +19,11 @@ framing: string,
  */
 about_you: boolean, 
 /**
+ * A line under the headline in the outlet's own slant (the player's
+ * work, E5: `story-work-…`), with `args` (`framing` among them).
+ */
+text_key?: string, 
+/**
  * The event the story reports (a town event, the scandal breaking,
  * the case's step, the rumour), to ask "Why?" about
  * (`QueryDto::Why`); none for a statement, or once the log no longer

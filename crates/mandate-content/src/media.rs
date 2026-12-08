@@ -306,10 +306,43 @@ pub struct TemptationParams {
     pub acts: Vec<ContentKey>,
 }
 
+/// A number for each kind of the player's work the press covers (E5).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ByWork {
+    /// A law the player sponsored, enacted.
+    pub law_sponsored: f64,
+    /// A law the player voted for, enacted.
+    pub law_voted: f64,
+    /// A public ask or a campaign promise kept.
+    pub kept: f64,
+    /// A public ask or a campaign promise broken.
+    pub broken: f64,
+    /// A repair the player's casework moved up the queue, done.
+    pub repair: f64,
+}
+
+/// The press covers the player's own work (E5): each deed is a log event,
+/// reported once by each outlet that picks it up.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WorkCoverageParams {
+    /// Newsworthiness at the town paper (a regional or national outlet × its
+    /// `coverage` access; a broken word × the outlet's hostility interest).
+    pub score: ByWork,
+    /// Approval per story × framing × exposure × credibility (× `perception.approval`).
+    pub weight: ByWork,
+    /// How sharply an outlet's lean turns its account of a law: its
+    /// hostility is (1 − this × the law's alignment with the lean) / 2.
+    pub lean_gain: f64,
+}
+
 /// The media parameter block (one file across all packs).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct MediaParams {
+    /// Stories about the player's work (E5).
+    pub work: WorkCoverageParams,
     pub discovery: DiscoveryParams,
     pub coverage: CoverageParams,
     pub perception: PerceptionParams,

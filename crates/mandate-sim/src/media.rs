@@ -246,6 +246,119 @@ pub enum StorySource {
     Exchange {
         event: EventId,
     },
+    /// The player's own work (E5): the log event of a deed of theirs (a
+    /// law they backed enacted, a public ask or promise kept or broken, a
+    /// repair they pressed for done). About the player, slanted by the
+    /// outlet's lean; perception by the media's own rule.
+    Work {
+        event: EventId,
+        kind: WorkKind,
+    },
+}
+
+/// What of the player's work a story reports (E5), read from its event.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum WorkKind {
+    /// A law they sponsored was enacted (`PolicyEnacted`).
+    LawSponsored,
+    /// A law they voted for was enacted (`PolicyEnacted`).
+    LawVoted,
+    /// A public ask kept or broken (`AskResolved`).
+    AskKept,
+    AskBroken,
+    /// A campaign promise kept or broken (`AskResolved`).
+    PromiseKept,
+    PromiseBroken,
+    /// A repair their casework moved up the queue is done (`Fault`, fixed).
+    Repair,
+}
+
+impl WorkKind {
+    /// The stable key (`law_sponsored`, …; Fluent `headline-work-law-sponsored`).
+    pub fn key(self) -> &'static str {
+        match self {
+            WorkKind::LawSponsored => "law_sponsored",
+            WorkKind::LawVoted => "law_voted",
+            WorkKind::AskKept => "ask_kept",
+            WorkKind::AskBroken => "ask_broken",
+            WorkKind::PromiseKept => "promise_kept",
+            WorkKind::PromiseBroken => "promise_broken",
+            WorkKind::Repair => "repair",
+        }
+    }
+
+    /// Word broken (bad news for the player), else a deed delivered.
+    pub fn broken(self) -> bool {
+        matches!(self, WorkKind::AskBroken | WorkKind::PromiseBroken)
+    }
+
+    /// Its number in a [`mandate_content::ByWork`] (a knob of `media.work`).
+    pub fn of(self, x: &mandate_content::ByWork) -> f64 {
+        match self {
+            WorkKind::LawSponsored => x.law_sponsored,
+            WorkKind::LawVoted => x.law_voted,
+            WorkKind::AskKept | WorkKind::PromiseKept => x.kept,
+            WorkKind::AskBroken | WorkKind::PromiseBroken => x.broken,
+            WorkKind::Repair => x.repair,
+        }
+    }
+}
+
+/// The player's deed an event records, if it is one the press reports
+/// (E5): the kind and the town it is news in. `me`: the player's
+/// politician; `home`: their home town (a law above a town's tier, an ask).
+pub fn work_of(
+    r: &Reads<'_>,
+    me: PoliticianId,
+    home: u32,
+    kind: &EventKind,
+) -> Option<(WorkKind, u32)> {
+    match kind {
+        EventKind::PolicyEnacted { policy, .. } => {
+            let p = r.policy().instances.get(*policy as usize)?;
+            let since = crate::environment::play_began(r.meta, r.content);
+            let kind = match crate::policy::backing::backing_in(r.politics(), me, since, p)? {
+                crate::policy::backing::Backing::Sponsored => WorkKind::LawSponsored,
+                crate::policy::backing::Backing::VotedFor => WorkKind::LawVoted,
+            };
+            Some((kind, p.at().municipality().map_or(home, |m| m.0)))
+        }
+        EventKind::AskResolved {
+            ask,
+            outcome,
+            public: true,
+            ..
+        } => {
+            let a = crate::asks::AskId(*ask);
+            let asks = r.asks();
+            let promise = asks
+                .get(a)
+                .or_else(|| asks.past(a))
+                .is_some_and(|x| x.promise);
+            let kind = match (outcome.as_str(), promise) {
+                ("kept", false) => WorkKind::AskKept,
+                ("kept", true) => WorkKind::PromiseKept,
+                ("broken", false) => WorkKind::AskBroken,
+                ("broken", true) => WorkKind::PromiseBroken,
+                _ => return None,
+            };
+            Some((kind, home))
+        }
+        EventKind::Fault {
+            fault,
+            hood,
+            stage: crate::upkeep::FaultStage::Fixed,
+            ..
+        } => {
+            r.upkeep()?
+                .get(crate::upkeep::FaultId(*fault))
+                .filter(|f| f.expedited.is_some())?;
+            let m = r.world.neighborhoods.get(*hood as usize)?.municipality;
+            Some((WorkKind::Repair, m.0))
+        }
+        _ => None,
+    }
 }
 
 /// A story an outlet ran (coverage).
@@ -1050,6 +1163,7 @@ fn candidates(
     week_start: SimDate,
     news: &[(EventId, u32)],
     scenes: &[(EventId, u32, i32)],
+    work: &[(EventId, u32, WorkKind)],
 ) -> Vec<Cand> {
     let content = r.content;
     let cv = &content.media.coverage;
@@ -1242,7 +1356,100 @@ fn candidates(
             }
         }
     }
+    // The player's work (E5): the town paper's news, a regional or national
+    // outlet's by its access; a broken word draws a hostile outlet more.
+    if let Some(pl) = r.player
+        && !o.social
+    {
+        let a = match o.scope {
+            Scope::Town { .. } => 1.0,
+            Scope::Region { .. } => cv.regional_access,
+            Scope::Nation => cv.national_access,
+        };
+        let wk = &content.media.work;
+        for &(event, town, kind) in work {
+            if !o.covers(r.world, town) {
+                continue;
+            }
+            out.push(Cand {
+                source: StorySource::Work { event, kind },
+                subject: Some(pl.politician),
+                town,
+                score: work_score(wk, kind, a, interest(pl.politician)),
+                weight: kind.of(&wk.weight),
+                sign: if kind.broken() { -1.0 } else { 1.0 },
+                statement: false,
+            });
+        }
+    }
     out
+}
+
+/// An outlet's hostility (0..1) to a law the player backed (E5): how far
+/// the law's value signature goes against the outlet's lean (`lean_gain` ×
+/// the alignment: with it 0, neither 0.5, against it 1), plus any grudge
+/// the outlet holds against the player. `None` when the event or the law
+/// is gone.
+fn law_hostility(
+    r: &Reads<'_>,
+    log: &crate::events::EventLog,
+    o: &Outlet,
+    event: EventId,
+    subject: Option<PoliticianId>,
+) -> Option<f64> {
+    let EventKind::PolicyEnacted { policy, .. } = log.get(event)?.kind else {
+        return None;
+    };
+    let p = r.policy().instances.get(policy as usize)?;
+    let t = crate::policy::resolve(r.content, r.policy(), p)?;
+    let a = crate::politics::alignment(&t.signature_weights, &o.lean);
+    let grudge = o
+        .grudges
+        .iter()
+        .find(|g| Some(g.0) == subject)
+        .map_or(0.0, |g| g.1 as f64);
+    Some(lean_hostility(r.content.media.work.lean_gain, a, grudge))
+}
+
+/// Hostility (0..1) from a law's alignment with an outlet's lean (−1..1).
+fn lean_hostility(gain: f64, alignment: f64, grudge: f64) -> f64 {
+    clamp((1.0 - gain * alignment) / 2.0 + grudge, 0.0, 1.0)
+}
+
+/// A deed's newsworthiness to an outlet (E5): its kind's score × the
+/// outlet's access to the town; a broken word × the outlet's interest in
+/// the player (a hostile outlet digs more), a deed delivered not.
+fn work_score(
+    wk: &mandate_content::WorkCoverageParams,
+    kind: WorkKind,
+    access: f64,
+    interest: f64,
+) -> f64 {
+    kind.of(&wk.score) * access * if kind.broken() { interest } else { 1.0 }
+}
+
+/// How an outlet tells a deed of the player's (E5), as (framing, approval
+/// per unit of exposure, awareness): a deed delivered is warm where the
+/// outlet agrees with the player and sour where not (a hostile paper's
+/// account of a delivered law costs a little); a broken word is told as
+/// any bad news is, a hostile outlet's hurting more.
+fn work_frame(
+    pw: &mandate_content::PerceptionParams,
+    broken: bool,
+    weight: f64,
+    hostile: f64,
+    cred: f64,
+) -> (f64, f64, f64) {
+    if broken {
+        (
+            -hostile,
+            -pw.approval * weight * cred * (1.0 + pw.framing * hostile),
+            pw.awareness,
+        )
+    } else {
+        let f = clamp(0.6 - 1.2 * hostile, -1.0, 1.0);
+        (f, pw.approval * weight * f * cred, pw.awareness * 0.5)
+    }
 }
 
 /// A denial's unravelling is reported once (by the outlet that broke it).
@@ -1267,6 +1474,7 @@ fn source_order(s: &StorySource) -> (u8, u32) {
         StorySource::Statement { politician, .. } => (6, politician.0),
         StorySource::Town { event } => (7, event.0),
         StorySource::Exchange { event } => (8, event.0),
+        StorySource::Work { event, .. } => (9, event.0),
     }
 }
 
@@ -1279,9 +1487,17 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
     // Town news: what the event log recorded in a town since last week.
     let mut news: Vec<(EventId, u32)> = Vec::new();
     let mut scenes: Vec<(EventId, u32, i32)> = Vec::new();
+    let mut work: Vec<(EventId, u32, WorkKind)> = Vec::new();
+    let me = r.player.map(|p| (p.politician, p.home().0));
     let mut last = m.last_event;
     for e in out.events.iter().filter(|e| e.id.0 > m.last_event) {
         last = last.max(e.id.0);
+        // The player's own deed (E5): their story, in place of the town
+        // news a law of theirs would be.
+        if let Some((kind, town)) = me.and_then(|(p, home)| work_of(r, p, home, &e.kind)) {
+            work.push((e.id, town, kind));
+            continue;
+        }
         match &e.kind {
             // A named plant's notice, reprieve and opening are news in its
             // town beside its closure (DEC-110): the paper prints the
@@ -1342,7 +1558,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let mut ran: Vec<Story> = Vec::new();
     for oi in 0..m.outlets.len() {
         let o = &m.outlets[oi];
-        let mut cands = candidates(m, o, r, week_start, &news, &scenes);
+        let mut cands = candidates(m, o, r, week_start, &news, &scenes, &work);
         cands.retain(|c| c.score >= content.media.coverage.min_score);
         cands.sort_by(|a, b| {
             b.score
@@ -1351,16 +1567,28 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         });
         cands.truncate(capacity(o, content));
         for c in cands {
-            let hostile = c
-                .subject
-                .and_then(|s| pol.get(s))
-                .map(|p| hostility(o, p))
-                .unwrap_or(0.0);
+            // A law of the player's (E5) is judged as a law: by how far it
+            // goes against the outlet's lean, not by who brought it.
+            let law = match c.source {
+                StorySource::Work {
+                    event,
+                    kind: WorkKind::LawSponsored | WorkKind::LawVoted,
+                } => law_hostility(r, out.events, o, event, c.subject),
+                _ => None,
+            };
+            let hostile = law.unwrap_or_else(|| {
+                c.subject
+                    .and_then(|s| pol.get(s))
+                    .map(|p| hostility(o, p))
+                    .unwrap_or(0.0)
+            });
             let cred = o.credibility as f64;
             let (framing, impact, aware) = if c.statement {
                 // Sympathetic where the outlet agrees with them, hostile where not.
                 let f = clamp(0.6 - 1.2 * hostile, -1.0, 1.0);
                 (f, pw.statement * f * cred, pw.awareness * 0.5)
+            } else if let StorySource::Work { kind, .. } = c.source {
+                work_frame(pw, kind.broken(), c.weight, hostile, cred)
             } else if c.sign < 0.0 {
                 let f = -hostile;
                 (
@@ -1443,7 +1671,10 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         }
         let Some(subject) = s.subject else { continue };
         // Elections read a politician's scandal valence: the same for anyone.
-        if s.impact < 0.0 {
+        // The player's work (E5) is no scandal: it moves only what voters
+        // think of them (perception, below).
+        let work = matches!(s.source, StorySource::Work { .. });
+        if s.impact < 0.0 && !work {
             let v = -(s.impact as f64) / pw.approval.pmax(1e-6) * pw.valence * o.reach as f64;
             out.effects.push(
                 Effect::Valence {
@@ -1460,7 +1691,9 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         } else if s.impact > 0.0
             && !matches!(
                 s.source,
-                StorySource::Statement { .. } | StorySource::Correction { .. }
+                StorySource::Statement { .. }
+                    | StorySource::Correction { .. }
+                    | StorySource::Work { .. }
             )
         {
             let v = s.impact as f64 / pw.approval.pmax(1e-6) * pw.valence * o.reach as f64 * 0.5;
@@ -1520,7 +1753,9 @@ fn story_cause(log: &crate::events::EventLog, source: &StorySource) -> Cause {
         StorySource::Rumour { id } | StorySource::Correction { rumour: id } => {
             log.head(Thread::Rumour(*id))
         }
-        StorySource::Town { event } | StorySource::Exchange { event } => Some(*event),
+        StorySource::Town { event }
+        | StorySource::Exchange { event }
+        | StorySource::Work { event, .. } => Some(*event),
         StorySource::Statement { .. } => None,
     };
     Cause::event_or(about, Link::Revealed, Cause::Process(Process::Press))
@@ -1912,6 +2147,191 @@ pub fn audit_story(state: &State, s: &Story) -> Vec<String> {
             }
             _ => bad("no such scene".into()),
         },
+        // The player's work (E5): the event is a deed of theirs of the
+        // story's kind, news in the story's town.
+        StorySource::Work { event, kind } => {
+            let Some(pl) = state.player.as_ref() else {
+                bad("no player".into());
+                return out;
+            };
+            let me = pl.politician;
+            if s.subject != Some(me) {
+                bad("the subject is not the player".into());
+            }
+            // The deed's kind and town, as the event and the state show it.
+            let deed: Option<(WorkKind, u32)> = match state.events.get(*event).map(|e| &e.kind) {
+                Some(EventKind::PolicyEnacted { policy, .. }) => {
+                    state.policy.instances.get(*policy as usize).and_then(|p| {
+                        let town = p.at().municipality().map_or(pl.home().0, |m| m.0);
+                        if p.sponsor == Some(me) && *kind == WorkKind::LawSponsored {
+                            Some((WorkKind::LawSponsored, town))
+                        } else {
+                            (state.politics.declared_votes.get(&(me.0, *policy)).copied()
+                                == Some(1))
+                            .then_some((WorkKind::LawVoted, town))
+                        }
+                    })
+                }
+                Some(EventKind::AskResolved {
+                    ask,
+                    outcome,
+                    public: true,
+                    ..
+                }) => {
+                    let a = crate::asks::AskId(*ask);
+                    let promise = state
+                        .asks
+                        .get(a)
+                        .or_else(|| state.asks.past(a))
+                        .is_some_and(|x| x.promise);
+                    match (outcome.as_str(), promise) {
+                        ("kept", false) => Some(WorkKind::AskKept),
+                        ("kept", true) => Some(WorkKind::PromiseKept),
+                        ("broken", false) => Some(WorkKind::AskBroken),
+                        ("broken", true) => Some(WorkKind::PromiseBroken),
+                        _ => None,
+                    }
+                    .map(|k| (k, pl.home().0))
+                }
+                Some(EventKind::Fault {
+                    fault,
+                    hood,
+                    stage: crate::upkeep::FaultStage::Fixed,
+                    ..
+                }) => state
+                    .upkeep
+                    .get(crate::upkeep::FaultId(*fault))
+                    .filter(|f| f.expedited.is_some())
+                    .and_then(|_| state.world.neighborhoods.get(*hood as usize))
+                    .map(|n| (WorkKind::Repair, n.municipality.0)),
+                _ => None,
+            };
+            match deed {
+                None => bad("the event is no deed of the player's".into()),
+                Some((k, _)) if k != *kind => bad(format!("the deed is {}", k.key())),
+                Some((_, town)) if town != s.town => bad("the deed is in another town".into()),
+                Some(_) => {}
+            }
+        }
     }
     out
+}
+
+#[cfg(test)]
+mod work_tests {
+    //! The press on the player's work (E5): each kind's knobs, its score
+    //! and its slant. Coverage over real worlds is tested in
+    //! `mandate-worldgen/tests/press_work.rs`.
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+
+    const KINDS: [WorkKind; 7] = [
+        WorkKind::LawSponsored,
+        WorkKind::LawVoted,
+        WorkKind::AskKept,
+        WorkKind::AskBroken,
+        WorkKind::PromiseKept,
+        WorkKind::PromiseBroken,
+        WorkKind::Repair,
+    ];
+
+    fn content() -> ContentBundle {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+        let src = mandate_content::bundle::read_dir_sources(&dir).unwrap();
+        mandate_content::load(&src).unwrap().0
+    }
+
+    /// Each kind has its own key and knobs, and is saved by that key.
+    #[test]
+    fn each_kind_has_a_key_and_knobs() {
+        let c = content();
+        let wk = &c.media.work;
+        let keys: BTreeSet<&str> = KINDS.iter().map(|k| k.key()).collect();
+        assert_eq!(keys.len(), KINDS.len());
+        for k in KINDS {
+            assert!(k.of(&wk.score) > 0.0 && k.of(&wk.weight) > 0.0, "{k:?}");
+            let s = StorySource::Work {
+                event: EventId(7),
+                kind: k,
+            };
+            let j = serde_json::to_value(&s).unwrap();
+            assert_eq!(j["type"], "work");
+            assert_eq!(j["kind"], k.key());
+            assert_eq!(serde_json::from_value::<StorySource>(j).unwrap(), s);
+        }
+        // A law brought in is bigger news than a vote for one, and the town
+        // paper runs every kind (each clears the bar at full access).
+        assert!(wk.score.law_sponsored > wk.score.law_voted);
+        for k in KINDS {
+            assert!(
+                work_score(wk, k, 1.0, 1.0) >= c.media.coverage.min_score,
+                "{k:?}"
+            );
+        }
+    }
+
+    /// A deed delivered: a friendly paper tells it warmly and it helps; a
+    /// hostile one tells it sourly and it costs a little; one in between,
+    /// straight. Awareness grows either way.
+    #[test]
+    fn a_deed_delivered_is_slanted_by_the_outlet() {
+        let c = content();
+        let pw = &c.media.perception;
+        for k in KINDS.into_iter().filter(|k| !k.broken()) {
+            let w = k.of(&c.media.work.weight);
+            let (f_friend, i_friend, a_friend) = work_frame(pw, false, w, 0.0, 0.8);
+            let (f_foe, i_foe, a_foe) = work_frame(pw, false, w, 1.0, 0.8);
+            assert!(f_friend > 0.25 && i_friend > 0.0, "{k:?}");
+            assert!(f_foe < -0.25 && i_foe < 0.0, "{k:?}");
+            // The slant is even: the friendliest paper helps as much as the
+            // most hostile costs.
+            assert!((i_friend + i_foe).abs() < 1e-12, "{k:?}");
+            assert!(a_friend > 0.0 && a_friend == a_foe);
+            let (f_mid, _, _) = work_frame(pw, false, w, 0.5, 0.8);
+            assert!(f_mid.abs() <= 0.25, "{k:?}: {f_mid}");
+        }
+    }
+
+    /// A law is judged by its lean against the outlet's: a paper the law
+    /// goes with tells it warmly, one it goes against sourly, one it leaves
+    /// cold straight; a grudge against the player sours it further.
+    #[test]
+    fn a_law_is_slanted_by_its_lean_against_the_outlets() {
+        let c = content();
+        let pw = &c.media.perception;
+        let gain = c.media.work.lean_gain;
+        let w = c.media.work.weight.law_sponsored;
+        let frame =
+            |a: f64, grudge: f64| work_frame(pw, false, w, lean_hostility(gain, a, grudge), 0.8);
+        let (with, i_with, _) = frame(0.3, 0.0);
+        let (cold, _, _) = frame(0.0, 0.0);
+        let (against, i_against, _) = frame(-0.3, 0.0);
+        assert!(with > 0.25 && i_with > 0.0, "{with}");
+        assert!(cold.abs() <= 0.25, "{cold}");
+        assert!(against < -0.25 && i_against < 0.0, "{against}");
+        let (grudged, _, _) = frame(0.0, 0.3);
+        assert!(grudged < cold);
+        assert_eq!(lean_hostility(gain, 1.0, 0.0), 0.0);
+        assert_eq!(lean_hostility(gain, -1.0, 0.0), 1.0);
+    }
+
+    /// A broken word is news too: it always costs, a hostile outlet's
+    /// account more, and a hostile outlet is keener to run it.
+    #[test]
+    fn a_broken_word_costs_more_in_a_hostile_paper() {
+        let c = content();
+        let pw = &c.media.perception;
+        let wk = &c.media.work;
+        for k in [WorkKind::AskBroken, WorkKind::PromiseBroken] {
+            let w = k.of(&wk.weight);
+            let (f0, i0, _) = work_frame(pw, true, w, 0.0, 0.8);
+            let (f1, i1, _) = work_frame(pw, true, w, 1.0, 0.8);
+            assert!(i0 < 0.0 && i1 < i0, "{k:?}");
+            assert!(f1 < f0);
+            assert!(work_score(wk, k, 0.45, 1.6) > work_score(wk, k, 0.45, 1.0));
+        }
+        // A deed delivered is no bigger news for an outlet's dislike.
+        let k = WorkKind::AskKept;
+        assert_eq!(work_score(wk, k, 1.0, 1.6), work_score(wk, k, 1.0, 1.0));
+    }
 }

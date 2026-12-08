@@ -2965,6 +2965,45 @@
       ],
       "type": "object"
     },
+    "ByWork": {
+      "additionalProperties": false,
+      "description": "A number for each kind of the player's work the press covers (E5).",
+      "properties": {
+        "broken": {
+          "description": "A public ask or a campaign promise broken.",
+          "format": "double",
+          "type": "number"
+        },
+        "kept": {
+          "description": "A public ask or a campaign promise kept.",
+          "format": "double",
+          "type": "number"
+        },
+        "law_sponsored": {
+          "description": "A law the player sponsored, enacted.",
+          "format": "double",
+          "type": "number"
+        },
+        "law_voted": {
+          "description": "A law the player voted for, enacted.",
+          "format": "double",
+          "type": "number"
+        },
+        "repair": {
+          "description": "A repair the player's casework moved up the queue, done.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "law_sponsored",
+        "law_voted",
+        "kept",
+        "broken",
+        "repair"
+      ],
+      "type": "object"
+    },
     "CalendarAbsent": {
       "additionalProperties": false,
       "description": "What being expected and staying away costs (`BEING_THERE.md` §5.5;\nowner's answer 2: small, shown a turn ahead, at most one a turn).",
@@ -16895,9 +16934,14 @@
         },
         "temptation": {
           "$ref": "#/$defs/TemptationParams"
+        },
+        "work": {
+          "$ref": "#/$defs/WorkCoverageParams",
+          "description": "Stories about the player's work (E5)."
         }
       },
       "required": [
+        "work",
         "discovery",
         "coverage",
         "perception",
@@ -25241,6 +25285,31 @@
         "other"
       ],
       "type": "string"
+    },
+    "WorkCoverageParams": {
+      "additionalProperties": false,
+      "description": "The press covers the player's own work (E5): each deed is a log event,\nreported once by each outlet that picks it up.",
+      "properties": {
+        "lean_gain": {
+          "description": "How sharply an outlet's lean turns its account of a law: its\nhostility is (1 − this × the law's alignment with the lean) / 2.",
+          "format": "double",
+          "type": "number"
+        },
+        "score": {
+          "$ref": "#/$defs/ByWork",
+          "description": "Newsworthiness at the town paper (a regional or national outlet × its\n`coverage` access; a broken word × the outlet's hostility interest)."
+        },
+        "weight": {
+          "$ref": "#/$defs/ByWork",
+          "description": "Approval per story × framing × exposure × credibility (× `perception.approval`)."
+        }
+      },
+      "required": [
+        "score",
+        "weight",
+        "lean_gain"
+      ],
+      "type": "object"
     },
     "WorksDef": {
       "additionalProperties": false,
