@@ -36,7 +36,7 @@ interface Probes {
     view: {
       talking: string | null;
       shows(key: string): boolean;
-      room: { door: { x: number; y: number }; w: number; h: number; floor: { x: number; y: number } };
+      room: { door: { x: number; y: number }; w: number; h: number; cols: number; rows: number; floor: { x: number; y: number } };
       toScreen(px: number, py: number): { x: number; y: number };
       crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
       setPeople(people: RoomPerson[], animate?: boolean): void;
@@ -323,16 +323,17 @@ test("the news office and the party office: walked into, their hotspots, the pre
         return p.key;
       }
     }
-    // Nobody out on the floor in this world's crowd (worlds move with worldgen: three seeds have lost theirs):
-    // set one of them there by hand, as the icons above are, and stand beside them.
+    // Nobody out on the floor that the player can reach (worlds move with worldgen: three seeds have lost theirs,
+    // and since the broker and press merges 4242's office is so full the crowd rings the door): set the room by
+    // hand, as the icons above are, with one of them out on the floor, and stand beside them.
     const who = i.people.find((x) => !x.extra && x.label);
     if (!who) return null;
+    v.setPeople([]);
     const free = (x: number, y: number) => v.scene.inside(x, y) && v.scene.passable(x, y) && v.scene.route({ x, y }) !== null;
-    for (let y = 3; y < v.room.h; y++) {
-      for (let x = 0; x < v.room.w; x++) {
+    for (let y = 3; y < v.room.rows - 1; y++) {
+      for (let x = 0; x < v.room.cols; x++) {
         if (Math.max(Math.abs(x - door.x), Math.abs(y - door.y)) <= 3 || !free(x, y) || !free(x, y + 1)) continue;
-        if (i.people.some((o) => Math.round(o.x) === x && Math.round(o.y) === y + 1)) continue;
-        v.setPeople(i.people.map((o) => (o.key === who.key ? { ...o, x, y } : o)));
+        v.setPeople([{ ...who, x, y }]);
         if (!free(x, y + 1)) continue;
         v.scene.place({ x, y: y + 1 }, "up");
         v.wake();
