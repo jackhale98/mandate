@@ -275,7 +275,7 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "eefacb6e022afad0", "6077803b771bf53c"), // 2604 events
     (2026, "mixed", 96, "4f82ba81602dd489", "6ca1f08871b24183"), // 4334 events
     (7, "idle", 96, "0fa6bdda036c346d", "6b9b18546205c980"),    // 2731 events
-    (7, "corrupt", 96, "ad9870c749da45b7", "f9e36aaa60d60513"), // 4306 events
+    (7, "corrupt", 96, "afd9c6fdaa1298e0", "82c39043fb86dccf"), // 4320 events
     (31, "idle", 96, "1bc560a619133fcd", "2d858c5e20db586a"),   // 2922 events
     (
         31,
@@ -373,7 +373,7 @@ const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "8a678862b0408dde", "7db1168359219360"), // 2411 events
     (2026, "mixed", 96, "97c384f57a9b55fa", "cac365c71362cb55"), // 3963 events
     (7, "idle", 96, "d945ac70655c4133", "03a2505c524087dc"),    // 2460 events
-    (7, "corrupt", 96, "be5c16212f3ce8c6", "9606e1f521f6f0e5"), // 3363 events
+    (7, "corrupt", 96, "d9c08c2747653f77", "305f301e36fa974c"), // 3365 events
     (31, "idle", 96, "ae3e689008b65157", "68e57a49fe1489b8"),   // 2603 events
     (
         31,
