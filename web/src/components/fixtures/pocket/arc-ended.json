@@ -492,6 +492,7 @@
   "id": 0,
   "lead": null,
   "level": "known",
+  "next": null,
   "stage": null,
   "title": {
     "args": {

@@ -100,7 +100,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`TalkState::heard_once`, absent while none).
 /// v52: small notes 6: the last drought each town felt
 /// (`EnvironmentState::droughts`, absent while none).
-pub const SAVE_FORMAT_VERSION: u16 = 52;
+/// v53: NPC schemes (E4): the NPC deeds log (`PoliticsState::npc_deeds`,
+/// absent while empty).
+pub const SAVE_FORMAT_VERSION: u16 = 53;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -465,6 +467,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // older save has none kept (a drought before it raises no story).
         // The step names no version.
         (51, drought_marks),
+        // NPC schemes (E4): the deeds log is new and optional; an older
+        // save has none (the step names no version).
+        (52, npc_deeds),
     ];
     let mut value = value;
     let mut v = from;
@@ -1406,6 +1411,12 @@ fn talk_memory(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v51 → v52 (small notes 6): nothing to carry; no drought was kept
 /// before.
 fn drought_marks(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v52 → v53 (E4, NPC schemes): nothing to carry; no NPC deed was logged
+/// before, and the log starts empty.
+fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

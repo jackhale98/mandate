@@ -51,6 +51,7 @@
     }
   },
   "level": "heard",
+  "next": null,
   "stage": null,
   "title": null,
   "turn": null

@@ -1,0 +1,128 @@
+// The broker's scheme (E4; ENGAGEMENT §4.5; DEC-096; DEC-033 B): the
+// town's power broker gathers favours (members go to them to deal) and then
+// leans on the town: money behind a candidate, their backing, or a story
+// put about against someone they regard least.
+//
+// Presented, not invented. Every edge on the broker's part reads what was
+// really done (`npc_did`, the NPC deeds log): a member gone to the broker
+// to deal (the NPC AI's `broker` action), the broker's rumour (their own
+// turn), their money behind a rival and their backing (the campaign). The
+// scheme runs whatever the player knows (DEC-091) and beside the places for
+// arcs (`scheme`). Its stages are all hidden: what the broker does is done
+// out of sight, so the player sees it only as far as they know the broker
+// (the ledger's `broker`): below `known`, a lead; from `known`, the stage
+// and the broker's next move.
+//
+// The P1 content (a stake and a bill touching it, ENGAGEMENT §4.5) is not
+// built; this is the scheme the broker's existing moves tell.
+//
+// Its quiet endings (nothing came of it, the broker had their way) are
+// hidden, so a scheme the player never knew is not on their record.
+//
+// Levers: tell the paper what the player knows (`tipped`), or keep a member
+// of the player's party out of the broker's hands (`kept`).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.broker_scheme", "title_key": "arc-broker-scheme", "kind": "politics", "themes": ["scheme"],
+      // A town's broker.
+      "tiers": ["local"], "cooldown_days": 120, "min_career_days": 300,
+      "raise": [ { "type": "broker" } ],
+      "roles": [
+        { "id": "broker", "cast": { "type": "broker" } },
+        { "id": "ally", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "same" } },
+        { "id": "reporter", "optional": true, "cast": { "type": "occupation",
+            "occupations": ["occupation.journalist", "occupation.editor"] } },
+      ],
+      "scheme": { "schemer": "broker", "plans": "broker" },
+      "sides": { "ally": "ally", "opponent": "broker" },
+      "heat": { "start": 0.1 },
+      "stages": [
+        // The broker deals quietly, as they always do.
+        { "id": "dealing", "key": "arc-broker-scheme-dealing", "hidden": true,
+          "beats": [
+            { "id": "ask", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-broker-scheme-ask", "say_key": "talk-arc-broker-scheme-ask-say",
+                "replies": [
+                  { "key": "talk-arc-broker-scheme-ask-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "learn_plans", "level": "known" } ] },
+                  { "key": "talk-arc-broker-scheme-ask-no",
+                    "effects": [ { "type": "learn_plans", "level": "heard" } ] } ] } },
+          ],
+          "next": [
+            { "to": "favours", "when": [ { "type": "npc_did", "deed": "talk_to", "with": "broker", "within_days": 30 } ] },
+            { "to": "pressure", "when": [ { "type": "any", "of": [
+              { "type": "npc_did", "slot": "broker", "deed": "statement", "within_days": 30 },
+              { "type": "npc_did", "slot": "broker", "deed": "fund", "within_days": 30 } ] } ] },
+            { "to": "dropped", "after_days": 240 } ] },
+
+        // Members have been going to the broker to deal: favours owed.
+        { "id": "favours", "key": "arc-broker-scheme-favours", "move_key": "arc-broker-scheme-move-favours",
+          "hidden": true, "rise": 0.02,
+          "beats": [
+            { "id": "ask", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-broker-scheme-ask", "say_key": "talk-arc-broker-scheme-ask-say",
+                "replies": [
+                  { "key": "talk-arc-broker-scheme-ask-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "learn_plans", "level": "known" } ] },
+                  { "key": "talk-arc-broker-scheme-ask-no",
+                    "effects": [ { "type": "learn_plans", "level": "heard" } ] } ] } },
+            { "id": "keep", "type": "talk", "with": "ally", "sets": "kept",
+              "effects": [ { "type": "opinion", "role": "ally", "toward": "broker", "delta": -6 } ],
+              "choice": { "label_key": "talk-arc-broker-scheme-keep", "say_key": "talk-arc-broker-scheme-keep-say",
+                "replies": [
+                  { "key": "talk-arc-broker-scheme-keep-yes", "agrees": true,
+                    "when": [ { "type": "any", "of": [
+                      { "type": "opinion", "slot": "speaker", "min": 15 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ] },
+                  { "key": "talk-arc-broker-scheme-keep-no" } ] } },
+          ],
+          "next": [
+            { "to": "kept", "when": [ { "type": "arc_mark", "mark": "kept" } ] },
+            { "to": "pressure", "after_days": 7, "when": [ { "type": "any", "of": [
+              { "type": "npc_did", "slot": "broker", "deed": "statement", "within_days": 45 },
+              { "type": "npc_did", "slot": "broker", "deed": "fund", "within_days": 45 },
+              { "type": "npc_did", "slot": "broker", "deed": "endorse", "within_days": 45 } ] } ] },
+            { "to": "dropped", "after_days": 180 } ] },
+
+        // The turn: the broker leans on the town (money, their backing, or
+        // a story put about).
+        { "id": "pressure", "key": "arc-broker-scheme-pressure", "move_key": "arc-broker-scheme-move-pressure",
+          "hidden": true, "climax": true, "rise": 0.03,
+          "beats": [
+            { "id": "tip", "type": "talk", "with": "reporter", "sets": "tipped",
+              "choice": { "label_key": "talk-arc-broker-scheme-tip", "say_key": "talk-arc-broker-scheme-tip-say",
+                "replies": [
+                  { "key": "talk-arc-broker-scheme-tip-yes", "agrees": true,
+                    "when": [ { "type": "any", "of": [
+                      { "type": "trust", "slot": "speaker", "min": 0.4 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ] },
+                  { "key": "talk-arc-broker-scheme-tip-no" } ] } },
+          ],
+          "next": [
+            { "to": "tipped", "when": [ { "type": "arc_mark", "mark": "tipped" } ] },
+            { "to": "settled", "after_days": 90 } ] },
+
+        // Nothing came of it.
+        { "id": "dropped", "key": "arc-broker-scheme-dropped", "hidden": true,
+          "exit": { "effects": [ { "type": "heat", "delta": -0.05 } ] } },
+        // A member of the player's party kept out of the broker's hands.
+        { "id": "kept", "key": "arc-broker-scheme-kept",
+          "exit": { "effects": [
+            { "type": "opinion", "role": "ally", "delta": 3, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "broker", "delta": -4, "memory": "stood_against_me" } ] } },
+        // The paper has what the player knows.
+        { "id": "tipped", "key": "arc-broker-scheme-tipped",
+          "exit": { "effects": [
+            { "type": "opinion", "role": "reporter", "delta": 3 },
+            { "type": "opinion", "role": "broker", "delta": -6, "memory": "stood_against_me" } ] } },
+        // The broker had their way, as they usually do.
+        { "id": "settled", "key": "arc-broker-scheme-settled", "hidden": true,
+          "exit": { "effects": [ { "type": "opinion", "role": "ally", "toward": "broker", "delta": 3 } ] } },
+      ],
+    },
+  ],
+}

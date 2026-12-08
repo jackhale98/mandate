@@ -136,8 +136,37 @@ pub struct ArcDef {
     /// never offered as an opening.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub frame: Option<FrameDef>,
+    /// An NPC's scheme (E4; ENGAGEMENT §4.5, DEC-033 B): its stages
+    /// advance on what the schemer really does (`npc_did` edges), it runs
+    /// beside the places for arcs (`director.arcs_active`), whatever the
+    /// player knows, and the player sees it as far as they know the
+    /// schemer's plans (the ledger subject it names): below `known`, a lead;
+    /// from `known`, the stage and the schemer's next move.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scheme: Option<SchemeDef>,
     /// The first stage is where a run starts.
     pub stages: Vec<StageDef>,
+}
+
+/// Whose scheme an arc tells, and what knowing of it is (`ArcDef::scheme`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SchemeDef {
+    /// The role cast to the schemer (a person).
+    pub schemer: String,
+    /// The ledger subject that is knowing their plans, at the arc's
+    /// jurisdiction.
+    pub plans: PlansSubject,
+}
+
+/// The ledger subject a scheme is known by (`SchemeDef::plans`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum PlansSubject {
+    /// The rival's plans (`rival_plans`).
+    RivalPlans,
+    /// The power broker and their dealings (`broker`).
+    Broker,
 }
 
 /// An arc as an opening (DEC-101 §2): the seat the player arrives in and
@@ -526,6 +555,11 @@ pub struct StageDef {
     /// the first turn it reaches (`ArcRun::turn`).
     #[serde(default)]
     pub climax: bool,
+    /// A scheme's stage as the schemer's next move (E4): the line the
+    /// next-move view shows when an edge on what the schemer does leads
+    /// here, with the run's arguments. Omitted: the stage's own `key`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub move_key: Option<String>,
     /// The matter waits on the world here (a debt until its creditor
     /// calls): a run resting in this stage holds no place for arcs
     /// (`director.arcs_active`), so a matter raised meanwhile is not kept
@@ -722,6 +756,10 @@ pub enum ArcEffect {
     /// The player learns of a cast person, or of the worries of a cast
     /// area, to a level (the player applies; never lowered).
     Learn { role: String, level: Level },
+    /// The player learns of the schemer's plans (an arc's `scheme`: the
+    /// ledger subject it names, at the arc's jurisdiction) to a level (the
+    /// player applies; never lowered).
+    LearnPlans { level: Level },
     /// Relief on the margin of the plant at the place cast in `place` for
     /// some months (DEC-110: the economy applies it, and its own rule
     /// still decides the review).
@@ -861,6 +899,7 @@ impl ArcEffect {
             | ArcEffect::Recount
             | ArcEffect::Scrutiny
             | ArcEffect::Petition
+            | ArcEffect::LearnPlans { .. }
             | ArcEffect::Heat { .. } => Vec::new(),
         }
     }
@@ -892,6 +931,7 @@ impl ArcEffect {
             ArcEffect::Treasury { .. } => "treasury",
             ArcEffect::Heat { .. } => "heat",
             ArcEffect::Learn { .. } => "learn",
+            ArcEffect::LearnPlans { .. } => "learn_plans",
             ArcEffect::PlantRelief { .. } => "plant_relief",
             ArcEffect::Repay { .. } => "repay",
             ArcEffect::CallIn { .. } => "call_in",
@@ -1402,6 +1442,12 @@ impl Checker<'_> {
             for (role, want) in e.effect.roles() {
                 self.role(at, role, want, issues);
             }
+            if matches!(e.effect, ArcEffect::LearnPlans { .. }) && self.a.scheme.is_none() {
+                self.err(
+                    issues,
+                    format!("{at}: `learn_plans` teaches a scheme's plans, and the arc tells none"),
+                );
+            }
             let bad = match &e.effect {
                 ArcEffect::Opinion { delta, memory, .. } => {
                     if let Some(m) = memory
@@ -1422,7 +1468,9 @@ impl Checker<'_> {
                 }
                 ArcEffect::Heat { delta } => !(-1.0..=1.0).contains(delta),
                 ArcEffect::Budget { factor, .. } => !(0.8..=1.25).contains(factor),
-                ArcEffect::Learn { level, .. } => *level == Level::Unknown,
+                ArcEffect::Learn { level, .. } | ArcEffect::LearnPlans { level } => {
+                    *level == Level::Unknown
+                }
                 ArcEffect::PlantRelief { relief, months, .. } => {
                     !(-0.5..=0.5).contains(relief) || *months == 0 || *months > 36
                 }
@@ -2264,6 +2312,25 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 }
             }
         }
+        // A scheme's schemer is a person the arc always casts.
+        if let Some(sc) = &a.scheme {
+            match a.role(&sc.schemer) {
+                Some(r) if r.cast.kind() == RoleKind::Person && !r.optional => {}
+                _ => err(
+                    issues,
+                    format!(
+                        "scheme: the schemer `{}` is not a required person role",
+                        sc.schemer
+                    ),
+                ),
+            }
+            if a.standing.is_some() || a.opportunity {
+                err(
+                    issues,
+                    "a scheme is neither standing nor an opportunity".into(),
+                );
+            }
+        }
 
         // What the text may use: the cast (and whether an optional role is,
         // `<role>_cast`), the common arguments, the facts'.
@@ -2362,6 +2429,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 err(issues, format!("{at}: stage ids must be unique"));
             }
             ck.story(&s.key, issues);
+            if let Some(k) = &s.move_key {
+                ck.story(k, issues);
+                if a.scheme.is_none() {
+                    err(issues, format!("{at}: a `move_key` is a scheme's"));
+                }
+            }
             if !(0.0..=0.5).contains(&s.rise) {
                 err(issues, format!("{at}: rise is 0..0.5 a week"));
             }

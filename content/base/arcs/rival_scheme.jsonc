@@ -1,0 +1,162 @@
+// The rival's scheme (E4; ENGAGEMENT §4.5; DEC-033 B): between campaigns,
+// the town's rival works against the player in the body: against the
+// player's bill, or on the player's allies, and then makes a bid of their
+// own (a bill of their own, or a deal with the power broker).
+//
+// Presented, not invented. Every edge on the rival's part reads what they
+// really did through their own AI (DEC-030), as the NPC deeds log keeps it
+// (`npc_did`): a colleague lobbied against the player's bill, an ally of the
+// player lobbied for one of the rival's, a bill tabled, the broker gone to.
+// Nothing here makes the rival act. The scheme runs whatever the player
+// knows (DEC-091) and beside the places for arcs (`scheme`).
+//
+// What the player sees is what they know of the rival's plans (the ledger's
+// `rival_plans`): below `known`, a lead; from `known`, the stage and the
+// rival's next move (the stage an edge on their deed leads to, whom it is
+// likely aimed at, and its window). The stages are hidden but the bid,
+// which is done in public. An ally of the player's party may say what the
+// rival is up to (`learn_plans`), as may the rest of the game's sources.
+//
+// The campaign ends it: the rival arc (`arc.rival`) tells the race. Its
+// quiet endings (the campaign came, nothing came of it) are hidden, so a
+// scheme the player never knew is not on their record.
+//
+// Levers: tell the rival to their face that the player knows (`confronted`),
+// or keep the allies the rival works on (`held`).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.rival_scheme", "title_key": "arc-rival-scheme", "kind": "politics", "themes": ["scheme"],
+      // A town's rival until rivals are kept for a region.
+      "tiers": ["local"], "cooldown_days": 120, "min_career_days": 300,
+      "raise": [ { "type": "campaigning", "is": false }, { "type": "rival" } ],
+      "roles": [
+        { "id": "rival", "cast": { "type": "rival" } },
+        // A member of the player's party in the body, who hears what goes
+        // on there.
+        { "id": "ally", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "same" } },
+      ],
+      // A rival who sits in the body can work it.
+      "given": [ { "type": "holds_post", "slot": "rival" } ],
+      "scheme": { "schemer": "rival", "plans": "rival_plans" },
+      "sides": { "ally": "ally", "opponent": "rival" },
+      "heat": { "start": 0.1 },
+      "stages": [
+        // The rival watches for an opening.
+        { "id": "watching", "key": "arc-rival-scheme-watching", "hidden": true,
+          "beats": [
+            { "id": "ask", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-rival-scheme-ask", "say_key": "talk-arc-rival-scheme-ask-say",
+                "replies": [
+                  { "key": "talk-arc-rival-scheme-ask-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "learn_plans", "level": "known" } ] },
+                  { "key": "talk-arc-rival-scheme-ask-no",
+                    "effects": [ { "type": "learn_plans", "level": "heard" } ] } ] } },
+          ],
+          "next": [
+            { "to": "overtaken", "when": [ { "type": "campaigning" } ], "immediate": true },
+            { "to": "against", "when": [ { "type": "npc_did", "slot": "rival", "deed": "lobby_against", "target": "player_bill", "within_days": 21 } ] },
+            { "to": "courting", "when": [ { "type": "npc_did", "slot": "rival", "deed": "lobby_for", "target": "player_ally", "within_days": 21 } ] },
+            { "to": "dropped", "after_days": 240 } ] },
+
+        // The rival works the body against the player's bill.
+        { "id": "against", "key": "arc-rival-scheme-against", "move_key": "arc-rival-scheme-move-against",
+          "hidden": true, "rise": 0.02,
+          "beats": [
+            { "id": "ask", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-rival-scheme-ask", "say_key": "talk-arc-rival-scheme-ask-say",
+                "replies": [
+                  { "key": "talk-arc-rival-scheme-ask-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "learn_plans", "level": "known" } ] },
+                  { "key": "talk-arc-rival-scheme-ask-no",
+                    "effects": [ { "type": "learn_plans", "level": "heard" } ] } ] } },
+            { "id": "confront", "type": "talk", "with": "rival", "sets": "confronted",
+              "effects": [ { "type": "opinion", "role": "rival", "delta": -4, "memory": "stood_against_me" } ],
+              "choice": { "label_key": "talk-arc-rival-scheme-confront", "say_key": "talk-arc-rival-scheme-confront-say",
+                "replies": [ { "key": "talk-arc-rival-scheme-confront-reply", "agrees": true } ] } },
+          ],
+          "next": [
+            { "to": "overtaken", "when": [ { "type": "campaigning" } ], "immediate": true },
+            { "to": "called_out", "when": [ { "type": "arc_mark", "mark": "confronted" } ] },
+            { "to": "bid", "after_days": 14, "when": [ { "type": "any", "of": [
+              { "type": "npc_did", "slot": "rival", "deed": "file", "within_days": 30 },
+              { "type": "npc_did", "slot": "rival", "deed": "talk_to", "within_days": 30 } ] } ] },
+            { "to": "dropped", "after_days": 150 } ] },
+
+        // The rival works on the player's allies.
+        { "id": "courting", "key": "arc-rival-scheme-courting", "move_key": "arc-rival-scheme-move-courting",
+          "hidden": true, "rise": 0.02,
+          "beats": [
+            { "id": "ask", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-rival-scheme-ask", "say_key": "talk-arc-rival-scheme-ask-say",
+                "replies": [
+                  { "key": "talk-arc-rival-scheme-ask-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 10 } ],
+                    "effects": [ { "type": "learn_plans", "level": "known" } ] },
+                  { "key": "talk-arc-rival-scheme-ask-no",
+                    "effects": [ { "type": "learn_plans", "level": "heard" } ] } ] } },
+            { "id": "confront", "type": "talk", "with": "rival", "sets": "confronted",
+              "effects": [ { "type": "opinion", "role": "rival", "delta": -4, "memory": "stood_against_me" } ],
+              "choice": { "label_key": "talk-arc-rival-scheme-confront", "say_key": "talk-arc-rival-scheme-confront-say",
+                "replies": [ { "key": "talk-arc-rival-scheme-confront-reply", "agrees": true } ] } },
+          ],
+          "next": [
+            { "to": "overtaken", "when": [ { "type": "campaigning" } ], "immediate": true },
+            { "to": "called_out", "when": [ { "type": "arc_mark", "mark": "confronted" } ] },
+            { "to": "bid", "after_days": 14, "when": [ { "type": "any", "of": [
+              { "type": "npc_did", "slot": "rival", "deed": "file", "within_days": 30 },
+              { "type": "npc_did", "slot": "rival", "deed": "talk_to", "within_days": 30 } ] } ] },
+            { "to": "dropped", "after_days": 150 } ] },
+
+        // The turn: the rival's bid, done in public (a bill of their own,
+        // or a deal with the broker).
+        { "id": "bid", "key": "arc-rival-scheme-bid", "move_key": "arc-rival-scheme-move-bid",
+          "climax": true, "rise": 0.03,
+          "beats": [
+            { "id": "hold", "type": "talk", "with": "ally", "sets": "held",
+              "choice": { "label_key": "talk-arc-rival-scheme-hold", "say_key": "talk-arc-rival-scheme-hold-say",
+                "replies": [
+                  { "key": "talk-arc-rival-scheme-hold-yes", "agrees": true,
+                    "when": [ { "type": "any", "of": [
+                      { "type": "opinion", "slot": "speaker", "min": 15 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ] },
+                  { "key": "talk-arc-rival-scheme-hold-no" } ] } },
+            { "id": "confront", "type": "talk", "with": "rival", "sets": "confronted",
+              "effects": [ { "type": "opinion", "role": "rival", "delta": -4, "memory": "stood_against_me" } ],
+              "choice": { "label_key": "talk-arc-rival-scheme-confront", "say_key": "talk-arc-rival-scheme-confront-say",
+                "replies": [ { "key": "talk-arc-rival-scheme-confront-reply", "agrees": true } ] } },
+          ],
+          "next": [
+            { "to": "overtaken", "when": [ { "type": "campaigning" } ], "immediate": true },
+            { "to": "held", "when": [ { "type": "arc_mark", "mark": "held" } ] },
+            { "to": "called_out", "when": [ { "type": "arc_mark", "mark": "confronted" } ] },
+            { "to": "outflanked", "after_days": 60 } ] },
+
+        // The campaign has begun: the race tells the rest (`arc.rival`).
+        { "id": "overtaken", "key": "arc-rival-scheme-overtaken", "hidden": true,
+          "exit": { "effects": [ { "type": "heat", "delta": -0.05 } ] } },
+        // Nothing came of it.
+        { "id": "dropped", "key": "arc-rival-scheme-dropped", "hidden": true,
+          "exit": { "effects": [ { "type": "opinion", "role": "rival", "delta": 2 } ] } },
+        // The player told the rival they know.
+        { "id": "called_out", "key": "arc-rival-scheme-called-out",
+          "exit": { "effects": [
+            { "type": "opinion", "role": "rival", "delta": -4, "memory": "stood_against_me" },
+            { "type": "record", "delta": 0.01 } ] } },
+        // The player kept their ally.
+        { "id": "held", "key": "arc-rival-scheme-held",
+          "exit": { "effects": [
+            { "type": "opinion", "role": "ally", "delta": 4, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "ally", "toward": "rival", "delta": -4 } ] } },
+        // The rival's bid stood, and the player did nothing about it.
+        { "id": "outflanked", "key": "arc-rival-scheme-outflanked",
+          "exit": { "effects": [
+            { "type": "opinion", "role": "ally", "toward": "rival", "delta": 3 },
+            { "type": "record", "delta": -0.01 } ] } },
+      ],
+    },
+  ],
+}

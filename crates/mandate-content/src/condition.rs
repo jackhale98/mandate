@@ -907,6 +907,31 @@ pub enum Condition {
         #[serde(default = "yes")]
         is: bool,
     },
+    // --- What NPCs did (E4; tier-generic) ------------------------------------------
+    /// An NPC did something within the last `within_days` days, as the NPC
+    /// deeds log keeps it (the politics domain; ENGAGEMENT §4.5, DEC-033 B:
+    /// a scheme advances on what people really did through their own AI,
+    /// never on what the player knows). `slot`: the person cast there did it
+    /// (omitted: anyone). `deed`: what they did. `target`: whom or what it
+    /// was aimed at (`player`, the player's bill, someone who thinks well of
+    /// the player; omitted: anything). `with`: the person it was done to or
+    /// with (lobbied, talked to, funded) is the one cast in that slot. `at`:
+    /// where it was done (`same`, the default: the jurisdiction the
+    /// conditions are about; `any`: anywhere the log keeps). Gives
+    /// `$deed_person` (the name of whom it was done to or with) when it names
+    /// someone.
+    NpcDid {
+        #[serde(default, alias = "role", skip_serializing_if = "Option::is_none")]
+        slot: Option<String>,
+        deed: NpcDeedKind,
+        #[serde(default, skip_serializing_if = "DeedTarget::is_any")]
+        target: DeedTarget,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        with: Option<String>,
+        within_days: u32,
+        #[serde(default, skip_serializing_if = "DeedAt::is_same")]
+        at: DeedAt,
+    },
     // --- Policy families (DEC-092; tier-generic) -----------------------------------
     /// An open proposal of this policy family is on the table in the
     /// jurisdiction: `$proposal_<slot>` for each of its place and
@@ -1023,6 +1048,97 @@ pub enum AskOutcomeKind {
 
 fn three() -> u8 {
     3
+}
+
+/// What an NPC did (the NPC deeds log, E4; ENGAGEMENT §4.5): the deeds
+/// their own AI takes (DEC-030), as `npc_did` reads them.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum NpcDeedKind {
+    /// Worked on a colleague for a bill.
+    LobbyFor,
+    /// Worked on a colleague against a bill.
+    LobbyAgainst,
+    /// Spoke for someone in public.
+    Endorse,
+    /// Put money behind someone (against another).
+    Fund,
+    /// Said something in public against someone (a stand, an exposé, a
+    /// rumour put about).
+    Statement,
+    /// Went to see someone to deal (the power broker).
+    TalkTo,
+    /// Tabled a bill.
+    File,
+}
+
+impl NpcDeedKind {
+    pub fn key(self) -> &'static str {
+        match self {
+            NpcDeedKind::LobbyFor => "lobby_for",
+            NpcDeedKind::LobbyAgainst => "lobby_against",
+            NpcDeedKind::Endorse => "endorse",
+            NpcDeedKind::Fund => "fund",
+            NpcDeedKind::Statement => "statement",
+            NpcDeedKind::TalkTo => "talk_to",
+            NpcDeedKind::File => "file",
+        }
+    }
+}
+
+/// Whom or what an NPC's deed was aimed at (`npc_did`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum DeedTarget {
+    /// Anything.
+    #[default]
+    Any,
+    /// The player: the one it was done to or with, or the one it was done
+    /// against.
+    Player,
+    /// A bill the player sponsors.
+    PlayerBill,
+    /// Someone who thinks well of the player (an opinion of them at least
+    /// `ALLY_OPINION`), never the doer.
+    PlayerAlly,
+}
+
+impl DeedTarget {
+    pub fn is_any(&self) -> bool {
+        *self == DeedTarget::Any
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            DeedTarget::Any => "any",
+            DeedTarget::Player => "player",
+            DeedTarget::PlayerBill => "player_bill",
+            DeedTarget::PlayerAlly => "player_ally",
+        }
+    }
+}
+
+/// The opinion of the player (−100..100) from which someone counts as their
+/// ally for `npc_did`'s `player_ally`.
+pub const ALLY_OPINION: f64 = 20.0;
+
+/// Where an NPC's deed was done (`npc_did`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum DeedAt {
+    /// The jurisdiction the conditions are about (an arc's, its cast's).
+    #[default]
+    Same,
+    /// Anywhere the log keeps (the player's focus).
+    Any,
+}
+
+impl DeedAt {
+    pub fn is_same(&self) -> bool {
+        *self == DeedAt::Same
+    }
 }
 
 /// How well someone knows the player's face, in words (DEC-114 §5): the
@@ -1358,6 +1474,7 @@ impl Condition {
             C::HoldsPost { .. } => "holds_post",
             C::Charges { .. } => "charges",
             C::Proposal { .. } => "proposal",
+            C::NpcDid { .. } => "npc_did",
             C::Any { .. } => "any",
         }
     }
@@ -1440,6 +1557,7 @@ impl Condition {
             | C::HoldsPost { .. }
             | C::Charges { .. } => n.slot = true,
             C::PartySecret { slot, .. } => n.slot = slot.is_some(),
+            C::NpcDid { slot, with, .. } => n.slot = slot.is_some() || with.is_some(),
             // The player's vote is the run's mark.
             C::GroupOpinion { mark, .. } => {
                 n.slot = true;
@@ -1573,6 +1691,9 @@ impl Condition {
             | C::Heatwave { slot, .. }
             | C::PartySecret { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
             C::WorksOpened { slot } => vec![slot.as_str()],
+            C::NpcDid { slot, with, .. } => {
+                slot.iter().chain(with.iter()).map(|s| s.as_str()).collect()
+            }
             _ => Vec::new(),
         }
     }
@@ -1654,6 +1775,8 @@ impl Condition {
                 "overturned",
             ]),
             C::PartySecret { .. } => set(&["fact_key"]),
+            // Only when the deed names someone.
+            C::NpcDid { .. } => set(&[]),
             C::GroupOpinion { .. } => set(&["against", "group_n", "needed"]),
             C::BodySupport { .. } => set(&["backers", "members"]),
             C::Plant { .. } => set(&[
@@ -2677,6 +2800,11 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         | C::CanVote { .. }
         | C::PlaceOpen { .. }
         | C::PlaceClosed { .. } => {}
+        C::NpcDid { within_days, .. } => {
+            if !(1..=3650).contains(within_days) {
+                err(issues, "npc_did: within_days must be 1–3650".into());
+            }
+        }
         C::Proposal { family } => {
             if b.family(family).is_none() {
                 err(

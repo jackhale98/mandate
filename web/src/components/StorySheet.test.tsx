@@ -5,6 +5,9 @@ import { englishTranslator } from "../i18n/englishLocale";
 import { useWhy } from "./why/whyStore";
 import type { DateView } from "../engine/protocol/DateView";
 import type { StoryView } from "../engine/protocol/StoryView";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 // The engine's answer to "Why?" is not awaited here: the control only has to ask.
 const request = vi.fn(() => new Promise(() => undefined));
@@ -26,6 +29,7 @@ function story(): StoryView {
         arc: 3,
         title_key: "ui-storylines",
         ended: null,
+        next: null,
         args: {},
         stages: [{ id: 501, date: date(2), text_key: "event-chapter-began", args: { kind_key: "chapter-kind-session" }, event: 501 }],
       },
@@ -68,6 +72,7 @@ describe("the story sheet's Why? (M6 note 24)", () => {
         arc: 4,
         title_key: "arc-water",
         ended: null,
+        next: null,
         // Every stage's arguments (the engine's merge): the title names the plant.
         args: { ...plant, hood: "Old Hill", month: "May" },
         stages: [
@@ -92,5 +97,22 @@ describe("the story sheet's Why? (M6 note 24)", () => {
     const why = within(stage).getByTestId("why-button");
     expect(why).toHaveAttribute("data-event", "501");
     expect(screen.getByTestId("story-sheet")).not.toHaveTextContent(/⟦|\{\s*\$/);
+  });
+});
+
+describe("the story sheet's schemes (E4)", () => {
+  it("shows a known scheme's next move under its stages, and none for other arcs", () => {
+    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures/pocket/story-scheme.json");
+    const v = JSON.parse(readFileSync(file, "utf8")) as StoryView;
+    useGame.setState({ tr: englishTranslator(), story: v, asks: null });
+    render(<StorySheet />);
+    const withMove = v.storylines.filter((s) => s.next !== null);
+    expect(withMove.length).toBeGreaterThan(0);
+    const lines = screen.getAllByTestId("story-next-move");
+    expect(lines).toHaveLength(withMove.length);
+    for (const l of lines) {
+      expect(l.textContent).toMatch(/likely /);
+      expect(l.textContent).not.toContain("⟦");
+    }
   });
 });

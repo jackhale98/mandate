@@ -205,7 +205,10 @@ fn a_quiet_home_is_brought_an_opportunity() {
         let turns = u32::from(c.director.quiet_arc_turns);
         for _ in 0..TURNS {
             let from = e.state().calendar.date;
-            let busy_before = e.state().arcs.at(home).next().is_some();
+            // An NPC's scheme (E4) runs beside the stories, out of sight:
+            // it neither fills the place nor breaks its quiet (2026-12-08).
+            let told = |t: &str| c.arc(t).is_none_or(|d| d.scheme.is_none());
+            let busy_before = e.state().arcs.at(home).any(|r| told(&r.template));
             if standin::step(&mut e, &mut career) == standin::Stepped::Over {
                 break;
             }
@@ -239,7 +242,8 @@ fn a_quiet_home_is_brought_an_opportunity() {
                 assert!(logged, "seed {seed}: the arrival was not logged");
                 brought += 1;
             }
-            if st.arcs.at(home).next().is_none() && raised.is_empty() {
+            let raised_told = raised.iter().any(|(_, t)| told(t));
+            if !st.arcs.at(home).any(|r| told(&r.template)) && !raised_told {
                 quiet += 1;
             } else {
                 quiet = 0;

@@ -1,0 +1,34 @@
+{
+  "at": null,
+  "beats": [],
+  "began": null,
+  "cast": [],
+  "clock": null,
+  "days": null,
+  "ended": null,
+  "headline": null,
+  "history": [],
+  "id": 6,
+  "lead": {
+    "arc": 6,
+    "route": null,
+    "since": {
+      "day": 1,
+      "day_number": 737604,
+      "month": 11,
+      "year": 2020
+    },
+    "text": {
+      "args": {
+        "where": "Halobridge"
+      },
+      "key": "know-arc-lead"
+    },
+    "to": null
+  },
+  "level": "heard",
+  "next": null,
+  "stage": null,
+  "title": null,
+  "turn": null
+}

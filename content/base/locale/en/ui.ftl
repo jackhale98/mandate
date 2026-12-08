@@ -515,6 +515,12 @@ ui-arc-ended = It is over.
 ui-arc-ended-on = Ended { $date }.
 ui-arc-unknown = Something going on
 ui-arc-state-ended = Over
+## A scheme's next move (E4), once you know the schemer's plans.
+ui-arc-next = What they will likely do next
+ui-arc-next-at-you = aimed at you
+ui-arc-next-at = aimed at { $name }
+ui-arc-next-window = likely { $from } – { $until }
+ui-arc-next-from = likely from { $from }
 ui-arc-days-on = { $n ->
     [one] 1 day on
    *[other] { $n } days on

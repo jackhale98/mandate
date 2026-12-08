@@ -249,7 +249,11 @@ fn state_shape_matches_format_version() {
     // v51 -> v52: small notes 6. The environment
     // gained `droughts` (the last drought each town felt; absent while
     // none). Migration: `drought_marks` (nothing to carry).
-    const EXPECTED: (u16, &str) = (52, "8526e6aabb128334");
+    // v52 -> v53: NPC schemes (E4). The politics state's `npc_deeds` (not
+    // written while empty), the arc templates' `scheme` and `move_key`; the
+    // sample game's NPCs now log deeds and run the schemes. Migration:
+    // `npc_deeds` (nothing to carry).
+    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
     let c = content();
     let mut e = generate(
         &WorldConfig {

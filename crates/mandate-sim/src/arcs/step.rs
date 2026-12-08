@@ -1229,18 +1229,20 @@ fn ready(
         return Err(Held::Live);
     }
     // A run resting in a stage aside (a debt until its creditor calls)
-    // waits on the world and holds no place.
+    // waits on the world and holds no place; nor does an NPC's scheme
+    // (E4), which runs beside the places whatever else is told.
     let others = a
         .at(at)
         .filter(|x| {
             content.arc(&x.template).is_none_or(|d| {
                 d.standing.is_none()
+                    && d.scheme.is_none()
                     && d.rank >= def.rank
                     && !d.stages.iter().any(|s| s.id == x.stage && s.aside)
             })
         })
         .count();
-    if def.standing.is_none() && others >= cap {
+    if def.standing.is_none() && def.scheme.is_none() && others >= cap {
         return Err(Held::Full);
     }
     // A crisis the template tells, live and untold there, is told whatever
@@ -1419,7 +1421,10 @@ fn unwait(a: &mut ArcsState, at: Jurisdiction, template: &str) {
 fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) {
     let content = v.content();
     let turns = u32::from(content.director.quiet_arc_turns);
-    if turns == 0 || a.at(at).next().is_some() || !a.waiting.iter().any(|w| w.at == at) {
+    // An NPC's scheme (E4) runs beside the rest: it neither fills a place
+    // nor ends its quiet.
+    let told = |t: &str| content.arc(t).is_none_or(|d| d.scheme.is_none());
+    if turns == 0 || a.at(at).any(|r| told(&r.template)) || !a.waiting.iter().any(|w| w.at == at) {
         return;
     }
     let today = v.date();
@@ -1427,7 +1432,7 @@ fn quiet(a: &mut ArcsState, v: &View<'_>, out: &mut Outs<'_>, at: Jurisdiction) 
     let since = a
         .past
         .iter()
-        .filter(|p| p.at == at)
+        .filter(|p| p.at == at && told(&p.template))
         .map(|p| p.ended)
         .max()
         .map_or(began, |e| e.max(began));

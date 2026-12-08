@@ -4,6 +4,7 @@
 //! Politicians are characters (DEC-031): their relationships, favours, and
 //! memory live in `characters` (`PoliticsState::characters`).
 
+pub mod deeds;
 pub mod elections;
 pub mod parties;
 pub mod party_line;
@@ -340,6 +341,10 @@ pub struct PoliticsState {
     /// characters, relationships, favours, memory, and town characters.
     #[serde(default)]
     pub characters: CharactersState,
+    /// What NPCs did in the player's focus (E4; `deeds`): bounded, oldest
+    /// first. Read by `npc_did`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub npc_deeds: Vec<deeds::NpcDeed>,
 }
 
 /// A declared vote on a bill (for a mayor: sign or veto).
