@@ -126,6 +126,9 @@ fn the_next_move_shows_from_known_and_below_it_a_lead() {
                 }
             }
             let s = storyline(&e).expect("a known scheme is in the story");
+            // Its title names the schemer (the run's own arguments).
+            let schemer = &def.scheme.as_ref().unwrap().schemer;
+            assert!(s.args.get(schemer.as_str()).is_some_and(|n| !n.is_empty()));
             assert_eq!(s.next, Some(next));
         }
         // Asking wrote nothing, and the run is as it was.

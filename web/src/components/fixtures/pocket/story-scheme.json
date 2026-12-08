@@ -1797,7 +1797,25 @@
   "storylines": [
     {
       "arc": 6,
-      "args": {},
+      "args": {
+        "ally": "Nils Teagueer",
+        "ally_cast": "yes",
+        "ally_role_key": "role-councillor",
+        "broker": "Goran Brackenwood",
+        "broker_role_key": "occupation-business_leader",
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "month_key": "month-11",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "reporter": "Imre Rasku",
+        "reporter_cast": "yes",
+        "reporter_role_key": "occupation-journalist",
+        "town": "Halobridge",
+        "weeks": "0",
+        "year": "2020"
+      },
       "ended": null,
       "next": {
         "deed": "talk_to",
@@ -1838,7 +1856,38 @@
           "year": 2021
         }
       },
-      "stages": [],
+      "stages": [
+        {
+          "args": {
+            "ally": "Nils Teagueer",
+            "ally_cast": "yes",
+            "ally_role_key": "role-councillor",
+            "broker": "Goran Brackenwood",
+            "broker_role_key": "occupation-business_leader",
+            "chamber_key": "talk-body-council",
+            "day": "1",
+            "month_key": "month-11",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Selma Rookley",
+            "reporter": "Imre Rasku",
+            "reporter_cast": "yes",
+            "reporter_role_key": "occupation-journalist",
+            "town": "Halobridge",
+            "weeks": "0",
+            "year": "2020"
+          },
+          "date": {
+            "day": 1,
+            "day_number": 737604,
+            "month": 11,
+            "year": 2020
+          },
+          "event": 3566,
+          "id": 3566,
+          "text_key": "arc-broker-scheme-dealing"
+        }
+      ],
       "title_key": "arc-broker-scheme"
     },
     {

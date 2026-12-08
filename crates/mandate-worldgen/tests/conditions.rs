@@ -7,7 +7,7 @@
 //! `holds_power` reads the powers through the constitution, so a renamed
 //! office still evaluates.
 
-use mandate_content::condition::CondTier;
+use mandate_content::condition::{CondTier, NpcDeedKind};
 use mandate_content::conversation::ConcernOf;
 use mandate_content::{
     Condition, ContentBundle, HeardSubject, Power, TrackKey, bundle::read_dir_sources, load,
@@ -20,6 +20,7 @@ use mandate_sim::narrative::{Actor, AnswerRecord, CastEntry, DecisionId};
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{self, Level, Source, Subject};
 use mandate_sim::politics::Role;
+use mandate_sim::politics::deeds::NpcDeed;
 use mandate_sim::scheduler::Reads;
 use mandate_sim::state::State;
 use mandate_sim::talk::AboutRef;
@@ -2122,12 +2123,55 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             });
         });
         assert!(held(&w5.e, r#"{ "type": "charges", "slot": "who" }"#, &cast).0);
+        // What an NPC did (E4): the deeds log, emptied, holds nothing; then
+        // the accused's word against the player, a day ago.
+        let me = w5.me;
+        let who = match cast[0].actor {
+            Actor::Person { id } => id,
+            _ => unreachable!(),
+        };
+        w5.e.setup(|st| st.politics.npc_deeds.clear());
+        let said = r#"{ "type": "npc_did", "slot": "who", "deed": "statement", "target": "player", "within_days": 30 }"#;
+        assert!(!held(&w5.e, said, &cast).0);
+        w5.e.setup(|st| {
+            let on = st.calendar.date;
+            st.politics
+                .npc_deeds
+                .push(NpcDeed::new(on, who, NpcDeedKind::Statement, at).against(me));
+        });
+        assert!(held(&w5.e, said, &cast).0);
+        // Another kind, another place, or the player's bill: not this deed.
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "npc_did", "slot": "who", "deed": "fund", "within_days": 30 }"#,
+                &cast
+            )
+            .0
+        );
+        assert!(
+            !held(
+                &w5.e,
+                r#"{ "type": "npc_did", "deed": "statement", "target": "player_bill", "within_days": 30 }"#,
+                &cast
+            )
+            .0
+        );
+        assert!(
+            held(
+                &w5.e,
+                r#"{ "type": "npc_did", "deed": "statement", "within_days": 30, "at": "any" }"#,
+                &[]
+            )
+            .0
+        );
         for k in [
             "recount",
             "party_secret",
             "group_opinion",
             "holds_post",
             "charges",
+            "npc_did",
         ] {
             seen.insert(k.into());
         }

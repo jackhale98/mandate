@@ -413,7 +413,7 @@ pub(crate) fn text_args(
 }
 
 /// A live run's arguments now: its dates and its template's readings.
-fn run_args(engine: &Engine, run: &ArcRun, def: &ArcDef) -> BTreeMap<String, String> {
+pub(crate) fn run_args(engine: &Engine, run: &ArcRun, def: &ArcDef) -> BTreeMap<String, String> {
     let facts = mandate_sim::condition::on_state(engine.state(), engine.content(), |v| {
         cast::facts(v, def, run)
     });

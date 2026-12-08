@@ -40,9 +40,9 @@ Design: `docs/design/ENGAGEMENT.md` §4.5 and E4; `docs/design/STAGED_ARCS.md`; 
   - The window runs from the edge's days in the stage (never before today) until the stage's time edge.
   - The view is gated on the ledger: from `known` the move shows; below it, a lead. It stores nothing and changes nothing.
   - A scheme's arc level starts from the plans' level, and an ended scheme is on record only from `known`.
-  - `arc_stories` now gates storylines the same way, live or ended. Hidden stages are left out below `detailed`.
+  - `arc_stories` now gates storylines the same way, live or ended. Hidden stages are left out below `detailed`, except a scheme's, which are what the player knows of it. A scheme's title takes the run's own arguments, so it names the schemer.
 - **Web:**
-  - The arc sheet has a "What they will likely do next" row (`arc-next-move`) with the move, whom it is aimed at, and "likely <from> – <until>".
+  - The arc sheet has a "What they will likely do next" section (`arc-next-move`, styled in `notebook.css`). It shows the move as a sentence, which wraps in full at 320 px, then "Likely <from> – <until>" and whom the move is aimed at.
   - A known scheme's card in the story sheet has the same line (`story-next-move`).
 - **Legacy:** an arc that ends in a hidden exit is not put on the career record (`legacy.rs`).
 
@@ -67,10 +67,28 @@ Design: `docs/design/ENGAGEMENT.md` §4.5 and E4; `docs/design/STAGED_ARCS.md`; 
   - Asking for the views writes nothing.
   - The web fixtures `arc-scheme.json`, `arc-scheme-heard.json` and `story-scheme.json`.
 - `mandate-sim` `politics::deeds` unit test.
+- `mandate-worldgen/tests/conditions.rs`: `npc_did` is evaluated in the synthetic state. An empty log holds nothing. The schemer's statement against the player holds. Another kind, or the player's bill, does not. `at: any` holds.
+- Tests moved by the change:
+  - `story_gaps.rs` "a quiet home": a scheme run neither fills the place nor breaks its quiet, as the director reads it.
+  - `arc_pacing.rs`: the developer's seed was re-chosen by search, 2 → 10, with a dated comment.
+  - `tests/seeds.json`: `seeds refresh` moved `draft_paper_with_five_people` 138 → 175 and `favour_called_on_a_bill_taken_up` 20 → 24.
+- Re-recorded with `scripts/repin.sh`:
+  - the save fingerprint, `(53, "f68fc023ff4a2abd")`;
+  - the v18 golden;
+  - the spine proof's `PINS`.
+  - The proof's no-arc games (`BEFORE_ARCS`) keep every event-stream digest. Only their state digests moved, because of the deeds log. The log alone changes nothing that happens.
 - Web:
   - `ArcSheet.test.tsx`: the next move, and the lead with no move.
   - `StorySheet.test.tsx`: the next move on a scheme's card only.
 - Screenshots at the iPhone 13's size (390 px, 3x) and at 320 px: `docs/development/progress/img/scheme-*.png`, from `web/e2e/scheme-shots.spec.ts` with `SCHEME_SHOTS=<dir>`. The story and arc answers in them are the engine's fixtures, swapped in, because a known scheme takes a career to reach.
+
+## WASM
+
+The web engine is 9,636,884 bytes raw (2,698,501 gzipped). The base commit 8f8a65a, built the same way, is 9,592,901 bytes, so this change adds 43,983 bytes. That leaves 324,588 bytes under the 9,961,472-byte budget.
+
+## Save
+
+v53. The migration step at key 52 (`npc_deeds`) is a no-op. Keys 50 and 51 hold placeholder no-op steps (`held_for_merge`) on this branch only: the v51 and v52 branches own those formats, and without the placeholders no older save, the v17 and v18 fixtures included, could reach v53. At the merge, their steps replace these two lines.
 
 ## Left
 

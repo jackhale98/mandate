@@ -1339,21 +1339,31 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
         let level = content
             .arc(&r.template)
             .map_or(Level::Unknown, |d| crate::arcs::arc_level(engine, r, d));
-        (r.id, &r.template, None::<&str>, level, Some(r))
+        (r.id, &r.template, None::<&str>, level, Some(r), None)
     });
     let ended = st.arcs.past.iter().rev().map(|p| {
         let level = content
             .arc(&p.template)
             .map_or(Level::Unknown, |d| crate::arcs::past_level(engine, p, d));
-        (p.id, &p.template, Some(p.exit.as_str()), level, None)
+        (
+            p.id,
+            &p.template,
+            Some(p.exit.as_str()),
+            level,
+            None,
+            Some(p),
+        )
     });
     live.chain(ended)
         .take(12)
         .filter(|x| x.3 >= Level::Known)
-        .filter_map(|(id, template, exit, level, run)| {
+        .filter_map(|(id, template, exit, level, run, past)| {
             let def = content.arc(template)?;
+            // A scheme (E4) is known as far as its schemer's plans are: from
+            // `known` its hidden stages are what the player knows of it.
+            let scheme = def.scheme.is_some();
             let shown = |stage: &str| {
-                level >= Level::Detailed || def.stage(stage).is_none_or(|s| !s.hidden)
+                scheme || level >= Level::Detailed || def.stage(stage).is_none_or(|s| !s.hidden)
             };
             let stages: Vec<EventView> = st
                 .events
@@ -1372,7 +1382,15 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
             // The title names what any stage names (the plant of "the brook
             // below { $plant }"): every stage's arguments, a later stage's
             // over an earlier one's. Each stage keeps its own.
-            let mut args = BTreeMap::new();
+            // A scheme's title names its schemer whether or not a stage line
+            // is still in the log: the run's own arguments first.
+            let mut args = match (scheme, run, past) {
+                (true, Some(r), _) => crate::arcs::run_args(engine, r, def),
+                (true, None, Some(p)) => {
+                    crate::arcs::text_args(engine, &p.template, &p.cast, p.at, Vec::new())
+                }
+                _ => BTreeMap::new(),
+            };
             for e in &stages {
                 args.extend(e.args.iter().map(|(k, v)| (k.clone(), v.clone())));
             }

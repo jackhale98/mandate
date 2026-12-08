@@ -45,9 +45,9 @@ async function swapAnswers(page: Page) {
             if (m?.type === "response" && typeof m.json === "string") {
               const res = JSON.parse(m.json) as { request_id: number; result: { status: string; body?: unknown } };
               const kind = this.kinds.get(res.request_id);
-              if (kind && res.result.status === "ok") {
+              if (kind) {
                 const payload = JSON.parse(kind === "story" ? story : w.__arcMode === "heard" ? heard : known) as unknown;
-                res.result.body = { kind, payload };
+                res.result = { status: "ok", body: { kind, payload } };
                 f?.(new MessageEvent("message", { data: { ...m, json: JSON.stringify(res) } }));
                 return;
               }

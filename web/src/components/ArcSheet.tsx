@@ -179,12 +179,17 @@ export function moveWindow(tr: ReturnType<typeof useGame.getState>["tr"], n: Arc
  */
 function NextMove({ n }: { n: ArcNextMoveView }) {
   const tr = useGame((s) => s.tr);
-  const sub = [moveTarget(tr, n), moveWindow(tr, n)].filter(Boolean).join(" · ");
+  // The move is a sentence and wraps in full (a row would cut it on a phone); when and at whom go beneath it.
+  const when = [capital(moveWindow(tr, n)), moveTarget(tr, n)].filter(Boolean).join(" · ");
   return (
     <Section id="arc-next" title={tr.t("ui-arc-next")} testId="arc-next-move">
-      <RowList>
-        <Row mark="🕵️" title={capital(tr.event(n.text.key, n.text.args))} sub={capital(sub)} disabled li={{ "data-testid": "arc-next-row", "data-deed": n.deed, "data-stage": n.stage }} />
-      </RowList>
+      <div className="arc-next" data-testid="arc-next-row" data-deed={n.deed} data-stage={n.stage}>
+        <p>
+          <span aria-hidden="true">🕵️ </span>
+          {capital(tr.event(n.text.key, n.text.args))}
+        </p>
+        <p className="small muted">{when}</p>
+      </div>
     </Section>
   );
 }

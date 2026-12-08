@@ -135,6 +135,9 @@
 .arc-clock { margin: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--accent); background: var(--surface-2); font-size: 0.9rem; }
 .arc-story { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .arc-story p { margin: 0; }
+.arc-next { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
+.arc-next p { margin: 0; overflow-wrap: anywhere; }
+.arc-next p + p { margin-top: 4px; }
 .arc-lead { display: flex; flex-direction: column; gap: 8px; }
 .arc-lead p { margin: 0; }
 

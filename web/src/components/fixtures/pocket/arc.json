@@ -451,6 +451,7 @@
   "id": 0,
   "lead": null,
   "level": "known",
+  "next": null,
   "stage": {
     "event": 3557,
     "id": "struck",

@@ -1491,9 +1491,9 @@ talk-arc-rival-scheme-hold-no = "I'll vote how I see it. Not how you or they wan
 arc-broker-scheme = what { $broker } is up to
 arc-broker-scheme-dealing = { $broker } is dealing quietly, as always.
 arc-broker-scheme-favours = Members have been going to { $broker } to make deals, and now they owe favours.
-arc-broker-scheme-pressure = { $broker } is leaning on the town: money behind a candidate, or a story put about.
+arc-broker-scheme-pressure = { $broker } is leaning on people: money behind a candidate, or a story put about.
 arc-broker-scheme-move-favours = Members will go to { $broker } to make deals, and come away owing favours.
-arc-broker-scheme-move-pressure = { $broker } will lean on the town: money behind a candidate, or a story put about.
+arc-broker-scheme-move-pressure = { $broker } will lean on people: money behind a candidate, or a story put about.
 arc-broker-scheme-dropped = Whatever { $broker } was arranging came to nothing.
 arc-broker-scheme-kept = { $ally_cast ->
         [yes] { $ally } kept away from { $broker }.
