@@ -323,6 +323,22 @@ test("the news office and the party office: walked into, their hotspots, the pre
         return p.key;
       }
     }
+    // Nobody out on the floor in this world's crowd (worlds move with worldgen: three seeds have lost theirs):
+    // set one of them there by hand, as the icons above are, and stand beside them.
+    const who = i.people.find((x) => !x.extra && x.label);
+    if (!who) return null;
+    const free = (x: number, y: number) => v.scene.inside(x, y) && v.scene.passable(x, y) && v.scene.route({ x, y }) !== null;
+    for (let y = 3; y < v.room.h; y++) {
+      for (let x = 0; x < v.room.w; x++) {
+        if (Math.max(Math.abs(x - door.x), Math.abs(y - door.y)) <= 3 || !free(x, y) || !free(x, y + 1)) continue;
+        if (i.people.some((o) => Math.round(o.x) === x && Math.round(o.y) === y + 1)) continue;
+        v.setPeople(i.people.map((o) => (o.key === who.key ? { ...o, x, y } : o)));
+        if (!free(x, y + 1)) continue;
+        v.scene.place({ x, y: y + 1 }, "up");
+        v.wake();
+        return who.key;
+      }
+    }
     return null;
   });
   expect(beside, "someone to stand beside").not.toBeNull();

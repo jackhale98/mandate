@@ -103,6 +103,16 @@ fn set(e: &mut Engine, s: &Subject, level: Level) {
     });
 }
 
+/// Whether `name` stands in `json` as a whole name: not only inside a
+/// longer one (Vic Achter inside Vic Achterfield is someone else).
+fn names_whole(json: &str, name: &str) -> bool {
+    json.match_indices(name).any(|(i, _)| {
+        let before = json[..i].chars().next_back();
+        let after = json[i + name.len()..].chars().next();
+        !before.is_some_and(char::is_alphabetic) && !after.is_some_and(char::is_alphabetic)
+    })
+}
+
 fn talk_cmd(person: CharacterId, topic: &str, about: Option<AboutRef>, late: bool) -> Command {
     Command::Player(PlayerCommand::Talk {
         to: TalkTarget::Person { person },
@@ -536,7 +546,7 @@ fn exchanges_leak_nothing_hidden() {
                             || speaker.contains(name.as_str())
                             || Some(*c) == characters::player_character(x.state())
                             || name.is_empty()
-                            || !json.contains(name.as_str())
+                            || !names_whole(&json, name)
                         {
                             continue;
                         }

@@ -41,9 +41,10 @@ test("a conversation lists the likely subjects first, the rest behind Something 
   if ((await go.count()) > 0) await choiceIn(go).click();
   await expect(dlg.getByTestId("talk-away")).toHaveCount(0);
 
-  // The open question is a topic of its own, first.
+  // The open question is a topic of its own, first among the topics (a bill
+  // to lobby on, when there is one, is listed above them by design).
   const topics = dlg.getByTestId("talk-topics");
-  await expect(topics.locator("li").first()).toHaveAttribute("data-testid", "talk-topic-topic.open");
+  await expect(topics.locator("li[data-testid^='talk-topic-']").first()).toHaveAttribute("data-testid", "talk-topic-topic.open");
   await expect(choiceIn(dlg.getByTestId("talk-topic-topic.open"))).toHaveText(/What's on your mind\?/);
 
   // Asking about something: the likely subjects, then one entry for the rest.
