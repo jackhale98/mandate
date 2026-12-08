@@ -3,13 +3,13 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1732042.8449571417,
+  "est_annual_cost": 1734003.2864951515,
   "expected_yes": 6.0,
   "family": {
     "area": [],
     "args": {
-      "business": "Rolf Norther",
-      "union": "Farah Ferrantewell"
+      "business": "Wilma Hale",
+      "union": "Cosmo Stone"
     },
     "choices": [
       {
@@ -21,22 +21,22 @@
         "option": "at_once"
       }
     ],
-    "proposal": 2,
+    "proposal": 0,
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 661,
+  "id": 575,
   "impact": {
     "at": {
-      "id": 6,
+      "id": 8,
       "kind": "municipality",
-      "name": "Vellenbridge",
+      "name": "Mireenwick",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.44,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1732042.8449571417,
+        "funded": 1734003.2864951515,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1732042.8449571417,
+        "needs": 1734003.2864951515,
         "paid_by": null,
-        "room": 45417680.558333926,
+        "room": 18126554.180355117,
         "unfunded": 0.0
       },
-      "yearly": 1732042.8449571417
+      "yearly": 1734003.2864951515
     },
     "groups": [
       {
@@ -620,7 +620,7 @@
       },
       {
         "args": {
-          "n": "8"
+          "n": "7"
         },
         "key": "impact-when-full"
       }
@@ -663,9 +663,9 @@
     "lean": "sign",
     "office": {
       "at": {
-        "id": 6,
+        "id": 8,
         "kind": "municipality",
-        "name": "Vellenbridge",
+        "name": "Mireenwick",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -677,10 +677,10 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Hugo Ibarrafield",
+  "sponsor_name": "Maud Bakr",
   "status": "draft",
   "support": {
-    "band": "divisive",
+    "band": "popular",
     "high": null,
     "level": "unknown",
     "low": null,
@@ -689,11 +689,11 @@
   },
   "template": "family.living_wage_deal",
   "votes": [],
-  "ward_against_pct": 50,
+  "ward_against_pct": 35,
   "ward_certainty": "rough",
-  "ward_for_pct": 50,
-  "ward_lean": "split",
-  "ward_support": 0.0,
+  "ward_for_pct": 65,
+  "ward_lean": "leans_for",
+  "ward_support": 0.25,
   "whip": [],
   "whip_exact": false
 }
