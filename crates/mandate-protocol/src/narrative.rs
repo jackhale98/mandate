@@ -131,6 +131,8 @@ pub struct StorylineView {
     pub stages: Vec<EventView>,
     /// `ended` | `removed`, or none while it runs.
     pub ended: Option<String>,
+    /// The title's arguments: every stage's, a later stage's over an
+    /// earlier one's (each stage line renders with its own `args`).
     pub args: BTreeMap<String, String>,
 }
 
@@ -1354,7 +1356,13 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
                     v
                 })
                 .collect();
-            let args = stages.last().map(|e| e.args.clone()).unwrap_or_default();
+            // The title names what any stage names (the plant of "the brook
+            // below { $plant }"): every stage's arguments, a later stage's
+            // over an earlier one's. Each stage keeps its own.
+            let mut args = BTreeMap::new();
+            for e in &stages {
+                args.extend(e.args.iter().map(|(k, v)| (k.clone(), v.clone())));
+            }
             Some(StorylineView {
                 arc: id.0,
                 title_key: def.title_key.clone(),

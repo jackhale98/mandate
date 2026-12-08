@@ -14,4 +14,9 @@ stages: Array<EventView>,
 /**
  * `ended` | `removed`, or none while it runs.
  */
-ended: string | null, args: { [key in string]: string }, };
+ended: string | null, 
+/**
+ * The title's arguments: every stage's, a later stage's over an
+ * earlier one's (each stage line renders with its own `args`).
+ */
+args: { [key in string]: string }, };

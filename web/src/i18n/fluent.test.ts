@@ -29,6 +29,21 @@ describe("Translator", () => {
     );
   });
 
+  it("renders keys nested three deep (an arc's title names a plant, whose name names its works)", () => {
+    const t5 = new Translator(
+      "en",
+      "raised = A matter has opened in { $place }: { $title }.\narc-water = the brook below { $plant }\nplant-name-place = the { $stem } { $works }\nworks-sawmill = sawmill\n",
+    );
+    expect(
+      t5.event("raised", { place: "Mireenwick", title_key: "arc-water", plant_key: "plant-name-place", works_key: "works-sawmill", stem: "Mireenwick" }),
+    ).toBe("A matter has opened in Mireenwick: the brook below the Mireenwick sawmill.");
+  });
+
+  it("stops on keys that name each other (no endless passes)", () => {
+    const t6 = new Translator("en", "a = <{ $b }>\nb = [{ $a }]\nline = { $a }\n");
+    expect(t6.event("line", { a_key: "a", b_key: "b" })).toMatch(/^<\[/);
+  });
+
   it("groups large counts and amounts by the locale, from the engine's strings and the UI's numbers", () => {
     const t4 = new Translator(
       "en",

@@ -162,7 +162,9 @@ pub fn holds(state: &crate::State) -> Holds {
         }
     }
     for s in &state.media.stories {
-        if let crate::media::StorySource::Town { event } = &s.source {
+        if let crate::media::StorySource::Town { event }
+        | crate::media::StorySource::Work { event, .. } = &s.source
+        {
             h.events.push(*event);
         }
     }

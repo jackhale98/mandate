@@ -34,6 +34,18 @@
       "town_news": true,            // the local paper also runs neutral town news
       "stories_kept": 400,
     },
+    // The press covers the player's own work (E5): a law they sponsored or voted
+    // for enacted, a public ask or campaign promise kept or broken, a repair
+    // their casework moved up the queue done. One story per deed per outlet
+    // that picks it up; slanted by each outlet's lean (a hostile paper covers a
+    // delivered law sourly). Provisional: the end-of-M6 tuning pass.
+    "work": {
+      "score": { "law_sponsored": 0.7, "law_voted": 0.35, "kept": 0.45, "broken": 0.5, "repair": 0.3 },
+      "weight": { "law_sponsored": 0.5, "law_voted": 0.25, "kept": 0.3, "broken": 0.4, "repair": 0.2 },
+      // A law is judged as a law: by its value signature against the outlet's
+      // lean (outlets lean mildly, so the alignment is small; this spreads it).
+      "lean_gain": 2.5,
+    },
     "perception": {
       "severity_weight": { "ethics": 0.3, "misconduct": 0.6, "crime": 1.0 },
       "approval": 0.03,             // per story × weight × heat × exposure × credibility

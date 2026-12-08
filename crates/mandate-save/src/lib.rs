@@ -90,7 +90,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`CharactersState::standing`, absent while none), the request
 /// `broker_standing`, and the events `broker_changed`, `broker_dealt` and
 /// `broker_funded_rival`.
-pub const SAVE_FORMAT_VERSION: u16 = 48;
+/// v49: the press covers the player's work (E5): a story's source may be
+/// `work` (`StorySource::Work`, with its `WorkKind`), which an older build
+/// cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 49;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -441,6 +444,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The broker, the rest: standing is new and optional (an older
         // save's brokers have none; the step names no version).
         (47, broker_standing),
+        // The press covers the player's work (E5): a story's source may be
+        // `work`; an older save has none (the step names no version).
+        (48, press_work),
     ];
     let mut value = value;
     let mut v = from;
@@ -1358,6 +1364,12 @@ fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// v47 → v48 (the broker, M6 note 27): nothing to carry; brokers start
 /// with no standing.
 fn broker_standing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v48 → v49 (E5, the press covers the player's work): nothing to carry;
+/// no story about the player's work ran before.
+fn press_work(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

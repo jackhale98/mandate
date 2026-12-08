@@ -39,6 +39,12 @@ export function Newspaper({ n }: { n: NewspaperView }) {
               <p className="article-head">
                 <strong>{headline(tr, a)}</strong>
               </p>
+              {/* The paper's own view of the player's work (E5): the line under the headline, in its slant. */}
+              {a.text_key && (
+                <p className="article-text small" data-testid="article-text">
+                  {tr.event(a.text_key, a.args)}
+                </p>
+              )}
               <p className="muted small">
                 {outletName(tr, a.outlet)} · {formatDate(tr, a.date)} · <span className={`chip chip-framing chip-${a.framing}`}>{tr.t(`framing-${a.framing}`)}</span>
                 {a.about_you && <> · {tr.t("ui-about-you")}</>}

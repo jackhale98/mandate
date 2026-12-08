@@ -236,7 +236,10 @@ fn state_shape_matches_format_version() {
     // `broker_standing` and the events `broker_changed`, `broker_dealt` and
     // `broker_funded_rival`. Migration: `broker_standing` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (48, "0000000000000000");
+        // v48 -> v49: the press covers the player's work (E5). A story's source
+    // may be `work`; this sample game (idle) runs none. Migration:
+    // `press_work` (nothing to carry).
+    const EXPECTED: (u16, &str) = (49, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {

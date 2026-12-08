@@ -60,6 +60,32 @@ describe("the story sheet's Why? (M6 note 24)", () => {
     expect(within(lines[1] as HTMLElement).queryByTestId("why-button")).toBeNull();
   });
 
+  it("renders each stage with its own arguments, and the title with the storyline's", () => {
+    const s = story();
+    const plant = { plant_key: "plant-name-place", stem: "Mireenwick", works_key: "works-creamery" };
+    s.storylines = [
+      {
+        arc: 4,
+        title_key: "arc-water",
+        ended: null,
+        // Every stage's arguments (the engine's merge): the title names the plant.
+        args: { ...plant, hood: "Old Hill", month: "May" },
+        stages: [
+          { id: 601, date: date(2), text_key: "arc-water-colour", args: { ...plant, hood: "Old Hill", month: "March" }, event: 601 },
+          { id: 602, date: date(9), text_key: "arc-water-colour", args: { ...plant, hood: "Low End", month: "May" }, event: 602 },
+        ],
+      },
+    ];
+    useGame.setState({ story: s });
+    render(<StorySheet />);
+    const arc = screen.getByTestId("story-arc");
+    expect(within(arc).getByTestId("story-open-arc")).toHaveTextContent("the brook below the Mireenwick creamery");
+    const stages = screen.getAllByTestId("story-stage");
+    expect(stages[0]).toHaveTextContent(/since March, and Old Hill/);
+    expect(stages[1]).toHaveTextContent(/since May, and Low End/);
+    expect(screen.getByTestId("story-sheet")).not.toHaveTextContent(/⟦|\{\s*\$/);
+  });
+
   it("offers Why? on a storyline's stage", () => {
     render(<StorySheet />);
     const stage = screen.getByTestId("story-stage");

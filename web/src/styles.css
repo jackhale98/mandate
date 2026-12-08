@@ -541,6 +541,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .article { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .article:last-child { border-bottom: 0; }
 .article-head { margin: 0 0 2px; }
+.article-text { margin: 0 0 4px; }
 .article-you { border-left: 3px solid var(--accent); padding-left: 8px; }
 .chip-framing { font-size: 0.75rem; padding: 0 6px; }
 .chip-hostile { border-color: var(--bad); }

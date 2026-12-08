@@ -55,15 +55,24 @@ pub fn arrived(st: &State, content: &ContentBundle) -> SimDate {
 
 /// How the player backed a law enacted since `since`, if they did.
 pub fn backing(st: &State, since: SimDate, p: &PolicyInstance) -> Option<Backing> {
-    let me = st.player.as_ref()?.politician;
+    backing_in(&st.politics, st.player.as_ref()?.politician, since, p)
+}
+
+/// [`backing`] from the politics domain alone, for the player's
+/// politician `me` (the press reads it inside the scheduler).
+pub fn backing_in(
+    pol: &crate::politics::PoliticsState,
+    me: crate::politics::PoliticianId,
+    since: SimDate,
+    p: &PolicyInstance,
+) -> Option<Backing> {
     if !p.enacted_on.is_some_and(|d| d >= since) {
         return None;
     }
     if p.sponsor == Some(me) && p.introduced_on.is_some_and(|d| d >= since) {
         return Some(Backing::Sponsored);
     }
-    (st.politics.declared_votes.get(&(me.0, p.id.0)).copied() == Some(1))
-        .then_some(Backing::VotedFor)
+    (pol.declared_votes.get(&(me.0, p.id.0)).copied() == Some(1)).then_some(Backing::VotedFor)
 }
 
 /// Every law the player backed since they arrived, in id order: enacted,

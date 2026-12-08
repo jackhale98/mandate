@@ -33,6 +33,9 @@ export function fluentArgs(args: Record<string, FluentVariable> | undefined): Re
   return out;
 }
 
+/** Key arguments nested at most this deep render whole (`Translator.event`). */
+const KEY_DEPTH = 5;
+
 export class Translator {
   private bundle: FluentBundle;
   readonly errors: string[] = [];
@@ -55,15 +58,25 @@ export class Translator {
     for (const [k, v] of Object.entries(fluentArgs(args) ?? {})) if (!k.endsWith("_key")) resolved[k] = v;
     // Keys see the plain arguments too (an outlet's name takes its place),
     // and the other keys' text: a retold headline (`headline_key`) names a
-    // policy of its own (`policy_key`). Two passes cover one level of nesting.
+    // policy of its own (`policy_key`), and an arc's title names a plant
+    // whose name names its works (`title_key` → `plant_key` → `works_key`).
+    // Each pass renders every key with the last pass's text, so a key nested
+    // n deep is whole after n passes; it stops once nothing changes.
     const plain = { ...resolved };
-    const first: Record<string, FluentVariable> = { ...plain };
-    for (const [k, v] of Object.entries(args)) {
-      if (k.endsWith("_key")) first[k.slice(0, -4)] = this.t(v, plain);
+    let text: Record<string, FluentVariable> = {};
+    for (let pass = 0; pass < KEY_DEPTH; pass++) {
+      const next: Record<string, FluentVariable> = {};
+      let changed = false;
+      for (const [k, v] of Object.entries(args)) {
+        if (!k.endsWith("_key")) continue;
+        const name = k.slice(0, -4);
+        next[name] = this.t(v, { ...plain, ...text });
+        if (next[name] !== text[name]) changed = true;
+      }
+      text = next;
+      if (!changed) break;
     }
-    for (const [k, v] of Object.entries(args)) {
-      if (k.endsWith("_key")) resolved[k.slice(0, -4)] = this.t(v, first);
-    }
+    Object.assign(resolved, text);
     return this.t(key, resolved);
   }
 

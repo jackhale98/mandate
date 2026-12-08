@@ -224,6 +224,54 @@ headline-mayor-ousted = { $town } throws out its mayor: { $name } wins
 headline-mayor-elected = { $name } elected mayor of { $town }
 headline-councillor-ousted = { $name } unseats a sitting councillor in { $town }
 headline-councillor-elected = { $name } wins a council seat in { $town }
+# The player's own work (E5): a law they brought in or voted for, enacted;
+# a public ask or a campaign promise kept or broken; a repair they pressed
+# for, done. Arguments: `name` (the player), `town`, the deed's own (`policy`,
+# `yes`, `no`; `ask` and its cast; `fault`, `hood`), and `framing`
+# (`sympathetic`, `straight`, `hostile`: the outlet's slant). The headline is
+# the same in every paper; the line under it is the paper's own view.
+headline-work-law-sponsored = { $policy } bill becomes law in { $town }, brought in by { $name }
+headline-work-law-voted = { $policy } bill passes in { $town } with { $name }'s vote
+headline-work-ask-kept = { $name } delivers on “{ $ask }”
+headline-work-ask-broken = { $name } lets “{ $ask }” drop
+headline-work-promise-kept = Promise kept: { $name } on “{ $ask }”
+headline-work-promise-broken = Promise broken: { $name } on “{ $ask }”
+headline-work-repair = { $name } gets { $fault } in { $hood } fixed
+story-work-law-sponsored = { $framing ->
+        [sympathetic] { $name } brought the bill and saw it through, { $yes } votes to { $no }. A good day for { $town }, the paper says.
+        [hostile] { $name } got the bill through, { $yes } to { $no }. The paper doubts { $town } will see much for it.
+       *[straight] { $name } brought the bill in; it passed { $yes } votes to { $no }.
+    }
+story-work-law-voted = { $framing ->
+        [sympathetic] { $name } voted for it, and the paper calls it a law { $town } needed.
+        [hostile] { $name } voted for it. The paper calls it a mistake { $town } will pay for.
+       *[straight] It passed { $yes } votes to { $no }, { $name } among those for.
+    }
+story-work-ask-kept = { $framing ->
+        [sympathetic] { $name } said it would be done, and it was. People noticed.
+        [hostile] { $name } did what was asked, the paper concedes, and asks why it took so long.
+       *[straight] { $name } said it would be done, and it was.
+    }
+story-work-ask-broken = { $framing ->
+        [sympathetic] { $name } said it would be done, and it was not. The paper allows there may have been reasons.
+        [hostile] { $name } said it would be done. It was not, and the paper wants to know why.
+       *[straight] { $name } said it would be done. It was not.
+    }
+story-work-promise-kept = { $framing ->
+        [sympathetic] A campaign promise, kept: the paper gives { $name } the credit.
+        [hostile] { $name } kept a campaign promise. The paper says it was the easy one.
+       *[straight] { $name } made the promise in the campaign and kept it.
+    }
+story-work-promise-broken = { $framing ->
+        [sympathetic] { $name } made the promise in the campaign and has not kept it. The paper allows that times have changed.
+        [hostile] { $name } made the promise in the campaign and broke it. The paper has the quote.
+       *[straight] { $name } made the promise in the campaign and has not kept it.
+    }
+story-work-repair = { $framing ->
+        [sympathetic] { $name } pressed for it, and the repair of { $fault } in { $hood } went ahead and is done.
+        [hostile] The repair of { $fault } in { $hood } is done. The paper asks which job waited so that { $name }'s could go first.
+       *[straight] { $name } had { $fault } in { $hood } moved up the repair queue. It is mended now.
+    }
 sentence-fine = a fine
 sentence-removed = removal from office
 sentence-prison = prison
