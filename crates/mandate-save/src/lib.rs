@@ -95,7 +95,8 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// cannot read.
 /// v50: works you can see, the rest (DEC-099): the event `works` (a works'
 /// stage in its neighbourhood), which an older build cannot read.
-/// v51: taken by another branch (its step is keyed 50 when it merges).
+/// v51: taken by another branch (its step is keyed 50 when it merges; a
+/// no-op stands in for it until then).
 /// v52: small notes 6: the last drought each town felt
 /// (`EnvironmentState::droughts`, absent while none).
 pub const SAVE_FORMAT_VERSION: u16 = 52;
@@ -455,10 +456,13 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Works you can see: the event `works` is new; an older save has
         // none (the step names no version).
         (49, works_news),
+        // v51 is another branch's: until it merges, its step stands here as
+        // a no-op (on this branch v51 has v50's shape), so older saves still
+        // load; the merge replaces this line with that branch's step.
+        (50, v51_elsewhere),
         // Small notes 6: the towns' last droughts are new and optional; an
         // older save has none kept (a drought before it raises no story).
-        // v51 is another branch's (its step is keyed 50 when it merges);
-        // the step names no version.
+        // The step names no version.
         (51, drought_marks),
     ];
     let mut value = value;
@@ -1389,6 +1393,11 @@ fn press_work(value: serde_json::Value) -> Result<serde_json::Value, SaveError> 
 /// v49 → v50 (works you can see, the rest): nothing to carry; no works
 /// event was logged before.
 fn works_news(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v50 → v51: another branch's step; nothing on this one (see `migrate`).
+fn v51_elsewhere(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

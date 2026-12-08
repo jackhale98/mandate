@@ -245,7 +245,7 @@ fn state_shape_matches_format_version() {
     // v51 is another branch's. v51 -> v52: small notes 6. The environment
     // gained `droughts` (the last drought each town felt; absent while
     // none). Migration: `drought_marks` (nothing to carry).
-    const EXPECTED: (u16, &str) = (50, "8526e6aabb128334");
+    const EXPECTED: (u16, &str) = (52, "8526e6aabb128334");
     let c = content();
     let mut e = generate(
         &WorldConfig {
