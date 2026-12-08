@@ -683,6 +683,23 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             At::Talk(None),
             true,
         ),
+        // The deed log and the asks are read in whole games in
+        // mandate-save's talk_memory tests; a world just made has no
+        // introduced bill and no broken ask of today.
+        (
+            parse(
+                r#"{ "type": "player_did", "deed": "introduce", "within_days": 0, "scope": "speaker" }"#,
+            ),
+            At::Talk(None),
+            false,
+        ),
+        (
+            parse(
+                r#"{ "type": "ask_outcome", "slot": "speaker", "status": "broken", "within_days": 0 }"#,
+            ),
+            At::Talk(None),
+            false,
+        ),
         (
             parse(r#"{ "type": "favour", "slot": "speaker" }"#),
             At::Talk(None),
