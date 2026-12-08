@@ -17,7 +17,7 @@ import { TERRAIN as K } from "./terrain";
 import { v2Scene, type Scene } from "./v2scene";
 import type { WorksKind } from "./works";
 import type { ComposedWorks, Rect, WorksSite } from "./worksCompose";
-import { pieceCentres as pieceCentresOf, type LinePiece } from "./worksLines";
+import { pieceCentres as pieceCentresOf, rectPieces, type LinePiece } from "./worksLines";
 
 export type Moment = "day" | "evening" | "night";
 /** Lighting table entries (15-minute steps): 13:00, 20:00, 22:30. */
@@ -402,6 +402,50 @@ export function worksSamples(): WorksSample[] {
     site: { slot: { x: 9, y: 22, w: 4, h: 3, doorX: 2 }, building: { kind: "factory", hood: "industrial", w: 4, h: 3, doorX: 2, storeys: 2, visualSeed: 4114, named: false, home: false, landmark: false, conditions: [], headroom: 16, ends: { left: "gap", right: "gap" } }, yard: { x: 5, y: 22, w: 4, h: 3 }, gate: [6, 24], chimney: [12, 22], front: [5, 25], entrance: [8, 25] },
     window: { x: 3, y: 14, w: 12, h: 13 },
     seed: 0xfac7,
+  });
+
+  // A park on round 4's construction plot; the reserved plot beside it is the yard.
+  const parkScene = editV2((s) => {
+    without(s, (b) => b.y === 22 && (b.x === 25 || b.x === 29));
+    for (let y = 22; y < 25; y++) for (let x = 29; x < 32; x++) s.terrain[y * s.width + x] = K.Yard;
+  });
+  out.push({
+    kind: "park",
+    label: "the new park",
+    scene: parkScene,
+    site: { slot: { x: 25, y: 22, w: 4, h: 3, doorX: 1 }, yard: { x: 29, y: 22, w: 3, h: 3 }, front: [30, 25], entrance: [26, 25] },
+    window: { x: 23, y: 18, w: 11, h: 9 },
+    seed: 0x9a2c,
+  });
+
+  // A reservoir on round 4's farm field: a basin of 5 × 4 cells inside its embankment ring, the yard on the field beside it.
+  const basinRect = { x: 11, y: 1, w: 5, h: 4 };
+  const reservoirScene = editV2((s) => {
+    s.props = s.props.filter((p) => !(p.x >= 10 && p.x <= 21 && p.y <= 5));
+    s.people = s.people.filter((p) => !(p.x >= 10 && p.x <= 21 && p.y <= 5));
+  });
+  out.push({
+    kind: "reservoir",
+    label: "the farm reservoir",
+    scene: reservoirScene,
+    site: { basin: basinRect, pieces: rectPieces(11, 1, 15, 4), yard: { x: 16, y: 1, w: 4, h: 2 }, front: [17, 4], entrance: [13, 5] },
+    window: { x: 8, y: 0, w: 14, h: 9 },
+    seed: 0x2e5e,
+  });
+
+  // Berths along the quay of the round 5 town, the water to the south; the yard on the pavement behind.
+  const berthScene = diagScene();
+  berthScene.props = berthScene.props.filter((p) => !(p.x >= 33 && p.x <= 41 && p.y >= 28));
+  berthScene.people = berthScene.people.filter((p) => !(p.x >= 32 && p.x <= 42 && p.y >= 27));
+  const berthPieces: LinePiece[] = [];
+  for (let x = 34; x < 40; x++) berthPieces.push({ x, y: 31, a: "w", b: "e" });
+  out.push({
+    kind: "berths",
+    label: "the new berths",
+    scene: berthScene,
+    site: { pieces: berthPieces, water: "s", yard: { x: 35, y: 29, w: 4, h: 2 }, front: [34, 30], entrance: [39, 30] },
+    window: { x: 32, y: 26, w: 11, h: 10 },
+    seed: 0xbe27,
   });
   return out;
 }

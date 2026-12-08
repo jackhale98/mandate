@@ -33,12 +33,18 @@ export const WORKS_RULES_VERSION = 1;
  *   - housing: an infill or estate plot;
  *   - road: a resurfacing strip (road cells, orthogonal or 45°);
  *   - mine: a shaft sunk or reopened (headframe, spoil tip);
- *   - factory: a works or mill (its building, chimney and yard).
+ *   - factory: a works or mill (its building, chimney and yard);
+ *   - park: a park laid out on a plot (lawn, paths, a flower bed, trees,
+ *     benches, a lamp);
+ *   - reservoir: a basin dug and lined inside an embankment ring, then
+ *     filled, its valve tower standing in the water;
+ *   - berths: a quay along a bank (sheet piles, then the apron, bollards and
+ *     a lamp), boats moored at it once open.
  * Mine and factory are also how the dress pass shows an existing works'
  * activity: open with an activity level (idle, working, busy), and closed as
  * stalled (shuttered, decaying).
  */
-export const WORKS_KINDS = ["bridge", "flood_wall", "levee", "civic", "housing", "road", "mine", "factory"] as const;
+export const WORKS_KINDS = ["bridge", "flood_wall", "levee", "civic", "housing", "road", "mine", "factory", "park", "reservoir", "berths"] as const;
 export type WorksKind = (typeof WORKS_KINDS)[number];
 
 /** Phases: building (by progress) → open; or stalled (decaying by months) → cleared. */
@@ -162,6 +168,7 @@ export const WEAR: Readonly<Record<string, WearRule>> = {
   road_sign: { chain: ["road_sign", "road_sign_faded"], at: [2], spread: 0 },
   gates_shut: { chain: ["gates_shut", "gates_shut_rust"], at: [2], spread: 0 },
   headframe: { chain: ["headframe", "headframe_rust"], at: [2], spread: 0 },
+  tree_young: { chain: ["tree_young", "tree_dead"], at: [2], spread: 1 },
   "facade.boarded": { chain: ["facade.boarded", "facade.derelict"], at: [3], spread: 0 },
   frame: { chain: ["frame", "frame_weathered", "frame_overgrown"], at: [1, 3], spread: 0 },
   scaffold: { chain: ["scaffold", "scaffold_bare"], at: [2], spread: 0 },
@@ -184,6 +191,9 @@ export const MARKS: Readonly<Record<WorksKind, Readonly<Record<string, readonly 
   road: { pothole: [0, 2, 5, 9], weeds: [0, 2, 5, 9], puddle: [0, 0, 2, 4], litter: [0, 1, 3, 5] },
   mine: { weeds: [0, 6, 14, 22], scrub: [0, 4, 10, 18], rust: [0, 3, 6, 10], graffiti: [0, 1, 2, 3], litter: [0, 2, 3, 5], puddle: [0, 1, 2, 3] },
   factory: { weeds: [0, 8, 18, 30], graffiti: [0, 2, 4, 6], rust: [0, 2, 5, 8], litter: [0, 3, 6, 9], puddle: [0, 1, 3, 4], buddleia: [0, 0, 1, 2] },
+  park: { weeds: [0, 6, 14, 24], litter: [0, 2, 4, 7], puddle: [0, 1, 2, 3], graffiti: [0, 1, 2, 3], rust: [0, 1, 3, 5] },
+  reservoir: { scrub: [0, 5, 12, 20], gully: [0, 1, 3, 5], weeds: [0, 3, 7, 12], puddle: [0, 1, 2, 3], litter: [0, 1, 2, 4], graffiti: [0, 0, 1, 2] },
+  berths: { weeds: [0, 4, 9, 15], rust: [0, 3, 6, 10], moss: [0, 1, 3, 5], graffiti: [0, 1, 2, 3], puddle: [0, 1, 2, 3], litter: [0, 1, 3, 5] },
 };
 
 type Spec = Omit<WorksPart, "role" | "n"> & { role: Role; n?: number };
@@ -201,6 +211,17 @@ export interface KindRules {
 }
 
 const lot = (k: number) => P("lot", "ground", 0, { level: k });
+/**
+ * A park's ground (0 cleared, 1 set out, 2 paths laid, 3 half turfed, 4 laid, 5 gone back to scrub);
+ * a reservoir's basin (0 stripped, 1 dug, 2 lined, 3 filling, 4 full, 5 dry);
+ * a quay's apron (1 half poured, 2 poured, 3 finished, 4 cracked).
+ */
+const grounds = (k: number) => P("grounds", "ground", 0, { level: k });
+const basin = (k: number) => P("basin", "ground", 0, { level: k });
+const apron = (k: number) => P("apron", "ground", 0, { level: k });
+/** A park's trees (structure 10–13), benches (20–21). */
+const trees = (id: string, k = 4): Spec[] => Array.from({ length: k }, (_, n) => P(id, "structure", 10 + n));
+const benches = (): Spec[] => [P("bench", "structure", 20), P("bench", "structure", 21)];
 
 export const WORKS_RULES: Readonly<Record<WorksKind, KindRules>> = {
   bridge: {
@@ -307,6 +328,42 @@ export const WORKS_RULES: Readonly<Record<WorksKind, KindRules>> = {
     cleared: [lot(3), P("rubble", "yard", 2)],
     plaque: true,
   },
+  park: {
+    build: [
+      [grounds(0), P("heras", "perimeter", 0), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sand", "yard", 2), P("board", "front", 0), P("hazard_sign", "front", 1), ...workers(2)],
+      [grounds(1), P("heras", "perimeter", 0), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sand", "yard", 2), P("board", "front", 0), ...workers(2)],
+      [grounds(2), P("heras", "perimeter", 0), P("cabin", "yard", 0, { lit: true }), P("pile_bricks", "yard", 2), P("pile_timber", "yard", 3), P("board", "front", 0), ...workers(3)],
+      [grounds(3), ...trees("tree_young"), P("heras", "perimeter", 0), P("cabin", "yard", 0, { lit: true }), P("pile_timber", "yard", 3), P("board", "front", 0), ...workers(2)],
+      [grounds(4), ...trees("tree_young"), ...benches(), P("lamp_post", "structure", 30), P("ribbon", "entrance", 0), P("board", "front", 0)],
+    ],
+    open: [[grounds(4), ...trees("tree"), ...benches(), P("lamp_post", "structure", 30, { lit: true })]],
+    cleared: [grounds(5)],
+    plaque: true,
+  },
+  reservoir: {
+    build: [
+      [basin(0), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sand", "yard", 2), P("board", "front", 0), P("hazard_sign", "front", 1), ...workers(2)],
+      [basin(1), P("levee_bare", "structure", 1, { level: 40 }), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sand", "yard", 2), P("board", "front", 0), P("hazard_sign", "front", 1), ...workers(3)],
+      [basin(2), P("levee", "structure", 0, { level: 40 }), P("levee_bare", "structure", 1, { level: 100 }), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_pipes", "yard", 3), P("board", "front", 0), ...workers(3)],
+      [basin(3), P("levee", "structure", 0, { level: 85 }), P("levee_bare", "structure", 1, { level: 100 }), P("valve_tower", "structure", 2), P("cabin", "yard", 0, { lit: true }), P("pile_pipes", "yard", 3), P("board", "front", 0), ...workers(2)],
+      [basin(4), P("levee", "structure", 0, { level: 100 }), P("valve_tower", "structure", 2), P("ribbon", "entrance", 0), P("board", "front", 0)],
+    ],
+    open: [[basin(4), P("levee", "structure", 0, { level: 100 }), P("valve_tower", "structure", 2, { lit: true })]],
+    cleared: [basin(5)],
+    plaque: true,
+  },
+  berths: {
+    build: [
+      [P("piles", "structure", 1, { level: 30 }), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sheets", "yard", 2), P("board", "front", 0), P("hazard_sign", "front", 1), ...workers(2)],
+      [P("piles", "structure", 1, { level: 75 }), P("cabin", "yard", 0, { lit: true }), P("excavator", "yard", 1, { frames: 2 }), P("pile_sheets", "yard", 2), P("pile_rebar", "yard", 3), P("board", "front", 0), P("hazard_sign", "front", 1), ...workers(3)],
+      [apron(1), P("piles", "structure", 1, { level: 100 }), P("cabin", "yard", 0, { lit: true }), P("pile_rebar", "yard", 3), P("board", "front", 0), ...workers(3)],
+      [apron(2), P("bollards", "structure", 2), P("cabin", "yard", 0, { lit: true }), P("pile_timber", "yard", 3), P("board", "front", 0), ...workers(2)],
+      [apron(3), P("bollards", "structure", 2), P("lamp_post", "structure", 30), P("ribbon", "entrance", 0), P("board", "front", 0)],
+    ],
+    open: [[apron(3), P("bollards", "structure", 2), P("lamp_post", "structure", 30, { lit: true }), P("boats", "structure", 3, { frames: 2, lit: true })]],
+    cleared: [],
+    plaque: true,
+  },
 };
 
 /**
@@ -326,6 +383,7 @@ const STALL: Readonly<Record<string, string | null>> = {
   lorry: null,
   lorry_tipper: null,
   goods: null,
+  boats: null,
 };
 
 /** Line parts (runs) carry their wear rule; single parts resolve to their chain id. */
@@ -419,6 +477,13 @@ export function worksLook(kind: WorksKind, phase: WorksPhase, progress: number, 
       // Cleared: the site furniture taken away; what was built stays (or comes down) as the kind says; the marks on the ground stay.
       parts = [...rules.cleared];
       if (kind === "flood_wall" || kind === "levee") parts.push(...stalled.filter((p) => p.role === "structure" && p.id !== "piles"));
+      // A park's young trees and benches, a reservoir's banks and tower stay where they were left (the dug basin, the laid paths are the kind's cleared ground).
+      if (kind === "park" || kind === "reservoir") parts.push(...stalled.filter((p) => p.role === "structure"));
+      // A quay's apron, once poured, stays (cracking), with its bollards.
+      if (kind === "berths") {
+        parts.push(...stalled.filter((p) => p.role === "structure" && p.id !== "piles"));
+        if (stalled.some((p) => p.id === "apron")) parts.push(apron(4));
+      }
       if (kind === "mine") parts.push(P("heap", "structure", 1, { level: 0 }));
       // The marks on the ground stay (weeds keep growing where nobody comes); a bridge's deck is swept when it is plated over.
       const keep = new Set(["weeds", "scrub", "moss", "litter", "puddle"]);

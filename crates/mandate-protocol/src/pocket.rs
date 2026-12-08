@@ -772,6 +772,119 @@ pub fn drop_covered(alerts: &mut Vec<crate::places::AlertView>, needs: &[NeedVie
     });
 }
 
+// --- Works in the streets --------------------------------------------------------------------
+
+/// How long a works' news stays in Today (days): two turns of a fortnight,
+/// so a turn ended at once still shows it.
+pub const WORKS_NEWS_DAYS: u32 = 28;
+/// At most this many works in Today, newest first.
+pub const WORKS_NEWS_MAX: usize = 4;
+
+/// A works whose news is recent (DEC-099 §4; Today's "In the streets"):
+/// approved, begun, stalled, resumed, opened or given up, with "See it"
+/// (walk to its site) and "Why?" (its event). The engine picks, orders and
+/// words it (`event-works-*`, the event's own line); the UI lays it out.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct WorksNewsView {
+    /// The works (`WorksId`): the street's site of that id
+    /// (`TownWorksSiteView.id`) is where "See it" walks.
+    pub id: u32,
+    /// What happened: `approved`, `began`, `stalled`, `resumed`, `opened`,
+    /// `abandoned`.
+    pub news: String,
+    /// The news as the log says it (`event-works-*`, with its arguments).
+    pub text: TextView,
+    /// Its kind as a noun (`mark-works-kind-*`).
+    pub kind_key: String,
+    /// The neighbourhood it stands in.
+    pub hood: u32,
+    pub date: DateView,
+    /// Its stage now (`ui-works-stage-*`): `approved`, `building`, `open`,
+    /// `ageing`, `stalled`, `abandoned`.
+    pub stage: String,
+    /// Whole percent built.
+    pub progress: u32,
+    /// The player's hand in its law: `sponsored`, `voted`; none.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mine: Option<String>,
+    /// "See it": the streets it stands on, where the player may go.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub see: Option<crate::places::LocationView>,
+    /// The player is on those streets now.
+    pub here: bool,
+    /// Its latest event, to ask "Why?" about (`QueryDto::Why`).
+    pub event: u32,
+}
+
+/// The works of the player's patch (their focus) or of a law they backed
+/// whose latest news is at most [`WORKS_NEWS_DAYS`] old, newest first (then
+/// by id), at most [`WORKS_NEWS_MAX`]. A works is on the street for anyone
+/// to see: no knowledge gate.
+pub fn works_news(engine: &Engine) -> Vec<WorksNewsView> {
+    use mandate_sim::events::EventKind;
+    use mandate_sim::spine::Thread;
+    let st = engine.state();
+    let Some(pl) = st.player.as_ref() else {
+        return Vec::new();
+    };
+    let today = st.calendar.date;
+    let focus = pl.focus();
+    let since = mandate_sim::policy::backing::arrived(st, engine.content());
+    let mut out: Vec<(u32, u32, WorksNewsView)> = Vec::new();
+    for w in &st.policy.works.projects {
+        let mine = st
+            .policy
+            .get(w.policy)
+            .and_then(|p| mandate_sim::policy::backing::backing(st, since, p));
+        if !focus.contains(&w.at) && mine.is_none() {
+            continue;
+        }
+        let Some(e) = st
+            .events
+            .head(Thread::Works(w.id.0))
+            .and_then(|id| st.events.get(id))
+        else {
+            continue;
+        };
+        let EventKind::Works { stage: news, .. } = &e.kind else {
+            continue;
+        };
+        if e.date > today || e.date.days_until(today) > WORKS_NEWS_DAYS {
+            continue;
+        }
+        let ev = crate::views::event_view(e, engine);
+        let loc = Location::Street {
+            neighborhood: w.hood,
+        };
+        let see = mandate_sim::places::validate_move(st, loc)
+            .is_ok()
+            .then(|| crate::places::location_view(st, loc));
+        out.push((
+            e.date.0,
+            w.id.0,
+            WorksNewsView {
+                id: w.id.0,
+                news: news.key().into(),
+                text: TextView::of(ev.text_key, ev.args),
+                kind_key: crate::mark::works_noun(&w.kind),
+                hood: w.hood.0,
+                date: DateView::of(e.date),
+                stage: w.stage.key().into(),
+                progress: (f64::from(w.progress).clamp(0.0, 1.0) * 100.0).floor() as u32,
+                mine: mine.map(|b| b.key().to_string()),
+                here: see.is_some() && pl.location == loc,
+                see,
+                event: e.id.0,
+            },
+        ));
+    }
+    out.stable_sort_by_key(|x| (std::cmp::Reverse(x.0), x.1));
+    out.into_iter().take(WORKS_NEWS_MAX).map(|x| x.2).collect()
+}
+
 // --- What comes next (the empty state) -----------------------------------------------------
 
 /// What kind of dated thing comes next.

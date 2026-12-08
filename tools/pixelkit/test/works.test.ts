@@ -41,7 +41,7 @@ function inputs(_kind: WorksKind): [WorksPhase, number, number, { activity?: num
 
 describe("works rules", () => {
   it("name every kind and phase, and bump the pack", () => {
-    assert.deepEqual([...WORKS_KINDS].sort(), ["bridge", "civic", "factory", "flood_wall", "housing", "levee", "mine", "road"]);
+    assert.deepEqual([...WORKS_KINDS].sort(), ["berths", "bridge", "civic", "factory", "flood_wall", "housing", "levee", "mine", "park", "reservoir", "road"]);
     assert.deepEqual([...WORKS_PHASES], ["building", "open", "stalled", "cleared"]);
     assert.equal(PACK_VERSION, "mandate-p0.9");
     for (const k of WORKS_KINDS) assert.equal(WORKS_RULES[k].build.length, 5, k);
@@ -148,7 +148,7 @@ describe("works render", () => {
         const c = composeWorks(look, s.site, kit, s.seed);
         assert.equal(hashWorks(composeWorks(look, s.site, kit, s.seed)), hashWorks(c));
         const drawn = c.sprites.length + c.decals.length + c.tints.length;
-        if (!(ph === "cleared" && (s.kind === "flood_wall" || s.kind === "levee") && look.parts.length === 0)) assert.ok(drawn > 0, `${s.kind} ${ph} ${p}% ${m} months draws nothing`);
+        if (!(ph === "cleared" && (s.kind === "flood_wall" || s.kind === "levee" || s.kind === "berths") && look.parts.length === 0)) assert.ok(drawn > 0, `${s.kind} ${ph} ${p}% ${m} months draws nothing`);
         for (const sp of c.sprites) for (const f of [...sp.frames, ...sp.emissive.filter((e): e is Indexed => !!e)]) assert.equal(offPalette(f, n), 0, sp.id);
         for (const d of c.decals) assert.equal(offPalette(d.img, n), 0);
         for (const t of c.tints) for (const v of t.table) assert.ok(v <= n);
@@ -171,7 +171,7 @@ describe("works palette (the round 7 precedent)", () => {
     assert.equal(pal.colors.length - 1, 114);
   });
   it("keeps every part within 14 colours (furniture's budget) and its frames on the palette", () => {
-    assert.equal(Object.keys(kit.parts).length, 42, "the kit's parts (README)");
+    assert.equal(Object.keys(kit.parts).length, 51, "the kit's parts (README)");
     for (const p of Object.values(kit.parts)) for (const f of p.frames) {
       assert.equal(offPalette(f, pal.colors.length - 1), 0, p.id);
       assert.ok(colourCount(f) <= 14, `${p.id}: ${colourCount(f)} colours`);
@@ -289,5 +289,5 @@ describe("works goldens", () => {
   });
 });
 
-const PINNED = { parts: "c2af6ecb", sites: "2483a5c1" };
+const PINNED = { parts: "c68d8bbf", sites: "a6f89ddd" };
 

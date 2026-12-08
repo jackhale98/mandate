@@ -8,7 +8,8 @@
 //! alone, so it comes and goes with the state:
 //!
 //! - **works** (DEC-099; every family whose option builds one: a park, a
-//!   community centre, a flood wall, market stalls, an incubator, berths):
+//!   community centre, a flood wall, market stalls, an incubator, berths, a
+//!   reservoir):
 //!   the project's own stage, where it stands. A site behind hoarding while
 //!   it is built; a plaque once open; a stalled site, then an abandoned one,
 //!   when the money or the law goes.
@@ -34,8 +35,8 @@
 //!
 //! A works the works art kit (DEC-099, round 8) draws in full carries its
 //! site ([`TownWorksSiteView`]): the kit's kind, the ground it belongs on (a
-//! flood wall on its bank, a road scheme on the road, a building at its
-//! plot), its stage, how far it is built and how long it has stood idle. The
+//! flood wall on its bank, a road scheme on the road, a building or a park
+//! at its plot, a reservoir's basin, berths on the quay), its stage, how far it is built and how long it has stood idle. The
 //! client lays the site on the plan and falls back to the stage's cue on the
 //! green spot (or the place's door) where the plan has no such ground.
 //!
@@ -116,10 +117,12 @@ pub const LAW_CUES: &[&str] = &[
 /// works.ts`) draws in full, and the ground each belongs on: the works'
 /// own kind (`WorksProject::kind`, what a family's `works` clause builds) →
 /// the kit's kind and its ground (`bank`: along the water's edge; `road`: a
-/// strip of carriageway; `plot`: a building's plot). A works of any other
-/// kind (a park, market stalls, a reservoir, berths) shows as its stage's
-/// cue. No family builds a road scheme, a levee or homes today; their rows
-/// are here so one that does is drawn where it belongs.
+/// strip of carriageway; `plot`: a building's plot; `basin`: a free stretch
+/// of open ground for a reservoir's basin, by its place; `quay`: a run of
+/// bank nearest its place, for berths). A works of any other kind (market
+/// stalls) shows as its stage's cue. No family builds a road scheme, a
+/// levee or homes today; their rows are here so one that does is drawn
+/// where it belongs.
 pub const WORKS_FORMS: &[(&str, &str, &str)] = &[
     ("flood_wall", "flood_wall", GROUND_BANK),
     ("sea_wall", "flood_wall", GROUND_BANK),
@@ -131,10 +134,15 @@ pub const WORKS_FORMS: &[(&str, &str, &str)] = &[
     ("library", "civic", GROUND_PLOT),
     ("incubator", "civic", GROUND_PLOT),
     ("housing", "housing", GROUND_PLOT),
+    ("park", "park", GROUND_PLOT),
+    ("reservoir", "reservoir", GROUND_BASIN),
+    ("port_berths", "berths", GROUND_QUAY),
 ];
 pub const GROUND_BANK: &str = "bank";
 pub const GROUND_ROAD: &str = "road";
 pub const GROUND_PLOT: &str = "plot";
+pub const GROUND_BASIN: &str = "basin";
+pub const GROUND_QUAY: &str = "quay";
 
 /// The kit's kind and ground for a works kind, if the kit draws it.
 pub fn works_form(kind: &str) -> Option<(&'static str, &'static str)> {
@@ -171,9 +179,10 @@ pub struct TownWorksSiteView {
     /// Its own kind (`community_centre`, `flood_wall`, …): the building a
     /// plot's works rises as.
     pub kind: String,
-    /// The kit's kind: `flood_wall`, `levee`, `civic`, `housing`, `road`.
+    /// The kit's kind: `flood_wall`, `levee`, `civic`, `housing`, `road`,
+    /// `park`, `reservoir`, `berths`.
     pub form: String,
-    /// The ground it belongs on: `bank`, `road`, `plot`.
+    /// The ground it belongs on: `bank`, `road`, `plot`, `basin`, `quay`.
     pub ground: String,
     /// `approved`, `building`, `open`, `stalled`, `abandoned` (an ageing
     /// works shows open).

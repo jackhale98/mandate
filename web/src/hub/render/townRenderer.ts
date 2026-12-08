@@ -146,6 +146,9 @@ const USE_SHIFT: Record<LightUse, [number, number]> = {
   industrial: [0.7, 0.4],
 };
 
+/** Idle loops (works sites: an excavator digging, smoke, boats rocking) step this many frames a second. */
+export const IDLE_FPS = 2;
+
 const css = (c: Rgb) => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
 const q = (v: number, step: number) => Math.round(v / step);
 
@@ -171,6 +174,11 @@ export class TownRenderer {
   /** Works sites drawn by the art (DEC-099), and the buildings they stand in for. */
   private worksArt: WorksDraw = { ground: [], sprites: [], hides: [] };
   private hidden = new Set<number>();
+  /** Statics (indices into `statics`) of works parts with an idle loop: drawn each frame over the baked layer, not baked. */
+  private animated: number[] = [];
+  private animatedSet = new Set<number>();
+  /** Works parts with a lit layer: the static and its switch-on point. */
+  private worksLights: { si: number; threshold: number }[] = [];
   /** Statics whose overhang (roof rows, canopies) covers a cell. */
   private overhang = new Map<number, number[]>();
   private lamps: Lamp[] = [];
@@ -234,6 +242,14 @@ export class TownRenderer {
     });
     const rank = { b: 0, p: 1, w: 2 } as const;
     this.statics.sort((a, b) => a.base - b.base || a.l - b.l || (a.kind === b.kind ? a.index - b.index : rank[a.kind] - rank[b.kind]));
+    this.statics.forEach((s, si) => {
+      if (s.kind !== "w") return;
+      const w = this.worksArt.sprites[s.index] as WorksDraw["sprites"][number];
+      if ((w.frames?.length ?? 0) > 1) this.animated.push(si);
+      // Site cabins come on with the shops; lamps a little later.
+      if (w.lights?.some((l) => l)) this.worksLights.push({ si, threshold: 0.1 + noise01(Math.floor(w.x / T), Math.floor(w.y / T), 11) * 0.2 });
+    });
+    this.animatedSet = new Set(this.animated);
     // Overhang cells: rows above a building's footprint, and above a blocking prop's cell.
     this.statics.forEach((s, si) => {
       const blocks = s.kind === "b" || (s.kind === "p" && (map.props[s.index] as TownProp).blocks);
@@ -260,8 +276,17 @@ export class TownRenderer {
     return a;
   }
 
-  private frameOf(s: Static): FrameRef {
-    if (s.kind === "w") return (this.worksArt.sprites[s.index] as WorksDraw["sprites"][number]).frame;
+  /** The frame an idle loop shows now (the first while motion is reduced). */
+  private loopFrame(w: WorksDraw["sprites"][number], time: number): number {
+    const n = w.frames?.length ?? 1;
+    return n > 1 && !this.reducedMotion ? Math.floor(Math.max(0, time) * IDLE_FPS) % n : 0;
+  }
+
+  private frameOf(s: Static, time = 0): FrameRef {
+    if (s.kind === "w") {
+      const w = this.worksArt.sprites[s.index] as WorksDraw["sprites"][number];
+      return w.frames?.[this.loopFrame(w, time)] ?? w.frame;
+    }
     return s.kind === "b" ? this.buildingArt(this.map.buildings[s.index] as TownBuilding).albedo : (this.propSprites[s.index] as PropSprite).albedo;
   }
 
@@ -270,7 +295,10 @@ export class TownRenderer {
       const a = this.buildingArt(this.map.buildings[s.index] as TownBuilding);
       return a.shadows ?? [a.shadow];
     }
-    if (s.kind === "w") return [];
+    if (s.kind === "w") {
+      const sh = (this.worksArt.sprites[s.index] as WorksDraw["sprites"][number]).shadow;
+      return sh ? [sh] : [];
+    }
     const sh = (this.propSprites[s.index] as PropSprite).shadow;
     return sh ? [sh] : [];
   }
@@ -379,10 +407,11 @@ export class TownRenderer {
       }
     }
     const items: [FrameRef, number, number][] = [];
-    for (const s of this.statics) {
-      if (s.r <= x0 || s.l >= x0 + CP || s.b <= y0 || s.t >= y0 + CP) continue;
+    this.statics.forEach((s, si) => {
+      // Idle loops are drawn each frame (`drawLoops`), not baked.
+      if (s.r <= x0 || s.l >= x0 + CP || s.b <= y0 || s.t >= y0 + CP || this.animatedSet.has(si)) return;
       items.push([this.frameOf(s), s.x, s.y]);
-    }
+    });
     for (const [f, x, y] of tiles) this.drawFrame(g, f, x, y);
     // Works sites' ground (surfacing, a cleared lot, weeds) over the tiles, under everything standing.
     for (const w of this.worksArt.ground) {
@@ -470,6 +499,7 @@ export class TownRenderer {
       f.target ? f.target.cell : -1,
       f.target && !this.reducedMotion ? q(Math.sin(f.time * 5), 0.25) : 0,
       f.walkers.length,
+      this.animated.length && !this.reducedMotion ? Math.floor(Math.max(0, f.time) * IDLE_FPS) : 0,
       this.fade ? Math.round(Math.min(1, (this.now() - this.fade.start) / this.fade.ms) * 32) : -1,
     ];
     for (const w of f.walkers) key.push(Math.round(w.x * this.T * f.zoom), Math.round(w.y * this.T * f.zoom), w.dir, w.frame, w.variant);
@@ -541,6 +571,9 @@ export class TownRenderer {
       ctx.globalAlpha = 1;
     }
 
+    // Works parts with an idle loop, at this frame, with what stands in front of them over them.
+    this.drawLoops(f.time, vx0, vy0, vx1, vy1);
+
     // Ground markers: where the player is going, and where they stand.
     const bob = this.reducedMotion ? 0 : Math.round(Math.sin(f.time * 5) * 1.5);
     if (f.target) {
@@ -606,6 +639,18 @@ export class TownRenderer {
           ctx.globalAlpha = lvl;
           this.lightOverWalkers(l, walkers);
         }
+      }
+      // Works sites' lit parts: a cabin's window, a lamp, a valve tower's window, a boat's wheelhouse.
+      for (const { si, threshold } of this.worksLights) {
+        const s = this.statics[si] as Static;
+        if (s.r < vx0 || s.l > vx1 || s.b < vy0 || s.t > vy1) continue;
+        const w = this.worksArt.sprites[s.index] as WorksDraw["sprites"][number];
+        const fr = w.lights?.[this.loopFrame(w, f.time)];
+        if (!fr) continue;
+        const lvl = lightLevel(grade.emissive, threshold);
+        if (lvl <= 0.002) continue;
+        ctx.globalAlpha = lvl;
+        this.lightOverWalkers({ frame: fr, x: w.x, y: w.y, threshold }, walkers);
       }
       for (const lamp of this.lamps) {
         const l = lamp.light;
@@ -881,6 +926,26 @@ export class TownRenderer {
     }
     this.lightCache.set(b.index, ls);
     return ls;
+  }
+
+  /**
+   * Works parts with an idle loop: each at its frame now, then every static
+   * in front of it (later in depth) that overlaps it drawn again, so it
+   * stays behind what stands before it as the baked layer would have it.
+   */
+  private drawLoops(time: number, vx0: number, vy0: number, vx1: number, vy1: number) {
+    const ctx = this.ctx;
+    for (const si of this.animated) {
+      const s = this.statics[si] as Static;
+      if (s.r < vx0 || s.l > vx1 || s.b < vy0 || s.t > vy1) continue;
+      this.drawFrame(ctx, this.frameOf(s, time), s.x, s.y);
+      for (let k = si + 1; k < this.statics.length; k++) {
+        const o = this.statics[k] as Static;
+        if (o.r <= s.l || o.l >= s.r || o.b <= s.t || o.t >= s.b) continue;
+        if (o.kind === "b" && this.hidden.has(o.index)) continue;
+        this.drawFrame(ctx, this.frameOf(o, time), o.x, o.y);
+      }
+    }
   }
 
   private drawOverhangs(walkers: readonly WalkerView[]) {

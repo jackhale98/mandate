@@ -239,7 +239,10 @@ fn state_shape_matches_format_version() {
         // v48 -> v49: the press covers the player's work (E5). A story's source
     // may be `work`; this sample game (idle) runs none. Migration:
     // `press_work` (nothing to carry).
-    const EXPECTED: (u16, &str) = (49, "0000000000000000");
+    // v49 -> v50: works you can see, the rest. The event `works`; this
+    // sample game (idle) logs none. Migration: `works_news` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (50, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {

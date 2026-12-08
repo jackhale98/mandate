@@ -93,7 +93,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v49: the press covers the player's work (E5): a story's source may be
 /// `work` (`StorySource::Work`, with its `WorkKind`), which an older build
 /// cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 49;
+/// v50: works you can see, the rest (DEC-099): the event `works` (a works'
+/// stage in its neighbourhood), which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 50;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -447,6 +449,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The press covers the player's work (E5): a story's source may be
         // `work`; an older save has none (the step names no version).
         (48, press_work),
+        // Works you can see: the event `works` is new; an older save has
+        // none (the step names no version).
+        (49, works_news),
     ];
     let mut value = value;
     let mut v = from;
@@ -1370,6 +1375,12 @@ fn broker_standing(value: serde_json::Value) -> Result<serde_json::Value, SaveEr
 /// v48 → v49 (E5, the press covers the player's work): nothing to carry;
 /// no story about the player's work ran before.
 fn press_work(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v49 → v50 (works you can see, the rest): nothing to carry; no works
+/// event was logged before.
+fn works_news(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

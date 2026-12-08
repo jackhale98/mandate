@@ -28,6 +28,7 @@ import { Legal } from "./Newspaper";
 import { PocketTabs, pocketPanelId, pocketTabId } from "./PocketTabs";
 import { Notebook, NotebookTabs } from "./notebook/Notebook";
 import { AskRow } from "./asks/Asks";
+import { WorksNews } from "./works/WorksNews";
 import { BillRow } from "./notebook/Bills";
 import { Fold, Row, RowList, Section, When, shortDate, useFold } from "./notebook/rows";
 import { useScene } from "./exchange/sceneStore";
@@ -438,6 +439,8 @@ function Today({ p }: { p: PocketView }) {
       )}
       {/* What waits on the player is Today's first section (POCKET_REWORK, L5); the fortnight follows. */}
       <Fortnight p={p} />
+      {/* Works of the player's patch with recent news (DEC-099 §4): "See it" walks to the site. */}
+      <WorksNews works={p.works} />
       <UnderWay p={p} />
       <section className="rw-sec" aria-label={tr.t("ui-today-do")}>
         {p.can_promise && (

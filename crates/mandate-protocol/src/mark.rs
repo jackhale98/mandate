@@ -189,7 +189,7 @@ fn hood_name(engine: &Engine, h: NeighborhoodId) -> String {
         .unwrap_or_default()
 }
 
-fn works_noun(kind: &str) -> String {
+pub(crate) fn works_noun(kind: &str) -> String {
     if WORKS_NOUNS.contains(&kind) {
         format!("mark-works-kind-{}", kind.replace('_', "-"))
     } else {

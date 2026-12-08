@@ -45,6 +45,8 @@ const ACTION_WALK_S = 2.5;
 export interface WalkRequest {
   location: LocationDto;
   id: number;
+  /** Today's "See it" for a works (DEC-099 §4): end the walk at its site on those streets. */
+  works?: number;
 }
 
 export interface TownStreetProps {
@@ -487,6 +489,14 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     walked.current = walkTo.id;
     // Taken: a street made again later (a new game, the town redressed) does not walk it again.
     if (useGame.getState().streetWalk?.id === walkTo.id) useGame.setState({ streetWalk: null });
+    // "See it" for a works (DEC-099 §4): to its site, wherever on its streets the player stands; with reduced
+    // motion, there at once. A works the street lays no site for: its streets, as any neighbourhood.
+    if (walkTo.works !== undefined) {
+      if (reducedMotion() ? v.placeAtWorks(walkTo.works) : v.goToWorks(walkTo.works, true)) {
+        if (reducedMotion()) arriveAt.current(walkTo.location);
+        return;
+      }
+    }
     if (sameLocation(walkTo.location, latest.current.here) || reducedMotion() || !v.goToLocation(walkTo.location, true)) arriveAt.current(walkTo.location);
   }, [walkTo, ready]);
 

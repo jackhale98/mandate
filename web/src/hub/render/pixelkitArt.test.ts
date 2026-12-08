@@ -482,4 +482,53 @@ describe("works sites (art round 8, DEC-099)", () => {
     }
     expect(parts.building).toBeGreaterThan(parts.approved ?? 0);
   });
+
+  it("draws a works' idle loops, lit parts and shadows: a site cabin lit while building, a park's trees casting shadows and its lamp lit, boats rocking at new berths", () => {
+    const make = stubCanvasFactory(newLog());
+    const art = new PixelkitArt(pack, { createCanvas: make });
+    const law = (hood: number, w: { form: string; ground: string; stage: string; kind: string }) => ({
+      hood,
+      kind: "works",
+      law: 1,
+      cue: "law_works_site",
+      spot: null,
+      place: null,
+      count: 0,
+      works: { id: 1, ...w, progress: w.stage === "open" ? 100 : 30, months: 0, seed: 91 },
+    });
+    let checked = 0;
+    for (let i = 0; i < 6 && checked < 2; i++) {
+      const { plan, fixture } = fixtureTown(i);
+      const base = { home: fixture.input.home, location: fixture.input.location, hoods: fixture.state.hoods, vacancy: fixture.state.vacancy, unemployment: fixture.state.unemployment };
+      for (const d of plan.districts) {
+        const berths = dressTown(plan, { ...base, laws: [law(d.id, { form: "berths", ground: "quay", stage: "open", kind: "port_berths" })] });
+        const park = dressTown(plan, { ...base, laws: [law(d.id, { form: "park", ground: "plot", stage: "open", kind: "park" })] });
+        const site = dressTown(plan, { ...base, laws: [law(d.id, { form: "park", ground: "plot", stage: "building", kind: "park" })] });
+        if (!berths.works?.length || !park.works?.length || !site.works?.length) continue;
+        const b = art.works(berths);
+        const boats = b.sprites.filter((s) => (s.frames?.length ?? 0) > 1);
+        expect(boats.length, "boats rock").toBeGreaterThan(0);
+        expect(boats.every((s) => s.lights?.length === s.frames?.length)).toBe(true);
+        const pk = art.works(park);
+        expect(pk.sprites.some((s) => s.shadow && s.shadow.height > 0), "trees cast shadows").toBe(true);
+        expect(pk.sprites.some((s) => s.lights?.some((l) => l)), "the lamp is lit").toBe(true);
+        expect(art.works(site).sprites.some((s) => s.lights?.some((l) => l)), "the cabin is lit").toBe(true);
+        // The renderer steps the loop with time (a new frame), and holds it still when motion is reduced.
+        const w = berths.works[0];
+        const at = w?.site.pieces?.[0] ?? { x: 0, y: 0 };
+        const fs = (time: number, minutes = 720) => ({ width: 390, height: 664, camX: at.x * 16, camY: at.y * 16, zoom: 3, minutes, walkers: [], player: null, target: null, time });
+        const r = new TownRenderer(stubContext(newLog(), { width: 390, height: 664 }), berths, art, { createCanvas: make });
+        expect(r.draw(fs(0))).toBe(true);
+        expect(r.draw(fs(0.1))).toBe(false);
+        expect(r.draw(fs(0.6))).toBe(true);
+        expect(r.draw(fs(0.6, 1350))).toBe(true);
+        const still = new TownRenderer(stubContext(newLog(), { width: 390, height: 664 }), berths, art, { createCanvas: make, reducedMotion: true });
+        expect(still.draw(fs(0))).toBe(true);
+        expect(still.draw(fs(0.6))).toBe(false);
+        checked++;
+        break;
+      }
+    }
+    expect(checked, "fixture towns with a bank and land kept for building").toBeGreaterThan(0);
+  }, 20_000);
 });
