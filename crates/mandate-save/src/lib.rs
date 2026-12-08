@@ -1339,6 +1339,9 @@ fn heat_spells(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// saved before names no event for its elections, disasters and closures,
 /// and `AskState::past` starts empty (asks dropped before are gone).
 fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
 /// v46 → v47 (arcs batch 5): nothing to carry; no recount was asked for.
 fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
