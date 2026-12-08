@@ -28,9 +28,21 @@ use mandate_sim::world::Jurisdiction;
 use mandate_testkit::{pack, world};
 use std::sync::Arc;
 
-/// The probe's worlds this test plays (seeds 1 to 12 in `term_pacing`;
-/// the first six hold the favours that reach their turn).
-const SEEDS: std::ops::RangeInclusive<u64> = 1..=8;
+/// The probe's worlds these tests play (seeds 1 to 12 in `term_pacing`).
+const PROBE: std::ops::RangeInclusive<u64> = 1..=8;
+/// The probe's worlds, with the world `tests/seeds.json` names for a
+/// favour called in on a bill its creditor took up
+/// (`favour_called_on_a_bill_taken_up`): which world holds one moves with
+/// the draft's best opening (it moved when the crises became arcs,
+/// STAGED_ARCS A6).
+fn seeds() -> Vec<u64> {
+    let mut s: Vec<u64> = PROBE.collect();
+    let named = mandate_seeds::seed("favour_called_on_a_bill_taken_up");
+    if !s.contains(&named) {
+        s.push(named);
+    }
+    s
+}
 /// A term: 104 fortnightly turns.
 const TURNS: u32 = 104;
 
@@ -154,7 +166,7 @@ fn a_creditor_brings_the_call_and_calls_the_favour_in() {
     let on = Arc::new(pack());
     let off = Arc::new(sponsored_only(pack()));
     let (mut with, mut without) = (Favours::default(), Favours::default());
-    for seed in SEEDS {
+    for seed in seeds() {
         let a = favours(&on, seed);
         let b = favours(&off, seed);
         println!("seed {seed}: on {a:?}; off {b:?}");
@@ -185,7 +197,7 @@ fn a_quiet_home_is_brought_an_opportunity() {
     let def = c.arc("arc.streets").expect("the streets in the pack");
     assert!(def.opportunity, "the streets is an opportunity");
     let mut brought = 0;
-    for seed in SEEDS {
+    for seed in PROBE {
         let mut e = begun(&c, seed);
         let home = Jurisdiction::town(mandate_sim::player::home(e.state()).unwrap());
         let mut career = Career::new(Kind::Engaged);

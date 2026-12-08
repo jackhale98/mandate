@@ -23,6 +23,11 @@
 // of three rounds whose temper is the run's heat. Standing at the gate in
 // the weeks before means the room knows them (round 1 is not cold).
 //
+// It tells the town's jobs crisis (`crisis.plant_closure`, STAGED_ARCS A6)
+// when the jobs go at a plant under review: the crisis names it first in
+// `CrisisDef::arcs`, so the lost jobs (`arc.layoffs`) is held while it
+// runs, and the career card names the crisis on its ending.
+//
 // Marks: `toured` (shown round), `need` (the manager said what it would
 // take), `at_gate`, `with_owner`, `with_workers`, `table` (where the player
 // stood at the notice), `conceded` (the steward carries short time),

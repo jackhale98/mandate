@@ -188,14 +188,30 @@ fn every_cue_is_one_the_art_kit_names() {
     // kinds and grounds are the ones the client lays out.
     for (_, form, ground) in WORKS_FORMS {
         assert!(
-            ["flood_wall", "levee", "civic", "housing", "road"].contains(form),
+            [
+                "flood_wall",
+                "levee",
+                "civic",
+                "housing",
+                "road",
+                "park",
+                "reservoir",
+                "berths"
+            ]
+            .contains(form),
             "{form}"
         );
-        assert!(["bank", "road", "plot"].contains(ground), "{ground}");
+        assert!(
+            ["bank", "road", "plot", "basin", "quay"].contains(ground),
+            "{ground}"
+        );
     }
     assert_eq!(works_form("flood_wall"), Some(("flood_wall", "bank")));
     assert_eq!(works_form("community_centre"), Some(("civic", "plot")));
-    assert_eq!(works_form("park"), None);
+    assert_eq!(works_form("park"), Some(("park", "plot")));
+    assert_eq!(works_form("reservoir"), Some(("reservoir", "basin")));
+    assert_eq!(works_form("port_berths"), Some(("berths", "quay")));
+    assert_eq!(works_form("market_stalls"), None);
 }
 
 #[test]
@@ -503,7 +519,7 @@ fn parks_spending_keeps_the_greens_it_pays_for() {
 
 /// A works project of a law, as a family's bill approves one (DEC-099).
 fn works(e: &mut Engine, policy: PolicyInstanceId, hood: NeighborhoodId, months: u16) {
-    works_of(e, "park", policy, hood, months);
+    works_of(e, "market_stalls", policy, hood, months);
 }
 
 fn works_of(
@@ -543,7 +559,7 @@ fn works_cue_in(e: &Engine, hood: NeighborhoodId) -> Option<String> {
 
 #[test]
 fn works_show_their_stage_where_they_stand() {
-    // A park being built, then open; its law's own service shows the works,
+    // Market stalls being built, then open; their law's own service shows the works,
     // not planters.
     let mut e = game();
     let here = hoods(&e)[0].0;
@@ -557,7 +573,7 @@ fn works_show_their_stage_where_they_stand() {
     assert_eq!(
         mark_of(&e, here, MARK_WORKS).unwrap().works,
         None,
-        "a park is not one the kit draws in full: its cue alone"
+        "market stalls are not one the kit draws in full: their cue alone"
     );
     assert!(until(&mut e, id, WAIT, |e| works_cue_in(e, here)
         .as_deref()

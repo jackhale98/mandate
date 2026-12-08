@@ -7,6 +7,12 @@
 // proposals of those families, while it lasts). Indicators:
 // unemployment, unemployment_rise, rent_burden, pollution, tax_burden,
 // budget_stress, recent_disaster, job_loss. Registry order breaks ties.
+//
+// A crisis is a level; the story of a matter inside it is an arc (DEC-109
+// §6, STAGED_ARCS A6). `arcs` names the arcs that tell it: each ends in a
+// named exit, and the career card names the crisis beside it. The crisis
+// is never told by a lone decision as well: its old dilemma is a beat of
+// its arc (`arc_only`), or gone where the arc has its own.
 {
   "kind": "crises",
   "items": [
@@ -14,21 +20,34 @@
     { "id": "crisis.plant_closure", "name_key": "crisis-plant_closure",
       "indicator": "job_loss", "begin": 0.025, "end": 0.01, "severe": 0.08,
       "concern": "concern.jobs",
-      "policies": ["family.closure_response", "family.plant_rescue", "policy.small_business_grants", "family.living_wage_deal", "policy.hardship_fund", "family.campus_incubator"] },
+      "policies": ["family.closure_response", "family.plant_rescue", "policy.small_business_grants", "family.living_wage_deal", "policy.hardship_fund", "family.campus_incubator"],
+      // A plant on short time or under notice is the plant's to tell; jobs
+      // lost to a slump, with no gate to stand at, the lost jobs'.
+      "arcs": ["arc.plant_closure", "arc.layoffs"] },
     // 1 just after a disaster, fading over two years.
     { "id": "crisis.disaster_recovery", "name_key": "crisis-disaster_recovery",
       "indicator": "recent_disaster", "begin": 0.6, "end": 0.25, "severe": 1.0,
       "concern": "concern.recovery",
-      "policies": ["family.rebuild", "family.flood_wall", "policy.hardship_fund", "policy.affordable_housing"] },
+      "policies": ["family.rebuild", "family.flood_wall", "policy.hardship_fund", "policy.affordable_housing"],
+      // A flood is the flood's, a street over old workings the sinkhole's,
+      // any other strike that sends people from their homes the clear-up's.
+      "arcs": ["arc.flood", "arc.sinkhole", "arc.recovery"] },
     // Annual rent of an average home / typical income.
     { "id": "crisis.housing_squeeze", "name_key": "crisis-housing_squeeze",
       "indicator": "rent_burden", "begin": 0.22, "end": 0.19, "severe": 0.35,
       "concern": "concern.housing",
-      "policies": ["family.rent_relief", "policy.affordable_housing", "policy.upzoning", "policy.hardship_fund"] },
+      "policies": ["family.rent_relief", "policy.affordable_housing", "policy.upzoning", "policy.hardship_fund"],
+      // The squeeze is the zoning fight's: a builder's scheme in the
+      // neighbourhood where rents bite, the squeeze's own choice among its
+      // beats.
+      "arcs": ["arc.zoning"] },
     // Town debt / annual budget.
     { "id": "crisis.fiscal_hole", "name_key": "crisis-fiscal_hole",
       "indicator": "budget_stress", "begin": 0.4, "end": 0.25, "severe": 1.0,
       "concern": "concern.services",
-      "policies": ["family.fiscal_bridge", "policy.property_tax", "family.hotel_bed_tax"] },
+      "policies": ["family.fiscal_bridge", "policy.property_tax", "family.hotel_bed_tax"],
+      // The ladder's hole step is this line: the debts arc, raised when the
+      // town starts to borrow, is at its turn when the crisis begins.
+      "arcs": ["arc.fiscal_hole"] },
   ],
 }

@@ -65,6 +65,8 @@ ui-card-decisions-none = None recorded.
 ui-card-arcs = How each matter ended
 ui-card-arcs-none = No matter of yours came to an end.
 ui-card-arc-under-way = still under way
+# A matter that told one of the town's crises: the crisis's name, then the line.
+ui-card-arc-crisis = { $crisis }: { $line }
 ui-card-ended = How it ended
 ui-card-ended-as = { $date }, as { $post }
 ui-card-ended-out = { $date }, out of office

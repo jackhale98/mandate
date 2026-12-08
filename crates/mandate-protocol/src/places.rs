@@ -217,6 +217,13 @@ pub struct PocketView {
     /// The next turn's event the player is expected at, with what staying
     /// away costs (shown a turn ahead).
     pub next_expected: Option<crate::calendar::CalendarEventView>,
+    /// Works of the player's patch, or of a law they backed, whose news is
+    /// recent (DEC-099 §4; Today's "In the streets"): newest first, with
+    /// "See it". (Always sent; optional in the generated type so that
+    /// older hand-built pockets still type-check.)
+    #[serde(default)]
+    #[ts(as = "Option<Vec<crate::pocket::WorksNewsView>>", optional)]
+    pub works: Vec<crate::pocket::WorksNewsView>,
 }
 
 /// One location on the town schematic, with what it offers.
@@ -926,6 +933,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
         next_up: crate::pocket::next_up(engine),
         fortnight: crate::calendar::fortnight(engine),
         next_expected: crate::calendar::next_expected(engine),
+        works: crate::pocket::works_news(engine),
     })
 }
 

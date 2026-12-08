@@ -15,6 +15,7 @@ import type { PocketBillView } from "./PocketBillView";
 import type { RouteView } from "./RouteView";
 import type { TracksView } from "./TracksView";
 import type { VerbTalkView } from "./VerbTalkView";
+import type { WorksNewsView } from "./WorksNewsView";
 
 /**
  * The pocket (phone and notebook): always available (DEC-079 rule 3).
@@ -106,4 +107,11 @@ fortnight: Array<CalendarEventView>,
  * The next turn's event the player is expected at, with what staying
  * away costs (shown a turn ahead).
  */
-next_expected: CalendarEventView | null, };
+next_expected: CalendarEventView | null, 
+/**
+ * Works of the player's patch, or of a law they backed, whose news is
+ * recent (DEC-099 §4; Today's "In the streets"): newest first, with
+ * "See it". (Always sent; optional in the generated type so that
+ * older hand-built pockets still type-check.)
+ */
+works?: Array<WorksNewsView>, };

@@ -10,12 +10,13 @@
 
 use crate::act::{ActLineView, EndingView, ending_view, entry_line};
 use crate::{DateView, PostDto, TextView, WorldSizeDto, post_dto};
+use mandate_content::ContentBundle;
 use mandate_sim::Engine;
 use mandate_sim::arcs::ArcId;
 use mandate_sim::arcs::opening::OpeningChoice;
 use mandate_sim::career::code::{CodeError, WorldCode};
 use mandate_sim::career::{self, RaceRating};
-use mandate_sim::events::EventId;
+use mandate_sim::events::{EventId, EventKind};
 use mandate_sim::legacy::LegacyKind;
 use mandate_sim::state::WorldSize;
 use mandate_sim::world::Jurisdiction;
@@ -112,6 +113,9 @@ pub struct CardArcView {
     pub text: TextView,
     pub on: DateView,
     pub under_way: bool,
+    /// The crisis the arc told (`CrisisDef::arcs`, STAGED_ARCS A6): its
+    /// name, so the card says how each crisis ended.
+    pub crisis: Option<TextView>,
 }
 
 /// The kind of world.
@@ -251,6 +255,40 @@ pub(crate) fn arc_ended_text(
     (title, TextView::of(key, args))
 }
 
+/// The name of the crisis an ended run told: the fact its ending carries
+/// (`CRISIS_TOLD`).
+fn ended_crisis(engine: &Engine, source: Option<EventId>) -> Option<TextView> {
+    let st = engine.state();
+    let e = source.and_then(|id| st.events.iter().find(|e| e.id == id))?;
+    let EventKind::ArcEnded { facts, .. } = &e.kind else {
+        return None;
+    };
+    let (_, k) = facts
+        .iter()
+        .find(|(f, _)| f == mandate_sim::arcs::CRISIS_TOLD)?;
+    engine
+        .content()
+        .crises
+        .iter()
+        .find(|c| c.id == *k)
+        .map(|c| TextView::new(c.name_key.clone()))
+}
+
+/// The name of the crisis a run told: one whose arcs name its template
+/// (`CrisisDef::arcs`) and that was live while it ran (the engine marks
+/// the run with the crisis id).
+pub(crate) fn crisis_told(
+    content: &ContentBundle,
+    template: &str,
+    marks: &[String],
+) -> Option<TextView> {
+    content
+        .crises
+        .iter()
+        .find(|c| c.arcs.iter().any(|a| a == template) && marks.contains(&c.id))
+        .map(|c| TextView::new(c.name_key.clone()))
+}
+
 /// The career card of a run whose act is over; `None` while it runs.
 pub fn career_card_view(engine: &Engine, inp: &CardInputs<'_>) -> Option<CareerCardView> {
     let st = engine.state();
@@ -335,6 +373,7 @@ pub fn career_card_view(engine: &Engine, inp: &CardInputs<'_>) -> Option<CareerC
                         text,
                         on: DateView::of(e.date),
                         under_way: false,
+                        crisis: ended_crisis(engine, e.source_event),
                     });
                 }
                 _ => {}
@@ -360,6 +399,7 @@ pub fn career_card_view(engine: &Engine, inp: &CardInputs<'_>) -> Option<CareerC
             text: TextView::of(stage.key.clone(), args),
             on: DateView::of(run.started),
             under_way: true,
+            crisis: crisis_told(content, &run.template, &run.marks),
         });
     }
     Some(CareerCardView {

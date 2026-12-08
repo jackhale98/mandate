@@ -16,11 +16,12 @@ id: number,
  */
 kind: string, 
 /**
- * The kit's kind: `flood_wall`, `levee`, `civic`, `housing`, `road`.
+ * The kit's kind: `flood_wall`, `levee`, `civic`, `housing`, `road`,
+ * `park`, `reservoir`, `berths`.
  */
 form: string, 
 /**
- * The ground it belongs on: `bank`, `road`, `plot`.
+ * The ground it belongs on: `bank`, `road`, `plot`, `basin`, `quay`.
  */
 ground: string, 
 /**

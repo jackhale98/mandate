@@ -409,6 +409,46 @@ export function atLocation(map: TownMap, loc: TownLocation, cell: number): boole
   return locationCell(map, loc) === cell;
 }
 
+/**
+ * Where "See it" for a works walks to (DEC-099 §4): the cells by its site, best first: the entrance (the ribbon,
+ * the plaque), the board, then the cells round the site's own cells, by distance from the entrance. Empty when
+ * the street lays no site for it (the walk then ends on its streets' cell, as for any neighbourhood).
+ */
+export function worksCells(map: TownMap, works: number): number[] {
+  const w = map.works?.find((x) => x.id === works);
+  if (!w) return [];
+  const W = map.width;
+  const at = ([x, y]: readonly [number, number]) => (x >= 0 && y >= 0 && x < W && y < map.height ? y * W + x : -1);
+  const entrance = at(w.site.entrance);
+  const front = at(w.site.front);
+  const own = new Set<number>();
+  const add = (x: number, y: number) => {
+    const c = at([x, y]);
+    if (c >= 0) own.add(c);
+  };
+  const { yard, slot, pieces, cells } = w.site;
+  for (const r of [yard, slot]) if (r) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) add(x, y);
+  for (const p of pieces ?? []) add(p.x, p.y);
+  for (const [x, y] of cells ?? []) add(x, y);
+  if (entrance >= 0) own.add(entrance);
+  if (front >= 0) own.add(front);
+  const ring = new Set<number>();
+  for (const c of own)
+    for (const [dx, dy] of [
+      [0, 1],
+      [1, 0],
+      [-1, 0],
+      [0, -1],
+    ] as const) {
+      const n = at([(c % W) + dx, Math.floor(c / W) + dy]);
+      if (n >= 0 && !own.has(n)) ring.add(n);
+    }
+  const from = entrance >= 0 ? entrance : front;
+  const d = (c: number) => Math.abs((c % W) - (from % W)) + Math.abs(Math.floor(c / W) - Math.floor(from / W));
+  const first = [entrance, front].filter((c, i, a) => c >= 0 && a.indexOf(c) === i);
+  return [...first, ...[...ring].sort((a, b) => d(a) - d(b) || a - b)];
+}
+
 /** The cell a location stands for: a building's door, the home's door, or a neighbourhood's streets. */
 export function locationCell(map: TownMap, loc: TownLocation): number | null {
   if (loc.type === "place") return buildingOfPlace(map, loc.place)?.front ?? null;

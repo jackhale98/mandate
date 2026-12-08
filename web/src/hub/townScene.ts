@@ -7,7 +7,7 @@
 // same town every time.
 import { Walk, WALK_SPEED, cellCentre, facing4, planRoute, reachableFrom, resolveTap, walkable, type Footprint, type Grid, type Point, type TapTarget } from "./pathfinding";
 import { stream, type Rng } from "./rng";
-import { Terrain, locationCell, townFootprints, townGrid, type TownMap } from "./townLayout";
+import { Terrain, locationCell, townFootprints, townGrid, worksCells, type TownMap } from "./townLayout";
 import type { TownLocation } from "./townInput";
 
 /** How much faster than the usual pace a brisk walk (an action's auto-route) may go. */
@@ -463,6 +463,29 @@ export class TownScene {
       if (speed > w.speed) this.player.walk = new Walk(w.points, speed);
     }
     return ok;
+  }
+
+  /**
+   * Walk to a works' site (Today's "See it", DEC-099 §4): the first cell by it a route reaches (`worksCells`),
+   * briskly with `withinSeconds`. False when the street lays no site for it or none is reachable.
+   */
+  goToWorks(works: number, onArrive?: () => void, withinSeconds?: number): boolean {
+    for (const c of worksCells(this.map, works)) {
+      if (c >= this.reach.length || !this.reach[c]) continue;
+      if (!this.goToCell(c, onArrive)) continue;
+      const w = this.player.walk;
+      if (withinSeconds && w) {
+        const speed = Math.min(this.player.speed * BRISK_MAX, Math.max(this.player.speed, w.length / withinSeconds));
+        if (speed > w.speed) this.player.walk = new Walk(w.points, speed);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /** The first reachable cell by a works' site (`worksCells`), or null. */
+  worksCell(works: number): number | null {
+    return worksCells(this.map, works).find((c) => c < this.reach.length && this.reach[c]) ?? null;
   }
 
   /** Put the player somewhere at once (a skipped walk, or the engine moved them). */

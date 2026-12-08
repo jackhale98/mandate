@@ -474,6 +474,23 @@ pub enum EventKind {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         other: Option<u32>,
     },
+    /// A works project moved on (DEC-099): approved with its law, building
+    /// began, stalled (`cause`), building resumed, opened, or given up. The
+    /// press, "Why?" and Today cite it; its thread is the works'.
+    Works {
+        works: u32,
+        /// Its kind (content id: `flood_wall`, `park`).
+        kind: String,
+        /// The neighbourhood it stands in.
+        hood: u32,
+        /// The jurisdiction it belongs to (DEC-098).
+        at: crate::world::Jurisdiction,
+        /// The bill or law that builds it.
+        policy: u32,
+        stage: crate::policy::works::WorksNews,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        cause: Option<crate::policy::works::StallCause>,
+    },
     /// A treasury's news (DEC-115): what a budget year took to close a gap,
     /// the fiscal ladder's next step, a disaster's bill, an asset sold, a
     /// bailout, or the tier above taking it over. Its causes name the

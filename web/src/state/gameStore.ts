@@ -210,8 +210,11 @@ interface GameState {
   pocketDocked: boolean;
   /** Quick mode (DEC-051, DEC-088): going to a place opens its panel, not its room. Remembered on this device. */
   quickMode: boolean;
-  /** A place to walk to in the street (the town map, the Places tab): a new `id` is a new request. */
-  streetWalk: { location: LocationDto; id: number } | null;
+  /**
+   * A place to walk to in the street (the town map, the Places tab): a new `id` is a new request. With `works`,
+   * the walk ends at that works' site on those streets (Today's "See it", DEC-099), not at their streets' cell.
+   */
+  streetWalk: { location: LocationDto; id: number; works?: number } | null;
   /** Bumped to move the keyboard into the pocket's open tab (the "Skip to Places" link). */
   pocketFocus: number;
   /** The map overlay over the street, full screen: the town map (DEC-086) or the country's. */
@@ -374,6 +377,11 @@ interface GameState {
   setQuickMode(on: boolean): void;
   /** Walk to a place in the street (free); arriving enters its room when it has one, else opens its panel (`walkIn`). */
   walkTo(location: LocationDto): void;
+  /**
+   * "See it" for a works (DEC-099 §4): walk in the street to its site on its streets (`location`), and arrive
+   * there; in quick mode or without the street, as `visit` (go to its streets, open their panel).
+   */
+  seeWorks(location: LocationDto, works: number): Promise<void>;
   /**
    * Go to a place from a list (the Places tab, an event's "Go"; M6 note 6): a
    * place with a room the client can draw (`canEnter`) is walked to in the
@@ -827,6 +835,13 @@ export const useGame = create<GameState>((set, get) => {
 
     walkTo(location) {
       set({ streetWalk: { location, id: ++walkCount } });
+    },
+
+    async seeWorks(location, works) {
+      const s = get();
+      if (s.quickMode || !s.streetWalks) return s.visit(location);
+      // Out of any room, the sheets down, and walk: the street's arrival moves the engine to those streets.
+      set({ ...pocketAfterMove(s), view: "town", openPlace: null, place: null, interior: null, interiorPlace: null, streetWalk: { location, id: ++walkCount, works } });
     },
 
     async goInto(location, canEnter) {

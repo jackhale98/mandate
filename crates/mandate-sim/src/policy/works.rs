@@ -12,10 +12,18 @@
 //! The site is keyed to what the family bound (a place, else a
 //! neighbourhood), so nothing ever moves. The art and street layers read
 //! [`by_hood`]: each work's kind, stage and condition.
+//!
+//! Each step is logged (`EventKind::Works`, the works' own thread on the
+//! spine): approved (caused by the law's enactment), building began (the
+//! money came), stalled (the law's end, the money stopping, or the
+//! contractor), resumed, opened, abandoned. Ageing is not news. The log
+//! changes no outcome: the press, "Why?" and Today read it.
 
+use crate::events::{EventKind, EventLog};
 use crate::policy::{PolicyInstanceId, PolicyState, PolicyStatus};
 use crate::politics::PoliticianId;
 use crate::scheduler::{Outs, Reads};
+use crate::spine::{Cause, Link, Process, Thread};
 use crate::world::{Jurisdiction, NeighborhoodId, PlaceId};
 use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream, define_id};
@@ -119,6 +127,38 @@ impl WorksStage {
     }
 }
 
+/// What happened to a works (`EventKind::Works`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum WorksNews {
+    /// Approved with its law (the thread opens).
+    Approved,
+    /// The money came: building began.
+    Began,
+    /// Building stopped (the event's `cause`).
+    Stalled,
+    /// The money came back before the site was given up.
+    Resumed,
+    /// Finished and open (the thread closes).
+    Opened,
+    /// Stalled so long it was given up (the thread closes).
+    Abandoned,
+}
+
+impl WorksNews {
+    /// Snake-case key for views and Fluent (`event-works-<key>`).
+    pub fn key(self) -> &'static str {
+        match self {
+            WorksNews::Approved => "approved",
+            WorksNews::Began => "began",
+            WorksNews::Stalled => "stalled",
+            WorksNews::Resumed => "resumed",
+            WorksNews::Opened => "opened",
+            WorksNews::Abandoned => "abandoned",
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum StallCause {
@@ -130,6 +170,17 @@ pub enum StallCause {
     Cancelled,
     /// The contractor failed.
     ContractorFailed,
+}
+
+impl StallCause {
+    pub fn key(self) -> &'static str {
+        match self {
+            StallCause::FundingCut => "funding_cut",
+            StallCause::Repealed => "repealed",
+            StallCause::Cancelled => "cancelled",
+            StallCause::ContractorFailed => "contractor_failed",
+        }
+    }
 }
 
 /// The read API for the art and street layers: one work as they draw it.
@@ -177,87 +228,191 @@ fn summary(w: &WorksProject) -> WorksSummary {
 /// Monthly (Policy implementation phase, after `policy.implementation`):
 /// approve works for newly enacted family bills, then build, stall, open,
 /// age and decay.
-pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, _out: &mut Outs<'_>) {
+pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    let from = st.works.projects.len();
     approve(st, r);
+    let today = r.date;
+    for w in &st.works.projects[from..] {
+        // Approved with its law: the enactment caused it.
+        let law = Cause::event_or(
+            out.events.head(Thread::Bill(w.policy.0)),
+            Link::Caused,
+            Cause::Process(Process::Lawmaking),
+        );
+        record(out.events, today, w, WorksNews::Approved, None, law);
+    }
     let fin = r.finance();
     let wp = &r.content.policy_family_params.works;
-    let today = r.date;
     for i in 0..st.works.projects.len() {
-        let (policy, id) = (st.works.projects[i].policy, st.works.projects[i].id);
-        let law = st.get(policy).map(|p| (p.status, p.end_reason));
-        let funded = fin.funded_share(policy.0);
-        let w = &mut st.works.projects[i];
-        let ended = !matches!(
-            law.map(|(s, _)| s),
-            Some(PolicyStatus::Enacted | PolicyStatus::InEffect)
+        let before = st.works.projects[i].stage;
+        step(
+            st,
+            r,
+            i,
+            fin.funded_share(st.works.projects[i].policy.0),
+            wp,
         );
-        match w.stage {
-            WorksStage::Approved | WorksStage::Building => {
-                if ended {
-                    w.stage = WorksStage::Stalled {
-                        since: today,
-                        cause: StallCause::Repealed,
-                    };
-                    continue;
+        let w = &st.works.projects[i];
+        // From approved to open, or to a contractor's failure, in one month:
+        // building began first.
+        let through = matches!(
+            w.stage,
+            WorksStage::Open { .. }
+                | WorksStage::Stalled {
+                    cause: StallCause::ContractorFailed,
+                    ..
                 }
-                if funded <= 0.0 {
-                    w.unfunded_months = w.unfunded_months.saturating_add(1);
-                    if w.stage == WorksStage::Building
-                        && w.unfunded_months >= wp.stall_unfunded_months
-                    {
-                        w.stage = WorksStage::Stalled {
-                            since: today,
-                            cause: StallCause::FundingCut,
-                        };
-                    }
-                    continue;
-                }
-                w.unfunded_months = 0;
-                w.stage = WorksStage::Building;
-                // The contractor may fail (keyed per work and month).
-                if w.contractor_risk > 0.0
-                    && mandate_core::rng::keyed(
-                        r.meta.seed,
-                        Stream::Policy,
-                        &[TAG_CONTRACTOR, id.0 as u64, today.0 as u64],
-                    )
-                    .chance(w.contractor_risk as f64)
+        );
+        if before == WorksStage::Approved && through {
+            let money = Cause::Process(Process::Budget);
+            record(out.events, today, w, WorksNews::Began, None, money);
+        }
+        if let Some((news, cause, why)) = news_of(before, w.stage, out.events, w.policy) {
+            record(out.events, today, w, news, cause, why);
+        }
+    }
+}
+
+/// What a change of stage is news of, with the stall's cause and what led
+/// to it; none for no change, or ageing.
+fn news_of(
+    before: WorksStage,
+    after: WorksStage,
+    events: &EventLog,
+    policy: PolicyInstanceId,
+) -> Option<(WorksNews, Option<StallCause>, Cause)> {
+    use WorksStage as S;
+    let money = Cause::Process(Process::Budget);
+    Some(match (before, after) {
+        (S::Approved, S::Building) => (WorksNews::Began, None, money),
+        (S::Stalled { .. }, S::Building) => (WorksNews::Resumed, None, money),
+        (S::Approved | S::Building, S::Open { .. }) => (WorksNews::Opened, None, money),
+        (S::Approved | S::Building, S::Stalled { cause, .. }) => {
+            let why = match cause {
+                // The law's end (its last event) stopped it.
+                StallCause::Repealed | StallCause::Cancelled => Cause::event_or(
+                    events.head(Thread::Bill(policy.0)),
+                    Link::Caused,
+                    Cause::Process(Process::Lawmaking),
+                ),
+                StallCause::FundingCut => money,
+                StallCause::ContractorFailed => Cause::Process(Process::Works),
+            };
+            (WorksNews::Stalled, Some(cause), why)
+        }
+        (S::Stalled { .. }, S::Abandoned { cause, .. }) => (
+            WorksNews::Abandoned,
+            Some(cause),
+            Cause::Process(Process::Works),
+        ),
+        _ => return None,
+    })
+}
+
+fn record(
+    events: &mut EventLog,
+    date: SimDate,
+    w: &WorksProject,
+    stage: WorksNews,
+    cause: Option<StallCause>,
+    why: Cause,
+) {
+    events.record(
+        date,
+        EventKind::Works {
+            works: w.id.0,
+            kind: w.kind.clone(),
+            hood: w.hood.0,
+            at: w.at,
+            policy: w.policy.0,
+            stage,
+            cause,
+        },
+        why,
+    );
+}
+
+/// One work's month: build, stall, open, age and decay.
+fn step(
+    st: &mut PolicyState,
+    r: &Reads<'_>,
+    i: usize,
+    funded: f64,
+    wp: &mandate_content::policy_family::WorksParams,
+) {
+    let today = r.date;
+    let (policy, id) = (st.works.projects[i].policy, st.works.projects[i].id);
+    let law = st.get(policy).map(|p| (p.status, p.end_reason));
+    let w = &mut st.works.projects[i];
+    let ended = !matches!(
+        law.map(|(s, _)| s),
+        Some(PolicyStatus::Enacted | PolicyStatus::InEffect)
+    );
+    match w.stage {
+        WorksStage::Approved | WorksStage::Building => {
+            if ended {
+                w.stage = WorksStage::Stalled {
+                    since: today,
+                    cause: StallCause::Repealed,
+                };
+                return;
+            }
+            if funded <= 0.0 {
+                w.unfunded_months = w.unfunded_months.saturating_add(1);
+                if w.stage == WorksStage::Building && w.unfunded_months >= wp.stall_unfunded_months
                 {
                     w.stage = WorksStage::Stalled {
                         since: today,
-                        cause: StallCause::ContractorFailed,
-                    };
-                    continue;
-                }
-                w.progress = (w.progress + (funded / w.months.max(1) as f64) as f32).pmin(1.0);
-                if w.progress >= 1.0 {
-                    w.stage = WorksStage::Open { since: today };
-                }
-            }
-            WorksStage::Open { since } => {
-                if since.days_until(today) / 30 >= wp.ageing_after_months as u32 {
-                    w.stage = WorksStage::Ageing { since: today };
-                }
-            }
-            WorksStage::Ageing { .. } => {
-                w.condition = (w.condition - wp.wear_per_month as f32).pmax(0.0);
-            }
-            WorksStage::Stalled { since, cause } => {
-                w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
-                if cause == StallCause::FundingCut && !ended && funded > 0.0 {
-                    // The money came back in time: building resumes.
-                    w.stage = WorksStage::Building;
-                    w.unfunded_months = 0;
-                } else if since.days_until(today) / 30 >= wp.abandon_after_months as u32 {
-                    w.stage = WorksStage::Abandoned {
-                        since: today,
-                        cause,
+                        cause: StallCause::FundingCut,
                     };
                 }
+                return;
             }
-            WorksStage::Abandoned { .. } => {
-                w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
+            w.unfunded_months = 0;
+            w.stage = WorksStage::Building;
+            // The contractor may fail (keyed per work and month).
+            if w.contractor_risk > 0.0
+                && mandate_core::rng::keyed(
+                    r.meta.seed,
+                    Stream::Policy,
+                    &[TAG_CONTRACTOR, id.0 as u64, today.0 as u64],
+                )
+                .chance(w.contractor_risk as f64)
+            {
+                w.stage = WorksStage::Stalled {
+                    since: today,
+                    cause: StallCause::ContractorFailed,
+                };
+                return;
             }
+            w.progress = (w.progress + (funded / w.months.max(1) as f64) as f32).pmin(1.0);
+            if w.progress >= 1.0 {
+                w.stage = WorksStage::Open { since: today };
+            }
+        }
+        WorksStage::Open { since } => {
+            if since.days_until(today) / 30 >= wp.ageing_after_months as u32 {
+                w.stage = WorksStage::Ageing { since: today };
+            }
+        }
+        WorksStage::Ageing { .. } => {
+            w.condition = (w.condition - wp.wear_per_month as f32).pmax(0.0);
+        }
+        WorksStage::Stalled { since, cause } => {
+            w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
+            if cause == StallCause::FundingCut && !ended && funded > 0.0 {
+                // The money came back in time: building resumes.
+                w.stage = WorksStage::Building;
+                w.unfunded_months = 0;
+            } else if since.days_until(today) / 30 >= wp.abandon_after_months as u32 {
+                w.stage = WorksStage::Abandoned {
+                    since: today,
+                    cause,
+                };
+            }
+        }
+        WorksStage::Abandoned { .. } => {
+            w.condition = (w.condition - wp.decay_per_month as f32).pmax(0.0);
         }
     }
 }

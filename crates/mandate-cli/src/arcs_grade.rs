@@ -214,6 +214,9 @@ pub const PLANT_SHOCK_MONTHS: u16 = 30;
 /// turn it over; at its edge; and past the count's largest error, where it
 /// cannot (base pack: `politics.count.error_max` 0.004).
 pub const PLANT_GAPS: [f64; 3] = [0.0005, 0.0015, 0.005];
+/// The strikes the lab plants, by seed, for a template whose `disaster`
+/// leaves some kinds to other arcs (`except`): those that damage homes.
+pub const PLANT_HAZARDS: [&str; 4] = ["storm", "wildfire", "earthquake", "flood"];
 
 /// The lab's intervention that plants a template's cause in a town, if
 /// its `raise` reads one the lab can plant, or its cast needs a debt of
@@ -257,10 +260,20 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
         }),
         // A colleague's secret fated to come out: the lab plants one.
         Condition::PartySecret { .. } => Some(Intervention::PartySecret { town }),
-        Condition::Disaster { hazard, .. } => Some(Intervention::Disaster {
+        Condition::Disaster { hazard, except, .. } => Some(Intervention::Disaster {
             town,
             hazard: hazard
                 .map(|h| format!("{h:?}").to_lowercase())
+                .or_else(|| {
+                    // A strike another arc does not tell, by seed.
+                    let left: Vec<&str> = PLANT_HAZARDS
+                        .iter()
+                        .copied()
+                        .filter(|k| !except.iter().any(|x| format!("{x:?}").to_lowercase() == *k))
+                        .collect();
+                    (!except.is_empty() && !left.is_empty())
+                        .then(|| left[(seed % left.len() as u64) as usize].to_string())
+                })
                 .unwrap_or_else(|| "flood".into()),
             severity: PLANT_SEVERITY,
         }),

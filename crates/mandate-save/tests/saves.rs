@@ -239,11 +239,14 @@ fn state_shape_matches_format_version() {
     // v48 -> v49: the press covers the player's work (E5). A story's source
     // may be `work`; this sample game (idle) runs none. Migration:
     // `press_work` (nothing to carry).
-    // v49 -> v50: conversations that remember (E13). The talk state gained
+    // v49 -> v50: works you can see, the rest. The event `works`; this
+    // sample game (idle) logs none. Migration: `works_news` (nothing to
+    // carry).
+    // v50 -> v51: conversations that remember (E13). The talk state gained
     // `heard_once` (lines heard that are said once or that others follow;
     // absent while none, as in this sample game). Migration: `talk_memory`
     // (nothing to carry).
-    const EXPECTED: (u16, &str) = (50, "0000000000000000");
+    const EXPECTED: (u16, &str) = (51, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {

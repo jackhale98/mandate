@@ -93,10 +93,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v49: the press covers the player's work (E5): a story's source may be
 /// `work` (`StorySource::Work`, with its `WorkKind`), which an older build
 /// cannot read.
-/// v50: conversations that remember (E13): the lines the player has heard
+/// v50: works you can see, the rest (DEC-099): the event `works` (a works'
+/// stage in its neighbourhood), which an older build cannot read.
+/// v51: conversations that remember (E13): the lines the player has heard
 /// that are said only once or that other lines follow
 /// (`TalkState::heard_once`, absent while none).
-pub const SAVE_FORMAT_VERSION: u16 = 50;
+pub const SAVE_FORMAT_VERSION: u16 = 51;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -450,10 +452,13 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The press covers the player's work (E5): a story's source may be
         // `work`; an older save has none (the step names no version).
         (48, press_work),
+        // Works you can see: the event `works` is new; an older save has
+        // none (the step names no version).
+        (49, works_news),
         // Conversations that remember (E13): the lines heard once are new
         // and optional; an older save has heard none (the step names no
         // version). Renumber only this key if another bump merges first.
-        (49, talk_memory),
+        (50, talk_memory),
     ];
     let mut value = value;
     let mut v = from;
@@ -1380,7 +1385,13 @@ fn press_work(value: serde_json::Value) -> Result<serde_json::Value, SaveError> 
     Ok(value)
 }
 
-/// v49 → v50 (E13, conversations that remember): nothing to carry; no
+/// v49 → v50 (works you can see, the rest): nothing to carry; no works
+/// event was logged before.
+fn works_news(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v50 → v51 (E13, conversations that remember): nothing to carry; no
 /// line was remembered as heard before.
 fn talk_memory(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)

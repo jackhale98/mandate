@@ -7,7 +7,10 @@
 // lorry, stacked goods, yard gates open and chained), the abandoned looks
 // (a plastic sheet flapping, buddleia, rubble) and the finished works' own
 // props (the sponsor's plaque on a plinth or a wall, and the ribbon on its
-// stands for the opening).
+// stands for the opening), and the parts of a park, a reservoir and a quay
+// (park trees young, grown and dead, a bench, a lamp post lit at night, a
+// mooring bollard, boats rocking at their moorings with a lit wheelhouse,
+// a reservoir's valve tower with a lit window).
 //
 // Parts are drawn by hand as shape rules into character canvases, as props2
 // and props3 are, in the master palette's ramps (no colour is added). Each
@@ -1150,6 +1153,169 @@ function ribbons(): PartDef[] {
   ];
 }
 
+// ---------------------------------------------------------------------------
+// Parks, reservoirs and quays
+
+/** A canopy: a disc of foliage lit from the upper left, a darker underside, a few dark gaps. */
+function canopy(c: Chars, cx: number, cy: number, r: number) {
+  for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) {
+    for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      if (dx * dx + dy * dy > r * r) continue;
+      const s = (dx + dy) / r;
+      let ch = s < -0.9 ? "m" : s < 0.35 ? "n" : s < 1 ? "N" : "M";
+      if (ch !== "M" && hash32(x, y, 0x7ee) % 7 === 0) ch = ch === "m" ? "n" : ch === "n" ? "N" : "M";
+      c.set(x, y, ch);
+    }
+  }
+}
+
+/** Park trees: grown (a full canopy on a trunk), young (a sapling tied to its stake), dead (the sapling's leaves gone brown, left unwatered). */
+function parkTrees(): PartDef[] {
+  const grown = new Chars(20, 30);
+  grown.rect(9, 17, 2, 12, "w");
+  grown.rect(10, 17, 1, 12, "W");
+  grown.rect(8, 28, 4, 1, "W");
+  canopy(grown, 9.5, 9.5, 9.5);
+  const young = (dead: boolean) => {
+    const c = new Chars(10, 20);
+    c.rect(7, 6, 1, 14, "k");
+    c.rect(4, 8, 1, 12, "w");
+    c.set(5, 12, "W");
+    c.set(6, 12, "W");
+    if (dead) {
+      for (const [x, y] of [[2, 3], [4, 2], [6, 4], [3, 5], [5, 6], [1, 6], [4, 5]] as const) c.set(x, y, (x + y) % 2 ? "u" : "U");
+      c.line(4, 7, 2, 4, "W");
+      c.line(4, 7, 6, 3, "W");
+    } else canopy(c, 4, 4.5, 3.8);
+    return c;
+  };
+  return [
+    { id: "tree", frames: [grown], foot: [10, 29], shadow: { box: [-8, -4, 8, 0], height: 26 } },
+    { id: "tree_young", frames: [young(false)], foot: [4, 19] },
+    { id: "tree_dead", frames: [young(true)], foot: [4, 19] },
+  ];
+}
+
+/** A park bench facing the viewer: three slats of the back, the seat, cast-iron ends. */
+function bench(): PartDef {
+  const c = new Chars(16, 9);
+  c.rect(1, 0, 14, 1, "k");
+  c.rect(1, 1, 14, 1, "w");
+  c.rect(1, 2, 14, 1, "k");
+  c.rect(1, 3, 14, 1, "W");
+  c.rect(0, 4, 16, 1, "k");
+  c.rect(0, 5, 16, 1, "w");
+  c.rect(0, 6, 16, 1, "W");
+  for (const x of [1, 14]) {
+    c.rect(x, 0, 1, 9, "i");
+    c.set(x, 0, "I");
+    c.set(x, 4, "I");
+  }
+  return { id: "bench", frames: [c], foot: [8, 8], shadow: { box: [-8, -3, 8, 0], height: 4 } };
+}
+
+/** A lamp post: a lantern with a glass lit at night, on a slender iron column with a fluted foot. */
+function lampPost(): PartDef {
+  const c = new Chars(7, 27);
+  c.rect(1, 0, 5, 1, "i");
+  c.set(3, 0, "I");
+  c.rect(1, 1, 5, 4, "i");
+  c.rect(2, 1, 3, 4, "g");
+  c.set(2, 1, "h");
+  c.set(2, 2, "h");
+  c.rect(1, 5, 5, 1, "i");
+  c.rect(3, 6, 1, 18, "i");
+  c.rect(3, 6, 1, 18, "i");
+  for (let y = 7; y < 24; y += 3) c.set(3, y, "I");
+  c.rect(2, 24, 3, 2, "i");
+  c.rect(1, 26, 5, 1, "i");
+  c.set(2, 24, "I");
+  return { id: "lamp_post", frames: [c], foot: [3, 26], lit: "gh" };
+}
+
+/** A mooring bollard: a squat iron post with a lip, on the quay's edge. */
+function bollard(): PartDef {
+  const c = Chars.from(`
+    .IiiiO.
+    IIiiiOO
+    .Iiii..
+    ..iiO..
+    .Iiiii.
+    IiiiiOO`);
+  return { id: "bollard", frames: [c], foot: [3, 5] };
+}
+
+/** Boats at their moorings, rocking a pixel up and down: across the screen (moored along an east–west quay) and up it (a north–south quay); the wheelhouse window lit at night. */
+function boats(): PartDef[] {
+  const across = (dy: number) => {
+    const c = new Chars(28, 13);
+    const y0 = dy;
+    // The wheelhouse: a white cabin, its window, a dark roof edge.
+    c.rect(14, y0 + 1, 8, 1, "C");
+    c.rect(14, y0 + 2, 8, 4, "c");
+    c.rect(15, y0 + 3, 5, 2, "g");
+    c.set(15, y0 + 3, "h");
+    c.rect(21, y0 + 2, 1, 4, "C");
+    // The deck and the hull: white sides, the navy stripe, the bottom paint at the waterline.
+    for (let x = 1; x < 27; x++) {
+      const bow = x > 22 ? x - 22 : 0;
+      c.set(x, y0 + 6, bow > 3 ? "." : "C");
+      for (let y = y0 + 7; y < y0 + 10; y++) if (y - y0 - 7 >= bow - 1) c.set(x, y, x > 24 ? "C" : "c");
+      if (bow < 3) c.set(x, y0 + 10, "D");
+      if (x > 2 && bow < 2) c.set(x, y0 + 11, "b");
+    }
+    c.set(1, y0 + 6, ".");
+    return c;
+  };
+  const along = (dy: number) => {
+    const c = new Chars(12, 27);
+    const y0 = dy;
+    for (let y = 0; y < 25; y++) {
+      const half = y < 6 ? Math.floor((y + 1) / 1.4) : 5;
+      for (let x = 6 - Math.min(5, half); x <= 5 + Math.min(5, half); x++) {
+        const edge = x === 6 - Math.min(5, half) || x === 5 + Math.min(5, half);
+        c.set(x, y0 + y, edge ? (x < 6 ? "c" : "C") : y > 22 ? "D" : "q");
+      }
+    }
+    // The wheelhouse amidships: its roof, the window band round it.
+    c.rect(3, y0 + 10, 6, 6, "c");
+    c.rect(3, y0 + 10, 6, 1, "C");
+    c.rect(4, y0 + 12, 4, 2, "g");
+    c.set(4, y0 + 12, "h");
+    // The stripe down the near side.
+    c.rect(10, y0 + 6, 1, 17, "b");
+    return c;
+  };
+  return [
+    { id: "boat", frames: [across(0), across(1)], foot: [14, 12], lit: "gh" },
+    { id: "boat_ns", frames: [along(0), along(1)], foot: [6, 26], lit: "gh" },
+  ];
+}
+
+/** A reservoir's valve tower: brick, a slate pyramid roof, a lit window, on a stone footing in the water. */
+function valveTower(): PartDef {
+  const W = 14;
+  const c = new Chars(W, 31);
+  for (let y = 0; y < 6; y++) {
+    const half = Math.min(7, 1 + y);
+    for (let x = 7 - half; x < 7 + half; x++) c.set(x, y, x < 7 ? "E" : "e");
+  }
+  c.rect(1, 6, 12, 1, "s");
+  c.rect(1, 7, 12, 19, "K");
+  c.rect(1, 7, 2, 19, "L");
+  c.rect(11, 7, 2, 19, "X");
+  for (let y = 9; y < 26; y += 4) for (let x = 3; x < 11; x += 4) c.set(x + ((y >> 2) % 2) * 2, y, "X");
+  c.rect(5, 10, 4, 6, "s");
+  c.rect(6, 11, 2, 4, "g");
+  c.set(6, 11, "h");
+  c.rect(0, 26, 14, 2, "s");
+  c.rect(0, 28, 14, 3, "S");
+  c.rect(0, 26, 14, 1, "t");
+  return { id: "valve_tower", frames: [c], foot: [7, 30], lit: "gh", shadow: { box: [-7, -3, 7, 0], height: 26 } };
+}
+
 /** Every drawn part of the works kit. */
 export function worksPartDefs(): PartDef[] {
   return [
@@ -1182,6 +1348,12 @@ export function worksPartDefs(): PartDef[] {
     ...gates(),
     ...plaques(),
     ...ribbons(),
+    ...parkTrees(),
+    bench(),
+    lampPost(),
+    bollard(),
+    ...boats(),
+    valveTower(),
   ];
 }
 

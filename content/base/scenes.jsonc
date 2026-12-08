@@ -24,11 +24,6 @@
     { "id": "scene.disaster_relief", "place": { "type": "kind", "kind": "streets" },
       "teaches": [ { "subject": { "type": "hood_concerns", "role": "hood" }, "level": "known" } ],
       "beats": [ { "speaker": "helper", "line": "scene-disaster-helper", "quote_fallback": "scene-disaster-helper-fresh" } ] },
-    { "id": "scene.fiscal_hole", "place": { "type": "kind", "kind": "town_hall" },
-      "teaches": [ { "subject": { "type": "town_concerns" }, "level": "known" } ],
-      "beats": [
-        { "speaker": "mayor", "line": "scene-fiscal-mayor", "quote_fallback": "scene-fiscal-mayor-fresh" },
-        { "speaker": "steward", "line": "scene-fiscal-steward" } ] },
     { "id": "scene.tax_revolt", "place": { "type": "workplace", "role": "trader", "fallback": "market" },
       "teaches": [ { "subject": { "type": "hood_concerns" }, "level": "known" } ],
       "beats": [ { "speaker": "trader", "line": "scene-tax-trader", "quote_fallback": "scene-tax-trader-fresh" } ] },

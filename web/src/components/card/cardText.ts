@@ -116,7 +116,9 @@ export function decisionLines(tr: Translator, c: CareerCardView): string[] {
 export function arcLines(tr: Translator, c: CareerCardView): string[] {
   return c.arcs.map((a) => {
     const title = capital(tr.event(a.title.key, a.title.args));
-    return a.under_way ? `${title}: ${tr.t("ui-card-arc-under-way")}` : `${title}: ${tr.event(a.text.key, a.text.args)}`;
+    const line = a.under_way ? `${title}: ${tr.t("ui-card-arc-under-way")}` : `${title}: ${tr.event(a.text.key, a.text.args)}`;
+    // An arc that told one of the town's crises names it (STAGED_ARCS A6).
+    return a.crisis ? tr.t("ui-card-arc-crisis", { crisis: tr.event(a.crisis.key, a.crisis.args), line }) : line;
   });
 }
 

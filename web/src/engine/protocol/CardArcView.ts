@@ -10,4 +10,9 @@ export type CardArcView = { title: TextView,
  * The exit's Legacy line (`legacy-arc-*`), else its stage's text; for
  * one still under way, its stage's.
  */
-text: TextView, on: DateView, under_way: boolean, };
+text: TextView, on: DateView, under_way: boolean, 
+/**
+ * The crisis the arc told (`CrisisDef::arcs`, STAGED_ARCS A6): its
+ * name, so the card says how each crisis ended.
+ */
+crisis: TextView | null, };

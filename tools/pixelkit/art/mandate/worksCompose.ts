@@ -2,8 +2,10 @@
 // places a look's parts (./works) on a concrete site in map px and draws
 // what depends on the site's shape: a bridge's deck states over its
 // connector, a wall or levee along its run, a building's frame and
-// scaffolding over its slot, a road's resurfacing over its lane, fences
-// round the site, and the decay marks on what they mark.
+// scaffolding over its slot, a road's resurfacing over its lane, a park laid
+// out on its plot, a reservoir's basin inside its embankment ring, a quay's
+// apron along its bank, fences round the site, and the decay marks on what
+// they mark.
 //
 // It is pure: the same look, site and kit give the same pixels. Positions
 // come from the site and fixed slots (the cabin always at yard slot 0, a
@@ -70,6 +72,10 @@ export interface WorksSite {
   /** mine: the headframe's cell and the spoil heap's. */
   headframe?: readonly [number, number];
   heap?: readonly [number, number];
+  /** reservoir: the basin's cells (its embankment ring, `pieces`, runs through the middles of its edge cells). */
+  basin?: Rect;
+  /** berths: the side of the run the water is on (the apron, bollards and boats are on that side). */
+  water?: "n" | "s" | "e" | "w";
 }
 
 export interface WorksSpriteOut {
@@ -641,6 +647,202 @@ function lot(cx: Composer, part: WorksPart) {
   for (let k2 = 0; k2 < 4; k2++) cx.work.push([slot.x * 16 + 10 + ((k2 * (W - 20)) >> 2), (slot.y + slot.h) * 16 - 4 - (k2 % 2) * 10]);
 }
 
+/** A park's plan on its slot (px within the slot): the entrance path up from the door column, the cross path, the ring round the bed. */
+function parkPlan(slot: Rect & { doorX: number }) {
+  const W = slot.w * 16;
+  const H = slot.h * 16;
+  const ex = Math.min(W - 6, Math.max(5, slot.doorX * 16 + 8));
+  const cxm = Math.round(W / 2);
+  const cy = Math.round(H * 0.45);
+  const R = Math.max(5, Math.min(14, Math.floor(Math.min(W, H) / 2) - 9));
+  const ring = (x: number, y: number) => Math.hypot(x - cxm, y - cy);
+  const path = (x: number, y: number) => (Math.abs(x - ex) <= 2 && y >= cy) || (Math.abs(y - cy) <= 2 && x >= 2 && x <= W - 3) || Math.abs(ring(x, y) - R) <= 2;
+  const bed = (x: number, y: number) => ring(x, y) <= R - 3;
+  return { W, H, ex, cxm, cy, R, path, bed };
+}
+
+/** A park's ground: cleared, set out in chalk, paths laid, half turfed, laid (lawn, paths, a bed in flower), gone back to scrub. */
+function parkGround(cx: Composer, part: WorksPart) {
+  const slot = cx.site.slot;
+  if (!slot) return;
+  const { W, H, path, bed } = parkPlan(slot);
+  const k = part.level ?? 0;
+  const g = new Chars(W, H);
+  const edge = (x: number, y: number) => path(x, y) && (!path(x - 1, y) || !path(x + 1, y) || !path(x, y - 1) || !path(x, y + 1));
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const h = hash32(cx.seed, x >> 1, y >> 1, 0x9a2) % 9;
+      const earth = h === 0 ? "k" : h < 3 ? "W" : "w";
+      const lawn = h === 0 ? "N" : h === 1 ? "m" : "n";
+      let ch = earth;
+      if (k === 1 && edge(x, y) && (x + y) % 3 !== 0) ch = "c";
+      if (k >= 2 && path(x, y)) ch = edge(x, y) ? "p" : h < 2 ? "F" : "f";
+      if (k === 5 && path(x, y) && h === 0) ch = "N";
+      const turfed = k === 4 || (k === 3 && x < W / 2);
+      if (!path(x, y) && turfed) ch = lawn;
+      if (!path(x, y) && k === 5 && h % 3 === 0) ch = h === 3 ? "N" : "n";
+      if (bed(x, y) && k >= 3 && k <= 5) {
+        if (k === 3) ch = "W";
+        else if (k === 5) ch = h % 2 ? "N" : "W";
+        else ch = h === 0 ? "R" : h === 1 ? "Y" : h === 2 ? "4" : "M";
+      }
+      g.set(x, y, ch);
+    }
+  }
+  if (k === 0) for (let x = 0; x < W; x++) for (const ty of [H - 9, H - 5]) if ((x >> 1) % 3 !== 0) g.set(x, ty, "W");
+  cx.decal(slot.x * 16, slot.y * 16, g);
+  cx.grounds.push([slot.x * 16 + 2, slot.y * 16 + 3, W - 4, H - 5]);
+  for (let k2 = 0; k2 < 4; k2++) cx.work.push([slot.x * 16 + 10 + ((k2 * (W - 20)) >> 2), (slot.y + slot.h) * 16 - 4 - (k2 % 2) * 10]);
+}
+
+/** A park's trees (at the slot's corners, clear of the entrance path), benches (by the cross path) and lamp (by the entrance). */
+function parkStructure(cx: Composer, part: WorksPart) {
+  const slot = cx.site.slot;
+  if (!slot) return;
+  const { W, H, ex, cxm, cy, R } = parkPlan(slot);
+  const X0 = slot.x * 16;
+  const Y0 = slot.y * 16;
+  if (part.id.startsWith("tree")) {
+    const at = ([[0.16, 0.3], [0.84, 0.3], [0.16, 0.92], [0.84, 0.92]] as const)[part.n - 10];
+    if (!at) return;
+    const x = Math.round(at[0] * W);
+    if (Math.abs(x - ex) < 8) return;
+    cx.partAt(part.id, X0 + x, Y0 + Math.round(at[1] * H), ["tree"]);
+  } else if (part.id === "bench") {
+    const side = part.n === 20 ? -1 : 1;
+    const x = Math.max(9, Math.min(W - 9, cxm + side * (R + 11)));
+    cx.partAt("bench", X0 + x, Y0 + cy - 4, ["paint", "bench"]);
+  } else if (part.id === "lamp_post") {
+    const x = ex + 7 <= W - 3 ? ex + 7 : ex - 7;
+    cx.partAt("lamp_post", X0 + x, Y0 + H - 3, ["metal"], part.lit ?? false);
+  }
+}
+
+/** The basin's box in map px: inside the middles of its edge cells, where its embankment ring runs. */
+function basinBox(b: Rect) {
+  const X0 = b.x * 16 + 8;
+  const Y0 = b.y * 16 + 8;
+  return { X0, Y0, W: (b.w - 1) * 16 + 1, H: (b.h - 1) * 16 + 1 };
+}
+
+/** A reservoir's basin: stripped, dug (the north bank's shade), lined, filling, full (the bank's shade on the water, glints), dry (cracked mud, a last puddle). */
+function basinGround(cx: Composer, part: WorksPart) {
+  const b = cx.site.basin;
+  if (!b) return;
+  const { X0, Y0, W, H } = basinBox(b);
+  const k = part.level ?? 0;
+  const g = new Chars(W, H);
+  const fill = Math.round(H * 0.45);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const h = hash32(cx.seed, x >> 1, y >> 1, 0xba5) % 9;
+      let ch: string;
+      if (k === 0) ch = h === 0 ? "k" : h < 3 ? "W" : "w";
+      else if (k === 1) ch = y < 6 ? (y < 3 ? "O" : "x") : h === 0 ? "k" : h < 4 ? "w" : "W";
+      else if (k === 5) ch = h === 0 ? "W" : h < 3 ? "F" : "f";
+      else {
+        // Lined: the sloping sides in concrete, the floor in panels.
+        const side = Math.min(x, y, W - 1 - x, H - 1 - y) < 6;
+        ch = side ? (y < 6 ? "Q" : "P") : x % 12 === 0 || y % 12 === 0 ? "Q" : "p";
+        const wet = k === 4 ? y >= 3 : y >= fill;
+        if (wet && Math.min(x, W - 1 - x) >= 2 && H - 1 - y >= 2) {
+          const top = k === 4 ? 3 : fill;
+          ch = y < top + 2 ? "_" : (x + 3 * y) % 11 === 0 && h % 2 === 0 ? "^" : "~";
+        }
+      }
+      g.set(x, y, ch);
+    }
+  }
+  if (k === 5) {
+    // Cracks across the dried mud, a last puddle at the deepest end.
+    for (let n = 0; n < 6; n++) {
+      let x = hash32(cx.seed, n, 0xc0) % W;
+      let y = hash32(cx.seed, n, 0xc1) % H;
+      for (let s = 0; s < 10; s++) {
+        g.set(x, y, "W");
+        x += (hash32(cx.seed, n, s, 0xc2) % 3) - 1;
+        y += hash32(cx.seed, n, s, 0xc3) % 2;
+      }
+    }
+    g.rect(Math.round(W * 0.6), H - 8, 10, 3, "_");
+    g.rect(Math.round(W * 0.6) + 2, H - 7, 6, 1, "~");
+  }
+  cx.decal(X0, Y0, g);
+  if (k <= 2 || k === 5) cx.grounds.push([X0 + 6, Y0 + 6, W - 12, H - 12]);
+  if (k <= 2) for (const [fx, fy] of [[0.25, 0.4], [0.7, 0.6], [0.45, 0.85]] as const) cx.work.push([X0 + Math.round(W * fx), Y0 + Math.round(H * fy)]);
+}
+
+/** A reservoir's valve tower, in the water by the basin's north-east bank. */
+function valveTower(cx: Composer, part: WorksPart) {
+  const b = cx.site.basin;
+  if (!b || part.id !== "valve_tower") return;
+  const { X0, Y0, W } = basinBox(b);
+  cx.partAt("valve_tower", X0 + W - 14, Y0 + 18, ["wall", "concrete"], part.lit ?? false);
+}
+
+/** The apron of a quay's pieces: the half of each cell toward the water, from the line to the edge (the face below it where the water is south). */
+function apronGround(cx: Composer, part: WorksPart) {
+  const pieces = cx.site.pieces ?? [];
+  const water = cx.site.water ?? "s";
+  const k = part.level ?? 0;
+  const n = k === 1 ? Math.ceil(pieces.length / 2) : pieces.length;
+  const ew = water === "n" || water === "s";
+  for (const p of pieces.slice(0, n)) {
+    const g = new Chars(ew ? 16 : 9, ew ? 9 : 16);
+    for (let along = 0; along < 16; along++) {
+      for (let a = 0; a <= 8; a++) {
+        const h = hash32(cx.seed, p.x, p.y, along >> 1, a >> 1, 0xa9) % 9;
+        let ch = a === 8 ? "c" : (p.x * 16 + along) % 8 === 0 || (p.y * 16 + along) % 8 === 0 ? "P" : h === 0 ? "q" : "p";
+        if (k >= 3 && a === 6) ch = "Y";
+        if (k === 4 && h === 1 && a < 8) ch = "Q";
+        if (k === 4 && h === 2 && a < 3) ch = "n";
+        const x = ew ? along : water === "e" ? a : 8 - a;
+        const y = ew ? (water === "s" ? a : 8 - a) : along;
+        g.set(x, y, ch);
+      }
+    }
+    const x0 = water === "e" ? p.x * 16 + 7 : p.x * 16;
+    const y0 = water === "s" ? p.y * 16 + 7 : p.y * 16;
+    cx.decal(x0, y0, g);
+    if (water === "s") {
+      // The quay's face over the water, timber fenders on it once finished.
+      const f = new Chars(16, 3);
+      for (let x = 0; x < 16; x++) {
+        f.set(x, 0, "P");
+        f.set(x, 1, "Q");
+        f.set(x, 2, "O");
+        if (k >= 3 && (p.x * 16 + x) % 8 === 3) for (let y = 0; y < 3; y++) f.set(x, y, "W");
+      }
+      cx.decal(p.x * 16, (p.y + 1) * 16, f);
+    }
+    cx.grounds.push([x0 + 1, y0 + 1, (ew ? 16 : 9) - 2, (ew ? 9 : 16) - 2]);
+    cx.work.push([p.x * 16 + 8, p.y * 16 + 10]);
+  }
+}
+
+/** A quay's bollards on its edge (every other cell), its lamp by the entrance, boats moored at every third cell. */
+function quayStructure(cx: Composer, part: WorksPart) {
+  const pieces = cx.site.pieces ?? [];
+  const water = cx.site.water ?? "s";
+  if (part.id === "bollards") {
+    pieces.forEach((p, k) => {
+      if (k % 2) return;
+      const [x, y] = water === "s" ? [8, 13] : water === "n" ? [8, 4] : water === "e" ? [13, 9] : [3, 9];
+      cx.partAt("bollard", p.x * 16 + x, p.y * 16 + y, ["metal"]);
+    });
+  } else if (part.id === "lamp_post") {
+    const [ex, ey] = cx.site.entrance;
+    cx.partAt("lamp_post", ex * 16 + 13, ey * 16 + 10, ["metal"], part.lit ?? false);
+  } else if (part.id === "boats") {
+    pieces.forEach((p, k) => {
+      if (k % 3 !== (pieces.length > 1 ? 1 : 0)) return;
+      const ew = water === "n" || water === "s";
+      const [x, y] = water === "s" ? [p.x * 16 + 8, (p.y + 1) * 16 + 11] : water === "n" ? [p.x * 16 + 8, p.y * 16 - 3] : water === "e" ? [(p.x + 1) * 16 + 5, p.y * 16 + 15] : [p.x * 16 - 5, p.y * 16 + 15];
+      cx.partAt(ew ? "boat" : "boat_ns", x, y, ["paint"], part.lit ?? false, part.frames ?? 1);
+    });
+  }
+}
+
 /** A mine's headframe (turning, still, rusted, half-built) on its cell, as round 4 stands it. */
 function mineStructure(cx: Composer, part: WorksPart) {
   const at = cx.site.headframe;
@@ -928,6 +1130,9 @@ export function composeWorks(look: WorksLook, site: WorksSite, kit: WorksKit, se
       case "ground":
         if (id === "lot") lot(cx, part);
         else if (id === "surface") surface(cx, part);
+        else if (id === "grounds") parkGround(cx, part);
+        else if (id === "basin") basinGround(cx, part);
+        else if (id === "apron") apronGround(cx, part);
         else if (id === "collar" || id === "cap") {
           const at = site.headframe;
           if (!at) break;
@@ -953,7 +1158,10 @@ export function composeWorks(look: WorksLook, site: WorksSite, kit: WorksKit, se
           if (id === "deck") bridge(cx, part);
           else if (id === "railing") bridgeRailings(cx, part);
           else if (id.startsWith("scaffold")) scaffold(cx, part);
-        } else if (kind === "flood_wall" || kind === "levee") lineStructure(cx, part);
+        } else if (kind === "flood_wall" || kind === "levee" || ((kind === "reservoir" || kind === "berths") && (id === "piles" || id.startsWith("levee")))) lineStructure(cx, part);
+        else if (kind === "park") parkStructure(cx, part);
+        else if (kind === "reservoir") valveTower(cx, part);
+        else if (kind === "berths") quayStructure(cx, part);
         else if (kind === "mine") mineStructure(cx, part);
         else if (id.startsWith("frame")) frame(cx, part.worn ?? 0);
         else if (id.startsWith("facade")) facade(cx, part);

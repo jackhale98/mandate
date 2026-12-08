@@ -414,7 +414,8 @@ fn is_any(p: &crate::narrative::PartyRel) -> bool {
 pub enum AreaPick {
     /// The area where the hazard damaged the largest share of homes (those
     /// not yet repaired); where a strike fell evenly, where most people
-    /// are away; else the most exposed to it.
+    /// are away; else the most exposed to it. Without a `hazard`, the
+    /// damage of any strike, then where most people are away.
     MostExposed,
     /// The area least pleased with the player (where a crisis bites).
     LeastPleased,
@@ -2186,16 +2187,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 }
                 ArcCast::Area {
                     pick,
-                    hazard,
+                    // `most_exposed` without a hazard reads the damage of
+                    // any strike (a story told whatever struck: the clear-up).
+                    hazard: _,
                     concern,
                     place,
                 } => {
-                    if *pick == AreaPick::MostExposed && hazard.is_none() {
-                        err(
-                            issues,
-                            format!("role `{}`: `most_exposed` needs a hazard", r.id),
-                        );
-                    }
                     match (*pick == AreaPick::MostWorried, concern) {
                         (true, None) => err(
                             issues,

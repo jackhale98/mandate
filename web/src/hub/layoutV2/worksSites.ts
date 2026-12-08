@@ -5,20 +5,34 @@
 // (`TownLawMarkView.works`, mandate-protocol `law_marks`); here a ground is
 // a rule over the static plan, so a site never moves while its works lasts:
 //   - bank: a straight run of land along the water's edge (river, sea or
-//     lake) in its neighbourhood, the longest (up to six cells) nearest the
-//     neighbourhood's streets; with none there, the nearest such run in
-//     town within a short walk of its streets. The wall stands on the run;
-//     the yard, the board and the ribbon on the land behind it.
+//     lake) in its neighbourhood, up to six cells, where the flood reaches
+//     (DEC-099): the run nearest the neighbourhood's lowest-lying homes, the
+//     ones a flood marks first (`lowestFirst`, the order the disaster dress
+//     marks doorsteps in), a longer run winning over a nearer short one
+//     cell for cell; with no homes, nearest its streets; with no run there,
+//     the nearest such run in town within a short walk of its streets. The
+//     wall stands on the run; the yard, the board and the ribbon on the
+//     land behind it.
+//   - quay (berths): a run of bank as above, nearest the place the works
+//     serves (the port's door), else the neighbourhood's streets; the apron,
+//     bollards and boats on the water's side of it.
 //   - plot: the place's own plot (a works at a place: the building stays
 //     and the works stand round it), else the neighbourhood's first plot of
 //     land kept for building by fill rank (the town's own growth order),
-//     the building rising in it; the yard beside it on open land.
+//     the building (or the park) rising in it; the yard beside it on open
+//     land.
+//   - basin (a reservoir): the nearest free rectangle of open, unpaved
+//     ground (five by four cells, else smaller; never on the square, a
+//     pavement or a path) to the place it serves (the farm's
+//     door), else to the neighbourhood's streets; its embankment ring runs
+//     round the middles of its edge cells, the yard beside it.
 //   - road: a straight strip of carriageway (one lane closed) on the
 //     neighbourhood's street nearest its streets' cell.
+// No works stands on the plan's furniture (stalls, benches, lamps, trees).
 // Where the plan has no such ground, `worksSite` gives null and the dress
 // shows the works' cue on its green spot (the engine's fallback).
 import type { WorksSite } from "../../../../tools/pixelkit/art/mandate/worksCompose";
-import type { CentrePx, LinePiece } from "../../../../tools/pixelkit/art/mandate/worksLines";
+import { rectPieces, type CentrePx, type LinePiece } from "../../../../tools/pixelkit/art/mandate/worksLines";
 import { Terrain, type PlotState } from "../townLayout";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
@@ -28,9 +42,9 @@ export interface DressWorksSite {
   id: number;
   /** The works' own kind (the building a plot's works rises as). */
   kind: string;
-  /** The kit's kind (`flood_wall`, `levee`, `civic`, `housing`, `road`). */
+  /** The kit's kind (`flood_wall`, `levee`, `civic`, `housing`, `road`, `park`, `reservoir`, `berths`). */
   form: string;
-  /** `bank`, `road`, `plot`. */
+  /** `bank`, `road`, `plot`, `basin`, `quay`. */
   ground: string;
   /** `approved`, `building`, `open`, `stalled`, `abandoned`. */
   stage: string;
@@ -64,7 +78,7 @@ const isWater = (plan: TownPlan, c: number) => {
 /** Ground a yard, a board or a wall may stand on. */
 const OPEN = new Set<number>([Terrain.Grass, Terrain.Park, Terrain.Path, Terrain.Yard, Terrain.Plaza, Terrain.Quay, Terrain.Sand, Terrain.Field, Terrain.Garden, Terrain.Dirt, Terrain.Reeds, Terrain.Pavement, Terrain.Embankment]);
 
-/** The plan's cells as the works read them: plot footprints, connectors, water. */
+/** The plan's cells as the works read them: plot footprints, connectors, furniture, water. */
 interface Ground {
   plan: TownPlan;
   /** 1: a plot's footprint (built or not), a connector or its margin, a street end, a blocked cell. */
@@ -92,9 +106,37 @@ function groundOf(plan: TownPlan): Ground {
   for (const k of plan.connectors) mark(k.x - 1, k.y - 1, k.w + 2, k.h + 2);
   for (const e of plan.streetEnds) mark(e.x, e.y, e.w, e.h);
   for (let c = 0; c < W * H; c++) if (plan.blocked[c]) hard[c] = 1;
+  // The plan's furniture (a square's stalls and benches, lamps, trees): a works never stands on it.
+  for (const p of plan.props) if (p.x >= 0 && p.y >= 0 && p.x < W && p.y < H) hard[p.y * W + p.x] = 1;
   const g = { plan, hard, plotAt };
   grounds.set(plan, g);
   return g;
+}
+
+/** The plot kinds that are homes. */
+export const HOMES = new Set(["house", "terrace", "farmhouse", "cottage"]);
+
+/** A district's homes: its plots of a residential kind with a doorstep (not places or landmarks); a district with none, its other plain plots. */
+export function homesOf(plan: TownPlan, district: number): number[] {
+  const plain = plan.plots.flatMap((p, i) => (p.district === district && p.place === null && !p.landmark && p.front >= 0 && p.front < plan.width * plan.height ? [i] : []));
+  const homes = plain.filter((i) => HOMES.has((plan.plots[i] as PlanPlot).kind));
+  return homes.length ? homes : plain;
+}
+
+/** A district's homes, the lowest-lying first (a flood's order), then by cell: a function of the plan. */
+export function lowestFirst(plan: TownPlan, homes: number[]): number[] {
+  const lv = (i: number) => (plan.elevation?.[(plan.plots[i] as PlanPlot).front] as number | undefined) ?? 0;
+  return [...homes].sort((a, b) => lv(a) - lv(b) || (plan.plots[a] as PlanPlot).front - (plan.plots[b] as PlanPlot).front);
+}
+
+/** How many of the lowest-lying homes a flood wall is sited for (the first a flood's doorstep marks fall on). */
+const FLOOD_REACH = 3;
+
+/** Where a flood reaches first in a district: the doorsteps of its lowest-lying homes. */
+export function floodReach(plan: TownPlan, district: number): number[] {
+  return lowestFirst(plan, homesOf(plan, district))
+    .slice(0, FLOOD_REACH)
+    .map((i) => (plan.plots[i] as PlanPlot).front);
 }
 
 const manhattan = (W: number, a: number, b: number) => Math.abs((a % W) - (b % W)) + Math.abs(Math.floor(a / W) - Math.floor(b / W));
@@ -185,12 +227,23 @@ export function bankRuns(plan: TownPlan, district: number, used: ReadonlySet<num
   return runs;
 }
 
-function bankSite(plan: TownPlan, district: number, used: ReadonlySet<number>): PlacedWorks | null {
+/**
+ * A run of bank and the land behind it. With `near` (the cells the works is
+ * for: where a flood reaches, a place's door), the run nearest them, a
+ * longer run winning cell for cell (distance less length); without, the
+ * longest nearest the district's streets.
+ */
+function bankSite(plan: TownPlan, district: number, used: ReadonlySet<number>, near: readonly number[] = []): PlacedWorks | null {
   const W = plan.width;
   const d = plan.districts[district];
   if (!d) return null;
   const score = (r: Run) => Math.min(...r.cells.map((c) => manhattan(W, c, d.street)));
-  const pick = (runs: Run[]) => runs.filter((r) => r.cells.length >= 2).sort((a, b) => b.cells.length - a.cells.length || score(a) - score(b) || (a.cells[0] as number) - (b.cells[0] as number))[0];
+  const reach = (r: Run) => Math.min(...r.cells.flatMap((c) => near.map((n) => manhattan(W, c, n))));
+  const byCell = (a: Run, b: Run) => (a.cells[0] as number) - (b.cells[0] as number);
+  const pick = (runs: Run[]) =>
+    runs
+      .filter((r) => r.cells.length >= 2)
+      .sort(near.length ? (a, b) => reach(a) - a.cells.length - (reach(b) - b.cells.length) || score(a) - score(b) || byCell(a, b) : (a, b) => b.cells.length - a.cells.length || score(a) - score(b) || byCell(a, b))[0];
   let run = pick(bankRuns(plan, district, used));
   if (!run) run = pick(bankRuns(plan, -1, used).filter((r) => score(r) <= BANK_REACH));
   if (!run) return null;
@@ -217,10 +270,62 @@ function bankSite(plan: TownPlan, district: number, used: ReadonlySet<number>): 
   const entrance = spot(last, front);
   const xy = (c: number) => [c % W, Math.floor(c / W)] as const;
   return {
-    site: { pieces, yard, front: xy(front), entrance: xy(entrance) },
+    site: { pieces, water: run.water, yard, front: xy(front), entrance: xy(entrance) },
     plot: null,
     keeps: false,
     cells: [...new Set([...run.cells, ...yardCells, front, entrance])],
+  };
+}
+
+/** The door of the place a works serves (its plot's front), else the district's streets' cell. */
+function anchorOf(plan: TownPlan, district: number, place: number | null): number[] {
+  const p = place !== null ? plan.plots.find((x) => x.place === place) : undefined;
+  if (p && p.front >= 0 && p.front < plan.width * plan.height) return [p.front];
+  const d = plan.districts[district];
+  return d ? [d.street] : [];
+}
+
+// ---------------------------------------------------------------------------
+// Basin
+
+/** Basin sizes tried in order (cells, its ring included), and how far from what it serves it may lie. */
+const BASINS: readonly (readonly [number, number])[] = [
+  [5, 4],
+  [4, 4],
+  [5, 3],
+  [4, 3],
+];
+const BASIN_REACH = 10;
+/** Paved ground a basin is never dug in (a square, its pavements, paths): it takes green or bare land. */
+const PAVED = new Set<number>([Terrain.Plaza, Terrain.Pavement, Terrain.Path, Terrain.Quay]);
+
+function basinSite(plan: TownPlan, district: number, place: number | null, used: ReadonlySet<number>): PlacedWorks | null {
+  const W = plan.width;
+  const g = groundOf(plan);
+  const near = anchorOf(plan, district, place);
+  if (!near.length) return null;
+  const paved = new Set(used);
+  for (let c = 0; c < W * plan.height; c++) if (PAVED.has(plan.terrain[c] as number)) paved.add(c);
+  const basin = yardNear(g, paved, near, BASINS, BASIN_REACH);
+  if (!basin) return null;
+  const basinCells = cellsOf(W, basin);
+  const taken = new Set([...used, ...basinCells]);
+  const yard = yardNear(g, taken, basinCells, [[4, 2], [3, 2], [2, 2], [2, 1], [1, 1]], 2) ?? { x: basin.x, y: basin.y + basin.h - 1, w: 1, h: 1 };
+  const yardCells = cellsOf(W, yard);
+  for (const c of yardCells) taken.add(c);
+  // The ribbon and the plaque below the basin's south bank, the board by the yard: on open ground, else on the basin's own edge.
+  const free = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < plan.height && !taken.has(y * W + x) && !isWater(plan, y * W + x) && g.hard[y * W + x] === 0 && OPEN.has(plan.terrain[y * W + x] as number);
+  const mid = basin.x + (basin.w >> 1);
+  const below = basin.y + basin.h;
+  const entrance: [number, number] = free(mid, below) ? [mid, below] : [mid, basin.y + basin.h - 1];
+  if (entrance[1] === below) taken.add(below * W + mid);
+  const fy = yard.y + yard.h;
+  const front: [number, number] = free(yard.x, fy) ? [yard.x, fy] : free(yard.x + yard.w, yard.y) ? [yard.x + yard.w, yard.y] : [yard.x, yard.y];
+  return {
+    site: { basin, pieces: rectPieces(basin.x, basin.y, basin.x + basin.w - 1, basin.y + basin.h - 1), yard, front, entrance },
+    plot: null,
+    keeps: false,
+    cells: [...new Set([...basinCells, ...yardCells, front[1] * W + front[0], entrance[1] * W + entrance[0]])],
   };
 }
 
@@ -345,7 +450,12 @@ function roadSite(plan: TownPlan, district: number, used: ReadonlySet<number>): 
 export function worksSite(plan: TownPlan, district: number, works: DressWorksSite, place: number | null, used: ReadonlySet<number>, state: (i: number) => PlotState, held: ReadonlySet<number>): PlacedWorks | null {
   switch (works.ground) {
     case "bank":
-      return bankSite(plan, district, used);
+      // A wall against the flood stands where the flood reaches.
+      return bankSite(plan, district, used, floodReach(plan, district));
+    case "quay":
+      return bankSite(plan, district, used, anchorOf(plan, district, place));
+    case "basin":
+      return basinSite(plan, district, place, used);
     case "plot":
       return plotSite(plan, district, place, used, state, held);
     case "road":

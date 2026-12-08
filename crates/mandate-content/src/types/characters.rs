@@ -177,6 +177,12 @@ pub struct CrisisDef {
     /// crisis lasts.
     #[serde(default)]
     pub policies: Vec<ContentKey>,
+    /// The arcs that tell it (DEC-109 §6, STAGED_ARCS A6): the crisis is a
+    /// level, and the story of a matter inside it is one of these arcs (a
+    /// works' review, a flood, the rents). The career card names the crisis
+    /// beside how such an arc ended. An arc tells at most one crisis.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub arcs: Vec<ContentKey>,
 }
 
 impl CrisisDef {

@@ -14,7 +14,11 @@
 // The town is planned from its geography (rivers, coast, hills, districts by type) through
 // the engine's town views. town=<name>|largest|smallest visits another town of the world
 // (walking only; the engine's place panels are the player's town's);
-// dress=start|grow|shrink|closed previews the dress pass under four states.
+// dress=start|grow|shrink|closed previews the dress pass under four states;
+// dress=works lays a works the kit draws on the first neighbourhood with ground
+// for it (works=flood_wall|levee|civic|park|reservoir|berths|road,
+// stage=approved|building|open|stalled|abandoned, progress=<percent>,
+// months=<idle>), and __hub.showWorks(zoom) looks at it.
 import { engine, expectKind } from "../../../src/engine/client";
 import type { LocationDto } from "../../../src/engine/protocol/LocationDto";
 import type { PlacePanelView } from "../../../src/engine/protocol/PlacePanelView";
@@ -159,8 +163,24 @@ async function start() {
   timings.ready = performance.now() - tStart;
 }
 
-/** The dress presets (TOWN_GENERATION.md §13: start, +30% housing, −25% population, plant closed). */
+/** The ground each kit kind belongs on (mandate-protocol `WORKS_FORMS`). */
+const WORKS_GROUND: Record<string, string> = { flood_wall: "bank", levee: "bank", civic: "plot", housing: "plot", park: "plot", road: "road", reservoir: "basin", berths: "quay" };
+
+/** The dress presets (TOWN_GENERATION.md §13: start, +30% housing, −25% population, plant closed; a works). */
 function dressState(s: TownState, p: TownPlan): TownState {
+  if (dressPreset === "works") {
+    const form = q.get("works") ?? "flood_wall";
+    const stage = q.get("stage") ?? "open";
+    const progress = Number(q.get("progress") ?? (stage === "open" ? 100 : stage === "approved" ? 0 : 60));
+    const months = Number(q.get("months") ?? (stage === "abandoned" ? 14 : stage === "stalled" ? 2 : 0));
+    const cue = stage === "approved" ? "law_works_approved" : stage === "building" ? "law_works_site" : `law_works_${stage}`;
+    const kind = form === "civic" ? "community_centre" : form === "berths" ? "port_berths" : form;
+    for (const d of p.districts) {
+      const laws = [{ hood: d.id, kind: "works", law: 1, cue, spot: null, place: null, count: 0, works: { id: 1, kind, form, ground: WORKS_GROUND[form] ?? "plot", stage, progress, months, seed: 0x5eed } }];
+      if (dressTown(p, { ...s, laws }).works?.length) return { ...s, laws };
+    }
+    return s;
+  }
   if (dressPreset === "grow") return { ...s, housingPm: 1300, pipelinePm: 40 };
   if (dressPreset === "shrink") return { ...s, hoods: p.districts.map((d) => ({ id: d.id, population: Math.floor((d.baselinePopulation * 3) / 4) })), vacancy: 0.14 };
   if (dressPreset === "closed") {
@@ -546,6 +566,15 @@ window.__hub = {
         .forEach((x, i) => out.push({ kind, i, x: x.x, y: x.y }));
     }
     return out;
+  },
+  /** Look at the works `dress=works` laid (its board), at a zoom; its site, or null. */
+  showWorks(zoom = 3) {
+    const w = map?.works?.[0];
+    if (!w || !view) return null;
+    view.camera.state.zoom = zoom;
+    view.centreOn(w.site.front[0] + 0.5, w.site.front[1]);
+    view.wake();
+    return w.site;
   },
   /** Centre the camera on a tile at a zoom (close-ups). */
   look(x: number, y: number, zoom: number) {
