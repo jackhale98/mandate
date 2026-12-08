@@ -121,7 +121,7 @@ node --import ./bin/hooks.mjs art/mandate/worksSheets.ts --out target/pixelkit/w
 | File | What |
 |---|---|
 | `works.ts` | The dress rules: `worksLook(kind, phase, progress, monthsStalled, seed, opts?)`; the tables (`BUILD_FROM`, `DECAY_FROM`, `ACTIVITY_FROM`, `WORKS_RULES`, `WEAR`, `MARKS`); `wearLevel`, `workerLook` |
-| `worksParts.ts` | 42 drawn parts: cabin, tower crane, excavator, piles, skip, signs, cones, boards (fresh, faded, peeling), headframe (turning, rusted, half-built), spoil tip, shaft cap, chimney, smoke, lorries, goods, yard gates, plaque, ribbon, plastic sheet, buddleia |
+| `worksParts.ts` | 51 drawn parts: cabin, tower crane, excavator, piles, skip, signs, cones, boards (fresh, faded, peeling), headframe (turning, rusted, half-built), spoil tip, shaft cap, chimney, smoke, lorries, goods, yard gates, plaque, ribbon, plastic sheet, buddleia, park trees (grown, young, dead), bench, lamp post (lit), mooring bollard, boats (both axes, rocking, lit wheelhouse), valve tower (lit) |
 | `worksLines.ts` | Runs on the street grid's lines: Heras fencing, hoarding, barriers, railings, flood walls, levees, sheet piles |
 | `worksCompose.ts` | `composeWorks(look, site, kit, seed)`: places a look on a site and draws what depends on the site's shape |
 | `worksScenes.ts`, `worksSheets.ts` | Sample sites in the round 4 and 5 towns, a compositor with the works layers, and the review sheets |
