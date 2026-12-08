@@ -26,7 +26,7 @@ import { bakeTownMap, type BakedTownMap } from "../hub/render/townMapRenderer";
 import type { TownInput } from "../hub/townInput";
 import { dressTown } from "../hub/layoutV2/dress";
 import { townSeed, type TownMap as TownMapModel } from "../hub/townLayout";
-import { buildTownMapScene, hotspotOf, lawsByHood, viewForInput, type MapHotspot, type TownMapScene } from "../hub/townMapScene";
+import { buildTownMapScene, disastersByHood, hotspotOf, lawsByHood, viewForInput, type MapHotspot, type TownMapScene } from "../hub/townMapScene";
 import { TownMapView, WALK_MAX_MS } from "../hub/townMapView";
 import { LIGHT_EASE_MS, PASSAGE_EASE_MS, shownMinutes } from "../hub/turnClock";
 import type { TownGeo } from "../hub/layoutV2/geo";
@@ -267,6 +267,8 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
   const here = useMemo(() => hotspotOf(scene.hotspots, pocket?.location.location ?? town.location)?.key ?? null, [scene, pocket, town.location]);
   // The laws' marks on each neighbourhood (badges on the map; named in its buttons' text).
   const laws = useMemo(() => lawsByHood(map), [map]);
+  // A disaster's marks on each neighbourhood (badges before the laws'; named in its buttons' text first).
+  const disasters = useMemo(() => disastersByHood(map), [map]);
   const waiting = useMemo(() => waitingAt(pocket), [pocket]);
   // The turn's time of day, eased forward when a slot is spent; night and the new morning when a turn ends.
   const minutes = shownMinutes(pocket, passage);
@@ -375,7 +377,13 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
     await openTalk(to);
   };
 
-  const label = [tr.t("ui-town-map-label", { town: town.municipality, n: scene.hotspots.filter((h) => h.active).length }), laws.size ? tr.t("ui-town-map-laws-count", { n: laws.size }) : null].filter(Boolean).join(" ");
+  const label = [
+    tr.t("ui-town-map-label", { town: town.municipality, n: scene.hotspots.filter((h) => h.active).length }),
+    disasters.size ? tr.t("ui-town-map-disasters-count", { n: disasters.size }) : null,
+    laws.size ? tr.t("ui-town-map-laws-count", { n: laws.size }) : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <div className="town-map" data-testid="town-map" data-layer={layer ? layerKey(layer) : NO_LAYER} data-layers={layers ? layers.layers.length : undefined}>
       <div className="tml-bar" data-testid="town-map-bar">
@@ -460,7 +468,9 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
             const kind = h.kind === "place" && h.name ? tr.t(`place-${h.kindKey}`) : null;
             const marks = h.kind === "streets" ? (laws.get(h.neighborhood) ?? []) : [];
             const lawText = marks.length ? tr.t("ui-town-map-laws", { list: marks.map((m) => lawLabel(tr, m)).join("; ") }) : null;
-            const aria = [name, kind, h.kind !== "streets" ? hotspotHood(tr, h) : null, isHere ? tr.t("ui-you-are-here") : null, w, lawText, h.active ? null : tr.t("ui-nothing-here")].filter(Boolean).join(", ");
+            const hurt = h.kind === "streets" ? (disasters.get(h.neighborhood) ?? []) : [];
+            const hurtText = hurt.length ? tr.t("ui-town-map-disasters", { list: hurt.map((k) => tr.t(`ui-town-map-disaster-${k}`)).join("; ") }) : null;
+            const aria = [name, kind, h.kind !== "streets" ? hotspotHood(tr, h) : null, isHere ? tr.t("ui-you-are-here") : null, w, hurtText, lawText, h.active ? null : tr.t("ui-nothing-here")].filter(Boolean).join(", ");
             return (
               <button
                 key={h.key}
@@ -470,6 +480,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
                 data-name={name}
                 data-testid={`map-${h.kind === "place" ? h.kindKey : h.kind === "home" ? "home" : `streets-${h.neighborhood}`}`}
                 data-laws={marks.length ? marks.map((m) => m.kind).join(" ") : undefined}
+                data-disasters={hurt.length ? hurt.join(" ") : undefined}
                 aria-label={aria}
                 aria-current={isHere ? "location" : undefined}
                 aria-disabled={busy || undefined}

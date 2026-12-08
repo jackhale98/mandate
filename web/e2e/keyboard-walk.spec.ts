@@ -219,10 +219,9 @@ test("walking on before the engine answers a walk come to rest: the player stays
   await expect(page.getByTestId("where-zone")).toHaveAttribute("data-hood", String(border.to));
 });
 
-// Flaky on CI since the pocket rework (2026-11-25): the panel sometimes does not open after Enter on desktop; it
-// passes 9 runs in 10 locally. Entering by Enter at a door is still covered by interiors.spec.ts (enterByKeyboard).
-// Fix tracked in M6_CHECKLIST note 25.
-test.fixme("walk up to a door: a hint says Enter and the place; Enter goes in and the place panel opens", async ({ page }) => {
+// Set aside after the pocket rework (2026-11-25) as flaky on CI; restored 2026-12-08 (M6_CHECKLIST note 25,
+// progress/2026-12-08-small-notes-5.md).
+test("walk up to a door: a hint says Enter and the place; Enter goes in and the place panel opens", async ({ page }) => {
   await start(page, "4242");
   // A place with something to do whose door has two open cells to its left on the same row.
   const spot = await page.evaluate(() => {

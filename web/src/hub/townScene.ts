@@ -363,12 +363,17 @@ export class TownScene {
     return best;
   }
 
-  /** The person standing within `TALK_REACH` of the player (the nearest), when the player is not walking a route. */
+  /**
+   * The person standing within `TALK_REACH` of the player (the nearest), when the player is not walking a route. Not
+   * someone still walking in to their spot: one who comes out of the door the player stands at passes them, and took
+   * the Enter meant for the door (M6_CHECKLIST note 25).
+   */
   personNear(): string | null {
     if (this.player.walk) return null;
     let best: string | null = null;
     let bd = TALK_REACH;
     for (const s of this.standing) {
+      if (s.to !== undefined) continue;
       const d = Math.hypot(s.w.x - this.player.x, s.w.y - this.player.y);
       if (d <= bd) {
         bd = d;

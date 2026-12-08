@@ -1011,8 +1011,8 @@ export interface MapCamera {
 
 export interface MapMarker {
   at: Point;
-  kind: "you" | "home" | "waiting" | "law";
-  /** A law's mark (`law`): its kind (`works`, `homes`, `rent`, `grants`, `kept`, `transit`, `clinic`). */
+  kind: "you" | "home" | "waiting" | "law" | "disaster";
+  /** A law's mark (`law`): its kind (`works`, `homes`, `rent`, `grants`, `kept`, `transit`, `clinic`); a disaster's (`disaster`): `DISASTER_KINDS`. */
   law?: string;
   /** Offset from `at`, CSS px (a row of law badges under a neighbourhood's name). */
   dx?: number;
@@ -1108,6 +1108,7 @@ export function drawTownMapFrame(ctx: Ctx, baked: BakedTownMap, f: MapFrame) {
     if (m.kind === "home") homeBadge(ctx, p.x, p.y);
     else if (m.kind === "waiting") waitingBadge(ctx, p.x, p.y);
     else if (m.kind === "law") lawBadge(ctx, p.x + (m.dx ?? 0), p.y + (m.dy ?? 0), m.law ?? "");
+    else if (m.kind === "disaster") disasterBadge(ctx, p.x + (m.dx ?? 0), p.y + (m.dy ?? 0), m.law ?? "");
   }
   // Where you are, on top of everything.
   for (const m of f.markers) if (m.kind === "you") youPin(ctx, at(m.at).x, at(m.at).y);
@@ -1272,5 +1273,92 @@ export function lawBadge(ctx: Ctx, x: number, y: number, kind: string) {
       break;
     default:
       ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+  }
+}
+
+/**
+ * A disaster's mark on a neighbourhood (M6 checklist, "Disasters and laws in
+ * the street, rest"): a warning diamond, set apart from the laws' round
+ * badges by shape, its glyph by the disaster: a sinkhole (a hole; with a
+ * plate over it while worked on), a flood (waves), a storm (a bolt), a fire
+ * (a flame), an earthquake or subsidence (a crack), people away (a house).
+ */
+export function disasterBadge(ctx: Ctx, x: number, y: number, kind: string) {
+  const r = 9;
+  const diamond = (d: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y - d);
+    ctx.lineTo(x + d, y);
+    ctx.lineTo(x, y + d);
+    ctx.lineTo(x - d, y);
+    ctx.closePath();
+    ctx.fill();
+  };
+  ctx.fillStyle = MAP.ink;
+  diamond(r + 1.5);
+  ctx.fillStyle = MAP.flag;
+  diamond(r);
+  ctx.fillStyle = MAP.ink;
+  switch (kind) {
+    case "sinkhole":
+    case "sinkhole_works":
+      ctx.beginPath();
+      ctx.ellipse(x, y + 0.5, 4.5, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (kind === "sinkhole_works") {
+        ctx.fillStyle = MAP.ironLight;
+        ctx.fillRect(x - 4, y - 1.5, 5, 4);
+      }
+      break;
+    case "flood":
+      ctx.fillStyle = MAP.water;
+      for (const k of [-2.5, 1]) {
+        ctx.fillRect(x - 4.5, y + k, 9, 1.8);
+      }
+      ctx.fillStyle = MAP.ink;
+      ctx.fillRect(x - 0.8, y - 5, 1.6, 4);
+      break;
+    case "storm":
+      ctx.fillStyle = MAP.lampLight;
+      ctx.beginPath();
+      ctx.moveTo(x + 1.5, y - 5.5);
+      ctx.lineTo(x - 2.5, y + 0.5);
+      ctx.lineTo(x, y + 0.5);
+      ctx.lineTo(x - 1.5, y + 5.5);
+      ctx.lineTo(x + 2.5, y - 1);
+      ctx.lineTo(x, y - 1);
+      ctx.closePath();
+      ctx.fill();
+      break;
+    case "wildfire":
+      ctx.fillStyle = MAP.lampLight;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 5.5);
+      ctx.quadraticCurveTo(x + 4.5, y, x + 2.5, y + 4);
+      ctx.lineTo(x - 2.5, y + 4);
+      ctx.quadraticCurveTo(x - 4.5, y, x, y - 5.5);
+      ctx.fill();
+      ctx.fillStyle = MAP.ink;
+      ctx.fillRect(x - 0.8, y + 1, 1.6, 3);
+      break;
+    case "away":
+      ctx.fillStyle = MAP.chalk;
+      ctx.beginPath();
+      ctx.moveTo(x - 4, y);
+      ctx.lineTo(x, y - 4.5);
+      ctx.lineTo(x + 4, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillRect(x - 3, y, 6, 4.5);
+      ctx.fillStyle = MAP.wood;
+      ctx.fillRect(x - 3, y + 1.5, 6, 1.4);
+      break;
+    default:
+      // A crack (an earthquake, subsidence).
+      ctx.fillRect(x - 0.8, y - 5, 1.6, 3.5);
+      ctx.fillRect(x - 2.5, y - 2, 3, 1.6);
+      ctx.fillRect(x - 2.5, y - 1, 1.6, 3.5);
+      ctx.fillRect(x - 1.5, y + 2, 3, 1.6);
+      ctx.fillRect(x + 0.5, y + 2.5, 1.6, 3);
   }
 }

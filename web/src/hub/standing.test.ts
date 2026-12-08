@@ -131,6 +131,22 @@ describe("people standing in the street", () => {
     expect(s.personAt({ x: c2?.w.x ?? 0, y: (c2?.w.y ?? 0) - 0.4 })).toBe("c2");
   });
 
+  it("someone still walking in is not someone to talk to, even passing beside the player (note 25: Enter at a door)", () => {
+    const s = new TownScene(map, { townsfolk: 0 });
+    s.setStanding([{ key: "c2", variant: 102 }], undefined, true);
+    const c2 = s.standing[0];
+    expect(c2?.to).toBeDefined();
+    // The player stands where they come from (the doorway they come out of).
+    s.placePlayer(Math.floor(c2?.w.y ?? 0) * map.width + Math.floor(c2?.w.x ?? 0));
+    expect(Math.hypot((c2?.w.x ?? 0) - s.player.x, (c2?.w.y ?? 0) - s.player.y)).toBeLessThanOrEqual(TALK_REACH);
+    expect(s.personNear()).toBeNull();
+    // Once they stand at their spot, they are: walked up to, beside them.
+    for (let i = 0; i < 6000 && s.arriving > 0; i++) s.step(1 / 30);
+    expect(s.goToPerson("c2")).toBe(true);
+    stepUntilStill(s);
+    expect(s.personNear()).toBe("c2");
+  });
+
   it("without `arrive` (a street just reached) everyone is simply standing there", () => {
     const s = new TownScene(map, { townsfolk: 0 });
     s.setStanding([

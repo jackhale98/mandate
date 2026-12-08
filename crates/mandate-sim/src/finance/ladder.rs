@@ -128,8 +128,14 @@ fn pct(x: f64) -> u32 {
 
 /// What a treasury's news names as its causes: the bills of the programmes
 /// that took the money, its last step, and a shock within the year.
-fn causes(out: &Outs<'_>, t: &Treasury, base: Cause, today: mandate_core::SimDate) -> Causes {
-    let mut c = Causes::from(base);
+fn causes(
+    out: &Outs<'_>,
+    t: &Treasury,
+    base: Cause,
+    today: mandate_core::SimDate,
+    case: Option<crate::events::EventId>,
+) -> Causes {
+    let mut c = Causes::from(base).and_event(case, Link::Caused);
     for id in &t.strain.culprits {
         c = c.and_event(out.events.head(Thread::Bill(*id)), Link::Caused);
     }
@@ -179,6 +185,7 @@ fn subnational(fin: &FinanceState) -> Vec<(TierKind, usize)> {
 pub(super) fn budget_news(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     for (tier, i) in subnational(fin) {
         let at = at_of(tier, i);
+        let case = super::audit::found_within_year(fin, at, r.date);
         let Some(t) = treasury_mut(fin, at) else {
             continue;
         };
@@ -201,7 +208,7 @@ pub(super) fn budget_news(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<
             *cut_pct = pct(t.strain.cut);
             *gap_pct = pct(t.strain.gap);
         }
-        let c = causes(out, t, Cause::Process(Process::Budget), r.date);
+        let c = causes(out, t, Cause::Process(Process::Budget), r.date, case);
         let ev = out.events.record(r.date, kind, c);
         t.strain.event = Some(ev);
     }
@@ -267,6 +274,7 @@ pub(super) fn ladder(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) 
             step = Step::Administered;
         }
         let today = r.date;
+        let case = super::audit::found_within_year(fin, at, today);
         let Some(t) = treasury_mut(fin, at) else {
             continue;
         };
@@ -275,7 +283,7 @@ pub(super) fn ladder(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) 
             if let EventKind::Fiscal { tipped: x, .. } = &mut kind {
                 *x = step >= Step::Hole && tipped(t, f, today);
             }
-            let c = causes(out, t, Cause::Process(Process::Budget), today);
+            let c = causes(out, t, Cause::Process(Process::Budget), today, case);
             let ev = out.events.record(today, kind, c);
             if step >= Step::Hole {
                 out.events.pin(ev);
@@ -304,6 +312,7 @@ fn administer(
 ) {
     let f = &r.content.economy.fiscal;
     let removed = holders(r, at, removes);
+    let case = super::audit::found_within_year(fin, at, r.date);
     let Some(t) = treasury_mut(fin, at) else {
         return;
     };
@@ -320,7 +329,7 @@ fn administer(
         *x = tipped(t, f, r.date);
         *who = removed.clone();
     }
-    let c = causes(out, t, Cause::Process(Process::Budget), r.date);
+    let c = causes(out, t, Cause::Process(Process::Budget), r.date, case);
     let ev = out.events.record(r.date, kind, c);
     out.events.pin(ev);
     t.debt -= moved;

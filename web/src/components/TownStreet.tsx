@@ -138,6 +138,10 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
   }, []);
   const arrive = useRef<(b: TownBuilding | null) => void>(() => {});
   const arriveAt = useRef<(loc: LocationDto) => void>(() => {});
+  // A door reached (Enter, or a walk's end) while the engine was still answering another command, often the street's
+  // own move after a walk by the keys came to rest: it goes in once the engine is free, if the player still stands
+  // there. Dropping it left Enter at a door doing nothing (M6_CHECKLIST note 25, the door check).
+  const pendingDoor = useRef<TownBuilding | null>(null);
   useEffect(() => {
     latest.current = { minutes, here, busy, walking: walking !== null && walking !== undefined };
     talkTo.current = (key) => {
@@ -148,11 +152,14 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     arrive.current = (b) => {
       const v = viewRef.current;
       if (!v) return;
+      if (latest.current.busy) {
+        if (b) pendingDoor.current = b;
+        return;
+      }
       let loc: LocationDto | null = null;
       // A house's door (DEC-114 §2): on its neighbourhood's streets, knock.
       const spot = b ? v.scene.doors.get(b.index) : undefined;
       if (spot) {
-        if (latest.current.busy) return;
         const street: LocationDto = { type: "street", neighborhood: spot.hood };
         setStatus(null);
         void (async () => {
@@ -189,6 +196,11 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
       setStatus(null);
       void walkIn(loc, map.seed, enterable);
     };
+    const waiting = pendingDoor.current;
+    if (!busy && waiting) {
+      pendingDoor.current = null;
+      if (viewRef.current?.scene.doorHere === waiting.index) arrive.current(waiting);
+    }
   });
 
   useEffect(() => {

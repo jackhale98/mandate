@@ -7,6 +7,7 @@ import { formatCount, formatMoney, formatPct } from "../i18n/format";
 import { StatTile } from "./StatTile";
 import type { MuniEconomyView } from "../engine/protocol/MuniEconomyView";
 import { useSheetClose } from "./useSheetClose";
+import { FinanceCase } from "./FinanceCase";
 
 function IndexBars({ items, tone }: { items: GeoIndexView[]; tone: "good" | "risk" }) {
   const tr = useGame((s) => s.tr);
@@ -50,6 +51,7 @@ function LocalEconomy({ e }: { e: MuniEconomyView }) {
         <StatTile label={tr.t("ui-rent")} value={formatMoney(e.monthly_rent)} />
         <StatTile label={tr.t("ui-home-price")} value={formatMoney(e.home_price)} />
       </div>
+      {e.case && <FinanceCase c={e.case} />}
       {!e.detailed && <p className="note">{tr.t("ui-detail-at-town-hall")}</p>}
       {e.detailed && (
         <>

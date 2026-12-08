@@ -691,6 +691,26 @@ pub fn vote_lean(
     p: &crate::politics::Politician,
     v: &VoteInputs<'_>,
 ) -> f64 {
+    vote_parts(k, p, v).lean
+}
+
+/// A member's lean on a bill and three of the terms it sums (M6 note 29:
+/// the whip's reasons say by how much): their party's discipline, their
+/// ward's support as they weigh it, and the broker leaning on them. All
+/// three are 0 for a member who has declared their vote.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct LeanParts {
+    pub lean: f64,
+    pub party: f64,
+    pub ward: f64,
+    pub broker: f64,
+}
+
+pub fn vote_parts(
+    k: &LegislatureParams,
+    p: &crate::politics::Politician,
+    v: &VoteInputs<'_>,
+) -> LeanParts {
     let own = alignment(&v.template.signature_weights, &p.attitudes);
     // Earmarks name a district: the member for it gains, others' grate.
     let district = p.role.constituency();
@@ -706,7 +726,10 @@ pub fn vote_lean(
     };
     if let Some(d) = v.declared {
         // Abstaining is not a yes.
-        return if d > 0 { 3.0 } else { -3.0 };
+        return LeanParts {
+            lean: if d > 0 { 3.0 } else { -3.0 },
+            ..LeanParts::default()
+        };
     }
     // Riders: sunsets and pilots lower the stakes; others' ward projects grate.
     let mut riders = 0.0;
@@ -727,16 +750,22 @@ pub fn vote_lean(
     let discipline = v.party_pull * (1.0 + k.loyalty_discipline * (2.0 * v.loyalty - 1.0));
     // Pragmatists weigh constituents and deals; ideologues their own values.
     let prag = p.pragmatism as f64;
-    k.own_values * (1.0 - prag) * own
-        + k.ward_support * prag * v.ward_support
-        + k.executive * v.signer_lean
-        + v.sway
-        + player
-        + discipline
-        + riders
-        + if earmark { k.own_earmark } else { 0.0 }
-        + v.noise
-        + v.broker
+    let ward = k.ward_support * prag * v.ward_support;
+    LeanParts {
+        lean: k.own_values * (1.0 - prag) * own
+            + ward
+            + k.executive * v.signer_lean
+            + v.sway
+            + player
+            + discipline
+            + riders
+            + if earmark { k.own_earmark } else { 0.0 }
+            + v.noise
+            + v.broker,
+        party: discipline,
+        ward,
+        broker: v.broker,
+    }
 }
 
 /// A member's opinion of a bill's sponsor when the sponsor is the player.
@@ -789,6 +818,29 @@ pub fn member_leans(
     signer: Option<PoliticianId>,
     broker: Option<crate::characters::town::BrokerPull>,
 ) -> Vec<(PoliticianId, f64)> {
+    member_parts(
+        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker,
+    )
+    .into_iter()
+    .map(|(id, x)| (id, x.lean))
+    .collect()
+}
+
+/// [`member_leans`] with the terms the whip names ([`LeanParts`]).
+#[allow(clippy::too_many_arguments)]
+pub fn member_parts(
+    k: &LegislatureParams,
+    pl: &PartyLineParams,
+    r_world: &World,
+    pop: &PopulationState,
+    pol: &PoliticsState,
+    seed: u64,
+    t: &PolicyTemplate,
+    inst: &PolicyInstance,
+    members: &[PoliticianId],
+    signer: Option<PoliticianId>,
+    broker: Option<crate::characters::town::BrokerPull>,
+) -> Vec<(PoliticianId, LeanParts)> {
     let all: Vec<usize> = inst.at().hoods(r_world);
     let signer_lean = signer
         .and_then(|m| pol.get(m))
@@ -821,9 +873,12 @@ pub fn member_leans(
                 None => public_support(t, pop, &all),
             };
             let lean = if inst.sponsor == Some(p.id) {
-                1.0
+                LeanParts {
+                    lean: 1.0,
+                    ..LeanParts::default()
+                }
             } else {
-                vote_lean(
+                vote_parts(
                     k,
                     p,
                     &VoteInputs {
@@ -886,10 +941,30 @@ pub fn legislature_leans(
     inst: &PolicyInstance,
     broker: Option<crate::characters::town::BrokerPull>,
 ) -> Vec<(PoliticianId, f64)> {
+    legislature_parts(k, pl, c, r_world, pop, pol, seed, t, inst, broker)
+        .into_iter()
+        .map(|(id, x)| (id, x.lean))
+        .collect()
+}
+
+/// [`legislature_leans`] with the terms the whip names ([`LeanParts`]).
+#[allow(clippy::too_many_arguments)]
+pub fn legislature_parts(
+    k: &LegislatureParams,
+    pl: &PartyLineParams,
+    c: &ConstitutionDef,
+    r_world: &World,
+    pop: &PopulationState,
+    pol: &PoliticsState,
+    seed: u64,
+    t: &PolicyTemplate,
+    inst: &PolicyInstance,
+    broker: Option<crate::characters::town::BrokerPull>,
+) -> Vec<(PoliticianId, LeanParts)> {
     let at = inst.at();
     let members = crate::politics::legislature_of(pol, c, at);
     let signer = crate::politics::executive_of(pol, c, at);
-    member_leans(
+    member_parts(
         k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker,
     )
 }

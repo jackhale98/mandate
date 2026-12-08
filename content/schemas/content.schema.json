@@ -2215,6 +2215,20 @@
           "minimum": 0,
           "type": "integer"
         },
+        "outside_inquiry": {
+          "description": "Outside the player's focus (towns nobody plays, where no arc tells\nthe case), the jurisdiction's own people call an inquiry into a case\nfound and left this many days, [least, most] (a keyed draw a case);\nin the focus it is the player's story to answer. None: never.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "recovered": {
           "description": "When an inquiry named a thief, this share of what was taken can be\nrecovered to the treasury (`treasury: recover`).",
           "format": "double",

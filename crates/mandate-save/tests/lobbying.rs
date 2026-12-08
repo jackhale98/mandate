@@ -435,6 +435,156 @@ fn npcs_lobby_through_the_same_function() {
     );
 }
 
+/// A small world whose town broker wants a draftable local bill, with the
+/// player's own bill of it before the council (searched in seed and
+/// template order: deterministic), and the broker.
+fn broker_bill(c: &Arc<ContentBundle>) -> (Engine, u32, CharacterId) {
+    use mandate_sim::characters::town;
+    for seed in 1..200 {
+        let mut e = game(seed, c);
+        let st = e.state();
+        let home = st.player.as_ref().unwrap().home();
+        let Some(broker) = st
+            .politics
+            .characters
+            .towns
+            .get(home.index())
+            .and_then(|t| t.broker)
+        else {
+            continue;
+        };
+        let wanted = c.policies.values().find(|t| {
+            t.tier == mandate_content::TierKey::Local
+                && t.unlock.is_none()
+                && !t.retired
+                && town::broker_pull(
+                    c,
+                    &st.politics,
+                    &st.world,
+                    &st.population,
+                    t,
+                    &mandate_sim::policy::probe(t, home.0, &Default::default()),
+                )
+                .is_some_and(|b| b.pull > 0.0)
+        });
+        let Some(t) = wanted else { continue };
+        let Ok(r) = e.apply(e.route(PlayerCommand::DraftPolicy {
+            template: t.id.clone(),
+            params: Default::default(),
+        })) else {
+            continue;
+        };
+        let Some(bill) = r.result.and_then(|r| r.created) else {
+            continue;
+        };
+        e.apply(e.route(PlayerCommand::IntroducePolicy { policy: bill }))
+            .unwrap();
+        e.apply(Command::EndTurn).unwrap();
+        return (e, bill, broker);
+    }
+    panic!("no small world in 1..200 has a broker who wants a bill the player can draft");
+}
+
+/// The broker argument (M6 note 29's open test): offered only once the
+/// player knows the broker, never to the broker, and only with the broker
+/// on the player's side; its odds read how far the member goes along with
+/// the broker (`compliance`), not their opinion of the player; shown =
+/// rolled.
+#[test]
+fn the_broker_argument_reads_the_members_bond_with_the_broker() {
+    use mandate_sim::characters::town::compliance;
+    let c = content();
+    let (mut e, bill, broker) = broker_bill(&c);
+    forget(&mut e);
+    let all = members(&e);
+    for (_, person) in &all {
+        assert!(
+            !offered(&e, *person, bill).contains(&Argument::Broker),
+            "not before the player knows the broker"
+        );
+    }
+    let home = e.state().player.as_ref().unwrap().home();
+    teach(&mut e, Subject::Broker { town: home }, Level::Known);
+    let others: Vec<_> = all
+        .iter()
+        .filter(|(_, ch)| *ch != broker)
+        .copied()
+        .collect();
+    assert!(!others.is_empty());
+    for (_, person) in &others {
+        let args = offered(&e, *person, bill);
+        assert!(
+            args.contains(&Argument::Broker),
+            "offered once known: {args:?}"
+        );
+    }
+    if let Some((_, b)) = all.iter().find(|(_, ch)| *ch == broker) {
+        assert!(
+            !offered(&e, *b, bill).contains(&Argument::Broker),
+            "never to the broker"
+        );
+    }
+    let (target, person) = others[0];
+    let weight = c.actions.lobby.arguments.broker;
+    let odds = |e: &Engine, a: Argument| {
+        lobbying::pitch(e.state(), &c, me(e), target, bill, a, 1.0)
+            .unwrap()
+            .odds
+    };
+    // Its odds: the argument's weight × how far they go along with the broker.
+    let expect = |e: &Engine| {
+        lobbying::odds_with(
+            e.state(),
+            &c,
+            me(e),
+            target,
+            weight * compliance(&e.state().politics, person, broker),
+            false,
+        )
+    };
+    assert_eq!(odds(&e, Argument::Broker), expect(&e));
+    // Against the broker's wishes, the argument is not there to make.
+    assert!(lobbying::pitch(e.state(), &c, me(&e), target, bill, Argument::Broker, -1.0).is_none());
+    // A member who admires the broker goes along further; their opinion of
+    // the player moves the plain pitch, not this.
+    let (plain, before) = (odds(&e, Argument::Plain), odds(&e, Argument::Broker));
+    let mine = my_char(&e);
+    e.setup(|st| {
+        st.politics.characters.edges.insert(
+            (person.0, broker.0),
+            Relationship {
+                opinion: 90.0,
+                trust: 0.8,
+                bonds: Vec::new(),
+                familiar: 0,
+            },
+        );
+        st.politics.characters.edges.insert(
+            (person.0, mine.0),
+            Relationship {
+                opinion: -80.0,
+                trust: 0.2,
+                bonds: Vec::new(),
+                familiar: 0,
+            },
+        );
+    });
+    assert!(odds(&e, Argument::Broker) > before, "{before}");
+    assert_eq!(odds(&e, Argument::Broker), expect(&e));
+    assert!(odds(&e, Argument::Plain) < plain);
+    // Shown = rolled: the odds the talk panel shows are the odds drawn.
+    let choice = mandate_sim::talk::hooks::offered(e.state(), &c, person)
+        .into_iter()
+        .find(|x| x.id == lobbying::choice_id(bill, Argument::Broker))
+        .expect("the broker argument is a choice");
+    let shown = choice.odds.expect("it is rolled");
+    assert_eq!(shown, odds(&e, Argument::Broker));
+    let u = e.state().rng.clone().get(Stream::Player).next_f64();
+    let won =
+        outcome(&argue(&mut e, person, bill, Argument::Broker).unwrap()) != "outcome-lobby-lost";
+    assert_eq!(won, u < shown, "shown {shown}, drew {u}");
+}
+
 fn req() -> SaveRequest {
     SaveRequest {
         run_id: "00112233445566778899aabbccddeeff".into(),

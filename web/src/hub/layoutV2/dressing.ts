@@ -97,6 +97,10 @@ export const DRAWN_CUES: readonly string[] = [
   "flood_tidemark",
   "flood_skip",
   "flood_boarded",
+  "storm_slates",
+  "storm_tarp",
+  "fire_scorched",
+  "fire_fenced",
   "law_works_approved",
   "law_works_site",
   "law_works_open",
@@ -409,8 +413,12 @@ export function dressDisasters(hoods: readonly TownHoodStateView[] | undefined):
 
 /** A flood's marks on a home's doorstep, by the home's rank among the damaged (the art kit's `FLOOD_CUES`). */
 export const FLOOD_MARKS: readonly string[] = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"];
-/** Another hazard's marks (a storm, a fire): no sandbags, no tide line. */
+/** A storm's and a fire's marks (the art kit's `STORM_CUES`, `FIRE_CUES`), with the skip and the boarded door between. */
+export const STORM_MARKS: readonly string[] = ["storm_slates", "flood_skip", "storm_tarp", "flood_boarded"];
+export const FIRE_MARKS: readonly string[] = ["fire_scorched", "flood_skip", "fire_fenced", "flood_boarded"];
+/** Another hazard's marks (an earthquake): no sandbags, no tide line. */
 const OTHER_MARKS: readonly string[] = ["flood_skip", "flood_boarded"];
+const HAZARD_MARKS: Readonly<Record<string, readonly string[]>> = { flood: FLOOD_MARKS, storm: STORM_MARKS, wildfire: FIRE_MARKS };
 /** Doorsteps marked per home damaged: the street shows a few homes for many (a plot stands for dozens of homes). */
 const MARK_SCALE = 4;
 /** At most this many doorsteps marked in a neighbourhood. */
@@ -474,7 +482,7 @@ export function placeDisasters(plan: TownPlan, disasters: readonly DressHoodDisa
     for (const i of order.slice(0, nBoard)) boarded.set(i, "boarded");
     // A flood's (a storm's, a fire's) marks on doorsteps, in proportion to the damage; none for a sinkhole (the hole is its mark).
     if (x.damage && x.damage.hazard !== "subsidence" && order.length > 0) {
-      const marks = x.damage.hazard === "flood" ? FLOOD_MARKS : OTHER_MARKS;
+      const marks = HAZARD_MARKS[x.damage.hazard] ?? OTHER_MARKS;
       const n = Math.min(MAX_MARKS, order.length, Math.max(1, Math.ceil((order.length * x.damage.pm * MARK_SCALE) / 1000)));
       let k = 0;
       for (const i of order) {

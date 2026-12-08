@@ -33,6 +33,7 @@ const KEY_SIZE: u64 = 0xA0D2;
 const KEY_SIGNER: u64 = 0xA0D3;
 const KEY_THEFT: u64 = 0xA0D4;
 const KEY_INQUIRY: u64 = 0xA0D5;
+const KEY_OUTSIDE: u64 = 0xA0D6;
 
 /// Cases kept, at most (the oldest go first).
 pub const CASES_CAP: usize = 24;
@@ -89,6 +90,21 @@ pub fn case_at<'a>(
         .iter()
         .rev()
         .find(|c| c.at == at && c.open(today, days))
+}
+
+/// The latest event of a case found in a jurisdiction whose money went
+/// missing within the year: a treasury's news names it among its causes
+/// (the loss is part of the year's books; a case nobody has found is not).
+pub fn found_within_year(fin: &FinanceState, at: Jurisdiction, today: SimDate) -> Option<EventId> {
+    fin.cases
+        .iter()
+        .rev()
+        .find(|c| {
+            c.at == at
+                && c.found.is_some()
+                && c.missing.days_until(today) <= mandate_core::time::DAYS_PER_YEAR
+        })
+        .and_then(|c| c.event)
 }
 
 /// The hidden fact a theft left about whoever signed for a case (one of
@@ -279,7 +295,7 @@ pub(super) fn monthly(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>)
 }
 
 /// The share as the events give it: whole per cent, at least 1.
-fn pct_of(share: f64) -> u32 {
+pub fn pct_of(share: f64) -> u32 {
     (mandate_core::math::round_half_away((share * 100.0).pmax(0.0)) as u32).max(1)
 }
 
@@ -369,9 +385,43 @@ pub fn inquire(
 }
 
 /// Finance domain, weekly (with the media's week, so a theft found comes
-/// out the same day): inquiries whose day has come report what they
-/// found. A theft's hidden fact comes out (`Effect::Surface`).
+/// out the same day): outside the player's focus, a case found and left
+/// `fiscal.audit.outside_inquiry` days gets its inquiry (the
+/// jurisdiction's own people call it: no arc tells the case there); then
+/// inquiries whose day has come report what they found. A theft's hidden
+/// fact comes out (`Effect::Surface`).
 pub fn weekly(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    if let Some([lo, hi]) = r.content.economy.fiscal.audit.outside_inquiry {
+        let focus: Vec<Jurisdiction> = r.player.map(|p| p.focus()).unwrap_or_default();
+        let left: Vec<(u32, Jurisdiction)> = fin
+            .cases
+            .iter()
+            .filter(|c| c.inquiry.is_none() && !focus.contains(&c.at))
+            .filter_map(|c| {
+                let wait = lo
+                    + keyed(r.meta.seed, &[KEY_OUTSIDE, u64::from(c.id)])
+                        .below(u64::from(hi - lo) + 1) as u32;
+                c.found
+                    .is_some_and(|f| f.add_days(wait) <= r.date)
+                    .then_some((c.id, c.at))
+            })
+            .collect();
+        for (id, at) in left {
+            // `inquire` acts on the jurisdiction's latest open case: this one,
+            // one case being open at a time.
+            if case_at(fin, r.content, at, r.date).is_some_and(|c| c.id == id) {
+                inquire(
+                    fin,
+                    out.events,
+                    r.content,
+                    r.meta.seed,
+                    r.date,
+                    at,
+                    Cause::Process(Process::Budget),
+                );
+            }
+        }
+    }
     let due: Vec<u32> = fin
         .cases
         .iter()

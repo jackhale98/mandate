@@ -33,6 +33,20 @@ ui-town-map-law-kept = greens kept, new planting
 ui-town-map-law-transit = a new bus timetable at the stop
 ui-town-map-law-clinic = the clinic's longer hours posted
 ui-town-map-law-other = a law's mark
+# A disaster's marks on a neighbourhood (badges before the laws'; read with its button).
+ui-town-map-disasters = a disaster here: { $list }
+ui-town-map-disasters-count = { $n ->
+    [one] One neighbourhood shows a disaster's mark; its badge is read with its name.
+   *[other] { $n } neighbourhoods show disasters' marks; their badges are read with their names.
+}
+ui-town-map-disaster-sinkhole = a sinkhole, the road closed
+ui-town-map-disaster-sinkhole_works = works over a sinkhole
+ui-town-map-disaster-flood = homes damaged by a flood
+ui-town-map-disaster-storm = homes damaged by a storm
+ui-town-map-disaster-wildfire = homes damaged by a fire
+ui-town-map-disaster-earthquake = homes damaged by an earthquake
+ui-town-map-disaster-subsidence = homes damaged by the ground giving way
+ui-town-map-disaster-away = people out of their homes
 ui-town-planning = Laying out the town…
 # The map overlay's two maps.
 ui-map-scope = Which map

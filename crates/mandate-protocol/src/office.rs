@@ -11,8 +11,8 @@ use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::policy::{
-    Clause, PolicyInstance, PolicyStatus, executive_lean, legislature_leans, public_support,
-    sign_probability, support_by_class, yes_probability,
+    Clause, LeanParts, PolicyInstance, PolicyStatus, executive_lean, legislature_parts,
+    public_support, sign_probability, support_by_class, yes_probability,
 };
 use mandate_sim::politics::Politician;
 use mandate_sim::world::{ConstituencyId, MunicipalityId};
@@ -769,9 +769,22 @@ fn whip_reasons(
     p: &PolicyInstance,
     t: &mandate_content::PolicyTemplate,
     broker: Option<mandate_sim::characters::town::BrokerPull>,
+    parts: &LeanParts,
 ) -> Vec<ReasonView> {
     let st = engine.state();
     let content = engine.content();
+    // By how much a term moves their chance of a yes, in whole points (the
+    // chance with it against the chance without it), and which way: `up`
+    // or `down` (Fluent `$points`, `$dir`).
+    let by = |term: f64| {
+        let k = &content.legislature;
+        let d = yes_probability(k, parts.lean) - yes_probability(k, parts.lean - term);
+        let n = mandate_core::math::round_half_away(d.abs() * 100.0) as u32;
+        [
+            ("points", n.to_string()),
+            ("dir", if d < 0.0 { "down" } else { "up" }.to_string()),
+        ]
+    };
     let mut out = Vec::new();
     let mut push = |key: &str, args: &[(&str, String)]| {
         out.push(ReasonView {
@@ -809,7 +822,8 @@ fn whip_reasons(
                 -1 => "no",
                 _ => "free",
             };
-            push("party", &[("line", line.into())]);
+            let [n, d] = by(parts.party);
+            push("party", &[("line", line.into()), n, d]);
         }
     }
     if let Some(ward) = m.role.constituency() {
@@ -822,18 +836,22 @@ fn whip_reasons(
         if known {
             let (lean, _, _, _) =
                 ward_words(Level::Known, public_support(t, &st.population, &hoods));
-            push("ward", &[("lean_key", format!("ward-lean-{lean}"))]);
+            let [n, d] = by(parts.ward);
+            push("ward", &[("lean_key", format!("ward-lean-{lean}")), n, d]);
         }
     }
     if let Some(b) = broker {
         let town = mandate_sim::characters::town::leading_town(&st.world, &st.population, p.at());
         let known = town.is_some_and(|town| gate.level(&Subject::Broker { town }) >= Level::Known);
         if known && b.broker != m.character {
+            let [n, d] = by(parts.broker);
             let way = if b.pull > 0.0 { "for" } else { "against" };
             push(
                 "broker",
                 &[
                     ("way", way.into()),
+                    n,
+                    d,
                     (
                         "broker",
                         gate.name(
@@ -891,7 +909,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         p,
     );
     let leans = match (pending, constitution) {
-        (true, Some(c)) => legislature_leans(
+        (true, Some(c)) => legislature_parts(
             &content.legislature,
             &content.politics.party_line,
             c,
@@ -907,9 +925,9 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
     };
     let whip: Vec<WhipView> = leans
         .iter()
-        .filter_map(|(id, lean)| {
+        .filter_map(|(id, parts)| {
             let m = st.politics.get(*id)?;
-            let prob = yes_probability(&content.legislature, *lean);
+            let prob = yes_probability(&content.legislature, parts.lean);
             Some(WhipView {
                 politician: id.0,
                 name: gate.name(m.character, full_name(m)),
@@ -942,7 +960,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                 reasons: if m.is_player {
                     Vec::new()
                 } else {
-                    whip_reasons(engine, &gate, m, p, t, broker)
+                    whip_reasons(engine, &gate, m, p, t, broker, parts)
                 },
             })
         })

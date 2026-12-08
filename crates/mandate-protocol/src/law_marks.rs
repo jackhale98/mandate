@@ -18,7 +18,10 @@
 //!   ramped up: the homes a year it adds now), where it delivers them
 //!   (DEC-116), more sites for more homes.
 //! - **rent** (a `rent_cap` mechanism: rent relief's freeze): a notice to
-//!   tenants on doors while the cap is in force.
+//!   tenants on doors while the cap is in force and binds: the rise the
+//!   market asks at the town's vacancy is more than the cap allows
+//!   (`economy::housing::rent_cap_binds`, the rule the housing market
+//!   applies). Rent is the town's (DEC-019): it binds everywhere or nowhere.
 //! - **grants** (a `sector_subsidy` of a sector whose workplaces face the
 //!   street, local services or visitors: small business grants): a shop
 //!   front dressed to trade while the subsidy is paid.
@@ -377,6 +380,17 @@ pub fn law_marks(
     // The street as play began is the town's baseline: laws enacted before
     // then (in the history the world was generated with) are part of it.
     let began = mandate_sim::environment::play_began(&st.meta, content);
+    // A rent cap holds the town's rent now (the housing market's own rule).
+    let rent_binds = |cap: f64| {
+        st.economy.munis.get(town.index()).is_some_and(|mu| {
+            mandate_sim::economy::housing::rent_cap_binds(
+                &mu.housing,
+                st.economy.national.inflation,
+                &content.economy,
+                cap,
+            )
+        })
+    };
 
     // Works: each project where it stands, by its stage (id order).
     let mut on_green: BTreeMap<NeighborhoodId, u32> = BTreeMap::new();
@@ -448,7 +462,10 @@ pub fn law_marks(
                     param,
                     loosest,
                     per_unit,
-                } => capped |= rent_cap_of(p.param(param), *loosest, *per_unit).is_some(),
+                } => {
+                    capped |=
+                        rent_cap_of(p.param(param), *loosest, *per_unit).is_some_and(&rent_binds)
+                }
                 MechanismDef::Service {
                     category: BudgetCategory::Environment,
                     param,
@@ -484,7 +501,7 @@ pub fn law_marks(
                 put(h, mark(MARK_HOMES, CUE_HOMES, sites));
             }
         }
-        // A rent cap: notices on doors where it is in force.
+        // A rent cap: notices on doors while it is in force and binds.
         if capped {
             match &area {
                 Some(a) => {

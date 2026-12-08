@@ -511,6 +511,25 @@ export function viewForInput(input: TownInput): TownPlacesView {
   };
 }
 
+/** The kinds of disaster mark the overview badges and names, in this order (`TownMap.disasters`). */
+export const DISASTER_KINDS = ["sinkhole", "sinkhole_works", "flood", "storm", "wildfire", "earthquake", "subsidence", "away"] as const;
+
+/** The disasters' marks on each neighbourhood, each kind once, in `DISASTER_KINDS` order. */
+export function disastersByHood(map: TownMap): Map<number, string[]> {
+  const out = new Map<number, string[]>();
+  for (const n of map.disasters ?? []) {
+    let list = out.get(n.hood);
+    if (!list) out.set(n.hood, (list = []));
+    if (!list.includes(n.kind)) list.push(n.kind);
+  }
+  const rank = (k: string) => {
+    const i = (DISASTER_KINDS as readonly string[]).indexOf(k);
+    return i < 0 ? DISASTER_KINDS.length : i;
+  };
+  for (const list of out.values()) list.sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1));
+  return out;
+}
+
 /** The kinds of law mark the overview badges and names, in this order. */
 export const LAW_KINDS = ["works", "homes", "rent", "grants", "kept", "transit", "clinic"] as const;
 
