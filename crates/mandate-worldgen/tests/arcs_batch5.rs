@@ -269,8 +269,10 @@ const ROW: &str = "arc.party_row";
 const ROW_SEED: u64 = 3;
 /// A world where the branch splits on the player: a passive player sees the
 /// accused stay, an engaged one sees them go (re-chosen at the merge with
-/// industries and why-left, where seed 3 has both players see them go).
-const BRANCH_SEED: u64 = 2;
+/// industries and why-left, where seed 3 has both players see them go; 2
+/// until the broker's NPC openings, 2026-12-07, moved the worlds, where it
+/// has no colleague to plant a secret on; seed 11 is the first that holds).
+const BRANCH_SEED: u64 = 11;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -320,10 +322,11 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {
     // In a world whose every colleague of the player's party is nearest
-    // the same wing (the grader's seed 1), each leans to one side or the
-    // other of the group's middle.
+    // the same wing (the grader's seed 1 until the broker's NPC openings,
+    // 2026-12-07, moved the worlds; seed 8 is the first that has one), each
+    // leans to one side or the other of the group's middle.
     let c = only(&[ROW]);
-    let e = world(&c, 1);
+    let e = world(&c, 8);
     let at = kit::town(&e);
     let st = e.state();
     let pol = &st.politics;

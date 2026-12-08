@@ -45,7 +45,10 @@ const SEED: u64 = 3;
 /// does (four months on). Since arcs batch 4 (2026-12-03: the strike
 /// qualifies as play begins in almost every world) it is read on the pack
 /// without the strike (`session_ahead`), where it drafts two months on.
-const AHEAD: u64 = 380;
+/// Since the broker's NPC openings (2026-12-07: the burn-in moved) seed 380
+/// drafts as play begins there; of seeds 1 to 80 and 300 to 700, seed 5
+/// alone looks ahead (two months on).
+const AHEAD: u64 = 5;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.
