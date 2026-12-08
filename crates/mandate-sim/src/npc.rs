@@ -18,6 +18,8 @@ use crate::spine::{Causes, Link};
 use crate::state::State;
 use crate::world::{MunicipalityId, Tier};
 use mandate_content::{AiAction, AiInput, ContentBundle, Curve, Power, TierKey};
+use mandate_core::CollectBTree;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{SimRng, Stream};
@@ -471,7 +473,7 @@ fn family_idea(
         ) else {
             continue;
         };
-        let choices: BTreeMap<String, String> = p.draft.choices.iter().cloned().collect();
+        let choices: BTreeMap<String, String> = p.draft.choices.iter().cloned().collect_map();
         let Some(t) = crate::policy::resolve::compose(content, f, Some(inst), &choices) else {
             continue;
         };
@@ -629,7 +631,7 @@ pub fn score(content: &ContentBundle, profile: &str, x: &Inputs) -> Vec<(AiActio
         })
         .filter(|(a, _)| feasible(*a, x))
         .collect();
-    out.sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
+    out.stable_sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
     out
 }
 
@@ -962,8 +964,11 @@ fn act(
                 .and_then(|tier| tier.procedure("ordinance"))
                 .map(|p| p.deliberation_days)
                 .unwrap_or(21);
-            let params: BTreeMap<String, f64> =
-                t.params.iter().map(|p| (p.id.clone(), p.default)).collect();
+            let params: BTreeMap<String, f64> = t
+                .params
+                .iter()
+                .map(|p| (p.id.clone(), p.default))
+                .collect_map();
             let pid: crate::policy::PolicyInstanceId = state.policy.ids.alloc();
             // Their own choice (the utility that picked it is not a cause
             // the engine names).

@@ -1,6 +1,7 @@
 //! Candidates and the keyed pick (relevance x novelty within a band), and scene places.
 
 use super::*;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// A situation ready to be spotlighted.
@@ -130,7 +131,7 @@ pub(super) fn pick<'c>(
         return None;
     }
     let d = &v.content().director;
-    cands.sort_by(|a, b| a.def.id.cmp(&b.def.id));
+    cands.stable_sort_by(|a, b| a.def.id.cmp(&b.def.id));
     let items: Vec<Pickable> = cands
         .iter()
         .map(|c| Pickable {

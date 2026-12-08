@@ -4,6 +4,7 @@
 
 use crate::post::{PostDto, post_dto};
 use crate::views::DateView;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::politics::elections::{self, Filing};
@@ -517,7 +518,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
             // Stances iterate the attitude registry (DEC-075).
             let keys = &engine.content().attitudes;
             let mut dims: Vec<usize> = (0..p.platform.len().min(keys.len())).collect();
-            dims.sort_by(|a, b| p.platform[*b].abs().pcmp(&p.platform[*a].abs()));
+            dims.stable_sort_by(|a, b| p.platform[*b].abs().pcmp(&p.platform[*a].abs()));
             PartyView {
                 id: p.id.0,
                 name: p.name.clone(),
@@ -609,7 +610,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
             )
         })
         .collect();
-    races.sort_by_key(|(o, r)| (*o, r.post.constituency_number.unwrap_or(0)));
+    races.stable_sort_by_key(|(o, r)| (*o, r.post.constituency_number.unwrap_or(0)));
     let last = el.last_election;
     let mut results: Vec<(u8, ResultView)> = el
         .results
@@ -666,7 +667,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
             )
         })
         .collect();
-    results.sort_by_key(|(o, r)| (*o, r.post.constituency_number.unwrap_or(0)));
+    results.stable_sort_by_key(|(o, r)| (*o, r.post.constituency_number.unwrap_or(0)));
     let today = st.calendar.date;
     let (day, opens) = match (el.next_day, el.campaign_open) {
         (Some(d), Some(o)) => (Some(d), Some(o)),

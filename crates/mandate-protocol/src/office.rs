@@ -5,6 +5,8 @@
 use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_support, gate_ward_support};
 use crate::views::DateView;
 use mandate_content::{ParamDef, TierKey};
+use mandate_core::CollectBTree;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
@@ -681,7 +683,7 @@ fn member_view(gate: &Gate<'_>, engine: &Engine, p: &Politician) -> MemberView {
     // Convictions iterate the attitude registry (DEC-075).
     let n = p.attitudes.len().min(content.attitudes.len());
     let mut idx: Vec<usize> = (0..n).collect();
-    idx.sort_by(|a, b| {
+    idx.stable_sort_by(|a, b| {
         p.attitudes[*b]
             .abs()
             .pcmp(&p.attitudes[*a].abs())
@@ -768,7 +770,6 @@ fn whip_reasons(
     t: &mandate_content::PolicyTemplate,
     broker: Option<mandate_sim::characters::town::BrokerPull>,
 ) -> Vec<ReasonView> {
-    use std::collections::BTreeMap;
     let st = engine.state();
     let content = engine.content();
     let mut out = Vec::new();
@@ -778,7 +779,7 @@ fn whip_reasons(
             args: args
                 .iter()
                 .map(|(k, v)| (k.to_string(), v.clone()))
-                .collect::<BTreeMap<_, _>>(),
+                .collect_map(),
         })
     };
     if let Some(w) = settled_word(st, m, p) {
@@ -1203,7 +1204,7 @@ pub fn policy_preview(
     let t = content.policies.get(template)?;
     let m = mandate_sim::player::home(st)?;
     let given: std::collections::BTreeMap<String, f64> =
-        params.iter().map(|p| (p.id.clone(), p.value)).collect();
+        params.iter().map(|p| (p.id.clone(), p.value)).collect_map();
     let probe = mandate_sim::policy::probe(t, m.0, &given);
     let residents = st.population.municipality_total(&st.world, m) as f64;
     let price = st.economy.national.price_level;
@@ -1329,7 +1330,7 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
         .in_municipality(m.0)
         .filter_map(|p| bill_view(engine, p))
         .collect();
-    bills.sort_by_key(|b| (b.status == "ended", std::cmp::Reverse(b.id)));
+    bills.stable_sort_by_key(|b| (b.status == "ended", std::cmp::Reverse(b.id)));
     let constitution = content.constitutions.get(&st.meta.constitution);
     let at = mandate_sim::world::Jurisdiction::town(m);
     let detailed = mandate_sim::places::player_has_service(st, content, "town_data_detailed");

@@ -7,6 +7,7 @@
 //! significant figures). Knowledge levels, sources and claims (the design's
 //! §4) gate and widen these ranges here, in this crate, when they are built.
 
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::policy::PolicyInstance;
 use mandate_sim::policy::impact::{DirectLine, Estimate, HORIZONS, OutcomeLine, Range, Unit};
@@ -334,7 +335,7 @@ pub fn impact_view(
         .filter(|(_, o)| o.at[f].direction() != "flat")
         .map(|(i, _)| i)
         .collect();
-    others.sort_by_key(|i| !e.outcomes[*i].adverse(e.outcomes[*i].at[f].direction()));
+    others.stable_sort_by_key(|i| !e.outcomes[*i].adverse(e.outcomes[*i].at[f].direction()));
     others.truncate(2);
     // The direct count the card leads with: the first, and a programme's
     // protection (which has no outcome of its own without its hazard).
@@ -359,7 +360,7 @@ pub fn impact_view(
         }
     }
     // Lead lines first: counts, then the purpose, then the rest.
-    lines.sort_by_key(|l| !l.lead);
+    lines.stable_sort_by_key(|l| !l.lead);
 
     let c = &e.cost;
     let pct = |v: f64| mandate_core::math::round_half_away(v * 100.0).pmax(0.0) as u32;

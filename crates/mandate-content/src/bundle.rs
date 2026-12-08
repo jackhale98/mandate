@@ -3,6 +3,7 @@
 use crate::jsonc::to_strict_json;
 use crate::types::*;
 use crate::validate::{Issue, Severity, validate_bundle};
+use mandate_core::StableSort;
 use mandate_core::hash::StableHash;
 use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
@@ -440,7 +441,7 @@ fn assemble(
     check: fn(&ContentBundle) -> Vec<Issue>,
 ) -> Result<(ContentBundle, Vec<Issue>), Vec<Issue>> {
     let mut sorted: Vec<&Source> = sources.iter().collect();
-    sorted.sort_by(|a, b| a.path.cmp(&b.path));
+    sorted.stable_sort_by(|a, b| a.path.cmp(&b.path));
 
     let mut hasher_input = Vec::new();
     for s in &sorted {
@@ -1042,7 +1043,7 @@ fn assemble(
         issues.push(Issue::error("<content>", "no talk_params file found"));
         return Err(issues);
     };
-    packs.sort_by(|a, b| (a.load_order, &a.id).cmp(&(b.load_order, &b.id)));
+    packs.stable_sort_by(|a, b| (a.load_order, &a.id).cmp(&(b.load_order, &b.id)));
     // Family patches (DEC-092), in pack order: a pack's load order (its
     // manifest's, by the directory it lives in), then path, then item order.
     let order_of = |dir: &str| -> i32 {
@@ -1052,7 +1053,7 @@ fn assemble(
             .map(|(_, o)| *o)
             .unwrap_or(0)
     };
-    family_patches.sort_by_key(|(dir, path, _)| (order_of(dir), path.clone()));
+    family_patches.stable_sort_by_key(|(dir, path, _)| (order_of(dir), path.clone()));
     for (_, path, patch) in &family_patches {
         if let Err(e) = patch.apply(&mut policy_families) {
             issues.push(Issue::error(path, &e));
@@ -1216,7 +1217,7 @@ pub fn read_dir_sources(root: &std::path::Path) -> std::io::Result<Vec<Source>> 
         out: &mut Vec<Source>,
     ) -> std::io::Result<()> {
         let mut entries: Vec<_> = std::fs::read_dir(dir)?.collect::<Result<_, _>>()?;
-        entries.sort_by_key(|e| e.path());
+        entries.stable_sort_by_key(|e| e.path());
         for e in entries {
             let p = e.path();
             if p.is_dir() {

@@ -9,6 +9,7 @@ use crate::map::SectorJobsView;
 use crate::office::{ConcernView, TracksView, bill_view, coarse, concerns_for};
 use crate::views::DateView;
 use mandate_content::{LATE_NIGHT_ACTIONS, PLACE_ACTIONS};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 use mandate_sim::places::{self, Location, NEIGHBORHOOD_ACTIONS};
@@ -789,7 +790,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
             note: b.note,
         })
         .collect();
-    bills.sort_by_key(|b| (!b.sponsor_is_player, std::cmp::Reverse(b.id)));
+    bills.stable_sort_by_key(|b| (!b.sponsor_is_player, std::cmp::Reverse(b.id)));
     let mut alerts = Vec::new();
     let alert = |key: &str, args: &[(&str, String)]| AlertView {
         key: key.into(),
@@ -1192,7 +1193,7 @@ fn town_data(engine: &Engine) -> Option<TownDataView> {
             let mut v: Vec<PlantView> = mandate_sim::economy::plants::of_town(&st.economy, m)
                 .filter_map(|p| plant_view(engine, p.id))
                 .collect();
-            v.sort_by(|a, b| b.jobs_about.cmp(&a.jobs_about).then(a.id.cmp(&b.id)));
+            v.stable_sort_by(|a, b| b.jobs_about.cmp(&a.jobs_about).then(a.id.cmp(&b.id)));
             v
         },
         concerns: if heard(Subject::TownConcerns { town: m }) {

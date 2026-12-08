@@ -1,6 +1,7 @@
 //! Constitution primitives (DEC-017): tiers, bodies, offices, procedures, calendars, posts.
 
 use super::*;
+use mandate_core::StableSort;
 
 // --- Constitution primitives (DEC-017) -----------------------------------------
 
@@ -328,7 +329,7 @@ impl ConstitutionDef {
     /// regional, national), seats before offices within a tier.
     pub fn ladder(&self) -> Vec<(TierKey, PostRef<'_>)> {
         let mut tiers: Vec<&TierDef> = self.tiers.iter().collect();
-        tiers.sort_by_key(|t| t.tier);
+        tiers.stable_sort_by_key(|t| t.tier);
         tiers
             .into_iter()
             .flat_map(|t| t.posts().map(move |p| (t.tier, p)))

@@ -6,6 +6,7 @@
 
 use crate::views::{DateView, event_view};
 use mandate_content::ContentBundle;
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::justice::{Case, Stage};
 use mandate_sim::media::{Outlet, Scope, Story, StorySource};
@@ -357,7 +358,7 @@ pub fn newspaper_view(engine: &Engine, limit: usize) -> Option<NewspaperView> {
         }
         picked.push(s);
     }
-    picked.sort_by_key(|s| std::cmp::Reverse(s.id));
+    picked.stable_sort_by_key(|s| std::cmp::Reverse(s.id));
     let articles = picked
         .into_iter()
         .filter_map(|s| article(engine, s))
@@ -453,7 +454,7 @@ pub fn legal_view(engine: &Engine) -> Option<LegalView> {
             ),
         })
         .collect();
-    scandals.sort_by_key(|s| !s.running);
+    scandals.stable_sort_by_key(|s| !s.running);
     let cases = st
         .justice
         .cases

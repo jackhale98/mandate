@@ -14,6 +14,7 @@ use crate::politics::{PoliticianId, PoliticsState, holder_of, members_of};
 use crate::population::PopulationState;
 use crate::world::{ConstituencyId, Jurisdiction, MunicipalityId, NeighborhoodId, World};
 use mandate_content::{ConstitutionDef, ContentBundle, TierKey};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// What the player starts as (EXTENSIBILITY_AUDIT §3.9): a constitution
@@ -107,7 +108,7 @@ pub fn choose_seat(
             .find(|r| r.winner == id)
             .map(|r| {
                 let mut s: Vec<f32> = r.candidates.iter().map(|c| c.share).collect();
-                s.sort_by(|a, b| b.pcmp(a));
+                s.stable_sort_by(|a, b| b.pcmp(a));
                 s[0] - s.get(1).copied().unwrap_or(0.0)
             })
             .unwrap_or(0.5)

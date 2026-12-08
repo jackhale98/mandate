@@ -38,6 +38,7 @@ use crate::world::{
     MunicipalityId, NeighborhoodId, NeighborhoodKind, PlaceId, PlaceKind, SettlementClass, World,
 };
 use mandate_content::{ContentBundle, ContentKey, IndustryDef, IndustryParams, PlantOpens};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream, define_id, rng::keyed};
 use serde::{Deserialize, Serialize};
@@ -1251,7 +1252,7 @@ pub(super) fn invest(
             productivity,
             ..Default::default()
         });
-        mu.industries.sort_by_key(|x| x.k);
+        mu.industries.stable_sort_by_key(|x| x.k);
     }
     let Some(st) = mu.industries.iter_mut().find(|x| x.k as usize == k) else {
         return;

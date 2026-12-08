@@ -26,6 +26,7 @@ use crate::types::{
     SectorDriver, SideEffectDef, SituationTrigger, TierKey,
 };
 use crate::validate::Issue;
+use mandate_core::StableSort;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -1507,7 +1508,7 @@ pub fn fluent_keys_of(f: &PolicyFamilyDef) -> Vec<&str> {
         v.push(&l.key);
         lead = l.r#else.as_deref();
     }
-    v.sort();
+    v.stable_sort();
     v.dedup();
     v
 }

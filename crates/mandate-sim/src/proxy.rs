@@ -24,6 +24,7 @@ use crate::player::knowledge::{Knowing, PolicyRef};
 use crate::skip::Settings;
 use mandate_content::act::VoteStance;
 use mandate_content::{ContentBundle, EffectDef, VoteChoice};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 
@@ -252,7 +253,7 @@ impl ProxyTurn {
                 .filter(|o| !self.tried.iter().any(|(x, y)| *x == d.id.0 && y == &o.id))
                 .map(|o| (score(st, content, &self.settings, d, o), o.id.as_str()))
                 .collect();
-            opts.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(b.1)));
+            opts.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(b.1)));
             match opts.first() {
                 Some((_, id)) => {
                     self.tried.push((d.id.0, id.to_string()));

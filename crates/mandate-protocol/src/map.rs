@@ -4,6 +4,7 @@
 use mandate_content::map_layers::{
     MapLayerBreaks, MapLayerDef, MapLayerFormat, MapLayerMidpoint, MapLayerScale, MapLayerSource,
 };
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::world::{Cover, MunicipalityId};
@@ -735,7 +736,7 @@ fn sequential_edges(sorted: &[f64], k: usize, breaks: MapLayerBreaks) -> Vec<f64
 fn diverging_edges(values: &[f64], mid: f64, k: usize) -> Vec<f64> {
     let arms = (k.max(3) - 1) / 2;
     let mut d: Vec<f64> = values.iter().map(|v| (v - mid).abs()).collect();
-    d.sort_by(f64::pcmp);
+    d.stable_sort_by(f64::pcmp);
     let spread = d
         .get((d.len().saturating_sub(1)) * 9 / 10)
         .copied()
@@ -790,7 +791,7 @@ fn layer_view(engine: &Engine, def: &MapLayerDef, towns: &[MapTownFigures]) -> M
             // registry order so a category keeps its colour while it stays
             // among them; the rest fold into Other.
             let mut by_count: Vec<usize> = (0..universe.len()).filter(|i| counts[*i] > 0).collect();
-            by_count.sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
+            by_count.stable_sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
             let mut named: Vec<usize> = by_count.iter().take(k).copied().collect();
             named.sort_unstable();
             let other = named.len() as u8;
@@ -852,7 +853,7 @@ fn layer_view(engine: &Engine, def: &MapLayerDef, towns: &[MapTownFigures]) -> M
                 diverging_edges(&nums, mid, k)
             } else {
                 let mut sorted = nums.clone();
-                sorted.sort_by(f64::pcmp);
+                sorted.stable_sort_by(f64::pcmp);
                 sequential_edges(
                     &sorted,
                     k,

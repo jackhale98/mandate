@@ -16,6 +16,7 @@ use mandate_content::act::{
     ArcStopStages, DirectiveLever, InterruptWhen, SkipTargetKind, VoteStance, WeightKey,
 };
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use serde::{Deserialize, Serialize};
 
 /// The player's standing directives (DEC-012): directive id → option id.
@@ -775,7 +776,7 @@ pub fn start(
         .map(|(_, k, _)| k)
         .chain(exchange_keys(state, content).into_iter().map(|x| x.0))
         .collect();
-    seen.sort();
+    seen.stable_sort();
     seen.dedup();
     Some(SkipRun {
         target,

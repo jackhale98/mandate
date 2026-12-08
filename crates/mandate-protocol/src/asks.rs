@@ -14,6 +14,7 @@ use crate::places::{RouteView, location_view};
 use crate::views::DateView;
 use mandate_content::{EffectDef, Scope};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::asks::{Ask, AskId, AskStatus, Asker, History, Need};
 use mandate_sim::narrative::{Actor, CastEntry};
@@ -661,7 +662,7 @@ pub fn open_asks(engine: &Engine) -> Vec<AskView> {
         return Vec::new();
     }
     let mut v: Vec<&Ask> = st.asks.open().collect();
-    v.sort_by_key(|a| (!a.offered(), a.next_date(), a.id));
+    v.stable_sort_by_key(|a| (!a.offered(), a.next_date(), a.id));
     v.into_iter().map(|a| ask_view(engine, a)).collect()
 }
 

@@ -31,6 +31,7 @@ use crate::standin::{self, Kind};
 use crate::state::State;
 use mandate_content::ContentBundle;
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -289,7 +290,7 @@ pub fn races(state: &State, ratings: &[RaceRating]) -> Vec<RaceEntered> {
             share_pm: None,
         });
     }
-    out.sort_by_key(|x| x.election_day);
+    out.stable_sort_by_key(|x| x.election_day);
     out
 }
 

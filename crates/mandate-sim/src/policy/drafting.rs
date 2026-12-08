@@ -13,6 +13,7 @@ use crate::state::State;
 use crate::world::{Jurisdiction, NeighborhoodId};
 use mandate_content::policy_family::{AreaDef, HookDef, PolicyFamilyDef, PriceDef};
 use mandate_content::{ContentBundle, ContentKey, TierKey};
+use mandate_core::CollectBTree;
 use mandate_core::math::clamp;
 use std::collections::BTreeMap;
 
@@ -119,7 +120,7 @@ fn prepare_with(
             }
         }
     }
-    let chosen: BTreeMap<String, String> = picked.iter().cloned().collect();
+    let chosen: BTreeMap<String, String> = picked.iter().cloned().collect_map();
     let t = crate::policy::resolve::compose(content, f, Some(inst), &chosen)
         .ok_or("the choices do not compose")?;
     // Sliders: given, else the sponsor's, else the default; hidden values fixed.
@@ -412,7 +413,7 @@ fn amended(
         .family
         .clone()
         .ok_or("only a proposal's bill has choices")?;
-    let mut merged: BTreeMap<String, String> = d.choices.iter().cloned().collect();
+    let mut merged: BTreeMap<String, String> = d.choices.iter().cloned().collect_map();
     for (a, o) in choices {
         merged.insert(a.clone(), o.clone());
     }

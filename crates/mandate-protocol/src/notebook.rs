@@ -28,6 +28,7 @@
 
 use crate::knowledge::Gate;
 use crate::pocket::{Matters, NowKind, NowReasonView, TextView};
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::asks::Need;
 use mandate_sim::characters::CharacterId;
@@ -150,7 +151,7 @@ impl<'a> Notes<'a> {
                 canvass.extend(r.hoods.iter().map(|h| NeighborhoodId(*h)));
             }
         }
-        canvass.sort();
+        canvass.stable_sort();
         canvass.dedup();
         Notes {
             engine,

@@ -22,6 +22,7 @@ use mandate_content::policy_family::{
     AreaDef, BindDef, LeadDef, LeadToDef, PersonFallback, Pick, PolicyFamilyDef, SlotKind,
 };
 use mandate_content::{ContentBundle, ContentKey, HazardKey, SituationTrigger};
+use mandate_core::StableSort;
 use mandate_core::serde_util::map_as_pairs;
 use mandate_core::{IdAllocator, SimDate, Stream};
 use serde::{Deserialize, Serialize};
@@ -978,7 +979,7 @@ fn run(fam: &mut FamilyState, r: &Reads<'_>, st: &PolicyState, out: &mut Outs<'_
                 ready.push((f.draw.weight, reg, f, bindings));
             }
         }
-        ready.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+        ready.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
         for (_, _, f, bindings) in ready {
             if open_now >= params.max_open_per_jurisdiction as usize {
                 break;
@@ -1142,7 +1143,7 @@ pub fn area_hoods(
                     }
                 }
             }
-            v.sort();
+            v.stable_sort();
             Some(v)
         }
     }

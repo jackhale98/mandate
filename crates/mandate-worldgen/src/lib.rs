@@ -22,6 +22,8 @@ pub mod transport;
 
 use grid::{Grid, HeapItem, cell_dist};
 use mandate_content::ContentBundle;
+use mandate_core::CollectBTree;
+use mandate_core::StableSort;
 use mandate_core::hash::StableHash;
 use mandate_core::{ENGINE_VERSION, RngStreams, SimDate, SimRng, Stream};
 use mandate_sim::events::EventLog;
@@ -241,8 +243,8 @@ pub fn generate_world(
         })
         .collect();
     let mut sites = settle::choose_sites(rng, &scores, d.w, country_cells, d.municipalities);
-    let score_of: BTreeMap<usize, f64> = scores.iter().copied().collect();
-    sites.sort_by(|a, b| score_of[b].pcmp(&score_of[a]).then(a.cmp(b)));
+    let score_of: BTreeMap<usize, f64> = scores.iter().copied().collect_map();
+    sites.stable_sort_by(|a, b| score_of[b].pcmp(&score_of[a]).then(a.cmp(b)));
     let pops = settle::populations(rng, sites.len(), total_pop);
     let n_m = sites.len();
 
@@ -621,7 +623,7 @@ fn aggregate(
     let mean = |g: &Grid<f64>| cells.iter().map(|&i| g.data[i]).sum::<f64>() / n;
     let peak = |g: &Grid<f64>| {
         let mut v: Vec<f64> = cells.iter().map(|&i| g.data[i]).collect();
-        v.sort_by(|a, b| b.pcmp(a));
+        v.stable_sort_by(|a, b| b.pcmp(a));
         let top = (v.len() / 5).max(1);
         v.iter().take(top).sum::<f64>() / top as f64
     };

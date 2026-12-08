@@ -988,7 +988,9 @@ fn apportion(total: u64, weights: &[f64], origin: usize, shares: &mut [u64]) -> 
             shares[d] = 0;
         }
     }
-    // Largest fraction first; ties by position counted from the origin.
+    // Largest fraction first; ties by position counted from the origin. The
+    // standard sort, not `StableSort`: this runs about 80,000 times in a new
+    // game, where its speed is worth its size.
     fracs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     let left = total.saturating_sub(given) as usize;
     for (_, pos) in fracs.iter().cycle().take(left) {

@@ -19,6 +19,7 @@ use super::*;
 use crate::spine::{Causes, Link, Thread};
 use crate::world::{Jurisdiction, RegionId};
 use mandate_content::{ContentBundle, FiscalParams, Indicator, TreasuryAct};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// What another domain asks of a treasury (`Effect::Treasury`).
@@ -42,7 +43,7 @@ pub(super) fn culprits_of(fin: &FinanceState, m: u32) -> Vec<u32> {
         .map(|(id, a)| (a.annual_cost * (1.0 - a.borrow_share), *id))
         .filter(|(c, _)| *c > 0.0)
         .collect();
-    v.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+    v.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
     v.into_iter().take(CULPRITS).map(|x| x.1).collect()
 }
 

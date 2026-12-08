@@ -6,6 +6,7 @@ use crate::characters::{MemoryView, PersonRefView, person_ref};
 use crate::places::{LocationView, location_view};
 use crate::views::{DateView, EventView};
 use mandate_content::{ContentBundle, DilemmaCategory, EffectDef, Scope, VoteChoice};
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::characters::{self, MemoryKind};
 use mandate_sim::narrative::{
@@ -1149,7 +1150,7 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
 /// Pending decisions, soonest deadline first.
 pub fn pending_decisions(engine: &Engine) -> Vec<DecisionView> {
     let mut v: Vec<&Decision> = engine.state().narrative.pending().collect();
-    v.sort_by_key(|d| (d.deadline, d.id));
+    v.stable_sort_by_key(|d| (d.deadline, d.id));
     v.into_iter()
         .filter_map(|d| decision_view(engine, d))
         .collect()

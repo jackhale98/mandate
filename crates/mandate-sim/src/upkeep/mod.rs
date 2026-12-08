@@ -43,6 +43,7 @@ use crate::spine::{Cause, Causes, Link, Process};
 use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId};
 use mandate_content::faults::FaultDef;
 use mandate_content::{BudgetCategory, ContentBundle, ContentKey};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::{IdAllocator, SimDate, Stream};
 use serde::{Deserialize, Serialize};
@@ -329,7 +330,7 @@ fn fund_queues(u: &mut UpkeepState, r: &Reads<'_>, out: &mut Outs<'_>, m: Munici
     let content = r.content;
     let date = r.date;
     let mut lines: Vec<BudgetCategory> = content.upkeep.faults.iter().map(|d| d.pays).collect();
-    lines.sort();
+    lines.stable_sort();
     lines.dedup();
     for c in lines {
         let fund = monthly_fund(r, m, c);
@@ -353,9 +354,9 @@ fn fund_queues(u: &mut UpkeepState, r: &Reads<'_>, out: &mut Outs<'_>, m: Munici
                 .fault(&f.kind)
                 .map_or(f64::INFINITY, |d| repair_cost(r, d))
         };
-        waiting.sort_by_key(|f| queue_key(f, true));
+        waiting.stable_sort_by_key(|f| queue_key(f, true));
         let actual: Vec<(FaultId, f64)> = waiting.iter().map(|f| (f.id, cost(f))).collect();
-        waiting.sort_by_key(|f| queue_key(f, false));
+        waiting.stable_sort_by_key(|f| queue_key(f, false));
         let natural: Vec<(FaultId, f64)> = waiting.iter().map(|f| (f.id, cost(f))).collect();
         let now = paid(&actual, fund);
         let would = paid(&natural, fund);
@@ -642,6 +643,6 @@ pub fn ahead_in_queue(
         .filter(|x| x.open() && town(x.hood) == town(f.hood))
         .filter(|x| content.fault(&x.kind).map(|d| d.pays) == pays)
         .collect();
-    q.sort_by_key(|x| queue_key(x, true));
+    q.stable_sort_by_key(|x| queue_key(x, true));
     q.iter().take_while(|x| x.id != id).map(|x| x.id).collect()
 }

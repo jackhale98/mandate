@@ -33,6 +33,8 @@ use crate::world::{MunicipalityId, PlaceId};
 use mandate_content::{
     ContentBundle, ContentKey, Discoverer, Gravity, HiddenSpec, OutletScope, ScandalResponseKind,
 };
+use mandate_core::CollectBTree;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use mandate_core::{SimDate, Stream};
@@ -832,7 +834,7 @@ pub fn weekly(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         m.stories.drain(..drop);
     }
     // Hidden facts trimmed from the narrative no longer need remembering.
-    let live: BTreeSet<u32> = r.narrative().hidden.iter().map(|h| h.id).collect();
+    let live: BTreeSet<u32> = r.narrative().hidden.iter().map(|h| h.id).collect_set();
     m.discovered.retain(|id| live.contains(id));
 }
 
@@ -1344,7 +1346,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let o = &m.outlets[oi];
         let mut cands = candidates(m, o, r, week_start, &news, &scenes);
         cands.retain(|c| c.score >= content.media.coverage.min_score);
-        cands.sort_by(|a, b| {
+        cands.stable_sort_by(|a, b| {
             b.score
                 .pcmp(&a.score)
                 .then(source_order(&a.source).cmp(&source_order(&b.source)))

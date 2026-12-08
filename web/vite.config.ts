@@ -50,10 +50,11 @@ export default defineConfig({
         // 10.35 MB (2.55 MB gzipped) when it was merged on 2026-12-01, the features of the five days
         // between (the pack's text alone grew 292 KB) shipping with it, so the budget went from 9.25 to
         // 10.25 MiB; 9.61 MB (2.61 MB gzipped) the same day with the content pack stored deflated, so
-        // 9.5 MiB; 9.96 MB on 2026-12-07 (arcs batch 4, industries 2, "Why?" left), so 9.75 MiB until
-        // the size pass before the tester checkpoint. The CI wasm job fails above the same budget (docs/development/TEST_STRATEGY.md,
-        // "Engine download size"). Raise both together, and only with a reason.
-        maximumFileSizeToCacheInBytes: 9.75 * 1024 * 1024,
+        // 9.5 MiB; 9.88 MB after a week of features (2026-12-07), then 9.28 MB (2.58 MB gzipped) with
+        // sorts and ordered-map building compiled once. The CI wasm job fails above the same budget
+        // (docs/development/TEST_STRATEGY.md, "Engine download size"). Raise both together, and only
+        // with a reason.
+        maximumFileSizeToCacheInBytes: 9.5 * 1024 * 1024,
         clientsClaim: true, // the first install takes control at once (offline readiness); later updates still wait for the prompt
         navigateFallback: `${base}index.html`,
         // Prototype pages published beside the app (DEC-050) are never served the

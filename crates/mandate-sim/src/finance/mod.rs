@@ -9,6 +9,7 @@ use crate::scheduler::{Outs, Reads};
 use crate::spine::{Cause, Process};
 use crate::world::{MunicipalityId, World};
 use mandate_content::EconomyParams;
+use mandate_core::CollectBTree;
 use mandate_core::Money;
 use serde::{Deserialize, Serialize};
 
@@ -571,7 +572,7 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
         .iter()
         .filter(|p| p.active())
         .map(|p| p.id.0)
-        .collect();
+        .collect_set();
     fin.appropriations.retain(|id, _| active.contains(id));
     // Income from family bills' `revenue` mechanisms, by town (DEC-092).
     let mut income: Vec<(usize, f64)> = Vec::new();
@@ -866,7 +867,7 @@ pub fn new_budget_year(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>
     }
     let programme_cost_by_idx: std::collections::BTreeMap<usize, f64> = (0..fin.local.len())
         .map(|m| (m, fin.programmes_cost(m as u32)))
-        .collect();
+        .collect_map();
     // The programmes that take the money, costliest first (DEC-115: "Why?"
     // on a cut, a rate rise or new borrowing names them).
     let culprits: Vec<Vec<u32>> = (0..fin.local.len())

@@ -25,6 +25,7 @@
 //! Pure: no draws, ties broken by cell index, so a seed always gives the
 //! same exposure.
 
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::environment::HoodExposure;
 use mandate_sim::environment::exposure::per_mille;
@@ -122,7 +123,7 @@ fn town(world: &World, m: usize, owned: &[usize], t: &TerrainData) -> Vec<(usize
         _ => 3,
     };
     let mut sorted: Vec<usize> = owned.to_vec();
-    sorted.sort_by_key(|&i| (dist(i), i));
+    sorted.stable_sort_by_key(|&i| (dist(i), i));
     let within = |lo: i64, hi: i64| -> Vec<usize> {
         sorted
             .iter()

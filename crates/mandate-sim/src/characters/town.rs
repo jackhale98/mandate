@@ -12,6 +12,7 @@ use crate::scheduler::Reads;
 use crate::world::{Jurisdiction, MunicipalityId, World};
 use mandate_content::{ConstitutionDef, ContentKey, SectorDriver};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use serde::{Deserialize, Serialize};
 
@@ -337,7 +338,7 @@ pub fn rival(
             .iter()
             .filter(|c| not_me(&c.politician))
             .collect();
-        cands.sort_by(|a, b| b.share.pcmp(&a.share));
+        cands.stable_sort_by(|a, b| b.share.pcmp(&a.share));
         if let Some(c) = cands.first() {
             return char_of(c.politician);
         }

@@ -13,6 +13,7 @@ use mandate_content::{
     BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, DecisionRule, HazardKey,
     LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, StageDef, TierKey,
 };
+use mandate_core::CollectBTree;
 use mandate_core::math::{clamp, sigmoid};
 use mandate_core::{IdAllocator, SimDate, Stream, define_id};
 use serde::{Deserialize, Serialize};
@@ -1229,7 +1230,7 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             })
         })
         .map(|p| p.jurisdiction)
-        .collect::<std::collections::BTreeSet<u32>>()
+        .collect_set()
         .into_iter()
         .filter_map(|m| {
             let e = econ.munis.get(m as usize)?;

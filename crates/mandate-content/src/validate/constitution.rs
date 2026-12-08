@@ -1,6 +1,7 @@
 //! Constitutions (DEC-017, DEC-098): procedures, posts, careers and nomination gates.
 
 use super::*;
+use mandate_core::StableSort;
 
 /// A constitution's posts and career (DEC-017, DEC-098): ids and role words
 /// are unique, every tier has the engine's procedures, only implemented
@@ -251,7 +252,7 @@ pub(super) fn validate_posts(
         err(issues, "the career summit must be elected".into());
     }
     let mut tiers: Vec<TierKey> = c.tiers.iter().map(|t| t.tier).collect();
-    tiers.sort();
+    tiers.stable_sort();
     for tk in tiers.iter().filter(|t| **t < summit_tier) {
         if !c.tier(*tk).is_some_and(|t| t.posts().any(reachable)) {
             err(

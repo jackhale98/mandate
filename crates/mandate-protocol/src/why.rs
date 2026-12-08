@@ -27,6 +27,7 @@
 //!   them.
 
 use crate::{DateView, EventView, PersonRefView};
+use mandate_core::CollectBTree;
 use mandate_sim::Engine;
 use mandate_sim::events::{DomainEvent, EventId, EventKind, EventLog};
 use mandate_sim::spine::{Cause, Link, Process, Thread, kind_key};
@@ -417,7 +418,7 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
             let id = shown.0;
             // Whom a public result names is named as its actor too.
             let named: BTreeSet<&str> = if public_result(&e.kind) {
-                args.values().map(String::as_str).collect()
+                args.values().map(String::as_str).collect_set()
             } else {
                 BTreeSet::new()
             };

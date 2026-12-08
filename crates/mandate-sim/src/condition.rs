@@ -31,6 +31,7 @@ use mandate_content::condition::{CondTier, Phase, Worry};
 use mandate_content::conversation::{ConcernOf, HoodOf};
 use mandate_content::routines::DayPart;
 use mandate_content::{Condition, HeardSubject, LawStatus, WaterFeature};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -400,7 +401,7 @@ pub fn costly_bill(v: &View<'_>, p: CharacterId, taken_up: bool) -> Option<(u32,
             theirs.push((b.id.0, -((want * 1e6).round() as i64)));
         }
     }
-    theirs.sort_by_key(|&(id, want)| (want, id));
+    theirs.stable_sort_by_key(|&(id, want)| (want, id));
     theirs
         .into_iter()
         .find_map(|(bill, _)| bind_of(v, bill).map(|bind| (bill, bind)))

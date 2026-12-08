@@ -13,6 +13,7 @@ use mandate_content::{
     BillSponsor, Cast, Condition, ContentBundle, PartyRel, Power, RoleDef, TrackKey,
 };
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// Read-only access for casting and conditions. `pol` is passed separately
@@ -321,7 +322,7 @@ pub fn candidates(
         }
         Cast::Occupation { occupations } => {
             let mut ids = v.named_in_town(occupations);
-            ids.sort_by_key(|id| occupation_rank(v, *id, occupations));
+            ids.stable_sort_by_key(|id| occupation_rank(v, *id, occupations));
             ids.into_iter().map(person).collect()
         }
         Cast::Colleague { party } => {
@@ -357,7 +358,7 @@ pub fn candidates(
                     None => v2.push((f.count as u32, f.since, f.creditor)),
                 }
             }
-            v2.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+            v2.stable_sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
             v2.into_iter().map(|x| person(x.2)).collect()
         }
         Cast::Bill {
@@ -398,7 +399,7 @@ pub fn candidates(
                             })
                     })
                     .collect();
-            bills.sort_by_key(|p| (p.next_stage_on, p.id.0));
+            bills.stable_sort_by_key(|p| (p.next_stage_on, p.id.0));
             bills
                 .into_iter()
                 .map(|p| Actor::Policy { id: p.id.0 })
@@ -433,7 +434,7 @@ pub fn candidates(
                     ((gov * 1e6) as i64, h)
                 })
                 .collect();
-            hoods.sort();
+            hoods.stable_sort();
             hoods
                 .into_iter()
                 .map(|(_, h)| Actor::Neighborhood { id: h as u32 })
@@ -458,7 +459,7 @@ pub fn candidates(
                     })
                     .collect();
             // Being built first, then the newest.
-            laws.sort_by_key(|p| {
+            laws.stable_sort_by_key(|p| {
                 (
                     (p.progress >= 1.0) as u8,
                     std::cmp::Reverse(p.enacted_on),
@@ -484,7 +485,7 @@ pub fn candidates(
                     (o, p.character)
                 })
                 .collect();
-            xs.sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+            xs.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
             xs.into_iter().map(|(_, c)| person(c)).collect()
         }
     }

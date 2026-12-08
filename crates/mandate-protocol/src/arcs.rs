@@ -34,7 +34,9 @@ use crate::views::{DateView, EventView, event_view};
 use mandate_content::Condition;
 use mandate_content::arcs::{ArcBeat, ArcDef, BeatKind};
 use mandate_content::visits::VisitTime;
+use mandate_core::CollectBTree;
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::arcs::beats::{self, BeatAction};
 use mandate_sim::arcs::{ArcActor, ArcCastEntry, ArcId, ArcRun, BeatRef, cast};
@@ -353,7 +355,7 @@ pub(crate) fn text_args(
     facts: Vec<(String, String)>,
 ) -> BTreeMap<String, String> {
     let st = engine.state();
-    let mut args: BTreeMap<String, String> = facts.into_iter().collect();
+    let mut args: BTreeMap<String, String> = facts.into_iter().collect_map();
     args.insert("place".into(), cast::jurisdiction_name(&st.world, at));
     for (role, name) in cast::names(&st.politics, &st.world, c) {
         args.insert(role, name);
@@ -666,7 +668,7 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
         let day = v.due.as_ref().map_or(u32::MAX, |d| d.day_number);
         out.push((day, i, v));
     }
-    out.sort_by_key(|a| (a.0, a.1));
+    out.stable_sort_by_key(|a| (a.0, a.1));
     out.into_iter().map(|x| x.2).collect()
 }
 
@@ -880,7 +882,7 @@ pub fn arc_summaries(engine: &Engine) -> Vec<ArcSummaryView> {
             },
         ));
     }
-    out.sort_by_key(|a| (a.0, a.1));
+    out.stable_sort_by_key(|a| (a.0, a.1));
     out.into_iter().map(|x| x.2).collect()
 }
 

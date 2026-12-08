@@ -26,6 +26,7 @@ use mandate_content::asks::{
     StatementDef, interpolate,
 };
 use mandate_content::{Cast, RoleDef};
+use mandate_core::StableSort;
 use mandate_core::{SimDate, Stream};
 
 /// One castable offer.
@@ -606,7 +607,7 @@ fn needs_for(
                     .filter(|p| p.municipality == pl.home() && p.is_open())
                     .filter(|p| kinds.iter().any(|k| k == p.kind.key()))
                     .collect();
-                places.sort_by_key(|p| (Some(p.neighborhood) != near, p.id));
+                places.stable_sort_by_key(|p| (Some(p.neighborhood) != near, p.id));
                 Need::Visit {
                     place: places.first()?.id,
                 }

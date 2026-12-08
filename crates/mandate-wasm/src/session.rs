@@ -2,6 +2,7 @@
 //! testable natively). Owns the single authoritative engine (OVERVIEW §1).
 
 use mandate_content::ContentBundle;
+use mandate_core::CollectBTree;
 use mandate_protocol::*;
 use mandate_save::runlog::{ReplayOutcome, replay};
 use mandate_save::{DraftLog, NewGameSetup, RunLog, RunMode, SaveRequest};
@@ -1025,12 +1026,12 @@ pub fn read_save_meta(bytes: &[u8]) -> Result<SaveMetaDto, String> {
 }
 
 fn params(v: Vec<ParamValue>) -> std::collections::BTreeMap<String, f64> {
-    v.into_iter().map(|p| (p.id, p.value)).collect()
+    v.into_iter().map(|p| (p.id, p.value)).collect_map()
 }
 
 /// A family draft's choices, axis → option.
 fn choice_map(v: Vec<ChoiceValue>) -> std::collections::BTreeMap<String, String> {
-    v.into_iter().map(|c| (c.axis, c.option)).collect()
+    v.into_iter().map(|c| (c.axis, c.option)).collect_map()
 }
 
 /// Protocol DTO → simulation command (the protocol never exposes lab commands).

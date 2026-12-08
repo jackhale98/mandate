@@ -22,6 +22,7 @@ use crate::state::State;
 use crate::world::{ConstituencyId, MunicipalityId, NeighborhoodId, PlaceId};
 use mandate_content::knowledge::{GrantDef, GrantSubject};
 use mandate_content::{ContentBundle, ContentKey, TierKey};
+use mandate_core::StableSort;
 use mandate_core::{SimDate, define_id};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -1282,7 +1283,7 @@ impl<'a> Knowing<'a> {
                         })
                         .map(|(s, _)| s.clone()),
                 );
-                v.sort();
+                v.stable_sort();
                 v
             }
             _ => on_table.collect(),

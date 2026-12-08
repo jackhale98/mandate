@@ -17,6 +17,7 @@ use crate::politics::PoliticsState;
 use crate::scheduler::Reads;
 use mandate_content::{ContentBundle, ContentKey, GoalDef, GoalDrive};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use serde::{Deserialize, Serialize};
 
 /// A goal someone holds (or held: `until`).
@@ -91,7 +92,7 @@ pub fn holders(v: &View<'_>, g: &GoalDef) -> Vec<CharacterId> {
             }
         }
     }
-    out.sort();
+    out.stable_sort();
     out.dedup();
     out
 }

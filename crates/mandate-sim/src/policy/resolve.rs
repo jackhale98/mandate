@@ -8,6 +8,7 @@ use crate::policy::families::{Bound, FamilyInstance};
 use crate::policy::{PolicyInstance, PolicyState};
 use mandate_content::policy_family::{FamilyOptionDef, PolicyFamilyDef, slot_ref};
 use mandate_content::{ContentBundle, CostDef, HazardRef, MechanismDef, ParamDef, PolicyTemplate};
+use mandate_core::CollectBTree;
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::ops::Deref;
@@ -61,7 +62,7 @@ pub fn resolve<'a>(
         Some(d) => {
             let f = content.family(&p.template)?;
             let inst = st.families.get(d.instance);
-            let choices: BTreeMap<String, String> = d.choices.iter().cloned().collect();
+            let choices: BTreeMap<String, String> = d.choices.iter().cloned().collect_map();
             compose(content, f, inst, &choices)
         }
     }

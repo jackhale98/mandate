@@ -25,6 +25,7 @@ use crate::knowledge::{Gate, KnowledgeLevelDto, SeenView, last_seen, usually_see
 use crate::notebook::Notes;
 use crate::places::RouteView;
 use crate::pocket::{NowKind, NowReasonView, OrderKey, TextView, order_key, route_to};
+use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::characters::{self, CharacterId};
 use mandate_sim::player::knowledge::{Level, Subject};
@@ -265,7 +266,7 @@ pub fn people_view(engine: &Engine) -> Option<PeopleView> {
             },
         ));
     }
-    rows.sort_by_key(|a| (a.2.group, a.0, a.1));
+    rows.stable_sort_by_key(|a| (a.2.group, a.0, a.1));
     let mut groups: Vec<PeopleGroupView> = Vec::new();
     let mut out = Vec::with_capacity(rows.len());
     for (_, _, mut row) in rows {

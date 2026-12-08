@@ -47,6 +47,7 @@ use crate::politics::{Politician, PoliticianId, PoliticsState};
 use crate::population::PopulationState;
 use crate::world::{PlaceId, World};
 use mandate_content::{CharacterParams, ContentBundle, ContentKey, TraitDef};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{IdAllocator, SimDate, SimRng, Stream, define_id};
@@ -749,7 +750,7 @@ fn set_bond(e: &mut Relationship, bond: Bond, on: bool) {
     let has = e.bonds.contains(&bond);
     if on && !has {
         e.bonds.push(bond);
-        e.bonds.sort();
+        e.bonds.stable_sort();
     } else if !on && has {
         e.bonds.retain(|b| *b != bond);
     }
@@ -883,7 +884,7 @@ pub fn called_on(pol: &PoliticsState, debtor: CharacterId, bill: u32) -> Vec<Cha
         .filter(|f| f.debtor == debtor && f.called == Some(bill))
         .map(|f| f.creditor)
         .collect();
-    out.sort();
+    out.stable_sort();
     out.dedup();
     out
 }
@@ -1006,7 +1007,7 @@ pub fn salient_memories(
         .iter()
         .filter(|m| about.is_none_or(|a| m.actor == a))
         .collect();
-    v.sort_by(|a, b| {
+    v.stable_sort_by(|a, b| {
         b.salience(on)
             .pcmp(&a.salience(on))
             .then(b.date.cmp(&a.date))

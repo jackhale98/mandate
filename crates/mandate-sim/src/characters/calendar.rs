@@ -37,6 +37,7 @@ use mandate_content::calendar::{CalendarCadence, CalendarEventDef, CalendarExpec
 use mandate_content::routines::RoutineDay;
 use mandate_content::{ContentBundle, StageDef};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 
 /// Keyed-RNG tags (DEC-041), beside `routines::KEY_*`.
 pub(crate) const KEY_DAY: u64 = 0xC4A9;
@@ -288,7 +289,7 @@ fn occasion_dates(seed: u64, at: Jurisdiction, def: &CalendarEventDef, span: Spa
         .map(|d| on_weekday(d, def.weekday))
         .filter(|d| span.contains(*d))
         .collect();
-    v.sort();
+    v.stable_sort();
     v.dedup();
     v
 }
@@ -371,7 +372,7 @@ pub fn plan(
             occasions.push((*i, *def, *v, *d, exp));
         }
     }
-    occasions.sort_by(|a, b| {
+    occasions.stable_sort_by(|a, b| {
         b.4.cmp(&a.4)
             .then(b.1.crowd.cmp(&a.1.crowd))
             .then(a.0.cmp(&b.0))
@@ -459,7 +460,7 @@ pub fn plan(
         h.expected = true;
     }
     // In the day's order, then the reported ones by date.
-    out.sort_by_key(|h| (h.part.is_none(), h.part.map(|p| p.index()), h.on, h.event));
+    out.stable_sort_by_key(|h| (h.part.is_none(), h.part.map(|p| p.index()), h.on, h.event));
     (day, out)
 }
 

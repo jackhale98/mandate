@@ -33,6 +33,7 @@ use crate::state::State;
 use crate::world::NeighborhoodId;
 use mandate_content::{ContentBundle, ContentKey, HouseholdParams};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::clamp;
 use serde::{Deserialize, Serialize};
@@ -618,7 +619,7 @@ pub fn engine_doors(state: &State, content: &ContentBundle, hood: NeighborhoodId
     };
     let mut order: Vec<u16> = (0..n).map(|k| ((start + k) % n) as u16).collect();
     // Stable: the rotation's order within each group.
-    order.sort_by_key(|d| called(*d));
+    order.stable_sort_by_key(|d| called(*d));
     order.truncate(p.street_doors as usize);
     order
 }
