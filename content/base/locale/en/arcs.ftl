@@ -1450,3 +1450,69 @@ dilemma-layoffs-answer-employers = Spend a day with the employers who are still 
 dilemma-layoffs-answer-employers-after = You spent a day with the employers who are still hiring. A few names came off { $steward }'s list.
 dilemma-layoffs-answer-wait = Wait for the orders to come back
 dilemma-layoffs-answer-wait-after = You said the orders would come back in time. { $steward } did not argue, and did not thank you.
+
+## The rival's scheme (arc.rival_scheme, E4): between campaigns, the rival
+## works against the player in the body. `$rival`; `$ally` (optional,
+## `$ally_cast`), a member of the player's party. The `-move-` lines are the
+## rival's next move as the arc sheet shows it once the player knows their
+## plans.
+arc-rival-scheme = what { $rival } is planning
+arc-rival-scheme-watching = { $rival } is watching for an opening.
+arc-rival-scheme-against = { $rival } is working on members against your bill.
+arc-rival-scheme-courting = { $rival } is working on people who usually side with you.
+arc-rival-scheme-bid = { $rival } has made a move of their own: a bill, or a deal behind closed doors.
+arc-rival-scheme-move-against = { $rival } will work on members against your bill.
+arc-rival-scheme-move-courting = { $rival } will go after people who usually side with you.
+arc-rival-scheme-move-bid = { $rival } will make a move of their own: a bill, or a deal behind closed doors.
+arc-rival-scheme-overtaken = The campaign has begun, and { $rival } is fighting in the open now.
+arc-rival-scheme-dropped = Whatever { $rival } was planning came to nothing.
+arc-rival-scheme-called-out = You told { $rival } you knew what they were doing, and they backed off.
+arc-rival-scheme-held = { $ally_cast ->
+        [yes] { $ally } stayed with you, and { $rival } got nowhere with them.
+       *[no] Your side held, and { $rival } got nowhere.
+    }
+arc-rival-scheme-outflanked = { $rival }'s move stood, and you did nothing about it.
+talk-arc-rival-scheme-ask = Ask { $ally } what { $rival } is up to
+talk-arc-rival-scheme-ask-say = "Is { $rival } working on something? You sit near them."
+talk-arc-rival-scheme-ask-yes = "They are. They're going round the members, one at a time. I'll tell you who."
+talk-arc-rival-scheme-ask-no = "Something, maybe. I don't know what."
+talk-arc-rival-scheme-confront = Tell { $rival } you know what they are doing
+talk-arc-rival-scheme-confront-say = "I know who you've been talking to, and what about. So does everyone else, soon."
+talk-arc-rival-scheme-confront-reply = "I don't know what you've heard. But fine. Message received."
+talk-arc-rival-scheme-hold = Ask { $ally } to stay with you
+talk-arc-rival-scheme-hold-say = "{ $rival } will come to you next. I need you with me on this."
+talk-arc-rival-scheme-hold-yes = "You have me. They can ask all they like."
+talk-arc-rival-scheme-hold-no = "I'll vote how I see it. Not how you or they want."
+
+## The broker's scheme (arc.broker_scheme, E4): the power broker gathers
+## favours and leans on the town. `$broker`; `$ally` (optional,
+## `$ally_cast`), a member of the player's party; `$reporter` (optional,
+## `$reporter_cast`).
+arc-broker-scheme = what { $broker } is up to
+arc-broker-scheme-dealing = { $broker } is dealing quietly, as always.
+arc-broker-scheme-favours = Members have been going to { $broker } to make deals, and now they owe favours.
+arc-broker-scheme-pressure = { $broker } is leaning on the town: money behind a candidate, or a story put about.
+arc-broker-scheme-move-favours = Members will go to { $broker } to make deals, and come away owing favours.
+arc-broker-scheme-move-pressure = { $broker } will lean on the town: money behind a candidate, or a story put about.
+arc-broker-scheme-dropped = Whatever { $broker } was arranging came to nothing.
+arc-broker-scheme-kept = { $ally_cast ->
+        [yes] { $ally } kept away from { $broker }.
+       *[no] Your side kept away from { $broker }.
+    }
+arc-broker-scheme-tipped = { $reporter_cast ->
+        [yes] { $reporter } has what you know about { $broker }.
+       *[no] The paper has what you know about { $broker }.
+    }
+arc-broker-scheme-settled = { $broker } got their way, as they usually do.
+talk-arc-broker-scheme-ask = Ask { $ally } who has been to see { $broker }
+talk-arc-broker-scheme-ask-say = "Who has been to see { $broker } lately, and what did they get?"
+talk-arc-broker-scheme-ask-yes = "More of them than you'd think. I'll give you the names."
+talk-arc-broker-scheme-ask-no = "People go to see them. People always have."
+talk-arc-broker-scheme-keep = Ask { $ally } to keep away from { $broker }
+talk-arc-broker-scheme-keep-say = "Whatever { $broker } offers you, it costs more later. Stay out of it."
+talk-arc-broker-scheme-keep-yes = "I wasn't going to go. Now I certainly won't."
+talk-arc-broker-scheme-keep-no = "I'll talk to who I like."
+talk-arc-broker-scheme-tip = Tell { $reporter } what { $broker } has been doing
+talk-arc-broker-scheme-tip-say = "You'll want to look at who { $broker } has been paying, and who owes them."
+talk-arc-broker-scheme-tip-yes = "Give me the names. I'll see what holds up."
+talk-arc-broker-scheme-tip-no = "I'd need more than that before I'd go near { $broker }."

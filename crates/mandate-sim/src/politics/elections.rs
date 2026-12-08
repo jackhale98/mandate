@@ -14,6 +14,7 @@ use super::{
     INSTANTIATED_TIERS, PoliticianId, PoliticsState, Post, Role, body_members_at, holder_of,
     mean_attitudes, members_of, new_politician,
 };
+use mandate_content::condition::NpcDeedKind;
 use crate::events::EventKind;
 use crate::population::{Cohort, PopulationState};
 use crate::scheduler::{Outs, Reads};
@@ -1193,6 +1194,7 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let params = &r.content.politics.campaign;
     let pop = r.population();
     let player = r.player.map(|p| p.politician);
+    let focus = r.player.map(|p| p.focus()).unwrap_or_default();
     for ri in 0..st.elections.races.len() {
         let Some((broker, ci)) = backed(st, r.world, pop, r.content, &st.elections.races[ri])
         else {
@@ -1223,6 +1225,16 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             }
         }
         let who = c.politician;
+        let (opened, at) = (race.opened, race.seat.at());
+        // The broker's backing, logged once a race (the deeds log, E4).
+        if let Some(w) = st.get(who).map(|p| p.character)
+            && !super::deeds::since(st, opened).iter().any(|d| {
+                d.by == broker && d.deed == NpcDeedKind::Endorse && d.person == Some(w)
+            })
+        {
+            let d = super::deeds::NpcDeed::new(r.date, broker, NpcDeedKind::Endorse, at).person(w);
+            super::deeds::record(st, &focus, d);
+        }
         give(st, out, player, who, k.back_money, Cause::Actor(broker));
     }
     // Open opposition (DEC-096 §3): money behind the strongest opponent of
@@ -1274,6 +1286,21 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 },
                 cause,
             );
+            // Money behind a candidate, against another (the deeds log, E4).
+            if let (Some(f), Some(a)) = (
+                st.get(funded).map(|p| p.character),
+                st.get(against).map(|p| p.character),
+            ) {
+                let d = super::deeds::NpcDeed::new(
+                    r.date,
+                    broker,
+                    NpcDeedKind::Fund,
+                    at,
+                )
+                .person(f)
+                .against(a);
+                super::deeds::record(st, &focus, d);
+            }
             // Funding is on the record: the one worked against knows.
             if Some(against) != player
                 && let Some(h) = st.get(against).map(|p| p.character)

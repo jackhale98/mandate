@@ -411,20 +411,29 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
                 push(ev.date, LegacyKind::Imprisoned { years: *years })
             }
             EventKind::PlayerReleased => push(ev.date, LegacyKind::Released),
+            // An ending in a hidden stage (a scheme that came to nothing
+            // out of sight, E4) is not the player's record.
             EventKind::ArcEnded {
                 arc,
                 template,
                 exit,
                 at,
                 ..
-            } if focus.contains(at) => push(
+            } if focus.contains(at)
+                && !content
+                    .arc(template)
+                    .and_then(|d| d.stage(exit))
+                    .is_some_and(|s| s.hidden) =>
+            {
+                push(
                 ev.date,
                 LegacyKind::ArcEnded {
                     arc: *arc,
                     template: template.clone(),
                     exit: exit.clone(),
                 },
-            ),
+            )
+            }
             // Campaign promises (an ask's to a person is remembered by them,
             // below).
             EventKind::AskResolved {

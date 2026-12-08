@@ -134,6 +134,9 @@ pub struct StorylineView {
     /// The title's arguments: every stage's, a later stage's over an
     /// earlier one's (each stage line renders with its own `args`).
     pub args: BTreeMap<String, String>,
+    /// A scheme's next move, from `known` of the schemer's plans (E4;
+    /// ENGAGEMENT §4.5).
+    pub next: Option<crate::arcs::ArcNextMoveView>,
 }
 
 /// The story so far: chapter and tension, the arcs, and what happened.
@@ -1322,33 +1325,41 @@ pub(crate) fn recorded_event(engine: &Engine, f: &mandate_sim::narrative::Fact) 
 /// the runs in progress, then the last that ended, each with the stages
 /// it reached as the event log holds them (a stage's story so far, an
 /// exit's how it ended), with the facts as they were.
+///
+/// Gated as the arc view is (DEC-091; E4): a run the player does not know
+/// at `known` is not listed (its lead is the notebook's), an ending in a
+/// hidden stage neither, and a hidden stage's line only at `detailed`. A
+/// scheme's next move is listed from `known` of the schemer's plans.
 fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
     use mandate_sim::events::EventKind;
+    use mandate_sim::player::knowledge::Level;
     let st = engine.state();
     let content = engine.content();
-    let live = st
-        .arcs
-        .runs
-        .iter()
-        .rev()
-        .map(|r| (r.id, &r.template, None::<&str>));
-    let ended = st
-        .arcs
-        .past
-        .iter()
-        .rev()
-        .map(|p| (p.id, &p.template, Some(p.exit.as_str())));
+    let live = st.arcs.runs.iter().rev().map(|r| {
+        let level = content
+            .arc(&r.template)
+            .map_or(Level::Unknown, |d| crate::arcs::arc_level(engine, r, d));
+        (r.id, &r.template, None::<&str>, level, Some(r))
+    });
+    let ended = st.arcs.past.iter().rev().map(|p| {
+        let level = content
+            .arc(&p.template)
+            .map_or(Level::Unknown, |d| crate::arcs::past_level(engine, p, d));
+        (p.id, &p.template, Some(p.exit.as_str()), level, None)
+    });
     live.chain(ended)
         .take(12)
-        .filter_map(|(id, template, exit)| {
+        .filter(|x| x.3 >= Level::Known)
+        .filter_map(|(id, template, exit, level, run)| {
             let def = content.arc(template)?;
+            let shown = |stage: &str| level >= Level::Detailed || def.stage(stage).is_none_or(|s| !s.hidden);
             let stages: Vec<EventView> = st
                 .events
                 .iter()
-                .filter(|e| {
-                    matches!(&e.kind,
-                        EventKind::ArcStage { arc, .. } | EventKind::ArcEnded { arc, .. }
-                            if *arc == id.0)
+                .filter(|e| match &e.kind {
+                    EventKind::ArcStage { arc, stage, .. } => *arc == id.0 && shown(stage),
+                    EventKind::ArcEnded { arc, .. } => *arc == id.0,
+                    _ => false,
                 })
                 .map(|e| {
                     let mut v = crate::views::event_view(e, engine);
@@ -1376,6 +1387,7 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
                     .into()
                 }),
                 args,
+                next: run.and_then(|r| crate::arcs::next_move_view(engine, r, def)),
             })
         })
         .collect()

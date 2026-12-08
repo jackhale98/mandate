@@ -4,6 +4,7 @@ import type { ArcCastView } from "./ArcCastView";
 import type { ArcClockView } from "./ArcClockView";
 import type { ArcEndView } from "./ArcEndView";
 import type { ArcLeadView } from "./ArcLeadView";
+import type { ArcNextMoveView } from "./ArcNextMoveView";
 import type { ArcStageView } from "./ArcStageView";
 import type { ArcTurnView } from "./ArcTurnView";
 import type { DateView } from "./DateView";
@@ -50,4 +51,9 @@ headline: EventView | null,
 /**
  * Once it has ended.
  */
-ended: ArcEndView | null, };
+ended: ArcEndView | null, 
+/**
+ * A scheme's next move, from `known` of the schemer's plans (E4);
+ * none below it, and none for an arc that tells no scheme.
+ */
+next: ArcNextMoveView | null, };

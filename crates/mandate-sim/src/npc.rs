@@ -16,7 +16,9 @@ use crate::politics::elections::{self, Seat};
 use crate::politics::{PoliticianId, alignment};
 use crate::spine::{Causes, Link};
 use crate::state::State;
-use crate::world::{MunicipalityId, Tier};
+use crate::politics::deeds::NpcDeed;
+use crate::world::{Jurisdiction, MunicipalityId, Tier};
+use mandate_content::condition::NpcDeedKind;
 use mandate_content::{AiAction, AiInput, ContentBundle, Curve, Power, TierKey};
 use mandate_core::CollectBTree;
 use mandate_core::StableSort;
@@ -841,6 +843,24 @@ pub fn tempt(state: &mut State, content: &ContentBundle, id: PoliticianId, scale
     crate::media::hide(state, content, &def.hidden, id, actors, cause);
 }
 
+/// Log what an NPC politician did (E4: the NPC deeds log, which keeps the
+/// player's focus only), where it was done: `at`, else where they sit.
+fn deed(
+    state: &mut State,
+    id: PoliticianId,
+    kind: NpcDeedKind,
+    at: Option<Jurisdiction>,
+    fill: impl FnOnce(NpcDeed) -> NpcDeed,
+) {
+    let Some(p) = state.politics.get(id) else {
+        return;
+    };
+    let at = at.unwrap_or_else(|| Jurisdiction::town(MunicipalityId(p.municipality())));
+    let d = fill(NpcDeed::new(state.calendar.date, p.character, kind, at));
+    let focus = state.focus();
+    crate::politics::deeds::record(&mut state.politics, &focus, d);
+}
+
 fn act(
     state: &mut State,
     content: &ContentBundle,
@@ -952,6 +972,15 @@ fn act(
             };
             let (success, gain) = crate::actions::lobbying::roll(rng, &pitch);
             *state.politics.sway.entry((target.0, bill)).or_default() += (gain * dir) as f32;
+            // Done, whether it worked or not (the deeds log, E4).
+            if let Some(t) = state.politics.get(target).map(|p| p.character) {
+                let kind = if dir > 0.0 {
+                    NpcDeedKind::LobbyFor
+                } else {
+                    NpcDeedKind::LobbyAgainst
+                };
+                deed(state, id, kind, None, |d| d.policy(bill).person(t));
+            }
             // The colleague remembers being worked on (DEC-031).
             if let (Some(h), Some(a)) = (
                 state.politics.get(target).map(|p| p.character),
@@ -1042,6 +1071,7 @@ fn act(
                 family: None,
                 estimate: None,
             });
+            deed(state, id, NpcDeedKind::File, None, |d| d.policy(pid.0));
         }
         AiAction::Broker => {
             if let Some(o) = x.broker {
@@ -1049,8 +1079,33 @@ fn act(
                     .politics
                     .get(id)
                     .map(|p| crate::world::Jurisdiction::town(MunicipalityId(p.municipality())));
-                if let Some(at) = at {
-                    crate::actions::broker::npc_take(state, content, id, at, o);
+                if let Some(at) = at
+                    && crate::actions::broker::npc_take(state, content, id, at, o)
+                    && let Some(b) = crate::characters::town::broker_of(
+                        &state.politics,
+                        &state.world,
+                        &state.population,
+                        at,
+                    )
+                {
+                    // Gone to the broker to deal, or a stand against them
+                    // (the deeds log, E4).
+                    use crate::actions::broker::Opening;
+                    match o {
+                        Opening::Lobby { policy } => {
+                            deed(state, id, NpcDeedKind::TalkTo, Some(at), |d| {
+                                d.person(b).policy(policy)
+                            })
+                        }
+                        Opening::Favour => {
+                            deed(state, id, NpcDeedKind::TalkTo, Some(at), |d| d.person(b))
+                        }
+                        Opening::Oppose | Opening::Expose => {
+                            deed(state, id, NpcDeedKind::Statement, Some(at), |d| {
+                                d.against(b)
+                            })
+                        }
+                    }
                 }
             }
         }
@@ -1113,12 +1168,14 @@ fn propose_family(
         },
         cause,
     );
+    let at = state.policy.get(pid).map(|b| b.at());
     if let Some(b) = state.policy.get_mut(pid) {
         b.next_stage_on = Some(date.add_days(days as u32));
         b.introduced_on = Some(date);
         b.awareness = content.actions.introduce.awareness as f32;
         b.cause = Some(ev);
     }
+    deed(state, id, NpcDeedKind::File, at, |d| d.policy(pid.0));
 }
 
 /// Money, not time: candidates with funds buy ads (up to the same per-turn

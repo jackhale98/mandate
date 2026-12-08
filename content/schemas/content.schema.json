@@ -1210,6 +1210,17 @@
           },
           "type": "array"
         },
+        "scheme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SchemeDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An NPC's scheme (E4; ENGAGEMENT §4.5, DEC-033 B): its stages\nadvance on what the schemer really does (`npc_did` edges), it runs\nbeside the places for arcs (`director.arcs_active`), whatever the\nplayer knows, and the player sees it as far as they know the\nschemer's plans (the ledger subject it names): below `known`, a lead;\nfrom `known`, the stage and the schemer's next move."
+        },
         "sides": {
           "anyOf": [
             {
@@ -7353,6 +7364,54 @@
         },
         {
           "additionalProperties": false,
+          "description": "An NPC did something within the last `within_days` days, as the NPC\ndeeds log keeps it (the politics domain; ENGAGEMENT §4.5, DEC-033 B:\na scheme advances on what people really did through their own AI,\nnever on what the player knows). `slot`: the person cast there did it\n(omitted: anyone). `deed`: what they did. `target`: whom or what it\nwas aimed at (`player`, the player's bill, someone who thinks well of\nthe player; omitted: anything). `with`: the person it was done to or\nwith (lobbied, talked to, funded) is the one cast in that slot. `at`:\nwhere it was done (`same`, the default: the jurisdiction the\nconditions are about; `any`: anywhere the log keeps). Gives\n`$deed_person` (the name of whom it was done to or with) when it names\nsomeone.",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/DeedAt"
+            },
+            "deed": {
+              "$ref": "#/$defs/NpcDeedKind"
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/DeedTarget"
+            },
+            "type": {
+              "const": "npc_did",
+              "type": "string"
+            },
+            "with": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "deed",
+            "within_days"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "An open proposal of this policy family is on the table in the\njurisdiction: `$proposal_<slot>` for each of its place and\nneighbourhood slots (their names), `$proposal_<slot>_key` for its\nsector, crisis and hazard slots. People are never named.",
           "properties": {
             "family": {
@@ -8170,6 +8229,46 @@
         "derelict"
       ],
       "type": "string"
+    },
+    "DeedAt": {
+      "description": "Where an NPC's deed was done (`npc_did`).",
+      "oneOf": [
+        {
+          "const": "same",
+          "description": "The jurisdiction the conditions are about (an arc's, its cast's).",
+          "type": "string"
+        },
+        {
+          "const": "any",
+          "description": "Anywhere the log keeps (the player's focus).",
+          "type": "string"
+        }
+      ]
+    },
+    "DeedTarget": {
+      "description": "Whom or what an NPC's deed was aimed at (`npc_did`).",
+      "oneOf": [
+        {
+          "const": "any",
+          "description": "Anything.",
+          "type": "string"
+        },
+        {
+          "const": "player",
+          "description": "The player: the one it was done to or with, or the one it was done\nagainst.",
+          "type": "string"
+        },
+        {
+          "const": "player_bill",
+          "description": "A bill the player sponsors.",
+          "type": "string"
+        },
+        {
+          "const": "player_ally",
+          "description": "Someone who thinks well of the player (an opinion of them at least\n`ALLY_OPINION`), never the doer.",
+          "type": "string"
+        }
+      ]
     },
     "DeliveredWeights": {
       "additionalProperties": false,
@@ -12532,6 +12631,23 @@
           "required": [
             "type",
             "role",
+            "level"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The player learns of the schemer's plans (an arc's `scheme`: the\nledger subject it names, at the arc's jurisdiction) to a level (the\nplayer applies; never lowered).",
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/Level"
+            },
+            "type": {
+              "const": "learn_plans",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
             "level"
           ],
           "type": "object"
@@ -17736,6 +17852,46 @@
       },
       "type": "object"
     },
+    "NpcDeedKind": {
+      "description": "What an NPC did (the NPC deeds log, E4; ENGAGEMENT §4.5): the deeds\ntheir own AI takes (DEC-030), as `npc_did` reads them.",
+      "oneOf": [
+        {
+          "const": "lobby_for",
+          "description": "Worked on a colleague for a bill.",
+          "type": "string"
+        },
+        {
+          "const": "lobby_against",
+          "description": "Worked on a colleague against a bill.",
+          "type": "string"
+        },
+        {
+          "const": "endorse",
+          "description": "Spoke for someone in public.",
+          "type": "string"
+        },
+        {
+          "const": "fund",
+          "description": "Put money behind someone (against another).",
+          "type": "string"
+        },
+        {
+          "const": "statement",
+          "description": "Said something in public against someone (a stand, an exposé, a\nrumour put about).",
+          "type": "string"
+        },
+        {
+          "const": "talk_to",
+          "description": "Went to see someone to deal (the power broker).",
+          "type": "string"
+        },
+        {
+          "const": "file",
+          "description": "Tabled a bill.",
+          "type": "string"
+        }
+      ]
+    },
     "NpcParams": {
       "additionalProperties": false,
       "description": "NPC AI balance numbers (DEC-030). Scores and curves are in `politics.ai`.",
@@ -19123,6 +19279,21 @@
         "art"
       ],
       "type": "object"
+    },
+    "PlansSubject": {
+      "description": "The ledger subject a scheme is known by (`SchemeDef::plans`).",
+      "oneOf": [
+        {
+          "const": "rival_plans",
+          "description": "The rival's plans (`rival_plans`).",
+          "type": "string"
+        },
+        {
+          "const": "broker",
+          "description": "The power broker and their dealings (`broker`).",
+          "type": "string"
+        }
+      ]
     },
     "PlantOpens": {
       "description": "How a plant of an industry comes back after one has closed.",
@@ -21104,6 +21275,25 @@
         }
       ]
     },
+    "SchemeDef": {
+      "additionalProperties": false,
+      "description": "Whose scheme an arc tells, and what knowing of it is (`ArcDef::scheme`).",
+      "properties": {
+        "plans": {
+          "$ref": "#/$defs/PlansSubject",
+          "description": "The ledger subject that is knowing their plans, at the arc's\njurisdiction."
+        },
+        "schemer": {
+          "description": "The role cast to the schemer (a person).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemer",
+        "plans"
+      ],
+      "type": "object"
+    },
     "Scope": {
       "description": "Which voters an approval or awareness effect reaches.",
       "oneOf": [
@@ -22092,6 +22282,13 @@
         "key": {
           "description": "The story so far (an exit's: how it ended), with the cast and the\narc's facts as arguments.",
           "type": "string"
+        },
+        "move_key": {
+          "description": "A scheme's stage as the schemer's next move (E4): the line the\nnext-move view shows when an edge on what the schemer does leads\nhere, with the run's arguments. Omitted: the stage's own `key`.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "next": {
           "description": "Edges in priority order, checked weekly and on entry: the first\nthat holds is taken.",

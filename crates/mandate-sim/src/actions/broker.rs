@@ -945,4 +945,16 @@ pub fn rumour_turn(state: &mut State, content: &ContentBundle, at: Jurisdiction,
         }),
     };
     crate::media::leak(state, target, hidden, cause);
+    // The broker put a story about against them (the deeds log, E4).
+    if let Some(t) = state.politics.get(target).map(|p| p.character) {
+        let d = crate::politics::deeds::NpcDeed::new(
+            date,
+            b,
+            mandate_content::condition::NpcDeedKind::Statement,
+            at,
+        )
+        .against(t);
+        let focus = state.focus();
+        crate::politics::deeds::record(&mut state.politics, &focus, d);
+    }
 }

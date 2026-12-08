@@ -172,6 +172,43 @@ pub struct ArcEndView {
     pub on: DateView,
 }
 
+/// Whom a schemer's next move is likely aimed at (E4).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ArcMoveTargetView {
+    /// `player` | `bill` | `person`.
+    pub kind: String,
+    /// A person's name (empty for the player and a bill).
+    pub name: String,
+    /// A bill's template name (a Fluent key).
+    pub name_key: Option<String>,
+    pub person: Option<PersonRefView>,
+    /// A bill (`QueryDto::Bill`).
+    pub policy: Option<u32>,
+}
+
+/// A scheme's next move, once the player knows the schemer's plans (E4;
+/// ENGAGEMENT §4.5): the stage an edge on the schemer's own deed leads to,
+/// whom it is likely aimed at, and its window. A view over the template
+/// and the run: nothing is stored, and the scheme does not wait for it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ArcNextMoveView {
+    /// The stage it would take the matter to (its id in the template).
+    pub stage: String,
+    /// The move in a sentence: the stage's `move_key` (else its key) with
+    /// the run's arguments.
+    pub text: TextView,
+    /// What the schemer would do (`lobby_for`, `lobby_against`, `endorse`,
+    /// `fund`, `statement`, `talk_to`, `file`).
+    pub deed: String,
+    pub target: Option<ArcMoveTargetView>,
+    /// The window it is likely to come in: from (never before today) and,
+    /// if the stage ends on time, until.
+    pub from: DateView,
+    pub until: Option<DateView>,
+}
+
 /// One arc run as the player sees it (`QueryDto::Arc`). Below `known`
 /// only `id`, `level` and `lead` are filled.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -202,6 +239,9 @@ pub struct ArcView {
     pub headline: Option<EventView>,
     /// Once it has ended.
     pub ended: Option<ArcEndView>,
+    /// A scheme's next move, from `known` of the schemer's plans (E4);
+    /// none below it, and none for an arc that tells no scheme.
+    pub next: Option<ArcNextMoveView>,
 }
 
 /// A running arc as a row (Today's "Under way"): from `known` on.
@@ -266,6 +306,11 @@ pub fn arc_level(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Level {
         return Level::Detailed;
     }
     let mut level = Level::Unknown;
+    // A scheme (E4) is known as far as the schemer's plans are: the ledger
+    // gates it, never the run (it runs whatever the player knows).
+    if def.scheme.is_some() {
+        level = mandate_sim::arcs::scheme::plans_level(st, def, run.at);
+    }
     // A stage that is not hidden is in the open (the break never is hidden).
     if def.stage(&run.stage).is_some_and(|s| !s.hidden) {
         level = Level::Known;
@@ -759,6 +804,83 @@ fn blank(id: u32, level: Level) -> ArcView {
         history: Vec::new(),
         headline: None,
         ended: None,
+        next: None,
+    }
+}
+
+/// A scheme's next move as the player sees it (E4): only from `known` of
+/// the schemer's plans (the ledger, `scheme::plans_level`), and only while
+/// an edge on the schemer's own deed leads on from where the run stands.
+pub fn next_move_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Option<ArcNextMoveView> {
+    use mandate_sim::arcs::scheme::{self, MoveTarget};
+    let st = engine.state();
+    if scheme::plans_level(st, def, run.at) < Level::Known {
+        return None;
+    }
+    let m = scheme::next_move(st, engine.content(), run)?;
+    let target = m.target.map(|t| match t {
+        MoveTarget::Player => ArcMoveTargetView {
+            kind: "player".into(),
+            name: String::new(),
+            name_key: None,
+            person: None,
+            policy: None,
+        },
+        MoveTarget::Bill { policy } => ArcMoveTargetView {
+            kind: "bill".into(),
+            name: String::new(),
+            name_key: st
+                .policy
+                .instances
+                .get(policy as usize)
+                .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
+                .map(|r| r.template().name_key.clone()),
+            person: None,
+            policy: Some(policy),
+        },
+        MoveTarget::Person { id } => {
+            let person = person_ref(engine, id);
+            ArcMoveTargetView {
+                kind: "person".into(),
+                name: person.as_ref().map(|p| p.name.clone()).unwrap_or_default(),
+                name_key: None,
+                person,
+                policy: None,
+            }
+        }
+    });
+    Some(ArcNextMoveView {
+        stage: m.stage,
+        text: TextView::of(m.key, run_args(engine, run, def)),
+        deed: m.deed.key().into(),
+        target,
+        from: DateView::of(m.from),
+        until: m.until.map(DateView::of),
+    })
+}
+
+/// What the player knows of a run that ended: everything with the lab
+/// switch; a scheme (E4), as far as they know the schemer's plans (an
+/// ending in a hidden stage too: the scheme was theirs to know); any other
+/// arc, `known` unless it ended in a hidden stage. No lead is kept for an
+/// ending.
+pub fn past_level(
+    engine: &Engine,
+    past: &mandate_sim::arcs::ArcSummary,
+    def: &ArcDef,
+) -> Level {
+    let st = engine.state();
+    if st.player.as_ref().is_none_or(|p| p.knowledge.lab_omniscient) {
+        return Level::Detailed;
+    }
+    if def.scheme.is_some() {
+        let lv = mandate_sim::arcs::scheme::plans_level(st, def, past.at);
+        return if lv >= Level::Known { lv } else { Level::Unknown };
+    }
+    if def.stage(&past.exit).is_some_and(|s| s.hidden) {
+        Level::Unknown
+    } else {
+        Level::Known
     }
 }
 
@@ -799,23 +921,14 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
         v.beats = beats_view(engine, run, def);
         v.history = history(engine, id, def, lv);
         v.headline = headline(engine, id);
+        v.next = next_move_view(engine, run, def);
         return Some(v);
     }
     // One that ended: what the record keeps of it.
     let past = st.arcs.past.iter().find(|p| p.id == id)?;
     let def = content.arc(&past.template)?;
-    let omniscient = st
-        .player
-        .as_ref()
-        .is_some_and(|p| p.knowledge.lab_omniscient);
-    let lv = if omniscient {
-        Level::Detailed
-    } else if def.stage(&past.exit).is_some_and(|s| s.hidden) {
-        Level::Unknown
-    } else {
-        Level::Known
-    };
-    if lv == Level::Unknown {
+    let lv = past_level(engine, past, def);
+    if lv < Level::Known {
         return None;
     }
     let mut v = blank(id.0, lv);

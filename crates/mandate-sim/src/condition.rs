@@ -1809,6 +1809,30 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                     && v.can_vote(b.id.0)
             })
         }
+        C::NpcDid {
+            slot,
+            deed,
+            target,
+            with,
+            within_days,
+            at,
+        } => {
+            let Some(d) = npc_deed(
+                cx,
+                slot.as_deref(),
+                *deed,
+                *target,
+                with.as_deref(),
+                *within_days,
+                *at,
+            ) else {
+                return false;
+            };
+            if let Some(n) = d.person.and_then(|p| name(cx, p)) {
+                args.insert("deed_person".into(), n);
+            }
+            true
+        }
         C::Proposal { family } => {
             let (Some(at), Some(f)) = (cx.at, v.r.content.family(family)) else {
                 return false;
@@ -2188,6 +2212,74 @@ fn arc_here(cx: &Ctx<'_>, run: &crate::arcs::ArcRun, role: &str) -> bool {
 }
 
 /// A person's name.
+/// The latest deed of the NPC deeds log (E4; `politics::deeds`) that an
+/// `npc_did` condition names, within `within` days: done by the person in
+/// `slot` (any NPC when none), never by the player; with the person in
+/// `with`; aimed at `target`; at the jurisdiction the conditions are about
+/// (`same`) or anywhere the log keeps. A slot nobody is cast to matches
+/// nothing. Reads the log as it is, never what the player knows.
+pub fn npc_deed<'a>(
+    cx: &Ctx<'a>,
+    slot: Option<&str>,
+    deed: mandate_content::condition::NpcDeedKind,
+    target: mandate_content::condition::DeedTarget,
+    with: Option<&str>,
+    within: u32,
+    at: mandate_content::condition::DeedAt,
+) -> Option<&'a crate::politics::deeds::NpcDeed> {
+    use mandate_content::condition::{ALLY_OPINION, DeedAt, DeedTarget};
+    let v = cx.v;
+    let pol = v.pol;
+    let today = v.date();
+    let by = match slot {
+        Some(s) => Some(cx.person(s)?),
+        None => None,
+    };
+    let with = match with {
+        Some(s) => Some(cx.person(s)?),
+        None => None,
+    };
+    let me = cx.me();
+    let here = cx.at;
+    let mine = |policy: u32| {
+        let sponsor = v
+            .r
+            .policy()
+            .instances
+            .get(policy as usize)
+            .and_then(|b| b.sponsor);
+        v.player()
+            .is_some_and(|pl| sponsor == Some(pl.politician))
+    };
+    pol.npc_deeds
+        .iter()
+        .rev()
+        .skip_while(|d| d.on > today)
+        .take_while(|d| d.on.days_until(today) <= within)
+        .find(|d| {
+            d.deed == deed
+                && Some(d.by) != me
+                && by.is_none_or(|b| d.by == b)
+                && with.is_none_or(|w| d.person == Some(w))
+                && match at {
+                    DeedAt::Same => here == Some(d.at),
+                    DeedAt::Any => true,
+                }
+                && match target {
+                    DeedTarget::Any => true,
+                    DeedTarget::Player => me.is_some() && (d.person == me || d.against == me),
+                    DeedTarget::PlayerBill => d.policy.is_some_and(mine),
+                    DeedTarget::PlayerAlly => d.person.is_some_and(|p| {
+                        Some(p) != me
+                            && p != d.by
+                            && me.is_some_and(|m| {
+                                f64::from(characters::opinion(pol, p, m)) >= ALLY_OPINION
+                            })
+                    }),
+                }
+        })
+}
+
 fn name(cx: &Ctx<'_>, c: CharacterId) -> Option<String> {
     characters::profile(cx.v.pol, cx.v.r.world, c).map(|p| p.full_name())
 }

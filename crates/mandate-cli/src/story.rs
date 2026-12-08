@@ -38,6 +38,20 @@ pub struct Collector {
     stage_seen: BTreeSet<(u32, String)>,
     /// Press stories about the player: story id → date.
     press: BTreeMap<u32, u32>,
+    /// NPC schemes (E4): a scheme run was live while the player was not
+    /// campaigning; one stood past its first stage then (it advanced on an
+    /// NPC's deed); the scheme templates that did; the most deeds the log
+    /// held.
+    scheme_live_outside: bool,
+    scheme_advanced_outside: bool,
+    scheme_advanced: BTreeSet<String>,
+    scheme_stages: BTreeSet<(u32, String)>,
+    npc_deeds_max: usize,
+    /// Deeds seen in the log, by kind (`by_rival`: done by the town's
+    /// rival); the day of the latest one counted.
+    deeds: BTreeMap<String, u32>,
+    deeds_rival: BTreeMap<String, u32>,
+    deeds_seen: BTreeSet<(u32, u32, String, Option<u32>, Option<u32>, Option<u32>)>,
 }
 
 impl Collector {
@@ -88,6 +102,46 @@ impl Collector {
             }
         }
         let me = st.player.as_ref().map(|p| p.politician);
+        // NPC schemes (E4), outside a campaign.
+        let campaigning = me.is_some_and(|m| mandate_sim::characters::is_candidate(&st.politics, m));
+        for r in &st.arcs.runs {
+            let Some(def) = e.content().arc(&r.template).filter(|d| d.scheme.is_some()) else {
+                continue;
+            };
+            self.scheme_stages.insert((r.id.0, r.stage.clone()));
+            if campaigning {
+                continue;
+            }
+            self.scheme_live_outside = true;
+            if def.stages.first().is_some_and(|s| s.id != r.stage) {
+                self.scheme_advanced_outside = true;
+                self.scheme_advanced.insert(r.template.clone());
+            }
+        }
+        self.npc_deeds_max = self.npc_deeds_max.max(st.politics.npc_deeds.len());
+        let rivals: BTreeSet<u32> = st
+            .politics
+            .characters
+            .towns
+            .iter()
+            .filter_map(|t| t.rival.map(|r| r.0))
+            .collect();
+        for d in &st.politics.npc_deeds {
+            let key = (
+                d.on.0,
+                d.by.0,
+                d.deed.key().to_string(),
+                d.policy,
+                d.person.map(|p| p.0),
+                d.against.map(|p| p.0),
+            );
+            if self.deeds_seen.insert(key) {
+                *self.deeds.entry(d.deed.key().into()).or_default() += 1;
+                if rivals.contains(&d.by.0) {
+                    *self.deeds_rival.entry(d.deed.key().into()).or_default() += 1;
+                }
+            }
+        }
         for s in &st.media.stories {
             if s.subject.is_some() && s.subject == me {
                 self.press.entry(s.id).or_insert(s.date.0);
@@ -281,6 +335,18 @@ impl Collector {
             "arc_templates_raised": started.len(),
             "arc_runs": self.runs.len(),
             "press_about_player": self.press.len(),
+            "scheme_live_outside_campaign": u32::from(self.scheme_live_outside),
+            "scheme_stage_outside_campaign": u32::from(self.scheme_advanced_outside),
+            "scheme_templates_advanced": self.scheme_advanced.iter().collect::<Vec<_>>(),
+            "scheme_stages": self.scheme_stages.len(),
+            "scheme_stages_seen": self
+                .scheme_stages
+                .iter()
+                .map(|(r, s)| format!("{}:{s}", self.runs.get(r).map_or("?", |t| t.as_str())))
+                .collect::<BTreeSet<_>>(),
+            "npc_deeds_max": self.npc_deeds_max,
+            "npc_deeds": self.deeds,
+            "npc_deeds_by_rival": self.deeds_rival,
             "uses": uses,
         })
     }
@@ -325,6 +391,8 @@ pub fn summary(rows: &[serde_json::Value]) -> serde_json::Value {
         "gap_quiet_with_developments_governing",
         "arc_templates_raised",
         "press_about_player",
+        "scheme_stages",
+        "npc_deeds_max",
     ] {
         let v = num(k);
         if v.is_empty() {
@@ -379,6 +447,28 @@ pub fn summary(rows: &[serde_json::Value]) -> serde_json::Value {
         all("gap_decisions_governing", &|x| x <= 145.0),
     );
     gate("within_budgets", all("chapters_over_budget", &|x| x == 0.0));
+    // E4 (ENGAGEMENT §4.5): a scheme stage outside a campaign in at least
+    // 75% of careers (reported, not enforced; tuning is at the end of M6).
+    let share = |k: &str| {
+        let v = num(k);
+        if v.is_empty() {
+            0.0
+        } else {
+            v.iter().sum::<f64>() / v.len() as f64
+        }
+    };
+    stats.insert(
+        "scheme_live_outside_campaign_share".into(),
+        serde_json::json!(share("scheme_live_outside_campaign")),
+    );
+    stats.insert(
+        "scheme_stage_outside_campaign_share".into(),
+        serde_json::json!(share("scheme_stage_outside_campaign")),
+    );
+    gate(
+        "e4_scheme_stage_outside_campaign_75",
+        share("scheme_stage_outside_campaign") >= 0.75,
+    );
     let lo = peaks.iter().copied().fold(f64::INFINITY, f64::min);
     let hi = peaks.iter().copied().fold(f64::NEG_INFINITY, f64::max);
     serde_json::json!({

@@ -45,6 +45,8 @@
 //!   rounds, its state on the run.
 //! - [`score`]: the five terms and coverage a played run is measured by
 //!   (the grader, and the audition).
+//! - [`scheme`]: NPC schemes (E4): what knowing of one shows, and the
+//!   schemer's next move as a view.
 //! - [`audition`]: the openings worth offering (DEC-101 §5): candidates,
 //!   forks played by the stand-ins, the score and the draft.
 
@@ -54,6 +56,7 @@ pub mod cast;
 pub mod effects;
 pub mod exchange;
 pub mod opening;
+pub mod scheme;
 pub mod score;
 pub mod step;
 

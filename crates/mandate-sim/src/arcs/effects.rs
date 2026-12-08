@@ -173,6 +173,27 @@ pub fn resolve(v: &View<'_>, run: &ArcRun, effects: &[GatedEffect]) -> Asked {
                     _ => {}
                 }
             }
+            // The schemer's plans (E4): the scheme's ledger subject at the
+            // run's jurisdiction.
+            ArcEffect::LearnPlans { level } => {
+                if v.player().is_none() {
+                    continue;
+                }
+                let subject = v
+                    .content()
+                    .arc(&run.template)
+                    .and_then(|d| super::scheme::plans_subject(d, run.at));
+                if let Some(subject) = subject {
+                    out.requests.push(Effect::Learn {
+                        subject,
+                        level: *level,
+                        source: crate::player::knowledge::Source::Action {
+                            action: "arc".into(),
+                            place: None,
+                        },
+                    });
+                }
+            }
             // The plant at a place role: relief on its margin (the economy
             // applies it monthly, and its own rule decides the review).
             ArcEffect::PlantRelief {
