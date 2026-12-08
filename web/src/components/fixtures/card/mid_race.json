@@ -47,7 +47,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 441
+          "margin_pm": 443
         },
         {
           "factor": "valence",
@@ -99,7 +99,7 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 404
+            "margin_pm": 405
           },
           {
             "factor": "campaign",
@@ -479,6 +479,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.FDJB3.3TF",
-  "build": "0.1.0 · 4d730e98"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.A2T8J.QZW",
+  "build": "0.1.0 · 03e971cd"
 }
