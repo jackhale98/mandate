@@ -50,7 +50,7 @@ import type { TownHoodStateView } from "../../engine/protocol/TownHoodStateView"
 import { Terrain, type PlotState, type PropKind, type TownLawNote, type TownProp, type TownWorks } from "../townLayout";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
-import { worksPlotState, worksSite, type DressWorksSite } from "./worksSites";
+import { HOMES, homesOf, lowestFirst, worksPlotState, worksSite, type DressWorksSite } from "./worksSites";
 
 /** A fault as the dress reads it: where, and the cue to draw now. Only what the view says. */
 export interface DressFault {
@@ -418,8 +418,6 @@ const MAX_MARKS = 8;
 /** Homes about a condemned street's hole that stand boarded. */
 const CONDEMNED_HOMES = 3;
 
-/** The plot kinds that are homes (as the dress's own choice of the player's house). */
-const HOMES = new Set(["house", "terrace", "farmhouse", "cottage"]);
 
 /** Where each disaster's mark stands, which plots stand boarded for it. */
 export interface DisasterPlacement {
@@ -428,18 +426,6 @@ export interface DisasterPlacement {
   boarded: Map<number, PlotState>;
 }
 
-/** A district's homes: its plots of a residential kind with a doorstep (not places or landmarks); a district with none, its other plain plots. */
-function homesOf(plan: TownPlan, district: number): number[] {
-  const plain = plan.plots.flatMap((p, i) => (p.district === district && p.place === null && !p.landmark && p.front >= 0 && p.front < plan.width * plan.height ? [i] : []));
-  const homes = plain.filter((i) => HOMES.has((plan.plots[i] as PlanPlot).kind));
-  return homes.length ? homes : plain;
-}
-
-/** A district's homes, the lowest-lying first (a flood's order), then by cell: a function of the plan. */
-function lowestFirst(plan: TownPlan, homes: number[]): number[] {
-  const lv = (i: number) => (plan.elevation?.[(plan.plots[i] as PlanPlot).front] as number | undefined) ?? 0;
-  return [...homes].sort((a, b) => lv(a) - lv(b) || (plan.plots[a] as PlanPlot).front - (plan.plots[b] as PlanPlot).front);
-}
 
 /** A district's homes, nearest a cell first. */
 function nearestFirst(plan: TownPlan, homes: number[], cell: number): number[] {

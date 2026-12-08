@@ -200,10 +200,24 @@ export type MarkerKind = "here" | "pin" | "target" | "door";
  * parts sorted in depth with the town's buildings and props (a wall's run, a
  * frame, the cabin, the crane, workers), and the plot buildings the works
  * stand in for (not drawn while they do). Frames are anchored at (x, y), art px.
+ * A part may loop (an excavator digging, smoke, boats rocking: `frames`,
+ * frame 0 first), light up at night (a site cabin's window, a park's lamp:
+ * `lights`, per frame) and cast a shadow by day (`shadow`, as a prop's).
  */
 export interface WorksDraw {
   ground: { frame: FrameRef; x: number; y: number }[];
-  sprites: { frame: FrameRef; x: number; y: number; base: number }[];
+  sprites: {
+    frame: FrameRef;
+    x: number;
+    y: number;
+    base: number;
+    /** An idle loop's frames (the first is `frame`), cycled unless motion is reduced. */
+    frames?: FrameRef[];
+    /** The lit layer per frame (null: unlit), shown from dusk as a lit window is. */
+    lights?: (FrameRef | null)[];
+    /** Its shadow: a footprint from the anchor and a height. */
+    shadow?: ShadowCaster;
+  }[];
   /** Building indices not drawn. */
   hides: number[];
 }

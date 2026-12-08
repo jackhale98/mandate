@@ -33,7 +33,7 @@ kind_key: string,
  */
 hood: number, date: DateView, 
 /**
- * Its stage now (`works-stage-*`): `approved`, `building`, `open`,
+ * Its stage now (`ui-works-stage-*`): `approved`, `building`, `open`,
  * `ageing`, `stalled`, `abandoned`.
  */
 stage: string, 

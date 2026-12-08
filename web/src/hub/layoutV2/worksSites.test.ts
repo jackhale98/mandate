@@ -5,8 +5,12 @@
 // along the water's edge, a community centre on land kept for building or
 // round its place's own building, a road scheme on the carriageway), keeps
 // its site through every stage, leaves the town valid, and falls back to its
-// cue on the green spot where the plan has no such ground. A transit
-// service's timetable stands on a stop spot after every fault's.
+// cue on the green spot where the plan has no such ground. A flood wall
+// stands where the flood reaches (the run nearest the lowest-lying homes);
+// a park rises on land kept for building; a reservoir's basin lies on open
+// ground by the place it serves; berths stand on the bank nearest theirs,
+// boats on the water's side. A transit service's timetable stands on a stop
+// spot after every fault's.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +22,7 @@ import { GEO_FIXTURES, type GeoFixture } from "./fixtures";
 import { dressHash, dressTown, layoutTownV2, type TownState } from "./index";
 import { parseJsonc } from "./jsonc";
 import { WaterKind } from "./work";
-import { bankRuns, type DressWorksSite } from "./worksSites";
+import { bankRuns, floodReach, type DressWorksSite } from "./worksSites";
 
 vi.setConfig({ testTimeout: 120_000 });
 
@@ -46,6 +50,9 @@ let banks = 0;
 let fallbacks = 0;
 let plots = 0;
 let roads = 0;
+let parks = 0;
+let basins = 0;
+let quays = 0;
 
 describe.each(SEEDS)("works sites: seed %s", (seed) => {
   for (const f of towns(seed)) {
@@ -88,6 +95,65 @@ describe.each(SEEDS)("works sites: seed %s", (seed) => {
           if (site === null) site = key;
           else expect(key, `${d.name}: the site moved at ${stage}`).toBe(site);
           if (stage === "building") banks++;
+          // Where the flood reaches: no run of the district nearer the lowest-lying homes (a longer run counting cell for cell).
+          const reach = floodReach(plan, d.index);
+          const cells = pieces.map((p) => p.y * W + p.x);
+          const k = (cs: number[]) => Math.min(...cs.flatMap((c) => reach.map((n) => Math.abs((c % W) - (n % W)) + Math.abs(Math.floor(c / W) - Math.floor(n / W))))) - cs.length;
+          if (reach.length && runs.length) for (const r of runs) expect(k(cells), `${d.name}: a run nearer the flood`).toBeLessThanOrEqual(k(r.cells));
+        }
+
+        // A park on land kept for building: the same plot as a community centre would take, drawn by the kit as a park.
+        let parkSite: string | null = null;
+        for (const stage of STAGES) {
+          const map = dressTown(plan, { ...base, laws: [works(d.id, "park", "plot", stage)] });
+          const w = map.works?.[0];
+          if (!plain.buildings.some((b) => b.district === d.index && b.state === "reserved" && b.place === null && !b.landmark)) continue;
+          expect(w?.form).toBe("park");
+          expect(lookFor({ ...(w as NonNullable<typeof w>), stage })?.kind).toBe("park");
+          const key = JSON.stringify(w?.site);
+          if (parkSite === null) parkSite = key;
+          else expect(key).toBe(parkSite);
+          expect(checkTownV2(map, plan, f.input)).toEqual([]);
+          if (stage === "open") parks++;
+        }
+
+        // A reservoir: its basin on open ground (no plot, no water), its ring round the basin's edge cells, the same through its stages.
+        let basinSite: string | null = null;
+        for (const stage of STAGES) {
+          const map = dressTown(plan, { ...base, laws: [works(d.id, "reservoir", "basin", stage)] });
+          const w = map.works?.[0];
+          if (!w) continue;
+          const b = w.site.basin;
+          expect(b, `${d.name}: no basin`).toBeDefined();
+          if (!b) continue;
+          for (let y = b.y; y < b.y + b.h; y++)
+            for (let x = b.x; x < b.x + b.w; x++) {
+              expect(wet(plan, y * W + x), `${d.name}: basin on the water`).toBe(false);
+              expect(plan.plots.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h), `${d.name}: basin on a plot`).toBe(false);
+            }
+          for (const p of w.site.pieces ?? []) expect(p.x === b.x || p.y === b.y || p.x === b.x + b.w - 1 || p.y === b.y + b.h - 1).toBe(true);
+          expect(map.props.some((p) => p.law === d.id)).toBe(false);
+          expect(map.solid).toEqual(plain.solid);
+          const key = JSON.stringify(w.site);
+          if (basinSite === null) basinSite = key;
+          else expect(key).toBe(basinSite);
+          if (stage === "open") basins++;
+        }
+
+        // Berths: on the water's edge, the water on the side the site says, the same as the bank rule nearest the district's streets.
+        for (const stage of ["building", "open"] as const) {
+          const w = dressTown(plan, { ...base, laws: [works(d.id, "berths", "quay", stage)] }).works?.[0];
+          if (!w) {
+            expect(runs, `${d.name}: a bank but no berths`).toEqual([]);
+            continue;
+          }
+          const side = w.site.water;
+          expect(side).toBeDefined();
+          for (const p of w.site.pieces ?? []) {
+            const [dx, dy] = side === "n" ? [0, -1] : side === "s" ? [0, 1] : side === "w" ? [-1, 0] : [1, 0];
+            expect(wet(plan, (p.y + dy) * W + p.x + dx), `${d.name}: berth at (${p.x}, ${p.y}) with no water ${side}`).toBe(true);
+          }
+          if (stage === "open") quays++;
         }
 
         // A community centre on land kept for building: the plot rises by stage; the yard beside it on open ground.
@@ -134,6 +200,25 @@ describe.each(SEEDS)("works sites: seed %s", (seed) => {
         const cue = t.props.filter((p) => p.law === d.id);
         if (stops.length > STOP_BASE) expect(cue.map((p) => [p.y * W + p.x, p.kind])).toEqual([[stops[STOP_BASE], "cue_law_transit_stop"]]);
       }
+      // Berths at a place (a port): on the run nearest its door; a reservoir at one (a farm): its basin within reach of its door.
+      const port = plan.plots.find((p) => p.place !== null && p.front >= 0);
+      if (port && port.place !== null) {
+        const hood = plan.districts[port.district]?.id ?? 0;
+        const q = dressTown(plan, { ...base, laws: [works(hood, "berths", "quay", "open", port.place, "port_berths")] }).works?.[0];
+        const all = bankRuns(plan, port.district).filter((r) => r.cells.length >= 2);
+        if (q && all.length) {
+          const dist = (cs: number[]) => Math.min(...cs.map((c) => Math.abs((c % W) - (port.front % W)) + Math.abs(Math.floor(c / W) - Math.floor(port.front / W)))) - cs.length;
+          const mine = (q.site.pieces ?? []).map((p) => p.y * W + p.x);
+          for (const r of all) expect(dist(mine)).toBeLessThanOrEqual(dist(r.cells));
+        }
+        const r = dressTown(plan, { ...base, laws: [works(hood, "reservoir", "basin", "open", port.place, "reservoir")] }).works?.[0];
+        if (r?.site.basin) {
+          const b = r.site.basin;
+          const fx = port.front % W;
+          const fy = Math.floor(port.front / W);
+          expect(Math.max(Math.abs(b.x - fx), Math.abs(b.y - fy))).toBeLessThanOrEqual(10 + Math.max(b.w, b.h));
+        }
+      }
       // A works at a place: round its own building, which stays.
       const placed = plan.plots.findIndex((p) => p.place !== null && p.front >= 0);
       const pp = plan.plots[placed];
@@ -161,6 +246,9 @@ describe("works sites: across the fixture towns", () => {
     expect(banks).toBeGreaterThan(0);
     expect(plots).toBeGreaterThan(0);
     expect(roads).toBeGreaterThan(0);
+    expect(parks).toBeGreaterThan(0);
+    expect(basins).toBeGreaterThan(0);
+    expect(quays).toBeGreaterThan(0);
     // Districts with no water near: the documented fallback (the cue on the green).
     expect(fallbacks).toBeGreaterThanOrEqual(0);
   });
@@ -179,7 +267,8 @@ describe("works looks by stage", () => {
     const abandoned = lookFor({ ...w, stage: "abandoned", months: 14 });
     expect(stalled?.phase).toBe("stalled");
     expect(abandoned?.decay).toBeGreaterThan(stalled?.decay ?? 0);
-    expect(lookFor({ ...w, form: "park", stage: "building" })).toBeNull();
+    expect(lookFor({ ...w, form: "market_stalls", stage: "building" })).toBeNull();
+    for (const form of ["park", "reservoir", "berths"]) for (const stage of STAGES) expect(lookFor({ ...w, form, stage })?.kind, `${form} ${stage}`).toBe(form);
   });
   it("a works at a place keeps its building: no lot, no frame, no new facade", () => {
     for (const stage of STAGES) {

@@ -39,8 +39,9 @@
 //     at its stage (../render/worksArt) composed on its site by the kit
 //     (`composeWorks`): its ground (tints and decals over the cells' own
 //     drawing) as one image per site, its standing parts and workers as
-//     depth-sorted images (the first frame of an idle loop; lit cabins and
-//     shadows are not drawn), and the plot building a works stands in for.
+//     depth-sorted images with their idle loops' frames, their lit layers
+//     (a cabin's window, a lamp, a valve tower's window, a boat's wheelhouse)
+//     and their shadows, and the plot building a works stands in for.
 import { gradeAt, shadowBucket, shadowVector, sunAt, wrapMinutes } from "../dayCycle";
 import type { TownMap } from "../townLayout";
 import { lookFor } from "./worksArt";
@@ -369,11 +370,31 @@ export class PixelkitArt implements ArtProvider {
         if (g) out.ground.push(g);
       }
       for (const sp of c.sprites) {
-        const img = sp.frames[0];
-        if (!img) continue;
-        const layer = this.layer(img.w, img.h);
-        this.paintStatic(layer, img, 0, 0);
-        out.sprites.push({ frame: { image: layer.canvas, x: 0, y: 0, w: img.w, h: img.h, ax: 0, ay: 0 }, x: sp.x, y: sp.y, base: sp.base });
+        if (!sp.frames[0]) continue;
+        const frames = sp.frames.map((img) => {
+          const layer = this.layer(img.w, img.h);
+          this.paintStatic(layer, img, 0, 0);
+          return { image: layer.canvas, x: 0, y: 0, w: img.w, h: img.h, ax: 0, ay: 0 };
+        });
+        const s: WorksDraw["sprites"][number] = { frame: frames[0] as FrameRef, x: sp.x, y: sp.y, base: sp.base };
+        if (frames.length > 1) s.frames = frames;
+        if (sp.emissive.some((e) => e)) s.lights = sp.emissive.map((e) => (e ? this.glow(e) : null));
+        if (sp.shadow) {
+          // The kit's box is from the part's foot; the renderer's footprint is from the sprite's anchor (its top-left).
+          const [x0, y0, x1, y1] = sp.shadow.box;
+          const dx = sp.shadow.ox - sp.x;
+          const dy = sp.shadow.oy - sp.y;
+          s.shadow = {
+            footprint: [
+              [x0 + dx, y0 + dy],
+              [x1 + dx, y0 + dy],
+              [x1 + dx, y1 + dy],
+              [x0 + dx, y1 + dy],
+            ],
+            height: sp.shadow.height,
+          };
+        }
+        out.sprites.push(s);
       }
       for (const p of c.people) {
         const img = composeCharacter(p.look, this.pack.palette, this.pack.lightness).frames[0]?.[0];
