@@ -1,0 +1,196 @@
+// The dry year (small notes 6; STAGED_ARCS A6; DEC-109): the town's
+// recovery crisis (`crisis.disaster_recovery`) told after a drought. A
+// drought damages no homes, so neither the flood, the sinkhole nor the
+// clear-up tells it (each reads the homes a strike damaged); before this
+// the crisis it began was left untold.
+//
+// Raised by the crisis registry and the environment together: the town is
+// in its recovery crisis, and it felt a drought within two months (the
+// environment's mark, `drought`: a regional drought's event is at the
+// region's capital, and each drought-prone town keeps its own mark). One
+// run a drought (its event is the run's root). The cast comes from live
+// state: the district where jobs worry most (the farm work and the
+// trades that live on it), someone there whose living is the land (a
+// farmer, else who sells what it grows), a hall near it, whoever proposes
+// the budget, the tier above.
+//
+// Transitions read; beats write. The edges read the laws in force, the
+// run's marks and its clock. What the player can push on is real: a line
+// voted into the next budget if the room goes along (`budget`, finance
+// applies), a day pressing the tier above costs the day. A hardship fund
+// that is law (before or since) sees the farms through without credit to
+// anyone (`weathered`). With nobody from the town in the fields,
+// the grower writes to the paper.
+//
+// Marks: `walked` (the fields walked), `need` (the grower said what
+// carries a farm through), `letters` (the grower wrote to the paper),
+// `faced` (the meeting at the hall), `funded` (a line voted in),
+// `insured` (the tier above pressed).
+//
+// Numbers (days, weights, the budget factor) are provisional: the end-of-M6
+// tuning pass sets them (TUNING_QUEUE).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.drought", "title_key": "arc-drought", "kind": "hazard", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the crisis, the mark and the laws are a town's.
+      "tiers": ["local"], "cooldown_days": 0,
+      "raise": [
+        { "type": "crisis", "kind": "crisis.disaster_recovery" },
+        { "type": "drought", "within_months": 2 } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.jobs" } },
+        { "id": "grower", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.farmer", "occupation.farmhand", "occupation.shopkeeper", "occupation.resident"] } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["community_centre", "school", "town_hall"], "near": "hood" } },
+        { "id": "official", "cast": { "type": "post", "power": "propose_budget" }, "optional": true },
+        { "id": "above", "cast": { "type": "jurisdiction", "pick": "parent" } },
+      ],
+      "facts": [ { "type": "crisis", "kind": "crisis.disaster_recovery" } ],
+      "sides": { "ally": "grower", "opponent": "official" },
+      "heat": { "start": 0.2, "floor": { "indicator": "recent_disaster", "scale": 0.4 } },
+      "answers": ["policy.hardship_fund"],
+      "stages": [
+        // The fields are bare and the wells are low: the harvest will be
+        // short, and the trades that live on it know it.
+        { "id": "dry", "key": "arc-drought-dry", "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-drought-dry" },
+            { "id": "wells", "type": "heard", "line": "overheard.drought.wells" },
+            { "id": "fields", "type": "visit", "at": "hood", "verb_key": "visit-arc-drought-fields", "outcome_key": "outcome-arc-drought-fields",
+              "time": "half", "sets": "walked", "relief": 0.05,
+              "effects": [
+                { "type": "opinion", "role": "grower", "delta": 6, "memory": "stood_with_me" },
+                { "type": "approval", "area": "hood", "delta": 0.01 } ] },
+            // What carries a farm through, to anyone the grower has seen in
+            // the fields, or thinks well of.
+            { "id": "need", "type": "talk", "with": "grower",
+              "choice": { "label_key": "talk-arc-drought-need", "say_key": "talk-arc-drought-need-say",
+                "replies": [
+                  { "key": "talk-arc-drought-need-yes", "agrees": true, "sets": "need",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+                  { "key": "talk-arc-drought-need-no" } ] } },
+            // With nobody from the town in the fields, the grower writes to
+            // the paper.
+            { "id": "letters", "type": "move", "actor": "grower", "weight": 0.4, "sets": "letters",
+              "line_key": "skip-item-arc-drought-letters",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "walked", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [ { "to": "meeting", "clock_within_days": 0 } ] },
+
+        // The turn: the district meets at the hall to hear what the town
+        // will do before the year's money runs out. A line in the next
+        // budget (if the room goes along), the tier above pressed, or the
+        // rain.
+        { "id": "meeting", "key": "arc-drought-meeting", "climax": true, "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "session", "type": "visit", "at": "hall", "verb_key": "visit-arc-drought-session", "outcome_key": "outcome-arc-drought-session",
+              "time": "half", "sets": "faced", "relief": 0.05, "once": true,
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.01 } ] },
+            { "id": "answer", "type": "decision", "dilemma": "dilemma.drought_answer", "weight": "climax",
+              "on": {
+                "line": { "sets": "funded", "heat": -0.15, "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.02, "category": "economic_development" } ] },
+                "above": { "sets": "insured", "heat": -0.05 },
+                "wait": { "heat": 0.1 } } },
+          ],
+          // A hardship fund already law does not end the story before the
+          // meeting, nor answer it: the room still asks what the town will
+          // do (as the lost jobs).
+          "next": [
+            { "to": "carried", "when": [ { "type": "arc_mark", "mark": "funded" } ], "clock_within_days": 0 },
+            { "to": "harvest", "clock_within_days": 0 } ] },
+
+        // Nothing was put in the budget: the months to the next harvest,
+        // and whether the tier above sent anything.
+        { "id": "harvest", "key": "arc-drought-harvest", "clock": { "days": [150, 180] },
+          "beats": [
+            { "id": "fields", "type": "visit", "at": "hood", "verb_key": "visit-arc-drought-fields", "outcome_key": "outcome-arc-drought-fields",
+              "time": "half", "sets": "walked", "relief": 0.03, "once": true,
+              "effects": [ { "type": "opinion", "role": "grower", "delta": 3 } ] },
+          ],
+          "next": [
+            { "to": "relieved", "when": [ { "type": "arc_mark", "mark": "insured" } ], "clock_within_days": 0 },
+            { "to": "weathered", "when": [ { "type": "law_in_force", "templates": ["policy.hardship_fund"] } ], "clock_within_days": 0 },
+            { "to": "hard_year", "clock_within_days": 0 } ] },
+
+        // The town carried its farms through on the player's line.
+        { "id": "carried", "key": "arc-drought-carried",
+          "exit": { "headline_key": "headline-arc-drought-carried", "legacy_key": "legacy-arc-drought-carried", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02 },
+            { "type": "record", "delta": 0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 6 },
+            { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "grower", "delta": 2 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 } ] } },
+        // Something came from the tier above, late and not enough; nobody
+        // in the town's name paid for anything.
+        { "id": "relieved", "key": "arc-drought-relieved",
+          "exit": { "legacy_key": "legacy-arc-drought-relieved", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -4 } ] } },
+        // The town's hardship fund, law before or since, saw the farms
+        // through: nobody was seen to do anything for this year.
+        { "id": "weathered", "key": "arc-drought-weathered",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.005 },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -3 } ] } },
+        // A hard year: nothing was done, and the district remembers who
+        // came out to the fields.
+        { "id": "hard_year", "key": "arc-drought-hard-year",
+          "exit": { "headline_key": "headline-arc-drought-hard-year", "effects": [
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": -0.03 },
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -10, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },
+            { "when": [ { "type": "arc_mark", "mark": "letters" } ], "type": "awareness", "area": "hood", "delta": -0.03 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // What the town does for a dry year: the turn.
+    {
+      "id": "dilemma.drought_answer", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-drought-answer", "situation_key": "dilemma-drought-answer-situation",
+      "roles": [
+        { "id": "grower", "cast": { "type": "occupation", "occupations": ["occupation.farmer", "occupation.farmhand", "occupation.shopkeeper", "occupation.resident"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.drought_hall",
+      "options": [
+        { "id": "line", "label_key": "dilemma-drought-answer-line", "aftermath_key": "dilemma-drought-answer-line-after",
+          "effects": [
+            { "type": "opinion", "role": "grower", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.02 },
+            { "type": "standing", "delta": -3 } ] },
+        { "id": "above", "label_key": "dilemma-drought-answer-above", "aftermath_key": "dilemma-drought-answer-above-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "grower", "delta": 2 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-drought-answer-wait", "aftermath_key": "dilemma-drought-answer-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "grower", "delta": -6 },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.01 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.drought_hall", "place": { "type": "kind", "kind": "community_centre" },
+      "beats": [ { "speaker": "grower", "line": "scene-drought-hall-grower" } ] },
+  ],
+
+  // Heard in the district while the fields are dry.
+  "overheard": [
+    { "id": "overheard.drought.wells", "key": "heard-drought-wells", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.drought", "stages": ["dry", "meeting"], "here": "hood" } ] },
+  ],
+}

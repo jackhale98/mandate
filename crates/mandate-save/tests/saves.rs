@@ -242,6 +242,9 @@ fn state_shape_matches_format_version() {
     // v49 -> v50: works you can see, the rest. The event `works`; this
     // sample game (idle) logs none. Migration: `works_news` (nothing to
     // carry).
+    // v51 is another branch's. v51 -> v52: small notes 6. The environment
+    // gained `droughts` (the last drought each town felt; absent while
+    // none). Migration: `drought_marks` (nothing to carry).
     const EXPECTED: (u16, &str) = (50, "8526e6aabb128334");
     let c = content();
     let mut e = generate(

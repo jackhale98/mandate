@@ -502,6 +502,7 @@ pub fn opening(
         } => Some(format!("{h:?}").to_lowercase()),
         // A spell of heat is a hazard too, with a forecast.
         Condition::Heatwave { .. } => Some("heatwave".to_string()),
+        Condition::Drought { .. } => Some("drought".to_string()),
         _ => None,
     });
     let town = at.municipality();

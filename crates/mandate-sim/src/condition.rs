@@ -891,6 +891,9 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                 })
             })
         }
+        C::Drought { within_months } => v.r.environment().drought(m).is_some_and(|d| {
+            d.struck <= today && d.struck.days_until(today) < u32::from(*within_months) * 30
+        }),
         C::LawInForce { templates, absent } => {
             let any = v.r.policy().in_municipality(m).any(|p| {
                 matches!(p.status, PolicyStatus::Enacted | PolicyStatus::InEffect)

@@ -13,14 +13,20 @@
 //!   review tells the jobs crisis, and the clear-up leaves a flood to the
 //!   flood's arc;
 //! - an ending names the crisis its run told (the career card's line);
-//! - one hash: the engaged game twice, and through save and load.
+//! - one hash: the engaged game twice, and through save and load;
+//! - small notes 6: a drought is told by the dry year (`arc.drought`,
+//!   raised from the environment's mark, since a drought damages no
+//!   homes); a squeeze where a housing law is already in force by the
+//!   rents (`arc.rents`); a squeeze while the zoning fight is on its
+//!   cooldown by the fight (a teller tells an untold crisis whatever its
+//!   cooldown).
 //!
 //! Seeds come from `tests/seeds.json` (`mandate_seeds::seed`): each is a
 //! world the requirement of the same name describes, found again when the
 //! world moves.
 
 use mandate_seeds::requirements::{
-    CRISIS_ARC_TURNS, crisis_arc_exits, plant_and_jobs, review_tells, shed, storm,
+    CRISIS_ARC_TURNS, crisis_arc_exits, drought, plant_and_jobs, review_tells, shed, storm,
 };
 use mandate_sim::Engine;
 use mandate_sim::arcs::CRISIS_TOLD;
@@ -30,6 +36,10 @@ use mandate_testkit::{self as kit, Policy, only, world};
 
 const LAYOFFS: &str = "arc.layoffs";
 const RECOVERY: &str = "arc.recovery";
+const DROUGHT: &str = "arc.drought";
+const RENTS: &str = "arc.rents";
+const ZONING: &str = "arc.zoning";
+const SQUEEZE: &str = "crisis.housing_squeeze";
 
 /// The facts the ending of the latest run of `template` carries.
 fn ending_facts(e: &Engine, template: &str) -> Vec<(String, String)> {
@@ -75,9 +85,9 @@ fn every_crisis_names_the_arcs_that_tell_it_and_its_choice_is_theirs() {
         ),
         (
             "crisis.disaster_recovery",
-            &["arc.flood", "arc.sinkhole", "arc.recovery"],
+            &["arc.flood", "arc.sinkhole", "arc.recovery", "arc.drought"],
         ),
-        ("crisis.housing_squeeze", &["arc.zoning"]),
+        ("crisis.housing_squeeze", &["arc.zoning", "arc.rents"]),
         ("crisis.fiscal_hole", &["arc.fiscal_hole"]),
     ];
     for (crisis, arcs) in want {
@@ -93,6 +103,8 @@ fn every_crisis_names_the_arcs_that_tell_it_and_its_choice_is_theirs() {
         ("dilemma.plant_layoffs", LAYOFFS),
         ("dilemma.disaster_relief", RECOVERY),
         ("dilemma.housing_squeeze", "arc.zoning"),
+        ("dilemma.drought_answer", DROUGHT),
+        ("dilemma.rents_answer", RENTS),
     ] {
         let d = c.dilemma(dilemma).unwrap();
         assert!(d.arc_only, "{dilemma} is spotlit on its own");
@@ -107,7 +119,7 @@ fn every_crisis_names_the_arcs_that_tell_it_and_its_choice_is_theirs() {
     }
     assert!(c.dilemma("dilemma.fiscal_hole").is_none());
     // Each new arc has at least two exits.
-    for a in [LAYOFFS, RECOVERY] {
+    for a in [LAYOFFS, RECOVERY, DROUGHT, RENTS] {
         let exits = c
             .arc(a)
             .unwrap()
@@ -213,6 +225,173 @@ fn a_flood_is_left_to_the_flood() {
         }
     }
     assert!(crisis, "the flood brought no recovery crisis");
+}
+
+// --- Small notes 6: the crises left untold --------------------------------------------------
+
+#[test]
+fn a_drought_is_told_by_the_dry_year_not_the_clear_up() {
+    let seed = mandate_seeds::seed("drought_hard_or_carried");
+    let (p, e) = crisis_arc_exits(seed, DROUGHT, &drought);
+    assert!(
+        matches!(p.as_deref(), Some("hard_year" | "weathered")),
+        "{p:?}"
+    );
+    assert_eq!(e.as_deref(), Some("carried"));
+    // With the clear-up beside it: the drought leaves its mark on the town,
+    // the dry year is raised from it (its event the run's root), and the
+    // clear-up, which reads damaged homes, is never raised.
+    let mut g = world(&only(&[DROUGHT, RECOVERY]), seed);
+    drought(&mut g);
+    let run = kit::raised(&mut g, DROUGHT);
+    let town = kit::home(&g).0;
+    let mark = g
+        .state()
+        .environment
+        .drought(town)
+        .cloned()
+        .expect("a drought mark");
+    assert_eq!(run.root, Some(mark.event));
+    assert!(matches!(
+        g.state().events.get(mark.event).map(|x| &x.kind),
+        Some(EventKind::Disaster { .. })
+    ));
+    assert!(
+        kit::run_of(&g, RECOVERY).is_none(),
+        "the clear-up told a drought"
+    );
+    assert_eq!(
+        held(g.state(), g.content(), kit::town(&g), RECOVERY),
+        Some(Held::Raise)
+    );
+    kit::play(&mut g, DROUGHT, Policy::BEST, CRISIS_ARC_TURNS);
+    assert_eq!(
+        told(&g, DROUGHT).as_deref(),
+        Some("crisis.disaster_recovery")
+    );
+}
+
+/// A live housing squeeze at the home town, begun today (test setup: the
+/// registry's own reading needs months of rents).
+fn squeeze(e: &mut Engine) {
+    let m = kit::home(e).index();
+    e.setup(|st| {
+        let today = st.calendar.date;
+        st.politics.characters.towns[m]
+            .crises
+            .push(mandate_sim::characters::ActiveCrisis {
+                kind: SQUEEZE.into(),
+                severity: 0.5,
+                since: today,
+                history: vec![0.5],
+            });
+    });
+}
+
+/// A housing law of `template` in force at the home town (test setup, as
+/// the lab enacts one).
+fn enact(e: &mut Engine, template: &str) {
+    let m = kit::home(e).0;
+    let t = e.content().policies.get(template).unwrap().clone();
+    e.setup(|st| {
+        let mut p = mandate_sim::policy::probe(&t, m, &Default::default());
+        p.id = st.policy.ids.alloc();
+        p.status = mandate_sim::policy::PolicyStatus::Enacted;
+        p.enacted_on = Some(st.calendar.date);
+        st.policy.instances.push(p);
+    });
+}
+
+/// No housing law in force at the home town (test setup: a world may begin
+/// with one).
+fn no_housing_law(e: &mut Engine) {
+    let m = kit::home(e).0;
+    e.setup(|st| {
+        for p in st.policy.instances.iter_mut().filter(|p| {
+            p.tier == mandate_content::TierKey::Local
+                && p.jurisdiction == m
+                && ["policy.upzoning", "policy.affordable_housing"].contains(&p.template.as_str())
+        }) {
+            p.status = mandate_sim::policy::PolicyStatus::Ended;
+        }
+    });
+}
+
+/// Whether `template` may be raised at home now, its stagger aside.
+fn open(e: &Engine, template: &str) -> bool {
+    matches!(
+        held(e.state(), e.content(), kit::town(e), template),
+        None | Some(Held::Waiting)
+    )
+}
+
+#[test]
+fn a_squeeze_under_a_housing_law_is_told_by_the_rents() {
+    let c = only(&[ZONING, RENTS]);
+    let mut e = world(&c, 1);
+    no_housing_law(&mut e);
+    let at = kit::town(&e);
+    // No squeeze: the rents are never raised.
+    assert_eq!(held(e.state(), e.content(), at, RENTS), Some(Held::Raise));
+    squeeze(&mut e);
+    // A squeeze with no housing law: the zoning fight's, not the rents'.
+    assert_eq!(held(e.state(), e.content(), at, RENTS), Some(Held::Raise));
+    // With homes of the town's own already law, the zoning fight is held
+    // (there is no scheme to fight over) and the rents tell it.
+    enact(&mut e, "policy.affordable_housing");
+    assert_eq!(held(e.state(), e.content(), at, ZONING), Some(Held::Raise));
+    assert!(
+        open(&e, RENTS),
+        "{:?}",
+        held(e.state(), e.content(), at, RENTS)
+    );
+    let run = kit::raised(&mut e, RENTS);
+    assert!(run.has_mark(SQUEEZE), "{:?}", run.marks);
+    // An engaged player tides the tenants over with a line; a passive one
+    // leaves it to the market or the law (no exit with the player's name).
+    let mut engaged = Engine::from_state(e.state().clone(), e.content_arc()).unwrap();
+    kit::play(&mut engaged, RENTS, Policy::BEST, CRISIS_ARC_TURNS);
+    assert_eq!(kit::exit_of(&engaged, RENTS).as_deref(), Some("tided"));
+    assert_eq!(told(&engaged, RENTS).as_deref(), Some(SQUEEZE));
+    kit::play(&mut e, RENTS, Policy::PASSIVE, CRISIS_ARC_TURNS);
+    assert!(
+        matches!(
+            kit::exit_of(&e, RENTS).as_deref(),
+            Some("eased" | "relieved" | "priced_out")
+        ),
+        "{:?}",
+        kit::exit_of(&e, RENTS)
+    );
+}
+
+#[test]
+fn a_squeeze_while_the_zoning_fight_cools_is_told_by_the_fight() {
+    let c = only(&[ZONING, RENTS]);
+    let mut e = world(&c, 1);
+    no_housing_law(&mut e);
+    let at = kit::town(&e);
+    // The fight ran here lately: on its cooldown.
+    e.setup(|st| {
+        let until = st.calendar.date.add_days(900);
+        st.arcs.cooldowns.push(mandate_sim::arcs::ArcCooldown {
+            template: ZONING.into(),
+            at,
+            until,
+        });
+    });
+    assert_eq!(
+        held(e.state(), e.content(), at, ZONING),
+        Some(Held::Cooldown)
+    );
+    // A squeeze begun since: the fight tells it whatever its cooldown.
+    squeeze(&mut e);
+    assert!(
+        open(&e, ZONING),
+        "{:?}",
+        held(e.state(), e.content(), at, ZONING)
+    );
+    let run = kit::raised(&mut e, ZONING);
+    assert!(run.has_mark(SQUEEZE), "{:?}", run.marks);
 }
 
 // --- One matter, told once ----------------------------------------------------------------

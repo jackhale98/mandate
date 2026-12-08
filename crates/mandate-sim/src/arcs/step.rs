@@ -1046,6 +1046,40 @@ fn crisis_told(
             .any(|p| p.at == at && p.ended >= since && tells(&p.template))
 }
 
+/// Whether `def`'s raise reads a crisis it tells (`CrisisDef::arcs`) that
+/// is live at `at` and told by no run there yet.
+fn crisis_untold(a: &ArcsState, v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> bool {
+    let content = v.content();
+    crisis_since(v, at, &def.raise).is_some_and(|(kind, since)| {
+        content
+            .crises
+            .iter()
+            .any(|c| c.id == kind && c.arcs.contains(&def.id))
+            && !crisis_told(a, content, at, &def.id, kind, since)
+    })
+}
+
+/// The drought a template's `raise` reads at a town (`drought`): the
+/// environment's mark of the last one it felt, with its event (a regional
+/// drought's is at the region's capital, so the log is not searched by
+/// town). `None` when the raise reads no drought or none is kept.
+fn drought_root(
+    v: &View<'_>,
+    at: Jurisdiction,
+    raise: &[Condition],
+    today: SimDate,
+) -> Option<(EventId, SimDate)> {
+    let mut all = Vec::new();
+    mandate_content::condition::walk(raise, &mut all);
+    let months = all.iter().find_map(|c| match c {
+        Condition::Drought { within_months } => Some(*within_months),
+        _ => None,
+    })?;
+    let d = v.r.environment().drought(at.municipality()?.0)?;
+    (d.struck <= today && d.struck.days_until(today) < u32::from(months) * 30)
+        .then_some((d.event, d.struck))
+}
+
 /// The fact an ending carries for the crisis its run told: the crisis id.
 pub const CRISIS_TOLD: &str = "crisis_told";
 
@@ -1209,9 +1243,14 @@ fn ready(
     if def.standing.is_none() && others >= cap {
         return Err(Held::Full);
     }
+    // A crisis the template tells, live and untold there, is told whatever
+    // the cooldown (small notes 6): the cooldown spaces the matters a
+    // town's worries raise, and a crisis is one matter of its own, begun
+    // after the last run ended (a squeeze a term after the zoning fight).
     if a.cooldowns
         .iter()
         .any(|c| c.template == def.id && c.at == at && c.until > today)
+        && !crisis_untold(a, v, at, def)
     {
         return Err(Held::Cooldown);
     }
@@ -1223,7 +1262,8 @@ fn ready(
     if !super::not_yet(def).is_empty() {
         return Err(Held::NotYet);
     }
-    let root = root_event(log, at, &def.raise, today);
+    let root =
+        drought_root(v, at, &def.raise, today).or_else(|| root_event(log, at, &def.raise, today));
     let last = a
         .past
         .iter()

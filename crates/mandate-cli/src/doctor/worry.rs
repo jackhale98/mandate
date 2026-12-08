@@ -165,7 +165,7 @@ pub(super) fn cond_worries(cs: &[Condition], out: &mut BTreeSet<String>) {
             C::PlantClosure { .. } => {
                 out.insert("concern.jobs".into());
             }
-            C::Disaster { .. } => {
+            C::Disaster { .. } | C::Drought { .. } => {
                 out.insert("concern.recovery".into());
             }
             C::Any { of } => cond_worries(of, out),

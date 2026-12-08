@@ -1,0 +1,196 @@
+// The rents (small notes 6; STAGED_ARCS A6; DEC-109): the town's housing
+// squeeze (`crisis.housing_squeeze`) told where the zoning fight cannot be:
+// a law that loosens the rules or builds homes is already in force, so
+// there is no scheme to fight over, and the rents still bite. (A squeeze
+// while the zoning fight is on its cooldown is the fight's own: a crisis
+// its teller has not told is told whatever the cooldown.)
+//
+// Raised by the crisis registry: the town is in its squeeze, with upzoning
+// or homes of its own already law. The cast comes from live state: the
+// district where housing worries most, a tenant there (ally), a landlord
+// there (opponent, optional), a hall near it, and a member of the body
+// that makes the rules from another party (found by a power, never by
+// name; DEC-098).
+//
+// Transitions read; beats write. The edges read the laws in force, the
+// rent burden (the crisis's own end line), the run's marks and its clock.
+// What the player can push on is real: a line voted into the next budget
+// if the room goes along (`budget`, finance applies), a day with the
+// landlords costs the day. Rent relief or a hardship fund that is law
+// (before or since) carries the tenants through, without credit to anyone
+// (`relieved`).
+//
+// Marks: `walked` (the district walked), `need` (the tenant said what
+// would help), `letters` (the tenants wrote to the paper), `faced` (the
+// tenants' meeting), `funded` (a line voted in), `table` (a day with the
+// landlords).
+//
+// Numbers (days, weights, the budget factor) are provisional: the end-of-M6
+// tuning pass sets them (TUNING_QUEUE).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.rents", "title_key": "arc-rents", "kind": "housing", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the crisis and the laws are a town's.
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [
+        { "type": "crisis", "kind": "crisis.housing_squeeze" },
+        { "type": "law_in_force", "templates": ["policy.upzoning", "policy.affordable_housing"] } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.housing" } },
+        { "id": "tenant", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.resident", "occupation.nurse", "occupation.teacher", "occupation.student", "occupation.retiree"] } },
+        { "id": "landlord", "optional": true, "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.business_leader", "occupation.hotel_manager", "occupation.shopkeeper"] } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["community_centre", "school", "town_hall"], "near": "hood" } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "other" } },
+      ],
+      "facts": [ { "type": "crisis", "kind": "crisis.housing_squeeze" } ],
+      "sides": { "ally": "tenant", "opponent": "landlord" },
+      // The heat never falls below the rents (as the zoning fight's).
+      "heat": { "start": 0.2, "floor": { "indicator": "rent_burden", "scale": 1.5 } },
+      "answers": ["family.rent_relief", "policy.hardship_fund"],
+      "stages": [
+        // The notices are out: the rents are going up again, the law in
+        // force has not built anything yet, and the tenants are counting.
+        { "id": "notices", "key": "arc-rents-notices", "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-rents-notices" },
+            { "id": "stairs", "type": "heard", "line": "overheard.rents.stairs" },
+            { "id": "walk", "type": "visit", "at": "hood", "verb_key": "visit-arc-rents-walk", "outcome_key": "outcome-arc-rents-walk",
+              "time": "half", "sets": "walked", "relief": 0.05,
+              "effects": [
+                { "type": "opinion", "role": "tenant", "delta": 6, "memory": "stood_with_me" },
+                { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] } ] },
+            // What would help, to anyone the tenant has seen in the
+            // district, or thinks well of.
+            { "id": "need", "type": "talk", "with": "tenant",
+              "choice": { "label_key": "talk-arc-rents-need", "say_key": "talk-arc-rents-need-say",
+                "replies": [
+                  { "key": "talk-arc-rents-need-yes", "agrees": true, "sets": "need",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "walked" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+                  { "key": "talk-arc-rents-need-no" } ] } },
+            // With nobody from the town in the district, the tenants write
+            // to the paper.
+            { "id": "letters", "type": "move", "actor": "tenant", "weight": 0.4, "sets": "letters",
+              "line_key": "skip-item-arc-rents-letters",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "walked", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [ { "to": "meeting", "clock_within_days": 0 } ] },
+
+        // The turn: the tenants meet at the hall, and the question is what
+        // the town does until the homes the law promised are built.
+        { "id": "meeting", "key": "arc-rents-meeting", "climax": true, "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "session", "type": "visit", "at": "hall", "verb_key": "visit-arc-rents-session", "outcome_key": "outcome-arc-rents-session",
+              "time": "half", "sets": "faced", "relief": 0.05, "once": true,
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] } ] },
+            { "id": "answer", "type": "decision", "dilemma": "dilemma.rents_answer", "weight": "climax",
+              "on": {
+                "line": { "sets": "funded", "heat": -0.15, "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.02, "category": "housing" } ] },
+                "landlords": { "sets": "table", "heat": -0.05 },
+                "wait": { "heat": 0.1 } } },
+          ],
+          // Relief already law does not end the story before the meeting,
+          // nor answer it: the room still asks (as the lost jobs).
+          "next": [
+            { "to": "tided", "when": [ { "type": "arc_mark", "mark": "funded" } ], "clock_within_days": 0 },
+            { "to": "winter", "clock_within_days": 0 } ] },
+
+        // Nothing was put in the budget: the months go by, and the market
+        // decides whether the rents ease before the tenants give up.
+        { "id": "winter", "key": "arc-rents-winter", "clock": { "days": [120, 150] },
+          "beats": [
+            { "id": "walk", "type": "visit", "at": "hood", "verb_key": "visit-arc-rents-walk", "outcome_key": "outcome-arc-rents-walk",
+              "time": "half", "sets": "walked", "relief": 0.03, "once": true,
+              "effects": [ { "type": "opinion", "role": "tenant", "delta": 3 } ] },
+          ],
+          "next": [
+            // The crisis's own end line: rents no longer biting.
+            { "to": "eased", "when": [ { "type": "indicator", "indicator": "rent_burden", "max": 0.19 } ] },
+            { "to": "relieved", "when": [ { "type": "law_in_force", "templates": ["family.rent_relief", "policy.hardship_fund"] } ], "clock_within_days": 0 },
+            { "to": "priced_out", "clock_within_days": 0 } ] },
+
+        // Relief for the tenants is law (before or since): it carried them
+        // through the winter.
+        { "id": "relieved", "key": "arc-rents-relieved",
+          "exit": { "headline_key": "headline-arc-rents-relieved", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "table" } ], "type": "opinion", "role": "landlord", "delta": -2 } ] } },
+        // A line in the budget tides the tenants over until the homes are
+        // built, on the player's word.
+        { "id": "tided", "key": "arc-rents-tided",
+          "exit": { "headline_key": "headline-arc-rents-tided", "legacy_key": "legacy-arc-rents-tided", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.015, "classes": [0] },
+            { "type": "record", "delta": 0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "tenant", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 } ] } },
+        // The rents eased of themselves: nobody in the town's name was seen
+        // to do anything.
+        { "id": "eased", "key": "arc-rents-eased",
+          "exit": { "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 2 },
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": -4 } ] } },
+        // Priced out: nothing was done, and the district remembers who
+        // came to the stairwells.
+        { "id": "priced_out", "key": "arc-rents-priced-out",
+          "exit": { "headline_key": "headline-arc-rents-priced-out", "effects": [
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": -0.03, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": -10, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 2 },
+            { "when": [ { "type": "arc_mark", "mark": "letters" } ], "type": "awareness", "area": "hood", "delta": -0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "table" } ], "type": "opinion", "role": "landlord", "delta": 2 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // What the town does for the tenants until the homes are built: the
+    // turn.
+    {
+      "id": "dilemma.rents_answer", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-rents-answer", "situation_key": "dilemma-rents-answer-situation",
+      "roles": [
+        { "id": "tenant", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.nurse", "occupation.teacher", "occupation.student", "occupation.retiree"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.rents_hall",
+      "options": [
+        { "id": "line", "label_key": "dilemma-rents-answer-line", "aftermath_key": "dilemma-rents-answer-line-after",
+          "effects": [
+            { "type": "opinion", "role": "tenant", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "neighborhood": "hood", "classes": [0], "delta": 0.02 },
+            { "type": "standing", "delta": -3 } ] },
+        { "id": "landlords", "label_key": "dilemma-rents-answer-landlords", "aftermath_key": "dilemma-rents-answer-landlords-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "tenant", "delta": 2 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-rents-answer-wait", "aftermath_key": "dilemma-rents-answer-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "tenant", "delta": -6 },
+            { "type": "approval", "neighborhood": "hood", "classes": [0], "delta": -0.01 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.rents_hall", "place": { "type": "kind", "kind": "community_centre" },
+      "beats": [ { "speaker": "tenant", "line": "scene-rents-hall-tenant" } ] },
+  ],
+
+  // Heard in the district while the notices are out.
+  "overheard": [
+    { "id": "overheard.rents.stairs", "key": "heard-rents-stairs", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.rents", "stages": ["notices", "meeting"], "here": "hood" } ] },
+  ],
+}

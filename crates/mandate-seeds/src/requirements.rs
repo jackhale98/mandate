@@ -236,6 +236,11 @@ pub const ALL: &[Requirement] = &[
         holds: recovery_patched,
     },
     Requirement {
+        name: "drought_hard_or_carried",
+        needs: "a small world holding the dry year alone (arc.drought), where a planted drought (severity 0.9) raises it: a passive player ends it `hard_year` or `weathered` (nothing done), an engaged one `carried` (small notes 6)",
+        holds: drought_hard_or_carried,
+    },
+    Requirement {
         name: "plant_review_tells_the_jobs_crisis",
         needs: "a small world holding the plant's review and the lost jobs (arc.plant_closure, arc.layoffs), where a fall in demand for the town's industry and for its largest plant raises the review and the town's jobs crisis: on some turn of 60, the review runs while the crisis is live, and the lost jobs are held as told",
         holds: plant_review_tells_the_jobs_crisis,
@@ -358,6 +363,11 @@ pub fn storm(e: &mut Engine) {
     mandate_testkit::plant_hazard(e, mandate_sim::environment::HazardKind::Storm, 0.9);
 }
 
+/// A drought of severity 0.9 on the player's town.
+pub fn drought(e: &mut Engine) {
+    mandate_testkit::plant_hazard(e, mandate_sim::environment::HazardKind::Drought, 0.9);
+}
+
 fn is(x: &Option<String>, exit: &str) -> bool {
     x.as_deref() == Some(exit)
 }
@@ -388,6 +398,11 @@ fn layoffs_answered(seed: u64) -> bool {
 fn recovery_hollowed_or_rebuilt(seed: u64) -> bool {
     let (p, e) = crisis_arc_exits(seed, "arc.recovery", &storm);
     is(&p, "hollowed") && is(&e, "rebuilt")
+}
+
+fn drought_hard_or_carried(seed: u64) -> bool {
+    let (p, e) = crisis_arc_exits(seed, "arc.drought", &drought);
+    (is(&p, "hard_year") || is(&p, "weathered")) && is(&e, "carried")
 }
 
 fn recovery_patched(seed: u64) -> bool {
