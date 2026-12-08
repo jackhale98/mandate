@@ -84,6 +84,9 @@
     ],
     "memory_lines": 12,
     "log_cap": 40,
+    // Lines remembered as heard for `once` and `after` (ENGAGEMENT §4.8;
+    // the oldest is forgotten past this, so a once-only line may return after years).
+    "heard_once_cap": 400,
     "quote_share": 0.5,
     "small_talk_opinion": 2.0,
     "small_talk_weekly_cap": 1,

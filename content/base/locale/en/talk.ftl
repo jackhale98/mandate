@@ -832,3 +832,109 @@ why-leak-file-rumour = There was nothing solid in { $rival }'s file, so { $name 
 outcome-leak-talk-exposed = { $name } ran it. { $rival }'s secret is out.
 outcome-leak-talk-rumour = { $name } found nothing solid in { $rival }'s file, but a rumour is spreading.
 talk-why-verb-place = That is done somewhere else. Go there first.
+
+## Conversations that remember (ENGAGEMENT §4.8, E13): lines that react to
+## what the player did, and the beats of an ask.
+
+# What the player did, as a noun phrase of talk (`$deed`, from `player_did`).
+talk-deed-vote = your vote
+talk-deed-statement = what you said
+talk-deed-town-hall = your meeting
+talk-deed-canvass = the door-knocking
+talk-deed-arrive = your visit
+talk-deed-talk = our talk
+talk-deed-introduce = your bill
+talk-deed-casework = the help at the desk
+
+# An ask, as the person who made it names it mid-sentence (`$ask`, from
+# `ask_outcome`): lower case, with its article.
+talk-ask-fault = that repair
+talk-ask-casework = the help I asked for
+talk-ask-vote-with-me = that vote
+talk-ask-party-budget = the budget vote
+talk-ask-colleague-event = that canvass
+talk-ask-say-something = that statement
+talk-ask-attend-meeting = the traders' meeting
+talk-ask-join-picket = the picket
+talk-ask-town-hall-here = that meeting
+talk-ask-draft-answer = that answer
+talk-ask-broker-vote = that vote
+talk-ask-visit-after-flood = your visit
+talk-ask-second-my-bill = my bill
+talk-ask-fund-the-school = a word for the services
+talk-ask-meet-the-newcomer = that introduction
+talk-ask-keep-it-quiet = what we agreed
+talk-ask-introduce-me = that introduction
+
+# Openers.
+talk-open-did-canvass-home = { $speaker } nods. "You've been knocking on doors on our street lately."
+talk-open-did-canvass-home-cool = { $speaker } folds both arms. "I saw you on our street with your leaflets."
+talk-open-did-vote-mine = { $vote ->
+        [yes] { $speaker } shakes your hand. "You voted for my bill. I saw."
+        [no] { $speaker } gives you a long look. "You voted against my bill. I saw."
+       *[other] { $speaker } raises an eyebrow. "You sat out the vote on my bill. I saw."
+    }
+talk-open-did-talk = { $speaker } looks up. "Back so soon? People will think we're plotting."
+talk-open-ask-accepted = { $speaker } looks up. "Any news on { $ask }?"
+talk-open-ask-kept = { $speaker } waves you over. "There you are. You came through on { $ask }."
+talk-open-ask-broken = { $speaker } sees you coming and doesn't smile.
+talk-open-story-canvass = "You're the one going door to door round ours," says { $speaker }.
+talk-open-story-broken = { $speaker } turns away, then turns back. "Well. You've got a nerve."
+
+# Small talk.
+talk-small-did-vote-home = { $vote ->
+        [yes] "The { $law } vote: you were for it. People round here noticed."
+        [no] "The { $law } vote: you were against it. People round here noticed."
+       *[other] "The { $law } vote: you sat it out. People round here noticed that too."
+    }
+talk-small-did-vote-home-cool = "I saw which way you went on the { $law } vote. So did my neighbours."
+talk-small-did-canvass-home = { $count ->
+        [one] "You've been knocking on doors round ours. Not many bother."
+       *[other] "You've been knocking on doors round ours. { $count } times now. Not many bother."
+    }
+talk-small-did-canvass-home-cool = "You've been on our doorsteps. Don't expect a cup of tea."
+talk-small-did-town-hall-home = "That meeting you held round ours: people went home talking."
+talk-small-did-town-hall-home-cool = "I heard about your meeting round ours. Plenty of talk. We'll see what comes of it."
+talk-small-did-introduce-home = "Your bill, { $law }. It would reach our street, you know. I'm keeping an eye on it."
+talk-small-did-statement-mine = "I read what you said about my bill. I'm still deciding what I think of it."
+talk-small-did-town-hall-here = "People round here still mention that meeting you held."
+talk-small-did-canvass-here = "You were knocking on doors round here. Did anyone open up?"
+talk-small-did-casework-mine = "You went to the desk for me. It helped. Thank you."
+talk-small-ask-accepted = "Still waiting on { $ask }. No pressure."
+talk-small-ask-accepted-cool = "Still waiting on { $ask }. Thought I'd mention it."
+talk-small-ask-accepted-warm = "No rush on { $ask }. Well. A bit of a rush."
+talk-small-ask-kept = "You came through on { $ask }. I don't forget that."
+talk-small-ask-kept-warm = "I still think about { $ask }. You said you would, and you did."
+talk-small-ask-broken = "You said you'd see to { $ask }. You didn't. I've not forgotten."
+talk-small-ask-broken-civil = "I'll be civil. But I asked you about { $ask }, and nothing came of it."
+talk-small-remember-backed = { $count ->
+        [one] "You stood with me once, when it mattered. I keep count."
+       *[other] "You've stood with me { $count } times now. I keep count."
+    }
+talk-small-remember-crossed = { $count ->
+        [one] "You've crossed me once. I keep count of that too."
+       *[other] "You've crossed me { $count } times now. I keep count of that too."
+    }
+talk-small-remember-lobbied = { $count ->
+        [one] "Last time you came to me, it was about a vote. Is this another?"
+       *[other] "That's { $count } times you've come to me about a vote. Is this another?"
+    }
+talk-small-remember-kept = { $count ->
+        [one] "You kept your word to me once. I notice these things."
+       *[other] "You've kept your word to me { $count } times. I notice these things."
+    }
+talk-small-remember-broke = { $count ->
+        [one] "You broke your word to me once. I'm still talking to you. Make of that what you will."
+       *[other] "You've broken your word to me { $count } times. I'm still talking to you. Make of that what you will."
+    }
+talk-small-story-kept = "I asked you for something, and you did it. I'll remember that when it comes to voting."
+talk-small-story-kept-after = "The neighbours have seen you about. I've told them you're one who keeps their word."
+talk-small-story-broken = "I asked you for one thing. One. I won't ask again."
+talk-small-story-mended = "After last time, I didn't think you'd come through on { $ask }. You did. We're square."
+
+# A favour.
+talk-favour-did-vote-mine = { $vote ->
+        [yes] "You backed my bill, so I'll hear you out."
+        [no] "You voted against my bill, and now you want a favour?"
+       *[other] "You sat out the vote on my bill. Now you want a favour?"
+    }

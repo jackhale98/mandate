@@ -33,7 +33,7 @@ pub mod open;
 pub mod reply;
 pub mod state;
 
-pub use state::{Exchange, ExchangeId, SpokenLine, TalkState, Told, UsedLine};
+pub use state::{Exchange, ExchangeId, HeardOnce, SpokenLine, TalkState, Told, UsedLine};
 
 use crate::actions::ActionResult;
 use crate::characters::knows::{self, Openness};
@@ -1051,6 +1051,7 @@ fn talk_to(
     let id: ExchangeId = pl.talk.ids.alloc();
     pl.talk
         .record_used(speaker, &lines, date, t.memory_lines as usize);
+    pl.talk.record_said(content, speaker, &lines, date);
     let key = match (&outcome, p.repeat) {
         (Some(k), _) => k.clone(),
         (None, true) => "outcome-talk-again".to_string(),
@@ -1268,6 +1269,8 @@ fn choose(
             date,
             t.memory_lines as usize,
         );
+        pl.talk
+            .record_said(content, speaker, std::slice::from_ref(&g.line), date);
     }
     pl.talk.push(
         Exchange {

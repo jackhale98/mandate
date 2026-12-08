@@ -1198,6 +1198,16 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             _ => false,
         },
         C::Remembers { slot, kinds } => remembers(cx, slot, kinds, args),
+        C::PlayerDid {
+            deed,
+            within_days,
+            scope,
+        } => player_did(cx, *deed, *within_days, *scope, args),
+        C::AskOutcome {
+            slot,
+            status,
+            within_days,
+        } => ask_outcome(cx, slot, *status, *within_days, args),
         C::Favour {
             slot,
             owed_to_player,
@@ -2325,11 +2335,263 @@ fn remembers(cx: &Ctx<'_>, slot: &str, kinds: &[String], args: &mut Args) -> boo
         _ => None,
     };
     let (subject, kind) = subject.unwrap_or_else(|| (SUBJECT_FALLBACK.into(), "none"));
+    // How many such memories they hold of the player (`$count`: "the third
+    // time you've come asking").
+    let count = v.pol.characters.get(p).map_or(0, |c| {
+        c.memories
+            .iter()
+            .filter(|x| x.actor == me && kinds.iter().any(|k| k == x.kind.key()))
+            .count()
+    });
+    args.insert("count".into(), count.to_string());
     args.insert("memory_key".into(), m.kind.fluent_key());
     args.insert("subject_key".into(), subject);
     args.insert("subject_kind".into(), kind.into());
     args.insert("year".into(), m.date.calendar().year.to_string());
     true
+}
+
+/// The player's deeds, oldest first: the deed log, then today's deeds the
+/// asks system has not copied into it yet (still only in the event log).
+pub fn player_deeds(st: &State) -> Vec<(mandate_core::SimDate, &crate::asks::Deed)> {
+    let a = &st.asks;
+    let mut fresh: Vec<(mandate_core::SimDate, &crate::asks::Deed)> = st
+        .events
+        .iter()
+        .rev()
+        .take_while(|e| e.id.0 > a.last_event)
+        .filter_map(|e| match &e.kind {
+            crate::events::EventKind::PlayerDeed { deed } => Some((e.date, deed)),
+            _ => None,
+        })
+        .collect();
+    fresh.reverse();
+    a.deeds
+        .iter()
+        .map(|d| (d.on, &d.deed))
+        .chain(fresh)
+        .collect()
+}
+
+/// Whether a bill reaches a neighbourhood: its area holds it, or it has no
+/// area and the neighbourhood is in its town.
+fn bill_reaches(st: &State, policy: u32, hood: NeighborhoodId) -> bool {
+    let Some(b) = st.policy.instances.get(policy as usize) else {
+        return false;
+    };
+    match b.area() {
+        Some(area) => area.contains(&hood),
+        None => st
+            .world
+            .neighborhoods
+            .get(hood.index())
+            .is_some_and(|h| b.at().municipality() == Some(h.municipality)),
+    }
+}
+
+/// The deed's policy, if it is about a bill.
+fn deed_bill(d: &crate::asks::Deed) -> Option<u32> {
+    use crate::asks::{Deed, StatementAbout};
+    match d {
+        Deed::Vote { policy, .. }
+        | Deed::Introduce { policy }
+        | Deed::Statement {
+            about: StatementAbout::Bill { policy },
+        } => Some(*policy),
+        _ => None,
+    }
+}
+
+/// The kind a deed is, as content names it (`None`: one talk never names).
+fn deed_kind(d: &crate::asks::Deed) -> Option<mandate_content::condition::DeedKind> {
+    use crate::asks::Deed;
+    use mandate_content::condition::DeedKind as K;
+    Some(match d {
+        Deed::Vote { .. } => K::Vote,
+        Deed::Statement { .. } => K::Statement,
+        Deed::TownHall { .. } => K::TownHall,
+        Deed::Canvass { .. } => K::Canvass,
+        Deed::Arrive { .. } => K::Arrive,
+        Deed::Talk { .. } => K::Talk,
+        Deed::Introduce { .. } => K::Introduce,
+        Deed::Casework { .. } => K::Casework,
+        // A file slipped to a reporter is nobody's to remark on.
+        Deed::Leak { .. } => return None,
+    })
+}
+
+/// `player_did` (ENGAGEMENT §4.8): the player did this within the window,
+/// in the scope; `$deed_key`, `$days`, `$count` (and a vote's `$law_key`
+/// and `$vote`, a bill's `$law_key`) from the latest.
+fn player_did(
+    cx: &Ctx<'_>,
+    kind: mandate_content::condition::DeedKind,
+    within: u32,
+    scope: mandate_content::condition::DeedScope,
+    args: &mut Args,
+) -> bool {
+    use crate::asks::Deed;
+    use mandate_content::condition::DeedScope as S;
+    let Some(st) = cx.st else {
+        return false;
+    };
+    if st.player.is_none() {
+        return false;
+    }
+    let today = st.calendar.date;
+    let from = mandate_core::SimDate(today.0.saturating_sub(within));
+    let place_hood =
+        |p: crate::world::PlaceId| st.world.places.get(p.index()).map(|x| x.neighborhood);
+    let home_of = |c: CharacterId| {
+        characters::profile(&st.politics, &st.world, c).map(|p| NeighborhoodId(p.home))
+    };
+    let asker_of = |id: crate::asks::AskId| {
+        st.asks
+            .get(id)
+            .or_else(|| st.asks.past(id))
+            .and_then(|a| a.asker_person())
+    };
+    // What the scope is: a person, or a neighbourhood (and a place).
+    let (speaker, hood, place) = match scope {
+        S::Speaker => {
+            let Some(t) = cx.talk else {
+                return false;
+            };
+            (Some(t.speaker), None, None)
+        }
+        S::SpeakerHome => {
+            let Some(h) = cx.talk.and_then(|t| t.hood(HoodOf::SpeakerHome)) else {
+                return false;
+            };
+            (None, Some(h), None)
+        }
+        S::Here => {
+            let place = match cx.here {
+                Some(Location::Place { place }) => Some(place),
+                _ => None,
+            };
+            let Some(h) = cx.here_hood() else {
+                return false;
+            };
+            (None, Some(h), place)
+        }
+    };
+    let in_scope = |d: &Deed| -> bool {
+        if let Some(sp) = speaker {
+            let theirs = st.politics.characters.get(sp).and_then(|c| c.politician);
+            return match d {
+                Deed::Talk { person, .. } => *person == sp,
+                Deed::Casework { ask } => asker_of(*ask) == Some(sp),
+                Deed::Arrive { place } => cx
+                    .talk
+                    .and_then(|t| t.workplace(sp))
+                    .is_some_and(|w| w.id == *place),
+                _ => deed_bill(d).is_some_and(|b| {
+                    theirs.is_some()
+                        && st
+                            .policy
+                            .instances
+                            .get(b as usize)
+                            .is_some_and(|i| i.sponsor == theirs)
+                }),
+            };
+        }
+        let Some(h) = hood else {
+            return false;
+        };
+        match d {
+            Deed::TownHall { hood } | Deed::Canvass { hood } => *hood == h,
+            Deed::Arrive { place: p } => match place {
+                Some(here) => *p == here,
+                None => place_hood(*p) == Some(h),
+            },
+            Deed::Casework { ask } => {
+                place.is_none() && asker_of(*ask).and_then(home_of) == Some(h)
+            }
+            Deed::Talk { .. } | Deed::Leak { .. } => false,
+            _ => deed_bill(d).is_some_and(|b| bill_reaches(st, b, h)),
+        }
+    };
+    let mut count = 0u32;
+    let mut latest: Option<(mandate_core::SimDate, &Deed)> = None;
+    for (on, d) in player_deeds(st) {
+        if on < from || on > today || deed_kind(d) != Some(kind) || !in_scope(d) {
+            continue;
+        }
+        count += 1;
+        latest = Some((on, d));
+    }
+    let Some((on, d)) = latest else {
+        return false;
+    };
+    args.insert("deed_key".into(), kind.talk_key());
+    args.insert("days".into(), on.days_until(today).to_string());
+    args.insert("count".into(), count.to_string());
+    if let Some(b) = deed_bill(d)
+        && matches!(d, Deed::Vote { .. } | Deed::Introduce { .. })
+    {
+        let content = cx.v.content();
+        let law = st
+            .policy
+            .instances
+            .get(b as usize)
+            .and_then(|i| crate::policy::resolve(content, &st.policy, i))
+            .map(|t| t.name_key.clone())
+            .unwrap_or_else(|| SUBJECT_FALLBACK.into());
+        args.insert("law_key".into(), law);
+    }
+    if let Deed::Vote { vote, .. } = d {
+        let v = match vote {
+            crate::politics::Vote::Yes => "yes",
+            crate::politics::Vote::No => "no",
+            crate::politics::Vote::Abstain => "abstain",
+        };
+        args.insert("vote".into(), v.into());
+    }
+    true
+}
+
+/// `ask_outcome` (ENGAGEMENT §4.8): the latest ask from the person in the
+/// slot that reached this status within the window; `$ask_key`, `$days`.
+fn ask_outcome(
+    cx: &Ctx<'_>,
+    slot: &str,
+    status: mandate_content::condition::AskOutcomeKind,
+    within: u32,
+    args: &mut Args,
+) -> bool {
+    use crate::asks::{AskStatus, Asker};
+    use mandate_content::condition::AskOutcomeKind as K;
+    let (Some(st), Some(p)) = (cx.st, cx.person(slot)) else {
+        return false;
+    };
+    if Some(p) == cx.me() {
+        return false;
+    }
+    let today = st.calendar.date;
+    let from = mandate_core::SimDate(today.0.saturating_sub(within));
+    let content = cx.v.content();
+    for a in st.asks.asks.iter().rev() {
+        if a.asker != (Asker::Person { id: p }) || content.ask(&a.template).is_none() {
+            continue;
+        }
+        let on = match (status, &a.status) {
+            (K::Accepted, AskStatus::Accepted { on })
+            | (K::Kept, AskStatus::Kept { on })
+            | (K::Broken, AskStatus::Broken { on }) => *on,
+            _ => continue,
+        };
+        if on < from || on > today {
+            continue;
+        }
+        args.insert(
+            "ask_key".into(),
+            mandate_content::conversation::ask_talk_key(&a.template),
+        );
+        args.insert("days".into(), on.days_until(today).to_string());
+        return true;
+    }
+    false
 }
 
 /// Evaluate with a context on the whole state, built here.

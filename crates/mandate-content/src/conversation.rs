@@ -297,6 +297,79 @@ pub struct TalkLineDef {
     /// Changes to the relationship.
     #[serde(default)]
     pub effects: Vec<TalkEffectDef>,
+    /// Which lines come first (ENGAGEMENT §4.8): of the lines that hold for
+    /// a part, only those of the highest priority are drawn. 0 filler (the
+    /// default; every fallback), 1 situational, 2 reactive (the player's
+    /// recent deeds, an ask's outcome or a memory), 3 story.
+    #[serde(default, skip_serializing_if = "is_zero_u8")]
+    pub priority: u8,
+    /// Said only once to the player: by each speaker, or by anyone in the
+    /// run (`TalkState::heard_once` remembers it; bounded, so after years a
+    /// once-only line may come back).
+    #[serde(default, skip_serializing_if = "TalkOnce::is_none")]
+    pub once: TalkOnce,
+    /// Said only after the player has heard every one of these lines (from
+    /// anyone): a line that follows an earlier one.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub after: Vec<ContentKey>,
+}
+
+/// The highest line priority (ENGAGEMENT §4.8: story).
+pub const MAX_LINE_PRIORITY: u8 = 3;
+
+/// The priority of a reactive line (it carries a `player_did`,
+/// `ask_outcome` or `remembers` condition).
+pub const REACTIVE_PRIORITY: u8 = 2;
+
+fn is_zero_u8(x: &u8) -> bool {
+    *x == 0
+}
+
+/// How often a line may be said to the player (ENGAGEMENT §4.8).
+#[derive(
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Serialize,
+    Deserialize,
+    JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum TalkOnce {
+    /// As often as it holds (the repetition guard aside).
+    #[default]
+    None,
+    /// Once by each speaker.
+    Speaker,
+    /// Once in the run, by anyone.
+    Run,
+}
+
+impl TalkOnce {
+    pub fn is_none(&self) -> bool {
+        *self == TalkOnce::None
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            TalkOnce::None => "none",
+            TalkOnce::Speaker => "speaker",
+            TalkOnce::Run => "run",
+        }
+    }
+}
+
+impl TalkLineDef {
+    /// Whether the line is remembered in `TalkState::heard_once` when said:
+    /// it is said only once, or another line follows it.
+    pub fn remembered_once(&self, b: &ContentBundle) -> bool {
+        !self.once.is_none() || b.talk_lines.iter().any(|l| l.after.contains(&self.id))
+    }
 }
 
 fn one_f64() -> f64 {
@@ -305,6 +378,10 @@ fn one_f64() -> f64 {
 
 fn half() -> f64 {
     0.5
+}
+
+fn heard_once_cap() -> u16 {
+    400
 }
 
 fn heard_level() -> Level {
@@ -687,6 +764,10 @@ pub struct TalkParams {
     pub memory_lines: u8,
     /// Exchanges kept in the log (the notebook's "where and when").
     pub log_cap: u16,
+    /// Lines remembered as heard for `once` and `after` (ENGAGEMENT §4.8):
+    /// over this, the oldest is forgotten.
+    #[serde(default = "heard_once_cap")]
+    pub heard_once_cap: u16,
     /// How often a memory quote is used when one holds (0..1).
     pub quote_share: f64,
     /// Small talk's opinion gain (scaled by personality).
@@ -717,6 +798,7 @@ impl Default for TalkParams {
             speaker_knows: Vec::new(),
             memory_lines: 12,
             log_cap: 40,
+            heard_once_cap: 400,
             quote_share: 0.0,
             small_talk_opinion: 0.0,
             small_talk_weekly_cap: 1,
@@ -808,6 +890,7 @@ pub fn param_ranges(b: &ContentBundle, r: &mut dyn FnMut(&str, f64, f64, f64)) {
     );
     r("talk.memory_lines", t.memory_lines.into(), 1.0, 64.0);
     r("talk.log_cap", t.log_cap.into(), 1.0, 400.0);
+    r("talk.heard_once_cap", t.heard_once_cap.into(), 1.0, 4000.0);
     r("talk.quote_share", t.quote_share, 0.0, 1.0);
     r("talk.small_talk_opinion", t.small_talk_opinion, 0.0, 20.0);
     r(
@@ -1031,6 +1114,36 @@ fn subject_ok(s: &SubjectRef, about: &[AboutKind]) -> Result<(), String> {
         }
         _ => Ok(()),
     }
+}
+
+/// The Fluent key naming an ask mid-sentence in talk (`$ask`, from an
+/// `ask_outcome` condition): `talk-ask-<template id without "ask.">`, with
+/// `_` as `-` ("that repair": `talk-ask-fault`).
+pub fn ask_talk_key(template: &str) -> String {
+    let stem = template.strip_prefix("ask.").unwrap_or(template);
+    format!("talk-ask-{}", stem.replace(['_', '.'], "-"))
+}
+
+/// The first line (in load order) on a cycle of `after`, if any.
+fn after_cycle(lines: &[TalkLineDef]) -> Option<&str> {
+    // Depth-first, colouring by index: 0 new, 1 on the path, 2 done.
+    fn visit(i: usize, lines: &[TalkLineDef], colour: &mut [u8]) -> bool {
+        colour[i] = 1;
+        for a in &lines[i].after {
+            let Some(j) = lines.iter().position(|x| &x.id == a) else {
+                continue;
+            };
+            if colour[j] == 1 || (colour[j] == 0 && visit(j, lines, colour)) {
+                return true;
+            }
+        }
+        colour[i] = 2;
+        false
+    }
+    let mut colour = vec![0u8; lines.len()];
+    (0..lines.len())
+        .find(|&i| colour[i] == 0 && visit(i, lines, &mut colour))
+        .map(|i| lines[i].id.as_str())
 }
 
 /// Topics, lines, voices and the parameters (§3.11 items 1–7).
@@ -1331,6 +1444,43 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 "a line that says the speaker does not know (a miss, a fallback) teaches nothing",
             ));
         }
+        // Memory (ENGAGEMENT §4.8): priority, once-only, after.
+        if l.priority > MAX_LINE_PRIORITY {
+            issues.push(Issue::error(
+                id,
+                &format!("line priority must be at most {MAX_LINE_PRIORITY}"),
+            ));
+        }
+        if l.fallback && (l.priority != 0 || !l.once.is_none()) {
+            issues.push(Issue::error(
+                id,
+                "a fallback line is priority 0 and never `once` (a topic can always answer)",
+            ));
+        }
+        if l.priority == REACTIVE_PRIORITY {
+            let mut all = Vec::new();
+            walk(&l.when, &mut all);
+            if !all.iter().any(|c| {
+                matches!(
+                    c,
+                    Condition::PlayerDid { .. }
+                        | Condition::AskOutcome { .. }
+                        | Condition::Remembers { .. }
+                )
+            }) {
+                issues.push(Issue::error(
+                    id,
+                    "a reactive line (priority 2) carries a `player_did`, `ask_outcome` or `remembers` condition",
+                ));
+            }
+        }
+        for a in &l.after {
+            if a == &l.id {
+                issues.push(Issue::error(id, "a line cannot follow itself"));
+            } else if !b.talk_lines.iter().any(|x| &x.id == a) {
+                issues.push(Issue::error(id, &format!("`after` names unknown line `{a}`")));
+            }
+        }
         if l.fallback && fallback_roles(l, &roles).is_none() {
             issues.push(Issue::error(
                 id,
@@ -1476,6 +1626,39 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ));
             }
         }
+    }
+    // `after` has no cycles (a line never waits, through others, on itself).
+    if let Some(id) = after_cycle(&b.talk_lines) {
+        issues.push(Issue::error(
+            id,
+            "`after` makes a cycle: the line waits, through others, on itself",
+        ));
+    }
+    // An ask named in talk (`ask_outcome`'s `$ask`) is named by its talk
+    // noun phrase (`talk-ask-<template>`, "that repair"), and a deed
+    // (`player_did`'s `$deed`) by its own (`talk-deed-<deed>`).
+    let mut names_asks = false;
+    let mut deeds = BTreeSet::new();
+    for l in &b.talk_lines {
+        let mut all = Vec::new();
+        walk(&l.when, &mut all);
+        for c in all {
+            match c {
+                Condition::AskOutcome { .. } => names_asks = true,
+                Condition::PlayerDid { deed, .. } => {
+                    deeds.insert(*deed);
+                }
+                _ => {}
+            }
+        }
+    }
+    if names_asks {
+        for a in &b.asks {
+            key_exists(&a.id, &ask_talk_key(&a.id), issues);
+        }
+    }
+    for d in deeds {
+        key_exists("talk_lines", &d.talk_key(), issues);
     }
     // Every topic has a fallback substance line for every role it is offered to.
     for p in &b.talk_topics {
