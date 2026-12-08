@@ -847,24 +847,35 @@ talk-deed-introduce = your bill
 talk-deed-casework = the help at the desk
 
 # An ask, as the person who made it names it mid-sentence (`$ask`, from
-# `ask_outcome`): lower case, with its article.
-talk-ask-fault = that repair
-talk-ask-casework = the help I asked for
-talk-ask-vote-with-me = that vote
-talk-ask-party-budget = the budget vote
-talk-ask-colleague-event = that canvass
-talk-ask-say-something = that statement
-talk-ask-attend-meeting = the traders' meeting
-talk-ask-join-picket = the picket
-talk-ask-town-hall-here = that meeting
-talk-ask-draft-answer = that answer
-talk-ask-broker-vote = that vote
-talk-ask-visit-after-flood = your visit
-talk-ask-second-my-bill = my bill
-talk-ask-fund-the-school = a word for the services
-talk-ask-meet-the-newcomer = that introduction
-talk-ask-keep-it-quiet = what we agreed
-talk-ask-introduce-me = that introduction
+# `ask_outcome`): lower case, with its article, by the ask's template.
+talk-ask = { $ask_template ->
+        [fault] that repair
+        [casework] my case
+        [vote_with_me] that vote
+        [party_budget] the budget vote
+        [colleague_event] that canvass
+        [say_something] that statement
+        [attend_meeting] the traders' meeting
+        [join_picket] the picket
+        [town_hall_here] that meeting
+        [draft_answer] that answer
+        [broker_vote] that vote
+        [visit_after_flood] your visit
+        [second_my_bill] my bill
+        [fund_the_school] a word for the services
+        [meet_the_newcomer] that introduction
+        [keep_it_quiet] what we agreed
+        [introduce_me] that introduction
+        [budget_second] that word before the vote
+        [buyer_grant] the grant for the works
+        [favour_statement] that word in public
+        [flood_shelter] the shelter
+        [newcomers_homes] the bill for homes
+        [row_hold] what we agreed
+        [zoning_homes] the bill for the homes
+        [zoning_street] that word for the street
+       *[other] what I asked of you
+    }
 
 # Openers.
 talk-open-did-canvass-home = { $speaker } nods. "You've been knocking on doors on our street lately."
@@ -906,7 +917,7 @@ talk-small-ask-accepted-warm = "No rush on { $ask }. Well. A bit of a rush."
 talk-small-ask-kept = "You came through on { $ask }. I don't forget that."
 talk-small-ask-kept-warm = "I still think about { $ask }. You said you would, and you did."
 talk-small-ask-broken = "You said you'd see to { $ask }. You didn't. I've not forgotten."
-talk-small-ask-broken-civil = "I'll be civil. But I asked you about { $ask }, and nothing came of it."
+talk-small-ask-broken-civil = "I'll be civil. But nothing came of { $ask }."
 talk-small-remember-backed = { $count ->
         [one] "You stood with me once, when it mattered. I keep count."
        *[other] "You've stood with me { $count } times now. I keep count."

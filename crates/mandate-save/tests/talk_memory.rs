@@ -87,6 +87,7 @@ fn someone(e: &mut Engine, k: usize) -> CharacterId {
         .state()
         .politics
         .characters
+        .people
         .iter()
         .filter(|c| c.id != me && c.named.is_some())
         .filter(|c| {
@@ -149,7 +150,11 @@ fn the_highest_priority_with_a_candidate_wins_after_the_guard() {
     let mut e = game(42, &c);
     let s = someone(&mut e, 0);
     for n in 0..6 {
-        assert_eq!(small_talk(&e, s, &[], n), "line.t.react", "the top priority");
+        assert_eq!(
+            small_talk(&e, s, &[], n),
+            "line.t.react",
+            "the top priority"
+        );
     }
     // The guard works across every priority: the reactive line said, the
     // situational ones come next (never the filler while they remain).
@@ -158,7 +163,12 @@ fn the_highest_priority_with_a_candidate_wins_after_the_guard() {
         assert!(x.starts_with("line.t.situ"), "{x}");
     }
     assert_eq!(
-        small_talk(&e, s, &used(&["line.t.react", "line.t.situ", "line.t.situ.2"]), 0),
+        small_talk(
+            &e,
+            s,
+            &used(&["line.t.react", "line.t.situ", "line.t.situ.2"]),
+            0
+        ),
         "line.t.filler"
     );
     // Every line said: the one said longest ago, whatever its priority.
@@ -166,7 +176,12 @@ fn the_highest_priority_with_a_candidate_wins_after_the_guard() {
         small_talk(
             &e,
             s,
-            &used(&["line.t.situ", "line.t.filler", "line.t.react", "line.t.situ.2"]),
+            &used(&[
+                "line.t.situ",
+                "line.t.filler",
+                "line.t.react",
+                "line.t.situ.2"
+            ]),
             0
         ),
         "line.t.situ"
@@ -194,22 +209,24 @@ fn once_lines_are_said_once_in_their_scope_and_after_lines_wait() {
     assert_eq!(small_talk(&e, b, &[], 0), "line.t.mine");
     // Not yet heard `line.t.first`: `line.t.then` waits (the filler is next).
     e.setup(|st| {
-        st.player
-            .as_mut()
-            .unwrap()
-            .talk
-            .record_said(&c, b, &["line.t.mine".to_string()], SimDate(1));
+        st.player.as_mut().unwrap().talk.record_said(
+            &c,
+            b,
+            &["line.t.mine".to_string()],
+            SimDate(1),
+        );
     });
     let both = used(&["line.t.first"]);
     assert_eq!(small_talk(&e, b, &both, 0), "line.t.filler");
     // `a` says the once-in-the-run line: spent for everyone, and the line
     // that follows it may be said by anyone.
     e.setup(|st| {
-        st.player
-            .as_mut()
-            .unwrap()
-            .talk
-            .record_said(&c, a, &["line.t.first".to_string()], SimDate(2));
+        st.player.as_mut().unwrap().talk.record_said(
+            &c,
+            a,
+            &["line.t.first".to_string()],
+            SimDate(2),
+        );
     });
     assert_eq!(small_talk(&e, b, &[], 0), "line.t.then");
     assert_eq!(small_talk(&e, a, &[], 0), "line.t.then");
@@ -353,7 +370,12 @@ fn player_did_reads_each_scope() {
     assert!(holds(&e, speaker, &did(DeedKind::Vote, DeedScope::Speaker, 4)).is_none());
     // Someone else's bill is not the speaker's.
     let other = someone(&mut e, 3);
-    let theirs = e.state().politics.characters.get(other).and_then(|x| x.politician);
+    let theirs = e
+        .state()
+        .politics
+        .characters
+        .get(other)
+        .and_then(|x| x.politician);
     if theirs != Some(sponsor.0) {
         assert!(holds(&e, other, &vote).is_none(), "not their bill");
     }
@@ -445,20 +467,36 @@ fn ask_outcome_reads_accepted_kept_and_broken() {
         assert!(holds(&e, s, &cond(k)).is_none());
     }
     e.setup(|st| {
-        st.asks.asks.push(ask(900, s, AskStatus::Accepted {
-            on: SimDate(today - 3),
-        }));
-        st.asks.asks.push(ask(901, s, AskStatus::Kept {
-            on: SimDate(today - 40),
-        }));
-        st.asks.asks.push(ask(902, s, AskStatus::Broken {
-            on: SimDate(today - 10),
-        }));
+        st.asks.asks.push(ask(
+            900,
+            s,
+            AskStatus::Accepted {
+                on: SimDate(today - 3),
+            },
+        ));
+        st.asks.asks.push(ask(
+            901,
+            s,
+            AskStatus::Kept {
+                on: SimDate(today - 40),
+            },
+        ));
+        st.asks.asks.push(ask(
+            902,
+            s,
+            AskStatus::Broken {
+                on: SimDate(today - 10),
+            },
+        ));
     });
     let a = holds(&e, s, &cond(AskOutcomeKind::Accepted)).expect("accepted");
-    assert_eq!(a["ask_key"], "talk-ask-fault");
+    assert_eq!(a["ask_key"], "talk-ask");
+    assert_eq!(a["ask_template"], "fault");
     assert_eq!(a["days"], "3");
-    assert!(holds(&e, s, &cond(AskOutcomeKind::Kept)).is_none(), "kept too long ago");
+    assert!(
+        holds(&e, s, &cond(AskOutcomeKind::Kept)).is_none(),
+        "kept too long ago"
+    );
     assert!(holds(&e, s, &cond(AskOutcomeKind::Broken)).is_some());
     // Another person's asks are not theirs.
     let other = someone(&mut e, 1);
@@ -505,7 +543,9 @@ fn remembers_counts_the_memories() {
         .unwrap()
         .memories
         .iter()
-        .filter(|m| m.actor == me && matches!(m.kind, MemoryKind::BackedMyBill | MemoryKind::StoodWithMe))
+        .filter(|m| {
+            m.actor == me && matches!(m.kind, MemoryKind::BackedMyBill | MemoryKind::StoodWithMe)
+        })
         .count();
     assert_eq!(n, held);
     assert!(n >= 2, "{n}");
@@ -515,9 +555,8 @@ fn remembers_counts_the_memories() {
 fn heard_once_is_bounded_by_the_cap() {
     let mut c = base();
     c.talk.heard_once_cap = 3;
-    c.talk_lines.extend(
-        (0..8).map(|i| line(&format!("line.t.once.{i}"), 2, TalkOnce::Run, &[])),
-    );
+    c.talk_lines
+        .extend((0..8).map(|i| line(&format!("line.t.once.{i}"), 2, TalkOnce::Run, &[])));
     let c = Arc::new(c);
     let mut e = game(42, &c);
     let s = someone(&mut e, 0);

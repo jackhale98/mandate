@@ -95,7 +95,7 @@ pub struct TalkState {
     /// lines follow (ENGAGEMENT §4.8): sorted by (line, speaker), the
     /// speaker given only for a line said once by each speaker. Bounded at
     /// `talk_params.heard_once_cap` (the oldest goes first, so after years
-    /// a once-only line may return). Absent while empty (save v50).
+    /// a once-only line may return). Absent while empty (save v51).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub heard_once: Vec<HeardOnce>,
 }
@@ -204,9 +204,7 @@ impl TalkState {
 
     /// Whether the player has heard this line (from anyone).
     pub fn heard(&self, line: &str) -> bool {
-        let i = self
-            .heard_once
-            .partition_point(|h| h.line.as_str() < line);
+        let i = self.heard_once.partition_point(|h| h.line.as_str() < line);
         self.heard_once.get(i).is_some_and(|h| h.line == line)
     }
 
@@ -330,7 +328,12 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            [("line.a", b), ("line.a", a), ("line.b", None), ("line.c", None)]
+            [
+                ("line.a", b),
+                ("line.a", a),
+                ("line.b", None),
+                ("line.c", None)
+            ]
         );
         assert!(t.heard("line.a") && t.heard("line.c") && !t.heard("line.d"));
         // Over the cap the oldest goes (line.a by speaker 2, day 2).
@@ -338,8 +341,11 @@ mod tests {
         assert_eq!(t.heard_once.len(), 4);
         assert!(t.find("line.a", a).is_err());
         assert!(t.find("line.a", b).is_ok());
-        assert!(t.heard_once.windows(2).all(|w| (&w[0].line, w[0].speaker)
-            < (&w[1].line, w[1].speaker)));
+        assert!(
+            t.heard_once
+                .windows(2)
+                .all(|w| (&w[0].line, w[0].speaker) < (&w[1].line, w[1].speaker))
+        );
         for i in 0..50u32 {
             t.record_heard_once(&format!("line.x{i}"), None, SimDate(10 + i), 4);
         }

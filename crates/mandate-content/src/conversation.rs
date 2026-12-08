@@ -327,17 +327,7 @@ fn is_zero_u8(x: &u8) -> bool {
 
 /// How often a line may be said to the player (ENGAGEMENT §4.8).
 #[derive(
-    Clone,
-    Copy,
-    Debug,
-    Default,
-    PartialEq,
-    Eq,
-    PartialOrd,
-    Ord,
-    Serialize,
-    Deserialize,
-    JsonSchema,
+    Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
 )]
 #[serde(rename_all = "snake_case")]
 pub enum TalkOnce {
@@ -1117,11 +1107,18 @@ fn subject_ok(s: &SubjectRef, about: &[AboutKind]) -> Result<(), String> {
 }
 
 /// The Fluent key naming an ask mid-sentence in talk (`$ask`, from an
-/// `ask_outcome` condition): `talk-ask-<template id without "ask.">`, with
-/// `_` as `-` ("that repair": `talk-ask-fault`).
-pub fn ask_talk_key(template: &str) -> String {
-    let stem = template.strip_prefix("ask.").unwrap_or(template);
-    format!("talk-ask-{}", stem.replace(['_', '.'], "-"))
+/// `ask_outcome` condition): one message that selects on
+/// `$ask_template` ([`ask_talk_template`]), so an ask template with no
+/// words of its own there still reads ("what I asked of you").
+pub const ASK_TALK_KEY: &str = "talk-ask";
+
+/// The `$ask_template` selector of an ask template: its id without `ask.`
+/// (`ask.fault`: `fault`).
+pub fn ask_talk_template(template: &str) -> String {
+    template
+        .strip_prefix("ask.")
+        .unwrap_or(template)
+        .replace('.', "_")
 }
 
 /// The first line (in load order) on a cycle of `after`, if any.
@@ -1478,7 +1475,10 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             if a == &l.id {
                 issues.push(Issue::error(id, "a line cannot follow itself"));
             } else if !b.talk_lines.iter().any(|x| &x.id == a) {
-                issues.push(Issue::error(id, &format!("`after` names unknown line `{a}`")));
+                issues.push(Issue::error(
+                    id,
+                    &format!("`after` names unknown line `{a}`"),
+                ));
             }
         }
         if l.fallback && fallback_roles(l, &roles).is_none() {
@@ -1635,7 +1635,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         ));
     }
     // An ask named in talk (`ask_outcome`'s `$ask`) is named by its talk
-    // noun phrase (`talk-ask-<template>`, "that repair"), and a deed
+    // noun phrase (`talk-ask`, by template: "that repair"), and a deed
     // (`player_did`'s `$deed`) by its own (`talk-deed-<deed>`).
     let mut names_asks = false;
     let mut deeds = BTreeSet::new();
@@ -1653,9 +1653,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         }
     }
     if names_asks {
-        for a in &b.asks {
-            key_exists(&a.id, &ask_talk_key(&a.id), issues);
-        }
+        key_exists("talk_lines", ASK_TALK_KEY, issues);
     }
     for d in deeds {
         key_exists("talk_lines", &d.talk_key(), issues);

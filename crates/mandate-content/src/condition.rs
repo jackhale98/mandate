@@ -932,7 +932,8 @@ pub enum Condition {
     /// An ask from the person in the slot is accepted (and still open),
     /// kept or broken, that status reached within the last `within_days`
     /// days (the latest such ask). Gives `$ask_key` (the ask as a noun
-    /// phrase of talk, `talk-ask-<template>`) and `$days` (since then).
+    /// phrase of talk, `talk-ask`, which selects on `$ask_template`, the
+    /// template's id without `ask.`) and `$days` (since then).
     AskOutcome {
         #[serde(alias = "role")]
         slot: String,
@@ -1598,19 +1599,15 @@ impl Condition {
             C::PlayerAwareness { .. } | C::PlayerApproval { .. } => set(&["player"]),
             C::Scandal { .. } => set(&["subject", "fact_key"]),
             C::Headline => None,
-            C::Remembers { .. } => set(&[
-                "memory_key",
-                "subject_key",
-                "subject_kind",
-                "year",
-                "count",
-            ]),
+            C::Remembers { .. } => {
+                set(&["memory_key", "subject_key", "subject_kind", "year", "count"])
+            }
             C::PlayerDid { deed, .. } => match deed {
                 DeedKind::Vote => set(&["deed_key", "days", "count", "law_key", "vote"]),
                 DeedKind::Introduce => set(&["deed_key", "days", "count", "law_key"]),
                 _ => set(&["deed_key", "days", "count"]),
             },
-            C::AskOutcome { .. } => set(&["ask_key", "days"]),
+            C::AskOutcome { .. } => set(&["ask_key", "ask_template", "days"]),
             C::Favour { .. } => set(&["n"]),
             C::BillCosts { .. } => set(&["law_key", "bind"]),
             C::IsBroker { is: true, .. } => set(&["broker", "broker_place", "stake_key"]),
@@ -2306,7 +2303,10 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         }
         C::PlayerDid { within_days, .. } => {
             if *within_days == 0 {
-                err(issues, "a player_did condition needs `within_days` of at least 1".into());
+                err(
+                    issues,
+                    "a player_did condition needs `within_days` of at least 1".into(),
+                );
             }
         }
         C::AskOutcome {
@@ -2314,7 +2314,10 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         } => {
             not_player(slot, issues);
             if *within_days == 0 {
-                err(issues, "an ask_outcome condition needs `within_days` of at least 1".into());
+                err(
+                    issues,
+                    "an ask_outcome condition needs `within_days` of at least 1".into(),
+                );
             }
         }
         C::Remembers { slot, kinds } => {

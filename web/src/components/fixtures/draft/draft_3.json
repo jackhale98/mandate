@@ -1,116 +1,29 @@
 {
   "openings": [
     {
-      "town": 11,
-      "town_name": "Caladale",
-      "town_class": "town",
-      "template": "arc.strike",
-      "title_key": "arc-strike",
-      "args": {
-        "clock_day": "30",
-        "clock_month_key": "month-1",
-        "day": "1",
-        "founded": "1917",
-        "hall": "Queenswood",
-        "hood": "Green Quarter",
-        "industry_key": "industry-quarrying",
-        "jobs": "283",
-        "manager": "Vera Sotofield",
-        "month_key": "month-9",
-        "official": "Bram Okaforer",
-        "official_cast": "yes",
-        "place": "Caladale",
-        "plant_key": "plant-name-hood",
-        "product_key": "product-stone",
-        "stem": "Green Quarter",
-        "steward": "Senna Ibarra",
-        "town": "Caladale",
-        "union_share": "52",
-        "weeks": "17",
-        "works": "Green Quarter",
-        "works_key": "works-quarry",
-        "year": "2019"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 11,
-          "name": "Caladale",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 7,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-strike",
-      "standfirst_key": "pitch-strike-standfirst",
-      "paper": {
-        "id": 11,
-        "name_key": "outlet-local_paper",
-        "place": "The Caladale Chronicle",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "steward",
-          "id": 1627,
-          "name": "Senna Ibarra",
-          "role_key": "occupation-shop_steward"
-        },
-        {
-          "role": "manager",
-          "id": 1338,
-          "name": "Vera Sotofield",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "official",
-          "id": 1121,
-          "name": "Bram Okaforer",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.strike",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 193
-      },
-      "picture_caption_key": "pitch-strike-picture"
-    },
-    {
-      "town": 21,
-      "town_name": "Brinmoor",
+      "town": 18,
+      "town_name": "Gariwick",
       "town_class": "town",
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "0",
-        "chair": "Petra Birch",
+        "backers": "2",
+        "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1100",
+        "crowd": "1870",
         "crowd_share": "3",
         "day": "2",
-        "fan": "Pia Cobb",
-        "hood": "Brinmoor",
-        "member": "Felix Harrow",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Una Tamsiner",
         "member_cast": "yes",
-        "members": "3",
+        "members": "4",
         "month_key": "month-1",
-        "other": "Stratherwick",
-        "pitch": "Brinmoor",
-        "place": "Brinmoor",
-        "town": "Brinmoor",
+        "other": "Caladale",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -121,40 +34,40 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 21,
-          "name": "Brinmoor",
+          "id": 18,
+          "name": "Gariwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 2,
+        "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 21,
+        "id": 18,
         "name_key": "outlet-local_paper",
-        "place": "The Brinmoor Courier",
+        "place": "The Gariwick Ledger",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
           "role": "fan",
-          "id": 1683,
-          "name": "Pia Cobb",
-          "role_key": "occupation-park_keeper"
+          "id": 1412,
+          "name": "Selma Ever",
+          "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1446,
-          "name": "Petra Birch",
+          "id": 1418,
+          "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 1169,
-          "name": "Felix Harrow",
+          "id": 1156,
+          "name": "Una Tamsiner",
           "role_key": "role-councillor"
         }
       ],
@@ -166,32 +79,35 @@
       },
       "picture": {
         "kind": "place",
-        "id": 337
+        "id": 293
       },
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 24,
-      "town_name": "Quarroport",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "town": 29,
+      "town_name": "Vellenhaven",
+      "town_class": "rural",
+      "template": "arc.developer",
+      "title_key": "arc-developer",
       "args": {
-        "clock_day": "11",
+        "area_vacancy": "2.7",
+        "arrivals": "689",
+        "broker": "Liv Ware",
+        "broker_cast": "yes",
+        "clock_day": "20",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "developer": "Kerstin Stoneer",
-        "hall": "Quarroport",
-        "hood": "Quarroport",
-        "member": "Oona Stoneer",
+        "developer": "Orla Castellley",
+        "empty": "523",
+        "hood": "Market Green",
+        "member": "Jonah Gray",
         "member_cast": "yes",
         "month_key": "month-1",
-        "neighbour": "Tariq Quint",
-        "organiser": "Saul Hollisfield",
-        "place": "Quarroport",
-        "town": "Quarroport",
+        "neighbour": "Gwen Ash",
+        "place": "Vellenhaven",
+        "tenant": "Lucan Quintwood",
+        "town": "Vellenhaven",
+        "vacancy": "2.8",
         "weeks": "0",
         "year": "2020"
       },
@@ -202,60 +118,153 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 24,
-          "name": "Quarroport",
+          "id": 29,
+          "name": "Vellenhaven",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-developer",
+      "standfirst_key": "pitch-developer-standfirst",
       "paper": {
-        "id": 24,
-        "name_key": "outlet-local_paper",
-        "place": "The Quarroport Courier",
-        "kind": "town",
+        "id": 29,
+        "name_key": "outlet-regional_paper",
+        "place": "Hestamark",
+        "kind": "region",
         "credibility": "high"
       },
       "cast": [
         {
           "role": "developer",
-          "id": 1480,
-          "name": "Kerstin Stoneer",
-          "role_key": "occupation-business_leader"
+          "id": 1741,
+          "name": "Orla Castellley",
+          "role_key": "occupation-hotel_manager"
         },
         {
-          "role": "organiser",
-          "id": 1478,
-          "name": "Saul Hollisfield",
-          "role_key": "occupation-organiser"
+          "role": "tenant",
+          "id": 1536,
+          "name": "Lucan Quintwood",
+          "role_key": "occupation-nurse"
         },
         {
           "role": "neighbour",
-          "id": 1476,
-          "name": "Tariq Quint",
+          "id": 1534,
+          "name": "Gwen Ash",
           "role_key": "occupation-shopkeeper"
         },
         {
+          "role": "broker",
+          "id": 506,
+          "name": "Liv Ware",
+          "role_key": "role-councillor"
+        },
+        {
           "role": "member",
-          "id": 198,
-          "name": "Oona Stoneer",
+          "id": 870,
+          "name": "Jonah Gray",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.developer",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "rural"
       },
       "picture": {
-        "kind": "hood",
-        "id": 188
+        "kind": "plot",
+        "id": 210
       },
-      "picture_caption_key": "pitch-zoning-picture"
+      "picture_caption_key": "pitch-developer-picture"
+    },
+    {
+      "town": 6,
+      "town_name": "Elderford",
+      "town_class": "city",
+      "template": "arc.water",
+      "title_key": "arc-water",
+      "args": {
+        "clock_day": "8",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-environment",
+        "concern_talk_key": "talk-concern-environment",
+        "day": "1",
+        "doctor": "Pavel Farrow",
+        "founded": "1927",
+        "hood": "Orchard Hill",
+        "industry_key": "industry-food_processing",
+        "jobs": "4228",
+        "manager": "Juno Fenn",
+        "month_key": "month-10",
+        "place": "Elderford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-flour",
+        "site": "Orchard Hill",
+        "stem": "Beacon",
+        "steward": "Jasper Wren",
+        "steward_cast": "yes",
+        "town": "Elderford",
+        "weeks": "65",
+        "works_key": "works-flour_mill",
+        "year": "2018"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 6,
+          "name": "Elderford",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 9,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-water",
+      "standfirst_key": "pitch-water-standfirst",
+      "paper": {
+        "id": 6,
+        "name_key": "outlet-local_paper",
+        "place": "The Elderford Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "doctor",
+          "id": 1598,
+          "name": "Pavel Farrow",
+          "role_key": "occupation-gp"
+        },
+        {
+          "role": "manager",
+          "id": 1285,
+          "name": "Juno Fenn",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "steward",
+          "id": 1600,
+          "name": "Jasper Wren",
+          "role_key": "occupation-shop_steward"
+        }
+      ],
+      "tag": {
+        "template": "arc.water",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 115
+      },
+      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "months_ahead": 0,

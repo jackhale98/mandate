@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Aurel Achter",
+  "name": "Hedda Tallis",
   "party": "Open Society Party",
   "town": "Norton",
   "world": {
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 441
+          "margin_pm": 479
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 52
+          "margin_pm": 47
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 17
+          "margin_pm": 12
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 404
+            "margin_pm": 375
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 268
+            "margin_pm": 267
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 74
+            "margin_pm": 85
           }
         ]
       },
@@ -137,64 +137,132 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-zoning",
+        "key": "arc-team",
         "args": {
+          "backers": "6",
+          "chair": "Arlo Marshfield",
+          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "2",
-          "clock_month_key": "month-6",
+          "clock_day": "19",
+          "clock_month_key": "month-3",
+          "crowd": "3260",
+          "crowd_share": "3",
           "day": "4",
-          "developer": "Arlo Marshfield",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Churchwood",
-          "hood": "Oldfield",
-          "member": "Karim Wareley",
+          "fan": "Abel Tamsin",
+          "fan_role_key": "occupation-teacher",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
+          "members": "6",
           "month_key": "month-1",
-          "neighbour": "Benno Dornefield",
-          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "organiser": "Bettina Birchfield",
-          "organiser_role_key": "occupation-organiser",
+          "other": "Dunahaven",
+          "pitch": "Norton",
           "place": "Norton",
-          "player": "Aurel Achter",
+          "player": "Hedda Tallis",
           "town": "Norton",
-          "weeks": "21",
+          "weeks": "10",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-zoning-shelved",
+        "key": "arc-team-moved",
         "args": {
+          "backers": "6",
+          "chair": "Arlo Marshfield",
+          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "2",
-          "clock_month_key": "month-6",
+          "clock_day": "19",
+          "clock_month_key": "month-3",
+          "crowd": "3260",
+          "crowd_share": "3",
           "day": "4",
-          "developer": "Arlo Marshfield",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Churchwood",
-          "hood": "Oldfield",
-          "member": "Karim Wareley",
+          "fan": "Abel Tamsin",
+          "fan_role_key": "occupation-teacher",
+          "hood": "Norton",
+          "member": "Bodil Eskerfield",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
+          "members": "6",
           "month_key": "month-1",
-          "neighbour": "Benno Dornefield",
-          "neighbour_role_key": "occupation-clergy",
           "office_key": "talk-office-mayor",
-          "organiser": "Bettina Birchfield",
-          "organiser_role_key": "occupation-organiser",
+          "other": "Dunahaven",
+          "pitch": "Norton",
           "place": "Norton",
-          "player": "Aurel Achter",
+          "player": "Hedda Tallis",
           "town": "Norton",
-          "weeks": "21",
+          "weeks": "10",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737452,
+        "day_number": 737377,
         "year": 2020,
-        "month": 6,
-        "day": 2
+        "month": 3,
+        "day": 19
+      },
+      "under_way": false,
+      "crisis": null
+    },
+    {
+      "title": {
+        "key": "arc-favour",
+        "args": {
+          "bind": "seat",
+          "chamber_key": "talk-body-council",
+          "clock_day": "19",
+          "clock_month_key": "month-5",
+          "colleague": "Bodil Eskerfield",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Nico Loweby",
+          "creditor_role_key": "role-councillor",
+          "day": "25",
+          "law_key": "policy-affordable-housing",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "other": "Rhea Moreauer",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Norton",
+          "player": "Hedda Tallis",
+          "town": "Norton",
+          "weeks": "16",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-favour-burned",
+        "args": {
+          "bind": "seat",
+          "chamber_key": "talk-body-council",
+          "clock_day": "19",
+          "clock_month_key": "month-5",
+          "colleague": "Bodil Eskerfield",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Nico Loweby",
+          "creditor_role_key": "role-councillor",
+          "day": "25",
+          "law_key": "policy-affordable-housing",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "other": "Rhea Moreauer",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Norton",
+          "player": "Hedda Tallis",
+          "town": "Norton",
+          "weeks": "16",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737438,
+        "year": 2020,
+        "month": 5,
+        "day": 19
       },
       "under_way": false,
       "crisis": null
@@ -206,23 +274,23 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "4",
+          "clock_day": "11",
           "clock_month_key": "month-8",
           "day": "7",
-          "gap": "7",
+          "gap": "3",
           "hall": "Norton",
-          "hood": "Oldfield",
-          "member": "Karim Wareley",
+          "hood": "Foundryside",
+          "member": "Rhea Moreauer",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
-          "player": "Aurel Achter",
-          "proposer": "Halle Reedwood",
+          "player": "Hedda Tallis",
+          "proposer": "Celia Dace",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "8",
+          "weeks": "9",
           "year": "2020"
         }
       },
@@ -232,31 +300,31 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "4",
+          "clock_day": "11",
           "clock_month_key": "month-8",
           "day": "7",
-          "gap": "7",
+          "gap": "3",
           "hall": "Norton",
-          "hood": "Oldfield",
-          "member": "Karim Wareley",
+          "hood": "Foundryside",
+          "member": "Rhea Moreauer",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
-          "player": "Aurel Achter",
-          "proposer": "Halle Reedwood",
+          "player": "Hedda Tallis",
+          "proposer": "Celia Dace",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "8",
+          "weeks": "9",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737515,
+        "day_number": 737522,
         "year": 2020,
         "month": 8,
-        "day": 4
+        "day": 11
       },
       "under_way": false,
       "crisis": null
@@ -266,7 +334,7 @@
         "key": "arc-heatwave",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "5",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -274,17 +342,17 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32913",
-          "hood": "Foundryside",
+          "heat_old": "33003",
+          "hood": "Foundrytown",
           "month_key": "month-8",
           "nurse": "Elio Whiter",
           "nurse_role_key": "occupation-nurse",
           "office_key": "talk-office-mayor",
-          "official": "Halle Reedwood",
+          "official": "Celia Dace",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Aurel Achter",
+          "player": "Hedda Tallis",
           "town": "Norton",
           "volunteer": "Bettina Birchfield",
           "volunteer_cast": "yes",
@@ -297,7 +365,7 @@
         "key": "arc-heatwave-toll",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "5",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -305,17 +373,17 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32913",
-          "hood": "Foundryside",
+          "heat_old": "33003",
+          "hood": "Foundrytown",
           "month_key": "month-8",
           "nurse": "Elio Whiter",
           "nurse_role_key": "occupation-nurse",
           "office_key": "talk-office-mayor",
-          "official": "Halle Reedwood",
+          "official": "Celia Dace",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Aurel Achter",
+          "player": "Hedda Tallis",
           "town": "Norton",
           "volunteer": "Bettina Birchfield",
           "volunteer_cast": "yes",
@@ -325,10 +393,10 @@
         }
       },
       "on": {
-        "day_number": 737549,
+        "day_number": 737547,
         "year": 2020,
         "month": 9,
-        "day": 7
+        "day": 5
       },
       "under_way": false,
       "crisis": null
@@ -347,7 +415,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -356,11 +424,11 @@
           "paper": "The Norton Herald",
           "paper_cast": "yes",
           "place": "Norton",
-          "player": "Aurel Achter",
-          "rival": "Rolf Wareer",
+          "player": "Hedda Tallis",
+          "rival": "Gideon Grayer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Oldfield",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -379,7 +447,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -388,11 +456,11 @@
           "paper": "The Norton Herald",
           "paper_cast": "yes",
           "place": "Norton",
-          "player": "Aurel Achter",
-          "rival": "Rolf Wareer",
+          "player": "Hedda Tallis",
+          "rival": "Gideon Grayer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Oldfield",
+          "ward": "Foundryside",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -483,6 +551,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.WK1ND.PIM",
-  "build": "0.1.0 · 550916b3"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.RYI5E.EWI",
+  "build": "0.1.0 · 4c4fcd87"
 }

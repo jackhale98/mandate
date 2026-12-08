@@ -1690,6 +1690,23 @@
         }
       ]
     },
+    "AskOutcomeKind": {
+      "description": "What became of an ask, for `ask_outcome`. Append-only.",
+      "oneOf": [
+        {
+          "enum": [
+            "kept",
+            "broken"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "accepted",
+          "description": "Accepted, and not yet kept or broken.",
+          "type": "string"
+        }
+      ]
+    },
     "AskParams": {
       "additionalProperties": false,
       "description": "The asks system's numbers (`content/base/asks/params.jsonc`).",
@@ -2914,6 +2931,11 @@
           "format": "double",
           "type": "number"
         },
+        "standing_hold": {
+          "description": "The broker in place keeps the role until someone's score beats\ntheirs by this much (so it changes hands, not flickers).",
+          "format": "double",
+          "type": "number"
+        },
         "standing_keep": {
           "format": "double",
           "type": "number"
@@ -2963,6 +2985,7 @@
         "standing_exposed",
         "standing_opposed",
         "standing_keep",
+        "standing_hold",
         "oppose_regard",
         "rival_money",
         "rumour_chance",
@@ -4666,7 +4689,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time (the\nevent log; a spell of heat damages nothing and is never it) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `drought`, `flood`, `subsidence`) when the strike is\nknown.",
+          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time that\ndamaged homes (the footprint again: never a spell of heat or a drought) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `flood`, `subsidence`) when the strike is\nknown.",
           "properties": {
             "except": {
               "items": {
@@ -7386,6 +7409,76 @@
         },
         {
           "additionalProperties": false,
+          "description": "The player did this within the last `within_days` days (the deed\nlog), in this scope: `speaker` (it concerned the speaker: a vote or a\nstatement on a bill they sponsor, a talk with them, casework on their\nask, a visit to where they work), `speaker_home` (in the speaker's\nhome neighbourhood: a canvass or town hall there, a visit to a place\nthere, a vote on a bill sited there) or `here` (where this is said:\nthe same, for the neighbourhood of here, and a visit to this very\nplace). Gives `$deed_key` (the deed as a noun phrase of talk,\n`talk-deed-<deed>`), `$days` (since the latest), `$count` (how many in\nthe window); a vote gives `$law_key` and `$vote` (`yes`, `no`,\n`abstain`), a bill introduced `$law_key`.",
+          "properties": {
+            "deed": {
+              "$ref": "#/$defs/DeedKind"
+            },
+            "scope": {
+              "$ref": "#/$defs/DeedScope"
+            },
+            "type": {
+              "const": "player_did",
+              "type": "string"
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "deed",
+            "within_days",
+            "scope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An ask from the person in the slot is accepted (and still open),\nkept or broken, that status reached within the last `within_days`\ndays (the latest such ask). Gives `$ask_key` (the ask as a noun\nphrase of talk, `talk-ask`, which selects on `$ask_template`, the\ntemplate's id without `ask.`) and `$days` (since then).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "status": {
+              "$ref": "#/$defs/AskOutcomeKind"
+            },
+            "type": {
+              "const": "ask_outcome",
+              "type": "string"
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "status",
+            "within_days"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "The old spelling of a `crisis` without a `kind`.",
           "properties": {
             "min_severity": {
@@ -8164,6 +8257,48 @@
         "derelict"
       ],
       "type": "string"
+    },
+    "DeedKind": {
+      "description": "A kind of the player's deed (the deed log, ENGAGEMENT §3.6), as\nconversation lines name it (`player_did`). Append-only.",
+      "oneOf": [
+        {
+          "enum": [
+            "vote",
+            "statement",
+            "town_hall",
+            "canvass",
+            "talk",
+            "introduce",
+            "casework"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "arrive",
+          "description": "Went to a place.",
+          "type": "string"
+        }
+      ]
+    },
+    "DeedScope": {
+      "description": "Whose or where a deed must be for `player_did`. Append-only.",
+      "oneOf": [
+        {
+          "const": "speaker",
+          "description": "It concerned the speaker.",
+          "type": "string"
+        },
+        {
+          "const": "speaker_home",
+          "description": "In the speaker's home neighbourhood.",
+          "type": "string"
+        },
+        {
+          "const": "here",
+          "description": "Where this is said.",
+          "type": "string"
+        }
+      ]
     },
     "DeliveredWeights": {
       "additionalProperties": false,
@@ -22897,6 +23032,13 @@
       "additionalProperties": false,
       "description": "One reply line: a Fluent key, the conditions under which it may be said,\nand what it teaches, where it points and how it moves the relationship.",
       "properties": {
+        "after": {
+          "description": "Said only after the player has heard every one of these lines (from\nanyone): a line that follows an earlier one.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "effects": {
           "default": [],
           "description": "Changes to the relationship.",
@@ -22935,8 +23077,19 @@
           "description": "The line says the speaker does not know (or cannot say): on a topic\nthat informs, a reply whose substance it is costs no time\n(`talk_params.miss_free`). Every fallback line is a miss; this marks\nthe others (\"Not my end of town\"). A miss teaches nothing.",
           "type": "boolean"
         },
+        "once": {
+          "$ref": "#/$defs/TalkOnce",
+          "description": "Said only once to the player: by each speaker, or by anyone in the\nrun (`TalkState::heard_once` remembers it; bounded, so after years a\nonce-only line may come back)."
+        },
         "part": {
           "$ref": "#/$defs/TalkPart"
+        },
+        "priority": {
+          "description": "Which lines come first (ENGAGEMENT §4.8): of the lines that hold for\na part, only those of the highest priority are drawn. 0 filler (the\ndefault; every fallback), 1 situational, 2 reactive (the player's\nrecent deeds, an ask's outcome or a memory), 3 story.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
         "teaches": {
           "default": [],
@@ -23019,6 +23172,26 @@
         }
       ]
     },
+    "TalkOnce": {
+      "description": "How often a line may be said to the player (ENGAGEMENT §4.8).",
+      "oneOf": [
+        {
+          "const": "none",
+          "description": "As often as it holds (the repetition guard aside).",
+          "type": "string"
+        },
+        {
+          "const": "speaker",
+          "description": "Once by each speaker.",
+          "type": "string"
+        },
+        {
+          "const": "run",
+          "description": "Once in the run, by anyone.",
+          "type": "string"
+        }
+      ]
+    },
     "TalkParams": {
       "additionalProperties": false,
       "description": "The conversation parameter block (`kind: \"talk_params\"`, once across packs).",
@@ -23049,6 +23222,14 @@
           "default": {},
           "description": "Added when flattered (after small talk with them this week): `trait.vain`: +1.",
           "type": "object"
+        },
+        "heard_once_cap": {
+          "default": 400,
+          "description": "Lines remembered as heard for `once` and `after` (ENGAGEMENT §4.8):\nover this, the oldest is forgotten.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
         },
         "likely_from": {
           "$ref": "#/$defs/Level",

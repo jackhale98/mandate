@@ -916,3 +916,171 @@ fn the_concern_condition_reads_the_top_concern() {
     }
     assert!(held > 0, "some town has a top concern");
 }
+
+// --- Conversations that remember (E13) ------------------------------------------------
+
+/// Every line of priority 2 or more (ENGAGEMENT §4.8: reactive and story
+/// lines) renders in four towns: each speaker is given deeds of the
+/// player's (a vote, a statement and a bill on their bill, a canvass and a
+/// meeting on their streets and here, a talk, casework), asks of theirs
+/// accepted, kept and broken, and memories, and each line is rendered with
+/// the arguments its conditions give, wherever they hold.
+#[test]
+fn every_memory_line_renders_in_four_towns() {
+    use mandate_sim::asks::{
+        Ask, AskId, AskStatus, Asker, Deed, DeedRecord, History, StatementAbout,
+    };
+    use mandate_sim::politics::Vote;
+    let c = content();
+    let ftl = Ftl::load();
+    let lines: Vec<&mandate_content::conversation::TalkLineDef> =
+        c.talk_lines.iter().filter(|l| l.priority >= 2).collect();
+    assert!(
+        lines.len() >= 20,
+        "{} reactive and story lines",
+        lines.len()
+    );
+    let templates: Vec<String> = c.asks.iter().map(|a| a.id.clone()).collect();
+    let mut next_ask = 90_000u32;
+    for (k, seed) in [42u64, 9001, 7, 2026].into_iter().enumerate() {
+        let mut e = game(seed, &c);
+        for _ in 0..3 {
+            e.apply(Command::EndTurn).unwrap();
+        }
+        let me = me(&e);
+        e.apply(e.route(PlayerCommand::DraftPolicy {
+            template: standard_template(&c),
+            params: Default::default(),
+        }))
+        .unwrap();
+        let bill = e.state().policy.instances.last().unwrap().id.0;
+        let mut rendered: BTreeSet<String> = BTreeSet::new();
+        let mut n = 0usize;
+        'spots: for loc in spots(&e) {
+            go(&mut e, loc);
+            for s in talk::present(e.state(), e.content()) {
+                n += 1;
+                let vote = [Vote::Yes, Vote::No, Vote::Abstain][(n + k) % 3];
+                let ids = [next_ask, next_ask + 1, next_ask + 2];
+                next_ask += 3;
+                let tpl = |i: usize| templates[(n + i) % templates.len()].clone();
+                e.setup(|st| {
+                    let today = st.calendar.date;
+                    let ago = |d: u32| mandate_core::SimDate(today.0 - d);
+                    let pol = st.politics.characters.get(s).and_then(|x| x.politician);
+                    if let Some(b) = st.policy.instances.iter_mut().find(|b| b.id.0 == bill) {
+                        b.sponsor = pol;
+                    }
+                    let home = characters::profile(&st.politics, &st.world, s)
+                        .map(|p| NeighborhoodId(p.home))
+                        .unwrap();
+                    let here = mandate_sim::places::hood_of(st, loc).unwrap();
+                    let mk = |id: u32, template: String, status: AskStatus| Ask {
+                        id: AskId(id),
+                        template,
+                        promise: false,
+                        asker: Asker::Person { id: s },
+                        cast: Vec::new(),
+                        needs: Vec::new(),
+                        step: 0,
+                        done: Vec::new(),
+                        public: false,
+                        big: false,
+                        opened: ago(20),
+                        respond_by: ago(15),
+                        due: ago(1),
+                        status,
+                        history: History::None,
+                        race: None,
+                        answer: None,
+                        tries: 0,
+                        arc: None,
+                    };
+                    st.asks
+                        .asks
+                        .push(mk(ids[0], tpl(0), AskStatus::Broken { on: ago(9) }));
+                    st.asks
+                        .asks
+                        .push(mk(ids[1], tpl(1), AskStatus::Kept { on: ago(6) }));
+                    st.asks
+                        .asks
+                        .push(mk(ids[2], tpl(2), AskStatus::Accepted { on: ago(3) }));
+                    for (d, deed) in [
+                        (5, Deed::Vote { policy: bill, vote }),
+                        (5, Deed::Introduce { policy: bill }),
+                        (
+                            4,
+                            Deed::Statement {
+                                about: StatementAbout::Bill { policy: bill },
+                            },
+                        ),
+                        (4, Deed::Canvass { hood: home }),
+                        (3, Deed::Canvass { hood: home }),
+                        (3, Deed::TownHall { hood: home }),
+                        (2, Deed::Canvass { hood: here }),
+                        (2, Deed::TownHall { hood: here }),
+                        (1, Deed::Casework { ask: AskId(ids[1]) }),
+                        (
+                            1,
+                            Deed::Talk {
+                                person: s,
+                                topic: "topic.small_talk".into(),
+                                about: None,
+                            },
+                        ),
+                    ] {
+                        st.asks.deeds.push(DeedRecord { on: ago(d), deed });
+                    }
+                    for kind in characters::MemoryKind::ALL {
+                        for _ in 0..1 + (n % 2) {
+                            characters::remember(
+                                &mut st.politics,
+                                &c,
+                                today,
+                                s,
+                                me,
+                                kind,
+                                Some(characters::Subject::Policy { id: bill }),
+                                None,
+                            );
+                        }
+                    }
+                });
+                for (op, trust) in [
+                    (-60.0, 0.3),
+                    (-25.0, 0.5),
+                    (0.0, 0.5),
+                    (30.0, 0.5),
+                    (70.0, 0.8),
+                ] {
+                    relate(&mut e, s, op, trust);
+                    let ctx = ctx_for(&e, &c, s, None);
+                    for l in &lines {
+                        let mut args = talk::context_args(&ctx);
+                        if !ctx.all_hold(&l.when, &mut args) {
+                            continue;
+                        }
+                        let text = ftl.message(&l.key, &args);
+                        assert!(!text.contains("<missing"), "seed {seed}, {}: {text}", l.id);
+                        assert!(!text.contains("  "), "double space: {text}");
+                        if rendered.insert(l.id.clone()) && k == 0 {
+                            println!("  | {}: {text}", l.id);
+                        }
+                    }
+                }
+                if rendered.len() == lines.len() {
+                    break 'spots;
+                }
+            }
+        }
+        let missing: Vec<&str> = lines
+            .iter()
+            .map(|l| l.id.as_str())
+            .filter(|id| !rendered.contains(*id))
+            .collect();
+        assert!(
+            missing.is_empty(),
+            "seed {seed}: never rendered {missing:?}"
+        );
+    }
+}

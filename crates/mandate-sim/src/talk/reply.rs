@@ -257,11 +257,14 @@ pub fn opener<'c>(
 }
 
 /// Of the candidates, those of the highest priority (ENGAGEMENT §4.8).
-pub fn top_priority<'c>(cands: Vec<(&'c TalkLineDef, Args)>) -> Vec<(&'c TalkLineDef, Args)> {
+pub fn top_priority(cands: Vec<(&TalkLineDef, Args)>) -> Vec<(&TalkLineDef, Args)> {
     let Some(top) = cands.iter().map(|(l, _)| l.priority).max() else {
         return cands;
     };
-    cands.into_iter().filter(|(l, _)| l.priority == top).collect()
+    cands
+        .into_iter()
+        .filter(|(l, _)| l.priority == top)
+        .collect()
 }
 
 /// Choose one of the candidates (§4.8 steps 3–4): the repetition guard

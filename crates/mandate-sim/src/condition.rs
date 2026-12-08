@@ -2468,7 +2468,10 @@ fn player_did(
         st.asks
             .get(id)
             .or_else(|| st.asks.past(id))
-            .and_then(|a| a.asker_person())
+            .and_then(|a| match a.asker {
+                crate::asks::Asker::Person { id } => Some(id),
+                _ => a.asker_person(),
+            })
     };
     // What the scope is: a person, or a neighbourhood (and a place).
     let (speaker, hood, place) = match scope {
@@ -2571,7 +2574,8 @@ fn player_did(
 }
 
 /// `ask_outcome` (ENGAGEMENT §4.8): the latest ask from the person in the
-/// slot that reached this status within the window; `$ask_key`, `$days`.
+/// slot that reached this status within the window; `$ask_key` (with
+/// `$ask_template`, its selector), `$days`.
 fn ask_outcome(
     cx: &Ctx<'_>,
     slot: &str,
@@ -2605,7 +2609,11 @@ fn ask_outcome(
         }
         args.insert(
             "ask_key".into(),
-            mandate_content::conversation::ask_talk_key(&a.template),
+            mandate_content::conversation::ASK_TALK_KEY.into(),
+        );
+        args.insert(
+            "ask_template".into(),
+            mandate_content::conversation::ask_talk_template(&a.template),
         );
         args.insert("days".into(), on.days_until(today).to_string());
         return true;

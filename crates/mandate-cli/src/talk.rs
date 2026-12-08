@@ -14,6 +14,13 @@
 //!   speaker had already said to the player in the run (the guard remembers
 //!   only `memory_lines` per person, so this is the long-run repetition).
 //!   Reported.
+//! - `probe_reactive_share`: the bots talk on their verbs' topics (support,
+//!   fundraising, lobbying) and never make small talk, and a greeting is
+//!   not logged, so `reactive_share` cannot see the lines a person playing
+//!   meets most. After each turn, for everyone here the player has talked
+//!   to before, the probe reads (without changing anything) what they would
+//!   say: the greeting if it opens now, and a small-talk reply. The share of
+//!   those with a line of priority 2 or more. Reported.
 //!
 //! C5's single-world `talk` report (§3.12) adds its columns beside these.
 
@@ -22,6 +29,8 @@ use crate::lab::runner;
 use mandate_content::ContentBundle;
 use mandate_content::conversation::{REACTIVE_PRIORITY, TalkOnce, TalkPart};
 use mandate_sim::characters::CharacterId;
+use mandate_sim::characters::knows::{self, Openness};
+use mandate_sim::talk::{self, context::Ctx, reply};
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
 use serde_json::{Value, json};
@@ -45,6 +54,64 @@ struct Tally {
     once_violations: u32,
     /// Lines said, by priority.
     by_priority: [u32; 4],
+    /// Talks by topic: (talks, of them with a reactive or story line).
+    topics: BTreeMap<String, (u32, u32)>,
+    /// The probe: (greeting and small talk read, of them reactive).
+    probe: (u32, u32),
+    /// The probe's reactive and story lines, by line.
+    probe_lines: BTreeMap<String, u32>,
+}
+
+/// The probe (module doc): what everyone here the player has met would say
+/// now, read without changing anything. For each, the lines of
+/// `REACTIVE_PRIORITY` or more in the greeting and the small-talk reply.
+fn probe(
+    e: &Engine,
+    met: &BTreeSet<CharacterId>,
+    lines: &BTreeMap<&str, (u8, TalkOnce)>,
+) -> Vec<Vec<String>> {
+    let st = e.state();
+    let c = e.content();
+    let (Some(pl), Some(me)) = (
+        st.player.as_ref(),
+        mandate_sim::characters::player_character(st),
+    ) else {
+        return Vec::new();
+    };
+    let Some(topic) = c.talk_topic("topic.small_talk") else {
+        return Vec::new();
+    };
+    let high = |id: &str| lines.get(id).is_some_and(|x| x.0 >= REACTIVE_PRIORITY);
+    let week = talk::week_of(st.calendar.date);
+    let mut out = Vec::new();
+    for s in talk::present(st, c) {
+        if !met.contains(&s) {
+            continue;
+        }
+        let ctx = Ctx {
+            st,
+            content: c,
+            town: pl.home(),
+            me,
+            speaker: s,
+            about: None,
+            here: pl.location,
+            cap: knows::discretion_cap(st, c, s, me, Openness::default()),
+        };
+        let n = pl.talk.this_week(s, week).count() as u32;
+        let greeting = talk::greeting(st, c, s);
+        let opening = if greeting.is_some() {
+            reply::Opening::Greeted
+        } else {
+            reply::Opening::Opener { n }
+        };
+        let r = reply::compose_reply(&ctx, topic, pl.talk.used_by(s), week, n, opening);
+        let mut said: Vec<String> = r.parts.iter().map(|p| p.line.id.clone()).collect();
+        said.extend(greeting.map(|g| g.line));
+        said.retain(|l| high(l));
+        out.push(said);
+    }
+    out
 }
 
 fn r3(x: f64) -> f64 {
@@ -113,6 +180,9 @@ fn career(content: &Arc<ContentBundle>, seed: u64, strategy: &str, years: u32) -
                         t.once_violations += 1;
                     }
                 }
+                let row = t.topics.entry(x.topic.clone()).or_default();
+                row.0 += 1;
+                row.1 += u32::from(reactive);
                 if recurring {
                     t.recurring += 1;
                     if reactive {
@@ -121,6 +191,13 @@ fn career(content: &Arc<ContentBundle>, seed: u64, strategy: &str, years: u32) -
                 }
             }
             next = pl.talk.ids.peek_next();
+            for r in probe(&e, &met, &lines) {
+                t.probe.0 += 1;
+                t.probe.1 += u32::from(!r.is_empty());
+                for l in r {
+                    *t.probe_lines.entry(l).or_default() += 1;
+                }
+            }
         }
         if e.state().calendar.date >= end {
             break;
@@ -142,6 +219,11 @@ fn career(content: &Arc<ContentBundle>, seed: u64, strategy: &str, years: u32) -
         "line_repeat_rate": share(t.repeats, t.substance),
         "once_violations": t.once_violations,
         "lines_by_priority": t.by_priority,
+        "probe_talks": t.probe.0,
+        "probe_reactive": t.probe.1,
+        "probe_reactive_share": share(t.probe.1, t.probe.0),
+        "probe_lines": t.probe_lines,
+        "topics": t.topics,
         "heard_once": e.state().player.as_ref().map_or(0, |p| p.talk.heard_once.len()),
         "state_hash": e.state_hash(),
     }))
@@ -161,9 +243,7 @@ pub fn coverage(content: &Arc<ContentBundle>, a: &TalkArgs) -> Value {
     .flatten()
     .collect();
     let sum = |rs: &[&Value], k: &str| -> u32 {
-        rs.iter()
-            .map(|r| r[k].as_u64().unwrap_or(0) as u32)
-            .sum()
+        rs.iter().map(|r| r[k].as_u64().unwrap_or(0) as u32).sum()
     };
     let mut by_strategy = serde_json::Map::new();
     for s in &a.strategies {
@@ -177,6 +257,7 @@ pub fn coverage(content: &Arc<ContentBundle>, a: &TalkArgs) -> Value {
                 "reactive_share": share(sum(&rs, "reactive_talks"), sum(&rs, "recurring_talks")),
                 "line_repeat_rate": share(sum(&rs, "repeated_lines"), sum(&rs, "substance_lines")),
                 "once_violations": sum(&rs, "once_violations"),
+                "probe_reactive_share": share(sum(&rs, "probe_reactive"), sum(&rs, "probe_talks")),
             }),
         );
     }
@@ -189,6 +270,7 @@ pub fn coverage(content: &Arc<ContentBundle>, a: &TalkArgs) -> Value {
         "once_violations": violations,
         "reactive_share": share(sum(&all, "reactive_talks"), sum(&all, "recurring_talks")),
         "line_repeat_rate": share(sum(&all, "repeated_lines"), sum(&all, "substance_lines")),
+        "probe_reactive_share": share(sum(&all, "probe_reactive"), sum(&all, "probe_talks")),
         "gates": {
             "once_violations": { "bar": 0, "pass": violations == 0, "enforced": true },
             "reactive_share": { "target": 0.25, "source": "ENGAGEMENT §4.8 (E12 checks it)", "enforced": false },

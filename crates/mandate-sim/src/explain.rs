@@ -634,6 +634,31 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 put("memories of player", kinds.join(", "));
             }
         }
+        // Conversations that remember (E13): the player's recent deeds, and
+        // the speaker's asks and what became of them.
+        C::PlayerDid { within_days, .. } => {
+            if let Some(st) = cx.st {
+                let from = st.calendar.date.0.saturating_sub(*within_days);
+                let deeds: Vec<String> = condition::player_deeds(st)
+                    .into_iter()
+                    .filter(|(on, _)| on.0 >= from)
+                    .map(|(on, d)| format!("{} {:?}", on.0, d))
+                    .collect();
+                put("deeds in window", deeds.join("; "));
+            }
+        }
+        C::AskOutcome { slot, .. } => {
+            if let (Some(p), Some(st)) = (who(slot), cx.st) {
+                let asks: Vec<String> = st
+                    .asks
+                    .asks
+                    .iter()
+                    .filter(|a| a.asker_person() == Some(p))
+                    .map(|a| format!("{} {}", a.template, a.status.key()))
+                    .collect();
+                put("their asks", asks.join(", "));
+            }
+        }
         C::Favour { slot, .. } => {
             if let (Some(p), Some(me)) = (who(slot), me) {
                 put(

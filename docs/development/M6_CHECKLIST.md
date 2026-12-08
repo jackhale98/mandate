@@ -208,7 +208,7 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **E9:** secrets, plus the fact-kinds registry. **Open** *(may slip)*; hidden facts exist for scandals and the missing money only.
 - **E10–E11:** walking rewards: curiosities, Easter eggs, encounters and plaques. **Open** *(may slip)*; only works carry plaques (DEC-099).
 - **E12:** the engagement gate, including the cross-career repetition gate (DEC-100). **Open** *(may slip)*: no `engagement` lab command; the bots' ladder and `arcs grade` (repetition across careers, `progress/2026-11-25-staged-arcs-a4-stand-ins-the.md`) cover part.
-- **E13:** conversation memory: priority, once-only lines and callbacks. **Open** *(may slip)*; `TalkState::told` keeps what was told, for the "!" only.
+- **E13:** conversation memory: priority, once-only lines and callbacks. **Done 2026-12-08** (`progress/2026-12-08-conversation-memory.md`; save v51). Lines carry a `priority` (0–3), `once` (speaker or run) and `after`; each part draws from the highest priority with a candidate, after the repetition guard. New conditions `player_did` (a deed, scope speaker, their street or here) and `ask_outcome` (accepted, kept, broken), and `$count` on `remembers`; 37 reactive and story lines. `talk --coverage` (16 seeds × 5 years): no once-line repeated; the bots make no small talk, so a read-only probe of greetings and small talk with people met before gives a reactive share of 78% (target 25%, led by the `remembers` lines). Left for the end-of-M6 tuning pass.
 - **Act 1 content targets (DEC-100):**
   - about 90–110 dilemma templates; **25 today**;
   - 12–15 storylines; **16 staged arcs today** (met in number);
