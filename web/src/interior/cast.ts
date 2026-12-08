@@ -3,8 +3,10 @@
 // recipe's `cast` maps that to spot roles in order of preference, and people
 // take the first free spot of a role in the recipe's order. Nobody is placed
 // by office or name (DEC-098). Extra people stand on free floor near the
-// door; staff roles nobody present takes (`extras`: the clerk, the cook) are
-// drawn as scenery, like the street's townsfolk: no name, no conversation.
+// door, as many as fit with room to walk (a crowd never rings the door; the
+// rest are in the room's list); staff roles nobody present takes (`extras`:
+// the clerk, the cook) are drawn as scenery, like the street's townsfolk: no
+// name, no conversation.
 // Presentation only: this decides where people stand, never who is there.
 import type { Facing, HotspotDef, InteriorRecipe, SpotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 
@@ -50,8 +52,11 @@ export interface CastOptions {
 /**
  * Place the people present on the room's spots (`recipe.cast`, in the
  * recipe's spot order), then the scenery staff, then anyone left over on
- * free floor nearest the door (the door tile and the one above it kept clear,
- * as are hotspot stands). Deterministic for the same inputs.
+ * free floor nearest the door, as many as stand there comfortably: the door
+ * and the tiles round it, hotspot stands and the way to the player's desk kept
+ * clear, room round each, and every floor tile still reachable from the door.
+ * Those who do not fit are not drawn (the list has them). Deterministic for
+ * the same inputs.
  */
 export function castRoom(room: CastRoom, recipe: Pick<InteriorRecipe, "cast" | "extras">, people: readonly CastPerson[], opts: CastOptions = {}): Placement[] {
   const free = seatedSpots(room).filter((s) => s.role !== "player");
@@ -79,21 +84,81 @@ export function castRoom(room: CastRoom, recipe: Pick<InteriorRecipe, "cast" | "
     for (const s of open.slice(0, n)) place(`x:${s.id}`, s, true);
   }
   if (over.length > 0) {
-    const used = new Set(out.map((o) => o.y * room.cols + o.x));
-    const keep = new Set<number>([room.door.y * room.cols + room.door.x, (room.door.y - 1) * room.cols + room.door.x]);
-    for (const s of room.spots) keep.add(s.y * room.cols + s.x);
-    for (const h of room.hotspots) keep.add(h.stand.y * room.cols + h.stand.x);
-    // The way to the player's desk stays clear of loose people too.
+    const { cols } = room;
+    const used = new Set(out.map((o) => o.y * cols + o.x));
+    // Kept clear: the door and the tiles round it (the way in), every spot and hotspot stand, and the way to
+    // the player's desk.
+    const keep = new Set<number>();
+    for (let dy = -DOOR_CLEAR; dy <= DOOR_CLEAR; dy++) for (let dx = -DOOR_CLEAR; dx <= DOOR_CLEAR; dx++) keep.add((room.door.y + dy) * cols + room.door.x + dx);
+    for (const s of room.spots) keep.add(s.y * cols + s.x);
+    for (const h of room.hotspots) keep.add(h.stand.y * cols + h.stand.x);
     const ps = playerSeat(room);
-    for (const t of ps ? seatRoute(room, ps.seat) : []) keep.add(t.y * room.cols + t.x);
-    const tiles = floorFromDoor(room).filter((i) => !used.has(i) && !keep.has(i));
-    over.forEach((p, k) => {
-      const i = tiles[k];
-      if (i === undefined) return;
-      out.push({ key: p.key, spot: null, role: "public", x: i % room.cols, y: Math.floor(i / room.cols), facing: "up", pose: "stand", extra: false });
+    for (const t of ps ? seatRoute(room, ps.seat) : []) keep.add(t.y * cols + t.x);
+    // A loose person stands with room round them (nobody else loose on the eight tiles about), never cuts off
+    // any floor the player could reach from the door, and has a free tile beside them to be talked to from.
+    // Whoever does not fit comfortably is not drawn: the room's list (DEC-051) still has everyone here.
+    const loose: number[] = [];
+    let reach = reachable(room, used);
+    for (const i of floorFromDoor(room)) {
+      if (loose.length >= over.length) break;
+      if (used.has(i) || keep.has(i) || !reach[i]) continue;
+      const x = i % cols;
+      const y = (i - x) / cols;
+      if (loose.some((j) => Math.max(Math.abs((j % cols) - x), Math.abs(Math.floor(j / cols) - y)) < 2)) continue;
+      used.add(i);
+      const after = reachable(room, used);
+      const cut = reach.some((r, k) => r === 1 && !used.has(k) && after[k] === 0);
+      const beside = NEIGHBOURS.some(([dx, dy]) => {
+        const nx = x + dx;
+        const ny = y + dy;
+        return nx >= 0 && ny >= 0 && nx < cols && ny < room.rows && after[ny * cols + nx] === 1;
+      });
+      if (cut || !beside) {
+        used.delete(i);
+        continue;
+      }
+      loose.push(i);
+      reach = after;
+    }
+    loose.forEach((i, k) => {
+      const p = over[k] as CastPerson;
+      out.push({ key: p.key, spot: null, role: "public", x: i % cols, y: Math.floor(i / cols), facing: "up", pose: "stand", extra: false });
     });
   }
   return out;
+}
+
+/** How far round the door (in tiles, every way) nobody stands loose. */
+const DOOR_CLEAR = 1;
+const NEIGHBOURS = [
+  [0, -1],
+  [-1, 0],
+  [1, 0],
+  [0, 1],
+] as const;
+
+/** The tiles the player can walk to from the door (1), with the `taken` tiles stood on. */
+function reachable(room: Pick<CastRoom, "cols" | "rows" | "walk" | "door">, taken: ReadonlySet<number>): Uint8Array {
+  const { cols, rows, walk } = room;
+  const seen = new Uint8Array(cols * rows);
+  const start = room.door.y * cols + room.door.x;
+  seen[start] = 1;
+  const queue = [start];
+  for (let q = 0; q < queue.length; q++) {
+    const i = queue[q] as number;
+    const x = i % cols;
+    const y = (i - x) / cols;
+    for (const [dx, dy] of NEIGHBOURS) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+      const j = ny * cols + nx;
+      if (seen[j] || walk[j] === BLOCKED || taken.has(j)) continue;
+      seen[j] = 1;
+      queue.push(j);
+    }
+  }
+  return seen;
 }
 
 /** Floor tiles (not seats, not blocked) in breadth-first order from the door. */

@@ -98,7 +98,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v51: conversations that remember (E13): the lines the player has heard
 /// that are said only once or that other lines follow
 /// (`TalkState::heard_once`, absent while none).
-pub const SAVE_FORMAT_VERSION: u16 = 51;
+/// v52: small notes 6: the last drought each town felt
+/// (`EnvironmentState::droughts`, absent while none).
+pub const SAVE_FORMAT_VERSION: u16 = 52;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -457,8 +459,12 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         (49, works_news),
         // Conversations that remember (E13): the lines heard once are new
         // and optional; an older save has heard none (the step names no
-        // version). Renumber only this key if another bump merges first.
+        // version).
         (50, talk_memory),
+        // Small notes 6: the towns' last droughts are new and optional; an
+        // older save has none kept (a drought before it raises no story).
+        // The step names no version.
+        (51, drought_marks),
     ];
     let mut value = value;
     let mut v = from;
@@ -1394,6 +1400,12 @@ fn works_news(value: serde_json::Value) -> Result<serde_json::Value, SaveError> 
 /// v50 → v51 (E13, conversations that remember): nothing to carry; no
 /// line was remembered as heard before.
 fn talk_memory(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v51 → v52 (small notes 6): nothing to carry; no drought was kept
+/// before.
+fn drought_marks(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

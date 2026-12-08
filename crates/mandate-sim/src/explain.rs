@@ -322,6 +322,12 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 last.unwrap_or_else(|| "the event log is not read here".into()),
             );
         }
+        C::Drought { .. } => put(
+            "last drought",
+            m.and_then(|m| v.r.environment().drought(m))
+                .map(|d| format!("{} days ago", d.struck.days_until(today)))
+                .unwrap_or_else(|| "none kept".into()),
+        ),
         C::Disaster { .. } => put(
             "months since disaster",
             m.and_then(|m| v.r.economy().munis.get(m as usize))

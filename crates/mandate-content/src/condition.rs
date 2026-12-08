@@ -96,6 +96,10 @@ pub enum Condition {
     /// A plant closed in the town within this many months (the event log):
     /// `$industry_key` (the closed plant's sector), `$jobs`.
     PlantClosure { within_months: u16 },
+    /// The town felt a drought within this many months (the environment's
+    /// mark: a drought damages no homes, so `disaster` with a `hazard`
+    /// never reads one; small notes 6).
+    Drought { within_months: u16 },
     /// A disaster struck the town within this many months; with `hazard`,
     /// one of that kind whose damage is not yet repaired (the environment's
     /// footprint: a strike that damaged no home does not count). With
@@ -1271,6 +1275,7 @@ impl Condition {
             C::Concern { .. } => "concern",
             C::Industry { .. } => "industry",
             C::PlantClosure { .. } => "plant_closure",
+            C::Drought { .. } => "drought",
             C::Disaster { .. } => "disaster",
             C::LawInForce { .. } => "law_in_force",
             C::Water { .. } => "water",
@@ -1368,6 +1373,7 @@ impl Condition {
             | C::Industry { .. }
             | C::PlantClosure { .. }
             | C::Disaster { .. }
+            | C::Drought { .. }
             | C::LawInForce { .. }
             | C::Water { .. }
             | C::Dry
@@ -2118,7 +2124,9 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 );
             }
         }
-        C::PlantClosure { within_months } => within(within_months, issues),
+        C::PlantClosure { within_months } | C::Drought { within_months } => {
+            within(within_months, issues)
+        }
         C::Disaster {
             within_months,
             hazard,

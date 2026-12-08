@@ -512,6 +512,17 @@ fn endogenous(e: &Engine) -> serde_json::Value {
             c["event"] = serde_json::Value::Null;
         }
     }
+    // So does a town's last drought (small notes 6): its event is the log's;
+    // the town and the day it struck stay.
+    let mut environment = serde_json::to_value(&st.environment).unwrap();
+    if let Some(ds) = environment
+        .get_mut("droughts")
+        .and_then(|x| x.as_array_mut())
+    {
+        for d in ds {
+            d["event"] = serde_json::Value::Null;
+        }
+    }
     // What the player knows (DEC-091) is what the spotlight shows them, not
     // an outcome: a decision that opens names its cast (`heard`). Nothing
     // reads the ledger for outcomes (K3); K4's terms must keep this so.
@@ -559,7 +570,7 @@ fn endogenous(e: &Engine) -> serde_json::Value {
         "population": st.population,
         "economy": economy,
         "finance": finance,
-        "environment": st.environment,
+        "environment": environment,
         "player": player,
     })
 }

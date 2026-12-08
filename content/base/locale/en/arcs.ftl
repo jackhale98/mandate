@@ -1450,3 +1450,99 @@ dilemma-layoffs-answer-employers = Spend a day with the employers who are still 
 dilemma-layoffs-answer-employers-after = You spent a day with the employers who are still hiring. A few names came off { $steward }'s list.
 dilemma-layoffs-answer-wait = Wait for the orders to come back
 dilemma-layoffs-answer-wait-after = You said the orders would come back in time. { $steward } did not argue, and did not thank you.
+
+## The dry year (arc.drought, small notes 6): the town's recovery crisis
+## after a drought, which damages no homes. `$grower` lives off the land in
+## `$hood`; `$official` (whoever draws up the budget) is optional
+## (`$official_cast`); `$above` is the tier above.
+arc-drought = the dry year in { $place }
+arc-drought-dry = The fields round { $place } are bare and the wells are low. { $grower } says the harvest will be short, and the trades in { $hood } that live on it are already counting.
+arc-drought-meeting = { $hood } is meeting at { $hall } to hear what will be done before the year's money runs out. { $official_cast ->
+        [yes] { $official }, who draws up the budget, has not said.
+       *[no] Nobody in charge has said.
+    }
+arc-drought-harvest = The months go by to the next harvest in { $place }. { $grower } is still waiting to hear whether anything is coming from { $above }.
+arc-drought-carried = { $place } carried its farms through the dry year. { $grower } says there will be seed in the ground next spring.
+arc-drought-relieved = Something came from { $above } for the dry year in { $place }: late, and less than was asked for.
+arc-drought-weathered = The hardship fund already in law saw the farms round { $place } through the dry year. Nobody was seen to do anything more.
+arc-drought-hard-year = The dry year in { $place } ended with nothing done. Some of the farms round { $hood } will not be sown next spring.
+
+headline-arc-drought-dry = Bare fields and low wells as drought hits { $place }
+headline-arc-drought-carried = { $place } helps its farms through the dry year
+headline-arc-drought-hard-year = A hard year in { $hood } after the drought
+
+heard-drought-wells = "Third week the tanker's come round instead of the tap. The beet's not worth lifting. Who buys seed on what this year paid?"
+
+visit-arc-drought-fields = Walk the dry fields
+outcome-arc-drought-fields = You walked the fields round { $hood } with { $grower }. The ground cracked under your shoes, and people saw who came out.
+visit-arc-drought-session = Face the meeting at the hall
+outcome-arc-drought-session = You stood in front of { $hood } at { $hall } and took their questions about the dry year. Nobody left early.
+
+talk-arc-drought-need = Ask what carries a farm through
+talk-arc-drought-need-say = "What would carry the farms through to next year?"
+talk-arc-drought-need-yes = "Something to live on until the next harvest, and seed money in the spring. Most of us can hold on if we know the spring is covered."
+talk-arc-drought-need-no = "Come out to the fields first. Then ask me."
+
+skip-item-arc-drought-letters = { $grower } wrote to the paper from { $hood }: nobody with a say has been out to the fields.
+
+legacy-arc-drought-carried = Carried the farms of { $place } through a dry year.
+legacy-arc-drought-relieved = Pressed { $above } for help when the drought hit { $place }.
+
+scene-drought-hall-grower = "Half the district lives off what the fields give, and this year they gave nothing. They want to know what the town will do, and they want to hear it from you."
+
+dilemma-drought-answer = the dry year in { $hood }
+dilemma-drought-answer-situation = The drought has left the fields round { $town } bare. { $grower } ({ $grower_role }) has { $hood } at the hall, and they want to know what will carry them to the next harvest.
+dilemma-drought-answer-line = Put a hardship line for the farms in next year's budget
+dilemma-drought-answer-line-after = You put a line for the farms to the room. { $grower } will tell the district tonight; the money has to be found.
+dilemma-drought-answer-above = Spend a day pressing the tier above for drought help
+dilemma-drought-answer-above-after = You spent a day on the telephone to the offices above. They took the figures down and promised to look at them.
+dilemma-drought-answer-wait = Wait for the rain
+dilemma-drought-answer-wait-after = You said the rain would come. { $grower } looked at the sky, and then at you.
+
+## The rents (arc.rents, small notes 6): the town's housing squeeze where a
+## law that loosens the rules or builds homes is already in force (the
+## zoning fight's scheme has nothing to fight over). `$tenant` lives in
+## `$hood`; `$landlord` is optional (`$landlord_cast`).
+arc-rents = the rents in { $hood }
+arc-rents-notices = The rents in { $hood } are going up again. The law in force has not built anything yet, and { $tenant } is counting the notices on the stairs.
+arc-rents-meeting = The tenants of { $hood } are meeting at { $hall } to ask what will be done until the new homes are built. { $landlord_cast ->
+        [yes] { $landlord } says the rents are what the market pays.
+       *[no] The landlords have not come.
+    }
+arc-rents-winter = The months go by in { $hood }. { $tenant } still keeps count of who has moved out, and why.
+arc-rents-relieved = The relief already in law carried the tenants of { $hood } through the winter. { $tenant } says it is the first notice on the stairs that brought good news.
+arc-rents-tided = A line in the budget tides the tenants of { $hood } over until the new homes are built.
+arc-rents-eased = The rents in { $hood } have eased, slowly. Fewer notices go up on the stairs.
+arc-rents-priced-out = Nothing was done about the rents in { $hood }. Families who grew up there are moving out of the district.
+
+headline-arc-rents-notices = Rents up again in { $hood } as the new homes wait
+headline-arc-rents-relieved = Relief carries { $hood } tenants through the winter
+headline-arc-rents-tided = Budget line tides { $hood } tenants over
+headline-arc-rents-priced-out = Families priced out of { $hood }
+
+heard-rents-stairs = "Another notice on the stairs. Forty more a month from March. They say the new flats are coming. Coming when?"
+
+visit-arc-rents-walk = Knock on doors in the district
+outcome-arc-rents-walk = You went up and down the stairs in { $hood } with { $tenant } and read the notices. People saw who came.
+visit-arc-rents-session = Face the tenants' meeting at the hall
+outcome-arc-rents-session = You stood in front of the tenants of { $hood } at { $hall } and took their questions about the rents. Nobody left early.
+
+talk-arc-rents-need = Ask what would help the tenants
+talk-arc-rents-need-say = "What would help the people on your stairs most?"
+talk-arc-rents-need-yes = "Something towards the rent until the new homes are built, and a word to the landlords that someone is watching. Most of them can stay if it is only for a year."
+talk-arc-rents-need-no = "Come and read the notices first. Then ask me."
+
+skip-item-arc-rents-letters = The tenants of { $hood } wrote to the paper: nobody with a say over the rents has been up their stairs.
+
+legacy-arc-rents-tided = Put a line in the budget to tide the tenants of { $hood } over in a housing squeeze.
+
+scene-rents-hall-tenant = "Every flat on my stair has had a notice. The law says homes are coming, and the rent is due on Friday. They want to hear from you what happens between."
+
+dilemma-rents-answer = the rents in { $hood }
+dilemma-rents-answer-situation = { $tenant } ({ $tenant_role }) has the tenants of { $hood } at the hall. What they pay goes up every quarter while the homes the law promised are built, and they want to know what will be done until then.
+dilemma-rents-answer-line = Put a rent hardship line in next year's budget
+dilemma-rents-answer-line-after = You put a rent hardship line to the room. { $tenant } will read it out on the stairs; the money has to be found.
+dilemma-rents-answer-landlords = Spend a day with the district's landlords
+dilemma-rents-answer-landlords-after = You spent a day with the landlords of { $hood }. A few notices were held back a month.
+dilemma-rents-answer-wait = Wait for the new homes
+dilemma-rents-answer-wait-after = You said the new homes would bring the rents down. { $tenant } did not argue, and did not thank you.

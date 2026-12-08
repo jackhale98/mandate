@@ -1376,10 +1376,49 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             assert!(ok);
             assert_eq!(a["heat_deaths"], "4");
             w3.e.setup(|st| st.environment.heat.clear());
+            // A drought (small notes 6): none kept, then one struck 40 days
+            // ago, held within two months and not within one.
+            w3.e.setup(|st| st.environment.droughts.clear());
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "drought", "within_months": 2 }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            w3.e.setup(|st| {
+                st.environment.droughts = vec![mandate_sim::environment::DroughtMark {
+                    municipality: town.0,
+                    struck: mandate_core::SimDate(t - 40),
+                    event: mandate_sim::events::EventId(0),
+                }]
+            });
+            assert!(
+                held(
+                    &w3.e,
+                    r#"{ "type": "drought", "within_months": 2 }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            assert!(
+                !held(
+                    &w3.e,
+                    r#"{ "type": "drought", "within_months": 1 }"#,
+                    None,
+                    None
+                )
+                .0
+            );
+            w3.e.setup(|st| st.environment.droughts.clear());
         }
         for k in [
             "union",
             "heatwave",
+            "drought",
             "club",
             "investment",
             "works_opened",

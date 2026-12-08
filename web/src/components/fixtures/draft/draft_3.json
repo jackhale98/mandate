@@ -1,29 +1,120 @@
 {
   "openings": [
     {
-      "town": 18,
-      "town_name": "Gariwick",
-      "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
+      "town": 7,
+      "town_name": "Yarby",
+      "town_class": "city",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
       "args": {
-        "backers": "2",
-        "chair": "Odile Rookson",
-        "clock_day": "15",
-        "clock_month_key": "month-2",
-        "crowd": "1870",
-        "crowd_share": "3",
+        "clock_day": "30",
+        "clock_month_key": "month-1",
         "day": "2",
-        "fan": "Selma Ever",
-        "hood": "Gariwick",
-        "member": "Una Tamsiner",
-        "member_cast": "yes",
-        "members": "4",
+        "founded": "1918",
+        "hall": "Yarby",
+        "hood": "Yarby",
+        "industry_key": "industry-timber_paper",
+        "jobs": "969",
+        "manager": "Odile Leach",
         "month_key": "month-1",
-        "other": "Caladale",
-        "pitch": "Gariwick",
-        "place": "Gariwick",
-        "town": "Gariwick",
+        "official": "Tam Tamsinby",
+        "official_cast": "yes",
+        "place": "Yarby",
+        "plant_key": "plant-name-place",
+        "product_key": "product-sawn_timber",
+        "stem": "Yarby",
+        "steward": "Birgit Haddadson",
+        "town": "Yarby",
+        "union_share": "44",
+        "weeks": "0",
+        "works": "Yarby",
+        "works_key": "works-sawmill",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 7,
+          "name": "Yarby",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 4,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
+      "paper": {
+        "id": 7,
+        "name_key": "outlet-local_paper",
+        "place": "The Yarby Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1609,
+          "name": "Birgit Haddadson",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1297,
+          "name": "Odile Leach",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "official",
+          "id": 1098,
+          "name": "Tam Tamsinby",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.strike",
+        "matter": "sector.knowledge",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 133
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
+      "town": 12,
+      "town_name": "Stratherwick",
+      "town_class": "town",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
+      "args": {
+        "backers": "4",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "0",
+        "day": "1",
+        "debt": "30",
+        "hood": "Eastend",
+        "laws": "3",
+        "member": "Wim Abbotwell",
+        "member_cast": "yes",
+        "members": "5",
+        "month_key": "month-1",
+        "place": "Stratherwick",
+        "proposer": "Otto Dorneley",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Valen Brookwell",
+        "site": "Eastend",
+        "spread": "13",
+        "step": "borrowing",
+        "town": "Stratherwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -34,154 +125,58 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
+          "id": 12,
+          "name": "Stratherwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 4,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-team",
-      "standfirst_key": "pitch-team-standfirst",
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
       "paper": {
-        "id": 18,
+        "id": 12,
         "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
+        "place": "The Stratherwick Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
-          "role": "fan",
-          "id": 1412,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "chair",
-          "id": 1418,
-          "name": "Odile Rookson",
-          "role_key": "occupation-business_leader"
+          "role": "regular",
+          "id": 1349,
+          "name": "Valen Brookwell",
+          "role_key": "occupation-organiser"
         },
         {
           "role": "member",
-          "id": 1156,
-          "name": "Una Tamsiner",
+          "id": 796,
+          "name": "Wim Abbotwell",
           "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 961,
+          "name": "Otto Dorneley",
+          "role_key": "role-mayor"
         }
       ],
       "tag": {
-        "template": "arc.team",
+        "template": "arc.institution",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 293
+        "id": 201
       },
-      "picture_caption_key": "pitch-team-picture"
+      "picture_caption_key": "pitch-institution-picture"
     },
     {
-      "town": 29,
-      "town_name": "Vellenhaven",
-      "town_class": "rural",
-      "template": "arc.developer",
-      "title_key": "arc-developer",
-      "args": {
-        "area_vacancy": "2.7",
-        "arrivals": "689",
-        "broker": "Liv Ware",
-        "broker_cast": "yes",
-        "clock_day": "20",
-        "clock_month_key": "month-2",
-        "day": "2",
-        "developer": "Orla Castellley",
-        "empty": "523",
-        "hood": "Market Green",
-        "member": "Jonah Gray",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Gwen Ash",
-        "place": "Vellenhaven",
-        "tenant": "Lucan Quintwood",
-        "town": "Vellenhaven",
-        "vacancy": "2.8",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 29,
-          "name": "Vellenhaven",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 3,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-developer",
-      "standfirst_key": "pitch-developer-standfirst",
-      "paper": {
-        "id": 29,
-        "name_key": "outlet-regional_paper",
-        "place": "Hestamark",
-        "kind": "region",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1741,
-          "name": "Orla Castellley",
-          "role_key": "occupation-hotel_manager"
-        },
-        {
-          "role": "tenant",
-          "id": 1536,
-          "name": "Lucan Quintwood",
-          "role_key": "occupation-nurse"
-        },
-        {
-          "role": "neighbour",
-          "id": 1534,
-          "name": "Gwen Ash",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "broker",
-          "id": 506,
-          "name": "Liv Ware",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "member",
-          "id": 870,
-          "name": "Jonah Gray",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.developer",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "rural"
-      },
-      "picture": {
-        "kind": "plot",
-        "id": 210
-      },
-      "picture_caption_key": "pitch-developer-picture"
-    },
-    {
-      "town": 6,
-      "town_name": "Elderford",
+      "town": 1,
+      "town_name": "Pellenwick",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -191,22 +186,22 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
+        "doctor": "Abel Wexler",
+        "founded": "1978",
+        "hood": "Lowerrow",
         "industry_key": "industry-food_processing",
-        "jobs": "4228",
-        "manager": "Juno Fenn",
-        "month_key": "month-10",
-        "place": "Elderford",
+        "jobs": "17476",
+        "manager": "Una Rasku",
+        "month_key": "month-12",
+        "place": "Pellenwick",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
+        "site": "Lowerrow",
+        "stem": "Albion",
+        "steward": "Edda Wareson",
         "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "65",
+        "town": "Pellenwick",
+        "weeks": "56",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -217,52 +212,52 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 6,
-          "name": "Elderford",
+          "id": 1,
+          "name": "Pellenwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 9,
+        "constituency_number": 11,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 6,
+        "id": 1,
         "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
+        "place": "The Pellenwick Courier",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1598,
-          "name": "Pavel Farrow",
+          "id": 1558,
+          "name": "Abel Wexler",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1285,
-          "name": "Juno Fenn",
+          "id": 1230,
+          "name": "Una Rasku",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1600,
-          "name": "Jasper Wren",
+          "id": 1560,
+          "name": "Edda Wareson",
           "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.retail",
+        "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 115
+        "id": 33
       },
       "picture_caption_key": "pitch-water-picture"
     }

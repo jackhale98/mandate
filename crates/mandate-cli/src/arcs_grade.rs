@@ -277,6 +277,12 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
                 .unwrap_or_else(|| "flood".into()),
             severity: PLANT_SEVERITY,
         }),
+        // A drought: the lab plants one on the town.
+        Condition::Drought { .. } => Some(Intervention::Disaster {
+            town,
+            hazard: "drought".into(),
+            severity: PLANT_SEVERITY,
+        }),
         // A spell of heat: the lab plants one, forecast at once.
         Condition::Heatwave { .. } => Some(Intervention::Disaster {
             town,

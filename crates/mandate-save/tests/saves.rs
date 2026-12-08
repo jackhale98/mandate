@@ -246,7 +246,10 @@ fn state_shape_matches_format_version() {
     // `heard_once` (lines heard that are said once or that others follow;
     // absent while none, as in this sample game). Migration: `talk_memory`
     // (nothing to carry).
-    const EXPECTED: (u16, &str) = (51, "8526e6aabb128334");
+    // v51 -> v52: small notes 6. The environment
+    // gained `droughts` (the last drought each town felt; absent while
+    // none). Migration: `drought_marks` (nothing to carry).
+    const EXPECTED: (u16, &str) = (52, "8526e6aabb128334");
     let c = content();
     let mut e = generate(
         &WorldConfig {

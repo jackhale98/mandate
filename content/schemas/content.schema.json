@@ -4703,6 +4703,27 @@
         },
         {
           "additionalProperties": false,
+          "description": "The town felt a drought within this many months (the environment's\nmark: a drought damages no homes, so `disaster` with a `hazard`\nnever reads one; small notes 6).",
+          "properties": {
+            "type": {
+              "const": "drought",
+              "type": "string"
+            },
+            "within_months": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "within_months"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time that\ndamaged homes (the footprint again: never a spell of heat or a drought) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `flood`, `subsidence`) when the strike is\nknown.",
           "properties": {
             "except": {

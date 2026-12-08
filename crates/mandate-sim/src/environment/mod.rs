@@ -96,6 +96,25 @@ pub struct EnvironmentState {
     /// (ascending). Not written while there are none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub heat: Vec<HeatSpell>,
+    /// The last drought each town felt (small notes 6), by town
+    /// (ascending), kept [`DROUGHT_KEPT_DAYS`]: a drought damages no homes,
+    /// so it leaves no footprint for a story to read. Not written while
+    /// there are none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub droughts: Vec<DroughtMark>,
+}
+
+/// How long a town's last drought is kept (two years: the recovery
+/// crisis's own reach).
+pub const DROUGHT_KEPT_DAYS: u32 = 730;
+
+/// A drought a town felt: the day, and its event (the region's, at its
+/// capital, for a regional one).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DroughtMark {
+    pub municipality: u32,
+    pub struck: SimDate,
+    pub event: crate::events::EventId,
 }
 
 /// A spell of heat in a town: forecast on `forecast`, on from `begins`
@@ -341,6 +360,35 @@ impl EnvironmentState {
         self.exposure.get(id.index()).copied()
     }
 
+    /// The last drought a town felt, if it is still kept.
+    pub fn drought(&self, municipality: u32) -> Option<&DroughtMark> {
+        self.droughts
+            .binary_search_by_key(&municipality, |d| d.municipality)
+            .ok()
+            .and_then(|i| self.droughts.get(i))
+    }
+
+    /// Record that a town felt a drought (the latest replaces the last).
+    fn record_drought(
+        &mut self,
+        municipality: u32,
+        struck: SimDate,
+        event: crate::events::EventId,
+    ) {
+        let mark = DroughtMark {
+            municipality,
+            struck,
+            event,
+        };
+        match self
+            .droughts
+            .binary_search_by_key(&municipality, |d| d.municipality)
+        {
+            Ok(i) => self.droughts[i] = mark,
+            Err(i) => self.droughts.insert(i, mark),
+        }
+    }
+
     /// A neighbourhood's unrepaired damage, if any.
     pub fn damage(&self, id: NeighborhoodId) -> Option<&HoodDamage> {
         self.hood_damage
@@ -423,6 +471,7 @@ pub fn init(
         hood_damage: Vec::new(),
         repairs: Vec::new(),
         heat: Vec::new(),
+        droughts: Vec::new(),
     }
 }
 
@@ -445,6 +494,8 @@ pub fn drift(env: &mut EnvironmentState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         d.damaged_pm = d.damaged_pm.saturating_sub(fixed);
     }
     env.hood_damage.retain(|d| d.damaged_pm > 0);
+    env.droughts
+        .retain(|d| d.struck > r.date || d.struck.days_until(r.date) < DROUGHT_KEPT_DAYS);
     let econ = r.economy();
     let t = env.trajectory.clone();
     let month = r.date.calendar().month;
@@ -1040,6 +1091,7 @@ fn strike(
         HazardKind::Heatwave => {}
         HazardKind::Drought => {
             // Felt evenly across the town.
+            env.record_drought(municipality, r.date, ev);
             fall(env, r, out, municipality, kind, 0.0, &|_| 0.0, false, cause);
             sector_shock(
                 out.effects,
@@ -1130,6 +1182,7 @@ fn regional_droughts(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'
         for m in &reg.municipalities {
             let g = &r.world.municipalities[m.index()].geo;
             if g.drought >= 0.25 {
+                env.record_drought(m.0, r.date, ev);
                 fall(
                     env,
                     r,

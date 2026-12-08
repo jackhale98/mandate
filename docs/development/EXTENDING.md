@@ -616,6 +616,7 @@ Every condition content writes is one type, `Condition` (`mandate-content/src/co
 | `housing` (`tightest`: read in the neighbourhood with the fewest empty homes), `plant`, `investment` (without a slot), `club`, `fiscal`, `case`, `budget_year`, `budget_balance`, `body_majority`, `body_support`, `last_race`, `proposal` | generic | everywhere |
 | `hood_concern`, `hood_hazard`, `sector_decline`, `place_open`, `place_closed` | local | policy-family triggers only (they name a family's slot) |
 | `disaster` with a `hazard` | local | as `disaster`; it reads the hazard's unrepaired damage, so a strike that damaged no home does not count |
+| `drought` (`within_months`: the town's last drought, kept two years; a drought damages no home, so `disaster` with a `hazard` never sees one) | local | everywhere |
 | `any` | its alternatives' | each alternative where it is allowed |
 
 #### Adding a condition

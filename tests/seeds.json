@@ -28,8 +28,12 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_paper_with_five_people": {
-    "seed": 138,
+    "seed": 150,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
+  },
+  "drought_hard_or_carried": {
+    "seed": 1,
+    "needs": "a small world holding the dry year alone (arc.drought), where a planted drought (severity 0.9) raises it: a passive player ends it `hard_year` or `weathered` (nothing done), an engaged one `carried` (small notes 6)"
   },
   "executive_post_open_to_file_for": {
     "seed": 1,
@@ -44,7 +48,7 @@
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
   },
   "favour_called_on_a_bill_taken_up": {
-    "seed": 20,
+    "seed": 30,
     "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "fiscal_arc_early": {

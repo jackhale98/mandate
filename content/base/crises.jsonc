@@ -31,7 +31,8 @@
       "policies": ["family.rebuild", "family.flood_wall", "policy.hardship_fund", "policy.affordable_housing"],
       // A flood is the flood's, a street over old workings the sinkhole's,
       // any other strike that sends people from their homes the clear-up's.
-      "arcs": ["arc.flood", "arc.sinkhole", "arc.recovery"] },
+      // A drought damages no homes: the dry year's (small notes 6).
+      "arcs": ["arc.flood", "arc.sinkhole", "arc.recovery", "arc.drought"] },
     // Annual rent of an average home / typical income.
     { "id": "crisis.housing_squeeze", "name_key": "crisis-housing_squeeze",
       "indicator": "rent_burden", "begin": 0.22, "end": 0.19, "severe": 0.35,
@@ -39,8 +40,9 @@
       "policies": ["family.rent_relief", "policy.affordable_housing", "policy.upzoning", "policy.hardship_fund"],
       // The squeeze is the zoning fight's: a builder's scheme in the
       // neighbourhood where rents bite, the squeeze's own choice among its
-      // beats.
-      "arcs": ["arc.zoning"] },
+      // beats. Where a housing law is already in force there is no
+      // scheme to fight over: the rents' (small notes 6).
+      "arcs": ["arc.zoning", "arc.rents"] },
     // Town debt / annual budget.
     { "id": "crisis.fiscal_hole", "name_key": "crisis-fiscal_hole",
       "indicator": "budget_stress", "begin": 0.4, "end": 0.25, "severe": 1.0,
