@@ -1457,7 +1457,7 @@
       "oneOf": [
         {
           "const": "most_exposed",
-          "description": "The area where the hazard damaged the largest share of homes (those\nnot yet repaired); where a strike fell evenly, where most people\nare away; else the most exposed to it.",
+          "description": "The area where the hazard damaged the largest share of homes (those\nnot yet repaired); where a strike fell evenly, where most people\nare away; else the most exposed to it. Without a `hazard`, the\ndamage of any strike, then where most people are away.",
           "type": "string"
         },
         {
@@ -4551,8 +4551,14 @@
         },
         {
           "additionalProperties": false,
-          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count).",
+          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time (the\nevent log; a spell of heat damages nothing and is never it) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `drought`, `flood`, `subsidence`) when the strike is\nknown.",
           "properties": {
+            "except": {
+              "items": {
+                "$ref": "#/$defs/HazardKey"
+              },
+              "type": "array"
+            },
             "hazard": {
               "anyOf": [
                 {
@@ -7655,6 +7661,13 @@
       "additionalProperties": false,
       "description": "A kind of live local crisis (DEC-077 §1), read from an indicator with\nhysteresis: it begins at `begin`, ends below `end`, and its severity runs\nfrom 0 at `end` to 1 at `severe`. Registry order is load order and breaks\nties between equally severe crises.",
       "properties": {
+        "arcs": {
+          "description": "The arcs that tell it (DEC-109 §6, STAGED_ARCS A6): the crisis is a\nlevel, and the story of a matter inside it is one of these arcs (a\nworks' review, a flood, the rents). The career card names the crisis\nbeside how such an arc ended. An arc tells at most one crisis.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "begin": {
           "format": "double",
           "type": "number"

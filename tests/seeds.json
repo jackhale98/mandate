@@ -19,6 +19,10 @@
     "seed": 16,
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
   },
+  "crisis_arc_ends_early": {
+    "seed": 2,
+    "needs": "a small idle world (the whole base pack) where, within 12 turns, an arc that tells one of the town's crises (`CrisisDef::arcs`) ends at home while the crisis is live, so its ending names the crisis, and a run of it is live at the end of some earlier turn"
+  },
   "decision_waits_early": {
     "seed": 778,
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
@@ -38,6 +42,10 @@
   "fault_seen_open_repairing_and_fixed": {
     "seed": 4,
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
+  },
+  "favour_called_on_a_bill_taken_up": {
+    "seed": 19,
+    "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "fiscal_arc_early": {
     "seed": 20,
@@ -79,6 +87,18 @@
     "seed": 31,
     "needs": "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)"
   },
+  "layoffs_answered": {
+    "seed": 1,
+    "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry raise it and a passive player ends it `answered` (help for those laid off is law)"
+  },
+  "layoffs_lean_or_retrained": {
+    "seed": 2,
+    "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry (a quarter left for ten months) raise it: a passive player ends it `lean`, an engaged one `retrained`"
+  },
+  "layoffs_recovered_or_retrained": {
+    "seed": 11,
+    "needs": "a small world holding the lost jobs alone (arc.layoffs), whose own jobs crisis raises it: a passive player ends it `recovered`, an engaged one (every lever, the best line shown) `retrained`"
+  },
   "notebook_talk_reply_has_an_outcome": {
     "seed": 7312,
     "needs": "the first key figure answers topic.who_runs with a spoken reply"
@@ -90,6 +110,10 @@
   "plant_in_trouble_listed_early": {
     "seed": 20,
     "needs": "a small idle world where, within eight turns, the overview lists a plant on short time, under notice or shut, with what led to it"
+  },
+  "plant_review_tells_the_jobs_crisis": {
+    "seed": 1,
+    "needs": "a small world holding the plant's review and the lost jobs (arc.plant_closure, arc.layoffs), where a fall in demand for the town's industry and for its largest plant raises the review and the town's jobs crisis: on some turn of 60, the review runs while the crisis is live, and the lost jobs are held as told"
   },
   "player_homes_bill_builds_early": {
     "seed": 9,
@@ -110,6 +134,14 @@
   "proposal_with_budget_room_at_the_desk": {
     "seed": 1,
     "needs": "a small world with local knowledge where, six turns in, the town hall's desk lists a proposal known past hearsay whose sheet says how much of it this year's budget can fund"
+  },
+  "recovery_hollowed_or_rebuilt": {
+    "seed": 2,
+    "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it: a passive player ends it `hollowed`, an engaged one `rebuilt`"
+  },
+  "recovery_patched": {
+    "seed": 1,
+    "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it and a passive player ends it `patched`"
   },
   "regional_capital_medium": {
     "seed": 7,

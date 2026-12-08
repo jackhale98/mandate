@@ -129,6 +129,9 @@ fn run_all(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>, weekly: bool) {
         // comes, so one held today is the chapter's.
         let staging = exchange::staging(&a.runs, r.content, v.r.narrative().chapter.as_ref());
         let mut run = a.runs[i].clone();
+        if weekly {
+            crises_told(&mut run, &a.runs, &v);
+        }
         let may_hold = staging.allows(run.id);
         let exit = tick(&mut a.deferred, &mut run, &v, out, weekly, may_hold);
         a.runs[i] = run;
@@ -482,7 +485,18 @@ fn enter(
             run.clock = Some(c.max(today.add_days(turn)));
         }
     }
-    let facts = cast::facts(v, def, run);
+    let mut facts = cast::facts(v, def, run);
+    // The crisis the run told, on its ending (the career card's; the
+    // Legacy record keeps the event).
+    if stage.exit.is_some()
+        && let Some(k) = run
+            .marks
+            .iter()
+            .find(|m| v.content().crises.iter().any(|c| c.id == **m))
+        && let Err(i) = facts.binary_search_by(|(f, _)| f.as_str().cmp(CRISIS_TOLD))
+    {
+        facts.insert(i, (CRISIS_TOLD.to_string(), k.clone()));
+    }
     let (kind, list): (EventKind, &[GatedEffect]) = match &stage.exit {
         None => (
             EventKind::ArcStage {
@@ -938,13 +952,29 @@ fn root_event(
             }
             continue;
         }
-        let (months, hazard, closure) = match c {
+        let (months, hazard, closure, except) = match c {
             Condition::Disaster {
                 within_months,
                 hazard,
-            } => (*within_months, hazard.map(cast::hazard_kind), false),
-            Condition::PlantClosure { within_months } => (*within_months, None, true),
+                except,
+            } => (
+                *within_months,
+                hazard.map(cast::hazard_kind),
+                false,
+                except.as_slice(),
+            ),
+            Condition::PlantClosure { within_months } => (*within_months, None, true, &[][..]),
             _ => continue,
+        };
+        // With `except`, the strike is the latest that damages homes (never
+        // a spell of heat or a drought), of a kind no other arc tells.
+        let left = |h: crate::environment::HazardKind| {
+            except.is_empty()
+                || (!matches!(
+                    h,
+                    crate::environment::HazardKind::Heatwave
+                        | crate::environment::HazardKind::Drought
+                ) && !except.iter().any(|k| cast::hazard_kind(*k) == h))
         };
         let days = u32::from(months) * 31;
         let found = log
@@ -956,7 +986,9 @@ fn root_event(
                     municipality,
                     hazard: h,
                     ..
-                } => !closure && *municipality == town && hazard.is_none_or(|k| k == *h),
+                } => {
+                    !closure && *municipality == town && hazard.is_none_or(|k| k == *h) && left(*h)
+                }
                 EventKind::PlantClosure { municipality, .. } => closure && *municipality == town,
                 _ => false,
             })
@@ -968,6 +1000,80 @@ fn root_event(
         }
     }
     best
+}
+
+/// The crisis a template's `raise` reads at a town and the day it began,
+/// if one of that kind is live there (`crisis` with a `kind`, at any
+/// depth; the first that is live).
+fn crisis_since<'a>(
+    v: &View<'_>,
+    at: Jurisdiction,
+    raise: &'a [Condition],
+) -> Option<(&'a str, SimDate)> {
+    let mut all = Vec::new();
+    mandate_content::condition::walk(raise, &mut all);
+    let town = v.pol.characters.towns.get(at.municipality()?.index())?;
+    all.into_iter().find_map(|c| match c {
+        Condition::Crisis { kind: Some(k), .. } => town
+            .crises
+            .iter()
+            .find(|x| &x.kind == k)
+            .map(|x| (k.as_str(), x.since)),
+        _ => None,
+    })
+}
+
+/// Whether a crisis that began on `since` at `at` is told already: a run
+/// of `template`, or of an arc that tells the crisis (`CrisisDef::arcs`),
+/// is live there, or ended there on or after that day.
+fn crisis_told(
+    a: &ArcsState,
+    content: &mandate_content::ContentBundle,
+    at: Jurisdiction,
+    template: &str,
+    kind: &str,
+    since: SimDate,
+) -> bool {
+    let tellers = content
+        .crises
+        .iter()
+        .find(|c| c.id == kind)
+        .map_or(&[][..], |c| c.arcs.as_slice());
+    let tells = |t: &str| t == template || tellers.iter().any(|x| x == t);
+    a.at(at).any(|r| tells(&r.template))
+        || a.past
+            .iter()
+            .any(|p| p.at == at && p.ended >= since && tells(&p.template))
+}
+
+/// The fact an ending carries for the crisis its run told: the crisis id.
+pub const CRISIS_TOLD: &str = "crisis_told";
+
+/// Mark a run with each crisis live at its jurisdiction that its template
+/// tells (`CrisisDef::arcs`; the mark is the crisis id), unless another
+/// run there carries it already: the career card names the crisis a run
+/// told only if it was live while the run ran, and once while it runs.
+fn crises_told(run: &mut ArcRun, runs: &[ArcRun], v: &View<'_>) {
+    let Some(town) = run
+        .at
+        .municipality()
+        .and_then(|m| v.pol.characters.towns.get(m.index()))
+    else {
+        return;
+    };
+    for c in &town.crises {
+        let tells = v
+            .content()
+            .crises
+            .iter()
+            .any(|d| d.id == c.kind && d.arcs.contains(&run.template));
+        let told = runs
+            .iter()
+            .any(|r| r.id != run.id && r.at == run.at && r.has_mark(&c.kind));
+        if tells && !told {
+            run.set_mark(&c.kind);
+        }
+    }
 }
 
 /// The standing worry a template's `raise` read at a jurisdiction: the
@@ -1123,8 +1229,19 @@ fn ready(
         .iter()
         .rev()
         .find(|p| p.template == def.id && p.at == at);
-    // One run a matter: the same event raises nothing twice, and
-    // a template that reads no event waits a while.
+    // A crisis the raise reads (STAGED_ARCS A6) is one matter from the day
+    // it began to the day it ends, told once: by this template or by
+    // another that tells it (`CrisisDef::arcs`: the plant's review, the
+    // flood), live there now or ended since it began.
+    let crisis = crisis_since(v, at, &def.raise);
+    if root.is_none()
+        && let Some((kind, since)) = crisis
+        && crisis_told(a, content, at, &def.id, kind, since)
+    {
+        return Err(Held::Told);
+    }
+    // One run a matter: the same event raises nothing twice, and a
+    // template that reads no event waits a while.
     if last.is_some_and(|p| match root {
         Some((id, _)) => p.root == Some(id),
         None => p.ended.days_until(today) < MIN_COOLDOWN_DAYS,
@@ -1142,7 +1259,7 @@ fn ready(
         stage: first.id.clone(),
         since: today,
         started: today,
-        began: root.map_or(today, |r| r.1),
+        began: root.map_or(crisis.map_or(today, |c| c.1), |r| r.1),
         clock: None,
         heat: def.heat.start.clamp(0.0, 1.0),
         marks: Vec::new(),
@@ -1158,6 +1275,8 @@ fn ready(
     if !holds(v, &run, &run.narrative_cast(), &def.given) {
         return Err(Held::Given);
     }
+    let mut run = run;
+    crises_told(&mut run, &a.runs, v);
     Ok(Ready { run, root })
 }
 

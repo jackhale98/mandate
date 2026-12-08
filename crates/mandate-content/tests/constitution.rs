@@ -148,11 +148,13 @@ fn a_workplace_is_a_place_kind() {
 
 #[test]
 fn content_names_posts_by_role_word() {
-    // An office condition with a word no constitution defines.
+    // An office condition with a word no constitution defines (added to a
+    // dilemma's triggers: since the fiscal hole's dilemma was retired, STAGED_ARCS
+    // A6, no base dilemma names an office by its word).
     let e = errors_with(
         "base/dilemmas.jsonc",
-        r#"{ "type": "office", "role": "councillor" }"#,
-        r#"{ "type": "office", "role": "alderman" }"#,
+        r#""triggers": [ "#,
+        r#""triggers": [ { "type": "office", "role": "alderman" }, "#,
     );
     assert!(e.contains("unknown office word `alderman`"), "{e}");
     // A conversation line for a speaker with an unknown role.

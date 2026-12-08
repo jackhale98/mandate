@@ -470,6 +470,7 @@ dependencies = [
  "mandate-content",
  "mandate-protocol",
  "mandate-sim",
+ "mandate-testkit",
  "mandate-worldgen",
  "serde",
  "serde_json",

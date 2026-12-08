@@ -1,0 +1,210 @@
+// The clear-up (STAGED_ARCS A6; DEC-109): the town's recovery crisis
+// (`crisis.disaster_recovery`) told as a story, after a storm, a fire at
+// the forest edge or an earthquake. A flood is the flood's to tell and a
+// street over old workings the sinkhole's (`except`); a drought sends
+// nobody from their home and raises nothing here (`given`).
+//
+// Raised by the crisis registry and the environment together: the town is
+// in its recovery crisis, and the latest strike that damaged its homes
+// (within two months) was of a kind no other arc tells. One run a strike (its
+// event is the run's root). The cast comes from live state: the district
+// the strike hit hardest (`most_exposed`), someone there who helps (the
+// dilemma's helper), a hall near it, whoever proposes the budget, the
+// tier above.
+//
+// The street meets at the hall after a month or so; the run ends some six
+// months on, by how far the district is mended (`rebuilding`).
+//
+// Transitions read; beats write. The edges read the district's repairs
+// (`recovered`), the laws in force, the run's marks and its clock. What
+// the player can push on is real: a relief drive and a crew speed the
+// repairs (`recovery`, the environment applies), a line voted into the
+// next budget if the room goes along (`budget`, finance applies), and a
+// rebuild fund is a law (`family.rebuild`, the body votes it). With
+// nobody at the hall, the helper's street gives up on the town sooner.
+//
+// Marks: `at_hall` (an afternoon at the hall), `drive` (the relief drive),
+// `fund` (a rebuild fund put forward), `need` (the helper said what the
+// street needs), `faced` (the street meeting), `funded` (a line voted
+// in), `insured` (the tier above pressed), `letters` (the street wrote to
+// the paper).
+//
+// Numbers (repair rates, days, weights) are provisional: the end-of-M6
+// tuning pass sets them (TUNING_QUEUE).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.recovery", "title_key": "arc-recovery", "kind": "hazard", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the crisis, the footprint and the laws are a town's.
+      "tiers": ["local"], "cooldown_days": 0,
+      "raise": [
+        { "type": "crisis", "kind": "crisis.disaster_recovery" },
+        { "type": "disaster", "within_months": 2, "except": ["flood", "subsidence"] } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_exposed" } },
+        { "id": "helper", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.clergy", "occupation.organiser", "occupation.shopkeeper", "occupation.nurse", "occupation.teacher"] } },
+        { "id": "hall", "cast": { "type": "place", "kinds": ["community_centre", "school", "town_hall"], "near": "hood" } },
+        { "id": "official", "cast": { "type": "post", "power": "propose_budget" }, "optional": true },
+        { "id": "above", "cast": { "type": "jurisdiction", "pick": "parent" } },
+      ],
+      // A strike that sent nobody from their home is no story.
+      "given": [ { "type": "displaced", "slot": "hood", "min": 0.001 } ],
+      "facts": [
+        { "type": "disaster", "within_months": 24, "except": ["flood", "subsidence"] },
+        { "type": "displaced", "slot": "hood" }, { "type": "recovered", "slot": "hood" } ],
+      "sides": { "ally": "helper", "opponent": "official" },
+      "heat": { "start": 0.25, "floor": { "indicator": "recent_disaster", "scale": 0.4 } },
+      "answers": ["family.rebuild", "policy.hardship_fund"],
+      "stages": [
+        // The first weeks: tarpaulins, a hall full of boxes, and who pays.
+        { "id": "clear_up", "key": "arc-recovery-clear-up", "rise": 0.02, "clock": { "days": [28, 35] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-recovery-clear-up" },
+            { "id": "skips", "type": "heard", "line": "overheard.recovery.skips" },
+            { "id": "hall", "type": "visit", "at": "hall", "verb_key": "visit-arc-recovery-hall", "outcome_key": "outcome-arc-recovery-hall",
+              "time": "half", "sets": "at_hall", "relief": 0.05,
+              "effects": [
+                { "type": "opinion", "role": "helper", "delta": 8, "memory": "stood_with_me" },
+                { "type": "approval", "area": "hood", "delta": 0.01 } ] },
+            // The crisis's own choice, now the story's (it is never
+            // spotlit on its own: `arc_only`).
+            { "id": "relief", "type": "decision", "dilemma": "dilemma.disaster_relief", "weight": "significant",
+              "on": {
+                "relief_drive": { "sets": "drive", "heat": -0.1, "effects": [ { "type": "recovery", "area": "hood", "repair": 1.5, "months": 6 } ] },
+                "fund": { "sets": "fund" },
+                "leave_it": { "heat": 0.05 } } },
+            // What the street needs, to anyone the helper has seen there.
+            { "id": "need", "type": "talk", "with": "helper",
+              "choice": { "label_key": "talk-arc-recovery-need", "say_key": "talk-arc-recovery-need-say",
+                "replies": [
+                  { "key": "talk-arc-recovery-need-yes", "agrees": true, "sets": "need",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "at_hall" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+                  { "key": "talk-arc-recovery-need-no" } ] } },
+            // With nobody from the town at the hall, the street writes to
+            // the paper.
+            { "id": "letters", "type": "move", "actor": "helper", "weight": 0.4, "sets": "letters",
+              "line_key": "skip-item-arc-recovery-letters",
+              "when": [ { "type": "arc_days", "min": 14 }, { "type": "arc_mark", "mark": "at_hall", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          "next": [ { "to": "meeting", "clock_within_days": 0 } ] },
+
+        // The turn: the street meets at the hall to hear who pays for the
+        // repairs and when. A line voted into the budget (if the room goes
+        // along), the tier above pressed, or nothing.
+        { "id": "meeting", "key": "arc-recovery-meeting", "climax": true, "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "session", "type": "visit", "at": "hall", "verb_key": "visit-arc-recovery-session", "outcome_key": "outcome-arc-recovery-session",
+              "time": "half", "sets": "faced", "relief": 0.05, "once": true,
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.01 } ] },
+            { "id": "money", "type": "decision", "dilemma": "dilemma.recovery_money", "weight": "climax",
+              "on": {
+                "line": { "sets": "funded", "heat": -0.15, "effects": [
+                  { "type": "recovery", "area": "hood", "repair": 2.0, "months": 8 },
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.02, "category": "housing" } ] },
+                "above": { "sets": "insured", "heat": -0.05, "effects": [ { "type": "recovery", "area": "hood", "repair": 1.5, "months": 6 } ] },
+                "wait": { "heat": 0.1 } } },
+            { "id": "hall", "type": "visit", "at": "hall", "verb_key": "visit-arc-recovery-hall", "outcome_key": "outcome-arc-recovery-hall",
+              "time": "half", "sets": "at_hall", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "at_hall", "is": false } ],
+              "effects": [ { "type": "opinion", "role": "helper", "delta": 4 } ] },
+          ],
+          "next": [
+            { "to": "rebuilt", "when": [ { "type": "law_in_force", "templates": ["family.rebuild"] }, { "type": "recovered", "slot": "hood", "min": 0.6 } ] },
+            { "to": "rebuilt", "when": [ { "type": "recovered", "slot": "hood", "min": 0.85 } ] },
+            { "to": "rebuilding", "clock_within_days": 0 } ] },
+
+        // The crews are in, or are not: the question is how far the street
+        // is mended by the next summer. What the player put behind it (a
+        // line, the insurers pressed, a drive) is repair the economy does.
+        { "id": "rebuilding", "key": "arc-recovery-rebuilding", "clock": { "days": [180, 210] },
+          "beats": [
+            { "id": "works", "type": "visit", "at": "hood", "verb_key": "visit-arc-recovery-works", "outcome_key": "outcome-arc-recovery-works",
+              "time": "half", "relief": 0.03, "once": true,
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.01 } ] },
+          ],
+          "next": [
+            { "to": "rebuilt", "when": [ { "type": "law_in_force", "templates": ["family.rebuild"] }, { "type": "recovered", "slot": "hood", "min": 0.6 } ] },
+            { "to": "rebuilt", "when": [ { "type": "recovered", "slot": "hood", "min": 0.9 } ] },
+            { "to": "rebuilt", "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "funded" }, { "type": "arc_mark", "mark": "insured" }, { "type": "arc_mark", "mark": "drive" } ] },
+                { "type": "recovered", "slot": "hood", "min": 0.65 } ], "clock_within_days": 0 },
+            // A street that wrote to the paper because nobody came has
+            // given up on the town: those still away do not wait.
+            { "to": "hollowed", "when": [ { "type": "arc_mark", "mark": "letters" }, { "type": "recovered", "slot": "hood", "max": 0.6 } ], "clock_within_days": 0 },
+            { "to": "patched", "when": [ { "type": "recovered", "slot": "hood", "min": 0.45 } ], "clock_within_days": 0 },
+            { "to": "hollowed", "clock_within_days": 0 } ] },
+
+        // The district rebuilt, with the player's line or the fund behind it.
+        { "id": "rebuilt", "key": "arc-recovery-rebuilt",
+          "exit": { "headline_key": "headline-arc-recovery-rebuilt", "legacy_key": "legacy-arc-recovery-rebuilt", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02 },
+            { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "funded" }, { "type": "arc_mark", "mark": "fund" } ] } ], "type": "record", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": 6 },
+            { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "helper", "delta": 2 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 },
+            { "when": [ { "type": "arc_mark", "mark": "drive" } ], "type": "favour", "role": "helper", "owed_to_player": true } ] } },
+        // Half mended, by the insurers and the street's own hands: nobody
+        // in the town's name was seen to do it.
+        { "id": "patched", "key": "arc-recovery-patched",
+          "exit": { "legacy_key": "legacy-arc-recovery-patched", "effects": [
+            { "type": "approval", "area": "hood", "delta": -0.01 },
+            { "unless": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": -6, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": 2 } ] } },
+        // The work stopped short: those still away go for good.
+        { "id": "hollowed", "key": "arc-recovery-hollowed",
+          "exit": { "headline_key": "headline-arc-recovery-hollowed", "effects": [
+            { "type": "displacement", "area": "hood", "of": "still_away" },
+            { "type": "approval", "area": "hood", "delta": -0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "approval", "area": "hood", "delta": 0.01 },
+            { "when": [ { "type": "arc_mark", "mark": "letters" } ], "type": "awareness", "area": "hood", "delta": -0.03 },
+            { "unless": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": -10, "memory": "ignored_me" } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // Who pays for the repairs: the turn.
+    {
+      "id": "dilemma.recovery_money", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-recovery-money", "situation_key": "dilemma-recovery-money-situation",
+      "roles": [
+        { "id": "helper", "cast": { "type": "occupation", "occupations": ["occupation.clergy", "occupation.organiser", "occupation.shopkeeper", "occupation.nurse", "occupation.teacher"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.recovery_hall",
+      "options": [
+        { "id": "line", "label_key": "dilemma-recovery-money-line", "aftermath_key": "dilemma-recovery-money-line-after",
+          "effects": [
+            { "type": "opinion", "role": "helper", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.02 },
+            { "type": "standing", "delta": -3 } ] },
+        { "id": "above", "label_key": "dilemma-recovery-money-above", "aftermath_key": "dilemma-recovery-money-above-after",
+          "effects": [
+            { "type": "opinion", "role": "helper", "delta": 3 },
+            { "type": "slots", "n": 1 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-recovery-money-wait", "aftermath_key": "dilemma-recovery-money-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "helper", "delta": -6 },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.01 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.recovery_hall", "place": { "type": "kind", "kind": "streets" },
+      "beats": [ { "speaker": "helper", "line": "scene-recovery-hall-helper" } ] },
+  ],
+
+  // Heard in the struck district while the clear-up lasts.
+  "overheard": [
+    { "id": "overheard.recovery.skips", "key": "heard-recovery-skips", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.recovery", "stages": ["clear_up", "meeting"], "here": "hood" } ] },
+  ],
+}

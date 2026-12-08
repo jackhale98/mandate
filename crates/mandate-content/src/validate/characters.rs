@@ -167,5 +167,21 @@ pub(super) fn validate_characters(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ));
             }
         }
+        // The arcs that tell it: a pack may drop an arc and keep the crisis
+        // (it is then told by the rest, or by none).
+        for a in &c.arcs {
+            if b.arc(a).is_none() {
+                issues.push(Issue::warning(
+                    &c.id,
+                    &format!("arcs names unknown arc `{a}`"),
+                ));
+            }
+            if b.crises.iter().any(|o| o.id != c.id && o.arcs.contains(a)) {
+                issues.push(Issue::error(
+                    &c.id,
+                    &format!("arc `{a}` tells another crisis too (an arc tells one)"),
+                ));
+            }
+        }
     }
 }

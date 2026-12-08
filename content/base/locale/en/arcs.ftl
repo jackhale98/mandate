@@ -1304,3 +1304,149 @@ dilemma-row-vote-for = Vote to keep { $accused }
 dilemma-row-vote-for-after = You voted to keep { $accused }. { $challenger } wrote your name down.
 dilemma-row-vote-lapse = Abstain
 dilemma-row-vote-lapse-after = You abstained. Nobody on either side thanked you for it.
+
+## The clear-up (arc.recovery, STAGED_ARCS A6): the town's recovery crisis
+## after a storm, a fire or an earthquake. `$hazard` is the strike's kind
+## (`storm`, `wildfire`, `earthquake`, `drought`; any other reads as "the
+## damage"); `$away` how many are sleeping elsewhere; `$repaired` the share
+## of damaged homes mended, in per cent. `$official` (whoever draws up the
+## budget) is optional (`$official_cast`).
+arc-recovery = the clear-up in { $hood }
+arc-recovery-clear-up = { $hood } is clearing up after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }. { $away } people are sleeping somewhere else, and { $helper } is running what help there is out of { $hall }.
+arc-recovery-meeting = The street in { $hood } is meeting at { $hall } to hear who pays for the repairs, and when. { $official_cast ->
+        [yes] { $official }, who draws up the budget, has not said.
+       *[no] Nobody in charge has said.
+    }
+arc-recovery-rebuilt = { $hood } is rebuilt after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }, and those who were moved out are home.
+arc-recovery-patched = { $hood } is half mended after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }, by the insurers and the street's own hands.
+arc-recovery-hollowed = The work in { $hood } stopped short after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }. Most of those who were moved out have found homes somewhere else.
+
+headline-arc-recovery-clear-up = { $hood } counts the cost after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }
+headline-arc-recovery-rebuilt = { $hood } rebuilt after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }
+headline-arc-recovery-hollowed = Families leave { $hood } as repairs stall
+
+arc-recovery-rebuilding = The crews are working through { $hood }, street by street. Some families are home; others are still waiting for a date.
+
+heard-recovery-skips = "Three skips on our street and the sheeting's still on next door's roof. Somebody said a crew would be sent. Which week?"
+
+visit-arc-recovery-hall = Help at the hall for an afternoon
+outcome-arc-recovery-hall = You spent an afternoon at { $hall } sorting donations with { $helper }. People from { $hood } saw who turned up.
+visit-arc-recovery-session = Face the street's meeting at the hall
+outcome-arc-recovery-session = You stood in front of { $hood } at { $hall } and took their questions about the repairs. Nobody left early.
+
+visit-arc-recovery-works = Walk the repairs in the district
+outcome-arc-recovery-works = You walked the repairs in { $hood } with the crews. People on the doorsteps told you which houses were still empty.
+
+talk-arc-recovery-need = Ask what the street needs
+talk-arc-recovery-need-say = "What does the street need most?"
+talk-arc-recovery-need-yes = "A crew before the winter, and someone to tell the insurers we're not going away. And a date. People can wait if they've got a date."
+talk-arc-recovery-need-no = "Come and carry a box first. Then ask me."
+
+skip-item-arc-recovery-letters = The street in { $hood } wrote to the paper: nobody with a say over the money has been to the hall.
+
+legacy-arc-recovery-rebuilt = Saw { $hood } rebuilt after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }.
+legacy-arc-recovery-patched = Was there when { $hood } was half mended after { $hazard ->
+        [storm] the storm
+        [wildfire] the fire
+        [earthquake] the earthquake
+        [drought] the drought
+       *[other] the damage
+    }.
+
+scene-recovery-hall-helper = "Half the street's still under tarpaulin. They want to know who's paying, and they want to hear it from you."
+
+dilemma-recovery-money = the repairs in { $hood }
+dilemma-recovery-money-situation = The street in { $hood } wants to know who pays for the repairs. { $helper } ({ $helper_role }) says people will wait if they have a date.
+dilemma-recovery-money-line = Put a repairs line in next year's budget
+dilemma-recovery-money-line-after = You put a line for the repairs to the room. { $helper } will tell the street tonight; the money has to be found.
+dilemma-recovery-money-above = Spend a day pressing the insurers and the tier above
+dilemma-recovery-money-above-after = You spent a day on the telephone to the insurers and the offices above. Some crews came sooner.
+dilemma-recovery-money-wait = Wait for the insurers to settle
+dilemma-recovery-money-wait-after = You said the insurers would settle in time. { $helper } did not say anything.
+
+## The lost jobs (arc.layoffs, STAGED_ARCS A6): the town's jobs crisis
+## when no works' review tells it. `$club` is the hall those laid off meet
+## in; `$owner` speaks for those laying off.
+arc-layoffs = the lost jobs in { $place }
+arc-layoffs-cards = Jobs are going in { $place }, a few here and a few there, and the job club at { $club } is fuller every week. { $steward } is keeping a list of the names from { $hood }.
+arc-layoffs-meeting = { $steward } has those laid off at { $club }, and they want to hear what will be done for them.
+arc-layoffs-slack = The months go by in { $place }. The job club at { $club } still meets, and { $steward } still keeps the list.
+arc-layoffs-answered = Help for those laid off in { $place } is law, and the job club at { $club } has somewhere to send people.
+arc-layoffs-retrained = Retraining for those laid off in { $place } is in the budget. The first courses start at { $club }.
+arc-layoffs-recovered = The jobs are coming back to { $place }, slowly. The job club at { $club } is quieter.
+arc-layoffs-lean = The jobs did not come back to { $place }. The job club at { $club } meets on fewer days, because fewer people come.
+
+headline-arc-layoffs-cards = Job club full as { $place } sheds jobs
+headline-arc-layoffs-answered = Help for laid-off workers voted through in { $place }
+headline-arc-layoffs-retrained = Retraining for laid-off workers in { $place } budget
+headline-arc-layoffs-lean = Lean years in { $hood } as lost jobs stay lost
+
+heard-layoffs-queue = "Twelve years on the line and a letter on a Friday. The job club says there's warehouse work two towns over, nights. My lad's got school."
+
+visit-arc-layoffs-club = Spend a morning at the job club
+outcome-arc-layoffs-club = You spent a morning at { $club } with those laid off from { $hood }. { $steward } read you the list of names, and people saw you listen.
+visit-arc-layoffs-session = Face the meeting at the job club
+outcome-arc-layoffs-session = You stood in front of those laid off at { $club } and took their questions. Some of them were angry, and they stayed to the end.
+
+talk-arc-layoffs-need = Ask what those laid off need
+talk-arc-layoffs-need-say = "What do the people on your list need most?"
+talk-arc-layoffs-need-yes = "Courses that lead somewhere, and something to live on while they do them. Half of them have never written a CV."
+talk-arc-layoffs-need-no = "Come down to the club first. Then ask me."
+
+skip-item-arc-layoffs-march = { $steward } marched those laid off out of { $hood }. Nobody in power came out to meet them.
+
+legacy-arc-layoffs-answered = Saw help for those laid off made law when jobs went in { $place }.
+legacy-arc-layoffs-retrained = Put retraining for those laid off in the budget when jobs went in { $place }.
+
+scene-layoffs-club-steward = "Forty names on my list this month. They want to know what the town is going to do, and they want to hear it from you."
+
+dilemma-layoffs-answer = the lost jobs in { $hood }
+dilemma-layoffs-answer-situation = Jobs are still going in { $town }. { $steward } ({ $steward_role }) has the people from { $hood } who lost their places at the job club, and they want to know what will be done for them.
+dilemma-layoffs-answer-retrain = Put retraining in next year's budget
+dilemma-layoffs-answer-retrain-after = You put a retraining line to the room. { $steward } will read it out at the club; the money has to be found.
+dilemma-layoffs-answer-employers = Spend a day with the employers who are still hiring
+dilemma-layoffs-answer-employers-after = You spent a day with the employers who are still hiring. A few names came off { $steward }'s list.
+dilemma-layoffs-answer-wait = Wait for the orders to come back
+dilemma-layoffs-answer-wait-after = You said the orders would come back in time. { $steward } did not argue, and did not thank you.

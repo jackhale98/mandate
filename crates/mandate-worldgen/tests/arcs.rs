@@ -620,8 +620,16 @@ fn passive_and_engaged_scripts_reach_different_exits() {
     assert_eq!(g.exit, "rebuilt");
     assert!(g.marks.contains(&"paid_first".to_string()), "{:?}", g.marks);
     assert!(g.marks.contains(&"at_hall".to_string()), "{:?}", g.marks);
-    // The passive player left only an empty chair at the meeting.
-    assert_eq!(p.marks, vec!["stayed_away".to_string()]);
+    // The passive player left only an empty chair at the meeting. The run
+    // also carries the crisis it told (STAGED_ARCS A6: the flood tells the
+    // town's recovery crisis), which the player did nothing to earn.
+    assert_eq!(
+        p.marks,
+        vec![
+            "crisis.disaster_recovery".to_string(),
+            "stayed_away".to_string()
+        ]
+    );
     // The engaged script is a list of commands like any other: given again
     // to the same world, it ends in the same state.
     assert!(script.iter().any(|c| matches!(c, Command::Player(_))));

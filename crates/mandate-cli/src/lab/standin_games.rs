@@ -198,9 +198,13 @@ fn the_three_arc_stand_ins_part_ways_in_a_flooded_town() {
     // The passive stand-in takes no beat. Staying away from the meeting
     // is the scene's own outcome for an empty chair (`absent`), not an
     // act: with the policy families (F4) the meeting now comes within the
-    // twelve turns.
+    // twelve turns. Nor is the crisis the run tells (STAGED_ARCS A6: the
+    // flood tells the town's recovery crisis, marked by the arc's step).
     assert!(
-        passive.0.iter().all(|m| m == "stayed_away"),
+        passive
+            .0
+            .iter()
+            .all(|m| m == "stayed_away" || m == "crisis.disaster_recovery"),
         "nobody acted: no mark but the empty chair's is set"
     );
     assert!(

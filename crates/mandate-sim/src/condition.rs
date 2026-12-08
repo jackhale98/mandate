@@ -850,17 +850,36 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
         C::Disaster {
             within_months,
             hazard: None,
+            except,
         } => {
-            v.r.economy()
-                .munis
-                .get(m as usize)
-                .is_some_and(|e| e.months_since_disaster < *within_months)
+            let recent =
+                v.r.economy()
+                    .munis
+                    .get(m as usize)
+                    .is_some_and(|e| e.months_since_disaster < *within_months);
+            if !recent || except.is_empty() {
+                return recent;
+            }
+            // The latest strike that damaged homes, unless another arc
+            // tells its kind.
+            let Some(kind) = latest_strike(v, m, today, u32::from(*within_months) * 30) else {
+                return false;
+            };
+            if except
+                .iter()
+                .any(|k| crate::arcs::cast::hazard_kind(*k) == kind)
+            {
+                return false;
+            }
+            args.insert("hazard".into(), hazard_arg(kind).into());
+            true
         }
         // Of one hazard: the environment's footprint (homes it damaged
         // that are not yet repaired).
         C::Disaster {
             within_months,
             hazard: Some(k),
+            ..
         } => {
             let kind = crate::arcs::cast::hazard_kind(*k);
             let days = u32::from(*within_months) * 30;
@@ -2340,4 +2359,42 @@ pub fn on_state<R>(
     let r = crate::scheduler::Reads::of_state(st, content);
     let v = View::new(&r, &st.politics);
     f(&v)
+}
+
+/// The kind of the latest strike that damaged homes in a town within
+/// `days` (the environment's footprint: damage not yet repaired; a
+/// heatwave or a drought damages none). Ties go to the lowest
+/// neighbourhood id.
+pub(crate) fn latest_strike(
+    v: &View<'_>,
+    m: u32,
+    today: mandate_core::SimDate,
+    days: u32,
+) -> Option<crate::environment::HazardKind> {
+    let env = v.r.environment();
+    let mut best: Option<&crate::environment::HoodDamage> = None;
+    for h in v.r.world.hoods_of(MunicipalityId(m)) {
+        if let Some(d) = env.damage(NeighborhoodId(h as u32))
+            && d.struck <= today
+            && d.struck.days_until(today) < days
+            && best.is_none_or(|b| d.struck > b.struck)
+        {
+            best = Some(d);
+        }
+    }
+    best.map(|d| d.hazard)
+}
+
+/// A strike's kind as the text's `$hazard` reads it.
+pub(crate) fn hazard_arg(k: crate::environment::HazardKind) -> &'static str {
+    use crate::environment::HazardKind as H;
+    match k {
+        H::Flood => "flood",
+        H::Drought => "drought",
+        H::Wildfire => "wildfire",
+        H::Storm => "storm",
+        H::Earthquake => "earthquake",
+        H::Subsidence => "subsidence",
+        H::Heatwave => "heatwave",
+    }
 }
