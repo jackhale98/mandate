@@ -1,7 +1,7 @@
 # The power broker, the rest (M6 note 27 and P1)
 
 **Date:** 2026-12-07
-**Status:** done on this branch (M6_CHECKLIST Open (b) "The broker, rest of note 27 and P1"). NPC politicians take the broker's openings by the player's rules; the broker's standing rises and falls and the role changes hands; the broker works against those they oppose in the open, with money for their rivals and rumours. Save v47 (brokers' standing; a no-op migration). Outcomes moved on purpose: pins, seeds and fixtures re-recorded. Not done is listed at the end.
+**Status:** done on this branch (M6_CHECKLIST Open (b) "The broker, rest of note 27 and P1"). NPC politicians take the broker's openings by the player's rules; the broker's standing rises and falls and the role changes hands; the broker works against those they oppose in the open, with money for their rivals and rumours. Save v48 (brokers' standing; a no-op migration, step key 47; arcs batch 5 has v47 on the integration branch, and a stand-in identity step at 46 keeps this branch's chain whole until the merge). Outcomes moved on purpose: pins, seeds and fixtures re-recorded. Not done is listed at the end.
 
 Decisions: DEC-030 (rule symmetry), DEC-096 §3–4 (the broker helps or hinders; the role changes hands), DEC-041 (keyed draws), DEC-054 (facts and keys), DEC-098, OVERVIEW §4.3.
 
@@ -22,7 +22,7 @@ Decisions: DEC-030 (rule symmetry), DEC-096 §3–4 (the broker helps or hinders
 
 - Content: `characters.broker` gains `standing_win`, `standing_loss`, `standing_exposed`, `standing_opposed`, `standing_keep`, `standing_hold`, `oppose_regard`, `rival_money`, `rumour_chance`, `rumour_act` (validated against `media.npc_acts`), `npc_votes_full`, `npc_stand_loathing`, `npc_valence_per_approval` (ranges in `validate/tuning.rs`). `AiAction::Broker`, `AiInput::BrokerOpening`. `media.npc_acts.leak_file`. Schema regenerated.
 - Engine: `CharactersState::standing`; `Effect::BrokerStanding`; `EventKind::{BrokerChanged, BrokerDealt, BrokerFundedRival}`; `broker::{Preview::actor, Preview::standing, preview_by, npc_best, npc_take, rumour_turn}`; `npc::Inputs::{broker_opening, broker}`; `town::{standing, add_standing, fade_standing}`; `elections::{opposed, regard, broker_views}`; `media::leak` takes the leaker's cause; `actions::gaffe_risk`.
-- Save v47: `CharactersState::standing` (absent while none); migration `broker_standing` (nothing to carry).
+- Save v48: `CharactersState::standing` (absent while none); migration `broker_standing` at key 47 (nothing to carry); `recount_stand_in` at 46 is this branch's placeholder for arcs batch 5's step.
 
 ## Figures (report only; tuning waits for the end-of-M6 pass)
 

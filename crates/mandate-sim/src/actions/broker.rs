@@ -885,10 +885,12 @@ pub fn rumour_turn(state: &mut State, content: &ContentBundle, at: Jurisdiction,
     };
     let mut people = crate::politics::officials_at(pol, at);
     for r in pol.elections.races.iter().filter(|r| r.seat.at() == at) {
-        people.extend(r.candidates.iter().map(|c| c.politician));
+        for c in &r.candidates {
+            if !people.contains(&c.politician) {
+                people.push(c.politician);
+            }
+        }
     }
-    people.sort();
-    people.dedup();
     let weeks = content.media.rumours.spread_weeks;
     let target = people
         .into_iter()

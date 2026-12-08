@@ -81,11 +81,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// PlantClosure}::event`, absent in an older summary), and the asks
 /// domain keeps the text of asks dropped from its history while the log
 /// keeps their events (`AskState::past`, absent while none).
-/// v47: the power broker, the rest (M6 note 27): brokers' standing
+/// v47: arcs batch 5 (the recount), on the integration branch.
+/// v48: the power broker, the rest (M6 note 27): brokers' standing
 /// (`CharactersState::standing`, absent while none), the request
 /// `broker_standing`, and the events `broker_changed`, `broker_dealt` and
 /// `broker_funded_rival`.
-pub const SAVE_FORMAT_VERSION: u16 = 47;
+pub const SAVE_FORMAT_VERSION: u16 = 48;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -430,9 +431,12 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // ask dropped before is not kept). Renumber only this key if
         // another bump merges first (the step names no version).
         (45, why_left),
+        // Stands in for arcs batch 5's v46 -> v47 step (the recount), which
+        // the integration branch has: take that one at the merge.
+        (46, recount_stand_in),
         // The broker, the rest: standing is new and optional (an older
         // save's brokers have none; the step names no version).
-        (46, broker_standing),
+        (47, broker_standing),
     ];
     let mut value = value;
     let mut v = from;
@@ -1342,7 +1346,13 @@ fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 
-/// v46 → v47 (the broker, M6 note 27): nothing to carry; brokers start
+/// v46 → v47: arcs batch 5's step on the integration branch; nothing on
+/// this one (drop this at the merge).
+fn recount_stand_in(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v47 → v48 (the broker, M6 note 27): nothing to carry; brokers start
 /// with no standing.
 fn broker_standing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
