@@ -263,7 +263,7 @@ test("the news office and the party office: walked into, their hotspots, the pre
   await page.emulateMedia({ reducedMotion: "reduce" });
   if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
   const errors = watchErrors(page);
-  await start(page);
+  const seed = await start(page);
 
   // The news office, by a tap on its building.
   await tapPlace(page, info, "news_office");
@@ -320,12 +320,13 @@ test("the news office and the party office: walked into, their hotspots, the pre
         if (!v.scene.inside(t.x, t.y) || !v.scene.passable(t.x, t.y) || !v.scene.route(t)) continue;
         v.scene.place(t, "up");
         v.wake();
-        return p.key;
+        return { key: p.key, path: "crowd" };
       }
     }
     // Nobody out on the floor that the player can reach (worlds move with worldgen: three seeds have lost theirs,
-    // and since the broker and press merges 4242's office is so full the crowd rings the door): set the room by
-    // hand, as the icons above are, with one of them out on the floor, and stand beside them.
+    // and after the broker and press merges 4242's office was so full the crowd rang the door, until small notes 6
+    // (2026-12-08) kept the door and a way in clear): set the room by hand, as the icons above are, with one of
+    // them out on the floor, and stand beside them. Kept as a fallback; which path ran is annotated.
     const who = i.people.find((x) => !x.extra && x.label);
     if (!who) return null;
     v.setPeople([]);
@@ -337,13 +338,14 @@ test("the news office and the party office: walked into, their hotspots, the pre
         if (!free(x, y + 1)) continue;
         v.scene.place({ x, y: y + 1 }, "up");
         v.wake();
-        return who.key;
+        return { key: who.key, path: "by hand" };
       }
     }
     return null;
   });
   expect(beside, "someone to stand beside").not.toBeNull();
-  const tag = page.locator(`.interior-stage .hub-person-tag[data-person='${beside}']`);
+  info.annotations.push({ type: "beside", description: `${seed}: ${beside?.path ?? "none"}` });
+  const tag = page.locator(`.interior-stage .hub-person-tag[data-person='${beside?.key}']`);
   await expect(tag).toHaveClass(/hub-person-near/);
   await expect(tag).not.toHaveClass(/interior-tag-icon/);
   await expect(tag.locator(".hub-tag-name")).toBeVisible();

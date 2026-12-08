@@ -65,7 +65,7 @@ describe("castRoom (who stands where)", () => {
     for (const p of placed.filter((x) => x.pose === "sit")) expect(rm.walk[p.y * rm.cols + p.x]).toBe(2);
   });
 
-  it("stands extra people on free floor nearest the door, keeping the entrance and hotspot stands clear", () => {
+  it("stands extra people on free floor near the door, keeping the entrance and hotspot stands clear", () => {
     const { recipe, room: rm } = room("interior.town_hall");
     const crowd = Array.from({ length: 30 }, (_, i) => ({ key: `a${i}`, hereAs: "visitor" }));
     const placed = castRoom(rm, recipe, crowd);
@@ -74,11 +74,47 @@ describe("castRoom (who stands where)", () => {
     const door = rm.door;
     for (const p of loose) {
       expect(rm.walk[p.y * rm.cols + p.x]).toBe(1);
-      expect(p.x === door.x && (p.y === door.y || p.y === door.y - 1)).toBe(false);
+      expect(Math.max(Math.abs(p.x - door.x), Math.abs(p.y - door.y))).toBeGreaterThan(1);
       expect(rm.hotspots.some((h) => h.stand.x === p.x && h.stand.y === p.y)).toBe(false);
     }
     expect(new Set(placed.map((p) => `${p.x},${p.y}`)).size).toBe(placed.length);
   });
+
+  // Small notes 6 (2026-12-08): seed 4242's party office at the start held 21 people in a 12×9 room, and the
+  // loose ones, stood nearest the door, ringed it: from the door the player could step one tile in.
+  it.each(["interior.party_office", "interior.town_hall", "interior.diner", "interior.union_hall", "interior.community_centre", "interior.news_office"])(
+    "never lets a crowd box the player in (%s)",
+    (id) => {
+      for (const seed of [1, 23, 4242]) {
+        const { recipe, room: rm } = room(id, seed);
+        const crowd = Array.from({ length: 40 }, (_, i) => ({ key: `a${i}`, hereAs: i < 6 ? "member" : "visitor" }));
+        const placed = castRoom(rm, recipe, crowd, { fullStaff: true });
+        const loose = placed.filter((p) => p.spot === null);
+        // Room round each loose person: nobody else loose on the eight tiles about them.
+        for (const a of loose) for (const b of loose) if (a !== b) expect(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))).toBeGreaterThan(1);
+        // From the door, every floor tile that was reachable with only the spots taken still is (but those
+        // stood on), and everyone has a free tile beside them the player can walk to.
+        const empty = new InteriorScene(rm);
+        empty.setOccupied(placed.filter((p) => p.spot !== null));
+        const scene = new InteriorScene(rm);
+        scene.setOccupied(placed);
+        const free = (x: number, y: number) => scene.passable(x, y) && (scene.route({ x, y }) !== null || (x === rm.door.x && y === rm.door.y));
+        const taken = new Set(placed.map((p) => `${p.x},${p.y}`));
+        for (let y = 0; y < rm.rows; y++)
+          for (let x = 0; x < rm.cols; x++) {
+            if (taken.has(`${x},${y}`) || !empty.passable(x, y) || !empty.route({ x, y })) continue;
+            expect(free(x, y), `${id} ${seed}: ${x},${y} cut off`).toBe(true);
+          }
+        for (const p of loose)
+          expect(
+            [[0, 1], [1, 0], [-1, 0], [0, -1]].some(([dx, dy]) => free(p.x + (dx as number), p.y + (dy as number))),
+            `${id} ${seed}: ${p.key} unreachable`,
+          ).toBe(true);
+        // The door's neighbours are clear: more than one step in.
+        expect([[0, -1], [-1, 0], [1, 0]].filter(([dx, dy]) => free(rm.door.x + (dx as number), rm.door.y + (dy as number))).length).toBeGreaterThan(0);
+      }
+    },
+  );
 
   it("is deterministic and keeps a tiny room's order", () => {
     const tiny: CastRoom = {
@@ -94,7 +130,7 @@ describe("castRoom (who stands where)", () => {
     expect(a).toEqual(castRoom(tiny, cast, [{ key: "a0", hereAs: "visitor" }, { key: "a1", hereAs: "visitor" }]));
     expect(a.map((p) => [p.key, p.spot, p.x, p.y])).toEqual([
       ["a0", "s1", 0, 0],
-      ["a1", null, 0, 2],
+      ["a1", null, 1, 0],
     ]);
     expect(floorFromDoor(tiny)).toEqual([7, 6, 8, 3, 5, 0, 2, 1]);
   });

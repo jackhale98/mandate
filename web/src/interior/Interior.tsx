@@ -124,6 +124,9 @@ export function Interior() {
       const key = p.id !== null ? `c${p.id}` : p.ambient_slot !== null ? `a${p.ambient_slot}` : null;
       if (key && byKey.has(key)) cast.push({ key, hereAs: v.here_as[i] ?? "visitor" });
     });
+    // A crowd larger than the room holds comfortably is not all drawn (./cast): whoever has something for the
+    // player comes first, so the "!" is never left out.
+    cast.sort((a, b) => Number(byKey.get(b.key)?.marker === "news") - Number(byKey.get(a.key)?.marker === "news"));
     return castRoom(room, recipe, cast, { fullStaff: minutes < EVENING }).map((pl) => {
       const e = byKey.get(pl.key);
       return { ...pl, label: e?.label ?? null, ...(e ? { marker: e.marker, tagLabel: e.tagLabel } : {}), variant: e ? lookVariant(e.key) : 100 + (hash(`${room.seed}:${pl.key}`) % 997) };
