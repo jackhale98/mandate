@@ -1,27 +1,30 @@
 {
   "openings": [
     {
-      "town": 24,
-      "town_name": "Quarroport",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "town": 29,
+      "town_name": "Vellenhaven",
+      "town_class": "rural",
+      "template": "arc.developer",
+      "title_key": "arc-developer",
       "args": {
-        "clock_day": "11",
+        "area_vacancy": "2.7",
+        "arrivals": "689",
+        "broker": "Liv Ware",
+        "broker_cast": "yes",
+        "clock_day": "20",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "developer": "Kerstin Stoneer",
-        "hall": "Quarroport",
-        "hood": "Quarroport",
-        "member": "Oona Stoneer",
+        "developer": "Orla Castellley",
+        "empty": "523",
+        "hood": "Market Green",
+        "member": "Jonah Gray",
         "member_cast": "yes",
         "month_key": "month-1",
-        "neighbour": "Tariq Quint",
-        "organiser": "Saul Hollisfield",
-        "place": "Quarroport",
-        "town": "Quarroport",
+        "neighbour": "Gwen Ash",
+        "place": "Vellenhaven",
+        "tenant": "Lucan Quintwood",
+        "town": "Vellenhaven",
+        "vacancy": "2.8",
         "weeks": "0",
         "year": "2020"
       },
@@ -32,64 +35,157 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 24,
-          "name": "Quarroport",
+          "id": 29,
+          "name": "Vellenhaven",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-developer",
+      "standfirst_key": "pitch-developer-standfirst",
       "paper": {
-        "id": 24,
-        "name_key": "outlet-local_paper",
-        "place": "The Quarroport Courier",
-        "kind": "town",
+        "id": 29,
+        "name_key": "outlet-regional_paper",
+        "place": "Hestamark",
+        "kind": "region",
         "credibility": "high"
       },
       "cast": [
         {
           "role": "developer",
-          "id": 1480,
-          "name": "Kerstin Stoneer",
-          "role_key": "occupation-business_leader"
+          "id": 1741,
+          "name": "Orla Castellley",
+          "role_key": "occupation-hotel_manager"
         },
         {
-          "role": "organiser",
-          "id": 1478,
-          "name": "Saul Hollisfield",
-          "role_key": "occupation-organiser"
+          "role": "tenant",
+          "id": 1536,
+          "name": "Lucan Quintwood",
+          "role_key": "occupation-nurse"
         },
         {
           "role": "neighbour",
-          "id": 1476,
-          "name": "Tariq Quint",
+          "id": 1534,
+          "name": "Gwen Ash",
           "role_key": "occupation-shopkeeper"
         },
         {
+          "role": "broker",
+          "id": 506,
+          "name": "Liv Ware",
+          "role_key": "role-councillor"
+        },
+        {
           "role": "member",
-          "id": 198,
-          "name": "Oona Stoneer",
+          "id": 870,
+          "name": "Jonah Gray",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.developer",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "rural"
       },
       "picture": {
-        "kind": "hood",
-        "id": 188
+        "kind": "plot",
+        "id": 210
       },
-      "picture_caption_key": "pitch-zoning-picture"
+      "picture_caption_key": "pitch-developer-picture"
     },
     {
-      "town": 9,
-      "town_name": "Correnport",
+      "town": 1,
+      "town_name": "Pellenwick",
+      "town_class": "city",
+      "template": "arc.water",
+      "title_key": "arc-water",
+      "args": {
+        "clock_day": "8",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-environment",
+        "concern_talk_key": "talk-concern-environment",
+        "day": "1",
+        "doctor": "Abel Wexler",
+        "founded": "1978",
+        "hood": "Lowerrow",
+        "industry_key": "industry-food_processing",
+        "jobs": "17476",
+        "manager": "Una Rasku",
+        "month_key": "month-12",
+        "place": "Pellenwick",
+        "plant_key": "plant-name-word",
+        "product_key": "product-flour",
+        "site": "Lowerrow",
+        "stem": "Albion",
+        "steward": "Edda Wareson",
+        "steward_cast": "yes",
+        "town": "Pellenwick",
+        "weeks": "56",
+        "works_key": "works-flour_mill",
+        "year": "2018"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 1,
+          "name": "Pellenwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 11,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-water",
+      "standfirst_key": "pitch-water-standfirst",
+      "paper": {
+        "id": 1,
+        "name_key": "outlet-local_paper",
+        "place": "The Pellenwick Courier",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "doctor",
+          "id": 1558,
+          "name": "Abel Wexler",
+          "role_key": "occupation-gp"
+        },
+        {
+          "role": "manager",
+          "id": 1230,
+          "name": "Una Rasku",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "steward",
+          "id": 1560,
+          "name": "Edda Wareson",
+          "role_key": "occupation-shop_steward"
+        }
+      ],
+      "tag": {
+        "template": "arc.water",
+        "matter": "sector.manufacturing",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 33
+      },
+      "picture_caption_key": "pitch-water-picture"
+    },
+    {
+      "town": 12,
+      "town_name": "Stratherwick",
       "town_class": "town",
       "template": "arc.institution",
       "title_key": "arc-institution",
@@ -99,22 +195,22 @@
         "clock_month_key": "month-2",
         "cut": "0",
         "day": "1",
-        "debt": "0",
-        "hood": "Southside",
+        "debt": "30",
+        "hood": "Eastend",
         "laws": "3",
-        "member": "Dagny Beck",
+        "member": "Wim Abbotwell",
         "member_cast": "yes",
-        "members": "6",
+        "members": "5",
         "month_key": "month-1",
-        "place": "Correnport",
-        "proposer": "Bianca Ibarrafield",
+        "place": "Stratherwick",
+        "proposer": "Otto Dorneley",
         "proposer_cast": "yes",
         "rate": "3",
-        "regular": "Ida Barrowson",
-        "site": "Southside",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Correnport",
+        "regular": "Valen Brookwell",
+        "site": "Eastend",
+        "spread": "13",
+        "step": "borrowing",
+        "town": "Stratherwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -125,40 +221,40 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 9,
-          "name": "Correnport",
+          "id": 12,
+          "name": "Stratherwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 3,
+        "constituency_number": 4,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-institution",
       "standfirst_key": "pitch-institution-standfirst",
       "paper": {
-        "id": 9,
+        "id": 12,
         "name_key": "outlet-local_paper",
-        "place": "The Correnport Gazette",
+        "place": "The Stratherwick Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "regular",
-          "id": 1309,
-          "name": "Ida Barrowson",
+          "id": 1349,
+          "name": "Valen Brookwell",
           "role_key": "occupation-organiser"
         },
         {
           "role": "member",
-          "id": 953,
-          "name": "Dagny Beck",
+          "id": 796,
+          "name": "Wim Abbotwell",
           "role_key": "role-councillor"
         },
         {
           "role": "proposer",
-          "id": 1110,
-          "name": "Bianca Ibarrafield",
+          "id": 961,
+          "name": "Otto Dorneley",
           "role_key": "role-mayor"
         }
       ],
@@ -170,92 +266,9 @@
       },
       "picture": {
         "kind": "place",
-        "id": 157
+        "id": 201
       },
       "picture_caption_key": "pitch-institution-picture"
-    },
-    {
-      "town": 21,
-      "town_name": "Brinmoor",
-      "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
-      "args": {
-        "backers": "0",
-        "chair": "Petra Birch",
-        "clock_day": "15",
-        "clock_month_key": "month-2",
-        "crowd": "1100",
-        "crowd_share": "3",
-        "day": "2",
-        "fan": "Pia Cobb",
-        "hood": "Brinmoor",
-        "member": "Felix Harrow",
-        "member_cast": "yes",
-        "members": "3",
-        "month_key": "month-1",
-        "other": "Stratherwick",
-        "pitch": "Brinmoor",
-        "place": "Brinmoor",
-        "town": "Brinmoor",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 21,
-          "name": "Brinmoor",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 2,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-team",
-      "standfirst_key": "pitch-team-standfirst",
-      "paper": {
-        "id": 21,
-        "name_key": "outlet-local_paper",
-        "place": "The Brinmoor Courier",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "fan",
-          "id": 1683,
-          "name": "Pia Cobb",
-          "role_key": "occupation-park_keeper"
-        },
-        {
-          "role": "chair",
-          "id": 1446,
-          "name": "Petra Birch",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "member",
-          "id": 1169,
-          "name": "Felix Harrow",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.team",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 337
-      },
-      "picture_caption_key": "pitch-team-picture"
     }
   ],
   "months_ahead": 0,
