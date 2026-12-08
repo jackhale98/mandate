@@ -30,7 +30,83 @@
   "is_rival": false,
   "is_broker": false,
   "goals": [],
-  "favours_with_others": [],
+  "favours_with_others": [
+    {
+      "counterpart": {
+        "id": 96,
+        "ambient_slot": null,
+        "name": "Cosmo Thatch",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 98,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-shopkeeper",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 101,
+        "ambient_slot": null,
+        "name": "Ysolde Whitley",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 366,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-clergy",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 1448,
+        "ambient_slot": null,
+        "name": "Agnes Novak",
+        "role_key": "occupation-business_leader",
+        "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    }
+  ],
   "knowledge": {
     "level": "detailed",
     "as_of": null,

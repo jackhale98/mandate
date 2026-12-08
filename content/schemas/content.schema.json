@@ -2914,6 +2914,11 @@
           "format": "double",
           "type": "number"
         },
+        "standing_hold": {
+          "description": "The broker in place keeps the role until someone's score beats\ntheirs by this much (so it changes hands, not flickers).",
+          "format": "double",
+          "type": "number"
+        },
         "standing_keep": {
           "format": "double",
           "type": "number"
@@ -2963,6 +2968,7 @@
         "standing_exposed",
         "standing_opposed",
         "standing_keep",
+        "standing_hold",
         "oppose_regard",
         "rival_money",
         "rumour_chance",
@@ -4666,7 +4672,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time (the\nevent log; a spell of heat damages nothing and is never it) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `drought`, `flood`, `subsidence`) when the strike is\nknown.",
+          "description": "A disaster struck the town within this many months; with `hazard`,\none of that kind whose damage is not yet repaired (the environment's\nfootprint: a strike that damaged no home does not count). With\n`except` (and no `hazard`), the latest strike in that time that\ndamaged homes (the footprint again: never a spell of heat or a drought) was of\nnone of these kinds: a disaster another arc tells is left to it\n(STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,\n`earthquake`, `flood`, `subsidence`) when the strike is\nknown.",
           "properties": {
             "except": {
               "items": {

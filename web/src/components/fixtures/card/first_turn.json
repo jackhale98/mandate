@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Thea Wade",
+  "name": "Gideon Okafor",
   "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
@@ -28,14 +28,14 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 2,
-      "win_pm": 500,
+      "wins": 0,
+      "win_pm": 0,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,18 +45,18 @@
       },
       "facts": [
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": 171
-        },
-        {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -90
+          "margin_pm": -582
         },
         {
-          "factor": "issues",
-          "key": "factor-issues",
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": 141
+        },
+        {
+          "factor": "campaign",
+          "key": "factor-campaign",
           "margin_pm": -56
         }
       ]
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 4,
+    "constituency_number": 1,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -145,7 +145,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.WK1ND.ZLE",
-  "build": "0.1.0 · 550916b3"
+  "code": "M1.3.S0.-.B2GE.BR43.-.1KTCQ.K72",
+  "build": "0.1.0 · fa941afd"
 }

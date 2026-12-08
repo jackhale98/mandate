@@ -1,8 +1,8 @@
 {
   "at": {
-    "id": 8,
+    "id": 6,
     "kind": "municipality",
-    "name": "Halobridge",
+    "name": "Pelldale",
     "name_key": "jurisdiction-municipality",
     "tier": "local"
   },
@@ -12,30 +12,30 @@
       "available": true,
       "beat": "shelter",
       "blocked_key": null,
-      "days_left": 9,
+      "days_left": 8,
       "decision": null,
       "due": {
-        "day": 21,
-        "day_number": 737351,
+        "day": 20,
+        "day_number": 737350,
         "month": 2,
         "year": 2020
       },
       "kind": "ask",
       "label": {
         "args": {
-          "asker": "Sana Vargawell",
-          "asker_hood": "Orchardfield",
-          "asker_occupation": "shopkeeper",
-          "asker_role_key": "occupation-shopkeeper",
+          "asker": "Neve Petrovley",
+          "asker_hood": "Pelldale",
+          "asker_occupation": "organiser",
+          "asker_role_key": "occupation-organiser",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-disaster_recovery",
-          "days": "9",
+          "days": "8",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "official": "Nadia Gallowaywood",
+          "official": "Cora Bakrson",
           "official_role_key": "role-mayor",
-          "player": "Oona Harrow",
-          "town": "Halobridge"
+          "player": "Tariq Achter",
+          "town": "Pelldale"
         },
         "key": "ask-flood-shelter"
       },
@@ -43,11 +43,11 @@
         "halves": 0,
         "person": {
           "ambient_slot": null,
-          "can_talk": false,
+          "can_talk": true,
           "has_news": true,
-          "id": 1036,
-          "level": "known",
-          "name": "Nadia Gallowaywood",
+          "id": 1221,
+          "level": "detailed",
+          "name": "Cora Bakrson",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -55,37 +55,37 @@
         "place": {
           "kind_key": "town_hall",
           "location": {
-            "place": 132,
+            "place": 99,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 100,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Halobridge"
+            "centre_town": "Pelldale"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
+          "neighborhood_name": "Pelldale"
         },
         "power": null
       },
       "route": {
         "action": "talk",
-        "here": false,
+        "here": true,
         "late_night": false,
-        "neighborhood": 100,
+        "neighborhood": 81,
         "to": {
           "kind_key": "town_hall",
           "location": {
-            "place": 132,
+            "place": 99,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 100,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Halobridge"
+            "centre_town": "Pelldale"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
+          "neighborhood_name": "Pelldale"
         }
       },
       "stage": "struck",
@@ -110,14 +110,14 @@
         "args": {
           "chamber_key": "talk-body-council",
           "crisis_key": "crisis-disaster_recovery",
-          "hood": "Orchardfield",
+          "hood": "Pelldale",
           "office_key": "talk-office-mayor",
-          "official": "Nadia Gallowaywood",
+          "official": "Cora Bakrson",
           "official_role_key": "role-mayor",
-          "organiser": "Sana Vargawell",
-          "organiser_role_key": "occupation-shopkeeper",
-          "player": "Oona Harrow",
-          "town": "Halobridge"
+          "organiser": "Neve Petrovley",
+          "organiser_role_key": "occupation-organiser",
+          "player": "Tariq Achter",
+          "town": "Pelldale"
         },
         "key": "dilemma-flood-money"
       },
@@ -127,12 +127,16 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 81,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
         },
         "power": "office"
       },
@@ -146,38 +150,38 @@
       "available": true,
       "beat": "box",
       "blocked_key": null,
-      "days_left": 20,
+      "days_left": 23,
       "decision": null,
       "due": {
-        "day": 4,
-        "day_number": 737362,
+        "day": 7,
+        "day_number": 737365,
         "month": 3,
         "year": 2020
       },
       "kind": "visit",
       "label": {
         "args": {
-          "above": "Loreshire",
-          "away": "375",
+          "above": "Meravale",
+          "away": "694",
           "chamber_key": "talk-body-council",
-          "clock_day": "4",
+          "clock_day": "7",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
-          "hall": "Bridgegate",
-          "homes": "270",
-          "hood": "Orchardfield",
+          "hall": "Pelldale",
+          "homes": "568",
+          "hood": "Pelldale",
           "month_key": "month-2",
           "office_key": "talk-office-mayor",
-          "official": "Nadia Gallowaywood",
+          "official": "Cora Bakrson",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
-          "organiser": "Sana Vargawell",
-          "organiser_role_key": "occupation-shopkeeper",
-          "place": "Halobridge",
-          "player": "Oona Harrow",
+          "organiser": "Neve Petrovley",
+          "organiser_role_key": "occupation-organiser",
+          "place": "Pelldale",
+          "player": "Tariq Achter",
           "repaired": "0",
-          "town": "Halobridge",
+          "town": "Pelldale",
           "weeks": "1",
           "year": "2020"
         },
@@ -187,14 +191,18 @@
         "halves": 2,
         "person": null,
         "place": {
-          "kind_key": "community_centre",
+          "kind_key": "town_hall",
           "location": {
-            "place": 139,
+            "place": 99,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Bridgegate"
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
         },
         "power": null
       },
@@ -202,16 +210,20 @@
         "action": "visit",
         "here": true,
         "late_night": false,
-        "neighborhood": 104,
+        "neighborhood": 81,
         "to": {
-          "kind_key": "community_centre",
+          "kind_key": "town_hall",
           "location": {
-            "place": 139,
+            "place": 99,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Bridgegate"
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
         }
       },
       "stage": "struck",
@@ -230,30 +242,34 @@
       "at": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 101,
+          "neighborhood": 81,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 101,
-        "neighborhood_name": "Orchardfield"
+        "neighborhood": 81,
+        "neighborhood_args": {
+          "centre_town": "Pelldale"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Pelldale"
       },
       "kind": "area",
-      "name": "Orchardfield",
+      "name": "Pelldale",
       "person": null,
       "role": "hood"
     },
     {
       "at": null,
       "kind": "person",
-      "name": "Sana Vargawell",
+      "name": "Neve Petrovley",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1423,
-        "level": "heard",
-        "name": "Sana Vargawell",
-        "role_key": "occupation-shopkeeper",
+        "id": 1435,
+        "level": "known",
+        "name": "Neve Petrovley",
+        "role_key": "occupation-organiser",
         "rumoured": false,
         "tier": "named"
       },
@@ -261,31 +277,35 @@
     },
     {
       "at": {
-        "kind_key": "community_centre",
+        "kind_key": "town_hall",
         "location": {
-          "place": 139,
+          "place": 99,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 104,
-        "neighborhood_name": "Bridgegate"
+        "neighborhood": 81,
+        "neighborhood_args": {
+          "centre_town": "Pelldale"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Pelldale"
       },
       "kind": "place",
-      "name": "Bridgegate",
+      "name": "Pelldale",
       "person": null,
       "role": "hall"
     },
     {
       "at": null,
       "kind": "person",
-      "name": "Nadia Gallowaywood",
+      "name": "Cora Bakrson",
       "person": {
         "ambient_slot": null,
-        "can_talk": false,
+        "can_talk": true,
         "has_news": true,
-        "id": 1036,
-        "level": "known",
-        "name": "Nadia Gallowaywood",
+        "id": 1221,
+        "level": "detailed",
+        "name": "Cora Bakrson",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -295,22 +315,22 @@
     {
       "at": null,
       "kind": "jurisdiction",
-      "name": "Loreshire",
+      "name": "Meravale",
       "person": null,
       "role": "above"
     }
   ],
   "clock": {
-    "days_left": 20,
+    "days_left": 23,
     "due": {
-      "day": 4,
-      "day_number": 737362,
+      "day": 7,
+      "day_number": 737365,
       "month": 3,
       "year": 2020
     },
     "text": {
       "args": {
-        "days": "20"
+        "days": "23"
       },
       "key": "now-clock-days"
     }
@@ -319,29 +339,29 @@
   "ended": null,
   "headline": {
     "args": {
-      "above": "Loreshire",
-      "away": "375",
+      "above": "Meravale",
+      "away": "694",
       "chamber_key": "talk-body-council",
-      "clock_day": "4",
+      "clock_day": "7",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
-      "hall": "Bridgegate",
+      "hall": "Pelldale",
       "headline_key": "headline-arc-flood-struck",
-      "homes": "270",
-      "hood": "Orchardfield",
+      "homes": "568",
+      "hood": "Pelldale",
       "month_key": "month-2",
       "office_key": "talk-office-mayor",
-      "official": "Nadia Gallowaywood",
+      "official": "Cora Bakrson",
       "official_cast": "yes",
       "official_role_key": "role-mayor",
       "ok": "yes",
-      "organiser": "Sana Vargawell",
-      "organiser_role_key": "occupation-shopkeeper",
-      "place": "Halobridge",
-      "player": "Oona Harrow",
+      "organiser": "Neve Petrovley",
+      "organiser_role_key": "occupation-organiser",
+      "place": "Pelldale",
+      "player": "Tariq Achter",
       "repaired": "0",
-      "town": "Halobridge",
+      "town": "Pelldale",
       "weeks": "1",
       "year": "2020"
     },
@@ -351,35 +371,35 @@
       "month": 2,
       "year": 2020
     },
-    "id": 2818,
+    "id": 3558,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
-        "above": "Loreshire",
-        "away": "375",
+        "above": "Meravale",
+        "away": "694",
         "chamber_key": "talk-body-council",
-        "clock_day": "4",
+        "clock_day": "7",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Bridgegate",
+        "hall": "Pelldale",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "270",
-        "hood": "Orchardfield",
+        "homes": "568",
+        "hood": "Pelldale",
         "month_key": "month-2",
         "office_key": "talk-office-mayor",
-        "official": "Nadia Gallowaywood",
+        "official": "Cora Bakrson",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Sana Vargawell",
-        "organiser_role_key": "occupation-shopkeeper",
-        "place": "Halobridge",
-        "player": "Oona Harrow",
+        "organiser": "Neve Petrovley",
+        "organiser_role_key": "occupation-organiser",
+        "place": "Pelldale",
+        "player": "Tariq Achter",
         "repaired": "0",
-        "town": "Halobridge",
+        "town": "Pelldale",
         "weeks": "1",
         "year": "2020"
       },
@@ -389,32 +409,32 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2818,
+      "id": 3558,
       "text_key": "event-arc-press"
     },
     {
       "args": {
-        "above": "Loreshire",
-        "away": "375",
+        "above": "Meravale",
+        "away": "694",
         "chamber_key": "talk-body-council",
-        "clock_day": "4",
+        "clock_day": "7",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Bridgegate",
-        "homes": "270",
-        "hood": "Orchardfield",
+        "hall": "Pelldale",
+        "homes": "568",
+        "hood": "Pelldale",
         "month_key": "month-2",
         "office_key": "talk-office-mayor",
-        "official": "Nadia Gallowaywood",
+        "official": "Cora Bakrson",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Sana Vargawell",
-        "organiser_role_key": "occupation-shopkeeper",
-        "place": "Halobridge",
-        "player": "Oona Harrow",
+        "organiser": "Neve Petrovley",
+        "organiser_role_key": "occupation-organiser",
+        "place": "Pelldale",
+        "player": "Tariq Achter",
         "repaired": "0",
-        "town": "Halobridge",
+        "town": "Pelldale",
         "weeks": "1",
         "year": "2020"
       },
@@ -424,7 +444,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 2817,
+      "id": 3557,
       "text_key": "arc-flood-struck"
     }
   ],
@@ -432,7 +452,7 @@
   "lead": null,
   "level": "known",
   "stage": {
-    "event": 2817,
+    "event": 3557,
     "id": "struck",
     "since": {
       "day": 8,
@@ -442,27 +462,27 @@
     },
     "text": {
       "args": {
-        "above": "Loreshire",
-        "away": "375",
+        "above": "Meravale",
+        "away": "694",
         "chamber_key": "talk-body-council",
-        "clock_day": "4",
+        "clock_day": "7",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Bridgegate",
-        "homes": "270",
-        "hood": "Orchardfield",
+        "hall": "Pelldale",
+        "homes": "568",
+        "hood": "Pelldale",
         "month_key": "month-2",
         "office_key": "talk-office-mayor",
-        "official": "Nadia Gallowaywood",
+        "official": "Cora Bakrson",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Sana Vargawell",
-        "organiser_role_key": "occupation-shopkeeper",
-        "place": "Halobridge",
-        "player": "Oona Harrow",
+        "organiser": "Neve Petrovley",
+        "organiser_role_key": "occupation-organiser",
+        "place": "Pelldale",
+        "player": "Tariq Achter",
         "repaired": "0",
-        "town": "Halobridge",
+        "town": "Pelldale",
         "weeks": "1",
         "year": "2020"
       },
@@ -471,27 +491,27 @@
   },
   "title": {
     "args": {
-      "above": "Loreshire",
-      "away": "375",
+      "above": "Meravale",
+      "away": "694",
       "chamber_key": "talk-body-council",
-      "clock_day": "4",
+      "clock_day": "7",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
-      "hall": "Bridgegate",
-      "homes": "270",
-      "hood": "Orchardfield",
+      "hall": "Pelldale",
+      "homes": "568",
+      "hood": "Pelldale",
       "month_key": "month-2",
       "office_key": "talk-office-mayor",
-      "official": "Nadia Gallowaywood",
+      "official": "Cora Bakrson",
       "official_cast": "yes",
       "official_role_key": "role-mayor",
-      "organiser": "Sana Vargawell",
-      "organiser_role_key": "occupation-shopkeeper",
-      "place": "Halobridge",
-      "player": "Oona Harrow",
+      "organiser": "Neve Petrovley",
+      "organiser_role_key": "occupation-organiser",
+      "place": "Pelldale",
+      "player": "Tariq Achter",
       "repaired": "0",
-      "town": "Halobridge",
+      "town": "Pelldale",
       "weeks": "1",
       "year": "2020"
     },

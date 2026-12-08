@@ -6,29 +6,30 @@
     "axes": [],
     "choices": [
       {
-        "axis": "form",
-        "option": "payments"
+        "axis": "how",
+        "option": "grant"
       },
       {
         "axis": "where",
-        "option": "town"
-      },
-      {
-        "axis": "pay",
-        "option": "budget"
+        "option": "hood"
       }
     ],
     "months": 0,
     "param_defs": [],
     "proposal": {
       "args": {
-        "hood": "Bridgeside",
-        "landlords": "Rolf Norther"
+        "hood": "Quarryrow",
+        "industry_key": "industry-metals",
+        "owner": "",
+        "plant_key": "plant-name-place",
+        "product_key": "product-steel",
+        "stem": "Mireenwick",
+        "works_key": "works-steelworks"
       },
       "at": {
-        "id": 6,
+        "id": 8,
         "kind": "municipality",
-        "name": "Vellenbridge",
+        "name": "Mireenwick",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -36,21 +37,72 @@
       "bindings": [],
       "blocked_key": "proposal-blocked-heard",
       "can_draft": false,
-      "category": "housing",
-      "desc_key": "family-rent-relief-desc",
+      "category": "environment",
+      "desc_key": "family-clean-air-desc",
       "est_annual_cost": null,
-      "family": "family.rent_relief",
-      "id": 0,
+      "family": "family.clean_air",
+      "id": 1,
       "knowledge": {
         "as_of": null,
-        "lead": null,
+        "lead": {
+          "args": {
+            "hood": "Quarryrow",
+            "industry_key": "industry-metals",
+            "owner": "",
+            "plant_key": "plant-name-place",
+            "policy_key": "family-clean-air",
+            "product_key": "product-steel",
+            "proposal": "1",
+            "stem": "Mireenwick",
+            "to_hood": "Quarryrow",
+            "works_key": "works-steelworks"
+          },
+          "key": "lead-clean-air-streets",
+          "level": "known",
+          "route": {
+            "action": "go",
+            "here": false,
+            "late_night": false,
+            "neighborhood": 99,
+            "to": {
+              "kind_key": "streets",
+              "location": {
+                "neighborhood": 99,
+                "type": "street"
+              },
+              "name": "",
+              "neighborhood": 99,
+              "neighborhood_name": "Quarryrow"
+            }
+          },
+          "since": {
+            "day": 1,
+            "day_number": 737331,
+            "month": 2,
+            "year": 2020
+          },
+          "subject": {
+            "proposal": 1,
+            "type": "proposal"
+          },
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 99,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          }
+        },
         "level": "heard",
         "stale": false
       },
       "lapse_reason": null,
       "level": "heard",
       "months": null,
-      "name_key": "family-rent-relief",
+      "name_key": "family-clean-air",
       "opened": {
         "day": 1,
         "day_number": 737331,
@@ -60,9 +112,9 @@
       "proposers": [
         {
           "at": {
-            "id": 6,
+            "id": 8,
             "kind": "municipality",
-            "name": "Vellenbridge",
+            "name": "Mireenwick",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -74,9 +126,9 @@
         },
         {
           "at": {
-            "id": 6,
+            "id": 8,
             "kind": "municipality",
-            "name": "Vellenbridge",
+            "name": "Mireenwick",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -87,20 +139,20 @@
           "role_key": "role-mayor"
         }
       ],
-      "reason_key": "reason-rent-relief",
+      "reason_key": "reason-clean-air",
       "requires": "propose_ordinance",
       "sponsors": [
         {
-          "id": "landlords",
-          "name_key": "sponsor-landlords-version",
+          "id": "owner",
+          "name_key": "sponsor-owner-version",
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1293,
-            "level": "heard",
-            "name": "Rolf Norther",
-            "role_key": "occupation-business_leader",
+            "has_news": false,
+            "id": 1308,
+            "level": "unknown",
+            "name": "",
+            "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"
           }
@@ -115,12 +167,12 @@
   "params": [],
   "side_effects": [],
   "support": {
-    "band": "divisive",
+    "band": "popular",
     "high": null,
     "level": "unknown",
     "low": null,
     "middle": null,
     "overall": null
   },
-  "template": "family.rent_relief"
+  "template": "family.clean_air"
 }
