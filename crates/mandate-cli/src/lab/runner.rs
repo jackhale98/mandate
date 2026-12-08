@@ -174,6 +174,17 @@ pub enum Intervention {
     /// makes a donor deal out of sight, fated to come out within one to
     /// three months (`narrative::plant_secret`).
     PartySecret { town: u32 },
+    /// A housing squeeze (small notes 7): the town's rent is raised today
+    /// to at least `burden` of a typical income a year (the
+    /// `rent_burden` indicator; the squeeze begins at the town's next
+    /// monthly reading if that is past its line), and with `law`, a
+    /// housing law is enacted first, as `Policy` does: a squeeze under a
+    /// law in force, which the world rarely brings on its own.
+    HousingSqueeze {
+        town: u32,
+        law: Option<String>,
+        burden: f64,
+    },
 }
 
 /// A game in progress under a driver.
@@ -689,6 +700,23 @@ impl Game {
                     mandate_sim::politics::recount::plant(st, at, *gap);
                 });
             }
+            Intervention::HousingSqueeze { town, law, burden } => {
+                town_ok(*town)?;
+                if let Some(t) = law {
+                    self.intervene(&Intervention::Policy {
+                        template: t.clone(),
+                        town: *town,
+                        params: BTreeMap::new(),
+                    })?;
+                }
+                let burden = *burden;
+                self.e.setup(|st| {
+                    if let Some(mu) = st.economy.munis.get_mut(*town as usize) {
+                        let income = mu.class_income[1].max(1.0);
+                        mu.housing.rent = mu.housing.rent.max(burden * income / 12.0);
+                    }
+                });
+            }
             Intervention::PartySecret { town } => {
                 town_ok(*town)?;
                 let at = mandate_sim::world::Jurisdiction::town(
@@ -928,9 +956,151 @@ pub fn threads() -> usize {
         .unwrap_or(0)
 }
 
+/// Who the stories cast (small notes 7): every person role of an arc run
+/// and of an ask the arcs did not offer (an arc's ask carries its run's
+/// cast), live or ended, by `kind:id:role`. Read as a career goes, since
+/// the state keeps only the latest ended runs and asks.
+#[cfg(test)]
+#[derive(Clone, Debug, Default)]
+pub struct Casting {
+    pub roles: BTreeMap<String, mandate_sim::characters::CharacterId>,
+}
+
+#[cfg(test)]
+impl Casting {
+    /// Note the person roles the state holds now.
+    pub fn observe(&mut self, e: &Engine) {
+        use mandate_sim::arcs::ArcActor;
+        use mandate_sim::narrative::Actor;
+        let st = e.state();
+        let arcs = st
+            .arcs
+            .runs
+            .iter()
+            .map(|r| (r.id.0, &r.cast))
+            .chain(st.arcs.past.iter().map(|r| (r.id.0, &r.cast)));
+        for (id, cast) in arcs {
+            for c in cast {
+                if let ArcActor::Person { id: p } = c.actor {
+                    self.roles.insert(format!("arc:{id}:{}", c.role), p);
+                }
+            }
+        }
+        for a in st.asks.asks.iter().chain(&st.asks.past) {
+            if a.arc.is_some() {
+                continue;
+            }
+            for c in &a.cast {
+                if let Actor::Person { id: p } = c.actor {
+                    self.roles.insert(format!("ask:{}:{}", a.id.0, c.role), p);
+                }
+            }
+        }
+    }
+
+    /// The career's numbers: role fills by occupation (a politician
+    /// without one is `politician`), distinct people, and the most roles
+    /// one person held.
+    pub fn summary(&self, e: &Engine) -> CastingSummary {
+        let st = e.state();
+        let occupation_of = |p: mandate_sim::characters::CharacterId| -> String {
+            match st.politics.characters.get(p) {
+                Some(c) => match c.named.as_deref() {
+                    Some(n) => n.occupation.clone(),
+                    None if c.politician.is_some() => "politician".into(),
+                    None => "other".into(),
+                },
+                None => "gone".into(),
+            }
+        };
+        let mut by_occupation: BTreeMap<String, u32> = BTreeMap::new();
+        let mut per_person: BTreeMap<u32, u32> = BTreeMap::new();
+        for p in self.roles.values() {
+            *by_occupation.entry(occupation_of(*p)).or_default() += 1;
+            *per_person.entry(p.0).or_default() += 1;
+        }
+        let top = per_person
+            .iter()
+            .max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0)))
+            .map(|(id, n)| (*n, occupation_of(mandate_sim::characters::CharacterId(*id))));
+        CastingSummary {
+            roles: self.roles.len() as u32,
+            people: per_person.len() as u32,
+            most_held: top.as_ref().map_or(0, |t| t.0),
+            most_held_by: top.map(|t| t.1).unwrap_or_default(),
+            by_occupation,
+        }
+    }
+}
+
+/// One career's casting numbers ([`Casting::summary`]).
+#[cfg(test)]
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct CastingSummary {
+    pub roles: u32,
+    pub people: u32,
+    pub most_held: u32,
+    /// The occupation of whoever held the most.
+    pub most_held_by: String,
+    pub by_occupation: BTreeMap<String, u32>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The casting report (small notes 7): 12 seeds × 5 years under a
+    /// driver (`MANDATE_CAST_DRIVER`, default the mixed bot; e.g.
+    /// `standin:engaged`); who the arcs and asks cast. Run by hand:
+    /// `cargo test -p mandate-cli casting_report -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn casting_report() {
+        let c = content();
+        let driver =
+            Driver::parse(&std::env::var("MANDATE_CAST_DRIVER").unwrap_or_else(|_| "mixed".into()));
+        println!("driver {}", driver.name());
+        let seeds: Vec<u64> = (1..=12).collect();
+        let rows = par_map(&seeds, threads(), |s| {
+            let mut g = Game::new(&c, &Setup::small(*s, None), driver.clone())
+                .unwrap_or_else(|e| panic!("{e}"));
+            let mut cast = Casting::default();
+            for _ in 0..60 {
+                g.step_month();
+                cast.observe(&g.e);
+            }
+            cast.summary(&g.e)
+        });
+        let mut total: BTreeMap<String, u32> = BTreeMap::new();
+        let mut roles = 0;
+        for (s, r) in seeds.iter().zip(&rows) {
+            println!(
+                "seed {s}: roles {} people {} most_held {} ({})",
+                r.roles, r.people, r.most_held, r.most_held_by
+            );
+            roles += r.roles;
+            for (k, v) in &r.by_occupation {
+                *total.entry(k.clone()).or_default() += v;
+            }
+        }
+        let mut shares: Vec<(&String, &u32)> = total.iter().collect();
+        shares.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+        for (k, v) in shares {
+            println!(
+                "{k}: {v} ({:.1}%)",
+                f64::from(*v) * 100.0 / f64::from(roles.max(1))
+            );
+        }
+        let n = rows.len().max(1) as f64;
+        println!(
+            "roles {roles}; people per career {:.1} (min {}, max {}); most held: mean {:.1}, max {}",
+            rows.iter().map(|r| f64::from(r.people)).sum::<f64>() / n,
+            rows.iter().map(|r| r.people).min().unwrap_or(0),
+            rows.iter().map(|r| r.people).max().unwrap_or(0),
+            rows.iter().map(|r| f64::from(r.most_held)).sum::<f64>() / n,
+            rows.iter().map(|r| r.most_held).max().unwrap_or(0),
+        );
+    }
 
     fn content() -> Arc<ContentBundle> {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");

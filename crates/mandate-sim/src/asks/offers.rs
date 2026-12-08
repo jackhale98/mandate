@@ -128,7 +128,8 @@ pub(crate) fn from_deeds(
             continue;
         }
         let pol = r.politics();
-        let v = View::new(r, pol);
+        let mut v = View::new(r, pol);
+        v.recent = recent(a, r);
         let mut found: Option<Candidate> = None;
         for t in r.content.asks.iter().filter(|t| t.comes_from(from)) {
             if !eligible(a, r, t) {
@@ -223,6 +224,12 @@ fn residents(v: &View<'_>, asker: &Cast, hood: NeighborhoodId) -> Vec<CharacterI
         .collect()
 }
 
+/// People cast lately, whom an ask's draw leans away from (small notes 7).
+fn recent(a: &AskState, r: &Reads<'_>) -> Vec<CharacterId> {
+    let days = r.content.characters.casting.recent_days;
+    cast::recently_cast(r.arcs(), Some(a), None, r.date, days)
+}
+
 /// Not cooling down, old enough in the career.
 fn eligible(a: &AskState, r: &Reads<'_>, t: &AskDef) -> bool {
     super::career_days(r) >= t.min_career_days
@@ -232,7 +239,8 @@ fn eligible(a: &AskState, r: &Reads<'_>, t: &AskDef) -> bool {
 /// Every castable offer this week from these sources.
 pub fn candidates(a: &AskState, r: &Reads<'_>, from: &[AskFrom]) -> Vec<Candidate> {
     let pol = r.politics();
-    let v = View::new(r, pol);
+    let mut v = View::new(r, pol);
+    v.recent = recent(a, r);
     let mut out = Vec::new();
     let talked = talked_about(a, r);
     for t in &r.content.asks {
@@ -377,7 +385,9 @@ fn cast_one(
             && needs_for(r, v, &t.needs, &full, None, &taken).is_some()
             && !done_lately(a, r, t, &full)
     };
-    let cast = cast::cast_search(v, &roles, preset, holder, 4, &ok)?;
+    // Drawn for the ask it would be (small notes 7).
+    let key = cast::story_key("ask", a.ids.peek_next(), &t.id);
+    let cast = cast::cast_search(v, &roles, preset, holder, 4, &ok, Some(key))?;
     let full = with_hood(v, &cast);
     let person = person_of(&full, ROLE_ASKER)?;
     let needs = needs_for(r, v, &t.needs, &full, None, &taken)?;
@@ -665,7 +675,8 @@ pub fn requests(a: &mut AskState, r: &Reads<'_>, out: &mut Outs<'_>) {
         return;
     }
     let pol = r.politics();
-    let v = View::new(r, pol);
+    let mut v = View::new(r, pol);
+    v.recent = recent(a, r);
     for q in reqs {
         let Effect::OfferAsk {
             template,

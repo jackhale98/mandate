@@ -69,7 +69,7 @@ pub fn weekly(n: &mut NarrativeState, r: &Reads<'_>, out: &mut Outs<'_>) {
     }
     let pol = r.politics();
     let mut v = View::new(r, pol);
-    v.recent = recent(n);
+    v.recent = recent(n, r);
     v.answers = Some(n.answers.clone());
     let content = r.content;
     let d = &content.director;
@@ -171,16 +171,24 @@ pub fn weekly(n: &mut NarrativeState, r: &Reads<'_>, out: &mut Outs<'_>) {
     n.trim(d.history as usize);
 }
 
-/// People spotlighted in this or the last chapter: cast last, for variety.
-pub(crate) fn recent(n: &NarrativeState) -> Vec<CharacterId> {
+/// People spotlighted in this or the last chapter, and people cast lately
+/// in an arc, ask or decision (small notes 7): down-weighted in a draw,
+/// for variety; sorted, each once.
+pub(crate) fn recent(n: &NarrativeState, r: &Reads<'_>) -> Vec<CharacterId> {
     let recent_chapter = n.chapters.last().map(|c| c.index).unwrap_or(0);
-    n.decisions
-        .iter()
-        .filter(|d| d.chapter >= recent_chapter)
-        .flat_map(|d| d.cast.iter())
-        .filter_map(|e| match e.actor {
-            Actor::Person { id } => Some(id),
-            _ => None,
-        })
-        .collect()
+    let days = r.content.characters.casting.recent_days;
+    let mut out = cast::recently_cast(r.arcs(), Some(r.asks()), Some(n), r.date, days);
+    out.extend(
+        n.decisions
+            .iter()
+            .filter(|d| d.chapter >= recent_chapter)
+            .flat_map(|d| d.cast.iter())
+            .filter_map(|e| match e.actor {
+                Actor::Person { id } => Some(id),
+                _ => None,
+            }),
+    );
+    out.sort();
+    out.dedup();
+    out
 }

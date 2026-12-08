@@ -657,7 +657,7 @@
       },
       "asset": "street_light",
       "cue": "lamp_dark",
-      "event": 3682,
+      "event": 3684,
       "here": false,
       "id": 5,
       "kind": "fault.streetlight",

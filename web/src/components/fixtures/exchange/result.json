@@ -6,12 +6,12 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Kalinda Kemp",
+      "ally": "Ewan Dunmore",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-party_chair",
-      "backer": "Ilse Leach",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -29,7 +29,7 @@
       "player": "Hedda Tallis",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
       "ward": "Foundryside",
       "ward_cast": "yes",
@@ -40,12 +40,12 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Kalinda Kemp",
+      "ally": "Ewan Dunmore",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-party_chair",
-      "backer": "Ilse Leach",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -63,7 +63,7 @@
       "player": "Hedda Tallis",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
       "ward": "Foundryside",
       "ward_cast": "yes",
@@ -74,12 +74,12 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Kalinda Kemp",
+      "ally": "Ewan Dunmore",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-party_chair",
-      "backer": "Ilse Leach",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -97,7 +97,7 @@
       "player": "Hedda Tallis",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
       "ward": "Foundryside",
       "ward_cast": "yes",
@@ -106,12 +106,12 @@
     }
   },
   "args": {
-    "ally": "Kalinda Kemp",
+    "ally": "Ewan Dunmore",
     "ally_cast": "yes",
-    "ally_role_key": "occupation-party_chair",
-    "backer": "Ilse Leach",
+    "ally_role_key": "occupation-retiree",
+    "backer": "Benno Dornefield",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
+    "backer_role_key": "occupation-clergy",
     "chair": "Ulric Dunmoreby",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
@@ -129,7 +129,7 @@
     "player": "Hedda Tallis",
     "rival": "Gideon Grayer",
     "rival_role_key": "role-candidate",
-    "second": "Ilse Leach",
+    "second": "Benno Dornefield",
     "town": "Norton",
     "ward": "Foundryside",
     "ward_cast": "yes",
@@ -173,12 +173,12 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1741,
+    "id": 1764,
     "ambient_slot": null,
     "name": "Gideon Grayer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -195,12 +195,12 @@
     "has_news": true
   },
   "second": {
-    "id": 1254,
+    "id": 1251,
     "ambient_slot": null,
-    "name": "Ilse Leach",
-    "role_key": "occupation-union_steward",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Benno Dornefield",
+    "role_key": "occupation-clergy",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -223,7 +223,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": -1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -247,7 +247,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": -2,
+        "points": -3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -271,7 +271,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 3,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -311,7 +311,7 @@
           "points": -4
         }
       ],
-      "event": 3825
+      "event": 3830
     },
     {
       "round": 2,
@@ -339,7 +339,7 @@
           "points": 3
         }
       ],
-      "event": 3827
+      "event": 3832
     },
     {
       "round": 3,
@@ -367,7 +367,7 @@
           "points": 4
         }
       ],
-      "event": 3828
+      "event": 3833
     }
   ],
   "result": {
@@ -376,12 +376,12 @@
     "text": {
       "key": "exchange-debate-result-split",
       "args": {
-        "ally": "Kalinda Kemp",
+        "ally": "Ewan Dunmore",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-party_chair",
-        "backer": "Ilse Leach",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
@@ -399,7 +399,7 @@
         "player": "Hedda Tallis",
         "rival": "Gideon Grayer",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "town": "Norton",
         "ward": "Foundryside",
         "ward_cast": "yes",
@@ -410,12 +410,12 @@
     "headline": {
       "key": "exchange-debate-headline-split",
       "args": {
-        "ally": "Kalinda Kemp",
+        "ally": "Ewan Dunmore",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-party_chair",
-        "backer": "Ilse Leach",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
@@ -433,7 +433,7 @@
         "player": "Hedda Tallis",
         "rival": "Gideon Grayer",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "town": "Norton",
         "ward": "Foundryside",
         "ward_cast": "yes",
@@ -445,13 +445,13 @@
       {
         "group": "hood.100.c0",
         "before": {
-          "step": 1,
-          "points": 5,
-          "key": "exchange-lean-with-1"
+          "step": 0,
+          "points": 4,
+          "key": "exchange-lean-even"
         },
         "after": {
           "step": 0,
-          "points": 1,
+          "points": -1,
           "key": "exchange-lean-even"
         },
         "steps": -1,
@@ -462,12 +462,12 @@
         "group": "hood.100.c1",
         "before": {
           "step": 0,
-          "points": 3,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": 0,
-          "points": -2,
+          "points": -3,
           "key": "exchange-lean-even"
         },
         "steps": -1,
@@ -478,12 +478,12 @@
         "group": "hood.100.c2",
         "before": {
           "step": 0,
-          "points": 0,
+          "points": -2,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": 0,
-          "points": 3,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "steps": 1,
@@ -493,7 +493,7 @@
     ],
     "promises": [
       {
-        "ask": 8,
+        "ask": 11,
         "title": {
           "key": "promise-clean-politics",
           "args": {
@@ -515,7 +515,7 @@
         }
       },
       {
-        "ask": 9,
+        "ask": 12,
         "title": {
           "key": "promise-town-halls",
           "args": {
@@ -537,6 +537,6 @@
         }
       }
     ],
-    "event": 3829
+    "event": 3834
   }
 }

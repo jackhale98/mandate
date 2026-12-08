@@ -3,7 +3,9 @@
 //! People are cast by occupation or by a power their post lists (never an
 //! office's name); areas step down one level; places are of a kind, near an
 //! area. Deterministic: candidates are ranked by simulated state and then
-//! by id, so a cast draws nothing.
+//! by id; a run's people cast from a list of occupations are then drawn
+//! among those who fit (small notes 7), by one keyed draw per role keyed
+//! on the run and the role, so a cast replays exactly.
 //!
 //! Also here: the facts a run's text is given (its cast's names, its dates,
 //! the readings of its template's `facts`), and the readings a run takes
@@ -12,7 +14,7 @@
 use super::{ArcActor, ArcCastEntry, ArcRun};
 use crate::characters::{self, CharacterId};
 use crate::condition::Args;
-use crate::narrative::cast::View;
+use crate::narrative::cast::{View, cast_weight, draw_order};
 use crate::scheduler::Reads;
 use crate::world::{Area, Jurisdiction, NeighborhoodId, World};
 use mandate_content::ContentBundle;
@@ -203,12 +205,14 @@ fn town_in(world: &World, at: Jurisdiction, m: u32) -> bool {
     }
 }
 
-/// Every actor that could fill a role, best first.
+/// Every actor that could fill a role, best first; with a role key, a
+/// role cast from a list of occupations in the order its draw gives.
 fn candidates(
     v: &View<'_>,
     at: Jurisdiction,
     role: &ArcRoleDef,
     so_far: &[ArcCastEntry],
+    key: Option<u64>,
 ) -> Vec<ArcActor> {
     let r = v.r;
     let world = r.world;
@@ -259,11 +263,29 @@ fn candidates(
                     Some((elsewhere, far, order, -influence, c.id.0))
                 })
                 .collect();
-            people.sort();
-            people
-                .into_iter()
-                .map(|p| ArcActor::Person {
-                    id: CharacterId(p.4),
+            // Drawn (small notes 7): the place and the district stay hard
+            // preferences; within them, weighted by list order and away
+            // from people cast lately. Without a key, best first.
+            let ids: Vec<u32> = match key {
+                Some(k) => {
+                    let p = &r.content.characters.casting;
+                    let xs = people
+                        .iter()
+                        .map(|x| {
+                            let recent = v.recent.contains(&CharacterId(x.4));
+                            ((x.0, x.1), cast_weight(p, x.2, recent), x.4)
+                        })
+                        .collect();
+                    draw_order(r.meta.seed, k, xs)
+                }
+                None => {
+                    people.sort();
+                    people.into_iter().map(|x| x.4).collect()
+                }
+            };
+            ids.into_iter()
+                .map(|id| ArcActor::Person {
+                    id: CharacterId(id),
                 })
                 .collect()
         }
@@ -842,11 +864,36 @@ pub fn power_holders(
 }
 
 /// Bind a template's roles at a jurisdiction, in order (a later role may
-/// name an earlier one). `None` when a required role cannot be filled.
+/// name an earlier one), each to its best candidate. `None` when a
+/// required role cannot be filled.
 pub fn cast(v: &View<'_>, at: Jurisdiction, def: &ArcDef) -> Option<Vec<ArcCastEntry>> {
+    cast_keyed(v, at, def, None)
+}
+
+/// [`cast`] as the run `id` would be cast (small notes 7): a role cast
+/// from a list of occupations is drawn, keyed on the run and the role
+/// ([`crate::narrative::cast::draw_order`]), leaning toward the list's
+/// order and away from people cast lately (`v.recent`).
+pub fn cast_run(
+    v: &View<'_>,
+    at: Jurisdiction,
+    def: &ArcDef,
+    id: super::ArcId,
+) -> Option<Vec<ArcCastEntry>> {
+    let key = crate::narrative::cast::story_key("arc", id.0, &def.id);
+    cast_keyed(v, at, def, Some(key))
+}
+
+fn cast_keyed(
+    v: &View<'_>,
+    at: Jurisdiction,
+    def: &ArcDef,
+    key: Option<u64>,
+) -> Option<Vec<ArcCastEntry>> {
     let mut out: Vec<ArcCastEntry> = Vec::new();
     for role in &def.roles {
-        match candidates(v, at, role, &out).into_iter().next() {
+        let k = key.map(|k| crate::narrative::cast::role_key(k, &role.id));
+        match candidates(v, at, role, &out, k).into_iter().next() {
             Some(actor) => out.push(ArcCastEntry {
                 role: role.id.clone(),
                 actor,

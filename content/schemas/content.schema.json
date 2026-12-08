@@ -3996,6 +3996,56 @@
         }
       ]
     },
+    "CastingParams": {
+      "additionalProperties": false,
+      "description": "Who a story casts (small notes 7): among the people who fit a role\nwhose cast is a list of occupations, a keyed draw that leans toward the\nlist's order and away from people cast lately; and the people the\ncharacters domain makes in the player's town for the occupations the\nlists name that the town never seeds (residents, retirees: passers-by\nuntil a story needs one).",
+      "properties": {
+        "made": {
+          "description": "Occupations made for roles: in each neighbourhood of the player's\ntown, at least `made_per_hood` Named people of each not cast lately,\nat most `made_max_per_hood` in all.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "made_max_per_hood": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "made_per_hood": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "order_falloff": {
+          "description": "A candidate's weight × this for each place further down the list\n(0 < x ≤ 1; 1: the list's order does not matter).",
+          "format": "double",
+          "type": "number"
+        },
+        "recent_days": {
+          "description": "A person cast in a live arc, ask or decision, or in one that ended\nwithin this many days, counts as cast lately ...",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "recent_weight": {
+          "description": "... and weighs this much (0 < x ≤ 1: down-weighted, never left out).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "order_falloff",
+        "recent_days",
+        "recent_weight",
+        "made",
+        "made_per_hood",
+        "made_max_per_hood"
+      ],
+      "type": "object"
+    },
     "ChallengerParams": {
       "additionalProperties": false,
       "description": "A credible challenger appears when the governing party is weak (audit\nfix 4). Its weakness `w` (0..1) = `record_scale` × (the nation's\napproval of local government − the jurisdiction's) + `per_term` × its\nconsecutive terms beyond `change_grace_terms`, clamped. Then an\nambitious member of another party runs for the office with chance\n`member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and\na fresh recruit's oratory and integrity move `quality` × w of the way to 1.",
@@ -4144,6 +4194,20 @@
         },
         "broker": {
           "$ref": "#/$defs/BrokerParams"
+        },
+        "casting": {
+          "$ref": "#/$defs/CastingParams",
+          "default": {
+            "made": [
+              "occupation.resident",
+              "occupation.retiree"
+            ],
+            "made_max_per_hood": 3,
+            "made_per_hood": 1,
+            "order_falloff": 0.5,
+            "recent_days": 180,
+            "recent_weight": 0.25
+          }
         },
         "familiarity": {
           "$ref": "#/$defs/FamiliarityParams",

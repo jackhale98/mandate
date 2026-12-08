@@ -83,7 +83,8 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let opens = out.take(|e| matches!(e, Effect::OpenArc { .. }));
     if !opens.is_empty() && active(a, r) {
         let pol = r.politics();
-        let v = View::new(r, pol);
+        let mut v = View::new(r, pol);
+        v.recent = recent(a, r);
         for q in opens {
             if let Effect::OpenArc { template, at } = q.effect
                 && let Some(def) = r.content.arc(&template)
@@ -105,6 +106,12 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     }
 }
 
+/// People cast lately, whom a run's draw leans away from (small notes 7).
+fn recent(a: &ArcsState, r: &Reads<'_>) -> Vec<crate::characters::CharacterId> {
+    let days = r.content.characters.casting.recent_days;
+    crate::narrative::cast::recently_cast(Some(a), Some(r.asks()), None, r.date, days)
+}
+
 /// Arcs domain, NPC actions phase, weekly.
 pub fn weekly(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     if !active(a, r) {
@@ -112,7 +119,8 @@ pub fn weekly(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     }
     run_all(a, r, out, true);
     let pol = r.politics();
-    let v = View::new(r, pol);
+    let mut v = View::new(r, pol);
+    v.recent = recent(a, r);
     raise(a, &v, out);
     a.cooldowns.retain(|c| c.until > r.date);
 }
@@ -1288,7 +1296,8 @@ fn ready(
     }) {
         return Err(Held::Told);
     }
-    let cast = cast::cast(v, at, def).ok_or(Held::Cast)?;
+    // Drawn as the run it would be (small notes 7).
+    let cast = cast::cast_run(v, at, def, ArcId(a.ids.peek_next())).ok_or(Held::Cast)?;
     let first = def.stages.first().ok_or(Held::Cast)?;
     let run = ArcRun {
         id: ArcId(a.ids.peek_next()),

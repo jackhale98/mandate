@@ -57,7 +57,7 @@ pub fn present(n: &mut NarrativeState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let d = &content.director;
     let pol = r.politics();
     let mut v = View::new(r, pol);
-    v.recent = director::recent(n);
+    v.recent = director::recent(n, r);
     v.answers = Some(n.answers.clone());
     let b = director::budget(d, n.profile(content));
     // A run raised today may be the lead (and its turn the climax).

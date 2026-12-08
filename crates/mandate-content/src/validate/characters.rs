@@ -17,6 +17,39 @@ pub(super) fn validate_characters(b: &ContentBundle, issues: &mut Vec<Issue>) {
             ));
         }
     }
+    // Casting (small notes 7): weights in (0, 1]; made occupations known
+    // and ambient (people the town never seeds on its own).
+    let cp = &ch.casting;
+    for (k, v) in [
+        ("order_falloff", cp.order_falloff),
+        ("recent_weight", cp.recent_weight),
+    ] {
+        if !(v.is_finite() && v > 0.0 && v <= 1.0) {
+            issues.push(Issue::error(
+                "characters.casting",
+                &format!("`{k}` = {v} outside (0, 1]"),
+            ));
+        }
+    }
+    if cp.made_max_per_hood < cp.made_per_hood {
+        issues.push(Issue::error(
+            "characters.casting",
+            "`made_max_per_hood` is below `made_per_hood`",
+        ));
+    }
+    for o in &cp.made {
+        match b.occupation(o) {
+            None => issues.push(Issue::error(
+                "characters.casting.made",
+                &format!("unknown occupation `{o}`"),
+            )),
+            Some(x) if !x.ambient => issues.push(Issue::error(
+                "characters.casting.made",
+                &format!("`{o}` is not ambient"),
+            )),
+            Some(_) => {}
+        }
+    }
     if !b.media.npc_acts.contains_key(&ch.broker.rumour_act) {
         issues.push(Issue::error(
             "characters.broker.rumour_act",

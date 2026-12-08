@@ -11,7 +11,7 @@
       "show": 12
     },
     {
-      "count": 45,
+      "count": 61,
       "group": "rest",
       "show": 12
     },
@@ -31,12 +31,12 @@
         "late_night": false,
         "neighborhood": 81,
         "to": {
-          "kind_key": "market",
+          "kind_key": "news_office",
           "location": {
-            "place": 103,
+            "place": 108,
             "type": "place"
           },
-          "name": "",
+          "name": "The Pelldale Herald",
           "neighborhood": 81,
           "neighborhood_args": {
             "centre_town": "Pelldale"
@@ -47,16 +47,13 @@
       },
       "group": "now",
       "here": false,
-      "id": 1437,
+      "id": 1436,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
-      "name": "Kit Teaguefield",
+      "level": "detailed",
+      "name": "Senna Wexler",
       "new_this_turn": true,
-      "note": {
-        "args": {},
-        "key": "know-person-name-only"
-      },
+      "note": null,
       "now": [
         {
           "arc": null,
@@ -75,10 +72,10 @@
           "kind": "ask",
           "title": {
             "args": {
-              "asker": "Kit Teaguefield",
-              "asker_hood": "Westheath",
-              "asker_occupation": "business_leader",
-              "asker_role_key": "occupation-business_leader",
+              "asker": "Senna Wexler",
+              "asker_hood": "Abbeyvale",
+              "asker_occupation": "editor",
+              "asker_role_key": "occupation-editor",
               "chamber_key": "talk-body-council",
               "crisis_key": "ask-crisis-disaster_recovery",
               "days": "3",
@@ -87,18 +84,18 @@
               "player": "Tariq Achter",
               "town": "Pelldale"
             },
-            "key": "ask-draft-answer"
+            "key": "ask-say-something"
           }
         }
       ],
-      "opinion_band": "cool",
+      "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
       "rank": 0,
-      "role_key": "occupation-business_leader",
+      "role_key": "occupation-editor",
       "stance": {
-        "band": "cool",
-        "shape": "down"
+        "band": "neutral",
+        "shape": "level"
       },
       "trust_band": "some",
       "usually": null,
@@ -2306,12 +2303,12 @@
         "late_night": false,
         "neighborhood": 81,
         "to": {
-          "kind_key": "news_office",
+          "kind_key": "market",
           "location": {
-            "place": 108,
+            "place": 103,
             "type": "place"
           },
-          "name": "The Pelldale Herald",
+          "name": "",
           "neighborhood": 81,
           "neighborhood_args": {
             "centre_town": "Pelldale"
@@ -2322,22 +2319,22 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1436,
+      "id": 1437,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Senna Wexler",
+      "level": "heard",
+      "name": "Kit Teaguefield",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "neutral",
+      "opinion_band": "cool",
       "owes_you": 0,
       "party": null,
       "rank": 37,
-      "role_key": "occupation-editor",
+      "role_key": "occupation-business_leader",
       "stance": {
-        "band": "neutral",
-        "shape": "level"
+        "band": "cool",
+        "shape": "down"
       },
       "trust_band": "some",
       "usually": null,
@@ -2644,6 +2641,738 @@
       "party": null,
       "rank": 44,
       "role_key": "occupation-shop_steward",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 81,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1865,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Hugo Norther",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 45,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 81,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1866,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Vera Raskuwell",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 46,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 82,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 82,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 82,
+          "neighborhood_name": "Upperend"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1867,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Rania Achter",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 47,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1868,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Osric Carrwood",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 48,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1869,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Hal Alderley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": null,
+      "rank": 49,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 83,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 83,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 83,
+          "neighborhood_name": "Westheath"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1870,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Zia Wadeley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 50,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1871,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Amos Pikewood",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 51,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1872,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Lena Quiller",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": null,
+      "rank": 52,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1873,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Nico Moreauwood",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "cool",
+      "owes_you": 0,
+      "party": null,
+      "rank": 53,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "cool",
+        "shape": "down"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "park",
+          "location": {
+            "place": 107,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1874,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Delphine Brook",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": null,
+      "rank": 54,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 86,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 86,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 86,
+          "neighborhood_name": "Northtown"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1875,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Cosmo Esker",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": null,
+      "rank": 55,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 86,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 86,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 86,
+          "neighborhood_name": "Northtown"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1876,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Elan Sallow",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 56,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1877,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Fiora Novak",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 57,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 87,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 87,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 87,
+          "neighborhood_name": "Lowergate"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1878,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Petra Tallis",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 58,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1879,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Cosmo Ashson",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 59,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 81,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 103,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 81,
+          "neighborhood_args": {
+            "centre_town": "Pelldale"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pelldale"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1880,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Celia Vargaer",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 60,
+      "role_key": "occupation-retiree",
       "stance": {
         "band": "neutral",
         "shape": "level"

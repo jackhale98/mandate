@@ -91,7 +91,9 @@ pub(crate) fn evaluate<'c>(
             preset.push(e);
         }
     }
-    let cast = cast::cast_search(v, &def.roles, &preset, goal_holder, 6, &ok)?;
+    // Drawn for the decision it would be (small notes 7).
+    let key = cast::story_key("decision", n.decision_ids.peek_next(), &def.id);
+    let cast = cast::cast_search(v, &def.roles, &preset, goal_holder, 6, &ok, Some(key))?;
     let mut reasons = cast::reasons(v, &def.triggers, &cast);
     if def.opportunity {
         reasons.push(Reason::Opportunity);

@@ -148,6 +148,7 @@
       "owner": "",
       "plant_key": "plant-name-place",
       "product_key": "product-steel",
+      "residents": "",
       "stem": "Mireenwick",
       "works_key": "works-steelworks"
     },
@@ -178,26 +179,32 @@
           "policy_key": "family-clean-air",
           "product_key": "product-steel",
           "proposal": "1",
+          "residents": "",
           "stem": "Mireenwick",
-          "to_hood": "Quarryrow",
+          "to_person": "",
+          "to_role_key": "occupation-resident",
           "works_key": "works-steelworks"
         },
-        "key": "lead-clean-air-streets",
+        "key": "lead-clean-air",
         "level": "known",
         "route": {
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 99,
+          "neighborhood": 98,
           "to": {
-            "kind_key": "streets",
+            "kind_key": "market",
             "location": {
-              "neighborhood": 99,
-              "type": "street"
+              "place": 140,
+              "type": "place"
             },
             "name": "",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
           }
         },
         "since": {
@@ -211,14 +218,18 @@
           "type": "proposal"
         },
         "to": {
-          "kind_key": "streets",
+          "kind_key": "market",
           "location": {
-            "neighborhood": 99,
-            "type": "street"
+            "place": 140,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 99,
-          "neighborhood_name": "Quarryrow"
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
         }
       },
       "level": "heard",
@@ -267,6 +278,21 @@
     "reason_key": "reason-clean-air",
     "requires": "propose_ordinance",
     "sponsors": [
+      {
+        "id": "residents",
+        "name_key": "sponsor-neighbours-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1740,
+          "level": "unknown",
+          "name": "",
+          "role_key": "occupation-resident",
+          "rumoured": false,
+          "tier": "named"
+        }
+      },
       {
         "id": "owner",
         "name_key": "sponsor-owner-version",
