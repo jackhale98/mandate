@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "news": "opened",
+    "text": {
+      "key": "event-works-opened",
+      "args": {
+        "hood": "Bridgeside",
+        "kind_key": "mark-works-kind-flood-wall",
+        "place": "Vellenbridge",
+        "policy_key": "family-flood-wall"
+      }
+    },
+    "kind_key": "mark-works-kind-flood-wall",
+    "hood": 82,
+    "date": {
+      "day_number": 737908,
+      "year": 2021,
+      "month": 9,
+      "day": 1
+    },
+    "stage": "open",
+    "progress": 100,
+    "mine": "sponsored",
+    "see": {
+      "location": {
+        "type": "street",
+        "neighborhood": 82
+      },
+      "kind_key": "streets",
+      "name": "",
+      "neighborhood": 82,
+      "neighborhood_name": "Bridgeside"
+    },
+    "here": false,
+    "event": 3622
+  }
+]

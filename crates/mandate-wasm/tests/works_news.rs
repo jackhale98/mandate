@@ -221,6 +221,22 @@ fn a_works_the_player_pushed_is_news_until_it_opens_and_see_it_finds_its_site() 
             neighborhood: w.hood
         })
     );
+    // The web's fixture (`WorksNews.test.tsx`): Today's works the turn it
+    // opened. Written with `MANDATE_WRITE_FIXTURES=1`; else it must still
+    // read as today's view.
+    let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/src/components/fixtures/pocket/works.json");
+    let today = pocket_view(&e).unwrap().works;
+    if std::env::var_os("MANDATE_WRITE_FIXTURES").is_some() {
+        let mut text = serde_json::to_string_pretty(&today).unwrap();
+        text.push('\n');
+        std::fs::write(&file, text).unwrap();
+    }
+    let on_disk: Vec<WorksNewsView> = serde_json::from_str(
+        &std::fs::read_to_string(&file).expect("MANDATE_WRITE_FIXTURES=1 writes works.json"),
+    )
+    .expect("the fixture no longer reads as the view: write the fixtures again");
+    assert!(on_disk.iter().any(|x| x.news == "opened"));
     let head = e.state().events.head(Thread::Works(w.id.0)).unwrap();
     assert_eq!(n.event, head.0, "\"Why?\" asks about its opening");
     assert!(why_view(&e, n.event, None).is_some());

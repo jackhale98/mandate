@@ -1,19 +1,20 @@
 ## Works you can see (DEC-099): a works project's news in the log ("Why?",
 ## the overview) and in Today ("In the streets"), with "See it". The engine
-## names every key (mandate-protocol `views.rs`, `pocket.rs`); $kind_key is
+## names every key (mandate-protocol `views.rs`, `pocket.rs`); $kind is
 ## the works as a noun (`mark-works-kind-*`, mark.ftl), $hood its
-## neighbourhood, $place its town, $policy_key the law that builds it.
+## neighbourhood, $place its town, $policy the law that builds it (both
+## arrive as keys: `kind_key`, `policy_key`).
 
 ## Events.
-event-works-approved = A new { $kind_key } for { $hood } was approved: { $policy_key }.
-event-works-began = Work began on the new { $kind_key } in { $hood }.
-event-works-resumed = The money came back, and work started again on the { $kind_key } in { $hood }.
-event-works-opened = The new { $kind_key } in { $hood } opened.
-event-works-stalled = Work stopped on the { $kind_key } in { $hood }.
-event-works-stalled-funding = Work stopped on the { $kind_key } in { $hood }: the money for it ran out.
-event-works-stalled-law = Work stopped on the { $kind_key } in { $hood }: the law that paid for it ended.
-event-works-stalled-contractor = Work stopped on the { $kind_key } in { $hood }: the contractor failed.
-event-works-abandoned = The half-built { $kind_key } in { $hood } was given up.
+event-works-approved = A new { $kind } for { $hood } was approved: { $policy }.
+event-works-began = Work began on the new { $kind } in { $hood }.
+event-works-resumed = The money came back, and work started again on the { $kind } in { $hood }.
+event-works-opened = The new { $kind } in { $hood } opened.
+event-works-stalled = Work stopped on the { $kind } in { $hood }.
+event-works-stalled-funding = Work stopped on the { $kind } in { $hood }: the money for it ran out.
+event-works-stalled-law = Work stopped on the { $kind } in { $hood }: the law that paid for it ended.
+event-works-stalled-contractor = Work stopped on the { $kind } in { $hood }: the contractor failed.
+event-works-abandoned = The half-built { $kind } in { $hood } was given up.
 
 ## Today: works in the player's patch whose news is recent.
 ui-works-news = In the streets

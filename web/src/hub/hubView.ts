@@ -599,6 +599,27 @@ export class HubView {
     return ok;
   }
 
+  /** Walk to a works' site (Today's "See it", DEC-099 §4); `notify`: call `onArrive` there. False when the street lays no site for it. */
+  goToWorks(works: number, notify = true, onDone?: () => void): boolean {
+    const ok = this.scene.goToWorks(works, () => {
+      onDone?.();
+      if (notify) this.arrived(null);
+    });
+    if (ok) this.follow = true;
+    this.wake();
+    return ok;
+  }
+
+  /** Skip the walk: put the player by a works' site now (reduced motion). False when there is none. */
+  placeAtWorks(works: number): boolean {
+    const c = this.scene.worksCell(works);
+    if (c === null) return false;
+    this.scene.placePlayer(c);
+    this.follow = true;
+    this.wake();
+    return true;
+  }
+
   /** Skip the walk: put the player at a building's door now. */
   placeAtBuilding(index: number) {
     const b = this.map.buildings[index];
