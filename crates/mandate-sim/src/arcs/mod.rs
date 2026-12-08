@@ -65,7 +65,7 @@ use mandate_content::arcs::{ArcBeat, ArcDef, StageDef};
 use mandate_core::{IdAllocator, SimDate, define_id};
 use serde::{Deserialize, Serialize};
 
-pub use step::{daily, weekly};
+pub use step::{CRISIS_TOLD, daily, weekly};
 
 define_id!(
     /// An arc run; typed `u32`, never reused (DEC-041).

@@ -78,6 +78,7 @@ fn knows_never_decides_what_happens() {
             Condition::Disaster {
                 within_months: 6,
                 hazard: None,
+                except: Vec::new(),
             },
             player_knows.clone(),
         ],

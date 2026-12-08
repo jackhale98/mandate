@@ -98,11 +98,19 @@ pub enum Condition {
     PlantClosure { within_months: u16 },
     /// A disaster struck the town within this many months; with `hazard`,
     /// one of that kind whose damage is not yet repaired (the environment's
-    /// footprint: a strike that damaged no home does not count).
+    /// footprint: a strike that damaged no home does not count). With
+    /// `except` (and no `hazard`), the latest strike in that time that
+    /// damaged homes (the footprint again: never a spell of heat or a drought) was of
+    /// none of these kinds: a disaster another arc tells is left to it
+    /// (STAGED_ARCS A6). Gives `$hazard` (`storm`, `wildfire`,
+    /// `earthquake`, `flood`, `subsidence`) when the strike is
+    /// known.
     Disaster {
         within_months: u16,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         hazard: Option<HazardKey>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        except: Vec<HazardKey>,
     },
     /// A law of one of these templates is in force or being built in the
     /// town (`absent`: none is).
@@ -1466,6 +1474,7 @@ impl Condition {
             C::Concern { .. } => set(&["concern_key", "concern_talk_key"]),
             C::Industry { .. } | C::Shedding { .. } => set(&["industry_key"]),
             C::PlantClosure { .. } => set(&["industry_key", "jobs"]),
+            C::Disaster { except, .. } if !except.is_empty() => set(&["hazard"]),
             C::Broker => set(&["broker"]),
             C::Rival | C::RivalRecord { .. } => set(&["rival"]),
             C::PlayerAwareness { .. } | C::PlayerApproval { .. } => set(&["player"]),
@@ -1982,8 +1991,19 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 );
             }
         }
-        C::PlantClosure { within_months } | C::Disaster { within_months, .. } => {
-            within(within_months, issues)
+        C::PlantClosure { within_months } => within(within_months, issues),
+        C::Disaster {
+            within_months,
+            hazard,
+            except,
+        } => {
+            within(within_months, issues);
+            if hazard.is_some() && !except.is_empty() {
+                err(
+                    issues,
+                    "disaster: `except` reads any strike, so it goes without `hazard`".into(),
+                );
+            }
         }
         C::LawInForce { templates, .. } => {
             if templates.is_empty() {

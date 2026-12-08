@@ -120,6 +120,9 @@ fn keys(c: &CareerCardView) -> BTreeSet<String> {
     for a in &c.arcs {
         text(&a.title);
         text(&a.text);
+        if let Some(x) = &a.crisis {
+            text(x);
+        }
     }
     for d in &c.decisions {
         text(&TextView::of(d.text_key.clone(), d.args.clone()));
@@ -568,4 +571,36 @@ fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
     assert_eq!(card_c.races, card_a.races);
     assert_eq!(card_b.figure, card_a.figure);
     assert_eq!(card_c.figure, card_a.figure);
+}
+
+/// A crisis told by an arc (STAGED_ARCS A6): the card says how it ended. A
+/// world whose idle play ends an arc that told one of the town's crises
+/// (`crisis_arc_ends_early`): stepped away the turn after, the card names
+/// the crisis beside the arc's ending; the same through a save. The web's
+/// card test and the crisis arcs spec read the fixture.
+#[test]
+fn a_crisis_told_by_an_arc_is_named_beside_its_ending_on_the_card() {
+    use mandate_seeds::requirements::{CRISIS_CARD_TURNS, crisis_arc_ended};
+    let seed = mandate_seeds::seed("crisis_arc_ends_early");
+    let (ended, _) = crisis_arc_ended(seed, CRISIS_CARD_TURNS).expect("a crisis arc ends");
+    let mut s = new_game(seed);
+    for _ in 0..ended {
+        command(&mut s, CommandDto::EndTurn);
+    }
+    command(&mut s, CommandDto::StepAway);
+    let c = card(&mut s).unwrap();
+    let told: Vec<&CardArcView> = c
+        .arcs
+        .iter()
+        .filter(|a| !a.under_way && a.crisis.is_some())
+        .collect();
+    assert!(!told.is_empty(), "{:?}", c.arcs);
+    for a in &told {
+        assert!(a.crisis.as_ref().unwrap().key.starts_with("crisis-"));
+    }
+    assert_in_locale(&s, &c);
+    let mut b = Session::new().unwrap();
+    b.import_save(&save_of(&s)).unwrap();
+    assert_eq!(card(&mut b).as_ref(), Some(&c));
+    fixture("crisis_ending", &c);
 }

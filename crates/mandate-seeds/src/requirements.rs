@@ -210,7 +210,303 @@ pub const ALL: &[Requirement] = &[
         needs: "a small world whose opening draft (no recent openings) offers a front page with five people in its cast",
         holds: draft_paper_with_five_people,
     },
+    Requirement {
+        name: "layoffs_recovered_or_retrained",
+        needs: "a small world holding the lost jobs alone (arc.layoffs), whose own jobs crisis raises it: a passive player ends it `recovered`, an engaged one (every lever, the best line shown) `retrained`",
+        holds: layoffs_recovered_or_retrained,
+    },
+    Requirement {
+        name: "layoffs_lean_or_retrained",
+        needs: "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry (a quarter left for ten months) raise it: a passive player ends it `lean`, an engaged one `retrained`",
+        holds: layoffs_lean_or_retrained,
+    },
+    Requirement {
+        name: "layoffs_answered",
+        needs: "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry raise it and a passive player ends it `answered` (help for those laid off is law)",
+        holds: layoffs_answered,
+    },
+    Requirement {
+        name: "recovery_hollowed_or_rebuilt",
+        needs: "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it: a passive player ends it `hollowed`, an engaged one `rebuilt`",
+        holds: recovery_hollowed_or_rebuilt,
+    },
+    Requirement {
+        name: "recovery_patched",
+        needs: "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it and a passive player ends it `patched`",
+        holds: recovery_patched,
+    },
+    Requirement {
+        name: "plant_review_tells_the_jobs_crisis",
+        needs: "a small world holding the plant's review and the lost jobs (arc.plant_closure, arc.layoffs), where a fall in demand for the town's industry and for its largest plant raises the review and the town's jobs crisis: on some turn of 60, the review runs while the crisis is live, and the lost jobs are held as told",
+        holds: plant_review_tells_the_jobs_crisis,
+    },
+    Requirement {
+        name: "crisis_arc_ends_early",
+        needs: CRISIS_ARC_NEEDS,
+        holds: crisis_arc_ends_early,
+    },
+    Requirement {
+        name: "favour_called_on_a_bill_taken_up",
+        needs: "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor",
+        holds: favour_called_on_a_bill_taken_up,
+    },
 ];
+
+// --- A favour called in (story gaps) ------------------------------------------------------
+
+/// A term: 104 fortnightly turns (`mandate-worldgen/tests/story_gaps.rs`).
+pub const FAVOUR_TURNS: u32 = 104;
+
+/// The world of `seed` begun on its draft's best opening, as the term
+/// probe begins it.
+pub fn begun_on_best_opening(c: &Arc<ContentBundle>, seed: u64) -> Option<Engine> {
+    use mandate_sim::arcs::audition::{self, Params};
+    use mandate_sim::arcs::opening::{self, OpeningChoice};
+    let base = mandate_testkit::world(c, seed);
+    let d = audition::audition(base.state(), c, Params::for_state(base.state())).ok()?;
+    let a = d.offered().next()?;
+    let choice = OpeningChoice {
+        months_ahead: d.months_ahead,
+        town: a.candidate.town.0,
+        template: a.candidate.template.clone(),
+    };
+    let mut e = base;
+    opening::open(&mut e, &choice).ok()?;
+    Some(e)
+}
+
+fn favour_called_on_a_bill_taken_up(seed: u64) -> bool {
+    use mandate_sim::standin::{self, Career, Kind};
+    let c = content();
+    let Some(mut e) = begun_on_best_opening(&c, seed) else {
+        return false;
+    };
+    let Some(home) = mandate_sim::player::home(e.state()).map(Jurisdiction::town) else {
+        return false;
+    };
+    let mut career = Career::new(Kind::Engaged);
+    for _ in 0..FAVOUR_TURNS {
+        if standin::step(&mut e, &mut career) == standin::Stepped::Over {
+            return false;
+        }
+        let st = e.state();
+        let me = st
+            .player
+            .as_ref()
+            .and_then(|p| st.politics.get(p.politician))
+            .map(|p| p.character);
+        for r in st
+            .arcs
+            .at(home)
+            .filter(|r| r.template == "arc.favour_debt" && r.stage == "called_in")
+        {
+            let creditor = r.person("creditor");
+            let bill = st
+                .politics
+                .characters
+                .favours
+                .iter()
+                .find(|f| Some(f.debtor) == me && Some(f.creditor) == creditor)
+                .and_then(|f| f.called);
+            let sponsored = bill
+                .and_then(|b| st.policy.instances.get(b as usize))
+                .and_then(|b| b.sponsor)
+                .and_then(|s| st.politics.get(s))
+                .is_some_and(|s| Some(s.character) == creditor);
+            if bill.is_some() && !sponsored {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+// --- Crises as arcs (STAGED_ARCS A6) ------------------------------------------------------
+
+/// Turns a crisis arc's play is given (its longest path, the clear-up's,
+/// lasts about 24).
+pub const CRISIS_ARC_TURNS: u32 = 60;
+
+/// The first exit of `template` alone in a world of `seed`, `prepare`d,
+/// for a passive player and an engaged one (every lever, the best line
+/// shown).
+pub fn crisis_arc_exits(
+    seed: u64,
+    template: &str,
+    prepare: &dyn Fn(&mut Engine),
+) -> (Option<String>, Option<String>) {
+    use mandate_testkit::{Policy, exits, only};
+    let c = only(&[template]);
+    let p = exits(
+        &c,
+        seed,
+        template,
+        prepare,
+        &[Policy::PASSIVE, Policy::BEST],
+        CRISIS_ARC_TURNS,
+    );
+    (p[0].exit.clone(), p[1].exit.clone())
+}
+
+/// The jobs a quarter of the town's industry's demand for ten months takes.
+pub fn shed(e: &mut Engine) {
+    mandate_testkit::shed_jobs(e, 0.25, 10);
+}
+
+/// A storm of severity 0.9 on the player's town.
+pub fn storm(e: &mut Engine) {
+    mandate_testkit::plant_hazard(e, mandate_sim::environment::HazardKind::Storm, 0.9);
+}
+
+fn is(x: &Option<String>, exit: &str) -> bool {
+    x.as_deref() == Some(exit)
+}
+
+fn layoffs_recovered_or_retrained(seed: u64) -> bool {
+    let (p, e) = crisis_arc_exits(seed, "arc.layoffs", &|_| {});
+    is(&p, "recovered") && is(&e, "retrained")
+}
+
+fn layoffs_lean_or_retrained(seed: u64) -> bool {
+    let (p, e) = crisis_arc_exits(seed, "arc.layoffs", &shed);
+    is(&p, "lean") && is(&e, "retrained")
+}
+
+fn layoffs_answered(seed: u64) -> bool {
+    use mandate_testkit::{Policy, exits, only};
+    let p = exits(
+        &only(&["arc.layoffs"]),
+        seed,
+        "arc.layoffs",
+        &shed,
+        &[Policy::PASSIVE],
+        CRISIS_ARC_TURNS,
+    );
+    is(&p[0].exit, "answered")
+}
+
+fn recovery_hollowed_or_rebuilt(seed: u64) -> bool {
+    let (p, e) = crisis_arc_exits(seed, "arc.recovery", &storm);
+    is(&p, "hollowed") && is(&e, "rebuilt")
+}
+
+fn recovery_patched(seed: u64) -> bool {
+    use mandate_testkit::{Policy, exits, only};
+    let p = exits(
+        &only(&["arc.recovery"]),
+        seed,
+        "arc.recovery",
+        &storm,
+        &[Policy::PASSIVE],
+        CRISIS_ARC_TURNS,
+    );
+    is(&p[0].exit, "patched")
+}
+
+/// The plant's review and the lost jobs, the town's industry and its
+/// largest plant shedding jobs: (the world, whether it has a plant that
+/// can close).
+pub fn plant_and_jobs(seed: u64) -> Option<Engine> {
+    let c = mandate_testkit::only(&["arc.plant_closure", "arc.layoffs"]);
+    let mut e = mandate_testkit::world(&c, seed);
+    let town = town(&e);
+    let content = e.content().clone();
+    let closes = mandate_sim::economy::plants::of_town(&e.state().economy, town).any(|p| {
+        p.is_open()
+            && content
+                .industry(&p.industry)
+                .is_some_and(|d| d.plants.closes)
+    });
+    if !closes || !shed_and_shock(&mut e) {
+        return None;
+    }
+    Some(e)
+}
+
+fn shed_and_shock(e: &mut Engine) -> bool {
+    if !mandate_testkit::shed_jobs(e, 0.25, 10) {
+        return false;
+    }
+    mandate_testkit::shock_plant(e, 0.6, 30);
+    true
+}
+
+/// Whether the plant's review runs at home while the jobs crisis is live
+/// and the lost jobs are held as told.
+pub fn review_tells(e: &Engine) -> bool {
+    let home = town(e);
+    let at = Jurisdiction::town(home);
+    let st = e.state();
+    let live = st.politics.characters.towns[home.index()]
+        .crises
+        .iter()
+        .any(|c| c.kind == "crisis.plant_closure");
+    let review = st
+        .arcs
+        .runs
+        .iter()
+        .any(|r| r.template == "arc.plant_closure" && r.at == at);
+    live && review
+        && mandate_sim::arcs::step::held(st, e.content(), at, "arc.layoffs")
+            == Some(mandate_sim::arcs::step::Held::Told)
+}
+
+fn plant_review_tells_the_jobs_crisis(seed: u64) -> bool {
+    let Some(mut e) = plant_and_jobs(seed) else {
+        return false;
+    };
+    for _ in 0..CRISIS_ARC_TURNS {
+        if !end_turn(&mut e) {
+            return false;
+        }
+        if review_tells(&e) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Turns the crisis arcs spec (`web/e2e/crisis-arcs.spec.ts`) and the
+/// card's fixture (`crates/mandate-wasm/tests/career_card.rs`) play at most.
+pub const CRISIS_CARD_TURNS: u32 = 12;
+const CRISIS_ARC_NEEDS: &str = "a small idle world (the whole base pack) where, within 12 turns, an arc that tells one of the town's crises (`CrisisDef::arcs`) ends at home while the crisis is live, so its ending names the crisis, and a run of it is live at the end of some earlier turn";
+
+/// The turn (1-based) at whose end an arc that told a crisis has ended at
+/// home, within `turns` turns of an idle game, and the earliest turn its
+/// run was live at a turn's end.
+pub fn crisis_arc_ended(seed: u64, turns: u32) -> Option<(u32, u32)> {
+    let mut e = small(seed);
+    let home = town(&e);
+    let at = Jurisdiction::town(home);
+    let mut first_live: Option<u32> = None;
+    for t in 1..=turns {
+        if !end_turn(&mut e) {
+            return None;
+        }
+        let st = e.state();
+        let crises = &st.politics.characters.towns[home.index()].crises;
+        let telling = st
+            .arcs
+            .runs
+            .iter()
+            .any(|r| r.at == at && crises.iter().any(|c| r.has_mark(&c.kind)));
+        if telling && first_live.is_none() {
+            first_live = Some(t);
+        }
+        let ended = st.events.iter().any(|ev| {
+            matches!(&ev.kind, mandate_sim::events::EventKind::ArcEnded { at: a, facts, .. }
+                if *a == at && facts.iter().any(|(k, _)| k == mandate_sim::arcs::CRISIS_TOLD))
+        });
+        if ended {
+            return first_live.map(|f| (t, f));
+        }
+    }
+    None
+}
+
+fn crisis_arc_ends_early(seed: u64) -> bool {
+    crisis_arc_ended(seed, CRISIS_CARD_TURNS).is_some()
+}
 
 /// Turns the player's-mark spec (`web/e2e/player-mark.spec.ts`) ends at
 /// most for the player's own homes bill to pass, and then for its first

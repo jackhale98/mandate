@@ -40,7 +40,8 @@
 // organiser's ask kept: a bill introduced), `street` (the neighbour's ask
 // kept: a word in public for the street), `endorsed` (the organiser will
 // speak), `counted` (a member's vote asked); from the meeting `tabled` and
-// its ends `meeting_won`, `meeting_split`, `meeting_lost`, `stayed_away`.
+// its ends `meeting_won`, `meeting_split`, `meeting_lost`, `stayed_away`;
+// `drafted` (in a squeeze, the player drafted the bill: STAGED_ARCS A6).
 {
   "kind": "arcs",
   "items": [
@@ -49,8 +50,12 @@
       // A town's matter: `concern` reads its neighbourhoods, `law_in_force`
       // the town.
       "tiers": ["local"], "cooldown_days": 1460,
+      // Or the town's housing squeeze (STAGED_ARCS A6): the crisis is this
+      // arc's to tell (`CrisisDef::arcs`), once a squeeze.
       "raise": [
-        { "type": "concern", "of": "any_area", "concern": "concern.housing", "top": 1 },
+        { "type": "any", "of": [
+          { "type": "concern", "of": "any_area", "concern": "concern.housing", "top": 1 },
+          { "type": "crisis", "kind": "crisis.housing_squeeze" } ] },
         { "type": "law_in_force", "templates": ["policy.upzoning", "policy.affordable_housing"], "absent": true } ],
       "roles": [
         { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.housing" } },
@@ -114,6 +119,17 @@
           "beats": [
             { "id": "talk", "type": "heard", "line": "overheard.zoning.plans" },
             { "id": "street", "type": "ask", "template": "ask.zoning_street", "asker": "neighbour", "sets": "street" },
+            // In a squeeze the organiser brings families one rise from
+            // leaving: the crisis's own choice, now the story's (never
+            // spotlit on its own: `arc_only`). A draft is the player's
+            // bill to put forward. The heat here and the record a draft
+            // earns at the exits are provisional (end-of-M6 tuning pass).
+            { "id": "squeeze", "type": "decision", "dilemma": "dilemma.housing_squeeze", "weight": "significant",
+              "when": [ { "type": "crisis", "kind": "crisis.housing_squeeze" } ],
+              "on": {
+                "upzone": { "sets": "drafted" },
+                "build": { "sets": "drafted" },
+                "wait": { "heat": 0.05 } } },
             // The organiser will speak at the meeting for someone who has
             // walked the site with them, or whom they think well of.
             { "id": "speak", "type": "talk", "with": "organiser",
@@ -231,14 +247,16 @@
               "type": "approval", "area": "hood", "delta": 0.01 },
             { "unless": [ { "type": "arc_mark", "mark": "heard_out" } ], "type": "approval", "area": "hood", "delta": -0.01, "classes": [2] },
             { "unless": [ { "type": "arc_mark", "mark": "heard_out" } ], "type": "opinion", "role": "neighbour", "delta": -8, "memory": "stood_against_me" },
-            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "organiser", "delta": 8, "memory": "stood_with_me" } ] } },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "organiser", "delta": 8, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "drafted" } ], "type": "record", "delta": 0.02 } ] } },
         // The town builds instead: homes of its own, on its own money.
         { "id": "public_homes", "key": "arc-zoning-public-homes",
           "exit": { "headline_key": "headline-arc-zoning-public-homes", "legacy_key": "legacy-arc-zoning-public-homes", "effects": [
             { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "record", "delta": 0.04 },
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "type": "opinion", "role": "developer", "delta": -6 },
-            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "organiser", "delta": 6, "memory": "stood_with_me" } ] } },
+            { "when": [ { "type": "arc_mark", "mark": "put_forward" } ], "type": "opinion", "role": "organiser", "delta": 6, "memory": "stood_with_me" },
+            { "when": [ { "type": "arc_mark", "mark": "drafted" } ], "type": "record", "delta": 0.02 } ] } },
         // The bill went to the members and they turned it down. The
         // builder has the land and no rules to build on it.
         { "id": "voted_down", "key": "arc-zoning-voted-down",

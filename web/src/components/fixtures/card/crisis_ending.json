@@ -1,0 +1,391 @@
+{
+  "unfinished": true,
+  "name": "Hugo Ibarrafield",
+  "party": "Decency League",
+  "town": "Vellenbridge",
+  "world": {
+    "size": "small",
+    "scenario_key": null,
+    "constitution_key": "constitution-federal_presidential"
+  },
+  "opening": {
+    "town": "Vellenbridge",
+    "arc": null,
+    "months_ahead": 0,
+    "began": {
+      "day_number": 737300,
+      "year": 2020,
+      "month": 1,
+      "day": 1
+    },
+    "post": {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 6,
+        "name": "Vellenbridge",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 1,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    },
+    "rating": {
+      "plays": 4,
+      "wins": 4,
+      "win_pm": 1000,
+      "on_ballot": 4,
+      "rated_on": {
+        "day_number": 737300,
+        "year": 2020,
+        "month": 1,
+        "day": 1
+      },
+      "facts": [
+        {
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": 494
+        },
+        {
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": 109
+        },
+        {
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -44
+        }
+      ]
+    }
+  },
+  "races": [],
+  "highest_post": {
+    "kind": "seat",
+    "id": "council",
+    "at": {
+      "kind": "municipality",
+      "tier": "local",
+      "id": 6,
+      "name": "Vellenbridge",
+      "name_key": "jurisdiction-municipality"
+    },
+    "constituency_number": 1,
+    "label_key": "body-council",
+    "role_key": "role-councillor"
+  },
+  "days_served": 70,
+  "years_tenths": 2,
+  "decisions": [],
+  "arcs": [
+    {
+      "title": {
+        "key": "arc-fiscal",
+        "args": {
+          "above": "Loroward",
+          "backers": "6",
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-fiscal_hole",
+          "crisis_told": "crisis.fiscal_hole",
+          "cut": "0",
+          "day": "1",
+          "debt": "39",
+          "hall": "Vellenbridge",
+          "hood": "Bridgeside",
+          "laws": "3",
+          "member": "Alba Wexler",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "proposer": "Ewan Tallis",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "spread": "26",
+          "step": "lenders",
+          "town": "Vellenbridge",
+          "weeks": "9",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-fiscal-recovered",
+        "args": {
+          "above": "Loroward",
+          "backers": "6",
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-fiscal_hole",
+          "crisis_told": "crisis.fiscal_hole",
+          "cut": "0",
+          "day": "1",
+          "debt": "39",
+          "hall": "Vellenbridge",
+          "hood": "Bridgeside",
+          "laws": "3",
+          "member": "Alba Wexler",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "proposer": "Ewan Tallis",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "spread": "26",
+          "step": "lenders",
+          "town": "Vellenbridge",
+          "weeks": "9",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737366,
+        "year": 2020,
+        "month": 3,
+        "day": 8
+      },
+      "under_way": false,
+      "crisis": {
+        "key": "crisis-fiscal_hole",
+        "args": {}
+      }
+    },
+    {
+      "title": {
+        "key": "arc-developer",
+        "args": {
+          "arrivals": "3429",
+          "broker_cast": "no",
+          "chamber_key": "talk-body-council",
+          "clock_day": "13",
+          "clock_month_key": "month-3",
+          "crisis_key": "crisis-fiscal_hole",
+          "day": "4",
+          "developer": "Rolf Norther",
+          "developer_role_key": "occupation-business_leader",
+          "empty": "1750",
+          "hood": "Crosslands",
+          "member": "Alba Wexler",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "neighbour": "Orla Oaker",
+          "neighbour_role_key": "occupation-shopkeeper",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "tenant": "Hedda Wexler",
+          "tenant_role_key": "occupation-nurse",
+          "town": "Vellenbridge",
+          "vacancy": "2.8",
+          "weeks": "9",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-developer-committee",
+        "args": {
+          "arrivals": "3429",
+          "broker_cast": "no",
+          "chamber_key": "talk-body-council",
+          "clock_day": "13",
+          "clock_month_key": "month-3",
+          "crisis_key": "crisis-fiscal_hole",
+          "day": "4",
+          "developer": "Rolf Norther",
+          "developer_role_key": "occupation-business_leader",
+          "empty": "1750",
+          "hood": "Crosslands",
+          "member": "Alba Wexler",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "neighbour": "Orla Oaker",
+          "neighbour_role_key": "occupation-shopkeeper",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "tenant": "Hedda Wexler",
+          "tenant_role_key": "occupation-nurse",
+          "town": "Vellenbridge",
+          "vacancy": "2.8",
+          "weeks": "9",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737303,
+        "year": 2020,
+        "month": 1,
+        "day": 4
+      },
+      "under_way": true,
+      "crisis": null
+    },
+    {
+      "title": {
+        "key": "arc-institution",
+        "args": {
+          "backers": "6",
+          "chamber_key": "talk-body-council",
+          "clock_day": "1",
+          "clock_month_key": "month-5",
+          "crisis_key": "crisis-fiscal_hole",
+          "cut": "0",
+          "day": "1",
+          "debt": "39",
+          "hood": "Orchard Green",
+          "laws": "3",
+          "member": "Bianca Novaker",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "proposer": "Ewan Tallis",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "regular": "Ilka Achter",
+          "regular_role_key": "occupation-organiser",
+          "site": "Orchard Green",
+          "spread": "26",
+          "step": "lenders",
+          "town": "Vellenbridge",
+          "weeks": "10",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-institution-list",
+        "args": {
+          "backers": "6",
+          "chamber_key": "talk-body-council",
+          "clock_day": "1",
+          "clock_month_key": "month-5",
+          "crisis_key": "crisis-fiscal_hole",
+          "cut": "0",
+          "day": "1",
+          "debt": "39",
+          "hood": "Orchard Green",
+          "laws": "3",
+          "member": "Bianca Novaker",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "place": "Vellenbridge",
+          "player": "Hugo Ibarrafield",
+          "proposer": "Ewan Tallis",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "regular": "Ilka Achter",
+          "regular_role_key": "occupation-organiser",
+          "site": "Orchard Green",
+          "spread": "26",
+          "step": "lenders",
+          "town": "Vellenbridge",
+          "weeks": "10",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737366,
+        "year": 2020,
+        "month": 3,
+        "day": 8
+      },
+      "under_way": true,
+      "crisis": null
+    }
+  ],
+  "impact": [],
+  "ending": {
+    "id": "ending.stepped_away",
+    "title_key": "ending-stepped_away",
+    "text_key": "ending-stepped_away-text",
+    "tone": "neutral",
+    "date": {
+      "day_number": 737370,
+      "year": 2020,
+      "month": 3,
+      "day": 12
+    },
+    "facts": [
+      {
+        "fact": "years",
+        "label_key": "epilogue-fact-years",
+        "value": 0
+      },
+      {
+        "fact": "posts_held",
+        "label_key": "epilogue-fact-posts_held",
+        "value": 1
+      },
+      {
+        "fact": "elections_won",
+        "label_key": "epilogue-fact-elections_won",
+        "value": 0
+      },
+      {
+        "fact": "laws_passed",
+        "label_key": "epilogue-fact-laws_passed",
+        "value": 0
+      },
+      {
+        "fact": "decisions",
+        "label_key": "epilogue-fact-decisions",
+        "value": 0
+      }
+    ],
+    "args": {
+      "decisions": "0",
+      "elections_won": "0",
+      "laws_passed": "0",
+      "posts_held": "1",
+      "years": "0"
+    }
+  },
+  "ended_on": {
+    "day_number": 737370,
+    "year": 2020,
+    "month": 3,
+    "day": 12
+  },
+  "ended_posts": [
+    {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 6,
+        "name": "Vellenbridge",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 1,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    }
+  ],
+  "figure": {
+    "rated": 0,
+    "wins": 0,
+    "expected_pm": 0,
+    "over_pm": 0
+  },
+  "code": "M1.2.S0.-.B2GE.BR43.-.WK1ND.SSO",
+  "build": "0.1.0 · 550916b3"
+}

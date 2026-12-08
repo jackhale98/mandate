@@ -5,13 +5,15 @@
 // unfilled argument, says unfinished, names the race walked away from; Copy
 // puts the text block on the clipboard; Share falls back to saving the image
 // and copying the text where the device cannot share; the step-away dialog
-// asks once.
+// asks once. An arc that told one of the town's crises names the crisis
+// beside its ending (fixtures/card/crisis_ending.json; STAGED_ARCS A6).
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { useGame } from "../../state/gameStore";
 import type { CareerCardView } from "../../engine/protocol/CareerCardView";
 import first from "../fixtures/card/first_turn.json";
 import midRace from "../fixtures/card/mid_race.json";
+import crisisEnding from "../fixtures/card/crisis_ending.json";
 import withImpact from "../fixtures/card/with_impact.json";
 import { CareerCard } from "./CareerCard";
 import { StepAway } from "./StepAway";
@@ -21,6 +23,7 @@ import * as share from "./share";
 const firstTurn = first as CareerCardView;
 const mid = midRace as CareerCardView;
 const marked = withImpact as CareerCardView;
+const crisis = crisisEnding as CareerCardView;
 const tr = englishTranslator();
 
 function setup(card: CareerCardView | null, over: Partial<ReturnType<typeof useGame.getState>> = {}) {
@@ -76,6 +79,26 @@ describe("the career card", () => {
     expect(line).toContain("You brought it in: Affordable housing programme.");
     expect(list.textContent).not.toMatch(unfilled);
     expect(cardText(tr, marked)).toContain(line);
+  });
+
+  it("names the crisis an arc told beside how it ended, and only there", () => {
+    setup(crisis);
+    render(<CareerCard />);
+    const told = crisis.arcs.filter((a) => a.crisis && !a.under_way);
+    expect(told.length).toBeGreaterThan(0);
+    const items = screen.getByTestId("card-arcs").querySelectorAll("li");
+    crisis.arcs.forEach((a, i) => {
+      const li = items[i];
+      expect(li?.dataset.crisis).toBe(a.crisis ? "true" : undefined);
+      if (!a.crisis) return;
+      const name = tr.event(a.crisis.key, a.crisis.args);
+      const ending = tr.event(a.text.key, a.text.args);
+      expect(li?.textContent?.startsWith(`${name}: `)).toBe(true);
+      expect(li?.textContent).toContain(ending);
+    });
+    expect(screen.getByTestId("card-arcs").textContent).not.toMatch(unfilled);
+    const first = told[0];
+    if (first?.crisis) expect(cardText(tr, crisis)).toContain(tr.event(first.crisis.key, first.crisis.args));
   });
 
   it("says nothing changed because of a player who did nothing", () => {

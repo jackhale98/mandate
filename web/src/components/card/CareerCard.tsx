@@ -111,7 +111,9 @@ export function CardBody({ tr, c }: { tr: Translator; c: CareerCardView }) {
         ) : (
           <ul className="plain-list small" data-testid="card-arcs">
             {arcs.map((a, i) => (
-              <li key={i}>{a}</li>
+              <li key={i} data-crisis={c.arcs[i]?.crisis ? "true" : undefined}>
+                {a}
+              </li>
             ))}
           </ul>
         )}

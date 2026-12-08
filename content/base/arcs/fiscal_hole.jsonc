@@ -23,6 +23,11 @@
 // Marks: `read` (the books), `plan` (the proposer said where the money
 // went), `faced` (the hall, in the hole), and what the player moved: `cut`,
 // `sold`, `rates`, `bailout`.
+//
+// It tells the town's fiscal hole (`crisis.fiscal_hole`, STAGED_ARCS A6):
+// the ladder's hole step is the crisis line, and the registry's own
+// dilemma and scene are retired into this arc (the crisis names it in
+// `CrisisDef::arcs`, and the career card names the crisis on its ending).
 {
   "kind": "arcs",
   "items": [

@@ -1,0 +1,213 @@
+// The lost jobs (STAGED_ARCS A6; DEC-109): the town's jobs crisis
+// (`crisis.plant_closure`: a twelfth or more of a year's jobs gone) told as
+// a story when no works' review tells it. A plant on short time or under
+// notice is the plant's to tell (`arc.plant_closure`, which the crisis
+// names first): while it runs, or once it has ended inside the crisis,
+// this arc is held (`CrisisDef::arcs`). What is left is a town losing
+// jobs to a slump or a trade shedding staff, with no gate to stand at.
+//
+// Raised by the crisis registry: the jobs crisis at a town the player is
+// watching, once a crisis (a run that began inside it told it). The cast
+// comes from live state: the district where jobs worry most, a steward or
+// organiser there for those laid off, a manager or business leader for
+// those laying off, a union hall or hall near it, and a member who votes
+// the town's measures (of another party, found by a power: DEC-098).
+//
+// Transitions read; beats write. The edges read the laws in force, the
+// jobs indicator (the crisis ends below its line), the run's marks and its
+// clock. What the player can push on is real: a retraining line voted into
+// the next budget if the room goes along (`budget`, finance applies), a
+// hardship fund or help for those laid off is a law the body votes, and
+// being seen at the job club. Whether the jobs come back is the economy's.
+//
+// The turn is the meeting at the club; with nothing put in the budget,
+// the run waits some months more (`slack`) for the economy's answer.
+//
+// Marks: `at_club` (a morning at the job club), `need` (the steward said
+// what those laid off need), `with_owner`, `with_workers`, `table` (where
+// the player stood on the layoffs), `funded` (a retraining line), `faced`
+// (the meeting), `marched` (the steward's march, nobody listening).
+//
+// Numbers (days, weights, the budget factor) are provisional: the end-of-M6
+// tuning pass sets them (TUNING_QUEUE).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.layoffs", "title_key": "arc-layoffs", "kind": "works", "themes": ["crisis"], "rank": "crisis",
+      // A town's matter: the crisis and the laws are a town's.
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [ { "type": "crisis", "kind": "crisis.plant_closure" } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "most_worried", "concern": "concern.jobs" } },
+        { "id": "steward", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] } },
+        { "id": "owner", "cast": { "type": "occupation", "near": "hood",
+            "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+        { "id": "club", "cast": { "type": "place", "kinds": ["union_hall", "community_centre", "town_hall"], "near": "hood" } },
+        { "id": "member", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "other" } },
+      ],
+      "facts": [ { "type": "crisis", "kind": "crisis.plant_closure" } ],
+      "sides": { "ally": "steward", "opponent": "owner" },
+      // The heat never falls below the jobs lost (as the plant's).
+      "heat": { "start": 0.2, "floor": { "indicator": "job_loss", "scale": 4.0 } },
+      "answers": ["family.closure_response", "policy.hardship_fund", "policy.small_business_grants", "family.living_wage_deal"],
+      "stages": [
+        // The cards are out: a slump, a trade shedding staff, and the job
+        // club fuller every week.
+        { "id": "cards", "key": "arc-layoffs-cards", "rise": 0.02, "clock": { "days": [35, 49] },
+          "beats": [
+            { "id": "press", "type": "press", "headline_key": "headline-arc-layoffs-cards" },
+            { "id": "queue", "type": "heard", "line": "overheard.layoffs.queue" },
+            { "id": "club", "type": "visit", "at": "club", "time": "half", "sets": "at_club", "relief": 0.05,
+              "verb_key": "visit-arc-layoffs-club", "outcome_key": "outcome-arc-layoffs-club",
+              "effects": [
+                { "type": "opinion", "role": "steward", "delta": 6, "memory": "stood_with_me" },
+                { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] } ] },
+            // The crisis's own choice, now the story's (it is never spotlit
+            // on its own: `arc_only`).
+            { "id": "stand", "type": "decision", "dilemma": "dilemma.plant_layoffs", "weight": "significant",
+              "on": {
+                "back_owner": { "sets": "with_owner", "heat": 0.1 },
+                "back_workers": { "sets": "with_workers" },
+                "broker_talks": { "sets": "table", "heat": -0.1 },
+                "stay_out": { "heat": 0.05 } } },
+            // What those laid off need, to someone the steward has seen at
+            // the club, or thinks well of.
+            { "id": "need", "type": "talk", "with": "steward",
+              "choice": { "label_key": "talk-arc-layoffs-need", "say_key": "talk-arc-layoffs-need-say",
+                "replies": [
+                  { "key": "talk-arc-layoffs-need-yes", "agrees": true, "sets": "need",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "arc_mark", "mark": "at_club" },
+                      { "type": "opinion", "slot": "speaker", "min": 10 } ] } ],
+                    "effects": [ { "type": "learn", "role": "hood", "level": "known" } ] },
+                  { "key": "talk-arc-layoffs-need-no" } ] } },
+            // With nobody from the town at the club, the steward marches
+            // those laid off to the town hall.
+            { "id": "march", "type": "move", "actor": "steward", "weight": 0.4, "sets": "marched",
+              "line_key": "skip-item-arc-layoffs-march",
+              "when": [ { "type": "arc_days", "min": 21 }, { "type": "arc_mark", "mark": "at_club", "is": false },
+                        { "type": "arc_mark", "mark": "table", "is": false } ],
+              "effects": [ { "type": "heat", "delta": 0.1 } ] },
+          ],
+          // Help already law (a town may have a hardship fund before the
+          // jobs go) does not end the story before the meeting: the room
+          // still asks.
+          "next": [ { "to": "meeting", "clock_within_days": 0 } ] },
+
+        // The turn: the steward has those laid off at the club, and the
+        // question is what the town will do. A retraining line in the next
+        // budget (if the room goes along), a word with the employers, or
+        // the market's time.
+        { "id": "meeting", "key": "arc-layoffs-meeting", "climax": true, "rise": 0.02, "clock": { "days": [28, 42] },
+          "beats": [
+            { "id": "session", "type": "visit", "at": "club", "time": "half", "sets": "faced", "relief": 0.05, "once": true,
+              "verb_key": "visit-arc-layoffs-session", "outcome_key": "outcome-arc-layoffs-session",
+              "effects": [ { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] } ] },
+            { "id": "answer", "type": "decision", "dilemma": "dilemma.layoffs_answer", "weight": "climax",
+              "on": {
+                "retrain": { "sets": "funded", "heat": -0.15, "effects": [
+                  { "when": [ { "type": "body_support", "power": "approve_budget", "min": 0.5 } ], "type": "budget", "factor": 1.03, "category": "economic_development" } ] },
+                "employers": { "sets": "table", "heat": -0.05 },
+                "wait": { "heat": 0.1 } } },
+            { "id": "club", "type": "visit", "at": "club", "time": "half", "sets": "at_club", "relief": 0.03,
+              "when": [ { "type": "arc_mark", "mark": "at_club", "is": false } ],
+              "verb_key": "visit-arc-layoffs-club", "outcome_key": "outcome-arc-layoffs-club",
+              "effects": [ { "type": "opinion", "role": "steward", "delta": 4 } ] },
+          ],
+          "next": [
+            { "to": "answered", "when": [ { "type": "law_in_force", "templates": ["family.closure_response", "policy.closure_response", "policy.hardship_fund"] } ], "clock_within_days": 0 },
+            { "to": "retrained", "when": [ { "type": "arc_mark", "mark": "funded" } ], "clock_within_days": 0 },
+            { "to": "slack", "clock_within_days": 0 } ] },
+
+        // Nothing was put in the budget: the months go by, and the economy
+        // decides whether the jobs come back before the club gives up.
+        { "id": "slack", "key": "arc-layoffs-slack", "clock": { "days": [150, 180] },
+          "beats": [
+            { "id": "club", "type": "visit", "at": "club", "time": "half", "sets": "at_club", "relief": 0.03, "once": true,
+              "verb_key": "visit-arc-layoffs-club", "outcome_key": "outcome-arc-layoffs-club",
+              "effects": [ { "type": "opinion", "role": "steward", "delta": 3 } ] },
+          ],
+          "next": [
+            { "to": "answered", "when": [ { "type": "law_in_force", "templates": ["family.closure_response", "policy.closure_response", "policy.hardship_fund"] } ] },
+            // The crisis's own end line: a year's jobs no longer falling.
+            { "to": "recovered", "when": [ { "type": "indicator", "indicator": "job_loss", "max": 0.01 } ] },
+            { "to": "lean", "clock_within_days": 0 } ] },
+
+        // Help for those laid off is law.
+        { "id": "answered", "key": "arc-layoffs-answered",
+          "exit": { "headline_key": "headline-arc-layoffs-answered", "legacy_key": "legacy-arc-layoffs-answered", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.02, "classes": [0] },
+            { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "with_workers" }, { "type": "arc_mark", "mark": "funded" } ] } ], "type": "record", "delta": 0.04 },
+            { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 6 } ] } },
+        // Retraining voted into the budget on the player's word.
+        { "id": "retrained", "key": "arc-layoffs-retrained",
+          "exit": { "headline_key": "headline-arc-layoffs-retrained", "legacy_key": "legacy-arc-layoffs-retrained", "effects": [
+            { "type": "approval", "area": "hood", "delta": 0.015, "classes": [0] },
+            { "type": "record", "delta": 0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "steward", "delta": 4 },
+            { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "standing", "delta": 1 },
+            { "when": [ { "type": "arc_mark", "mark": "with_owner" } ], "type": "opinion", "role": "owner", "delta": 3 } ] } },
+        // The jobs came back of themselves: nobody in the town's name was
+        // seen to do anything.
+        { "id": "recovered", "key": "arc-layoffs-recovered",
+          "exit": { "effects": [
+            // The district's mood lifts with the jobs, whoever was seen.
+            { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
+            { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 2 },
+            { "unless": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": -4 } ] } },
+        // Lean years: nothing was done, and the district remembers who was
+        // at the club.
+        { "id": "lean", "key": "arc-layoffs-lean",
+          "exit": { "headline_key": "headline-arc-layoffs-lean", "effects": [
+            { "unless": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "approval", "area": "hood", "delta": -0.03, "classes": [0] },
+            { "unless": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": -10, "memory": "ignored_me" },
+            { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 3 },
+            { "when": [ { "type": "arc_mark", "mark": "marched" } ], "type": "awareness", "area": "hood", "delta": -0.03 },
+            { "when": [ { "type": "arc_mark", "mark": "table" } ], "type": "opinion", "role": "owner", "delta": 2 } ] } },
+      ],
+    },
+  ],
+
+  "dilemmas": [
+    // What the town does for those laid off: the turn.
+    {
+      "id": "dilemma.layoffs_answer", "category": "climax", "arc_only": true,
+      "title_key": "dilemma-layoffs-answer", "situation_key": "dilemma-layoffs-answer-situation",
+      "roles": [
+        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "deadline_days": 21, "cooldown_days": 0, "scene": "scene.layoffs_club",
+      "options": [
+        { "id": "retrain", "label_key": "dilemma-layoffs-answer-retrain", "aftermath_key": "dilemma-layoffs-answer-retrain-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "neighborhood": "hood", "classes": [0], "delta": 0.02 },
+            { "type": "standing", "delta": -3 } ] },
+        { "id": "employers", "label_key": "dilemma-layoffs-answer-employers", "aftermath_key": "dilemma-layoffs-answer-employers-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "steward", "delta": 2 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-layoffs-answer-wait", "aftermath_key": "dilemma-layoffs-answer-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -6 },
+            { "type": "approval", "neighborhood": "hood", "classes": [0], "delta": -0.01 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+  ],
+
+  "scenes": [
+    { "id": "scene.layoffs_club", "place": { "type": "kind", "kind": "community_centre" },
+      "beats": [ { "speaker": "steward", "line": "scene-layoffs-club-steward" } ] },
+  ],
+
+  // Heard in the district while the cards are out.
+  "overheard": [
+    { "id": "overheard.layoffs.queue", "key": "heard-layoffs-queue", "weight": 1.5,
+      "when": [ { "type": "arc", "arc": "arc.layoffs", "stages": ["cards", "meeting"], "here": "hood" } ] },
+  ],
+}

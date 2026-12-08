@@ -26,7 +26,7 @@
   "items": [
     // --- Jobs: the plant -------------------------------------------------------------
     {
-      "id": "dilemma.plant_layoffs", "category": "significant",
+      "id": "dilemma.plant_layoffs", "category": "significant", "arc_only": true,
       "title_key": "dilemma-plant-layoffs", "situation_key": "dilemma-plant-layoffs-situation",
       "roles": [
         { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.organiser"] } },
@@ -67,7 +67,7 @@
     },
     // --- Housing ----------------------------------------------------------------------
     {
-      "id": "dilemma.housing_squeeze", "category": "significant",
+      "id": "dilemma.housing_squeeze", "category": "significant", "arc_only": true,
       "title_key": "dilemma-housing-squeeze", "situation_key": "dilemma-housing-squeeze-situation",
       "roles": [
         { "id": "organiser", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.resident"] } },
@@ -97,7 +97,7 @@
     },
     // --- Rebuilding after a disaster ------------------------------------------------------
     {
-      "id": "dilemma.disaster_relief", "category": "significant",
+      "id": "dilemma.disaster_relief", "category": "significant", "arc_only": true,
       "title_key": "dilemma-disaster-relief", "situation_key": "dilemma-disaster-relief-situation",
       "roles": [
         { "id": "helper", "cast": { "type": "occupation", "occupations": ["occupation.clergy", "occupation.organiser", "occupation.shopkeeper", "occupation.nurse"] } },
@@ -112,9 +112,9 @@
             { "type": "opinion", "role": "helper", "delta": 10, "memory": "stood_with_me" },
             { "type": "approval", "neighborhood": "hood", "delta": 0.03 },
             { "type": "awareness", "delta": 0.03 } ] },
-        { "id": "defences", "label_key": "dilemma-disaster-relief-defences", "aftermath_key": "dilemma-disaster-relief-defences-after",
+        { "id": "fund", "label_key": "dilemma-disaster-relief-fund", "aftermath_key": "dilemma-disaster-relief-fund-after",
           "effects": [
-            { "type": "draft", "template": "family.flood_wall" },
+            { "type": "draft", "template": "family.rebuild" },
             { "type": "opinion", "role": "helper", "delta": 3 },
             { "type": "approval", "neighborhood": "hood", "delta": -0.01 },
             { "type": "record", "delta": 0.02 } ] },
@@ -125,36 +125,9 @@
             { "type": "health", "delta": 1 } ] },
       ],
     },
-    // --- Public services: the fiscal hole --------------------------------------------------
-    {
-      "id": "dilemma.fiscal_hole", "category": "significant",
-      "title_key": "dilemma-fiscal-hole", "situation_key": "dilemma-fiscal-hole-situation",
-      "roles": [
-        { "id": "mayor", "cast": { "type": "office" } },
-        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.teacher", "occupation.nurse"] } },
-      ],
-      "triggers": [ { "type": "crisis", "kind": "crisis.fiscal_hole", "min_severity": 0.05 }, { "type": "office", "role": "councillor" } ],
-      "deadline_days": 35, "cooldown_days": 365, "scene": "scene.fiscal_hole",
-      "options": [
-        { "id": "back_cuts", "label_key": "dilemma-fiscal-hole-cuts", "aftermath_key": "dilemma-fiscal-hole-cuts-after",
-          "effects": [
-            { "type": "opinion", "role": "mayor", "delta": 10, "memory": "stood_with_me" },
-            { "type": "standing", "delta": 3 },
-            { "type": "opinion", "role": "steward", "delta": -14, "memory": "stood_against_me" },
-            { "type": "approval", "scope": "town", "classes": [0], "delta": -0.015 } ] },
-        { "id": "back_tax", "label_key": "dilemma-fiscal-hole-tax", "aftermath_key": "dilemma-fiscal-hole-tax-after",
-          "effects": [
-            { "type": "draft", "template": "policy.property_tax", "params": { "points": 0.1 } },
-            { "type": "opinion", "role": "steward", "delta": 8, "memory": "stood_with_me" },
-            { "type": "opinion", "role": "mayor", "delta": 3 },
-            { "type": "approval", "scope": "town", "classes": [2], "delta": -0.02 } ] },
-        { "id": "refuse", "default": true, "label_key": "dilemma-fiscal-hole-refuse", "aftermath_key": "dilemma-fiscal-hole-refuse-after",
-          "effects": [
-            { "type": "opinion", "role": "mayor", "delta": -10, "memory": "ignored_me" },
-            { "type": "standing", "delta": -2 },
-            { "type": "approval", "delta": 0.005 } ] },
-      ],
-    },
+    // The fiscal hole's own choice (cuts, a rate rise, or neither) is the
+    // fiscal hole arc's (`arcs/fiscal_hole.jsonc`, STAGED_ARCS A6): the crisis
+    // is told there, once, with an ending.
     // --- Taxes ------------------------------------------------------------------------------
     {
       "id": "dilemma.tax_revolt", "category": "significant",

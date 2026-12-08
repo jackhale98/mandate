@@ -1,6 +1,176 @@
 {
   "openings": [
     {
+      "town": 11,
+      "town_name": "Caladale",
+      "town_class": "town",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
+      "args": {
+        "clock_day": "30",
+        "clock_month_key": "month-1",
+        "day": "1",
+        "founded": "1917",
+        "hall": "Queenswood",
+        "hood": "Green Quarter",
+        "industry_key": "industry-quarrying",
+        "jobs": "283",
+        "manager": "Vera Sotofield",
+        "month_key": "month-9",
+        "official": "Bram Okaforer",
+        "official_cast": "yes",
+        "place": "Caladale",
+        "plant_key": "plant-name-hood",
+        "product_key": "product-stone",
+        "stem": "Green Quarter",
+        "steward": "Senna Ibarra",
+        "town": "Caladale",
+        "union_share": "52",
+        "weeks": "17",
+        "works": "Green Quarter",
+        "works_key": "works-quarry",
+        "year": "2019"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 11,
+          "name": "Caladale",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 7,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
+      "paper": {
+        "id": 11,
+        "name_key": "outlet-local_paper",
+        "place": "The Caladale Chronicle",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1627,
+          "name": "Senna Ibarra",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1338,
+          "name": "Vera Sotofield",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "official",
+          "id": 1121,
+          "name": "Bram Okaforer",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.strike",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 193
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
+      "town": 21,
+      "town_name": "Brinmoor",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "0",
+        "chair": "Petra Birch",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1100",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Pia Cobb",
+        "hood": "Brinmoor",
+        "member": "Felix Harrow",
+        "member_cast": "yes",
+        "members": "3",
+        "month_key": "month-1",
+        "other": "Stratherwick",
+        "pitch": "Brinmoor",
+        "place": "Brinmoor",
+        "town": "Brinmoor",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 21,
+          "name": "Brinmoor",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 2,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
+      "paper": {
+        "id": 21,
+        "name_key": "outlet-local_paper",
+        "place": "The Brinmoor Courier",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "fan",
+          "id": 1683,
+          "name": "Pia Cobb",
+          "role_key": "occupation-park_keeper"
+        },
+        {
+          "role": "chair",
+          "id": 1446,
+          "name": "Petra Birch",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "member",
+          "id": 1169,
+          "name": "Felix Harrow",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.team",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 337
+      },
+      "picture_caption_key": "pitch-team-picture"
+    },
+    {
       "town": 24,
       "town_name": "Quarroport",
       "town_class": "town",
@@ -86,176 +256,6 @@
         "id": 188
       },
       "picture_caption_key": "pitch-zoning-picture"
-    },
-    {
-      "town": 9,
-      "town_name": "Correnport",
-      "town_class": "town",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "4",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "0",
-        "day": "1",
-        "debt": "0",
-        "hood": "Southside",
-        "laws": "3",
-        "member": "Dagny Beck",
-        "member_cast": "yes",
-        "members": "6",
-        "month_key": "month-1",
-        "place": "Correnport",
-        "proposer": "Bianca Ibarrafield",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Ida Barrowson",
-        "site": "Southside",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Correnport",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 9,
-          "name": "Correnport",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 3,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 9,
-        "name_key": "outlet-local_paper",
-        "place": "The Correnport Gazette",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1309,
-          "name": "Ida Barrowson",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "member",
-          "id": 953,
-          "name": "Dagny Beck",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 1110,
-          "name": "Bianca Ibarrafield",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 157
-      },
-      "picture_caption_key": "pitch-institution-picture"
-    },
-    {
-      "town": 21,
-      "town_name": "Brinmoor",
-      "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
-      "args": {
-        "backers": "0",
-        "chair": "Petra Birch",
-        "clock_day": "15",
-        "clock_month_key": "month-2",
-        "crowd": "1100",
-        "crowd_share": "3",
-        "day": "2",
-        "fan": "Pia Cobb",
-        "hood": "Brinmoor",
-        "member": "Felix Harrow",
-        "member_cast": "yes",
-        "members": "3",
-        "month_key": "month-1",
-        "other": "Stratherwick",
-        "pitch": "Brinmoor",
-        "place": "Brinmoor",
-        "town": "Brinmoor",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 21,
-          "name": "Brinmoor",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 2,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-team",
-      "standfirst_key": "pitch-team-standfirst",
-      "paper": {
-        "id": 21,
-        "name_key": "outlet-local_paper",
-        "place": "The Brinmoor Courier",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "fan",
-          "id": 1683,
-          "name": "Pia Cobb",
-          "role_key": "occupation-park_keeper"
-        },
-        {
-          "role": "chair",
-          "id": 1446,
-          "name": "Petra Birch",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "member",
-          "id": 1169,
-          "name": "Felix Harrow",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.team",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 337
-      },
-      "picture_caption_key": "pitch-team-picture"
     }
   ],
   "months_ahead": 0,

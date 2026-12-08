@@ -154,18 +154,45 @@ pub fn occupation(e: &Engine, who: CharacterId) -> String {
 /// A flood strikes the player's town at the next monthly hazard step (as
 /// the lab plants one: a held hazard past its longest deferral).
 pub fn plant_flood(e: &mut Engine, severity: f64) {
+    plant_hazard(e, HazardKind::Flood, severity);
+}
+
+/// A strike of `kind` on the player's town at the next monthly hazard step
+/// (as the lab plants one).
+pub fn plant_hazard(e: &mut Engine, kind: HazardKind, severity: f64) {
     let town = home(e).0;
     let max = e.content().director.chance.hazard_max_defer_days;
     e.setup(|st| {
         let drawn = mandate_core::SimDate(st.calendar.date.0.saturating_sub(max + 1));
         st.environment.deferred.push(DeferredHazard {
             municipality: town,
-            kind: HazardKind::Flood,
+            kind,
             severity,
             drawn,
             hold_event: None,
         });
     });
+}
+
+/// A fall in demand for the home town's own industry's sector (`factor` of
+/// it left, for `months`; the lab's sector shock): the jobs go, and the
+/// town's jobs crisis (`crisis.plant_closure`) with them. `false` if the
+/// town has no industry of its own.
+pub fn shed_jobs(e: &mut Engine, factor: f64, months: u16) -> bool {
+    let town = home(e);
+    let Some(sector) = e.state().politics.characters.towns[town.index()]
+        .industry
+        .clone()
+    else {
+        return false;
+    };
+    e.apply(Command::LabSectorShock {
+        municipality: town.0,
+        sector,
+        factor,
+        months,
+    })
+    .is_ok()
 }
 
 /// A fall in demand for the industry of the town's largest plant that can

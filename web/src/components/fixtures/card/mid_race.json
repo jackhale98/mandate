@@ -196,7 +196,8 @@
         "month": 6,
         "day": 2
       },
-      "under_way": false
+      "under_way": false,
+      "crisis": null
     },
     {
       "title": {
@@ -257,7 +258,8 @@
         "month": 8,
         "day": 4
       },
-      "under_way": false
+      "under_way": false,
+      "crisis": null
     },
     {
       "title": {
@@ -328,7 +330,8 @@
         "month": 9,
         "day": 7
       },
-      "under_way": false
+      "under_way": false,
+      "crisis": null
     },
     {
       "title": {
@@ -401,7 +404,8 @@
         "month": 9,
         "day": 20
       },
-      "under_way": true
+      "under_way": true,
+      "crisis": null
     }
   ],
   "impact": [],
@@ -479,6 +483,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.IGT5O.EUH",
-  "build": "0.1.0 · 0ba492f8"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.WK1ND.PIM",
+  "build": "0.1.0 · 550916b3"
 }
