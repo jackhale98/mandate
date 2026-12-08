@@ -37,7 +37,9 @@ The probe `cargo test -p mandate-worldgen --test broker_rest -- --ignored --noca
 | Who holds what, the same starting world played idle with these off | 20 of 3,562 posts held by someone else after four years (0–4 a world) |
 | Who holds what, generated and played with these off | 2,114 of 3,562 at the end, 1,866 at the start: NPC openings in the 20-year history move most of it |
 
-(See the bots' and the gates' figures in the report of this task; they are listed in the tuning queue.)
+`bots --seeds 16`, against the base (bec9a87): every enforced gate passes. Every engaged style's mean share falls 0.03–0.06 (mixed 0.727 → 0.686, explorer 0.725 → 0.686, legislator 0.700 → 0.652, corrupt 0.704 → 0.649): NPCs now lobby and favour the broker too. Win rates hold except proxy (0.69 → 0.38), directed (0.63 → 0.50) and canvass (0.50 → 0.38); idle wins 1 of 16 → 0. Report-only gates: `good_styles_vary` passes → fails (its clause a), `ladder_learned`, `knowledge_matters` and `skill_gap` fail as before. No gate newly made report-only. Both rows are in the tuning queue.
+
+WASM (`scripts/build-wasm.sh`): 10,015,718 bytes raw, 2,751,822 gzipped; +46,561 raw and +12,372 gzipped against the base. `scripts/wasm-parity.sh`: 19 cases equal.
 
 ## Tests
 
