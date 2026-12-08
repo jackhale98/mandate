@@ -251,8 +251,9 @@ fn the_ladder_warns_in_order_and_names_the_bills() {
 fn an_insolvent_town_is_taken_over_and_its_executive_removed() {
     // Seed 7 until audit fixes 4 and 7 (2026-12-02: the elections moved, and
     // its office is contested before the takeover); 3 until industries 2
-    // (2026-12-03: the worlds moved); 27 is the first after.
-    let mut e = strict_world(27);
+    // (2026-12-03: the worlds moved); 27 until the broker's NPC openings
+    // (2026-12-07) moved them again; 3 is the first after.
+    let mut e = strict_world(3);
     make_executive(&mut e);
     overspend(&mut e);
     // At the edge already, so the takeover comes before the post is next
@@ -322,7 +323,9 @@ fn a_careful_town_never_reaches_the_hole() {
 /// the failure is on their record: a disaster rivals pin on them.
 #[test]
 fn a_member_keeps_the_seat_and_the_blame() {
-    let mut e = strict_world(7);
+    // Seed 7 until the broker's NPC openings (2026-12-07) moved the worlds;
+    // 1 is the first after.
+    let mut e = strict_world(1);
     overspend(&mut e);
     // Deep in debt already, so the takeover comes within months (before
     // the member's own seat is up).

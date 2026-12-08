@@ -156,7 +156,13 @@ fn opinion_and_favours_live_on_relationship_edges() {
     let pol = &e.state().politics;
     assert_eq!(characters::favours_owed(pol, me, cc), 1);
     assert_eq!(characters::favour_balance(pol, cc, me), -1);
-    let f = &pol.characters.favours[0];
+    // The player's (NPCs owe brokers favours of their own, `favour-broker`).
+    let f = pol
+        .characters
+        .favours
+        .iter()
+        .find(|f| f.debtor == me && f.creditor == cc)
+        .unwrap();
     assert_eq!(f.context, "favour-bill");
     assert_eq!(f.subject, Some(Subject::Policy { id: bill }));
     // The trade created the edge the colleague did not have before.
