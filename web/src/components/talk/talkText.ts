@@ -10,7 +10,8 @@ export function oddsText(tr: Translator, odds: number): string {
 
 /** A subject's name: its own (a person, a neighbourhood, a named place), else its kind's or policy's name; with arguments, the key names it (the town centre). */
 export function aboutText(tr: Translator, label: string | null, labelKey: string | null, labelArgs?: Record<string, string> | null): string {
-  if (labelKey && labelArgs) return tr.t(labelKey, labelArgs);
+  // `event`: an argument named `*_key` is a key itself (a namesake's role, small notes 6).
+  if (labelKey && labelArgs) return tr.event(labelKey, labelArgs);
   if (label) return label;
   return labelKey ? tr.t(labelKey) : "";
 }

@@ -368,6 +368,91 @@ pub fn talk_location(engine: &Engine, id: CharacterId) -> Option<Location> {
         .filter(|loc| places::validate_move(st, *loc).is_ok())
 }
 
+/// Fluent key naming a person whose name another shares (small notes 6):
+/// `$name` and, telling them apart, their role (`$role_key`).
+pub const NAMESAKE_KEY: &str = "talk-about-namesake";
+/// As [`NAMESAKE_KEY`], by their neighbourhood (`$hood`) where the role
+/// does not tell them apart.
+pub const NAMESAKE_HOOD_KEY: &str = "talk-about-namesake-hood";
+
+/// The people the player could confuse by name: everyone they have heard
+/// of, the player, and the speaker, by full name.
+struct Namesakes {
+    by_name: BTreeMap<String, Vec<CharacterId>>,
+}
+
+impl Namesakes {
+    fn of(engine: &Engine, speaker: Option<CharacterId>) -> Self {
+        let st = engine.state();
+        let gate = Gate::of(engine);
+        let mut by_name: BTreeMap<String, Vec<CharacterId>> = BTreeMap::new();
+        let known = st.player.iter().flat_map(|pl| {
+            pl.knowledge.entries.keys().filter_map(|s| match s {
+                Subject::Person { person } if gate.person(*person) >= Level::Heard => Some(*person),
+                _ => None,
+            })
+        });
+        let mut ids: Vec<CharacterId> = known
+            .chain(characters::player_character(st))
+            .chain(speaker)
+            .collect();
+        ids.sort();
+        ids.dedup();
+        for id in ids {
+            if let Some(p) = characters::profile(&st.politics, &st.world, id) {
+                by_name.entry(p.full_name()).or_default().push(id);
+            }
+        }
+        Self { by_name }
+    }
+
+    /// How to name `person` so that nobody else here by that name is taken
+    /// for them: `None` when the name alone is enough.
+    fn label(
+        &self,
+        engine: &Engine,
+        person: CharacterId,
+    ) -> Option<(String, BTreeMap<String, String>)> {
+        let st = engine.state();
+        let p = characters::profile(&st.politics, &st.world, person)?;
+        let name = p.full_name();
+        let others: Vec<CharacterId> = self
+            .by_name
+            .get(&name)?
+            .iter()
+            .copied()
+            .filter(|o| *o != person)
+            .collect();
+        if others.is_empty() {
+            return None;
+        }
+        let role = crate::characters::label_role_key(engine, person);
+        if !role.is_empty()
+            && others
+                .iter()
+                .all(|o| crate::characters::label_role_key(engine, *o) != role)
+        {
+            let args = BTreeMap::from([("name".to_string(), name), ("role_key".to_string(), role)]);
+            return Some((NAMESAKE_KEY.to_string(), args));
+        }
+        let hood = st.world.neighborhoods.get(p.home as usize)?.name.clone();
+        let args = BTreeMap::from([("name".to_string(), name), ("hood".to_string(), hood)]);
+        Some((NAMESAKE_HOOD_KEY.to_string(), args))
+    }
+
+    /// Name every person among `choices` apart from their namesakes.
+    fn apply(&self, engine: &Engine, choices: &mut [AboutChoiceView]) {
+        for c in choices {
+            if let AboutRefDto::Person { person } = c.about
+                && let Some((key, args)) = self.label(engine, CharacterId(person))
+            {
+                c.label_key = Some(key);
+                c.label_args = Some(args);
+            }
+        }
+    }
+}
+
 /// The subjects the player knows of for each kind a topic can be about.
 fn choices(engine: &Engine, kinds: &[AboutKind]) -> Vec<AboutChoiceView> {
     let st = engine.state();
@@ -628,6 +713,8 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
         here: pl.location,
         cap: Level::Unknown,
     };
+    // Two people by one name are told apart wherever one is a subject.
+    let namesakes = Namesakes::of(engine, Some(id));
     let mut topics = Vec::new();
     for t in &content.talk_topics {
         // Who it is offered to does not depend on where they stand.
@@ -649,6 +736,7 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
         } else {
             choices(engine, &t.about)
         };
+        namesakes.apply(engine, &mut about);
         // Pairings that make no sense are never listed (by rule), and the
         // rest are ordered by what public facts say this person would know.
         about.retain(|c| !talk::expect::nonsense(&ctx, t, Some(&c.about.to_sim())));
@@ -952,6 +1040,14 @@ fn exchange_view_of(engine: &Engine, e: &Exchange) -> Option<ExchangeView> {
         .as_ref()
         .map(|a| about_label(engine, a))
         .unwrap_or((None, None));
+    // A namesake of the speaker or of someone else the player knows is named apart.
+    let namesake = match &e.about {
+        Some(AboutRef::Person { person }) if gate.person(*person) >= Level::Heard => {
+            Namesakes::of(engine, Some(e.speaker)).label(engine, *person)
+        }
+        _ => None,
+    };
+    let namesake_key = namesake.as_ref().map(|(k, _)| k.clone());
     let mut outcome_args: BTreeMap<String, String> = e.outcome_args.iter().cloned().collect_map();
     outcome_args.insert("name".into(), speaker.name.clone());
     let outcome_key = match (&e.outcome, e.repeat) {
@@ -970,10 +1066,14 @@ fn exchange_view_of(engine: &Engine, e: &Exchange) -> Option<ExchangeView> {
         topic_key,
         about_label_args: match &e.about {
             Some(AboutRef::Hood { hood }) => hood_centre_label(st, *hood).map(|(_, a)| a),
+            Some(AboutRef::Person { .. }) => namesake.map(|(_, a)| a),
             _ => None,
         },
         about_label,
-        about_label_key,
+        about_label_key: match &e.about {
+            Some(AboutRef::Person { .. }) if namesake_key.is_some() => namesake_key,
+            _ => about_label_key,
+        },
         parts: e
             .parts
             .iter()

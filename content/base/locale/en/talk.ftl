@@ -68,6 +68,10 @@ talk-body-senate = the Senate
 # Topics (buttons).
 talk-topic-open = What's on your mind?
 talk-topic-worries = What are people worried about?
+# Someone whose name another person shares (small notes 6): told apart by
+# their role, or by their neighbourhood where the role is the same.
+talk-about-namesake = { $name } ({ $role })
+talk-about-namesake-hood = { $name } (of { $hood })
 # The whole jurisdiction the conversation is in, as a subject (by tier).
 talk-whole-local = The whole town
 talk-whole-regional = The whole region

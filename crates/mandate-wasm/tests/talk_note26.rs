@@ -659,6 +659,7 @@ fn no_nonsense_pairing_is_offered() {
     let c = content();
     let mut seen = 0;
     let mut asked = 0;
+    let mut namesakes = 0;
     for seed in SEEDS {
         let e = game(seed, &c);
         let t = town(&e);
@@ -713,16 +714,44 @@ fn no_nonsense_pairing_is_offered() {
                     }
                     // Someone else who shares the speaker's name is a
                     // namesake, not the speaker (seed 11 has two Toma
-                    // Novaks since the broker merge): only the speaker's
-                    // own name on a subject that is not another person is
-                    // nonsense.
+                    // Novaks since the broker merge): named apart (small
+                    // notes 6), so no subject reads as the speaker's own
+                    // name.
                     let namesake = matches!(about, AboutRef::Person { person } if person != who);
-                    if !namesake {
+                    if namesake && ch.label == name {
+                        namesakes += 1;
+                        let args = ch.label_args.as_ref().expect("a namesake is named apart");
+                        assert!(
+                            matches!(
+                                ch.label_key.as_deref(),
+                                Some("talk-about-namesake" | "talk-about-namesake-hood")
+                            ),
+                            "seed {seed}: {name}'s namesake named by {:?}",
+                            ch.label_key
+                        );
+                        assert!(
+                            args.get("role_key").is_some_and(|r| !r.is_empty())
+                                || args.get("hood").is_some_and(|h| !h.is_empty()),
+                            "seed {seed}: {name}'s namesake told apart by nothing"
+                        );
+                    } else {
                         assert_ne!(
                             ch.label, name,
                             "seed {seed}: a subject with the speaker's own name"
                         );
                     }
+                }
+                // No two people in one list read alike.
+                let mut shown = std::collections::BTreeSet::new();
+                for ch in topic.about.iter().filter(|ch| ch.kind == "person") {
+                    let text = match (&ch.label_key, &ch.label_args) {
+                        (Some(k), Some(a)) => format!("{k}{a:?}"),
+                        _ => ch.label.clone(),
+                    };
+                    assert!(
+                        shown.insert(text.clone()),
+                        "seed {seed}: two subjects read {text}"
+                    );
                 }
                 // And the replies: asked on the first subjects of each
                 // kind, nobody is told about themselves.
@@ -756,8 +785,78 @@ fn no_nonsense_pairing_is_offered() {
     }
     assert!(
         seen > 1500 && asked > 200,
-        "{seen} pairings seen, {asked} asked"
+        "{seen} pairings seen, {asked} asked ({namesakes} namesakes)"
     );
+}
+
+/// Small notes 6: two people by one name are told apart wherever one is a
+/// talk subject, by role or, where that is the same, by home; anyone with a
+/// name of their own keeps it plain. Made by hand (the speaker renamed), so
+/// it does not wait on a world that happens to have namesakes.
+#[test]
+fn namesakes_are_told_apart() {
+    let c = content();
+    let mut e = game(31, &c);
+    let who = townsfolk(&e)
+        .into_iter()
+        .find(|p| meet(&mut copy(&e), *p))
+        .unwrap();
+    assert!(meet(&mut e, who));
+    relation(&mut e, who, 30.0, 0.6);
+    let subjects = |e: &Engine| -> Vec<AboutChoiceView> {
+        talk_view(e, TalkTargetDto::Person { person: who.0 }, false)
+            .unwrap()
+            .topics
+            .into_iter()
+            .flat_map(|t| t.about)
+            .filter(|ch| ch.kind == "person")
+            .collect()
+    };
+    let before = subjects(&e);
+    let first = before.first().expect("someone to ask about").clone();
+    assert!(
+        before.iter().all(|ch| ch.label_args.is_none()),
+        "nobody shares a name yet"
+    );
+    let AboutRefDto::Person { person: other } = first.about else {
+        unreachable!()
+    };
+    // The speaker takes the other's name.
+    let namesake =
+        characters::profile(&e.state().politics, &e.state().world, CharacterId(other)).unwrap();
+    e.setup(|st| {
+        let pol = &mut st.politics;
+        let politician = pol.characters.get(who).unwrap().politician;
+        if let Some(p) = politician.and_then(|p| pol.politicians.get_mut(p.index())) {
+            p.given = namesake.given.clone();
+            p.family = namesake.family.clone();
+        } else if let Some(n) = pol.characters.get_mut(who).unwrap().named.as_deref_mut() {
+            n.given = namesake.given.clone();
+            n.family = namesake.family.clone();
+        }
+    });
+    let speaker = characters::profile(&e.state().politics, &e.state().world, who).unwrap();
+    assert_eq!(speaker.full_name(), namesake.full_name());
+    let after = subjects(&e);
+    let named: Vec<&AboutChoiceView> = after.iter().filter(|ch| ch.about == first.about).collect();
+    assert!(!named.is_empty());
+    for ch in named {
+        assert_eq!(ch.label, namesake.full_name());
+        let args = ch
+            .label_args
+            .as_ref()
+            .expect("named apart from the speaker");
+        assert_eq!(args.get("name"), Some(&namesake.full_name()));
+        assert!(args.get("role_key").is_some_and(|r| !r.is_empty()) || args.get("hood").is_some());
+    }
+    // Everyone else keeps their name alone.
+    for ch in after.iter().filter(|ch| ch.about != first.about) {
+        assert!(
+            ch.label_args.is_none(),
+            "{} named apart for nothing",
+            ch.label
+        );
+    }
 }
 
 #[test]
