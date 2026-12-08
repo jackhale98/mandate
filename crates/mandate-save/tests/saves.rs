@@ -231,7 +231,14 @@ fn state_shape_matches_format_version() {
     // gained `recounts` (absent while none, as in this sample game) and
     // the requests `recount`, `scrutiny`, `petition` and `faction_shift`,
     // the event `recount`. Migration: `recounts` (nothing to carry).
-    const EXPECTED: (u16, &str) = (47, "0000000000000000");
+    // (The branch head left 0000000000000000 here; recorded with E5 below,
+    // whose sample game has no deed of the player's to report.)
+    // v47 -> v49 (v48 reserved for a change merging beside it): the press
+    // covers the player's work (E5). A story's source may be `work`; this
+    // sample game (idle) runs none, so its shape is the one it had.
+    // Migrations: `reserved_v48` (a stand-in) and `press_work` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (49, "f5c0c8a672524626");
     let c = content();
     let mut e = generate(
         &WorldConfig {

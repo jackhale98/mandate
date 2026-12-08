@@ -38,8 +38,15 @@ const endTurn = async (page: Page) => {
 
 /** Text a player must never be shown: a missing key, a raw key, an unfilled argument. */
 const RAW = /⟦|why-|ui-|event-|decided-|skip-item-|\{\s*\$/;
-/** A missing key only. */
-const MISSING = /⟦/;
+
+/** An arc's "A matter has opened …" in an open panel, photographed once (MANDATE_CAPTURE). */
+async function captureMatterOpened(page: Page, panel: Locator, name: string) {
+  const opened = panel.getByTestId("why-step").filter({ hasText: "A matter has opened" }).first();
+  if (!capture || (await opened.count()) === 0) return;
+  await opened.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${capture}/${name}.png` });
+}
 
 /** Nothing in `el` reaches past the viewport's width, and the page does not scroll sideways. */
 async function expectFits(page: Page, el: Locator) {
@@ -60,9 +67,9 @@ async function expectFits(page: Page, el: Locator) {
 
 /** Tap a row's "Why?" and read the panel: the first step is that event's own line.
  * `raw`: what the panel must not show (a story's chain may pass an arc's
- * "A matter has opened …", whose title argument nests a key too deep for
- * the translator's two passes: "the brook below the Mireenwick {$works}",
- * a known gap left as a follow-up; there only missing keys are checked). */
+ * "A matter has opened …", whose title names a plant whose name names its
+ * works: since E5 the line carries its first stage's facts and the
+ * translator renders keys to any depth, so it is held to `RAW` too). */
 async function openWhy(page: Page, row: Locator, first: RegExp | null, raw: RegExp = RAW) {
   const why = row.getByTestId("why-button");
   await why.evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -163,16 +170,18 @@ test("a story-so-far line and a storyline stage open Why?", async ({ page }, inf
   if (capture) await page.screenshot({ path: `${capture}/why-left-story-${info.project.name}.png` });
   // The line's own sentence heads the chain.
   const text = ((await entry.locator("span").first().innerText()) ?? "").trim();
-  const why = await openWhy(page, entry, new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), MISSING);
+  const why = await openWhy(page, entry, new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
   if (capture) await page.screenshot({ path: `${capture}/why-left-story-panel-${info.project.name}.png` });
+  await captureMatterOpened(page, why, `why-left-matter-opened-entry-${info.project.name}`);
   await page.keyboard.press("Escape");
   await expect(why).toHaveCount(0);
   await expect(story).toBeVisible();
   // A storyline's stage, where a story runs by now.
   const stage = story.getByTestId("story-stage").filter({ has: page.getByTestId("why-button") }).first();
   if ((await stage.count()) > 0) {
-    const w = await openWhy(page, stage, null, MISSING);
+    const w = await openWhy(page, stage, null);
     await expect(w.getByTestId("why-step").first().locator(".why-text")).not.toHaveText(RAW);
+    await captureMatterOpened(page, w, `why-left-matter-opened-stage-${info.project.name}`);
     await page.keyboard.press("Escape");
     await expect(w).toHaveCount(0);
   }

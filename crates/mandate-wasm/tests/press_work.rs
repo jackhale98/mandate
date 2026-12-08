@@ -111,11 +111,16 @@ fn an_arc_raised_names_what_its_first_stage_names() {
     let raised = st
         .events
         .iter()
-        .find(|x| matches!(&x.kind, EventKind::ArcRaised { template, .. } if template == "arc.water"))
+        .find(
+            |x| matches!(&x.kind, EventKind::ArcRaised { template, .. } if template == "arc.water"),
+        )
         .expect("the water was raised");
     let v = mandate_protocol::event_view(raised, &e);
     assert_eq!(v.text_key, "event-arc-raised");
-    assert_eq!(v.args.get("title_key").map(String::as_str), Some("arc-water"));
+    assert_eq!(
+        v.args.get("title_key").map(String::as_str),
+        Some("arc-water")
+    );
     assert!(v.args.contains_key("plant_key"), "{:?}", v.args);
     let missing = unrendered(&ph, &v.text_key, &v.args);
     assert!(missing.is_empty(), "{missing:?} with {:?}", v.args);

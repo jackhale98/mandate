@@ -85,7 +85,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// for (`ElectionState::recounts`, absent while none), the requests
 /// `recount`, `scrutiny`, `petition` and `faction_shift`, and the event
 /// `recount`.
-pub const SAVE_FORMAT_VERSION: u16 = 47;
+/// v48: reserved for a builder's change merging beside this one (the lead
+/// renumbers at merge).
+/// v49: the press covers the player's work (E5): a story's source may be
+/// `work` (`StorySource::Work`, with its `WorkKind`), which an older build
+/// cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 49;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -433,6 +438,13 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Arcs batch 5: recounts are new and optional; an older save has
         // none (the step names no version).
         (46, recounts),
+        // Stands in for the v47 → v48 step of the change that takes v48
+        // (merging beside this one): drop it at merge.
+        (47, reserved_v48),
+        // The press covers the player's work (E5): a story's source may be
+        // `work`; an older save has none. Renumber only this key if another
+        // bump merges first (the step names no version).
+        (48, press_work),
     ];
     let mut value = value;
     let mut v = from;
@@ -1344,6 +1356,18 @@ fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 
 /// v46 → v47 (arcs batch 5): nothing to carry; no recount was asked for.
 fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v47 → v48: a stand-in for the step of the change that takes v48 (it
+/// merges beside this one; the lead drops this at merge).
+fn reserved_v48(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v48 → v49 (E5, the press covers the player's work): nothing to carry;
+/// no story about the player's work ran before.
+fn press_work(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

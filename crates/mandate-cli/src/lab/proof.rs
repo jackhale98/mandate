@@ -273,23 +273,23 @@ fn digests(
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "eefacb6e022afad0", "6077803b771bf53c"), // 2604 events
-    (2026, "mixed", 96, "4f82ba81602dd489", "6ca1f08871b24183"), // 4334 events
+    (2026, "mixed", 96, "4f82ba81602dd489", "e873e47aeb044c75"), // 4334 events
     (7, "idle", 96, "0fa6bdda036c346d", "6b9b18546205c980"),    // 2731 events
-    (7, "corrupt", 96, "ad9870c749da45b7", "f9e36aaa60d60513"), // 4306 events
+    (7, "corrupt", 96, "ad9870c749da45b7", "731bd6e71c835179"), // 4306 events
     (31, "idle", 96, "1bc560a619133fcd", "2d858c5e20db586a"),   // 2922 events
     (
         31,
         "explorer_legislator",
         96,
-        "eb971d920f6a579c",
-        "819b60f517e28eec",
-    ), // 5183 events
+        "7f944dd9564c7c53",
+        "b898b3a5cec97fcf",
+    ), // 5209 events
     (
         2026,
         "mixed+prison",
         96,
         "98e80a021d7a5ec8",
-        "22104764c28fe4c2",
+        "708f298eb71b6ffd",
     ), // 3359 events
     (
         2026,
@@ -371,23 +371,23 @@ fn the_spine_changes_no_outcome() {
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "8a678862b0408dde", "7db1168359219360"), // 2411 events
-    (2026, "mixed", 96, "97c384f57a9b55fa", "cac365c71362cb55"), // 3963 events
+    (2026, "mixed", 96, "97c384f57a9b55fa", "73541fa0d6a7f8be"), // 3963 events
     (7, "idle", 96, "d945ac70655c4133", "03a2505c524087dc"),    // 2460 events
-    (7, "corrupt", 96, "be5c16212f3ce8c6", "9606e1f521f6f0e5"), // 3363 events
+    (7, "corrupt", 96, "be5c16212f3ce8c6", "c8af046418622c86"), // 3363 events
     (31, "idle", 96, "ae3e689008b65157", "68e57a49fe1489b8"),   // 2603 events
     (
         31,
         "explorer_legislator",
         96,
-        "2f269d400e8aecc0",
-        "6a9bc2f5236cadc8",
+        "bd2357ab6660f12c",
+        "e6e0f07b28edce9b",
     ), // 4918 events
     (
         2026,
         "mixed+prison",
         96,
         "87611bec34ef77a7",
-        "a28ca32b5fd0694a",
+        "137871409ca60be0",
     ), // 3122 events
     (
         2026,
