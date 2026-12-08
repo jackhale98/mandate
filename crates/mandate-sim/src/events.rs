@@ -309,6 +309,35 @@ pub enum EventKind {
         rumour: u32,
         politician: u32,
     },
+    /// A town's power broker changed hands (M6 note 27, DEC-096 §4):
+    /// `broker` and `was` are character ids.
+    BrokerChanged {
+        municipality: u32,
+        broker: u32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        was: Option<u32>,
+    },
+    /// A politician took an opening the power broker (a character id)
+    /// offers (DEC-030): `opening` is `lobby` (on `policy`), `favour`,
+    /// `oppose` or `expose` (`misfired`: the story fell apart).
+    BrokerDealt {
+        politician: u32,
+        broker: u32,
+        municipality: u32,
+        opening: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        policy: Option<u32>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        misfired: bool,
+    },
+    /// The power broker (a character id) put money behind `politician`,
+    /// the strongest opponent of `against` in a race (DEC-096 §3).
+    BrokerFundedRival {
+        broker: u32,
+        politician: u32,
+        against: u32,
+        municipality: u32,
+    },
     /// What the player did (DEC-097 §2): read by the asks system into the
     /// deed log; not news.
     PlayerDeed {

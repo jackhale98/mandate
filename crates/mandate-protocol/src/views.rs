@@ -162,6 +162,17 @@ fn pol_name(engine: &Engine, p: u32) -> String {
         .unwrap_or_default()
 }
 
+fn char_name(engine: &Engine, c: u32) -> String {
+    let st = engine.state();
+    mandate_sim::characters::profile(
+        &st.politics,
+        &st.world,
+        mandate_sim::characters::CharacterId(c),
+    )
+    .map(|p| p.full_name())
+    .unwrap_or_default()
+}
+
 fn snake_debug<T: std::fmt::Debug>(v: &T) -> String {
     let s = format!("{v:?}");
     let mut out = String::new();
@@ -881,6 +892,63 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
         EventKind::RumourCorrected { politician, .. } => {
             put("name", pol_name(engine, *politician));
             "event-rumour-corrected"
+        }
+        // The power broker (M6 note 27). A change of hands names them only
+        // to a player who knows who runs the town (DEC-091).
+        EventKind::BrokerChanged {
+            municipality,
+            broker,
+            was,
+        } => {
+            put("town", muni_name(engine, *municipality));
+            let known = mandate_sim::player::knowledge::knows(
+                engine.state(),
+                &mandate_sim::player::knowledge::Subject::Broker {
+                    town: mandate_sim::world::MunicipalityId(*municipality),
+                },
+            ) >= mandate_sim::player::knowledge::Level::Known;
+            if known {
+                put("broker", char_name(engine, *broker));
+                put("was", was.map(|w| char_name(engine, w)).unwrap_or_default());
+                "event-broker-changed"
+            } else {
+                "event-broker-changed-unknown"
+            }
+        }
+        EventKind::BrokerDealt {
+            politician,
+            broker,
+            municipality,
+            opening,
+            policy,
+            misfired,
+        } => {
+            put("name", pol_name(engine, *politician));
+            put("broker", char_name(engine, *broker));
+            if let Some(p) = policy {
+                put_policy(&mut put, engine, *p, *municipality);
+            } else {
+                put("town", muni_name(engine, *municipality));
+            }
+            match (opening.as_str(), misfired) {
+                ("lobby", _) => "event-broker-dealt-lobby",
+                ("favour", _) => "event-broker-dealt-favour",
+                ("oppose", _) => "event-broker-dealt-oppose",
+                (_, true) => "event-broker-dealt-expose-misfired",
+                _ => "event-broker-dealt-expose",
+            }
+        }
+        EventKind::BrokerFundedRival {
+            broker,
+            politician,
+            against,
+            municipality,
+        } => {
+            put("broker", char_name(engine, *broker));
+            put("name", pol_name(engine, *politician));
+            put("against", pol_name(engine, *against));
+            put("town", muni_name(engine, *municipality));
+            "event-broker-funded-rival"
         }
         // Asks and promises (DEC-097 §2); the full view is E7's `AskView`.
         EventKind::PlayerDeed { .. } => "event-player-deed",

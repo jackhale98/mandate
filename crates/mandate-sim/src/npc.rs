@@ -47,6 +47,10 @@ pub struct Inputs {
     pub best_family: Option<(crate::policy::families::FamilyInstanceId, Option<String>)>,
     /// (race index, candidate index) if campaigning.
     pub race: Option<(usize, usize)>,
+    /// The best opening with the town's power broker and its worth
+    /// (`actions::broker::npc_best`, M6 note 27).
+    pub broker_opening: f64,
+    pub broker: Option<crate::actions::broker::Opening>,
 }
 
 impl Inputs {
@@ -62,6 +66,7 @@ impl Inputs {
             AiInput::Agenda => self.agenda,
             AiInput::NoOwnBill => self.no_own_bill,
             AiInput::CouncilFree => self.council_free,
+            AiInput::BrokerOpening => self.broker_opening,
             AiInput::Constant => 1.0,
         }
     }
@@ -405,6 +410,17 @@ fn inputs_memo(
             }
         }
     }
+    // The power broker's openings, as the player has them (DEC-030).
+    if let Some((o, w)) = crate::actions::broker::npc_best(
+        state,
+        content,
+        id,
+        crate::world::Jurisdiction::town(MunicipalityId(m)),
+        &x,
+    ) {
+        x.broker = Some(o);
+        x.broker_opening = w;
+    }
     x
 }
 
@@ -642,6 +658,7 @@ fn feasible(a: AiAction, x: &Inputs) -> bool {
         AiAction::Advertise => false,
         AiAction::Lobby => x.focus_bill.is_some(),
         AiAction::ProposeBill => x.best_template.is_some() && x.no_own_bill > 0.5,
+        AiAction::Broker => x.broker.is_some(),
         AiAction::Fundraise | AiAction::Rest => true,
     }
 }
@@ -655,6 +672,8 @@ pub fn cost_key(a: AiAction) -> &'static str {
         AiAction::Fundraise => "fundraise",
         AiAction::Lobby => "lobby",
         AiAction::ProposeBill => "introduce",
+        // A conversation with the broker: lobbying work.
+        AiAction::Broker => "lobby",
         AiAction::Rest => "rest",
     }
 }
@@ -716,7 +735,7 @@ pub fn take_turn(state: &mut State, content: &ContentBundle, m: u32, full: bool)
                 AiAction::ProposeBill => g.introduce as f32,
                 AiAction::TownHall => g.town_hall as f32,
                 AiAction::Canvass => g.canvass as f32,
-                AiAction::Lobby => g.lobby as f32,
+                AiAction::Lobby | AiAction::Broker => g.lobby as f32,
                 _ => 0.0,
             };
             crate::politics::add_record(&mut state.politics, id, rec);
@@ -738,6 +757,11 @@ pub fn take_turn(state: &mut State, content: &ContentBundle, m: u32, full: bool)
                     );
                 }
                 AiAction::Lobby => x.bill_closeness *= content.npc.lobby_closeness_keep,
+                // One opening a turn.
+                AiAction::Broker => {
+                    x.broker = None;
+                    x.broker_opening = 0.0;
+                }
                 AiAction::Canvass | AiAction::TownHall => {
                     x.unknown *= content.npc.contact_unknown_keep
                 }
@@ -749,6 +773,14 @@ pub fn take_turn(state: &mut State, content: &ContentBundle, m: u32, full: bool)
         // take NPC turns every fourth turn, so their chance is scaled to match.
         tempt(state, content, id, if full { 1.0 } else { 4.0 });
     }
+    // The broker works against those they oppose (DEC-096 §3), on the same
+    // turns as the town's politicians.
+    crate::actions::broker::rumour_turn(
+        state,
+        content,
+        crate::world::Jurisdiction::town(MunicipalityId(m)),
+        if full { 1.0 } else { 4.0 },
+    );
 }
 
 /// An officeholder may take a bribe or a donor's quiet deal, by personality
@@ -1010,6 +1042,17 @@ fn act(
                 family: None,
                 estimate: None,
             });
+        }
+        AiAction::Broker => {
+            if let Some(o) = x.broker {
+                let at = state
+                    .politics
+                    .get(id)
+                    .map(|p| crate::world::Jurisdiction::town(MunicipalityId(p.municipality())));
+                if let Some(at) = at {
+                    crate::actions::broker::npc_take(state, content, id, at, o);
+                }
+            }
         }
         AiAction::Rest => {}
     }

@@ -127,7 +127,7 @@ pub(super) fn shady(
             .insert("amount".into(), (def.money as i64).to_string());
     }
     if let Some(r) = rival {
-        match crate::media::leak(state, r, hidden) {
+        match crate::media::leak(state, r, hidden, cause) {
             Some(crate::media::Leak::Exposed { .. }) => {
                 res.outcome_key = "outcome-leak-file-exposed".into();
             }

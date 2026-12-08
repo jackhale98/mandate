@@ -440,6 +440,41 @@ pub struct BrokerParams {
     pub cooldown_days: u32,
     /// Who an exposé is told to (occupation ids: the press).
     pub press_occupations: Vec<ContentKey>,
+    /// The broker's standing (DEC-096 §4; added to the score that names a
+    /// town's broker and to their influence, never below none): won when a
+    /// bill they leaned on goes their way or a candidate they backed wins,
+    /// lost when it does not; lost when they are exposed or opposed in the
+    /// open; × `standing_keep` each month.
+    pub standing_win: f64,
+    pub standing_loss: f64,
+    pub standing_exposed: f64,
+    pub standing_opposed: f64,
+    pub standing_keep: f64,
+    /// The broker in place keeps the role until someone's score beats
+    /// theirs by this much (so it changes hands, not flickers).
+    pub standing_hold: f64,
+    /// Open opposition (DEC-096 §3): the broker works against a politician
+    /// they regard (as for backing) at or below `oppose_regard`. In a race
+    /// they put `rival_money` a week behind that politician's strongest
+    /// opponent; in a turn, with chance `rumour_chance`, their press
+    /// contacts spread a rumour about them, the act `rumour_act` of
+    /// `media.npc_acts` (a hidden fact of the broker's, as a leak is the
+    /// player's).
+    pub oppose_regard: f64,
+    pub rival_money: f64,
+    pub rumour_chance: f64,
+    pub rumour_act: String,
+    /// NPC politicians take the openings (DEC-030): the AI input
+    /// `broker_opening` is the best opening's worth (0..1). Lobbying the
+    /// broker is worth its expected votes over `npc_votes_full`; a favour,
+    /// a candidate's want of the broker's backing; a stand (opposing,
+    /// exposing), how far they loathe the broker beyond `npc_stand_loathing`
+    /// (−opinion / 100). An NPC's approval in an opening is scandal valence:
+    /// `npc_valence_per_approval` × the change (with the opposite sign),
+    /// × the share of the classes it reaches.
+    pub npc_votes_full: f64,
+    pub npc_stand_loathing: f64,
+    pub npc_valence_per_approval: f64,
 }
 
 /// Characters, memory, relationships, and town character (DEC-031, DEC-077).

@@ -22,6 +22,13 @@
 //!
 //! [`preview`] is what the choice's label shows and exactly what [`chosen`]
 //! applies (opinion changes before the holder's personality scales them).
+//!
+//! **NPC politicians take the same openings (DEC-030):** [`preview_by`] is
+//! the one rule for any actor, and the NPC AI's `broker` action takes the
+//! opening [`npc_best`] names, through [`apply`]. An NPC's approval is
+//! abstracted as scandal valence (`npc_valence_per_approval`); each opening
+//! an NPC takes is a `BrokerDealt` fact the log and the town paper carry.
+//! A stand against the broker costs them standing (DEC-096 §4).
 //! Tier-generic (DEC-098): a broker per jurisdiction of the player's focus,
 //! from live state (`characters::town::broker_of`). The player's command
 //! writes the sway and favours it settles, as lobbying does; approval and
@@ -40,6 +47,7 @@ use crate::talk::hooks::{self, Choice, ChoiceCost, Done, Hook, Reply};
 use crate::world::{Area, Jurisdiction};
 use mandate_content::{Condition, ContentBundle};
 use mandate_core::Stream;
+use mandate_core::math::PortableFloat;
 
 /// The broker's hook (registered in `talk::hooks::HOOKS`).
 pub const HOOK: Hook = Hook {
@@ -120,6 +128,8 @@ pub fn known_brokers(state: &State) -> Vec<(Jurisdiction, CharacterId)> {
 /// What an opening will do: the label shows it, and the choice applies it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Preview {
+    /// Who takes it (the player's character, or an NPC politician's).
+    pub actor: CharacterId,
     pub broker: CharacterId,
     /// Lobbying: sway each member gains on the bill.
     pub sway: Vec<(PoliticianId, f64)>,
@@ -136,6 +146,9 @@ pub struct Preview {
     /// An exposé: the gaffe risk (rolled as shown), and what a gaffe does.
     pub risk: Option<f64>,
     pub gaffe_approval: f64,
+    /// The broker's standing (a stand against them; an exposé only when
+    /// it stands up).
+    pub standing: f64,
     /// Where it happens.
     pub at: Option<Jurisdiction>,
 }
@@ -162,12 +175,14 @@ fn members(state: &State, content: &ContentBundle, at: Jurisdiction) -> Vec<Poli
         .unwrap_or_default()
 }
 
-/// Whether the player stood against the broker (opposed or exposed them)
-/// within `cooldown_days`.
-fn stood_against_lately(state: &State, content: &ContentBundle, broker: CharacterId) -> bool {
-    let Some(me) = me(state) else {
-        return false;
-    };
+/// Whether `me` stood against the broker (opposed or exposed them) within
+/// `cooldown_days`.
+fn stood_against_lately(
+    state: &State,
+    content: &ContentBundle,
+    me: CharacterId,
+    broker: CharacterId,
+) -> bool {
     let today = state.calendar.date;
     let days = content.characters.broker.cooldown_days;
     state.politics.characters.get(broker).is_some_and(|c| {
@@ -177,7 +192,8 @@ fn stood_against_lately(state: &State, content: &ContentBundle, broker: Characte
     })
 }
 
-/// What an opening would do now, if it is open (`None`: it is not).
+/// What an opening would do now for the player, if it is open (`None`:
+/// it is not).
 pub fn preview(
     state: &State,
     content: &ContentBundle,
@@ -185,13 +201,25 @@ pub fn preview(
     broker: CharacterId,
     at: Jurisdiction,
 ) -> Option<Preview> {
-    let me = me(state)?;
+    preview_by(state, content, me(state)?, opening, broker, at)
+}
+
+/// What an opening would do now for `me` (any politician's character).
+pub fn preview_by(
+    state: &State,
+    content: &ContentBundle,
+    me: CharacterId,
+    opening: Opening,
+    broker: CharacterId,
+    at: Jurisdiction,
+) -> Option<Preview> {
     if broker == me {
         return None;
     }
     let k = &content.characters.broker;
     let (depend, resent) = town::depend_and_resent(content, &state.politics, broker);
     let mut p = Preview {
+        actor: me,
         broker,
         sway: Vec::new(),
         votes: 0.0,
@@ -201,6 +229,7 @@ pub fn preview(
         approval: Vec::new(),
         risk: None,
         gaffe_approval: 0.0,
+        standing: 0.0,
         at: Some(at),
     };
     let liking = |m: PoliticianId| {
@@ -260,9 +289,10 @@ pub fn preview(
                 let Some(x) = state.politics.get(id) else {
                     continue;
                 };
-                // The player votes for themselves; the sponsor's mind and a
-                // declared vote are made up.
+                // The player and the actor vote for themselves; the
+                // sponsor's mind and a declared vote are made up.
                 if x.is_player
+                    || x.character == me
                     || inst.sponsor == Some(id)
                     || state.politics.declared_votes.contains_key(&(id.0, policy))
                 {
@@ -292,16 +322,17 @@ pub fn preview(
             }
         }
         Opening::Oppose => {
-            if stood_against_lately(state, content, broker) {
+            if stood_against_lately(state, content, me, broker) {
                 return None;
             }
             p.opinions.push((broker, me, k.oppose_opinion));
+            p.standing = -k.standing_opposed;
             for m in members(state, content, at) {
                 let Some(x) = state.politics.get(m) else {
                     continue;
                 };
                 let like = liking(m);
-                if x.is_player || x.character == broker || like <= 0.0 {
+                if x.is_player || x.character == broker || x.character == me || like <= 0.0 {
                     continue;
                 }
                 p.opinions
@@ -315,18 +346,25 @@ pub fn preview(
             }
         }
         Opening::Expose => {
-            if stood_against_lately(state, content, broker) {
+            if stood_against_lately(state, content, me, broker) {
                 return None;
             }
-            p.risk = Some(super::press_gaffe_risk(state, content));
+            let oratory = state
+                .politics
+                .politicians
+                .iter()
+                .find(|x| x.character == me)
+                .map_or(0.5, |x| x.oratory as f64);
+            p.risk = Some(super::gaffe_risk(content, oratory));
             p.gaffe_approval = k.expose_gaffe_approval;
+            p.standing = -k.standing_exposed;
             // On success; the broker's own anger is applied either way.
             p.opinions.push((broker, me, k.expose_opinion));
             for m in members(state, content, at) {
                 let Some(x) = state.politics.get(m) else {
                     continue;
                 };
-                if x.is_player || x.character == broker {
+                if x.is_player || x.character == broker || x.character == me {
                     continue;
                 }
                 p.opinions
@@ -495,14 +533,25 @@ pub fn expose_misfires(state: &State, broker: CharacterId, risk: f64) -> bool {
         .chance(risk)
 }
 
-/// Apply a preview: sway and favours directly (the player's command, as
-/// lobbying does), opinions and approval through effect requests.
+/// Apply a preview: sway and favours directly (the actor's command, as
+/// lobbying does), opinions, approval and standing through effect
+/// requests. An NPC's approval is scandal valence on their own record, and
+/// what they did is a `BrokerDealt` fact (the player's is their command's
+/// outcome, and an exposé of theirs a statement the outlets cover).
 pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview, misfired: bool) {
-    let Some(me) = me(state) else {
-        return;
-    };
+    let me = p.actor;
+    let npc = state
+        .politics
+        .politicians
+        .iter()
+        .find(|x| x.character == me)
+        .filter(|x| !x.is_player)
+        .map(|x| x.id);
     let date = state.calendar.date;
-    let cause = Cause::Player(PlayerAct::Talk);
+    let cause = match npc {
+        Some(_) => Cause::Actor(me),
+        None => Cause::Player(PlayerAct::Talk),
+    };
     let mut reqs: Vec<Request> = Vec::new();
     let push = |reqs: &mut Vec<Request>, effect: Effect| reqs.push(Request { effect, cause });
     match o {
@@ -566,34 +615,72 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
             },
         );
     }
-    let scope = p.at.map(|at| Area::In { at });
-    if let Some(scope) = scope {
-        if o == Opening::Expose && misfired {
-            push(
-                &mut reqs,
-                Effect::Approval {
-                    scope,
-                    delta: p.gaffe_approval,
-                    classes: Vec::new(),
-                    communities: Vec::new(),
-                },
-            );
-        } else {
-            for (delta, classes) in &p.approval {
+    if p.standing != 0.0 && !misfired {
+        push(
+            &mut reqs,
+            Effect::BrokerStanding {
+                broker: p.broker,
+                delta: p.standing,
+            },
+        );
+    }
+    // Approval: by class for the player; an NPC's, abstracted.
+    let approval: Vec<(f64, Vec<u8>)> = if o == Opening::Expose && misfired {
+        vec![(p.gaffe_approval, Vec::new())]
+    } else {
+        p.approval.clone()
+    };
+    match (npc, p.at) {
+        (Some(id), _) => {
+            let k = content.characters.broker.npc_valence_per_approval;
+            let reach = |c: &Vec<u8>| {
+                if c.is_empty() {
+                    1.0
+                } else {
+                    c.len() as f64 / 3.0
+                }
+            };
+            let v: f64 = approval.iter().map(|(d, c)| -d * reach(c) * k).sum();
+            if let Some(x) = state.politics.get_mut(id) {
+                x.scandal = (x.scandal + v as f32).clamp(0.0, 1.0);
+            }
+        }
+        (None, Some(at)) => {
+            for (delta, classes) in approval {
                 push(
                     &mut reqs,
                     Effect::Approval {
-                        scope,
-                        delta: *delta,
-                        classes: classes.clone(),
+                        scope: Area::In { at },
+                        delta,
+                        classes,
                         communities: Vec::new(),
                     },
                 );
             }
         }
+        (None, None) => {}
     }
     crate::asks::effects::apply_now(state, content, reqs);
-    if o == Opening::Expose
+    if let Some(id) = npc {
+        let municipality =
+            p.at.and_then(|a| a.municipality())
+                .map_or(u32::MAX, |m| m.0);
+        state.events.record(
+            date,
+            crate::events::EventKind::BrokerDealt {
+                politician: id.0,
+                broker: p.broker.0,
+                municipality,
+                opening: o.word().into(),
+                policy: match o {
+                    Opening::Lobby { policy } => Some(policy),
+                    _ => None,
+                },
+                misfired,
+            },
+            cause,
+        );
+    } else if o == Opening::Expose
         && !misfired
         && let Some(pl) = state.player.as_ref().map(|p| p.politician)
     {
@@ -642,4 +729,220 @@ fn chosen(
         },
         args,
     }
+}
+
+// --- NPCs and the broker's own moves (DEC-030, DEC-096 §3) ----------------------------
+
+/// Keyed-RNG tags (DEC-041): an NPC's exposé, the broker's rumour.
+const KEY_NPC_EXPOSE: u64 = 0xB20C_E501;
+const KEY_RUMOUR: u64 = 0xB20C_E502;
+
+/// The opening an NPC politician would take with the broker of `at` now,
+/// and its worth (0..1, the AI input `broker_opening`), by the player's
+/// previews (DEC-030): lobbying the broker on the bill they most want
+/// passed (its expected votes over `npc_votes_full`; not when the broker
+/// would refuse them, as they refuse the player); a favour while they
+/// campaign without the broker's backing (worth more in a close race); a
+/// stand when they loathe the broker beyond `npc_stand_loathing` and
+/// nobody has stood against them within `cooldown_days` (an exposé when a
+/// paper covers the town and the odds favour it, else open opposition).
+/// The best worth wins.
+pub fn npc_best(
+    state: &State,
+    content: &ContentBundle,
+    actor: PoliticianId,
+    at: Jurisdiction,
+    x: &crate::npc::Inputs,
+) -> Option<(Opening, f64)> {
+    let k = &content.characters.broker;
+    let me = state.politics.get(actor)?.character;
+    let b = broker_of(&state.politics, &state.world, &state.population, at)?;
+    if b == me {
+        return None;
+    }
+    let mut best: Option<(Opening, f64)> = None;
+    let mut consider = |o: Opening, w: f64| {
+        let w = w.clamp(0.0, 1.0);
+        if w > 0.0 && best.is_none_or(|b| w > b.1) {
+            best = Some((o, w));
+        }
+    };
+    let open = |o: Opening| preview_by(state, content, me, o, b, at);
+    if let Some((bill, dir)) = x.focus_bill
+        && dir > 0.0
+        && characters::opinion(&state.politics, b, me) as f64 >= k.lobby_min_opinion
+        && let Some(p) = open(Opening::Lobby { policy: bill })
+    {
+        consider(Opening::Lobby { policy: bill }, p.votes / k.npc_votes_full);
+    }
+    if let Some((ri, ci)) = x.race {
+        let backed = state.politics.elections.races.get(ri).and_then(|r| {
+            crate::politics::elections::backed(
+                &state.politics,
+                &state.world,
+                &state.population,
+                content,
+                r,
+            )
+        });
+        if backed.is_none_or(|(_, i)| i != ci) && open(Opening::Favour).is_some() {
+            consider(Opening::Favour, 0.3 + 0.5 * x.race_closeness);
+        }
+    }
+    // A town has one fight with its broker at a time: no NPC stands while
+    // anyone's stand is within `cooldown_days` (the AI's choice of when,
+    // not a rule the player lacks).
+    let loathing = -(characters::opinion(&state.politics, me, b) as f64) / 100.0;
+    let fought = state.politics.characters.get(b).is_some_and(|c| {
+        c.memories.iter().any(|m| {
+            m.kind == MemoryKind::StoodAgainstMe
+                && m.date.days_until(state.calendar.date) < k.cooldown_days
+        })
+    });
+    if loathing > k.npc_stand_loathing && !fought {
+        let paper = state
+            .media
+            .outlets
+            .iter()
+            .any(|o| !o.social && o.scope.at() == at);
+        let expose = open(Opening::Expose).filter(|p| paper && p.risk.is_some_and(|r| r < 0.5));
+        if expose.is_some() {
+            consider(Opening::Expose, loathing);
+        } else if open(Opening::Oppose).is_some() {
+            consider(Opening::Oppose, loathing);
+        }
+    }
+    best
+}
+
+/// An NPC politician takes an opening (their AI's `broker` action): the
+/// preview as it stands now, an exposé's risk rolled by a keyed draw.
+/// Whether it was taken (a broker who refuses them takes nothing).
+pub fn npc_take(
+    state: &mut State,
+    content: &ContentBundle,
+    actor: PoliticianId,
+    at: Jurisdiction,
+    o: Opening,
+) -> bool {
+    let Some(me) = state.politics.get(actor).map(|p| p.character) else {
+        return false;
+    };
+    let Some(b) = broker_of(&state.politics, &state.world, &state.population, at) else {
+        return false;
+    };
+    if matches!(o, Opening::Lobby { .. })
+        && (characters::opinion(&state.politics, b, me) as f64)
+            < content.characters.broker.lobby_min_opinion
+    {
+        return false;
+    }
+    let Some(p) = preview_by(state, content, me, o, b, at) else {
+        return false;
+    };
+    let misfired = p.risk.is_some_and(|r| {
+        mandate_core::rng::keyed(
+            state.meta.seed,
+            Stream::Npc,
+            &[KEY_NPC_EXPOSE, state.calendar.date.0 as u64, actor.0 as u64],
+        )
+        .chance(r)
+    });
+    apply(state, content, o, &p, misfired);
+    true
+}
+
+/// The broker's open opposition in a turn (DEC-096 §3): with chance
+/// `rumour_chance` × `scale` (the turns a town's NPCs take, as for their
+/// temptation), the broker of `at` has their press contacts spread a
+/// rumour about the politician there they regard least, at or below
+/// `oppose_regard`, unless one about them is still spreading. The act is a
+/// hidden fact of the broker's (`rumour_act`; an organisation's leader is
+/// no politician, so theirs never comes out), and it goes the way a leak
+/// does (`media::leak`, one rule): a secret of the target's still unknown
+/// comes out, else a rumour spreads on social media.
+pub fn rumour_turn(state: &mut State, content: &ContentBundle, at: Jurisdiction, scale: f64) {
+    let k = &content.characters.broker;
+    if !state.media.active || k.rumour_chance <= 0.0 {
+        return;
+    }
+    let Some(b) = broker_of(&state.politics, &state.world, &state.population, at) else {
+        return;
+    };
+    let date = state.calendar.date;
+    if !mandate_core::rng::keyed(
+        state.meta.seed,
+        Stream::Npc,
+        &[KEY_RUMOUR, date.0 as u64, b.0 as u64],
+    )
+    .chance((k.rumour_chance * scale).pmin(1.0))
+    {
+        return;
+    }
+    let pol = &state.politics;
+    let Some(views) = crate::politics::elections::broker_views(pol, &state.world, b) else {
+        return;
+    };
+    let mut people = crate::politics::officials_at(pol, at);
+    for r in pol.elections.races.iter().filter(|r| r.seat.at() == at) {
+        for c in &r.candidates {
+            if !people.contains(&c.politician) {
+                people.push(c.politician);
+            }
+        }
+    }
+    let weeks = content.media.rumours.spread_weeks;
+    let target = people
+        .into_iter()
+        .filter(|p| pol.get(*p).is_some_and(|x| x.character != b))
+        .filter(|p| {
+            !state
+                .media
+                .rumours
+                .iter()
+                .any(|u| u.about == *p && u.corrected.is_none() && u.weeks < weeks)
+        })
+        .filter_map(|p| {
+            crate::politics::elections::regard(pol, content, &views, b, p).map(|r| (p, r))
+        })
+        .filter(|(_, r)| *r <= k.oppose_regard)
+        .min_by(|a, b| a.1.pcmp(&b.1).then(a.0.cmp(&b.0)));
+    let Some((target, _)) = target else {
+        return;
+    };
+    let Some(def) = content.media.npc_acts.get(&k.rumour_act).cloned() else {
+        return;
+    };
+    let cause = Cause::Actor(b);
+    let actors = state
+        .politics
+        .get(target)
+        .map(|p| crate::narrative::Actor::Person { id: p.character })
+        .into_iter()
+        .collect();
+    let leaker = state
+        .politics
+        .politicians
+        .iter()
+        .find(|p| p.character == b)
+        .map(|p| p.id);
+    let hidden = match leaker {
+        Some(id) => crate::media::hide(state, content, &def.hidden, id, actors, cause),
+        None => state.narrative.hide(crate::narrative::HiddenFact {
+            id: 0,
+            kind: def.hidden.kind.clone(),
+            date,
+            actors,
+            window: [date, date.add_days(36_500)],
+            discoverable_on: None,
+            surfaced: false,
+            subject: None,
+            severity: def.hidden.severity,
+            evidence: def.hidden.evidence as f32,
+            town: at.municipality().map(|m| m.0),
+            fate: None,
+            cause: Some(cause),
+        }),
+    };
+    crate::media::leak(state, target, hidden, cause);
 }

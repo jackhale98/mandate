@@ -216,7 +216,8 @@ pub fn apply_now(
             | Effect::Favour { .. }
             | Effect::Repay { .. }
             | Effect::CallIn { .. }
-            | Effect::Record { .. } => {
+            | Effect::Record { .. }
+            | Effect::BrokerStanding { .. } => {
                 crate::characters::apply_ask_effect(&mut state.politics, content, seed, date, &e);
             }
             Effect::Approval {

@@ -86,7 +86,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// for (`ElectionState::recounts`, absent while none), the requests
 /// `recount`, `scrutiny`, `petition` and `faction_shift`, and the event
 /// `recount`.
-pub const SAVE_FORMAT_VERSION: u16 = 47;
+/// v48: the power broker, the rest (M6 note 27): brokers' standing
+/// (`CharactersState::standing`, absent while none), the request
+/// `broker_standing`, and the events `broker_changed`, `broker_dealt` and
+/// `broker_funded_rival`.
+pub const SAVE_FORMAT_VERSION: u16 = 48;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -434,6 +438,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Arcs batch 5: recounts are new and optional; an older save has
         // none (the step names no version).
         (46, recounts),
+        // The broker, the rest: standing is new and optional (an older
+        // save's brokers have none; the step names no version).
+        (47, broker_standing),
     ];
     let mut value = value;
     let mut v = from;
@@ -1345,6 +1352,12 @@ fn why_left(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 
 /// v46 → v47 (arcs batch 5): nothing to carry; no recount was asked for.
 fn recounts(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v47 → v48 (the broker, M6 note 27): nothing to carry; brokers start
+/// with no standing.
+fn broker_standing(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

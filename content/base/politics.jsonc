@@ -178,13 +178,18 @@
           { "input": "council_free", "curve": { "type": "linear", "m": 1.0, "b": 0.0 } },
           { "input": "campaigning", "curve": { "type": "step", "x": 0.5, "lo": 1.0, "hi": 0.2 } },
         ] },
+        // An opening the power broker offers (M6 note 27): lobbying them,
+        // a favour, a stand against them.
+        { "action": "broker", "weight": 0.9, "considerations": [
+          { "input": "broker_opening", "curve": { "type": "logistic", "k": 10.0, "x0": 0.4 } },
+        ] },
         { "action": "rest", "weight": 0.12, "considerations": [
           { "input": "constant", "curve": { "type": "linear", "m": 0.0, "b": 1.0 } },
         ] },
       ],
       "profiles": [
         { "id": "ideologue", "mults": [ { "action": "propose_bill", "mult": 1.5 }, { "action": "lobby", "mult": 1.3 }, { "action": "advertise", "mult": 0.7 } ] },
-        { "id": "pragmatist", "mults": [ { "action": "lobby", "mult": 1.1 }, { "action": "fundraise", "mult": 1.2 } ] },
+        { "id": "pragmatist", "mults": [ { "action": "lobby", "mult": 1.1 }, { "action": "fundraise", "mult": 1.2 }, { "action": "broker", "mult": 1.2 } ] },
         { "id": "populist", "mults": [ { "action": "town_hall", "mult": 1.5 }, { "action": "canvass", "mult": 1.2 }, { "action": "propose_bill", "mult": 1.1 } ] },
       ],
     },

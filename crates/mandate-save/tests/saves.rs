@@ -231,7 +231,12 @@ fn state_shape_matches_format_version() {
     // gained `recounts` (absent while none, as in this sample game) and
     // the requests `recount`, `scrutiny`, `petition` and `faction_shift`,
     // the event `recount`. Migration: `recounts` (nothing to carry).
-    const EXPECTED: (u16, &str) = (47, "f5c0c8a672524626");
+    // v47 -> v48: the broker, the rest (M6 note 27). The characters gained
+    // `standing` (brokers' standing; absent while none), the request
+    // `broker_standing` and the events `broker_changed`, `broker_dealt` and
+    // `broker_funded_rival`. Migration: `broker_standing` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (48, "0000000000000000");
     let c = content();
     let mut e = generate(
         &WorldConfig {

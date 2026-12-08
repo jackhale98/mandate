@@ -78,6 +78,8 @@ pub enum AiAction {
     Fundraise,
     Lobby,
     ProposeBill,
+    /// Take an opening the power broker offers (M6 note 27, DEC-030).
+    Broker,
     Rest,
 }
 
@@ -105,6 +107,9 @@ pub enum AiInput {
     NoOwnBill,
     /// 1 when the council has few bills pending.
     CouncilFree,
+    /// Worth of the NPC's best opening with the power broker
+    /// (`characters.broker.npc_*`).
+    BrokerOpening,
     /// Always 1.
     Constant,
 }

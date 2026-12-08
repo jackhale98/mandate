@@ -12,6 +12,11 @@ pub fn press_gaffe_risk(state: &State, content: &ContentBundle) -> f64 {
         .and_then(|p| state.politics.get(p.politician))
         .map(|p| p.oratory as f64)
         .unwrap_or(0.5);
+    gaffe_risk(content, oratory)
+}
+
+/// The press's gaffe risk for anyone with this oratory (DEC-030: one rule).
+pub fn gaffe_risk(content: &ContentBundle, oratory: f64) -> f64 {
     let p = &content.actions.press;
     clamp(
         p.gaffe_base + p.gaffe_oratory * (1.0 - oratory),

@@ -126,6 +126,23 @@
       "expose_gaffe_approval": -0.015,
       "cooldown_days": 90,           // a stand against them is not offered again sooner
       "press_occupations": ["occupation.editor", "occupation.journalist"],
+      // Turnover (DEC-096 §4): standing adds to the score that names a
+      // town's broker and to their influence.
+      "standing_win": 0.1,          // a bill they leaned on went their way; a candidate they backed won
+      "standing_loss": 0.1,         // ... and the other way
+      "standing_exposed": 0.4,      // an exposé that stood up
+      "standing_opposed": 0.1,      // a stand against them in the open
+      "standing_keep": 0.92,        // a month
+      "standing_hold": 0.3,         // the broker in place keeps the role unless beaten by this
+      // Open opposition (DEC-096 §3) against anyone they regard this low.
+      "oppose_regard": -20.0,
+      "rival_money": 750,           // a week, to that politician's strongest opponent in a race
+      "rumour_chance": 0.08,        // a turn: their press contacts spread a rumour
+      "rumour_act": "leak_file",    // media.npc_acts: the hidden fact it leaves the broker
+      // NPC politicians take the openings (DEC-030).
+      "npc_votes_full": 1.5,        // expected votes that make lobbying the broker worth it all
+      "npc_stand_loathing": 0.4,    // −opinion/100 of the broker beyond which a stand appeals
+      "npc_valence_per_approval": 2.0, // an NPC's approval change, as scandal valence
     },
   },
 }

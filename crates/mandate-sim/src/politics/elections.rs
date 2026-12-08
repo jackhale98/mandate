@@ -1091,27 +1091,96 @@ pub fn backed(
     {
         return None;
     }
-    let views: Vec<f64> = crate::characters::profile(pol, world, broker)?
-        .values
-        .iter()
-        .map(|v| *v as f64)
-        .collect();
+    let views = broker_views(pol, world, broker)?;
     let mut best: Option<(usize, f64)> = None;
     for (i, c) in race.candidates.iter().enumerate() {
-        let Some(p) = pol.get(c.politician) else {
+        let Some(regard) = regard(pol, content, &views, broker, c.politician) else {
             continue;
         };
-        let opinion = pol
-            .characters
-            .edge(broker, p.character)
-            .map(|e| e.opinion as f64)
-            .unwrap_or(0.0);
-        let regard = opinion + k.back_values * super::alignment(&views, &p.attitudes);
         if regard >= k.back_min_opinion && best.is_none_or(|b| regard > b.1) {
             best = Some((i, regard));
         }
     }
     best.map(|(i, _)| (broker, i))
+}
+
+/// The broker's views (one per attitude).
+pub fn broker_views(
+    pol: &PoliticsState,
+    world: &World,
+    broker: crate::characters::CharacterId,
+) -> Option<Vec<f64>> {
+    Some(
+        crate::characters::profile(pol, world, broker)?
+            .values
+            .iter()
+            .map(|v| *v as f64)
+            .collect(),
+    )
+}
+
+/// How much a broker thinks of a politician: their opinion of them plus
+/// `characters.broker.back_values` × shared views (−1..1).
+pub fn regard(
+    pol: &PoliticsState,
+    content: &ContentBundle,
+    views: &[f64],
+    broker: crate::characters::CharacterId,
+    who: PoliticianId,
+) -> Option<f64> {
+    let p = pol.get(who)?;
+    let opinion = pol
+        .characters
+        .edge(broker, p.character)
+        .map(|e| e.opinion as f64)
+        .unwrap_or(0.0);
+    Some(opinion + content.characters.broker.back_values * super::alignment(views, &p.attitudes))
+}
+
+/// Whom the broker of race `ri`'s jurisdiction works against in it (DEC-096
+/// §3): the candidate they regard least, at or below `oppose_regard`; and
+/// whom they fund instead, that candidate's strongest opponent (by the
+/// polls, else the one they regard most). Nobody when the broker stands.
+/// (the broker, against, funded), as candidate indices.
+pub fn opposed(
+    pol: &PoliticsState,
+    world: &World,
+    pop: &PopulationState,
+    content: &ContentBundle,
+    ri: usize,
+) -> Option<(crate::characters::CharacterId, usize, usize)> {
+    let race = pol.elections.races.get(ri)?;
+    let broker = crate::characters::town::broker_of(pol, world, pop, race.seat.at())?;
+    let k = &content.characters.broker;
+    if race
+        .candidates
+        .iter()
+        .any(|c| pol.get(c.politician).map(|p| p.character) == Some(broker))
+    {
+        return None;
+    }
+    let views = broker_views(pol, world, broker)?;
+    let regards: Vec<f64> = race
+        .candidates
+        .iter()
+        .map(|c| regard(pol, content, &views, broker, c.politician).unwrap_or(0.0))
+        .collect();
+    let (against, low) = regards
+        .iter()
+        .enumerate()
+        .min_by(|a, b| a.1.pcmp(b.1).then(a.0.cmp(&b.0)))?;
+    if *low > k.oppose_regard {
+        return None;
+    }
+    let polls = poll_average(&pol.elections, ri);
+    let strength = |i: usize| match &polls {
+        Some(p) => p.get(i).copied().unwrap_or(0.0) as f64,
+        None => regards[i],
+    };
+    let funded = (0..race.candidates.len())
+        .filter(|i| *i != against)
+        .max_by(|a, b| strength(*a).pcmp(&strength(*b)).then(b.cmp(a)))?;
+    Some((broker, against, funded))
 }
 
 /// The broker's backing, weekly (M6 note 27): money for the candidate they
@@ -1154,19 +1223,98 @@ fn broker_backing(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             }
         }
         let who = c.politician;
-        if Some(who) == player {
-            out.effects.push(
-                crate::scheduler::Effect::PlayerTrack {
-                    standing: 0.0,
-                    viability: 0.0,
-                    money: k.back_money,
-                    legal_floor: None,
+        give(st, out, player, who, k.back_money, Cause::Actor(broker));
+    }
+    // Open opposition (DEC-096 §3): money behind the strongest opponent of
+    // whoever the broker works against, told once a campaign.
+    if k.rival_money <= 0.0 {
+        return;
+    }
+    let since = st
+        .elections
+        .races
+        .iter()
+        .map(|r| r.opened)
+        .min()
+        .unwrap_or(r.date);
+    let told: Vec<(u32, u32, u32)> = out
+        .events
+        .iter()
+        .rev()
+        .take_while(|e| e.date >= since)
+        .filter_map(|e| match e.kind {
+            EventKind::BrokerFundedRival {
+                broker,
+                politician,
+                against,
+                ..
+            } => Some((broker, politician, against)),
+            _ => None,
+        })
+        .collect();
+    for ri in 0..st.elections.races.len() {
+        let Some((broker, against, funded)) = opposed(st, r.world, pop, r.content, ri) else {
+            continue;
+        };
+        let race = &st.elections.races[ri];
+        let (against, funded) = (
+            race.candidates[against].politician,
+            race.candidates[funded].politician,
+        );
+        let at = race.seat.at();
+        let cause = Cause::Actor(broker);
+        if !told.contains(&(broker.0, funded.0, against.0)) {
+            out.events.record(
+                r.date,
+                EventKind::BrokerFundedRival {
+                    broker: broker.0,
+                    politician: funded.0,
+                    against: against.0,
+                    municipality: at.municipality().map_or(u32::MAX, |m| m.0),
                 },
-                Cause::Actor(broker),
+                cause,
             );
-        } else if let Some(p) = st.get_mut(who) {
-            p.funds += k.back_money;
+            // Funding is on the record: the one worked against knows.
+            if Some(against) != player
+                && let Some(h) = st.get(against).map(|p| p.character)
+            {
+                crate::characters::remember(
+                    st,
+                    r.content,
+                    r.date,
+                    h,
+                    broker,
+                    crate::characters::MemoryKind::StoodAgainstMe,
+                    None,
+                    Some(k.oppose_opinion),
+                );
+            }
         }
+        give(st, out, player, funded, k.rival_money, cause);
+    }
+}
+
+/// Campaign money from the broker: the player's through an effect request.
+fn give(
+    st: &mut PoliticsState,
+    out: &mut Outs<'_>,
+    player: Option<PoliticianId>,
+    who: PoliticianId,
+    money: f64,
+    cause: Cause,
+) {
+    if Some(who) == player {
+        out.effects.push(
+            crate::scheduler::Effect::PlayerTrack {
+                standing: 0.0,
+                viability: 0.0,
+                money,
+                legal_floor: None,
+            },
+            cause,
+        );
+    } else if let Some(p) = st.get_mut(who) {
+        p.funds += money;
     }
 }
 
@@ -1809,6 +1957,14 @@ const FACTORS: [&str; 7] = [
 ];
 
 fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    // Whom each race's broker backed: their standing rides on it (DEC-096 §4).
+    let backers: Vec<_> = st
+        .elections
+        .races
+        .iter()
+        .map(|race| backed(st, r.world, r.population(), r.content, race))
+        .collect();
+    let mut standing = Vec::new();
     let races = std::mem::take(&mut st.elections.races);
     let swing = st.elections.national_swing.clone();
     let player = r.player.map(|p| p.politician);
@@ -1822,6 +1978,17 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         order.sort_by(|a, b| votes[*b].pcmp(&votes[*a]));
         let Some(&w) = order.first() else { continue };
         let runner = order.get(1).copied();
+        if let Some(Some((b, ci))) = backers.get(ri) {
+            let k = &r.content.characters.broker;
+            standing.push((
+                *b,
+                if *ci == w {
+                    k.standing_win
+                } else {
+                    -k.standing_loss
+                },
+            ));
+        }
         // Factor decomposition of the winner's margin over the runner-up.
         // History (burn-in) results need no explanation screen: skip the cost.
         let explain = r.calendar.phase != crate::state::GamePhase::BurnIn;
@@ -2043,6 +2210,9 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         }
     }
     // Keep the last few cycles only.
+    for (b, delta) in standing {
+        crate::characters::town::add_standing(st, b, delta);
+    }
     st.elections.results.extend(results);
     let dates: Vec<SimDate> = {
         let mut d: Vec<SimDate> = st.elections.results.iter().map(|x| x.date).collect();

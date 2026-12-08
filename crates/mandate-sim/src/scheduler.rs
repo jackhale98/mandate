@@ -226,6 +226,11 @@ pub enum Effect {
         template: ContentKey,
         answer: Option<ContentKey>,
     },
+    /// A power broker's standing (politics applies; M6 note 27, DEC-096 §4).
+    BrokerStanding {
+        broker: crate::characters::CharacterId,
+        delta: f64,
+    },
     /// A politician's record of visible work (politics applies).
     Record {
         politician: crate::politics::PoliticianId,

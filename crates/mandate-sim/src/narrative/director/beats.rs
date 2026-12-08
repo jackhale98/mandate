@@ -315,6 +315,15 @@ pub(super) fn developments(
                 player_ran: false,
                 ..
             } if *municipality == m => 0.3,
+            // The power broker's moves and others' dealings with them (M6
+            // note 27).
+            EventKind::BrokerChanged { municipality, .. } if *municipality == m => 0.6,
+            EventKind::BrokerDealt { municipality, .. }
+            | EventKind::BrokerFundedRival { municipality, .. }
+                if *municipality == m =>
+            {
+                0.4
+            }
             _ => continue,
         };
         found.push((FactKind::TownEvent { event: e.id }, Vec::new(), news));
