@@ -245,7 +245,13 @@ pub fn monthly(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let wp = &r.content.policy_family_params.works;
     for i in 0..st.works.projects.len() {
         let before = st.works.projects[i].stage;
-        step(st, r, i, fin.funded_share(st.works.projects[i].policy.0), wp);
+        step(
+            st,
+            r,
+            i,
+            fin.funded_share(st.works.projects[i].policy.0),
+            wp,
+        );
         let w = &st.works.projects[i];
         // From approved to open, or to a contractor's failure, in one month:
         // building began first.
@@ -353,8 +359,7 @@ fn step(
             }
             if funded <= 0.0 {
                 w.unfunded_months = w.unfunded_months.saturating_add(1);
-                if w.stage == WorksStage::Building
-                    && w.unfunded_months >= wp.stall_unfunded_months
+                if w.stage == WorksStage::Building && w.unfunded_months >= wp.stall_unfunded_months
                 {
                     w.stage = WorksStage::Stalled {
                         since: today,

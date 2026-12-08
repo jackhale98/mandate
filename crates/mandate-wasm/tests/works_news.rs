@@ -11,9 +11,8 @@
 //! the policy families' tests do, so the works is built in its months.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use mandate_protocol::{
-    MARK_WORKS, WorksNewsView, pocket_view, town_state_view, why_view,
-};
+use mandate_protocol::{MARK_WORKS, WorksNewsView, pocket_view, town_state_view, why_view};
+use mandate_sim::actions::PlayerCommand;
 use mandate_sim::events::EventKind;
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{self, Level, Subject};
@@ -22,7 +21,6 @@ use mandate_sim::policy::works::{WorksNews, WorksStage};
 use mandate_sim::policy::{PolicyInstanceId, PolicyStatus};
 use mandate_sim::spine::{Cause, Thread};
 use mandate_sim::world::{Jurisdiction, PlaceKind};
-use mandate_sim::actions::PlayerCommand;
 use mandate_sim::{Command, Engine};
 use mandate_testkit::{self as kit, no_arcs, world};
 use std::collections::BTreeMap;
@@ -145,7 +143,13 @@ fn a_works_the_player_pushed_is_news_until_it_opens_and_see_it_finds_its_site() 
         fund(&mut e, bill);
         // No contractor fails it here (that stall is the other test's kind).
         e.setup(|s| {
-            for w in s.policy.works.projects.iter_mut().filter(|w| w.policy == bill) {
+            for w in s
+                .policy
+                .works
+                .projects
+                .iter_mut()
+                .filter(|w| w.policy == bill)
+            {
                 w.contractor_risk = 0.0;
             }
         });
@@ -196,7 +200,9 @@ fn a_works_the_player_pushed_is_news_until_it_opens_and_see_it_finds_its_site() 
         .state()
         .events
         .iter()
-        .filter(|x| mandate_sim::spine::thread(&x.kind, x.date).map(|t| t.0) == Some(Thread::Bill(bill.0)))
+        .filter(|x| {
+            mandate_sim::spine::thread(&x.kind, x.date).map(|t| t.0) == Some(Thread::Bill(bill.0))
+        })
         .map(|x| x.id.0)
         .collect();
     assert!(
@@ -323,7 +329,13 @@ fn a_stall_is_news_with_its_cause_and_only_in_the_players_patch() {
         .find(|m| *m != kit::home(&e))
         .unwrap();
     e.setup(|s| {
-        let w = s.policy.works.projects.iter_mut().find(|w| w.id == id).unwrap();
+        let w = s
+            .policy
+            .works
+            .projects
+            .iter_mut()
+            .find(|w| w.id == id)
+            .unwrap();
         w.at = Jurisdiction::town(other);
         s.policy.get_mut(bill).unwrap().sponsor = None;
     });

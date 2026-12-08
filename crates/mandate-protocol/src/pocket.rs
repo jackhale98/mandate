@@ -881,11 +881,8 @@ pub fn works_news(engine: &Engine) -> Vec<WorksNewsView> {
             },
         ));
     }
-    out.sort_by_key(|x| (std::cmp::Reverse(x.0), x.1));
-    out.into_iter()
-        .take(WORKS_NEWS_MAX)
-        .map(|x| x.2)
-        .collect()
+    out.stable_sort_by_key(|x| (std::cmp::Reverse(x.0), x.1));
+    out.into_iter().take(WORKS_NEWS_MAX).map(|x| x.2).collect()
 }
 
 // --- What comes next (the empty state) -----------------------------------------------------

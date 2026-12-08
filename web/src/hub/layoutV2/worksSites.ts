@@ -21,12 +21,14 @@
 //     land kept for building by fill rank (the town's own growth order),
 //     the building (or the park) rising in it; the yard beside it on open
 //     land.
-//   - basin (a reservoir): the nearest free rectangle of open ground (five
-//     by four cells, else smaller) to the place it serves (the farm's
+//   - basin (a reservoir): the nearest free rectangle of open, unpaved
+//     ground (five by four cells, else smaller; never on the square, a
+//     pavement or a path) to the place it serves (the farm's
 //     door), else to the neighbourhood's streets; its embankment ring runs
 //     round the middles of its edge cells, the yard beside it.
 //   - road: a straight strip of carriageway (one lane closed) on the
 //     neighbourhood's street nearest its streets' cell.
+// No works stands on the plan's furniture (stalls, benches, lamps, trees).
 // Where the plan has no such ground, `worksSite` gives null and the dress
 // shows the works' cue on its green spot (the engine's fallback).
 import type { WorksSite } from "../../../../tools/pixelkit/art/mandate/worksCompose";
@@ -76,7 +78,7 @@ const isWater = (plan: TownPlan, c: number) => {
 /** Ground a yard, a board or a wall may stand on. */
 const OPEN = new Set<number>([Terrain.Grass, Terrain.Park, Terrain.Path, Terrain.Yard, Terrain.Plaza, Terrain.Quay, Terrain.Sand, Terrain.Field, Terrain.Garden, Terrain.Dirt, Terrain.Reeds, Terrain.Pavement, Terrain.Embankment]);
 
-/** The plan's cells as the works read them: plot footprints, connectors, water. */
+/** The plan's cells as the works read them: plot footprints, connectors, furniture, water. */
 interface Ground {
   plan: TownPlan;
   /** 1: a plot's footprint (built or not), a connector or its margin, a street end, a blocked cell. */
@@ -104,6 +106,8 @@ function groundOf(plan: TownPlan): Ground {
   for (const k of plan.connectors) mark(k.x - 1, k.y - 1, k.w + 2, k.h + 2);
   for (const e of plan.streetEnds) mark(e.x, e.y, e.w, e.h);
   for (let c = 0; c < W * H; c++) if (plan.blocked[c]) hard[c] = 1;
+  // The plan's furniture (a square's stalls and benches, lamps, trees): a works never stands on it.
+  for (const p of plan.props) if (p.x >= 0 && p.y >= 0 && p.x < W && p.y < H) hard[p.y * W + p.x] = 1;
   const g = { plan, hard, plotAt };
   grounds.set(plan, g);
   return g;
@@ -292,13 +296,17 @@ const BASINS: readonly (readonly [number, number])[] = [
   [4, 3],
 ];
 const BASIN_REACH = 10;
+/** Paved ground a basin is never dug in (a square, its pavements, paths): it takes green or bare land. */
+const PAVED = new Set<number>([Terrain.Plaza, Terrain.Pavement, Terrain.Path, Terrain.Quay]);
 
 function basinSite(plan: TownPlan, district: number, place: number | null, used: ReadonlySet<number>): PlacedWorks | null {
   const W = plan.width;
   const g = groundOf(plan);
   const near = anchorOf(plan, district, place);
   if (!near.length) return null;
-  const basin = yardNear(g, used, near, BASINS, BASIN_REACH);
+  const paved = new Set(used);
+  for (let c = 0; c < W * plan.height; c++) if (PAVED.has(plan.terrain[c] as number)) paved.add(c);
+  const basin = yardNear(g, paved, near, BASINS, BASIN_REACH);
   if (!basin) return null;
   const basinCells = cellsOf(W, basin);
   const taken = new Set([...used, ...basinCells]);

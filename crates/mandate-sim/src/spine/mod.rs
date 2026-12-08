@@ -631,8 +631,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ArcExchange { .. }
         | K::Fault { .. }
         | K::Works {
-            stage: crate::policy::works::WorksNews::Began
-                | crate::policy::works::WorksNews::Resumed,
+            stage: crate::policy::works::WorksNews::Began | crate::policy::works::WorksNews::Resumed,
             ..
         }
         | K::CaseDeveloped { .. } => Salience::Routine,

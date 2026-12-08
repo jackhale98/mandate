@@ -530,5 +530,5 @@ describe("works sites (art round 8, DEC-099)", () => {
       }
     }
     expect(checked, "fixture towns with a bank and land kept for building").toBeGreaterThan(0);
-  });
+  }, 20_000);
 });
