@@ -288,6 +288,15 @@ export interface TownMap {
   works?: TownWorks[];
   /** Every law's mark on the town, by neighbourhood, as the engine reports it (the overview map and its text read these; absent: none). */
   laws?: TownLawNote[];
+  /** Every disaster's mark on the town, by neighbourhood (the overview map and its text read these; absent: none). */
+  disasters?: TownDisasterNote[];
+}
+
+/** A disaster's mark on a neighbourhood, for the overview map: `sinkhole` (the hole behind its cordon), `sinkhole_works`, a hazard's damage to homes (`flood`, `storm`, `wildfire`, `earthquake`, `subsidence`), or `away` (people out of their homes). */
+export interface TownDisasterNote {
+  /** Engine neighbourhood id. */
+  hood: number;
+  kind: string;
 }
 
 /** A works site (DEC-099): what the engine says of it, and where the dress laid it on the plan (cells). */

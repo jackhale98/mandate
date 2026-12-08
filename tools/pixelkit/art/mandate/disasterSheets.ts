@@ -11,7 +11,7 @@ import path from "node:path";
 import { hexToRgb } from "../../src/core/color";
 import { blank, blit, type Indexed } from "../../src/core/image";
 import { encodePng, type Rgba } from "../../src/node/png";
-import { FLOOD_CUES, LAW_CUES, SINKHOLE_CUES } from "./faultCues";
+import { FIRE_CUES, FLOOD_CUES, LAW_CUES, SINKHOLE_CUES, STORM_CUES } from "./faultCues";
 import { buildPack } from "./pack";
 import { groundTile } from "./tiles";
 import { worksLegend } from "./worksParts";
@@ -59,7 +59,7 @@ const scenes = laws
   ? LAW_CUES.map((c) => (ON_GREEN.has(c) ? scene(["pavement", "grass", "grass", "grass", "pavement"], `cue_${c}`, 2) : scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)))
   : [
   ...SINKHOLE_CUES.map((c) => scene(["pavement", "road", "road", "road", "pavement"], `cue_${c}`, 2)),
-  ...FLOOD_CUES.map((c) => scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)),
+  ...[...FLOOD_CUES, ...STORM_CUES, ...FIRE_CUES].map((c) => scene(["wall", "pavement", "pavement", "road", "road"], `cue_${c}`, 1)),
     ];
 const W = scenes[0]?.img.w ?? 0;
 const H = scenes[0]?.img.h ?? 0;

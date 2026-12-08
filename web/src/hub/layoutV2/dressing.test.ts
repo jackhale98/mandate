@@ -8,10 +8,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FAULT_CUES, FLOOD_CUES, LAW_CUES as ART_LAW_CUES, SINKHOLE_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
+import { FAULT_CUES, FIRE_CUES, FLOOD_CUES, LAW_CUES as ART_LAW_CUES, SINKHOLE_CUES, STORM_CUES } from "../../../../tools/pixelkit/art/mandate/faultCues";
 import { townSeed, Terrain } from "../townLayout";
 import { checkTownV2 } from "./check";
-import { cueProp, DRAWN_CUES, dressDisasters, dressFaults, dressLawMarks, faultCell, FLOOD_MARKS, LAW_CUES, spotCells, SPOTS, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
+import { cueProp, DRAWN_CUES, dressDisasters, dressFaults, dressLawMarks, faultCell, FIRE_MARKS, FLOOD_MARKS, LAW_CUES, STORM_MARKS, spotCells, SPOTS, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
 import { GEO_FIXTURES, type GeoFixture } from "./fixtures";
 import { dressHash, dressTown, layoutTownV2, type TownState } from "./index";
 import { parseJsonc } from "./jsonc";
@@ -144,8 +144,10 @@ const marksOf = (props: readonly { kind: string; x: number; y: number; damage?: 
 
 describe("disasters in the street: the registry", () => {
   it("draws every disaster cue, listed with the faults' (the art kit's list)", () => {
-    for (const cue of [...SINKHOLE_CUES, ...FLOOD_CUES]) expect(DRAWN_CUES).toContain(cue);
+    for (const cue of [...SINKHOLE_CUES, ...FLOOD_CUES, ...STORM_CUES, ...FIRE_CUES]) expect(DRAWN_CUES).toContain(cue);
     expect([...FLOOD_MARKS].sort()).toEqual([...FLOOD_CUES].sort());
+    for (const cue of STORM_CUES) expect(STORM_MARKS).toContain(cue);
+    for (const cue of FIRE_CUES) expect(FIRE_MARKS).toContain(cue);
     expect(cueProp("sinkhole_works", "open")).toBe("cue_sinkhole_works");
   });
 
@@ -174,6 +176,7 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
       const W = plan.width;
       let id = 1;
       const every: DressFault[] = plan.districts.flatMap((d) => KINDS.flatMap((k) => Array.from({ length: k.spot.slots }, (_, slot) => fault(id++, d.id, k, slot, "open", k.cue.open))));
+      let blockedSomewhere = false;
       for (const d of plan.districts) {
         const faultCells = new Set(KINDS.flatMap((k) => spotCells(plan, d.index, k.spot.kind, k.spot.slots)));
         // The hole: one fixed cell on the district's road, no fault's, the same cue there through the story.
@@ -189,9 +192,9 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
           expect(plan.district[c]).toBe(d.index);
           expect(faultCells.has(c), `${d.name}: the hole on a fault's spot`).toBe(false);
           expect([Terrain.Road, Terrain.Dirt, Terrain.Field]).toContain(plan.terrain[c]);
-          // The ground and the walking are as planned: a cue never blocks.
+          // The ground and the walking are as planned, but for the open hole's own cell (its cordon, below).
           expect(map.terrain).toEqual(dressTown(plan, { ...base, disasters: [{ ...hole(d.id, cue), away: 0 }] }).terrain);
-          expect(map.solid).toEqual(plain.solid);
+          expect(map.solid.filter((s, i) => s !== plain.solid[i] && i !== c).length).toBe(0);
           cells.add(c);
         }
         expect(cells.size, `${d.name}: the hole never moves`).toBe(1);
@@ -200,6 +203,14 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
         const busyCells = busy.props.filter((p) => p.fault !== undefined || p.scar !== undefined).map((p) => p.y * W + p.x);
         expect(new Set(busyCells).size).toBe(busyCells.length);
         expect(busyCells).toContain([...cells][0]);
+        // The open hole's cordon blocks walking where there is a way round (the town stays whole); once worked on, it does not.
+        const holeCell = [...cells][0] as number;
+        const cordoned = dressTown(plan, { ...base, disasters: [hole(d.id, "sinkhole_open")] });
+        if (cordoned.solid[holeCell]) {
+          blockedSomewhere = true;
+          expect(checkTownV2(cordoned, plan, f.input), `${d.name}: the cordon cuts the town`).toEqual([]);
+        }
+        expect(dressTown(plan, { ...base, disasters: [hole(d.id, "sinkhole_works")] }).solid[holeCell]).toBe(plain.solid[holeCell]);
         // A condemned street: the homes about the hole stand boarded; open, none for it.
         const condemned = dressTown(plan, { ...base, disasters: [{ ...hole(d.id, "sinkhole_open", true), away: 0 }] });
         const open = dressTown(plan, { ...base, disasters: [{ ...hole(d.id, "sinkhole_open"), away: 0 }] });
@@ -229,6 +240,17 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
           expect(FLOOD_CUES.map((x) => `cue_${x}`)).toContain(kind);
         }
         expect(new Set(h.map((x) => x[0])).size).toBe(h.length);
+        // A storm's and a fire's marks are their own (slates and a tarp; soot and a fence), on the same doorsteps.
+        for (const [hazard, own] of [
+          ["storm", STORM_CUES],
+          ["wildfire", FIRE_CUES],
+        ] as const) {
+          const m = marksOf(dressTown(plan, { ...base, faults: every, disasters: [{ ...flood(d.id, 300), damage: { hazard, pm: 300 } }] }).props, W);
+          expect(m.map((x) => x[0])).toEqual(h.map((x) => x[0]));
+          expect(m[0]?.[1]).toBe(`cue_${own[0]}`);
+          if (m.length >= 3) expect(m.map((x) => x[1])).toContain(`cue_${own[1]}`);
+          for (const [, kind] of m) expect(kind.startsWith("cue_flood_sandbags") || kind.startsWith("cue_flood_tidemark")).toBe(false);
+        }
         // Deterministic.
         expect(dressHash(dressTown(plan, { ...base, faults: every, disasters: [flood(d.id, 300)] }))).toBe(dressHash(heavy));
         // People away: homes boarded, more for more away, none once they are back.
@@ -243,6 +265,10 @@ describe.each(SEEDS.slice(0, 3))("disasters in the street: seed %s", (seed) => {
       // Every district's disaster at once: still a valid town (T2).
       const all = dressTown(plan, { ...base, faults: every, disasters: plan.districts.map((d, i) => (i % 2 ? flood(d.id, 300, 500) : hole(d.id, "sinkhole_works"))) });
       expect(checkTownV2(all, plan, f.input)).toEqual([]);
+      // Every district's hole open at once: still whole; and some cordon blocks walking.
+      const open = dressTown(plan, { ...base, faults: every, disasters: plan.districts.map((d) => hole(d.id, "sinkhole_open")) });
+      expect(checkTownV2(open, plan, f.input)).toEqual([]);
+      expect(blockedSomewhere, "an open hole's cordon blocks walking somewhere in town").toBe(true);
       // A map with no disaster hashes as before.
       expect(dressHash(dressTown(plan, { ...base, disasters: [] }))).toBe(dressHash(plain));
     });

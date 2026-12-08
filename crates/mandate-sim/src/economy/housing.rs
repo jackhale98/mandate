@@ -336,6 +336,25 @@ impl Rules {
     }
 }
 
+/// The month's rise in rent the market asks at a vacancy gap (target less
+/// vacancy) and inflation.
+fn rent_growth(gap: f64, inflation: f64, e: &EconomyParams) -> f64 {
+    gap * e.housing.rent_response + inflation / 12.0
+}
+
+/// A cap of `cap` a year holds a month's rise of `growth`.
+fn binds(growth: f64, cap: f64) -> bool {
+    growth > cap / 12.0
+}
+
+/// Whether a rent cap of `cap` a year holds the town's rent now: the rise
+/// the market asks at the town's vacancy (as of its last month) is more
+/// than the cap allows (the rule `step` applies; the laws in the street
+/// show a cap's notices only while it binds).
+pub fn rent_cap_binds(h: &Housing, inflation: f64, e: &EconomyParams, cap: f64) -> bool {
+    binds(rent_growth(e.target_vacancy - h.vacancy, inflation, e), cap)
+}
+
 pub fn step(
     h: &mut Housing,
     policy_rate: f64,
@@ -366,8 +385,8 @@ pub fn step(
     let gap = e.target_vacancy - h.vacancy;
     // Rent clears vacancy, unless a cap holds it (excess demand then shows
     // as a shortage: households form at the capped rent).
-    let growth = gap * p.rent_response + inflation / 12.0;
-    let capped = rules.rent_cap.is_some_and(|c| growth > c / 12.0);
+    let growth = rent_growth(gap, inflation, e);
+    let capped = rules.rent_cap.is_some_and(|c| binds(growth, c));
     h.rent *= 1.0
         + match rules.rent_cap {
             Some(c) if capped => c / 12.0,

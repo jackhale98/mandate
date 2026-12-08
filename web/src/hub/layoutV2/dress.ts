@@ -33,7 +33,7 @@
 // protections and disasters.
 import type { MunicipalityView } from "../../engine/protocol/MunicipalityView";
 import type { TownLocation } from "../townInput";
-import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDistrict, type TownMap } from "../townLayout";
+import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDisasterNote, type TownDistrict, type TownMap } from "../townLayout";
 import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
 import { lawNotes, placeCues, placeDisasters, placeLawMarks, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
@@ -194,6 +194,8 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   }
   // Viaducts carry the railway, not walkers.
   for (const k of plan.connectors) if (k.kind === "viaduct") for (let y = k.y; y < k.y + k.h; y++) for (let x = k.x; x < k.x + k.w; x++) if (terrain[y * W + x] === Terrain.Rail) solid[y * W + x] = 1;
+  // An open sinkhole's cordon blocks walking (walkers go round it), where the ground about it leaves a way round.
+  for (const p of disasters?.props ?? []) if (p.kind === "cue_sinkhole_open") cordon(solid, W, H, p.y * W + p.x);
 
   const districts: TownDistrict[] = plan.districts.map((d) => ({
     index: d.index,
@@ -242,9 +244,53 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   // Works the kit draws in full (DEC-099), and every law's mark for the overview map and its text.
   if (laws?.works.length) map.works = laws.works;
   if (state.laws?.length) map.laws = lawNotes(state.laws);
+  if (state.disasters?.length) map.disasters = disasterNotes(state.disasters);
   const core = plan.districts.find((d) => d.kind === "core") ?? plan.districts[0];
   map.start = locationCell(map, state.location) ?? core?.street ?? plan.square.y * W + plan.square.x;
   return map;
+}
+
+/** How far round a cordon a way round is looked for, tiles. */
+const CORDON_REACH = 6;
+
+/**
+ * Block a cordoned cell (an open sinkhole), but only where the open ground about it still joins up without it: its
+ * open neighbours must reach each other within `CORDON_REACH` tiles. A hole on a lane that is the only way through
+ * stays crossable rather than cut the town in two. Deterministic: a function of the plan and the hole's cell.
+ */
+export function cordon(solid: Uint8Array, W: number, H: number, cell: number): boolean {
+  const cx = cell % W;
+  const cy = Math.floor(cell / W);
+  if (solid[cell]) return false;
+  const near = (c: number) => Math.abs((c % W) - cx) <= CORDON_REACH && Math.abs(Math.floor(c / W) - cy) <= CORDON_REACH;
+  const step = (c: number) =>
+    [c % W > 0 ? c - 1 : -1, c % W < W - 1 ? c + 1 : -1, c >= W ? c - W : -1, c < (H - 1) * W ? c + W : -1].filter((n) => n >= 0 && n !== cell && !solid[n] && near(n));
+  const open = step(cell);
+  if (open.length === 0) return false;
+  const seen = new Set<number>([open[0] as number]);
+  const queue = [open[0] as number];
+  while (queue.length) {
+    for (const n of step(queue.shift() as number)) {
+      if (seen.has(n)) continue;
+      seen.add(n);
+      queue.push(n);
+    }
+  }
+  if (!open.every((n) => seen.has(n))) return false;
+  solid[cell] = 1;
+  return true;
+}
+
+/** The disasters' marks for the overview map and its text: a sinkhole while it is open or worked on, a hazard's damage to homes, people away. */
+export function disasterNotes(list: readonly DressHoodDisaster[]): TownDisasterNote[] {
+  const out: TownDisasterNote[] = [];
+  for (const d of list) {
+    const scar = d.scar && (d.scar.cue === "sinkhole_open" || d.scar.cue === "sinkhole_works") ? (d.scar.cue === "sinkhole_open" ? "sinkhole" : "sinkhole_works") : null;
+    if (scar) out.push({ hood: d.hood, kind: scar });
+    if (d.damage && d.damage.pm > 0 && !(scar && d.damage.hazard === "subsidence")) out.push({ hood: d.hood, kind: d.damage.hazard });
+    if (d.away > 0) out.push({ hood: d.hood, kind: "away" });
+  }
+  return out;
 }
 
 /** A short stable hash of a dressed map (v1's `mapHash` plus elevation, connectors and plot states). */

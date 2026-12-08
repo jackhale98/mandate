@@ -917,6 +917,12 @@ function lawPlanters(): CueDef {
 //     carpet rolled out front) · flood_skip (a skip of sodden carpet, a
 //     mattress and a chair) · flood_boarded (a ply sheet over the door, a
 //     notice on it)
+//   storm (doorstep): storm_slates (slates blown off the roof broken on the
+//     step, a branch torn down across it) · storm_tarp (a blue tarpaulin
+//     roped over the roof's edge above the door, weighted at its foot)
+//   fire (doorstep):  fire_scorched (the wall above the door blackened by
+//     smoke, the door charred) · fire_fenced (a mesh fence panel on its
+//     blocks across the burnt doorway, a danger sign)
 
 /** The pit's shape: inside an irregular ellipse round (8, 7), 1 at its edge, 0 at its middle; > 1 outside. */
 function pit(x: number, y: number, rx: number, ry: number): number {
@@ -1155,6 +1161,104 @@ function floodBoarded(): CueDef {
   return c.def();
 }
 
+function stormSlates(): CueDef {
+  const c = new Cue(3, 3);
+  // A branch torn down across the step, still in leaf.
+  c.line(-3, 13, 17, 8, "W");
+  c.line(-3, 14, 17, 9, "w");
+  c.line(3, 11, 1, 6, "W");
+  c.line(10, 10, 13, 4, "W");
+  c.line(14, 8, 18, 5, "W");
+  for (const [x, y] of [
+    [1, 5],
+    [13, 3],
+    [16, 3],
+    [0, 10],
+  ] as const)
+    c.paste(x - 2, y - 1, `
+      .NM.
+      MNnM
+      .MN.`);
+  // Slates blown off the roof, broken on the pavement.
+  for (const [x, y] of [
+    [2, 3],
+    [8, 1],
+    [6, 14],
+    [12, 13],
+  ] as const) {
+    c.rect(x, y, 4, 1, "e");
+    c.set(x + 1, y + 1, "E");
+    c.set(x + 2, y + 1, "x");
+  }
+  return c.def();
+}
+
+function stormTarp(): CueDef {
+  const c = new Cue(2, 2);
+  // A blue tarpaulin roped over the roof's edge above the door, its folds and a torn corner flapping.
+  c.rect(-1, -16, 18, 9, "b");
+  for (const x of [2, 7, 12]) c.rect(x, -16, 1, 9, "B");
+  c.rect(-1, -16, 18, 1, "l");
+  c.set(16, -8, ".");
+  c.set(15, -8, "l");
+  // Ropes from its eyelets down to the weights on the step: a block and a tyre.
+  c.line(0, -8, 1, 10, "x");
+  c.line(16, -8, 14, 10, "x");
+  c.rect(-1, 10, 4, 4, "s");
+  c.rect(-1, 10, 4, 1, "t");
+  c.rect(12, 10, 5, 4, "O");
+  c.rect(13, 11, 3, 2, "o");
+  // Slates stacked by the door to go back up.
+  c.rect(5, 11, 6, 3, "e");
+  c.rect(5, 11, 6, 1, "E");
+  return c.def();
+}
+
+function fireScorched(): CueDef {
+  const c = new Cue(1, 1);
+  // Smoke has blackened the wall above the door in a plume that widens as it rises.
+  for (let y = -16; y < -2; y++) {
+    const half = 3 + Math.floor((-y - 2) / 3);
+    for (let x = 8 - half; x <= 8 + half; x++) {
+      const edge = x === 8 - half || x === 8 + half;
+      c.set(x, y, edge ? "o" : (x * 3 + y) % 5 === 0 ? "x" : "O");
+    }
+  }
+  // The door burnt through, a few embers still glowing at its foot, charred timber on the step.
+  c.rect(4, -3, 8, 14, "O");
+  c.rect(5, -2, 6, 12, "o");
+  for (const [x, y] of [
+    [6, 8],
+    [9, 9],
+    [7, 10],
+  ] as const) c.set(x, y, "R");
+  c.set(8, 9, "H");
+  c.rect(0, 12, 7, 2, "O");
+  c.rect(9, 13, 7, 1, "W");
+  c.set(10, 12, "O");
+  return c.def();
+}
+
+function fireFenced(): CueDef {
+  const c = new Cue(3, 3);
+  // The burnt doorway behind, dark.
+  c.rect(4, -12, 8, 14, "O");
+  // A mesh fence panel across it on two concrete blocks, a danger sign wired to it.
+  c.rect(-2, -8, 20, 1, "i");
+  c.rect(-2, 8, 20, 1, "i");
+  c.rect(-2, -8, 1, 17, "i");
+  c.rect(17, -8, 1, 17, "i");
+  for (let y = -7; y < 8; y++) for (let x = -1; x < 17; x++) if ((x + y) % 3 === 0) c.set(x, y, "I");
+  c.rect(-3, 9, 5, 3, "s");
+  c.rect(14, 9, 5, 3, "s");
+  c.rect(-3, 9, 5, 1, "t");
+  c.rect(14, 9, 5, 1, "t");
+  c.rect(5, -4, 6, 5, "Y");
+  c.rect(5, -4, 6, 1, "R");
+  c.rect(7, -2, 2, 2, "x");
+  return c.def();
+}
+
 /**
  * Every cue the kit draws, by the name content uses (`faults.jsonc` `cue`);
  * the prop is `cue_<name>`. Variants: the cues with a van have a second,
@@ -1189,6 +1293,10 @@ export function faultCueProps(): Record<string, readonly CueDef[]> {
     flood_tidemark: [floodTidemark()],
     flood_skip: [floodSkip()],
     flood_boarded: [floodBoarded()],
+    storm_slates: [stormSlates()],
+    storm_tarp: [stormTarp()],
+    fire_scorched: [fireScorched()],
+    fire_fenced: [fireFenced()],
     law_works_approved: [lawWorksApproved()],
     law_works_site: [lawWorksSite()],
     law_works_open: [lawWorksOpen()],
@@ -1209,6 +1317,9 @@ export const FAULT_CUES: readonly string[] = Object.keys(faultCueProps()).map((k
 /** The disasters' cues: a sinkhole's road through its story (the engine names it), and a flood's marks on a home's doorstep (the street's dress pass names them, in this order by the home's rank). */
 export const SINKHOLE_CUES = ["sinkhole_open", "sinkhole_works", "sinkhole_filled", "sinkhole_road"] as const;
 export const FLOOD_CUES = ["flood_skip", "flood_sandbags", "flood_tidemark", "flood_boarded"] as const;
+/** A storm's and a fire's marks on a doorstep (their own, with the flood's skip and boarded door between them). */
+export const STORM_CUES = ["storm_slates", "storm_tarp"] as const;
+export const FIRE_CUES = ["fire_scorched", "fire_fenced"] as const;
 /** The laws' marks (the engine names each: mandate-protocol `LAW_CUES`); the works' four follow a project's stage. */
 export const LAW_CUES = ["law_works_approved", "law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned", "law_homes_board", "law_rent_notice", "law_grant_open", "law_planters", "law_transit_stop", "law_clinic_hours"] as const;
 export const WORKS_STAGE_CUES = ["law_works_approved", "law_works_site", "law_works_open", "law_works_stalled", "law_works_abandoned"] as const;

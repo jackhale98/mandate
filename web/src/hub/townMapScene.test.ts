@@ -1,7 +1,9 @@
 import { layoutTownV2, type TownGeo } from "./layoutV2";
 import { GEO_FIXTURES as FIXTURES, randomGeo } from "./layoutV2/fixtures";
 import { townSeed, type TownMap } from "./townLayout";
-import { buildTownMapScene, hotspotOf, mapHotspots, routeLength, alongRoute, RouteCache, viewForInput } from "./townMapScene";
+import { buildTownMapScene, DISASTER_KINDS, disastersByHood, hotspotOf, mapHotspots, routeLength, alongRoute, RouteCache, viewForInput } from "./townMapScene";
+import { disasterNotes, dressTown } from "./layoutV2/dress";
+import type { DressHoodDisaster } from "./layoutV2/dressing";
 import { bakeTownMap, cellColours, pixelHash } from "./render/townMapRenderer";
 import { newLog, stubCanvasFactory } from "./render/stubCanvas";
 import type { TownInput } from "./townInput";
@@ -133,5 +135,35 @@ describe("town map scene (DEC-086)", () => {
       expect(log.canvases).toBeLessThanOrEqual(12);
       expect(log.calls.fillRect ?? 0).toBeGreaterThan(scene.map.buildings.length);
     }
+  });
+});
+
+describe("the town map names disasters (M6 checklist, disasters and laws in the street, rest)", () => {
+  const hole = (hood: number, cue: string): DressHoodDisaster => ({ hood, damage: { hazard: "subsidence", pm: 40 }, away: 0, population: 4000, scar: { spot: { kind: "road", slot: 3, slots: 4 }, cue, boarded: false } });
+  const hurt = (hood: number, hazard: string, pm: number, away = 0): DressHoodDisaster => ({ hood, damage: pm > 0 ? { hazard, pm } : null, away, population: 4000, scar: null });
+
+  it("notes a sinkhole while open or worked on, a hazard's damage and people away; nothing once repaired", () => {
+    expect(disasterNotes([hole(1, "sinkhole_open")])).toEqual([{ hood: 1, kind: "sinkhole" }]);
+    expect(disasterNotes([hole(1, "sinkhole_works")])).toEqual([{ hood: 1, kind: "sinkhole_works" }]);
+    for (const cue of ["sinkhole_filled", "sinkhole_road"]) expect(disasterNotes([{ ...hole(1, cue), damage: null }])).toEqual([]);
+    expect(disasterNotes([hurt(2, "storm", 30, 120), hurt(3, "wildfire", 10), hurt(4, "flood", 0)])).toEqual([
+      { hood: 2, kind: "storm" },
+      { hood: 2, kind: "away" },
+      { hood: 3, kind: "wildfire" },
+    ]);
+  });
+
+  it("lists each neighbourhood's disasters once, in a fixed order, and the dressed map carries them", () => {
+    const f = FIXTURES[0];
+    if (!f) throw new Error("no fixture");
+    const { plan } = layoutTownV2(f.input, f.geo, townSeed(f.seed, f.input.municipality));
+    const [a, b] = plan.districts;
+    if (!a || !b) throw new Error("two districts");
+    const map = dressTown(plan, { home: f.input.home, location: f.input.location, disasters: [hurt(a.id, "flood", 50, 300), hole(b.id, "sinkhole_open")] });
+    const by = disastersByHood(map);
+    expect(by.get(a.id)).toEqual(["flood", "away"]);
+    expect(by.get(b.id)).toEqual(["sinkhole"]);
+    for (const list of by.values()) for (const k of list) expect(DISASTER_KINDS as readonly string[]).toContain(k);
+    expect(disastersByHood(dressTown(plan, { home: f.input.home, location: f.input.location })).size).toBe(0);
   });
 });

@@ -384,19 +384,39 @@ fn a_homes_programme_with_no_area_shows_sites_where_its_homes_go() {
 }
 
 #[test]
-fn a_rent_cap_posts_notices_where_it_is_in_force() {
-    // In its own area: notices there, none elsewhere.
+fn a_rent_cap_posts_notices_where_it_is_in_force_and_binds() {
+    // In its own area: notices there, none elsewhere. A full freeze (level
+    // 3: no rise at all) binds while the market asks any rise.
     let mut e = game();
     let here = hoods(&e)[0].0;
     let id = law(
         &mut e,
         "policy.emergency_rent",
-        &[("relief", 400.0), ("freeze", 1.0)],
+        &[("relief", 400.0), ("freeze", 3.0)],
         Some(here),
     );
     assert!(until(&mut e, id, WAIT, |e| mark_of(e, here, MARK_RENT).is_some()));
     let m = mark_of(&e, here, MARK_RENT).unwrap();
     assert_eq!((m.cue.as_str(), m.count), (CUE_RENT, 2));
+    assert_eq!(with(&e, MARK_RENT), vec![here.0]);
+    // Only while it binds: with homes standing empty the market asks rents
+    // to fall, the cap holds nothing, and the notices come down; tight
+    // again, they go back up (the housing market's own rule).
+    let town = kit::home(&e).index();
+    let tight = e.state().economy.munis[town].housing.vacancy;
+    let binds = |e: &Engine, cap: f64| {
+        mandate_sim::economy::housing::rent_cap_binds(
+            &e.state().economy.munis[town].housing,
+            e.state().economy.national.inflation,
+            &e.content().economy,
+            cap,
+        )
+    };
+    assert!(binds(&e, 0.0), "the freeze binds at vacancy {tight}");
+    e.setup(|st| st.economy.munis[town].housing.vacancy = 0.3);
+    assert!(!binds(&e, 0.0));
+    assert!(with(&e, MARK_RENT).is_empty(), "a cap that holds nothing");
+    e.setup(|st| st.economy.munis[town].housing.vacancy = tight);
     assert_eq!(with(&e, MARK_RENT), vec![here.0]);
     repeal(&mut e, id);
     kit::end_turn(&mut e);
@@ -407,7 +427,7 @@ fn a_rent_cap_posts_notices_where_it_is_in_force() {
     let id = law(
         &mut f,
         "policy.emergency_rent",
-        &[("relief", 400.0), ("freeze", 1.0)],
+        &[("relief", 400.0), ("freeze", 3.0)],
         None,
     );
     assert!(until(&mut f, id, WAIT, |e| !with(e, MARK_RENT).is_empty()));
