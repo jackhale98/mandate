@@ -711,10 +711,18 @@ fn no_nonsense_pairing_is_offered() {
                         ),
                         _ => {}
                     }
-                    assert_ne!(
-                        ch.label, name,
-                        "seed {seed}: a subject with the speaker's own name"
-                    );
+                    // Someone else who shares the speaker's name is a
+                    // namesake, not the speaker (seed 11 has two Toma
+                    // Novaks since the broker merge): only the speaker's
+                    // own name on a subject that is not another person is
+                    // nonsense.
+                    let namesake = matches!(about, AboutRef::Person { person } if person != who);
+                    if !namesake {
+                        assert_ne!(
+                            ch.label, name,
+                            "seed {seed}: a subject with the speaker's own name"
+                        );
+                    }
                 }
                 // And the replies: asked on the first subjects of each
                 // kind, nobody is told about themselves.
