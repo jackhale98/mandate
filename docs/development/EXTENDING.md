@@ -884,7 +884,7 @@ Rules for code changes:
 
 ## Save-format changes
 
-Current format: v44 (`SAVE_FORMAT_VERSION` in `crates/mandate-save/src/lib.rs`; its doc comment says what each version added). Migrations exist from v9, one step per version.
+Current format: `SAVE_FORMAT_VERSION` in `crates/mandate-save/src/lib.rs` (the one place the number is kept; its doc comment says what each version added). Migrations exist from v9, one step per version.
 
 - If a serialised struct or enum changes shape, bump `SAVE_FORMAT_VERSION`, add a step to `migrate` (keyed by the version it starts from), and let `scripts/repin.sh` re-record `EXPECTED` in `crates/mandate-save/tests/saves.rs` (the version and the shape fingerprint). Say why in the commit message.
 - Before release (owner, 2026-11-24; AGENT_CONTEXT rule 9) a step is written when it is cheap: defaults, a rename, state regenerated from the seed or at the first month (v43's `hood_housing` carries nothing and splits an older town at its first month). When carrying an old save faithfully would cost real work, the step is left out and the save is refused with `migrate`'s clear message; the report says so. DEC-074 asks for migrations from M6 on; every bump so far has one.

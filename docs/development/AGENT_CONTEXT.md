@@ -22,7 +22,7 @@ One page. It replaces opening large documents. `AGENTS.md` is binding; this summ
 - `crates/mandate-sim`: the simulation (state, systems, scheduler, commands, player actions, the causal spine).
 - `crates/mandate-worldgen`: generates a country (geography, towns, people) from a seed.
 - `crates/mandate-protocol`: worker DTOs and views; the source of the TypeScript types (`web/src/engine/protocol`) and knowledge redaction.
-- `crates/mandate-save`: versioned saves (v44), migrations, run logs, golden fixtures.
+- `crates/mandate-save`: versioned saves (the current version is `SAVE_FORMAT_VERSION` in `src/lib.rs`), migrations, run logs, golden fixtures.
 - `crates/mandate-cli`: the lab (`mandate-cli`): validate, doctor, run, determinism, sweeps, bots, story, routines, seeds, audit, lab, arcs grade, policies, replay. Its folders: `bots/`, `doctor/`, `lab/` (runner, spine proof, impact report, audition), `audit/`.
 - `crates/mandate-wasm`: the only browser adapter; wasm-bindgen, `dev-tools` feature; the base pack stored deflated (`build.rs`, `src/embedded.rs`).
 - `crates/mandate-seeds` (dev-only): the cached test seeds (`tests/seeds.json`, `src/requirements.rs`).

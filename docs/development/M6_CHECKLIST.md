@@ -44,7 +44,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 - **Disasters and laws in the street, rest, small:** storm and fire marks of their own; the town map and its text alternative name disasters; the cordon blocks walking; a rent cap's notices only where it binds.
 - **The missing money, small:** the case in the town's finance view and in "Why?"; an inquiry for towns outside the focus.
 - **Interiors, small to medium:** a talk beat at a hotspot (a place on the talk need: the steward's corner, the manager's desk); the club ground's art and icon (`web/src/places/labels.ts`, pixelkit).
-- **Docs, small:** `AGENT_CONTEXT.md`, OVERVIEW, EXTENDING and TEST_STRATEGY say save v43; it is v44 (`progress/2026-12-02-mark-followups.md`).
+- **Docs: done 2026-12-08** (`progress/2026-12-08-small-notes-5.md`): `AGENT_CONTEXT.md`, OVERVIEW, EXTENDING and TEST_STRATEGY no longer state a save version; each points at `SAVE_FORMAT_VERSION` in `crates/mandate-save/src/lib.rs`, so they do not go stale.
 
 **Stories**
 - **Opportunity arcs, medium (after (a) 1):** the developer, the buyer, the team and the institution as `opportunity` arcs that wait for a quiet place.
