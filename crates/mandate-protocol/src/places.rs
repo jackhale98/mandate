@@ -512,6 +512,10 @@ pub struct BudgetPapersView {
     pub debt: f64,
     pub last_balance: f64,
     pub programmes: Vec<ProgrammeCostView>,
+    /// Money missing from the accounts, once found.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub case: Option<crate::map::FinanceCaseView>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -1256,6 +1260,7 @@ fn budget_papers(engine: &Engine) -> Option<BudgetPapersView> {
                 })
             })
             .collect(),
+        case: crate::map::finance_case(engine, mandate_sim::world::Jurisdiction::town(m)),
     })
 }
 

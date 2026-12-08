@@ -91,6 +91,7 @@
         "inquiry_days": [21, 42],           // an inquiry reports after
         "open_days": 540,                   // a case is open this long after the money went
         "recovered": 0.5,                   // a named thief pays back this share
+        "outside_inquiry": [30, 90],        // outside the focus, an inquiry is called this long after the find
       },
     },
     // A law's ledger (audit fix 5): direct counts are exact; "added" entries

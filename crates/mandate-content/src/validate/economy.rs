@@ -559,11 +559,12 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
     }
     if a.size[0] > a.size[1]
         || a.inquiry_days[0] > a.inquiry_days[1]
+        || a.outside_inquiry.is_some_and(|[lo, hi]| lo > hi)
         || !(a.integrity_power.is_finite() && a.integrity_power >= 0.0)
     {
         issues.push(Issue::error(
             "economy",
-            "fiscal.audit: `size` and `inquiry_days` as [least, most], `integrity_power` at least 0",
+            "fiscal.audit: `size`, `inquiry_days` and `outside_inquiry` as [least, most], `integrity_power` at least 0",
         ));
     }
     if a.chance > 0.0 {

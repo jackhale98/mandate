@@ -25,6 +25,7 @@ import { CaseworkHere } from "../components/asks/Asks";
 import { FaultsHere } from "../components/faults/Faults";
 import { DoorsHere } from "../components/doors/Doors";
 import { DeskProposals, ProposalsHere } from "../components/proposal/ProposalList";
+import { FinanceCase } from "../components/FinanceCase";
 
 /** Decisions whose scene happens here (DEC-079: here, the conversation). */
 export function WaitingHere({ v }: { v: Pick<PlacePanelView, "decisions_here"> }) {
@@ -187,6 +188,7 @@ function Budget({ b }: { b: BudgetPapersView }) {
         <StatTile label={tr.t("ui-local-debt")} value={formatMoney(b.debt)} />
         <StatTile label={tr.t("ui-last-balance")} value={formatMoney(b.last_balance)} />
       </div>
+      {b.case && <FinanceCase c={b.case} />}
       {b.programmes.length > 0 && (
         <>
           <h3 className="sub">{tr.t("ui-programmes")}</h3>

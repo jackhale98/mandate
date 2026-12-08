@@ -322,6 +322,63 @@ pub struct MuniEconomyView {
     pub last_balance: f64,
     /// Monthly unemployment history (oldest first).
     pub unemployment_history: Vec<f64>,
+    /// Money missing from the town's accounts, once found (public record,
+    /// as the audit's news is: shown wherever the budget is).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub case: Option<FinanceCaseView>,
+}
+
+/// Money missing from a jurisdiction's accounts, once the audit or an
+/// inquiry found it (STAGED_ARCS §8 item 7; `finance::audit`): the open
+/// case, as its news gives it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct FinanceCaseView {
+    /// What went missing, as a share of a year's budget (whole per cent).
+    pub size_pct: u32,
+    pub found: crate::DateView,
+    /// `found` (nobody has called an inquiry), `inquiry` (one is sitting),
+    /// `taken` or `error` (what it found). Fluent `finance-case-<stage>`.
+    pub stage: String,
+    /// The day the inquiry reports, while it sits.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reports: Option<crate::DateView>,
+    /// Part of what was taken has been recovered.
+    pub recovered: bool,
+    /// The case's latest event: "Why?" opens its chain.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event: Option<u32>,
+}
+
+/// A jurisdiction's open case, once found.
+pub fn finance_case(
+    engine: &Engine,
+    at: mandate_sim::world::Jurisdiction,
+) -> Option<FinanceCaseView> {
+    let st = engine.state();
+    let c =
+        mandate_sim::finance::audit::case_at(&st.finance, engine.content(), at, st.calendar.date)?;
+    let found = c.found?;
+    let stage = match (c.finding, c.inquiry) {
+        (Some(mandate_content::CaseFinding::Theft), _) => "taken",
+        (Some(_), _) => "error",
+        (None, Some(_)) => "inquiry",
+        (None, None) => "found",
+    };
+    Some(FinanceCaseView {
+        size_pct: mandate_sim::finance::audit::pct_of(c.share),
+        found: crate::DateView::of(found),
+        stage: stage.into(),
+        reports: c
+            .reports
+            .filter(|_| c.finding.is_none())
+            .map(crate::DateView::of),
+        recovered: c.recovered,
+        event: c.event.map(|e| e.0),
+    })
 }
 
 fn snake(s: &str) -> String {
@@ -468,6 +525,10 @@ pub fn municipality_view(engine: &Engine, id: u32) -> Option<MunicipalityView> {
                 } else {
                     Vec::new()
                 },
+                case: finance_case(
+                    engine,
+                    mandate_sim::world::Jurisdiction::town(MunicipalityId(id)),
+                ),
             }
         }),
         communities: community_shares(engine, MunicipalityId(id)),

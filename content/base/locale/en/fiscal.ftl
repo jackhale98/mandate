@@ -42,6 +42,14 @@ event-fiscal-taken = The inquiry into the accounts of { $place } found the missi
 event-fiscal-error = The inquiry into the accounts of { $place } found the missing money was lost to an error, not taken.
 event-fiscal-recovered = { $place } has recovered { $size }% of a year's budget from the money that was taken.
 
+# The open case in a town's budget (`FinanceCaseView`; the town's panel, the budget papers).
+ui-finance-case = Money missing from the accounts
+finance-case-found = { $size }% of a year's budget cannot be found. The audit found it on { $date }; nobody has called an inquiry yet.
+finance-case-inquiry = { $size }% of a year's budget cannot be found. An inquiry is looking into it and reports on { $date }.
+finance-case-taken = The inquiry found that the { $size }% of a year's budget missing was taken.
+finance-case-error = The inquiry found that the { $size }% of a year's budget missing was lost to an error, not taken.
+finance-case-recovered = Part of what was taken has been recovered.
+
 # The career card.
 ending-administered = Taken over
 ending-administered-text = The town could not pay its debts, and the tier above sent an administrator to run its books. You lost the post that ran them.

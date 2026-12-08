@@ -523,6 +523,13 @@ pub struct AuditParams {
     /// When an inquiry named a thief, this share of what was taken can be
     /// recovered to the treasury (`treasury: recover`).
     pub recovered: f64,
+    /// Outside the player's focus (towns nobody plays, where no arc tells
+    /// the case), the jurisdiction's own people call an inquiry into a case
+    /// found and left this many days, [least, most] (a keyed draw a case);
+    /// in the focus it is the player's story to answer. None: never.
+    #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outside_inquiry: Option<[u32; 2]>,
 }
 
 impl Default for AuditParams {
@@ -537,6 +544,7 @@ impl Default for AuditParams {
             inquiry_days: [28, 56],
             open_days: 730,
             recovered: 0.5,
+            outside_inquiry: None,
         }
     }
 }
