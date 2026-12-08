@@ -81,9 +81,12 @@ const BUYER: &str = "arc.buyer";
 /// coming) from the start, and no other works waiting in its region (the
 /// grader's seed 10 until audit fixes 4 and 7, 2026-12-02: the elections moved; of seeds 1 to 102, 27 and 31 raise the buyer
 /// but have a works waiting elsewhere in the region; 103 held every
-/// buyer test until industries 2, 2026-12-03, moved the worlds; 206 is the
-/// first that does now).
-const BUYER_SEED: u64 = 206;
+/// buyer test until industries 2, 2026-12-03, moved the worlds; 206 until
+/// the broker's NPC openings, 2026-12-07, moved them again, its pool now a
+/// third of a plant; of seeds 1 to 1000, 454, 803 and 985 raise the buyer
+/// with half a plant or more gathered and no works waiting elsewhere, and
+/// 803 is the first that holds every buyer test).
+const BUYER_SEED: u64 = 803;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {

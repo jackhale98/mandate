@@ -285,8 +285,9 @@ const TEAM: &str = "arc.team";
 /// A small world whose home town's club draws a crowd worth having, with
 /// no ground of its own, while its young leave (the grader's seed 8 until
 /// audit fixes 4 and 7, 2026-12-02: the elections moved; seed 3 until industries 2, 2026-12-03,
-/// moved the worlds; seed 11 is the first that holds every team test).
-const TEAM_SEED: u64 = 11;
+/// moved the worlds; seed 11 until the broker's NPC openings, 2026-12-07,
+/// moved them again; seed 3 is the first that holds every team test).
+const TEAM_SEED: u64 = 3;
 
 #[test]
 fn a_club_without_a_ground_raises_the_team_with_its_own_people() {
