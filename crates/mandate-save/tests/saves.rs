@@ -242,7 +242,11 @@ fn state_shape_matches_format_version() {
     // v49 -> v50: works you can see, the rest. The event `works`; this
     // sample game (idle) logs none. Migration: `works_news` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (50, "8526e6aabb128334");
+    // v50 -> v51: conversations that remember (E13). The talk state gained
+    // `heard_once` (lines heard that are said once or that others follow;
+    // absent while none, as in this sample game). Migration: `talk_memory`
+    // (nothing to carry).
+    const EXPECTED: (u16, &str) = (51, "8526e6aabb128334");
     let c = content();
     let mut e = generate(
         &WorldConfig {

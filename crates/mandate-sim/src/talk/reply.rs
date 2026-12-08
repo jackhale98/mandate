@@ -17,6 +17,14 @@
 //! ([`opener`] with no topic) and a reply's opener follow one rule. The
 //! first reply of the day says none: the greeting took its place.
 //!
+//! **Lines that remember** (ENGAGEMENT §4.8, E13). Per part: the lines
+//! whose conditions hold, less those said only once and already said in
+//! their scope and those that follow lines the player has not heard
+//! (`TalkState::allows`); then the repetition guard across every priority;
+//! then only the highest priority left, drawn by weight ([`pick`]). So a
+//! line that reacts to what the player did comes before small talk, and
+//! filler fills only when nothing else applies.
+//!
 //! **Trust sets the depth** (M6 note 26; [`deepest`]): of the substance
 //! lines gated on what the speaker tells of one subject (a `tells`
 //! condition), only the deepest that hold are candidates. The steps are the
@@ -90,11 +98,22 @@ fn names_voice(c: &mandate_content::Condition) -> bool {
     }
 }
 
+/// Whether the player's memory of lines lets this one be said by this
+/// speaker: not a once-only line already said in its scope, and every line
+/// it follows heard.
+pub fn remembered_ok(ctx: &Ctx<'_>, l: &TalkLineDef) -> bool {
+    ctx.st
+        .player
+        .as_ref()
+        .is_none_or(|p| p.talk.allows(l, ctx.speaker))
+}
+
 fn holding<'c>(
     ctx: &Ctx<'c>,
     lines: impl Iterator<Item = &'c TalkLineDef>,
 ) -> Vec<(&'c TalkLineDef, Args)> {
     lines
+        .filter(|l| remembered_ok(ctx, l))
         .filter_map(|l| {
             let mut a = Args::new();
             ctx.all_hold(&l.when, &mut a).then_some((l, a))
@@ -229,18 +248,39 @@ pub fn opener<'c>(
     let mut rng = draw_rng(ctx, GREETING, week, TalkPart::Opener, n);
     // The same draws as every part: the chance, then the line.
     let _ = rng.next_f64();
-    if cands.is_empty() {
-        return None;
-    }
-    let cands = guard(cands, used);
-    let weights: Vec<f64> = cands.iter().map(|(l, _)| l.weight).collect();
-    let i = rng.weighted_index(&weights)?;
-    let (line, args) = cands.into_iter().nth(i)?;
+    let (line, args) = pick(cands, used, &mut rng)?;
     Some(Chosen {
         part: TalkPart::Opener,
         line,
         args,
     })
+}
+
+/// Of the candidates, those of the highest priority (ENGAGEMENT §4.8).
+pub fn top_priority(cands: Vec<(&TalkLineDef, Args)>) -> Vec<(&TalkLineDef, Args)> {
+    let Some(top) = cands.iter().map(|(l, _)| l.priority).max() else {
+        return cands;
+    };
+    cands
+        .into_iter()
+        .filter(|(l, _)| l.priority == top)
+        .collect()
+}
+
+/// Choose one of the candidates (§4.8 steps 3–4): the repetition guard
+/// across every priority, then the highest priority left, drawn by weight.
+pub fn pick<'c>(
+    cands: Vec<(&'c TalkLineDef, Args)>,
+    used: &[UsedLine],
+    rng: &mut mandate_core::SimRng,
+) -> Option<(&'c TalkLineDef, Args)> {
+    if cands.is_empty() {
+        return None;
+    }
+    let cands = top_priority(guard(cands, used));
+    let weights: Vec<f64> = cands.iter().map(|(l, _)| l.weight).collect();
+    let i = rng.weighted_index(&weights)?;
+    cands.into_iter().nth(i)
 }
 
 /// Drop lines the speaker has used while others remain; if every one was
@@ -363,12 +403,7 @@ pub fn compose_with<'c>(
         if cands.is_empty() || chance >= share {
             continue;
         }
-        let cands = guard(cands, used);
-        let weights: Vec<f64> = cands.iter().map(|(l, _)| l.weight).collect();
-        let Some(i) = rng.weighted_index(&weights) else {
-            continue;
-        };
-        let Some((line, args)) = cands.into_iter().nth(i) else {
+        let Some((line, args)) = pick(cands, used, &mut rng) else {
             continue;
         };
         if part == TalkPart::Substance {

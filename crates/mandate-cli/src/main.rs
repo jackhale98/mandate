@@ -15,6 +15,7 @@ mod routines;
 mod seeds;
 mod story;
 mod sweep;
+mod talk;
 
 use clap::{Parser, Subcommand, ValueEnum};
 use mandate_content::{ContentBundle, Severity, bundle::read_dir_sources};
@@ -203,6 +204,22 @@ enum Cmd {
         /// With `--metrics`: careers on this many seeds from `--seed` on.
         #[arg(long, default_value_t = 1)]
         seeds: u64,
+    },
+    /// Conversations over whole careers (ENGAGEMENT §4.8, E13): the bot
+    /// strategies play careers and every exchange is read; prints
+    /// `once_violations` (a gate: 0), `reactive_share` and
+    /// `line_repeat_rate` per strategy and career. Exits non-zero when a
+    /// once-only line was said twice in its scope.
+    Talk {
+        /// Aggregate over worlds (the only mode until C5's single-world report).
+        #[arg(long)]
+        coverage: bool,
+        #[arg(long, default_value_t = 16)]
+        seeds: u64,
+        #[arg(long, default_value_t = 5)]
+        years: u32,
+        #[arg(long, value_delimiter = ',', default_values_t = vec!["mixed".to_string(), "explorer_coalition".to_string()])]
+        strategies: Vec<String>,
     },
     /// Daily routines (DEC-031): where the town's key people are in each part
     /// of the day, one turn's day played after another (DEC-114).
@@ -887,6 +904,29 @@ fn run(cli: Cli) -> Result<(), String> {
                 Ok(())
             } else {
                 Err(format!("bot gates failed: {}", failed.join(", ")))
+            }
+        }
+        Cmd::Talk {
+            coverage: _,
+            seeds,
+            years,
+            strategies,
+        } => {
+            let content = load_content(&cli.content)?;
+            let v = talk::coverage(
+                &content,
+                &talk::TalkArgs {
+                    seeds,
+                    years,
+                    strategies,
+                },
+            );
+            let violations = v["once_violations"].as_u64().unwrap_or(0);
+            out(v);
+            if violations == 0 {
+                Ok(())
+            } else {
+                Err(format!("talk: {violations} once-only lines said twice"))
             }
         }
         Cmd::Routines {

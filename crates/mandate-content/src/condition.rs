@@ -912,6 +912,109 @@ pub enum Condition {
     // --- Composition ----------------------------------------------------------------
     /// Any one of these holds (the first that does gives the arguments).
     Any { of: Vec<Condition> },
+    // --- Conversations that remember (ENGAGEMENT §4.8, E13; tier-generic) -------------
+    /// The player did this within the last `within_days` days (the deed
+    /// log), in this scope: `speaker` (it concerned the speaker: a vote or a
+    /// statement on a bill they sponsor, a talk with them, casework on their
+    /// ask, a visit to where they work), `speaker_home` (in the speaker's
+    /// home neighbourhood: a canvass or town hall there, a visit to a place
+    /// there, a vote on a bill sited there) or `here` (where this is said:
+    /// the same, for the neighbourhood of here, and a visit to this very
+    /// place). Gives `$deed_key` (the deed as a noun phrase of talk,
+    /// `talk-deed-<deed>`), `$days` (since the latest), `$count` (how many in
+    /// the window); a vote gives `$law_key` and `$vote` (`yes`, `no`,
+    /// `abstain`), a bill introduced `$law_key`.
+    PlayerDid {
+        deed: DeedKind,
+        within_days: u32,
+        scope: DeedScope,
+    },
+    /// An ask from the person in the slot is accepted (and still open),
+    /// kept or broken, that status reached within the last `within_days`
+    /// days (the latest such ask). Gives `$ask_key` (the ask as a noun
+    /// phrase of talk, `talk-ask`, which selects on `$ask_template`, the
+    /// template's id without `ask.`) and `$days` (since then).
+    AskOutcome {
+        #[serde(alias = "role")]
+        slot: String,
+        status: AskOutcomeKind,
+        within_days: u32,
+    },
+}
+
+/// A kind of the player's deed (the deed log, ENGAGEMENT §3.6), as
+/// conversation lines name it (`player_did`). Append-only.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum DeedKind {
+    Vote,
+    Statement,
+    TownHall,
+    Canvass,
+    /// Went to a place.
+    Arrive,
+    Talk,
+    Introduce,
+    Casework,
+}
+
+impl DeedKind {
+    pub const ALL: [DeedKind; 8] = [
+        DeedKind::Vote,
+        DeedKind::Statement,
+        DeedKind::TownHall,
+        DeedKind::Canvass,
+        DeedKind::Arrive,
+        DeedKind::Talk,
+        DeedKind::Introduce,
+        DeedKind::Casework,
+    ];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            DeedKind::Vote => "vote",
+            DeedKind::Statement => "statement",
+            DeedKind::TownHall => "town_hall",
+            DeedKind::Canvass => "canvass",
+            DeedKind::Arrive => "arrive",
+            DeedKind::Talk => "talk",
+            DeedKind::Introduce => "introduce",
+            DeedKind::Casework => "casework",
+        }
+    }
+
+    /// The deed as a noun phrase of talk (`$deed_key`): `talk-deed-<deed>`.
+    pub fn talk_key(self) -> String {
+        format!("talk-deed-{}", self.key().replace('_', "-"))
+    }
+}
+
+/// Whose or where a deed must be for `player_did`. Append-only.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum DeedScope {
+    /// It concerned the speaker.
+    Speaker,
+    /// In the speaker's home neighbourhood.
+    SpeakerHome,
+    /// Where this is said.
+    Here,
+}
+
+/// What became of an ask, for `ask_outcome`. Append-only.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum AskOutcomeKind {
+    /// Accepted, and not yet kept or broken.
+    Accepted,
+    Kept,
+    Broken,
 }
 
 fn three() -> u8 {
@@ -1205,6 +1308,8 @@ impl Condition {
             C::BillCosts { .. } => "bill_costs",
             C::Met { .. } => "met",
             C::Familiar { .. } => "familiar",
+            C::PlayerDid { .. } => "player_did",
+            C::AskOutcome { .. } => "ask_outcome",
             C::IsBroker { .. } => "is_broker",
             C::IsRival { .. } => "is_rival",
             C::FormerOfficeholder { .. } => "former_officeholder",
@@ -1347,6 +1452,19 @@ impl Condition {
                 n.slot = !same_cast.is_empty();
             }
             C::PlantClosure { .. } | C::DayPart { .. } => n.state = true,
+            // The deed log is read from the whole state (today's deeds too);
+            // the speaker's scopes read the conversation, `here` the place.
+            C::PlayerDid { scope, .. } => {
+                n.state = true;
+                match scope {
+                    DeedScope::Speaker | DeedScope::SpeakerHome => n.talk = true,
+                    DeedScope::Here => n.here = true,
+                }
+            }
+            C::AskOutcome { .. } => {
+                n.slot = true;
+                n.state = true;
+            }
             C::Present { .. } | C::Shedding { .. } => {
                 n.state = true;
                 n.here = true;
@@ -1417,6 +1535,7 @@ impl Condition {
             | C::Opinion { slot, .. }
             | C::Trust { slot, .. }
             | C::Remembers { slot, .. }
+            | C::AskOutcome { slot, .. }
             | C::Favour { slot, .. }
             | C::BillCosts { slot, .. }
             | C::Met { slot, .. }
@@ -1480,7 +1599,15 @@ impl Condition {
             C::PlayerAwareness { .. } | C::PlayerApproval { .. } => set(&["player"]),
             C::Scandal { .. } => set(&["subject", "fact_key"]),
             C::Headline => None,
-            C::Remembers { .. } => set(&["memory_key", "subject_key", "subject_kind", "year"]),
+            C::Remembers { .. } => {
+                set(&["memory_key", "subject_key", "subject_kind", "year", "count"])
+            }
+            C::PlayerDid { deed, .. } => match deed {
+                DeedKind::Vote => set(&["deed_key", "days", "count", "law_key", "vote"]),
+                DeedKind::Introduce => set(&["deed_key", "days", "count", "law_key"]),
+                _ => set(&["deed_key", "days", "count"]),
+            },
+            C::AskOutcome { .. } => set(&["ask_key", "ask_template", "days"]),
             C::Favour { .. } => set(&["n"]),
             C::BillCosts { .. } => set(&["law_key", "bind"]),
             C::IsBroker { is: true, .. } => set(&["broker", "broker_place", "stake_key"]),
@@ -2173,6 +2300,25 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         C::Trust { slot, min, max } => {
             not_player(slot, issues);
             range(owner, "trust", min, max, 0.0, 1.0, issues);
+        }
+        C::PlayerDid { within_days, .. } => {
+            if *within_days == 0 {
+                err(
+                    issues,
+                    "a player_did condition needs `within_days` of at least 1".into(),
+                );
+            }
+        }
+        C::AskOutcome {
+            slot, within_days, ..
+        } => {
+            not_player(slot, issues);
+            if *within_days == 0 {
+                err(
+                    issues,
+                    "an ask_outcome condition needs `within_days` of at least 1".into(),
+                );
+            }
         }
         C::Remembers { slot, kinds } => {
             not_player(slot, issues);
