@@ -281,9 +281,9 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
         31,
         "explorer_legislator",
         96,
-        "eb971d920f6a579c",
-        "819b60f517e28eec",
-    ), // 5183 events
+        "aac744ef7395e882",
+        "4d3cbf081c1c206c",
+    ), // 5209 events
     (
         2026,
         "mixed+prison",

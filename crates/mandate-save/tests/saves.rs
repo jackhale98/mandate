@@ -231,7 +231,7 @@ fn state_shape_matches_format_version() {
     // gained `recounts` (absent while none, as in this sample game) and
     // the requests `recount`, `scrutiny`, `petition` and `faction_shift`,
     // the event `recount`. Migration: `recounts` (nothing to carry).
-    const EXPECTED: (u16, &str) = (47, "0000000000000000");
+    const EXPECTED: (u16, &str) = (47, "f5c0c8a672524626");
     let c = content();
     let mut e = generate(
         &WorldConfig {
