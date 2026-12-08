@@ -73,7 +73,9 @@ fn castable(e: &Engine, id: &str) -> bool {
         let ok = |c: &[mandate_sim::narrative::CastEntry]| {
             def.triggers.iter().all(|x| cast::holds(&v, x, c))
         };
-        cast::cast_search(&v, &def.roles, &preset, h, 6, &ok).is_some()
+        // Drawn as the director draws it: for the decision it would be.
+        let key = cast::story_key("decision", st.narrative.decision_ids.peek_next(), id);
+        cast::cast_search(&v, &def.roles, &preset, h, 6, &ok, Some(key)).is_some()
     })
 }
 

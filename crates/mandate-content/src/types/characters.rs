@@ -483,6 +483,47 @@ pub struct BrokerParams {
     pub npc_valence_per_approval: f64,
 }
 
+/// Who a story casts (small notes 7): among the people who fit a role
+/// whose cast is a list of occupations, a keyed draw that leans toward the
+/// list's order and away from people cast lately; and the people the
+/// characters domain makes in the player's town for the occupations the
+/// lists name that the town never seeds (residents, retirees: passers-by
+/// until a story needs one).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CastingParams {
+    /// A candidate's weight × this for each place further down the list
+    /// (0 < x ≤ 1; 1: the list's order does not matter).
+    pub order_falloff: f64,
+    /// A person cast in a live arc, ask or decision, or in one that ended
+    /// within this many days, counts as cast lately ...
+    pub recent_days: u32,
+    /// ... and weighs this much (0 < x ≤ 1: down-weighted, never left out).
+    pub recent_weight: f64,
+    /// Occupations made for roles: in each neighbourhood of the player's
+    /// town, at least `made_per_hood` Named people of each not cast lately,
+    /// at most `made_max_per_hood` in all.
+    pub made: Vec<ContentKey>,
+    pub made_per_hood: u8,
+    pub made_max_per_hood: u8,
+}
+
+impl Default for CastingParams {
+    fn default() -> Self {
+        CastingParams {
+            order_falloff: 0.5,
+            recent_days: 180,
+            recent_weight: 0.25,
+            made: vec![
+                "occupation.resident".to_string(),
+                "occupation.retiree".to_string(),
+            ],
+            made_per_hood: 1,
+            made_max_per_hood: 3,
+        }
+    }
+}
+
 /// Characters, memory, relationships, and town character (DEC-031, DEC-077).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -500,6 +541,8 @@ pub struct CharacterParams {
     pub familiarity: FamiliarityParams,
     #[serde(default)]
     pub households: HouseholdParams,
+    #[serde(default)]
+    pub casting: CastingParams,
 }
 
 impl CharacterParams {

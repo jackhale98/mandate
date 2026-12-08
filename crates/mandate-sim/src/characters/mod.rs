@@ -37,6 +37,7 @@ pub mod familiar;
 pub mod goals;
 pub mod households;
 pub mod knows;
+pub mod made;
 pub mod routines;
 pub mod town;
 
@@ -1084,6 +1085,8 @@ pub fn apply_effects(
             remember(pol, r.content, r.date, h, a, kind, subject, None);
         }
     }
+    // People for the roles the stories' lists name (small notes 7).
+    made::keep(pol, r);
 }
 
 /// Apply an opinion, favour or record request (an ask's effects), from

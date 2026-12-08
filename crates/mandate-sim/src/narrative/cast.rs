@@ -221,6 +221,112 @@ impl<'a> View<'a> {
     }
 }
 
+/// Keyed-RNG tag of the casting draw (DEC-041): one per kind of draw,
+/// never reused.
+const KEY_CAST: u64 = 0xCA57;
+
+/// A story's casting key (small notes 7): the id it will take and its
+/// template, so each story draws its own cast and replays it exactly.
+pub fn story_key(kind: &str, id: u32, template: &str) -> u64 {
+    mandate_core::hash::derive_u64(&format!("cast/{kind}/{template}"), &[u64::from(id)])
+}
+
+/// One role's key within a story's ([`story_key`]).
+pub fn role_key(story: u64, role: &str) -> u64 {
+    mandate_core::hash::derive_u64(role, &[story])
+}
+
+/// People cast lately (small notes 7): in a live arc run, ask or
+/// decision, or in one that ended within `days` of `date`; sorted, each
+/// once. Read from the records the domains keep (nothing new is saved):
+/// the arcs' runs and their last ended ones, the asks kept, the
+/// decisions.
+pub fn recently_cast(
+    arcs: Option<&crate::arcs::ArcsState>,
+    asks: Option<&crate::asks::AskState>,
+    narrative: Option<&super::NarrativeState>,
+    date: SimDate,
+    days: u32,
+) -> Vec<CharacterId> {
+    use crate::asks::AskStatus;
+    let lately = |d: SimDate| d <= date && d.days_until(date) <= days;
+    let mut out: Vec<CharacterId> = Vec::new();
+    let add_arc = |cast: &[crate::arcs::ArcCastEntry], out: &mut Vec<CharacterId>| {
+        out.extend(cast.iter().filter_map(|c| match c.actor {
+            crate::arcs::ArcActor::Person { id } => Some(id),
+            _ => None,
+        }));
+    };
+    if let Some(a) = arcs {
+        for r in &a.runs {
+            add_arc(&r.cast, &mut out);
+        }
+        for p in a.past.iter().filter(|p| lately(p.ended)) {
+            add_arc(&p.cast, &mut out);
+        }
+    }
+    let people = |cast: &[CastEntry]| -> Vec<CharacterId> {
+        cast.iter()
+            .filter_map(|c| match c.actor {
+                Actor::Person { id } => Some(id),
+                _ => None,
+            })
+            .collect()
+    };
+    if let Some(a) = asks {
+        for x in a.asks.iter().chain(&a.past) {
+            let live = match &x.status {
+                AskStatus::Offered | AskStatus::Accepted { .. } => true,
+                AskStatus::Kept { on }
+                | AskStatus::Broken { on }
+                | AskStatus::Declined { on, .. }
+                | AskStatus::Void { on, .. } => lately(*on),
+            };
+            if live {
+                out.extend(people(&x.cast));
+            }
+        }
+    }
+    if let Some(n) = narrative {
+        for d in &n.decisions {
+            let ended = d.resolution.as_ref().map_or(d.deadline, |r| r.date);
+            if d.status == super::DecisionStatus::Pending || lately(ended) {
+                out.extend(people(&d.cast));
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// A candidate's weight in the casting draw: `order_falloff` per place
+/// down the role's list, × `recent_weight` if cast lately.
+pub fn cast_weight(p: &mandate_content::CastingParams, order: usize, recent: bool) -> f64 {
+    let o = i32::try_from(order).unwrap_or(i32::MAX);
+    mandate_core::math::powi(p.order_falloff, o) * if recent { p.recent_weight } else { 1.0 }
+}
+
+/// The casting draw (small notes 7): candidates as (hard preferences,
+/// weight, id), returned best first: by their hard preferences, then by an
+/// exponential race within each (one keyed draw `u` each, in id order;
+/// `−ln u / weight` ascending), so a candidate comes first with odds
+/// proportional to its weight. The same key and candidates give the same
+/// order, natively and in WASM (`libm`).
+pub fn draw_order<G: Ord + Copy>(seed: u64, key: u64, mut xs: Vec<(G, f64, u32)>) -> Vec<u32> {
+    xs.sort_by_key(|x| x.2);
+    let mut rng = mandate_core::rng::keyed(seed, mandate_core::Stream::Director, &[KEY_CAST, key]);
+    let mut keyed: Vec<(G, f64, u32)> = xs
+        .into_iter()
+        .map(|(g, w, id)| {
+            let u = 1.0 - rng.next_f64();
+            (g, -mandate_core::math::ln(u) / w.pmax(1e-12), id)
+        })
+        .collect();
+    keyed.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.pcmp(&b.1)).then(a.2.cmp(&b.2)));
+    keyed.into_iter().map(|x| x.2).collect()
+}
+
 fn occupation_rank(
     v: &View<'_>,
     id: CharacterId,
@@ -258,6 +364,21 @@ pub fn candidates(
     cast: &Cast,
     so_far: &[CastEntry],
     goal_holder: Option<CharacterId>,
+) -> Vec<Actor> {
+    candidates_drawn(v, cast, so_far, goal_holder, None)
+}
+
+/// Every actor that could fill a role, in the order a story with this
+/// role key ([`role_key`]) tries them: a role cast from a list of
+/// occupations is drawn ([`draw_order`]; a crisis stake first, then
+/// weighted by list order and away from people cast lately, `v.recent`);
+/// without a key, best first ([`candidates`]). The same set either way.
+pub fn candidates_drawn(
+    v: &View<'_>,
+    cast: &Cast,
+    so_far: &[CastEntry],
+    goal_holder: Option<CharacterId>,
+    key: Option<u64>,
 ) -> Vec<Actor> {
     let me = v.me();
     let Some(m) = v.town() else {
@@ -322,8 +443,22 @@ pub fn candidates(
         }
         Cast::Occupation { occupations } => {
             let mut ids = v.named_in_town(occupations);
-            ids.stable_sort_by_key(|id| occupation_rank(v, *id, occupations));
-            ids.into_iter().map(person).collect()
+            let Some(k) = key else {
+                ids.stable_sort_by_key(|id| occupation_rank(v, *id, occupations));
+                return ids.into_iter().map(person).collect();
+            };
+            let p = &v.content().characters.casting;
+            let xs: Vec<(u8, f64, u32)> = ids
+                .iter()
+                .map(|id| {
+                    let (stake, seen, _, _, order, _) = occupation_rank(v, *id, occupations);
+                    (stake, cast_weight(p, order, seen == 1), id.0)
+                })
+                .collect();
+            draw_order(v.r.meta.seed, k, xs)
+                .into_iter()
+                .map(|i| person(CharacterId(i)))
+                .collect()
         }
         Cast::Colleague { party } => {
             let my_party = v
@@ -498,6 +633,7 @@ pub fn cast_roles(
     roles: &[RoleDef],
     preset: &[CastEntry],
     goal_holder: Option<CharacterId>,
+    key: Option<u64>,
 ) -> Option<Vec<CastEntry>> {
     let mut out: Vec<CastEntry> = Vec::new();
     for r in roles {
@@ -505,7 +641,8 @@ pub fn cast_roles(
             out.push(p.clone());
             continue;
         }
-        let pick = candidates(v, &r.cast, &out, goal_holder)
+        let k = key.map(|k| role_key(k, &r.id));
+        let pick = candidates_drawn(v, &r.cast, &out, goal_holder, k)
             .into_iter()
             .find(|a| !out.iter().any(|c| c.actor == *a))?;
         out.push(CastEntry {
@@ -523,8 +660,10 @@ pub fn cast_roles(
 }
 
 /// Cast every role so that `ok` holds for the whole cast: a depth-first
-/// search over each role's best candidates (at most `width` per role), in
-/// order, so the result is deterministic. `None` if no cast satisfies it.
+/// search over each role's first candidates (at most `width` per role), in
+/// the order the story's key draws them ([`candidates_drawn`]; best first
+/// without one), so the result is deterministic. `None` if no cast
+/// satisfies it.
 pub fn cast_search(
     v: &View<'_>,
     roles: &[RoleDef],
@@ -532,18 +671,27 @@ pub fn cast_search(
     goal_holder: Option<CharacterId>,
     width: usize,
     ok: &dyn Fn(&[CastEntry]) -> bool,
+    key: Option<u64>,
 ) -> Option<Vec<CastEntry>> {
-    #[allow(clippy::too_many_arguments)]
-    fn go(
-        v: &View<'_>,
-        roles: &[RoleDef],
-        preset: &[CastEntry],
+    struct Search<'s, 'v> {
+        v: &'s View<'v>,
+        roles: &'s [RoleDef],
+        preset: &'s [CastEntry],
         goal_holder: Option<CharacterId>,
         width: usize,
-        ok: &dyn Fn(&[CastEntry]) -> bool,
-        so_far: &mut Vec<CastEntry>,
-        budget: &mut u32,
-    ) -> bool {
+        ok: &'s dyn Fn(&[CastEntry]) -> bool,
+        key: Option<u64>,
+    }
+    fn go(s: &Search<'_, '_>, so_far: &mut Vec<CastEntry>, budget: &mut u32) -> bool {
+        let Search {
+            v,
+            roles,
+            preset,
+            goal_holder,
+            width,
+            ok,
+            key,
+        } = *s;
         let Some(r) = roles.get(so_far.len()) else {
             let mut full = so_far.clone();
             for p in preset {
@@ -563,11 +711,14 @@ pub fn cast_search(
         *budget -= 1;
         let options: Vec<Actor> = match preset.iter().find(|p| p.role == r.id) {
             Some(p) => vec![p.actor],
-            None => candidates(v, &r.cast, so_far, goal_holder)
-                .into_iter()
-                .filter(|a| !so_far.iter().any(|c| c.actor == *a))
-                .take(width)
-                .collect(),
+            None => {
+                let k = key.map(|k| role_key(k, &r.id));
+                candidates_drawn(v, &r.cast, so_far, goal_holder, k)
+                    .into_iter()
+                    .filter(|a| !so_far.iter().any(|c| c.actor == *a))
+                    .take(width)
+                    .collect()
+            }
         };
         let depth = so_far.len();
         for a in options {
@@ -575,26 +726,25 @@ pub fn cast_search(
                 role: r.id.clone(),
                 actor: a,
             });
-            if go(v, roles, preset, goal_holder, width, ok, so_far, budget) {
+            if go(s, so_far, budget) {
                 return true;
             }
             so_far.truncate(depth);
         }
         false
     }
-    let mut so_far = Vec::new();
-    let mut budget = 200;
-    go(
+    let s = Search {
         v,
         roles,
         preset,
         goal_holder,
         width,
         ok,
-        &mut so_far,
-        &mut budget,
-    )
-    .then_some(so_far)
+        key,
+    };
+    let mut so_far = Vec::new();
+    let mut budget = 200;
+    go(&s, &mut so_far, &mut budget).then_some(so_far)
 }
 
 /// Does an actor still fill its role (the grounding audit, and lapsing)?
@@ -790,4 +940,73 @@ pub fn actors_exist(v: &View<'_>, cast: &[CastEntry]) -> bool {
         Actor::Neighborhood { id } => (id as usize) < v.r.world.neighborhoods.len(),
         Actor::Policy { id } => v.r.policy().instances.get(id as usize).is_some(),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn firsts(xs: &[(u8, f64, u32)], keys: u64) -> std::collections::BTreeMap<u32, u32> {
+        let mut out = std::collections::BTreeMap::new();
+        for k in 0..keys {
+            let first = draw_order(7, k, xs.to_vec())[0];
+            *out.entry(first).or_insert(0) += 1;
+        }
+        out
+    }
+
+    /// The draw replays: the same seed, key and candidates (in any order)
+    /// give the same order, every candidate once.
+    #[test]
+    fn the_draw_replays_whatever_the_candidates_order() {
+        let xs = vec![(0u8, 1.0, 5), (0, 0.5, 2), (1, 1.0, 9), (0, 0.25, 4)];
+        let mut ys = xs.clone();
+        ys.reverse();
+        for k in 0..50 {
+            let a = draw_order(11, k, xs.clone());
+            assert_eq!(a, draw_order(11, k, ys.clone()));
+            let mut s = a.clone();
+            s.sort_unstable();
+            assert_eq!(s, vec![2, 4, 5, 9]);
+        }
+    }
+
+    /// A hard preference is kept: a candidate of a later group never comes
+    /// before one of an earlier group, whatever the weights.
+    #[test]
+    fn hard_preferences_come_first() {
+        let xs = vec![(1u8, 1.0, 1), (0, 0.01, 2), (1, 1.0, 3)];
+        for k in 0..200 {
+            assert_eq!(draw_order(3, k, xs.clone())[0], 2);
+        }
+    }
+
+    /// Within a group a candidate comes first with odds in proportion to
+    /// its weight (1 : 0.5 : 0.25 gives 4/7, 2/7, 1/7), so the order varies
+    /// from story to story.
+    #[test]
+    fn odds_follow_the_weights() {
+        let xs = vec![(0u8, 1.0, 10), (0, 0.5, 11), (0, 0.25, 12)];
+        let n = 7000;
+        let f = firsts(&xs, n);
+        for (id, want) in [(10u32, 4.0 / 7.0), (11, 2.0 / 7.0), (12, 1.0 / 7.0)] {
+            let got = f64::from(f.get(&id).copied().unwrap_or(0)) / n as f64;
+            assert!((got - want).abs() < 0.03, "{id}: {got} vs {want}");
+        }
+    }
+
+    /// The weights lean toward list order and away from people cast lately,
+    /// never to nothing; keys differ by story and by role.
+    #[test]
+    fn weights_lean_by_order_and_recency() {
+        let p = mandate_content::CastingParams::default();
+        assert_eq!(cast_weight(&p, 0, false), 1.0);
+        assert!(cast_weight(&p, 1, false) < cast_weight(&p, 0, false));
+        assert!(cast_weight(&p, 0, true) < cast_weight(&p, 0, false));
+        assert!(cast_weight(&p, 30, true) > 0.0);
+        assert_ne!(story_key("arc", 1, "arc.x"), story_key("arc", 2, "arc.x"));
+        assert_ne!(story_key("arc", 1, "arc.x"), story_key("ask", 1, "arc.x"));
+        let s = story_key("arc", 1, "arc.x");
+        assert_ne!(role_key(s, "neighbour"), role_key(s, "organiser"));
+    }
 }

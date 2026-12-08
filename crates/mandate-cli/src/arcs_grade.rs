@@ -187,6 +187,11 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "quiet",
         "needs a cautious accused (boldness 0.4 or under) the player has warned, which needs the reporter asked first, in a stage the player hears of only by listening. On 2026-12-07 the engaged stand-in warned the accused in every world that raised the row, and none went quietly: the lab plants the secret on an ambitious colleague, seldom a cautious one (tests/arcs_batch5.rs reaches it with a cautious accused)",
     ),
+    (
+        "arc.rents",
+        "eased",
+        "reached by the world: the rent burden must fall to 0.19 before the clock runs out. On 2026-12-08 (small notes 7, the first grading) the lab's planted squeeze set the burden to 0.28 in all 16 worlds and it never fell that far in the run",
+    ),
 ];
 
 /// The listed reason a stage or exit of a template goes unvisited.
@@ -217,6 +222,10 @@ pub const PLANT_GAPS: [f64; 3] = [0.0005, 0.0015, 0.005];
 /// The strikes the lab plants, by seed, for a template whose `disaster`
 /// leaves some kinds to other arcs (`except`): those that damage homes.
 pub const PLANT_HAZARDS: [&str; 4] = ["storm", "wildfire", "earthquake", "flood"];
+/// A planted housing squeeze (small notes 7): the rent burden the town's
+/// rents are lifted to, between the squeeze's line (base pack: begins at
+/// 0.22) and its severe mark (0.35).
+pub const PLANT_BURDEN: f64 = 0.28;
 
 /// The lab's intervention that plants a template's cause in a town, if
 /// its `raise` reads one the lab can plant, or its cast needs a debt of
@@ -228,6 +237,25 @@ pub fn plant(def: &ArcDef, town: u32, seed: u64) -> Option<Intervention> {
         .any(|r| !r.optional && matches!(r.cast, mandate_content::arcs::ArcCast::Creditor))
     {
         return Some(Intervention::Favour { town });
+    }
+    // A housing squeeze under a housing law (the rents): the lab enacts
+    // the raise's first law and lifts the rents past the squeeze's line.
+    let squeeze = def.raise.iter().any(
+        |c| matches!(c, Condition::Crisis { kind: Some(k), .. } if k == "crisis.housing_squeeze"),
+    );
+    let law = def.raise.iter().find_map(|c| match c {
+        Condition::LawInForce {
+            templates,
+            absent: false,
+        } => templates.first().cloned(),
+        _ => None,
+    });
+    if squeeze && let Some(law) = law {
+        return Some(Intervention::HousingSqueeze {
+            town,
+            law: Some(law),
+            burden: PLANT_BURDEN,
+        });
     }
     def.raise.iter().find_map(|c| match c {
         // A plant's review (short time, a notice); never for a works at

@@ -86,10 +86,10 @@
   "asks": [
     {
       "args": {
-        "asker": "Kit Teaguefield",
-        "asker_hood": "Westheath",
-        "asker_occupation": "business_leader",
-        "asker_role_key": "occupation-business_leader",
+        "asker": "Senna Wexler",
+        "asker_hood": "Abbeyvale",
+        "asker_occupation": "editor",
+        "asker_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
@@ -103,29 +103,29 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1437,
-          "level": "heard",
-          "name": "Kit Teaguefield",
-          "role_key": "occupation-business_leader",
+          "id": 1436,
+          "level": "detailed",
+          "name": "Senna Wexler",
+          "role_key": "occupation-editor",
           "rumoured": false,
           "tier": "principal"
         },
         "type": "person"
       },
-      "big": true,
+      "big": false,
       "break_lines": [
         {
           "args": {
-            "delta": "−12",
-            "name": "Kit Teaguefield"
+            "delta": "−10",
+            "name": "Senna Wexler"
           },
           "key": "effect-opinion",
           "tone": "cost"
         },
         {
           "args": {
-            "delta": "−0.6",
-            "who_key": "effect-who-ward"
+            "delta": "−0.4",
+            "who_key": "effect-who-town"
           },
           "key": "effect-approval",
           "tone": "cost"
@@ -136,33 +136,33 @@
         {
           "args": {
             "delta": "−3",
-            "name": "Kit Teaguefield"
+            "name": "Senna Wexler"
           },
           "key": "effect-opinion",
           "tone": "cost"
         }
       ],
-      "detail_key": "ask-draft-answer-detail",
+      "detail_key": "ask-say-something-detail",
       "due": {
-        "day": 20,
-        "day_number": 737409,
-        "month": 4,
+        "day": 15,
+        "day_number": 737345,
+        "month": 2,
         "year": 2020
       },
       "due_this_turn": true,
       "history": "none",
       "how": {
-        "action": "introduce",
+        "action": "press",
         "here": false,
         "late_night": false,
         "neighborhood": null,
         "to": {
-          "kind_key": "council_chamber",
+          "kind_key": "news_office",
           "location": {
-            "place": 100,
+            "place": 108,
             "type": "place"
           },
-          "name": "",
+          "name": "The Pelldale Herald",
           "neighborhood": 81,
           "neighborhood_args": {
             "centre_town": "Pelldale"
@@ -175,25 +175,25 @@
       "keep_lines": [
         {
           "args": {
-            "delta": "+12",
-            "name": "Kit Teaguefield"
+            "delta": "+6",
+            "name": "Senna Wexler"
           },
           "key": "effect-opinion",
           "tone": "gain"
         },
         {
           "args": {
-            "delta": "+0.6",
-            "who_key": "effect-who-ward"
+            "delta": "+0.4",
+            "who_key": "effect-who-town"
           },
           "key": "effect-approval",
           "tone": "gain"
         }
       ],
-      "need_key": "ask-draft-answer-need",
+      "need_key": "ask-say-something-need",
       "needs": [
         {
-          "kind": "introduce",
+          "kind": "statement",
           "progress": null,
           "state": "current",
           "watch": false
@@ -219,8 +219,8 @@
         "year": 2020
       },
       "status": "offered",
-      "template": "ask.draft_answer",
-      "title_key": "ask-draft-answer",
+      "template": "ask.say_something",
+      "title_key": "ask-say-something",
       "unanswered": false
     },
     {
@@ -780,10 +780,10 @@
     {
       "arc": null,
       "args": {
-        "asker": "Kit Teaguefield",
-        "asker_hood": "Westheath",
-        "asker_occupation": "business_leader",
-        "asker_role_key": "occupation-business_leader",
+        "asker": "Senna Wexler",
+        "asker_hood": "Abbeyvale",
+        "asker_occupation": "editor",
+        "asker_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "3",
@@ -804,7 +804,7 @@
         "id": 1,
         "type": "ask"
       },
-      "title_key": "ask-draft-answer"
+      "title_key": "ask-say-something"
     },
     {
       "arc": 0,
@@ -1016,7 +1016,7 @@
       "key": "arc-flood"
     }
   },
-  "notebook_new": 78,
+  "notebook_new": 94,
   "record": 27.60000228881836,
   "renomination_standing": 25.0,
   "routes": [
@@ -1700,7 +1700,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": false,
+        "has_news": true,
         "id": 1436,
         "level": "detailed",
         "name": "Senna Wexler",
@@ -1793,7 +1793,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
+        "has_news": false,
         "id": 1437,
         "level": "heard",
         "name": "Kit Teaguefield",
@@ -1824,7 +1824,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": false,
+        "has_news": true,
         "id": 1436,
         "level": "detailed",
         "name": "Senna Wexler",

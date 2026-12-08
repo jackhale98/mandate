@@ -93,6 +93,24 @@
       "forget_days": 365,
       "agree": 2,                   // doors naming one worry teach the neighbourhood's
     },
+    // Casting (small notes 7). A role cast from a list of occupations
+    // draws among the people who fit (after its hard preferences: the
+    // place, the district, a crisis stake), each weighted by
+    // `order_falloff` per place down the list and by `recent_weight` if
+    // cast in a live or lately ended arc, ask or decision; keyed by the
+    // story and the role. Residents and retirees are passers-by the town
+    // never seeds: the characters domain keeps `made_per_hood` of each
+    // not cast lately in every neighbourhood of the player's town (at most
+    // `made_max_per_hood`), so the lists that name them work as written.
+    // Provisional numbers: the end-of-M6 tuning pass sets them.
+    "casting": {
+      "order_falloff": 0.5,
+      "recent_days": 180,
+      "recent_weight": 0.25,
+      "made": ["occupation.resident", "occupation.retiree"],
+      "made_per_hood": 1,
+      "made_max_per_hood": 3,
+    },
     "town": {
       "trend_months": 6,            // crisis severity history kept for the trend
       "broker_seniority": 0.05,     // per year in office, for officeholders

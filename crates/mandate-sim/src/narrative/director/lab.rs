@@ -32,7 +32,7 @@ pub fn week_candidates(state: &crate::State, content: &ContentBundle) -> Vec<Can
         return Vec::new();
     }
     let mut v = View::new(&r, &state.politics);
-    v.recent = recent(n);
+    v.recent = recent(n, &r);
     let d = &content.director;
     let cands = gather(&v, n);
     let best = |t: Tier| {
