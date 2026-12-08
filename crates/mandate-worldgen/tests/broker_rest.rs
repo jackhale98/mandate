@@ -8,7 +8,7 @@
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
 use mandate_sim::actions::broker::{self, Opening};
 use mandate_sim::characters::{self, CharacterId, town};
-use mandate_sim::events::EventKind;
+use mandate_sim::events::{EventId, EventKind};
 use mandate_sim::npc::Inputs;
 use mandate_sim::politics::PoliticianId;
 use mandate_sim::spine::Cause;
@@ -54,6 +54,12 @@ fn world(c: &Arc<ContentBundle>) -> (Engine, CharacterId, PoliticianId) {
         }
     }
     panic!("no small world in 1..80 has a broker and an NPC member");
+}
+
+/// The newest event so far: `EventLog::after` excludes the id it is given,
+/// so a cursor taken with `next_id` would miss the first event recorded.
+fn mark(e: &Engine) -> EventId {
+    EventId(e.state().events.next_id().0.saturating_sub(1))
 }
 
 fn char_of(e: &Engine, p: PoliticianId) -> CharacterId {
@@ -178,7 +184,7 @@ fn a_broker_who_loses_standing_loses_the_role() {
     let m = home(&e);
     e.setup(|s| town::add_standing(&mut s.politics, b, -50.0));
     // The next month's town character names someone else, and the log says so.
-    let first = e.state().events.next_id();
+    let first = mark(&e);
     e.apply(Command::AdvanceDays { days: 32 }).unwrap();
     let st = e.state();
     let now = st.politics.characters.towns[m.index()].broker;
@@ -260,7 +266,7 @@ fn the_broker_funds_the_rival_of_someone_they_oppose() {
             continue;
         }
         let mut z = Engine::from_state(a.state().clone(), quiet.clone()).unwrap();
-        let first = a.state().events.next_id();
+        let first = mark(&a);
         a.apply(Command::AdvanceDays { days: 7 }).unwrap();
         z.apply(Command::AdvanceDays { days: 7 }).unwrap();
         let worth = |e: &Engine| {
@@ -282,7 +288,7 @@ fn the_broker_funds_the_rival_of_someone_they_oppose() {
             .collect();
         assert_eq!(told.len(), 1, "told once (seed {seed})");
         // Told once a campaign, not every week.
-        let mid = a.state().events.next_id();
+        let mid = mark(&a);
         a.apply(Command::AdvanceDays { days: 7 }).unwrap();
         assert!(
             !a.state().events.after(mid).iter().any(|x| matches!(
@@ -311,7 +317,7 @@ fn the_broker_spreads_rumours_about_those_they_oppose() {
     e.setup(|s| {
         characters::change_opinion(&mut s.politics, &loud, b, me, -300.0);
     });
-    let first = e.state().events.next_id();
+    let first = mark(&e);
     e.apply(Command::EndTurn).unwrap();
     let st = e.state();
     let ev = st
@@ -444,7 +450,7 @@ fn probe() {
     for seed in 1..=16u64 {
         let run = |mut e: Engine| {
             let start = holders(&e);
-            let first = e.state().events.next_id();
+            let first = mark(&e);
             for _ in 0..turns {
                 if e.apply(Command::EndTurn).is_err() {
                     break;
