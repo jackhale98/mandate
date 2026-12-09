@@ -253,7 +253,7 @@ fn state_shape_matches_format_version() {
     // written while empty), the arc templates' `scheme` and `move_key`; the
     // sample game's NPCs now log deeds and run the schemes. Migration:
     // `npc_deeds` (nothing to carry).
-    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
+    const EXPECTED: (u16, &str) = (53, "eaeeabcfea2d7108");
     let c = content();
     let mut e = generate(
         &WorldConfig {

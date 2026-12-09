@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -22,16 +22,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -40,7 +40,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -56,16 +56,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -74,7 +74,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -90,23 +90,23 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Ewan Dunmore",
+    "ally": "Lars Harrowfield",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Benno Dornefield",
@@ -122,16 +122,16 @@
     "hall": "Churchwood",
     "month_key": "month-9",
     "office_key": "talk-office-mayor",
-    "other": "Gideon Grayer",
+    "other": "Linus Pryceer",
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
-    "player": "Hedda Tallis",
-    "rival": "Gideon Grayer",
+    "player": "Goran Crane",
+    "rival": "Linus Pryceer",
     "rival_role_key": "role-candidate",
     "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -173,18 +173,18 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1764,
+    "id": 1759,
     "ambient_slot": null,
-    "name": "Gideon Grayer",
+    "name": "Linus Pryceer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1252,
+    "id": 1258,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -195,7 +195,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1257,
     "ambient_slot": null,
     "name": "Benno Dornefield",
     "role_key": "occupation-clergy",
@@ -207,23 +207,24 @@
   },
   "groups": [
     {
-      "key": "hood.100.c0",
+      "key": "hood.96",
       "label": {
-        "key": "exchange-group-class",
+        "key": "exchange-group-named",
         "args": {
-          "class_key": "exchange-class-0",
-          "name": "Foundrytown"
+          "name": "Crossside"
         }
       },
       "short": {
-        "key": "exchange-class-0",
-        "args": {}
+        "key": "exchange-group-named",
+        "args": {
+          "name": "Crossside"
+        }
       },
       "person": null,
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -231,47 +232,24 @@
       "moved_points": null
     },
     {
-      "key": "hood.100.c1",
+      "key": "hood.97",
       "label": {
-        "key": "exchange-group-class",
+        "key": "exchange-group-named",
         "args": {
-          "class_key": "exchange-class-1",
-          "name": "Foundrytown"
+          "name": "Foundryside"
         }
       },
       "short": {
-        "key": "exchange-class-1",
-        "args": {}
+        "key": "exchange-group-named",
+        "args": {
+          "name": "Foundryside"
+        }
       },
       "person": null,
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 1,
-        "key": "exchange-lean-even"
-      },
-      "lean_key": "exchange-lean-even",
-      "moved_steps": null,
-      "moved_points": null
-    },
-    {
-      "key": "hood.100.c2",
-      "label": {
-        "key": "exchange-group-class",
-        "args": {
-          "class_key": "exchange-class-2",
-          "name": "Foundrytown"
-        }
-      },
-      "short": {
-        "key": "exchange-class-2",
-        "args": {}
-      },
-      "person": null,
-      "size": 2,
-      "lean": {
-        "step": 0,
-        "points": -2,
+        "points": 0,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",

@@ -28,10 +28,10 @@
           "month_key": "month-11",
           "office_key": "talk-office-mayor",
           "place": "Halobridge",
-          "player": "Selma Rookley",
-          "reporter": "Imre Rasku",
+          "player": "Oona Harrow",
+          "reporter": "Felix Hollisley",
           "reporter_cast": "yes",
-          "reporter_role_key": "occupation-journalist",
+          "reporter_role_key": "occupation-editor",
           "town": "Halobridge",
           "weeks": "0",
           "year": "2020"
@@ -44,7 +44,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1040,
+          "id": 1043,
           "level": "known",
           "name": "Nils Teagueer",
           "role_key": "role-councillor",
@@ -80,7 +80,7 @@
         }
       },
       "stage": "dealing",
-      "topic": "choice.arc.6.dealing.ask",
+      "topic": "choice.arc.7.dealing.ask",
       "verb": null
     }
   ],
@@ -99,7 +99,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1419,
+        "id": 1429,
         "level": "heard",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -116,7 +116,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1040,
+        "id": 1043,
         "level": "known",
         "name": "Nils Teagueer",
         "role_key": "role-councillor",
@@ -128,17 +128,17 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Imre Rasku",
+      "name": "Felix Hollisley",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1418,
+        "id": 1427,
         "level": "unknown",
-        "name": "Imre Rasku",
-        "role_key": "occupation-journalist",
+        "name": "Felix Hollisley",
+        "role_key": "occupation-editor",
         "rumoured": false,
-        "tier": "named"
+        "tier": "principal"
       },
       "role": "reporter"
     }
@@ -148,7 +148,7 @@
   "ended": null,
   "headline": null,
   "history": [],
-  "id": 6,
+  "id": 7,
   "lead": null,
   "level": "known",
   "next": {
@@ -173,10 +173,10 @@
         "month_key": "month-11",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "reporter": "Imre Rasku",
+        "player": "Oona Harrow",
+        "reporter": "Felix Hollisley",
         "reporter_cast": "yes",
-        "reporter_role_key": "occupation-journalist",
+        "reporter_role_key": "occupation-editor",
         "town": "Halobridge",
         "weeks": "0",
         "year": "2020"
@@ -191,7 +191,7 @@
     }
   },
   "stage": {
-    "event": 3562,
+    "event": 3671,
     "id": "dealing",
     "since": {
       "day": 1,
@@ -211,10 +211,10 @@
         "month_key": "month-11",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "reporter": "Imre Rasku",
+        "player": "Oona Harrow",
+        "reporter": "Felix Hollisley",
         "reporter_cast": "yes",
-        "reporter_role_key": "occupation-journalist",
+        "reporter_role_key": "occupation-editor",
         "town": "Halobridge",
         "weeks": "0",
         "year": "2020"
@@ -234,10 +234,10 @@
       "month_key": "month-11",
       "office_key": "talk-office-mayor",
       "place": "Halobridge",
-      "player": "Selma Rookley",
-      "reporter": "Imre Rasku",
+      "player": "Oona Harrow",
+      "reporter": "Felix Hollisley",
       "reporter_cast": "yes",
-      "reporter_role_key": "occupation-journalist",
+      "reporter_role_key": "occupation-editor",
       "town": "Halobridge",
       "weeks": "0",
       "year": "2020"

@@ -3,7 +3,7 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1734003.2864951515,
+  "est_annual_cost": 1758922.589490433,
   "expected_yes": 6.0,
   "family": {
     "area": [],
@@ -25,7 +25,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 575,
+  "id": 581,
   "impact": {
     "at": {
       "id": 8,
@@ -36,7 +36,7 @@
     },
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.41000000000000003,
+      "budget_pct": 0.42,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1734003.2864951515,
+        "funded": 1758922.589490433,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1734003.2864951515,
+        "needs": 1758922.589490433,
         "paid_by": null,
-        "room": 18126554.180355117,
+        "room": 31772922.918087,
         "unfunded": 0.0
       },
-      "yearly": 1734003.2864951515
+      "yearly": 1758922.589490433
     },
     "groups": [
       {
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "sign",
+    "lean": "lean_sign",
     "office": {
       "at": {
         "id": 8,
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Maud Bakr",
+  "sponsor_name": "Xan Sallow",
   "status": "draft",
   "support": {
     "band": "popular",

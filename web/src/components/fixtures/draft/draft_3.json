@@ -1,28 +1,34 @@
 {
   "openings": [
     {
-      "town": 20,
-      "town_name": "Thornridge",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "town": 28,
+      "town_name": "Wexaford",
+      "town_class": "rural",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
       "args": {
-        "clock_day": "11",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
+        "clock_day": "30",
+        "clock_month_key": "month-1",
         "day": "2",
-        "developer": "Benno Warewood",
-        "hall": "Foundryheath",
-        "hood": "Crosslands",
-        "member": "Lena Sallow",
-        "member_cast": "yes",
+        "founded": "1921",
+        "hall": "Greenrow",
+        "hood": "North Cross",
+        "industry_key": "industry-mining",
+        "jobs": "526",
+        "manager": "Lio Quint",
         "month_key": "month-1",
-        "neighbour": "Yara Thatchwell",
-        "organiser": "Nell Hart",
-        "place": "Thornridge",
-        "town": "Thornridge",
+        "official": "Dal Quint",
+        "official_cast": "yes",
+        "place": "Wexaford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-ore",
+        "stem": "Excelsior",
+        "steward": "Sofi Tamsinby",
+        "town": "Wexaford",
+        "union_share": "52",
         "weeks": "0",
+        "works": "North Cross",
+        "works_key": "works-ore_mine",
         "year": "2020"
       },
       "live": false,
@@ -32,147 +38,137 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 20,
-          "name": "Thornridge",
+          "id": 28,
+          "name": "Wexaford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 4,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
       "paper": {
-        "id": 20,
-        "name_key": "outlet-local_paper",
-        "place": "The Thornridge Courier",
-        "kind": "town",
-        "credibility": "medium"
+        "id": 27,
+        "name_key": "outlet-regional_paper",
+        "place": "Valaia",
+        "kind": "region",
+        "credibility": "high"
       },
       "cast": [
         {
-          "role": "developer",
-          "id": 1440,
-          "name": "Benno Warewood",
-          "role_key": "occupation-business_leader"
+          "role": "steward",
+          "id": 1734,
+          "name": "Sofi Tamsinby",
+          "role_key": "occupation-shop_steward"
         },
         {
-          "role": "organiser",
-          "id": 1437,
-          "name": "Nell Hart",
-          "role_key": "occupation-nurse"
+          "role": "manager",
+          "id": 1531,
+          "name": "Lio Quint",
+          "role_key": "occupation-plant_manager"
         },
         {
-          "role": "neighbour",
-          "id": 1436,
-          "name": "Yara Thatchwell",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "member",
-          "id": 660,
-          "name": "Lena Sallow",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.zoning",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "hood",
-        "id": 171
-      },
-      "picture_caption_key": "pitch-zoning-picture"
-    },
-    {
-      "town": 12,
-      "town_name": "Stratherwick",
-      "town_class": "town",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "4",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "0",
-        "day": "1",
-        "debt": "30",
-        "hood": "Eastend",
-        "laws": "3",
-        "member": "Wim Abbotwell",
-        "member_cast": "yes",
-        "members": "5",
-        "month_key": "month-1",
-        "place": "Stratherwick",
-        "proposer": "Otto Dorneley",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Valen Brookwell",
-        "site": "Eastend",
-        "spread": "13",
-        "step": "borrowing",
-        "town": "Stratherwick",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 12,
-          "name": "Stratherwick",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 4,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 12,
-        "name_key": "outlet-local_paper",
-        "place": "The Stratherwick Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1349,
-          "name": "Valen Brookwell",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "member",
-          "id": 796,
-          "name": "Wim Abbotwell",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 961,
-          "name": "Otto Dorneley",
+          "role": "official",
+          "id": 695,
+          "name": "Dal Quint",
           "role_key": "role-mayor"
         }
       ],
       "tag": {
-        "template": "arc.institution",
+        "template": "arc.strike",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "rural"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 443
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
+      "town": 18,
+      "town_name": "Gariwick",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "2",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1850",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Una Tamsiner",
+        "member_cast": "yes",
+        "members": "4",
+        "month_key": "month-1",
+        "other": "Caladale",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 18,
+          "name": "Gariwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
+      "paper": {
+        "id": 18,
+        "name_key": "outlet-local_paper",
+        "place": "The Gariwick Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "fan",
+          "id": 1413,
+          "name": "Selma Ever",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "chair",
+          "id": 1419,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "member",
+          "id": 1157,
+          "name": "Una Tamsiner",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.team",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 201
+        "id": 293
       },
-      "picture_caption_key": "pitch-institution-picture"
+      "picture_caption_key": "pitch-team-picture"
     },
     {
       "town": 6,
@@ -190,7 +186,7 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4228",
+        "jobs": "4237",
         "manager": "Juno Fenn",
         "month_key": "month-10",
         "place": "Elderford",
@@ -232,19 +228,19 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1598,
+          "id": 1599,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1285,
+          "id": 1286,
           "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1600,
+          "id": 1601,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
