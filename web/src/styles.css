@@ -681,6 +681,10 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
   .town-map-overlay-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .town-map-overlay-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* The overlay covers the game's bar, so a sheet opened on it (a town's details
+   on the country map) stands on the screen's bottom edge, not on the hidden bar. */
+.town-map-overlay .sheet { bottom: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { .town-map-overlay .sheet { padding-bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { :where(:root:not([data-motion="full"])) .town-map-overlay { animation: none; } }
 :where(:root[data-motion="reduce"]) .town-map-overlay { animation: none; }
 
