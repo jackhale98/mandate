@@ -541,14 +541,22 @@ export const useGame = create<GameState>((set, get) => {
     }
   }
 
-  /** Arrived from a list's walk: into a place's room when the street can draw it (`walkIn`), else its panel (home, a neighbourhood's streets: their "List" opens it again). */
-  async function arriveFromList(location: LocationDto) {
+  /**
+   * Arrived from a list's walk: into a place's room when the street can draw it (`walkIn`), else its panel (home, a
+   * neighbourhood's streets: their "List" opens it again). `panel` false: come to see someone or something (a talk,
+   * a scene, which opens next), so no panel where there is no room.
+   */
+  async function arriveFromList(location: LocationDto, panel = true) {
     await idle();
     const rooms = streetRooms;
-    if (location.type === "place" && rooms) return get().walkIn(location, rooms.seed, rooms.canEnter);
+    if (location.type === "place" && rooms) {
+      await get().walkIn(location, rooms.seed, rooms.canEnter);
+      if (!panel && !get().interior) set({ openPlace: null, place: null });
+      return;
+    }
     const here = get().pocket?.location.location;
     if (!here || !sameLocation(here, location)) await get().command({ type: "move_to", location });
-    await get().openPanel(location);
+    if (panel) await get().openPanel(location);
   }
 
   return {
@@ -930,7 +938,7 @@ export const useGame = create<GameState>((set, get) => {
       const to = viewOf(location);
       if (!inside && !at && to && !reducedMotion()) await briskWalk(to, null, seq);
       if (seq !== listWalks) return;
-      if (!inside) await arriveFromList(location);
+      if (!inside) await arriveFromList(location, !then);
       if (then) await then();
     },
 
