@@ -1,6 +1,93 @@
 {
   "openings": [
     {
+      "town": 28,
+      "town_name": "Wexaford",
+      "town_class": "rural",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
+      "args": {
+        "clock_day": "30",
+        "clock_month_key": "month-1",
+        "day": "2",
+        "founded": "1921",
+        "hall": "Greenrow",
+        "hood": "North Cross",
+        "industry_key": "industry-mining",
+        "jobs": "526",
+        "manager": "Lio Quint",
+        "month_key": "month-1",
+        "official": "Dal Quint",
+        "official_cast": "yes",
+        "place": "Wexaford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-ore",
+        "stem": "Excelsior",
+        "steward": "Sofi Tamsinby",
+        "town": "Wexaford",
+        "union_share": "52",
+        "weeks": "0",
+        "works": "North Cross",
+        "works_key": "works-ore_mine",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 28,
+          "name": "Wexaford",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 3,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
+      "paper": {
+        "id": 27,
+        "name_key": "outlet-regional_paper",
+        "place": "Valaia",
+        "kind": "region",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1734,
+          "name": "Sofi Tamsinby",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1531,
+          "name": "Lio Quint",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "official",
+          "id": 695,
+          "name": "Dal Quint",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.strike",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "rural"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 443
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
       "town": 18,
       "town_name": "Gariwick",
       "town_class": "town",
@@ -11,7 +98,7 @@
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1870",
+        "crowd": "1850",
         "crowd_share": "3",
         "day": "2",
         "fan": "Selma Ever",
@@ -54,19 +141,19 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1412,
+          "id": 1413,
           "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1418,
+          "id": 1419,
           "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 1156,
+          "id": 1157,
           "name": "Una Tamsiner",
           "role_key": "role-councillor"
         }
@@ -84,102 +171,6 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 29,
-      "town_name": "Vellenhaven",
-      "town_class": "rural",
-      "template": "arc.developer",
-      "title_key": "arc-developer",
-      "args": {
-        "area_vacancy": "2.7",
-        "arrivals": "689",
-        "broker": "Liv Ware",
-        "broker_cast": "yes",
-        "clock_day": "20",
-        "clock_month_key": "month-2",
-        "day": "2",
-        "developer": "Orla Castellley",
-        "empty": "523",
-        "hood": "Market Green",
-        "member": "Jonah Gray",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Gwen Ash",
-        "place": "Vellenhaven",
-        "tenant": "Lucan Quintwood",
-        "town": "Vellenhaven",
-        "vacancy": "2.8",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 29,
-          "name": "Vellenhaven",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 3,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-developer",
-      "standfirst_key": "pitch-developer-standfirst",
-      "paper": {
-        "id": 29,
-        "name_key": "outlet-regional_paper",
-        "place": "Hestamark",
-        "kind": "region",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1741,
-          "name": "Orla Castellley",
-          "role_key": "occupation-hotel_manager"
-        },
-        {
-          "role": "tenant",
-          "id": 1536,
-          "name": "Lucan Quintwood",
-          "role_key": "occupation-nurse"
-        },
-        {
-          "role": "neighbour",
-          "id": 1534,
-          "name": "Gwen Ash",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "broker",
-          "id": 506,
-          "name": "Liv Ware",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "member",
-          "id": 870,
-          "name": "Jonah Gray",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.developer",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "rural"
-      },
-      "picture": {
-        "kind": "plot",
-        "id": 210
-      },
-      "picture_caption_key": "pitch-developer-picture"
-    },
-    {
       "town": 6,
       "town_name": "Elderford",
       "town_class": "city",
@@ -195,7 +186,7 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4228",
+        "jobs": "4237",
         "manager": "Juno Fenn",
         "month_key": "month-10",
         "place": "Elderford",
@@ -237,19 +228,19 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1598,
+          "id": 1599,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1285,
+          "id": 1286,
           "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1600,
+          "id": 1601,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }

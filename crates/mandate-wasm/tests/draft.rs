@@ -47,8 +47,10 @@ const SEED: u64 = 3;
 /// without the strike (`session_ahead`), where it drafts two months on.
 /// Since the broker's NPC openings (2026-12-07: the burn-in moved) seed 380
 /// drafts as play begins there; of seeds 1 to 80 and 300 to 700, seed 5
-/// alone looks ahead (two months on).
-const AHEAD: u64 = 5;
+/// alone looks ahead (two months on). Since members read the impact
+/// estimate (2026-12-08: the burn-in's votes moved) seed 5 drafts as play
+/// begins, and none of 1 to 1634 looks ahead; seed 1635 does.
+const AHEAD: u64 = 1635;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

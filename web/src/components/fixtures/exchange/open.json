@@ -22,16 +22,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -56,16 +56,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -90,16 +90,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Gideon Grayer",
+      "other": "Linus Pryceer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Hedda Tallis",
-      "rival": "Gideon Grayer",
+      "player": "Goran Crane",
+      "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -122,16 +122,16 @@
     "hall": "Churchwood",
     "month_key": "month-9",
     "office_key": "talk-office-mayor",
-    "other": "Gideon Grayer",
+    "other": "Linus Pryceer",
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
-    "player": "Hedda Tallis",
-    "rival": "Gideon Grayer",
+    "player": "Goran Crane",
+    "rival": "Linus Pryceer",
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -173,9 +173,9 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1741,
+    "id": 1738,
     "ambient_slot": null,
-    "name": "Gideon Grayer",
+    "name": "Linus Pryceer",
     "role_key": "role-candidate",
     "tier": "principal",
     "level": "heard",
@@ -184,7 +184,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1252,
+    "id": 1258,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -195,7 +195,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1254,
+    "id": 1260,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -207,41 +207,18 @@
   },
   "groups": [
     {
-      "key": "hood.100.c0",
+      "key": "hood.96",
       "label": {
-        "key": "exchange-group-class",
+        "key": "exchange-group-named",
         "args": {
-          "class_key": "exchange-class-0",
-          "name": "Foundrytown"
+          "name": "Crossside"
         }
       },
       "short": {
-        "key": "exchange-class-0",
-        "args": {}
-      },
-      "person": null,
-      "size": 3,
-      "lean": {
-        "step": 1,
-        "points": 5,
-        "key": "exchange-lean-with-1"
-      },
-      "lean_key": "exchange-lean-with-1",
-      "moved_steps": null,
-      "moved_points": null
-    },
-    {
-      "key": "hood.100.c1",
-      "label": {
-        "key": "exchange-group-class",
+        "key": "exchange-group-named",
         "args": {
-          "class_key": "exchange-class-1",
-          "name": "Foundrytown"
+          "name": "Crossside"
         }
-      },
-      "short": {
-        "key": "exchange-class-1",
-        "args": {}
       },
       "person": null,
       "size": 3,
@@ -255,20 +232,21 @@
       "moved_points": null
     },
     {
-      "key": "hood.100.c2",
+      "key": "hood.97",
       "label": {
-        "key": "exchange-group-class",
+        "key": "exchange-group-named",
         "args": {
-          "class_key": "exchange-class-2",
-          "name": "Foundrytown"
+          "name": "Foundryside"
         }
       },
       "short": {
-        "key": "exchange-class-2",
-        "args": {}
+        "key": "exchange-group-named",
+        "args": {
+          "name": "Foundryside"
+        }
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
         "step": 0,
         "points": 0,

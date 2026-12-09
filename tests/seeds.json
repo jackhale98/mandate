@@ -20,15 +20,15 @@
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
   },
   "crisis_arc_ends_early": {
-    "seed": 3,
+    "seed": 11,
     "needs": "a small idle world (the whole base pack) where, within 12 turns, an arc that tells one of the town's crises (`CrisisDef::arcs`) ends at home while the crisis is live, so its ending names the crisis, and a run of it is live at the end of some earlier turn"
   },
   "decision_waits_early": {
-    "seed": 778,
+    "seed": 779,
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_paper_with_five_people": {
-    "seed": 138,
+    "seed": 175,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "executive_post_open_to_file_for": {
@@ -60,15 +60,15 @@
     "needs": "a small idle world where, within 24 turns, a flood damages at least 1% of the homes of a neighbourhood of the player's town (its town state view at the end of a turn)"
   },
   "fresh_colleague_and_bill_before_council": {
-    "seed": 61,
+    "seed": 62,
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "grants_law_mark_at_home_early": {
-    "seed": 68,
+    "seed": 71,
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
   },
   "homes_law_mark_at_home_early": {
-    "seed": 79,
+    "seed": 115,
     "needs": "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)"
   },
   "introduction_ask_offered_early": {
@@ -84,7 +84,7 @@
     "needs": "the first NextSession skip lists a lapsed law, with its policy named"
   },
   "law_mark_at_home_early": {
-    "seed": 32,
+    "seed": 35,
     "needs": "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)"
   },
   "layoffs_answered": {
@@ -92,11 +92,11 @@
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry raise it and a passive player ends it `answered` (help for those laid off is law)"
   },
   "layoffs_lean_or_retrained": {
-    "seed": 8,
+    "seed": 11,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry (a quarter left for ten months) raise it: a passive player ends it `lean`, an engaged one `retrained`"
   },
   "layoffs_recovered_or_retrained": {
-    "seed": 16,
+    "seed": 11,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), whose own jobs crisis raises it: a passive player ends it `recovered`, an engaged one (every lever, the best line shown) `retrained`"
   },
   "notebook_talk_reply_has_an_outcome": {
@@ -140,7 +140,7 @@
     "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it: a passive player ends it `hollowed`, an engaged one `rebuilt`"
   },
   "recovery_patched": {
-    "seed": 1,
+    "seed": 3,
     "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it and a passive player ends it `patched`"
   },
   "regional_capital_medium": {
@@ -164,7 +164,7 @@
     "needs": "the player's town has a works (a factory, mill, mine or port), a clinic, a school and a business association (small world)"
   },
   "town_worry_readings_differ": {
-    "seed": 43,
+    "seed": 48,
     "needs": "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt"
   },
   "voices_close_unequally": {
@@ -172,7 +172,7 @@
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
   },
   "works_site_at_home_early": {
-    "seed": 332,
+    "seed": 217,
     "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over"
   },
   "worries_noted_at_a_place": {

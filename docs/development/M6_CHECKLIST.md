@@ -55,7 +55,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 - **Story sifting, first patterns, medium** (IMPLEMENTATION_PLAN W3.4; not on this list before): patterns over the spine's graph (`mandate-sim/src/spine/graph.rs`) for the director, the press and callbacks.
 
 **Policy and politics depth**
-- **Vote on impact, rest (note 10), medium each** (`docs/design/IMPACT_ESTIMATE.md` §10): task 4 knowledge, claims and the ward view; task 5 the full sheet and the bill-impact map layer; task 7 members read the estimate (outcomes move); task 8 families, arcs, works and "Why?".
+- **Vote on impact, rest (note 10), medium each** (`docs/design/IMPACT_ESTIMATE.md` §10): task 4 knowledge, claims and the ward view; task 5 the full sheet and the bill-impact map layer; task 7 members read the estimate (outcomes move): **done 2026-12-08** (`progress/2026-12-08-vote-on-impact.md`); task 8 families, arcs, works and "Why?".
 - **Town map layers, rest (note 11), medium:** a bill's impact, asks and upkeep (`content/base/town_map_layers.jsonc`, `web/src/components/townmap`).
 - **F7 need-aware reactions** with the policy responsiveness gate, large (`mandate-sim/src/policy`, population, economy).
 - **V1 credit and blame**, large, after F7 *(may slip)*.

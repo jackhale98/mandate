@@ -627,10 +627,294 @@ fn summarise(cx: &Ctx, rows: &[Row], months: u32) -> Value {
     json!({ "table": table, "flags": flags, "verdicts": verdicts })
 }
 
+// --- Votes follow impact (DEC-111 decision 8, IMPACT_ESTIMATE §5) ---------------------
+
+/// One member's vote on a bill, as the engine's own odds give it (the
+/// expected vote: shown odds are rolled odds, and the mean of the odds
+/// has less noise than one roll).
+#[derive(Clone, Debug)]
+struct VoteObs {
+    party: Option<u32>,
+    /// The member's party line on the bill: 1 yes, −1 no, 0 free.
+    line: i8,
+    pragmatism: f64,
+    /// Their district's felt gain (`gain_d`), weighed or not.
+    gain: f64,
+    /// The chance of a yes, and without the district term.
+    yes: f64,
+    yes_without: f64,
+}
+
+/// What one world's run records: every member's odds at every vote, and
+/// per template, the bills decided and those passed.
+type VoteWorld = (Vec<VoteObs>, BTreeMap<String, (u32, u32)>);
+
+/// Run a world with the player idle for `months`, reading every vote of
+/// a bill's procedure as it comes due: its body's leans
+/// (`policy::body_parts`, the function the vote tallies).
+fn vote_world(
+    cx: &Ctx,
+    scenario: &Option<String>,
+    seed: u64,
+    months: u32,
+) -> Result<VoteWorld, String> {
+    use mandate_sim::policy::{EndReason, PolicyStatus, body_parts, yes_probability};
+    let content = &cx.content;
+    let mut g = Game::new(
+        content,
+        &Setup::small(seed, scenario.as_deref()),
+        Driver::Idle,
+    )?;
+    let k = &content.legislature;
+    let end = crate::lab::runner::month_start(g.start, months);
+    let first = g.e.state().policy.instances.len();
+    let mut seen: std::collections::BTreeSet<(u32, u8)> = Default::default();
+    let mut obs = Vec::new();
+    while g.e.state().calendar.date < end {
+        let st = g.e.state();
+        let horizon = mandate_core::SimDate(st.calendar.date.0 + g.e.turn_days());
+        let Some(c) = content.constitutions.get(&st.meta.constitution) else {
+            break;
+        };
+        let r = mandate_sim::scheduler::Reads::of_state(st, content);
+        for inst in &st.policy.instances {
+            if inst.status != PolicyStatus::UnderConsideration
+                || !inst.next_stage_on.is_some_and(|d| d < horizon)
+                || !seen.insert((inst.id.0, inst.stage))
+            {
+                continue;
+            }
+            let stage = c
+                .tier(inst.tier)
+                .and_then(|t| t.procedure("ordinance"))
+                .and_then(|p| p.stages.get(inst.stage as usize).cloned());
+            let Some(mandate_content::StageDef::Vote { body, .. }) = stage else {
+                continue;
+            };
+            let Some(t) = mandate_sim::policy::resolve(content, &st.policy, inst) else {
+                continue;
+            };
+            let sponsor_party = inst
+                .sponsor
+                .and_then(|s| st.politics.get(s))
+                .and_then(|s| s.party);
+            let governing = mandate_sim::politics::executive_of(&st.politics, c, inst.at())
+                .and_then(|e| st.politics.get(e))
+                .and_then(|e| e.party);
+            for (id, parts) in body_parts(&r, &st.policy, inst, &body) {
+                let Some(m) = st.politics.get(id) else {
+                    continue;
+                };
+                let declared = st.politics.declared_votes.contains_key(&(id.0, inst.id.0));
+                if m.is_player || declared || inst.sponsor == Some(id) {
+                    continue;
+                }
+                let line = mandate_sim::politics::party_line::member_stance(
+                    &content.politics.party_line,
+                    &st.politics,
+                    m.party,
+                    sponsor_party,
+                    governing,
+                    &t.signature_weights,
+                )
+                .map(|s| s.line)
+                .unwrap_or(0);
+                obs.push(VoteObs {
+                    party: m.party.map(|p| p.0),
+                    line,
+                    pragmatism: m.pragmatism as f64,
+                    gain: parts.gain.gain,
+                    yes: yes_probability(k, parts.lean),
+                    yes_without: yes_probability(k, parts.lean - parts.district),
+                });
+            }
+        }
+        if !g.step_turn() {
+            let _ = g.e.apply(mandate_sim::Command::AdvanceDays { days: 7 });
+        }
+    }
+    // Bills decided in the run: passed, or defeated or vetoed.
+    let st = g.e.state();
+    let mut decided: BTreeMap<String, (u32, u32)> = BTreeMap::new();
+    for inst in st.policy.instances.iter().skip(first) {
+        if inst.votes.is_empty() || inst.status == PolicyStatus::UnderConsideration {
+            continue;
+        }
+        let failed = matches!(
+            inst.end_reason,
+            Some(EndReason::Defeated | EndReason::Vetoed)
+        );
+        let passed = !failed && inst.votes.last().is_some_and(|v| v.passed);
+        if !passed && !failed {
+            continue;
+        }
+        let e = decided.entry(inst.template.to_string()).or_default();
+        e.0 += 1;
+        e.1 += u32::from(passed);
+    }
+    Ok((obs, decided))
+}
+
+/// Within each party: the chance of a yes in the top tercile of `gain_d`
+/// less the bottom tercile's, weighted by the party's votes. `yes` picks
+/// the odds (with or without the district term).
+fn tercile_gap(obs: &[&VoteObs], yes: fn(&VoteObs) -> f64) -> (f64, Vec<Value>) {
+    let mut by_party: BTreeMap<u32, Vec<&VoteObs>> = BTreeMap::new();
+    for o in obs {
+        if let Some(p) = o.party {
+            by_party.entry(p).or_default().push(o);
+        }
+    }
+    let (mut acc, mut n) = (0.0, 0usize);
+    let mut rows = Vec::new();
+    for (party, mut v) in by_party {
+        if v.len() < 30 {
+            continue;
+        }
+        v.sort_by(|a, b| a.gain.total_cmp(&b.gain));
+        let third = v.len() / 3;
+        let rate = |s: &[&VoteObs]| mean(&s.iter().map(|o| yes(o)).collect::<Vec<_>>());
+        let (lo, hi) = (rate(&v[..third]), rate(&v[v.len() - third..]));
+        acc += (hi - lo) * v.len() as f64;
+        n += v.len();
+        rows.push(json!({
+            "party": party,
+            "votes": v.len(),
+            "gain_bottom_tercile_max": r3(v[third.saturating_sub(1)].gain),
+            "gain_top_tercile_min": r3(v[v.len() - third].gain),
+            "yes_bottom": r3(lo),
+            "yes_top": r3(hi),
+            "gap_pts": r1((hi - lo) * 100.0),
+        }));
+    }
+    (if n > 0 { acc / n as f64 } else { 0.0 }, rows)
+}
+
+/// The share of members voting with their party's line (yes or no), as
+/// expected from the odds.
+fn unity(obs: &[VoteObs], yes: fn(&VoteObs) -> f64) -> f64 {
+    let v: Vec<f64> = obs
+        .iter()
+        .filter(|o| o.line != 0)
+        .map(|o| if o.line > 0 { yes(o) } else { 1.0 - yes(o) })
+        .collect();
+    mean(&v)
+}
+
+/// The row "votes follow impact" (IMPACT_ESTIMATE §5) and the checks it
+/// re-runs: party unity, pragmatism (DEC-095), and every template's pass
+/// rate. Worlds with the player idle (NPCs bring the bills) over
+/// `months`. It ignores `--only`, so `audit policy --only votes` runs this
+/// row alone (no template's id contains "votes").
+fn votes(cx: &Ctx, months: u32) -> Result<Value, String> {
+    let worlds = cx.worlds();
+    let res = par_map(&worlds, threads(), |(s, seed)| {
+        vote_world(cx, s, *seed, months)
+    });
+    let mut obs = Vec::new();
+    let mut decided: BTreeMap<String, (u32, u32)> = BTreeMap::new();
+    for r in res {
+        let (o, d) = r?;
+        obs.extend(o);
+        for (k, (n, p)) in d {
+            let e = decided.entry(k).or_default();
+            e.0 += n;
+            e.1 += p;
+        }
+    }
+    let with: fn(&VoteObs) -> f64 = |o| o.yes;
+    let without: fn(&VoteObs) -> f64 = |o| o.yes_without;
+    let all: Vec<&VoteObs> = obs.iter().collect();
+    let (gap, parties) = tercile_gap(&all, with);
+    let (gap0, _) = tercile_gap(&all, without);
+    let weighed = obs
+        .iter()
+        .filter(|o| (o.yes - o.yes_without).abs() > 1e-12)
+        .count();
+    // Pragmatism (DEC-095): the district term moves the odds of members
+    // above the median pragmatism more than those below it.
+    let pr: Vec<f64> = obs.iter().map(|o| o.pragmatism).collect();
+    let mid = median(&pr);
+    let half = |high: bool| -> Vec<&VoteObs> {
+        obs.iter()
+            .filter(|o| (o.pragmatism > mid) == high)
+            .collect()
+    };
+    let shift = |v: &[&VoteObs]| {
+        mean(
+            &v.iter()
+                .map(|o| (o.yes - o.yes_without).abs())
+                .collect::<Vec<_>>(),
+        )
+    };
+    let (hi, lo) = (half(true), half(false));
+    let (gap_hi, _) = tercile_gap(&hi, with);
+    let (gap_lo, _) = tercile_gap(&lo, with);
+    let (unity_with, unity_without) = (unity(&obs, with), unity(&obs, without));
+    let gains: Vec<f64> = obs.iter().map(|o| o.gain).collect();
+    let spread = json!({
+        "p05": r3(quantile(&gains, 0.05)),
+        "p25": r3(quantile(&gains, 0.25)),
+        "p50": r3(median(&gains)),
+        "p75": r3(quantile(&gains, 0.75)),
+        "p95": r3(quantile(&gains, 0.95)),
+        "outside_band": obs.iter().filter(|o| o.gain.abs() >= cx.content.legislature.gain_band).count(),
+        "district_shift_pts": r1(shift(&all) * 100.0),
+    });
+    let pass_rates: BTreeMap<String, Value> = decided
+        .iter()
+        .map(|(t, (n, p))| {
+            let rate = *p as f64 / (*n).max(1) as f64;
+            let flag = if *n < 3 {
+                "few"
+            } else if *p == 0 {
+                "never_passes"
+            } else if p == n {
+                "always_passes"
+            } else {
+                "ok"
+            };
+            (
+                t.clone(),
+                json!({ "decided": n, "passed": p, "rate": r3(rate), "status": flag }),
+            )
+        })
+        .collect();
+    let verdict = |ok: bool| if ok { "works" } else { "broken" };
+    Ok(json!({
+        "params": { "months": months, "worlds": worlds.len(), "driver": "idle", "votes": obs.len(), "weighed": weighed },
+        "votes_follow_impact": {
+            "gap_pts": r1(gap * 100.0),
+            "gap_without_district_pts": r1(gap0 * 100.0),
+            "gain": spread,
+            "threshold_pts": 10.0,
+            "by_party": parties,
+            "verdict": verdict(gap >= 0.10),
+        },
+        "party_unity": {
+            "share": r3(unity_with),
+            "share_without_district": r3(unity_without),
+            "threshold": 0.75,
+            "verdict": verdict(unity_with >= 0.75),
+        },
+        "pragmatism_moves_votes": {
+            "median_pragmatism": r3(mid),
+            "district_shift_pts_high": r1(shift(&hi) * 100.0),
+            "district_shift_pts_low": r1(shift(&lo) * 100.0),
+            // Reported: the halves differ in party and bills as well.
+            "gap_pts_high": r1(gap_hi * 100.0),
+            "gap_pts_low": r1(gap_lo * 100.0),
+            "verdict": verdict(shift(&hi) > shift(&lo)),
+        },
+        "pass_rate": pass_rates,
+    }))
+}
+
 pub fn run(cx: &Ctx) -> Result<Value, String> {
     let months = cx.years(5) * 12;
     let rows = rows(cx, months)?;
     let mut v = summarise(cx, &rows, months);
+    v["votes"] = votes(cx, months)?;
     v["params"] = json!({
         "seeds_per_scenario": cx.args.seeds,
         "scenarios": cx.scenarios().iter().map(short_scenario).collect::<Vec<_>>(),

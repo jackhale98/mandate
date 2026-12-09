@@ -258,14 +258,21 @@ pub struct ImpactInputs {
     /// Residents by neighbourhood (a bill's `area` counts these).
     pub hood_residents: BTreeMap<u32, f64>,
     pub jobs: f64,
+    /// The labour force (what jobs added are felt against).
+    pub labour_force: f64,
     /// Jobs and capacity by sector content key.
     pub sector_jobs: BTreeMap<String, f64>,
     pub sector_capacity: BTreeMap<String, f64>,
     /// Income per working-age adult by class (low, middle, high).
     pub class_income: [f64; 3],
     pub stock: f64,
+    /// Homes by neighbourhood, where the town keeps its housing by
+    /// neighbourhood (a programme with an `area` builds there, DEC-116).
+    pub hood_stock: BTreeMap<u32, f64>,
     pub vacancy: f64,
     pub home_price: f64,
+    /// The typical monthly rent.
+    pub rent: f64,
     /// Private housing starts last month (all starts less programmes').
     pub private_starts: f64,
     pub price_level: f64,
@@ -333,12 +340,20 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         residents: pop.municipality_total(r.world, town) as f64,
         hood_residents,
         jobs: e.total_jobs(),
+        labour_force: e.labour_force,
         sector_jobs: by_sector(&|s| s.jobs),
         sector_capacity: by_sector(&|s| s.capacity),
         class_income: e.class_income,
         stock: e.housing.stock,
+        hood_stock: e
+            .housing
+            .hoods
+            .iter()
+            .map(|h| (h.hood.0, h.stock))
+            .collect_map(),
         vacancy: e.housing.vacancy,
         home_price: e.housing.price,
+        rent: e.housing.rent,
         private_starts: (e.housing.last_starts - public / 12.0).pmax(0.0),
         price_level: econ.national.price_level,
         inflation: econ.national.inflation,
@@ -462,6 +477,11 @@ pub struct Projection {
     pub timing: Timing,
     /// The law's scale ([`scale`]) at each horizon.
     pub k: [f64; 3],
+    /// The share of it still being built ([`building`]: its disruption)
+    /// and the share running (progress × pilot × funded: its grievances),
+    /// at each horizon.
+    pub building: [f64; 3],
+    pub running: [f64; 3],
     /// The ledger as `implementation` would have written it by each horizon.
     pub ledger: [BTreeMap<String, f64>; 3],
     /// The direct quantities as shares of the town, by basis, at each horizon.
@@ -605,6 +625,8 @@ pub fn project(
             }),
         },
         k: [0.0; 3],
+        building: [0.0; 3],
+        running: [0.0; 3],
         ledger: Default::default(),
         bases: BTreeMap::new(),
         sector_added: BTreeMap::new(),
@@ -660,6 +682,8 @@ pub fn project(
             continue;
         };
         out.k[h] = k;
+        out.building[h] = building(&law, funded);
+        out.running[h] = law.progress as f64 * law.pilot_scale() * funded;
         out.ledger[h] = ledger.clone();
         out.borrowed[h] = if x.budget > 0.0 {
             borrowed / x.budget

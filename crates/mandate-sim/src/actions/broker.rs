@@ -284,6 +284,7 @@ pub fn preview_by(
                     t,
                     inst,
                 ),
+                crate::policy::district::gains_of(state, content, inst).as_ref(),
             );
             for (id, lean) in leans {
                 let Some(x) = state.politics.get(id) else {

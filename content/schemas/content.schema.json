@@ -16207,6 +16207,11 @@
           "format": "double",
           "type": "number"
         },
+        "district_gain": {
+          "description": "Members read the impact estimate (DEC-111 decision 8,\n`IMPACT_ESTIMATE.md` §5): a member's lean gains `district_gain` ×\npragmatism × their district's felt gain (−1..1, likely-voter\nweighted, at the last horizon before their next election), when its\nsize is at least `gain_band`.",
+          "format": "double",
+          "type": "number"
+        },
         "enactment_awareness": {
           "description": "Public awareness a bill gains at enactment, and the share it loses each month.",
           "format": "double",
@@ -16226,6 +16231,10 @@
           "type": "number"
         },
         "foreign_earmark": {
+          "format": "double",
+          "type": "number"
+        },
+        "gain_band": {
           "format": "double",
           "type": "number"
         },
@@ -16284,6 +16293,8 @@
         "own_values",
         "ward_support",
         "executive",
+        "district_gain",
+        "gain_band",
         "player_opinion",
         "sunset",
         "pilot",

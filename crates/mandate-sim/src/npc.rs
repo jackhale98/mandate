@@ -128,6 +128,7 @@ fn legislature_leans(
             t,
             inst,
         ),
+        crate::policy::district::gains_of(state, content, inst).as_ref(),
     )
 }
 

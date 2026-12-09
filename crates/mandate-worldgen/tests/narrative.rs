@@ -897,6 +897,7 @@ fn an_opposing_goal_turns_a_colleague_against_the_players_bills() {
             c.policies.get(&t).unwrap(),
             inst,
             None,
+            mandate_sim::policy::district::gains_of(st, &c, inst).as_ref(),
         )
         .into_iter()
         .find(|(p, _)| *p == colleague)

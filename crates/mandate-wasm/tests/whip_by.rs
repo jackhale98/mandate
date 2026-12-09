@@ -107,6 +107,7 @@ fn the_whip_reasons_carry_the_points_each_term_moves() {
         t.template(),
         inst,
         broker,
+        mandate_sim::policy::district::gains_of(st, &c, inst).as_ref(),
     );
     let points = |lean: f64, term: f64| {
         let d =
@@ -139,6 +140,8 @@ fn the_whip_reasons_carry_the_points_each_term_moves() {
                     p.ward
                 }
                 "whip-why-broker" => p.broker,
+                // What their district stands to gain (DEC-111 decision 8).
+                "vote-reason-district-gains" | "vote-reason-district-loses" => p.district,
                 _ => continue,
             };
             let (n, dir) = points(p.lean, term);
