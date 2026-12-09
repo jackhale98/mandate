@@ -260,6 +260,7 @@ fn bill(
         ledger: BTreeMap::new(),
         family: Some(p.draft),
         estimate: None,
+        claims: None,
     }
 }
 

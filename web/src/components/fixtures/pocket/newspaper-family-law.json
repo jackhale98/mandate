@@ -52,11 +52,11 @@
         "industry_key": "industry-metals",
         "name": "Xan Sallow",
         "no": "2",
-        "owner": "",
-        "plant_key": "plant-name-place",
+        "owner": "Farah Kaderby",
+        "plant_key": "plant-name-family",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
-        "stem": "Talholm",
+        "stem": "Iron",
         "town": "Talholm",
         "works_key": "works-smelter",
         "yes": "5"
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3405
+      "event": 3532
     }
   ]
 }

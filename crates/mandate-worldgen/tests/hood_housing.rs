@@ -127,6 +127,7 @@ fn programme(e: &mut Engine, units: f64, area: Option<NeighborhoodId>) -> Policy
             ledger: Default::default(),
             family: None,
             estimate: None,
+            claims: None,
         });
     });
     id

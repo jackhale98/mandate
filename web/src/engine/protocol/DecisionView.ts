@@ -27,6 +27,6 @@ status: string, options: Array<DecisionOptionView>, default_option: string,
  */
 reasons: Array<EffectLineView>, scene: SceneView, 
 /**
- * The arc whose beat it is (its title key).
+ * The arc whose beat it is (its title key), and its title's arguments.
  */
-storyline_key: string | null, aftermath: AftermathView | null, };
+storyline_key: string | null, storyline_args: { [key in string]: string }, aftermath: AftermathView | null, };

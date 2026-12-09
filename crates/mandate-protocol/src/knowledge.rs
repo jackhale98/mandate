@@ -191,6 +191,55 @@ impl<'a> Gate<'a> {
         })
     }
 
+    /// What the player knows of a bill's sizes (DEC-111 §4), where they come
+    /// from (`statistician` | `papers` | `claims` | `none`), and the day
+    /// the statistician's note was read, if it was:
+    ///
+    /// - `detailed`: the note, read at a place with `town_data_detailed`
+    ///   (today while the player stands at one in the bill's jurisdiction,
+    ///   else as the ledger dates it); the lab switch and player-less runs;
+    /// - `known`: the papers circulated to the members, which anyone holding
+    ///   a post in the bill's jurisdiction has without a visit;
+    /// - `heard`: the claims made as it was tabled;
+    /// - `unknown`: nothing but the bill.
+    pub fn bill_impact(
+        &self,
+        p: &mandate_sim::policy::PolicyInstance,
+    ) -> (Level, &'static str, Option<mandate_core::SimDate>) {
+        let st = self.st();
+        let s = k::bill_impact(p);
+        let ledger = self.level(&s);
+        let at = p.at();
+        let here = st.focus().contains(&at)
+            && mandate_sim::places::player_has_service(
+                st,
+                self.engine.content(),
+                "town_data_detailed",
+            );
+        if here {
+            return (Level::Detailed, "statistician", Some(st.calendar.date));
+        }
+        if ledger >= Level::Detailed {
+            let on = st
+                .player
+                .as_ref()
+                .and_then(|pl| pl.knowledge.entry(&s))
+                .and_then(|e| e.learned.iter().find(|l| l.level == Level::Detailed))
+                .map(|l| l.on);
+            return (Level::Detailed, "statistician", on);
+        }
+        let member = mandate_sim::player::posts(st)
+            .iter()
+            .any(|post| post.at() == at);
+        if member || ledger >= Level::Known {
+            return (Level::Known, "papers", None);
+        }
+        if ledger >= Level::Heard {
+            return (Level::Heard, "claims", None);
+        }
+        (Level::Unknown, "none", None)
+    }
+
     /// The ledger's latest reading of a subject, if the player has one.
     pub fn reading(&self, s: &Subject) -> Option<&'a Reading> {
         self.st()
@@ -601,20 +650,70 @@ pub enum PolicyRefDto {
 #[ts(export)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum SubjectDto {
-    TownConcerns { town: u32 },
-    HoodConcerns { hood: u32 },
-    Broker { town: u32 },
-    Person { person: u32 },
-    RivalPlans { town: u32 },
-    PolicySupport { town: u32, policy: PolicyRefDto },
-    Proposal { proposal: u32 },
-    Situational { town: u32, template: String },
-    Place { place: u32 },
-    Layer { layer: String, town: u32 },
-    Secret { hidden: u32 },
-    Sector { town: u32, sector: String },
-    Site { place: u32 },
-    Service { place: u32 },
+    TownConcerns {
+        town: u32,
+    },
+    HoodConcerns {
+        hood: u32,
+    },
+    Broker {
+        town: u32,
+    },
+    Person {
+        person: u32,
+    },
+    RivalPlans {
+        town: u32,
+    },
+    PolicySupport {
+        town: u32,
+        policy: PolicyRefDto,
+    },
+    Proposal {
+        proposal: u32,
+    },
+    Situational {
+        town: u32,
+        template: String,
+    },
+    Place {
+        place: u32,
+    },
+    Layer {
+        layer: String,
+        town: u32,
+    },
+    Secret {
+        hidden: u32,
+    },
+    Sector {
+        town: u32,
+        sector: String,
+    },
+    Site {
+        place: u32,
+    },
+    Service {
+        place: u32,
+    },
+    /// What a bill of a policy would do in a jurisdiction (DEC-111 §4):
+    /// `tier` and `at` (the town's or region's id; 0 for the nation).
+    BillImpact {
+        tier: String,
+        at: u32,
+        policy: PolicyRefDto,
+    },
+}
+
+fn policy_ref_dto(policy: &PolicyRef) -> PolicyRefDto {
+    match policy {
+        PolicyRef::Template { template } => PolicyRefDto::Template {
+            template: template.clone(),
+        },
+        PolicyRef::Proposal { proposal } => PolicyRefDto::Proposal {
+            proposal: proposal.0,
+        },
+    }
 }
 
 impl SubjectDto {
@@ -627,14 +726,16 @@ impl SubjectDto {
             Subject::RivalPlans { town } => SubjectDto::RivalPlans { town: town.0 },
             Subject::PolicySupport { town, policy } => SubjectDto::PolicySupport {
                 town: town.0,
-                policy: match policy {
-                    PolicyRef::Template { template } => PolicyRefDto::Template {
-                        template: template.clone(),
-                    },
-                    PolicyRef::Proposal { proposal } => PolicyRefDto::Proposal {
-                        proposal: proposal.0,
-                    },
+                policy: policy_ref_dto(policy),
+            },
+            Subject::BillImpact { at, policy } => SubjectDto::BillImpact {
+                tier: crate::office::snake(&at.tier()),
+                at: match at {
+                    mandate_sim::world::Jurisdiction::Municipality { id } => id.0,
+                    mandate_sim::world::Jurisdiction::Region { id } => id.0,
+                    mandate_sim::world::Jurisdiction::Nation => 0,
                 },
+                policy: policy_ref_dto(policy),
             },
             Subject::Proposal { proposal } => SubjectDto::Proposal {
                 proposal: proposal.0,
@@ -763,7 +864,7 @@ fn section_of(s: &Subject) -> &'static str {
         | Subject::Site { .. }
         | Subject::Service { .. } => "places",
         Subject::RivalPlans { .. } => "rival",
-        Subject::PolicySupport { .. } => "support",
+        Subject::PolicySupport { .. } | Subject::BillImpact { .. } => "support",
         Subject::Secret { .. } => "secrets",
     }
 }
@@ -1047,6 +1148,27 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
                 put!("hazard", band(hazard, 300, 650).to_string());
             }
         }
+        // The policy's name; the sizes are on the bill (DEC-111 §4).
+        Subject::BillImpact { policy, .. } => match policy {
+            PolicyRef::Template { template } => {
+                if let Some(t) = content.policies.get(template) {
+                    put!("policy_key", t.name_key.clone());
+                }
+            }
+            PolicyRef::Proposal { proposal } => {
+                if let Some((key, a)) = st
+                    .policy
+                    .families
+                    .get(*proposal)
+                    .and_then(|i| crate::proposals::title(engine, i))
+                {
+                    put!("policy_key", key);
+                    for (k, v) in a {
+                        args.entry(k).or_insert(v);
+                    }
+                }
+            }
+        },
         Subject::Service { place } => {
             put!("place", place_name(st, *place));
             if level >= Level::Known {

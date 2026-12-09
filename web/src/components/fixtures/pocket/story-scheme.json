@@ -9,8 +9,8 @@
     },
     "index": 2,
     "kind": "campaign",
-    "minor": 5,
-    "peak_tension": 0.43059805035591125,
+    "minor": 6,
+    "peak_tension": 0.4862843155860901,
     "progress": 1.0,
     "significant": 1,
     "start": {
@@ -31,10 +31,10 @@
       },
       "index": 1,
       "kind": "session",
-      "minor": 1,
-      "peak_tension": 0.3725000023841858,
+      "minor": 2,
+      "peak_tension": 0.45649999380111694,
       "progress": 1.0,
-      "significant": 2,
+      "significant": 5,
       "start": {
         "day": 4,
         "day_number": 737303,
@@ -54,9 +54,23 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3660,
-      "id": 42,
+      "event": 3796,
+      "id": 56,
       "text_key": "event-polls-published"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-steer-contract"
+      },
+      "date": {
+        "day": 22,
+        "day_number": 737594,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3798,
+      "id": 54,
+      "text_key": "event-decision-defaulted"
     },
     {
       "args": {
@@ -68,23 +82,23 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3646,
-      "id": 41,
+      "event": 3788,
+      "id": 51,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "title_key": "dilemma-paid-crowd"
+        "name": "Aurel Garrowby"
       },
       "date": {
-        "day": 8,
-        "day_number": 737580,
+        "day": 4,
+        "day_number": 737576,
         "month": 10,
         "year": 2020
       },
-      "event": 3648,
-      "id": 40,
-      "text_key": "event-decision-defaulted"
+      "event": 3785,
+      "id": 50,
+      "text_key": "event-development-rival"
     },
     {
       "args": {
@@ -96,13 +110,13 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3614,
-      "id": 36,
+      "event": 3761,
+      "id": 44,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "title_key": "dilemma-paid-crowd"
+        "title_key": "dilemma-steer-contract"
       },
       "date": {
         "day": 27,
@@ -110,14 +124,14 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3628,
-      "id": 35,
+      "event": 3773,
+      "id": 43,
       "text_key": "event-decision-opened"
     },
     {
       "args": {
         "broker": "Goran Brackenwood",
-        "name": "Oona Harrow",
+        "name": "Rosa Thatcher",
         "town": "Halobridge"
       },
       "date": {
@@ -126,8 +140,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3612,
-      "id": 25,
+      "event": 3759,
+      "id": 35,
       "text_key": "event-broker-dealt-favour"
     },
     {
@@ -142,8 +156,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3573,
-      "id": 12,
+      "event": 3725,
+      "id": 22,
       "text_key": "event-campaign-opened"
     },
     {
@@ -156,13 +170,13 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3598,
-      "id": 11,
+      "event": 3748,
+      "id": 21,
       "text_key": "event-chapter-began"
     },
     {
       "args": {
-        "policy_key": "policy-parks",
+        "policy_key": "policy-small-business",
         "town": "Halobridge"
       },
       "date": {
@@ -171,8 +185,8 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3537,
-      "id": 10,
+      "event": 3682,
+      "id": 18,
       "text_key": "event-policy-introduced"
     },
     {
@@ -180,13 +194,27 @@
         "title_key": "dilemma-budget-row"
       },
       "date": {
-        "day": 16,
-        "day_number": 737496,
+        "day": 13,
+        "day_number": 737524,
+        "month": 8,
+        "year": 2020
+      },
+      "event": 3681,
+      "id": 17,
+      "text_key": "event-decision-defaulted"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-budget-line"
+      },
+      "date": {
+        "day": 30,
+        "day_number": 737510,
         "month": 7,
         "year": 2020
       },
-      "event": 3504,
-      "id": 7,
+      "event": 3654,
+      "id": 16,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -194,13 +222,13 @@
         "title_key": "dilemma-budget-row"
       },
       "date": {
-        "day": 5,
-        "day_number": 737485,
+        "day": 26,
+        "day_number": 737506,
         "month": 7,
         "year": 2020
       },
-      "event": 3498,
-      "id": 5,
+      "event": 3651,
+      "id": 15,
       "text_key": "event-decision-opened"
     },
     {
@@ -208,32 +236,102 @@
         "title_key": "dilemma-budget-line"
       },
       "date": {
-        "day": 18,
-        "day_number": 737468,
-        "month": 6,
+        "day": 19,
+        "day_number": 737499,
+        "month": 7,
         "year": 2020
       },
-      "event": 3480,
-      "id": 4,
+      "event": 3644,
+      "id": 13,
+      "text_key": "event-decision-opened"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-donor-offer"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 737482,
+        "month": 7,
+        "year": 2020
+      },
+      "event": 3632,
+      "id": 12,
       "text_key": "event-decision-defaulted"
     },
     {
       "args": {
-        "title_key": "dilemma-budget-line"
+        "title_key": "dilemma-donor-offer"
       },
       "date": {
-        "day": 7,
-        "day_number": 737457,
+        "day": 14,
+        "day_number": 737464,
         "month": 6,
         "year": 2020
       },
-      "event": 3476,
-      "id": 3,
+      "event": 3616,
+      "id": 11,
       "text_key": "event-decision-opened"
     },
     {
       "args": {
         "title_key": "dilemma-strike-offer"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 737454,
+        "month": 6,
+        "year": 2020
+      },
+      "event": 3608,
+      "id": 9,
+      "text_key": "event-decision-defaulted"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-water-inspection"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 737440,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 3585,
+      "id": 8,
+      "text_key": "event-decision-defaulted"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-strike-offer"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737434,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 3582,
+      "id": 7,
+      "text_key": "event-decision-opened"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-water-inspection"
+      },
+      "date": {
+        "day": 14,
+        "day_number": 737433,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 3580,
+      "id": 6,
+      "text_key": "event-decision-opened"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-institution-vote"
       },
       "date": {
         "day": 12,
@@ -241,21 +339,49 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3410,
-      "id": 2,
+      "event": 3527,
+      "id": 4,
       "text_key": "event-decision-defaulted"
     },
     {
       "args": {
-        "title_key": "dilemma-strike-offer"
+        "title_key": "dilemma-building-protest"
       },
       "date": {
-        "day": 21,
-        "day_number": 737351,
+        "day": 12,
+        "day_number": 737370,
+        "month": 3,
+        "year": 2020
+      },
+      "event": 3526,
+      "id": 3,
+      "text_key": "event-decision-defaulted"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-institution-vote"
+      },
+      "date": {
+        "day": 24,
+        "day_number": 737354,
         "month": 2,
         "year": 2020
       },
-      "event": 3381,
+      "event": 3497,
+      "id": 2,
+      "text_key": "event-decision-opened"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-building-protest"
+      },
+      "date": {
+        "day": 22,
+        "day_number": 737352,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3495,
       "id": 1,
       "text_key": "event-decision-opened"
     },
@@ -269,7 +395,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3318,
+      "event": 3435,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -279,21 +405,21 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 8,
-          "day_number": 737580,
+          "day": 22,
+          "day_number": 737594,
           "month": 10,
           "year": 2020
         },
-        "event": 3648,
-        "key": "dilemma-paid-crowd-skip-after",
-        "label_key": "dilemma-paid-crowd-skip",
+        "event": 3798,
+        "key": "dilemma-steer-contract-leave-after",
+        "label_key": "dilemma-steer-contract-leave",
         "lines": [
           {
             "args": {
-              "delta": "−1",
-              "who_key": "effect-who-ward"
+              "delta": "−3",
+              "name": "Anders Nashwell"
             },
-            "key": "effect-awareness",
+            "key": "effect-opinion",
             "tone": "cost"
           },
           {
@@ -304,25 +430,26 @@
             "tone": "gain"
           }
         ],
-        "option": "skip"
+        "option": "leave_it"
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "fixer": "Xan Pike",
-        "fixer_role_key": "occupation-resident",
+        "donor": "Anders Nashwell",
+        "donor_role_key": "occupation-plant_manager",
+        "law_key": "policy-affordable-housing",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 11,
-        "day_number": 737583,
+        "day": 25,
+        "day_number": 737597,
         "month": 10,
         "year": 2020
       },
-      "default_option": "skip",
-      "id": 3,
+      "default_option": "leave_it",
+      "id": 7,
       "kind": "significant",
       "opened": {
         "day": 27,
@@ -335,15 +462,8 @@
           "costs": [
             {
               "args": {
-                "delta": "−600"
-              },
-              "key": "effect-money",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "risk_key": "risk-low",
-                "severity_key": "severity-ethics"
+                "risk_key": "risk-real",
+                "severity_key": "severity-misconduct"
               },
               "key": "effect-hidden",
               "tone": "cost"
@@ -353,23 +473,22 @@
           "gains": [
             {
               "args": {
-                "delta": "+4",
-                "who_key": "effect-who-town"
+                "delta": "+2500"
               },
-              "key": "effect-awareness",
+              "key": "effect-money",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+1",
-                "who_key": "effect-who-ward"
+                "delta": "+12",
+                "name": "Anders Nashwell"
               },
-              "key": "effect-approval",
+              "key": "effect-opinion",
               "tone": "gain"
             }
           ],
-          "id": "pay",
-          "label_key": "dilemma-paid-crowd-pay",
+          "id": "steer",
+          "label_key": "dilemma-steer-contract-steer",
           "unavailable_key": null
         },
         {
@@ -383,9 +502,10 @@
             },
             {
               "args": {
-                "delta": "−2"
+                "delta": "−6",
+                "name": "Anders Nashwell"
               },
-              "key": "effect-health",
+              "key": "effect-opinion",
               "tone": "cost"
             }
           ],
@@ -393,33 +513,24 @@
           "gains": [
             {
               "args": {
-                "delta": "+2",
-                "who_key": "effect-who-ward"
+                "delta": "+2"
               },
-              "key": "effect-awareness",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+4",
-                "name": "Xan Pike"
-              },
-              "key": "effect-opinion",
+              "key": "effect-record",
               "tone": "gain"
             }
           ],
-          "id": "honest",
-          "label_key": "dilemma-paid-crowd-honest",
+          "id": "open_tender",
+          "label_key": "dilemma-steer-contract-tender",
           "unavailable_key": null
         },
         {
           "costs": [
             {
               "args": {
-                "delta": "−1",
-                "who_key": "effect-who-ward"
+                "delta": "−3",
+                "name": "Anders Nashwell"
               },
-              "key": "effect-awareness",
+              "key": "effect-opinion",
               "tone": "cost"
             }
           ],
@@ -433,8 +544,8 @@
               "tone": "gain"
             }
           ],
-          "id": "skip",
-          "label_key": "dilemma-paid-crowd-skip",
+          "id": "leave_it",
+          "label_key": "dilemma-steer-contract-leave",
           "unavailable_key": null
         }
       ],
@@ -443,55 +554,46 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1899,
+          "id": 1431,
           "level": "heard",
-          "name": "Xan Pike",
-          "role_key": "occupation-resident",
+          "name": "Anders Nashwell",
+          "role_key": "occupation-plant_manager",
           "rumoured": false,
-          "tier": "named"
+          "tier": "principal"
         }
       ],
-      "reasons": [
-        {
-          "args": {},
-          "key": "why-election",
-          "tone": "mixed"
-        }
-      ],
+      "reasons": [],
       "scene": {
         "beats": [],
         "here": false,
         "place": {
-          "kind_key": "party_office",
+          "kind_key": "factory",
           "location": {
-            "place": 134,
+            "place": 144,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
+          "neighborhood": 102,
+          "neighborhood_name": "Abbey Green"
         }
       },
-      "situation_key": "dilemma-paid-crowd-situation",
+      "situation_key": "dilemma-steer-contract-situation",
       "status": "defaulted",
+      "storyline_args": {},
       "storyline_key": null,
-      "template": "dilemma.paid_crowd",
-      "title_key": "dilemma-paid-crowd"
+      "template": "dilemma.steer_contract",
+      "title_key": "dilemma-steer-contract"
     },
     {
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 16,
-          "day_number": 737496,
-          "month": 7,
+          "day": 13,
+          "day_number": 737524,
+          "month": 8,
           "year": 2020
         },
-        "event": 3504,
+        "event": 3681,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
@@ -513,7 +615,7 @@
           },
           {
             "args": {
-              "delta": "+1"
+              "delta": "0"
             },
             "key": "effect-health",
             "tone": "gain"
@@ -523,28 +625,28 @@
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "hood": "Halobridge",
+        "hood": "Abbey Green",
         "member": "Maud Pryce",
         "member_role_key": "role-councillor",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "proposer": "Nadia Gallowaywood",
         "proposer_role_key": "role-mayor",
         "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 26,
-        "day_number": 737506,
-        "month": 7,
+        "day": 16,
+        "day_number": 737527,
+        "month": 8,
         "year": 2020
       },
       "default_option": "abstain",
-      "id": 2,
-      "kind": "climax",
+      "id": 6,
+      "kind": "significant",
       "opened": {
-        "day": 5,
-        "day_number": 737485,
+        "day": 26,
+        "day_number": 737506,
         "month": 7,
         "year": 2020
       },
@@ -573,7 +675,7 @@
             {
               "args": {
                 "delta": "+1",
-                "hood": "Halobridge"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -596,7 +698,7 @@
             {
               "args": {
                 "delta": "−1",
-                "hood": "Halobridge"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -663,7 +765,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1041,
+          "id": 1040,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -673,7 +775,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
+          "has_news": false,
           "id": 829,
           "level": "known",
           "name": "Maud Pryce",
@@ -690,7 +792,18 @@
         },
         {
           "args": {
-            "title_key": "arc-budget"
+            "chamber_key": "talk-body-council",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Maud Pryce",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_role_key": "role-mayor",
+            "title_key": "arc-budget",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -716,6 +829,19 @@
       },
       "situation_key": "dilemma-budget-row-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Halobridge",
+        "hood": "Abbey Green",
+        "member": "Maud Pryce",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_role_key": "role-mayor",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-budget",
       "template": "dilemma.budget_row",
       "title_key": "dilemma-budget-row"
@@ -724,12 +850,12 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 18,
-          "day_number": 737468,
-          "month": 6,
+          "day": 30,
+          "day_number": 737510,
+          "month": 7,
           "year": 2020
         },
-        "event": 3480,
+        "event": 3654,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -753,29 +879,29 @@
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "hood": "Halobridge",
+        "hood": "Abbey Green",
         "member": "Maud Pryce",
         "member_role_key": "role-councillor",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "proposer": "Nadia Gallowaywood",
         "proposer_role_key": "role-mayor",
         "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 21,
-        "day_number": 737471,
-        "month": 6,
+        "day": 2,
+        "day_number": 737513,
+        "month": 8,
         "year": 2020
       },
       "default_option": "wait",
-      "id": 1,
+      "id": 5,
       "kind": "significant",
       "opened": {
-        "day": 7,
-        "day_number": 737457,
-        "month": 6,
+        "day": 19,
+        "day_number": 737499,
+        "month": 7,
         "year": 2020
       },
       "options": [
@@ -795,7 +921,7 @@
             {
               "args": {
                 "delta": "+2",
-                "hood": "Halobridge"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -826,7 +952,7 @@
             {
               "args": {
                 "delta": "−0.5",
-                "hood": "Halobridge"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -878,7 +1004,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1041,
+          "id": 1040,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -888,7 +1014,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
+          "has_news": false,
           "id": 829,
           "level": "known",
           "name": "Maud Pryce",
@@ -905,7 +1031,18 @@
         },
         {
           "args": {
-            "title_key": "arc-budget"
+            "chamber_key": "talk-body-council",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Maud Pryce",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_role_key": "role-mayor",
+            "title_key": "arc-budget",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -931,6 +1068,19 @@
       },
       "situation_key": "dilemma-budget-line-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Halobridge",
+        "hood": "Abbey Green",
+        "member": "Maud Pryce",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_role_key": "role-mayor",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-budget",
       "template": "dilemma.budget_line",
       "title_key": "dilemma-budget-line"
@@ -939,12 +1089,226 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 12,
-          "day_number": 737370,
-          "month": 3,
+          "day": 2,
+          "day_number": 737482,
+          "month": 7,
           "year": 2020
         },
-        "event": 3410,
+        "event": 3632,
+        "key": "dilemma-donor-offer-lapse-after",
+        "label_key": "dilemma-donor-offer-lapse",
+        "lines": [
+          {
+            "args": {
+              "delta": "−5",
+              "name": "Oona Thatchwood"
+            },
+            "key": "effect-opinion",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "−1"
+            },
+            "key": "effect-standing",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "0"
+            },
+            "key": "effect-legal",
+            "tone": "gain"
+          }
+        ],
+        "option": "let_lapse"
+      },
+      "args": {
+        "chamber_key": "talk-body-council",
+        "donor": "Oona Thatchwood",
+        "donor_role_key": "occupation-diner_owner",
+        "office_key": "talk-office-mayor",
+        "player": "Oona Harrow",
+        "town": "Halobridge"
+      },
+      "days_left": 0,
+      "deadline": {
+        "day": 12,
+        "day_number": 737492,
+        "month": 7,
+        "year": 2020
+      },
+      "default_option": "let_lapse",
+      "id": 4,
+      "kind": "significant",
+      "opened": {
+        "day": 14,
+        "day_number": 737464,
+        "month": 6,
+        "year": 2020
+      },
+      "options": [
+        {
+          "costs": [
+            {
+              "args": {
+                "name": "Oona Thatchwood"
+              },
+              "key": "effect-favour-owed",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "+3"
+              },
+              "key": "effect-legal",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "risk_key": "risk-low",
+                "severity_key": "severity-ethics"
+              },
+              "key": "effect-hidden",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+3000"
+              },
+              "key": "effect-money",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+8",
+                "name": "Oona Thatchwood"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "accept",
+          "label_key": "dilemma-donor-offer-accept",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−8",
+                "name": "Oona Thatchwood"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+1",
+                "who_key": "effect-who-class-0"
+              },
+              "key": "effect-approval",
+              "tone": "gain"
+            }
+          ],
+          "id": "decline",
+          "label_key": "dilemma-donor-offer-decline",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−5",
+                "name": "Oona Thatchwood"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "−1"
+              },
+              "key": "effect-standing",
+              "tone": "cost"
+            }
+          ],
+          "default": true,
+          "gains": [
+            {
+              "args": {
+                "delta": "−1"
+              },
+              "key": "effect-legal",
+              "tone": "gain"
+            }
+          ],
+          "id": "let_lapse",
+          "label_key": "dilemma-donor-offer-lapse",
+          "unavailable_key": null
+        }
+      ],
+      "people": [
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1423,
+          "level": "heard",
+          "name": "Oona Thatchwood",
+          "role_key": "occupation-diner_owner",
+          "rumoured": false,
+          "tier": "named"
+        }
+      ],
+      "reasons": [
+        {
+          "args": {},
+          "key": "why-election",
+          "tone": "mixed"
+        }
+      ],
+      "scene": {
+        "beats": [],
+        "here": false,
+        "place": {
+          "kind_key": "diner",
+          "location": {
+            "place": 135,
+            "type": "place"
+          },
+          "name": "Rolf's",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "situation_key": "dilemma-donor-offer-situation",
+      "status": "defaulted",
+      "storyline_args": {},
+      "storyline_key": null,
+      "template": "dilemma.donor_offer",
+      "title_key": "dilemma-donor-offer"
+    },
+    {
+      "aftermath": {
+        "by_default": true,
+        "date": {
+          "day": 4,
+          "day_number": 737454,
+          "month": 6,
+          "year": 2020
+        },
+        "event": 3608,
         "key": "dilemma-strike-offer-lapse-after",
         "label_key": "dilemma-strike-offer-lapse",
         "lines": [
@@ -974,25 +1338,25 @@
         "office_key": "talk-office-mayor",
         "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "steward": "Bram Garrow",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 14,
-        "day_number": 737372,
-        "month": 3,
+        "day": 5,
+        "day_number": 737455,
+        "month": 6,
         "year": 2020
       },
       "default_option": "lapse",
-      "id": 0,
+      "id": 3,
       "kind": "significant",
       "opened": {
-        "day": 21,
-        "day_number": 737351,
-        "month": 2,
+        "day": 15,
+        "day_number": 737434,
+        "month": 5,
         "year": 2020
       },
       "options": [
@@ -1119,7 +1483,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1743,
+          "id": 1727,
           "level": "heard",
           "name": "Bram Garrow",
           "role_key": "occupation-shop_steward",
@@ -1130,7 +1494,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1433,
+          "id": 1432,
           "level": "heard",
           "name": "Pavel Dacewell",
           "role_key": "occupation-plant_manager",
@@ -1141,7 +1505,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1041,
+          "id": 1040,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -1157,7 +1521,22 @@
         },
         {
           "args": {
-            "title_key": "arc-strike"
+            "chamber_key": "talk-body-council",
+            "hall": "Abbey Green",
+            "hood": "Wharfvale",
+            "manager": "Pavel Dacewell",
+            "manager_role_key": "occupation-plant_manager",
+            "office_key": "talk-office-mayor",
+            "official": "Nadia Gallowaywood",
+            "official_cast": "yes",
+            "official_role_key": "role-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "steward": "Bram Garrow",
+            "steward_role_key": "occupation-shop_steward",
+            "title_key": "arc-strike",
+            "town": "Halobridge",
+            "works": "Wharfvale"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1179,15 +1558,822 @@
       },
       "situation_key": "dilemma-strike-offer-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Abbey Green",
+        "hood": "Wharfvale",
+        "manager": "Pavel Dacewell",
+        "manager_role_key": "occupation-plant_manager",
+        "office_key": "talk-office-mayor",
+        "official": "Nadia Gallowaywood",
+        "official_cast": "yes",
+        "official_role_key": "role-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "steward": "Bram Garrow",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge",
+        "works": "Wharfvale"
+      },
       "storyline_key": "arc-strike",
       "template": "dilemma.strike_offer",
       "title_key": "dilemma-strike-offer"
+    },
+    {
+      "aftermath": {
+        "by_default": true,
+        "date": {
+          "day": 21,
+          "day_number": 737440,
+          "month": 5,
+          "year": 2020
+        },
+        "event": 3585,
+        "key": "dilemma-water-inspection-lapse-after",
+        "label_key": "dilemma-water-inspection-lapse",
+        "lines": [
+          {
+            "args": {
+              "delta": "−10",
+              "name": "Basil Teagueer"
+            },
+            "key": "effect-opinion",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "+2",
+              "name": "Anders Nashwell"
+            },
+            "key": "effect-opinion",
+            "tone": "gain"
+          }
+        ],
+        "option": "lapse"
+      },
+      "args": {
+        "chamber_key": "talk-body-council",
+        "doctor": "Basil Teagueer",
+        "doctor_role_key": "occupation-nurse",
+        "hood": "Abbey Green",
+        "manager": "Anders Nashwell",
+        "manager_role_key": "occupation-plant_manager",
+        "office_key": "talk-office-mayor",
+        "player": "Oona Harrow",
+        "steward": "Alba Hartfield",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge"
+      },
+      "days_left": 0,
+      "deadline": {
+        "day": 4,
+        "day_number": 737454,
+        "month": 6,
+        "year": 2020
+      },
+      "default_option": "lapse",
+      "id": 2,
+      "kind": "significant",
+      "opened": {
+        "day": 14,
+        "day_number": 737433,
+        "month": 5,
+        "year": 2020
+      },
+      "options": [
+        {
+          "costs": [
+            {
+              "args": {
+                "months": "3",
+                "output": "10"
+              },
+              "key": "effect-inspection",
+              "tone": "mixed"
+            },
+            {
+              "args": {
+                "delta": "−10",
+                "name": "Anders Nashwell"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "months": "3",
+                "output": "10"
+              },
+              "key": "effect-inspection",
+              "tone": "mixed"
+            },
+            {
+              "args": {
+                "delta": "+10",
+                "name": "Basil Teagueer"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "inspect",
+          "label_key": "dilemma-water-inspection-inspect",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−6",
+                "name": "Basil Teagueer"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+6",
+                "name": "Anders Nashwell"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "word",
+          "label_key": "dilemma-water-inspection-word",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "risk_key": "risk-real",
+                "severity_key": "severity-misconduct"
+              },
+              "key": "effect-hidden",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+12",
+                "name": "Anders Nashwell"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "bury",
+          "label_key": "dilemma-water-inspection-bury",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−8",
+                "name": "Basil Teagueer"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            }
+          ],
+          "default": true,
+          "gains": [
+            {
+              "args": {
+                "delta": "+2",
+                "name": "Anders Nashwell"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "lapse",
+          "label_key": "dilemma-water-inspection-lapse",
+          "unavailable_key": null
+        }
+      ],
+      "people": [
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1425,
+          "level": "heard",
+          "name": "Basil Teagueer",
+          "role_key": "occupation-nurse",
+          "rumoured": false,
+          "tier": "named"
+        },
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1431,
+          "level": "heard",
+          "name": "Anders Nashwell",
+          "role_key": "occupation-plant_manager",
+          "rumoured": false,
+          "tier": "principal"
+        },
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1726,
+          "level": "heard",
+          "name": "Alba Hartfield",
+          "role_key": "occupation-shop_steward",
+          "rumoured": false,
+          "tier": "named"
+        }
+      ],
+      "reasons": [
+        {
+          "args": {},
+          "key": "why-ward",
+          "tone": "mixed"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
+            "hood": "Abbey Green",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "site": "Abbey Green",
+            "steward": "Alba Hartfield",
+            "steward_cast": "yes",
+            "steward_role_key": "occupation-shop_steward",
+            "title_key": "arc-water",
+            "town": "Halobridge"
+          },
+          "key": "why-storyline",
+          "tone": "mixed"
+        }
+      ],
+      "scene": {
+        "beats": [],
+        "here": false,
+        "place": {
+          "kind_key": "clinic",
+          "location": {
+            "place": 138,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "situation_key": "dilemma-water-inspection-situation",
+      "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "doctor": "Basil Teagueer",
+        "doctor_role_key": "occupation-nurse",
+        "hood": "Abbey Green",
+        "manager": "Anders Nashwell",
+        "manager_role_key": "occupation-plant_manager",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "site": "Abbey Green",
+        "steward": "Alba Hartfield",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge"
+      },
+      "storyline_key": "arc-water",
+      "template": "dilemma.water_inspection",
+      "title_key": "dilemma-water-inspection"
+    },
+    {
+      "aftermath": {
+        "by_default": true,
+        "date": {
+          "day": 12,
+          "day_number": 737370,
+          "month": 3,
+          "year": 2020
+        },
+        "event": 3527,
+        "key": "dilemma-institution-vote-let-go-after",
+        "label_key": "dilemma-institution-vote-let-go",
+        "lines": [
+          {
+            "args": {
+              "delta": "−6",
+              "name": "Maeve Kemp"
+            },
+            "key": "effect-opinion",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "+1"
+            },
+            "key": "effect-standing",
+            "tone": "gain"
+          }
+        ],
+        "option": "let_go"
+      },
+      "args": {
+        "chamber_key": "talk-body-council",
+        "hood": "Bridgegate",
+        "member": "Nils Teagueer",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_role_key": "role-mayor",
+        "regular": "Maeve Kemp",
+        "regular_role_key": "occupation-retiree",
+        "town": "Halobridge"
+      },
+      "days_left": 0,
+      "deadline": {
+        "day": 17,
+        "day_number": 737375,
+        "month": 3,
+        "year": 2020
+      },
+      "default_option": "let_go",
+      "id": 1,
+      "kind": "climax",
+      "opened": {
+        "day": 24,
+        "day_number": 737354,
+        "month": 2,
+        "year": 2020
+      },
+      "options": [
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−1"
+              },
+              "key": "effect-standing",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+6",
+                "name": "Maeve Kemp"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            }
+          ],
+          "id": "keep",
+          "label_key": "dilemma-institution-vote-keep",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−0.5",
+                "who_key": "effect-who-class-0"
+              },
+              "key": "effect-approval",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+3",
+                "name": "Maeve Kemp"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+1"
+              },
+              "key": "effect-standing",
+              "tone": "gain"
+            }
+          ],
+          "id": "hand_over",
+          "label_key": "dilemma-institution-vote-hand-over",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−6",
+                "name": "Maeve Kemp"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            }
+          ],
+          "default": true,
+          "gains": [
+            {
+              "args": {
+                "delta": "+1"
+              },
+              "key": "effect-standing",
+              "tone": "gain"
+            }
+          ],
+          "id": "let_go",
+          "label_key": "dilemma-institution-vote-let-go",
+          "unavailable_key": null
+        }
+      ],
+      "people": [
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1865,
+          "level": "heard",
+          "name": "Maeve Kemp",
+          "role_key": "occupation-retiree",
+          "rumoured": false,
+          "tier": "named"
+        },
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1043,
+          "level": "known",
+          "name": "Nils Teagueer",
+          "role_key": "role-councillor",
+          "rumoured": false,
+          "tier": "principal"
+        },
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1040,
+          "level": "known",
+          "name": "Nadia Gallowaywood",
+          "role_key": "role-mayor",
+          "rumoured": false,
+          "tier": "principal"
+        }
+      ],
+      "reasons": [
+        {
+          "args": {},
+          "key": "why-ward",
+          "tone": "mixed"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "hood": "Bridgegate",
+            "member": "Nils Teagueer",
+            "member_cast": "yes",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_cast": "yes",
+            "proposer_role_key": "role-mayor",
+            "regular": "Maeve Kemp",
+            "regular_role_key": "occupation-retiree",
+            "site": "Bridgegate",
+            "title_key": "arc-institution",
+            "town": "Halobridge"
+          },
+          "key": "why-storyline",
+          "tone": "mixed"
+        }
+      ],
+      "scene": {
+        "beats": [],
+        "here": false,
+        "place": {
+          "kind_key": "town_hall",
+          "location": {
+            "place": 132,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "situation_key": "dilemma-institution-vote-situation",
+      "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hood": "Bridgegate",
+        "member": "Nils Teagueer",
+        "member_cast": "yes",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_cast": "yes",
+        "proposer_role_key": "role-mayor",
+        "regular": "Maeve Kemp",
+        "regular_role_key": "occupation-retiree",
+        "site": "Bridgegate",
+        "town": "Halobridge"
+      },
+      "storyline_key": "arc-institution",
+      "template": "dilemma.institution_vote",
+      "title_key": "dilemma-institution-vote"
+    },
+    {
+      "aftermath": {
+        "by_default": true,
+        "date": {
+          "day": 12,
+          "day_number": 737370,
+          "month": 3,
+          "year": 2020
+        },
+        "event": 3526,
+        "key": "dilemma-building-protest-ignore-after",
+        "label_key": "dilemma-building-protest-ignore",
+        "lines": [
+          {
+            "args": {
+              "delta": "−8",
+              "name": "Hector Fair"
+            },
+            "key": "effect-opinion",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "−1",
+              "hood": "Wharfvale"
+            },
+            "key": "effect-approval-hood",
+            "tone": "cost"
+          },
+          {
+            "args": {
+              "delta": "+1"
+            },
+            "key": "effect-health",
+            "tone": "gain"
+          }
+        ],
+        "option": "ignore"
+      },
+      "args": {
+        "chamber_key": "talk-body-council",
+        "hood": "Wharfvale",
+        "law_key": "policy-affordable-housing",
+        "office_key": "talk-office-mayor",
+        "organiser": "Hector Fair",
+        "organiser_role_key": "occupation-resident",
+        "player": "Oona Harrow",
+        "town": "Halobridge"
+      },
+      "days_left": 0,
+      "deadline": {
+        "day": 22,
+        "day_number": 737380,
+        "month": 3,
+        "year": 2020
+      },
+      "default_option": "ignore",
+      "id": 0,
+      "kind": "significant",
+      "opened": {
+        "day": 22,
+        "day_number": 737352,
+        "month": 2,
+        "year": 2020
+      },
+      "options": [
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−3"
+              },
+              "key": "effect-standing",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+12",
+                "name": "Hector Fair"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+2",
+                "hood": "Wharfvale"
+              },
+              "key": "effect-approval-hood",
+              "tone": "gain"
+            }
+          ],
+          "id": "side_residents",
+          "label_key": "dilemma-building-protest-residents",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−12",
+                "name": "Hector Fair"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "−2",
+                "hood": "Wharfvale"
+              },
+              "key": "effect-approval-hood",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+2"
+              },
+              "key": "effect-standing",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+2"
+              },
+              "key": "effect-record",
+              "tone": "gain"
+            }
+          ],
+          "id": "defend_project",
+          "label_key": "dilemma-building-protest-defend",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "n": "1"
+              },
+              "key": "effect-slots",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "−2"
+              },
+              "key": "effect-health",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+6",
+                "name": "Hector Fair"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+1",
+                "hood": "Wharfvale"
+              },
+              "key": "effect-approval-hood",
+              "tone": "gain"
+            }
+          ],
+          "id": "meet_them",
+          "label_key": "dilemma-building-protest-meet",
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−8",
+                "name": "Hector Fair"
+              },
+              "key": "effect-opinion",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "−2",
+                "hood": "Wharfvale"
+              },
+              "key": "effect-approval-hood",
+              "tone": "cost"
+            }
+          ],
+          "default": true,
+          "gains": [
+            {
+              "args": {
+                "delta": "+1"
+              },
+              "key": "effect-health",
+              "tone": "gain"
+            }
+          ],
+          "id": "ignore",
+          "label_key": "dilemma-building-protest-ignore",
+          "unavailable_key": null
+        }
+      ],
+      "people": [
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1856,
+          "level": "heard",
+          "name": "Hector Fair",
+          "role_key": "occupation-resident",
+          "rumoured": false,
+          "tier": "named"
+        }
+      ],
+      "reasons": [
+        {
+          "args": {},
+          "key": "why-ward",
+          "tone": "mixed"
+        }
+      ],
+      "scene": {
+        "beats": [],
+        "here": false,
+        "place": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 103,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 103,
+          "neighborhood_name": "Wharfvale"
+        }
+      },
+      "situation_key": "dilemma-building-protest-situation",
+      "status": "defaulted",
+      "storyline_args": {},
+      "storyline_key": null,
+      "template": "dilemma.building_protest",
+      "title_key": "dilemma-building-protest"
     }
   ],
   "profile_key": "storyteller-classic",
   "storylines": [
     {
-      "arc": 6,
+      "arc": 7,
       "args": {
         "ally": "Nils Teagueer",
         "ally_cast": "yes",
@@ -1199,10 +2385,10 @@
         "month_key": "month-11",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "reporter": "Imre Rasku",
+        "player": "Oona Harrow",
+        "reporter": "Felix Hollisley",
         "reporter_cast": "yes",
-        "reporter_role_key": "occupation-journalist",
+        "reporter_role_key": "occupation-editor",
         "town": "Halobridge",
         "weeks": "0",
         "year": "2020"
@@ -1230,10 +2416,10 @@
             "month_key": "month-11",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "reporter": "Imre Rasku",
+            "player": "Oona Harrow",
+            "reporter": "Felix Hollisley",
             "reporter_cast": "yes",
-            "reporter_role_key": "occupation-journalist",
+            "reporter_role_key": "occupation-editor",
             "town": "Halobridge",
             "weeks": "0",
             "year": "2020"
@@ -1260,10 +2446,10 @@
             "month_key": "month-11",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "reporter": "Imre Rasku",
+            "player": "Oona Harrow",
+            "reporter": "Felix Hollisley",
             "reporter_cast": "yes",
-            "reporter_role_key": "occupation-journalist",
+            "reporter_role_key": "occupation-editor",
             "town": "Halobridge",
             "weeks": "0",
             "year": "2020"
@@ -1274,25 +2460,25 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3669,
-          "id": 3669,
+          "event": 3810,
+          "id": 3810,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
       "title_key": "arc-broker-scheme"
     },
     {
-      "arc": 5,
+      "arc": 6,
       "args": {
-        "ally": "Ada Rookby",
+        "ally": "Aldo Lark",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Goran Brackenwood",
+        "backer": "Anouk Wadewood",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-business_leader",
-        "chair": "Imre Rasku",
+        "backer_role_key": "occupation-union_steward",
+        "chair": "Felix Hollisley",
         "chair_cast": "yes",
-        "chair_role_key": "occupation-journalist",
+        "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
         "clock_day": "25",
         "clock_month_key": "month-10",
@@ -1303,11 +2489,11 @@
         "paper": "The Halobridge Herald",
         "paper_cast": "yes",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "rival": "Oona Harrow",
+        "player": "Oona Harrow",
+        "rival": "Aurel Garrowby",
         "rival_role_key": "role-councillor",
         "town": "Halobridge",
-        "ward": "Halobridge",
+        "ward": "Abbey Green",
         "ward_cast": "yes",
         "weeks": "1",
         "year": "2020"
@@ -1317,15 +2503,15 @@
       "stages": [
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Aldo Lark",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
-            "backer": "Goran Brackenwood",
+            "backer": "Anouk Wadewood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-business_leader",
-            "chair": "Imre Rasku",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Felix Hollisley",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-journalist",
+            "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -1334,11 +2520,11 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "rival": "Oona Harrow",
+            "player": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Halobridge",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "0",
             "year": "2020"
@@ -1349,21 +2535,21 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3626,
-          "id": 3626,
+          "event": 3770,
+          "id": 3770,
           "text_key": "arc-rival-shadow"
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Aldo Lark",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
-            "backer": "Goran Brackenwood",
+            "backer": "Anouk Wadewood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-business_leader",
-            "chair": "Imre Rasku",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Felix Hollisley",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-journalist",
+            "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -1372,11 +2558,11 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "rival": "Oona Harrow",
+            "player": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Halobridge",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -1387,21 +2573,21 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3640,
-          "id": 3640,
+          "event": 3781,
+          "id": 3781,
           "text_key": "arc-rival-offer"
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Aldo Lark",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
-            "backer": "Goran Brackenwood",
+            "backer": "Anouk Wadewood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-business_leader",
-            "chair": "Imre Rasku",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Felix Hollisley",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-journalist",
+            "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -1410,11 +2596,11 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "rival": "Oona Harrow",
+            "player": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Halobridge",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -1425,21 +2611,21 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3641,
-          "id": 3641,
+          "event": 3782,
+          "id": 3782,
           "text_key": "arc-rival-lead-up"
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Aldo Lark",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
-            "backer": "Goran Brackenwood",
+            "backer": "Anouk Wadewood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-business_leader",
-            "chair": "Imre Rasku",
+            "backer_role_key": "occupation-union_steward",
+            "chair": "Felix Hollisley",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-journalist",
+            "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
             "clock_day": "25",
             "clock_month_key": "month-10",
@@ -1450,11 +2636,11 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "rival": "Oona Harrow",
+            "player": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Halobridge",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -1465,208 +2651,36 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3642,
-          "id": 3642,
+          "event": 3783,
+          "id": 3783,
           "text_key": "arc-rival-showdown"
         }
       ],
       "title_key": "arc-rival"
     },
     {
-      "arc": 3,
+      "arc": 4,
       "args": {
+        "backers": "5",
+        "books": "level",
         "chamber_key": "talk-body-council",
-        "clock_day": "18",
-        "clock_month_key": "month-12",
-        "day": "2",
-        "developer": "Goran Brackenwood",
-        "developer_role_key": "occupation-business_leader",
-        "hall": "Bridgegate",
-        "hood": "Orchardfield",
-        "member": "Maud Pryce",
-        "member_cast": "yes",
-        "member_role_key": "role-councillor",
-        "month_key": "month-8",
-        "neighbour": "Stellan Okaforley",
-        "neighbour_role_key": "occupation-retiree",
-        "office_key": "talk-office-mayor",
-        "organiser": "Delphine Harrow",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Halobridge",
-        "player": "Selma Rookley",
-        "town": "Halobridge",
-        "weeks": "11",
-        "year": "2020"
-      },
-      "ended": null,
-      "next": null,
-      "stages": [
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "10",
-            "clock_month_key": "month-9",
-            "day": "2",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Maud Pryce",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-8",
-            "neighbour": "Stellan Okaforley",
-            "neighbour_role_key": "occupation-retiree",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "town": "Halobridge",
-            "weeks": "0",
-            "year": "2020"
-          },
-          "date": {
-            "day": 2,
-            "day_number": 737513,
-            "month": 8,
-            "year": 2020
-          },
-          "event": 3530,
-          "id": 3530,
-          "text_key": "arc-zoning-plans"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "2",
-            "clock_month_key": "month-10",
-            "day": "2",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Maud Pryce",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-8",
-            "neighbour": "Stellan Okaforley",
-            "neighbour_role_key": "occupation-retiree",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "town": "Halobridge",
-            "weeks": "5",
-            "year": "2020"
-          },
-          "date": {
-            "day": 10,
-            "day_number": 737552,
-            "month": 9,
-            "year": 2020
-          },
-          "event": 3576,
-          "id": 3576,
-          "text_key": "arc-zoning-split"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "19",
-            "clock_month_key": "month-10",
-            "day": "2",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Maud Pryce",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-8",
-            "neighbour": "Stellan Okaforley",
-            "neighbour_role_key": "occupation-retiree",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "town": "Halobridge",
-            "weeks": "8",
-            "year": "2020"
-          },
-          "date": {
-            "day": 2,
-            "day_number": 737574,
-            "month": 10,
-            "year": 2020
-          },
-          "event": 3638,
-          "id": 3638,
-          "text_key": "arc-zoning-meeting"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "18",
-            "clock_month_key": "month-12",
-            "day": "2",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Maud Pryce",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-8",
-            "neighbour": "Stellan Okaforley",
-            "neighbour_role_key": "occupation-retiree",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "town": "Halobridge",
-            "weeks": "11",
-            "year": "2020"
-          },
-          "date": {
-            "day": 19,
-            "day_number": 737591,
-            "month": 10,
-            "year": 2020
-          },
-          "event": 3659,
-          "id": 3659,
-          "text_key": "arc-zoning-chamber"
-        }
-      ],
-      "title_key": "arc-zoning"
-    },
-    {
-      "arc": 2,
-      "args": {
-        "backers": "0",
-        "books": "over",
-        "chamber_key": "talk-body-council",
-        "clock_day": "28",
-        "clock_month_key": "month-7",
-        "day": "17",
-        "gap": "2",
+        "clock_day": "23",
+        "clock_month_key": "month-8",
+        "day": "28",
+        "gap": "1",
         "hall": "Halobridge",
-        "hood": "Halobridge",
+        "hood": "Abbey Green",
         "member": "Maud Pryce",
         "member_role_key": "role-councillor",
         "members": "5",
-        "month_key": "month-5",
+        "month_key": "month-6",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "proposer": "Nadia Gallowaywood",
         "proposer_role_key": "role-mayor",
         "town": "Halobridge",
-        "weeks": "10",
+        "weeks": "8",
         "year": "2020"
       },
       "ended": "ended",
@@ -1674,22 +2688,22 @@
       "stages": [
         {
           "args": {
-            "backers": "0",
-            "books": "over",
+            "backers": "5",
+            "books": "level",
             "chamber_key": "talk-body-council",
-            "clock_day": "28",
-            "clock_month_key": "month-7",
-            "day": "17",
-            "gap": "2",
+            "clock_day": "23",
+            "clock_month_key": "month-8",
+            "day": "28",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Halobridge",
+            "hood": "Abbey Green",
             "member": "Maud Pryce",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-5",
+            "month_key": "month-6",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "proposer": "Nadia Gallowaywood",
             "proposer_role_key": "role-mayor",
             "town": "Halobridge",
@@ -1697,33 +2711,33 @@
             "year": "2020"
           },
           "date": {
-            "day": 17,
-            "day_number": 737436,
-            "month": 5,
+            "day": 28,
+            "day_number": 737478,
+            "month": 6,
             "year": 2020
           },
-          "event": 3450,
-          "id": 3450,
+          "event": 3624,
+          "id": 3624,
           "text_key": "arc-budget-estimates"
         },
         {
           "args": {
-            "backers": "0",
-            "books": "over",
+            "backers": "5",
+            "books": "level",
             "chamber_key": "talk-body-council",
-            "clock_day": "28",
-            "clock_month_key": "month-7",
-            "day": "17",
-            "gap": "2",
+            "clock_day": "23",
+            "clock_month_key": "month-8",
+            "day": "28",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Halobridge",
+            "hood": "Abbey Green",
             "member": "Maud Pryce",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-5",
+            "month_key": "month-6",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "proposer": "Nadia Gallowaywood",
             "proposer_role_key": "role-mayor",
             "town": "Halobridge",
@@ -1731,113 +2745,114 @@
             "year": "2020"
           },
           "date": {
-            "day": 7,
-            "day_number": 737457,
-            "month": 6,
+            "day": 19,
+            "day_number": 737499,
+            "month": 7,
             "year": 2020
           },
-          "event": 3475,
-          "id": 3475,
+          "event": 3640,
+          "id": 3640,
           "text_key": "arc-budget-line"
         },
         {
           "args": {
-            "backers": "0",
-            "books": "over",
+            "backers": "5",
+            "books": "level",
             "chamber_key": "talk-body-council",
-            "clock_day": "28",
-            "clock_month_key": "month-7",
-            "day": "17",
-            "gap": "2",
+            "clock_day": "23",
+            "clock_month_key": "month-8",
+            "day": "28",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Halobridge",
+            "hood": "Abbey Green",
             "member": "Maud Pryce",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-5",
+            "month_key": "month-6",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "proposer": "Nadia Gallowaywood",
             "proposer_role_key": "role-mayor",
             "town": "Halobridge",
-            "weeks": "7",
+            "weeks": "4",
             "year": "2020"
           },
           "date": {
-            "day": 5,
-            "day_number": 737485,
+            "day": 26,
+            "day_number": 737506,
             "month": 7,
             "year": 2020
           },
-          "event": 3495,
-          "id": 3495,
+          "event": 3650,
+          "id": 3650,
           "text_key": "arc-budget-turn-line"
         },
         {
           "args": {
-            "backers": "0",
-            "books": "over",
+            "backers": "5",
+            "books": "level",
             "chamber_key": "talk-body-council",
-            "clock_day": "28",
-            "clock_month_key": "month-7",
-            "day": "17",
-            "gap": "2",
+            "clock_day": "23",
+            "clock_month_key": "month-8",
+            "day": "28",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Halobridge",
+            "hood": "Abbey Green",
             "member": "Maud Pryce",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-5",
+            "month_key": "month-6",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "proposer": "Nadia Gallowaywood",
             "proposer_role_key": "role-mayor",
             "town": "Halobridge",
-            "weeks": "10",
+            "weeks": "8",
             "year": "2020"
           },
           "date": {
-            "day": 28,
-            "day_number": 737508,
-            "month": 7,
+            "day": 23,
+            "day_number": 737534,
+            "month": 8,
             "year": 2020
           },
-          "event": 3511,
-          "id": 3511,
+          "event": 3697,
+          "id": 3697,
           "text_key": "arc-budget-passed"
         }
       ],
       "title_key": "arc-budget"
     },
     {
-      "arc": 0,
+      "arc": 3,
       "args": {
         "chamber_key": "talk-body-council",
-        "closes_day": "1",
-        "closes_month_key": "month-9",
-        "closes_year": "2020",
+        "clock_day": "18",
+        "clock_month_key": "month-6",
         "day": "1",
+        "doctor": "Basil Teagueer",
+        "doctor_role_key": "occupation-nurse",
         "founded": "1907",
-        "hall": "Abbey Green",
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
-        "jobs": "1590",
-        "month_key": "month-2",
+        "jobs": "1623",
+        "manager": "Anders Nashwell",
+        "manager_role_key": "occupation-plant_manager",
+        "month_key": "month-4",
         "office_key": "talk-office-mayor",
-        "owner": "Anders Nashwell",
-        "owner_role_key": "occupation-plant_manager",
         "place": "Halobridge",
         "plant_key": "plant-name-family",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "product_key": "product-steel",
         "site": "Abbey Green",
         "stem": "Yates",
         "steward": "Alba Hartfield",
+        "steward_cast": "yes",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge",
-        "weeks": "61",
+        "weeks": "62",
         "works_key": "works-steelworks",
         "year": "2019"
       },
@@ -1847,65 +2862,30 @@
         {
           "args": {
             "chamber_key": "talk-body-council",
-            "closes_day": "1",
-            "closes_month_key": "month-9",
-            "closes_year": "2020",
+            "clock_day": "14",
+            "clock_month_key": "month-5",
             "day": "1",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
             "founded": "1907",
-            "hall": "Abbey Green",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1575",
-            "month_key": "month-2",
+            "jobs": "1621",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
             "office_key": "talk-office-mayor",
-            "owner": "Anders Nashwell",
-            "owner_role_key": "occupation-plant_manager",
             "place": "Halobridge",
             "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "product_key": "product-steel",
             "site": "Abbey Green",
             "stem": "Yates",
             "steward": "Alba Hartfield",
+            "steward_cast": "yes",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "weeks": "53",
-            "works_key": "works-steelworks",
-            "year": "2019"
-          },
-          "date": {
-            "day": 8,
-            "day_number": 737338,
-            "month": 2,
-            "year": 2020
-          },
-          "event": 3375,
-          "id": 3375,
-          "text_key": "arc-plant-notice"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "day": "1",
-            "founded": "1907",
-            "hall": "Abbey Green",
-            "hood": "Abbey Green",
-            "industry_key": "industry-metals",
-            "jobs": "1590",
-            "month_key": "month-2",
-            "office_key": "talk-office-mayor",
-            "owner": "Anders Nashwell",
-            "owner_role_key": "occupation-plant_manager",
-            "place": "Halobridge",
-            "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
-            "product_key": "product-steel",
-            "site": "Abbey Green",
-            "stem": "Yates",
-            "steward": "Alba Hartfield",
-            "steward_role_key": "occupation-shop_steward",
-            "town": "Halobridge",
-            "weeks": "61",
+            "weeks": "52",
             "works_key": "works-steelworks",
             "year": "2019"
           },
@@ -1915,42 +2895,122 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3431,
-          "id": 3431,
-          "text_key": "arc-plant-reprieved"
+          "event": 3554,
+          "id": 3554,
+          "text_key": "arc-water-colour"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "18",
+            "clock_month_key": "month-6",
+            "day": "1",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
+            "founded": "1907",
+            "hood": "Abbey Green",
+            "industry_key": "industry-metals",
+            "jobs": "1623",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-family",
+            "player": "Oona Harrow",
+            "product_key": "product-steel",
+            "site": "Abbey Green",
+            "stem": "Yates",
+            "steward": "Alba Hartfield",
+            "steward_cast": "yes",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "weeks": "58",
+            "works_key": "works-steelworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 14,
+            "day_number": 737433,
+            "month": 5,
+            "year": 2020
+          },
+          "event": 3579,
+          "id": 3579,
+          "text_key": "arc-water-report"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "18",
+            "clock_month_key": "month-6",
+            "day": "1",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
+            "founded": "1907",
+            "hood": "Abbey Green",
+            "industry_key": "industry-metals",
+            "jobs": "1623",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-family",
+            "player": "Oona Harrow",
+            "product_key": "product-steel",
+            "site": "Abbey Green",
+            "stem": "Yates",
+            "steward": "Alba Hartfield",
+            "steward_cast": "yes",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "weeks": "62",
+            "works_key": "works-steelworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 14,
+            "day_number": 737464,
+            "month": 6,
+            "year": 2020
+          },
+          "event": 3614,
+          "id": 3614,
+          "text_key": "arc-water-exposed"
         }
       ],
-      "title_key": "arc-plant"
+      "title_key": "arc-water"
     },
     {
-      "arc": 1,
+      "arc": 2,
       "args": {
         "chamber_key": "talk-body-council",
-        "clock_day": "16",
-        "clock_month_key": "month-3",
+        "clock_day": "11",
+        "clock_month_key": "month-6",
         "day": "1",
         "founded": "1955",
         "hall": "Abbey Green",
         "hood": "Wharfvale",
         "industry_key": "industry-quarrying",
-        "jobs": "329",
+        "jobs": "335",
         "manager": "Pavel Dacewell",
         "manager_role_key": "occupation-plant_manager",
-        "month_key": "month-2",
+        "month_key": "month-4",
         "office_key": "talk-office-mayor",
         "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "place": "Halobridge",
         "plant_key": "plant-name-place",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "product_key": "product-bricks",
         "stem": "Halobridge",
         "steward": "Bram Garrow",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge",
-        "union_share": "55",
-        "weeks": "58",
+        "union_share": "54",
+        "weeks": "62",
         "works": "Wharfvale",
         "works_key": "works-brickworks",
         "year": "2019"
@@ -1961,34 +3021,310 @@
         {
           "args": {
             "chamber_key": "talk-body-council",
-            "clock_day": "9",
-            "clock_month_key": "month-2",
+            "clock_day": "2",
+            "clock_month_key": "month-5",
             "day": "1",
             "founded": "1955",
             "hall": "Abbey Green",
             "hood": "Wharfvale",
             "industry_key": "industry-quarrying",
-            "jobs": "347",
+            "jobs": "350",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-2",
+            "month_key": "month-4",
             "office_key": "talk-office-mayor",
             "official": "Nadia Gallowaywood",
             "official_cast": "yes",
             "official_role_key": "role-mayor",
             "place": "Halobridge",
             "plant_key": "plant-name-place",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "product_key": "product-bricks",
             "stem": "Halobridge",
             "steward": "Bram Garrow",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "union_share": "55",
-            "weeks": "48",
+            "union_share": "54",
+            "weeks": "51",
             "works": "Wharfvale",
             "works_key": "works-brickworks",
             "year": "2019"
+          },
+          "date": {
+            "day": 29,
+            "day_number": 737387,
+            "month": 3,
+            "year": 2020
+          },
+          "event": 3533,
+          "id": 3533,
+          "text_key": "arc-strike-claim"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "15",
+            "clock_month_key": "month-5",
+            "day": "1",
+            "founded": "1955",
+            "hall": "Abbey Green",
+            "hood": "Wharfvale",
+            "industry_key": "industry-quarrying",
+            "jobs": "351",
+            "manager": "Pavel Dacewell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "official": "Nadia Gallowaywood",
+            "official_cast": "yes",
+            "official_role_key": "role-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-place",
+            "player": "Oona Harrow",
+            "product_key": "product-bricks",
+            "stem": "Halobridge",
+            "steward": "Bram Garrow",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "union_share": "54",
+            "weeks": "53",
+            "works": "Wharfvale",
+            "works_key": "works-brickworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 12,
+            "day_number": 737401,
+            "month": 4,
+            "year": 2020
+          },
+          "event": 3559,
+          "id": 3559,
+          "text_key": "arc-strike-walkout"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "11",
+            "clock_month_key": "month-6",
+            "day": "1",
+            "founded": "1955",
+            "hall": "Abbey Green",
+            "hood": "Wharfvale",
+            "industry_key": "industry-quarrying",
+            "jobs": "331",
+            "manager": "Pavel Dacewell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "official": "Nadia Gallowaywood",
+            "official_cast": "yes",
+            "official_role_key": "role-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-place",
+            "player": "Oona Harrow",
+            "product_key": "product-bricks",
+            "stem": "Halobridge",
+            "steward": "Bram Garrow",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "union_share": "54",
+            "weeks": "58",
+            "works": "Wharfvale",
+            "works_key": "works-brickworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 15,
+            "day_number": 737434,
+            "month": 5,
+            "year": 2020
+          },
+          "event": 3581,
+          "id": 3581,
+          "text_key": "arc-strike-table"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "11",
+            "clock_month_key": "month-6",
+            "day": "1",
+            "founded": "1955",
+            "hall": "Abbey Green",
+            "hood": "Wharfvale",
+            "industry_key": "industry-quarrying",
+            "jobs": "335",
+            "manager": "Pavel Dacewell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "official": "Nadia Gallowaywood",
+            "official_cast": "yes",
+            "official_role_key": "role-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-place",
+            "player": "Oona Harrow",
+            "product_key": "product-bricks",
+            "stem": "Halobridge",
+            "steward": "Bram Garrow",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "union_share": "54",
+            "weeks": "62",
+            "works": "Wharfvale",
+            "works_key": "works-brickworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 11,
+            "day_number": 737461,
+            "month": 6,
+            "year": 2020
+          },
+          "event": 3612,
+          "id": 3612,
+          "text_key": "arc-strike-won"
+        }
+      ],
+      "title_key": "arc-strike"
+    },
+    {
+      "arc": 1,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "founded": "1907",
+        "hall": "Abbey Green",
+        "hood": "Abbey Green",
+        "industry_key": "industry-metals",
+        "jobs": "1621",
+        "month_key": "month-4",
+        "office_key": "talk-office-mayor",
+        "owner": "Anders Nashwell",
+        "owner_role_key": "occupation-plant_manager",
+        "place": "Halobridge",
+        "plant_key": "plant-name-family",
+        "player": "Oona Harrow",
+        "product_key": "product-steel",
+        "site": "Abbey Green",
+        "stem": "Yates",
+        "steward": "Alba Hartfield",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge",
+        "weeks": "52",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "ended": "ended",
+      "next": null,
+      "stages": [
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "day": "1",
+            "founded": "1907",
+            "hall": "Abbey Green",
+            "hood": "Abbey Green",
+            "industry_key": "industry-metals",
+            "jobs": "1621",
+            "month_key": "month-4",
+            "office_key": "talk-office-mayor",
+            "owner": "Anders Nashwell",
+            "owner_role_key": "occupation-plant_manager",
+            "place": "Halobridge",
+            "plant_key": "plant-name-family",
+            "player": "Oona Harrow",
+            "product_key": "product-steel",
+            "site": "Abbey Green",
+            "stem": "Yates",
+            "steward": "Alba Hartfield",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "weeks": "52",
+            "works_key": "works-steelworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 5,
+            "day_number": 737394,
+            "month": 4,
+            "year": 2020
+          },
+          "event": 3552,
+          "id": 3552,
+          "text_key": "arc-plant-scare"
+        }
+      ],
+      "title_key": "arc-plant"
+    },
+    {
+      "arc": 0,
+      "args": {
+        "backers": "5",
+        "chamber_key": "talk-body-council",
+        "clock_day": "25",
+        "clock_month_key": "month-3",
+        "cut": "0",
+        "day": "1",
+        "debt": "0",
+        "hood": "Bridgegate",
+        "laws": "3",
+        "member": "Nils Teagueer",
+        "member_cast": "yes",
+        "member_role_key": "role-councillor",
+        "members": "5",
+        "month_key": "month-1",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_cast": "yes",
+        "proposer_role_key": "role-mayor",
+        "rate": "0",
+        "regular": "Maeve Kemp",
+        "regular_role_key": "occupation-retiree",
+        "site": "Bridgegate",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Halobridge",
+        "weeks": "11",
+        "year": "2020"
+      },
+      "ended": "ended",
+      "next": null,
+      "stages": [
+        {
+          "args": {
+            "backers": "5",
+            "chamber_key": "talk-body-council",
+            "clock_day": "24",
+            "clock_month_key": "month-2",
+            "cut": "0",
+            "day": "1",
+            "debt": "0",
+            "hood": "Bridgegate",
+            "laws": "3",
+            "member": "Nils Teagueer",
+            "member_cast": "yes",
+            "member_role_key": "role-councillor",
+            "members": "5",
+            "month_key": "month-1",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_cast": "yes",
+            "proposer_role_key": "role-mayor",
+            "rate": "0",
+            "regular": "Maeve Kemp",
+            "regular_role_key": "occupation-retiree",
+            "site": "Bridgegate",
+            "spread": "0",
+            "step": "services_cut",
+            "town": "Halobridge",
+            "weeks": "0",
+            "year": "2020"
           },
           "date": {
             "day": 4,
@@ -1996,139 +3332,97 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3316,
-          "id": 3316,
-          "text_key": "arc-strike-claim"
+          "event": 3431,
+          "id": 3431,
+          "text_key": "arc-institution-list"
         },
         {
           "args": {
+            "backers": "5",
             "chamber_key": "talk-body-council",
-            "clock_day": "21",
-            "clock_month_key": "month-2",
-            "day": "1",
-            "founded": "1955",
-            "hall": "Abbey Green",
-            "hood": "Wharfvale",
-            "industry_key": "industry-quarrying",
-            "jobs": "347",
-            "manager": "Pavel Dacewell",
-            "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-2",
-            "office_key": "talk-office-mayor",
-            "official": "Nadia Gallowaywood",
-            "official_cast": "yes",
-            "official_role_key": "role-mayor",
-            "place": "Halobridge",
-            "plant_key": "plant-name-place",
-            "player": "Selma Rookley",
-            "product_key": "product-bricks",
-            "stem": "Halobridge",
-            "steward": "Bram Garrow",
-            "steward_role_key": "occupation-shop_steward",
-            "town": "Halobridge",
-            "union_share": "55",
-            "weeks": "51",
-            "works": "Wharfvale",
-            "works_key": "works-brickworks",
-            "year": "2019"
-          },
-          "date": {
-            "day": 25,
-            "day_number": 737324,
-            "month": 1,
-            "year": 2020
-          },
-          "event": 3322,
-          "id": 3322,
-          "text_key": "arc-strike-walkout"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "16",
+            "clock_day": "25",
             "clock_month_key": "month-3",
+            "cut": "0",
             "day": "1",
-            "founded": "1955",
-            "hall": "Abbey Green",
-            "hood": "Wharfvale",
-            "industry_key": "industry-quarrying",
-            "jobs": "326",
-            "manager": "Pavel Dacewell",
-            "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-2",
+            "debt": "0",
+            "hood": "Bridgegate",
+            "laws": "3",
+            "member": "Nils Teagueer",
+            "member_cast": "yes",
+            "member_role_key": "role-councillor",
+            "members": "5",
+            "month_key": "month-1",
             "office_key": "talk-office-mayor",
-            "official": "Nadia Gallowaywood",
-            "official_cast": "yes",
-            "official_role_key": "role-mayor",
             "place": "Halobridge",
-            "plant_key": "plant-name-place",
-            "player": "Selma Rookley",
-            "product_key": "product-bricks",
-            "stem": "Halobridge",
-            "steward": "Bram Garrow",
-            "steward_role_key": "occupation-shop_steward",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_cast": "yes",
+            "proposer_role_key": "role-mayor",
+            "rate": "0",
+            "regular": "Maeve Kemp",
+            "regular_role_key": "occupation-retiree",
+            "site": "Bridgegate",
+            "spread": "0",
+            "step": "services_cut",
             "town": "Halobridge",
-            "union_share": "55",
-            "weeks": "55",
-            "works": "Wharfvale",
-            "works_key": "works-brickworks",
-            "year": "2019"
+            "weeks": "7",
+            "year": "2020"
           },
           "date": {
-            "day": 21,
-            "day_number": 737351,
+            "day": 24,
+            "day_number": 737354,
             "month": 2,
             "year": 2020
           },
-          "event": 3380,
-          "id": 3380,
-          "text_key": "arc-strike-table"
+          "event": 3496,
+          "id": 3496,
+          "text_key": "arc-institution-vote"
         },
         {
           "args": {
+            "backers": "5",
             "chamber_key": "talk-body-council",
-            "clock_day": "16",
+            "clock_day": "25",
             "clock_month_key": "month-3",
+            "cut": "0",
             "day": "1",
-            "founded": "1955",
-            "hall": "Abbey Green",
-            "hood": "Wharfvale",
-            "industry_key": "industry-quarrying",
-            "jobs": "329",
-            "manager": "Pavel Dacewell",
-            "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-2",
+            "debt": "0",
+            "hood": "Bridgegate",
+            "laws": "3",
+            "member": "Nils Teagueer",
+            "member_cast": "yes",
+            "member_role_key": "role-councillor",
+            "members": "5",
+            "month_key": "month-1",
             "office_key": "talk-office-mayor",
-            "official": "Nadia Gallowaywood",
-            "official_cast": "yes",
-            "official_role_key": "role-mayor",
             "place": "Halobridge",
-            "plant_key": "plant-name-place",
-            "player": "Selma Rookley",
-            "product_key": "product-bricks",
-            "stem": "Halobridge",
-            "steward": "Bram Garrow",
-            "steward_role_key": "occupation-shop_steward",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_cast": "yes",
+            "proposer_role_key": "role-mayor",
+            "rate": "0",
+            "regular": "Maeve Kemp",
+            "regular_role_key": "occupation-retiree",
+            "site": "Bridgegate",
+            "spread": "0",
+            "step": "services_cut",
             "town": "Halobridge",
-            "union_share": "55",
-            "weeks": "58",
-            "works": "Wharfvale",
-            "works_key": "works-brickworks",
-            "year": "2019"
+            "weeks": "11",
+            "year": "2020"
           },
           "date": {
-            "day": 16,
-            "day_number": 737374,
+            "day": 25,
+            "day_number": 737383,
             "month": 3,
             "year": 2020
           },
-          "event": 3412,
-          "id": 3412,
-          "text_key": "arc-strike-won"
+          "event": 3530,
+          "id": 3530,
+          "text_key": "arc-institution-closed"
         }
       ],
-      "title_key": "arc-strike"
+      "title_key": "arc-institution"
     }
   ],
-  "tension": 0.43059805035591125
+  "tension": 0.4480980634689331
 }

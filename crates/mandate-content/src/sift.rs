@@ -283,6 +283,7 @@ pub const EVENT_KINDS: &[(&str, Detail)] = &[
     ("policy_failed", Detail::Words(&["voted_down", "vetoed"])),
     ("policy_expired", Detail::None),
     ("policy_withdrawn", Detail::None),
+    ("claim_scored", Detail::None),
     ("campaign_opened", Detail::None),
     ("polls_published", Detail::None),
     ("race_decided", Detail::Words(&["won", "lost", "npc"])),

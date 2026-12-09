@@ -107,7 +107,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// which an older build cannot read.
 /// v55: industries I3 (a works on a new plot): the requests `works_open`
 /// and `staff_place`, which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 55;
+/// v56: vote on impact, tasks 4 and 8 (DEC-111 §4): a bill's `claims`
+/// (absent until tabled), the event `claim_scored` and the knowledge
+/// subject `bill_impact`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 56;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -481,6 +484,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Industries I3: a works on a new plot is new requests only; an
         // older save holds none (the step names no version).
         (54, works_on_plots),
+        // Vote on impact, tasks 4 and 8: claims, the event `claim_scored`
+        // and the subject `bill_impact` are new and optional; an older save
+        // has none (a bill before a body is claimed at the next week's
+        // stages). The step names no version.
+        (55, impact_claims),
     ];
     let mut value = value;
     let mut v = from;
@@ -1441,6 +1449,12 @@ fn story_sifting(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// v54 → v55 (industries I3, a works on a new plot): nothing to carry; no
 /// such request was ever made before.
 fn works_on_plots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v55 → v56 (vote on impact, tasks 4 and 8): claims, `claim_scored` and
+/// `bill_impact` are new and optional; nothing to carry.
+fn impact_claims(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

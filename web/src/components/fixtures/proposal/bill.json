@@ -34,6 +34,7 @@
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
+    "claims": [],
     "cost": {
       "borrowed_pct": 0,
       "budget_pct": 0.42,
@@ -76,6 +77,7 @@
     "horizon_key": "impact-horizon-y1",
     "horizon_months": 12,
     "in_time": false,
+    "level": "detailed",
     "lines": [
       {
         "args": {
@@ -607,8 +609,11 @@
       }
     ],
     "source": {
-      "args": {},
-      "key": "impact-source-statistician"
+      "args": {
+        "day": "4",
+        "month_key": "month-3"
+      },
+      "key": "impact-source-note"
     },
     "sureness": "fair",
     "when": [

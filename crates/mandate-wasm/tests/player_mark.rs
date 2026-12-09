@@ -82,6 +82,7 @@ fn homes_law(e: &mut Engine, units: f64, area: Option<NeighborhoodId>, by: By) -
             ledger: Default::default(),
             family: None,
             estimate: None,
+            claims: None,
         });
         if by == By::Vote {
             st.politics.declared_votes.insert((me.0, id.0), 1);

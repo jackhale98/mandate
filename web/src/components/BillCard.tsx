@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { BillView } from "../engine/protocol/BillView";
+import type { ClaimView } from "../engine/protocol/ClaimView";
 import type { ClauseDto } from "../engine/protocol/ClauseDto";
 import type { CostView } from "../engine/protocol/CostView";
 import type { ImpactLine } from "../engine/protocol/ImpactLine";
@@ -125,6 +126,34 @@ export function whenText(
   ];
 }
 
+/** One claim on a bill (DEC-111 §4), in its maker's name: the figure said as the estimate's own line, its score once
+ *  the law reaches the claim's horizon, and the maker's record. Every word is the engine's key. */
+export function claimText(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  c: ClaimView,
+): string {
+  const said = tr.t(c.key, { who: tr.event(c.who.key, c.who.args), line: impactLine(tr, c.line) });
+  return c.record_key ? `${said} ${tr.t(c.record_key)}` : said;
+}
+
+/** The claims heard on a bill, or nothing. */
+export function ClaimLines({ claims }: { claims: ClaimView[] }) {
+  const tr = useGame((s) => s.tr);
+  if (claims.length === 0) return null;
+  return (
+    <div className="impact-claims" data-testid="impact-claims">
+      <h5 className="sub small">{tr.t("impact-claims-heading")}</h5>
+      <ul className="plain small">
+        {claims.map((c, i) => (
+          <li key={i} data-score={c.score ?? undefined}>
+            {claimText(tr, c)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** What a bill does (DEC-111): the engine's estimate in its own sentences. What it does, what it costs, who gains and
  *  loses, when and how sure. The engine chooses the lines (`lead`) and the horizon; this only renders them. With a
  *  bill's id, "See it in full" opens its full sheet (every outcome at the three horizons, and where). */
@@ -179,6 +208,7 @@ export function ImpactLines({
       <p className="small muted" data-testid="impact-when">
         {when.join(" ")}
       </p>
+      <ClaimLines claims={impact.claims} />
       {bill !== undefined && (
         <button
           type="button"

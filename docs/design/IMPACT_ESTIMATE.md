@@ -2,7 +2,7 @@
 
 Before a vote, a bill says what it will probably do, to whom, by when, at what cost, and how sure anyone is. After the vote, the account of what it did uses the same quantities. Shared mechanism S5 (IMPLEMENTATION_PLAN §2), built in W4 with F3; it answers play note 10 ("vote on impact, not just approval") and replaces the audit's "ledger honesty" row.
 
-**Status:** accepted (DEC-111). Tasks 1, 2 and 3 of §10 are built (2026-11-25): §13 says what is built, what departs from this design and why, and what the first audit measured. Task 7 is built (2026-12-08, `docs/development/progress/2026-12-08-vote-on-impact.md`) and task 5 (2026-12-09, `docs/development/progress/2026-12-09-impact-sheet.md`: the full sheet, quick mode's tables, the `bill_impact` layer on the town map). Tasks 4 and 8 are not built; 6 and 9 landed earlier with "laws that pay off".
+**Status:** accepted (DEC-111). Tasks 1, 2 and 3 of §10 are built (2026-11-25): §13 says what is built, what departs from this design and why, and what the first audit measured. Task 7 is built (2026-12-08, `docs/development/progress/2026-12-08-vote-on-impact.md`) and task 5 (2026-12-09, `docs/development/progress/2026-12-09-impact-sheet.md`: the full sheet, quick mode's tables, the `bill_impact` layer on the town map). Tasks 4 and 8 are built (2026-12-09, `docs/development/progress/2026-12-09-impact-4-8.md`; §14 says what departs). 6 and 9 landed earlier with "laws that pay off".
 
 **Why now.** The audit found the game's own claims unreliable: the homes ledger says 581 where the twin shows 145 (topic 7); nine texts describe effects the engine does not compute (topic 8); twelve of fifteen laws lower approval whatever they deliver (topic 1). An estimate bolted onto that would repeat it. So this design is three things that must agree: a number before, an account after, and a lab gate that checks both against twins.
 
@@ -340,3 +340,19 @@ pub struct AreaImpact {
 - *Level* (33 cells) and *size* (19 cells): mostly the service level and low incomes, whose twins are skewed, and sector jobs late on.
 - *The ledger's "added"* against the twin: homes 1.07 at three years and 1.55 at five (affordable housing), 1.29 and 1.50 (upzoning), 1.19 and 1.50 (rebuild fund, passes at 1.5); knowledge jobs 0.90 and 0.63; the closure response's construction jobs 3.1 and 5.8, manufacturing 0.73 and 0.16. These are `economy.attribution`'s numbers: for the tuning queue.
 - *Coverage* below one in two in some cell of six templates, and *approval direction* in three (two of them on one or two stated cells).
+
+## 14. What is built: tasks 4 and 8 (2026-12-09)
+
+Progress entry `docs/development/progress/2026-12-09-impact-4-8.md`; save v56.
+
+**Built as designed.** `Subject::BillImpact { at, policy }` (a template, or a family's proposal); the four levels and their sources (§4's table); redaction in `mandate-protocol::impact` (`shown`: below `known` words only; `known` the range half as wide again about its middle, the near end kept clear of zero, rounded outwards to one significant figure; `detailed` two); the sureness word and the source line from the level; claims made as a bill is tabled and scored at their horizon against the ledger's "added" entry, the score an event on the bill's thread (`ClaimScored`, cause the law); the claimant's record after two scored claims; `DecisionOptionView.impact`; the law's account (`AccountView`) in "Why?". The K6 guard holds (`crates/mandate-wasm/tests/impact_knowledge.rs`).
+
+**Departures, and why.**
+
+1. **Where `known` comes from.** The members' papers are not a ledger entry: a player who holds a post at the bill's jurisdiction is `known` (`Gate::bill_impact`), as the papers go to every member. Leaving the post takes them away. A ledger entry at `known` (none is written yet: the press report of the papers is not built) is read too.
+2. **The note is read on arrival.** At a place with `town_data_detailed` (the town hall) the player learns every bill, open proposal and standard template of that town at `detailed` as they arrive (`player::knowledge::read_bill_notes`, from `places::arrive`), dated; drafting there shows the note at once. It is the player's ledger only: an effect request from the place, nothing else moves.
+3. **The party's voice is its whip.** A party has no leader in the state; the longest-serving member of the party's group in the body (not the player) speaks for it, with that person's integrity. The paper is the non-social outlet of widest reach covering the jurisdiction; its side is its lean against the bill's (±0.05), its candour its credibility.
+4. **Claims are made when the bill is first under consideration** (the weekly procedures), once; the player hears them (`heard`) if the bill is at their focus.
+5. **Not built.** Claimants' memories of their scores (the record is read from the scored claims, not from memory); the statistician's own score; the per-area gate of §4 ("as sure as the worse of `PolicySupport` and `HoodConcerns`"): the `bill_impact` map layer still shows every neighbourhood; budget lines reading `budget_papers`.
+6. **Works.** No works decision exists yet (resume and clear are "a later task" in `policy/works.rs`), so a works has no option to estimate. "Why?" on a works event shows its law's account, with "started, not delivered" when the works stalled or was abandoned.
+7. **The arc option's estimate** is the bill the option would draft (a standard template at its parameters, or a family proposal's package as the open proposal in focus would make it) or the bill its vote, rider or call-in is about, estimated by a read-only call (`narrative::option_bill`, then `impact::estimate_for`).

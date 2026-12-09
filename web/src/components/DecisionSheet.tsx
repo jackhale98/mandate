@@ -9,6 +9,7 @@ import { placeIcon, placeName } from "../places/labels";
 import { useSheetClose } from "./useSheetClose";
 import { memoryText, quoteKey, roleText } from "./CharacterSheet";
 import { WhyButton } from "./why/WhyButton";
+import { ImpactLines } from "./BillCard";
 
 /** One trade-off or aftermath line (facts and Fluent keys from the engine). */
 function Line({ l }: { l: EffectLineView }) {
@@ -72,7 +73,7 @@ export function DecisionSheet() {
           <div>
             <p className="muted small">
               <span className={d.kind === "climax" ? "chip chip-warn" : "chip chip-muted"}>{tr.t(`ui-decision-kind-${d.kind}`)}</span>
-              {d.storyline_key && <> · {tr.t(d.storyline_key)}</>}
+              {d.storyline_key && <> · {tr.event(d.storyline_key, d.storyline_args)}</>}
             </p>
             <h2 id="decision-title" className="decision-title">
               {capital(tr.event(d.title_key, d.args))}
@@ -197,6 +198,8 @@ export function DecisionSheet() {
                         </div>
                       )}
                     </div>
+                    {/* An option that drafts or decides a bill: the estimate of what it would do (DEC-111, task 8). */}
+                    <ImpactLines impact={o.impact} />
                     {o.unavailable_key && <p className="small muted">{tr.t(o.unavailable_key)}</p>}
                     <button type="button" className="btn btn-sm" disabled={busy || o.unavailable_key !== null} onClick={() => void answer(d.id, o.id)} data-testid={`option-${o.id}`}>
                       {tr.t("ui-choose")}

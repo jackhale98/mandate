@@ -258,6 +258,7 @@ fn a_vote_on_a_family_law_names_the_family_whole() {
                         changed_axes: 0,
                     }),
                     estimate: None,
+                    claims: None,
                 });
                 let event: EventId = st.events.record(
                     date,

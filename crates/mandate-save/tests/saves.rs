@@ -261,7 +261,11 @@ fn state_shape_matches_format_version() {
     // `works_open` and `staff_place`; the sample game now has works opened
     // on new plots in history and play, and a new works' people. Migration:
     // `works_on_plots` (nothing to carry).
-    const EXPECTED: (u16, &str) = (55, "8a53661a0725c875");
+    // v55 -> v56: vote on impact, tasks 4 and 8 (DEC-111 §4). A
+    // bill gained `claims` (absent until tabled), the log the event
+    // `claim_scored`, the ledger the subject `bill_impact`. Migration:
+    // `impact_claims` (nothing to carry).
+    const EXPECTED: (u16, &str) = (56, "7212bf9e4cbb3ffd");
     let c = content();
     let mut e = generate(
         &WorldConfig {

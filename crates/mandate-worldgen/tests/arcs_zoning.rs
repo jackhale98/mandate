@@ -244,6 +244,7 @@ fn an_edge_that_reads_a_law_names_its_enactment() {
             ledger: Default::default(),
             family: None,
             estimate: None,
+            claims: None,
         });
         enacted = Some(ev);
     });

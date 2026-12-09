@@ -1,22 +1,22 @@
 {
-  "arc": 5,
+  "arc": 4,
   "beat": "showdown.debate",
   "phase": "under_way",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -29,9 +29,9 @@
       "player": "Goran Crane",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -40,17 +40,17 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -63,9 +63,9 @@
       "player": "Goran Crane",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -74,17 +74,17 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Lars Harrowfield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -97,26 +97,26 @@
       "player": "Goran Crane",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Osric Oakson",
+    "ally": "Lars Harrowfield",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
-    "backer": "Ilse Leach",
+    "backer": "Benno Dornefield",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
+    "backer_role_key": "occupation-clergy",
     "chair": "Ulric Dunmoreby",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "25",
+    "clock_day": "21",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -129,9 +129,9 @@
     "player": "Goran Crane",
     "rival": "Linus Pryceer",
     "rival_role_key": "role-candidate",
-    "second": "Ilse Leach",
+    "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Churchwood",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -139,9 +139,9 @@
   "place": {
     "location": {
       "type": "place",
-      "place": 136
+      "place": 138
     },
-    "kind_key": "school",
+    "kind_key": "community_centre",
     "name": "",
     "neighborhood": 98,
     "neighborhood_name": "Churchwood"
@@ -153,9 +153,9 @@
     "to": {
       "location": {
         "type": "place",
-        "place": 136
+        "place": 138
       },
-      "kind_key": "school",
+      "kind_key": "community_centre",
       "name": "",
       "neighborhood": 98,
       "neighborhood_name": "Churchwood"
@@ -166,14 +166,14 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737596,
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 24
+    "day": 20
   },
-  "days_left": 16,
+  "days_left": 12,
   "other": {
-    "id": 1787,
+    "id": 1759,
     "ambient_slot": null,
     "name": "Linus Pryceer",
     "role_key": "role-candidate",
@@ -195,14 +195,14 @@
     "has_news": true
   },
   "second": {
-    "id": 1260,
+    "id": 1257,
     "ambient_slot": null,
-    "name": "Ilse Leach",
-    "role_key": "occupation-union_steward",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Benno Dornefield",
+    "role_key": "occupation-clergy",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
-    "can_talk": false,
+    "can_talk": true,
     "has_news": true
   },
   "groups": [
@@ -253,7 +253,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 1787,
+      "id": 1759,
       "ambient_slot": null,
       "name": "Linus Pryceer",
       "role_key": "role-candidate",
@@ -268,17 +268,17 @@
     "text": {
       "key": "exchange-debate-prompt-top_worry-2",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Lars Harrowfield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Ilse Leach",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -291,10 +291,10 @@
         "player": "Goran Crane",
         "rival": "Linus Pryceer",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "size": "30",
         "town": "Norton",
-        "ward": "Churchwood",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "worry_key": "talk-concern-upkeep",
@@ -324,237 +324,22 @@
   },
   "options": [
     {
-      "id": "record:law.629",
-      "kind": "record",
-      "label": {
-        "key": "exchange-label-record",
-        "args": {
-          "ally": "Osric Oakson",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "chamber_key": "talk-body-council",
-          "clock_day": "25",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "law_key": "policy-affordable-housing",
-          "month_key": "month-9",
-          "office_key": "talk-office-mayor",
-          "other": "Linus Pryceer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "rival": "Linus Pryceer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Churchwood",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "talk-concern-housing",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "law_key": "policy-affordable-housing",
-        "worry_key": "talk-concern-housing"
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.96",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        },
-        {
-          "group": "hood.97",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.96",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        },
-        {
-          "group": "hood.97",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        }
-      ],
-      "notes": [],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
-    {
-      "id": "promise:promise.clean_politics",
-      "kind": "promise",
-      "label": {
-        "key": "exchange-label-promise",
-        "args": {
-          "ally": "Osric Oakson",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "chamber_key": "talk-body-council",
-          "clock_day": "25",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "month_key": "month-9",
-          "office_key": "talk-office-mayor",
-          "other": "Linus Pryceer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "promise_key": "promise-clean-politics",
-          "rival": "Linus Pryceer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Churchwood",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "promise_key": "promise-clean-politics",
-        "worry_key": ""
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.96",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.97",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.96",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.97",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        }
-      ],
-      "notes": [
-        {
-          "key": "exchange-cost-promise",
-          "args": {
-            "ally": "Osric Oakson",
-            "ally_cast": "yes",
-            "ally_role_key": "occupation-retiree",
-            "backer": "Ilse Leach",
-            "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Ulric Dunmoreby",
-            "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
-            "chamber_key": "talk-body-council",
-            "clock_day": "25",
-            "clock_month_key": "month-10",
-            "day": "20",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "n": "1",
-            "of": "3",
-            "office_key": "talk-office-mayor",
-            "other": "Linus Pryceer",
-            "paper": "The Norton Herald",
-            "paper_cast": "yes",
-            "place": "Norton",
-            "player": "Goran Crane",
-            "rival": "Linus Pryceer",
-            "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
-            "town": "Norton",
-            "ward": "Churchwood",
-            "ward_cast": "yes",
-            "weeks": "2",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
-    {
       "id": "promise:promise.town_halls",
       "kind": "promise",
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Lars Harrowfield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
+          "backer": "Benno Dornefield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-clergy",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -568,9 +353,9 @@
           "promise_key": "promise-town-halls",
           "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
+          "second": "Benno Dornefield",
           "town": "Norton",
-          "ward": "Churchwood",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -589,60 +374,60 @@
       "stands": [
         {
           "group": "hood.96",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.97",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         }
       ],
       "fails": [],
       "tags": [
         {
           "group": "hood.96",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.97",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         }
       ],
       "notes": [
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Lars Harrowfield",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
-            "backer": "Ilse Leach",
+            "backer": "Benno Dornefield",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
+            "backer_role_key": "occupation-clergy",
             "chair": "Ulric Dunmoreby",
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "25",
+            "clock_day": "21",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
             "month_key": "month-9",
-            "n": "1",
+            "n": "2",
             "of": "3",
             "office_key": "talk-office-mayor",
             "other": "Linus Pryceer",
@@ -652,9 +437,9 @@
             "player": "Goran Crane",
             "rival": "Linus Pryceer",
             "rival_role_key": "role-candidate",
-            "second": "Ilse Leach",
+            "second": "Benno Dornefield",
             "town": "Norton",
-            "ward": "Churchwood",
+            "ward": "Oldfield",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -670,17 +455,17 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Lars Harrowfield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
+          "backer": "Benno Dornefield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-clergy",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -693,9 +478,9 @@
           "player": "Goran Crane",
           "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
+          "second": "Benno Dornefield",
           "town": "Norton",
-          "ward": "Churchwood",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -750,23 +535,24 @@
     }
   ],
   "locked": {
-    "kind": "turn",
+    "kind": "heard",
     "text": {
-      "key": "exchange-locked-turn-unknown",
+      "key": "exchange-locked-heard",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Lars Harrowfield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Ilse Leach",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
+        "group": "Crossside",
         "hall": "Churchwood",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
@@ -777,9 +563,9 @@
         "player": "Goran Crane",
         "rival": "Linus Pryceer",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "town": "Norton",
-        "ward": "Churchwood",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -789,10 +575,10 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-failed_law-3",
-      "said_key": "exchange-debate-say-record-2",
-      "option": "record:law.601",
-      "kind": "record",
+      "prompt_key": "exchange-debate-prompt-thin_record-3",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.clean_politics",
+      "kind": "promise",
       "reply_key": null,
       "room_key": "exchange-room-flat",
       "stood": true,
@@ -808,7 +594,7 @@
           "points": null
         }
       ],
-      "event": 3939
+      "event": 4073
     }
   ],
   "result": null

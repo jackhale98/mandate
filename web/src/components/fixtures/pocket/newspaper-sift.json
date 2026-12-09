@@ -14,10 +14,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 4260,
+      "event": 4387,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 638,
+      "id": 633,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -39,10 +39,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6001,
+      "event": 6133,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 634,
+      "id": 630,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -63,10 +63,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6000,
+      "event": 6132,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 633,
+      "id": 629,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -87,10 +87,96 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5999,
+      "event": 6131,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 632,
+      "id": 628,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "ask_key": "promise-town-halls",
+        "chamber_key": "talk-body-council",
+        "constituency_key": "ask-constituency",
+        "days": "175",
+        "framing": "sympathetic",
+        "history": "none",
+        "name": "Xan Sallow",
+        "number": "7",
+        "office_key": "talk-office-mayor",
+        "outcome": "kept",
+        "player": "Xan Sallow",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6097,
+      "framing": "sympathetic",
+      "headline_key": "headline-work-promise-kept",
+      "id": 618,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      },
+      "text_key": "story-work-promise-kept"
+    },
+    {
+      "about_you": true,
+      "args": {
+        "ally": "Vic Kader",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Wilma Hale",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Mara Ibarra",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-editor",
+        "chamber_key": "talk-body-council",
+        "clock_day": "25",
+        "clock_month_key": "month-10",
+        "day": "23",
+        "hall": "Harbourgate",
+        "month_key": "month-9",
+        "name": "Xan Sallow",
+        "office_key": "talk-office-mayor",
+        "outcome": "won",
+        "paper": "The Mireenwick Chronicle",
+        "paper_cast": "yes",
+        "place": "Mireenwick",
+        "player": "Xan Sallow",
+        "rival": "Silas Vargaer",
+        "rival_role_key": "occupation-teacher",
+        "town": "Mireenwick",
+        "ward": "Castlelands",
+        "ward_cast": "yes",
+        "weeks": "3",
+        "year": "2024"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6089,
+      "framing": "sympathetic",
+      "headline_key": "exchange-debate-headline-won",
+      "id": 617,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -113,7 +199,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 626,
+      "id": 613,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -125,19 +211,19 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Jalen Norther",
+        "ally": "Vic Kader",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Cosmo Stone",
+        "backer": "Wilma Hale",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-business_leader",
         "chair": "Mara Ibarra",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "day": "30",
+        "day": "23",
         "hall": "Harbourgate",
-        "headline_key": "headline-arc-rival-statement",
+        "headline_key": "headline-arc-rival-challenge",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
         "ok": "yes",
@@ -148,9 +234,9 @@
         "rival": "Silas Vargaer",
         "rival_role_key": "occupation-teacher",
         "town": "Mireenwick",
-        "ward": "Market Hill",
+        "ward": "Castlelands",
         "ward_cast": "yes",
-        "weeks": "0",
+        "weeks": "1",
         "year": "2024"
       },
       "date": {
@@ -159,10 +245,10 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5909,
+      "event": 6037,
       "framing": "straight",
-      "headline_key": "headline-arc-rival-statement",
-      "id": 625,
+      "headline_key": "headline-arc-rival-challenge",
+      "id": 612,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -185,13 +271,140 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 624,
+      "id": 611,
       "outlet": {
         "credibility": "high",
         "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
         "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "ally": "Vic Kader",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Wilma Hale",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Mara Ibarra",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-editor",
+        "chamber_key": "talk-body-council",
+        "day": "23",
+        "hall": "Harbourgate",
+        "headline_key": "headline-arc-rival-statement",
+        "month_key": "month-9",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "paper": "The Mireenwick Chronicle",
+        "paper_cast": "yes",
+        "place": "Mireenwick",
+        "player": "Xan Sallow",
+        "rival": "Silas Vargaer",
+        "rival_role_key": "occupation-teacher",
+        "town": "Mireenwick",
+        "ward": "Castlelands",
+        "ward_cast": "yes",
+        "weeks": "0",
+        "year": "2024"
+      },
+      "date": {
+        "day": 23,
+        "day_number": 739025,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 6015,
+      "framing": "straight",
+      "headline_key": "headline-arc-rival-statement",
+      "id": 610,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 16,
+        "day_number": 739018,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 609,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 16,
+        "day_number": 739018,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 608,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 9,
+        "day_number": 739011,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 607,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
       }
     },
     {
@@ -208,10 +421,10 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5861,
+      "event": 5990,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
-      "id": 622,
+      "id": 605,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -221,9 +434,37 @@
       }
     },
     {
-      "about_you": true,
+      "about_you": false,
       "args": {
-        "name": "Xan Sallow",
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 9,
+        "day_number": 739011,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 604,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
         "town": "Mireenwick"
       },
       "date": {
@@ -232,15 +473,195 @@
         "month": 9,
         "year": 2024
       },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 613,
+      "event": 5947,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 602,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 739004,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 601,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "factor": "world",
+        "industry_key": "industry-metals",
+        "jobs": "296",
+        "month_key": "month-2",
+        "plant_key": "plant-name-place",
+        "product_key": "product-steel",
+        "stem": "Mireenwick",
+        "town": "Mireenwick",
+        "works_key": "works-steelworks",
+        "year": "2025"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 739004,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5976,
+      "framing": "straight",
+      "headline_key": "headline-plant-threatened",
+      "id": 596,
       "outlet": {
         "credibility": "high",
         "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
         "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "backers": "4",
+        "books": "over",
+        "chamber_key": "talk-body-council",
+        "clock_day": "28",
+        "clock_month_key": "month-8",
+        "day": "1",
+        "gap": "3",
+        "hall": "Mireenwick",
+        "hood": "Market Hill",
+        "member": "Lorcan Iron",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-7",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "player": "Xan Sallow",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "role-mayor",
+        "town": "Mireenwick",
+        "weeks": "8",
+        "year": "2024"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 739004,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5960,
+      "framing": "straight",
+      "headline_key": "arc-budget-carried",
+      "id": 595,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 739004,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 594,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 26,
+        "day_number": 738997,
+        "month": 8,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 589,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 26,
+        "day_number": 738997,
+        "month": 8,
+        "year": 2024
+      },
+      "event": 5947,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 588,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
       }
     },
     {
@@ -257,7 +678,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 605,
+      "id": 586,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -267,401 +688,23 @@
       }
     },
     {
-      "about_you": true,
+      "about_you": false,
       "args": {
-        "name": "Xan Sallow",
+        "fact_key": "fact-bribe",
+        "name": "Pia Reed",
+        "severity_key": "severity-crime",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 5,
-        "day_number": 738976,
+        "day": 26,
+        "day_number": 738997,
         "month": 8,
         "year": 2024
       },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 603,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "4",
-        "books": "short",
-        "chamber_key": "talk-body-council",
-        "clock_day": "26",
-        "clock_month_key": "month-7",
-        "day": "13",
-        "gap": "1",
-        "hall": "Mireenwick",
-        "hood": "Castlelands",
-        "member": "Lorcan Iron",
-        "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-5",
-        "office_key": "talk-office-mayor",
-        "place": "Mireenwick",
-        "player": "Xan Sallow",
-        "proposer": "Cora Esker",
-        "proposer_role_key": "role-mayor",
-        "town": "Mireenwick",
-        "weeks": "10",
-        "year": "2024"
-      },
-      "date": {
-        "day": 29,
-        "day_number": 738969,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5786,
-      "framing": "straight",
-      "headline_key": "arc-budget-passed",
-      "id": 598,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 738955,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5782,
-      "framing": "hostile",
-      "headline_key": "headline-case-investigation",
-      "id": 597,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 738955,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5782,
-      "framing": "straight",
-      "headline_key": "headline-case-investigation",
-      "id": 596,
-      "outlet": {
-        "credibility": "high",
-        "id": 32,
-        "kind": "nation",
-        "name_key": "outlet-national_broadcaster",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 738955,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5782,
-      "framing": "straight",
-      "headline_key": "headline-case-investigation",
-      "id": 595,
-      "outlet": {
-        "credibility": "high",
-        "id": 26,
-        "kind": "region",
-        "name_key": "outlet-regional_paper",
-        "place": "Ferrimark"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 738955,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5782,
-      "framing": "straight",
-      "headline_key": "headline-case-investigation",
-      "id": 593,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "chamber_key": "talk-body-council",
-        "closes_day": "1",
-        "closes_month_key": "month-1",
-        "closes_year": "2025",
-        "day": "1",
-        "founded": "1954",
-        "hall": "Quarryrow",
-        "headline_key": "headline-arc-plant-notice",
-        "hood": "Quarryrow",
-        "industry_key": "industry-metals",
-        "jobs": "297",
-        "month_key": "month-6",
-        "office_key": "talk-office-mayor",
-        "ok": "yes",
-        "owner": "Jasper Garrow",
-        "owner_role_key": "occupation-plant_manager",
-        "place": "Mireenwick",
-        "plant_key": "plant-name-place",
-        "player": "Xan Sallow",
-        "product_key": "product-steel",
-        "site": "Quarryrow",
-        "stem": "Mireenwick",
-        "steward": "Goran Kader",
-        "steward_role_key": "occupation-shop_steward",
-        "town": "Mireenwick",
-        "weeks": "5",
-        "works_key": "works-steelworks",
-        "year": "2024"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 738948,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5760,
-      "framing": "straight",
-      "headline_key": "headline-arc-plant-notice",
-      "id": 588,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 17,
-        "day_number": 738927,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 579,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 17,
-        "day_number": 738927,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
-      "id": 578,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 10,
-        "day_number": 738920,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 577,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 10,
-        "day_number": 738920,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 575,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 3,
-        "day_number": 738913,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 574,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-bribe",
-        "name": "Pia Reed",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 3,
-        "day_number": 738913,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5675,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 573,
-      "outlet": {
-        "credibility": "high",
-        "id": 26,
-        "kind": "region",
-        "name_key": "outlet-regional_paper",
-        "place": "Ferrimark"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "factor": "world",
-        "industry_key": "industry-metals",
-        "jobs": "300",
-        "month_key": "month-1",
-        "plant_key": "plant-name-place",
-        "product_key": "product-steel",
-        "stem": "Mireenwick",
-        "town": "Mireenwick",
-        "works_key": "works-steelworks",
-        "year": "2025"
-      },
-      "date": {
-        "day": 3,
-        "day_number": 738913,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5698,
-      "framing": "straight",
-      "headline_key": "headline-plant-threatened",
-      "id": 571,
+      "id": 585,
       "outlet": {
         "credibility": "high",
         "id": 8,

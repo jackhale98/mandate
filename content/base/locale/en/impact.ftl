@@ -9,35 +9,91 @@ impact-horizon-y3 = After three years
 impact-horizon-y5 = After five years
 impact-in-time = in time for the election
 
-## Direct counts: the bill's own arithmetic.
+## Direct counts: the bill's own arithmetic. Sized from the members'
+## papers up (`exact`); below that, in words (DEC-111 §4).
 
-impact-target-homes-started = { $lo } homes started.
-impact-target-extra-building = Private builders may start { $lo }% more homes.
-impact-target-jobs-supported = { $lo } jobs supported in { $sector }.
-impact-target-jobs-created = { $lo } jobs created in { $sector }.
-impact-target-paid = { $class ->
-    [low] Pays { $lo } a year to each adult on a low income.
-    [middle] Pays { $lo } a year to each adult on a middle income.
-   *[high] Pays { $lo } a year to each adult on a high income.
+impact-target-homes-started = { $form ->
+    [words] Homes are started.
+   *[exact] { $lo } homes started.
   }
-impact-target-wage-uplift = Low pay rises { $lo }%.
-impact-target-service-level = Service in { $category } rises { $lo }%.
+impact-target-extra-building = { $form ->
+    [words] Private builders may start more homes.
+   *[exact] Private builders may start { $lo }% more homes.
+  }
+impact-target-jobs-supported = { $form ->
+    [words] Jobs are supported in { $sector }.
+   *[exact] { $lo } jobs supported in { $sector }.
+  }
+impact-target-jobs-created = { $form ->
+    [words] Jobs are created in { $sector }.
+   *[exact] { $lo } jobs created in { $sector }.
+  }
+impact-target-paid = { $form ->
+    [words] { $class ->
+        [low] Pays money to each adult on a low income.
+        [middle] Pays money to each adult on a middle income.
+       *[high] Pays money to each adult on a high income.
+      }
+   *[exact] { $class ->
+        [low] Pays { $lo } a year to each adult on a low income.
+        [middle] Pays { $lo } a year to each adult on a middle income.
+       *[high] Pays { $lo } a year to each adult on a high income.
+      }
+  }
+impact-target-wage-uplift = { $form ->
+    [words] Low pay rises.
+   *[exact] Low pay rises { $lo }%.
+  }
+impact-target-service-level = { $form ->
+    [words] Service in { $category } rises.
+   *[exact] Service in { $category } rises { $lo }%.
+  }
 impact-target-tax-points = { $direction ->
-    [down] The property tax falls by { $lo } points of a home's value.
-   *[up] The property tax rises by { $lo } points of a home's value.
+    [down] { $form ->
+        [words] The property tax falls.
+       *[exact] The property tax falls by { $lo } points of a home's value.
+      }
+   *[up] { $form ->
+        [words] The property tax rises.
+       *[exact] The property tax rises by { $lo } points of a home's value.
+      }
   }
-impact-target-rent-cap = Rents may rise at most { $lo }% a year.
-impact-target-protection = Damage from a { $hazard } is cut by { $lo }%.
+impact-target-rent-cap = { $form ->
+    [words] Rent rises are capped each year.
+   *[exact] Rents may rise at most { $lo }% a year.
+  }
+impact-target-protection = { $form ->
+    [words] Damage from a { $hazard } is cut.
+   *[exact] Damage from a { $hazard } is cut by { $lo }%.
+  }
 impact-target-labour-supply = { $direction ->
     [down] { $class ->
-        [low] { $lo }% fewer people on low incomes look for work.
-        [middle] { $lo }% fewer people on middle incomes look for work.
-       *[high] { $lo }% fewer people on high incomes look for work.
+        [low] { $form ->
+            [words] Fewer people on low incomes look for work.
+           *[exact] { $lo }% fewer people on low incomes look for work.
+          }
+        [middle] { $form ->
+            [words] Fewer people on middle incomes look for work.
+           *[exact] { $lo }% fewer people on middle incomes look for work.
+          }
+       *[high] { $form ->
+            [words] Fewer people on high incomes look for work.
+           *[exact] { $lo }% fewer people on high incomes look for work.
+          }
       }
    *[up] { $class ->
-        [low] { $lo }% more people on low incomes look for work.
-        [middle] { $lo }% more people on middle incomes look for work.
-       *[high] { $lo }% more people on high incomes look for work.
+        [low] { $form ->
+            [words] More people on low incomes look for work.
+           *[exact] { $lo }% more people on low incomes look for work.
+          }
+        [middle] { $form ->
+            [words] More people on middle incomes look for work.
+           *[exact] { $lo }% more people on middle incomes look for work.
+          }
+       *[high] { $form ->
+            [words] More people on high incomes look for work.
+           *[exact] { $lo }% more people on high incomes look for work.
+          }
       }
   }
 
@@ -229,7 +285,47 @@ impact-when-full = { $n ->
 impact-sure-rough = Rough estimate.
 impact-sure-fair = Fair estimate.
 impact-sure-firm = Firm figure.
+impact-sure-none = No figures yet.
 impact-source-statistician = The statistician's figures.
+impact-source-note = The statistician's note, read { $day } { $month }.
+impact-source-papers = The papers sent to members.
+impact-source-claims = Only what its backers and critics claim. The statistician's note is at the town hall.
+impact-source-none = The papers go to members; the statistician's note is at the town hall.
+
+## Claims (DEC-111 §4): who said what. $who and $line arrive rendered.
+
+impact-claims-heading = What they claim
+impact-claim = { $who }: “{ $line }”
+impact-claim-held = { $who }: “{ $line }” It held up.
+impact-claim-overstated = { $who }: “{ $line }” It was overstated.
+impact-claim-understated = { $who }: “{ $line }” It was understated.
+impact-who-sponsor = The sponsor
+impact-who-sponsor-named = { $name }, the sponsor
+impact-who-party = { $party } research
+impact-who-party-named = { $name } for { $party }
+impact-who-rival = { $party }, against it
+impact-who-rival-named = { $name } for { $party }, against it
+impact-who-press = { $outlet }
+impact-who-press-named = { $outlet }
+impact-record-oversells = Tends to oversell.
+impact-record-undersells = Tends to undersell.
+impact-record-reliable = Usually about right.
+
+## The account (DEC-111 §3, §6): what a law said, beside what it did.
+
+account-heading = What it said, and what it did
+account-then = Said then
+account-now = So far
+account-started = Started
+account-added = Added (estimated)
+account-in-force = { $months ->
+    [one] In force for a month; the estimate for { $horizon } months beside it.
+   *[other] In force for { $months } months; the estimate for { $horizon } months beside it.
+  }
+account-gap-funding = Funded at { $funded }%, so less was done.
+account-gap-progress = Still being put in place: { $progress }% done.
+account-gap-ended = It has ended.
+account-gap-stalled = A works it built stands half-built: started, not delivered.
 
 ## The full sheet and its tables (DEC-111, task 5): asked for by the UI. A
 ## row is named by the line's key without its direction; a cell gives the

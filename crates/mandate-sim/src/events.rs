@@ -166,6 +166,14 @@ pub enum EventKind {
         policy: u32,
         municipality: u32,
     },
+    /// A claim made on a bill as it was tabled, read against what the law
+    /// did at the claim's horizon (DEC-111 §4): held up, overstated or
+    /// understated. `claim` indexes the law's `claims`.
+    ClaimScored {
+        policy: u32,
+        claim: u8,
+        score: crate::policy::claims::Score,
+    },
     /// Local campaign season begins (candidates declared).
     CampaignOpened {
         election_day: SimDate,

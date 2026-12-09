@@ -407,7 +407,12 @@ pub fn arrive(state: &mut State, content: &ContentBundle, loc: Location) -> usiz
         return 0;
     };
     let mut n = crate::player::knowledge::arrive_at(state, content, place);
-    if services_at(state, content, loc).contains(&"overheard") {
+    let services = services_at(state, content, loc);
+    // The statistician's note on every measure on the table (DEC-111 §4).
+    if services.contains(&"town_data_detailed") {
+        n += crate::player::knowledge::read_bill_notes(state, content, place);
+    }
+    if services.contains(&"overheard") {
         n += crate::overheard::overhear(state, content, loc);
     }
     n

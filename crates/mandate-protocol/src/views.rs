@@ -742,6 +742,32 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             put_policy(&mut put, engine, *policy, *municipality);
             "event-policy-withdrawn"
         }
+        // A claim on a law, read against what it did (DEC-111 §4): who
+        // made it by their part, never by name (the log is never gated).
+        EventKind::ClaimScored {
+            policy,
+            claim,
+            score,
+        } => {
+            let p = engine.state().policy.instances.get(*policy as usize);
+            put_policy(
+                &mut put,
+                engine,
+                *policy,
+                p.map(|p| p.jurisdiction).unwrap_or_default(),
+            );
+            if let Some(c) = p
+                .and_then(|p| p.claims.as_ref())
+                .and_then(|c| c.get(*claim as usize))
+            {
+                put("role_key", format!("claim-role-{}", c.role.key()));
+            }
+            match score {
+                mandate_sim::policy::claims::Score::Held => "event-claim-scored-held",
+                mandate_sim::policy::claims::Score::Overstated => "event-claim-scored-overstated",
+                mandate_sim::policy::claims::Score::Understated => "event-claim-scored-understated",
+            }
+        }
         EventKind::CampaignOpened { election_day } => {
             let d = election_day.calendar();
             put("day", d.day.to_string());

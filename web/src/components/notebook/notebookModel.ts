@@ -37,6 +37,7 @@ export function tabOf(s: SubjectDto): NotebookTab {
     case "site":
     case "service":
       return "places";
+    case "bill_impact":
     case "policy_support":
     case "proposal":
     case "situational":
