@@ -271,6 +271,11 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
           </button>
         </p>
       )}
+      {data.kind === "shaded" && data.options.length === 0 && (
+        <p className="tml-note muted" data-testid="town-map-layer-empty">
+          {tr.t("ui-town-map-layer-empty")}
+        </p>
+      )}
       {layer.note_key && <p className="tml-note muted">{tr.t(layer.note_key, layer.args)}</p>}
     </section>
   );

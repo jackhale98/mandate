@@ -45,7 +45,7 @@ export function TownLayerList({ tr, view, layer, option, filter, onPerson }: Pro
   const data = layer.data;
   const label = tr.t(layer.label_key, layer.args);
   const colours = option ? shadeColours(option) : [];
-  const empty = (data.kind === "boundaries" && data.areas.length === 0) || (data.kind === "markers" && keptBy(data.markers, filter).length === 0);
+  const empty = (data.kind === "boundaries" && data.areas.length === 0) || (data.kind === "markers" && keptBy(data.markers, filter).length === 0) || (data.kind === "shaded" && data.options.length === 0);
   return (
     <div className="tml-list" data-testid="town-map-list" data-layer={layer.id}>
       <h3 className="visually-hidden">{tr.t("ui-town-map-list-caption", { layer: label, town: view.at.name })}</h3>

@@ -19,7 +19,7 @@ import { BillCard, ImpactLines, impactLine } from "../BillCard";
 import { layersView } from "../townmap/fixture";
 import { clearRequestedLayer, requestedLayer } from "../townmap/layerModel";
 import { ImpactSheet, cellText } from "./ImpactSheet";
-import { HORIZONS, aboutArgs, impactRows, linesAt, sectionOf, stemOf, whereByClass } from "./impactModel";
+import { HORIZONS, SECTIONS, aboutArgs, impactRows, linesAt, rowsIn, sectionOf, stemOf, whereByClass } from "./impactModel";
 import { useImpactSheet } from "./impactSheetStore";
 
 const request = vi.fn();
@@ -155,7 +155,8 @@ describe("the full sheet", () => {
     expect(heads.slice(1).map((h) => h.replace(/✓.*/, "").trim())).toEqual(["After a year", "After three years", "After five years"]);
     const rows = within(table).getAllByTestId("impact-row");
     expect(rows).toHaveLength(impactRows(impact).length);
-    for (const [i, r] of impactRows(impact).entries()) {
+    const inOrder = SECTIONS.flatMap((sec) => rowsIn(impactRows(impact), sec));
+    for (const [i, r] of inOrder.entries()) {
       const cells = [...(rows[i] as HTMLElement).querySelectorAll("td")].map((td) => td.textContent);
       expect(cells).toEqual(r.at.map((l) => cellText(tr, l)));
     }

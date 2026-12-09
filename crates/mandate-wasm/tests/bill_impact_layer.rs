@@ -84,7 +84,10 @@ fn each_pending_bill_at_home_is_a_choice_and_nothing_else_is() {
         let (options, details) = bill_layer(&v);
         let got: Vec<String> = options.iter().map(|o| o.id.clone()).collect();
         assert_eq!(got, want, "seed {seed}");
-        assert!(got.contains(&bill.to_string()), "seed {seed}: the player's bill");
+        assert!(
+            got.contains(&bill.to_string()),
+            "seed {seed}: the player's bill"
+        );
         assert_eq!(details.len(), v.hoods.len(), "seed {seed}");
         for o in options {
             assert_eq!(o.scale, TownLayerScaleView::Diverging);

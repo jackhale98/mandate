@@ -24324,6 +24324,11 @@
           "const": "sequential",
           "description": "One hue, light to dark: a magnitude.",
           "type": "string"
+        },
+        {
+          "const": "diverging",
+          "description": "Two hues from a neutral middle: a loss one way, a gain the other.\nThe loss arm is also patterned, so colour is never the only signal\n(DEC-051).",
+          "type": "string"
         }
       ]
     },
@@ -24369,6 +24374,20 @@
             },
             "type": {
               "const": "worries",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "What a bill before the home jurisdiction's legislature would do to\neach neighbourhood (DEC-111, `IMPACT_ESTIMATE.md` §6): the felt gain\nits members read (`policy::district`), on a two-ended scale. Its\nparameter is the bill.",
+          "properties": {
+            "type": {
+              "const": "bill_impact",
               "type": "string"
             }
           },

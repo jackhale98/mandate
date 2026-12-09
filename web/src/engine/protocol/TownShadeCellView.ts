@@ -12,4 +12,9 @@ class: number | null,
  * What is written on it and in the list (a Fluent key); `null`: not
  * known.
  */
-label_key: string | null, };
+label_key: string | null, 
+/**
+ * A further line for the readout and the list under this choice (a
+ * Fluent key): for a bill, what weighs most there.
+ */
+detail_key?: string, };
