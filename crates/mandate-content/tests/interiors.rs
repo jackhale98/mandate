@@ -312,3 +312,40 @@ fn a_recipe_travels_as_the_content_says_it() {
         }
     }
 }
+
+/// A talk hotspot (small notes 8) names a spot beside it whose sitter the
+/// room offers a word with: the works' desk and tea table load; a spot that
+/// is not there, or not beside it, is refused; talk alone is enough to offer.
+#[test]
+fn a_talk_hotspot_names_a_spot_beside_it() {
+    let (b, _) = load(&base_sources()).unwrap();
+    let works = b
+        .interiors
+        .iter()
+        .find(|r| r.id == "interior.works")
+        .unwrap();
+    let talk: Vec<(&str, Option<&str>)> = works
+        .hotspots
+        .iter()
+        .filter(|h| h.talk.is_some())
+        .map(|h| (h.id.as_str(), h.talk.as_deref()))
+        .collect();
+    assert_eq!(
+        talk,
+        [
+            ("managers_desk", Some("manager")),
+            ("stewards_corner", Some("steward"))
+        ]
+    );
+    let e = errors(&with_change(r#""talk": "steward""#, r#""talk": "nobody""#));
+    assert!(
+        e.contains("hotspot stewards_corner: no spot `nobody` to talk to"),
+        "{e}"
+    );
+    let e = errors(&with_change(r#""talk": "steward""#, r#""talk": "lathe2""#));
+    assert!(
+        e.contains("hotspot stewards_corner: spot `lathe2` is not beside it"),
+        "{e}"
+    );
+    assert!(!errors(&base_sources()).contains("offers nothing"));
+}

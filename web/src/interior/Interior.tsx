@@ -16,7 +16,7 @@ import { useGame } from "../state/gameStore";
 import { useSheetsCover } from "../components/sheetCover";
 import { streetPeople } from "../components/talk/streetPeople";
 import { placeName } from "../places/labels";
-import { castRoom, type CastPerson } from "./cast";
+import { castRoom, rankCast, type CastPerson } from "./cast";
 import { isSeatHotspot, playerSeat, retargetHotspots } from "./seat";
 import { HotspotSheet } from "./HotspotSheet";
 import { hotspotOffers, offersSomething, placedVerbs, type HotspotContext } from "./offers";
@@ -105,15 +105,6 @@ export function Interior() {
     [pack, recipeKey, inside?.place, inside?.townSeed],
   );
 
-  // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night); an agenda
-  // hotspot also carries the place's visits no other hotspot names, scenes and today's events here (./offers).
-  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [], needs: needs ?? [], placed: room ? placedVerbs(room.hotspots) : [] }), [inCampaign, fortnight, needs, room]);
-  const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && offersSomething(hotspotOffers(h, v, ctx))) : []), [room, v, late, ctx]);
-
-  // The player's own desk (the chamber): the one nearest the door along a clear aisle.
-  const seat = useMemo(() => (room ? (playerSeat(room)?.seat ?? null) : null), [room]);
-  const voteSpot = room && v ? hotspots.find((h) => isSeatHotspot(room, h) && hotspotOffers(h, v, ctx).actions.includes("vote")) : undefined;
-
   // The people present on their spots (the engine says who; this says where).
   const people = useMemo((): RoomPerson[] => {
     if (!room || !recipe || !v) return [];
@@ -124,14 +115,25 @@ export function Interior() {
       const key = p.id !== null ? `c${p.id}` : p.ambient_slot !== null ? `a${p.ambient_slot}` : null;
       if (key && byKey.has(key)) cast.push({ key, hereAs: v.here_as[i] ?? "visitor" });
     });
-    // A crowd larger than the room holds comfortably is not all drawn (./cast): whoever has something for the
-    // player comes first, so the "!" is never left out.
-    cast.sort((a, b) => Number(byKey.get(b.key)?.marker === "news") - Number(byKey.get(a.key)?.marker === "news"));
-    return castRoom(room, recipe, cast, { fullStaff: minutes < EVENING }).map((pl) => {
+    // Whoever has an arc's word with the player here first (the steward's corner is theirs), then the "!" (./cast).
+    const talks = new Set((v.talks_here ?? []).map((b) => `c${b.person}`));
+    const news = new Set(entries.filter((e) => e.marker === "news").map((e) => e.key));
+    return castRoom(room, recipe, rankCast(cast, talks, news), { fullStaff: minutes < EVENING }).map((pl) => {
       const e = byKey.get(pl.key);
       return { ...pl, label: e?.label ?? null, ...(e ? { marker: e.marker, tagLabel: e.tagLabel } : {}), variant: e ? lookVariant(e.key) : 100 + (hash(`${room.seed}:${pl.key}`) % 997) };
     });
   }, [room, recipe, v, tr, minutes]);
+
+  // The hotspots offered now: the engine's view filters the recipe's (late ones only late at night); an agenda
+  // hotspot also carries the place's visits no other hotspot names, scenes and today's events here, and a talk
+  // hotspot a word with whoever sits on its spot (./offers).
+  const seated = useMemo(() => Object.fromEntries(people.filter((p) => !p.extra && p.spot !== null).map((p) => [p.spot as string, p.key])), [people]);
+  const ctx = useMemo((): HotspotContext => ({ inCampaign, events: fortnight ?? [], needs: needs ?? [], placed: room ? placedVerbs(room.hotspots) : [], seated }), [inCampaign, fortnight, needs, room, seated]);
+  const hotspots = useMemo(() => (room && v ? retargetHotspots(room, room.hotspots).filter((h) => (!h.late || late) && offersSomething(hotspotOffers(h, v, ctx))) : []), [room, v, late, ctx]);
+
+  // The player's own desk (the chamber): the one nearest the door along a clear aisle.
+  const seat = useMemo(() => (room ? (playerSeat(room)?.seat ?? null) : null), [room]);
+  const voteSpot = room && v ? hotspots.find((h) => isSeatHotspot(room, h) && hotspotOffers(h, v, ctx).actions.includes("vote")) : undefined;
 
   // The latest values the view's callbacks read (it is made once per room).
   const latest = useRef({ busy, hotspots, people, sheets: "", seat });

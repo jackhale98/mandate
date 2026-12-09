@@ -286,10 +286,18 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
         StorySource::Rumour { .. } => "headline-rumour".into(),
         StorySource::Correction { .. } => "headline-correction".into(),
         StorySource::Statement { policy, .. } => {
-            if let Some(t) = policy
-                .and_then(|p| st.policy.instances.get(p as usize))
-                .and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
+            let bill = policy.and_then(|p| st.policy.instances.get(p as usize));
+            if let Some(t) = bill.and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
             {
+                // A family bill's name takes its slots (the plant of "Clean
+                // air at { $plant }"), as the record gives them (a bill
+                // tabled is public).
+                for (k, v) in bill
+                    .map(|p| crate::proposals::family_record_args(engine, p))
+                    .unwrap_or_default()
+                {
+                    args.entry(k).or_insert(v);
+                }
                 args.insert("bill_key".into(), t.name_key.clone());
                 "headline-statement-bill".into()
             } else {

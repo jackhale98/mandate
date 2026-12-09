@@ -50,6 +50,17 @@ export interface CastOptions {
 }
 
 /**
+ * The order people take spots in (stable otherwise): whoever has a word to have with the player here (an arc's
+ * talk beat, the place view's `talks_here`) first, so they take the first spot of their kind (the steward's
+ * corner, which its talk hotspot faces); then whoever has something for the player (the "!"), so a crowd too
+ * large to draw never leaves them out.
+ */
+export function rankCast(people: readonly CastPerson[], talks: ReadonlySet<string>, news: ReadonlySet<string>): CastPerson[] {
+  const rank = (key: string) => (talks.has(key) ? 2 : 0) + (news.has(key) ? 1 : 0);
+  return [...people].sort((a, b) => rank(b.key) - rank(a.key));
+}
+
+/**
  * Place the people present on the room's spots (`recipe.cast`, in the
  * recipe's spot order), then the scenery staff, then anyone left over on
  * free floor nearest the door, as many as stand there comfortably: the door

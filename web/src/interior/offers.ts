@@ -8,12 +8,16 @@
 // view says is done at this place: its visit verbs no hotspot of the room
 // names (an arc's visit beats among them), the decisions whose scene is here, an arc's scenes held here
 // (the pocket's needs, by the place the engine gives them) and the calendar's
-// events held here today (the pocket's fortnight). Pure: no store, no DOM. Nothing
+// events held here today (the pocket's fortnight). A `talk` hotspot (the
+// steward's corner, the manager's desk; small notes 8) offers a word with
+// whoever the room seated on its spot, and the arcs' talk beats the view says
+// that person has here (`talks_here`). Pure: no store, no DOM. Nothing
 // here decides an outcome; it only filters what the engine sent.
 import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
 import type { DecisionView } from "../engine/protocol/DecisionView";
 import type { NeedView } from "../engine/protocol/NeedView";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
+import type { TalkHereView } from "../engine/protocol/TalkHereView";
 import type { VerbOfferView } from "../engine/protocol/VerbOfferView";
 import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
 import { sameLocation } from "../state/routing";
@@ -34,6 +38,15 @@ export interface HotspotContext {
   needs?: readonly NeedView[];
   /** The verbs the room's hotspots name (`placedVerbs`): the agenda lists the view's others. */
   placed?: readonly string[];
+  /** Who the room seated where: spot id → the person's key (`c<id>`, `a<slot>`; ./cast). A `talk` hotspot offers a word with them. */
+  seated?: Readonly<Record<string, string>>;
+}
+
+/** A word at a `talk` hotspot: with whoever sits on its spot, and the arcs' talk beats with them here. */
+export interface TalkOffer {
+  /** The person's key (`c<id>` for someone stored, `a<slot>` for a passer-by). */
+  key: string;
+  beats: TalkHereView[];
 }
 
 /** The verbs a room's hotspots name (ids and arc beats' button keys). */
@@ -51,10 +64,21 @@ export interface HotspotOffers {
   /** An arc's scenes held here (`NeedTargetDto` scene with this place). */
   scenes: NeedView[];
   events: CalendarEventView[];
+  /** A `talk` hotspot's word with whoever sits on its spot (null: nobody there). */
+  talk: TalkOffer | null;
+}
+
+/** Whom a `talk` hotspot is had with now: the person seated on its spot, with their talk beats here. */
+function talkOffer(h: HotspotDef, v: Pick<PlacePanelView, "talks_here">, ctx: HotspotContext): TalkOffer | null {
+  if (!h.talk) return null;
+  const key = ctx.seated?.[h.talk];
+  if (!key) return null;
+  const id = key.startsWith("c") ? Number(key.slice(1)) : null;
+  return { key, beats: id === null ? [] : (v.talks_here ?? []).filter((b) => b.person === id) };
 }
 
 /** What a hotspot offers now: its actions the place view lists (late ones only as late-night offers), its services, and the place's agenda where it is had. */
-export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" | "services" | "verbs" | "decisions_here" | "location">, ctx: HotspotContext = { inCampaign: true }): HotspotOffers {
+export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" | "services" | "verbs" | "decisions_here" | "location" | "talks_here">, ctx: HotspotContext = { inCampaign: true }): HotspotOffers {
   const agenda = h.agenda === true;
   return {
     actions: (h.actions ?? []).filter((a) => (a !== "advertise" || ctx.inCampaign) && v.actions.some((o) => o.action === a && (!h.late || o.late_night))),
@@ -63,8 +87,9 @@ export function hotspotOffers(h: HotspotDef, v: Pick<PlacePanelView, "actions" |
     decisions: agenda ? [...(v.decisions_here ?? [])] : [],
     scenes: agenda ? (ctx.needs ?? []).filter((n) => n.target.type === "scene" && n.target.place !== null && sameLocation(n.target.place, v.location.location)) : [],
     events: agenda ? (ctx.events ?? []).filter((e) => e.today && sameLocation(e.place.location, v.location.location)) : [],
+    talk: talkOffer(h, v, ctx),
   };
 }
 
 /** Whether a hotspot has anything to show now (one with nothing is not offered). */
-export const offersSomething = (o: HotspotOffers) => o.actions.length + o.services.length + o.verbs.length + o.decisions.length + o.scenes.length + o.events.length > 0;
+export const offersSomething = (o: HotspotOffers) => o.actions.length + o.services.length + o.verbs.length + o.decisions.length + o.scenes.length + o.events.length > 0 || o.talk !== null;

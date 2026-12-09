@@ -581,3 +581,88 @@ fn facts_name_only_the_heard_of() {
     assert!(!unnamed.contains_key("fallen"), "{unnamed:?}");
     assert!(unnamed.contains_key("town"));
 }
+
+/// Small notes 8, item 3: the town paper runs one sifted story a week; a
+/// second match there that week waits, and runs the next week (still within
+/// its pattern's `press.within_days`), once. It was lost before: the
+/// press's cursor moved past it. Two politicians fall from grace in the
+/// player's town the same day (chains built in the live log).
+#[test]
+fn a_sifted_match_the_paper_had_no_room_for_runs_the_next_week() {
+    let c = base();
+    let mut e = engine(&c, 7);
+    let home = e.state().player.as_ref().unwrap().home().0;
+    let outlet = e.state().media.town_outlet(home).map(|o| o.id);
+    assert!(outlet.is_some(), "the home town has its paper");
+    let falls = two_others(&e);
+    e.setup(|st| {
+        let today = st.calendar.date;
+        for (n, (who, _)) in falls.iter().enumerate() {
+            let broke = st.events.record(
+                today,
+                EventKind::ScandalBroke {
+                    scandal: 90_000 + n as u32,
+                    politician: *who,
+                    municipality: home,
+                    severity: "crime".into(),
+                    kind: "bribe".into(),
+                },
+                Cause::Process(Process::Press),
+            );
+            let opened = st.events.record(
+                today,
+                EventKind::CaseOpened {
+                    case: 90_000 + n as u32,
+                    politician: *who,
+                },
+                Causes::from(Cause::Process(Process::Justice))
+                    .and_event(Some(broke), Link::Prompted),
+            );
+            st.events.record(
+                today,
+                EventKind::CaseDeveloped {
+                    case: 90_000 + n as u32,
+                    politician: *who,
+                    stage: "convicted".into(),
+                },
+                Causes::from(Cause::Process(Process::Justice))
+                    .and_event(Some(opened), Link::Continues),
+            );
+        }
+    });
+    let ran = |e: &Engine| -> Vec<(u32, u32, Vec<EventId>)> {
+        e.state()
+            .media
+            .stories
+            .iter()
+            .filter_map(|s| match &s.source {
+                StorySource::Sifted {
+                    pattern, events, ..
+                } if pattern == "sift.fall_from_grace" => {
+                    Some((s.date.0, s.outlet, events.clone()))
+                }
+                _ => None,
+            })
+            .collect()
+    };
+    for _ in 0..6 {
+        if ran(&e).len() >= 2 {
+            break;
+        }
+        e.apply(Command::EndTurn).unwrap();
+    }
+    let stories = ran(&e);
+    assert_eq!(
+        stories.len(),
+        2,
+        "both falls run, a week apart: {stories:?}"
+    );
+    assert_eq!(stories[0].1, stories[1].1, "in the town's paper");
+    assert!(stories[0].0 < stories[1].0, "one a week: {stories:?}");
+    assert_ne!(stories[0].2, stories[1].2, "two matches, each once");
+    // Never run again while it is still news.
+    for _ in 0..3 {
+        e.apply(Command::EndTurn).unwrap();
+    }
+    assert_eq!(ran(&e).len(), 2, "{:?}", ran(&e));
+}

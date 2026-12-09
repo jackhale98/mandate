@@ -249,6 +249,24 @@ pub struct BillFamilyView {
     pub area: Vec<String>,
 }
 
+/// A family bill's arguments as the record gives them: a law put to a vote
+/// is public, so its slots' people are named whatever the player knows of the
+/// proposal (the log and the papers retell the vote; DEC-091: the log is never
+/// gated). Empty for a bill not drafted from a family.
+pub fn family_record_args(engine: &Engine, p: &PolicyInstance) -> BTreeMap<String, String> {
+    let Some(d) = p.family.as_ref() else {
+        return BTreeMap::new();
+    };
+    let gate = Gate::of(engine);
+    engine
+        .state()
+        .policy
+        .families
+        .get(d.instance)
+        .map(|i| args_of(engine, &gate, i, Level::Detailed))
+        .unwrap_or_default()
+}
+
 /// A family bill's draft, for its bill view.
 pub fn bill_family(engine: &Engine, p: &PolicyInstance) -> Option<BillFamilyView> {
     let st = engine.state();

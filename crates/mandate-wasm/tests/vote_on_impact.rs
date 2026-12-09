@@ -22,7 +22,13 @@ const SEED: u64 = 31;
 /// reads it at five years: the others stand again within three years here
 /// and read the first year, before the parks are funded in full.
 fn weighed_bill() -> (mandate_sim::Engine, u32, PoliticianId) {
-    let mut e = world(&no_arcs(), SEED);
+    weighed_bill_in(&no_arcs())
+}
+
+fn weighed_bill_in(
+    c: &std::sync::Arc<mandate_content::ContentBundle>,
+) -> (mandate_sim::Engine, u32, PoliticianId) {
+    let mut e = world(c, SEED);
     let bill = e
         .apply(e.route(PlayerCommand::DraftPolicy {
             template: "policy.parks".into(),
@@ -187,7 +193,12 @@ fn the_district_term_is_pragmatism_times_the_gain_outside_the_band() {
 
 #[test]
 fn the_whip_names_the_district_and_what_weighs_most_for_members_the_player_knows() {
-    let (mut e, bill, _) = weighed_bill();
+    // A district that weighs more than the base content's: the one member
+    // here it moves sits near 100%, where it moves the chance by no point and
+    // the count gives no reason (small notes 8).
+    let mut c: mandate_content::ContentBundle = (*no_arcs()).clone();
+    c.legislature.district_gain *= 20.0;
+    let (mut e, bill, _) = weighed_bill_in(&std::sync::Arc::new(c));
     // Who the player knows: every member of the body.
     let people: Vec<mandate_sim::characters::CharacterId> = whip_parts(&e, bill)
         .iter()
@@ -262,7 +273,14 @@ fn the_whip_names_the_district_and_what_weighs_most_for_members_the_player_knows
                 let n = mandate_core::math::round_half_away(d.abs() * 100.0) as u32;
                 assert_eq!(r.args["points"], n.to_string());
             }
-            None => assert_eq!(p.district, 0.0, "{}: {:?}", w.name, w.reasons),
+            // No reason: the district moves their chance by no point
+            // (none at all, or they are at 0% or 100% either way).
+            None => {
+                let d = yes_probability(&c.legislature, p.lean)
+                    - yes_probability(&c.legislature, p.lean - p.district);
+                let n = mandate_core::math::round_half_away(d.abs() * 100.0) as u32;
+                assert_eq!(n, 0, "{}: {:?}", w.name, w.reasons);
+            }
         }
     }
     assert!(named > 0, "a known member's district reason is shown");

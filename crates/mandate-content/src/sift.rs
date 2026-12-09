@@ -158,6 +158,16 @@ pub struct SiftPress {
     /// Its newsworthiness to the town paper (against the coverage's
     /// `min_score`).
     pub score: f64,
+    /// How long, in days after the match's last event, it is still news:
+    /// a match the paper had no room for (its outlet ran a sifted story
+    /// that week) is offered again each week until then. 1 to 365.
+    #[serde(default = "default_press_days")]
+    pub within_days: u32,
+}
+
+/// Four weeks: a match the town paper had no room for waits a few weeks.
+fn default_press_days() -> u32 {
+    28
 }
 
 /// Who may mention a match in talk (`talk-sift-<name>`): people bound to
@@ -491,6 +501,9 @@ pub fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             }
             if !(press.score.is_finite() && (0.0..=10.0).contains(&press.score)) {
                 errs.push("press: `score` is 0 to 10".into());
+            }
+            if !(1..=365).contains(&press.within_days) {
+                errs.push("press: `within_days` is 1 to 365".into());
             }
             for k in [p.headline_key(), p.story_key()] {
                 if !en.contains(&k) {

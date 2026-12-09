@@ -273,7 +273,7 @@ fn digests(
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "e78bd3824faf7261", "98701fd1cc7aceb9"), // 2959 events
-    (2026, "mixed", 96, "dc632b190e745daa", "c46207c48c7ce71b"), // 4708 events
+    (2026, "mixed", 96, "dc632b190e745daa", "c22bb2e9d15c8958"), // 4708 events
     (7, "idle", 96, "8cda3a7c7f656713", "7a6bdf8669c7d092"),    // 3065 events
     (7, "corrupt", 96, "607eda6bf2034a20", "d25677e58b31749a"), // 4478 events
     (31, "idle", 96, "0fa8b58f82d54b8a", "ca587879c4782a23"),   // 3340 events
@@ -282,14 +282,14 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
         "explorer_legislator",
         96,
         "9b91f26846e8606f",
-        "26d4edd329702bef",
+        "14d373a3796beee1",
     ), // 4987 events
     (
         2026,
         "mixed+prison",
         96,
         "0bf2978122f99bb1",
-        "74d6ab2d8b7ff853",
+        "037c67f6370e8ffc",
     ), // 3631 events
     (
         2026,
@@ -371,7 +371,7 @@ fn the_spine_changes_no_outcome() {
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "6085c438db1cf05f", "05364c6be60b2a0b"), // 2696 events
-    (2026, "mixed", 96, "613d39700aa002ee", "1d654c787488c93f"), // 4346 events
+    (2026, "mixed", 96, "613d39700aa002ee", "662c72aa2343c604"), // 4346 events
     (7, "idle", 96, "efc4b05cfe4c545e", "d779ab36a91d14d0"),    // 2779 events
     (7, "corrupt", 96, "50bf8e75996e5f95", "d899f4a72545c141"), // 4277 events
     (31, "idle", 96, "b3f2641242b3d121", "690500003a6990bc"),   // 2919 events
@@ -380,14 +380,14 @@ const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
         "explorer_legislator",
         96,
         "f012d3553bbe901c",
-        "d898df42d2e2f20d",
+        "cc567bd028d4d5d6",
     ), // 4484 events
     (
         2026,
         "mixed+prison",
         96,
         "9641c5a2cccef04b",
-        "3a4113abe095e94d",
+        "171523ac1f23ddff",
     ), // 3403 events
     (
         2026,

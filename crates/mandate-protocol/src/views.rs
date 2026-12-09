@@ -189,13 +189,23 @@ fn snake_debug<T: std::fmt::Debug>(v: &T) -> String {
     out
 }
 
+/// A bill's name (`policy_key`) and its town. A bill drafted from a
+/// policy-family proposal is named by the family ("Clean air at { $plant }"):
+/// its slots' arguments come too, as the bill view gives them but ungated,
+/// the record's (`proposals::family_record_args`), so every line that names
+/// the bill (the log's, a paper's headline that retells it) renders whole.
+/// The event's own arguments, put after, win a clash.
 fn put_policy(put: &mut dyn FnMut(&str, String), engine: &Engine, policy: u32, municipality: u32) {
     let st = engine.state();
-    let key = st
-        .policy
-        .instances
-        .get(policy as usize)
-        .and_then(|p| mandate_sim::policy::resolve(engine.content(), &engine.state().policy, p))
+    let p = st.policy.instances.get(policy as usize);
+    for (k, v) in p
+        .map(|p| crate::proposals::family_record_args(engine, p))
+        .unwrap_or_default()
+    {
+        put(&k, v);
+    }
+    let key = p
+        .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
         .map(|t| t.name_key.clone())
         .unwrap_or_default();
     put("policy_key", key);

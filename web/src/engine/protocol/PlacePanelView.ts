@@ -11,6 +11,7 @@ import type { PersonRefView } from "./PersonRefView";
 import type { PlantView } from "./PlantView";
 import type { ProposalView } from "./ProposalView";
 import type { StreetDoorsView } from "./StreetDoorsView";
+import type { TalkHereView } from "./TalkHereView";
 import type { TownDataView } from "./TownDataView";
 import type { VerbOfferView } from "./VerbOfferView";
 
@@ -79,4 +80,12 @@ faults?: Array<FaultView>,
  * On a neighbourhood's streets in the player's town: its doors
  * (DEC-114 §2), as rows and for the street's houses.
  */
-doors?: StreetDoorsView, };
+doors?: StreetDoorsView, 
+/**
+ * An arc's word with someone here (small notes 8): the talk beats the
+ * player can take now whose person is among `people`, of arcs the
+ * player knows. A room lists each at the hotspot where that person
+ * sits (`HotspotDef.talk`: the steward's corner, the manager's desk);
+ * taking it is talking to them, where the beat is a topic.
+ */
+talks_here?: Array<TalkHereView>, };

@@ -18,7 +18,8 @@
 // `press`: the town paper of the match's first bound town (else the
 // player's home) runs `headline-sift-<name>` with `story-sift-<name>`
 // (selects on `$framing`) when the match completes, about the person of
-// `about`. `talk`: people bound to these roles may mention it, through a
+// `about`; one a week per paper, so a match it had no room for waits and is
+// offered again each week within `within_days` of its last event (default 28). `talk`: people bound to these roles may mention it, through a
 // line's `sifted` condition (`talk-sift-<name>`). Fluent arguments: each
 // role as `$<role>` (a person's or a town's name), a bill as `$<role>_key`;
 // the press adds `$name` (its subject) and `$town`.

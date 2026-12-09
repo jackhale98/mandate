@@ -148,3 +148,206 @@ fn an_arc_raised_names_what_its_first_stage_names() {
     let missing = unrendered(&ph, &line.title_key, &line.args);
     assert!(missing.is_empty(), "{missing:?}");
 }
+
+/// Small notes 8, item 1: a vote on a law drafted from a policy-family
+/// proposal heads the paper with the family's name ("Clean air at
+/// { $plant }"), whose slots the story must carry (as the bill view does),
+/// else the headline renders with a missing variable. Every family, bound
+/// where it can bind in a few small worlds (its trigger set aside: only the
+/// name is read), enacted with the player's vote: the headline and the line
+/// under it render whole, and so does the log's own line for the law.
+#[test]
+fn a_vote_on_a_family_law_names_the_family_whole() {
+    use mandate_sim::events::EventId;
+    use mandate_sim::media::{Story, StorySource, WorkKind};
+    use mandate_sim::policy::families::{
+        FamilyDraft, FamilyInstance, FamilyInstanceId, FamilyStatus, SponsorCast,
+    };
+    use mandate_sim::policy::{PolicyInstance, PolicyInstanceId, PolicyStatus};
+    use mandate_sim::scheduler::Reads;
+    use mandate_sim::spine::{Cause, Process};
+    use mandate_sim::world::{Jurisdiction, MunicipalityId, RegionId};
+
+    let c = std::sync::Arc::new(kit::pack());
+    let mut left: BTreeSet<String> = c.policy_families.iter().map(|f| f.id.clone()).collect();
+    let mut checked = 0;
+    for seed in 1..=16 {
+        if left.is_empty() {
+            break;
+        }
+        let mut e = kit::world(&c, seed);
+        let ph = placeholders(&e);
+        let me = e.state().player.as_ref().unwrap().politician;
+        let st = e.state();
+        let outlet = st
+            .media
+            .town_outlet(kit::home(&e).0)
+            .or(st.media.outlets.first())
+            .expect("an outlet")
+            .id;
+        let mut places: Vec<Jurisdiction> = (0..e.state().world.municipalities.len() as u32)
+            .map(|m| Jurisdiction::town(MunicipalityId(m)))
+            .collect();
+        places.extend(
+            (0..e.state().world.regions.len() as u32)
+                .map(|r| Jurisdiction::Region { id: RegionId(r) }),
+        );
+        places.push(Jurisdiction::Nation);
+        let todo: Vec<_> = c
+            .policy_families
+            .iter()
+            .filter(|f| left.contains(&f.id))
+            .collect();
+        for f in todo {
+            let mut any = f.clone();
+            any.trigger = None;
+            let found = places.iter().find_map(|at| {
+                mandate_sim::policy::families::probe(e.state(), &c, &any, *at)
+                    .ok()
+                    .map(|b| (*at, b))
+            });
+            let Some((at, bindings)) = found else {
+                continue;
+            };
+            let args = {
+                let r = Reads::of_state(e.state(), &c);
+                mandate_sim::policy::families::binding_args(&r, &bindings)
+            };
+            let sponsors: Vec<SponsorCast> = Vec::new();
+            let town = at.municipality().map_or(kit::home(&e).0, |m| m.0);
+            let mut story = None;
+            e.setup(|st| {
+                let date = st.calendar.date;
+                let inst: FamilyInstanceId = st.policy.families.ids.alloc();
+                st.policy.families.instances.push(FamilyInstance {
+                    id: inst,
+                    family: f.id.clone(),
+                    at,
+                    bindings,
+                    sponsors,
+                    opened: date,
+                    trigger_held: date,
+                    status: FamilyStatus::Open,
+                    drafts: Vec::new(),
+                    args,
+                });
+                let id: PolicyInstanceId = st.policy.ids.alloc();
+                st.policy.instances.push(PolicyInstance {
+                    id,
+                    template: f.id.clone(),
+                    tier: f.tier,
+                    jurisdiction: at.raw(),
+                    sponsor: None,
+                    params: Default::default(),
+                    clauses: Vec::new(),
+                    status: PolicyStatus::Enacted,
+                    stage: 1,
+                    next_stage_on: None,
+                    votes: Vec::new(),
+                    introduced_on: Some(date),
+                    enacted_on: Some(date),
+                    progress: 0.0,
+                    awareness: 0.1,
+                    end_reason: None,
+                    cause: None,
+                    ledger: Default::default(),
+                    family: Some(FamilyDraft {
+                        instance: inst,
+                        choices: Vec::new(),
+                        sponsor: None,
+                        changed_axes: 0,
+                    }),
+                    estimate: None,
+                });
+                let event: EventId = st.events.record(
+                    date,
+                    EventKind::PolicyEnacted {
+                        policy: id.0,
+                        municipality: town,
+                        yes: 5,
+                        no: 2,
+                        overrode_veto: false,
+                    },
+                    Cause::Process(Process::Lawmaking),
+                );
+                story = Some(Story {
+                    id: u32::MAX - checked,
+                    outlet,
+                    date,
+                    source: StorySource::Work {
+                        event,
+                        kind: WorkKind::LawVoted,
+                    },
+                    subject: Some(me),
+                    town,
+                    framing: 0.0,
+                    impact: 0.0,
+                    aware: 0.0,
+                    score: 1.0,
+                });
+            });
+            let story = story.unwrap();
+            let a = mandate_protocol::article(&e, &story).expect("the story's article");
+            assert_eq!(a.headline_key, "headline-work-law-voted");
+            assert_eq!(a.args.get("policy_key"), Some(&f.name_key), "{}", f.id);
+            let text = a.text_key.clone().unwrap();
+            for key in [a.headline_key.as_str(), text.as_str()] {
+                let missing = unrendered(&ph, key, &a.args);
+                assert!(
+                    missing.is_empty(),
+                    "{}: {key}: {missing:?} with {:?}",
+                    f.id,
+                    a.args
+                );
+            }
+            // The log's own line for the law (`event-policy-enacted`).
+            let StorySource::Work { event, .. } = story.source else {
+                unreachable!()
+            };
+            let v = mandate_protocol::event_view(e.state().events.get(event).unwrap(), &e);
+            let missing = unrendered(&ph, &v.text_key, &v.args);
+            assert!(
+                missing.is_empty(),
+                "{}: {missing:?} with {:?}",
+                f.id,
+                v.args
+            );
+            if f.id == "family.clean_air" {
+                paper_fixture(&e, a);
+            }
+            left.remove(&f.id);
+            checked += 1;
+        }
+    }
+    assert!(checked > 0);
+    assert!(
+        left.is_empty(),
+        "families never bound in sixteen small worlds: {left:?}"
+    );
+}
+
+/// The paper with the clean-air law's vote at its head, for the phone
+/// screenshot (`web/e2e/small-notes-8-shots.spec.ts`). Written with
+/// `MANDATE_WRITE_FIXTURES=1`; otherwise the file must still read as
+/// today's view.
+fn paper_fixture(e: &mandate_sim::Engine, a: mandate_protocol::ArticleView) {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/src/components/fixtures/pocket/newspaper-family-law.json");
+    if std::env::var("MANDATE_WRITE_FIXTURES").is_ok() {
+        let mut paper = mandate_protocol::newspaper_view(e, 24).expect("the paper");
+        paper.articles.insert(0, a);
+        std::fs::write(&path, serde_json::to_string_pretty(&paper).unwrap() + "\n").unwrap();
+    } else {
+        let on_disk: mandate_protocol::NewspaperView = serde_json::from_str(
+            &std::fs::read_to_string(&path).expect(
+                "newspaper-family-law.json: MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm --test press_work",
+            ),
+        )
+        .unwrap();
+        assert_eq!(on_disk.articles[0].headline_key, a.headline_key);
+        assert_eq!(
+            on_disk.articles[0].args.get("policy_key"),
+            a.args.get("policy_key")
+        );
+    }
+}
