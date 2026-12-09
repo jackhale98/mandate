@@ -55,6 +55,8 @@ const expectFits = async (page: Page, testId: string, what: string) => {
       if (r.right > vw + 1 || r.left < -1) out.push(`${el.tagName.toLowerCase()}.${el.className}: ${Math.round(r.left)}–${Math.round(r.right)} of ${vw}`);
     }
     for (const el of root.querySelectorAll<HTMLElement>("p, li, th, td, h2, h3, h4, button")) {
+      // A screen reader's heading or caption is clipped to nothing on purpose.
+      if (el.closest(".visually-hidden")) continue;
       if (el.scrollWidth > el.clientWidth + 1) out.push(`${el.tagName.toLowerCase()} is cut: ${el.textContent?.slice(0, 40)}`);
     }
     return out;
@@ -129,7 +131,7 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   await page.keyboard.press("Home");
   await expect(sheet.getByTestId("impact-horizon-panel")).toHaveAttribute("data-months", "12");
   await expect(sheet.getByTestId("impact-sheet-cost")).toHaveText(/^Costs .+ a year, .+% of the budget\./);
-  await expect(sheet.getByTestId("impact-sheet-when")).toContainText("Fair estimate. The statistician's figures.");
+  await expect(sheet.getByTestId("impact-sheet-when").locator("li")).toContainText(["Fair estimate.", "The statistician's figures."]);
   await expectWords(page, "impact-sheet", "the sheet as sentences");
   await expectFits(page, "impact-sheet", "the sheet as sentences at 390");
   if (process.env.IMPACT_SHEET_SHOTS) {

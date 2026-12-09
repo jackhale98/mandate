@@ -31,6 +31,8 @@ Design: DEC-111 (the impact estimate); DEC-054 (the web lays out what the view s
 - Web unit: `components/impact/ImpactSheet.test.tsx` (rows and sections, the cell sentences, the where list, opening from a card, tables in quick mode with every cell the engine's, "Show on the map", a layer with no figures); `townmap/townLayers.test.tsx` "reads a bill's impact" (legend order, loss swatches, readout, list).
 - Playwright: `web/e2e/impact-sheet.spec.ts` (a phone at 390 in quick mode: draft a bill, open the sheet as tables, flip to sentences and walk the tabs by keyboard, fit at 320, show it on the map: layer, legend, bins, stripes, readout, list; no raw key; no console error); `web/e2e/town-map-layers.spec.ts` counts the fourth layer in the picker.
 
+Engine size: 9,768,747 bytes raw (2,743,847 gzipped), under the 9,961,472 budget.
+
 Screenshots: `img/impact-sheet-quick-390.png` (tables), `img/impact-sheet-390.png` (sentences), `img/impact-sheet-map-390.png` and `img/impact-sheet-map-list-390.png` (the layer and its list).
 
 ## Not done
