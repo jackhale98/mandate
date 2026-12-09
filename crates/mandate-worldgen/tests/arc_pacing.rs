@@ -36,9 +36,9 @@ const SEED: u64 = 2;
 /// whose strike takes a place in most drafts; seed 10 until the broker's NPC
 /// openings, 2026-12-07, moved the worlds; 2 until NPC schemes (E4),
 /// 2026-12-08, moved the drafts; 10 until the small-notes-6 and E4 merge,
-/// 2026-12-08, moved them again; seed 17, the first of seeds 1 to 80 that
-/// does now).
-const DEVELOPER_SEED: u64 = 17;
+/// 2026-12-08, moved them again; 17 until industries I3, 2026-12-09, whose
+/// works on new plots moved the worlds; seed 1, the first that does now).
+const DEVELOPER_SEED: u64 = 1;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

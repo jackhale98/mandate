@@ -32,9 +32,10 @@ const ZONING: &str = "arc.zoning";
 /// since housing by neighbourhood, 2026-12-02, the towns moved and seed 22 is the first that does;
 /// since industries 2, 2026-12-03, several works a town moved them again and seed 2 is;
 /// since the broker's NPC openings, 2026-12-07, seed 2's player has a homes bill of
-/// their own from before the run, and seed 1 is the first that holds): the
+/// their own from before the run, and seed 1 was the first that held until
+/// industries I3, 2026-12-09, moved the worlds; seed 2 is again): the
 /// arc is raised in the first turns.
-const ZONING_SEED: u64 = 1;
+const ZONING_SEED: u64 = 2;
 
 /// Turns enough for any path of the fight.
 const TURNS: u32 = 80;

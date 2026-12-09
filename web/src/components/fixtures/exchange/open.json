@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -31,7 +31,7 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -40,7 +40,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -65,7 +65,7 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -74,7 +74,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -99,14 +99,14 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Ewan Dunmore",
+    "ally": "Kerstin Teague",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Benno Dornefield",
@@ -131,7 +131,7 @@
     "rival_role_key": "role-candidate",
     "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Norton",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -173,7 +173,7 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1764,
+    "id": 1789,
     "ambient_slot": null,
     "name": "Gideon Grayer",
     "role_key": "role-candidate",
@@ -184,7 +184,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1252,
+    "id": 1253,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -195,7 +195,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1252,
     "ambient_slot": null,
     "name": "Benno Dornefield",
     "role_key": "occupation-clergy",
@@ -223,7 +223,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 0,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -247,7 +247,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": 0,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -271,7 +271,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": -2,
+        "points": 0,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",

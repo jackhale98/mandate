@@ -1,8 +1,8 @@
 {
   "openings": [
     {
-      "town": 20,
-      "town_name": "Thornridge",
+      "town": 23,
+      "town_name": "Ashgate",
       "town_class": "town",
       "template": "arc.zoning",
       "title_key": "arc-zoning",
@@ -12,16 +12,16 @@
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "developer": "Benno Warewood",
-        "hall": "Foundryheath",
-        "hood": "Crosslands",
-        "member": "Lena Sallow",
+        "developer": "Stellan Mercerwell",
+        "hall": "Ashgate",
+        "hood": "Ashgate",
+        "member": "Ines Harrowley",
         "member_cast": "yes",
         "month_key": "month-1",
-        "neighbour": "Yara Thatchwell",
-        "organiser": "Nell Hart",
-        "place": "Thornridge",
-        "town": "Thornridge",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
+        "place": "Ashgate",
+        "town": "Ashgate",
         "weeks": "0",
         "year": "2020"
       },
@@ -32,46 +32,46 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 20,
-          "name": "Thornridge",
+          "id": 23,
+          "name": "Ashgate",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 4,
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-zoning",
       "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 20,
+        "id": 23,
         "name_key": "outlet-local_paper",
-        "place": "The Thornridge Courier",
+        "place": "The Ashgate Ledger",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
           "role": "developer",
-          "id": 1440,
-          "name": "Benno Warewood",
-          "role_key": "occupation-business_leader"
+          "id": 1708,
+          "name": "Stellan Mercerwell",
+          "role_key": "occupation-hotel_manager"
         },
         {
           "role": "organiser",
-          "id": 1437,
-          "name": "Nell Hart",
-          "role_key": "occupation-nurse"
+          "id": 1467,
+          "name": "Elan Janssen",
+          "role_key": "occupation-organiser"
         },
         {
           "role": "neighbour",
-          "id": 1436,
-          "name": "Yara Thatchwell",
+          "id": 1464,
+          "name": "Bram Holliser",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "member",
-          "id": 660,
-          "name": "Lena Sallow",
+          "id": 1171,
+          "name": "Ines Harrowley",
           "role_key": "role-councillor"
         }
       ],
@@ -83,7 +83,7 @@
       },
       "picture": {
         "kind": "hood",
-        "id": 171
+        "id": 184
       },
       "picture_caption_key": "pitch-zoning-picture"
     },
@@ -99,10 +99,10 @@
         "clock_month_key": "month-2",
         "cut": "0",
         "day": "1",
-        "debt": "30",
+        "debt": "32",
         "hood": "Eastend",
         "laws": "3",
-        "member": "Wim Abbotwell",
+        "member": "Sofi Dunmore",
         "member_cast": "yes",
         "members": "5",
         "month_key": "month-1",
@@ -112,7 +112,7 @@
         "rate": "3",
         "regular": "Valen Brookwell",
         "site": "Eastend",
-        "spread": "13",
+        "spread": "18",
         "step": "borrowing",
         "town": "Stratherwick",
         "weeks": "0",
@@ -145,19 +145,19 @@
       "cast": [
         {
           "role": "regular",
-          "id": 1349,
+          "id": 1343,
           "name": "Valen Brookwell",
           "role_key": "occupation-organiser"
         },
         {
           "role": "member",
-          "id": 796,
-          "name": "Wim Abbotwell",
+          "id": 962,
+          "name": "Sofi Dunmore",
           "role_key": "role-councillor"
         },
         {
           "role": "proposer",
-          "id": 961,
+          "id": 959,
           "name": "Otto Dorneley",
           "role_key": "role-mayor"
         }
@@ -175,8 +175,8 @@
       "picture_caption_key": "pitch-institution-picture"
     },
     {
-      "town": 6,
-      "town_name": "Elderford",
+      "town": 1,
+      "town_name": "Pellenwick",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -186,22 +186,22 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
+        "doctor": "Abel Wexler",
+        "founded": "1978",
+        "hood": "Lowerrow",
         "industry_key": "industry-food_processing",
-        "jobs": "4228",
-        "manager": "Juno Fenn",
-        "month_key": "month-10",
-        "place": "Elderford",
+        "jobs": "17242",
+        "manager": "Una Rasku",
+        "month_key": "month-12",
+        "place": "Pellenwick",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
+        "site": "Lowerrow",
+        "stem": "Albion",
+        "steward": "Edda Wareson",
         "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "65",
+        "town": "Pellenwick",
+        "weeks": "56",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -212,52 +212,52 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 6,
-          "name": "Elderford",
+          "id": 1,
+          "name": "Pellenwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 9,
+        "constituency_number": 11,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 6,
+        "id": 1,
         "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
+        "place": "The Pellenwick Courier",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1598,
-          "name": "Pavel Farrow",
+          "id": 1563,
+          "name": "Abel Wexler",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1285,
-          "name": "Juno Fenn",
+          "id": 1224,
+          "name": "Una Rasku",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1600,
-          "name": "Jasper Wren",
+          "id": 1565,
+          "name": "Edda Wareson",
           "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.retail",
+        "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 115
+        "id": 33
       },
       "picture_caption_key": "pitch-water-picture"
     }

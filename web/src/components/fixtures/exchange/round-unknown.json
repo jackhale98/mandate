@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -31,7 +31,7 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -40,7 +40,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -65,7 +65,7 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -74,7 +74,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Ewan Dunmore",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -99,14 +99,14 @@
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Ewan Dunmore",
+    "ally": "Kerstin Teague",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Benno Dornefield",
@@ -131,7 +131,7 @@
     "rival_role_key": "role-candidate",
     "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Norton",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -173,7 +173,7 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1764,
+    "id": 1789,
     "ambient_slot": null,
     "name": "Gideon Grayer",
     "role_key": "role-candidate",
@@ -184,7 +184,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1252,
+    "id": 1253,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -195,14 +195,14 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1252,
     "ambient_slot": null,
     "name": "Benno Dornefield",
     "role_key": "occupation-clergy",
     "tier": "named",
     "level": "heard",
     "rumoured": false,
-    "can_talk": false,
+    "can_talk": true,
     "has_news": true
   },
   "groups": [
@@ -223,7 +223,7 @@
       "size": 3,
       "lean": null,
       "lean_key": "exchange-lean-unknown",
-      "moved_steps": -2,
+      "moved_steps": -1,
       "moved_points": null
     },
     {
@@ -243,7 +243,7 @@
       "size": 3,
       "lean": null,
       "lean_key": "exchange-lean-unknown",
-      "moved_steps": -2,
+      "moved_steps": -1,
       "moved_points": null
     },
     {
@@ -263,7 +263,7 @@
       "size": 2,
       "lean": null,
       "lean_key": "exchange-lean-unknown",
-      "moved_steps": -2,
+      "moved_steps": -1,
       "moved_points": null
     }
   ],
@@ -271,7 +271,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 1764,
+      "id": 1789,
       "ambient_slot": null,
       "name": "Gideon Grayer",
       "role_key": "role-candidate",
@@ -286,7 +286,7 @@
     "text": {
       "key": "exchange-debate-prompt-top_worry-2",
       "args": {
-        "ally": "Ewan Dunmore",
+        "ally": "Kerstin Teague",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Benno Dornefield",
@@ -312,7 +312,7 @@
         "second": "Benno Dornefield",
         "size": "30",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Norton",
         "ward_cast": "yes",
         "weeks": "2",
         "worry_key": "talk-concern-young-leaving",
@@ -350,154 +350,12 @@
   },
   "options": [
     {
-      "id": "promise:promise.clean_politics",
-      "kind": "promise",
-      "label": {
-        "key": "exchange-label-promise",
-        "args": {
-          "ally": "Ewan Dunmore",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Benno Dornefield",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-clergy",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "chamber_key": "talk-body-council",
-          "clock_day": "21",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "month_key": "month-9",
-          "office_key": "talk-office-mayor",
-          "other": "Gideon Grayer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Hedda Tallis",
-          "promise_key": "promise-clean-politics",
-          "rival": "Gideon Grayer",
-          "rival_role_key": "role-candidate",
-          "second": "Benno Dornefield",
-          "town": "Norton",
-          "ward": "Foundryside",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "promise_key": "promise-clean-politics",
-        "worry_key": ""
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.100.c0",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.100.c0",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c1",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        },
-        {
-          "group": "hood.100.c2",
-          "lo": -2,
-          "hi": 14,
-          "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
-        }
-      ],
-      "notes": [
-        {
-          "key": "exchange-cost-promise",
-          "args": {
-            "ally": "Ewan Dunmore",
-            "ally_cast": "yes",
-            "ally_role_key": "occupation-retiree",
-            "backer": "Benno Dornefield",
-            "backer_cast": "yes",
-            "backer_role_key": "occupation-clergy",
-            "chair": "Ulric Dunmoreby",
-            "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
-            "chamber_key": "talk-body-council",
-            "clock_day": "21",
-            "clock_month_key": "month-10",
-            "day": "20",
-            "hall": "Churchwood",
-            "month_key": "month-9",
-            "n": "1",
-            "of": "3",
-            "office_key": "talk-office-mayor",
-            "other": "Gideon Grayer",
-            "paper": "The Norton Herald",
-            "paper_cast": "yes",
-            "place": "Norton",
-            "player": "Hedda Tallis",
-            "rival": "Gideon Grayer",
-            "rival_role_key": "role-candidate",
-            "second": "Benno Dornefield",
-            "town": "Norton",
-            "ward": "Foundryside",
-            "ward_cast": "yes",
-            "weeks": "2",
-            "year": "2020"
-          }
-        }
-      ],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
-    {
       "id": "promise:promise.town_halls",
       "kind": "promise",
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Ewan Dunmore",
+          "ally": "Kerstin Teague",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Benno Dornefield",
@@ -523,7 +381,7 @@
           "rival_role_key": "role-candidate",
           "second": "Benno Dornefield",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -542,61 +400,61 @@
       "stands": [
         {
           "group": "hood.100.c0",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c2",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         }
       ],
       "fails": [],
       "tags": [
         {
           "group": "hood.100.c0",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c1",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         },
         {
           "group": "hood.100.c2",
-          "lo": -2,
-          "hi": 14,
+          "lo": -5,
+          "hi": 8,
           "exact": false,
-          "lo_steps": 0,
-          "hi_steps": 2
+          "lo_steps": -1,
+          "hi_steps": 1
         }
       ],
       "notes": [
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Ewan Dunmore",
+            "ally": "Kerstin Teague",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Benno Dornefield",
@@ -611,7 +469,7 @@
             "day": "20",
             "hall": "Churchwood",
             "month_key": "month-9",
-            "n": "1",
+            "n": "2",
             "of": "3",
             "office_key": "talk-office-mayor",
             "other": "Gideon Grayer",
@@ -623,7 +481,7 @@
             "rival_role_key": "role-candidate",
             "second": "Benno Dornefield",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Norton",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -639,7 +497,7 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Ewan Dunmore",
+          "ally": "Kerstin Teague",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Benno Dornefield",
@@ -664,7 +522,7 @@
           "rival_role_key": "role-candidate",
           "second": "Benno Dornefield",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Norton",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -735,11 +593,11 @@
     }
   ],
   "locked": {
-    "kind": "turn",
+    "kind": "heard",
     "text": {
-      "key": "exchange-locked-turn-unknown",
+      "key": "exchange-locked-heard",
       "args": {
-        "ally": "Ewan Dunmore",
+        "ally": "Kerstin Teague",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Benno Dornefield",
@@ -752,6 +610,7 @@
         "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
+        "group": "Foundrytown",
         "hall": "Churchwood",
         "month_key": "month-9",
         "office_key": "talk-office-mayor",
@@ -764,7 +623,7 @@
         "rival_role_key": "role-candidate",
         "second": "Benno Dornefield",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Norton",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -775,30 +634,30 @@
     {
       "round": 1,
       "prompt_key": "exchange-debate-prompt-thin_record-3",
-      "said_key": "exchange-debate-say-record-1",
-      "option": "record:law.611",
-      "kind": "record",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.clean_politics",
+      "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-badly",
+      "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
           "group": "hood.100.c0",
-          "steps": -2,
+          "steps": -1,
           "points": null
         },
         {
           "group": "hood.100.c1",
-          "steps": -2,
+          "steps": -1,
           "points": null
         },
         {
           "group": "hood.100.c2",
-          "steps": -2,
+          "steps": -1,
           "points": null
         }
       ],
-      "event": 3830
+      "event": 3896
     }
   ],
   "result": null

@@ -1237,6 +1237,7 @@ ui-verb-cost-slot = 1 slot
 ui-verb-risk = Risk { $pct }%.
 ui-verb-done = Do it
 occupation-shop_steward = Shop steward
+occupation-works_hand = Works hand
 occupation-harbourmaster = Harbourmaster
 occupation-farmhand = Farmhand
 occupation-head_teacher = Head teacher

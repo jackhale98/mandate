@@ -39,6 +39,7 @@ pub mod households;
 pub mod knows;
 pub mod made;
 pub mod routines;
+pub mod staff;
 pub mod town;
 
 pub use town::{ActiveCrisis, TownCharacter};
@@ -1085,6 +1086,12 @@ pub fn apply_effects(
             remember(pol, r.content, r.date, h, a, kind, subject, None);
         }
     }
+    // The people of a place opened during play (DEC-110 I3).
+    for e in out.take(|e| matches!(e, crate::scheduler::Effect::StaffPlace { .. })) {
+        if let crate::scheduler::Effect::StaffPlace { place } = e.effect {
+            staff::staff(pol, r, PlaceId(place));
+        }
+    }
     // People for the roles the stories' lists name (small notes 7).
     made::keep(pol, r);
 }
@@ -1380,7 +1387,6 @@ pub fn seed_named(
     }
     pol.characters.named_seeded = true;
     let year = date.calendar().year;
-    let g = content.characters.generation.clone();
     // Places first (in world order), then each neighbourhood's streets.
     let mut slots: Vec<Slot<'_>> = Vec::new();
     for p in &world.places {
@@ -1406,63 +1412,91 @@ pub fn seed_named(
             if !r.chance(o.chance) {
                 continue;
             }
-            // People who work at a place live near it: its neighbourhood, or
-            // a neighbouring one.
-            let home = world
-                .neighborhoods
-                .get(hood as usize)
-                .map(|h| {
-                    let mut opts = vec![h.id.0];
-                    opts.extend(
-                        h.neighbors
-                            .iter()
-                            .filter(|n| {
-                                world
-                                    .neighborhoods
-                                    .get(n.index())
-                                    .is_some_and(|x| x.municipality == h.municipality)
-                            })
-                            .map(|n| n.0),
-                    );
-                    *r.pick(&opts).unwrap_or(&h.id.0)
-                })
-                .unwrap_or(hood);
-            let id: CharacterId = pol.characters.ids.alloc();
-            let c = named_character(content, pop, &mut r, id, o, home, place, year);
-            // Family of a local politician, sometimes.
-            let kin = if r.chance(g.family_chance) {
-                let m = world
-                    .neighborhoods
-                    .get(home as usize)
-                    .map(|h| h.municipality.0);
-                let local: Vec<CharacterId> = pol
-                    .politicians
-                    .iter()
-                    .filter(|p| !p.is_player && Some(p.municipality()) == m && p.in_office())
-                    .map(|p| p.character)
-                    .collect();
-                r.pick(&local).copied()
-            } else {
-                None
-            };
-            let mut c = c;
-            if let (Some(k), Some(n)) = (kin, c.named.as_deref_mut())
-                && let Some(p) = pol
-                    .characters
-                    .get(k)
-                    .and_then(|x| x.politician)
-                    .and_then(|p| pol.get(p))
-            {
-                n.family = p.family.clone();
-            }
-            pol.characters.people.push(c);
-            if let Some(k) = kin {
-                bond(pol, content, id, k, Bond::Family, true);
-                bond(pol, content, k, id, Bond::Family, true);
-            }
+            seat(pol, world, pop, content, &mut r, o, hood, place, year);
         }
     }
     // Staff of an organisation answer to its leader (employer bonds).
+    employ(pol, content, None);
+}
+
+/// Make one Named person of an occupation for a place (or a
+/// neighbourhood's streets) from its keyed draw: they live in its
+/// neighbourhood or one next door in the same town, and are sometimes
+/// family of a local politician in office.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn seat(
+    pol: &mut PoliticsState,
+    world: &World,
+    pop: &PopulationState,
+    content: &ContentBundle,
+    r: &mut SimRng,
+    o: &mandate_content::OccupationDef,
+    hood: u32,
+    place: Option<PlaceId>,
+    year: u32,
+) -> CharacterId {
+    let g = &content.characters.generation;
+    // People who work at a place live near it: its neighbourhood, or
+    // a neighbouring one.
+    let home = world
+        .neighborhoods
+        .get(hood as usize)
+        .map(|h| {
+            let mut opts = vec![h.id.0];
+            opts.extend(
+                h.neighbors
+                    .iter()
+                    .filter(|n| {
+                        world
+                            .neighborhoods
+                            .get(n.index())
+                            .is_some_and(|x| x.municipality == h.municipality)
+                    })
+                    .map(|n| n.0),
+            );
+            *r.pick(&opts).unwrap_or(&h.id.0)
+        })
+        .unwrap_or(hood);
+    let id: CharacterId = pol.characters.ids.alloc();
+    let c = named_character(content, pop, r, id, o, home, place, year);
+    // Family of a local politician, sometimes.
+    let kin = if r.chance(g.family_chance) {
+        let m = world
+            .neighborhoods
+            .get(home as usize)
+            .map(|h| h.municipality.0);
+        let local: Vec<CharacterId> = pol
+            .politicians
+            .iter()
+            .filter(|p| !p.is_player && Some(p.municipality()) == m && p.in_office())
+            .map(|p| p.character)
+            .collect();
+        r.pick(&local).copied()
+    } else {
+        None
+    };
+    let mut c = c;
+    if let (Some(k), Some(n)) = (kin, c.named.as_deref_mut())
+        && let Some(p) = pol
+            .characters
+            .get(k)
+            .and_then(|x| x.politician)
+            .and_then(|p| pol.get(p))
+    {
+        n.family = p.family.clone();
+    }
+    pol.characters.people.push(c);
+    if let Some(k) = kin {
+        bond(pol, content, id, k, Bond::Family, true);
+        bond(pol, content, k, id, Bond::Family, true);
+    }
+    id
+}
+
+/// Staff of an organisation answer to its leader (employer bonds): at
+/// every place, or at one.
+pub(crate) fn employ(pol: &mut PoliticsState, content: &ContentBundle, only: Option<PlaceId>) {
+    let at = |p: PlaceId| only.is_none_or(|x| x == p);
     let leaders: Vec<(PlaceId, CharacterId)> = pol
         .characters
         .people
@@ -1470,9 +1504,13 @@ pub fn seed_named(
         .filter_map(|c| {
             let n = c.named.as_deref()?;
             let o = content.occupation(&n.occupation)?;
-            o.leader.then_some((n.place?, c.id))
+            let place = n.place.filter(|p| at(*p))?;
+            o.leader.then_some((place, c.id))
         })
         .collect();
+    if leaders.is_empty() {
+        return;
+    }
     let staff: Vec<(CharacterId, CharacterId)> = pol
         .characters
         .people
@@ -1483,7 +1521,7 @@ pub fn seed_named(
             if o.leader {
                 return None;
             }
-            let place = n.place?;
+            let place = n.place.filter(|p| at(*p))?;
             leaders
                 .iter()
                 .find(|(p, l)| *p == place && *l != c.id)

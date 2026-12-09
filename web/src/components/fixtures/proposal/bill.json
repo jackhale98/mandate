@@ -3,8 +3,8 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1734003.2864951515,
-  "expected_yes": 6.0,
+  "est_annual_cost": 1732552.2483145718,
+  "expected_yes": 5.0,
   "family": {
     "area": [],
     "args": {
@@ -21,7 +21,7 @@
         "option": "at_once"
       }
     ],
-    "proposal": 0,
+    "proposal": 2,
     "sponsor": null
   },
   "funded_pct": 0.0,
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1734003.2864951515,
+        "funded": 1732552.2483145718,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1734003.2864951515,
+        "needs": 1732552.2483145718,
         "paid_by": null,
-        "room": 18126554.180355117,
+        "room": 21014950.75747195,
         "unfunded": 0.0
       },
-      "yearly": 1734003.2864951515
+      "yearly": 1732552.2483145718
     },
     "groups": [
       {
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "sign",
+    "lean": "lean_sign",
     "office": {
       "at": {
         "id": 8,
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Maud Bakr",
+  "sponsor_name": "Mina Cobbley",
   "status": "draft",
   "support": {
     "band": "popular",

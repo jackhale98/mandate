@@ -1,6 +1,6 @@
 # Specific industries and named plants
 
-**Status:** accepted (DEC-110). **I0, I1 and a minimal P1 are built (2026-11-24):** see "What I0, I1 and P1 built, and every correction (I1)" and "The seam for foreign trade (I1)" at the end; where they differ from the sections above, they are what the code does. **Industries 2 (2026-12-03)** built most of I2, I7 and I8 and printed the notice, reprieve and opening headlines; I3's openings and a buyer's investment came before it and I9 with small notes 4; I4, I5, I6 and the rest of I2 and I3 wait, each for the reason given in "What industries 2 built" at the end. C1 and C2 are content tasks. Scope is the cheap version: industries as data, demand per industry, plants named by what they make. Products as goods, firms, supply chains and trade between towns wait for transport.
+**Status:** accepted (DEC-110). **I0, I1 and a minimal P1 are built (2026-11-24):** see "What I0, I1 and P1 built, and every correction (I1)" and "The seam for foreign trade (I1)" at the end; where they differ from the sections above, they are what the code does. **Industries 2 (2026-12-03)** built most of I2, I7 and I8 and printed the notice, reprieve and opening headlines; I3's openings and a buyer's investment came before it and I9 with small notes 4; **I3's works on a new plot and its people (2026-12-09)**: see "What I3 built" at the end; I4, I5, I6 and the rest of I2 wait, each for the reason given in "What industries 2 built" at the end. C1 and C2 are content tasks. Scope is the cheap version: industries as data, demand per industry, plants named by what they make. Products as goods, firms, supply chains and trade between towns wait for transport.
 
 In one line: the eight sectors stay as groups; under three of them sit sixteen industries, each with its own world demand; a town's larger employers are named plants that go on short time, get a closure notice with a date, and close or are reprieved for a reason the game can name.
 
@@ -478,3 +478,38 @@ Built on `industries-2` (progress: `docs/development/progress/2026-12-03-industr
 **I9 (built with small notes 4, 2026-12-03).**
 
 **Measured:** see the progress entry.
+
+## What I3 built (2026-12-09)
+
+Built on the I3 branch (progress: `docs/development/progress/2026-12-09-industries-openings.md`). Where this note above and the code disagree, the code's rules win; each departure is listed with its reason.
+
+**Before, and still.** Investment reopens a closed works of an investing industry (the pool, `pool_share`), a long boom reopens the last closed pit at `boom_size`, a buyer's arc brings investment forward (`Effect::Investment`). A reopened works is a new plant (ids are never reused) at the same place id, asked to reopen (`Effect::PlaceStatus`); its people are the place's, kept. Tested: `a_reopened_works_keeps_its_place_id` (`crates/mandate-worldgen/tests/industries_openings.rs`).
+
+**A works on a new plot (built).** Where no closed works waits, a town has land for one more works while its works places (open or closed, any a plant ever stood at) number fewer than `economy.industries.plots_per_town` (2, 4, 6, 8 by class), the smallest plant for its class fits within `max_town_share` of its jobs, and an investing industry with no open works in the town has a district of the kind its works needs (`plants::works_area`: a factory in the industrial district, a mine, mill or farm in the countryside; the rule worldgen's I2 works read, moved into the engine). Then `plot_share` (0.5) of what idle labour draws gathers in the town's `prospect`, the rest growing the unnamed firms at once. At the class's smallest plant, the industry with the best siting score × national demand among those that could build here takes the plot, in its district kind's district with the fewest places of that kind. The whole pool joins that industry's unnamed firms and the economy asks the world for the place:
+
+- `Effect::WorksOpen { municipality, industry, neighborhood, capacity }` (caused by `Pressure::SlackLabour`). The world applies it as the day ends (`scheduler::apply_world`, the one applier of world requests): `World::open_place` adds a place of the industry's works kind with the next id, `opened` the day, and hands the id back to the economy's own code, `economy::plants::placed`, which records the plant there: the next plant id, its capacity (at most the pool, at most `max_town_share` of the town's jobs) moved out of the industry's unnamed firms (so the industry's capacity and jobs, and every total, are unchanged), a margin with `new_plant_margin` and a name and product by the keyed draws a reopened works takes, founded this year. It records `PlantOpened { reopened: false }` with the request's cause, so "Why?" reads "People in the town were out of work, and idle hands draw a new works", the paper prints `headline-plant-opened` and the log `event-plant-opened` (all existing keys). Nothing is placed if the world refuses (a district outside the town); the capacity stays with the firms.
+- `Effect::StaffPlace { place }` (caused by the opening): the characters domain seats the place's people (`characters::staff`): those a place of its kind is seeded with as play begins, by the same keyed draws (`seed_named`'s per-place rule, now `characters::seat`), so a new works has its manager (by chance) and its steward; then the hands it takes on, `OccupationDef::hired` of each occupation of its kind that has them (`occupation.works_hand`, "Works hand", `chance` 0 so no town is seeded with them, `hired: 3`, at factories, mills and mines), each Named by a keyed draw on the place, the occupation and the ordinal (`KEY_HIRED`), living in its district or next door; staff answer to the place's leader (employer bonds). Nothing before people are seeded.
+- *In history.* The burn-in runs the same rule, so worlds begin with works opened on plots during their twenty years. At the end of the burn-in every place's `opened` is cleared (`Engine::burn_in`): they stand as play begins, the layout plans them and `seed_named` seats their people with everyone else's (no hands).
+- *The street.* The web plans the player's town from the town view's places (`gameTown.ts`: "a place added in a run is a new plan"), so a works opened in play is drawn by the layout's own plot rules for its kind in its district, as the club ground is. No art was added.
+
+Departures, each with its reason:
+
+1. *Land is counted in works places, not open plants.* A first build let a town take a plot only while its open plants were under its class's most (`plants_per_town`): most towns begin at it, so plots rarely opened (openings 0.33 of closures on 3 seeds of a random country, against 0.29 without plots). Closed works count, so a town's derelict works and its new ones together stay within `plots_per_town`.
+2. *`plots_per_town` is 2, 4, 6, 8* (a first guess of 1, 3, 5, 7 gave 0.39 on 3 seeds × 6 scenarios, under the band). One more than a class's most plants at the start.
+3. *A new works' plant is recorded at the day's end, by the economy's code, from the world's applier.* The economy cannot write the world nor know the next place id (another request may open a place the same day); a request back to a monthly economy would leave a works place standing a month with no plant. Plant ids stay their index: the id is taken as the plant is pushed.
+4. *Hands at a new works only.* Works standing at the start keep the people they have (a hands round at every works would renumber every town's people).
+
+**Measured** (`mandate-cli audit industries --years 30`, idle; before is this branch with `plots_per_town` 0, which is the code before I3; the progress entry has the rest):
+
+| Check | Before | After |
+|---|---|---|
+| Openings over closures, 3 seeds × 6 scenarios (18 worlds) | 248 / 736 = 0.337 | 421 / 1,013 = 0.416 |
+| The same, 3 seeds of a random country only | 38 / 133 = 0.286 | 62 / 185 = 0.335 |
+| The same, 8 seeds × 6 scenarios (48 worlds) | 583 / 1,366 = 0.427 | 998 / 1,870 = 0.534 |
+| Named plants as play begins (48 worlds) | 2,508 | 3,418 |
+| Enforced (closures explained, totals exact, no industry outside 0.35–2.0), 48 worlds | pass | pass |
+| Capacity lost to closures a year (of start jobs) | 0.3% | 0.3% |
+| Top factor's share of closures | 0.761 | 0.723 |
+| Rank persistence of towns' mixes (median) | 0.929 | 0.943 |
+
+More works stand, so more close (closures +37% on 48 worlds), and more open: the ratio rises and no other band moved out. Not tuned beyond the two first guesses above.

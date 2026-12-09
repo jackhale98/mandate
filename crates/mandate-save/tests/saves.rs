@@ -253,7 +253,12 @@ fn state_shape_matches_format_version() {
     // written while empty), the arc templates' `scheme` and `move_key`; the
     // sample game's NPCs now log deeds and run the schemes. Migration:
     // `npc_deeds` (nothing to carry).
-    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
+    // v53 -> v54: held for the merge (story sifting's step).
+    // v54 -> v55: industries I3, a works on a new plot. The requests
+    // `works_open` and `staff_place`; the sample game now has works opened
+    // on new plots in history and play, and a new works' people. Migration:
+    // `works_on_plots` (nothing to carry).
+    const EXPECTED: (u16, &str) = (55, "ddbe8d2822f9aa9b");
     let c = content();
     let mut e = generate(
         &WorldConfig {
@@ -1411,9 +1416,12 @@ fn older_saves_migrate_to_the_knowledge_ledger() {
         b.policy_families.clear();
         Arc::new(b)
     };
+    // Seed 64 until industries I3 (2026-12-09): its world now puts a
+    // decision naming a stranger before the player in the first six weeks
+    // (heard of by play, not by a relationship); seed 72 does not.
     let mut e = generate(
         &WorldConfig {
-            seed: 64,
+            seed: 72,
             size: WorldSize::Small,
             scenario: None,
         },

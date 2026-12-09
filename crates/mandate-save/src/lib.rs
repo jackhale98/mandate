@@ -102,7 +102,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`EnvironmentState::droughts`, absent while none).
 /// v53: NPC schemes (E4): the NPC deeds log (`PoliticsState::npc_deeds`,
 /// absent while empty).
-pub const SAVE_FORMAT_VERSION: u16 = 53;
+/// v54: held for the merge (story sifting takes it; a no-op step here).
+/// v55: industries I3 (a works on a new plot): the requests `works_open`
+/// and `staff_place`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 55;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -470,6 +473,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // NPC schemes (E4): the deeds log is new and optional; an older
         // save has none (the step names no version).
         (52, npc_deeds),
+        // Held for the merge: story sifting's step takes this key.
+        (53, held_for_merge),
+        // Industries I3: a works on a new plot is new requests only; an
+        // older save holds none (the step names no version).
+        (54, works_on_plots),
     ];
     let mut value = value;
     let mut v = from;
@@ -1417,6 +1425,18 @@ fn drought_marks(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// v52 → v53 (E4, NPC schemes): nothing to carry; no NPC deed was logged
 /// before, and the log starts empty.
 fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v53 → v54: a placeholder for the step another branch adds at this key
+/// (story sifting); replaced at merge.
+fn held_for_merge(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v54 → v55 (industries I3, a works on a new plot): nothing to carry; no
+/// such request was ever made before.
+fn works_on_plots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

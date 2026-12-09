@@ -30,12 +30,12 @@
       {
         "id": "concern.recovery",
         "name_key": "concern-recovery",
-        "weight": 0.5
+        "weight": 0.7000000000000001
       },
       {
         "id": "concern.young_leaving",
         "name_key": "concern-young-leaving",
-        "weight": 0.5
+        "weight": 0.6000000000000001
       },
       {
         "id": "concern.housing",
@@ -53,21 +53,21 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 333,
+      "id": 353,
       "level": "heard",
-      "name": "Quin Hart",
+      "name": "Amara Pikeby",
       "role_key": "occupation-teacher",
       "rumoured": false,
       "tier": "named"
     },
     "rival_plan": null
   },
-  "home_neighborhood": 86,
+  "home_neighborhood": 95,
   "location": {
-    "place": 99,
+    "place": 128,
     "type": "place"
   },
-  "municipality": "Pelldale",
+  "municipality": "Belenwick",
   "neighborhoods": [
     {
       "concern_knowledge": {
@@ -77,23 +77,15 @@
         "stale": false
       },
       "doors": 60,
-      "id": 81,
+      "id": 90,
       "in_ward": false,
       "is_home": false,
       "kind": "core",
-      "name": "Pelldale",
+      "name": "Belenwick",
       "name_args": {
-        "centre_town": "Pelldale"
+        "centre_town": "Belenwick"
       },
       "name_key": "ui-hood-centre",
-      "note": {
-        "args": {
-          "centre_town": "Pelldale",
-          "hood": "Pelldale",
-          "hood_key": "ui-hood-centre"
-        },
-        "key": "know-hood-worries"
-      },
       "spots": [
         {
           "actions": [
@@ -105,16 +97,318 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 81,
+              "neighborhood": 90,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 81,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Pelldale"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 2,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "draft",
+            "file",
+            "withdraw",
+            "casework"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "town_hall",
+            "location": {
+              "place": 121,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 3,
+          "services": [
+            "town_data_detailed",
+            "budget_papers"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor",
+            "introduce",
+            "amend",
+            "vote",
+            "withdraw"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "council_chamber",
+            "location": {
+              "place": 122,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 4,
+          "services": [
+            "whip_exact"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "dip_funds"
+          ],
+          "here": false,
+          "late_night": [
+            "fundraise"
+          ],
+          "location": {
+            "kind_key": "party_office",
+            "location": {
+              "place": 123,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 5,
+          "services": [
+            "internal_polls"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [
+            "lobby",
+            "trade_favor",
+            "take_bribe"
+          ],
+          "location": {
+            "kind_key": "diner",
+            "location": {
+              "place": 124,
+              "type": "place"
+            },
+            "name": "Aldo's",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 6,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "market",
+            "location": {
+              "place": 125,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 7,
+          "services": [
+            "overheard"
+          ],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "clinic",
+            "location": {
+              "place": 127,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 8,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "park",
+            "location": {
+              "place": 129,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 9,
+          "services": [],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [
+            "press",
+            "advertise",
+            "leak_file"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "news_office",
+            "location": {
+              "place": 130,
+              "type": "place"
+            },
+            "name": "The Belenwick Herald",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 10,
+          "services": [
+            "newspaper"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "business_association",
+            "location": {
+              "place": 131,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 90,
+            "neighborhood_args": {
+              "centre_town": "Belenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Belenwick"
+          },
+          "now": [],
+          "rank": 11,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 5
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 91,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "waterfront",
+      "name": "East Hill",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 91,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 91,
+            "neighborhood_name": "East Hill"
           },
           "now": [
             {
@@ -136,14 +430,14 @@
                 "args": {
                   "chamber_key": "talk-body-council",
                   "crisis_key": "crisis-disaster_recovery",
-                  "hood": "Pelldale",
+                  "hood": "East Hill",
                   "office_key": "talk-office-mayor",
-                  "official": "Cora Bakrson",
+                  "official": "Jory Ormeley",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Petrovley",
-                  "organiser_role_key": "occupation-organiser",
-                  "player": "Tariq Achter",
-                  "town": "Pelldale"
+                  "organiser": "Hedda Thatchson",
+                  "organiser_role_key": "occupation-shopkeeper",
+                  "player": "Ilse Brackenson",
+                  "town": "Belenwick"
                 },
                 "key": "dilemma-flood-money"
               }
@@ -152,29 +446,233 @@
           "rank": 0,
           "services": [],
           "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 2
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 92,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "industrial",
+      "name": "Castle Green",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 92,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
+          },
+          "now": [],
+          "rank": 12,
+          "services": [],
+          "verbs": []
         },
         {
           "actions": [
-            "draft",
-            "file",
-            "withdraw",
-            "casework"
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 132,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
+          },
+          "now": [],
+          "rank": 13,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 133,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
+          },
+          "now": [],
+          "rank": 14,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 454,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
+          },
+          "now": [],
+          "rank": 15,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 6
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 93,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Westwood",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 93,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 93,
+            "neighborhood_name": "Westwood"
+          },
+          "now": [],
+          "rank": 16,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 3
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "heard",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 94,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Queens Cross",
+      "spots": [
+        {
+          "actions": [
+            "canvass"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 94,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
+          },
+          "now": [],
+          "rank": 17,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "school",
+            "location": {
+              "place": 126,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
+          },
+          "now": [],
+          "rank": 18,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [
+            "town_hall"
           ],
           "here": true,
           "late_night": [],
           "location": {
-            "kind_key": "town_hall",
+            "kind_key": "community_centre",
             "location": {
-              "place": 99,
+              "place": 128,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
           },
           "now": [
             {
@@ -182,11 +680,11 @@
               "args": {},
               "ask": null,
               "bill": null,
-              "days_left": 23,
+              "days_left": 21,
               "decision": null,
               "due": {
-                "day": 7,
-                "day_number": 737365,
+                "day": 5,
+                "day_number": 737363,
                 "month": 3,
                 "year": 2020
               },
@@ -194,27 +692,27 @@
               "kind": "arc",
               "title": {
                 "args": {
-                  "above": "Meravale",
-                  "away": "694",
+                  "above": "Ferreland",
+                  "away": "330",
                   "chamber_key": "talk-body-council",
-                  "clock_day": "7",
+                  "clock_day": "5",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
-                  "hall": "Pelldale",
-                  "homes": "568",
-                  "hood": "Pelldale",
+                  "hall": "Queens Cross",
+                  "homes": "265",
+                  "hood": "East Hill",
                   "month_key": "month-2",
                   "office_key": "talk-office-mayor",
-                  "official": "Cora Bakrson",
+                  "official": "Jory Ormeley",
                   "official_cast": "yes",
                   "official_role_key": "role-mayor",
-                  "organiser": "Neve Petrovley",
-                  "organiser_role_key": "occupation-organiser",
-                  "place": "Pelldale",
-                  "player": "Tariq Achter",
+                  "organiser": "Hedda Thatchson",
+                  "organiser_role_key": "occupation-shopkeeper",
+                  "place": "Belenwick",
+                  "player": "Ilse Brackenson",
                   "repaired": "0",
-                  "town": "Pelldale",
+                  "town": "Belenwick",
                   "weeks": "1",
                   "year": "2020"
                 },
@@ -235,545 +733,14 @@
             }
           ],
           "rank": 1,
-          "services": [
-            "town_data_detailed",
-            "budget_papers"
-          ],
+          "services": [],
           "verbs": [
             "visit-arc-flood-box"
           ]
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor",
-            "introduce",
-            "amend",
-            "vote",
-            "withdraw"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "council_chamber",
-            "location": {
-              "place": 100,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 2,
-          "services": [
-            "whip_exact"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "dip_funds"
-          ],
-          "here": false,
-          "late_night": [
-            "fundraise"
-          ],
-          "location": {
-            "kind_key": "party_office",
-            "location": {
-              "place": 101,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 3,
-          "services": [
-            "internal_polls"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [
-            "lobby",
-            "trade_favor",
-            "take_bribe"
-          ],
-          "location": {
-            "kind_key": "diner",
-            "location": {
-              "place": 102,
-              "type": "place"
-            },
-            "name": "Anders's",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 4,
-          "services": [
-            "overheard"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "market",
-            "location": {
-              "place": 103,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 5,
-          "services": [
-            "overheard"
-          ],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "clinic",
-            "location": {
-              "place": 105,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 6,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "park",
-            "location": {
-              "place": 107,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 7,
-          "services": [],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [
-            "press",
-            "advertise",
-            "leak_file"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "news_office",
-            "location": {
-              "place": 108,
-              "type": "place"
-            },
-            "name": "The Pelldale Herald",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 8,
-          "services": [
-            "newspaper"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "business_association",
-            "location": {
-              "place": 109,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 9,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "regional_assembly",
-            "location": {
-              "place": 113,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Pelldale"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Pelldale"
-          },
-          "now": [],
-          "rank": 10,
-          "services": [],
-          "verbs": [
-            "verb-public_gallery"
-          ]
         }
       ],
-      "top_concern_key": null,
-      "ward_number": 1
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 82,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "waterfront",
-      "name": "Upperend",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 82,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 82,
-            "neighborhood_name": "Upperend"
-          },
-          "now": [],
-          "rank": 11,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 5
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 83,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "industrial",
-      "name": "Westheath",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 83,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 12,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "union_hall",
-            "location": {
-              "place": 110,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 13,
-          "services": [
-            "overheard"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "factory",
-            "location": {
-              "place": 111,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Westheath"
-          },
-          "now": [],
-          "rank": 14,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 7
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 84,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Orchardheath",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 84,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 84,
-            "neighborhood_name": "Orchardheath"
-          },
-          "now": [],
-          "rank": 15,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "mine",
-            "location": {
-              "place": 112,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 84,
-            "neighborhood_name": "Orchardheath"
-          },
-          "now": [],
-          "rank": 16,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 7
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 85,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Abbeyvale",
-      "spots": [
-        {
-          "actions": [
-            "canvass"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 85,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
-          },
-          "now": [],
-          "rank": 17,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "school",
-            "location": {
-              "place": 104,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
-          },
-          "now": [],
-          "rank": 18,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "community_centre",
-            "location": {
-              "place": 106,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Abbeyvale"
-          },
-          "now": [],
-          "rank": 19,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 3
+      "top_concern_key": "concern-young-leaving",
+      "ward_number": 4
     },
     {
       "concern_knowledge": {
@@ -783,11 +750,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 86,
+      "id": 95,
       "in_ward": true,
       "is_home": true,
       "kind": "suburb",
-      "name": "Northtown",
+      "name": "Orchardrow",
       "spots": [
         {
           "actions": [
@@ -801,11 +768,11 @@
               "type": "home"
             },
             "name": "",
-            "neighborhood": 86,
-            "neighborhood_name": "Northtown"
+            "neighborhood": 95,
+            "neighborhood_name": "Orchardrow"
           },
           "now": [],
-          "rank": 20,
+          "rank": 19,
           "services": [],
           "verbs": []
         },
@@ -819,12 +786,52 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 86,
+              "neighborhood": 95,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 86,
-            "neighborhood_name": "Northtown"
+            "neighborhood": 95,
+            "neighborhood_name": "Orchardrow"
+          },
+          "now": [],
+          "rank": 20,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": "concern-young-leaving",
+      "ward_number": 1
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 96,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Greentown",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 96,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 96,
+            "neighborhood_name": "Greentown"
           },
           "now": [],
           "rank": 21,
@@ -832,88 +839,8 @@
           "verbs": []
         }
       ],
-      "top_concern_key": "concern-young-leaving",
-      "ward_number": 4
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 87,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Lowergate",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 87,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 87,
-            "neighborhood_name": "Lowergate"
-          },
-          "now": [],
-          "rank": 22,
-          "services": [],
-          "verbs": []
-        }
-      ],
       "top_concern_key": null,
-      "ward_number": 6
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 88,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Upperlands",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 88,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 88,
-            "neighborhood_name": "Upperlands"
-          },
-          "now": [],
-          "rank": 23,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 2
+      "ward_number": 7
     }
   ]
 }

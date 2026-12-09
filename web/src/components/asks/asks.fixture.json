@@ -24,7 +24,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -163,7 +163,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -290,7 +290,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -413,52 +413,6 @@
             "key": "effect-standing",
             "args": {
               "delta": "+1"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
-        "template": "promise.no_tax_rise",
-        "answer": null,
-        "concern": "concern.taxes",
-        "title_key": "promise-no-tax-rise",
-        "detail_key": "promise-no-tax-rise-detail",
-        "need_key": "promise-no-tax-rise-need",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
-          "history": "none",
-          "number": "1",
-          "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-budget-year",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
             },
             "tone": "gain"
           }
@@ -619,7 +573,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -758,7 +712,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -885,7 +839,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -977,11 +931,11 @@
     "tally": {
       "offered": 11,
       "accepted": 0,
-      "declined": 10,
-      "lapsed": 10,
+      "declined": 9,
+      "lapsed": 9,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 2,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

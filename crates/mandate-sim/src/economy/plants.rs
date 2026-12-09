@@ -1166,8 +1166,10 @@ pub(super) fn reopen_after_boom(
 /// works to take, it gathers in the town's pool, and a plant opens there
 /// when the pool is the smallest plant for the town's class: in the
 /// industry with the best siting score × national demand among those whose
-/// works that kind of place is, often not the one that left. With no works
-/// to take, the unnamed firms grow by it, as they did before industries.
+/// works that kind of place is, often not the one that left. With none to
+/// take but land for another works (I3: `plot_room`), it gathers the same
+/// way toward a works on a new plot (`open_plot`). Otherwise the unnamed
+/// firms grow by it, as they did before industries.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn invest(
     mo: &Month,
@@ -1206,6 +1208,16 @@ pub(super) fn invest(
         }
     };
     let Some(old) = site else {
+        // No closed works waits: a works on a new plot, where the town has
+        // land for one and an industry would build it.
+        if plot_room(mo, p, t, plants, class, town_jobs) {
+            mu.prospect += amount * p.plot_share;
+            grow(mu, amount * (1.0 - p.plot_share));
+            if mu.prospect >= p.min_plant[class_index(class)] {
+                open_plot(mo, p, t, mu, plants, town_jobs, out);
+            }
+            return;
+        }
         let total = amount + mu.prospect;
         mu.prospect = 0.0;
         grow(mu, total);
@@ -1239,22 +1251,7 @@ pub(super) fn invest(
     let capacity = mu.prospect.pmin(p.max_town_share * town_jobs).pmax(1.0);
     let left = (mu.prospect - capacity).pmax(0.0);
     mu.prospect = 0.0;
-    if !mu.industries.iter().any(|x| x.k as usize == k) {
-        let productivity = mu
-            .sectors
-            .get(def.sector_index)
-            .map(|s| s.productivity)
-            .filter(|x| *x > 0.0)
-            .unwrap_or(1.0);
-        mu.industries.push(IndustryState {
-            k: k as u16,
-            wage: def.base_wage * t.local_wage * t.price * productivity,
-            productivity,
-            ..Default::default()
-        });
-        mu.industries.stable_sort_by_key(|x| x.k);
-    }
-    let Some(st) = mu.industries.iter_mut().find(|x| x.k as usize == k) else {
+    let Some(st) = industry_here(mu, t, def, k) else {
         return;
     };
     st.small += left;
@@ -1271,6 +1268,300 @@ pub(super) fn invest(
         ids,
         Cause::Pressure(Pressure::SlackLabour),
         out,
+    );
+}
+
+/// The town's state of an industry, added (empty, at its wage here) if
+/// the town has none of it yet.
+fn industry_here<'m>(
+    mu: &'m mut MuniEcon,
+    t: &TownIn<'_>,
+    def: &IndustryDef,
+    k: usize,
+) -> Option<&'m mut IndustryState> {
+    if !mu.industries.iter().any(|x| x.k as usize == k) {
+        let productivity = mu
+            .sectors
+            .get(def.sector_index)
+            .map(|s| s.productivity)
+            .filter(|x| *x > 0.0)
+            .unwrap_or(1.0);
+        mu.industries.push(IndustryState {
+            k: k as u16,
+            wage: def.base_wage * t.local_wage * t.price * productivity,
+            productivity,
+            ..Default::default()
+        });
+        mu.industries.stable_sort_by_key(|x| x.k);
+    }
+    mu.industries.iter_mut().find(|x| x.k as usize == k)
+}
+
+// --- A works on a new plot (I3) ------------------------------------------------------------
+
+/// Where a works of a place kind stands in a town: a factory in the
+/// industrial district, a mine, mill or farm in the countryside. `None`
+/// for every other kind, the port among them (a town has one harbour).
+/// Worldgen's extra works (I2) and a works on a new plot (I3) both read it.
+pub fn works_area(kind: PlaceKind) -> Option<NeighborhoodKind> {
+    match kind {
+        PlaceKind::Factory => Some(NeighborhoodKind::Industrial),
+        PlaceKind::Mine | PlaceKind::Mill | PlaceKind::Farm => Some(NeighborhoodKind::Rural),
+        _ => None,
+    }
+}
+
+/// A town's plants: those of the month's index and any opened since.
+fn town_plants<'a>(
+    plants: &'a [Plant],
+    mo: &'a Month,
+    m: usize,
+) -> impl Iterator<Item = &'a Plant> {
+    let mine = mo.town_plants.get(m).map_or(&[][..], |v| v.as_slice());
+    let since = plants.get(mo.plant_at.len()..).unwrap_or(&[]);
+    mine.iter()
+        .map(|i| &plants[*i as usize])
+        .chain(since.iter().filter(move |x| x.municipality.index() == m))
+}
+
+/// Whether a town has land for one more works (I3): fewer works places
+/// (open or closed) than its class's plots, room
+/// for the smallest plant within its share of the town's jobs, and an
+/// investing industry without a works here whose kind of works has a
+/// district to stand in.
+fn plot_room(
+    mo: &Month,
+    p: &IndustryParams,
+    t: &TownIn<'_>,
+    plants: &[Plant],
+    class: SettlementClass,
+    town_jobs: f64,
+) -> bool {
+    let c = class_index(class);
+    if p.max_town_share * town_jobs < p.min_plant[c] {
+        return false;
+    }
+    let mut places: Vec<PlaceId> = Vec::new();
+    for x in town_plants(plants, mo, t.m) {
+        if !places.contains(&x.place) {
+            places.push(x.place);
+        }
+    }
+    if places.len() >= p.plots_per_town[c] as usize {
+        return false;
+    }
+    (0..t.content.industries.len()).any(|k| plot_district(mo, t, plants, k).is_some())
+}
+
+/// The district a new works of industry `k` would stand in, in the town:
+/// of the kind its works needs, the one with the fewest places of that
+/// kind (then the lowest id). `None` when the industry does not open by
+/// investment, has no works kind or no district for it here, or already
+/// has an open works in the town (one named works an industry, I2).
+fn plot_district(mo: &Month, t: &TownIn<'_>, plants: &[Plant], k: usize) -> Option<NeighborhoodId> {
+    let def = t.content.industries.get(k)?;
+    if def.plants.opens != PlantOpens::Investment {
+        return None;
+    }
+    let kind = place_kind_of(def)?;
+    let area = works_area(kind)?;
+    if town_plants(plants, mo, t.m).any(|x| x.is_open() && x.industry == def.id) {
+        return None;
+    }
+    let world = t.world;
+    world.municipalities[t.m]
+        .neighborhoods
+        .iter()
+        .copied()
+        .filter(|h| {
+            world
+                .neighborhoods
+                .get(h.index())
+                .is_some_and(|x| x.kind == area)
+        })
+        .min_by_key(|h| {
+            let n = world
+                .places
+                .iter()
+                .filter(|x| x.neighborhood == *h && x.kind == kind)
+                .count();
+            (n, h.0)
+        })
+}
+
+/// The place kind an industry's works is.
+fn place_kind_of(def: &IndustryDef) -> Option<PlaceKind> {
+    let key = def.plants.place_kind.as_deref()?;
+    PlaceKind::ALL.into_iter().find(|k| k.key() == key)
+}
+
+/// The pool is a plant's size and no closed works waits: ask the world for
+/// a works on a new plot, in the industry with the best siting score ×
+/// national demand among those that could build here. The whole pool
+/// joins that industry's unnamed firms now; the world opens the place as
+/// the day ends and the economy then moves the plant's capacity out of
+/// them ([`placed`]), so the town's jobs never jump and the totals stay
+/// exact. Nothing is asked when no industry would build.
+fn open_plot(
+    mo: &Month,
+    p: &IndustryParams,
+    t: &TownIn<'_>,
+    mu: &mut MuniEcon,
+    plants: &[Plant],
+    town_jobs: f64,
+    out: &mut Outs<'_>,
+) {
+    let content = t.content;
+    let scores = industries::scores(t.world, content, mo.seed, t.m);
+    let mut pick: Option<(usize, NeighborhoodId, f64)> = None;
+    for k in 0..content.industries.len() {
+        let Some(hood) = plot_district(mo, t, plants, k) else {
+            continue;
+        };
+        let x = scores.get(k).copied().unwrap_or(0.0) * mo.national_demand(k);
+        if x > 0.0 && pick.is_none_or(|b| x > b.2) {
+            pick = Some((k, hood, x));
+        }
+    }
+    let Some((k, hood, _)) = pick else {
+        return;
+    };
+    let def = &content.industries[k];
+    let capacity = mu.prospect.pmin(p.max_town_share * town_jobs);
+    let pool = mu.prospect;
+    mu.prospect = 0.0;
+    let Some(st) = industry_here(mu, t, def, k) else {
+        return;
+    };
+    st.small += pool;
+    st.capacity += pool;
+    out.effects.push(
+        Effect::WorksOpen {
+            municipality: t.m as u32,
+            industry: def.id.clone(),
+            neighborhood: hood.0,
+            capacity,
+        },
+        Cause::Pressure(Pressure::SlackLabour),
+    );
+}
+
+/// A works the world opened on a new plot, handed back to the economy.
+pub struct NewWorks {
+    pub municipality: u32,
+    pub industry: ContentKey,
+    pub place: PlaceId,
+    pub capacity: f64,
+    pub date: SimDate,
+}
+
+/// Record the plant at a works the world opened on a new plot (I3; the
+/// scheduler's world applier calls this with the place it made for
+/// `Effect::WorksOpen`): a new plant with the next id, its capacity moved
+/// out of its industry's unnamed firms in the town (so the industry's
+/// capacity and jobs are unchanged), a margin and a name by the keyed
+/// draws a reopened works takes, `PlantOpened` (not reopened) with the
+/// request's cause, and a request for its people (`Effect::StaffPlace`).
+#[allow(clippy::too_many_arguments)]
+pub fn placed(
+    econ: &mut EconomyState,
+    world: &World,
+    content: &ContentBundle,
+    seed: u64,
+    events: &mut crate::events::EventLog,
+    effects: &mut crate::scheduler::EffectQueue,
+    w: NewWorks,
+    cause: Cause,
+) {
+    let m = w.municipality as usize;
+    let p = &content.economy.industries;
+    let (Some(k), Some(mu)) = (content.industry_index(&w.industry), econ.munis.get(m)) else {
+        return;
+    };
+    let def = &content.industries[k];
+    let Some(small) = mu
+        .industries
+        .iter()
+        .find(|x| x.k as usize == k)
+        .map(|x| x.small)
+    else {
+        return;
+    };
+    let capacity = w.capacity.pmin(small);
+    if capacity < 1.0 {
+        return;
+    }
+    let product = product_for(content, seed, world, mu, m, def);
+    let good = good_of(&econ.good_keys, content, &product);
+    let hood = world
+        .places
+        .get(w.place.index())
+        .map_or(NeighborhoodId(0), |x| x.neighborhood);
+    let id = PlantId(econ.plant_ids.alloc_raw());
+    let name = name_for(
+        content,
+        seed,
+        world,
+        &econ.plants,
+        m,
+        hood,
+        def,
+        &product,
+        id.0,
+    );
+    let mut r = keyed(
+        seed,
+        Stream::Economy,
+        &[
+            KEY_PLANT,
+            m as u64,
+            industries::key_of(&def.id),
+            id.0 as u64 + 1,
+        ],
+    );
+    // A new works is the last to go.
+    let margin = r
+        .normal(0.0, def.plants.margin_sd)
+        .clamp(-3.0 * def.plants.margin_sd, 3.0 * def.plants.margin_sd)
+        + p.new_plant_margin;
+    if let Some(st) = econ.munis[m]
+        .industries
+        .iter_mut()
+        .find(|x| x.k as usize == k)
+    {
+        st.small = (st.small - capacity).pmax(0.0);
+    }
+    econ.plants.push(Plant {
+        id,
+        municipality: MunicipalityId(w.municipality),
+        place: w.place,
+        industry: def.id.clone(),
+        product,
+        good,
+        name,
+        capacity,
+        margin: margin as f32,
+        founded: w.date.calendar().year as i32,
+        status: PlantStatus::Running,
+        strain: 0,
+        turn: 0,
+        relief: 0.0,
+        relief_months: 0,
+    });
+    let ev = events.record(
+        w.date,
+        EventKind::PlantOpened {
+            municipality: w.municipality,
+            plant: id.0,
+            industry: def.id.clone(),
+            jobs: whole(capacity),
+            reopened: false,
+        },
+        cause,
+    );
+    effects.push(
+        Effect::StaffPlace { place: w.place.0 },
+        Cause::caused_by(ev),
     );
 }
 

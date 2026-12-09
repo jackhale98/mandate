@@ -1147,9 +1147,13 @@
           "lead": null,
           "level": "heard",
           "new_this_turn": true,
+          "note": {
+            "args": {},
+            "key": "know-person-name-only"
+          },
           "stale": false,
           "subject": {
-            "person": 1416,
+            "person": 1414,
             "type": "person"
           },
           "title_key": "notebook-person"

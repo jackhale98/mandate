@@ -9768,6 +9768,13 @@
                 6
               ]
             ],
+            "plot_share": 0.5,
+            "plots_per_town": [
+              2,
+              4,
+              6,
+              8
+            ],
             "pool_share": 0.5,
             "reprieve_line": 0.84,
             "reprieve_months": 2,
@@ -15128,6 +15135,29 @@
           "minItems": 4,
           "type": "array"
         },
+        "plot_share": {
+          "default": 0.5,
+          "format": "double",
+          "type": "number"
+        },
+        "plots_per_town": {
+          "default": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "description": "A works on a new plot (I3): where no closed works waits, a town\nwith fewer works places than this (open or closed, by class:\nrural, town, city, metro) has land for one more,\nand `plot_share` of what idle labour draws gathers toward it; the\nrest grows the unnamed firms at once. 0 keeps every plot shut.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
         "pool_share": {
           "description": "While a closed works waits to reopen, the share of what idle labour\ndraws each month that gathers toward it; the rest grows the unnamed\nfirms at once, so a town's recovery does not wait for the works.",
           "format": "double",
@@ -18289,6 +18319,13 @@
             "string",
             "null"
           ]
+        },
+        "hired": {
+          "description": "Taken on at a place of its kinds that opens during play (a works on\na new plot, DEC-110 I3): this many are made Named there, beside\nthose its `chance` seeds, by keyed draws on the place, the\noccupation and the ordinal. Places that stood as play began get\nnone this way.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
         "id": {
           "description": "Content id, e.g. `occupation.shopkeeper`.",

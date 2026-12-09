@@ -541,10 +541,19 @@ fn exchanges_leak_nothing_hidden() {
                         .find(|(c, _)| *c == person)
                         .map(|(_, n)| n.clone())
                         .unwrap_or_default();
+                    // A namesake of the player is the player's name, not a
+                    // leak (industries I3, 2026-12-09: someone in one of
+                    // these towns now shares the player's name).
+                    let me = characters::player_character(x.state());
+                    let my_name = people
+                        .iter()
+                        .find(|(c, _)| Some(*c) == me)
+                        .map(|(_, n)| n.clone());
                     for (c, name) in &people {
                         if *c == person
                             || speaker.contains(name.as_str())
-                            || Some(*c) == characters::player_character(x.state())
+                            || Some(*c) == me
+                            || my_name.as_ref() == Some(name)
                             || name.is_empty()
                             || !names_whole(&json, name)
                         {

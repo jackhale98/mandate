@@ -152,5 +152,12 @@
       "places": ["tech_campus"], "chance": 0.8, "round": 1,
       "class": [0.0, 0.7, 0.3], "age": [22, 40],
       "expertise": "social_liberalism", "ambient": true },
+    // Hands taken on at a works opened during play (DEC-110 I3): never
+    // seeded with a town (`chance` 0); `hired` of them are made Named at a
+    // works on a new plot, beside its manager and steward.
+    { "id": "occupation.works_hand", "name_key": "occupation-works_hand",
+      "places": ["factory", "mill", "mine"], "chance": 0.0, "round": 1, "hired": 3,
+      "class": [0.85, 0.15, 0.0], "age": [18, 60],
+      "personality": { "loyalty": 0.05 } },
   ],
 }

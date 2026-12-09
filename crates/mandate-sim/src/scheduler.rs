@@ -72,6 +72,23 @@ pub enum Effect {
         kind: crate::world::PlaceKind,
         neighborhood: u32,
     },
+    /// A works opens on a new plot of a town's land (DEC-110 I3; the
+    /// economy asks, the world applies as the day ends): the world adds a
+    /// place of the industry's works kind in `neighborhood` with the next
+    /// id and hands it back to the economy, which records the plant there
+    /// (`economy::plants::placed`): `capacity` jobs of the industry's
+    /// unnamed firms in the town become the new works.
+    WorksOpen {
+        municipality: u32,
+        /// Content key of the industry.
+        industry: ContentKey,
+        neighborhood: u32,
+        capacity: f64,
+    },
+    /// The people of a place opened during play (the characters domain
+    /// applies): those a place of its kind is seeded with as play begins,
+    /// by the same keyed draws, and a few hands where its kind has them.
+    StaffPlace { place: u32 },
     /// Relief on one plant's margin for some months (the economy applies;
     /// DEC-110): how anything outside the economy pushes on a plant's
     /// review.
@@ -582,7 +599,7 @@ impl Schedule {
                     run_one(sys.run, state, content, date, &mut effects);
                 }
             }
-            apply_world(state, &mut effects, date);
+            apply_world(state, content, &mut effects, date);
             on_day(d + 1);
         }
         effects.pending
@@ -596,8 +613,18 @@ impl Schedule {
 /// The world's own effects (DEC-090 D3): places close and reopen where
 /// they stand. No system writes the world, so the requests are applied
 /// here, as the day ends, in the order they were made.
-fn apply_world(state: &mut State, effects: &mut EffectQueue, date: SimDate) {
-    let world = |e: &Effect| matches!(e, Effect::PlaceStatus { .. } | Effect::PlaceOpen { .. });
+fn apply_world(
+    state: &mut State,
+    content: &ContentBundle,
+    effects: &mut EffectQueue,
+    date: SimDate,
+) {
+    let world = |e: &Effect| {
+        matches!(
+            e,
+            Effect::PlaceStatus { .. } | Effect::PlaceOpen { .. } | Effect::WorksOpen { .. }
+        )
+    };
     if !effects.pending.iter().any(|r| world(&r.effect)) {
         return;
     }
@@ -616,6 +643,52 @@ fn apply_world(state: &mut State, effects: &mut EffectQueue, date: SimDate) {
                 state
                     .world
                     .open_place_once(kind, crate::world::NeighborhoodId(neighborhood), date);
+            }
+            // The world opens the plot and returns its id; the economy's
+            // own code records the plant there (its domain), the opening
+            // event, and asks the characters domain for its people.
+            Effect::WorksOpen {
+                municipality,
+                industry,
+                neighborhood,
+                capacity,
+            } => {
+                let kind = content
+                    .industry(&industry)
+                    .and_then(|d| d.plants.place_kind.as_deref())
+                    .and_then(|k| {
+                        crate::world::PlaceKind::ALL
+                            .into_iter()
+                            .find(|x| x.key() == k)
+                    });
+                let hood = crate::world::NeighborhoodId(neighborhood);
+                let place = kind.and_then(|k| {
+                    let ok = state
+                        .world
+                        .neighborhoods
+                        .get(hood.index())
+                        .is_some_and(|h| h.municipality.0 == municipality);
+                    ok.then(|| state.world.open_place(k, hood, String::new(), date))
+                        .flatten()
+                });
+                if let Some(place) = place {
+                    crate::economy::plants::placed(
+                        &mut state.economy,
+                        &state.world,
+                        content,
+                        state.meta.seed,
+                        &mut state.events,
+                        effects,
+                        crate::economy::plants::NewWorks {
+                            municipality,
+                            industry,
+                            place,
+                            capacity,
+                            date,
+                        },
+                        r.cause,
+                    );
+                }
             }
             _ => {}
         }
