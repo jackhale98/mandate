@@ -38,7 +38,7 @@
       { "id": "group.care", "roles": ["occupation.clergy", "occupation.teacher", "occupation.head_teacher", "occupation.nurse", "occupation.gp", "occupation.dean"] },
       { "id": "group.trade", "roles": ["occupation.shopkeeper", "occupation.diner_owner"] },
       { "id": "group.farming", "roles": ["occupation.farmer", "occupation.farmhand"] },
-      { "id": "group.residents", "roles": ["occupation.resident", "occupation.retiree", "occupation.student", "occupation.park_keeper", "occupation.software_engineer"] },
+      { "id": "group.residents", "roles": ["occupation.resident", "occupation.retiree", "occupation.student", "occupation.park_keeper", "occupation.software_engineer", "occupation.works_hand"] },
     ],
     "discretion": {
       "bands": [

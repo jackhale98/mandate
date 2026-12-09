@@ -198,18 +198,20 @@ fn snake_debug<T: std::fmt::Debug>(v: &T) -> String {
 fn put_policy(put: &mut dyn FnMut(&str, String), engine: &Engine, policy: u32, municipality: u32) {
     let st = engine.state();
     let p = st.policy.instances.get(policy as usize);
-    for (k, v) in p
+    let record = p
         .map(|p| crate::proposals::family_record_args(engine, p))
-        .unwrap_or_default()
-    {
-        put(&k, v);
+        .unwrap_or_default();
+    for (k, v) in &record {
+        put(k, v.clone());
     }
     let key = p
         .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
         .map(|t| t.name_key.clone())
         .unwrap_or_default();
     // A family's law is titled by its proposal's names (`$plant`, `$hood`
-    // in "Clean air at { $plant }"), as its bill view is.
+    // in "Clean air at { $plant }"), as its bill view is. The log is never
+    // gated (DEC-091): the title's knowledge-gated names only fill keys the
+    // record left unset, so they never blank a name the record carries.
     if let Some((_, names)) = st
         .policy
         .instances
@@ -219,7 +221,9 @@ fn put_policy(put: &mut dyn FnMut(&str, String), engine: &Engine, policy: u32, m
         .and_then(|i| crate::proposals::title(engine, i))
     {
         for (k, v) in names {
-            put(&k, v);
+            if !record.iter().any(|(r, _)| *r == k) {
+                put(&k, v);
+            }
         }
     }
     put("policy_key", key);
