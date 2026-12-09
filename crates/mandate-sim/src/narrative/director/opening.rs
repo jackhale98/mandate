@@ -166,6 +166,7 @@ pub(crate) fn open(
         resolution: None,
         about,
         arc,
+        facts: c.facts,
     });
     n.log(
         date,

@@ -53,7 +53,11 @@ fn the_base_narrative_content_is_valid() {
                 && d.raised_by.is_none()
         })
         .count();
-    assert!((8..=32).contains(&standalone), "{standalone} base dilemmas");
+    // DEC-100 asks for 90–110 templates (E3 grows the pool toward it).
+    assert!(
+        (8..=110).contains(&standalone),
+        "{standalone} base dilemmas"
+    );
     // Storylines are arcs (DEC-109): the three that were, and the budget round.
     assert!(b.arcs.len() >= 4);
     assert_eq!(b.storytellers.len(), 3);

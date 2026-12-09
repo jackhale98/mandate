@@ -312,6 +312,8 @@ fn preview_decision(engine: &Engine, x: &Explanation) -> Option<DecisionView> {
         status: DecisionStatus::Pending,
         resolution: None,
         about: None,
+        // What the triggers read for this cast now, as the director keeps it.
+        facts: mandate_sim::narrative::cast::trigger_facts(&v, &def.triggers, &x.cast),
     };
     decision_view(engine, &d)
 }

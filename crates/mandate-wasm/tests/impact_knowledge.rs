@@ -384,6 +384,7 @@ fn inject(e: &mut Engine, template: &str, cast: Vec<CastEntry>) -> DecisionId {
             weight: Weight::Significant,
             cast,
             reasons: Vec::new(),
+            facts: Vec::new(),
             opened: date,
             deadline: date.add_days(30),
             chapter: 0,

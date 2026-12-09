@@ -23,6 +23,7 @@ fact-covered-up = a theft from the accounts kept quiet
 fact-steered-contract = a contract steered to a donor
 fact-paid-crowd = a crowd paid to fill a town hall
 fact-job-for-vote = a council vote traded for a relative's job
+fact-paid-trip = a trip a firm paid for
 
 ## Borderline and illegal choices.
 dilemma-pollution-bury = Have the inspection report quietly shelved

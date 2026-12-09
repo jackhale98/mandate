@@ -12,6 +12,8 @@ pub(crate) struct Candidate<'c> {
     pub(crate) relevance: f64,
     pub(crate) goal: Option<(CharacterId, String)>,
     pub(crate) tier: Tier,
+    /// What its triggers read for this cast (`cast::trigger_facts`).
+    pub(crate) facts: Vec<(String, String)>,
 }
 
 /// Roles an `answered` trigger carries over (`same_cast`), from the newest
@@ -95,6 +97,7 @@ pub(crate) fn evaluate<'c>(
     let key = cast::story_key("decision", n.decision_ids.peek_next(), &def.id);
     let cast = cast::cast_search(v, &def.roles, &preset, goal_holder, 6, &ok, Some(key))?;
     let mut reasons = cast::reasons(v, &def.triggers, &cast);
+    let facts = cast::trigger_facts(v, &def.triggers, &cast);
     if def.opportunity {
         reasons.push(Reason::Opportunity);
     }
@@ -115,6 +118,7 @@ pub(crate) fn evaluate<'c>(
         relevance,
         goal: None,
         tier,
+        facts,
     })
 }
 

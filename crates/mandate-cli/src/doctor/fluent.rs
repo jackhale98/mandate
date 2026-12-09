@@ -348,10 +348,22 @@ pub(super) fn fluent_checks(
         }
     };
     let base = |roles: &[&str], policy_roles: &[&str]| -> BTreeSet<String> {
-        let mut s: BTreeSet<String> = ["town", "player", "crisis_key", "office_key", "chamber_key"]
-            .iter()
-            .map(|x| x.to_string())
-            .collect();
+        let mut s: BTreeSet<String> = [
+            "town",
+            "player",
+            "crisis_key",
+            "office_key",
+            "chamber_key",
+            // The tiers above the town (`upper_tier_args`).
+            "region",
+            "region_office_key",
+            "region_chamber_key",
+            "nation_office_key",
+            "nation_chamber_key",
+        ]
+        .iter()
+        .map(|x| x.to_string())
+        .collect();
         for r in roles {
             s.insert(r.to_string());
             s.insert(format!("{r}_role_key"));
@@ -377,6 +389,8 @@ pub(super) fn fluent_checks(
         let pr: Vec<&str> = p.iter().map(|x| x.as_str()).collect();
         let qr: Vec<&str> = q.iter().map(|x| x.as_str()).collect();
         let mut provided = base(&pr, &qr);
+        // What its triggers read when it opened (`Decision::facts`).
+        provided.extend(with_stems(trigger_args(b, &d.triggers)));
         if d.raised_by.is_some() {
             provided.extend(with_stems(
                 ["fact_key", "severity_key", "outlet_key", "outlet_place"]
@@ -446,6 +460,27 @@ pub(super) fn fluent_checks(
             check(out, &o.id, &o.key, &with_stems(provided), "its conditions");
         }
     }
+}
+
+/// The arguments a decision's triggers give its text (`Decision::facts`):
+/// each trigger's own (`Condition::provides`), and for an open proposal
+/// its family's places, neighbourhoods and keyed slots (`$proposal_<slot>`).
+fn trigger_args(b: &ContentBundle, triggers: &[Condition]) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    for c in triggers {
+        match c {
+            Condition::Proposal { family } => {
+                for slot in b.family(family).map(|f| f.slots.as_slice()).unwrap_or(&[]) {
+                    if slot.bind.kind() != mandate_content::policy_family::SlotKind::Person {
+                        out.insert(format!("proposal_{}", slot.id));
+                        out.insert(format!("proposal_{}_key", slot.id));
+                    }
+                }
+            }
+            c => out.extend(c.provides().unwrap_or_default()),
+        }
+    }
+    out
 }
 
 // --- Text: how a line reads (text audit 1) ----------------------------------------------
