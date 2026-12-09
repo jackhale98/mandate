@@ -1,7 +1,9 @@
 // Tests only: a town map layers view shaped like the engine's
 // (`mandate_protocol::town_layers`), small enough to read. Three
 // neighbourhoods in two districts; five people, one of them heard of only and
-// one with no known place; the worries of one neighbourhood unknown.
+// one with no known place; the worries of one neighbourhood unknown; a bill's
+// impact; asks from two neighbourhoods and one from none; the streets in each
+// state of upkeep, with faults.
 import type { KnowledgeView } from "../../engine/protocol/KnowledgeView";
 import type { TownMapLayersView } from "../../engine/protocol/TownMapLayersView";
 import type { TownMarkerView } from "../../engine/protocol/TownMarkerView";
@@ -196,6 +198,89 @@ export const layersView: TownMapLayersView = {
               { class: 4, label_key: "town-map-impact-gains-much", detail_key: "town-map-impact-by-homes" },
               { class: 2, label_key: "town-map-impact-even" },
               { class: 1, label_key: "town-map-impact-loses", detail_key: "town-map-impact-by-works" },
+            ],
+            unknown: 0,
+          },
+        ],
+        knowledge: [],
+        details: [[], [], []],
+      },
+    },
+    {
+      id: "town_map_layer.asks",
+      label_key: "town-map-layer-asks",
+      unit_key: "town-map-layer-asks-unit",
+      note_key: null,
+      args: { tier: "local" },
+      source: "asks",
+      scale: "sequential",
+      data: {
+        kind: "shaded",
+        param: null,
+        param_label_key: null,
+        options: [
+          {
+            id: "",
+            label_key: "town-map-layer-asks",
+            scale: "sequential",
+            bins: [
+              { label_key: "town-map-asks-none", party: null, count: 1 },
+              { label_key: "town-map-asks-one", party: null, count: 1 },
+              { label_key: "town-map-asks-several", party: null, count: 1 },
+            ],
+            cells: [
+              { class: 0, label_key: "town-map-asks-none" },
+              {
+                class: 2,
+                label_key: "town-map-asks-several",
+                items: [
+                  { key: "town-map-ask", args: { item_key: "ask-fault", stands: "offered", fault_key: "fault-drain-name", fault_hood: "Eastfield", asker: "Ivy Harrow", days: "12" } },
+                  { key: "town-map-ask", args: { item_key: "promise-answer-crisis", stands: "promise", answer_key: "policy-affordable-housing", days: "1" } },
+                ],
+              },
+              { class: 1, label_key: "town-map-asks-one", items: [{ key: "town-map-ask", args: { item_key: "ask-fault", stands: "accepted", fault_key: "fault-pothole-name", days: "0" } }] },
+            ],
+            unknown: 0,
+            elsewhere: [{ key: "town-map-ask", args: { item_key: "ask-party-budget", stands: "accepted", asker: "Mo Patel", bill: "budget", days: "30" } }],
+          },
+        ],
+        knowledge: [],
+        details: [[], [], []],
+      },
+    },
+    {
+      id: "town_map_layer.upkeep",
+      label_key: "town-map-layer-upkeep",
+      unit_key: "town-map-layer-upkeep-unit",
+      note_key: "town-map-layer-upkeep-note",
+      args: { tier: "local" },
+      source: "upkeep",
+      scale: "sequential",
+      data: {
+        kind: "shaded",
+        param: null,
+        param_label_key: null,
+        options: [
+          {
+            id: "",
+            label_key: "town-map-layer-upkeep",
+            scale: "sequential",
+            bins: [
+              { label_key: "town-map-upkeep-good", party: null, count: 1 },
+              { label_key: "town-map-upkeep-worn", party: null, count: 1 },
+              { label_key: "town-map-upkeep-poor", party: null, count: 1 },
+            ],
+            cells: [
+              { class: 0, label_key: "town-map-upkeep-good" },
+              { class: 1, label_key: "town-map-upkeep-worn", items: [{ key: "town-map-fault", args: { item_key: "fault-streetlight-name", stands: "repairing" } }] },
+              {
+                class: 2,
+                label_key: "town-map-upkeep-poor",
+                items: [
+                  { key: "town-map-fault", args: { item_key: "fault-pothole-name", stands: "open" } },
+                  { key: "town-map-fault", args: { item_key: "fault-drain-name", stands: "fixed" } },
+                ],
+              },
             ],
             unknown: 0,
           },

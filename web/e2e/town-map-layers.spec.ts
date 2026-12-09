@@ -1,11 +1,14 @@
 import { expect, test } from "./csp";
 import type { Browser, Page } from "@playwright/test";
+import { playTo, startRun } from "./midrun";
 import { useWideFont } from "./wide-font";
 
 // M6 note 11 (DEC-086, DEC-089's pattern): the town map's picker lists the
 // engine's town map layers: districts with whoever holds each seat, the
 // people the player has heard of where the player knows to find them, and
-// what each neighbourhood worries about. Each is drawn over the map with a
+// what each neighbourhood worries about, where the player's open asks come
+// from and the state of each neighbourhood's streets (upkeep). Each is drawn
+// over the map with a
 // legend under it and has a list as its text alternative (DEC-051). A
 // portrait opens the person's card, with their full card and "Go to them".
 // Nothing the engine names is shown raw, and nothing overflows at phone
@@ -16,8 +19,10 @@ import { useWideFont } from "./wide-font";
 // it that test is skipped.
 
 // The bill-impact layer (the fourth in the registry) needs a bill before the council: impact-sheet.spec.ts.
-const LAYERS = ["districts", "people", "worries"] as const;
-const KIND = { districts: "boundaries", people: "markers", worries: "shaded" } as const;
+const LAYERS = ["districts", "people", "worries", "asks", "upkeep"] as const;
+const KIND = { districts: "boundaries", people: "markers", worries: "shaded", asks: "shaded", upkeep: "shaded" } as const;
+/** The registry's layers, bill impact included. */
+const REGISTRY = LAYERS.length + 1;
 
 const start = async (page: Page, seed: string) => {
   await page.goto("./");
@@ -33,7 +38,7 @@ const openMap = async (page: Page) => {
   await page.getByTestId("town-map-button").click();
   await expect(page.getByTestId("town-map-overlay")).toBeVisible();
   await expect(page.getByTestId("town-map-canvas")).toBeVisible();
-  await expect(page.getByTestId("town-map")).toHaveAttribute("data-layers", String(LAYERS.length + 1), { timeout: 15_000 });
+  await expect(page.getByTestId("town-map")).toHaveAttribute("data-layers", String(REGISTRY), { timeout: 15_000 });
 };
 
 const choose = async (page: Page, key: (typeof LAYERS)[number]) => {
@@ -100,7 +105,7 @@ test("the town map's layers: districts, people and worries, a member's card, and
   await openMap(page);
   const picker = page.getByTestId("town-map-layer");
   // The plain map first, then the registry's layers in its order.
-  await expect(picker.locator("option")).toHaveText(["Places", "Wards", "People", "Worries", "A bill's impact"]);
+  await expect(picker.locator("option")).toHaveText(["Places", "Wards", "People", "Worries", "A bill's impact", "Asks", "Upkeep"]);
   await expect(page.getByTestId("town-map")).toHaveAttribute("data-layer", "none");
   await expect(page.getByTestId("town-map-legend")).toHaveCount(0);
 
@@ -208,6 +213,63 @@ test("the town map's layers: districts, people and worries, a member's card, and
   expect(errors).toEqual([]);
 });
 
+/** Read the first neighbourhood the map shows whose reading matches `value`, else the first shown. */
+const readHood = async (page: Page, value?: RegExp) => {
+  const shown = page.locator("[data-testid=town-map-hood][data-shown=\"1\"]");
+  const pick = value ? shown.filter({ hasText: value }) : shown;
+  await ((await pick.count()) > 0 ? pick : shown).first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("town-map-readout-value")).toBeVisible();
+};
+
+test("asks and upkeep: where open asks come from and the state of the streets, a few turns in", async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = watchErrors(page);
+  await startRun(page, "31337");
+  await playTo(page, 5);
+  await expect(page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
+  await openMap(page);
+
+  // --- Asks: every neighbourhood classed (the player's own asks are all known), most first in the legend.
+  await choose(page, "asks");
+  const legend = page.getByTestId("town-map-legend");
+  await expect(legend).toHaveAccessibleName("Legend: Asks");
+  await expect(legend.locator(".tml-bins li")).toHaveText([/^Several asks \(\d+\)$/, /^One ask \(\d+\)$/, /^No asks \(\d+\)$/]);
+  await expect(page.locator("[data-testid=town-map-hood][data-known=false]")).toHaveCount(0);
+  await readHood(page, /One ask|Several asks/);
+  await expect(page.getByTestId("town-map-readout-value")).toHaveText(/^Asks: (No asks|One ask|Several asks)$/);
+  // A neighbourhood with asks names each, with how it stands.
+  if (/One ask|Several asks/.test(await page.getByTestId("town-map-readout-value").innerText()))
+    await expect(page.getByTestId("town-map-readout-items").locator("li").first()).toHaveText(/^(To answer|To keep|Your promise), (due today|a day left|\d+ days left): .+/);
+  await expectNoRawKeys(page, "asks");
+  await expectFits(page, "asks");
+
+  // --- Upkeep: each neighbourhood's streets in words, its faults listed.
+  await choose(page, "upkeep");
+  await expect(legend).toHaveAccessibleName("Legend: Upkeep");
+  await expect(legend.locator(".tml-bins li").first()).toHaveText(/^Run down \(\d+\)$/);
+  await expect(legend.locator(".tml-bins li").nth(2)).toHaveText(/^In good repair \(\d+\)$/);
+  await readHood(page, /Run down|Wearing/);
+  await expect(page.getByTestId("town-map-readout-value")).toHaveText(/^Upkeep: (In good repair|Wearing|Run down)$/);
+  const faults = page.getByTestId("town-map-readout-items").locator("li");
+  if ((await faults.count()) > 0) await expect(faults.first()).toHaveText(/^(Waiting for repair|Being repaired|Repaired lately): the .+/);
+  await expectNoRawKeys(page, "upkeep");
+  await expectFits(page, "upkeep");
+
+  // The lists: every neighbourhood with its reading, and its asks or faults.
+  for (const key of ["asks", "upkeep"] as const) {
+    await choose(page, key);
+    await page.getByTestId("town-map-list-toggle").click();
+    const list = page.getByTestId("town-map-list");
+    await expect(list.getByTestId("town-map-list-hood")).toHaveCount(await page.getByTestId("town-map-hood").count());
+    await expect(list.getByTestId("town-map-list-hood").first()).toContainText(key === "asks" ? /Asks: / : /Upkeep: /);
+    await expectNoRawKeys(page, `${key} as a list`);
+    await expectFits(page, `${key} as a list`);
+    await page.getByTestId("town-map-list-toggle").click();
+  }
+  expect(errors).toEqual([]);
+});
+
 test("Go to them walks the player to where the person is", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
@@ -277,6 +339,7 @@ test("screenshots of each layer", async ({ browser, baseURL }, info) => {
   // A few turns in, so there is something learned and someone seen.
   await openMap(phone.page);
   for (const key of LAYERS) {
+    if (key === "asks" || key === "upkeep") continue;
     await choose(phone.page, key);
     if (key === "worries") {
       await phone.page.locator("[data-testid=town-map-hood][data-shown=\"1\"]").first().focus();
@@ -323,6 +386,30 @@ test("screenshots of each layer", async ({ browser, baseURL }, info) => {
   await local.page.waitForTimeout(700);
   await local.page.screenshot({ path: `${dir}/town-worries-one-local-390.png` });
   await local.context.close();
+
+  // Asks and upkeep a few turns in (a small town, local knowledge), each with a neighbourhood read out, and as a list.
+  const played = await sharp(browser, baseURL, 390, 844);
+  await startRun(played.page, seed);
+  await playTo(played.page, Number(process.env.TOWN_LAYER_TURN ?? "5"));
+  await expect(played.page.locator(".town-street-stage[data-ready='1']")).toBeVisible({ timeout: 30_000 });
+  await openMap(played.page);
+  for (const [key, busy] of [
+    ["asks", /One ask|Several asks/],
+    ["upkeep", /Run down/],
+  ] as const) {
+    await choose(played.page, key);
+    // Read out a neighbourhood with something to list, even one whose label the map has hidden.
+    const busyHood = played.page.getByTestId("town-map-hood").filter({ hasText: busy });
+    if ((await busyHood.count()) > 0) await busyHood.first().dispatchEvent("click");
+    else await readHood(played.page);
+    await played.page.waitForTimeout(900);
+    await played.page.screenshot({ path: `${dir}/town-${key}-390.png` });
+    await played.page.getByTestId("town-map-list-toggle").click();
+    await played.page.waitForTimeout(400);
+    await played.page.screenshot({ path: `${dir}/town-${key}-list-390.png` });
+    await played.page.getByTestId("town-map-list-toggle").click();
+  }
+  await played.context.close();
 
   // The narrowest phone with a wide face, as the fit test sees it.
   const narrow = await sharp(browser, baseURL, 320, 740);

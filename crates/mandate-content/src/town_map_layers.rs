@@ -103,6 +103,13 @@ pub enum TownLayerSource {
     /// its members read (`policy::district`), on a two-ended scale. Its
     /// parameter is the bill.
     BillImpact {},
+    /// Where the player's open asks and promises come from (DEC-097): each
+    /// neighbourhood by how many come from it (the asker's, a constituency's
+    /// or the one the ask is about); the town-wide ones listed apart.
+    Asks {},
+    /// The state of the streets (DEC-114 §3): each neighbourhood by its
+    /// upkeep condition against where faults open, with its faults.
+    Upkeep {},
 }
 mandate_core::internally_tagged!(TownLayerSource, "type");
 
@@ -114,6 +121,8 @@ impl TownLayerSource {
             TownLayerSource::People {} => "people",
             TownLayerSource::Worries { .. } => "worries",
             TownLayerSource::BillImpact {} => "bill_impact",
+            TownLayerSource::Asks {} => "asks",
+            TownLayerSource::Upkeep {} => "upkeep",
         }
     }
 
@@ -122,9 +131,10 @@ impl TownLayerSource {
         match self {
             TownLayerSource::Districts {} => TownLayerKind::Boundaries,
             TownLayerSource::People {} => TownLayerKind::Markers,
-            TownLayerSource::Worries { .. } | TownLayerSource::BillImpact {} => {
-                TownLayerKind::Shaded
-            }
+            TownLayerSource::Worries { .. }
+            | TownLayerSource::BillImpact {}
+            | TownLayerSource::Asks {}
+            | TownLayerSource::Upkeep {} => TownLayerKind::Shaded,
         }
     }
 
@@ -132,7 +142,9 @@ impl TownLayerSource {
     pub fn scale(&self) -> TownLayerScale {
         match self {
             TownLayerSource::Districts {} | TownLayerSource::People {} => TownLayerScale::Party,
-            TownLayerSource::Worries { .. } => TownLayerScale::Sequential,
+            TownLayerSource::Worries { .. }
+            | TownLayerSource::Asks {}
+            | TownLayerSource::Upkeep {} => TownLayerScale::Sequential,
             TownLayerSource::BillImpact {} => TownLayerScale::Diverging,
         }
     }
@@ -140,7 +152,10 @@ impl TownLayerSource {
     /// The parameter the viewer chooses, if the source has one.
     pub fn param(&self) -> Option<TownLayerParam> {
         match self {
-            TownLayerSource::Districts {} | TownLayerSource::People {} => None,
+            TownLayerSource::Districts {}
+            | TownLayerSource::People {}
+            | TownLayerSource::Asks {}
+            | TownLayerSource::Upkeep {} => None,
             TownLayerSource::Worries { .. } => Some(TownLayerParam::Worry),
             TownLayerSource::BillImpact {} => Some(TownLayerParam::Bill),
         }
@@ -297,6 +312,8 @@ mod tests {
             TownLayerSource::People {},
             TownLayerSource::Worries { top: true },
             TownLayerSource::BillImpact {},
+            TownLayerSource::Asks {},
+            TownLayerSource::Upkeep {},
         ] {
             let v = serde_json::to_value(&s).unwrap_or_default();
             assert_eq!(v.get("type").and_then(|t| t.as_str()), Some(s.key()));

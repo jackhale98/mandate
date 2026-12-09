@@ -58,7 +58,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 
 **Policy and politics depth**
 - **Vote on impact, rest (note 10), medium each** (`docs/design/IMPACT_ESTIMATE.md` §10): task 4 knowledge, claims and the ward view: **done 2026-12-09** (`progress/2026-12-09-impact-4-8.md`; not built: the per-area gate of the map layer, claimants' memories); task 5 the full sheet and the bill-impact map layer: **done 2026-12-09** (`progress/2026-12-09-impact-sheet.md`); task 7 members read the estimate (outcomes move): **done 2026-12-08** (`progress/2026-12-08-vote-on-impact.md`); task 8 families, arcs, works and "Why?": **done 2026-12-09** (same entry; works have no decision to estimate yet, so a works is covered by its law's account in "Why?").
-- **Town map layers, rest (note 11), medium:** a bill's impact (**done 2026-12-09**, `progress/2026-12-09-impact-sheet.md`), asks and upkeep (`content/base/town_map_layers.jsonc`, `web/src/components/townmap`).
+- **Town map layers, rest (note 11), medium:** **done 2026-12-09**. A bill's impact (`progress/2026-12-09-impact-sheet.md`), gated per neighbourhood, and asks and upkeep (`progress/2026-12-09-map-layers.md`; `content/base/town_map_layers.jsonc`, `web/src/components/townmap`).
 - **F7 need-aware reactions** with the policy responsiveness gate, large (`mandate-sim/src/policy`, population, economy).
 - **V1 credit and blame**, large, after F7 *(may slip)*.
 - **V2 endorsements**, large; **A1 no decorative attributes** with its lab gate, medium to large; **L1 the odds calibration gate**, medium (a new `mandate-cli` command).
@@ -388,7 +388,7 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
     This is F3's extended policy preview (contracts §2.12) brought forward to ordinary bills, plus "Why?" afterwards.
 
 11. **Show dense information on the map** (owner). People, councillors and other dense lists should have a map view on the town map overview (DEC-086), so players link people to places and remember them:
-    - Status: **Partly done 2026-11-25** (`progress/2026-11-25-town-map-layers-wards-people-and.md`; `content/base/town_map_layers.jsonc`, `web/e2e/map-layers.spec.ts`): the layer registry, wards, people (councillors in their wards, key figures, filters, "Go to them"), worries by neighbourhood, the legend and the list; works and laws as badges under each neighbourhood since 2026-12-02 (`progress/2026-12-02-works-visible.md`); a bill's impact by neighbourhood since 2026-12-09 (`progress/2026-12-09-impact-sheet.md`, `web/e2e/impact-sheet.spec.ts`). Left (Open (b)): asks and upkeep layers.
+    - Status: **Partly done 2026-11-25** (`progress/2026-11-25-town-map-layers-wards-people-and.md`; `content/base/town_map_layers.jsonc`, `web/e2e/map-layers.spec.ts`): the layer registry, wards, people (councillors in their wards, key figures, filters, "Go to them"), worries by neighbourhood, the legend and the list; works and laws as badges under each neighbourhood since 2026-12-02 (`progress/2026-12-02-works-visible.md`); a bill's impact by neighbourhood since 2026-12-09 (`progress/2026-12-09-impact-sheet.md`, `web/e2e/impact-sheet.spec.ts`), shown as far as the player knows each neighbourhood, and asks and upkeep layers the same day (`progress/2026-12-09-map-layers.md`). **Done 2026-12-09.**
     - councillors' portraits in their wards;
     - key figures at their workplaces or where last seen (S1);
     - tap a portrait for their card, plus "Go to them";

@@ -21,9 +21,20 @@
 //!   legislature, each neighbourhood classed by the felt gain its members
 //!   read (`policy::district::gains_of`, DEC-111 decision 8) at the horizon
 //!   the bill's card reads, on a two-ended scale whose middle is the band
-//!   inside which members do not weigh it (`legislature.gain_band`). Shown at
-//!   full knowledge, as the estimate on the card is, until the estimate's
-//!   knowledge gating is built (`IMPACT_ESTIMATE.md` §10 task 4).
+//!   inside which members do not weigh it (`legislature.gain_band`), as far
+//!   as the player knows it (`Gate::bill_area`, `IMPACT_ESTIMATE.md` §4
+//!   "Areas"): a neighbourhood whose worries they have not heard of is not
+//!   placed; one they have not canvassed, or a bill whose papers they lack,
+//!   shows a direction and no size.
+//! - **Shaded** (source `asks`): each neighbourhood by how many of the
+//!   player's open asks and promises come from it (the asker's
+//!   neighbourhood, or a constituency's for a promise), each listed there;
+//!   the rest (the party, the paper) listed apart (`elsewhere`).
+//!   The player's own asks: not gated.
+//! - **Shaded** (source `upkeep`): each neighbourhood's upkeep condition
+//!   against where faults open (the fault kinds' `raise.below`), with the
+//!   faults on its streets. Faults and the streets' state are there for
+//!   anyone to see (DEC-114): not gated; nothing counts faults.
 //!
 //! Nothing here writes: a query never touches the knowledge ledger.
 //!
@@ -35,14 +46,19 @@ use crate::characters::{PersonRefView, person_ref_known};
 use crate::knowledge::{Gate, KnowledgeView, SeenView, gate_concerns};
 use crate::office::{ConcernView, concerns_for};
 use crate::places::{LocationView, location_view};
+use crate::pocket::TextView;
 use crate::post::{JurisdictionDto, PostDto, jurisdiction_dto, post_dto};
 use crate::views::DateView;
+use mandate_content::asks::ROLE_ASKER_HOOD;
 use mandate_content::town_map_layers::{
     TownLayerFilter, TownLayerScale, TownLayerSource, TownMapLayerDef,
 };
 use mandate_content::{Constituency, Selection};
 use mandate_core::StableSort;
+use mandate_core::math::PortableFloat;
+use mandate_sim::asks::Asker;
 use mandate_sim::characters::{self, CharacterId, routines};
+use mandate_sim::narrative::{Actor, actor_of};
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::politics::{self, Post};
@@ -182,6 +198,12 @@ pub struct TownShadeCellView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub detail_key: Option<String>,
+    /// What it holds under this choice (its asks, its faults), in the
+    /// engine's order: a line each, saying how it stands and naming it
+    /// (`item_key`, a Fluent key with the same arguments).
+    #[ts(as = "Option<Vec<TextView>>", optional)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub items: Vec<TextView>,
 }
 
 /// One choice of a shaded layer's parameter, with its legend and every
@@ -208,6 +230,11 @@ pub struct TownShadeOptionView {
     pub cells: Vec<TownShadeCellView>,
     /// Neighbourhoods with no class (not known).
     pub unknown: u32,
+    /// What belongs to no neighbourhood of the town (an ask from the party,
+    /// the paper or the whole town's voters), listed apart.
+    #[ts(as = "Option<Vec<TextView>>", optional)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub elsewhere: Vec<TextView>,
 }
 
 /// What a layer shows, by its kind.
@@ -644,6 +671,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
                 }),
                 label_key: t.map(|i| content.concerns[i].name_key.clone()),
                 detail_key: None,
+                items: Vec::new(),
             })
             .collect();
         let mut bins: Vec<TownLegendBinView> = named
@@ -662,6 +690,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
             bins,
             cells,
             unknown,
+            elsewhere: Vec::new(),
         });
     }
     for c in &content.concerns {
@@ -673,6 +702,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
                     class,
                     label_key: class.map(|k| RANK_KEYS[k as usize].to_string()),
                     detail_key: None,
+                    items: Vec::new(),
                 }
             })
             .collect();
@@ -686,6 +716,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
             bins,
             cells,
             unknown,
+            elsewhere: Vec::new(),
         });
     }
     TownLayerDataView::Shaded {
@@ -708,6 +739,15 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
 }
 
 /// The classes of a bill's felt gain in a neighbourhood, loss to gain.
+/// A bill's felt gain in a neighbourhood as a direction only (a
+/// neighbourhood not canvassed, or a bill whose papers the player lacks):
+/// loses, little change, gains.
+const IMPACT_DIRECTION_KEYS: [&str; 3] = [
+    "town-map-impact-loses-some",
+    "town-map-impact-even",
+    "town-map-impact-gains-some",
+];
+
 const IMPACT_KEYS: [&str; 5] = [
     "town-map-impact-loses-much",
     "town-map-impact-loses",
@@ -742,7 +782,6 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
     let content = cx.engine.content();
     let r = mandate_sim::scheduler::Reads::of_state(st, content);
     let band = content.legislature.gain_band;
-    let hoods: Vec<usize> = cx.hoods.iter().map(|h| h.index()).collect();
     let mut options = Vec::new();
     for p in st.policy.instances.iter().filter(|p| {
         p.at() == cx.at
@@ -760,18 +799,32 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
         let Some(gains) = mandate_sim::policy::district::gains_of(st, content, p) else {
             continue;
         };
-        let cells: Vec<TownShadeCellView> = hoods
+        let (sizes, ..) = cx.gate.bill_impact(p);
+        let cells: Vec<TownShadeCellView> = cx
+            .hoods
             .iter()
             .map(|h| {
-                let g = gains.over(&[*h], e.focus);
+                let level = cx.gate.bill_area(sizes, *h);
+                if level == Level::Unknown {
+                    return blank_cell();
+                }
+                let g = gains.over(&[h.index()], e.focus);
                 let class = impact_class(g.gain, band);
+                // Below `known` a direction only: "a lot" is a size.
+                let (class, key) = if level >= Level::Known {
+                    (class, IMPACT_KEYS[class as usize])
+                } else {
+                    let c = class.clamp(1, 3);
+                    (c, IMPACT_DIRECTION_KEYS[c as usize - 1])
+                };
                 TownShadeCellView {
                     class: Some(class),
-                    label_key: Some(IMPACT_KEYS[class as usize].to_string()),
+                    label_key: Some(key.to_string()),
                     detail_key: (class != 2)
                         .then_some(g.by)
                         .flatten()
                         .map(|b| format!("town-map-impact-by-{}", b.key())),
+                    items: Vec::new(),
                 }
             })
             .collect();
@@ -792,6 +845,7 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
             bins,
             cells,
             unknown,
+            elsewhere: Vec::new(),
         });
     }
     TownLayerDataView::Shaded {
@@ -801,9 +855,186 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
             .param()
             .map(|p| format!("town-map-param-{}", p.key())),
         options,
-        knowledge: Vec::new(),
+        // What the player knows of each neighbourhood's worries decides
+        // whether it is placed at all; its lead says how to learn more.
+        knowledge: cx
+            .hoods
+            .iter()
+            .map(|h| cx.gate.view(&Subject::HoodConcerns { hood: *h }))
+            .collect(),
         details: vec![Vec::new(); cx.hoods.len()],
     }
+}
+
+/// A neighbourhood with no class under a choice: not known.
+fn blank_cell() -> TownShadeCellView {
+    TownShadeCellView {
+        class: None,
+        label_key: None,
+        detail_key: None,
+        items: Vec::new(),
+    }
+}
+
+/// A shaded layer with one choice and no parameter (asks, upkeep): each
+/// neighbourhood's class among `keys` (lowest first; `None`: not known) and
+/// what it holds.
+fn single(
+    keys: &[&str; 3],
+    cells: Vec<(Option<usize>, Vec<TextView>)>,
+    elsewhere: Vec<TextView>,
+    label_key: &str,
+) -> TownLayerDataView {
+    let n = cells.len();
+    let mut bins = Vec::new();
+    for k in keys {
+        bins.push(TownLegendBinView {
+            label_key: Some((*k).into()),
+            party: None,
+            count: 0,
+        });
+    }
+    let mut out = Vec::new();
+    for (class, items) in cells {
+        out.push(TownShadeCellView {
+            class: class.map(|c| c as u8),
+            label_key: class.map(|c| keys[c].to_string()),
+            detail_key: None,
+            items,
+        });
+    }
+    let unknown = count_bins(&mut bins, &out);
+    TownLayerDataView::Shaded {
+        param: None,
+        param_label_key: None,
+        options: vec![TownShadeOptionView {
+            id: String::new(),
+            label_key: label_key.into(),
+            label_args: None,
+            scale: TownLayerScaleView::Sequential,
+            bins,
+            cells: out,
+            unknown,
+            elsewhere,
+        }],
+        knowledge: Vec::new(),
+        details: vec![Vec::new(); n],
+    }
+}
+
+/// How many open asks come from a neighbourhood, lowest first.
+const ASK_KEYS: [&str; 3] = [
+    "town-map-asks-none",
+    "town-map-asks-one",
+    "town-map-asks-several",
+];
+
+/// The player's open asks and promises by where they come from (the
+/// asker's neighbourhood, a person's home cast as `asker_hood`, or a
+/// constituency's neighbourhoods for a promise; else listed apart: the
+/// party, the paper, a whole jurisdiction's voters): a line each (`town-map-ask`, with the ask's arguments, its title as `item_key`
+/// and `stands`: `offered`, `accepted` or `promise`).
+fn asks(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
+    let st = cx.st;
+    let content = cx.engine.content();
+    let mut cells: Vec<(Option<usize>, Vec<TextView>)> = vec![(None, Vec::new()); cx.hoods.len()];
+    let mut elsewhere = Vec::new();
+    for a in &st.asks.asks {
+        if !a.open() {
+            continue;
+        }
+        let title = if a.promise {
+            content.promise(&a.template).map(|t| &t.name_key)
+        } else {
+            content.ask(&a.template).map(|t| &t.name_key)
+        };
+        let mut args = crate::narrative::ask_args(cx.engine, a);
+        args.insert("item_key".into(), title.cloned().unwrap_or_default());
+        let stands = if a.offered() {
+            "offered"
+        } else if a.promise {
+            "promise"
+        } else {
+            "accepted"
+        };
+        args.insert("stands".into(), stands.into());
+        let item = TextView {
+            key: "town-map-ask".into(),
+            args,
+        };
+        let home;
+        let from: &[NeighborhoodId] =
+            if let Some(Actor::Neighborhood { id }) = actor_of(&a.cast, ROLE_ASKER_HOOD) {
+                home = [NeighborhoodId(id)];
+                &home
+            } else if let Asker::Constituency { id } = a.asker
+                && let Some(c) = st.world.constituencies.iter().find(|c| c.id == id)
+            {
+                &c.neighborhoods
+            } else {
+                &[]
+            };
+        let mut placed = false;
+        for (i, h) in cx.hoods.iter().enumerate() {
+            if from.contains(h) {
+                cells[i].1.push(item.clone());
+                placed = true;
+            }
+        }
+        if !placed {
+            elsewhere.push(item);
+        }
+    }
+    for c in &mut cells {
+        c.0 = Some(c.1.len().min(2));
+    }
+    single(&ASK_KEYS, cells, elsewhere, &def.label_key)
+}
+
+/// A neighbourhood's upkeep condition, best first.
+const UPKEEP_KEYS: [&str; 3] = [
+    "town-map-upkeep-good",
+    "town-map-upkeep-worn",
+    "town-map-upkeep-poor",
+];
+
+/// The state of each neighbourhood's streets: its condition against where
+/// the fault kinds open (no kind opens at or above the highest `raise.below`;
+/// every kind may below the lowest), with a line per fault on its streets
+/// (`town-map-fault`, its name as `item_key`, `stands`: its status).
+fn upkeep(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
+    let st = cx.st;
+    let content = cx.engine.content();
+    let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+    for f in &content.upkeep.faults {
+        lo = lo.pmin(f.raise.below);
+        hi = hi.pmax(f.raise.below);
+    }
+    let mut cells = Vec::new();
+    for h in &cx.hoods {
+        let class = st
+            .upkeep
+            .condition(*h)
+            .filter(|_| lo <= hi)
+            .map(|c| match f64::from(c) {
+                c if c >= hi => 0,
+                c if c >= lo => 1,
+                _ => 2,
+            });
+        let mut items = Vec::new();
+        for f in st.upkeep.in_hood(*h) {
+            let name = content.fault(&f.kind).map(|d| format!("{}name", d.text));
+            let mut args = BTreeMap::new();
+            args.insert("item_key".to_string(), name.unwrap_or_default());
+            args.insert("stands".to_string(), f.status.key().to_string());
+            items.push(TextView {
+                key: "town-map-fault".into(),
+                args,
+            });
+        }
+        cells.push((class, items));
+    }
+    single(&UPKEEP_KEYS, cells, Vec::new(), &def.label_key)
 }
 
 fn layer_view(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownMapLayerView {
@@ -812,6 +1043,8 @@ fn layer_view(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownMapLayerView {
         TownLayerSource::People {} => people(cx, def),
         TownLayerSource::Worries { top } => worries(cx, def, *top),
         TownLayerSource::BillImpact {} => bill_impact(cx, def),
+        TownLayerSource::Asks {} => asks(cx, def),
+        TownLayerSource::Upkeep {} => upkeep(cx, def),
     };
     TownMapLayerView {
         id: def.id.clone(),

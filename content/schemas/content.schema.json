@@ -24822,6 +24822,34 @@
             "type"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Where the player's open asks and promises come from (DEC-097): each\nneighbourhood by how many come from it (the asker's, a constituency's\nor the one the ask is about); the town-wide ones listed apart.",
+          "properties": {
+            "type": {
+              "const": "asks",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The state of the streets (DEC-114 §3): each neighbourhood by its\nupkeep condition against where faults open, with its faults.",
+          "properties": {
+            "type": {
+              "const": "upkeep",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
         }
       ]
     },

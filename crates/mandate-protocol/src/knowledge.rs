@@ -240,6 +240,19 @@ impl<'a> Gate<'a> {
         (Level::Unknown, "none", None)
     }
 
+    /// What the player knows of a bill's felt gain in one neighbourhood
+    /// (DEC-111 §4, "Areas"), given what they know of the bill's sizes
+    /// ([`Gate::bill_impact`]): as sure as the worse of that and the
+    /// neighbourhood's worries. `unknown` (not placed) while they have not
+    /// heard what people there think; `heard` (a direction, no size) until
+    /// they have canvassed it (`known`) and have the papers or the note.
+    pub fn bill_area(&self, bill: Level, hood: NeighborhoodId) -> Level {
+        match self.hood_concerns(hood) {
+            Level::Unknown => Level::Unknown,
+            h => h.min(bill).max(Level::Heard),
+        }
+    }
+
     /// The ledger's latest reading of a subject, if the player has one.
     pub fn reading(&self, s: &Subject) -> Option<&'a Reading> {
         self.st()

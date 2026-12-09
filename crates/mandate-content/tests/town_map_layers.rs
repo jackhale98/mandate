@@ -52,6 +52,8 @@ fn base_layers_load_in_order() {
             "town_map_layer.people",
             "town_map_layer.worries",
             "town_map_layer.bill_impact",
+            "town_map_layer.asks",
+            "town_map_layer.upkeep",
         ]
     );
     for l in &b.town_map_layers {
@@ -69,6 +71,16 @@ fn base_layers_load_in_order() {
     assert_eq!(i.kind, TownLayerKind::Shaded);
     assert_eq!(i.scale, TownLayerScale::Diverging);
     assert_eq!(i.source.param(), Some(TownLayerParam::Bill));
+    // Asks and upkeep: one choice each, shaded light to dark.
+    for (l, source) in b.town_map_layers[4..]
+        .iter()
+        .zip([TownLayerSource::Asks {}, TownLayerSource::Upkeep {}])
+    {
+        assert_eq!(l.source, source);
+        assert_eq!(l.kind, TownLayerKind::Shaded);
+        assert_eq!(l.scale, TownLayerScale::Sequential);
+        assert_eq!(l.source.param(), None);
+    }
 }
 
 #[test]

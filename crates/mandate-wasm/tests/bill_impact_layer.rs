@@ -7,7 +7,12 @@
 //!   law or a bill elsewhere is not;
 //! - every neighbourhood has the class of its own felt gain (the same pure
 //!   function the vote reads), loss to gain about `legislature.gain_band`;
-//! - the legend counts every neighbourhood once and none is unknown;
+//! - the legend counts every neighbourhood once and none is unknown, for a
+//!   player who knows everything (the lab switch);
+//! - as far as the player knows it (`IMPACT_ESTIMATE.md` §4, "Areas"): a
+//!   neighbourhood whose worries they have not heard of is not placed, one
+//!   not canvassed shows only which way, and a size needs the canvass and
+//!   the papers (or the statistician's note);
 //! - the query writes nothing.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
@@ -18,8 +23,17 @@ use mandate_testkit::{self as kit, no_arcs, world};
 
 const SEEDS: [u64; 3] = [31, 7, 2026];
 
-/// A world with the player's own housing bill tabled at home, and its id.
+/// A world with the player's own housing bill tabled at home, and its id;
+/// the player knows everything (the lab switch), so every neighbourhood is
+/// shown at its size.
 fn with_bill(seed: u64) -> (mandate_sim::Engine, u32) {
+    let (mut e, bill) = with_bill_as_played(seed);
+    e.set_lab_omniscient(true);
+    (e, bill)
+}
+
+/// The same, with the player knowing what they have learned.
+fn with_bill_as_played(seed: u64) -> (mandate_sim::Engine, u32) {
     let mut e = world(&no_arcs(), seed);
     let bill = e
         .apply(e.route(PlayerCommand::DraftPolicy {
@@ -179,4 +193,124 @@ fn a_law_is_no_choice_and_the_query_writes_nothing() {
     let v = town_map_layers_view(&e).unwrap();
     let (options, _) = bill_layer(&v);
     assert!(options.iter().all(|o| o.id != bill.to_string()));
+}
+
+/// The per-area gate (`Gate::bill_area`): with the ledger holding one
+/// neighbourhood's worries canvassed (`known`), one heard of and the rest
+/// nothing, the first shows its size if the player has the papers (else only
+/// which way), the second only which way, and the rest are not placed. The
+/// direction is never wrong: a direction-only cell is its full class with
+/// "a lot" folded in.
+#[test]
+fn a_neighbourhood_is_shown_as_far_as_the_player_knows_it() {
+    use mandate_sim::player::knowledge::{Level, Source, Subject};
+    let impact_keys = [
+        "town-map-impact-loses-much",
+        "town-map-impact-loses",
+        "town-map-impact-even",
+        "town-map-impact-gains",
+        "town-map-impact-gains-much",
+    ];
+    let direction_keys = [
+        "town-map-impact-loses-some",
+        "town-map-impact-even",
+        "town-map-impact-gains-some",
+    ];
+    for seed in SEEDS {
+        let (mut e, bill) = with_bill_as_played(seed);
+        let hoods: Vec<u32> = town_map_layers_view(&e)
+            .unwrap()
+            .hoods
+            .iter()
+            .map(|h| h.id)
+            .collect();
+        assert!(hoods.len() >= 3, "seed {seed}");
+        e.setup(|st| {
+            let on = st.calendar.date;
+            let k = &mut st.player.as_mut().unwrap().knowledge;
+            k.lab_omniscient = false;
+            k.entries
+                .retain(|s, _| !matches!(s, Subject::HoodConcerns { .. }));
+            let h = |i: usize| mandate_sim::world::NeighborhoodId(hoods[i]);
+            k.learn(
+                Subject::HoodConcerns { hood: h(0) },
+                Level::Known,
+                on,
+                Source::Lab,
+            );
+            k.learn(
+                Subject::HoodConcerns { hood: h(1) },
+                Level::Heard,
+                on,
+                Source::Lab,
+            );
+        });
+        let st = e.state();
+        let c = e.content_arc();
+        let inst = st.policy.get(PolicyInstanceId(bill)).unwrap();
+        let (sizes, ..) = Gate::of(&e).bill_impact(inst);
+        let r = mandate_sim::scheduler::Reads::of_state(st, &c);
+        let focus = impact::estimate_for(&r, &st.policy, inst).unwrap().focus;
+        let gains = district::gains_of(st, &c, inst).unwrap();
+        let band = c.legislature.gain_band;
+        let hash = e.state_hash();
+        let v = town_map_layers_view(&e).unwrap();
+        assert_eq!(e.state_hash(), hash, "a query writes nothing");
+        let l = v.layers.iter().find(|l| l.source == "bill_impact").unwrap();
+        let TownLayerDataView::Shaded {
+            options, knowledge, ..
+        } = &l.data
+        else {
+            panic!("shaded")
+        };
+        // Each neighbourhood carries what the player knows of its worries (the lead to learn more).
+        assert_eq!(knowledge.len(), hoods.len());
+        assert_eq!(knowledge[0].level, KnowledgeLevelDto::Known);
+        assert_eq!(knowledge[1].level, KnowledgeLevelDto::Heard);
+        let o = options.iter().find(|o| o.id == bill.to_string()).unwrap();
+        assert_eq!(
+            o.unknown as usize,
+            hoods.len() - 2,
+            "seed {seed}: only what is heard of is placed"
+        );
+        for (i, cell) in o.cells.iter().enumerate() {
+            let g = gains.over(&[hoods[i] as usize], focus);
+            let full = if g.gain.abs() < band {
+                2
+            } else if g.gain.abs() < 2.0 * band {
+                if g.gain < 0.0 { 1 } else { 3 }
+            } else if g.gain < 0.0 {
+                0
+            } else {
+                4
+            };
+            match i {
+                0 if sizes >= Level::Known => {
+                    assert_eq!(
+                        cell.class,
+                        Some(full as u8),
+                        "seed {seed}: canvassed, with the papers"
+                    );
+                    assert_eq!(cell.label_key.as_deref(), Some(impact_keys[full]));
+                }
+                0 | 1 => {
+                    let d = full.clamp(1, 3);
+                    assert_eq!(
+                        cell.class,
+                        Some(d as u8),
+                        "seed {seed}, hood {i}: which way only"
+                    );
+                    assert_eq!(cell.label_key.as_deref(), Some(direction_keys[d - 1]));
+                }
+                _ => {
+                    assert_eq!(
+                        cell.class, None,
+                        "seed {seed}, hood {i}: not heard of, not placed"
+                    );
+                    assert_eq!(cell.label_key, None);
+                    assert_eq!(cell.detail_key, None, "nothing about a place not known");
+                }
+            }
+        }
+    }
 }
