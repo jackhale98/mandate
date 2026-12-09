@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { showPlaces } from "./pocket";
+import { quickMode, showPlaces } from "./pocket";
 
 // Doors (DEC-114 §2, task B3): a street's houses have doors to knock at, and
 // the same doors are rows in its panel (quick mode, DEC-051). Four doors by
@@ -89,6 +89,8 @@ test("four doors by walking: a house's door opens the doorstep, the fourth finis
 test("four doors by the list: the street's rows knock the same doorsteps", async ({ page }, info) => {
   test.setTimeout(120_000);
   await phone(page, info);
+  // The rows from a list are quick mode's (DEC-088, amended 2026-12-09); the default mode reaches them by the street's List.
+  await quickMode(page);
   await start(page);
   // The streets the player stands on, from the Places tab (quick mode: no walking).
   const pocket = await showPlaces(page);

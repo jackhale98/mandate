@@ -665,6 +665,10 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .town-where-place { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 .town-top-chip { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
 .town-top .town-street-status { position: static; transform: none; pointer-events: none; }
+/* On a neighbourhood's streets, "List" (DEC-051, DEC-088 amended): their panel in place, as a room's List. */
+.town-street-bar { position: absolute; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 2; display: flex; justify-content: center; pointer-events: none; }
+.town-street-bar .btn { pointer-events: auto; min-height: 44px; min-width: 44px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+@media (min-width: 900px) { .with-panel .town-street-bar { left: 412px; } }
 /* The town map overlay: a full-screen dialog over the street and the bar. */
 .town-map-overlay { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; background: var(--bg); animation: fade-in 160ms ease-out; }
 .town-map-overlay-head {

@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { playTo, startRun } from "./midrun";
-import { openPocket } from "./pocket";
+import { openPocket, quickMode } from "./pocket";
 import { useWideFont } from "./wide-font";
 
 // The debate's screen (DEC-112; EXCHANGE_SCENES §7, task X2): a scene of an
@@ -75,6 +75,10 @@ async function toDebate(page: Page) {
 }
 
 type Change = { group: string; lo: number; hi: number; lo_steps: number; hi_steps: number; exact: boolean };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("a debate from Today, in quick mode, by keyboard alone in twelve activations or fewer", async ({ page }) => {
   test.setTimeout(300_000);

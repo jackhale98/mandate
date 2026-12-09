@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { playTo, startRun } from "./midrun";
 import { seedFor } from "./seeds";
-import { openPocket, openRow, pocketMenu } from "./pocket";
+import { openPocket, openRow, pocketMenu, quickMode } from "./pocket";
 
 // The arc sheet (STAGED_ARCS A3; DEC-113 §3.9): every kind of beat the player
 // takes (a visit, a talk, an ask, a decision) is taken from the arc's sheet
@@ -26,6 +26,10 @@ async function arcSheet(page: Page) {
   await expect(sheet).not.toContainText("⟦");
   return sheet;
 }
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("every beat kind is taken from the arc's sheet, without walking or the map", async ({ page }) => {
   test.setTimeout(240_000);

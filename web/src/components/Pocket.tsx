@@ -31,8 +31,6 @@ import { AskRow } from "./asks/Asks";
 import { WorksNews } from "./works/WorksNews";
 import { BillRow } from "./notebook/Bills";
 import { Fold, Row, RowList, Section, When, shortDate, useFold } from "./notebook/rows";
-import { useScene } from "./exchange/sceneStore";
-import { enterable } from "../interior/recipes";
 import { useSettings } from "../state/settings";
 
 const TRACKS = ["record", "viability", "standing", "health", "legal_jeopardy", "threat"] as const;
@@ -178,7 +176,7 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
   if (t.type === "scene") {
     const { arc: run, beat } = t;
     const sub = [tr.t("ui-need-scene"), n.days_left !== null ? tr.t("ui-days-left", { n: n.days_left }) : null].filter(Boolean).join(" · ");
-    const open = () => void useScene.getState().openScene(run, beat);
+    const open = () => void useGame.getState().goToScene(run, beat);
     return (
       <Row
         mark={NEED_MARK.scene}
@@ -321,7 +319,7 @@ function CalendarRow({ e }: { e: CalendarEventView }) {
   const line = tr.t("ui-cal-row", { part: e.part_key ? tr.t(e.part_key) : "", place: where });
   const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : e.now ? tr.t("ui-cal-here-now") : null;
   const sub = [line, state].filter(Boolean).join(" · ");
-  const go = () => void goInto(e.place.location, enterable);
+  const go = () => void goInto(e.place.location);
   return (
     <Row
       mark={CAL_MARK}

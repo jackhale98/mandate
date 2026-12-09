@@ -3,15 +3,14 @@
 // places that matter now come first, with the engine's reasons and in its
 // order (`SpotView.now`, `rank`); then each neighbourhood is a row with its
 // kind, ward and worry, opening to its places (the one the player is in is
-// open). Choosing a place goes there as on foot: a place with a room is walked
-// to in the street and entered on arrival (M6 note 6, `goInto`); others, and
-// every place in quick mode, open their panel (`visit`). This is quick mode's
-// home.
+// open). Choosing a place goes there as on foot (`goInto`, the store's
+// `visit`): the brisk walk in the street, then into its room, or its panel
+// for a place with none (M6 note 6; DEC-088 amended 2026-12-09); every place
+// in quick mode opens its panel at once. This is quick mode's home.
 import type { SpotView } from "../engine/protocol/SpotView";
 import type { TownHoodView } from "../engine/protocol/TownHoodView";
 import { hoodLabel, placeIcon, placeName } from "../places/labels";
 import { useGame } from "../state/gameStore";
-import { enterable } from "../interior/recipes";
 import { districtLabel } from "./posts";
 import { Fold, Row, RowList, Section, ShowMore, useShowMore } from "./notebook/rows";
 import { reasonText } from "./notebook/People";
@@ -45,7 +44,7 @@ export function Spot({ s, oneLine = false }: { s: SpotView; oneLine?: boolean })
           tabIndex={-1}
           aria-current={s.here ? "location" : undefined}
           disabled={busy}
-          onClick={() => void goInto(s.location.location, enterable)}
+          onClick={() => void goInto(s.location.location)}
           data-testid={`spot-${s.location.kind_key}`}
         >
           <span className="rw-l1">

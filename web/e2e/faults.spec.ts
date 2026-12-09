@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openPocket, showPlaces } from "./pocket";
+import { openPocket, showPlaces, quickMode } from "./pocket";
 
 // Faults on the streets (DEC-114, task B2): a neighbourhood's streets list
 // what is wrong there and how it stands in the repair queue, with "Why?",
@@ -41,6 +41,10 @@ async function streetWithFaults(page: Page) {
   }
   return null;
 }
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("a neighbourhood's streets show their faults in words, with Why", async ({ page }, info) => {
   test.setTimeout(240_000);

@@ -145,13 +145,14 @@ function reasonText(tr: { event: (k: string, a: Record<string, string>) => strin
 /**
  * The whip count, member by member (in the legislature's chamber only, DEC-079): for, against,
  * undecided, and why as far as the player knows. Lobbying is a conversation (M6 note 29): each row
- * offers "Talk to them", which opens it on the bill without a walk (DEC-051).
+ * offers "Talk to them", which opens it on the bill: at once for a member here, or in quick mode (DEC-051);
+ * otherwise after walking to them (DEC-088, amended 2026-12-09: lobbying face to face).
  */
 export function ChamberWhip() {
   const tr = useGame((s) => s.tr);
   const o = useGame((s) => s.office);
   const busy = useGame((s) => s.busy);
-  const openTalk = useGame((s) => s.openTalk);
+  const goToPerson = useGame((s) => s.goToPerson);
   const pending = (o?.bills ?? []).filter((b) => b.status === "under_consideration");
   const [sel, setSel] = useState<number | null>(null);
   if (!o) return null;
@@ -159,7 +160,9 @@ export function ChamberWhip() {
   const body = legislature(o);
   const talk = (character: number, policy: number) => {
     useTalkFocus.getState().setBill(policy);
-    void openTalk({ type: "person", person: character });
+    // Face to face (DEC-088, amended 2026-12-09): a member here is talked to at once; one elsewhere is walked to
+    // first in the default mode, and the talk opens there on the bill. Quick mode lobbies from the list.
+    void goToPerson({ type: "person", person: character });
   };
 
   return (

@@ -146,9 +146,8 @@ function TownScreen({ town }: { town: TownPlacesView }) {
   const layout = useTownLayout(town);
   const mapOpen = useGame((s) => s.townMapOpen);
   const setMapOpen = useGame((s) => s.setTownMapOpen);
-  // A place to walk to: picked on the town map, or chosen in the Places tab (`goInto`).
-  const walk = useGame((s) => s.streetWalk);
-  const walkTo = useGame((s) => s.walkTo);
+  // A place picked on the town map: walked to and gone into (`visit`: brisk and skippable; quick mode: its panel).
+  const visit = useGame((s) => s.visit);
   return (
     <>
       <main id="town-main" className="town-screen" data-testid="town" aria-labelledby="town-heading">
@@ -157,7 +156,7 @@ function TownScreen({ town }: { town: TownPlacesView }) {
         </h1>
         {layout.status === "ready" ? (
           <Suspense fallback={<Pending label={tr.t("ui-town-street-loading")} />}>
-            <TownStreet town={town} map={layout.map} plan={layout.plan} walkTo={walk} />
+            <TownStreet town={town} map={layout.map} plan={layout.plan} />
           </Suspense>
         ) : layout.status === "loading" ? (
           <Pending label={tr.t("ui-town-planning")} />
@@ -174,7 +173,7 @@ function TownScreen({ town }: { town: TownPlacesView }) {
           layout={layout}
           onPick={(location) => {
             setMapOpen(false);
-            walkTo(location);
+            void visit(location);
           }}
         />
       )}

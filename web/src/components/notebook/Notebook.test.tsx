@@ -38,6 +38,7 @@ function setup(
   const leaveNotebook = vi.fn();
   const visit = vi.fn(() => Promise.resolve());
   const openTalk = vi.fn(() => Promise.resolve());
+  const goToPerson = vi.fn(() => Promise.resolve());
   const openCharacter = vi.fn(() => Promise.resolve());
   const openDecision = vi.fn(() => Promise.resolve());
   const pocket = {
@@ -60,6 +61,8 @@ function setup(
     leaveNotebook,
     visit,
     openTalk,
+    goToPerson,
+    quickMode: false,
     openCharacter,
     openDecision,
   });
@@ -75,6 +78,7 @@ function setup(
     leaveNotebook,
     visit,
     openTalk,
+    goToPerson,
     openCharacter,
     openDecision,
   };
@@ -133,7 +137,7 @@ describe("the Notebook", () => {
             i === last ? { ...r, note: nameOnly } : r,
           ),
         };
-    const { visit, openTalk, openCharacter } = setup({ people });
+    const { goToPerson, openCharacter } = setup({ people });
     const now = within(
       screen.getByTestId("notebook-people-now"),
     ).getAllByTestId("notebook-person");
@@ -189,14 +193,23 @@ describe("the Notebook", () => {
     expect(within(opened).getByTestId("notebook-standing").textContent).toBe(
       `${tr.t(`opinion-${awayRow.opinion_band}`)} · ${tr.t(`trust-${awayRow.trust_band}`)}`,
     );
+    // Go to them (DEC-088, amended 2026-12-09): walked to and talked to there; quick mode opens their place's panel.
     fireEvent.click(
       within(opened).getByRole("button", { name: `Go to them: ${awayRow.name}` }),
     );
-    expect(visit).toHaveBeenCalledWith(awayRow.go?.to?.location);
-    fireEvent.click(
-      within(opened).getByRole("button", { name: `Talk to ${awayRow.name}` }),
+    expect(goToPerson).toHaveBeenCalledWith(
+      { type: "person", person: awayRow.id },
+      { at: awayRow.go?.to?.location, quick: "place" },
     );
-    expect(openTalk).toHaveBeenCalledWith({
+    // Someone elsewhere is talked to face to face: no Talk from the list in the default mode; quick mode keeps it.
+    expect(
+      within(opened).queryByRole("button", { name: `Talk to ${awayRow.name}` }),
+    ).toBeNull();
+    act(() => useGame.setState({ quickMode: true }));
+    fireEvent.click(
+      within(at(away)).getByRole("button", { name: `Talk to ${awayRow.name}` }),
+    );
+    expect(goToPerson).toHaveBeenLastCalledWith({
       type: "person",
       person: awayRow.id,
     });

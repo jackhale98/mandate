@@ -234,8 +234,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
   const [quiet, setQuiet] = useState<string | null>(null);
   const setOpen = useGame((s) => s.setTownMapOpen);
   const openCharacter = useGame((s) => s.openCharacter);
-  const openTalk = useGame((s) => s.openTalk);
-  const visit = useGame((s) => s.visit);
+  const goToPerson = useGame((s) => s.goToPerson);
   // The layers, as the engine serves them: fetched when the map opens and after every command (the pocket is new then).
   const [layers, setLayers] = useState<TownMapLayersView | null>(null);
   // A layer asked for from elsewhere (a bill's "Show on map") opens with its choice made.
@@ -360,24 +359,12 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
     setOpen(false);
     void openCharacter(m.person.id);
   };
-  // Go to them: where the engine's talk view says they can be found now (auto-routed, DEC-079), walked in the street as a tapped place is.
+  // Go to them: where the engine's talk view says they can be found now (auto-routed, DEC-079), walked to in the
+  // street as a tapped place is, and the talk opens there (`goToPerson`; quick mode: their place's panel).
   const goTo = async (m: TownMarkerView) => {
     if (m.person.id === null) return;
-    const to = { type: "person" as const, person: m.person.id };
-    try {
-      const v = expectKind(await engine().request({ kind: "query", payload: { type: "talk", to, late_night: false } }), "talk");
-      const at = v.route?.to?.location;
-      if (at) {
-        const h = hotspotOf(scene.hotspots, at);
-        if (h) return onPick(h);
-        setOpen(false);
-        return void visit(at);
-      }
-    } catch {
-      // The talk panel says where they are, or why not.
-    }
     setOpen(false);
-    await openTalk(to);
+    await goToPerson({ type: "person", person: m.person.id }, { quick: "place" });
   };
 
   const label = [

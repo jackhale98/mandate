@@ -373,6 +373,8 @@ export function PlacePanel() {
   const close = useGame((s) => s.openPanel);
   const visit = useGame((s) => s.visit);
   const busy = useGame((s) => s.busy);
+  // Walking first (DEC-088, amended 2026-12-09): away from a place, the default mode offers going there, not its forms; quick mode keeps them.
+  const quick = useGame((s) => s.quickMode);
   const o = useGame((s) => s.office);
   const c = useGame((s) => s.campaign);
   const sheet = useRef<HTMLElement>(null);
@@ -386,6 +388,8 @@ export function PlacePanel() {
   const has = (s: string) => v?.services.includes(s) ?? false;
   const offers = (a: string) => v?.actions.some((x) => x.action === a) ?? false;
   const chamber = has("whip_exact");
+  // What is done here, offered: where the player is, or anywhere in quick mode.
+  const acts = (v?.here ?? false) || quick;
   // Lobbying is a conversation (M6 note 29): no form for it anywhere.
   const skip = new Set<string>();
   return (
@@ -426,9 +430,9 @@ export function PlacePanel() {
       {v && (
         <div className="sheet-body place-body">
           {!v.here ? (
-            <div className="note">
-              <p>{tr.t("ui-not-here")}</p>
-              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void visit(v.location.location)}>
+            <div className="note" data-testid="place-away">
+              <p>{tr.t(quick ? "ui-not-here" : "ui-place-go-first")}</p>
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void visit(v.location.location)} data-testid="place-go-here">
                 {tr.t("ui-go-here")}
               </button>
             </div>
@@ -442,15 +446,17 @@ export function PlacePanel() {
           {chamber && v.here && <ChamberWhip />}
           {chamber && !v.here && <p className="note">{tr.t("ui-whip-in-chamber")}</p>}
           {offers("amend") && v.here && <MyBills statuses={["under_consideration"]} testId="chamber-bills" />}
-          {offers("draft") && (
+          {/* Drafts are introduced on the floor (walking first: from the desk, "Introduce" walks here); the list has them too (DEC-051). */}
+          {offers("introduce") && !offers("draft") && v.here && <MyBills statuses={["draft"]} testId="chamber-drafts" />}
+          {offers("draft") && acts && (
             <>
               <MyBills statuses={["draft"]} testId="bills" />
               <DeskProposals />
               <Catalog />
             </>
           )}
-          {offers("file") && c && <Calendar c={c} />}
-          {offers("casework") && <CaseworkHere />}
+          {offers("file") && c && acts && <Calendar c={c} />}
+          {offers("casework") && acts && <CaseworkHere />}
           {v.plant && <PlantCard p={v.plant} />}
           {v.town_data && <TownData d={v.town_data} />}
           {has("town_data_detailed") && o && v.here && <TownOpinion o={o} />}
@@ -461,12 +467,12 @@ export function PlacePanel() {
           {v.newspaper && <Newspaper n={v.newspaper} />}
           {v.decisions_here.length > 0 && <WaitingHere v={v} />}
           {v.faults && <FaultsHere faults={v.faults} />}
-          {v.doors && <DoorsHere v={v.doors} />}
+          {v.doors && acts && <DoorsHere v={v.doors} />}
           {/* At the desk the office's list has them all; elsewhere, those about this place. */}
           {!offers("draft") && <ProposalsHere proposals={v.proposals_here} />}
           <People v={v} />
-          <Verbs v={v} />
-          <Actions v={v} skip={skip} />
+          {acts && <Verbs v={v} />}
+          {acts && <Actions v={v} skip={skip} />}
           {offers("rest") && <RecentActions />}
         </div>
       )}

@@ -54,14 +54,16 @@ export function stanceText(tr: Translator, p: PersonRowView): string {
   return `${stanceMark(p.stance.shape)} ${tr.t(`ui-stance-${p.stance.band}`)}`;
 }
 
-/** Go to them: where the engine says their day has them; nowhere to go, the talk panel says where they are or why not. */
+/**
+ * Go to them: where the engine says their day has them. The default mode walks there and the talk opens on arrival
+ * (DEC-088, amended 2026-12-09); quick mode opens their place's panel. Nowhere to go: the talk panel says where they
+ * are or why not.
+ */
 export function useGoToPerson() {
-  const visit = useGame((s) => s.visit);
-  const openTalk = useGame((s) => s.openTalk);
+  const goToPerson = useGame((s) => s.goToPerson);
   return (p: PersonRowView) => {
     const to = p.go?.to;
-    if (to && !p.go?.here) void visit(to.location);
-    else void openTalk({ type: "person", person: p.id });
+    void goToPerson({ type: "person", person: p.id }, { at: to && !p.go?.here ? to.location : null, quick: "place" });
   };
 }
 
@@ -110,6 +112,7 @@ function ReasonLink({ r }: { r: NowReasonView }) {
 function Opened({ p, item }: { p: PersonRowView; item: NotebookItem | null }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
+  const quick = useGame((s) => s.quickMode);
   const openCharacter = useGame((s) => s.openCharacter);
   const go = useGoToPerson();
   const name = personName(tr, p.name);
@@ -150,7 +153,8 @@ function Opened({ p, item }: { p: PersonRowView; item: NotebookItem | null }) {
         </p>
       )}
       <div className="rw-acts">
-        <TalkButton person={p.id} name={p.name} />
+        {/* Someone elsewhere is talked to face to face: "Go to them" walks there and opens the talk (quick mode keeps the talk from here). */}
+        {(p.here || quick) && <TalkButton person={p.id} name={p.name} />}
         {!p.here && (
           <button type="button" className="btn btn-sm" disabled={busy} aria-label={tr.t("ui-people-go-them", { name })} onClick={() => go(p)} data-testid="notebook-go-to">
             <span aria-hidden="true">📍 </span>

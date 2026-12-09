@@ -412,10 +412,17 @@ interior-hotspot-school_notices = The noticeboard
 interior-hotspot-heads_office = The head's office
 interior-hotspot-members_table = The members' table
 ui-interior-list = List
+ui-street-list = List
+ui-street-list-label = What you can do on { $place }
+ui-walk-to = Go to { $place }
+ui-walk-to-label = Go to { $place } and { $what } there
+ui-route-go = Done at { $place }: go there and do it there.
+ui-place-go-first = You are not here. Go here to do what is done here.
+ui-ask-go-to-sort = Go to { $place } to sort it out: { $ask } ({ $pct }% chance)
 ui-interior-events = On here today
 ui-quick-mode-off = Quick mode: off
 ui-quick-mode-on = Quick mode: on
-ui-quick-mode-hint = In quick mode, going to a place opens its panel instead of walking into the building.
+ui-quick-mode-hint = In quick mode, going to a place opens its panel instead of walking into the building, and actions are taken from the lists.
 
 ## Settings (M6): how this device shows the game. Kept on this device; never part of a game.
 ui-settings = Settings
