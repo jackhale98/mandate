@@ -33,7 +33,17 @@ test("vote, see the signer's lean, file for the executive office and see its rac
   // A colleague's bill to vote on: the policy families (F4) changed which
   // bills the council has on the first turn, so wait up to six turns for one.
   const vote = whip.getByTestId("your-vote");
-  for (let turn = 0; turn < 6 && (await vote.getByRole("button", { name: "Vote yes" }).count()) === 0; turn++) {
+  // Each turn, give the chamber's panel time to draw its vote before moving on: counting at once raced the
+  // office view on a loaded CI machine and walked past the turns that had a vote.
+  const canVote = async () => {
+    try {
+      await expect(vote.getByRole("button", { name: "Vote yes" })).toBeVisible({ timeout: 10_000 });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  for (let turn = 0; turn < 6 && !(await canVote()); turn++) {
     await panel.getByRole("button", { name: "Close" }).first().click();
     await page.getByRole("button", { name: "End turn" }).click();
     await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
