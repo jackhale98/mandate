@@ -9,6 +9,7 @@
 
 use mandate_content::ContentBundle;
 use mandate_content::layout as c;
+use mandate_core::CollectBTree;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use ts_rs::TS;
@@ -496,7 +497,7 @@ fn feature(f: &c::TerrainFeatureDef) -> TerrainFeatureView {
                 };
                 (k.clone(), v)
             })
-            .collect(),
+            .collect_map(),
         art: f.art.clone(),
     }
 }

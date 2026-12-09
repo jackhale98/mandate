@@ -821,7 +821,7 @@ pub fn town_geography_view(engine: &Engine, id: u32) -> Option<TownGeographyView
                 })
                 .map(|x| x.0)
                 .collect();
-            adjacent.sort_unstable();
+            adjacent.stable_sort();
             adjacent.dedup();
             Some(TownHoodGeoView {
                 id: n.id.0,

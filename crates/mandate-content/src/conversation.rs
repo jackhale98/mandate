@@ -380,7 +380,9 @@ fn heard_level() -> Level {
 
 /// A subject of the player's ledger, named from the conversation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum SubjectRef {
     /// The town's worries: `$concern_key` (the strongest; its noun phrase
     /// of talk, `$concern_talk_key`).
@@ -399,6 +401,7 @@ pub enum SubjectRef {
     /// Who supports the policy in a slot (`about`): `$policy_key`, `$support_key`.
     PolicySupport { of: String },
 }
+mandate_core::internally_tagged!(SubjectRef, "type");
 
 impl SubjectRef {
     pub fn key(&self) -> &'static str {
@@ -480,7 +483,9 @@ pub struct TalkLeadDef {
 
 /// Where a lead points.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum LeadToDef {
     /// The first place of this kind in the town.
     PlaceKind { kind: String },
@@ -493,16 +498,20 @@ pub enum LeadToDef {
     /// person expected to know it best. No such person: no lead.
     WhoKnows,
 }
+mandate_core::internally_tagged!(LeadToDef, "type");
 
 /// A change to the relationship a line makes (the speaker toward the player).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum TalkEffectDef {
     /// Opinion change, scaled by the speaker's personality.
     Opinion { delta: f64 },
     /// A memory of the player (a memory kind).
     Remember { kind: String },
 }
+mandate_core::internally_tagged!(TalkEffectDef, "type");
 
 // --- Voices ------------------------------------------------------------------------
 

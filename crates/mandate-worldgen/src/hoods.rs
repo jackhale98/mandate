@@ -1,6 +1,7 @@
 //! Neighbourhoods within municipalities, with adjacency (worldgen step 10).
 
 use mandate_core::SimRng;
+use mandate_core::StableSort;
 use mandate_core::math::{pow, sqrt};
 use mandate_sim::world::{NeighborhoodKind, SettlementClass};
 
@@ -100,7 +101,7 @@ pub fn local_adjacency(n: usize) -> Vec<Vec<usize>> {
         }
     }
     for v in &mut adj {
-        v.sort_unstable();
+        v.stable_sort();
         v.dedup();
     }
     adj

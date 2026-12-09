@@ -196,7 +196,8 @@ impl MemoryKind {
 
 /// What a memory or favour is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Subject {
     /// A policy instance (a bill or a law).
     Policy { id: u32 },
@@ -205,6 +206,7 @@ pub enum Subject {
     /// A decision the player took (`narrative::DecisionId`).
     Decision { id: u32 },
 }
+mandate_core::internally_tagged!(Subject, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Memory {
@@ -1396,7 +1398,7 @@ pub fn seed_named(
         slots.push(((1u64 << 32) | h.id.0 as u64, h.id.0, None, "streets"));
     }
     let mut rounds: Vec<u8> = content.occupations.iter().map(|o| o.round).collect();
-    rounds.sort_unstable();
+    rounds.stable_sort();
     rounds.dedup();
     let slots: Vec<(u8, Slot<'_>)> = rounds
         .iter()

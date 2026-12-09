@@ -168,7 +168,8 @@ pub(crate) const KEY_SPONSORED_LAW: u64 = 0xD1E6;
 
 /// A live actor cast in a role.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Actor {
     Person {
         id: CharacterId,
@@ -181,6 +182,7 @@ pub enum Actor {
         id: u32,
     },
 }
+mandate_core::internally_tagged!(Actor, "type");
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CastEntry {
@@ -260,7 +262,8 @@ pub enum Weight {
 
 /// Why a situation came up: the live facts it was grounded in.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Reason {
     Crisis {
         kind: ContentKey,
@@ -289,10 +292,12 @@ pub enum Reason {
     },
     Opportunity,
 }
+mandate_core::internally_tagged!(Reason, "type");
 
 /// What one effect of an answered decision did (facts for the aftermath).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Applied {
     Opinion {
         person: CharacterId,
@@ -373,6 +378,7 @@ pub enum Applied {
         n: u32,
     },
 }
+mandate_core::internally_tagged!(Applied, "type");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -524,7 +530,8 @@ impl Chapter {
 
 /// What a fact is about (the facts log; DEC-034's media layer will read it).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum FactKind {
     ChapterBegan {
         index: u32,
@@ -568,6 +575,7 @@ pub enum FactKind {
         event: crate::events::EventId,
     },
 }
+mandate_core::internally_tagged!(FactKind, "type");
 
 /// One entry of the facts log. `spotlit` facts were presented to the player
 /// (and count against the chapter's budgets when minor).
@@ -631,13 +639,15 @@ pub struct HiddenFact {
 
 /// What a raised decision answers (DEC-034, DEC-006).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum About {
     /// A story about the player (`media::Scandal` id).
     Scandal { id: u32 },
     /// An investigation of the player (`justice::Case` id).
     Case { id: u32 },
 }
+mandate_core::internally_tagged!(About, "type");
 
 /// The director's requests on exogenous chance (DEC-033 B). Owning systems
 /// accept and clamp them.

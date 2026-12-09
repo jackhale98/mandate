@@ -9,6 +9,7 @@ pub mod money;
 pub mod rng;
 pub mod serde_util;
 pub mod sort;
+pub mod tagged;
 pub mod time;
 
 pub use collect::CollectBTree;

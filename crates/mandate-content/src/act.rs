@@ -173,7 +173,9 @@ pub enum WeightKey {
 /// What stops a time skip (DEC-012 interrupts). Interrupts fire on a
 /// change during the skip: what was already so when it began does not.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum InterruptWhen {
     /// A track crosses `threshold`: rises to it or above, or with `below`
     /// falls to it or under.
@@ -227,6 +229,7 @@ pub enum InterruptWhen {
     /// The run's status changes (prison, release, the end of the career).
     Status,
 }
+mandate_core::internally_tagged!(InterruptWhen, "type");
 
 /// Which stages of an arc stop a skip.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -419,7 +422,9 @@ pub enum PlayerEventKey {
 /// When an act ends (DEC-006; DEC-098 note). Posts are read through the
 /// constitution: its acts, its powers, its terms.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum EndingWhen {
     /// The player holds a post of a later act of the career ladder.
     HoldsLaterAct,
@@ -443,6 +448,7 @@ pub enum EndingWhen {
     /// Any of these.
     Any { any: Vec<EndingWhen> },
 }
+mandate_core::internally_tagged!(EndingWhen, "type");
 
 /// A fact an epilogue reports, computed by the engine.
 #[derive(

@@ -17,7 +17,8 @@ use serde::{Deserialize, Serialize};
 
 /// What one Legacy entry records.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum LegacyKind {
     /// The player took up a post (a seat or an office of the constitution).
     PostTaken {
@@ -108,6 +109,7 @@ pub enum LegacyKind {
         race: Option<Post>,
     },
 }
+mandate_core::internally_tagged!(LegacyKind, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LegacyEntry {

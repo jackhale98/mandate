@@ -39,12 +39,14 @@ pub const MAX_MATCHES: usize = 64;
 
 /// What a role is bound to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Bound {
     Person { id: CharacterId },
     Town { at: Jurisdiction },
     Bill { id: u32 },
 }
+mandate_core::internally_tagged!(Bound, "type");
 
 /// One way a pattern matched.
 #[derive(Clone, Debug, PartialEq, Eq)]

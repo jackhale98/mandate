@@ -307,7 +307,9 @@ pub struct ArcRoleDef {
 
 /// How a role binds to something real, relative to the arc's jurisdiction.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum ArcCast {
     /// A named person there with one of these occupations (in list order,
     /// then the most influential); with `near`, one who lives in that area
@@ -409,6 +411,7 @@ pub enum ArcCast {
         wing: WingRel,
     },
 }
+mandate_core::internally_tagged!(ArcCast, "type");
 
 fn is_any_wing(w: &WingRel) -> bool {
     *w == WingRel::Any
@@ -666,7 +669,9 @@ pub enum DisplacedOf {
 /// One effect of an arc: a request to the system that owns what changes
 /// (OVERVIEW §4.3), or a change to the run's own heat.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum ArcEffect {
     /// The role's opinion of the player (or, with `toward`, of the person
     /// cast in that role), remembered as `memory` if given.
@@ -852,6 +857,7 @@ pub enum ArcEffect {
     /// `Effect::HeatCare`; nothing when no spell is forecast or on).
     Cooling { share: f64 },
 }
+mandate_core::internally_tagged!(ArcEffect, "type");
 
 impl ArcEffect {
     /// The roles it names, with the kind of thing each must be.
@@ -1086,7 +1092,9 @@ pub struct ArcReplyDef {
 /// The beat kinds: seven riding on a system that exists, and the exchange
 /// (DEC-112), a played scene.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum BeatKind {
     /// A dilemma with the arc's cast (roles of the same ids). `on`: what
     /// each option does to the run; a default at the deadline counts.
@@ -1129,6 +1137,7 @@ pub enum BeatKind {
     /// they have earned, before an audience bound from live state.
     Exchange(Box<crate::exchange::ArcExchangeDef>),
 }
+mandate_core::internally_tagged!(BeatKind, "type");
 
 impl BeatKind {
     pub fn key(&self) -> &'static str {

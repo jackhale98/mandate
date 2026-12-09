@@ -6,6 +6,7 @@
 
 use crate::DateView;
 use mandate_content::act::{DirectiveLever, SkipTargetKind};
+use mandate_core::CollectBTree;
 use mandate_sim::Engine;
 use mandate_sim::events::EventId;
 use mandate_sim::legacy::{LegacyKind, LegacyRecord};
@@ -883,7 +884,7 @@ pub(crate) fn ending_view(engine: &Engine, rec: &LegacyRecord) -> Option<EndingV
             .facts
             .iter()
             .map(|(k, v)| (k.clone(), v.to_string()))
-            .collect(),
+            .collect_map(),
     })
 }
 

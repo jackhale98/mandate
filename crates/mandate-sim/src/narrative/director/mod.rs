@@ -53,6 +53,7 @@ pub use candidates::*;
 pub use cycle::*;
 pub use fairness::*;
 pub use lab::*;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 pub use opening::*;
 use spotlight::*;
@@ -188,7 +189,7 @@ pub(crate) fn recent(n: &NarrativeState, r: &Reads<'_>) -> Vec<CharacterId> {
                 _ => None,
             }),
     );
-    out.sort();
+    out.stable_sort();
     out.dedup();
     out
 }

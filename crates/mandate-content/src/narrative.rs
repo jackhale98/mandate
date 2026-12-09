@@ -281,7 +281,9 @@ pub enum BillSponsor {
 
 /// How a role is cast from live actors in the player's town.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum Cast {
     /// The town's power broker (DEC-077 §1).
     Broker,
@@ -341,6 +343,7 @@ pub enum Cast {
     /// someone to lean on, or to blame.
     Ally,
 }
+mandate_core::internally_tagged!(Cast, "type");
 
 /// A pressure track, record, or Mandate (DEC-006, DEC-011, DEC-076).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -368,7 +371,9 @@ pub const OFFICE_NONE: &str = "none";
 /// `teaches` (which have no roles: there, the neighbourhood is where the
 /// line is heard).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum SubjectDef {
     /// The player's town's worries.
     TownConcerns,
@@ -407,6 +412,7 @@ pub enum SubjectDef {
         kinds: Vec<String>,
     },
 }
+mandate_core::internally_tagged!(SubjectDef, "type");
 
 impl SubjectDef {
     /// The role a subject names, if any.
@@ -493,7 +499,9 @@ pub enum VoteChoice {
 /// One real engine effect of choosing an option (DEC-073: costs and benefits
 /// are simulated, not narrated).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum EffectDef {
     /// The role's opinion of the player changes (scaled by their personality,
     /// as every opinion change is), remembered as `memory` if given.
@@ -634,6 +642,7 @@ pub enum EffectDef {
         months: u16,
     },
 }
+mandate_core::internally_tagged!(EffectDef, "type");
 
 /// A rider a decision can attach to a bill.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -875,7 +884,9 @@ pub struct GoalHolder {
 
 /// How a goal drives the NPC AI (DEC-030 utility AI; the same rules as the player).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum GoalDrive {
     /// No AI change: the goal only surfaces as a request.
     None,
@@ -888,6 +899,7 @@ pub enum GoalDrive {
     /// agenda bonus, like `npc.crisis_agenda`).
     Champion { bonus: f64 },
 }
+mandate_core::internally_tagged!(GoalDrive, "type");
 
 /// An NPC goal template (DEC-032): emerges from circumstances plus personality.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -921,7 +933,9 @@ pub struct GoalDef {
 
 /// Where a scene happens.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum ScenePlace {
     /// Where the person in `role` works, else a place of the `fallback` kind.
     Workplace { role: String, fallback: String },
@@ -929,6 +943,7 @@ pub enum ScenePlace {
     /// neighbourhood or the player's home neighbourhood).
     Kind { kind: String },
 }
+mandate_core::internally_tagged!(ScenePlace, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]

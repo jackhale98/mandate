@@ -210,7 +210,8 @@ impl Ask {
 
 /// Who asks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Asker {
     Person {
         id: CharacterId,
@@ -231,9 +232,11 @@ pub enum Asker {
         at: Jurisdiction,
     },
 }
+mandate_core::internally_tagged!(Asker, "type");
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum AskStatus {
     Offered,
     Accepted {
@@ -257,6 +260,7 @@ pub enum AskStatus {
         reason: ContentKey,
     },
 }
+mandate_core::internally_tagged!(AskStatus, "type");
 
 impl AskStatus {
     /// `offered`, `accepted`, `kept`, `broken`, `declined`, `void`.
@@ -304,7 +308,8 @@ impl History {
 
 /// What a statement must be about.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum StatementNeed {
     /// The live crisis (of this kind).
     Crisis {
@@ -318,11 +323,13 @@ pub enum StatementNeed {
     },
     Any,
 }
+mandate_core::internally_tagged!(StatementNeed, "type");
 
 /// What keeps an ask (ENGAGEMENT §3.6): one of the player's deeds, or a
 /// state test.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Need {
     Vote {
         policy: u32,
@@ -373,6 +380,7 @@ pub enum Need {
         person: CharacterId,
     },
 }
+mandate_core::internally_tagged!(Need, "type");
 
 impl Need {
     /// Kept by not acting: only the deadline keeps it.
@@ -405,13 +413,15 @@ impl Need {
 
 /// What a press statement was about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum StatementAbout {
     /// A bill or law.
     Bill { policy: u32 },
     /// No bill: the town's affairs (its crisis, its worries).
     General,
 }
+mandate_core::internally_tagged!(StatementAbout, "type");
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DeedRecord {
@@ -422,7 +432,8 @@ pub struct DeedRecord {
 /// What the player did (`EventKind::PlayerDeed`): appended by command
 /// handlers to the event log, copied into the deed log by the asks system.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Deed {
     Vote {
         policy: u32,
@@ -458,6 +469,7 @@ pub enum Deed {
         politician: u32,
     },
 }
+mandate_core::internally_tagged!(Deed, "type");
 
 impl Deed {
     /// The player's act a deed is (the causal spine's root for it).

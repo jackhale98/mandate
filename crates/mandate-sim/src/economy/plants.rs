@@ -83,7 +83,8 @@ pub struct PlantName {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum PlantStatus {
     Running,
     ShortTime {
@@ -100,6 +101,7 @@ pub enum PlantStatus {
         factor: Factor,
     },
 }
+mandate_core::internally_tagged!(PlantStatus, "type");
 
 impl PlantStatus {
     /// Snake-case key: the Fluent suffix (`plant-status-<key>`).

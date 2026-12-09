@@ -70,7 +70,8 @@ impl Stage {
 /// A sentence (DEC-006): survivable (a fine, removal, a short sentence) or
 /// career-ending (a long sentence, a disqualification).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Sentence {
     Fine {
         amount: f64,
@@ -87,6 +88,7 @@ pub enum Sentence {
         years: u8,
     },
 }
+mandate_core::internally_tagged!(Sentence, "type");
 
 impl Sentence {
     pub fn key(&self) -> &'static str {

@@ -126,12 +126,15 @@ pub struct DoorView {
 /// Wire form of `actions::DoorChoice`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum DoorChoiceDto {
     Listen,
     Case { issue: String },
     Ask,
 }
+mandate_core::internally_tagged!(DoorChoiceDto, "type");
 
 impl DoorChoiceDto {
     pub fn to_sim(&self) -> mandate_sim::actions::DoorChoice {

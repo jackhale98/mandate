@@ -14,7 +14,7 @@ use crate::places::{RouteView, location_view};
 use crate::views::DateView;
 use mandate_content::{EffectDef, Scope};
 use mandate_core::SimDate;
-use mandate_core::StableSort;
+use mandate_core::{CollectBTree, StableSort};
 use mandate_sim::Engine;
 use mandate_sim::asks::{Ask, AskId, AskStatus, Asker, History, Need};
 use mandate_sim::narrative::{Actor, CastEntry};
@@ -28,7 +28,9 @@ use ts_rs::TS;
 /// Who asks.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum AskerView {
     Person {
         person: PersonRefView,
@@ -55,6 +57,7 @@ pub enum AskerView {
         at: crate::post::JurisdictionDto,
     },
 }
+mandate_core::internally_tagged!(AskerView, "type");
 
 /// How far along a need is ("2 of 3 neighbourhoods").
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -281,7 +284,10 @@ fn signed(v: f64) -> String {
 fn line(key: &str, args: Vec<(&str, String)>, tone: &str) -> EffectLineView {
     EffectLineView {
         key: key.into(),
-        args: args.into_iter().map(|(k, v)| (k.to_string(), v)).collect(),
+        args: args
+            .into_iter()
+            .map(|(k, v)| (k.to_string(), v))
+            .collect_map(),
         tone: tone.into(),
     }
 }

@@ -6,7 +6,7 @@ use crate::characters::{MemoryView, PersonRefView, person_ref};
 use crate::places::{LocationView, location_view};
 use crate::views::{DateView, EventView};
 use mandate_content::{ContentBundle, DilemmaCategory, EffectDef, Scope, VoteChoice};
-use mandate_core::StableSort;
+use mandate_core::{CollectBTree, StableSort};
 use mandate_sim::Engine;
 use mandate_sim::characters::{self, MemoryKind};
 use mandate_sim::narrative::{
@@ -447,7 +447,10 @@ fn who_key(scope: &str, classes: &[u8]) -> String {
 fn line(key: &str, args: Vec<(&str, String)>, tone: &str) -> EffectLineView {
     EffectLineView {
         key: key.into(),
-        args: args.into_iter().map(|(k, v)| (k.to_string(), v)).collect(),
+        args: args
+            .into_iter()
+            .map(|(k, v)| (k.to_string(), v))
+            .collect_map(),
         tone: tone.into(),
     }
 }

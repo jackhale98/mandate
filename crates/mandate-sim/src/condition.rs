@@ -2113,7 +2113,7 @@ pub fn party_secrets<'a>(
         };
         found.push((is_out, when, h.id, p, h));
     }
-    found.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+    found.stable_sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
     found.into_iter().map(|x| (x.3, x.4)).collect()
 }
 

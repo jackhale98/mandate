@@ -40,7 +40,8 @@ pub use powers::*;
 pub use publicity::*;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Action {
     /// Persuade a council member on a bill (at their office or the diner).
     Lobby {
@@ -104,6 +105,7 @@ pub enum Action {
         ask: u32,
     },
 }
+mandate_core::internally_tagged!(Action, "type");
 
 impl Action {
     /// The action-cost and place key.
@@ -127,7 +129,8 @@ impl Action {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum PlayerCommand {
     /// Declare how the player will vote on (or, as mayor, act on) a bill.
     /// Public and final: party, ward, and colleagues react now (no slot).
@@ -233,6 +236,7 @@ pub enum PlayerCommand {
         act: crate::arcs::exchange::ExchangeAct,
     },
 }
+mandate_core::internally_tagged!(PlayerCommand, "type");
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ActionResult {

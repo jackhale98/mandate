@@ -3,7 +3,8 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Command {
     /// End the current turn; the calendar advances by the phase's turn length.
     EndTurn,
@@ -45,6 +46,7 @@ pub enum Command {
         months: u16,
     },
 }
+mandate_core::internally_tagged!(Command, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandOutcome {

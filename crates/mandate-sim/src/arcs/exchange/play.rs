@@ -38,7 +38,8 @@ use serde::{Deserialize, Serialize};
 
 /// What the player does with a scene.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum ExchangeAct {
     /// Turn up: at the scene's place, for the scene's time.
     Begin,
@@ -47,6 +48,7 @@ pub enum ExchangeAct {
     /// Walk out: the rounds left are forfeited.
     Leave,
 }
+mandate_core::internally_tagged!(ExchangeAct, "type");
 
 fn bad(msg: &str) -> EngineError {
     EngineError::InvalidCommand(msg.into())

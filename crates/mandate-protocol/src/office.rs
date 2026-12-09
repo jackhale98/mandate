@@ -286,12 +286,15 @@ pub struct VoteView {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum ClauseDto {
     Earmark { ward: u32 },
     Sunset { years: u32 },
     Pilot { neighborhood: u32 },
 }
+mandate_core::internally_tagged!(ClauseDto, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]

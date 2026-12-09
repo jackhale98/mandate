@@ -19,6 +19,7 @@ use super::*;
 use crate::arcs::{ArcId, ArcRun, ArcsState};
 use crate::spine::{Cause, Process};
 use mandate_content::arcs::{ArcDef, ArcRank, Standing};
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// Draw salt of the lead's pick (`KEY_PICK`).
@@ -199,7 +200,7 @@ pub(crate) fn lead(n: &mut NarrativeState, v: &View<'_>, out: &mut Outs<'_>, b: 
     {
         return;
     }
-    cands.sort_by_key(|c| c.0.id);
+    cands.stable_sort_by_key(|c| c.0.id);
     let items: Vec<Pickable> = cands
         .iter()
         .map(|c| Pickable {

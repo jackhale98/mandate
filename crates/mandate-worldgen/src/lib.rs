@@ -456,7 +456,7 @@ pub fn generate_world(
         }
     }
     for n in neighborhoods.iter_mut() {
-        n.neighbors.sort_unstable();
+        n.neighbors.stable_sort();
         n.neighbors.dedup();
     }
 

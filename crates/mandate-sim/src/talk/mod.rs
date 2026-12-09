@@ -60,15 +60,18 @@ use serde::{Deserialize, Serialize};
 /// Whom the player talks to: someone stored, or a passer-by (promoted to a
 /// Named character, as `Meet` does).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum TalkTarget {
     Person { person: CharacterId },
     Ambient { slot: u8 },
 }
+mandate_core::internally_tagged!(TalkTarget, "type");
 
 /// What a conversation is about, for topics that take a subject.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum AboutRef {
     Place {
         place: PlaceId,
@@ -94,6 +97,7 @@ pub enum AboutRef {
         at: Jurisdiction,
     },
 }
+mandate_core::internally_tagged!(AboutRef, "type");
 
 impl AboutRef {
     pub fn kind(&self) -> AboutKind {

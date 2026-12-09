@@ -24,12 +24,15 @@ use ts_rs::TS;
 /// A location in the player's town.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum LocationDto {
     Home,
     Street { neighborhood: u32 },
     Place { place: u32 },
 }
+mandate_core::internally_tagged!(LocationDto, "type");
 
 impl LocationDto {
     pub fn of(l: Location) -> Self {

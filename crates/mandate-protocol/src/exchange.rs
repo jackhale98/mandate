@@ -49,7 +49,9 @@ use ts_rs::TS;
 /// What the player does in a scene (`CommandDto::ArcExchange`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum SceneActDto {
     /// Turn up: at the scene's place (send it inside `Go`), for its time.
     Begin,
@@ -58,6 +60,7 @@ pub enum SceneActDto {
     /// Walk out: the rounds left are forfeited.
     Leave,
 }
+mandate_core::internally_tagged!(SceneActDto, "type");
 
 impl SceneActDto {
     pub fn to_sim(self) -> exchange::ExchangeAct {

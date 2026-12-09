@@ -15,7 +15,8 @@ fn is_zero_u32(x: &u32) -> bool {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum EventKind {
     GameStarted {
         seed: u64,
@@ -533,6 +534,7 @@ pub enum EventKind {
         removed: Vec<u32>,
     },
 }
+mandate_core::internally_tagged!(EventKind, "type");
 
 fn is_false(b: &bool) -> bool {
     !*b

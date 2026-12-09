@@ -97,7 +97,9 @@ impl HazardRef {
 /// Typed mechanism primitives (DEC-024). Policies never write outcomes
 /// directly; the domain models compute consequences from these.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum MechanismDef {
     /// Raise a service level; `per_unit` = index gain per parameter unit.
     Service {
@@ -158,6 +160,7 @@ pub enum MechanismDef {
         per_unit: f64,
     },
 }
+mandate_core::internally_tagged!(MechanismDef, "type");
 
 impl MechanismDef {
     /// The parameter it reads, if any.
@@ -319,7 +322,9 @@ pub struct SituationTrigger {
 /// times the named parameter (or 1 without one), scaled by implementation
 /// progress, funding, and pilot size like the mechanisms.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum SideEffectDef {
     /// Disruption while the programme is being built (roadworks, construction):
     /// lowers the town's appeal and residents' approval until complete.
@@ -348,6 +353,7 @@ pub enum SideEffectDef {
         param: Option<String>,
     },
 }
+mandate_core::internally_tagged!(SideEffectDef, "type");
 
 impl SideEffectDef {
     pub fn param(&self) -> Option<&str> {

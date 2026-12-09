@@ -16,7 +16,8 @@ use serde::{Deserialize, Serialize};
 
 /// One group of the audience, bound from live state (§2.2).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Group {
     /// The residents of an area, or one income class or community of it.
     Area {
@@ -34,6 +35,7 @@ pub enum Group {
     /// A cast person.
     Person { id: CharacterId },
 }
+mandate_core::internally_tagged!(Group, "type");
 
 impl Group {
     /// Cohorts (approval and recognition), not a character.
@@ -100,7 +102,8 @@ pub struct GroupLean {
 
 /// The thing a prompt or a line is about.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum What {
     /// Nothing with a name of its own (the safe move, an admission).
     #[default]
@@ -140,6 +143,7 @@ pub enum What {
     /// Time: staying for every question.
     Time,
 }
+mandate_core::internally_tagged!(What, "type");
 
 /// What a prompt or a line is about, and the worry it touches (the worry
 /// decides how much each group cares, §5.3).

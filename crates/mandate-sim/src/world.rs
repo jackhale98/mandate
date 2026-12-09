@@ -219,12 +219,14 @@ impl From<Tier> for mandate_content::TierKey {
 /// things in a town (places, neighbourhoods, curiosities) keep
 /// `MunicipalityId`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Jurisdiction {
     Municipality { id: MunicipalityId },
     Region { id: RegionId },
     Nation,
 }
+mandate_core::internally_tagged!(Jurisdiction, "type");
 
 impl Jurisdiction {
     /// A town's jurisdiction.
@@ -342,12 +344,14 @@ impl Jurisdiction {
 
 /// Where an effect or a scope applies (DEC-098).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Area {
     Hood { id: NeighborhoodId },
     Constituency { id: ConstituencyId },
     In { at: Jurisdiction },
 }
+mandate_core::internally_tagged!(Area, "type");
 
 impl Area {
     /// Neighbourhood indices the area covers.
@@ -499,7 +503,8 @@ impl PlaceKind {
 /// never deleted during a run: a place that shuts is marked closed and keeps
 /// its id, so a town's layout never rearranges (DEC-085).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum PlaceStatus {
     #[default]
     Open,
@@ -507,6 +512,7 @@ pub enum PlaceStatus {
         since: SimDate,
     },
 }
+mandate_core::internally_tagged!(PlaceStatus, "type");
 
 impl PlaceStatus {
     pub fn is_open(&self) -> bool {

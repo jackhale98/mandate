@@ -23,6 +23,7 @@ use mandate_content::arcs::{
 };
 use mandate_content::{HazardKey, Power};
 use mandate_core::SimDate;
+use mandate_core::StableSort;
 
 /// The areas one level down from a jurisdiction: of a town, its
 /// neighbourhoods; of a region, its towns; of the nation, its regions.
@@ -279,7 +280,7 @@ fn candidates(
                     draw_order(r.meta.seed, k, xs)
                 }
                 None => {
-                    people.sort();
+                    people.stable_sort();
                     people.into_iter().map(|x| x.4).collect()
                 }
             };
@@ -328,7 +329,7 @@ fn candidates(
                         (!fits, (sign * o * 100.0) as i64, i, *c)
                     })
                     .collect();
-                ranked.sort();
+                ranked.stable_sort();
                 holders = ranked.into_iter().map(|x| x.3).collect();
             }
             holders
@@ -366,7 +367,7 @@ fn candidates(
                     None => owed.push((u32::from(f.count), f.since, f.creditor)),
                 }
             }
-            owed.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+            owed.stable_sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
             owed.into_iter()
                 .map(|x| ArcActor::Person { id: x.2 })
                 .collect()
@@ -419,7 +420,7 @@ fn candidates(
                     }
                 })
                 .collect();
-            places.sort();
+            places.stable_sort();
             places
                 .into_iter()
                 .map(|p| ArcActor::Place {
@@ -544,7 +545,7 @@ fn candidates(
                     (away_from, x, y, z, a)
                 })
                 .collect();
-            areas.sort();
+            areas.stable_sort();
             areas
                 .into_iter()
                 .map(|x| ArcActor::Area { area: x.4 })
@@ -564,7 +565,7 @@ fn candidates(
                     Some((far, order, p.id.0))
                 })
                 .collect();
-            places.sort();
+            places.stable_sort();
             places
                 .into_iter()
                 .map(|p| ArcActor::Place {
@@ -611,7 +612,7 @@ fn candidates(
                         )
                     })
                     .collect();
-                towns.sort();
+                towns.stable_sort();
                 towns
                     .into_iter()
                     .map(|t| ArcActor::Jurisdiction {
@@ -654,7 +655,7 @@ fn candidates(
                     Some((rank, -(p.capacity.round() as i64), p.id.0, p.place))
                 })
                 .collect();
-            plants.sort();
+            plants.stable_sort();
             plants
                 .into_iter()
                 .map(|p| ArcActor::Place { id: p.3 })
@@ -679,7 +680,7 @@ fn candidates(
                     Some((-((share * 1000.0).round() as i64), m.id.0, works.place))
                 })
                 .collect();
-            towns.sort();
+            towns.stable_sort();
             towns
                 .into_iter()
                 .map(|t| ArcActor::Place { id: t.2 })
@@ -758,7 +759,7 @@ fn candidates(
                 .filter_map(|id| v.pol.get(id))
                 .map(|x| (-((x.ambition * 1000.0) as i64), x.id.0, x.character))
                 .collect();
-            group.sort();
+            group.stable_sort();
             group
                 .into_iter()
                 .map(|x| ArcActor::Person { id: x.2 })

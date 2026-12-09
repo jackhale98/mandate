@@ -204,7 +204,9 @@ pub enum NeedVote {
 
 /// What a statement must be about.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum StatementDef {
     /// The town's live crisis: a general statement while it lasts, or one on
     /// a bill that answers it.
@@ -216,10 +218,13 @@ pub enum StatementDef {
     /// Any statement.
     Any,
 }
+mandate_core::internally_tagged!(StatementDef, "type");
 
 /// Which bills a need counts.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum BillsDef {
     /// Bills of these policy templates.
     Templates { templates: Vec<ContentKey> },
@@ -231,11 +236,14 @@ pub enum BillsDef {
     /// A promise's chosen answer (its `answer` argument).
     Chosen,
 }
+mandate_core::internally_tagged!(BillsDef, "type");
 
 /// What keeps an ask: an ordinary command the engine checks (DEC-032: no
 /// fetch quests), or casework. An ask's needs are met in order.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum NeedDef {
     /// A declared vote on the bill cast in `role` (a bill before the
     /// council); due by its vote unless `deadline_days` says otherwise.
@@ -298,6 +306,7 @@ pub enum NeedDef {
     /// the press, E9) before the deadline: kept at the deadline unless broken.
     Quiet { role: String },
 }
+mandate_core::internally_tagged!(NeedDef, "type");
 
 impl NeedDef {
     /// Kept by not acting: only the deadline keeps it, and only alone.
@@ -444,7 +453,9 @@ impl AskDef {
 
 /// What a promise answers (validation: every promise names it).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum PromiseAnswers {
     /// The town's live crisis: the menu offers each template that answers it
     /// (the `answer` argument). Offered only while a crisis is live.
@@ -454,10 +465,13 @@ pub enum PromiseAnswers {
     /// No one worry (a promise of presence, of honesty).
     Any,
 }
+mandate_core::internally_tagged!(PromiseAnswers, "type");
 
 /// When a promise falls due.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum PromiseDue {
     /// The end of the term of the post the player is running for.
     Term,
@@ -466,6 +480,7 @@ pub enum PromiseDue {
     /// This many days after election day.
     Days { days: u32 },
 }
+mandate_core::internally_tagged!(PromiseDue, "type");
 
 /// A promise template (`content/base/asks/promises.jsonc`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]

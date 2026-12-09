@@ -213,7 +213,9 @@ pub struct TownShadeOptionView {
 /// What a layer shows, by its kind.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "kind", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "kind")]
 pub enum TownLayerDataView {
     Boundaries {
         /// The districts, in number order. Every neighbourhood is in one.
@@ -245,6 +247,7 @@ pub enum TownLayerDataView {
         details: Vec<Vec<String>>,
     },
 }
+mandate_core::internally_tagged!(TownLayerDataView, "kind");
 
 /// A town map layer from the registry, with what it shows.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -628,7 +631,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
         let mut by_count: Vec<usize> = (0..counts.len()).filter(|i| counts[*i] > 0).collect();
         by_count.stable_sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
         let mut named: Vec<usize> = by_count.iter().take(def.categories()).copied().collect();
-        named.sort_unstable();
+        named.stable_sort();
         let other = named.len() as u8;
         let cells: Vec<TownShadeCellView> = tops
             .iter()

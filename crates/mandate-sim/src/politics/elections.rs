@@ -24,6 +24,7 @@ use mandate_content::{
     ConstitutionDef, ContentBundle, ElectionCalendarDef, ElectionTiming, PoliticsParams, PostKey,
     PostRef,
 };
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::math::{clamp, exp};
 use mandate_core::{SimDate, SimRng, Stream};
@@ -1997,7 +1998,7 @@ fn hold(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let (votes, voters, adults, hood_votes) = ctx.tally(ALL, &swing, true);
         let sh = shares(&votes);
         let mut order: Vec<usize> = (0..votes.len()).collect();
-        order.sort_by(|a, b| votes[*b].pcmp(&votes[*a]));
+        order.stable_sort_by(|a, b| votes[*b].pcmp(&votes[*a]));
         let Some(&w) = order.first() else { continue };
         let runner = order.get(1).copied();
         if let Some(Some((b, ci))) = backers.get(ri) {
@@ -2290,7 +2291,8 @@ pub fn yearly(st: &mut PoliticsState, r: &Reads<'_>, _out: &mut Outs<'_>) {
 /// The player's intention for the next election (DEC-098): stand for a post
 /// (`None` on the player's side means "defend what I hold").
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Filing {
     Stand {
         post: Post,
@@ -2298,6 +2300,7 @@ pub enum Filing {
     /// Sit this election out.
     Retire,
 }
+mandate_core::internally_tagged!(Filing, "type");
 
 /// The player's seat in their town's legislature (their district's), as a
 /// filing: standing again for the body.

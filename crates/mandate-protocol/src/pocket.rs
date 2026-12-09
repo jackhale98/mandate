@@ -573,7 +573,9 @@ pub enum NeedKind {
 /// What a need opens.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum NeedTargetDto {
     Decision {
         id: u32,
@@ -600,6 +602,7 @@ pub enum NeedTargetDto {
         place: Option<crate::places::LocationDto>,
     },
 }
+mandate_core::internally_tagged!(NeedTargetDto, "type");
 
 /// Something that waits on the player (Today's "Needs you").
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]

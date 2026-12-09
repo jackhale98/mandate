@@ -78,7 +78,9 @@ fn yes() -> bool {
 /// content loads; each variant is an object so a source can carry settings
 /// of its own.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum TownLayerSource {
     /// The districts of the legislature of the player's home jurisdiction
     /// (the constitution's body, by procedure), from the
@@ -102,6 +104,7 @@ pub enum TownLayerSource {
     /// parameter is the bill.
     BillImpact {},
 }
+mandate_core::internally_tagged!(TownLayerSource, "type");
 
 impl TownLayerSource {
     /// The source's name (its `type`, as written in content and served).

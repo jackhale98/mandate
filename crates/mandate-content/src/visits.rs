@@ -64,7 +64,9 @@ pub struct VisitAmong {
 /// One effect of a verb. Every amount is small: a visit is depth, not a
 /// campaign (DEC-079 rule 4).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum VisitEffect {
     /// Knowledge grants (DEC-091), with `here` the place visited:
     /// `people_at`, `hood_concerns`, `broker`, `sector` (the place's
@@ -96,6 +98,7 @@ pub enum VisitEffect {
         among: VisitAmong,
     },
 }
+mandate_core::internally_tagged!(VisitEffect, "type");
 
 /// A risk term: `add` while the condition holds (slot-free; `here` is the place).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
