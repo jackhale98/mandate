@@ -1420,11 +1420,14 @@ fn older_saves_migrate_to_the_knowledge_ledger() {
         c.clone(),
     )
     .unwrap();
+    // Today's start: what the run knew before its first turn (taken before
+    // play, since play now teaches people through stories and decisions
+    // that a save from before the ledger never recorded).
+    let fresh = e.state().player.as_ref().unwrap().knowledge.clone();
+    assert!(matches!(fresh.origin, LedgerOrigin::Profile { .. }));
     for _ in 0..6 {
         e.apply(Command::EndTurn).unwrap();
     }
-    let fresh = e.state().player.as_ref().unwrap().knowledge.clone();
-    assert!(matches!(fresh.origin, LedgerOrigin::Profile { .. }));
     // The v14 shape: no ledger on the player.
     let mut v14 = serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap() });
     v14.pointer_mut("/state/player")
@@ -1470,7 +1473,7 @@ fn older_saves_migrate_to_the_knowledge_ledger() {
     assert!(k.zone.is_some());
     // Generous: at least what a fresh run of today's start knows, and more.
     for (s, entry) in &fresh.entries {
-        assert!(k.level(s) >= entry.level, "{s:?} was known before");
+        assert!(k.level(s) >= entry.level, "{s:?} was known before ({entry:?})");
     }
     assert!(k.entries.len() > fresh.entries.len());
     for person in related {
