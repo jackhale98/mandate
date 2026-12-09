@@ -253,7 +253,12 @@ fn state_shape_matches_format_version() {
     // written while empty), the arc templates' `scheme` and `move_key`; the
     // sample game's NPCs now log deeds and run the schemes. Migration:
     // `npc_deeds` (nothing to carry).
-    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
+    // f68fc023ff4a2abd -> 0da8ca0cf5eb0a9e (still v53): the dilemma pool (E3).
+    // A decision gained `facts` (what its triggers read when it opened),
+    // additive and `#[serde(default)]`, not written while empty: older saves
+    // load with none, and an older build ignores it. The sample game's
+    // decisions now carry facts and the new templates.
+    const EXPECTED: (u16, &str) = (53, "0da8ca0cf5eb0a9e");
     let c = content();
     let mut e = generate(
         &WorldConfig {

@@ -907,7 +907,7 @@
       "id": "dilemma.port_berths", "category": "significant", "themes": ["local_life"],
       "title_key": "dilemma-port-berths", "situation_key": "dilemma-port-berths-situation",
       "roles": [
-        { "id": "harbour", "cast": { "type": "occupation", "occupations": ["occupation.harbourmaster", "occupation.business_leader"] } },
+        { "id": "harbour", "cast": { "type": "occupation", "occupations": ["occupation.business_leader"] } },
         { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.organiser", "occupation.retiree", "occupation.teacher"] } },
       ],
       "triggers": [ { "type": "proposal", "family": "family.port_expansion" } ],
@@ -1027,7 +1027,7 @@
       "id": "dilemma.chimney", "category": "significant", "themes": ["local_life"],
       "title_key": "dilemma-chimney", "situation_key": "dilemma-chimney-situation",
       "roles": [
-        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.harbourmaster", "occupation.business_leader"] } },
+        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
         { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.teacher", "occupation.resident"] } },
       ],
       "triggers": [ { "type": "proposal", "family": "family.clean_air" }, { "type": "indicator", "indicator": "pollution", "min": 0.3 } ],
@@ -1205,7 +1205,7 @@
       "id": "dilemma.region_air_limits", "category": "significant", "themes": ["local_life"],
       "title_key": "dilemma-region-air-limits", "situation_key": "dilemma-region-air-limits-situation",
       "roles": [
-        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.farmer", "occupation.business_leader", "occupation.harbourmaster"] } },
+        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.farmer", "occupation.business_leader"] } },
         { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.teacher", "occupation.organiser", "occupation.park_keeper", "occupation.student"] } },
       ],
       "triggers": [ { "type": "indicator", "indicator": "pollution", "min": 0.6 }, { "type": "industry" }, { "type": "months_in_play", "min": 4 } ],
@@ -1323,7 +1323,7 @@
       "id": "dilemma.trade_fair", "category": "significant", "opportunity": true, "themes": ["scheme"], "min_career_days": 180,
       "title_key": "dilemma-trade-fair", "situation_key": "dilemma-trade-fair-situation",
       "roles": [
-        { "id": "leader", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.plant_manager", "occupation.tech_founder", "occupation.hotel_manager", "occupation.harbourmaster", "occupation.farmer"] } },
+        { "id": "leader", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.plant_manager", "occupation.tech_founder", "occupation.hotel_manager", "occupation.farmer"] } },
       ],
       "triggers": [ { "type": "plant", "strained": true }, { "type": "industry" }, { "type": "months_in_play", "min": 6 } ],
       "deadline_days": 28, "cooldown_days": 540,

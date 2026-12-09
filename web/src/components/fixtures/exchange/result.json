@@ -21,12 +21,17 @@
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
       "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
       "player": "Hedda Tallis",
+      "region": "Alevale",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
@@ -55,12 +60,17 @@
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
       "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
       "player": "Hedda Tallis",
+      "region": "Alevale",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
@@ -89,12 +99,17 @@
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
       "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
       "player": "Hedda Tallis",
+      "region": "Alevale",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
       "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
@@ -121,12 +136,17 @@
     "day": "20",
     "hall": "Churchwood",
     "month_key": "month-9",
+    "nation_chamber_key": "talk-body-house",
+    "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
     "other": "Gideon Grayer",
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
     "player": "Hedda Tallis",
+    "region": "Alevale",
+    "region_chamber_key": "talk-body-regional-assembly",
+    "region_office_key": "talk-office-governor",
     "rival": "Gideon Grayer",
     "rival_role_key": "role-candidate",
     "second": "Benno Dornefield",
@@ -223,7 +243,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": -1,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -247,7 +267,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": -3,
+        "points": -2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -271,7 +291,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -311,7 +331,7 @@
           "points": -4
         }
       ],
-      "event": 3830
+      "event": 3831
     },
     {
       "round": 2,
@@ -339,7 +359,7 @@
           "points": 3
         }
       ],
-      "event": 3832
+      "event": 3833
     },
     {
       "round": 3,
@@ -367,7 +387,7 @@
           "points": 4
         }
       ],
-      "event": 3833
+      "event": 3834
     }
   ],
   "result": {
@@ -391,12 +411,17 @@
         "day": "20",
         "hall": "Churchwood",
         "month_key": "month-9",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "other": "Gideon Grayer",
         "paper": "The Norton Herald",
         "paper_cast": "yes",
         "place": "Norton",
         "player": "Hedda Tallis",
+        "region": "Alevale",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
         "rival": "Gideon Grayer",
         "rival_role_key": "role-candidate",
         "second": "Benno Dornefield",
@@ -425,12 +450,17 @@
         "day": "20",
         "hall": "Churchwood",
         "month_key": "month-9",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "other": "Gideon Grayer",
         "paper": "The Norton Herald",
         "paper_cast": "yes",
         "place": "Norton",
         "player": "Hedda Tallis",
+        "region": "Alevale",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
         "rival": "Gideon Grayer",
         "rival_role_key": "role-candidate",
         "second": "Benno Dornefield",
@@ -445,13 +475,13 @@
       {
         "group": "hood.100.c0",
         "before": {
-          "step": 0,
-          "points": 4,
-          "key": "exchange-lean-even"
+          "step": 1,
+          "points": 5,
+          "key": "exchange-lean-with-1"
         },
         "after": {
           "step": 0,
-          "points": -1,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "steps": -1,
@@ -462,12 +492,12 @@
         "group": "hood.100.c1",
         "before": {
           "step": 0,
-          "points": 1,
+          "points": 3,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": 0,
-          "points": -3,
+          "points": -2,
           "key": "exchange-lean-even"
         },
         "steps": -1,
@@ -478,12 +508,12 @@
         "group": "hood.100.c2",
         "before": {
           "step": 0,
-          "points": -2,
+          "points": 0,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": 0,
-          "points": 1,
+          "points": 3,
           "key": "exchange-lean-even"
         },
         "steps": 1,
@@ -501,9 +531,14 @@
             "constituency_key": "ask-constituency",
             "days": "1486",
             "history": "none",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
             "number": "7",
             "office_key": "talk-office-mayor",
             "player": "Hedda Tallis",
+            "region": "Alevale",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
             "town": "Norton"
           }
         },
@@ -523,9 +558,14 @@
             "constituency_key": "ask-constituency",
             "days": "206",
             "history": "none",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
             "number": "7",
             "office_key": "talk-office-mayor",
             "player": "Hedda Tallis",
+            "region": "Alevale",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
             "town": "Norton"
           }
         },
@@ -537,6 +577,6 @@
         }
       }
     ],
-    "event": 3834
+    "event": 3835
   }
 }

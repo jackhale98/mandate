@@ -679,10 +679,22 @@ fn preview(engine: &Engine, d: &Decision, e: &EffectDef) -> EffectLineView {
                         vec![("bill_key", f.name_key.clone())],
                         "gain",
                     );
-                    // The slots' names as the player may see them.
-                    if let Some((_, args)) = inst.and_then(|i| crate::proposals::title(engine, i)) {
+                    // The slots' arguments as the proposal names them; the
+                    // people by name, as a decision names its cast (a
+                    // decision is aimed at the player and never gated by
+                    // what they know).
+                    if let Some(i) = inst
+                        && let Some((_, args)) = crate::proposals::title(engine, i)
+                    {
                         for (k, a) in args {
                             v.args.entry(k).or_insert(a);
+                        }
+                        for b in &i.bindings {
+                            if let mandate_sim::policy::families::Bound::Person { .. } = b.bound
+                                && let Some(n) = i.args.get(&b.slot)
+                            {
+                                v.args.insert(b.slot.clone(), n.clone());
+                            }
                         }
                     }
                     v

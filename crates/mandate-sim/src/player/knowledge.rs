@@ -743,7 +743,8 @@ pub fn seed(
 /// On load (`Engine::from_state`): a run from before the ledger (its origin
 /// `Unseeded`) is seeded generously as `Migrated`: the default profile plus
 /// the local option, plus `person known` for everyone with a relationship
-/// edge to the player or a memory of them. A run in progress never loses
+/// edge to the player or a memory of them, and `person heard` for everyone
+/// its decisions named (as opening one teaches). A run in progress never loses
 /// what its player plainly knew. A seeded ledger is left as it is.
 pub fn on_load(state: &mut State, content: &ContentBundle) {
     let Some(pl) = state.player.as_ref() else {
@@ -777,9 +778,26 @@ pub fn on_load(state: &mut State, content: &ContentBundle) {
             }
         }
         people.remove(&me);
+        // A decision names its cast (DEC-091 §1.3): the player has heard
+        // of everyone the run's decisions named.
+        let mut heard: BTreeSet<CharacterId> = BTreeSet::new();
+        for d in &state.narrative.decisions {
+            for e in &d.cast {
+                if let crate::narrative::Actor::Person { id } = e.actor
+                    && id != me
+                    && !people.contains(&id)
+                {
+                    heard.insert(id);
+                }
+            }
+        }
         grants.extend(people.into_iter().map(|person| Grant {
             subject: Subject::Person { person },
             level: Level::Known,
+        }));
+        grants.extend(heard.into_iter().map(|person| Grant {
+            subject: Subject::Person { person },
+            level: Level::Heard,
         }));
     }
     let on = state.calendar.date;
