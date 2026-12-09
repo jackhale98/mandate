@@ -322,6 +322,8 @@ mod corpus;
 mod fluent;
 mod frequency;
 mod length;
+#[cfg(test)]
+mod pool;
 mod references;
 mod roles;
 mod text;

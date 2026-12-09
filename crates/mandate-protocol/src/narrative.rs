@@ -188,9 +188,50 @@ pub fn power_args(engine: &Engine, town: u32) -> Vec<(&'static str, String)> {
     out
 }
 
+/// The tiers above a town, in the constitution's words (DEC-098): its
+/// region's name (`region`), and for the regional and the national tier
+/// the office that signs their laws (`region_office_key`,
+/// `nation_office_key`: "the governor") and the body that votes on them
+/// (`region_chamber_key`, `nation_chamber_key`). A tier the constitution
+/// lacks gives nothing. Text names them through these, never by a word of
+/// its own (a dilemma about the region's health money, the nation's prices).
+pub fn upper_tier_args(engine: &Engine, town: u32) -> Vec<(&'static str, String)> {
+    use mandate_content::TierKey;
+    use mandate_content::conversation::{body_talk_key, post_talk_key};
+    let st = engine.state();
+    let mut out = Vec::new();
+    if let Some(r) = st
+        .world
+        .municipalities
+        .get(town as usize)
+        .and_then(|m| st.world.regions.get(m.region.index()))
+    {
+        out.push(("region", r.name.clone()));
+    }
+    let Some(c) = engine.content().constitutions.get(&st.meta.constitution) else {
+        return out;
+    };
+    for (tier, office, chamber) in [
+        (TierKey::Regional, "region_office_key", "region_chamber_key"),
+        (TierKey::National, "nation_office_key", "nation_chamber_key"),
+    ] {
+        if let Some(o) = mandate_sim::politics::executive(c, tier) {
+            out.push((
+                office,
+                post_talk_key(mandate_content::types::PostRef::Office(o)),
+            ));
+        }
+        if let Some(b) = mandate_sim::politics::legislature(c, tier) {
+            out.push((chamber, body_talk_key(b)));
+        }
+    }
+    out
+}
+
 /// Fluent arguments for a cast: `$<role>` names (a bill or law by its
 /// policy name), `$<role>_role` a person's role, plus town, crisis, player,
-/// and the town's `$office` and `$chamber` ([`power_args`]).
+/// the town's `$office` and `$chamber` ([`power_args`]), and the tiers
+/// above it ([`upper_tier_args`]).
 pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String> {
     let st = engine.state();
     let content = engine.content();
@@ -224,7 +265,10 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
         if let Some(m) = st.world.municipalities.get(pl.home().index()) {
             put(&mut a, "town", m.name.clone());
         }
-        for (k, v) in power_args(engine, pl.home().0) {
+        for (k, v) in power_args(engine, pl.home().0)
+            .into_iter()
+            .chain(upper_tier_args(engine, pl.home().0))
+        {
             put(&mut a, k, v);
         }
         if let Some(p) = st.politics.get(pl.politician) {
@@ -1091,6 +1135,11 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
         })
     });
     let mut args = cast_args(engine, &d.cast);
+    // What its triggers read when it opened (a plant, a hazard, a
+    // proposal's places): the cast's own names come first.
+    for (k, v) in &d.facts {
+        args.entry(k.clone()).or_insert_with(|| v.clone());
+    }
     // A raised decision names what came out and who ran it.
     let about = match d.about {
         Some(mandate_sim::narrative::About::Scandal { id }) => st

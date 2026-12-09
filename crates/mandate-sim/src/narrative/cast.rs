@@ -787,6 +787,30 @@ pub fn holds(v: &View<'_>, c: &Condition, cast: &[CastEntry]) -> bool {
     crate::condition::holds(&cx, c, &mut crate::condition::Args::new())
 }
 
+/// The arguments a decision's triggers give its text (DEC-100 §3: a
+/// situation built from the town's live details): each trigger that holds
+/// for this cast adds what it reads (a plant's name and jobs, the hazard
+/// that struck, an open proposal's places, a worry), in key order. Those
+/// the view gives every decision anyway (`player`, `crisis_key`) are left
+/// out. Read once, when the decision opens, and kept with it.
+pub fn trigger_facts(
+    v: &View<'_>,
+    conds: &[Condition],
+    cast: &[CastEntry],
+) -> Vec<(String, String)> {
+    let cx = crate::condition::Ctx::narrative(v, cast);
+    let mut args = crate::condition::Args::new();
+    for c in conds {
+        let mut x = crate::condition::Args::new();
+        if crate::condition::holds(&cx, c, &mut x) {
+            args.extend(x);
+        }
+    }
+    args.into_iter()
+        .filter(|(k, _)| k != "player" && k != "crisis_key")
+        .collect()
+}
+
 /// The answers an `answered` condition matches for this cast, newest first
 /// (empty for any other condition): the template (and option), within the
 /// window, and the `same_cast` roles cast as they were.

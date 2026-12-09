@@ -371,6 +371,256 @@ scene-attack-ad = The ad is on the desk at the party office, waiting for your si
 scene-debate-rival = "{ $memory } Let the voters see us side by side."
 scene-debate-rival-fresh = "One stage, two candidates. Unless you're afraid of the questions."
 
+## E3: the dilemma pool (DEC-100 §3). Besides the cast, these read what their
+## triggers gave when they opened: `$plant` and `$jobs` (a named plant),
+## `$union_share`, `$crowd`, `$proposal_<slot>` (an open proposal's places),
+## `$hazard`, `$step`, `$rate`, `$cut`, `$concern_talk`, `$industry`,
+## `$vacancy`; and the tiers above the town
+## in the constitution's words: `$region`, `$region_office`, `$region_chamber`,
+## `$nation_office`, `$nation_chamber`.
+
+dilemma-works-lorries = the lorries at night
+dilemma-works-lorries-situation = { $plant } has orders to fill and wants to run its lorries through { $hood } after dark. { $manager } ({ $manager_role }) says the night run keeps { $jobs } jobs safe. { $neighbour } ({ $neighbour_role }) says nobody on their street has slept through since it started.
+dilemma-works-lorries-night = Back the night run: the orders keep the jobs
+dilemma-works-lorries-night-after = You backed the night run. { $manager } thanked you; { $neighbour } did not, and { $hood } heard the lorries that night.
+dilemma-works-lorries-days = Ask for daytime runs only: the firm will grumble
+dilemma-works-lorries-days-after = You asked { $plant } to keep its lorries to the daytime. { $neighbour } said so to everyone on the street. { $manager } said it to head office.
+dilemma-works-lorries-walk = Walk the route with both of them and find another way
+dilemma-works-lorries-walk-after = You walked the route with { $manager } and { $neighbour } and found a longer road round { $hood }. Neither got all they wanted.
+dilemma-works-lorries-out = Stay out of it
+dilemma-works-lorries-out-after = You stayed out of it. The lorries kept running, and { $neighbour } stopped asking you.
+
+dilemma-pay-claim = the pay claim
+dilemma-pay-claim-situation = In { $town }, { $union_share } jobs in every hundred carry a union card, and the members want a rise. { $steward } ({ $steward_role }) wants you to call the claim fair in public. { $employer } ({ $employer_role }) says the firms can't pay it with { $concern_talk } the way it is.
+dilemma-pay-claim-fair = Call the claim fair
+dilemma-pay-claim-fair-after = You called the claim fair. { $steward } read your words out at the gate; { $employer } read them in the paper.
+dilemma-pay-claim-restraint = Urge restraint: the jobs come first
+dilemma-pay-claim-restraint-after = You urged restraint. { $employer } and the party were glad of it. { $steward } told the members whose side you were on.
+dilemma-pay-claim-room = Offer a room and an evening to talk it through
+dilemma-pay-claim-room-after = You sat between { $steward } and { $employer } until ten at night. No deal yet, but both of them came back the next week.
+dilemma-pay-claim-nothing = Say nothing
+dilemma-pay-claim-nothing-after = You said nothing. { $steward } noticed, and so did the members.
+
+dilemma-club-floodlights = the floodlights
+dilemma-club-floodlights-situation = The club draws { $crowd } on a Saturday and wants floodlights for evening matches. { $chair } ({ $chair_role }) wants your name on the application. { $neighbour } ({ $neighbour_role }) lives behind the pitch in { $hood } and wants their evenings dark.
+dilemma-club-floodlights-back = Back the lights
+dilemma-club-floodlights-back-after = You backed the floodlights. { $chair } put your name in the programme; { $neighbour } drew the curtains.
+dilemma-club-floodlights-curfew = Propose a ten o'clock curfew on the lights
+dilemma-club-floodlights-curfew-after = You proposed the lights go off at ten. { $chair } and { $neighbour } both said it was a start.
+dilemma-club-floodlights-neighbours = Side with the neighbours
+dilemma-club-floodlights-neighbours-after = You sided with the neighbours. { $hood } was grateful; the terraces were not.
+dilemma-club-floodlights-none = Keep out of it
+dilemma-club-floodlights-none-after = You kept out of it. { $chair } found someone else to sign.
+
+dilemma-market-stalls = the market stalls
+dilemma-market-stalls-situation = The traders want more stalls at { $proposal_market }, and a proposal is on the table. { $trader } ({ $trader_role }) wants you to draft it. { $neighbour } ({ $neighbour_role }) says the vans start unloading at five.
+dilemma-market-stalls-draft = Draft the proposal for more stalls
+dilemma-market-stalls-draft-after = You drafted the stalls. { $trader } was pleased; { $neighbour } counted the vans the next morning.
+dilemma-market-stalls-vans = Ask the traders to unload after seven first
+dilemma-market-stalls-vans-after = You asked the traders to wait until seven. { $neighbour } slept in; { $trader } lost an hour.
+dilemma-market-stalls-leave = Leave it for now
+dilemma-market-stalls-leave-after = You left the proposal on the table. { $trader } took it as a no.
+
+dilemma-last-bus = the last bus
+dilemma-last-bus-situation = The late shift at { $plant } ends after the last bus has left for { $hood }. { $worker } ({ $worker_role }) wants the buses to run later. { $treasurer } ({ $treasurer_role }) says the town can't pay for empty buses.
+dilemma-last-bus-draft = Draft more buses, later into the night
+dilemma-last-bus-draft-after = You drafted later buses. { $worker } told the late shift; { $treasurer } told the party what it would cost.
+dilemma-last-bus-taxis = Pay for a shared taxi from your own funds: a stopgap
+dilemma-last-bus-taxis-after = You paid for a shared taxi after the late shift for a month. It helped, and it ran out.
+dilemma-last-bus-not-now = Not this year
+dilemma-last-bus-not-now-after = You said not this year. { $worker } walked home again.
+
+dilemma-port-berths = the new berths
+dilemma-port-berths-situation = A proposal for more berths at { $proposal_port } is on the table. { $harbour } ({ $harbour_role }) says it means ships, and work. { $neighbour } ({ $neighbour_role }) says it means lorries through { $proposal_hood } all day.
+dilemma-port-berths-draft = Draft the berths
+dilemma-port-berths-draft-after = You drafted the berths. { $harbour } was delighted. { $neighbour } started counting lorries.
+dilemma-port-berths-route = Ask for a lorry route away from the houses first
+dilemma-port-berths-route-after = You spent a day on the lorry route before anything else. { $neighbour } was glad of it; { $harbour } called it a delay.
+dilemma-port-berths-wait = Wait
+dilemma-port-berths-wait-after = You waited. { $harbour } went to someone else, and the party noticed.
+
+dilemma-clinic-evenings = the clinic hours
+dilemma-clinic-evenings-situation = { $proposal_clinic } shuts at five, and a proposal to open it in the evenings is on the table. { $voice } ({ $voice_role }) says people on shifts can't see a doctor without losing a day's pay. { $doctor } ({ $doctor_role }) says the staff are stretched already.
+dilemma-clinic-evenings-draft = Draft the evening hours
+dilemma-clinic-evenings-draft-after = You drafted the evening hours. { $voice } was pleased; { $doctor } asked who would work the extra shifts.
+dilemma-clinic-evenings-one = Ask the clinic for one late evening a week first
+dilemma-clinic-evenings-one-after = You sat down with { $doctor } and got one late evening a week, for a start. { $voice } said it was something.
+dilemma-clinic-evenings-leave = Leave it to the clinic
+dilemma-clinic-evenings-leave-after = You left it to the clinic. It still shuts at five.
+
+dilemma-mine-inspectors = the mine inspectors
+dilemma-mine-inspectors-situation = There is a proposal to send inspectors down at { $proposal_mine }. { $steward } ({ $steward_role }) wants it drafted before somebody is hurt. { $manager } ({ $manager_role }) says the firm's own checks are enough, and every inspection stops the lifts.
+dilemma-mine-inspectors-draft = Draft the inspections
+dilemma-mine-inspectors-draft-after = You drafted the inspections. { $steward } told the shift; { $manager } told head office.
+dilemma-mine-inspectors-visit = Go down yourself and see
+dilemma-mine-inspectors-visit-after = You went down with the morning shift. You came up filthy and better informed, and people talked about it.
+dilemma-mine-inspectors-trust = Trust the firm's checks
+dilemma-mine-inspectors-trust-after = You left it to the firm. { $manager } was relieved. { $steward } was not.
+
+dilemma-empty-plot = the empty plot
+dilemma-empty-plot-situation = { $proposal_hood } has no park, and a proposal to make one on the empty plot is on the table. { $organiser } ({ $organiser_role }) wants it drafted for the children on the street. { $landowner } ({ $landowner_role }) says the plot should hold homes, not swings.
+dilemma-empty-plot-draft = Draft the park
+dilemma-empty-plot-draft-after = You drafted the park. { $organiser } told the street; { $landowner } took the plans for homes elsewhere.
+dilemma-empty-plot-half = Ask for half a park and half homes
+dilemma-empty-plot-half-after = You spent an evening over the plans and asked for half a park and half homes. Neither of them was happy, and both of them said yes.
+dilemma-empty-plot-leave = Leave the plot as it is
+dilemma-empty-plot-leave-after = You left the plot as it was. The weeds grew, and { $organiser } stopped asking.
+
+dilemma-chimney = the chimney
+dilemma-chimney-situation = The smoke from { $proposal_plant } settles on { $proposal_hood } most mornings, and a proposal to clean it up is on the table. { $voice } ({ $voice_role }) wants it drafted. { $owner } ({ $owner_role }) says filters cost money the firm doesn't have.
+dilemma-chimney-draft = Draft the clean-air rules
+dilemma-chimney-draft-after = You drafted the clean-air rules. { $voice } was delighted; { $owner } sent you the quote for the filters.
+dilemma-chimney-date = Ask the firm to fit filters by spring, without rules
+dilemma-chimney-date-after = You got { $owner } to promise filters by the spring. Promises are cheaper than rules, and { $voice } said so.
+dilemma-chimney-wait = Wait for a better year
+dilemma-chimney-wait-after = You waited. The smoke did not.
+
+dilemma-disaster-inquiry = the inquiry
+dilemma-disaster-inquiry-situation = The { $hazard ->
+        [flood] flood
+        [storm] storm
+        [wildfire] fire
+       *[other] disaster
+    } is months behind { $town } now, and { $editor } ({ $editor_role }) wants to know why the town was not ready. The paper wants an independent inquiry. { $exec_role } { $exec } says one would only find someone to blame.
+dilemma-disaster-inquiry-call = Call for the inquiry
+dilemma-disaster-inquiry-call-after = You called for an inquiry. { $editor } ran it on the front; { $exec } and the party took it personally.
+dilemma-disaster-inquiry-back = Back { $exec }: the town needs repairs, not blame
+dilemma-disaster-inquiry-back-after = You backed { $exec }. The paper said so, and some readers remembered the water line.
+dilemma-disaster-inquiry-later = Say it can wait
+dilemma-disaster-inquiry-later-after = You said it could wait. { $editor } wrote that down.
+
+dilemma-law-a-year-on = the law, a year on
+dilemma-law-a-year-on-situation = Your { $law } law has been in force a year, and { $critic } ({ $critic_role }) says it has cost more than it gave. They want you to answer in public.
+dilemma-law-a-year-on-defend = Defend it in public
+dilemma-law-a-year-on-defend-after = You defended the law at the town meeting. { $critic } was not convinced; the room heard you out.
+dilemma-law-a-year-on-hear = Hear them out first, in person
+dilemma-law-a-year-on-hear-after = You spent an evening with { $critic } and their figures. You know who backs the law now, and who does not.
+dilemma-law-a-year-on-silent = Let the law speak for itself
+dilemma-law-a-year-on-silent-after = You said nothing. { $critic } kept talking, and the party wondered why you didn't.
+
+dilemma-rival-credit = the credit
+dilemma-rival-credit-situation = { $rival } has been telling { $town } that the { $law } law was their idea. It was yours. The election is less than a year off.
+dilemma-rival-credit-correct = Set the record straight
+dilemma-rival-credit-correct-after = You set the record straight, with dates. { $rival } took it badly; more people now know your name.
+dilemma-rival-credit-share = Share the credit: it cost you nothing to pass
+dilemma-rival-credit-share-after = You said the law had many parents. { $rival } was surprised; your party was not pleased.
+dilemma-rival-credit-let-go = Let it go
+dilemma-rival-credit-let-go-after = You let it go. Some people now think the { $law } law was { $rival }'s.
+
+dilemma-region-letter = the region's letter
+dilemma-region-letter-situation = { $step ->
+        [rates_up] { $town } raised its rates by { $rate }% to balance last year's books.
+       *[other] { $town } cut services by { $cut }% to balance last year's books.
+    } A letter has come from { $region_office }, asking to see the next budget before it is voted. { $exec_role } { $exec } wants it handled quietly. { $voice } ({ $voice_role }) wants the services protected whatever the region says.
+dilemma-region-letter-back = Back { $exec }: handle it quietly
+dilemma-region-letter-back-after = You backed { $exec } and kept the letter quiet. The party approved; { $voice } heard about it anyway.
+dilemma-region-letter-open = Publish the letter and the books
+dilemma-region-letter-open-after = You published the letter from { $region_office }. { $town } read it; { $exec } will not forgive the surprise.
+dilemma-region-letter-services = Say the services are not for cutting
+dilemma-region-letter-services-after = You said the services were not for cutting. { $voice } cheered; the ratepayers' association did not.
+dilemma-region-letter-quiet = Keep your head down
+dilemma-region-letter-quiet-after = You kept your head down. { $voice } noticed.
+
+dilemma-region-health-money = the health money
+dilemma-region-health-money-situation = The health money is set by { $region_chamber }, and { $town }'s share has fallen behind. { $carer } ({ $carer_role }) says the waits in { $hood } are the longest they have seen. They want someone to go to { $region } and say so.
+dilemma-region-health-money-delegation = Lead a delegation to { $region_chamber }
+dilemma-region-health-money-delegation-after = You took { $carer } and a folder of waiting times to { $region_chamber }. Nobody promised anything, and the papers covered it.
+dilemma-region-health-money-town = Promise the town will make up the gap
+dilemma-region-health-money-town-after = You promised the town would make up the gap. { $hood } was grateful. The party asked where the money would come from.
+dilemma-region-health-money-leave = Say it is the region's job
+dilemma-region-health-money-leave-after = You said it was the region's job. It is, and { $carer } is still waiting.
+
+dilemma-region-air-limits = the air limits
+dilemma-region-air-limits-situation = New limits on dirty air are coming from { $region_office }, and { $town } lives on { $industry }. { $owner } ({ $owner_role }) has a letter against them and wants your name on it. { $voice } ({ $voice_role }) has a letter for them.
+dilemma-region-air-limits-against = Sign { $owner }'s letter against the limits
+dilemma-region-air-limits-against-after = You signed against the limits. { $owner } was grateful; { $voice } read your name out at a meeting.
+dilemma-region-air-limits-for = Sign { $voice }'s letter for the limits
+dilemma-region-air-limits-for-after = You signed for the limits. { $voice } was grateful; { $owner } asked whose jobs you thought paid for clean air.
+dilemma-region-air-limits-nothing = Sign neither
+dilemma-region-air-limits-nothing-after = You signed neither letter. Both of them noticed.
+
+dilemma-prices-queue = the prices
+dilemma-prices-queue-situation = Prices are set a long way from { $town }, by { $nation_chamber } and the markets, but the queue at the till is in { $hood }. { $voice } ({ $voice_role }) says people are putting things back. They want to know what you will do here.
+dilemma-prices-queue-fund = Draft a hardship fund
+dilemma-prices-queue-fund-after = You drafted a hardship fund. { $voice } told the queue; the better-off asked who would pay.
+dilemma-prices-queue-write = Write to { $nation_chamber } and publish the letter
+dilemma-prices-queue-write-after = You wrote to { $nation_chamber } and gave the letter to the paper. It was read in { $town }, at least.
+dilemma-prices-queue-not-ours = Say prices are not the town's to set
+dilemma-prices-queue-not-ours-after = You said prices were not the town's to set. That is true, and { $hood } did not like hearing it.
+
+dilemma-party-conference = the conference speech
+dilemma-party-conference-situation = The party's national conference wants a speaker from { $town } on { $concern_talk }. { $chair } ({ $chair_role }) has the speech written, in the party's words.
+dilemma-party-conference-party = Give the party's speech
+dilemma-party-conference-party-after = You gave the party's speech, word for word. The hall applauded; at home, some people thought it didn't sound like you.
+dilemma-party-conference-own = Give your own speech
+dilemma-party-conference-own-after = You threw away the script and talked about { $town }. { $chair } was furious. The local paper printed every word.
+dilemma-party-conference-home = Stay home
+dilemma-party-conference-home-after = You stayed home. { $chair } found another speaker and remembered.
+
+dilemma-young-leaving = the leavers
+dilemma-young-leaving-situation = Most of each year's school leavers in { $town } go to the cities and do not come back. { $teacher } ({ $teacher_role }) wants a reason for them to stay. { $employer } ({ $employer_role }) says the firms would train them if the town shared the cost.
+dilemma-young-leaving-apprentices = Draft grants for firms that train school leavers
+dilemma-young-leaving-apprentices-after = You drafted grants for firms that train. { $employer } was pleased; the party counted the cost.
+dilemma-young-leaving-homes = Draft homes the young can afford
+dilemma-young-leaving-homes-after = You drafted homes the young could afford. { $teacher } liked it; { $employer } wanted apprentices.
+dilemma-young-leaving-go = Let them go: they come back with children
+dilemma-young-leaving-go-after = You said the young would come back in time. { $teacher } has heard that before.
+
+dilemma-trade-fair = the trade fair
+dilemma-trade-fair-situation = { $plant } is short of orders, and the national trade fair opens next month, with { $nation_office } walking the stands. { $leader } ({ $leader_role }) wants someone from { $town } there to speak for { $industry }, and says the firm could cover the fare.
+dilemma-trade-fair-go = Go, at your own expense
+dilemma-trade-fair-go-after = You went to the trade fair on your own money and spoke for { $industry }. { $leader } was impressed, and so was the party.
+dilemma-trade-fair-firm = Go, and let the firm pay: who would ask?
+dilemma-trade-fair-firm-after = You went, and { $leader }'s firm paid. Nobody asked. Yet.
+dilemma-trade-fair-letter = Send a letter instead
+dilemma-trade-fair-letter-after = You sent a letter. { $leader } read it out to an empty stand.
+
+dilemma-broker-breakfast = the breakfast
+dilemma-broker-breakfast-situation = { $broker } has asked you to breakfast, to talk about your { $bill } bill. Nobody in { $town } refuses { $broker } twice, and nobody leaves the table owing nothing.
+dilemma-broker-breakfast-go = Go, and listen: you will owe them one
+dilemma-broker-breakfast-go-after = You went and listened. You know how { $town } really runs now, and { $broker } knows you owe them.
+dilemma-broker-breakfast-refuse = Go, and turn down what they offer
+dilemma-broker-breakfast-refuse-after = You ate the breakfast and turned down the offer. { $broker } smiled and paid the bill.
+dilemma-broker-breakfast-regrets = Send your regrets
+dilemma-broker-breakfast-regrets-after = You sent your regrets. { $broker } does not ask three times.
+
+dilemma-paper-endorsement = the endorsement
+dilemma-paper-endorsement-situation = { $editor } ({ $editor_role }) will put the paper behind you, if the paper gets your first interview of the campaign and the others wait a week.
+dilemma-paper-endorsement-give = Give the paper the first interview
+dilemma-paper-endorsement-give-after = You gave the paper the first interview, and the paper gave you its front page. The other outlets remembered.
+dilemma-paper-endorsement-all = Talk to every outlet on the same day
+dilemma-paper-endorsement-all-after = You talked to every outlet on the same day. { $editor } endorsed nobody, and said why.
+dilemma-paper-endorsement-none = No reply
+dilemma-paper-endorsement-none-after = You did not reply. { $editor } took that as an answer.
+
+dilemma-worn-pavements = the pavements
+dilemma-worn-pavements-situation = The pavements in { $hood } are cracked and the drains block every time it rains. { $neighbour } ({ $neighbour_role }) has a list of the worst, with photographs. They want to know who to send it to, and they think it is you.
+dilemma-worn-pavements-press = Take the list to the officers and press for a date
+dilemma-worn-pavements-press-after = You took the list to the officers and would not leave without a date. { $neighbour } told the street.
+dilemma-worn-pavements-walk = Walk the street with them and pay for a skip
+dilemma-worn-pavements-walk-after = You walked { $hood } with { $neighbour } and paid for a skip. You know what the street worries about now.
+dilemma-worn-pavements-no = Say the budget won't stretch
+dilemma-worn-pavements-no-after = You said the budget would not stretch. { $neighbour } kept the photographs.
+
+dilemma-cross-party = the joint letter
+dilemma-cross-party-situation = { $colleague } ({ $colleague_role }) sits on the other side of the chamber, but wants what you want on { $concern_talk }. They have drafted a letter for both your names. { $chair } ({ $chair_role }) has heard about it.
+dilemma-cross-party-sign = Sign it with them
+dilemma-cross-party-sign-after = You signed the letter together. { $town } noticed two names from two parties; { $chair } noticed that one of them was yours.
+dilemma-cross-party-own = Write your own letter instead
+dilemma-cross-party-own-after = You wrote your own letter. It said much the same thing, and { $colleague } knew why.
+dilemma-cross-party-decline = Decline
+dilemma-cross-party-decline-after = You declined. { $colleague } sent the letter alone.
+
+dilemma-shared-flats = the shared flats
+dilemma-shared-flats-situation = Only { $vacancy }% of homes stand empty in { $town }, and the young are four to a flat. { $young } ({ $young_role }) wants the town to let builders go higher. { $landlord } ({ $landlord_role }) lets four houses and says the rents are what the market pays.
+dilemma-shared-flats-build = Draft rules to let the town build up
+dilemma-shared-flats-build-after = You drafted the rules to build up. { $young } was pleased; the homeowners on the hill were not.
+dilemma-shared-flats-list = Publish a list of fair landlords
+dilemma-shared-flats-list-after = You published a list of fair landlords. { $landlord } was not on it, and asked why.
+dilemma-shared-flats-market = Let the market sort it out
+dilemma-shared-flats-market-after = You left it to the market. { $young } moved in with three others.
+
+
 ## Bills in progress and the favour ledger (M5d part 2)
 effect-rider-ward-project = A project for your ward goes into the { $bill } bill
 effect-rider-ward-project-for = A project for { $name }'s ward goes into the { $bill } bill

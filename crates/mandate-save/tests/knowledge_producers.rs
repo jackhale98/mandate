@@ -250,6 +250,7 @@ fn inject(e: &mut Engine, template: &str, cast: Vec<CastEntry>) -> DecisionId {
             status: DecisionStatus::Pending,
             resolution: None,
             about: None,
+            facts: Vec::new(),
         });
     });
     id

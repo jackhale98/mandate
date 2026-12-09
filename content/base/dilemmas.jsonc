@@ -9,7 +9,12 @@
 // law in force or being built), goal_holder (requests). Fluent arguments:
 // each role's name as `$<role>` (a bill or law: its policy name), a person's
 // role as `$<role>_role`, plus `$town`, `$crisis` (the live crisis), and
-// `$player`.
+// `$player`; the tiers above the town in the constitution's words
+// (`$region`, `$region_office`, `$region_chamber`, `$nation_office`,
+// `$nation_chamber`); and whatever the dilemma's triggers read when it
+// opened (a plant's `$plant` and `$jobs`, `$union_share`, `$crowd`,
+// `$proposal_<slot>`, `$hazard`, `$step`/`$rate`/`$cut`, `$concern_talk`,
+// `$industry`, `$vacancy`; DEC-100 §3).
 //
 // Effects are real engine changes (DEC-073): opinion (with a memory),
 // approval and awareness (by class; ward, town, or a cast neighbourhood),
@@ -720,6 +725,766 @@
             { "type": "legal_response", "response": "blame_ally", "role": "ally" } ] },
         { "id": "wait", "default": true, "label_key": "dilemma-legal-response-wait", "aftermath_key": "dilemma-legal-response-wait-after",
           "effects": [ { "type": "health", "delta": -2 }, { "type": "legal_response", "response": "none" } ] },
+      ],
+    },
+    // --- E3: the dilemma pool (DEC-100 §3) ----------------------------------------------
+    // Situations built from the town's live details: a named plant, its
+    // unions, its club, an open proposal and the places it names, a recent
+    // disaster, a law the player made, the treasury, the region's and the
+    // nation's institutions (named through the constitution, `$region_office`,
+    // `$nation_chamber`). What a trigger reads (`$plant`, `$jobs`, `$hazard`,
+    // `$proposal_<slot>`, `$union_share`, `$crowd`, `$rate`, `$concern_talk`)
+    // is kept with the decision when it opens (`Decision::facts`). Effect
+    // sizes are taken from the dilemmas above.
+
+    // A named plant with orders to fill: its lorries, through a ward street, at night.
+    {
+      "id": "dilemma.works_lorries", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-works-lorries", "situation_key": "dilemma-works-lorries-situation",
+      "roles": [
+        { "id": "manager", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.retiree", "occupation.organiser", "occupation.clergy"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "plant", "status": ["running"], "strained": false }, { "type": "concern", "concerns": ["concern.environment", "concern.upkeep"], "top": 3 }, { "type": "months_in_play", "min": 2 } ],
+      "deadline_days": 28, "cooldown_days": 400,
+      "options": [
+        { "id": "back_night_run", "label_key": "dilemma-works-lorries-night", "aftermath_key": "dilemma-works-lorries-night-after",
+          "effects": [
+            { "type": "opinion", "role": "manager", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "neighbour", "delta": -10, "memory": "stood_against_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.02 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "days_only", "label_key": "dilemma-works-lorries-days", "aftermath_key": "dilemma-works-lorries-days-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "manager", "delta": -8, "memory": "stood_against_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.02 },
+            { "type": "approval", "classes": [2], "delta": -0.005 } ] },
+        { "id": "walk_the_route", "label_key": "dilemma-works-lorries-walk", "aftermath_key": "dilemma-works-lorries-walk-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -2 },
+            { "type": "opinion", "role": "manager", "delta": 4 },
+            { "type": "opinion", "role": "neighbour", "delta": 4 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "stay_out", "default": true, "label_key": "dilemma-works-lorries-out", "aftermath_key": "dilemma-works-lorries-out-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": -6, "memory": "ignored_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.01 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // A union town: a pay claim, and whether the player calls it fair.
+    {
+      "id": "dilemma.pay_claim", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-pay-claim", "situation_key": "dilemma-pay-claim-situation",
+      "roles": [
+        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.shop_steward"] } },
+        { "id": "employer", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.plant_manager", "occupation.hotel_manager"] } },
+      ],
+      "triggers": [ { "type": "union", "min": 0.2 }, { "type": "concern", "concerns": ["concern.cost_of_living", "concern.jobs"], "top": 3, "by": "measured" } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "call_it_fair", "label_key": "dilemma-pay-claim-fair", "aftermath_key": "dilemma-pay-claim-fair-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": 12, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "employer", "delta": -10, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0], "delta": 0.015 },
+            { "type": "approval", "classes": [2], "delta": -0.01 } ] },
+        { "id": "urge_restraint", "label_key": "dilemma-pay-claim-restraint", "aftermath_key": "dilemma-pay-claim-restraint-after",
+          "effects": [
+            { "type": "opinion", "role": "employer", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "steward", "delta": -12, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0], "delta": -0.015 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "offer_the_room", "label_key": "dilemma-pay-claim-room", "aftermath_key": "dilemma-pay-claim-room-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -3 },
+            { "type": "opinion", "role": "steward", "delta": 4 },
+            { "type": "opinion", "role": "employer", "delta": 4 },
+            { "type": "record", "delta": 0.02 },
+            { "type": "learn", "subject": { "type": "person", "role": "employer" }, "level": "detailed" } ] },
+        { "id": "say_nothing", "default": true, "label_key": "dilemma-pay-claim-nothing", "aftermath_key": "dilemma-pay-claim-nothing-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "employer", "delta": 2 } ] },
+      ],
+    },
+    // The town's club: lights for evening matches.
+    {
+      "id": "dilemma.club_floodlights", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-club-floodlights", "situation_key": "dilemma-club-floodlights-situation",
+      "roles": [
+        { "id": "chair", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.diner_owner", "occupation.shopkeeper", "occupation.hotel_manager"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.retiree", "occupation.resident", "occupation.clergy"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "club", "min_crowd": 500 }, { "type": "months_in_play", "min": 3 } ],
+      "deadline_days": 35, "cooldown_days": 500,
+      "options": [
+        { "id": "back_lights", "label_key": "dilemma-club-floodlights-back", "aftermath_key": "dilemma-club-floodlights-back-after",
+          "effects": [
+            { "type": "opinion", "role": "chair", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "neighbour", "delta": -8, "memory": "stood_against_me" },
+            { "type": "approval", "scope": "town", "classes": [0, 1], "delta": 0.01 },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.015 } ] },
+        { "id": "curfew", "label_key": "dilemma-club-floodlights-curfew", "aftermath_key": "dilemma-club-floodlights-curfew-after",
+          "effects": [
+            { "type": "opinion", "role": "chair", "delta": 3 },
+            { "type": "opinion", "role": "neighbour", "delta": 4 },
+            { "type": "slots", "n": 1 },
+            { "type": "record", "delta": 0.01 } ] },
+        { "id": "side_neighbours", "label_key": "dilemma-club-floodlights-neighbours", "aftermath_key": "dilemma-club-floodlights-neighbours-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "chair", "delta": -10, "memory": "stood_against_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.015 },
+            { "type": "awareness", "scope": "town", "delta": -0.01 } ] },
+        { "id": "no_view", "default": true, "label_key": "dilemma-club-floodlights-none", "aftermath_key": "dilemma-club-floodlights-none-after",
+          "effects": [
+            { "type": "opinion", "role": "chair", "delta": -5, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // An open proposal for the market: more stalls, and vans in the morning.
+    {
+      "id": "dilemma.market_stalls", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-market-stalls", "situation_key": "dilemma-market-stalls-situation",
+      "roles": [
+        { "id": "trader", "cast": { "type": "occupation", "occupations": ["occupation.shopkeeper", "occupation.diner_owner", "occupation.farmer"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.retiree", "occupation.clergy"] } },
+      ],
+      "triggers": [ { "type": "proposal", "family": "family.market_licences" } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-market-stalls-draft", "aftermath_key": "dilemma-market-stalls-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.market_licences" },
+            { "type": "opinion", "role": "trader", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "neighbour", "delta": -6, "memory": "stood_against_me" } ] },
+        { "id": "fewer_vans", "label_key": "dilemma-market-stalls-vans", "aftermath_key": "dilemma-market-stalls-vans-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "trader", "delta": -6 },
+            { "type": "approval", "classes": [1], "delta": 0.01 } ] },
+        { "id": "leave_it", "default": true, "label_key": "dilemma-market-stalls-leave", "aftermath_key": "dilemma-market-stalls-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "trader", "delta": -6, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // The late shift at a named plant, and the last bus home.
+    {
+      "id": "dilemma.last_bus", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-last-bus", "situation_key": "dilemma-last-bus-situation",
+      "roles": [
+        { "id": "worker", "cast": { "type": "occupation", "occupations": ["occupation.shop_steward", "occupation.union_steward", "occupation.organiser", "occupation.nurse"] } },
+        { "id": "treasurer", "cast": { "type": "occupation", "occupations": ["occupation.party_chair", "occupation.business_leader"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "plant", "status": ["running"] }, { "type": "concern", "concern": "concern.services", "top": 3 }, { "type": "months_in_play", "min": 4 } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-last-bus-draft", "aftermath_key": "dilemma-last-bus-draft-after",
+          "effects": [
+            { "type": "draft", "template": "policy.transit_frequency" },
+            { "type": "opinion", "role": "worker", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "treasurer", "delta": -6 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "taxi_scheme", "label_key": "dilemma-last-bus-taxis", "aftermath_key": "dilemma-last-bus-taxis-after",
+          "effects": [
+            { "type": "money", "amount": -800 },
+            { "type": "opinion", "role": "worker", "delta": 5 },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.01 } ] },
+        { "id": "not_now", "default": true, "label_key": "dilemma-last-bus-not-now", "aftermath_key": "dilemma-last-bus-not-now-after",
+          "effects": [
+            { "type": "opinion", "role": "worker", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "treasurer", "delta": 3 } ] },
+      ],
+    },
+    // An open proposal for the port: berths, jobs, and lorries through a neighbourhood.
+    {
+      "id": "dilemma.port_berths", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-port-berths", "situation_key": "dilemma-port-berths-situation",
+      "roles": [
+        { "id": "harbour", "cast": { "type": "occupation", "occupations": ["occupation.harbourmaster", "occupation.business_leader"] } },
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.resident", "occupation.organiser", "occupation.retiree", "occupation.teacher"] } },
+      ],
+      "triggers": [ { "type": "proposal", "family": "family.port_expansion" } ],
+      "deadline_days": 35, "cooldown_days": 500,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-port-berths-draft", "aftermath_key": "dilemma-port-berths-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.port_expansion" },
+            { "type": "opinion", "role": "harbour", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "neighbour", "delta": -8, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0], "delta": 0.01 } ] },
+        { "id": "route_first", "label_key": "dilemma-port-berths-route", "aftermath_key": "dilemma-port-berths-route-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -2 },
+            { "type": "opinion", "role": "neighbour", "delta": 8 },
+            { "type": "opinion", "role": "harbour", "delta": -4 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-port-berths-wait", "aftermath_key": "dilemma-port-berths-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "harbour", "delta": -6, "memory": "ignored_me" },
+            { "type": "standing", "delta": -1 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // An open proposal for the clinic's evening hours: who it is for, who staffs it.
+    {
+      "id": "dilemma.clinic_evenings", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-clinic-evenings", "situation_key": "dilemma-clinic-evenings-situation",
+      "roles": [
+        { "id": "doctor", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.nurse"] } },
+        { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.shop_steward", "occupation.union_steward", "occupation.organiser", "occupation.clergy"] } },
+      ],
+      "triggers": [
+        { "type": "proposal", "family": "family.clinic_hours" },
+        { "type": "any", "of": [ { "type": "concern", "concern": "concern.schools_health", "top": 3 }, { "type": "indicator", "indicator": "care_shortfall", "min": 0.05 } ] },
+      ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-clinic-evenings-draft", "aftermath_key": "dilemma-clinic-evenings-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.clinic_hours" },
+            { "type": "opinion", "role": "voice", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "doctor", "delta": -6 },
+            { "type": "approval", "classes": [0], "delta": 0.01 } ] },
+        { "id": "one_evening", "label_key": "dilemma-clinic-evenings-one", "aftermath_key": "dilemma-clinic-evenings-one-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "doctor", "delta": 4 },
+            { "type": "opinion", "role": "voice", "delta": 4 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "leave_it", "default": true, "label_key": "dilemma-clinic-evenings-leave", "aftermath_key": "dilemma-clinic-evenings-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "doctor", "delta": 3 } ] },
+      ],
+    },
+    // An open proposal for inspectors at the mine.
+    {
+      "id": "dilemma.mine_inspectors", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-mine-inspectors", "situation_key": "dilemma-mine-inspectors-situation",
+      "roles": [
+        { "id": "steward", "cast": { "type": "occupation", "occupations": ["occupation.union_steward", "occupation.shop_steward", "occupation.organiser"] } },
+        { "id": "manager", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.business_leader"] } },
+      ],
+      "triggers": [ { "type": "proposal", "family": "family.mine_safety" } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-mine-inspectors-draft", "aftermath_key": "dilemma-mine-inspectors-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.mine_safety" },
+            { "type": "opinion", "role": "steward", "delta": 12, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "manager", "delta": -10, "memory": "stood_against_me" } ] },
+        { "id": "go_down", "label_key": "dilemma-mine-inspectors-visit", "aftermath_key": "dilemma-mine-inspectors-visit-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -3 },
+            { "type": "opinion", "role": "steward", "delta": 6 },
+            { "type": "awareness", "delta": 0.02 },
+            { "type": "learn", "subject": { "type": "person", "role": "manager" }, "level": "known" } ] },
+        { "id": "trust_the_firm", "default": true, "label_key": "dilemma-mine-inspectors-trust", "aftermath_key": "dilemma-mine-inspectors-trust-after",
+          "effects": [
+            { "type": "opinion", "role": "steward", "delta": -10, "memory": "ignored_me" },
+            { "type": "opinion", "role": "manager", "delta": 6 },
+            { "type": "approval", "classes": [0], "delta": -0.01 } ] },
+      ],
+    },
+    // An open proposal for a park on an empty plot: swings, or homes.
+    {
+      "id": "dilemma.empty_plot", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-empty-plot", "situation_key": "dilemma-empty-plot-situation",
+      "roles": [
+        { "id": "organiser", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.park_keeper", "occupation.teacher"] } },
+        { "id": "landowner", "cast": { "type": "occupation", "occupations": ["occupation.business_leader"] } },
+      ],
+      "triggers": [ { "type": "proposal", "family": "family.park" } ],
+      "deadline_days": 35, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-empty-plot-draft", "aftermath_key": "dilemma-empty-plot-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.park" },
+            { "type": "opinion", "role": "organiser", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "landowner", "delta": -6, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0, 1], "delta": 0.01 } ] },
+        { "id": "half_and_half", "label_key": "dilemma-empty-plot-half", "aftermath_key": "dilemma-empty-plot-half-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "organiser", "delta": 3 },
+            { "type": "opinion", "role": "landowner", "delta": 3 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "leave_it", "default": true, "label_key": "dilemma-empty-plot-leave", "aftermath_key": "dilemma-empty-plot-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "organiser", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "landowner", "delta": 3 } ] },
+      ],
+    },
+    // An open proposal to clean up a named works' smoke over a neighbourhood.
+    {
+      "id": "dilemma.chimney", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-chimney", "situation_key": "dilemma-chimney-situation",
+      "roles": [
+        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.harbourmaster", "occupation.business_leader"] } },
+        { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.teacher", "occupation.resident"] } },
+      ],
+      "triggers": [ { "type": "proposal", "family": "family.clean_air" }, { "type": "indicator", "indicator": "pollution", "min": 0.3 } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "draft_it", "label_key": "dilemma-chimney-draft", "aftermath_key": "dilemma-chimney-draft-after",
+          "effects": [
+            { "type": "draft", "template": "family.clean_air" },
+            { "type": "opinion", "role": "voice", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "owner", "delta": -10, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0], "delta": 0.01 } ] },
+        { "id": "by_a_date", "label_key": "dilemma-chimney-date", "aftermath_key": "dilemma-chimney-date-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "owner", "delta": 4 },
+            { "type": "opinion", "role": "voice", "delta": -2 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "wait", "default": true, "label_key": "dilemma-chimney-wait", "aftermath_key": "dilemma-chimney-wait-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "owner", "delta": 4 } ] },
+      ],
+    },
+    // After a disaster: the paper wants an inquiry into the town's preparations.
+    {
+      "id": "dilemma.disaster_inquiry", "category": "significant", "themes": ["crisis"],
+      "title_key": "dilemma-disaster-inquiry", "situation_key": "dilemma-disaster-inquiry-situation",
+      "roles": [
+        { "id": "editor", "cast": { "type": "occupation", "occupations": ["occupation.editor", "occupation.journalist"] } },
+        { "id": "exec", "cast": { "type": "office" } },
+      ],
+      "triggers": [ { "type": "disaster", "within_months": 9, "except": ["subsidence"] }, { "type": "months_in_play", "min": 1 } ],
+      "deadline_days": 28, "cooldown_days": 540,
+      "options": [
+        { "id": "call_inquiry", "label_key": "dilemma-disaster-inquiry-call", "aftermath_key": "dilemma-disaster-inquiry-call-after",
+          "effects": [
+            { "type": "opinion", "role": "editor", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "exec", "delta": -10, "memory": "stood_against_me" },
+            { "type": "record", "delta": 0.02 },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "back_exec", "label_key": "dilemma-disaster-inquiry-back", "aftermath_key": "dilemma-disaster-inquiry-back-after",
+          "effects": [
+            { "type": "opinion", "role": "exec", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "editor", "delta": -8, "memory": "stood_against_me" },
+            { "type": "approval", "scope": "town", "delta": -0.01 } ] },
+        { "id": "later", "default": true, "label_key": "dilemma-disaster-inquiry-later", "aftermath_key": "dilemma-disaster-inquiry-later-after",
+          "effects": [
+            { "type": "opinion", "role": "editor", "delta": -5, "memory": "ignored_me" },
+            { "type": "opinion", "role": "exec", "delta": 2 } ] },
+      ],
+    },
+    // A law the player brought in, a year on: a critic, and the receipts.
+    {
+      "id": "dilemma.law_a_year_on", "category": "significant", "themes": ["local_life"], "min_career_days": 300,
+      "title_key": "dilemma-law-a-year-on", "situation_key": "dilemma-law-a-year-on-situation",
+      "roles": [
+        { "id": "law", "cast": { "type": "law", "sponsor": "player" } },
+        { "id": "critic", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.shopkeeper", "occupation.retiree", "occupation.editor", "occupation.resident"] } },
+      ],
+      "triggers": [ { "type": "sponsored_law", "status": "in_force", "min_age_days": 300, "slot": "law" } ],
+      "deadline_days": 28, "cooldown_days": 540,
+      "options": [
+        { "id": "defend_it", "label_key": "dilemma-law-a-year-on-defend", "aftermath_key": "dilemma-law-a-year-on-defend-after",
+          "effects": [
+            { "type": "opinion", "role": "critic", "delta": -8, "memory": "stood_against_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "hear_them", "label_key": "dilemma-law-a-year-on-hear", "aftermath_key": "dilemma-law-a-year-on-hear-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -2 },
+            { "type": "opinion", "role": "critic", "delta": 8 },
+            { "type": "learn", "subject": { "type": "policy_support", "role": "law" }, "level": "known" } ] },
+        { "id": "let_it_speak", "default": true, "label_key": "dilemma-law-a-year-on-silent", "aftermath_key": "dilemma-law-a-year-on-silent-after",
+          "effects": [
+            { "type": "opinion", "role": "critic", "delta": -3, "memory": "ignored_me" },
+            { "type": "standing", "delta": -1 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // The rival claims a law of the player's as their own idea.
+    {
+      "id": "dilemma.rival_credit", "category": "significant", "themes": ["campaign"],
+      "title_key": "dilemma-rival-credit", "situation_key": "dilemma-rival-credit-situation",
+      "roles": [
+        { "id": "rival", "cast": { "type": "rival" } },
+        { "id": "law", "cast": { "type": "law", "sponsor": "player" } },
+      ],
+      "triggers": [ { "type": "sponsored_law", "status": "in_force", "min_age_days": 60, "chance": 0.5, "slot": "law" }, { "type": "election_within", "days": 365 } ],
+      "deadline_days": 21, "cooldown_days": 540,
+      "options": [
+        { "id": "set_it_straight", "label_key": "dilemma-rival-credit-correct", "aftermath_key": "dilemma-rival-credit-correct-after",
+          "effects": [
+            { "type": "opinion", "role": "rival", "delta": -12, "memory": "stood_against_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.03 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "share_it", "label_key": "dilemma-rival-credit-share", "aftermath_key": "dilemma-rival-credit-share-after",
+          "effects": [
+            { "type": "opinion", "role": "rival", "delta": 10 },
+            { "type": "standing", "delta": -2 },
+            { "type": "record", "delta": 0.01 } ] },
+        { "id": "let_it_go", "default": true, "label_key": "dilemma-rival-credit-let-go", "aftermath_key": "dilemma-rival-credit-let-go-after",
+          "effects": [
+            { "type": "awareness", "scope": "town", "delta": -0.01 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // The region watches the books: a letter before the next budget (the tier
+    // above, read through the constitution: `$region_office`).
+    {
+      "id": "dilemma.region_letter", "category": "significant", "themes": ["budget"],
+      "title_key": "dilemma-region-letter", "situation_key": "dilemma-region-letter-situation",
+      "roles": [
+        { "id": "exec", "cast": { "type": "office" } },
+        { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.teacher", "occupation.nurse", "occupation.organiser", "occupation.head_teacher"] } },
+      ],
+      "triggers": [ { "type": "fiscal", "from": "rates_up", "to": "services_cut" }, { "type": "holds_power", "power": "approve_budget" } ],
+      "deadline_days": 35, "cooldown_days": 540,
+      "options": [
+        { "id": "back_exec", "label_key": "dilemma-region-letter-back", "aftermath_key": "dilemma-region-letter-back-after",
+          "effects": [
+            { "type": "opinion", "role": "exec", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "voice", "delta": -6 },
+            { "type": "standing", "delta": 2 },
+            { "type": "approval", "classes": [0], "delta": -0.01 } ] },
+        { "id": "open_books", "label_key": "dilemma-region-letter-open", "aftermath_key": "dilemma-region-letter-open-after",
+          "effects": [
+            { "type": "opinion", "role": "exec", "delta": -10, "memory": "stood_against_me" },
+            { "type": "record", "delta": 0.02 },
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "protect_services", "label_key": "dilemma-region-letter-services", "aftermath_key": "dilemma-region-letter-services-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "exec", "delta": -6 },
+            { "type": "approval", "classes": [0, 1], "delta": 0.01 },
+            { "type": "approval", "classes": [2], "delta": -0.01 } ] },
+        { "id": "keep_quiet", "default": true, "label_key": "dilemma-region-letter-quiet", "aftermath_key": "dilemma-region-letter-quiet-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": -5, "memory": "ignored_me" },
+            { "type": "opinion", "role": "exec", "delta": 2 } ] },
+      ],
+    },
+    // The region's health money: the town's share has fallen behind.
+    {
+      "id": "dilemma.region_health_money", "category": "significant", "themes": ["budget"],
+      "title_key": "dilemma-region-health-money", "situation_key": "dilemma-region-health-money-situation",
+      "roles": [
+        { "id": "carer", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.nurse", "occupation.head_teacher"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "indicator", "indicator": "care_shortfall", "min": 0.05 }, { "type": "concern", "concern": "concern.schools_health", "top": 3 } ],
+      "deadline_days": 35, "cooldown_days": 450,
+      "options": [
+        { "id": "delegation", "label_key": "dilemma-region-health-money-delegation", "aftermath_key": "dilemma-region-health-money-delegation-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -2 },
+            { "type": "opinion", "role": "carer", "delta": 10, "memory": "stood_with_me" },
+            { "type": "awareness", "delta": 0.02 },
+            { "type": "record", "delta": 0.02 } ] },
+        { "id": "town_pays", "label_key": "dilemma-region-health-money-town", "aftermath_key": "dilemma-region-health-money-town-after",
+          "effects": [
+            { "type": "opinion", "role": "carer", "delta": 6 },
+            { "type": "approval", "neighborhood": "hood", "classes": [0, 1], "delta": 0.02 },
+            { "type": "approval", "classes": [2], "delta": -0.01 },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "regions_job", "default": true, "label_key": "dilemma-region-health-money-leave", "aftermath_key": "dilemma-region-health-money-leave-after",
+          "effects": [
+            { "type": "opinion", "role": "carer", "delta": -8, "memory": "ignored_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.015 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+    // The region sets the limits on dirty air: a letter for, or against.
+    {
+      "id": "dilemma.region_air_limits", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-region-air-limits", "situation_key": "dilemma-region-air-limits-situation",
+      "roles": [
+        { "id": "owner", "cast": { "type": "occupation", "occupations": ["occupation.plant_manager", "occupation.farmer", "occupation.business_leader", "occupation.harbourmaster"] } },
+        { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.gp", "occupation.teacher", "occupation.organiser", "occupation.park_keeper", "occupation.student"] } },
+      ],
+      "triggers": [ { "type": "indicator", "indicator": "pollution", "min": 0.6 }, { "type": "industry" }, { "type": "months_in_play", "min": 4 } ],
+      "deadline_days": 35, "cooldown_days": 540,
+      "options": [
+        { "id": "sign_against", "label_key": "dilemma-region-air-limits-against", "aftermath_key": "dilemma-region-air-limits-against-after",
+          "effects": [
+            { "type": "opinion", "role": "owner", "delta": 12, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "voice", "delta": -10, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [0], "delta": 0.005 },
+            { "type": "approval", "classes": [2], "delta": -0.01 } ] },
+        { "id": "sign_for", "label_key": "dilemma-region-air-limits-for", "aftermath_key": "dilemma-region-air-limits-for-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": 12, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "owner", "delta": -12, "memory": "stood_against_me" },
+            { "type": "approval", "classes": [2], "delta": 0.01 },
+            { "type": "approval", "classes": [0], "delta": -0.01 } ] },
+        { "id": "sign_nothing", "default": true, "label_key": "dilemma-region-air-limits-nothing", "aftermath_key": "dilemma-region-air-limits-nothing-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": -5, "memory": "ignored_me" },
+            { "type": "opinion", "role": "owner", "delta": -3 },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // Prices are the nation's business; the queue at the tills is the town's.
+    {
+      "id": "dilemma.prices_queue", "category": "significant", "themes": ["budget"],
+      "title_key": "dilemma-prices-queue", "situation_key": "dilemma-prices-queue-situation",
+      "roles": [
+        { "id": "voice", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.shopkeeper", "occupation.retiree"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "concern", "concern": "concern.cost_of_living", "top": 2 }, { "type": "indicator", "indicator": "cost_of_living", "min": 0.02 } ],
+      "deadline_days": 35, "cooldown_days": 450,
+      "options": [
+        { "id": "hardship_fund", "label_key": "dilemma-prices-queue-fund", "aftermath_key": "dilemma-prices-queue-fund-after",
+          "effects": [
+            { "type": "draft", "template": "policy.hardship_fund" },
+            { "type": "opinion", "role": "voice", "delta": 10, "memory": "stood_with_me" },
+            { "type": "approval", "classes": [2], "delta": -0.01 } ] },
+        { "id": "write_to_nation", "label_key": "dilemma-prices-queue-write", "aftermath_key": "dilemma-prices-queue-write-after",
+          "effects": [
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "opinion", "role": "voice", "delta": 3 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "not_ours", "default": true, "label_key": "dilemma-prices-queue-not-ours", "aftermath_key": "dilemma-prices-queue-not-ours-after",
+          "effects": [
+            { "type": "opinion", "role": "voice", "delta": -8, "memory": "ignored_me" },
+            { "type": "approval", "neighborhood": "hood", "classes": [0], "delta": -0.02 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+    // The party's national conference wants a speech, in its words.
+    {
+      "id": "dilemma.party_conference", "category": "significant", "themes": ["scheme"], "min_career_days": 240,
+      "title_key": "dilemma-party-conference", "situation_key": "dilemma-party-conference-situation",
+      "roles": [
+        { "id": "chair", "cast": { "type": "occupation", "occupations": ["occupation.party_chair"] } },
+      ],
+      "triggers": [
+        { "type": "concern", "concerns": ["concern.jobs", "concern.housing", "concern.cost_of_living", "concern.services", "concern.schools_health", "concern.taxes", "concern.environment"], "top": 1 },
+        { "type": "campaigning", "is": false },
+      ],
+      "deadline_days": 28, "cooldown_days": 540,
+      "options": [
+        { "id": "partys_words", "label_key": "dilemma-party-conference-party", "aftermath_key": "dilemma-party-conference-party-after",
+          "effects": [
+            { "type": "standing", "delta": 3 },
+            { "type": "opinion", "role": "chair", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "delta": -0.01 } ] },
+        { "id": "own_words", "label_key": "dilemma-party-conference-own", "aftermath_key": "dilemma-party-conference-own-after",
+          "effects": [
+            { "type": "standing", "delta": -2 },
+            { "type": "opinion", "role": "chair", "delta": -6, "memory": "stood_against_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "approval", "delta": 0.01 } ] },
+        { "id": "stay_home", "default": true, "label_key": "dilemma-party-conference-home", "aftermath_key": "dilemma-party-conference-home-after",
+          "effects": [
+            { "type": "opinion", "role": "chair", "delta": -4, "memory": "ignored_me" },
+            { "type": "standing", "delta": -1 },
+            { "type": "health", "delta": 2 } ] },
+      ],
+    },
+    // The young leave for the cities: what the town offers them to stay.
+    {
+      "id": "dilemma.young_leaving", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-young-leaving", "situation_key": "dilemma-young-leaving-situation",
+      "roles": [
+        { "id": "teacher", "cast": { "type": "occupation", "occupations": ["occupation.head_teacher", "occupation.teacher", "occupation.dean", "occupation.student"] } },
+        { "id": "employer", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.plant_manager", "occupation.tech_founder", "occupation.hotel_manager", "occupation.farmer"] } },
+      ],
+      "triggers": [ { "type": "concern", "concern": "concern.young_leaving", "top": 3 }, { "type": "indicator", "indicator": "young_leaving", "min": 0.01 } ],
+      "deadline_days": 35, "cooldown_days": 500,
+      "options": [
+        { "id": "apprenticeships", "label_key": "dilemma-young-leaving-apprentices", "aftermath_key": "dilemma-young-leaving-apprentices-after",
+          "effects": [
+            { "type": "draft", "template": "policy.small_business_grants" },
+            { "type": "opinion", "role": "employer", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "teacher", "delta": 4 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "homes", "label_key": "dilemma-young-leaving-homes", "aftermath_key": "dilemma-young-leaving-homes-after",
+          "effects": [
+            { "type": "draft", "template": "policy.affordable_housing" },
+            { "type": "opinion", "role": "teacher", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "employer", "delta": -4 },
+            { "type": "approval", "classes": [0], "delta": -0.005 } ] },
+        { "id": "let_them_go", "default": true, "label_key": "dilemma-young-leaving-go", "aftermath_key": "dilemma-young-leaving-go-after",
+          "effects": [
+            { "type": "opinion", "role": "teacher", "delta": -8, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // A trade fair of the nation's: the town's industry, and who pays the fare.
+    {
+      "id": "dilemma.trade_fair", "category": "significant", "opportunity": true, "themes": ["scheme"], "min_career_days": 180,
+      "title_key": "dilemma-trade-fair", "situation_key": "dilemma-trade-fair-situation",
+      "roles": [
+        { "id": "leader", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.plant_manager", "occupation.tech_founder", "occupation.hotel_manager", "occupation.harbourmaster", "occupation.farmer"] } },
+      ],
+      "triggers": [ { "type": "plant", "strained": true }, { "type": "industry" }, { "type": "months_in_play", "min": 6 } ],
+      "deadline_days": 28, "cooldown_days": 540,
+      "options": [
+        { "id": "go_yourself", "label_key": "dilemma-trade-fair-go", "aftermath_key": "dilemma-trade-fair-go-after",
+          "effects": [
+            { "type": "money", "amount": -1000 }, { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "leader", "delta": 8, "memory": "stood_with_me" },
+            { "type": "standing", "delta": 2 },
+            { "type": "awareness", "delta": 0.02 } ] },
+        // Borderline: the firm pays for the trip (DEC-034).
+        { "id": "firm_pays", "label_key": "dilemma-trade-fair-firm", "aftermath_key": "dilemma-trade-fair-firm-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "leader", "delta": 10 },
+            { "type": "favour", "role": "leader" },
+            { "type": "standing", "delta": 2 },
+            { "type": "hidden", "kind": "paid_trip", "severity": "ethics", "evidence": 0.4, "with_role": "leader" } ] },
+        { "id": "send_letter", "default": true, "label_key": "dilemma-trade-fair-letter", "aftermath_key": "dilemma-trade-fair-letter-after",
+          "effects": [
+            { "type": "opinion", "role": "leader", "delta": -4, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // The town's power broker asks the player to breakfast.
+    {
+      "id": "dilemma.broker_breakfast", "category": "significant", "opportunity": true, "themes": ["scheme"],
+      "title_key": "dilemma-broker-breakfast", "situation_key": "dilemma-broker-breakfast-situation",
+      "roles": [ { "id": "broker", "cast": { "type": "broker" } }, { "id": "bill", "cast": { "type": "bill", "sponsor": "player" } } ],
+      "triggers": [ { "type": "months_in_play", "min": 3 }, { "type": "opinion", "role": "broker", "min": -20 } ],
+      "deadline_days": 21, "cooldown_days": 540,
+      "options": [
+        { "id": "go_and_listen", "label_key": "dilemma-broker-breakfast-go", "aftermath_key": "dilemma-broker-breakfast-go-after",
+          "effects": [
+            { "type": "opinion", "role": "broker", "delta": 10 },
+            { "type": "favour", "role": "broker" },
+            { "type": "learn", "subject": { "type": "broker" }, "level": "detailed" } ] },
+        { "id": "go_and_refuse", "label_key": "dilemma-broker-breakfast-refuse", "aftermath_key": "dilemma-broker-breakfast-refuse-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "broker", "delta": -6, "memory": "stood_against_me" },
+            { "type": "learn", "subject": { "type": "broker" }, "level": "known" },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "send_regrets", "default": true, "label_key": "dilemma-broker-breakfast-regrets", "aftermath_key": "dilemma-broker-breakfast-regrets-after",
+          "effects": [
+            { "type": "opinion", "role": "broker", "delta": -6, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // In a campaign: the paper's endorsement, for the first interview.
+    {
+      "id": "dilemma.paper_endorsement", "category": "significant", "themes": ["campaign"],
+      "title_key": "dilemma-paper-endorsement", "situation_key": "dilemma-paper-endorsement-situation",
+      "roles": [
+        { "id": "editor", "cast": { "type": "occupation", "occupations": ["occupation.editor", "occupation.journalist"] } },
+      ],
+      "triggers": [ { "type": "campaigning" }, { "type": "opinion", "role": "editor", "min": 10 } ],
+      "deadline_days": 14, "cooldown_days": 400,
+      "options": [
+        { "id": "give_first", "label_key": "dilemma-paper-endorsement-give", "aftermath_key": "dilemma-paper-endorsement-give-after",
+          "effects": [
+            { "type": "opinion", "role": "editor", "delta": 10, "memory": "stood_with_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.04 },
+            { "type": "standing", "delta": -1 } ] },
+        { "id": "everyone_at_once", "label_key": "dilemma-paper-endorsement-all", "aftermath_key": "dilemma-paper-endorsement-all-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "editor", "delta": -6, "memory": "stood_against_me" },
+            { "type": "awareness", "scope": "town", "delta": 0.02 },
+            { "type": "standing", "delta": 1 } ] },
+        { "id": "no_reply", "default": true, "label_key": "dilemma-paper-endorsement-none", "aftermath_key": "dilemma-paper-endorsement-none-after",
+          "effects": [
+            { "type": "opinion", "role": "editor", "delta": -5, "memory": "ignored_me" },
+            { "type": "health", "delta": 1 } ] },
+      ],
+    },
+    // Worn pavements in a ward neighbourhood, and who answers for them.
+    {
+      "id": "dilemma.worn_pavements", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-worn-pavements", "situation_key": "dilemma-worn-pavements-situation",
+      "roles": [
+        { "id": "neighbour", "cast": { "type": "occupation", "occupations": ["occupation.retiree", "occupation.resident", "occupation.park_keeper", "occupation.clergy"] } },
+        { "id": "hood", "cast": { "type": "ward_neighborhood" } },
+      ],
+      "triggers": [ { "type": "concern", "concern": "concern.upkeep", "top": 2 }, { "type": "months_in_play", "min": 2 } ],
+      "deadline_days": 28, "cooldown_days": 400,
+      "options": [
+        { "id": "press_officers", "label_key": "dilemma-worn-pavements-press", "aftermath_key": "dilemma-worn-pavements-press-after",
+          "effects": [
+            { "type": "slots", "n": 1 }, { "type": "health", "delta": -2 },
+            { "type": "opinion", "role": "neighbour", "delta": 8, "memory": "stood_with_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": 0.02 },
+            { "type": "record", "delta": 0.01 } ] },
+        { "id": "walk_with_them", "label_key": "dilemma-worn-pavements-walk", "aftermath_key": "dilemma-worn-pavements-walk-after",
+          "effects": [
+            { "type": "money", "amount": -400 },
+            { "type": "opinion", "role": "neighbour", "delta": 5 },
+            { "type": "awareness", "delta": 0.02 },
+            { "type": "learn", "subject": { "type": "hood_concerns", "role": "hood" }, "level": "known" } ] },
+        { "id": "budget_says_no", "default": true, "label_key": "dilemma-worn-pavements-no", "aftermath_key": "dilemma-worn-pavements-no-after",
+          "effects": [
+            { "type": "opinion", "role": "neighbour", "delta": -8, "memory": "ignored_me" },
+            { "type": "approval", "neighborhood": "hood", "delta": -0.015 },
+            { "type": "standing", "delta": 1 } ] },
+      ],
+    },
+    // A colleague from the other party wants both names on one letter.
+    {
+      "id": "dilemma.cross_party", "category": "significant", "themes": ["scheme"],
+      "title_key": "dilemma-cross-party", "situation_key": "dilemma-cross-party-situation",
+      "roles": [
+        { "id": "colleague", "cast": { "type": "colleague", "party": "other" } },
+        { "id": "chair", "cast": { "type": "occupation", "occupations": ["occupation.party_chair"] } },
+      ],
+      "triggers": [ { "type": "concern", "concerns": ["concern.jobs", "concern.housing", "concern.cost_of_living", "concern.services", "concern.schools_health", "concern.taxes", "concern.environment"], "top": 2 }, { "type": "months_in_play", "min": 4 }, { "type": "opinion", "role": "colleague", "min": 10 } ],
+      "deadline_days": 21, "cooldown_days": 450,
+      "options": [
+        { "id": "co_sign", "label_key": "dilemma-cross-party-sign", "aftermath_key": "dilemma-cross-party-sign-after",
+          "effects": [
+            { "type": "opinion", "role": "colleague", "delta": 10, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "chair", "delta": -8, "memory": "broke_ranks" },
+            { "type": "approval", "scope": "town", "delta": 0.01 },
+            { "type": "standing", "delta": -2 } ] },
+        { "id": "own_letter", "label_key": "dilemma-cross-party-own", "aftermath_key": "dilemma-cross-party-own-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "colleague", "delta": -4 },
+            { "type": "awareness", "delta": 0.02 } ] },
+        { "id": "decline", "default": true, "label_key": "dilemma-cross-party-decline", "aftermath_key": "dilemma-cross-party-decline-after",
+          "effects": [
+            { "type": "opinion", "role": "colleague", "delta": -6, "memory": "ignored_me" },
+            { "type": "opinion", "role": "chair", "delta": 3 } ] },
+      ],
+    },
+    // Few empty homes, and the young four to a flat.
+    {
+      "id": "dilemma.shared_flats", "category": "significant", "themes": ["local_life"],
+      "title_key": "dilemma-shared-flats", "situation_key": "dilemma-shared-flats-situation",
+      "roles": [
+        { "id": "young", "cast": { "type": "occupation", "occupations": ["occupation.organiser", "occupation.shop_steward", "occupation.student", "occupation.teacher", "occupation.nurse"] } },
+        { "id": "landlord", "cast": { "type": "occupation", "occupations": ["occupation.business_leader", "occupation.retiree", "occupation.shopkeeper"] } },
+      ],
+      "triggers": [ { "type": "concern", "concern": "concern.housing", "top": 2 }, { "type": "housing", "max_vacancy": 0.05 } ],
+      "deadline_days": 28, "cooldown_days": 450,
+      "options": [
+        { "id": "build_up", "label_key": "dilemma-shared-flats-build", "aftermath_key": "dilemma-shared-flats-build-after",
+          "effects": [
+            { "type": "draft", "template": "policy.upzoning" },
+            { "type": "opinion", "role": "young", "delta": 8, "memory": "stood_with_me" },
+            { "type": "opinion", "role": "landlord", "delta": -6 },
+            { "type": "approval", "classes": [2], "delta": -0.01 } ] },
+        { "id": "landlords_list", "label_key": "dilemma-shared-flats-list", "aftermath_key": "dilemma-shared-flats-list-after",
+          "effects": [
+            { "type": "slots", "n": 1 },
+            { "type": "opinion", "role": "young", "delta": 6 },
+            { "type": "opinion", "role": "landlord", "delta": -8, "memory": "stood_against_me" },
+            { "type": "awareness", "delta": 0.02 } ] },
+        { "id": "market_sorts_it", "default": true, "label_key": "dilemma-shared-flats-market", "aftermath_key": "dilemma-shared-flats-market-after",
+          "effects": [
+            { "type": "opinion", "role": "young", "delta": -8, "memory": "ignored_me" },
+            { "type": "opinion", "role": "landlord", "delta": 3 } ] },
       ],
     },
     // --- Requests: an NPC's goal needs the player (DEC-032) -------------------------------
