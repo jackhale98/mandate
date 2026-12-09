@@ -29,6 +29,7 @@ import {
   fillPixels,
   hoodAnchor,
   hoodName,
+  isLoss,
   keptBy,
   outlinePath,
   parseColour,
@@ -113,7 +114,7 @@ export function TownLayerOverlay({ tr, map, scene, view, layer, option, filter, 
         if (cls === null) out.set(h.id, { rgba: [UNKNOWN_RGB[0], UNKNOWN_RGB[1], UNKNOWN_RGB[2], 0.5], hatch: true });
         else {
           const [r, g, b] = parseColour(colours[cls] ?? "#888888");
-          out.set(h.id, { rgba: [r, g, b, 0.66] });
+          out.set(h.id, { rgba: [r, g, b, 0.66], loss: isLoss(option, cls) });
         }
       });
     }

@@ -119,6 +119,8 @@ button.tml-mark:focus-visible { outline: 3px solid var(--info); outline-offset: 
 .tml-note { margin: 4px 0 0; font-size: 0.75rem; line-height: 1.35; }
 /* Not known: diagonal stripes, on the map and in the legend (never a pale class). */
 .tml-hatch { background: repeating-linear-gradient(135deg, #484c58 0 3px, #9ea2ad 3px 6px); }
+/* The loss arm of a two-ended scale (a bill's impact): stripes across over its colour, on the map and in the legend (DEC-051: never colour alone). */
+.map-swatch.tml-loss { background-image: repeating-linear-gradient(0deg, rgba(20, 20, 24, 0.55) 0 1px, transparent 1px 4px); }
 
 /* The layer as a list, over the map. */
 .tml-list { position: absolute; inset: 0; z-index: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: var(--bg); padding: 8px 12px 16px; }

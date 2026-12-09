@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { BillView } from "../engine/protocol/BillView";
 import type { ClauseDto } from "../engine/protocol/ClauseDto";
+import type { CostView } from "../engine/protocol/CostView";
 import type { ImpactLine } from "../engine/protocol/ImpactLine";
 import type { ImpactView } from "../engine/protocol/ImpactView";
 import type { ParamValue } from "../engine/protocol/ParamValue";
@@ -15,6 +16,7 @@ import { personName } from "./Knowing";
 import { signerText } from "./posts";
 import { WhyButton } from "./why/WhyButton";
 import { useProposal } from "./proposal/proposalStore";
+import { useImpactSheet } from "./impact/impactSheetStore";
 
 /** Signed −1..1 score shown as −100..+100 with a text label (never colour alone, DEC-051). */
 export function SupportBars({ s }: { s: SupportView }) {
@@ -62,7 +64,7 @@ export function SupportBars({ s }: { s: SupportView }) {
 }
 
 /** A size as the locale writes it. The engine has already rounded it; nothing is computed here. */
-function impactSize(v: number | null, unit: string): string {
+export function impactSize(v: number | null, unit: string): string {
   if (v === null) return "";
   if (unit === "money") return formatMoney(v);
   if (unit === "count") return formatWhole(v);
@@ -81,22 +83,65 @@ export function impactLine(
   });
 }
 
-/** What a bill does (DEC-111): the engine's estimate in its own sentences. What it does, what it costs, who gains and
- *  loses, when and how sure. The engine chooses the lines (`lead`) and the horizon; this only renders them. */
-export function ImpactLines({
-  impact,
-}: {
-  impact: ImpactView | null | undefined;
-}) {
-  const tr = useGame((s) => s.tr);
-  if (!impact) return null;
-  const lead = impact.lines.filter((l) => l.lead);
-  const c = impact.cost;
-  const when = [
+/** A bill's yearly cost and how it is paid, in the engine's sentences (the figures formatted here, never computed). */
+export function costText(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  c: CostView,
+): string {
+  const cost = tr.t(c.key, { amount: formatMoney(c.yearly), share: c.budget_pct });
+  if (!c.paid_key) return cost;
+  return `${cost} ${tr.t(c.paid_key, { funded: c.funded_later_pct, borrowed: c.borrowed_pct })}`;
+}
+
+/** This year's budget against the bill (DEC-115), in the engine's sentences; null when the bill asks nothing of it. */
+export function roomText(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  c: CostView,
+): string | null {
+  const r = c.room;
+  if (!r) return null;
+  const room = tr.t(r.key, {
+    funded: r.funded_pct,
+    part: formatMoney(r.funded),
+    amount: formatMoney(r.needs),
+  });
+  if (!r.gap_key) return room;
+  return `${room} ${tr.t(r.gap_key, {
+    paid_by: r.paid_by ?? "",
+    later: r.later_pct,
+    gap: formatMoney(r.unfunded),
+  })}`;
+}
+
+/** When it starts, how sure the sizes are and where they come from, in the engine's sentences. */
+export function whenText(
+  tr: ReturnType<typeof useGame.getState>["tr"],
+  impact: ImpactView,
+): string[] {
+  return [
     ...impact.when.map((w) => tr.event(w.key, w.args)),
     tr.t(`impact-sure-${impact.sureness}`),
     tr.event(impact.source.key, impact.source.args),
   ];
+}
+
+/** What a bill does (DEC-111): the engine's estimate in its own sentences. What it does, what it costs, who gains and
+ *  loses, when and how sure. The engine chooses the lines (`lead`) and the horizon; this only renders them. With a
+ *  bill's id, "See it in full" opens its full sheet (every outcome at the three horizons, and where). */
+export function ImpactLines({
+  impact,
+  bill,
+}: {
+  impact: ImpactView | null | undefined;
+  bill?: number;
+}) {
+  const tr = useGame((s) => s.tr);
+  const openSheet = useImpactSheet((s) => s.open);
+  if (!impact) return null;
+  const lead = impact.lines.filter((l) => l.lead);
+  const c = impact.cost;
+  const when = whenText(tr, impact);
+  const room = roomText(tr, c);
   return (
     <section
       className="impact"
@@ -118,35 +163,12 @@ export function ImpactLines({
         </>
       )}
       <p className="small" data-testid="impact-cost">
-        {tr.t(c.key, { amount: formatMoney(c.yearly), share: c.budget_pct })}
-        {c.paid_key && (
-          <>
-            {" "}
-            {tr.t(c.paid_key, {
-              funded: c.funded_later_pct,
-              borrowed: c.borrowed_pct,
-            })}
-          </>
-        )}
+        {costText(tr, c)}
       </p>
-      {c.room && (
+      {room && (
         // This year's budget against the bill (DEC-115): the engine's figures, formatted here.
         <p className="small" data-testid="impact-room">
-          {tr.t(c.room.key, {
-            funded: c.room.funded_pct,
-            part: formatMoney(c.room.funded),
-            amount: formatMoney(c.room.needs),
-          })}
-          {c.room.gap_key && (
-            <>
-              {" "}
-              {tr.t(c.room.gap_key, {
-                paid_by: c.room.paid_by ?? "",
-                later: c.room.later_pct,
-                gap: formatMoney(c.room.unfunded),
-              })}
-            </>
-          )}
+          {room}
         </p>
       )}
       {impact.groups.length > 0 && (
@@ -157,6 +179,16 @@ export function ImpactLines({
       <p className="small muted" data-testid="impact-when">
         {when.join(" ")}
       </p>
+      {bill !== undefined && (
+        <button
+          type="button"
+          className="btn btn-sm btn-ghost impact-open"
+          onClick={(e) => openSheet(bill, e.currentTarget)}
+          data-testid="impact-open"
+        >
+          {tr.t("ui-impact-open-sheet")}
+        </button>
+      )}
     </section>
   );
 }
@@ -268,7 +300,7 @@ export function BillCard({
           )}
         </p>
       )}
-      <ImpactLines impact={bill.impact} />
+      <ImpactLines impact={bill.impact} bill={bill.id} />
       {(bill.status === "enacted" || bill.status === "in_effect") && (
         <ul className="meters">
           <li>

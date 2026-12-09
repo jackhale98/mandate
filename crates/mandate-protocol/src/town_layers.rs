@@ -17,12 +17,19 @@
 //!   neighbourhood the cut says nothing about has no class: it is drawn as
 //!   unknown, never as low.
 //!
+//! - **Shaded** (source `bill_impact`): one choice per bill before the home
+//!   legislature, each neighbourhood classed by the felt gain its members
+//!   read (`policy::district::gains_of`, DEC-111 decision 8) at the horizon
+//!   the bill's card reads, on a two-ended scale whose middle is the band
+//!   inside which members do not weigh it (`legislature.gain_band`). Shown at
+//!   full knowledge, as the estimate on the card is, until the estimate's
+//!   knowledge gating is built (`IMPACT_ESTIMATE.md` §10 task 4).
+//!
 //! Nothing here writes: a query never touches the knowledge ledger.
 //!
-//! A later shaded source (a bill's impact by neighbourhood, with the bill as
-//! its parameter) adds a variant to `TownLayerSource` and one function
-//! returning `TownShadeOptionView`s (one per bill); the registry's shape,
-//! these views and the client stay as they are.
+//! A later source adds a variant to `TownLayerSource` and one function
+//! returning this module's views; the registry's shape, these views and the
+//! client stay as they are.
 
 use crate::characters::{PersonRefView, person_ref_known};
 use crate::knowledge::{Gate, KnowledgeView, SeenView, gate_concerns};
@@ -83,6 +90,9 @@ pub enum TownLayerScaleView {
     Party,
     /// One hue, light to dark, lowest class first.
     Sequential,
+    /// Loss to gain about a neutral middle class, lowest (the greatest
+    /// loss) first; the classes below the middle are the loss arm.
+    Diverging,
     /// A few hues for the named categories, then "Other".
     Categorical,
 }
@@ -167,6 +177,11 @@ pub struct TownShadeCellView {
     /// What is written on it and in the list (a Fluent key); `null`: not
     /// known.
     pub label_key: Option<String>,
+    /// A further line for the readout and the list under this choice (a
+    /// Fluent key): for a bill, what weighs most there.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail_key: Option<String>,
 }
 
 /// One choice of a shaded layer's parameter, with its legend and every
@@ -174,11 +189,17 @@ pub struct TownShadeCellView {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct TownShadeOptionView {
-    /// The parameter's value: `top`, or a concern's content id. Empty for a
-    /// layer with no parameter.
+    /// The parameter's value: `top`, a concern's content id, or a bill's id.
+    /// Empty for a layer with no parameter.
     pub id: String,
     /// Fluent key of the choice's name.
     pub label_key: String,
+    /// Its arguments, where it has some (a bill drafted from a proposal
+    /// takes the proposal's). An argument named `<x>_key` is itself a
+    /// Fluent key, rendered first and passed as `<x>`.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label_args: Option<BTreeMap<String, String>>,
     pub scale: TownLayerScaleView,
     /// The legend, lowest class first (categorical: the named categories in
     /// registry order, then Other).
@@ -216,7 +237,8 @@ pub enum TownLayerDataView {
         /// The choices, the default first.
         options: Vec<TownShadeOptionView>,
         /// Per neighbourhood, in `hoods` order: what the player knows of
-        /// what the layer shows there, with the lead toward more.
+        /// what the layer shows there, with the lead toward more. Empty for
+        /// a layer not yet gated by what the player knows (`bill_impact`).
         knowledge: Vec<KnowledgeView>,
         /// Per neighbourhood: Fluent keys of the detail to read out (the
         /// worries known there, strongest first; at most three).
@@ -618,6 +640,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
                         .map_or(other, |p| p as u8)
                 }),
                 label_key: t.map(|i| content.concerns[i].name_key.clone()),
+                detail_key: None,
             })
             .collect();
         let mut bins: Vec<TownLegendBinView> = named
@@ -631,6 +654,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
         options.push(TownShadeOptionView {
             id: TOP.into(),
             label_key: "town-map-worry-top".into(),
+            label_args: None,
             scale: TownLayerScaleView::Categorical,
             bins,
             cells,
@@ -645,6 +669,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
                 TownShadeCellView {
                     class,
                     label_key: class.map(|k| RANK_KEYS[k as usize].to_string()),
+                    detail_key: None,
                 }
             })
             .collect();
@@ -653,6 +678,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
         options.push(TownShadeOptionView {
             id: c.id.clone(),
             label_key: c.name_key.clone(),
+            label_args: None,
             scale: TownLayerScaleView::Sequential,
             bins,
             cells,
@@ -678,11 +704,111 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
     }
 }
 
+/// The classes of a bill's felt gain in a neighbourhood, loss to gain.
+const IMPACT_KEYS: [&str; 5] = [
+    "town-map-impact-loses-much",
+    "town-map-impact-loses",
+    "town-map-impact-even",
+    "town-map-impact-gains",
+    "town-map-impact-gains-much",
+];
+
+/// A felt gain's class (an index into [`IMPACT_KEYS`]). Inside `band` (the
+/// band inside which a member does not weigh their district's gain,
+/// `legislature.gain_band`) it is even; from twice the band, much.
+fn impact_class(gain: f64, band: f64) -> u8 {
+    let a = gain.abs();
+    let step = if a < band {
+        0
+    } else if a < 2.0 * band {
+        1
+    } else {
+        2
+    };
+    if gain < 0.0 { 2 - step } else { 2 + step }
+}
+
+/// What each bill before the home legislature would do to each
+/// neighbourhood: the felt gain its members read (DEC-111 decision 8), at
+/// the horizon its card reads (the last before the next election). One
+/// choice per bill, by id; a bill whose tier the estimate does not cover is
+/// left out (no estimate, not a guess).
+fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
+    use mandate_sim::policy::PolicyStatus;
+    let st = cx.st;
+    let content = cx.engine.content();
+    let r = mandate_sim::scheduler::Reads::of_state(st, content);
+    let band = content.legislature.gain_band;
+    let hoods: Vec<usize> = cx.hoods.iter().map(|h| h.index()).collect();
+    let mut options = Vec::new();
+    for p in st.policy.instances.iter().filter(|p| {
+        p.at() == cx.at
+            && matches!(
+                p.status,
+                PolicyStatus::Draft | PolicyStatus::UnderConsideration
+            )
+    }) {
+        let Some(t) = mandate_sim::policy::resolve(content, &st.policy, p) else {
+            continue;
+        };
+        let Some(e) = mandate_sim::policy::impact::estimate_for(&r, &st.policy, p) else {
+            continue;
+        };
+        let Some(gains) = mandate_sim::policy::district::gains_of(st, content, p) else {
+            continue;
+        };
+        let cells: Vec<TownShadeCellView> = hoods
+            .iter()
+            .map(|h| {
+                let g = gains.over(&[*h], e.focus);
+                let class = impact_class(g.gain, band);
+                TownShadeCellView {
+                    class: Some(class),
+                    label_key: Some(IMPACT_KEYS[class as usize].to_string()),
+                    detail_key: (class != 2)
+                        .then_some(g.by)
+                        .flatten()
+                        .map(|b| format!("town-map-impact-by-{}", b.key())),
+                }
+            })
+            .collect();
+        let mut bins: Vec<TownLegendBinView> = IMPACT_KEYS
+            .iter()
+            .map(|k| TownLegendBinView {
+                label_key: Some((*k).into()),
+                party: None,
+                count: 0,
+            })
+            .collect();
+        let unknown = count_bins(&mut bins, &cells);
+        options.push(TownShadeOptionView {
+            id: p.id.0.to_string(),
+            label_key: t.template().name_key.clone(),
+            label_args: crate::proposals::bill_family(cx.engine, p).map(|f| f.args),
+            scale: TownLayerScaleView::Diverging,
+            bins,
+            cells,
+            unknown,
+        });
+    }
+    TownLayerDataView::Shaded {
+        param: def.source.param().map(|p| p.key().to_string()),
+        param_label_key: def
+            .source
+            .param()
+            .map(|p| format!("town-map-param-{}", p.key())),
+        options,
+        knowledge: Vec::new(),
+        details: vec![Vec::new(); cx.hoods.len()],
+    }
+}
+
 fn layer_view(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownMapLayerView {
     let data = match &def.source {
         TownLayerSource::Districts {} => districts(cx),
         TownLayerSource::People {} => people(cx, def),
         TownLayerSource::Worries { top } => worries(cx, def, *top),
+        TownLayerSource::BillImpact {} => bill_impact(cx, def),
     };
     TownMapLayerView {
         id: def.id.clone(),
@@ -697,6 +823,7 @@ fn layer_view(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownMapLayerView {
         scale: match def.scale {
             TownLayerScale::Party => TownLayerScaleView::Party,
             TownLayerScale::Sequential => TownLayerScaleView::Sequential,
+            TownLayerScale::Diverging => TownLayerScaleView::Diverging,
         },
         data,
     }
@@ -777,6 +904,19 @@ mod tests {
                 weight: 0.0,
             })
             .collect()
+    }
+
+    #[test]
+    fn a_felt_gain_is_classed_loss_to_gain_about_the_band() {
+        let band = 0.05;
+        assert_eq!(impact_class(0.0, band), 2);
+        assert_eq!(impact_class(0.049, band), 2);
+        assert_eq!(impact_class(-0.049, band), 2);
+        assert_eq!(impact_class(0.05, band), 3);
+        assert_eq!(impact_class(-0.05, band), 1);
+        assert_eq!(impact_class(0.1, band), 4);
+        assert_eq!(impact_class(-0.1, band), 0);
+        assert_eq!(impact_class(-0.9, band), 0);
     }
 
     #[test]

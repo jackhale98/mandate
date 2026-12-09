@@ -19,6 +19,9 @@ town-map-layer-people-note = A number is several people at one place. Tap it for
 town-map-layer-worries = Worries
 town-map-layer-worries-unit = What each neighbourhood worries about, as far as you know
 town-map-layer-worries-note = Striped: you have not heard what worries people there.
+town-map-layer-bill-impact = A bill's impact
+town-map-layer-bill-impact-unit = What people in each neighbourhood would feel from the bill, at the horizon on its card
+town-map-layer-bill-impact-note = A fair estimate: the statistician's figures. Striped across: they would lose by it.
 
 # Engine: legend entries, filters and the worries layer's choices.
 town-map-legend-vacant = Vacant seat
@@ -30,6 +33,19 @@ town-map-worry-top = Top worry
 town-map-worry-rank-top = Top worry
 town-map-worry-rank-high = In the top three
 town-map-worry-rank-low = A lesser worry
+town-map-param-bill = Bill
+town-map-impact-loses-much = Loses a lot
+town-map-impact-loses = Loses
+town-map-impact-even = Little change
+town-map-impact-gains = Gains
+town-map-impact-gains-much = Gains a lot
+town-map-impact-by-jobs = Mostly through jobs.
+town-map-impact-by-homes = Mostly through homes.
+town-map-impact-by-rent = Mostly through rents held down.
+town-map-impact-by-income = Mostly through incomes.
+town-map-impact-by-services = Mostly through services.
+town-map-impact-by-works = Mostly through streets dug up while it builds.
+town-map-impact-by-burden = Mostly through what it costs them.
 
 # UI: the picker and the list.
 ui-town-map-layer-none = Places

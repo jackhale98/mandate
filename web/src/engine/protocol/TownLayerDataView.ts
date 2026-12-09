@@ -41,7 +41,8 @@ param_label_key: string | null,
 options: Array<TownShadeOptionView>, 
 /**
  * Per neighbourhood, in `hoods` order: what the player knows of
- * what the layer shows there, with the lead toward more.
+ * what the layer shows there, with the lead toward more. Empty for
+ * a layer not yet gated by what the player knows (`bill_impact`).
  */
 knowledge: Array<KnowledgeView>, 
 /**

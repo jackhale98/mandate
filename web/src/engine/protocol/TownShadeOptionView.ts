@@ -9,14 +9,20 @@ import type { TownShadeCellView } from "./TownShadeCellView";
  */
 export type TownShadeOptionView = { 
 /**
- * The parameter's value: `top`, or a concern's content id. Empty for a
- * layer with no parameter.
+ * The parameter's value: `top`, a concern's content id, or a bill's id.
+ * Empty for a layer with no parameter.
  */
 id: string, 
 /**
  * Fluent key of the choice's name.
  */
-label_key: string, scale: TownLayerScaleView, 
+label_key: string, 
+/**
+ * Its arguments, where it has some (a bill drafted from a proposal
+ * takes the proposal's). An argument named `<x>_key` is itself a
+ * Fluent key, rendered first and passed as `<x>`.
+ */
+label_args?: { [key in string]: string }, scale: TownLayerScaleView, 
 /**
  * The legend, lowest class first (categorical: the named categories in
  * registry order, then Other).

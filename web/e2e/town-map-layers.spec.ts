@@ -15,6 +15,7 @@ import { useWideFont } from "./wide-font";
 // one at desktop width, at twice the pixel density (the last test); without
 // it that test is skipped.
 
+// The bill-impact layer (the fourth in the registry) needs a bill before the council: impact-sheet.spec.ts.
 const LAYERS = ["districts", "people", "worries"] as const;
 const KIND = { districts: "boundaries", people: "markers", worries: "shaded" } as const;
 
@@ -32,7 +33,7 @@ const openMap = async (page: Page) => {
   await page.getByTestId("town-map-button").click();
   await expect(page.getByTestId("town-map-overlay")).toBeVisible();
   await expect(page.getByTestId("town-map-canvas")).toBeVisible();
-  await expect(page.getByTestId("town-map")).toHaveAttribute("data-layers", String(LAYERS.length), { timeout: 15_000 });
+  await expect(page.getByTestId("town-map")).toHaveAttribute("data-layers", String(LAYERS.length + 1), { timeout: 15_000 });
 };
 
 const choose = async (page: Page, key: (typeof LAYERS)[number]) => {
@@ -99,7 +100,7 @@ test("the town map's layers: districts, people and worries, a member's card, and
   await openMap(page);
   const picker = page.getByTestId("town-map-layer");
   // The plain map first, then the registry's layers in its order.
-  await expect(picker.locator("option")).toHaveText(["Places", "Wards", "People", "Worries"]);
+  await expect(picker.locator("option")).toHaveText(["Places", "Wards", "People", "Worries", "A bill's impact"]);
   await expect(page.getByTestId("town-map")).toHaveAttribute("data-layer", "none");
   await expect(page.getByTestId("town-map-legend")).toHaveCount(0);
 

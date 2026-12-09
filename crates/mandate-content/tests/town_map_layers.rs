@@ -2,7 +2,9 @@
 //! load in order; a pack adds a layer with no code; a bad source, a source
 //! drawn as the wrong kind and other broken shapes are refused.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-use mandate_content::town_map_layers::{TownLayerKind, TownLayerParam, TownLayerSource};
+use mandate_content::town_map_layers::{
+    TownLayerKind, TownLayerParam, TownLayerScale, TownLayerSource,
+};
 use mandate_content::{Issue, Severity, Source, bundle::read_dir_sources, load};
 use std::path::Path;
 
@@ -49,6 +51,7 @@ fn base_layers_load_in_order() {
             "town_map_layer.districts",
             "town_map_layer.people",
             "town_map_layer.worries",
+            "town_map_layer.bill_impact",
         ]
     );
     for l in &b.town_map_layers {
@@ -60,6 +63,12 @@ fn base_layers_load_in_order() {
     assert_eq!(w.source, TownLayerSource::Worries { top: true });
     assert_eq!(w.source.param(), Some(TownLayerParam::Worry));
     assert_eq!(w.categories(), 3);
+    // A bill's impact: shaded loss to gain, the bill chosen by the viewer.
+    let i = &b.town_map_layers[3];
+    assert_eq!(i.source, TownLayerSource::BillImpact {});
+    assert_eq!(i.kind, TownLayerKind::Shaded);
+    assert_eq!(i.scale, TownLayerScale::Diverging);
+    assert_eq!(i.source.param(), Some(TownLayerParam::Bill));
 }
 
 #[test]

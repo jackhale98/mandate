@@ -1,0 +1,57 @@
+/* A bill's full impact sheet (DEC-111, task 5): over the place panel and the
+   pocket like the proposal sheet, the same height on phones and the left panel
+   on wide screens. Sentences in walking mode, tables in quick mode; every
+   table wraps inside the sheet at 320 px (no sideways scroll), and every
+   target is at least 44 px (DEC-113 L7). */
+.impact-scrim { z-index: 6; }
+.sheet.impact-sheet { z-index: 7; }
+@media (max-width: 899px) { .sheet.impact-sheet { max-height: 85vh; } }
+@media (min-width: 900px) {
+  .impact-scrim { display: none; }
+  .sheet.impact-sheet { max-height: none; }
+}
+.impact-sheet h2 { overflow-wrap: anywhere; }
+.is-body { gap: 10px; min-width: 0; }
+.is-body p { margin: 0; }
+.is-sec { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.is-sec .sub { margin: 4px 0 0; }
+.is-lines { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 0.9rem; line-height: 1.35; overflow-wrap: anywhere; }
+.impact-sheet .btn { min-height: 44px; }
+.is-map { align-self: flex-start; }
+
+/* The horizons as tabs: the card's horizon chosen first; "in time for the election" written, not only marked. */
+.is-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.is-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 44px; padding: 6px 4px; border: 0; border-radius: 8px; background: transparent; color: var(--text);
+  font: inherit; font-size: 0.85rem; line-height: 1.2; text-align: center; cursor: pointer; overflow-wrap: anywhere;
+}
+.is-tab.on { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); font-weight: 700; }
+.is-tab:focus-visible { outline: 3px solid var(--info); outline-offset: 1px; }
+.is-tab-mark, .is-col-mark { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+.is-panel { display: flex; flex-direction: column; gap: 8px; padding: 8px 2px 0; }
+.is-group { display: flex; flex-direction: column; gap: 4px; }
+.is-group-title { margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: none; color: var(--muted); }
+.is-group-tradeoff { padding-left: 10px; border-left: 3px solid var(--bad); }
+.is-lead { font-weight: 600; }
+
+/* Tables: fixed columns that wrap, so nothing scrolls sideways on a phone. */
+.is-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.82rem; line-height: 1.3; }
+.is-table th, .is-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.is-table thead th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.is-table tbody th { font-weight: 400; }
+.is-outcomes thead th:first-child, .is-outcomes tbody th[scope="row"] { width: 34%; }
+.is-outcomes .is-rowgroup th { padding-top: 10px; font-size: 0.75rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border); }
+.is-outcomes tr.is-lead th[scope="row"], .is-outcomes tr.is-lead td { font-weight: 600; }
+.is-outcomes thead th[data-in-time="true"] { color: var(--text); }
+.is-pairs th[scope="row"] { width: 42%; }
+
+.is-swatch {
+  display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
+}
+/* The loss arm: stripes across over its colour, as on the map (DEC-051). */
+.is-swatch.is-loss { background-image: repeating-linear-gradient(0deg, rgba(20, 20, 24, 0.55) 0 1px, transparent 1px 4px); }
+
+.impact .impact-open { align-self: flex-start; margin-top: 2px; min-height: 44px; }
+.is-switch { align-self: flex-end; }

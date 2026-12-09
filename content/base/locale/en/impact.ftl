@@ -230,3 +230,94 @@ impact-sure-rough = Rough estimate.
 impact-sure-fair = Fair estimate.
 impact-sure-firm = Firm figure.
 impact-source-statistician = The statistician's figures.
+
+## The full sheet and its tables (DEC-111, task 5): asked for by the UI. A
+## row is named by the line's key without its direction; a cell gives the
+## engine's sizes ($lo, $hi, already formatted with their unit), never a sign.
+
+ui-impact-open-sheet = See it in full
+ui-impact-sheet = What it does, in full
+ui-impact-as-tables = As tables
+ui-impact-horizons = When
+ui-impact-sec-own = The bill's own count
+ui-impact-sec-reach = What follows from it
+ui-impact-sec-tradeoff = Trade-offs
+ui-impact-sec-approval = Approval
+ui-impact-sec-money = Money
+ui-impact-sec-who = Who gains, who loses
+ui-impact-sec-where = Where
+ui-impact-sec-when = When, and how sure
+ui-impact-none-here = Nothing the estimate can say at this horizon.
+ui-impact-table-caption = What it does at one, three and five years
+ui-impact-table-what = What
+ui-impact-in-time-mark = in time for the election
+ui-impact-no-estimate = There is no estimate for this bill: the figures cover bills still before a vote.
+ui-impact-where-loading = Reading the map…
+ui-impact-where-none = The map has no figures for this bill.
+ui-impact-where-caption = What people would feel from it, by neighbourhood
+ui-impact-where-class = Feeling
+ui-impact-where-hoods = Neighbourhoods
+ui-impact-show-map = Show on the map
+ui-impact-money-caption = The money, exact
+ui-impact-money-yearly = Yearly cost
+ui-impact-money-share = Share of the budget
+ui-impact-money-raised = Raises a year
+ui-impact-money-paid = How it is paid
+ui-impact-money-first = Funded this year
+ui-impact-money-later = Funded from the next budget
+ui-impact-money-borrowed = Borrowed
+ui-impact-pct = { $n }%
+ui-impact-points = { $n } pts
+ui-impact-cell = { $form ->
+    [exact] { $direction ->
+        [down] down { $lo }
+       *[up] { $lo }
+      }
+    [about] { $direction ->
+        [down] down about { $lo }
+       *[up] up about { $lo }
+      }
+    [range] { $direction ->
+        [down] down { $lo } to { $hi }
+       *[up] up { $lo } to { $hi }
+      }
+   *[words] { $direction ->
+        [down] down
+        [flat] no clear change
+       *[up] up
+      }
+  }
+ui-impact-cell-none = —
+
+ui-impact-row-target-homes-started = Homes started
+ui-impact-row-target-extra-building = Homes private builders start
+ui-impact-row-target-jobs-supported = Jobs supported in { $sector }
+ui-impact-row-target-jobs-created = Jobs created in { $sector }
+ui-impact-row-target-paid = { $class ->
+    [low] Paid a year to each adult on a low income
+    [middle] Paid a year to each adult on a middle income
+   *[high] Paid a year to each adult on a high income
+  }
+ui-impact-row-target-wage-uplift = Low pay
+ui-impact-row-target-service-level = Service in { $category }
+ui-impact-row-target-tax-points = Property tax, in points of a home's value
+ui-impact-row-target-rent-cap = Most a rent may rise a year
+ui-impact-row-target-protection = Damage from a { $hazard } cut by
+ui-impact-row-target-labour-supply = { $class ->
+    [low] People on low incomes looking for work
+    [middle] People on middle incomes looking for work
+   *[high] People on high incomes looking for work
+  }
+ui-impact-row-homes = Homes, net of what would be built anyway
+ui-impact-row-jobs = Jobs overall
+ui-impact-row-sector-jobs = Jobs in { $sector }
+ui-impact-row-rent = Rents
+ui-impact-row-low-income = Incomes on low pay
+ui-impact-row-debt = The debt
+ui-impact-row-services = Services overall
+ui-impact-row-approval = { $group ->
+    [low] Approval, people on low incomes
+    [middle] Approval, people on middle incomes
+    [high] Approval, people on high incomes
+   *[all] Approval of the government
+  }

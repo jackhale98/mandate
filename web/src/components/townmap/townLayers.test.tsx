@@ -103,6 +103,31 @@ describe("town map layer legend and cards", () => {
     expectWords(container);
   });
 
+  it("reads a bill's impact: gain to loss in words, the loss arm striped, and what weighs most", () => {
+    const bills = layer("bill_impact");
+    const opts = bills.data.kind === "shaded" ? bills.data.options : [];
+    const o = chosenOption(opts, "41");
+    const { container, rerender } = render(<LayerLegend tr={tr} view={view} layer={bills} option={o} hood={12} area={null} unplaced={0} onUnplaced={noop} onPerson={noop} />);
+    const legend = screen.getByTestId("town-map-legend");
+    expect(legend).toHaveAccessibleName("Legend: A bill's impact");
+    const items = within(legend).getAllByRole("listitem");
+    // A two-ended scale reads from the most gain to the most loss; nothing is unknown.
+    expect(items.map((li) => li.textContent?.trim())).toEqual(["Gains a lot (1)", "Gains (0)", "Little change (1)", "Loses (1)", "Loses a lot (0)"]);
+    // Colour is never alone: the loss arm's swatches carry stripes.
+    expect(items.map((li) => li.querySelector(".map-swatch")?.classList.contains("tml-loss"))).toEqual([false, false, false, true, true]);
+    expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Affordable housing programme: Loses");
+    expect(screen.getByTestId("town-map-readout-detail")).toHaveTextContent("Mostly through streets dug up while it builds.");
+    expectWords(container);
+    // The list says the same, with what weighs most where it moves the class.
+    rerender(<TownLayerList tr={tr} view={view} layer={bills} option={o} filter="all" onPerson={noop} />);
+    const hoods = screen.getAllByTestId("town-map-list-hood");
+    expect(hoods[0]).toHaveTextContent("Affordable housing programme: Gains a lot");
+    expect(hoods[0]).toHaveTextContent("Mostly through homes.");
+    expect(hoods[1]).toHaveTextContent("Little change");
+    expect(hoods[2]).toHaveTextContent("Loses");
+    expectWords(container);
+  });
+
   it("reads a district: its neighbourhoods and member; parties are named, never colour alone", () => {
     const districts = layer("districts");
     const area = districts.data.kind === "boundaries" ? (districts.data.areas[1] ?? null) : null;

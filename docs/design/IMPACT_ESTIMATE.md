@@ -2,7 +2,7 @@
 
 Before a vote, a bill says what it will probably do, to whom, by when, at what cost, and how sure anyone is. After the vote, the account of what it did uses the same quantities. Shared mechanism S5 (IMPLEMENTATION_PLAN §2), built in W4 with F3; it answers play note 10 ("vote on impact, not just approval") and replaces the audit's "ledger honesty" row.
 
-**Status:** accepted (DEC-111). Tasks 1, 2 and 3 of §10 are built (2026-11-25): §13 says what is built, what departs from this design and why, and what the first audit measured. Tasks 4, 5, 7 and 8 are not built; 6 and 9 landed earlier with "laws that pay off".
+**Status:** accepted (DEC-111). Tasks 1, 2 and 3 of §10 are built (2026-11-25): §13 says what is built, what departs from this design and why, and what the first audit measured. Task 7 is built (2026-12-08, `docs/development/progress/2026-12-08-vote-on-impact.md`) and task 5 (2026-12-09, `docs/development/progress/2026-12-09-impact-sheet.md`: the full sheet, quick mode's tables, the `bill_impact` layer on the town map). Tasks 4 and 8 are not built; 6 and 9 landed earlier with "laws that pay off".
 
 **Why now.** The audit found the game's own claims unreliable: the homes ledger says 581 where the twin shows 145 (topic 7); nine texts describe effects the engine does not compute (topic 8); twelve of fifteen laws lower approval whatever they deliver (topic 1). An estimate bolted onto that would repeat it. So this design is three things that must agree: a number before, an account after, and a lab gate that checks both against twins.
 
