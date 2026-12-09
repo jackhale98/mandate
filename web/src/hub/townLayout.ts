@@ -166,6 +166,8 @@ export type PropKind =
   | "bollards"
   | "field_gate"
   | "railing"
+  // A pitch's goals (variant 0 the west end's, 1 the east's), on its goal lines (./layoutV2/dressing `placePitches`).
+  | "pitch_goal"
   // Street dressing (DEC-114, B4): a fault's cue on its spot (./layoutV2/dressing), drawn by the art kit's `cue_<cue>`.
   | `cue_${string}`;
 
@@ -290,6 +292,18 @@ export interface TownMap {
   laws?: TownLawNote[];
   /** Every disaster's mark on the town, by neighbourhood (the overview map and its text read these; absent: none). */
   disasters?: TownDisasterNote[];
+  /** Pitches a club plays on (`TownPlaceStateView.pitch`), laid beside their place (absent: none). */
+  pitches?: TownPitch[];
+}
+
+/** A pitch (the team, STAGED_ARCS §8 item 10): the place whose club plays on it, and its rectangle of cells, long side east–west. */
+export interface TownPitch {
+  /** Engine place id (the park whose pitch the club rents, or its own ground). */
+  place: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 /** A disaster's mark on a neighbourhood, for the overview map: `sinkhole` (the hole behind its cordon), `sinkhole_works`, a hazard's damage to homes (`flood`, `storm`, `wildfire`, `earthquake`, `subsidence`), or `away` (people out of their homes). */

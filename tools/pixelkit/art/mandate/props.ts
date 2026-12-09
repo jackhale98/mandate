@@ -15,6 +15,7 @@ import type { Palette } from "../../src/core/palette";
 import { marketStalls, PROP2_LEGEND_RAMPS, round4Props } from "./props2";
 import { endProps } from "./props3";
 import { faultCueProps } from "./faultCues";
+import { pitchProps } from "./pitch";
 import { legendFor } from "./tiles";
 import { worksLegend, worksLitLegend } from "./worksParts";
 
@@ -412,8 +413,8 @@ const PROPS: Record<string, readonly PropDef[]> = {
   ],
 };
 
-/** Every prop: round 1's, the market stall's variants after its first (round 4), the layout v2 props (./props2), the street-end props (./props3, round 6) and the fault cues (./faultCues, B4). */
-const ALL_PROPS: Record<string, readonly PropDef[]> = { ...PROPS, stall: [...(PROPS.stall ?? []), ...marketStalls()], ...round4Props(), ...endProps(), ...faultCueProps() };
+/** Every prop: round 1's, the market stall's variants after its first (round 4), the layout v2 props (./props2), the street-end props (./props3, round 6), the fault cues (./faultCues, B4) and a pitch's goals (./pitch). */
+const ALL_PROPS: Record<string, readonly PropDef[]> = { ...PROPS, stall: [...(PROPS.stall ?? []), ...marketStalls()], ...round4Props(), ...endProps(), ...faultCueProps(), ...pitchProps() };
 
 export const PROP_KINDS = Object.keys(ALL_PROPS);
 

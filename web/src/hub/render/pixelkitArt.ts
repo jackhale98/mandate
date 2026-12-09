@@ -42,12 +42,17 @@
 //     depth-sorted images with their idle loops' frames, their lit layers
 //     (a cabin's window, a lamp, a valve tower's window, a boat's wheelhouse)
 //     and their shadows, and the plot building a works stands in for.
+//   - pitches (the team; `TownMap.pitches`): each pitch's ground (the cells as
+//     drawn, mown in stripes, its chalk markings: `composePitch`) as one image,
+//     under everything that stands, as a works site's ground; its goals are
+//     props (`pitch_goal`).
 import { gradeAt, shadowBucket, shadowVector, sunAt, wrapMinutes } from "../dayCycle";
 import type { TownMap } from "../townLayout";
 import { lookFor } from "./worksArt";
 import {
   buildFacade,
   composeCharacter,
+  composePitch,
   composeWorks,
   faceLeft,
   groundTile,
@@ -61,6 +66,7 @@ import {
   type Facade,
   type FacadeSpec,
   type Pool,
+  type ComposedPitch,
   type ComposedWorks,
 } from "../../../../tools/pixelkit/art/mandate/pack";
 import type { WorksKit } from "../../../../tools/pixelkit/art/mandate/worksCompose";
@@ -345,11 +351,15 @@ export class PixelkitArt implements ArtProvider {
 
   // ------------------------------------------------------------------ works sites (DEC-099)
 
-  /** The map's works sites, composed by the kit at their stages (once per map). */
+  /** The map's works sites, composed by the kit at their stages, and its pitches' ground (once per map). */
   works(map: TownMap): WorksDraw {
     const hit = this.worksDraws.get(map);
     if (hit) return hit;
     const out: WorksDraw = { ground: [], sprites: [], hides: [] };
+    for (const p of map.pitches ?? []) {
+      const g = this.worksGround(map, composePitch(p, this.pack.palette), groundCells(map));
+      if (g) out.ground.push(g);
+    }
     const kit = (this.kit ??= { palette: this.pack.palette, lightness: this.pack.lightness, props: this.pack.props, parts: this.pack.works.parts });
     let cells: { mask: Uint8Array; variant: Uint8Array } | null = null;
     for (const w of map.works ?? []) {
@@ -409,7 +419,7 @@ export class PixelkitArt implements ArtProvider {
   }
 
   /** A site's ground: the cells it touches as drawn, with its tints and decals over them, as one image. */
-  private worksGround(map: TownMap, c: ComposedWorks, cells: { mask: Uint8Array; variant: Uint8Array }): WorksDraw["ground"][number] | null {
+  private worksGround(map: TownMap, c: ComposedWorks | ComposedPitch, cells: { mask: Uint8Array; variant: Uint8Array }): WorksDraw["ground"][number] | null {
     let x0 = Infinity;
     let y0 = Infinity;
     let x1 = -Infinity;

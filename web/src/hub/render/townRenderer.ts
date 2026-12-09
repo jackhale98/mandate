@@ -14,7 +14,8 @@
 // Works sites (DEC-099) come from the provider too (`ArtProvider.works`):
 // their ground is baked over the tiles, their standing parts sort in depth
 // with the buildings and props, and a plot building a works stands in for
-// is not drawn while it does.
+// is not drawn while it does. A pitch's ground (`TownMap.pitches`) comes the
+// same way, baked with the works' ground.
 import { lightLevel } from "../dayCycle";
 import { mix, noise01 } from "../rng";
 import { ROOF_ROWS, Terrain, type TownBuilding, type TownMap, type TownProp } from "../townLayout";
@@ -213,7 +214,7 @@ export class TownRenderer {
   private indexStatics() {
     const T = this.T;
     const map = this.map;
-    if (map.works?.length && this.art.works) {
+    if ((map.works?.length || map.pitches?.length) && this.art.works) {
       this.worksArt = this.art.works(map);
       this.hidden = new Set(this.worksArt.hides);
     }

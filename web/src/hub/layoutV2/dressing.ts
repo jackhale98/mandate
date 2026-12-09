@@ -45,9 +45,18 @@
 // at their stage; the cue on the green spot is their fallback where the
 // plan has no such ground. A transit service's timetable stands on a stop
 // spot (after the faults' stops), clinic hours before their place's door.
+//
+// Pitches (the team, STAGED_ARCS §8 item 10; owner 2026-12-09): where the
+// engine says a club plays (`TownPlaceStateView.pitch`: its ground, else the
+// park whose pitch it rents), a pitch lies on open grass beside that place
+// (a park in a crowded centre: the nearest open ground, a field at the edge),
+// long side east–west, its goals on its goal lines (`placePitches`). Its
+// rectangle is the first of the place's candidates, a function of the plan
+// alone (never a doorstep, a roof's rows, a lamp or a green spot a fault or a
+// law's planters take), that no other mark stands on now.
 import type { FaultView } from "../../engine/protocol/FaultView";
 import type { TownHoodStateView } from "../../engine/protocol/TownHoodStateView";
-import { Terrain, type PlotState, type PropKind, type TownLawNote, type TownProp, type TownWorks } from "../townLayout";
+import { Terrain, type PlotState, type PropKind, type TownLawNote, type TownPitch, type TownProp, type TownWorks } from "../townLayout";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
 import { HOMES, homesOf, lowestFirst, worksPlotState, worksSite, type DressWorksSite } from "./worksSites";
@@ -562,6 +571,8 @@ export interface LawPlacement {
   sites: Map<number, PlotState>;
   /** Works laid on their ground, for the kit to draw. */
   works: TownWorks[];
+  /** Every cell a mark or a works site takes now (with the `taken` it was given). */
+  used: ReadonlySet<number>;
 }
 
 /** A district's plain plots passing a test with a doorstep (not places or landmarks), nearest its streets' cell first. */
@@ -649,5 +660,180 @@ export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], ta
       fronts(shops.length ? shops : plotsNearStreet(plan, d.index, (p) => HOMES.has(p.kind)), n, m);
     }
   }
-  return { props, sites, works };
+  return { props, sites, works, used };
+}
+
+// ---------------------------------------------------------------------------
+// Pitches
+
+/** Pitch sizes tried, cells (long side east–west, odd rows: the goals stand on the middle one), largest first. */
+export const PITCH_SIZES: readonly (readonly [number, number])[] = [
+  [9, 5],
+  [8, 5],
+  [7, 5],
+  [7, 3],
+  [6, 3],
+  [5, 3],
+];
+/** How far a pitch may lie from its place's plot, cells between the two rectangles. */
+export const PITCH_REACH = 10;
+/** Candidates kept when none lies within reach (the nearest first). */
+const PITCH_FAR_KEPT = 64;
+/** Plan props a pitch clears from its ground: the park's own trees and benches (never a lamp: a street light's fault stands on one). */
+const PITCH_CLEARS: ReadonlySet<string> = new Set(["tree", "pine", "bench", "planter"]);
+/** Green spot slots the faults and the laws' marks take (`faults.jsonc` 3; the laws' after them, `GREEN_MARK_SLOTS` 4). */
+const GREEN_SLOTS = [3, 7];
+
+/** Where the pitches stand and what they change on the plan. */
+export interface PitchPlacement {
+  pitches: TownPitch[];
+  /** The goals. */
+  props: TownProp[];
+  /** Plan props the pitches cleared (indices into `plan.props`). */
+  cleared: Set<number>;
+  /** Every cell a pitch takes. */
+  cells: number[];
+}
+
+/** Cells a pitch may lie on: open grass, park or field that no plot, roof, doorstep, street end, connector, water, lamp, other prop or green spot takes. */
+const pitchGround = new WeakMap<TownPlan, Uint8Array>();
+function pitchOpen(plan: TownPlan): Uint8Array {
+  const hit = pitchGround.get(plan);
+  if (hit) return hit;
+  const W = plan.width;
+  const H = plan.height;
+  const N = W * H;
+  const open = new Uint8Array(N);
+  for (let c = 0; c < N; c++) {
+    const t = plan.terrain[c] as number;
+    const wk = plan.water[c] as number;
+    open[c] = (t === Terrain.Park || t === Terrain.Grass || t === Terrain.Field) && wk !== WaterKind.River && wk !== WaterKind.Sea && wk !== WaterKind.Lake && wk !== WaterKind.Creek ? 1 : 0;
+  }
+  const shut = (x: number, y: number, w: number, h: number) => {
+    for (let yy = Math.max(0, y); yy < Math.min(H, y + h); yy++) for (let xx = Math.max(0, x); xx < Math.min(W, x + w); xx++) open[yy * W + xx] = 0;
+  };
+  for (const p of plan.plots) {
+    shut(p.x, p.y - ROOF_HIDES, p.w, p.h + p.setback + ROOF_HIDES);
+    if (p.front >= 0 && p.front < N) open[p.front] = 0;
+  }
+  for (const e of plan.streetEnds) shut(e.x, e.y, e.w, e.h);
+  for (const k of plan.connectors) shut(k.x - 1, k.y - 1, k.w + 2, k.h + 2);
+  // Blocked cells stay shut unless what blocks them is a prop the pitch clears.
+  const clears = new Set<number>();
+  for (const pr of plan.props) {
+    const c = pr.y * W + pr.x;
+    if (PITCH_CLEARS.has(pr.kind)) clears.add(c);
+    else open[c] = 0;
+  }
+  for (let c = 0; c < N; c++) if (plan.blocked[c] && !clears.has(c)) open[c] = 0;
+  for (const d of plan.districts) for (const slots of GREEN_SLOTS) for (const c of spotCells(plan, d.index, "green", slots)) open[c] = 0;
+  pitchGround.set(plan, open);
+  return open;
+}
+
+/**
+ * A place's pitch rectangles, best first: a function of the plan alone. The
+ * largest size that fits within reach of the place's plot (else, a park in a
+ * crowded centre, the largest that fits anywhere in the town); then on the
+ * plot's own district, nearest the plot, on the most park, northmost and
+ * westmost.
+ */
+const pitchCands = new WeakMap<TownPlan, Map<number, TownPitch[]>>();
+export function pitchCandidates(plan: TownPlan, place: number): TownPitch[] {
+  let byPlace = pitchCands.get(plan);
+  if (!byPlace) {
+    byPlace = new Map();
+    pitchCands.set(plan, byPlace);
+  }
+  const done = byPlace.get(place);
+  if (done) return done;
+  const out: TownPitch[] = [];
+  const plot = plan.plots.find((p) => p.place === place);
+  if (plot) {
+    const W = plan.width;
+    const H = plan.height;
+    const open = pitchOpen(plan);
+    // Rows of open cells: run[c] is how many open cells run east from c.
+    const run = new Uint16Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = W - 1; x >= 0; x--) run[y * W + x] = open[y * W + x] ? (x + 1 < W ? (run[y * W + x + 1] as number) : 0) + 1 : 0;
+    const sort = (xs: { r: TownPitch; k: number[] }[]) =>
+      xs.sort((a, b) => {
+        for (let i = 0; i < a.k.length; i++) if (a.k[i] !== b.k[i]) return (a.k[i] as number) - (b.k[i] as number);
+        return 0;
+      });
+    // Near the plot: the largest size that fits. Else anywhere: on its district first, the nearest, then the largest.
+    const far: { r: TownPitch; k: number[] }[] = [];
+    for (const near of [true, false]) {
+      const reach = near ? PITCH_REACH : W + H;
+      for (let si = 0; si < PITCH_SIZES.length; si++) {
+        const [w, h] = PITCH_SIZES[si] as readonly [number, number];
+        const scored: { r: TownPitch; k: number[] }[] = [];
+        for (let y = Math.max(0, plot.y - reach - h); y <= Math.min(H - h, plot.y + plot.h + reach); y++) {
+          for (let x = Math.max(0, plot.x - reach - w); x <= Math.min(W - w, plot.x + plot.w + reach); x++) {
+            let fits = true;
+            for (let yy = y; yy < y + h && fits; yy++) if ((run[yy * W + x] as number) < w) fits = false;
+            if (!fits) continue;
+            const gx = Math.max(0, plot.x - (x + w), x - (plot.x + plot.w));
+            const gy = Math.max(0, plot.y - (y + h), y - (plot.y + plot.h));
+            if (gx + gy > reach) continue;
+            let home = 0;
+            let park = 0;
+            for (let yy = y; yy < y + h; yy++)
+              for (let xx = x; xx < x + w; xx++) {
+                if (plan.district[yy * W + xx] === plot.district) home++;
+                if (plan.terrain[yy * W + xx] === Terrain.Park) park++;
+              }
+            const r = { place, x, y, w, h };
+            if (near) scored.push({ r, k: [home === w * h ? 0 : 1, gx + gy, -park, y, x] });
+            else far.push({ r, k: [home === w * h ? 0 : 1, gx + gy, si, -park, y, x] });
+          }
+        }
+        if (near && scored.length) {
+          for (const c of sort(scored)) out.push(c.r);
+          break;
+        }
+      }
+      if (out.length) break;
+    }
+    if (!out.length) for (const c of sort(far).slice(0, PITCH_FAR_KEPT)) out.push(c.r);
+  }
+  byPlace.set(place, out);
+  return out;
+}
+
+/** The cells of a pitch's rectangle. */
+export function pitchCells(p: Pick<TownPitch, "x" | "y" | "w" | "h">, W: number): number[] {
+  const out: number[] = [];
+  for (let y = p.y; y < p.y + p.h; y++) for (let x = p.x; x < p.x + p.w; x++) out.push(y * W + x);
+  return out;
+}
+
+/**
+ * The pitches of the places the engine names, each the first of its
+ * candidates that no other mark stands on now (`taken`) and that keeps a
+ * cell clear of another pitch; its goals on its goal lines, the park's trees
+ * and benches on it cleared. A place with no room for one has none.
+ */
+export function placePitches(plan: TownPlan, places: readonly number[], taken: ReadonlySet<number>): PitchPlacement {
+  const W = plan.width;
+  const out: PitchPlacement = { pitches: [], props: [], cleared: new Set(), cells: [] };
+  const used = new Set(taken);
+  for (const place of [...places].sort((a, b) => a - b)) {
+    for (const r of pitchCandidates(plan, place)) {
+      const cells = pitchCells({ x: r.x - 1, y: r.y - 1, w: r.w + 2, h: r.h + 2 }, W).filter((c) => c >= 0 && c < W * plan.height);
+      const own = pitchCells(r, W);
+      if (own.some((c) => used.has(c)) || cells.some((c) => out.cells.includes(c))) continue;
+      for (const c of own) used.add(c);
+      out.cells.push(...own);
+      out.pitches.push(r);
+      const mid = r.y + (r.h >> 1);
+      out.props.push({ kind: "pitch_goal", x: r.x, y: mid, blocks: false, variant: 0 }, { kind: "pitch_goal", x: r.x + r.w - 1, y: mid, blocks: false, variant: 1 });
+      const inside = new Set(own);
+      plan.props.forEach((pr, i) => {
+        if (inside.has(pr.y * W + pr.x)) out.cleared.add(i);
+      });
+      break;
+    }
+  }
+  return out;
 }
