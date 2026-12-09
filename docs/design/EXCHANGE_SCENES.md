@@ -1192,3 +1192,13 @@ The screen of §7 and the protocol half of §11.3. The engine's `SceneView` is u
 4. **The words of a past round** (its prompt's and its line's arguments) are the ones the screen showed, kept by the screen for the scene; the engine's round notes carry keys only. After a reload mid-scene the last reaction is said without them.
 5. **Quick mode is a switch in the scene**, as there is no game-wide quick mode yet (DEC-088's setting).
 
+
+## 17. Planned: interviews and speeches (owner, 2026-12-09)
+
+The owner: "For speaking or interviews with newspapers shouldn't we use the infrastructure we made for debates so users can feel like they're actually doing it?" Accepted as the next use of the core; not built. Today the press is a conversation with one choice ("Give them an interview") and one roll (`progress/2026-11-26-fundraising-the-press-the-bribe-and.md`), and scenes start only as an arc's beat. BEING_THERE §2 already describes the interview this builds.
+
+- **Scenes started from everyday verbs.** A verb (the press; the town hall meeting; a campaign speech) can open a scene, not only an arc's stage. The verb keeps its slot and health cost and its place (the news office; a hall; a street in the campaign); the scene is its result.
+- **The interview:** a new two-person layout (`interview`, portrait, across a desk). The other side is the outlet's editor or a journalist. Two rounds. Prompts come from §4.1's sources filtered by the outlet's interests and lean: the player's record, running stories, the town's worries, a bill. The audience is the outlet's readers (its reach over the jurisdiction, by group, with its lean), so a paper of one lean moves different groups from another. The paper's account (§5.5, "The press") follows how the scene went. The gaffe chance becomes the odds shown on each line (§5.7).
+- **Speaking:** the town hall meeting (BEING_THERE §2: the floor puts one true question) and campaign speeches use the crowd layout the debate has, with the room filled from routines and the neighbourhood's people.
+- **Effect sizes** are the scene constants' (§5.6), set at the end-of-M6 tuning pass.
+- **Order:** after the walk-first default mode (DEC-088, amended 2026-12-09), which touches the same talk entry points (`talk/VerbTalk.tsx`). Medium (M6_CHECKLIST (b)).

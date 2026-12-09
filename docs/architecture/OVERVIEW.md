@@ -1,6 +1,6 @@
 # Mandate — Technical Architecture
 
-**Status:** Accepted by the owner (2026-11-18) as the technical baseline (DEC-040 to DEC-046). Updated 2026-12-02 (the D1 docs pass) to describe the code on `claude/bold-brown-shyeug` (the save format's version is `SAVE_FORMAT_VERSION`, below), including later accepted revisions (DEC-044 rev. 2, DEC-069, DEC-074, DEC-080, DEC-083 to DEC-085, DEC-098, DEC-108 to DEC-115) and two proposals that are built (DEC-116 and the 2026-12-02 amendments to DEC-109). Where this document and a DEC entry disagree, the DEC entry wins.
+**Status:** Accepted by the owner (2026-11-18) as the technical baseline (DEC-040 to DEC-046). Updated 2026-12-02 (the D1 docs pass) to describe the code on `claude/bold-brown-shyeug` (the save format's version is `SAVE_FORMAT_VERSION`, below), including later accepted revisions (DEC-044 rev. 2, DEC-069, DEC-074, DEC-080, DEC-083 to DEC-085, DEC-098, DEC-108 to DEC-115) and DEC-116 and the 2026-12-02 amendments to DEC-109 (built as proposals, accepted 2026-12-09). Where this document and a DEC entry disagree, the DEC entry wins.
 **Section numbers are stable:** other documents cite §2 (crates), §3 (determinism), §4 (engine), §4.3 (cross-domain effects), §8 (budgets), and §10 (revisions).
 **Planned** marks anything decided but not built yet.
 

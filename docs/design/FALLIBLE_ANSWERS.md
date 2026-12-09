@@ -1,6 +1,6 @@
 # Fallible answers: beliefs with a source and a confidence
 
-**Status:** proposed design (M6 note 27, second part, 2026-11-25). Not built. It changes DEC-091's knowledge ledger, so it needs the owner's approval before any task starts. The first part of note 27 (the broker leans on votes, backs a candidate, and can be lobbied, done a favour, opposed or exposed) is built and is what a wrong belief would cost against.
+**Status:** accepted (owner, 2026-12-09: "The fallible answers are important"; the five recommendations of §10 accepted, "Those are fine"). It amends DEC-091's ledger (DEC-091, amended 2026-12-09). Not built; in M6. How power is held varies by run and is built with this: `POWER_SHAPES.md` (DEC-117), whose task plan merges with §9. Written 2026-11-25 (M6 note 27, second part). The first part of note 27 (the broker leans on votes, backs a candidate, and can be lobbied, done a favour, opposed or exposed) is built and is what a wrong belief would cost against.
 
 The owner's wish: people may be wrong about who runs things. Today every answer is true or a miss. A person either tells the player the truth, at a depth their trust allows, or says they do not know. This note lets some answers be wrong, in ways that make sense, and makes the player's notebook hold what they believe and why.
 
@@ -78,7 +78,7 @@ The outcome tells the player the claim was wrong. The ledger marks that claim **
 4. **Views read the belief.** The town character view, the notebook, the talk panel's "about" names, the broker openings (§5) and the bill and campaign fields added by note 27's first part (`BillView.broker_pull`, `CandidateView.backed_by_broker`) read the believed broker, with its confidence word. A view never shows the true broker to a player who believes otherwise. Gate (`mandate-protocol` knowledge redaction) does the reading, as today.
 5. **The notebook.** Each fallible subject lists its claims with sources and dates, the confidence word, and refuted claims struck through with what showed it. Leads stay as they are.
 6. **Lab switches.** `lab_omniscient` makes every belief the truth, "you have seen it". DEC-091's guard K4 (an omniscient player and a default player make the same world, except the ledger and the player's own outcomes) still holds: beliefs never gate what happens.
-7. **Saves.** Format v31 → v32. The cheapest migration: every `Broker` and `RivalPlans` entry at `known` or above gets one claim of the live truth, with a `Migrated` source at "people agree"; entries at `heard` get no claim (a rumour without a name). Only the knowledge key renumbers; no other state moves. The migration reads live state at load, which `knowledge::on_load` already does.
+7. **Saves.** One format bump (v31 → v32 when this was written; today the next free version, with power shapes' in the same bump). The cheapest migration: every `Broker` and `RivalPlans` entry at `known` or above gets one claim of the live truth, with a `Migrated` source at "people agree"; entries at `heard` get no claim (a rumour without a name). Only the knowledge key renumbers; no other state moves. The migration reads live state at load, which `knowledge::on_load` already does.
 
 ## 7. What the conversations work already provides
 
@@ -111,6 +111,9 @@ The grader and the doctor report, and the tuning pass settles (rule 11):
 FA1 to FA3 are one engine task in sequence; FA4 follows; FA5 can run beside FA4.
 
 ## 10. Questions for the owner
+
+**Answered 2026-12-09 (owner: "Those are fine"): every recommendation below is accepted.**
+
 
 1. **May the broker lie?** When they distrust the player, they could name the visible power on purpose. *Recommendation:* not in the first build. Coy is enough, and a lying broker makes the one person the player most needs to read unreadable.
 2. **How is confidence shown?** *Recommendation:* the three words of §4 and the sources by name, never a percentage. A number invites counting (DEC-091 principle 6).

@@ -115,14 +115,15 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-106](decisions/DEC-106.md) | More worries, faith communities with spread within each faith, and upkeep you can see | Accepted (direction) |
 | [DEC-107](decisions/DEC-107.md) | Parties that live: moving wings, membership choices (leave, switch, independent, expelled), real independents, coalitions and pacts | Proposed |
 | [DEC-108](decisions/DEC-108.md) | The causal spine: causes as bookkeeping on every event and effect, the log's retention rule, the outcome-unchanged proof | Accepted |
-| [DEC-109](decisions/DEC-109.md) | Staged arcs: one structure for crises, storylines and openings; simulated fuses; the standing budget round; the audition | Accepted (amendment proposed 2026-12-02: the favour's call brought; opportunity arcs at quiet places) |
+| [DEC-109](decisions/DEC-109.md) | Staged arcs: one structure for crises, storylines and openings; simulated fuses; the standing budget round; the audition | Accepted (amended 2026-12-09: the favour's call brought; opportunity arcs at quiet places; an `aside` stage holds no place) |
 | [DEC-110](decisions/DEC-110.md) | Specific industries and named plants: industries under sectors, demand per industry, closures by notice and date | Accepted |
 | [DEC-111](decisions/DEC-111.md) | The impact estimate: what a bill will probably do, from its mechanisms and lab-fitted pass-through; the honesty gate; members weigh their district's gain | Accepted |
 | [DEC-112](decisions/DEC-112.md) | Exchange scenes: an arc's turn is played (a debate, a negotiation, a hearing, a public meeting as one data-driven scene; never a single pop-up) | Accepted |
 | [DEC-113](decisions/DEC-113.md) | The pocket: Today and the Notebook (doing split from reference, compact rows ordered by what matters now, a length budget) | Accepted |
 | [DEC-114](decisions/DEC-114.md) | Being there: the town is lived in (verbs happen to someone somewhere; doors, faults and casework, a town calendar, regulars) | Accepted |
 | [DEC-115](decisions/DEC-115.md) | The town can break: caused, warned, recoverable until the end; luck tips a fragile town, never a healthy one | Accepted |
-| [DEC-116](decisions/DEC-116.md) | Housing by neighbourhood: stock, pipeline and vacancy kept per neighbourhood (the town's their sums), rent the town's; a law's `area` builds there; movers settle where homes stand empty | Proposed |
+| [DEC-116](decisions/DEC-116.md) | Housing by neighbourhood: stock, pipeline and vacancy kept per neighbourhood (the town's their sums), rent the town's; a law's `area` builds there; movers settle where homes stand empty | Accepted |
+| [DEC-117](decisions/DEC-117.md) | Power shapes: how power is held in a town varies by run (a patron, in the open, two camps, a family, the paper's owner, nobody), as data from the town's character; built with fallible answers | Accepted |
 
 ---
 

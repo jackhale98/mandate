@@ -45,5 +45,5 @@ Owner's direction (2026-12-01): the "!" over a person, in the street and in room
 
 ## Not done
 
-- A change in the facts of a subject the player already knows at that level (a new top worry, the same "known") is not news: the record keeps subjects and levels, not the facts named.
+- A change in the facts of a subject the player already knows at that level (a new top worry, the same "known") is not news: the record keeps subjects and levels, not the facts named. **Decided 2026-12-09 (owner): a new top worry is news** (`docs/design/UI.md`, the street's markers); queued in M6_CHECKLIST (b).
 - `interiors-round9.spec`'s comment "the engine's "!" may mark everyone the player knows at the start of a game" is now stale (outside this brief); its forced mix of dots and "!" still tests the two kinds.
