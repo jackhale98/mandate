@@ -16,10 +16,10 @@
 //!
 //! A source is a tagged object so that it can carry its own settings, and it
 //! names the parameter the viewer chooses, if it has one
-//! ([`TownLayerSource::param`]): the worries layer's is which worry. A later
-//! source (a bill's impact by neighbourhood, with the bill as its parameter)
-//! is a new variant here and one function in the view; the registry's shape
-//! and the client do not change.
+//! ([`TownLayerSource::param`]): the worries layer's is which worry, the
+//! bill's impact layer's which bill. A new source is a new variant here and
+//! one function in the view; the registry's shape and the client do not
+//! change.
 
 use crate::bundle::ContentBundle;
 use crate::types::ContentKey;
@@ -57,12 +57,15 @@ impl TownLayerKind {
 pub enum TownLayerParam {
     /// One of the concern registry's worries.
     Worry,
+    /// One of the bills before the home jurisdiction's legislature.
+    Bill,
 }
 
 impl TownLayerParam {
     pub fn key(self) -> &'static str {
         match self {
             TownLayerParam::Worry => "worry",
+            TownLayerParam::Bill => "bill",
         }
     }
 }
@@ -93,6 +96,11 @@ pub enum TownLayerSource {
         #[serde(default = "yes")]
         top: bool,
     },
+    /// What a bill before the home jurisdiction's legislature would do to
+    /// each neighbourhood (DEC-111, `IMPACT_ESTIMATE.md` §6): the felt gain
+    /// its members read (`policy::district`), on a two-ended scale. Its
+    /// parameter is the bill.
+    BillImpact {},
 }
 
 impl TownLayerSource {
@@ -102,6 +110,7 @@ impl TownLayerSource {
             TownLayerSource::Districts {} => "districts",
             TownLayerSource::People {} => "people",
             TownLayerSource::Worries { .. } => "worries",
+            TownLayerSource::BillImpact {} => "bill_impact",
         }
     }
 
@@ -110,7 +119,9 @@ impl TownLayerSource {
         match self {
             TownLayerSource::Districts {} => TownLayerKind::Boundaries,
             TownLayerSource::People {} => TownLayerKind::Markers,
-            TownLayerSource::Worries { .. } => TownLayerKind::Shaded,
+            TownLayerSource::Worries { .. } | TownLayerSource::BillImpact {} => {
+                TownLayerKind::Shaded
+            }
         }
     }
 
@@ -119,6 +130,7 @@ impl TownLayerSource {
         match self {
             TownLayerSource::Districts {} | TownLayerSource::People {} => TownLayerScale::Party,
             TownLayerSource::Worries { .. } => TownLayerScale::Sequential,
+            TownLayerSource::BillImpact {} => TownLayerScale::Diverging,
         }
     }
 
@@ -127,6 +139,7 @@ impl TownLayerSource {
         match self {
             TownLayerSource::Districts {} | TownLayerSource::People {} => None,
             TownLayerSource::Worries { .. } => Some(TownLayerParam::Worry),
+            TownLayerSource::BillImpact {} => Some(TownLayerParam::Bill),
         }
     }
 }
@@ -141,6 +154,10 @@ pub enum TownLayerScale {
     Party,
     /// One hue, light to dark: a magnitude.
     Sequential,
+    /// Two hues from a neutral middle: a loss one way, a gain the other.
+    /// The loss arm is also patterned, so colour is never the only signal
+    /// (DEC-051).
+    Diverging,
 }
 
 impl TownLayerScale {
@@ -148,6 +165,7 @@ impl TownLayerScale {
         match self {
             TownLayerScale::Party => "party",
             TownLayerScale::Sequential => "sequential",
+            TownLayerScale::Diverging => "diverging",
         }
     }
 }
@@ -275,6 +293,7 @@ mod tests {
             TownLayerSource::Districts {},
             TownLayerSource::People {},
             TownLayerSource::Worries { top: true },
+            TownLayerSource::BillImpact {},
         ] {
             let v = serde_json::to_value(&s).unwrap_or_default();
             assert_eq!(v.get("type").and_then(|t| t.as_str()), Some(s.key()));

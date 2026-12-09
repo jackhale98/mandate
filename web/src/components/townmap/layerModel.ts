@@ -45,6 +45,30 @@ export function writeLayer(key: string) {
   }
 }
 
+/** A layer and its choice asked for from elsewhere (a bill's "Show on map"), taken by the map when it next opens. */
+let requested: { key: string; param: string | null } | null = null;
+
+/** Open the town map next on this layer, with this choice (its parameter's value) if given. */
+export function requestLayer(key: string, param: string | null = null) {
+  writeLayer(key);
+  requested = { key, param };
+}
+
+/** The layer asked for, if any (the map reads it as it opens, then clears it). */
+export function requestedLayer(): { key: string; param: string | null } | null {
+  return requested;
+}
+export function clearRequestedLayer() {
+  requested = null;
+}
+
+/** A shaded choice's name: its key with its arguments (a family bill's name takes its proposal's), first letter up. */
+export function optionName(tr: Translator, o: Pick<TownShadeOptionView, "label_key" | "label_args">): string {
+  if (!o.label_args) return tr.t(o.label_key);
+  const s = tr.event(o.label_key, o.label_args);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 /** A neighbourhood's name as the Places tab gives it (the centre reads as the town centre). */
 export function hoodName(tr: Translator, h: TownLayerHoodView): string {
   return hoodLabel(tr, h.name, h.name_key, h.name_args);
@@ -159,6 +183,8 @@ export interface HoodFill {
   rgba: readonly [number, number, number, number];
   /** Not known: drawn as diagonal stripes, never as a class. */
   hatch?: boolean;
+  /** The loss arm of a two-ended scale: drawn with stripes across as well as its colour (DEC-051). */
+  loss?: boolean;
 }
 
 /** Parse `#rrggbb` (or `rgb(r, g, b)`, as computed styles give it). */
@@ -194,7 +220,7 @@ export function fillPixels(map: TownMap, fills: ReadonlyMap<number, HoodFill>): 
       const f = d >= 0 ? byIndex[d] : undefined;
       if (!f) continue;
       const o = (y * W + x) * 4;
-      const stripe = f.hatch ? ((x + y) % 4 < 2 ? 1 : 0.35) : 1;
+      const stripe = f.hatch ? ((x + y) % 4 < 2 ? 1 : 0.35) : f.loss ? (y % 3 === 0 ? 0.3 : 1) : 1;
       out[o] = f.rgba[0];
       out[o + 1] = f.rgba[1];
       out[o + 2] = f.rgba[2];
@@ -204,8 +230,15 @@ export function fillPixels(map: TownMap, fills: ReadonlyMap<number, HoodFill>): 
   return out;
 }
 
+/** Whether a class of a shaded choice is on the loss arm of a two-ended scale (below its middle class). */
+export function isLoss(o: Pick<TownShadeOptionView, "scale" | "bins">, cls: number | null | undefined): boolean {
+  return o.scale === "diverging" && cls != null && cls < Math.floor(o.bins.length / 2);
+}
+
 /** The colours of a shaded choice's classes, lowest first (the map's own light ground: the light ramps). */
 export function shadeColours(o: Pick<TownShadeOptionView, "scale" | "bins" | "id">): string[] {
+  // A town layer's two-ended scale runs from loss to gain: the warm arm is the loss, the cool one the gain.
+  if (o.scale === "diverging") return classColours("diverging", o.bins.length, "light").reverse();
   if (o.scale === "categorical") {
     const other = o.bins[o.bins.length - 1]?.label_key === "ui-map-legend-other";
     return classColours("categorical", o.bins.length, "light", other);

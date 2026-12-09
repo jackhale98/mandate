@@ -17,7 +17,7 @@ import { Unknown } from "../Knowing";
 import { levelDots } from "../notebook/notebookModel";
 import { postTitle } from "../posts";
 import { MarkerFace, markerName } from "./TownLayerOverlay";
-import { areaName, hoodName, partyCss, partyName, shadeColours } from "./layerModel";
+import { areaName, hoodName, isLoss, optionName, partyCss, partyName, shadeColours } from "./layerModel";
 
 /** Where the player knows to find someone, in words (null for the player). */
 export function whereText(tr: Translator, m: TownMarkerView): string | null {
@@ -175,24 +175,28 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
   const cell = i >= 0 ? option?.cells[i] : undefined;
   // A magnitude reads from the most to the least; categories keep the engine's order.
   const bins = option ? option.bins.map((b, k) => ({ b, k })) : [];
-  if (option?.scale === "sequential") bins.reverse();
+  if (option?.scale === "sequential" || option?.scale === "diverging") bins.reverse();
   return (
     <section className="tml-legend" aria-label={`${tr.t("ui-map-legend")}: ${label}`} data-testid="town-map-legend" data-layer={layer.id}>
       {data.kind === "shaded" && (
         <div className="tml-readout" data-testid="town-map-readout" aria-live="polite">
           {read && option ? (
             <>
-              <span className={cell?.class == null ? "map-swatch tml-hatch" : "map-swatch"} style={cell?.class == null ? undefined : { background: colours[cell.class] }} aria-hidden="true" />
+              <span className={cell?.class == null ? "map-swatch tml-hatch" : isLoss(option, cell.class) ? "map-swatch tml-loss" : "map-swatch"} style={cell?.class == null ? undefined : { backgroundColor: colours[cell.class] }} aria-hidden="true" />
               <span className="tml-readout-text">
                 <strong>{hoodName(tr, read)}</strong>{" "}
                 {cell?.label_key ? (
                   <span data-testid="town-map-readout-value">
-                    {tr.t(option.label_key)}: {tr.t(cell.label_key)}
+                    {optionName(tr, option)}: {tr.t(cell.label_key)}
                   </span>
                 ) : (
                   <span data-testid="town-map-readout-value">{tr.t("ui-town-map-unknown")}</span>
                 )}
-                {(data.details[i]?.length ?? 0) > 0 ? (
+                {cell?.detail_key ? (
+                  <span className="tml-readout-detail" data-testid="town-map-readout-detail">
+                    {tr.t(cell.detail_key)}
+                  </span>
+                ) : (data.details[i]?.length ?? 0) > 0 ? (
                   <span className="muted tml-readout-detail">{tr.t("ui-town-map-readout-worries", { list: (data.details[i] ?? []).map((k) => tr.t(k)).join(", ") })}</span>
                 ) : (
                   data.knowledge[i] && (
@@ -248,7 +252,7 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
         {data.kind === "shaded" &&
           bins.map(({ b, k }) => (
             <li key={k} className={cell?.class === k ? "on" : undefined}>
-              <span className="map-swatch" style={{ background: colours[k] }} aria-hidden="true" />
+              <span className={isLoss(option ?? { scale: "sequential", bins: [] }, k) ? "map-swatch tml-loss" : "map-swatch"} style={{ backgroundColor: colours[k] }} aria-hidden="true" />
               {b.label_key ? tr.t(b.label_key) : ""} <span className="muted">({b.count})</span>
             </li>
           ))}

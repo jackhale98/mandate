@@ -11,7 +11,7 @@ import type { Translator } from "../../i18n/fluent";
 import { placeName } from "../../places/labels";
 import { Unknown } from "../Knowing";
 import { PersonRow, whereText } from "./TownLayerPanel";
-import { areaName, hoodName, keptBy, shadeColours } from "./layerModel";
+import { areaName, hoodName, isLoss, keptBy, optionName, shadeColours } from "./layerModel";
 
 interface Props {
   tr: Translator;
@@ -113,10 +113,12 @@ export function TownLayerList({ tr, view, layer, option, filter, onPerson }: Pro
               <li key={h.id} className="tml-list-item" data-testid="town-map-list-hood" data-hood={h.id} data-known={cell?.label_key ? "true" : "false"}>
                 <h4 className="tml-list-title">{hoodName(tr, h)}</h4>
                 <p className="small">
-                  <span className={cell?.class == null ? "map-swatch tml-hatch" : "map-swatch"} style={cell?.class == null ? undefined : { background: colours[cell.class] }} aria-hidden="true" />{" "}
-                  {cell?.label_key ? `${tr.t(option.label_key)}: ${tr.t(cell.label_key)}` : tr.t("ui-town-map-unknown")}
+                  <span className={cell?.class == null ? "map-swatch tml-hatch" : isLoss(option, cell.class) ? "map-swatch tml-loss" : "map-swatch"} style={cell?.class == null ? undefined : { backgroundColor: colours[cell.class] }} aria-hidden="true" />{" "}
+                  {cell?.label_key ? `${optionName(tr, option)}: ${tr.t(cell.label_key)}` : tr.t("ui-town-map-unknown")}
                 </p>
-                {details.length > 0 ? (
+                {cell?.detail_key ? (
+                  <p className="muted small">{tr.t(cell.detail_key)}</p>
+                ) : details.length > 0 ? (
                   <p className="muted small">{tr.t("ui-town-map-readout-worries", { list: details.map((d) => tr.t(d)).join(", ") })}</p>
                 ) : (
                   k && (

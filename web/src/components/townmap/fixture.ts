@@ -168,5 +168,41 @@ export const layersView: TownMapLayersView = {
         details: [["concern-jobs", "concern-housing", "concern-taxes"], ["concern-housing", "concern-jobs", "concern-services"], []],
       },
     },
+    {
+      id: "town_map_layer.bill_impact",
+      label_key: "town-map-layer-bill-impact",
+      unit_key: "town-map-layer-bill-impact-unit",
+      note_key: "town-map-layer-bill-impact-note",
+      args: { tier: "local" },
+      source: "bill_impact",
+      scale: "diverging",
+      data: {
+        kind: "shaded",
+        param: "bill",
+        param_label_key: "town-map-param-bill",
+        options: [
+          {
+            id: "41",
+            label_key: "policy-affordable-housing",
+            scale: "diverging",
+            bins: [
+              { label_key: "town-map-impact-loses-much", party: null, count: 0 },
+              { label_key: "town-map-impact-loses", party: null, count: 1 },
+              { label_key: "town-map-impact-even", party: null, count: 1 },
+              { label_key: "town-map-impact-gains", party: null, count: 0 },
+              { label_key: "town-map-impact-gains-much", party: null, count: 1 },
+            ],
+            cells: [
+              { class: 4, label_key: "town-map-impact-gains-much", detail_key: "town-map-impact-by-homes" },
+              { class: 2, label_key: "town-map-impact-even" },
+              { class: 1, label_key: "town-map-impact-loses", detail_key: "town-map-impact-by-works" },
+            ],
+            unknown: 0,
+          },
+        ],
+        knowledge: [],
+        details: [[], [], []],
+      },
+    },
   ],
 };

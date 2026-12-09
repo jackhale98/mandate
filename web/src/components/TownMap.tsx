@@ -40,7 +40,7 @@ import { reducedMotion } from "../state/settings";
 import { TownLayerList } from "./townmap/TownLayerList";
 import { TownLayerOverlay, type LayerFocus } from "./townmap/TownLayerOverlay";
 import { LayerLegend, PeopleList, PersonCard } from "./townmap/TownLayerPanel";
-import { NO_LAYER, chosenOption, keptBy, layerKey, partyName, placeMarkers, readLayer, writeLayer } from "./townmap/layerModel";
+import { NO_LAYER, chosenOption, keptBy, layerKey, clearRequestedLayer, optionName, partyName, placeMarkers, readLayer, requestedLayer, writeLayer } from "./townmap/layerModel";
 import "./townmap/townLayers.css";
 
 // ---------------------------------------------------------------------------
@@ -238,8 +238,11 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
   const visit = useGame((s) => s.visit);
   // The layers, as the engine serves them: fetched when the map opens and after every command (the pocket is new then).
   const [layers, setLayers] = useState<TownMapLayersView | null>(null);
-  const [chosen, setChosen] = useState<string>(readLayer);
-  const [params, setParams] = useState<Record<string, string>>({});
+  // A layer asked for from elsewhere (a bill's "Show on map") opens with its choice made.
+  const [asked] = useState(requestedLayer);
+  useEffect(clearRequestedLayer, []);
+  const [chosen, setChosen] = useState<string>(() => asked?.key ?? readLayer());
+  const [params, setParams] = useState<Record<string, string>>(() => (asked?.param ? { [`town_map_layer.${asked.key}`]: asked.param } : {}));
   const [filterId, setFilterId] = useState("all");
   const [list, setList] = useState(false);
   const [focus, setFocus] = useState<LayerFocus>(null);
@@ -411,7 +414,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
             >
               {data.options.map((o) => (
                 <option key={o.id} value={o.id}>
-                  {tr.t(o.label_key)}
+                  {optionName(tr, o)}
                 </option>
               ))}
             </select>

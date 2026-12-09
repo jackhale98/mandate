@@ -25,6 +25,7 @@ import { PromisePicker } from "../components/asks/PromisePicker";
 import { WhyPanel } from "../components/why/WhyPanel";
 import { WhyButton } from "../components/why/WhyButton";
 import { ProposalSheet } from "../components/proposal/ProposalSheet";
+import { ImpactSheet } from "../components/impact/ImpactSheet";
 
 function OverviewScreen({ onSelect }: { onSelect: (id: number) => void }) {
   const tr = useGame((s) => s.tr);
@@ -178,6 +179,7 @@ export function Game() {
       <TalkSheet />
       <DoorSheet />
       <ProposalSheet />
+      <ImpactSheet />
       <TermReview />
       <SkipSummary />
       <PromisePicker />
