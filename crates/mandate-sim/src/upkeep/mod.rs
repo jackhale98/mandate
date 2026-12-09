@@ -156,7 +156,8 @@ impl Fault {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum FaultStatus {
     /// Waiting in the repair queue.
     Open,
@@ -169,6 +170,7 @@ pub enum FaultStatus {
         on: SimDate,
     },
 }
+mandate_core::internally_tagged!(FaultStatus, "type");
 
 impl FaultStatus {
     /// `open`, `repairing`, `fixed`.

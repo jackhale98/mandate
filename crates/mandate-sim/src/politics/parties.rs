@@ -6,6 +6,7 @@
 
 use crate::population::PopulationState;
 use mandate_content::PoliticsParams;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_core::{SimRng, define_id};
 use serde::{Deserialize, Serialize};
@@ -272,7 +273,7 @@ fn major_minor_split(
         .enumerate()
         .map(|(i, s)| ((0..na).map(|a| (s.x[a] - mean[a]) * v[a]).sum(), i))
         .collect();
-    proj.sort_by(|a, b| a.0.pcmp(&b.0));
+    proj.stable_sort_by(|a, b| a.0.pcmp(&b.0));
     let mut acc = 0.0;
     let mut side = vec![0usize; samples.len()];
     for (_, i) in &proj {
@@ -334,7 +335,7 @@ fn major_minor_split(
                 )
             })
             .collect();
-        tail.sort_by(|a, b| b.0.pcmp(&a.0));
+        tail.stable_sort_by(|a, b| b.0.pcmp(&a.0));
         let mut chosen = vec![false; samples.len()];
         let mut got = 0.0;
         for (_, i) in &tail {
@@ -375,7 +376,7 @@ fn party_name(
 ) -> String {
     // Try dimensions from most to least distinctive until a fresh name appears.
     let mut dims: Vec<usize> = (0..platform.len().min(keys.len())).collect();
-    dims.sort_by(|a, b| {
+    dims.stable_sort_by(|a, b| {
         (platform[*b] - mean[*b])
             .abs()
             .pcmp(&(platform[*a] - mean[*a]).abs())

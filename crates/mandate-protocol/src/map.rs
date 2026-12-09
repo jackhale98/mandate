@@ -854,7 +854,7 @@ fn layer_view(engine: &Engine, def: &MapLayerDef, towns: &[MapTownFigures]) -> M
             let mut by_count: Vec<usize> = (0..universe.len()).filter(|i| counts[*i] > 0).collect();
             by_count.stable_sort_by(|a, b| counts[*b].cmp(&counts[*a]).then(a.cmp(b)));
             let mut named: Vec<usize> = by_count.iter().take(k).copied().collect();
-            named.sort_unstable();
+            named.stable_sort();
             let other = named.len() as u8;
             let classes: Vec<Option<u8>> = values
                 .iter()

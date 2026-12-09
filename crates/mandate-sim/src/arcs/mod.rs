@@ -91,13 +91,15 @@ pub const EXIT_REMOVED: &str = "removed";
 
 /// What a role is bound to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum ArcActor {
     Person { id: CharacterId },
     Area { area: Area },
     Place { id: PlaceId },
     Jurisdiction { at: Jurisdiction },
 }
+mandate_core::internally_tagged!(ArcActor, "type");
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ArcCastEntry {

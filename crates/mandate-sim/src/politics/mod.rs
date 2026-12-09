@@ -33,7 +33,8 @@ define_id!(
 /// a constitution body or a constitution office, for a jurisdiction of any
 /// tier. Bodies and offices are named by their constitution ids only.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Post {
     /// A seat in a body. `constituency` is the district for a `ward` body,
     /// `None` for an at-large body.
@@ -45,6 +46,7 @@ pub enum Post {
     /// A single-holder office.
     Office { office: PostKey, at: Jurisdiction },
 }
+mandate_core::internally_tagged!(Post, "type");
 
 impl Post {
     /// The jurisdiction the post serves.
@@ -104,7 +106,8 @@ impl Post {
 /// A politician's place in the constitution (DEC-098): a seat, an office,
 /// or out of office. The saved shape of a seat or an office is a `Post`'s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Role {
     Seat {
         body: PostKey,
@@ -121,6 +124,7 @@ pub enum Role {
         home: MunicipalityId,
     },
 }
+mandate_core::internally_tagged!(Role, "type");
 
 impl Role {
     /// The post held, if any.

@@ -161,11 +161,14 @@ pub struct RefusalView {
 /// The player's filing (DEC-098).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum FilingView {
     Stand { post: PostDto },
     Retire,
 }
+mandate_core::internally_tagged!(FilingView, "type");
 
 /// A post the player may stand for at the next election.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]

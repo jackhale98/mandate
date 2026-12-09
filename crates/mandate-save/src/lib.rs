@@ -1765,7 +1765,7 @@ fn storylines_to_arcs(mut value: serde_json::Value) -> Result<serde_json::Value,
                 marks.push(*mark);
             }
         }
-        marks.sort_unstable();
+        marks.stable_sort();
         let mut arc = json!({
             "id": arc_id,
             "template": f.arc,

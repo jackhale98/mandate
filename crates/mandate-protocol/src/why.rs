@@ -67,7 +67,9 @@ impl From<Link> for LinkDto {
 /// What an event names as a cause.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum CauseView {
     /// An earlier event. `in_chain`: it is one of the steps given (else it
     /// lies beyond the depth asked for, or is no longer kept).
@@ -110,6 +112,7 @@ pub enum CauseView {
     /// Recorded before the engine kept causes (an older save).
     Unknown,
 }
+mandate_core::internally_tagged!(CauseView, "type");
 
 /// The link from a step to the later step it led to.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]

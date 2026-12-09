@@ -49,11 +49,14 @@ use ts_rs::TS;
 /// with `Meet`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum TalkTargetDto {
     Person { person: u32 },
     Ambient { slot: u8 },
 }
+mandate_core::internally_tagged!(TalkTargetDto, "type");
 
 impl TalkTargetDto {
     pub fn to_sim(self) -> TalkTarget {
@@ -70,7 +73,9 @@ impl TalkTargetDto {
 /// `AboutRef`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum AboutRefDto {
     Place {
         place: u32,
@@ -98,6 +103,7 @@ pub enum AboutRefDto {
         id: u32,
     },
 }
+mandate_core::internally_tagged!(AboutRefDto, "type");
 
 /// A jurisdiction from its tier word and raw id (`None`: no such tier).
 fn jurisdiction_of(tier: &str, id: u32) -> Option<Jurisdiction> {
@@ -396,7 +402,7 @@ impl Namesakes {
             .chain(characters::player_character(st))
             .chain(speaker)
             .collect();
-        ids.sort();
+        ids.stable_sort();
         ids.dedup();
         for id in ids {
             if let Some(p) = characters::profile(&st.politics, &st.world, id) {

@@ -38,7 +38,8 @@ define_id!(
 
 /// Something the player can know. Ordered (a `BTreeMap` key, DEC-041); typed ids.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Subject {
     TownConcerns {
         town: MunicipalityId,
@@ -105,6 +106,7 @@ pub enum Subject {
         policy: PolicyRef,
     },
 }
+mandate_core::internally_tagged!(Subject, "type");
 
 impl Subject {
     /// Snake-case type key (Fluent suffixes: `notebook-<key>`).
@@ -130,15 +132,18 @@ impl Subject {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum PolicyRef {
     Template { template: ContentKey },
     Proposal { proposal: FamilyInstanceId },
 }
+mandate_core::internally_tagged!(PolicyRef, "type");
 
 /// How something was learned. Facts only: the UI words it (`learned-<type>`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Source {
     Start {
         profile: ContentKey,
@@ -192,6 +197,7 @@ pub enum Source {
     },
     Lab,
 }
+mandate_core::internally_tagged!(Source, "type");
 
 impl Source {
     /// Snake-case type key (Fluent suffixes: `learned-<key>`).
@@ -252,13 +258,15 @@ fn is_unknown(l: &Level) -> bool {
 
 /// Where a lead points. A lead is guidance, never a requirement.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum LeadTarget {
     Place { place: PlaceId },
     PlaceKind { town: MunicipalityId, kind: String },
     Person { person: CharacterId },
     Streets { hood: NeighborhoodId },
 }
+mandate_core::internally_tagged!(LeadTarget, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Lead {
@@ -274,13 +282,16 @@ pub struct Lead {
 
 /// A zone of local knowledge. Region and Nation arrive with M7–M8.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Zone {
     Town { town: MunicipalityId },
 }
+mandate_core::internally_tagged!(Zone, "type");
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum LedgerOrigin {
     /// Not seeded yet (the serde default: older saves are seeded on load).
     #[default]
@@ -294,6 +305,7 @@ pub enum LedgerOrigin {
     },
     Migrated,
 }
+mandate_core::internally_tagged!(LedgerOrigin, "type");
 
 impl LedgerOrigin {
     pub fn key(&self) -> &'static str {

@@ -49,12 +49,14 @@ const KEY_CORRECT: u64 = 0x3ED4;
 
 /// Where an outlet publishes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Scope {
     Town { municipality: u32 },
     Region { region: u32 },
     Nation,
 }
+mandate_core::internally_tagged!(Scope, "type");
 
 impl Scope {
     /// The jurisdiction the outlet covers (DEC-098; the saved shape stays).
@@ -121,7 +123,8 @@ impl Outlet {
 
 /// Who knows a hidden fact.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Knower {
     Person {
         id: CharacterId,
@@ -134,6 +137,7 @@ pub enum Knower {
         by: Discoverer,
     },
 }
+mandate_core::internally_tagged!(Knower, "type");
 
 /// Knowledge (DEC-034): a knower, a hidden fact, the evidence they hold.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -208,7 +212,8 @@ pub struct Statement {
 
 /// What a story reports: every story traces to a fact (REQ-003).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum StorySource {
     Scandal {
         id: u32,
@@ -271,6 +276,7 @@ pub enum StorySource {
         bound: Vec<(String, crate::spine::sift::Bound)>,
     },
 }
+mandate_core::internally_tagged!(StorySource, "type");
 
 /// What of the player's work a story reports (E5), read from its event.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

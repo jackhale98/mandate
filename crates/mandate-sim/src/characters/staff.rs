@@ -16,6 +16,7 @@ use super::{KEY_NAMED, employ, key_of, rng, seat};
 use crate::politics::PoliticsState;
 use crate::scheduler::Reads;
 use crate::world::PlaceId;
+use mandate_core::StableSort;
 
 /// Keyed-RNG tag (DEC-041): the hands taken on at a new place.
 pub(crate) const KEY_HIRED: u64 = 0xC4C2;
@@ -43,7 +44,7 @@ pub fn staff(pol: &mut PoliticsState, r: &Reads<'_>, place: PlaceId) {
     let (key, hood, kind) = (u64::from(place.0), p.neighborhood.0, p.kind.key());
     let at = |o: &&mandate_content::OccupationDef| o.places.iter().any(|k| k == kind);
     let mut rounds: Vec<u8> = content.occupations.iter().map(|o| o.round).collect();
-    rounds.sort_unstable();
+    rounds.stable_sort();
     rounds.dedup();
     for round in rounds {
         for o in content

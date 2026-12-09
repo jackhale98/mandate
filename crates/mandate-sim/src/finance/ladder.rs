@@ -24,7 +24,8 @@ use mandate_core::math::PortableFloat;
 
 /// What another domain asks of a treasury (`Effect::Treasury`).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum TreasuryChange {
     /// A disaster's bill: `damage` is the share of the town's homes it
     /// damaged (after any wall).
@@ -32,6 +33,7 @@ pub enum TreasuryChange {
     /// A lever (DEC-115 §2), priced by `economy.fiscal`.
     Act { act: TreasuryAct },
 }
+mandate_core::internally_tagged!(TreasuryChange, "type");
 
 /// The programmes of a town that take the most from its budget, costliest
 /// first ([`CULPRITS`] at most): the bills "Why?" names.

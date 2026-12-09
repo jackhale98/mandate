@@ -1155,8 +1155,8 @@ fn covers_town(world: &World, m: usize, hoods: &[usize]) -> bool {
     };
     let mut all: Vec<usize> = mu.neighborhoods.iter().map(|h| h.index()).collect();
     let mut here = hoods.to_vec();
-    all.sort_unstable();
-    here.sort_unstable();
+    all.stable_sort();
+    here.stable_sort();
     here.dedup();
     all == here
 }

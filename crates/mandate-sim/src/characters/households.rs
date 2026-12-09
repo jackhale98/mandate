@@ -68,7 +68,8 @@ pub fn origin_key(hood: NeighborhoodId) -> u64 {
 
 /// Where a household's earner works.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Work {
     /// At a named plant of the town (`economy::plants`).
     Plant {
@@ -82,6 +83,7 @@ pub enum Work {
     /// Between jobs (the town's unemployment for their class).
     Looking,
 }
+mandate_core::internally_tagged!(Work, "type");
 
 /// A household behind a door, generated from live state (never stored).
 #[derive(Clone, Debug, PartialEq)]

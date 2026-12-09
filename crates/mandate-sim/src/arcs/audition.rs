@@ -76,6 +76,7 @@ use crate::world::{Jurisdiction, MunicipalityId};
 use crate::{Command, Engine};
 use mandate_content::arcs::ArcDef;
 use mandate_content::{ContentBundle, TierKey};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 use std::collections::BTreeMap;
@@ -470,7 +471,7 @@ struct Keeper<C, T> {
 
 impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
     fn new(mut all: Vec<C>, k: usize) -> Self {
-        all.sort_by(|a, b| by_prior(a.borrow(), b.borrow()));
+        all.stable_sort_by(|a, b| by_prior(a.borrow(), b.borrow()));
         Keeper {
             tried: vec![false; all.len()],
             all,
@@ -539,7 +540,7 @@ impl<C: std::borrow::Borrow<Candidate>, T> Keeper<C, T> {
     /// Those kept, in the prior's order.
     fn into_kept(self) -> Vec<(C, T)> {
         let mut kept = self.kept;
-        kept.sort_by_key(|x| x.0);
+        kept.stable_sort_by_key(|x| x.0);
         let mut kept = kept.into_iter().peekable();
         let mut out = Vec::new();
         for (i, c) in self.all.into_iter().enumerate() {
@@ -1236,7 +1237,7 @@ impl Audition {
                 Score::of(&a.candidate, def, &a.forks).map(|s| (i, s.first_pass * s.variety))
             })
             .collect();
-        order.sort_by(|x, y| y.1.pcmp(&x.1).then(x.0.cmp(&y.0)));
+        order.stable_sort_by(|x, y| y.1.pcmp(&x.1).then(x.0.cmp(&y.0)));
         let of = |i: usize| &self.auditioned[i].candidate;
         // The best of each kind, best first.
         let mut best: Vec<(usize, f64)> = Vec::new();
@@ -1336,7 +1337,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
         .filter_map(|(i, a)| a.score.as_ref().map(|s| (i, s)))
         .filter(|(_, s)| s.escalates && (!params.enforce_floors || s.floors.met()))
         .collect();
-    eligible.sort_by(|x, y| y.1.total.pcmp(&x.1.total).then(x.0.cmp(&y.0)));
+    eligible.stable_sort_by(|x, y| y.1.total.pcmp(&x.1.total).then(x.0.cmp(&y.0)));
     let (first, rest): (Ranked, Ranked) = eligible
         .into_iter()
         .partition(|(i, _)| !all[*i].candidate.last_resort);
@@ -1358,7 +1359,7 @@ pub fn choose(all: &[Auditioned], params: &Params) -> Vec<usize> {
     // Still short: the other kinds kept, relaxed.
     let total = |i: usize| all[i].score.as_ref().map_or(0.0, |s| s.total);
     let mut relaxed: Vec<usize> = (0..all.len()).filter(|i| all[*i].error.is_none()).collect();
-    relaxed.sort_by(|x, y| {
+    relaxed.stable_sort_by(|x, y| {
         let (a, b) = (&all[*x], &all[*y]);
         a.candidate
             .last_resort

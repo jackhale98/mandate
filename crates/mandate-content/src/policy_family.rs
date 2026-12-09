@@ -157,7 +157,9 @@ pub struct SlotDef {
 /// the instance's jurisdiction, taken in id order, ranked by `pick`; ties go
 /// to the lowest id.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum BindDef {
     /// A place of one of these kinds.
     Place {
@@ -242,6 +244,7 @@ pub enum BindDef {
         pick: Pick,
     },
 }
+mandate_core::internally_tagged!(BindDef, "type");
 
 /// The kinds of thing a slot binds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -473,7 +476,9 @@ pub struct FamilyOptionDef {
 
 /// Where an option applies.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum AreaDef {
     /// The whole jurisdiction.
     Town,
@@ -482,6 +487,7 @@ pub enum AreaDef {
     /// A bound neighbourhood and those next to it.
     SlotAndAdjacent { slot: String },
 }
+mandate_core::internally_tagged!(AreaDef, "type");
 
 impl AreaDef {
     pub fn slot(&self) -> Option<&str> {
@@ -527,7 +533,9 @@ pub struct SponsorDef {
 
 /// What adopting a sponsor's version costs the player.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum PriceDef {
     /// Favours owed to the sponsor (DEC-031); they call them in later.
     Favour { count: u8, context_key: String },
@@ -542,6 +550,7 @@ pub enum PriceDef {
         backlash: f64,
     },
 }
+mandate_core::internally_tagged!(PriceDef, "type");
 
 /// How the player finds out about a proposal (§2.7, DEC-091).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -562,7 +571,9 @@ pub struct FamilyKnowledgeDef {
 
 /// A moment that teaches the player about a proposal.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum HookDef {
     /// Arriving at a place of one of these kinds in the town.
     Overheard { at: Vec<String> },
@@ -583,6 +594,7 @@ pub enum HookDef {
     /// The sponsor asks for a meeting this many months after it opens.
     Approach { slot: String, after_months: u16 },
 }
+mandate_core::internally_tagged!(HookDef, "type");
 
 impl HookDef {
     pub fn slot(&self) -> Option<&str> {
@@ -609,7 +621,9 @@ pub struct LeadDef {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum LeadToDef {
     /// The bound person or place.
     Slot { slot: String },
@@ -618,6 +632,7 @@ pub enum LeadToDef {
     /// The streets of a bound neighbourhood.
     Streets { slot: String },
 }
+mandate_core::internally_tagged!(LeadToDef, "type");
 
 /// A works project (DEC-099): a physical work a drafted bill builds at a
 /// bound place or neighbourhood, which the map and street can show.
@@ -738,7 +753,9 @@ impl Default for WorksParams {
 /// A targeted change to another pack's family, applied in pack order
 /// (DEC-092: "mods can … patch them"; §5 question 10).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "op", !remote)]
 pub enum FamilyPatch {
     /// Change how often it turns up.
     SetDraw { family: ContentKey, draw: DrawDef },
@@ -764,6 +781,7 @@ pub enum FamilyPatch {
     /// Never draw or open it again (bills and laws continue).
     Disable { family: ContentKey },
 }
+mandate_core::internally_tagged!(FamilyPatch, "op");
 
 impl FamilyPatch {
     pub fn family(&self) -> &str {

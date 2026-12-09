@@ -259,7 +259,8 @@ pub(super) fn town_hall(
 
 /// What the player says at a door (DEC-114 §3.3): one choice of three.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum DoorChoice {
     /// Listen: they say what worries them. Doors of a street that name the
     /// same worry teach the neighbourhood's worries.
@@ -271,6 +272,7 @@ pub enum DoorChoice {
     /// promise from them, kept on the record.
     Ask,
 }
+mandate_core::internally_tagged!(DoorChoice, "type");
 
 /// Whether a command goes on with the canvass under way: a door of its
 /// street, or finishing it (`Canvass` on its neighbourhood). Anything else

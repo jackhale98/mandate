@@ -31,12 +31,15 @@ pub enum Power {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum DecisionRule {
     Majority,
     Supermajority { num: u8, den: u8 },
     Unanimity,
 }
+mandate_core::internally_tagged!(DecisionRule, "type");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -57,7 +60,9 @@ pub enum Constituency {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum Selection {
     Election {
         rule: VotingRule,
@@ -70,6 +75,7 @@ pub enum Selection {
         body: String,
     },
 }
+mandate_core::internally_tagged!(Selection, "type");
 
 /// A collective that holds seats (DEC-017): a council, an assembly, a
 /// chamber. Its id is how procedures, content and saves refer to it (DEC-098:
@@ -122,7 +128,9 @@ pub struct OfficeDef {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum StageDef {
     /// A vote of a body under a decision rule.
     Vote { body: String, rule: DecisionRule },
@@ -133,6 +141,7 @@ pub enum StageDef {
         override_rule: Option<DecisionRule>,
     },
 }
+mandate_core::internally_tagged!(StageDef, "type");
 
 /// The procedure ids the engine runs: every tier defines both (a contract
 /// with the engine, DEC-098). Law-making follows `ordinance`; its first

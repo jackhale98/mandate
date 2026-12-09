@@ -24,7 +24,7 @@
 use crate::arcs::OptionOutcome;
 use crate::types::{ContentKey, Power, TierKey};
 use crate::visits::VisitTime;
-use mandate_core::StableSort;
+use mandate_core::{CollectBTree, StableSort};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -492,11 +492,14 @@ pub struct CountDef {
 
 /// Something the other side asks for across a table.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum TableWant {
     /// The player's vote on the bill cast in a role.
     Vote { role: String, vote: TableVote },
 }
+mandate_core::internally_tagged!(TableWant, "type");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -879,7 +882,7 @@ impl Default for ExchangeParams {
     /// The design's first values (§5.6); the base pack states them again in
     /// `exchange.jsonc`, where they are tuned.
     fn default() -> Self {
-        let by = |v: &[(MoveKind, f64)]| v.iter().copied().collect::<ByKind>();
+        let by = |v: &[(MoveKind, f64)]| v.iter().copied().collect_map::<MoveKind, f64>();
         ExchangeParams {
             rounds: 3,
             bite: 0.30,

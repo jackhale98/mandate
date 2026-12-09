@@ -295,7 +295,7 @@ pub fn recently_cast(
             }
         }
     }
-    out.sort();
+    out.stable_sort();
     out.dedup();
     out
 }
@@ -314,7 +314,7 @@ pub fn cast_weight(p: &mandate_content::CastingParams, order: usize, recent: boo
 /// proportional to its weight. The same key and candidates give the same
 /// order, natively and in WASM (`libm`).
 pub fn draw_order<G: Ord + Copy>(seed: u64, key: u64, mut xs: Vec<(G, f64, u32)>) -> Vec<u32> {
-    xs.sort_by_key(|x| x.2);
+    xs.stable_sort_by_key(|x| x.2);
     let mut rng = mandate_core::rng::keyed(seed, mandate_core::Stream::Director, &[KEY_CAST, key]);
     let mut keyed: Vec<(G, f64, u32)> = xs
         .into_iter()
@@ -323,7 +323,7 @@ pub fn draw_order<G: Ord + Copy>(seed: u64, key: u64, mut xs: Vec<(G, f64, u32)>
             (g, -mandate_core::math::ln(u) / w.pmax(1e-12), id)
         })
         .collect();
-    keyed.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.pcmp(&b.1)).then(a.2.cmp(&b.2)));
+    keyed.stable_sort_by(|a, b| a.0.cmp(&b.0).then(a.1.pcmp(&b.1)).then(a.2.cmp(&b.2)));
     keyed.into_iter().map(|x| x.2).collect()
 }
 

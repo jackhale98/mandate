@@ -93,7 +93,9 @@ pub struct OpeningView {
 /// Somewhere in the town for the front page's picture.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "kind", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "kind")]
 pub enum OpeningPictureDto {
     Place {
         id: u32,
@@ -107,6 +109,7 @@ pub enum OpeningPictureDto {
         id: u32,
     },
 }
+mandate_core::internally_tagged!(OpeningPictureDto, "kind");
 
 /// Someone in an opening's matter, named in full (the line names them).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]

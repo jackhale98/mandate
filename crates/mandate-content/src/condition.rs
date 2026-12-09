@@ -42,8 +42,9 @@ use std::collections::BTreeSet;
 /// person in a slot (a cast role, or a conversation's `speaker`, `about`,
 /// `player`), a conversation, or where something is said or done.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
-#[schemars(transform = old_spellings)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote, transform = old_spellings)]
 pub enum Condition {
     // --- The town's situation (local-only) ------------------------------------------
     /// A live crisis in the town (`crises.jsonc`; of this kind, if given) at
@@ -1011,6 +1012,7 @@ pub enum Condition {
         within_days: u32,
     },
 }
+mandate_core::internally_tagged!(Condition, "type");
 
 /// Whose doing an event is, for `event_by`.
 #[derive(

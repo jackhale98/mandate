@@ -24,7 +24,8 @@ use serde::{Deserialize, Serialize};
 
 /// Where the player is in their town.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum Location {
     /// The player's home (in their home neighbourhood).
     #[default]
@@ -34,6 +35,7 @@ pub enum Location {
     /// Inside a generated place.
     Place { place: PlaceId },
 }
+mandate_core::internally_tagged!(Location, "type");
 
 /// Something a place can offer: an action (optionally its late-night
 /// variant) or an information service.

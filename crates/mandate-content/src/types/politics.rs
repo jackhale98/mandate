@@ -116,7 +116,9 @@ pub enum AiInput {
 
 /// Response curve mapping an input (0..1) to a score (0..1).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[schemars(tag = "type", !remote)]
 pub enum Curve {
     /// m·x + b, clamped to 0..1.
     Linear { m: f64, b: f64 },
@@ -125,6 +127,7 @@ pub enum Curve {
     /// `lo` below `x`, `hi` at or above.
     Step { x: f64, lo: f64, hi: f64 },
 }
+mandate_core::internally_tagged!(Curve, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]

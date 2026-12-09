@@ -134,7 +134,8 @@ pub struct Snapshot {
 
 /// Something that happened during a skip.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum SummaryItem {
     /// An election the player stood in.
     Election {
@@ -251,6 +252,7 @@ pub enum SummaryItem {
         opened: bool,
     },
 }
+mandate_core::internally_tagged!(SummaryItem, "type");
 
 impl SummaryItem {
     /// It keeps the log event it reports ([`SkipRun::events`]).
@@ -266,7 +268,8 @@ impl SummaryItem {
 
 /// Why a skip stopped.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum SkipStop {
     /// It reached its target.
     Reached,
@@ -283,6 +286,7 @@ pub enum SkipStop {
     /// It ran the longest skip allowed (`act_flow.max_turns`).
     Limit,
 }
+mandate_core::internally_tagged!(SkipStop, "type");
 
 /// A skip in progress (it runs in chunks so the player can cancel).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

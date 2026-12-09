@@ -26,6 +26,7 @@ use crate::spine::Thread;
 use mandate_content::condition::Worry;
 use mandate_content::exchange::{ArcExchangeDef, ExchangeParams, MoveKind, SourceKind, Speaker};
 use mandate_content::{ContentBundle, PolicyTemplate};
+use mandate_core::StableSort;
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
 
@@ -542,7 +543,7 @@ pub fn question(
         .iter()
         .flat_map(|g| audience::hoods_of(v.r.world, &g.group))
         .collect();
-    hoods.sort_unstable();
+    hoods.stable_sort();
     hoods.dedup();
     let concern = (!hoods.is_empty())
         .then(|| {
@@ -651,7 +652,7 @@ pub fn deck(
         .filter(|a| a.size > 0.0)
         .map(|a| (weighted_bite(v, p, groups, opp, &a), a))
         .collect();
-    all.sort_by(|x, y| y.0.pcmp(&x.0).then_with(|| x.1.key().cmp(&y.1.key())));
+    all.stable_sort_by(|x, y| y.0.pcmp(&x.0).then_with(|| x.1.key().cmp(&y.1.key())));
     let n = (p.deck.base + (p.deck.per_skill * opp.skill).round()).pmax(1.0) as usize;
     all.into_iter().take(n).map(|x| x.1).collect()
 }

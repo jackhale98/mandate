@@ -40,7 +40,9 @@ pub type ContentKey = String;
 
 /// One content file. The `kind` field selects the variant.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "kind", !remote)]
 pub enum ContentFile {
     /// Pack manifest (exactly one per pack).
     Pack(PackManifest),
@@ -235,6 +237,7 @@ pub enum ContentFile {
     /// lab (`mandate-cli lab impact calibrate` writes the file).
     ImpactTable { value: Box<ImpactTable> },
 }
+mandate_core::internally_tagged!(ContentFile, "kind");
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]

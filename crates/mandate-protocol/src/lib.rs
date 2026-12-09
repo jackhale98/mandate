@@ -189,7 +189,9 @@ pub fn scenario_list(content: &mandate_content::ContentBundle) -> ScenarioListVi
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum CommandDto {
     EndTurn,
     AdvanceDays {
@@ -316,6 +318,7 @@ pub enum CommandDto {
         act: SceneActDto,
     },
 }
+mandate_core::internally_tagged!(CommandDto, "type");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -328,7 +331,9 @@ pub enum VoteDto {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum ActionDto {
     TownHall {
         neighborhood: u32,
@@ -369,6 +374,7 @@ pub enum ActionDto {
         ask: u32,
     },
 }
+mandate_core::internally_tagged!(ActionDto, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -380,7 +386,9 @@ pub struct ActionResultView {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum QueryDto {
     Overview,
     Office,
@@ -559,6 +567,7 @@ pub enum QueryDto {
         place: Option<u32>,
     },
 }
+mandate_core::internally_tagged!(QueryDto, "type");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -592,13 +601,16 @@ pub struct Response {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "status", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "status")]
 // Responses are built once and serialized immediately; boxing buys nothing.
 #[allow(clippy::large_enum_variant)]
 pub enum ResponseResult {
     Ok { body: ResponseBody },
     Err { error: ProtocolError },
 }
+mandate_core::internally_tagged!(ResponseResult, "status");
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]

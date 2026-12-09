@@ -96,7 +96,8 @@ pub struct PlayerState {
 /// Where a career stands (DEC-006): in play, out of politics for a while
 /// (a short sentence: time passes, then a possible comeback), or over.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
 pub enum RunStatus {
     #[default]
     Active,
@@ -112,6 +113,7 @@ pub enum RunStatus {
         reason: EndReason,
     },
 }
+mandate_core::internally_tagged!(RunStatus, "type");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

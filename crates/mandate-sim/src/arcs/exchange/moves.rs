@@ -34,6 +34,7 @@ use crate::world::{Jurisdiction, NeighborhoodId};
 use mandate_content::ContentBundle;
 use mandate_content::exchange::{ArcExchangeDef, ExchangeParams, MoveKind, PrepRemoves};
 use mandate_content::knowledge::Level;
+use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// A cost or a side effect of a line, as a key with its arguments. Always
@@ -769,7 +770,7 @@ pub fn options(
                 }
             }
         }
-        out.sort_by(|a, b| a.kind.cmp(&b.kind).then_with(|| a.id.cmp(&b.id)));
+        out.stable_sort_by(|a, b| a.kind.cmp(&b.kind).then_with(|| a.id.cmp(&b.id)));
         out
     })
 }
@@ -789,7 +790,7 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
     // Best first; ties to the kind earlier in the table, then the lower id
     // (the order `opts` is already in).
     let mut order: Vec<usize> = (0..opts.len()).collect();
-    order.sort_by(|a, b| scores[*b].pcmp(&scores[*a]).then(a.cmp(b)));
+    order.stable_sort_by(|a, b| scores[*b].pcmp(&scores[*a]).then(a.cmp(b)));
     let max = usize::from(p.list_max);
     let mut picked: Vec<usize> = Vec::new();
     let take = |i: Option<usize>, picked: &mut Vec<usize>| {
@@ -831,7 +832,7 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
         };
         take(Some(i), &mut picked);
     }
-    picked.sort_unstable();
+    picked.stable_sort();
     picked
 }
 

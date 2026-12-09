@@ -639,16 +639,21 @@ pub(crate) fn usual_lead(gate: &Gate<'_>, person: CharacterId) -> Option<LeadVie
 /// A policy a subject is about, with plain ids.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum PolicyRefDto {
     Template { template: String },
     Proposal { proposal: u32 },
 }
+mandate_core::internally_tagged!(PolicyRefDto, "type");
 
 /// Mirrors the engine's `Subject`, with plain `u32` ids.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
 pub enum SubjectDto {
     TownConcerns {
         town: u32,
@@ -704,6 +709,7 @@ pub enum SubjectDto {
         policy: PolicyRefDto,
     },
 }
+mandate_core::internally_tagged!(SubjectDto, "type");
 
 fn policy_ref_dto(policy: &PolicyRef) -> PolicyRefDto {
     match policy {

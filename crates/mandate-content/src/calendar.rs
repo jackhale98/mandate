@@ -90,7 +90,9 @@ pub struct CalendarAttendee {
 
 /// Who is expected to be there (no office named, DEC-098).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case", tag = "type", deny_unknown_fields)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[schemars(tag = "type", !remote)]
 pub enum CalendarExpected {
     /// Whoever holds this power in the event's jurisdiction.
     Power { power: Power },
@@ -100,6 +102,7 @@ pub enum CalendarExpected {
     /// The holder of a districted seat whose district holds the venue.
     Ward,
 }
+mandate_core::internally_tagged!(CalendarExpected, "type");
 
 /// What being expected and staying away costs (`BEING_THERE.md` §5.5;
 /// owner's answer 2: small, shown a turn ahead, at most one a turn).
