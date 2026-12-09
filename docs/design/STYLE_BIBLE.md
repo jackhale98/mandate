@@ -150,7 +150,7 @@ Each speaker type is a role word from the occupations (or a post from the consti
 - "Officers say it can't be done. Officers said that about the bus lane."
 - "Vote how you like. Just tell me the night before, and not the morning after."
 
-**Retiree.** Cares about the pension, the bus, the clinic and the allotment. Words: the bus, the surgery, the allotment, my pension. Rhythm: unhurried and dry, a story with a sting at the end. Never the butt of the joke for being old; no confusion about phones.
+**Retiree.** Cares about the pension, the bus, the clinic and the community garden. Words: the bus, the surgery, the garden plot, my pension. Rhythm: unhurried and dry, a story with a sting at the end. Never the butt of the joke for being old; no confusion about phones.
 - "The last bus used to go at eleven. Now it's half seven, so I'm home by dark whether I like it or not."
 - "I've voted in every election since I was twenty-one. Nobody has asked me what I think once."
 - "My pension went up. So did everything else, only faster."

@@ -51,7 +51,7 @@ talk-place-executive_residence = the executive residence
 talk-place-club = the ground
 talk-place-back_room = the back room
 talk-place-works_yard = the old works yard
-talk-place-allotments = the allotments
+talk-place-allotments = the community garden
 talk-place-lookout = the lookout
 
 # Posts and bodies, as talk names them mid-sentence (from the constitution's
@@ -633,7 +633,7 @@ talk-small-clergy = "We've a jumble sale on Saturday. Bring something. Last time
 talk-small-nurse = "Twelve-hour shift. I'm running on biscuits and spite."
 talk-small-teacher = "Thirty reports to write. Every one of them 'a pleasure to teach'. Most of them are, honestly."
 talk-small-resident = "Our dog's learned to open the back gate. We're very proud and very tired."
-talk-small-retiree = "I've taken the allotment on again. The slugs are winning, but I'm not done."
+talk-small-retiree = "I've got my plot at the community garden again. The slugs are winning, but I'm not done."
 
 ## Closers, by voice.
 talk-close-blunt-1 = "That's it. That's all there is."

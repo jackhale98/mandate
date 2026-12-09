@@ -467,7 +467,7 @@ The layout presents; the engine decides. Each link is marked by what it needs.
 | Back room (club) | Behind the diner or a harbour pub | Late-night lobbying with local power brokers; gossip about rivals (leads, not proof) |
 | Disused rail yard or old works | The industrial edge | A private meeting place away from the press; regeneration or dumping storylines |
 | Community kitchen | A run-down quarter | Overheard concerns of the poorest, at better precision |
-| Allotments | The edge of the terraces | Older voters' talk; small favours |
+| Community garden (`allotments`) | The edge of the terraces | Older voters' talk; small favours |
 | Boathouse or fishermen's hut | River bank or harbour | Local news early; a contact |
 | Pit memorial | Near the mine | Memory of a past disaster; a safety-dilemma hook |
 
