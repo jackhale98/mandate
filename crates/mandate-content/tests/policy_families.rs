@@ -386,3 +386,50 @@ fn retired_and_hidden_default_off() {
             .all(|p| !p.hidden)
     );
 }
+
+/// Industry slots and targets (INDUSTRIES.md §7, task I4): an industry
+/// slot says what it is the industry of; a law's `industry` is an industry
+/// slot of the family or a known industry; `plant_support` names a place
+/// slot and stays in its range; and the base pack's two industry families
+/// validate.
+#[test]
+fn industry_slots_and_targets_validate() {
+    let b = load(&base_sources()).unwrap().0;
+    for id in ["family.plant_rescue", "family.inward_investment"] {
+        assert!(b.family(id).is_some(), "{id}");
+    }
+    let e = edited(|f| {
+        f["slots"]
+            .as_array_mut()
+            .unwrap()
+            .push(serde_json::json!({ "id": "ind", "bind": { "type": "industry" } }))
+    });
+    assert!(
+        has(&e, "needs `of_slot`, `defining` or `threatened`"),
+        "{e:#?}"
+    );
+    let aid = |industry: &'static str| {
+        edited(move |f| {
+            f["base"]["mechanisms"] = serde_json::json!([{
+                "type": "sector_subsidy", "industry": industry, "param": "height", "elasticity": 1.0
+            }])
+        })
+    };
+    let e = aid("@hood");
+    assert!(has(&e, "must name an industry slot"), "{e:#?}");
+    let e = aid("industry.alchemy");
+    assert!(has(&e, "unknown industry `industry.alchemy`"), "{e:#?}");
+    let e = aid("industry.textiles");
+    assert!(!has(&e, "industry"), "a known industry is fine: {e:#?}");
+    let support = |plant: &'static str, per_unit: f64| {
+        edited(move |f| {
+            f["base"]["mechanisms"] = serde_json::json!([{
+                "type": "plant_support", "plant": plant, "param": "height", "per_unit": per_unit
+            }])
+        })
+    };
+    let e = support("@hazard", 0.01);
+    assert!(has(&e, "must be `@` and a place slot"), "{e:#?}");
+    let e = support("@hood", 0.5);
+    assert!(has(&e, "per_unit must be in (0, 0.05]"), "{e:#?}");
+}

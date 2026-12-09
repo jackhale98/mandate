@@ -142,5 +142,11 @@ pub fn estimate_cost(state: &State, content: &ContentBundle, p: &PolicyInstance)
         .population
         .municipality_total(&state.world, MunicipalityId(p.jurisdiction)) as f64;
     let residents = crate::policy::cost_residents(&state.world, &state.population, p, town);
-    annual_cost(&t, p, residents, state.economy.national.price_level)
+    annual_cost(
+        &t,
+        p,
+        residents,
+        state.economy.national.price_level,
+        &|pl| crate::economy::plants::jobs_at(&state.economy, pl),
+    )
 }

@@ -23,7 +23,8 @@ id: number,
 family: string, name_key: string, desc_key: string, 
 /**
  * Arguments of every Fluent key of the proposal and its options: the
- * bound things' names by slot, `<slot>_key` for a sector, a crisis or
+ * bound things' names by slot, `<slot>_key` for a sector, an industry
+ * (and `<slot>_talk_key`, the industry as residents name it), a crisis or
  * a hazard; a place with no proper name as keys (`<slot>_key`: a named
  * plant's `plant-name-<form>` with `stem` and `works_key`, else its
  * kind). A person the player has not heard of is an empty name.

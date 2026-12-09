@@ -566,8 +566,9 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             continue;
         };
         let fin = r.finance();
-        let mods =
-            crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| fin.funded_share(id));
+        let mods = crate::policy::mods_for(r.policy(), r.content, r.world, m as u32, &|id| {
+            fin.funded_share(id)
+        });
         let checks = [
             (HazardKind::Flood, 0.0035 * g.flood * e.storm_multiplier),
             // Droughts are regional; see `regional_droughts`.
@@ -687,7 +688,7 @@ pub fn hazards(env: &mut EnvironmentState, r: &Reads<'_>, out: &mut Outs<'_>) {
             continue;
         }
         let fin = r.finance();
-        let mods = crate::policy::mods_for(r.policy(), r.content, h.municipality, &|id| {
+        let mods = crate::policy::mods_for(r.policy(), r.content, r.world, h.municipality, &|id| {
             fin.funded_share(id)
         });
         let late = out.events.record(

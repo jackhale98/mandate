@@ -915,8 +915,9 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let mineral_stock = renv.map(|x| x.mineral_stock).unwrap_or(1.0);
         let water = renv.map(|x| x.water).unwrap_or(1.0);
         let public_index = fin.public_spending_index(m);
-        let mods =
-            crate::policy::mods_for(r.policy(), content, m as u32, &|id| fin.funded_share(id));
+        let mods = crate::policy::mods_for(r.policy(), content, r.world, m as u32, &|id| {
+            fin.funded_share(id)
+        });
         let local = local_rules(world, content, &mods, m);
         // A town not yet split by neighbourhood (a save from before the
         // split), or whose neighbourhoods changed: split it now.
@@ -1141,8 +1142,9 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             .municipality_groups(world, MunicipalityId(m as u32))
             .iter()
             .sum();
-        let mods =
-            crate::policy::mods_for(r.policy(), content, m as u32, &|id| fin.funded_share(id));
+        let mods = crate::policy::mods_for(r.policy(), content, r.world, m as u32, &|id| {
+            fin.funded_share(id)
+        });
         settle_labour_and_incomes(econ, m, world, pop, content, fin.taxes.income, &mods);
         let price = econ.national.price_level;
         let mu = &mut econ.munis[m];

@@ -187,6 +187,20 @@ impl PolicyState {
             .iter()
             .filter(move |p| p.tier == TierKey::Local && p.jurisdiction == m)
     }
+    /// Bills and laws of every jurisdiction that contains town `m`: its
+    /// own, its region's and the nation's (DEC-098; INDUSTRIES.md §10).
+    pub fn over_town<'a>(
+        &'a self,
+        world: &World,
+        m: u32,
+    ) -> impl Iterator<Item = &'a PolicyInstance> + 'a {
+        let region = world.municipalities.get(m as usize).map(|x| x.region.0);
+        self.instances.iter().filter(move |p| match p.tier {
+            TierKey::Local => p.jurisdiction == m,
+            TierKey::Regional => Some(p.jurisdiction) == region,
+            TierKey::National => true,
+        })
+    }
 }
 
 pub fn init(world: &World, rng: &mut mandate_core::SimRng) -> PolicyState {
@@ -265,16 +279,31 @@ pub fn borrow_share(t: &PolicyTemplate) -> f64 {
 }
 
 /// Annual cost (nominal) of an instance for a jurisdiction of `residents`.
+/// A `plant_support` adds its cost for each job at the plant: `jobs_at`
+/// gives an open plant's jobs by its place (`economy::plants::jobs_at`;
+/// DEC-110 §7).
 pub fn annual_cost(
     t: &PolicyTemplate,
     p: &PolicyInstance,
     residents: f64,
     price_level: f64,
+    jobs_at: &dyn Fn(u32) -> f64,
 ) -> f64 {
     let c = &t.cost;
     let units = c.param.as_ref().map(|k| p.param(k)).unwrap_or(0.0);
-    let base =
+    let mut base =
         c.per_capita * residents + c.per_capita_per_unit * units * residents + c.per_unit * units;
+    for m in &t.mechanisms {
+        if let MechanismDef::PlantSupport {
+            plant: mandate_content::PlantRef::Place(place),
+            param,
+            per_job,
+            ..
+        } = m
+        {
+            base += per_job * p.param(param) * jobs_at(*place);
+        }
+    }
     let earmarks = p
         .clauses
         .iter()
@@ -315,6 +344,18 @@ pub struct PolicyMods {
     /// Structural jobs added by sector, in registry order (`sector_capacity`;
     /// empty when no policy adds any).
     pub capacity: Vec<f64>,
+    /// Wage subsidy share and job elasticity by industry, in registry
+    /// order (DEC-110 §7: a law on one industry; empty when none applies).
+    pub industry_subsidy: Vec<f64>,
+    pub industry_elasticity: Vec<f64>,
+    /// Structural jobs added by industry, in registry order (empty when
+    /// none).
+    pub industry_capacity: Vec<f64>,
+    /// Relief on a named plant's margin, by its place (`plant_support`).
+    pub plant_support: BTreeMap<u32, f64>,
+    /// Capacity a year added to what idle labour draws to the town's
+    /// investing industries (`investment`).
+    pub investment: f64,
     /// Hazard protection of single neighbourhoods (an `area` clause,
     /// DEC-092): (flood, storm, wildfire), added to the town's.
     pub hood_protection: BTreeMap<u32, [f64; 3]>,
@@ -382,10 +423,19 @@ pub fn rent_cap_of(level: f64, loosest: f64, per_unit: f64) -> Option<f64> {
     (level >= 0.5).then(|| loosest + per_unit * (level.round() - 1.0))
 }
 
-/// `funded(id)` returns the funded share (0..1) from finance.
+/// What the laws in force over town `m` do there: a fold over every
+/// jurisdiction that contains it (its own, its region's, the nation's;
+/// DEC-098, INDUSTRIES.md §10), so a region's subsidy for an industry
+/// reaches every plant in its towns. A law with an `area` acts only in the
+/// towns its area touches; amounts a law sets for its whole jurisdiction
+/// (homes, structural jobs, investment) are shared evenly among its towns;
+/// a property tax change is the town's own laws' only (a region's levy is
+/// not the town's rate). `funded(id)` returns the funded share (0..1) from
+/// finance.
 pub fn mods_for(
     st: &PolicyState,
     content: &ContentBundle,
+    world: &World,
     m: u32,
     funded: &dyn Fn(u32) -> f64,
 ) -> PolicyMods {
@@ -395,14 +445,35 @@ pub fn mods_for(
         subsidy_elasticity: vec![0.0; content.sectors.len()],
         ..Default::default()
     };
+    let in_town = |h: &crate::world::NeighborhoodId| {
+        world
+            .neighborhoods
+            .get(h.index())
+            .is_some_and(|n| n.municipality.0 == m)
+    };
     for p in st
-        .in_municipality(m)
+        .over_town(world, m)
         .filter(|p| p.status == PolicyStatus::InEffect)
     {
+        let area = p.area();
+        if area.is_some_and(|a| !a.iter().any(in_town)) {
+            continue;
+        }
         let Some(t) = resolve(content, st, p) else {
             continue;
         };
-        let area = p.area();
+        let own = p.tier == TierKey::Local;
+        // A whole jurisdiction's amount: this town's even share of it.
+        let share = if own || area.is_some() {
+            1.0
+        } else {
+            1.0 / world
+                .municipalities
+                .iter()
+                .filter(|x| p.tier == TierKey::National || x.region.0 == p.jurisdiction)
+                .count()
+                .max(1) as f64
+        };
         // A family option's effect factor scales every mechanism (DEC-092).
         let k = impact::scale(p, funded(p.id.0), t.effect_factor);
         // Side effects (DEC-073): disruption while building, labour supply once running.
@@ -443,7 +514,7 @@ pub fn mods_for(
                     out.transfer[i] += impact::flat(p.param(param), k);
                 }
                 MechanismDef::HousingSupply { param } => {
-                    let units = impact::flat(p.param(param), k);
+                    let units = impact::flat(p.param(param), k) * share;
                     out.housing_units_per_year += units;
                     // A programme with an area builds there (DEC-116).
                     if let Some(hoods) = area.filter(|a| !a.is_empty()) {
@@ -475,10 +546,28 @@ pub fn mods_for(
                         out.rent_cap = Some(out.rent_cap.map_or(cap, |c: f64| c.pmin(cap)));
                     }
                 }
+                // One industry's wage bill (DEC-110 §7), else the sector's.
+                MechanismDef::SectorSubsidy {
+                    industry: Some(ind),
+                    param,
+                    elasticity,
+                    ..
+                } => {
+                    if let Some(i) = content.industry_index(ind) {
+                        let n = content.industries.len();
+                        if out.industry_subsidy.is_empty() {
+                            out.industry_subsidy = vec![0.0; n];
+                            out.industry_elasticity = vec![0.0; n];
+                        }
+                        out.industry_subsidy[i] += impact::percent(p.param(param), k);
+                        out.industry_elasticity[i] = *elasticity;
+                    }
+                }
                 MechanismDef::SectorSubsidy {
                     sector,
                     param,
                     elasticity,
+                    ..
                 } => {
                     if let Some(i) = content.sector_index(sector) {
                         out.subsidy[i] += impact::percent(p.param(param), k);
@@ -489,8 +578,12 @@ pub fn mods_for(
                     out.wage_floor += impact::percent(p.param(param), k)
                 }
                 MechanismDef::LocalTaxRate { param } => {
-                    // Tax changes take effect in full once enacted (no ramp, no funding).
-                    out.property_tax_delta += impact::tax_delta(p.param(param), p.pilot_scale());
+                    // Tax changes take effect in full once enacted (no ramp,
+                    // no funding); the town's own laws set its rate.
+                    if own {
+                        out.property_tax_delta +=
+                            impact::tax_delta(p.param(param), p.pilot_scale());
+                    }
                 }
                 MechanismDef::HazardProtection {
                     hazard,
@@ -518,18 +611,55 @@ pub fn mods_for(
                         (None, _) => {}
                     }
                 }
-                // Structural jobs (DEC-092 families; the economy reads them).
+                // Structural jobs (DEC-092 families; the economy reads them),
+                // in one industry (DEC-110 §7) or a sector.
+                MechanismDef::SectorCapacity {
+                    industry: Some(ind),
+                    param,
+                    per_unit,
+                    ..
+                } => {
+                    if let Some(i) = content.industry_index(ind) {
+                        if out.industry_capacity.is_empty() {
+                            out.industry_capacity = vec![0.0; content.industries.len()];
+                        }
+                        out.industry_capacity[i] +=
+                            impact::linear(*per_unit, p.param(param), k) * share;
+                    }
+                }
                 MechanismDef::SectorCapacity {
                     sector,
                     param,
                     per_unit,
+                    ..
                 } => {
                     if let Some(i) = content.sector_index(sector) {
                         if out.capacity.is_empty() {
                             out.capacity = vec![0.0; content.sectors.len()];
                         }
-                        out.capacity[i] += impact::linear(*per_unit, p.param(param), k);
+                        out.capacity[i] += impact::linear(*per_unit, p.param(param), k) * share;
                     }
+                }
+                // Relief on one plant's margin (DEC-110 §7), where it stands.
+                MechanismDef::PlantSupport {
+                    plant: mandate_content::PlantRef::Place(place),
+                    param,
+                    per_unit,
+                    ..
+                } => {
+                    if world
+                        .places
+                        .get(*place as usize)
+                        .and_then(|x| world.neighborhoods.get(x.neighborhood.index()))
+                        .is_some_and(|n| n.municipality.0 == m)
+                    {
+                        *out.plant_support.entry(*place).or_default() +=
+                            impact::linear(*per_unit, p.param(param), k);
+                    }
+                }
+                MechanismDef::PlantSupport { .. } => {}
+                MechanismDef::Investment { param, per_unit } => {
+                    out.investment += impact::linear(*per_unit, p.param(param), k) * share;
                 }
                 // Finance reads these (`borrow_share`, `annual_revenue`).
                 MechanismDef::Borrow { .. } | MechanismDef::Revenue { .. } => {}
@@ -1436,8 +1566,8 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         .into_iter()
         .filter_map(|m| {
             let e = econ.munis.get(m as usize)?;
-            let public =
-                mods_for(st, r.content, m, &|id| fin.funded_share(id)).housing_units_per_year;
+            let public = mods_for(st, r.content, r.world, m, &|id| fin.funded_share(id))
+                .housing_units_per_year;
             Some((m, (e.housing.last_starts - public / 12.0).pmax(0.0)))
         })
         .collect();
@@ -1497,12 +1627,16 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 if let Some(v) = p.ledger.remove("homes_built") {
                     *p.ledger.entry("homes_started".into()).or_default() += v;
                 }
-                let capacity = |sector: &str| {
-                    r.content
-                        .sector_index(sector)
+                // A sector's capacity, or one industry's (DEC-110 §7).
+                let capacity = |key: &str| match r.content.industry_index(key) {
+                    Some(k) => e
+                        .and_then(|x| x.industries.iter().find(|s| s.k as usize == k))
+                        .map_or(0.0, |s| s.capacity),
+                    None => r
+                        .content
+                        .sector_index(key)
                         .and_then(|i| e.and_then(|x| x.sectors.get(i)))
-                        .map(|x| x.capacity)
-                        .unwrap_or(0.0)
+                        .map_or(0.0, |x| x.capacity),
                 };
                 let books = impact::Books {
                     k,

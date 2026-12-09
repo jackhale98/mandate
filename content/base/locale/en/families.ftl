@@ -1,6 +1,9 @@
 # Policy families (DEC-092; content/base/policy_families/*.jsonc). Slot names
 # are arguments: a place, a neighbourhood or a person by name, and a sector,
-# crisis or hazard as `<slot>_key`, a Fluent key of its own.
+# industry, crisis or hazard as `<slot>_key`, a Fluent key of its own (an
+# industry also as `<slot>_talk_key`, the noun phrase residents use). The
+# client gives arguments to a family's name, description, reason and option
+# names only: option descriptions and secondary effects take none.
 
 ## Shared by many families
 
@@ -34,12 +37,21 @@ sponsor-builders-version = The builders' version
 sponsor-neighbours-version = The neighbours' version
 reason-plant-closed = since { $plant } closed
 
-## Rescue deal for a plant
+## Rescue deal for a works in trouble (industry.jsonc)
 
 family-plant-rescue = Rescue deal for { $plant }
-family-plant-rescue-desc = Help { $plant } keep its jobs in town with a wage subsidy, on terms the council sets.
+family-plant-rescue-desc = Carry { $plant } through its bad spell: the council meets part of its costs while orders are short, on terms it sets. Only { $industry_talk_key } are touched, not every works in town.
+param-plant-support = Support for the works
+unit-percent-costs = % of its costs
 param-wage-aid = Wage aid
 secondary-rescue-precedent = Other firms will ask for the same.
+secondary-rescue-industry = Every firm in the industry gets the subsidy, the ones doing well included.
+axis-rescue-reach = Who it helps
+opt-rescue-works = This works alone
+opt-rescue-works-desc = Only the works is helped, by the job. Cheaper, and nobody else in its industry gets a penny.
+opt-rescue-industry = The works and all of { $industry_talk_key }
+opt-rescue-industry-desc = A wage subsidy for every firm in the works' industry here, besides the works' own help. More jobs kept, a month longer to set up, and the shops and offices ask why not them.
+reason-plant-in-trouble = while { $plant } is short of orders
 axis-rescue-terms = Terms
 opt-rescue-no-strings = No strings
 opt-rescue-no-strings-desc = The money arrives quickly and does the most. Workers ask why the owners get a cheque for nothing.
@@ -51,6 +63,23 @@ favour-rescue = the rescue deal
 reason-plant-at-risk = while { $plant } is losing jobs
 lead-plant-rescue = { $union } would know what a rescue for { $plant } would take.
 lead-plant-rescue-owner = { $owner } has been asking around about help for { $plant }.
+
+## Inward investment (industry.jsonc)
+
+family-inward-investment = New firms for the town
+family-inward-investment-desc = Draw firms to the town's empty works or to a new plot, so that work comes back where it went.
+param-investment = Jobs drawn in a year
+unit-jobs-per-year = jobs / year
+secondary-investment-footloose = A firm drawn by a deal can leave when the deal ends.
+axis-investment-offer = What the council offers
+opt-investment-land = Serviced land
+opt-investment-land-desc = Roads, power and drains laid to a plot. Four months longer and dearer, with diggers in the street, and more firms come.
+opt-investment-rates = A rates holiday
+opt-investment-rates-desc = A new works pays no rates for its first years. Cheaper and quicker, but fewer come, and the firms already here ask why not them.
+reason-inward-investment = while works stand empty and people want work
+favour-inward-investment = the deal for new firms
+lead-inward-investment = { $business } has been talking up the town to firms looking for a site.
+lead-inward-investment-hall = The town hall keeps the list of empty works and plots.
 
 ## After a closure: a fresh start
 

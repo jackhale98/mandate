@@ -110,7 +110,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v56: vote on impact, tasks 4 and 8 (DEC-111 §4): a bill's `claims`
 /// (absent until tabled), the event `claim_scored` and the knowledge
 /// subject `bill_impact`, which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 56;
+/// v57: industries I4 (DEC-110 §7): a proposal's slot bound to an industry
+/// (`Bound::Industry`), which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 57;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -489,6 +491,7 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // has none (a bill before a body is claimed at the next week's
         // stages). The step names no version.
         (55, impact_claims),
+        (56, industry_slots),
     ];
     let mut value = value;
     let mut v = from;
@@ -1455,6 +1458,11 @@ fn works_on_plots(value: serde_json::Value) -> Result<serde_json::Value, SaveErr
 /// v55 → v56 (vote on impact, tasks 4 and 8): claims, `claim_scored` and
 /// `bill_impact` are new and optional; nothing to carry.
 fn impact_claims(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v56 → v57 (industries I4): an industry slot is new; nothing to carry.
+fn industry_slots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

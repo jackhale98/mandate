@@ -1,6 +1,6 @@
 //! Policy families (DEC-092; M6_ENGINE_CONTRACTS §2): reusable proposals
 //! with **slots** that bind to the live town (a place, a neighbourhood, a
-//! person, a sector, a crisis, a hazard), a **trigger** and an **expiry** on
+//! person, a sector, an industry, a crisis, a hazard), a **trigger** and an **expiry** on
 //! the one condition language (`condition.rs`), **choice axes** whose options
 //! carry their own mechanisms, costs and trade-offs, **sponsors** who bring
 //! a ready version for a price, and **knowledge hooks** (DEC-091).
@@ -20,7 +20,7 @@
 //! Adding a family: `docs/development/EXTENDING.md`, "Adding a policy family".
 
 use crate::bundle::ContentBundle;
-use crate::condition::{CondTier, Condition, ConditionUse, Site};
+use crate::condition::{CondTier, Condition, ConditionUse, PlantState, Site};
 use crate::types::{
     BudgetCategory, ClassKey, ContentKey, CostDef, HazardKey, MechanismDef, ParamDef, Power,
     SectorDriver, SideEffectDef, SituationTrigger, TierKey,
@@ -173,6 +173,11 @@ pub enum BindDef {
         /// Only open places (DEC-090 D3).
         #[serde(default = "yes")]
         open_only: bool,
+        /// Only places whose named plant (the open one, else the last that
+        /// closed there) is in one of these states (DEC-110 §7); none
+        /// given: any place, with a plant or not.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        plant: Vec<PlantState>,
         #[serde(default)]
         pick: Pick,
     },
@@ -227,6 +232,18 @@ pub enum BindDef {
         #[serde(default)]
         defining: bool,
     },
+    /// One industry (DEC-110 §7): the industry of a bound place's plant,
+    /// the one with the most jobs in the jurisdiction (`defining`), or
+    /// the one whose plant under notice there has the most jobs
+    /// (`threatened`). The first of these that is given decides.
+    Industry {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        of_slot: Option<String>,
+        #[serde(default)]
+        defining: bool,
+        #[serde(default)]
+        threatened: bool,
+    },
     /// The live crisis (of one of these kinds).
     Crisis {
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -253,6 +270,7 @@ pub enum SlotKind {
     Neighborhood,
     Person,
     Sector,
+    Industry,
     Crisis,
     Hazard,
 }
@@ -264,13 +282,17 @@ impl SlotKind {
             SlotKind::Neighborhood => "neighborhood",
             SlotKind::Person => "person",
             SlotKind::Sector => "sector",
+            SlotKind::Industry => "industry",
             SlotKind::Crisis => "crisis",
             SlotKind::Hazard => "hazard",
         }
     }
     /// Whether its Fluent argument is a key (`<slot>_key`) rather than a name.
     pub fn keyed_arg(self) -> bool {
-        matches!(self, SlotKind::Sector | SlotKind::Crisis | SlotKind::Hazard)
+        matches!(
+            self,
+            SlotKind::Sector | SlotKind::Industry | SlotKind::Crisis | SlotKind::Hazard
+        )
     }
 }
 
@@ -281,6 +303,7 @@ impl BindDef {
             BindDef::Neighborhood { .. } => SlotKind::Neighborhood,
             BindDef::Person { .. } | BindDef::Broker => SlotKind::Person,
             BindDef::Sector { .. } => SlotKind::Sector,
+            BindDef::Industry { .. } => SlotKind::Industry,
             BindDef::Crisis { .. } => SlotKind::Crisis,
             BindDef::Hazard { .. } => SlotKind::Hazard,
         }
@@ -301,7 +324,7 @@ impl BindDef {
                 v.extend(at_slot.as_deref().map(|s| (s, SlotKind::Place)));
                 v.extend(in_slot.as_deref().map(|s| (s, SlotKind::Neighborhood)));
             }
-            BindDef::Sector { of_slot, .. } => {
+            BindDef::Sector { of_slot, .. } | BindDef::Industry { of_slot, .. } => {
                 v.extend(of_slot.as_deref().map(|s| (s, SlotKind::Place)))
             }
             BindDef::Hazard { in_slot, .. } => {
@@ -1464,7 +1487,7 @@ fn family(
     }
 
     // 9. Fluent keys exist, with only slot arguments.
-    let allowed: BTreeSet<String> = f
+    let mut allowed: BTreeSet<String> = f
         .slots
         .iter()
         .map(|s| {
@@ -1475,6 +1498,14 @@ fn family(
             }
         })
         .collect();
+    // An industry also as residents name it, inside a sentence.
+    for s in f
+        .slots
+        .iter()
+        .filter(|s| s.bind.kind() == SlotKind::Industry)
+    {
+        allowed.insert(format!("{}_talk_key", s.id));
+    }
     for key in fluent_keys_of(f) {
         match en.get(key) {
             None => err(issues, format!("missing Fluent key `{key}` in locale en")),
@@ -1645,6 +1676,18 @@ fn bind_targets(
                 );
             }
         }
+        BindDef::Industry {
+            of_slot,
+            defining,
+            threatened,
+        } => {
+            if of_slot.is_none() && !defining && !threatened {
+                err(
+                    issues,
+                    format!("industry slot `{slot}` needs `of_slot`, `defining` or `threatened`"),
+                );
+            }
+        }
         BindDef::Crisis { kinds } => {
             for k in kinds {
                 if b.crisis_index(k).is_none() {
@@ -1715,8 +1758,52 @@ fn mechanism(
         );
     }
     match m {
+        // One industry in place of the sector (DEC-110 §7): a known one,
+        // or an industry slot of this family.
+        M::SectorSubsidy {
+            industry: Some(i), ..
+        }
+        | M::SectorCapacity {
+            industry: Some(i), ..
+        } => match slot_ref(i) {
+            Some(slot) if kind_of(slot) != Some(SlotKind::Industry) => err(
+                issues,
+                format!("`{i}` must name an industry slot of this family"),
+            ),
+            Some(_) => {}
+            None if b.industry_index(i).is_none() => err(issues, format!("unknown industry `{i}`")),
+            None => {}
+        },
         M::SectorSubsidy { sector: s, .. } | M::SectorCapacity { sector: s, .. } => {
             sector(s, issues)
+        }
+        M::PlantSupport {
+            plant,
+            per_unit,
+            per_job,
+            ..
+        } => {
+            let named = match plant {
+                crate::types::PlantRef::Slot(s) => slot_ref(s).and_then(kind_of),
+                crate::types::PlantRef::Place(_) => None,
+            };
+            if named != Some(SlotKind::Place) {
+                err(
+                    issues,
+                    "plant_support's `plant` must be `@` and a place slot of this family".into(),
+                );
+            }
+            if !(per_unit.is_finite() && *per_unit > 0.0 && *per_unit <= 0.05) {
+                err(issues, "plant_support per_unit must be in (0, 0.05]".into());
+            }
+            if !(per_job.is_finite() && *per_job >= 0.0) {
+                err(issues, "plant_support per_job must be at least 0".into());
+            }
+        }
+        M::Investment { per_unit, .. } => {
+            if !(per_unit.is_finite() && *per_unit > 0.0) {
+                err(issues, "investment per_unit must be above 0".into());
+            }
         }
         M::HazardProtection {
             hazard: crate::types::HazardRef::Key(k),

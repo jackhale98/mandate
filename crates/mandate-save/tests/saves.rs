@@ -265,7 +265,10 @@ fn state_shape_matches_format_version() {
     // bill gained `claims` (absent until tabled), the log the event
     // `claim_scored`, the ledger the subject `bill_impact`. Migration:
     // `impact_claims` (nothing to carry).
-    const EXPECTED: (u16, &str) = (56, "4f49d26be0719de1");
+    // v56 -> v57: industries I4 (DEC-110 §7): a proposal's slot may be
+    // bound to an industry (`Bound::Industry`). Migration: `industry_slots`
+    // (nothing to carry).
+    const EXPECTED: (u16, &str) = (57, "4f49d26be0719de1");
     let c = content();
     let mut e = generate(
         &WorldConfig {

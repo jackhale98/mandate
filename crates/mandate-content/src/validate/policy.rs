@@ -59,12 +59,25 @@ pub(super) fn validate_policies(b: &ContentBundle, issues: &mut Vec<Issue>) {
                     ),
                 ));
             }
-            if let M::SectorSubsidy { sector, .. } = m
-                && b.sector_index(sector).is_none()
-            {
+            // One industry in place of a sector (DEC-110 §7): a known one;
+            // its sector is filled as the content loads.
+            match (m, m.industry()) {
+                (_, Some(i)) if b.industry_index(i).is_none() => issues.push(Issue::error(
+                    &p.id,
+                    &format!("mechanism references unknown industry `{i}`"),
+                )),
+                (M::SectorSubsidy { sector, .. }, None) if b.sector_index(sector).is_none() => {
+                    issues.push(Issue::error(
+                        &p.id,
+                        &format!("mechanism references unknown sector `{sector}`"),
+                    ))
+                }
+                _ => {}
+            }
+            if let M::PlantSupport { .. } = m {
                 issues.push(Issue::error(
                     &p.id,
-                    &format!("mechanism references unknown sector `{sector}`"),
+                    "plant_support names a plant: only a policy family's place slot can",
                 ));
             }
         }

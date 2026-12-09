@@ -29,7 +29,7 @@
     "ambient_slot": null,
     "can_talk": true,
     "has_news": true,
-    "id": 1847,
+    "id": 1848,
     "level": "known",
     "name": "Bram Wexler",
     "role_key": "role-councillor",
@@ -497,7 +497,7 @@
         },
         {
           "about": {
-            "person": 1845,
+            "person": 1846,
             "type": "person"
           },
           "available": true,
@@ -1292,19 +1292,6 @@
         },
         {
           "about": {
-            "person": 1769,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Sofi Stone",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1771,
             "type": "person"
           },
@@ -1325,6 +1312,19 @@
           "kind": "person",
           "label": "Milo Roweley",
           "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1773,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Lars Northwood",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1357,13 +1357,13 @@
         },
         {
           "about": {
-            "person": 1777,
+            "person": 1778,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Osric Quintley",
-          "label_key": "occupation-resident",
+          "label": "Dal Raskuby",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1388,8 +1388,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Perrin Fair",
-          "label_key": "occupation-resident",
+          "label": "Delphine Everwood",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1401,7 +1401,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Gwen Leachfield",
+          "label": "Dita Dace",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1409,25 +1409,25 @@
         },
         {
           "about": {
-            "person": 1844,
+            "person": 1784,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Hana Dorne",
-          "label_key": "occupation-shopkeeper",
+          "label": "Aldo Mercerwell",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1846,
+            "person": 1845,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ulla Elmer",
+          "label": "Hana Dorne",
           "label_key": "occupation-park_keeper",
           "likely": false,
           "odds": null,
@@ -1435,13 +1435,13 @@
         },
         {
           "about": {
-            "person": 1944,
+            "person": 1847,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Wim Ferranteley",
-          "label_key": "occupation-resident",
+          "label": "Ulla Elmer",
+          "label_key": "occupation-park_keeper",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1466,7 +1466,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Edda Ironley",
+          "label": "Tobias Tamsin",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1479,7 +1479,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Rolf Zellerby",
+          "label": "Amos Dunmorewood",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,

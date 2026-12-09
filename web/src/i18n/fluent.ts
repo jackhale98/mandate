@@ -77,6 +77,10 @@ export class Translator {
       if (!changed) break;
     }
     Object.assign(resolved, text);
+    // A policy family's text names a keyed slot by its full argument
+    // (`$hazard_key`, `$industry_talk_key`: the content check's rule), so
+    // each key's text is under that name too.
+    for (const [name, v] of Object.entries(text)) resolved[`${name}_key`] = v;
     return this.t(key, resolved);
   }
 

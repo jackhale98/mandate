@@ -7,7 +7,9 @@
 use crate::policy::families::{Bound, FamilyInstance};
 use crate::policy::{PolicyInstance, PolicyState};
 use mandate_content::policy_family::{FamilyOptionDef, PolicyFamilyDef, slot_ref};
-use mandate_content::{ContentBundle, CostDef, HazardRef, MechanismDef, ParamDef, PolicyTemplate};
+use mandate_content::{
+    ContentBundle, CostDef, HazardRef, MechanismDef, ParamDef, PlantRef, PolicyTemplate,
+};
 use mandate_core::CollectBTree;
 use std::borrow::Cow;
 use std::collections::BTreeMap;
@@ -140,7 +142,7 @@ pub fn compose<'a>(
     cost.per_unit *= cost_factor;
     if let Some(inst) = inst {
         for m in mechanisms.iter_mut() {
-            bind_mechanism(m, inst);
+            bind_mechanism(m, inst, content);
         }
     }
     let signature_weights = content
@@ -186,8 +188,9 @@ fn add_cost(c: &mut CostDef, o: &CostDef) {
     }
 }
 
-/// Replace `@slot` references with what the instance bound.
-fn bind_mechanism(m: &mut MechanismDef, inst: &FamilyInstance) {
+/// Replace `@slot` references with what the instance bound. An industry
+/// slot fills the sector too, with the industry's (DEC-110 §7).
+fn bind_mechanism(m: &mut MechanismDef, inst: &FamilyInstance, content: &ContentBundle) {
     let sector = |s: &mut String| {
         if let Some(slot) = slot_ref(s)
             && let Some(Bound::Sector { sector }) = inst.bound(slot)
@@ -196,8 +199,37 @@ fn bind_mechanism(m: &mut MechanismDef, inst: &FamilyInstance) {
         }
     };
     match m {
+        MechanismDef::SectorSubsidy {
+            sector: s,
+            industry: Some(i),
+            ..
+        }
+        | MechanismDef::SectorCapacity {
+            sector: s,
+            industry: Some(i),
+            ..
+        } => {
+            if let Some(slot) = slot_ref(i)
+                && let Some(Bound::Industry { industry }) = inst.bound(slot)
+            {
+                *i = industry.clone();
+            }
+            if s.is_empty()
+                && let Some(d) = content.industry(i)
+            {
+                *s = d.sector.clone();
+            }
+        }
         MechanismDef::SectorSubsidy { sector: s, .. }
         | MechanismDef::SectorCapacity { sector: s, .. } => sector(s),
+        MechanismDef::PlantSupport { plant, .. } => {
+            if let PlantRef::Slot(s) = plant
+                && let Some(slot) = slot_ref(s)
+                && let Some(Bound::Place { place }) = inst.bound(slot)
+            {
+                *plant = PlantRef::Place(place.0);
+            }
+        }
         MechanismDef::HazardProtection { hazard, .. } => {
             if let HazardRef::Slot(s) = hazard
                 && let Some(slot) = slot_ref(s)

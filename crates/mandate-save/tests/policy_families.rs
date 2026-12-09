@@ -231,7 +231,10 @@ fn proposals_open_in_the_focus_town_and_bind_inside_it() {
                         assert!(at.contains_hood(&s.world, *hood));
                         assert!(i.args.contains_key(&b.slot));
                     }
-                    Bound::Hazard { .. } | Bound::Sector { .. } | Bound::Crisis { .. } => {
+                    Bound::Hazard { .. }
+                    | Bound::Sector { .. }
+                    | Bound::Industry { .. }
+                    | Bound::Crisis { .. } => {
                         assert!(i.args.contains_key(&format!("{}_key", b.slot)));
                     }
                     Bound::Person { .. } | Bound::Unbound => {}

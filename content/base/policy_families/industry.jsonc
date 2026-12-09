@@ -1,0 +1,188 @@
+// Policy families about one industry and its works (DEC-110 §7;
+// docs/design/INDUSTRIES.md §7, task I4). A works in trouble names its
+// industry: a law on it reaches that industry in the town, not its whole
+// sector, and `plant_support` is relief on the bound works' own margin,
+// which the economy prices in the works' review (a request's
+// `plant_relief` stays the arcs' push). Numbers are placeholders for the
+// end-of-M6 tuning pass (TUNING_QUEUE, "industries I4"). Fluent:
+// locale/en/families.ftl.
+{
+  "kind": "policy_families",
+  "items": [
+    // --- Rescue deal for a works in trouble (§7; was in economy.jsonc) ---------------------
+    {
+      "id": "family.plant_rescue",
+      "name_key": "family-plant-rescue",
+      "desc_key": "family-plant-rescue-desc",
+      "tier": "local", "category": "economic_development", "requires": "propose_ordinance",
+      "draw": { "rarity": "common", "weight": 3 },
+      // The works furthest under its lines among those on short time or
+      // under notice, its industry, whoever runs it (else the power
+      // broker), and the union, if the town has one.
+      "slots": [
+        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "plant": ["short_time", "threatened"], "pick": "most_at_risk" } },
+        { "id": "industry", "bind": { "type": "industry", "of_slot": "plant" } },
+        { "id": "owner", "bind": { "type": "person", "occupations": ["occupation.plant_manager", "occupation.harbourmaster"], "at_slot": "plant", "fallback": "broker" } },
+        { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
+      ],
+      // On the table while a works is under notice, or the town has lost
+      // its jobs (§7). Short time alone is not enough: a works on short
+      // time is common, and the deal would sit on every desk.
+      "trigger": {
+        "all": [ { "type": "place_open", "slot": "plant" } ],
+        "any": [
+          { "type": "plant", "status": ["threatened"] },
+          { "type": "crisis", "kind": "crisis.plant_closure" },
+        ],
+        "reason_key": "reason-plant-in-trouble",
+      },
+      // Too late once it closes (the fresh start takes over). Placeholders
+      // (TUNING_QUEUE): gone a month after the notice is lifted, a year at
+      // most, three years before it comes back, so a deal left on the
+      // table does not crowd a council's agenda (`audit industries`).
+      "expiry": {
+        "when": { "any": [ { "type": "place_closed", "slot": "plant" } ], "reason_key": "reason-plant-closed" },
+        "grace_months": 1, "max_months": 12, "cooldown_months": 36,
+      },
+      "base": {
+        // Points of support on the works' margin; each costs `per_job` a
+        // year for each job there.
+        "params": [ { "id": "support", "name_key": "param-plant-support", "min": 2, "max": 12, "default": 6, "step": 1, "unit_key": "unit-percent-costs" } ],
+        "cost": {},
+        "mechanisms": [ { "type": "plant_support", "plant": "@plant", "param": "support", "per_unit": 0.01, "per_job": 400 } ],
+        "implementation_months": 2,
+        "signature": { "localism": 0.3, "redistribution": 0.2, "tradition": 0.1 },
+        "secondary_keys": ["secondary-rescue-precedent"],
+        "side_effects": [ { "type": "grievance", "class": "high", "per_unit": 0.005, "param": "support" } ],
+      },
+      "axes": [
+        { "id": "terms", "name_key": "axis-rescue-terms", "default": "no_strings",
+          "options": [
+            // Fast and full strength; workers resent a blank cheque.
+            { "id": "no_strings", "name_key": "opt-rescue-no-strings", "desc_key": "opt-rescue-no-strings-desc",
+              "signature": { "tax_tolerance": -0.1 },
+              "side_effects": [ { "type": "grievance", "class": "low", "per_unit": 0.005, "param": "support" } ] },
+            // More kept per point of support; longer talks; the owners grumble.
+            { "id": "job_guarantee", "name_key": "opt-rescue-guarantee", "desc_key": "opt-rescue-guarantee-desc",
+              "effect_factor": 1.2, "months": 2,
+              "signature": { "redistribution": 0.2 },
+              "side_effects": [ { "type": "grievance", "class": "high", "per_unit": 0.005, "param": "support" } ] },
+            // Money back if it closes anyway: cheaper, but the firm is less keen.
+            { "id": "clawback", "name_key": "opt-rescue-clawback", "desc_key": "opt-rescue-clawback-desc",
+              "cost_factor": 0.75, "effect_factor": 0.85,
+              "signature": { "tax_tolerance": 0.1 } },
+          ] },
+        // This works alone, or its whole industry in town with a wage
+        // subsidy (never the rest of its sector).
+        { "id": "reach", "name_key": "axis-rescue-reach", "default": "works",
+          "options": [
+            { "id": "works", "name_key": "opt-rescue-works", "desc_key": "opt-rescue-works-desc" },
+            { "id": "industry", "name_key": "opt-rescue-industry", "desc_key": "opt-rescue-industry-desc",
+              "params": [ { "id": "aid", "name_key": "param-wage-aid", "min": 2, "max": 10, "default": 4, "step": 1, "unit_key": "unit-percent-wages" } ],
+              "cost": { "per_capita_per_unit": 6, "param": "aid" },
+              "months": 1,
+              "mechanisms": [ { "type": "sector_subsidy", "industry": "@industry", "param": "aid", "elasticity": 1.4 } ],
+              "signature": { "localism": 0.1 },
+              "secondary_keys": ["secondary-rescue-industry"],
+              "side_effects": [ { "type": "grievance", "class": "middle", "per_unit": 0.004, "param": "aid" } ] },
+          ] },
+        { "id": "pay", "name_key": "axis-paid-by", "default": "budget",
+          "options": [
+            { "id": "budget", "name_key": "opt-pay-budget", "desc_key": "opt-pay-budget-desc" },
+            { "id": "bond", "name_key": "opt-pay-bond", "desc_key": "opt-pay-bond-desc",
+              "mechanisms": [ { "type": "borrow", "share": 1.0 } ],
+              "signature": { "tax_tolerance": 0.1 } },
+            { "id": "levy", "name_key": "opt-pay-levy", "desc_key": "opt-pay-levy-desc",
+              "params": [ { "id": "levy", "name_key": "param-levy", "min": 0.05, "max": 0.3, "default": 0.1, "step": 0.05, "unit_key": "unit-percent-points" } ],
+              "mechanisms": [ { "type": "local_tax_rate", "param": "levy" } ],
+              "side_effects": [ { "type": "grievance", "min_age_band": 1, "per_unit": 0.4, "param": "levy" } ] },
+          ] },
+      ],
+      "sponsors": [
+        { "id": "union", "slot": "union", "name_key": "sponsor-union-version",
+          "preset": { "terms": "job_guarantee", "reach": "industry", "pay": "bond" }, "params": { "support": 8, "aid": 5 },
+          "price": { "type": "endorsement", "classes": ["low"], "approval": 0.03, "backlash": 0.02 } },
+        { "id": "owner", "slot": "owner", "name_key": "sponsor-owner-version",
+          "preset": { "terms": "no_strings", "reach": "works", "pay": "budget" }, "params": { "support": 8 },
+          "price": { "type": "favour", "count": 1, "context_key": "favour-rescue" } },
+      ],
+      "knowledge": {
+        "heard": [ { "type": "overheard", "at": ["union_hall", "diner", "market"] }, { "type": "visit", "slot": "plant" } ],
+        "known": [ { "type": "meet", "slot": "owner" }, { "type": "meet", "slot": "union" } ],
+        "detailed": [ { "type": "service", "service": "budget_papers" } ],
+        "lead": { "key": "lead-plant-rescue", "to": { "type": "slot", "slot": "union" },
+                  "else": { "key": "lead-plant-rescue-owner", "to": { "type": "slot", "slot": "owner" } } },
+      },
+    },
+
+    // --- Inward investment (§7): draw firms to an empty works or a new plot --------------
+    {
+      "id": "family.inward_investment",
+      "name_key": "family-inward-investment",
+      "desc_key": "family-inward-investment-desc",
+      "tier": "local", "category": "economic_development", "requires": "propose_ordinance",
+      "draw": { "rarity": "common", "weight": 2 },
+      // A works that stands empty, if the town has one, and the business
+      // association's chair (else the power broker).
+      "slots": [
+        { "id": "works", "bind": { "type": "place", "kinds": ["factory", "mill", "mine"], "open_only": false, "plant": ["closed"] }, "optional": true },
+        { "id": "business", "bind": { "type": "person", "occupations": ["occupation.business_leader"], "fallback": "broker" }, "optional": true },
+      ],
+      // A works waits for a firm, one closed lately, or work is short (an
+      // absolute line for now: INDUSTRIES.md's "two points over the
+      // nation's" waits for an indicator of it).
+      "trigger": {
+        "any": [
+          { "type": "investment" },
+          { "type": "plant_closure", "within_months": 24 },
+          { "type": "indicator", "indicator": "unemployment", "min": 0.08 },
+        ],
+        "reason_key": "reason-inward-investment",
+      },
+      "expiry": { "grace_months": 4, "max_months": 24, "cooldown_months": 24 },
+      "base": {
+        // Jobs a year of capacity drawn to the town's investing industries.
+        "params": [ { "id": "invest", "name_key": "param-investment", "min": 20, "max": 200, "default": 60, "step": 10, "unit_key": "unit-jobs-per-year" } ],
+        "cost": { "per_unit": 1500, "param": "invest" },
+        "mechanisms": [ { "type": "investment", "param": "invest", "per_unit": 1.0 } ],
+        "implementation_months": 4,
+        "signature": { "localism": 0.2, "tax_tolerance": 0.1, "redistribution": -0.1, "reform_appetite": 0.1 },
+        "secondary_keys": ["secondary-investment-footloose"],
+        "side_effects": [ { "type": "grievance", "class": "middle", "per_unit": 0.0001, "param": "invest" } ],
+      },
+      "axes": [
+        { "id": "offer", "name_key": "axis-investment-offer", "default": "land",
+          "options": [
+            // Roads and power to a plot: dearer and slower, and more come.
+            { "id": "land", "name_key": "opt-investment-land", "desc_key": "opt-investment-land-desc",
+              "cost": { "per_capita": 4 }, "months": 4,
+              "side_effects": [ { "type": "disruption", "per_unit": 0.0002, "param": "invest" } ] },
+            // No rates for a new works' first years: cheaper and quicker;
+            // fewer come, and the firms already here ask why not them.
+            { "id": "rates", "name_key": "opt-investment-rates", "desc_key": "opt-investment-rates-desc",
+              "cost_factor": 0.6, "effect_factor": 0.7,
+              "side_effects": [ { "type": "grievance", "class": "high", "per_unit": 0.0001, "param": "invest" } ] },
+          ] },
+        { "id": "pay", "name_key": "axis-paid-by", "default": "budget",
+          "options": [
+            { "id": "budget", "name_key": "opt-pay-budget", "desc_key": "opt-pay-budget-desc" },
+            { "id": "bond", "name_key": "opt-pay-bond", "desc_key": "opt-pay-bond-desc",
+              "mechanisms": [ { "type": "borrow", "share": 1.0 } ],
+              "signature": { "tax_tolerance": 0.1 } },
+          ] },
+      ],
+      "sponsors": [
+        { "id": "business", "slot": "business", "name_key": "sponsor-business-version",
+          "preset": { "offer": "rates", "pay": "budget" }, "params": { "invest": 80 },
+          "price": { "type": "favour", "count": 1, "context_key": "favour-inward-investment" } },
+      ],
+      "knowledge": {
+        "heard": [ { "type": "overheard", "at": ["diner", "market"] }, { "type": "visit", "slot": "works" } ],
+        "known": [ { "type": "meet", "slot": "business" }, { "type": "action", "action": "town_hall" } ],
+        "detailed": [ { "type": "service", "service": "budget_papers" } ],
+        "lead": { "key": "lead-inward-investment", "to": { "type": "slot", "slot": "business" },
+                  "else": { "key": "lead-inward-investment-hall", "to": { "type": "place_kind", "kind": "town_hall" } } },
+      },
+    },
+  ],
+}

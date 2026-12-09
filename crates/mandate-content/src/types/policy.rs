@@ -123,10 +123,19 @@ pub enum MechanismDef {
         loosest: f64,
         per_unit: f64,
     },
-    /// Subsidy as a share of a sector's wage bill; jobs respond with `elasticity`.
+    /// Subsidy as a share of a sector's wage bill; jobs respond with
+    /// `elasticity`. With `industry`, of one industry's wage bill only
+    /// (DEC-110 §7): the rest of its sector is untouched.
     SectorSubsidy {
-        /// Content key of the sector, e.g. `sector.retail`.
+        /// Content key of the sector, e.g. `sector.retail`. Left out when
+        /// `industry` is given: it is then the industry's sector, filled in
+        /// as the content loads or a family bill is composed.
+        #[serde(default, skip_serializing_if = "String::is_empty")]
         sector: ContentKey,
+        /// One industry in place of the sector: its content key, or (in a
+        /// policy family) `@slot`, an industry slot.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        industry: Option<ContentKey>,
         param: String,
         elasticity: f64,
     },
@@ -153,12 +162,44 @@ pub enum MechanismDef {
         #[serde(default)]
         param: Option<String>,
     },
-    /// Economy: structural jobs in a sector, `per_unit` × param.
+    /// Economy: structural jobs in a sector, `per_unit` × param. With
+    /// `industry`, in that one industry (as `sector_subsidy`).
     SectorCapacity {
+        #[serde(default, skip_serializing_if = "String::is_empty")]
         sector: ContentKey,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        industry: Option<ContentKey>,
         param: String,
         per_unit: f64,
     },
+    /// Economy (DEC-110 §7): relief on one named plant's margin,
+    /// `per_unit` × param, while the law runs: what lifts a plant under
+    /// review over its lines. A family's only (`plant` is `@slot`, a place
+    /// slot: the plant at that place). Costs `per_job` × param a year for
+    /// each job at the plant (its capacity), at price level 1.
+    PlantSupport {
+        plant: PlantRef,
+        param: String,
+        per_unit: f64,
+        #[serde(default)]
+        per_job: f64,
+    },
+    /// Economy (DEC-110 §3, §7): capacity, `per_unit` × param jobs a year,
+    /// added to what idle labour draws to the town's investing industries:
+    /// it gathers toward a works that waits (or a free plot), so a works
+    /// opens sooner, else it grows their unnamed firms.
+    Investment { param: String, per_unit: f64 },
+}
+
+/// The plant a `plant_support` names: in a family, `@slot` (a place slot);
+/// once composed, the place's id.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum PlantRef {
+    /// The place, once a family bill is composed.
+    Place(u32),
+    /// `@slot`: a family's place slot (composition replaces it).
+    Slot(String),
 }
 mandate_core::internally_tagged!(MechanismDef, "type");
 
@@ -176,7 +217,9 @@ impl MechanismDef {
             | M::WageFloor { param }
             | M::HazardProtection { param, .. }
             | M::LocalTaxRate { param }
-            | M::SectorCapacity { param, .. } => Some(param),
+            | M::SectorCapacity { param, .. }
+            | M::PlantSupport { param, .. }
+            | M::Investment { param, .. } => Some(param),
             M::Revenue { param, .. } => param.as_deref(),
             M::Borrow { .. } => None,
         }
@@ -189,7 +232,9 @@ impl MechanismDef {
             M::Service { per_unit, .. }
             | M::Zoning { per_unit, .. }
             | M::HazardProtection { per_unit, .. }
-            | M::SectorCapacity { per_unit, .. } => *per_unit,
+            | M::SectorCapacity { per_unit, .. }
+            | M::PlantSupport { per_unit, .. }
+            | M::Investment { per_unit, .. } => *per_unit,
             M::SectorSubsidy { elasticity, .. } => *elasticity,
             _ => 1.0,
         };
@@ -212,6 +257,38 @@ impl MechanismDef {
             M::Borrow { .. } => "borrow",
             M::Revenue { .. } => "revenue",
             M::SectorCapacity { .. } => "sector_capacity",
+            M::PlantSupport { .. } => "plant_support",
+            M::Investment { .. } => "investment",
+        }
+    }
+
+    /// The industry a `sector_subsidy` or `sector_capacity` names in place
+    /// of its sector, if any.
+    pub fn industry(&self) -> Option<&str> {
+        match self {
+            MechanismDef::SectorSubsidy { industry, .. }
+            | MechanismDef::SectorCapacity { industry, .. } => industry.as_deref(),
+            _ => None,
+        }
+    }
+
+    /// Fill a named industry's sector (`industry` given, `sector` left
+    /// out): `sector_of` maps an industry's key to its sector's.
+    pub fn fill_sector(&mut self, sector_of: &dyn Fn(&str) -> Option<ContentKey>) {
+        if let MechanismDef::SectorSubsidy {
+            sector,
+            industry: Some(i),
+            ..
+        }
+        | MechanismDef::SectorCapacity {
+            sector,
+            industry: Some(i),
+            ..
+        } = self
+            && sector.is_empty()
+            && let Some(s) = sector_of(i)
+        {
+            *sector = s;
         }
     }
 }

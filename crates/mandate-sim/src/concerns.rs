@@ -155,7 +155,9 @@ fn lines_against_need(
 /// (`budget_index`, which approval reads).
 pub fn service_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f64 {
     let fin = r.finance();
-    let mods = crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| fin.funded_share(id));
+    let mods = crate::policy::mods_for(r.policy(), r.content, r.world, m as u32, &|id| {
+        fin.funded_share(id)
+    });
     let care = CARE_LINES.map(crate::policy::category_index);
     let gains: f64 = mods
         .services
@@ -209,7 +211,9 @@ pub fn care_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) ->
             need += n * part;
         }
     }
-    let mods = crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| fin.funded_share(id));
+    let mods = crate::policy::mods_for(r.policy(), r.content, r.world, m as u32, &|id| {
+        fin.funded_share(id)
+    });
     let gains: f64 = care.iter().filter_map(|i| mods.services.get(*i)).sum();
     let ratio = if need > 0.0 { have / need } else { 1.0 };
     1.0 - ratio - gains
@@ -406,7 +410,7 @@ pub fn indicator_with(
                 .get(m)
                 .copied()
                 .unwrap_or(r.content.economy.taxes.property);
-            let mods = crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| {
+            let mods = crate::policy::mods_for(r.policy(), r.content, r.world, m as u32, &|id| {
                 fin.funded_share(id)
             });
             e.housing.price * (rate + mods.property_tax_delta).pmax(0.0) / typical_income
@@ -482,7 +486,7 @@ pub fn indicator_with(
         }
         Indicator::WorksDisruption => {
             let fin = r.finance();
-            let mods = crate::policy::mods_for(r.policy(), r.content, m as u32, &|id| {
+            let mods = crate::policy::mods_for(r.policy(), r.content, r.world, m as u32, &|id| {
                 fin.funded_share(id)
             });
             let local = r.world.municipalities.get(m).map_or(0.0, |mu| {
@@ -937,8 +941,9 @@ fn hood_indicators(
     // Works: the town's share and each district's own.
     let (works_town, works_hood): (f64, Vec<f64>) = {
         let fin = r.finance();
-        let mods =
-            crate::policy::mods_for(r.policy(), content, m as u32, &|id| fin.funded_share(id));
+        let mods = crate::policy::mods_for(r.policy(), content, r.world, m as u32, &|id| {
+            fin.funded_share(id)
+        });
         (
             mods.disruption,
             hoods.iter().map(|h| mods.disruption_at(h.0)).collect(),
