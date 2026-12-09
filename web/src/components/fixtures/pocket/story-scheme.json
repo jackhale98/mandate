@@ -54,7 +54,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3564,
+      "event": 3560,
       "id": 46,
       "text_key": "event-decision-defaulted"
     },
@@ -68,7 +68,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3552,
+      "event": 3548,
       "id": 45,
       "text_key": "event-polls-published"
     },
@@ -82,7 +82,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3545,
+      "event": 3541,
       "id": 44,
       "text_key": "event-polls-published"
     },
@@ -98,7 +98,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3536,
+      "event": 3532,
       "id": 43,
       "text_key": "event-broker-dealt-favour"
     },
@@ -112,7 +112,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3520,
+      "event": 3516,
       "id": 39,
       "text_key": "event-polls-published"
     },
@@ -126,7 +126,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3529,
+      "event": 3525,
       "id": 38,
       "text_key": "event-decision-opened"
     },
@@ -142,7 +142,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3517,
+      "event": 3513,
       "id": 28,
       "text_key": "event-broker-dealt-favour"
     },
@@ -158,7 +158,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3485,
+      "event": 3481,
       "id": 16,
       "text_key": "event-campaign-opened"
     },
@@ -172,7 +172,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3505,
+      "event": 3501,
       "id": 15,
       "text_key": "event-chapter-began"
     },
@@ -186,7 +186,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3456,
+      "event": 3452,
       "id": 14,
       "text_key": "event-decision-defaulted"
     },
@@ -200,7 +200,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3438,
+      "event": 3434,
       "id": 11,
       "text_key": "event-decision-opened"
     },
@@ -214,7 +214,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3429,
+      "event": 3425,
       "id": 10,
       "text_key": "event-decision-defaulted"
     },
@@ -228,7 +228,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3424,
+      "event": 3420,
       "id": 9,
       "text_key": "event-decision-opened"
     },
@@ -242,7 +242,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3419,
+      "event": 3415,
       "id": 8,
       "text_key": "event-decision-defaulted"
     },
@@ -256,7 +256,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3405,
+      "event": 3401,
       "id": 7,
       "text_key": "event-decision-opened"
     },
@@ -270,7 +270,7 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3375,
+      "event": 3373,
       "id": 6,
       "text_key": "event-decision-defaulted"
     },
@@ -284,7 +284,7 @@
         "month": 4,
         "year": 2020
       },
-      "event": 3350,
+      "event": 3348,
       "id": 4,
       "text_key": "event-decision-opened"
     },
@@ -298,7 +298,7 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3321,
+      "event": 3320,
       "id": 3,
       "text_key": "event-decision-defaulted"
     },
@@ -358,7 +358,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3564,
+        "event": 3560,
         "key": "dilemma-pollution-wait-after",
         "label_key": "dilemma-pollution-wait",
         "lines": [
@@ -631,7 +631,7 @@
           "month": 8,
           "year": 2020
         },
-        "event": 3456,
+        "event": 3452,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
@@ -869,7 +869,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3429,
+        "event": 3425,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -1084,14 +1084,14 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3419,
+        "event": 3415,
         "key": "dilemma-donor-offer-lapse-after",
         "label_key": "dilemma-donor-offer-lapse",
         "lines": [
           {
             "args": {
               "delta": "−5",
-              "name": "Goran Brackenwood"
+              "name": "Oona Thatchwood"
             },
             "key": "effect-opinion",
             "tone": "cost"
@@ -1115,8 +1115,8 @@
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "donor": "Goran Brackenwood",
-        "donor_role_key": "occupation-business_leader",
+        "donor": "Oona Thatchwood",
+        "donor_role_key": "occupation-diner_owner",
         "office_key": "talk-office-mayor",
         "player": "Selma Rookley",
         "town": "Halobridge"
@@ -1142,7 +1142,7 @@
           "costs": [
             {
               "args": {
-                "name": "Goran Brackenwood"
+                "name": "Oona Thatchwood"
               },
               "key": "effect-favour-owed",
               "tone": "cost"
@@ -1175,7 +1175,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Goran Brackenwood"
+                "name": "Oona Thatchwood"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -1190,7 +1190,7 @@
             {
               "args": {
                 "delta": "−8",
-                "name": "Goran Brackenwood"
+                "name": "Oona Thatchwood"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1216,7 +1216,7 @@
             {
               "args": {
                 "delta": "−5",
-                "name": "Goran Brackenwood"
+                "name": "Oona Thatchwood"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1248,13 +1248,13 @@
         {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
-          "id": 1419,
+          "has_news": false,
+          "id": 1413,
           "level": "heard",
-          "name": "Goran Brackenwood",
-          "role_key": "occupation-business_leader",
+          "name": "Oona Thatchwood",
+          "role_key": "occupation-diner_owner",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         }
       ],
       "reasons": [
@@ -1268,12 +1268,12 @@
         "beats": [],
         "here": false,
         "place": {
-          "kind_key": "business_association",
+          "kind_key": "diner",
           "location": {
-            "place": 142,
+            "place": 135,
             "type": "place"
           },
-          "name": "",
+          "name": "Rolf's",
           "neighborhood": 100,
           "neighborhood_args": {
             "centre_town": "Halobridge"
@@ -1297,7 +1297,7 @@
           "month": 5,
           "year": 2020
         },
-        "event": 3375,
+        "event": 3373,
         "key": "dilemma-water-inspection-lapse-after",
         "label_key": "dilemma-water-inspection-lapse",
         "lines": [
@@ -1553,7 +1553,7 @@
           "month": 3,
           "year": 2020
         },
-        "event": 3321,
+        "event": 3320,
         "key": "dilemma-strike-offer-lapse-after",
         "label_key": "dilemma-strike-offer-lapse",
         "lines": [
@@ -1883,8 +1883,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3566,
-          "id": 3566,
+          "event": 3562,
+          "id": 3562,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -1893,15 +1893,15 @@
     {
       "arc": 5,
       "args": {
-        "ally": "Noor Fennwood",
+        "ally": "Mirela Elm",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-party_chair",
-        "backer": "Anouk Wadewood",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Goran Brackenwood",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Felix Hollisley",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Imre Rasku",
         "chair_cast": "yes",
-        "chair_role_key": "occupation-editor",
+        "chair_role_key": "occupation-journalist",
         "chamber_key": "talk-body-council",
         "clock_day": "25",
         "clock_month_key": "month-10",
@@ -1926,15 +1926,15 @@
       "stages": [
         {
           "args": {
-            "ally": "Noor Fennwood",
+            "ally": "Mirela Elm",
             "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Anouk Wadewood",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Felix Hollisley",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
+            "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -1958,21 +1958,21 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3526,
-          "id": 3526,
+          "event": 3522,
+          "id": 3522,
           "text_key": "arc-rival-shadow"
         },
         {
           "args": {
-            "ally": "Noor Fennwood",
+            "ally": "Mirela Elm",
             "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Anouk Wadewood",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Felix Hollisley",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
+            "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -1996,21 +1996,21 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3537,
-          "id": 3537,
+          "event": 3533,
+          "id": 3533,
           "text_key": "arc-rival-offer"
         },
         {
           "args": {
-            "ally": "Noor Fennwood",
+            "ally": "Mirela Elm",
             "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Anouk Wadewood",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Felix Hollisley",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
+            "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
             "day": "27",
             "hall": "Bridgegate",
@@ -2034,21 +2034,21 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3538,
-          "id": 3538,
+          "event": 3534,
+          "id": 3534,
           "text_key": "arc-rival-lead-up"
         },
         {
           "args": {
-            "ally": "Noor Fennwood",
+            "ally": "Mirela Elm",
             "ally_cast": "yes",
-            "ally_role_key": "occupation-party_chair",
-            "backer": "Anouk Wadewood",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
             "backer_cast": "yes",
-            "backer_role_key": "occupation-union_steward",
-            "chair": "Felix Hollisley",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
             "chair_cast": "yes",
-            "chair_role_key": "occupation-editor",
+            "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
             "clock_day": "25",
             "clock_month_key": "month-10",
@@ -2074,8 +2074,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3539,
-          "id": 3539,
+          "event": 3535,
+          "id": 3535,
           "text_key": "arc-rival-showdown"
         }
       ],
@@ -2139,8 +2139,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3403,
-          "id": 3403,
+          "event": 3399,
+          "id": 3399,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -2173,8 +2173,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3422,
-          "id": 3422,
+          "event": 3418,
+          "id": 3418,
           "text_key": "arc-budget-line"
         },
         {
@@ -2207,8 +2207,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3437,
-          "id": 3437,
+          "event": 3433,
+          "id": 3433,
           "text_key": "arc-budget-turn-line"
         },
         {
@@ -2241,8 +2241,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3465,
-          "id": 3465,
+          "event": 3461,
+          "id": 3461,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2358,8 +2358,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3349,
-          "id": 3349,
+          "event": 3347,
+          "id": 3347,
           "text_key": "arc-water-report"
         },
         {
@@ -2398,8 +2398,8 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3370,
-          "id": 3370,
+          "event": 3368,
+          "id": 3368,
           "text_key": "arc-water-exposed"
         }
       ],
@@ -2605,8 +2605,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3323,
-          "id": 3323,
+          "event": 3322,
+          "id": 3322,
           "text_key": "arc-strike-won"
         }
       ],

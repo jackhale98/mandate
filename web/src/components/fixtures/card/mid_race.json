@@ -47,7 +47,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 479
+          "margin_pm": 480
         },
         {
           "factor": "valence",
@@ -99,7 +99,7 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 375
+            "margin_pm": 377
           },
           {
             "factor": "campaign",
@@ -109,7 +109,7 @@
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 85
+            "margin_pm": 84
           }
         ]
       },
@@ -345,8 +345,8 @@
           "heat_old": "33003",
           "hood": "Foundrytown",
           "month_key": "month-8",
-          "nurse": "Elio Whiter",
-          "nurse_role_key": "occupation-nurse",
+          "nurse": "Marek Orme",
+          "nurse_role_key": "occupation-gp",
           "office_key": "talk-office-mayor",
           "official": "Celia Dace",
           "official_cast": "yes",
@@ -354,9 +354,9 @@
           "place": "Norton",
           "player": "Hedda Tallis",
           "town": "Norton",
-          "volunteer": "Bettina Birchfield",
+          "volunteer": "Dorian Ironfield",
           "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-organiser",
+          "volunteer_role_key": "occupation-resident",
           "weeks": "5",
           "year": "2020"
         }
@@ -376,8 +376,8 @@
           "heat_old": "33003",
           "hood": "Foundrytown",
           "month_key": "month-8",
-          "nurse": "Elio Whiter",
-          "nurse_role_key": "occupation-nurse",
+          "nurse": "Marek Orme",
+          "nurse_role_key": "occupation-gp",
           "office_key": "talk-office-mayor",
           "official": "Celia Dace",
           "official_cast": "yes",
@@ -385,9 +385,9 @@
           "place": "Norton",
           "player": "Hedda Tallis",
           "town": "Norton",
-          "volunteer": "Bettina Birchfield",
+          "volunteer": "Dorian Ironfield",
           "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-organiser",
+          "volunteer_role_key": "occupation-resident",
           "weeks": "5",
           "year": "2020"
         }
@@ -405,12 +405,12 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Kalinda Kemp",
+          "ally": "Ewan Dunmore",
           "ally_cast": "yes",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Ilse Leach",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Benno Dornefield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-clergy",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
@@ -437,12 +437,12 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Kalinda Kemp",
+          "ally": "Ewan Dunmore",
           "ally_cast": "yes",
-          "ally_role_key": "occupation-party_chair",
-          "backer": "Ilse Leach",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Benno Dornefield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-clergy",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
@@ -551,6 +551,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.79JX6.GLE",
-  "build": "0.1.0 · cc7ee287"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.QKTHK.CZS",
+  "build": "0.1.0 · 1777192c"
 }
