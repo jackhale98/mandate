@@ -9,6 +9,11 @@
     "own_values": 0.55,
     "ward_support": 0.35,
     "executive": 0.15,
+    // Members read the impact estimate (DEC-111 decision 8): + district_gain × pragmatism ×
+    // the district's felt gain (−1..1; the whole jurisdiction for the signer and at-large
+    // members) at the last horizon before their next election, when |gain| ≥ gain_band.
+    "district_gain": 0.35,
+    "gain_band": 0.05,
     "player_opinion": 0.4,         // goodwill toward the player as sponsor, per 100 points of opinion
     // Party discipline comes from the party line (politics.jsonc `party_line`).
     // Riders.

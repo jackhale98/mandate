@@ -547,6 +547,31 @@ whip-why-you-owe = you owe them { $n ->
 }
 whip-why-opinion = { $band }
 whip-why-lobbied = you talked this week
+# What a member's district stands to gain or lose from the bill by their next
+# election (DEC-111 decision 8): $district (from `district_key`) names the
+# district (a seat's, or the whole jurisdiction's), $outcome (from
+# `outcome_key`) the outcome that weighs most, $points and $dir by how much it
+# moves their chance of a yes.
+vote-reason-district-gains = { $district } gains: { $outcome } ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
+vote-reason-district-loses = { $district } loses: { $outcome } ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
+vote-reason-whole = { $tier ->
+    [local] the town
+    [regional] the region
+   *[other] the country
+}
+vote-reason-by-jobs = jobs
+vote-reason-by-homes = homes
+vote-reason-by-rent = rents held down
+vote-reason-by-income = incomes
+vote-reason-by-services = services
+vote-reason-by-works = streets dug up
+vote-reason-by-burden = what it costs them
 ui-amend-cost = Amending a bill already before the council uses a slot and halves the support you have built for it.
 ui-odds = { $pct }% odds
 ui-favors = { $n ->

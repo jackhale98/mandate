@@ -20,6 +20,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub mod backing;
+pub mod district;
 pub mod drafting;
 pub mod families;
 pub mod impact;
@@ -684,6 +685,10 @@ pub struct VoteInputs<'a> {
     /// bill in their interest × how far this member goes along with them
     /// (`characters::town::broker_pull`, `compliance`); 0 otherwise.
     pub broker: f64,
+    /// What the member's district stands to gain (DEC-111 decision 8,
+    /// [`district`]): the whole jurisdiction's for the signer and a member
+    /// with no district.
+    pub district: district::DistrictGain,
 }
 
 pub fn vote_lean(
@@ -694,16 +699,23 @@ pub fn vote_lean(
     vote_parts(k, p, v).lean
 }
 
-/// A member's lean on a bill and three of the terms it sums (M6 note 29:
+/// A member's lean on a bill and four of the terms it sums (M6 note 29:
 /// the whip's reasons say by how much): their party's discipline, their
-/// ward's support as they weigh it, and the broker leaning on them. All
-/// three are 0 for a member who has declared their vote.
+/// ward's support as they weigh it, the broker leaning on them, and what
+/// their district stands to gain (DEC-111 decision 8). The terms are 0 for
+/// a member who has declared their vote.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct LeanParts {
     pub lean: f64,
     pub party: f64,
     pub ward: f64,
     pub broker: f64,
+    /// `legislature.district_gain` × pragmatism × the district's gain, 0
+    /// inside `legislature.gain_band`.
+    pub district: f64,
+    /// The district's gain and the term that weighs most (the reason's
+    /// facts), whether or not it is weighed.
+    pub gain: district::DistrictGain,
 }
 
 pub fn vote_parts(
@@ -751,6 +763,14 @@ pub fn vote_parts(
     // Pragmatists weigh constituents and deals; ideologues their own values.
     let prag = p.pragmatism as f64;
     let ward = k.ward_support * prag * v.ward_support;
+    // Members read the estimate: what their district stands to gain by
+    // their next election (DEC-111 decision 8).
+    let gain = v.district.gain;
+    let district = if gain.abs() >= k.gain_band {
+        k.district_gain * prag * gain
+    } else {
+        0.0
+    };
     LeanParts {
         lean: k.own_values * (1.0 - prag) * own
             + ward
@@ -761,10 +781,13 @@ pub fn vote_parts(
             + riders
             + if earmark { k.own_earmark } else { 0.0 }
             + v.noise
-            + v.broker,
+            + v.broker
+            + district,
         party: discipline,
         ward,
         broker: v.broker,
+        district,
+        gain: v.district,
     }
 }
 
@@ -817,9 +840,10 @@ pub fn member_leans(
     members: &[PoliticianId],
     signer: Option<PoliticianId>,
     broker: Option<crate::characters::town::BrokerPull>,
+    gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, f64)> {
     member_parts(
-        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker,
+        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker, gains,
     )
     .into_iter()
     .map(|(id, x)| (id, x.lean))
@@ -840,6 +864,7 @@ pub fn member_parts(
     members: &[PoliticianId],
     signer: Option<PoliticianId>,
     broker: Option<crate::characters::town::BrokerPull>,
+    gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, LeanParts)> {
     let all: Vec<usize> = inst.at().hoods(r_world);
     let signer_lean = signer
@@ -916,6 +941,7 @@ pub fn member_parts(
                                     )
                             })
                             .unwrap_or(0.0),
+                        district: gains.map(|g| g.member(r_world, p)).unwrap_or_default(),
                     },
                 )
             };
@@ -940,8 +966,9 @@ pub fn legislature_leans(
     t: &PolicyTemplate,
     inst: &PolicyInstance,
     broker: Option<crate::characters::town::BrokerPull>,
+    gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, f64)> {
-    legislature_parts(k, pl, c, r_world, pop, pol, seed, t, inst, broker)
+    legislature_parts(k, pl, c, r_world, pop, pol, seed, t, inst, broker, gains)
         .into_iter()
         .map(|(id, x)| (id, x.lean))
         .collect()
@@ -960,12 +987,13 @@ pub fn legislature_parts(
     t: &PolicyTemplate,
     inst: &PolicyInstance,
     broker: Option<crate::characters::town::BrokerPull>,
+    gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, LeanParts)> {
     let at = inst.at();
     let members = crate::politics::legislature_of(pol, c, at);
     let signer = crate::politics::executive_of(pol, c, at);
     member_parts(
-        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker,
+        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker, gains,
     )
 }
 
@@ -981,6 +1009,7 @@ pub fn signer_lean(
     t: &PolicyTemplate,
     inst: &PolicyInstance,
     signer: Option<PoliticianId>,
+    gains: Option<&district::Gains>,
 ) -> f64 {
     let Some(m) = signer.and_then(|m| pol.get(m)) else {
         return 0.0;
@@ -1017,6 +1046,7 @@ pub fn signer_lean(
             noise: noise_for(k, seed, m.id.0, inst.id.0),
             // The broker leans on the body's members, not the signer.
             broker: 0.0,
+            district: gains.map(|g| g.whole(m)).unwrap_or_default(),
         },
     )
 }
@@ -1034,9 +1064,59 @@ pub fn executive_lean(
     seed: u64,
     t: &PolicyTemplate,
     inst: &PolicyInstance,
+    gains: Option<&district::Gains>,
 ) -> f64 {
     let signer = crate::politics::executive_of(pol, c, inst.at());
-    signer_lean(k, pl, r_world, pop, pol, seed, t, inst, signer)
+    signer_lean(k, pl, r_world, pop, pol, seed, t, inst, signer, gains)
+}
+
+/// The leans of a body's members on a bill as a vote of its procedure
+/// tallies them (the vote itself reads these, and the lab audits them):
+/// the procedure's signer pulls members along, the power broker leans on
+/// them where the bill touches their interest (M6 note 27), and each
+/// weighs what their district stands to gain ([`district::gains`]). The
+/// whip count ([`legislature_parts`] with the same gains) gives the same
+/// leans for the bill's first body.
+pub fn body_parts(
+    r: &Reads<'_>,
+    policy: &PolicyState,
+    inst: &PolicyInstance,
+    body: &str,
+) -> Vec<(PoliticianId, LeanParts)> {
+    let Some(c) = r.content.constitutions.get(&r.meta.constitution) else {
+        return Vec::new();
+    };
+    let Some(t) = resolve(r.content, policy, inst) else {
+        return Vec::new();
+    };
+    let pol = r.politics();
+    let pop = r.population();
+    let at = inst.at();
+    let signer = c
+        .tier(inst.tier)
+        .and_then(|tier| tier.procedure("ordinance"))
+        .and_then(|p| {
+            p.stages.iter().find_map(|s| match s {
+                StageDef::Sign { office, .. } => crate::politics::holder_of(pol, office, at),
+                StageDef::Vote { .. } => None,
+            })
+        });
+    let broker = crate::characters::town::broker_pull(r.content, pol, r.world, pop, &t, inst);
+    let gains = district::gains(r, policy, inst);
+    member_parts(
+        &r.content.legislature,
+        &r.content.politics.party_line,
+        r.world,
+        pop,
+        pol,
+        r.meta.seed,
+        &t,
+        inst,
+        crate::politics::members_of(pol, body, at),
+        signer,
+        broker,
+        gains.as_ref(),
+    )
 }
 
 /// Probability that a lean turns into a yes vote (shown as whip-count odds).
@@ -1102,10 +1182,6 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         // and an override tallies the override body. The procedure's
         // signer's lean pulls members along.
         let at = inst.at();
-        let signer = proc_def.stages.iter().find_map(|s| match s {
-            StageDef::Sign { office, .. } => crate::politics::holder_of(pol, office, at),
-            StageDef::Vote { .. } => None,
-        });
         let first_body = proc_def.stages.iter().find_map(|s| match s {
             StageDef::Vote { body, .. } => Some(body.as_str()),
             StageDef::Sign { .. } => None,
@@ -1113,13 +1189,16 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         // The power broker leans on the members when the bill touches
         // their interest (M6 note 27): a cause of the vote.
         let broker = crate::characters::town::broker_pull(r.content, pol, r.world, pop, &t, &inst);
+        // What each member's district stands to gain (DEC-111 decision 8):
+        // the same pure function the whip count reads; the members' leans
+        // are `body_parts`, which the whip count's equal.
+        let gains = district::gains(r, st, &inst);
         let leans_of = |body: Option<&str>| -> Vec<(PoliticianId, f64)> {
-            let members = body
-                .map(|b| crate::politics::members_of(pol, b, at))
-                .unwrap_or(&[]);
-            member_leans(
-                k, pl, r.world, pop, pol, seed, &t, &inst, members, signer, broker,
-            )
+            body.map(|b| body_parts(r, st, &inst, b))
+                .unwrap_or_default()
+                .into_iter()
+                .map(|(id, x)| (id, x.lean))
+                .collect()
         };
         let tally = |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64)]| -> u32 {
             leans
@@ -1151,7 +1230,18 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 override_rule,
             } => {
                 let holder = crate::politics::holder_of(pol, office, at);
-                let lean = signer_lean(k, pl, r.world, pop, pol, seed, &t, &inst, holder);
+                let lean = signer_lean(
+                    k,
+                    pl,
+                    r.world,
+                    pop,
+                    pol,
+                    seed,
+                    &t,
+                    &inst,
+                    holder,
+                    gains.as_ref(),
+                );
                 if rng.chance(sign_probability(k, lean)) {
                     (
                         true,
@@ -1497,22 +1587,39 @@ pub fn delivered(
     p: &PolicyInstance,
     funded: f64,
 ) -> Delivered {
-    let mut d = Delivered::default();
     if p.status != PolicyStatus::InEffect {
-        return d;
+        return Delivered::default();
     }
+    delivered_at(
+        content,
+        t,
+        p,
+        &p.ledger,
+        impact::scale(p, funded, t.effect_factor),
+    )
+}
+
+/// [`delivered`] read off a ledger at scale `k` ([`impact::scale`]): a
+/// law's own now, or a bill's projected one at a horizon (members read
+/// what it will deliver by their next election, `district`).
+pub fn delivered_at(
+    content: &ContentBundle,
+    t: &Resolved<'_>,
+    p: &PolicyInstance,
+    ledger: &BTreeMap<String, f64>,
+    k: f64,
+) -> Delivered {
+    let mut d = Delivered::default();
     let net = &content.economy.attribution;
     let lag = content.economy.construction_lag_months.max(1) as f64;
-    d.jobs = p
-        .ledger
+    d.jobs = ledger
         .iter()
         .filter(|(k, _)| k.starts_with("jobs_added_"))
         .map(|(_, v)| *v)
         .sum();
     d.homes_per_year =
-        p.ledger.get("homes_building").copied().unwrap_or(0.0) / lag * 12.0 * net.homes_net;
-    d.rent_held = p.ledger.get("rent_held_pct").copied().unwrap_or(0.0) / 100.0;
-    let k = impact::scale(p, funded, t.effect_factor);
+        ledger.get("homes_building").copied().unwrap_or(0.0) / lag * 12.0 * net.homes_net;
+    d.rent_held = ledger.get("rent_held_pct").copied().unwrap_or(0.0) / 100.0;
     for mech in &t.mechanisms {
         match mech {
             MechanismDef::Transfer { class, param } => {

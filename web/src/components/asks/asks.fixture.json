@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 13,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -14,7 +14,6 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "7",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -140,7 +139,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -153,7 +152,6 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "25",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -267,7 +265,7 @@
   ],
   "asks_recent": [
     {
-      "id": 11,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -280,7 +278,6 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "20",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -382,106 +379,6 @@
   "menu": {
     "options": [
       {
-        "template": "promise.answer_crisis",
-        "answer": "policy.property_tax",
-        "concern": "concern.services",
-        "title_key": "promise-answer-crisis",
-        "detail_key": "promise-answer-crisis-detail",
-        "need_key": "promise-answer-crisis-need",
-        "args": {
-          "answer_key": "policy-property-tax",
-          "chamber_key": "talk-body-council",
-          "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
-          "history": "none",
-          "number": "1",
-          "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-term",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "gain"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "+1"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
-        "template": "promise.no_tax_rise",
-        "answer": null,
-        "concern": "concern.taxes",
-        "title_key": "promise-no-tax-rise",
-        "detail_key": "promise-no-tax-rise-detail",
-        "need_key": "promise-no-tax-rise-need",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
-          "history": "none",
-          "number": "1",
-          "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-budget-year",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -491,7 +388,6 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
           "number": "1",
@@ -538,7 +434,6 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "number": "1",
           "office_key": "talk-office-mayor",
@@ -585,7 +480,6 @@
     "voters_args": {
       "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
-      "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
       "number": "1",
       "office_key": "talk-office-mayor",
@@ -596,7 +490,7 @@
   "asks": {
     "open": [
       {
-        "id": 13,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -609,7 +503,6 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "7",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -735,7 +628,7 @@
         ]
       },
       {
-        "id": 12,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -748,7 +641,6 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "25",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -862,7 +754,7 @@
     ],
     "recent": [
       {
-        "id": 11,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -875,7 +767,6 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "20",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -975,7 +866,7 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 11,
+      "offered": 10,
       "accepted": 0,
       "declined": 10,
       "lapsed": 10,

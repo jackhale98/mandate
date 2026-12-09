@@ -563,6 +563,7 @@ pub fn pitch(
                     t.template(),
                     inst,
                 ),
+                crate::policy::district::gains_of(state, content, inst).as_ref(),
             );
             let party = state.politics.get(target).and_then(|x| x.party);
             for (id, lean) in leans {

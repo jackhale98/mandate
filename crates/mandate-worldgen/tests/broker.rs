@@ -129,6 +129,7 @@ fn the_broker_leans_on_bills_in_their_interest_and_not_on_others() {
             t,
             &inst,
             pull,
+            mandate_sim::policy::district::gains_of(st, &c, &inst).as_ref(),
         )
     };
     let pull_of = |t: &PolicyTemplate| {

@@ -15,6 +15,13 @@ pub struct LegislatureParams {
     pub own_values: f64,
     pub ward_support: f64,
     pub executive: f64,
+    /// Members read the impact estimate (DEC-111 decision 8,
+    /// `IMPACT_ESTIMATE.md` §5): a member's lean gains `district_gain` ×
+    /// pragmatism × their district's felt gain (−1..1, likely-voter
+    /// weighted, at the last horizon before their next election), when its
+    /// size is at least `gain_band`.
+    pub district_gain: f64,
+    pub gain_band: f64,
     /// Goodwill toward the player as sponsor, per 100 points of opinion.
     pub player_opinion: f64,
     /// Riders: a sunset, a pilot, each other ward's earmark, and an earmark

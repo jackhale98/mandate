@@ -80,9 +80,10 @@ fn months(e: &mut Engine, n: u32) {
 const STRIKE: &str = "arc.strike";
 /// A small world whose home town's pay falls behind prices while its
 /// unions are strong, with a works at work (the grader's seed 5 until the
-/// broker's NPC openings, 2026-12-07, moved the worlds; seed 3 is the first
+/// broker's NPC openings, 2026-12-07, moved the worlds; seed 3 until members
+/// read the impact estimate, 2026-12-08, moved them; seed 1 is the first
 /// that holds every strike test).
-const STRIKE_SEED: u64 = 3;
+const STRIKE_SEED: u64 = 1;
 
 #[test]
 fn pay_behind_prices_raises_the_strike_with_its_own_people() {

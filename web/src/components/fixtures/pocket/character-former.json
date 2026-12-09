@@ -90,21 +90,6 @@
       },
       "they_owe": true,
       "count": 2
-    },
-    {
-      "counterpart": {
-        "id": 1448,
-        "ambient_slot": null,
-        "name": "Agnes Novak",
-        "role_key": "occupation-business_leader",
-        "tier": "principal",
-        "level": "heard",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 1
     }
   ],
   "knowledge": {

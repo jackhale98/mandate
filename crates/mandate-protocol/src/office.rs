@@ -885,6 +885,45 @@ fn whip_reasons(
     if talked > 0 {
         push("lobbied", &[("n", talked.to_string())]);
     }
+    // What their district stands to gain or lose by their next election
+    // (DEC-111 decision 8), and the outcome that weighs most: the engine's
+    // fact, for a member the player knows.
+    if parts.district != 0.0
+        && gate.person(m.character) >= Level::Known
+        && let Some(outcome) = parts.gain.by
+    {
+        let [n, d] = by(parts.district);
+        let tier = match p.at().tier() {
+            TierKey::Local => "local",
+            TierKey::Regional => "regional",
+            TierKey::National => "national",
+        };
+        let mut args: Vec<(&str, String)> = vec![
+            ("outcome_key", format!("vote-reason-by-{}", outcome.key())),
+            ("tier", tier.into()),
+            n,
+            d,
+        ];
+        match m.role.constituency() {
+            Some(w) => {
+                args.push(("district_key", "ui-post-seat".into()));
+                args.push(("n", ward_number(st, w).to_string()));
+            }
+            None => args.push(("district_key", "vote-reason-whole".into())),
+        }
+        out.push(ReasonView {
+            key: if parts.gain.gain > 0.0 {
+                "vote-reason-district-gains"
+            } else {
+                "vote-reason-district-loses"
+            }
+            .into(),
+            args: args
+                .into_iter()
+                .map(|(k, v)| (k.to_string(), v))
+                .collect_map(),
+        });
+    }
     out
 }
 
@@ -908,6 +947,11 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         t,
         p,
     );
+    // What each member's district stands to gain (DEC-111 decision 8):
+    // the function the vote itself reads, so the odds shown are rolled.
+    let gains = pending
+        .then(|| mandate_sim::policy::district::gains_of(st, content, p))
+        .flatten();
     let leans = match (pending, constitution) {
         (true, Some(c)) => legislature_parts(
             &content.legislature,
@@ -920,6 +964,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             t,
             p,
             broker,
+            gains.as_ref(),
         ),
         _ => Vec::new(),
     };
@@ -999,6 +1044,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                         st.meta.seed,
                         t,
                         p,
+                        gains.as_ref(),
                     ),
                 ),
                 (true, None) => sign_probability(&content.legislature, 0.0),
