@@ -1,15 +1,15 @@
 {
   "unfinished": true,
-  "name": "Petra Quint",
-  "party": "Family Party",
-  "town": "Brinton",
+  "name": "Rafe Kemp",
+  "party": "Fair Share Movement",
+  "town": "Selbridge",
   "world": {
     "size": "small",
     "scenario_key": null,
     "constitution_key": "constitution-federal_presidential"
   },
   "opening": {
-    "town": "Brinton",
+    "town": "Selbridge",
     "arc": null,
     "months_ahead": 0,
     "began": {
@@ -25,17 +25,17 @@
         "kind": "municipality",
         "tier": "local",
         "id": 7,
-        "name": "Brinton",
+        "name": "Selbridge",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 6,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 1,
-      "win_pm": 250,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 82
-        },
-        {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": -61
+          "margin_pm": 267
         },
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -44
+          "margin_pm": -174
+        },
+        {
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": 85
         }
       ]
     }
@@ -70,153 +70,87 @@
       "kind": "municipality",
       "tier": "local",
       "id": 7,
-      "name": "Brinton",
+      "name": "Selbridge",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 6,
+    "constituency_number": 1,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 168,
-  "years_tenths": 5,
+  "days_served": 126,
+  "years_tenths": 3,
   "decisions": [],
   "arcs": [
-    {
-      "title": {
-        "key": "arc-strike",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "30",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1936",
-          "hall": "Northwood",
-          "hood": "Northwood",
-          "industry_key": "industry-food_processing",
-          "jobs": "3822",
-          "manager": "Mara Yarrowby",
-          "manager_role_key": "occupation-plant_manager",
-          "month_key": "month-6",
-          "office_key": "talk-office-mayor",
-          "official": "Elsa Kaderwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Brinton",
-          "plant_key": "plant-name-place",
-          "player": "Petra Quint",
-          "product_key": "product-flour",
-          "stem": "Brinton",
-          "steward": "Mina Quint",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Brinton",
-          "union_share": "53",
-          "weeks": "95",
-          "works": "Northwood",
-          "works_key": "works-flour_mill",
-          "year": "2018"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-strike-won",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "30",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1936",
-          "hall": "Northwood",
-          "hood": "Northwood",
-          "industry_key": "industry-food_processing",
-          "jobs": "3822",
-          "manager": "Mara Yarrowby",
-          "manager_role_key": "occupation-plant_manager",
-          "month_key": "month-6",
-          "office_key": "talk-office-mayor",
-          "official": "Elsa Kaderwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Brinton",
-          "plant_key": "plant-name-place",
-          "player": "Petra Quint",
-          "product_key": "product-flour",
-          "stem": "Brinton",
-          "steward": "Mina Quint",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Brinton",
-          "union_share": "53",
-          "weeks": "95",
-          "works": "Northwood",
-          "works_key": "works-flour_mill",
-          "year": "2018"
-        }
-      },
-      "on": {
-        "day_number": 737388,
-        "year": 2020,
-        "month": 3,
-        "day": 30
-      },
-      "under_way": false,
-      "crisis": null
-    },
     {
       "title": {
         "key": "arc-layoffs",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "22",
-          "clock_month_key": "month-8",
-          "club": "Northwood",
+          "clock_day": "17",
+          "clock_month_key": "month-10",
+          "club": "Abbey Green",
+          "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Northwood",
-          "member": "Felix Kaderer",
+          "hood": "Milltown",
+          "member": "Esme Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Sunniva Galloway",
+          "owner": "Hana Petrov",
           "owner_role_key": "occupation-business_leader",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "steward": "Teo Ferrante",
-          "steward_role_key": "occupation-union_steward",
-          "town": "Brinton",
-          "weeks": "87",
-          "year": "2018"
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Orla Tuller",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Selbridge",
+          "weeks": "13",
+          "year": "2020"
         }
       },
       "text": {
-        "key": "arc-layoffs-recovered",
+        "key": "legacy-arc-layoffs-answered",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "22",
-          "clock_month_key": "month-8",
-          "club": "Northwood",
+          "clock_day": "17",
+          "clock_month_key": "month-10",
+          "club": "Abbey Green",
+          "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Northwood",
-          "member": "Felix Kaderer",
+          "hood": "Milltown",
+          "member": "Esme Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Sunniva Galloway",
+          "owner": "Hana Petrov",
           "owner_role_key": "occupation-business_leader",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "steward": "Teo Ferrante",
-          "steward_role_key": "occupation-union_steward",
-          "town": "Brinton",
-          "weeks": "87",
-          "year": "2018"
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Orla Tuller",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Selbridge",
+          "weeks": "13",
+          "year": "2020"
         }
       },
       "on": {
-        "day_number": 737457,
+        "day_number": 737422,
         "year": 2020,
-        "month": 6,
-        "day": 7
+        "month": 5,
+        "day": 3
       },
       "under_way": false,
       "crisis": {
@@ -226,258 +160,146 @@
     },
     {
       "title": {
+        "key": "arc-zoning",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
+          "crisis_key": "crisis-plant_closure",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "neighbour": "Neve Abbotwood",
+          "neighbour_role_key": "occupation-retiree",
+          "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "17",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-zoning-chamber",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
+          "crisis_key": "crisis-plant_closure",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "neighbour": "Neve Abbotwood",
+          "neighbour_role_key": "occupation-retiree",
+          "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "17",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737303,
+        "year": 2020,
+        "month": 1,
+        "day": 4
+      },
+      "under_way": true,
+      "crisis": null
+    },
+    {
+      "title": {
         "key": "arc-favour",
         "args": {
           "chamber_key": "talk-body-council",
-          "colleague": "Jonah Fenn",
+          "clock_day": "8",
+          "clock_month_key": "month-5",
+          "colleague": "Osric Varga",
           "colleague_cast": "yes",
           "colleague_role_key": "role-councillor",
-          "creditor": "Elsa Kaderwood",
-          "creditor_role_key": "role-mayor",
-          "day": "5",
-          "month_key": "month-4",
+          "creditor": "Bram Rowewood",
+          "creditor_role_key": "occupation-teacher",
+          "crisis_key": "crisis-plant_closure",
+          "day": "25",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "other": "Felix Kaderer",
+          "other": "Esme Tull",
           "other_cast": "yes",
           "other_role_key": "role-councillor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "weeks": "10",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "14",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-favour-reminder",
+        "key": "arc-favour-called-in",
         "args": {
           "chamber_key": "talk-body-council",
-          "colleague": "Jonah Fenn",
+          "clock_day": "8",
+          "clock_month_key": "month-5",
+          "colleague": "Osric Varga",
           "colleague_cast": "yes",
           "colleague_role_key": "role-councillor",
-          "creditor": "Elsa Kaderwood",
-          "creditor_role_key": "role-mayor",
-          "day": "5",
-          "month_key": "month-4",
+          "creditor": "Bram Rowewood",
+          "creditor_role_key": "occupation-teacher",
+          "crisis_key": "crisis-plant_closure",
+          "day": "25",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "other": "Felix Kaderer",
+          "other": "Esme Tull",
           "other_cast": "yes",
           "other_role_key": "role-councillor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "weeks": "10",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "14",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737394,
+        "day_number": 737324,
         "year": 2020,
-        "month": 4,
-        "day": 5
-      },
-      "under_way": true,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-team",
-        "args": {
-          "backers": "5",
-          "chair": "Sunniva Galloway",
-          "chair_role_key": "occupation-business_leader",
-          "chamber_key": "talk-body-council",
-          "clock_day": "15",
-          "clock_month_key": "month-7",
-          "crowd": "3110",
-          "crowd_share": "3",
-          "day": "24",
-          "fan": "Oona Barrow",
-          "fan_role_key": "occupation-shop_steward",
-          "hood": "Brinton",
-          "member": "Jonah Fenn",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-5",
-          "office_key": "talk-office-mayor",
-          "other": "Larkenridge",
-          "pitch": "Brinton",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "weeks": "3",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-team-gate",
-        "args": {
-          "backers": "5",
-          "chair": "Sunniva Galloway",
-          "chair_role_key": "occupation-business_leader",
-          "chamber_key": "talk-body-council",
-          "clock_day": "15",
-          "clock_month_key": "month-7",
-          "crowd": "3110",
-          "crowd_share": "3",
-          "day": "24",
-          "fan": "Oona Barrow",
-          "fan_role_key": "occupation-shop_steward",
-          "hood": "Brinton",
-          "member": "Jonah Fenn",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-5",
-          "office_key": "talk-office-mayor",
-          "other": "Larkenridge",
-          "pitch": "Brinton",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "weeks": "3",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737443,
-        "year": 2020,
-        "month": 5,
-        "day": 24
-      },
-      "under_way": true,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-budget",
-        "args": {
-          "backers": "5",
-          "books": "over",
-          "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-8",
-          "day": "31",
-          "gap": "1",
-          "hall": "Brinton",
-          "hood": "Brinton",
-          "member": "Felix Kaderer",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-5",
-          "office_key": "talk-office-mayor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "proposer": "Elsa Kaderwood",
-          "proposer_role_key": "role-mayor",
-          "town": "Brinton",
-          "weeks": "2",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-budget-estimates",
-        "args": {
-          "backers": "5",
-          "books": "over",
-          "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-8",
-          "day": "31",
-          "gap": "1",
-          "hall": "Brinton",
-          "hood": "Brinton",
-          "member": "Felix Kaderer",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-5",
-          "office_key": "talk-office-mayor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "proposer": "Elsa Kaderwood",
-          "proposer_role_key": "role-mayor",
-          "town": "Brinton",
-          "weeks": "2",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737450,
-        "year": 2020,
-        "month": 5,
-        "day": 31
-      },
-      "under_way": true,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-heatwave",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "15",
-          "clock_month_key": "month-7",
-          "day": "1",
-          "hall": "Crossvale",
-          "heat_day": "29",
-          "heat_days": "7",
-          "heat_deaths": "0",
-          "heat_month_key": "month-6",
-          "heat_old": "30488",
-          "hood": "Churchside",
-          "month_key": "month-6",
-          "nurse": "Petra Achter",
-          "nurse_role_key": "occupation-nurse",
-          "office_key": "talk-office-mayor",
-          "official": "Elsa Kaderwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "volunteer": "Ursel Brookwood",
-          "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-retiree",
-          "weeks": "2",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-heatwave-heat",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "15",
-          "clock_month_key": "month-7",
-          "day": "1",
-          "hall": "Crossvale",
-          "heat_day": "29",
-          "heat_days": "7",
-          "heat_deaths": "0",
-          "heat_month_key": "month-6",
-          "heat_old": "30488",
-          "hood": "Churchside",
-          "month_key": "month-6",
-          "nurse": "Petra Achter",
-          "nurse_role_key": "occupation-nurse",
-          "office_key": "talk-office-mayor",
-          "official": "Elsa Kaderwood",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Brinton",
-          "player": "Petra Quint",
-          "town": "Brinton",
-          "volunteer": "Ursel Brookwood",
-          "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-retiree",
-          "weeks": "2",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737457,
-        "year": 2020,
-        "month": 6,
-        "day": 7
+        "month": 1,
+        "day": 25
       },
       "under_way": true,
       "crisis": null
@@ -490,10 +312,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737468,
+      "day_number": 737426,
       "year": 2020,
-      "month": 6,
-      "day": 18
+      "month": 5,
+      "day": 7
     },
     "facts": [
       {
@@ -531,10 +353,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737468,
+    "day_number": 737426,
     "year": 2020,
-    "month": 6,
-    "day": 18
+    "month": 5,
+    "day": 7
   },
   "ended_posts": [
     {
@@ -544,10 +366,10 @@
         "kind": "municipality",
         "tier": "local",
         "id": 7,
-        "name": "Brinton",
+        "name": "Selbridge",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 6,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -558,6 +380,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.B.S0.-.B2GE.BR43.-.J8BRS.65F",
-  "build": "0.1.0 · aba55486"
+  "code": "M1.D.S0.-.B2GE.BR43.-.LN5JU.MYY",
+  "build": "0.1.0 · 04fdc7de"
 }

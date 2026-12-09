@@ -1,7 +1,9 @@
 # Policy families (DEC-092; content/base/policy_families/*.jsonc). Slot names
 # are arguments: a place, a neighbourhood or a person by name, and a sector,
 # industry, crisis or hazard as `<slot>_key`, a Fluent key of its own (an
-# industry also as `<slot>_talk_key`, the noun phrase residents use).
+# industry also as `<slot>_talk_key`, the noun phrase residents use). The
+# client gives arguments to a family's name, description, reason and option
+# names only: option descriptions and secondary effects take none.
 
 ## Shared by many families
 
@@ -43,13 +45,13 @@ param-plant-support = Support for the works
 unit-percent-costs = % of its costs
 param-wage-aid = Wage aid
 secondary-rescue-precedent = Other firms will ask for the same.
-secondary-rescue-industry = Every firm in { $industry_talk_key } gets the subsidy, the ones doing well included.
+secondary-rescue-industry = Every firm in the industry gets the subsidy, the ones doing well included.
 axis-rescue-reach = Who it helps
 opt-rescue-works = This works alone
-opt-rescue-works-desc = Only { $plant } is helped, by the job. Cheaper, and nobody else in { $industry_talk_key } gets a penny.
-opt-rescue-industry = All of { $industry_key }, with a wage subsidy
-opt-rescue-industry-desc = A wage subsidy for every firm in { $industry_talk_key } here, besides the works' own help. More jobs kept, a month longer to set up, and the shops and offices ask why not them.
-reason-plant-in-trouble = while { $plant } is on short time
+opt-rescue-works-desc = Only the works is helped, by the job. Cheaper, and nobody else in its industry gets a penny.
+opt-rescue-industry = The works and all of { $industry_talk_key }
+opt-rescue-industry-desc = A wage subsidy for every firm in the works' industry here, besides the works' own help. More jobs kept, a month longer to set up, and the shops and offices ask why not them.
+reason-plant-in-trouble = while { $plant } is short of orders
 axis-rescue-terms = Terms
 opt-rescue-no-strings = No strings
 opt-rescue-no-strings-desc = The money arrives quickly and does the most. Workers ask why the owners get a cheque for nothing.

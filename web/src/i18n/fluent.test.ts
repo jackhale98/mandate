@@ -39,6 +39,16 @@ describe("Translator", () => {
     ).toBe("A matter has opened in Mireenwick: the brook below the Mireenwick sawmill.");
   });
 
+  it("renders a key argument by its full name too (a policy family's `$hazard_key`, `$industry_talk_key`)", () => {
+    const t7 = new Translator(
+      "en",
+      "desc = Only { $industry_talk_key } are touched, not { $hazard_key } or { $industry }.\ntalk-steel = the steel and the foundries\nind = Metals\nflood = flooding\n",
+    );
+    expect(t7.event("desc", { industry_talk_key: "talk-steel", industry_key: "ind", hazard_key: "flood" })).toBe(
+      "Only the steel and the foundries are touched, not flooding or Metals.",
+    );
+  });
+
   it("stops on keys that name each other (no endless passes)", () => {
     const t6 = new Translator("en", "a = <{ $b }>\nb = [{ $a }]\nline = { $a }\n");
     expect(t6.event("line", { a_key: "a", b_key: "b" })).toMatch(/^<\[/);

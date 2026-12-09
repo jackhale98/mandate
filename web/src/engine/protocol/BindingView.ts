@@ -7,16 +7,17 @@ import type { PersonRefView } from "./PersonRefView";
  */
 export type BindingView = { slot: string, 
 /**
- * `place` | `neighborhood` | `person` | `sector` | `crisis` | `hazard`.
+ * `place` | `neighborhood` | `person` | `sector` | `industry` | `crisis` | `hazard`.
  */
 kind: string, 
 /**
  * A place's or a neighbourhood's name, or a person's as the player
- * knows it; empty for a sector, a crisis or a hazard (`name_key`).
+ * knows it; empty for a sector, an industry, a crisis or a hazard
+ * (`name_key`).
  */
 name: string, 
 /**
- * Fluent key of a sector, a crisis or a hazard.
+ * Fluent key of a sector, an industry, a crisis or a hazard.
  */
 name_key: string | null, 
 /**

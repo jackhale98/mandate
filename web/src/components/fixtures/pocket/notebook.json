@@ -366,60 +366,13 @@
   "leads": [
     {
       "args": {
-        "builders": "Goran Brackenwood",
-        "hood": "Abbey Green",
-        "policy_key": "family-park",
-        "proposal": "3",
-        "to_hood": "Abbey Green"
-      },
-      "key": "lead-park",
-      "level": "known",
-      "route": {
-        "action": "go",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 102,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 102,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
-        }
-      },
-      "since": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "subject": {
-        "proposal": 3,
-        "type": "proposal"
-      },
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 102,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 102,
-        "neighborhood_name": "Abbey Green"
-      }
-    },
-    {
-      "args": {
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
         "owner": "Anders Nashwell",
         "plant_key": "plant-name-family",
         "policy_key": "family-clean-air",
         "product_key": "product-steel",
-        "proposal": "2",
+        "proposal": "3",
         "residents": "Marek Kemper",
         "stem": "Yates",
         "to_person": "Marek Kemper",
@@ -455,7 +408,7 @@
         "year": 2020
       },
       "subject": {
-        "proposal": 2,
+        "proposal": 3,
         "type": "proposal"
       },
       "to": {
@@ -479,7 +432,7 @@
         "hazard_key": "hazard-text-storm",
         "hood": "Orchardfield",
         "policy_key": "family-flood-wall",
-        "proposal": "1",
+        "proposal": "2",
         "to_hood": "Orchardfield"
       },
       "key": "lead-flood-wall",
@@ -507,7 +460,7 @@
         "year": 2020
       },
       "subject": {
-        "proposal": 1,
+        "proposal": 2,
         "type": "proposal"
       },
       "to": {
@@ -519,6 +472,60 @@
         "name": "",
         "neighborhood": 101,
         "neighborhood_name": "Orchardfield"
+      }
+    },
+    {
+      "args": {
+        "industry_key": "industry-metals",
+        "industry_talk_key": "talk-industry-metals",
+        "owner": "Anders Nashwell",
+        "plant_key": "plant-name-family",
+        "policy_key": "family-plant-rescue",
+        "product_key": "product-steel",
+        "proposal": "1",
+        "stem": "Yates",
+        "to_person": "Anouk Wadewood",
+        "to_role_key": "occupation-union_steward",
+        "union": "Anouk Wadewood",
+        "works_key": "works-steelworks"
+      },
+      "key": "lead-plant-rescue",
+      "level": "known",
+      "route": {
+        "action": "go",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 102,
+        "to": {
+          "kind_key": "union_hall",
+          "location": {
+            "place": 143,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 102,
+          "neighborhood_name": "Abbey Green"
+        }
+      },
+      "since": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "subject": {
+        "proposal": 1,
+        "type": "proposal"
+      },
+      "to": {
+        "kind_key": "union_hall",
+        "location": {
+          "place": 143,
+          "type": "place"
+        },
+        "name": "",
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {

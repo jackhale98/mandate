@@ -25,11 +25,13 @@
         { "id": "owner", "bind": { "type": "person", "occupations": ["occupation.plant_manager", "occupation.harbourmaster"], "at_slot": "plant", "fallback": "broker" } },
         { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
       ],
-      // On the table while a works is on short time or under notice.
+      // On the table while a works is under notice, or the town has lost
+      // its jobs (§7). Short time alone is not enough: a works on short
+      // time is common, and the deal would sit on every desk.
       "trigger": {
         "all": [ { "type": "place_open", "slot": "plant" } ],
         "any": [
-          { "type": "plant", "status": ["short_time", "threatened"] },
+          { "type": "plant", "status": ["threatened"] },
           { "type": "crisis", "kind": "crisis.plant_closure" },
         ],
         "reason_key": "reason-plant-in-trouble",

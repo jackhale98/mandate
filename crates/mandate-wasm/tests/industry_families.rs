@@ -169,7 +169,7 @@ fn mods(e: &Engine) -> policy::PolicyMods {
     })
 }
 
-/// A works on short time opens the rescue deal, bound to that works and
+/// A works under notice opens the rescue deal, bound to that works and
 /// its industry; the proposal and the bill name the industry; the deal
 /// (reaching the industry) passes and puts support on the works' margin
 /// and aid on its industry, not on its sector.
@@ -178,7 +178,13 @@ fn a_works_in_trouble_opens_a_rescue_that_names_its_industry_and_passes() {
     let c = content();
     let (mut e, plant) = game_with_works(&c);
     let since = e.state().calendar.date;
-    let id = opened(&mut e, RESCUE, &plant, PlantStatus::ShortTime { since });
+    let closes_on = mandate_sim::economy::industries::add_months(since, 6);
+    let id = opened(
+        &mut e,
+        RESCUE,
+        &plant,
+        PlantStatus::Threatened { since, closes_on },
+    );
     let inst = e.state().policy.families.get(id).unwrap().clone();
     let bound = |slot: &str| {
         inst.bindings

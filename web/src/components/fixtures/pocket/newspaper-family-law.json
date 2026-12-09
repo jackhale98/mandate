@@ -31,7 +31,7 @@
   ],
   "articles": [
     {
-      "id": 4294967279,
+      "id": 4294967278,
       "outlet": {
         "id": 8,
         "name_key": "outlet-local_paper",
@@ -52,11 +52,11 @@
         "industry_key": "industry-metals",
         "name": "Xan Sallow",
         "no": "2",
-        "owner": "Farah Kaderby",
-        "plant_key": "plant-name-family",
+        "owner": "Wilma Fair",
+        "plant_key": "plant-name-place",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
-        "stem": "Iron",
+        "stem": "Talholm",
         "town": "Talholm",
         "works_key": "works-smelter",
         "yes": "5"
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3532
+      "event": 3551
     }
   ]
 }
