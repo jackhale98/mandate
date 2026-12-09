@@ -36,10 +36,13 @@
         ],
         "reason_key": "reason-plant-in-trouble",
       },
-      // Too late once it closes (the fresh start takes over).
+      // Too late once it closes (the fresh start takes over). Placeholders
+      // (TUNING_QUEUE): gone a month after the notice is lifted, a year at
+      // most, three years before it comes back, so a deal left on the
+      // table does not crowd a council's agenda (`audit industries`).
       "expiry": {
         "when": { "any": [ { "type": "place_closed", "slot": "plant" } ], "reason_key": "reason-plant-closed" },
-        "grace_months": 3, "max_months": 18, "cooldown_months": 24,
+        "grace_months": 1, "max_months": 12, "cooldown_months": 36,
       },
       "base": {
         // Points of support on the works' margin; each costs `per_job` a
