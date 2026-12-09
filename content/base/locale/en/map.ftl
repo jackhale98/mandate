@@ -21,7 +21,12 @@ town-map-layer-worries-unit = What each neighbourhood worries about, as far as y
 town-map-layer-worries-note = Striped: you have not heard what worries people there.
 town-map-layer-bill-impact = A bill's impact
 town-map-layer-bill-impact-unit = What people in each neighbourhood would feel from the bill, at the horizon on its card
-town-map-layer-bill-impact-note = A fair estimate: the statistician's figures. Striped across: they would lose by it.
+town-map-layer-bill-impact-note = How much, where you have canvassed and have the members' papers or the statistician's note; elsewhere only which way. Striped: you have not heard what people there think. Striped across: they would lose by it.
+town-map-layer-asks = Asks
+town-map-layer-asks-unit = Where your open asks and promises come from
+town-map-layer-upkeep = Upkeep
+town-map-layer-upkeep-unit = The state of each neighbourhood's streets
+town-map-layer-upkeep-note = The more run down, the more faults open.
 
 # Engine: legend entries, filters and the worries layer's choices.
 town-map-legend-vacant = Vacant seat
@@ -39,6 +44,8 @@ town-map-impact-loses = Loses
 town-map-impact-even = Little change
 town-map-impact-gains = Gains
 town-map-impact-gains-much = Gains a lot
+town-map-impact-loses-some = Loses (how much, not known)
+town-map-impact-gains-some = Gains (how much, not known)
 town-map-impact-by-jobs = Mostly through jobs.
 town-map-impact-by-homes = Mostly through homes.
 town-map-impact-by-rent = Mostly through rents held down.
@@ -46,6 +53,28 @@ town-map-impact-by-income = Mostly through incomes.
 town-map-impact-by-services = Mostly through services.
 town-map-impact-by-works = Mostly through streets dug up while it builds.
 town-map-impact-by-burden = Mostly through what it costs them.
+# Engine: the asks and upkeep layers: classes, and a line per ask or fault
+# ($item its name; $stands how it stands; $days days to answer or keep it).
+town-map-asks-none = No asks
+town-map-asks-one = One ask
+town-map-asks-several = Several asks
+town-map-ask = { $stands ->
+        [offered] To answer
+        [promise] Your promise
+       *[accepted] To keep
+    }, { $days ->
+        [0] due today
+        [one] a day left
+       *[other] { $days } days left
+    }: { $item }
+town-map-upkeep-good = In good repair
+town-map-upkeep-worn = Wearing
+town-map-upkeep-poor = Run down
+town-map-fault = { $stands ->
+        [repairing] Being repaired
+        [fixed] Repaired lately
+       *[open] Waiting for repair
+    }: { $item }
 
 # UI: the picker and the list.
 ui-town-map-layer-none = Places
@@ -72,3 +101,4 @@ ui-town-map-cluster-title = At { $place }
 ui-town-map-unknown = Not known yet
 ui-town-map-readout-hint = Tap a neighbourhood to read it.
 ui-town-map-readout-worries = Worries you know of: { $list }
+ui-town-map-elsewhere = Not from one neighbourhood

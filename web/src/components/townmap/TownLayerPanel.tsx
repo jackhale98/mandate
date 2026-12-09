@@ -5,6 +5,7 @@
 // full card and "Go to them") or the list of the people sharing one mark.
 // Every entry is the engine's; this words and arranges them.
 import type { TownAreaView } from "../../engine/protocol/TownAreaView";
+import type { TextView } from "../../engine/protocol/TextView";
 import type { TownLegendBinView } from "../../engine/protocol/TownLegendBinView";
 import type { TownMapLayerView } from "../../engine/protocol/TownMapLayerView";
 import type { TownMapLayersView } from "../../engine/protocol/TownMapLayersView";
@@ -18,6 +19,17 @@ import { levelDots } from "../notebook/notebookModel";
 import { postTitle } from "../posts";
 import { MarkerFace, markerName } from "./TownLayerOverlay";
 import { areaName, hoodName, isLoss, optionName, partyCss, partyName, shadeColours } from "./layerModel";
+
+/** What a neighbourhood holds under a shaded choice (its asks, its faults): the engine's line for each, how it stands and its name. */
+export function LayerItems({ tr, items, testid }: { tr: Translator; items: readonly TextView[]; testid: string }) {
+  return (
+    <ul className="plain-list tml-items" data-testid={testid}>
+      {items.map((it, k) => (
+        <li key={k}>{tr.event(it.key, it.args)}</li>
+      ))}
+    </ul>
+  );
+}
 
 /** Where the player knows to find someone, in words (null for the player). */
 export function whereText(tr: Translator, m: TownMarkerView): string | null {
@@ -183,7 +195,7 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
           {read && option ? (
             <>
               <span className={cell?.class == null ? "map-swatch tml-hatch" : isLoss(option, cell.class) ? "map-swatch tml-loss" : "map-swatch"} style={cell?.class == null ? undefined : { backgroundColor: colours[cell.class] }} aria-hidden="true" />
-              <span className="tml-readout-text">
+              <div className="tml-readout-text">
                 <strong>{hoodName(tr, read)}</strong>{" "}
                 {cell?.label_key ? (
                   <span data-testid="town-map-readout-value">
@@ -196,6 +208,8 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
                   <span className="tml-readout-detail" data-testid="town-map-readout-detail">
                     {tr.t(cell.detail_key)}
                   </span>
+                ) : cell?.items?.length ? (
+                  <LayerItems tr={tr} items={cell.items} testid="town-map-readout-items" />
                 ) : (data.details[i]?.length ?? 0) > 0 ? (
                   <span className="muted tml-readout-detail">{tr.t("ui-town-map-readout-worries", { list: (data.details[i] ?? []).map((k) => tr.t(k)).join(", ") })}</span>
                 ) : (
@@ -205,7 +219,7 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
                     </span>
                   )
                 )}
-              </span>
+              </div>
             </>
           ) : (
             <span className="muted">{tr.t("ui-town-map-readout-hint")}</span>
@@ -264,6 +278,12 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
           </li>
         )}
       </ul>
+      {option?.elsewhere?.length ? (
+        <div className="tml-elsewhere" data-testid="town-map-elsewhere">
+          <strong className="small">{tr.t("ui-town-map-elsewhere")}</strong>
+          <LayerItems tr={tr} items={option.elsewhere} testid="town-map-elsewhere-items" />
+        </div>
+      ) : null}
       {data.kind === "markers" && unplaced > 0 && (
         <p className="tml-unplaced small">
           <button type="button" className="link-btn" onClick={onUnplaced} data-testid="town-map-unplaced">

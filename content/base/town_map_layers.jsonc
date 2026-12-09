@@ -9,9 +9,10 @@
 // with a `type`: districts (the home legislature's districts and each seat's
 // holder), people (those the player has heard of, where the player knows
 // them to be), worries (what each neighbourhood worries about; `top`
-// also offers "each one's top worry") or bill_impact (what a bill before the
-// legislature would do to each neighbourhood). A source decides its kind and
-// scale and may have a parameter the viewer chooses (worries: which worry;
+// also offers "each one's top worry"), bill_impact (what a bill before the
+// legislature would do to each neighbourhood), asks (where the player's open
+// asks come from) or upkeep (each neighbourhood's streets and faults). A
+// source decides its kind and scale and may have a parameter the viewer chooses (worries: which worry;
 // bill_impact: which bill); the engine lists the choices. `scale`: party (the
 // app's party colours), sequential (one hue, light to dark) or diverging
 // (loss to gain about a neutral middle). `filters` (markers): body, party, met.
@@ -63,6 +64,23 @@
       "kind": "shaded",
       "source": { "type": "bill_impact" },
       "scale": "diverging",
+    },
+    {
+      "id": "town_map_layer.asks",
+      "label_key": "town-map-layer-asks",
+      "unit_key": "town-map-layer-asks-unit",
+      "kind": "shaded",
+      "source": { "type": "asks" },
+      "scale": "sequential",
+    },
+    {
+      "id": "town_map_layer.upkeep",
+      "label_key": "town-map-layer-upkeep",
+      "unit_key": "town-map-layer-upkeep-unit",
+      "note_key": "town-map-layer-upkeep-note",
+      "kind": "shaded",
+      "source": { "type": "upkeep" },
+      "scale": "sequential",
     },
   ],
 }

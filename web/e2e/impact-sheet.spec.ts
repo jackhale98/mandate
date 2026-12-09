@@ -8,8 +8,10 @@ import { useWideFont } from "./wide-font";
 // IMPACT_ESTIMATE §6 and §10 task 5; M6 note 11). A draft's card opens the
 // sheet: in quick mode the estimate as tables, the three horizons side by
 // side; flipped, one horizon at a time as the engine's sentences. "Show on the
-// map" opens the town map on the bill's layer: every neighbourhood shaded by
-// what people there would feel from it, a legend, a reading and a list. No raw
+// map" opens the town map on the bill's layer: every neighbourhood the player
+// has heard of shaded by what people there would feel from it (its size where
+// they have canvassed it and have the papers, else which way only; one never
+// heard of is striped, not placed), a legend, a reading and a list. No raw
 // key reaches the screen and nothing runs past a 390 px phone with a wide face.
 //
 // IMPACT_SHEET_SHOTS=<dir> also saves the phone screenshots (390 wide, twice
@@ -156,15 +158,19 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   if ((await param.count()) > 0) await expect(param).toHaveValue(bill ?? "");
   const legend = page.getByTestId("town-map-legend");
   await expect(legend).toHaveAccessibleName("Legend: A bill's impact");
-  await expect(legend.locator(".tml-bins li")).toHaveText([/^Gains a lot \(\d+\)$/, /^Gains \(\d+\)$/, /^Little change \(\d+\)$/, /^Loses \(\d+\)$/, /^Loses a lot \(\d+\)$/]);
+  await expect(legend.locator(".tml-bins li:not([data-testid=town-map-legend-unknown])")).toHaveText([/^Gains a lot \(\d+\)$/, /^Gains \(\d+\)$/, /^Little change \(\d+\)$/, /^Loses \(\d+\)$/, /^Loses a lot \(\d+\)$/]);
   // Colour is never alone: the loss arm's swatches are striped.
   await expect(legend.locator(".tml-bins li .tml-loss")).toHaveCount(2);
-  // A neighbourhood read out: its feeling in words.
+  // A neighbourhood the player has heard of read out: its feeling in words (its size, or which way only).
   const hoods = page.getByTestId("town-map-hood");
   expect(await hoods.count()).toBeGreaterThan(1);
-  await hoods.first().focus();
+  const known = page.locator("[data-testid=town-map-hood][data-known=true]");
+  expect(await known.count(), "the player has heard of a neighbourhood").toBeGreaterThan(0);
+  await known.first().focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByTestId("town-map-readout-value")).toHaveText(/^Affordable housing.*: (Gains a lot|Gains|Little change|Loses|Loses a lot)$/);
+  await expect(page.getByTestId("town-map-readout-value")).toHaveText(/^Affordable housing.*: (Gains a lot|Gains|Little change|Loses|Loses a lot|(Gains|Loses) \(how much, not known\))$/);
+  // One never heard of is not placed: striped, and said so.
+  for (const h of await page.locator("[data-testid=town-map-hood][data-known=false]").all()) await expect(h).toContainText("Not known yet");
   await expectWords(page, "town-map-overlay", "the layer");
   await expectFits(page, "town-map-panel", "the layer's legend at 390");
   if (process.env.IMPACT_SHEET_SHOTS) {
@@ -176,7 +182,7 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   const list = page.getByTestId("town-map-list");
   await expect(list).toBeVisible();
   await expect(list.getByTestId("town-map-list-hood")).toHaveCount(await hoods.count());
-  await expect(list.getByTestId("town-map-list-hood").first()).toContainText(/Affordable housing.*: (Gains a lot|Gains|Little change|Loses|Loses a lot)/);
+  await expect(list.locator("[data-testid=town-map-list-hood][data-known=true]").first()).toContainText(/Affordable housing.*: (Gains a lot|Gains|Little change|Loses|Loses a lot)/);
   await expectWords(page, "town-map-list", "the layer as a list");
   await expectFits(page, "town-map-list", "the layer as a list at 390");
   if (process.env.IMPACT_SHEET_SHOTS) {

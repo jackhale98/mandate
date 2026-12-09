@@ -128,6 +128,43 @@ describe("town map layer legend and cards", () => {
     expectWords(container);
   });
 
+  it("reads where asks come from: each neighbourhood's asks with how they stand, and those from no one neighbourhood apart", () => {
+    const asks = layer("asks");
+    const o = asks.data.kind === "shaded" ? chosenOption(asks.data.options, undefined) : null;
+    const { container, rerender } = render(<LayerLegend tr={tr} view={view} layer={asks} option={o} hood={11} area={null} unplaced={0} onUnplaced={noop} onPerson={noop} />);
+    const legend = screen.getByTestId("town-map-legend");
+    expect(legend).toHaveAccessibleName("Legend: Asks");
+    expect([...legend.querySelectorAll(".tml-bins li")].map((li) => li.textContent?.trim())).toEqual(["Several asks (1)", "One ask (1)", "No asks (1)"]);
+    expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Asks: Several asks");
+    const items = within(screen.getByTestId("town-map-readout-items")).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual(["To answer, 12 days left: Get the blocked drain repaired", "Your promise, a day left: Get the Affordable housing programme bill passed"]);
+    expect(within(screen.getByTestId("town-map-elsewhere")).getByRole("listitem")).toHaveTextContent("To keep, 30 days left: The party counts heads");
+    expectWords(container);
+    rerender(<TownLayerList tr={tr} view={view} layer={asks} option={o} filter="all" onPerson={noop} />);
+    const hoods = screen.getAllByTestId("town-map-list-hood");
+    expect(hoods[0]).toHaveTextContent("Asks: No asks");
+    expect(within(hoods[2] as HTMLElement).getByTestId("town-map-list-items")).toHaveTextContent("To keep, due today: Get the pothole repaired");
+    expect(screen.getByTestId("town-map-list-elsewhere")).toHaveTextContent("Not from one neighbourhood");
+    expectWords(container);
+  });
+
+  it("reads the state of the streets: each neighbourhood's class and its faults", () => {
+    const upkeep = layer("upkeep");
+    const o = upkeep.data.kind === "shaded" ? chosenOption(upkeep.data.options, undefined) : null;
+    const { container, rerender } = render(<LayerLegend tr={tr} view={view} layer={upkeep} option={o} hood={12} area={null} unplaced={0} onUnplaced={noop} onPerson={noop} />);
+    const legend = screen.getByTestId("town-map-legend");
+    expect([...legend.querySelectorAll(".tml-bins li")].map((li) => li.textContent?.trim())).toEqual(["Run down (1)", "Wearing (1)", "In good repair (1)"]);
+    expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Upkeep: Run down");
+    expect(within(screen.getByTestId("town-map-readout-items")).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Waiting for repair: the pothole", "Repaired lately: the blocked drain"]);
+    expect(screen.queryByTestId("town-map-elsewhere")).toBeNull();
+    expectWords(container);
+    rerender(<TownLayerList tr={tr} view={view} layer={upkeep} option={o} filter="all" onPerson={noop} />);
+    const hoods = screen.getAllByTestId("town-map-list-hood");
+    expect(hoods[0]).toHaveTextContent("Upkeep: In good repair");
+    expect(hoods[1]).toHaveTextContent("Being repaired: the street light");
+    expectWords(container);
+  });
+
   it("reads a district: its neighbourhoods and member; parties are named, never colour alone", () => {
     const districts = layer("districts");
     const area = districts.data.kind === "boundaries" ? (districts.data.areas[1] ?? null) : null;

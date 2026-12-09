@@ -10,7 +10,7 @@ import type { TownShadeOptionView } from "../../engine/protocol/TownShadeOptionV
 import type { Translator } from "../../i18n/fluent";
 import { placeName } from "../../places/labels";
 import { Unknown } from "../Knowing";
-import { PersonRow, whereText } from "./TownLayerPanel";
+import { LayerItems, PersonRow, whereText } from "./TownLayerPanel";
 import { areaName, hoodName, isLoss, keptBy, optionName, shadeColours } from "./layerModel";
 
 interface Props {
@@ -118,6 +118,8 @@ export function TownLayerList({ tr, view, layer, option, filter, onPerson }: Pro
                 </p>
                 {cell?.detail_key ? (
                   <p className="muted small">{tr.t(cell.detail_key)}</p>
+                ) : cell?.items?.length ? (
+                  <LayerItems tr={tr} items={cell.items} testid="town-map-list-items" />
                 ) : details.length > 0 ? (
                   <p className="muted small">{tr.t("ui-town-map-readout-worries", { list: details.map((d) => tr.t(d)).join(", ") })}</p>
                 ) : (
@@ -130,6 +132,12 @@ export function TownLayerList({ tr, view, layer, option, filter, onPerson }: Pro
               </li>
             );
           })}
+          {option.elsewhere?.length ? (
+            <li className="tml-list-item" data-testid="town-map-list-elsewhere">
+              <h4 className="tml-list-title">{tr.t("ui-town-map-elsewhere")}</h4>
+              <LayerItems tr={tr} items={option.elsewhere} testid="town-map-list-items" />
+            </li>
+          ) : null}
         </ul>
       )}
     </div>

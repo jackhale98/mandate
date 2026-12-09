@@ -485,7 +485,7 @@ fn the_query_serves_every_registry_layer_and_writes_nothing() {
     assert_eq!(e.state_hash(), before, "a query changes nothing");
     assert_eq!(e.state().player.as_ref().unwrap().knowledge, ledger);
     let registry = &e.content().town_map_layers;
-    assert_eq!(registry.len(), 4);
+    assert_eq!(registry.len(), 6);
     assert_eq!(v.layers.len(), registry.len());
     for (def, l) in registry.iter().zip(&v.layers) {
         assert_eq!(l.id, def.id);
