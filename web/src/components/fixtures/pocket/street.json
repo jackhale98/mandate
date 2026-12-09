@@ -12,7 +12,7 @@
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,
-      "risk": 0.16873100337184085,
+      "risk": 0.12661598856044207,
       "shady": null,
       "slots": 1
     }
@@ -579,16 +579,16 @@
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.young_leaving",
-        "name_key": "concern-young-leaving",
+        "id": "concern.recovery",
+        "name_key": "concern-recovery",
         "source": "town",
         "top": false
       },
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.recovery",
-        "name_key": "concern-recovery",
+        "id": "concern.development",
+        "name_key": "concern-development",
         "source": "town",
         "top": false
       },
@@ -609,7 +609,7 @@
       },
       "asset": "play_area",
       "cue": "swing_new",
-      "event": 3633,
+      "event": 3629,
       "fixed_on": {
         "day": 7,
         "day_number": 737487,
@@ -653,7 +653,7 @@
       },
       "asset": "drain",
       "cue": "drain_flooded",
-      "event": 3665,
+      "event": 3660,
       "here": false,
       "id": 3,
       "kind": "fault.drain",
@@ -691,7 +691,7 @@
       },
       "asset": "road",
       "cue": "pothole",
-      "event": 3666,
+      "event": 3661,
       "here": false,
       "id": 4,
       "kind": "fault.pothole",
