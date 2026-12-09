@@ -43,6 +43,12 @@ const POOL: [&str; 25] = [
 const UNREACHED: [(&str, &str); 0] = [];
 
 const SEEDS: u64 = 32;
+/// Worlds added to `1..=SEEDS` where a port-expansion proposal opens at the
+/// player's home early (it is an uncommon draw, in about half the decks, and
+/// opens in about one world in sixteen). Picked 2026-12-09, after the I3,
+/// vote-impact and sifting merges left none in `1..=32`: in 46 and 64 the
+/// proposal is open by turn 4.
+const EXTRA: [u64; 2] = [46, 64];
 const YEARS: u32 = 4;
 /// How often (turns) the pool is checked.
 const EVERY: u32 = 2;
@@ -173,7 +179,7 @@ fn preview(
 #[test]
 fn every_pool_dilemma_comes_up_and_names_what_it_reads() {
     let content = Arc::new(mandate_content::load(&base_sources()).unwrap().0);
-    let seeds: Vec<u64> = (1..=SEEDS).collect();
+    let seeds: Vec<u64> = (1..=SEEDS).chain(EXTRA).collect();
     let mut found: BTreeMap<&'static str, (u64, mandate_protocol::narrative::DecisionView)> =
         BTreeMap::new();
     let mut blocked: BTreeMap<&'static str, BTreeMap<String, u32>> = BTreeMap::new();
@@ -221,7 +227,8 @@ fn every_pool_dilemma_comes_up_and_names_what_it_reads() {
         .collect();
     assert!(
         missing.is_empty(),
-        "never came up in {SEEDS} careers of {YEARS} years:\n{}",
+        "never came up in {} careers of {YEARS} years:\n{}",
+        seeds.len(),
         missing.join("\n")
     );
     // Every argument the text names is given (a `*_key` argument is

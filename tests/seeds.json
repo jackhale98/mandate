@@ -180,7 +180,7 @@
     "needs": "a small idle world where, within 40 turns, a works opens on a new plot in the player's town (`PlantOpened`, not reopened), the town's places view lists its place, and the town's paper prints its opening within 3 turns more"
   },
   "works_site_at_home_early": {
-    "seed": 401,
+    "seed": 217,
     "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over"
   },
   "worries_noted_at_a_place": {

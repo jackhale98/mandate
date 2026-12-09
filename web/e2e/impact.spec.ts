@@ -32,7 +32,8 @@ test("a draft says what it will do, and the lines fit a phone", async ({ page })
   // The bill's own count, by arithmetic; its cost; when; how sure.
   await expect(impact.getByTestId("impact-lines").locator("li").first()).toHaveText(/homes started\.$/);
   await expect(impact.getByTestId("impact-cost")).toHaveText(/^Costs .+ a year, .+% of the budget\./);
-  await expect(impact.getByTestId("impact-when")).toContainText(/Fair estimate\. The statistician's figures\./);
+  // At the town hall the player reads the statistician's note, dated (IMPACT_ESTIMATE §4, §14; 2026-12-09).
+  await expect(impact.getByTestId("impact-when")).toContainText(/Fair estimate\. The statistician's note, read \d+ \w+\./);
   // No raw key and no unfilled placeholder reaches the screen.
   const text = (await impact.textContent()) ?? "";
   expect(text).not.toMatch(/⟦|\{\s*\$|impact-/);
