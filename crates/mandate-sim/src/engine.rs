@@ -898,6 +898,12 @@ impl Engine {
             }
             progress(y + 1);
         }
+        // Places opened during history (works on new plots, DEC-110 I3)
+        // stand as play begins: they count as the town's own, as those it
+        // began with (the layout plans them; people are seeded there).
+        for p in &mut self.state.world.places {
+            p.opened = None;
+        }
         self.state.calendar.phase = prev;
         self.refresh_day();
     }

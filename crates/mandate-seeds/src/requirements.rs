@@ -186,6 +186,11 @@ pub const ALL: &[Requirement] = &[
         holds: works_site_at_home_early,
     },
     Requirement {
+        name: "works_opened_at_home_early",
+        needs: WORKS_OPENED_NEEDS,
+        holds: works_opened_at_home_early,
+    },
+    Requirement {
         name: "budget_round_positions_on_turn_ten",
         needs: BUDGET_ROUND_NEEDS,
         holds: budget_round_positions_on_turn_ten,
@@ -865,6 +870,67 @@ fn decision_waits_early(seed: u64) -> bool {
         }
     }
     false
+}
+
+/// Turns the plant opening spec (`web/e2e/plant-opening.spec.ts`) ends at
+/// most to see a works open on a new plot in the player's town (DEC-110 I3).
+pub const WORKS_OPENED_TURNS: usize = 40;
+const WORKS_OPENED_NEEDS: &str = "a small idle world where, within 40 turns, a works opens on a new plot in the player's town (`PlantOpened`, not reopened), the town's places view lists its place, and the town's paper prints its opening within 3 turns more";
+
+/// The turn (1-based) a works opens on a new plot in the player's town in
+/// an idle game, and its place, within `turns`, if the town's places view
+/// lists it and the town's paper prints the opening within 3 turns more.
+pub fn works_opened_turn(seed: u64, turns: usize) -> Option<(usize, u32)> {
+    use mandate_sim::events::EventKind;
+    let mut e = small(seed);
+    let id = town(&e);
+    let from = e.state().events.iter().last().map_or(0, |x| x.id.0);
+    for t in 1..=turns {
+        if e.state().act.over() || !end_turn(&mut e) {
+            return None;
+        }
+        let opened = e.state().events.iter().find_map(|ev| match ev.kind {
+            EventKind::PlantOpened {
+                municipality,
+                plant,
+                reopened: false,
+                ..
+            } if ev.id.0 > from && municipality == id.0 => Some((ev.id, plant)),
+            _ => None,
+        });
+        let Some((ev, plant)) = opened else {
+            continue;
+        };
+        let place = e.state().economy.plants.get(plant as usize)?.place;
+        let listed = mandate_protocol::places::town_places_view(&e).is_some_and(|v| {
+            v.neighborhoods.iter().any(|h| {
+                h.spots.iter().any(|s| {
+                    matches!(s.location.location, mandate_protocol::places::LocationDto::Place { place: p } if p == place.0)
+                })
+            })
+        });
+        if !listed {
+            return None;
+        }
+        for _ in 0..=3 {
+            let printed = e.state().media.stories.iter().any(|s| {
+                s.town == id.0
+                    && matches!(s.source, mandate_sim::media::StorySource::Town { event: x } if x == ev)
+            });
+            if printed {
+                return Some((t, place.0));
+            }
+            if e.state().act.over() || !end_turn(&mut e) {
+                return None;
+            }
+        }
+        return None;
+    }
+    None
+}
+
+fn works_opened_at_home_early(seed: u64) -> bool {
+    works_opened_turn(seed, WORKS_OPENED_TURNS).is_some()
 }
 
 fn works_site_at_home_early(seed: u64) -> bool {

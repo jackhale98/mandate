@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.13119052320720404,
+        "risk": 0.11931268442844796,
         "shady": null
       }
     ],
@@ -907,8 +907,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": [],
-    "talks_here": []
+    "faults": []
   },
   "news_office": {
     "location": {
@@ -938,7 +937,7 @@
         "with": {
           "id": 1302,
           "ambient_slot": null,
-          "name": "Mara Ibarra",
+          "name": "Mara Blackby",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -973,7 +972,7 @@
         "with": {
           "id": 1302,
           "ambient_slot": null,
-          "name": "Mara Ibarra",
+          "name": "Mara Blackby",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -1029,7 +1028,7 @@
       {
         "id": 1302,
         "ambient_slot": null,
-        "name": "Mara Ibarra",
+        "name": "Mara Blackby",
         "role_key": "occupation-editor",
         "tier": "principal",
         "level": "heard",
@@ -1700,8 +1699,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": [],
-    "talks_here": []
+    "faults": []
   },
   "party_office": {
     "location": {
@@ -1846,10 +1844,22 @@
         "rumoured": false,
         "can_talk": true,
         "has_news": false
+      },
+      {
+        "id": 1539,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
       }
     ],
     "here_as": [
       "presiding",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -2461,8 +2471,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": [],
-    "talks_here": []
+    "faults": []
   },
   "union_hall": {
     "location": {
@@ -2507,6 +2516,15 @@
       "neighborhood_name": "Quarryrow",
       "lines": [
         {
+          "id": "overheard.broker.say_so",
+          "key": "heard-broker-say-so",
+          "args": {
+            "broker": "Ida Reedwell",
+            "hood": "Quarryrow",
+            "town": "Mireenwick"
+          }
+        },
+        {
           "id": "overheard.housing.cranes",
           "key": "heard-housing-cranes",
           "args": {
@@ -2520,14 +2538,6 @@
           "args": {
             "hood": "Quarryrow",
             "industry_key": "talk-sector-retail",
-            "town": "Mireenwick"
-          }
-        },
-        {
-          "id": "overheard.development.traffic",
-          "key": "heard-development-traffic",
-          "args": {
-            "hood": "Quarryrow",
             "town": "Mireenwick"
           }
         }
@@ -2547,7 +2557,7 @@
         "has_news": false
       },
       {
-        "id": 1603,
+        "id": 1615,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -3207,7 +3217,6 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": [],
-    "talks_here": []
+    "faults": []
   }
 }

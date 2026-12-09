@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Lars Harrowfield",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -22,16 +22,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
-      "rival": "Linus Pryceer",
+      "player": "Hedda Tallis",
+      "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Oldfield",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -40,7 +40,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Lars Harrowfield",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -56,16 +56,16 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
-      "rival": "Linus Pryceer",
+      "player": "Hedda Tallis",
+      "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Oldfield",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -74,7 +74,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Lars Harrowfield",
+      "ally": "Kerstin Teague",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Benno Dornefield",
@@ -90,23 +90,23 @@
       "hall": "Churchwood",
       "month_key": "month-9",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Gideon Grayer",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
-      "rival": "Linus Pryceer",
+      "player": "Hedda Tallis",
+      "rival": "Gideon Grayer",
       "rival_role_key": "role-candidate",
       "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Oldfield",
+      "ward": "Norton",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Lars Harrowfield",
+    "ally": "Kerstin Teague",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Benno Dornefield",
@@ -122,16 +122,16 @@
     "hall": "Churchwood",
     "month_key": "month-9",
     "office_key": "talk-office-mayor",
-    "other": "Linus Pryceer",
+    "other": "Gideon Grayer",
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
-    "player": "Goran Crane",
-    "rival": "Linus Pryceer",
+    "player": "Hedda Tallis",
+    "rival": "Gideon Grayer",
     "rival_role_key": "role-candidate",
     "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Oldfield",
+    "ward": "Norton",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -173,18 +173,18 @@
   },
   "days_left": 12,
   "other": {
-    "id": 1759,
+    "id": 1789,
     "ambient_slot": null,
-    "name": "Linus Pryceer",
+    "name": "Gideon Grayer",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1258,
+    "id": 1253,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -195,7 +195,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1257,
+    "id": 1252,
     "ambient_slot": null,
     "name": "Benno Dornefield",
     "role_key": "occupation-clergy",
@@ -207,24 +207,23 @@
   },
   "groups": [
     {
-      "key": "hood.96",
+      "key": "hood.100.c0",
       "label": {
-        "key": "exchange-group-named",
+        "key": "exchange-group-class",
         "args": {
-          "name": "Crossside"
+          "class_key": "exchange-class-0",
+          "name": "Foundrytown"
         }
       },
       "short": {
-        "key": "exchange-group-named",
-        "args": {
-          "name": "Crossside"
-        }
+        "key": "exchange-class-0",
+        "args": {}
       },
       "person": null,
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 3,
+        "points": 0,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -232,21 +231,44 @@
       "moved_points": null
     },
     {
-      "key": "hood.97",
+      "key": "hood.100.c1",
       "label": {
-        "key": "exchange-group-named",
+        "key": "exchange-group-class",
         "args": {
-          "name": "Foundryside"
+          "class_key": "exchange-class-1",
+          "name": "Foundrytown"
         }
       },
       "short": {
-        "key": "exchange-group-named",
-        "args": {
-          "name": "Foundryside"
-        }
+        "key": "exchange-class-1",
+        "args": {}
       },
       "person": null,
       "size": 3,
+      "lean": {
+        "step": 0,
+        "points": 0,
+        "key": "exchange-lean-even"
+      },
+      "lean_key": "exchange-lean-even",
+      "moved_steps": null,
+      "moved_points": null
+    },
+    {
+      "key": "hood.100.c2",
+      "label": {
+        "key": "exchange-group-class",
+        "args": {
+          "class_key": "exchange-class-2",
+          "name": "Foundrytown"
+        }
+      },
+      "short": {
+        "key": "exchange-class-2",
+        "args": {}
+      },
+      "person": null,
+      "size": 2,
       "lean": {
         "step": 0,
         "points": 0,

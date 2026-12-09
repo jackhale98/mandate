@@ -153,6 +153,10 @@
       "pool_share": 0.5,            // of what idle labour draws while a closed works waits: toward the works
       "plants_per_town": [[0, 1], [1, 2], [2, 4], [3, 6]],   // named plants a new town holds, [least, most]: rural, town, city, metro
       "worry_months": 36,           // a closed works is felt in its own district's jobs worries (half next door) this long
+      // A works on a new plot (I3; first guesses): where no closed works waits, a town with fewer
+      // works places (open or closed) than this has land for one more.
+      "plots_per_town": [2, 4, 6, 8],   // works places, open or closed: rural, town, city, metro
+      "plot_share": 0.5,            // of what idle labour draws while a plot waits: toward the new works
     },
     // Where a hazard falls within a town (DEC-090 D8). A strike's town-wide
     // damage is shared by each neighbourhood's exposure (the flood-prone

@@ -150,6 +150,13 @@ pub struct OccupationDef {
     /// occupation either way).
     #[serde(default, skip_serializing_if = "is_zero_u8")]
     pub round: u8,
+    /// Taken on at a place of its kinds that opens during play (a works on
+    /// a new plot, DEC-110 I3): this many are made Named there, beside
+    /// those its `chance` seeds, by keyed draws on the place, the
+    /// occupation and the ordinal. Places that stood as play began get
+    /// none this way.
+    #[serde(default, skip_serializing_if = "is_zero_u8")]
+    pub hired: u8,
 }
 
 fn is_zero_u8(v: &u8) -> bool {

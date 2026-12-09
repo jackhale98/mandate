@@ -1437,10 +1437,27 @@ pub struct IndustryParams {
     /// another (I2).
     #[serde(default = "default_plants_per_town")]
     pub plants_per_town: [[u8; 2]; 4],
+    /// A works on a new plot (I3): where no closed works waits, a town
+    /// with fewer works places than this (open or closed, by class:
+    /// rural, town, city, metro) has land for one more,
+    /// and `plot_share` of what idle labour draws gathers toward it; the
+    /// rest grows the unnamed firms at once. 0 keeps every plot shut.
+    #[serde(default = "default_plots_per_town")]
+    pub plots_per_town: [u8; 4],
+    #[serde(default = "default_plot_share")]
+    pub plot_share: f64,
 }
 
 fn default_plants_per_town() -> [[u8; 2]; 4] {
     [[0, 1], [1, 2], [2, 4], [3, 6]]
+}
+
+fn default_plots_per_town() -> [u8; 4] {
+    [2, 4, 6, 8]
+}
+
+fn default_plot_share() -> f64 {
+    0.5
 }
 
 fn default_worry_months() -> u16 {
@@ -1483,6 +1500,8 @@ impl Default for IndustryParams {
             pool_share: 0.5,
             worry_months: default_worry_months(),
             plants_per_town: default_plants_per_town(),
+            plots_per_town: default_plots_per_town(),
+            plot_share: default_plot_share(),
         }
     }
 }

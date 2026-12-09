@@ -77,10 +77,9 @@ fn one_hash(template: &str, seed: u64) {
 const INSTITUTION: &str = "arc.institution";
 /// A small world whose home town cuts its services within the wait, with
 /// a hall to cut (the grader's seed 13 until housing by neighbourhood,
-/// 2026-12-02, moved the towns; seed 2 until members read the impact
-/// estimate, 2026-12-08, moved the worlds; seed 7 is the first that holds
-/// every institution test).
-const INSTITUTION_SEED: u64 = 7;
+/// 2026-12-02, moved the towns; seed 2 is the first that holds every
+/// institution test).
+const INSTITUTION_SEED: u64 = 2;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -184,10 +183,9 @@ fn the_institution_is_one_hash_twice_and_through_save_and_load() {
 const DEVELOPER: &str = "arc.developer";
 /// A small world whose home town has few homes standing empty within the
 /// wait (the grader's seed 2 until the broker's NPC openings, 2026-12-07,
-/// moved the worlds; seed 32 until members read the impact estimate,
-/// 2026-12-08, moved them; seed 10 is the first that holds every developer
-/// test).
-const DEVELOPER_SEED: u64 = 10;
+/// moved the worlds; seed 32 until industries I3, 2026-12-09, moved them
+/// again; seed 34 is the first after it that holds every developer test).
+const DEVELOPER_SEED: u64 = 34;
 
 #[test]
 fn few_empty_homes_bring_an_application_with_its_own_people() {
@@ -279,8 +277,10 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// it has empty homes for, within the wait (the grader's seed 4 until
 /// audit fixes 4 and 7, 2026-12-02: the elections moved, where a member's homes law now answers the waits for the passive
 /// player; seed 2 was the first that held every newcomers test until
-/// industries 2, 2026-12-03, moved the worlds; seed 10 is now).
-const NEWCOMERS_SEED: u64 = 10;
+/// industries 2, 2026-12-03, moved the worlds; seed 10 until industries I3,
+/// 2026-12-09, moved them again; of the seeds 1 to 200 that raise the
+/// newcomers, 18 is the first after it that holds every newcomers test).
+const NEWCOMERS_SEED: u64 = 18;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

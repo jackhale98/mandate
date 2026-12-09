@@ -3,8 +3,8 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1758922.589490433,
-  "expected_yes": 6.0,
+  "est_annual_cost": 1732552.2483145718,
+  "expected_yes": 5.0,
   "family": {
     "area": [],
     "args": {
@@ -21,11 +21,11 @@
         "option": "at_once"
       }
     ],
-    "proposal": 0,
+    "proposal": 2,
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 581,
+  "id": 575,
   "impact": {
     "at": {
       "id": 8,
@@ -36,7 +36,7 @@
     },
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.42,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -44,17 +44,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1758922.589490433,
+        "funded": 1732552.2483145718,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1758922.589490433,
+        "needs": 1732552.2483145718,
         "paid_by": null,
-        "room": 31772922.918087,
+        "room": 21014950.75747195,
         "unfunded": 0.0
       },
-      "yearly": 1758922.589490433
+      "yearly": 1732552.2483145718
     },
     "groups": [
       {
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Xan Sallow",
+  "sponsor_name": "Mina Cobbley",
   "status": "draft",
   "support": {
     "band": "popular",

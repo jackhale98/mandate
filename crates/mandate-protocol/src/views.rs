@@ -208,6 +208,20 @@ fn put_policy(put: &mut dyn FnMut(&str, String), engine: &Engine, policy: u32, m
         .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
         .map(|t| t.name_key.clone())
         .unwrap_or_default();
+    // A family's law is titled by its proposal's names (`$plant`, `$hood`
+    // in "Clean air at { $plant }"), as its bill view is.
+    if let Some((_, names)) = st
+        .policy
+        .instances
+        .get(policy as usize)
+        .and_then(|p| p.family.as_ref())
+        .and_then(|d| st.policy.families.get(d.instance))
+        .and_then(|i| crate::proposals::title(engine, i))
+    {
+        for (k, v) in names {
+            put(&k, v);
+        }
+    }
     put("policy_key", key);
     put("town", muni_name(engine, municipality));
 }

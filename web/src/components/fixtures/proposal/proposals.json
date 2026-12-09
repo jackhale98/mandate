@@ -1,6 +1,115 @@
 [
   {
     "args": {
+      "hood": "Quarryrow",
+      "industry_key": "industry-metals",
+      "owner": "Jasper Garrow",
+      "plant_key": "plant-name-place",
+      "product_key": "product-steel",
+      "residents": "",
+      "stem": "Mireenwick",
+      "works_key": "works-steelworks"
+    },
+    "at": {
+      "id": 8,
+      "kind": "municipality",
+      "name": "Mireenwick",
+      "name_key": "jurisdiction-municipality",
+      "tier": "local"
+    },
+    "bills": [],
+    "bindings": [],
+    "blocked_key": "proposal-blocked-heard",
+    "can_draft": false,
+    "category": "environment",
+    "desc_key": "family-clean-air-desc",
+    "est_annual_cost": null,
+    "family": "family.clean_air",
+    "id": 0,
+    "knowledge": {
+      "as_of": null,
+      "lead": null,
+      "level": "heard",
+      "stale": false
+    },
+    "lapse_reason": null,
+    "level": "heard",
+    "months": null,
+    "name_key": "family-clean-air",
+    "opened": {
+      "day": 1,
+      "day_number": 737331,
+      "month": 2,
+      "year": 2020
+    },
+    "proposers": [
+      {
+        "at": {
+          "id": 8,
+          "kind": "municipality",
+          "name": "Mireenwick",
+          "name_key": "jurisdiction-municipality",
+          "tier": "local"
+        },
+        "constituency_number": null,
+        "id": "council",
+        "kind": "seat",
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      {
+        "at": {
+          "id": 8,
+          "kind": "municipality",
+          "name": "Mireenwick",
+          "name_key": "jurisdiction-municipality",
+          "tier": "local"
+        },
+        "constituency_number": null,
+        "id": "mayor",
+        "kind": "office",
+        "label_key": "office-mayor",
+        "role_key": "role-mayor"
+      }
+    ],
+    "reason_key": "reason-clean-air",
+    "requires": "propose_ordinance",
+    "sponsors": [
+      {
+        "id": "residents",
+        "name_key": "sponsor-neighbours-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1764,
+          "level": "unknown",
+          "name": "",
+          "role_key": "occupation-resident",
+          "rumoured": false,
+          "tier": "named"
+        }
+      },
+      {
+        "id": "owner",
+        "name_key": "sponsor-owner-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1305,
+          "level": "heard",
+          "name": "Jasper Garrow",
+          "role_key": "occupation-plant_manager",
+          "rumoured": false,
+          "tier": "principal"
+        }
+      }
+    ],
+    "status": "open"
+  },
+  {
+    "args": {
       "business": "Wilma Hale",
       "union": "Cosmo Stone"
     },
@@ -12,7 +121,7 @@
       "tier": "local"
     },
     "bills": [
-      581
+      575
     ],
     "bindings": [
       {
@@ -56,9 +165,9 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 439730.64737260825,
+    "est_annual_cost": 433138.06207864295,
     "family": "family.living_wage_deal",
-    "id": 0,
+    "id": 2,
     "knowledge": {
       "as_of": null,
       "lead": null,
@@ -71,8 +180,8 @@
     "name_key": "family-living-wage",
     "opened": {
       "day": 1,
-      "day_number": 737331,
-      "month": 2,
+      "day_number": 737359,
+      "month": 3,
       "year": 2020
     },
     "proposers": [
@@ -134,168 +243,6 @@
           "level": "heard",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
-          "rumoured": false,
-          "tier": "principal"
-        }
-      }
-    ],
-    "status": "open"
-  },
-  {
-    "args": {
-      "hood": "Quarryrow",
-      "industry_key": "industry-metals",
-      "owner": "",
-      "plant_key": "plant-name-place",
-      "product_key": "product-steel",
-      "residents": "",
-      "stem": "Mireenwick",
-      "works_key": "works-steelworks"
-    },
-    "at": {
-      "id": 8,
-      "kind": "municipality",
-      "name": "Mireenwick",
-      "name_key": "jurisdiction-municipality",
-      "tier": "local"
-    },
-    "bills": [],
-    "bindings": [],
-    "blocked_key": "proposal-blocked-heard",
-    "can_draft": false,
-    "category": "environment",
-    "desc_key": "family-clean-air-desc",
-    "est_annual_cost": null,
-    "family": "family.clean_air",
-    "id": 1,
-    "knowledge": {
-      "as_of": null,
-      "lead": {
-        "args": {
-          "hood": "Quarryrow",
-          "industry_key": "industry-metals",
-          "owner": "",
-          "plant_key": "plant-name-place",
-          "policy_key": "family-clean-air",
-          "product_key": "product-steel",
-          "proposal": "1",
-          "residents": "",
-          "stem": "Mireenwick",
-          "to_person": "",
-          "to_role_key": "occupation-resident",
-          "works_key": "works-steelworks"
-        },
-        "key": "lead-clean-air",
-        "level": "known",
-        "route": {
-          "action": "go",
-          "here": false,
-          "late_night": false,
-          "neighborhood": 99,
-          "to": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 99,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
-          }
-        },
-        "since": {
-          "day": 1,
-          "day_number": 737331,
-          "month": 2,
-          "year": 2020
-        },
-        "subject": {
-          "proposal": 1,
-          "type": "proposal"
-        },
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 99,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 99,
-          "neighborhood_name": "Quarryrow"
-        }
-      },
-      "level": "heard",
-      "stale": false
-    },
-    "lapse_reason": null,
-    "level": "heard",
-    "months": null,
-    "name_key": "family-clean-air",
-    "opened": {
-      "day": 1,
-      "day_number": 737331,
-      "month": 2,
-      "year": 2020
-    },
-    "proposers": [
-      {
-        "at": {
-          "id": 8,
-          "kind": "municipality",
-          "name": "Mireenwick",
-          "name_key": "jurisdiction-municipality",
-          "tier": "local"
-        },
-        "constituency_number": null,
-        "id": "council",
-        "kind": "seat",
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      {
-        "at": {
-          "id": 8,
-          "kind": "municipality",
-          "name": "Mireenwick",
-          "name_key": "jurisdiction-municipality",
-          "tier": "local"
-        },
-        "constituency_number": null,
-        "id": "mayor",
-        "kind": "office",
-        "label_key": "office-mayor",
-        "role_key": "role-mayor"
-      }
-    ],
-    "reason_key": "reason-clean-air",
-    "requires": "propose_ordinance",
-    "sponsors": [
-      {
-        "id": "residents",
-        "name_key": "sponsor-neighbours-version",
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": true,
-          "id": 1737,
-          "level": "unknown",
-          "name": "",
-          "role_key": "occupation-resident",
-          "rumoured": false,
-          "tier": "named"
-        }
-      },
-      {
-        "id": "owner",
-        "name_key": "sponsor-owner-version",
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": false,
-          "id": 1305,
-          "level": "unknown",
-          "name": "",
-          "role_key": "occupation-plant_manager",
           "rumoured": false,
           "tier": "principal"
         }

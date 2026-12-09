@@ -105,7 +105,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v54: story sifting (W3.4): a story's source may be `sifted`
 /// (`StorySource::Sifted`: a content pattern and the events it matched),
 /// which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 54;
+/// v55: industries I3 (a works on a new plot): the requests `works_open`
+/// and `staff_place`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 55;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -476,6 +478,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Story sifting (W3.4): a story's source may be `sifted`; an older
         // save has none (the step names no version).
         (53, story_sifting),
+        // Industries I3: a works on a new plot is new requests only; an
+        // older save holds none (the step names no version).
+        (54, works_on_plots),
     ];
     let mut value = value;
     let mut v = from;
@@ -1430,6 +1435,12 @@ fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// before. Matches are derived from the event log and never saved; the
 /// press's cursor is its existing `last_event`.
 fn story_sifting(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v54 → v55 (industries I3, a works on a new plot): nothing to carry; no
+/// such request was ever made before.
+fn works_on_plots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

@@ -84,14 +84,13 @@ const EDGE: f64 = 0.0015;
 const PAST: f64 = 0.005;
 /// A world whose planted race (at the edge) stands at the count for a
 /// passive player and goes to a re-run for an engaged one, who watched
-/// the count (the grader's seed 1 until members read the impact estimate,
-/// 2026-12-08, moved the worlds; seed 4 is the first that holds every
-/// recount test).
+/// the count (the grader's seed 1; until industries I3, 2026-12-09, moved
+/// the worlds: seed 4 is the first after it that holds).
 const RECOUNT_SEED: u64 = 4;
 /// A world whose planted race (inside the error) turns over at the count
-/// (the grader's seed 3 until members read the impact estimate, 2026-12-08,
-/// moved the worlds; seed 11 is the first that does).
-const OVERTURN_SEED: u64 = 11;
+/// (the grader's seed 3; until industries I3, 2026-12-09, moved the
+/// worlds: seed 6 is the first after it that holds).
+const OVERTURN_SEED: u64 = 6;
 
 /// The town's latest race is decided again today by a lead of `gap`.
 fn close_race(e: &mut Engine, gap: f64) {
@@ -274,9 +273,9 @@ const ROW_SEED: u64 = 3;
 /// accused stay, an engaged one sees them go (re-chosen at the merge with
 /// industries and why-left, where seed 3 has both players see them go; 2
 /// until the broker's NPC openings, 2026-12-07, moved the worlds, where it
-/// has no colleague to plant a secret on; 11 until members read the impact
-/// estimate, 2026-12-08, moved them; seed 1 is the first that holds).
-const BRANCH_SEED: u64 = 1;
+/// has no colleague to plant a secret on; seed 11 until industries I3,
+/// 2026-12-09, moved them again; seed 12 is the first after it that holds).
+const BRANCH_SEED: u64 = 12;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -323,15 +322,19 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
     assert!(o.contains(&"working".to_string()), "{o:?}");
 }
 
+/// A world whose every colleague of the player's party is nearest the same
+/// wing (the grader's seed 1 until the broker's NPC openings, 2026-12-07,
+/// moved the worlds; seed 8 until industries I3, 2026-12-09, moved them
+/// again; seed 11 is the first after it that has one).
+const LEANS_SEED: u64 = 11;
+
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {
     // In a world whose every colleague of the player's party is nearest
-    // the same wing (the grader's seed 1 until the broker's NPC openings,
-    // 2026-12-07, moved the worlds; seed 8 until members read the impact
-    // estimate, 2026-12-08, moved them; seed 1 is the first that has one),
-    // each leans to one side or the other of the group's middle.
+    // the same wing (`LEANS_SEED`), each leans to one side or the other of
+    // the group's middle.
     let c = only(&[ROW]);
-    let e = world(&c, 1);
+    let e = world(&c, LEANS_SEED);
     let at = kit::town(&e);
     let st = e.state();
     let pol = &st.politics;

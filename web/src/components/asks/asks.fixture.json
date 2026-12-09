@@ -14,6 +14,7 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "7",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -23,7 +24,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -152,6 +153,7 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "25",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -161,7 +163,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -278,6 +280,7 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "20",
         "history": "none",
         "office_key": "talk-office-mayor",
@@ -287,7 +290,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1283,
+          "id": 1278,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -379,6 +382,60 @@
   "menu": {
     "options": [
       {
+        "template": "promise.answer_crisis",
+        "answer": "policy.property_tax",
+        "concern": "concern.services",
+        "title_key": "promise-answer-crisis",
+        "detail_key": "promise-answer-crisis-detail",
+        "need_key": "promise-answer-crisis-need",
+        "args": {
+          "answer_key": "policy-property-tax",
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
+          "history": "none",
+          "number": "1",
+          "office_key": "talk-office-mayor",
+          "player": "Farah Leach",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-term",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "+1"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
+      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -388,6 +445,7 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
           "number": "1",
@@ -434,6 +492,7 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "number": "1",
           "office_key": "talk-office-mayor",
@@ -480,6 +539,7 @@
     "voters_args": {
       "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
+      "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
       "number": "1",
       "office_key": "talk-office-mayor",
@@ -503,6 +563,7 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "7",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -512,7 +573,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -641,6 +702,7 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "25",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -650,7 +712,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -767,6 +829,7 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
+          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "20",
           "history": "none",
           "office_key": "talk-office-mayor",
@@ -776,7 +839,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1283,
+            "id": 1278,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -868,11 +931,11 @@
     "tally": {
       "offered": 11,
       "accepted": 0,
-      "declined": 10,
-      "lapsed": 10,
+      "declined": 9,
+      "lapsed": 9,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 2,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

@@ -47,10 +47,13 @@ const SEED: u64 = 3;
 /// without the strike (`session_ahead`), where it drafts two months on.
 /// Since the broker's NPC openings (2026-12-07: the burn-in moved) seed 380
 /// drafts as play begins there; of seeds 1 to 80 and 300 to 700, seed 5
-/// alone looks ahead (two months on). Since members read the impact
-/// estimate (2026-12-08: the burn-in's votes moved) seed 5 drafts as play
-/// begins, and none of 1 to 1634 looks ahead; seed 1635 does.
-const AHEAD: u64 = 1635;
+/// alone looks ahead (two months on). Since industries I3 (2026-12-09:
+/// works open on new plots in the burn-in) none of seeds 1 to 1200 looks
+/// ahead on the pack without the strike, as the team (`town_life`)
+/// qualifies as play begins in every world probed; `session_ahead` drops
+/// it too, and of seeds 1 to 200 seed 192 alone looks ahead there (four
+/// months on).
+const AHEAD: u64 = 192;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.
@@ -127,10 +130,13 @@ fn session(seed: u64) -> Session {
 /// begins (pay behind prices and a union hall), so every draft holds three
 /// kinds at month 0 and no world looks ahead (arcs batch 4, 2026-12-03:
 /// none of small seeds 1-1080, medium 1-50, large 1-20). Without it, seed
-/// `AHEAD` drafts two months on, as it did before.
+/// `AHEAD` drafts two months on, as it did before. Since industries I3
+/// (2026-12-09) the team is dropped too: it qualifies as play begins in
+/// every world probed, so no world looked ahead with it.
 fn session_ahead(seed: u64) -> Session {
     let mut b = Session::new().unwrap().content().clone();
-    b.arcs.retain(|a| a.id != "arc.strike");
+    b.arcs
+        .retain(|a| a.id != "arc.strike" && a.id != "arc.team");
     let mut s = Session::with_content(std::sync::Arc::new(b));
     send(
         &mut s,
@@ -222,8 +228,8 @@ fn the_same_seed_gives_the_same_draft_made_once_and_the_fixture_is_the_engines()
     // A slice a message (a month of the forward scan, a frame, a third of
     // a fork): progress, the scan's months never going back, then the
     // draft; in a world that looks ahead, the scan's months too.
-    // On the pack without the strike (`session_ahead`): with it, every
-    // world has three kinds as play begins and none looks ahead.
+    // On the pack without the strike and the team (`session_ahead`): with
+    // them, every world has three kinds as play begins and none looks ahead.
     let (_, months, _) = step_draft(&mut session_ahead(AHEAD));
     assert!(months > 0, "seed {AHEAD}: the scan never looked ahead");
     let mut s = session(SEED);
@@ -408,8 +414,8 @@ fn each_opening_offered_is_a_day_0_fact_and_a_matter_that_built() {
 /// state's hash.
 #[test]
 fn the_world_a_draft_opens_on_is_the_games_own_future() {
-    // On the pack without the strike (`session_ahead`): with it, every
-    // world has three kinds as play begins and none looks ahead.
+    // On the pack without the strike and the team (`session_ahead`): with
+    // them, every world has three kinds as play begins and none looks ahead.
     let mut s = session_ahead(AHEAD);
     let e = s.engine().unwrap();
     let content = e.content_arc();
