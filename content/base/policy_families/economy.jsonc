@@ -7,89 +7,7 @@
 {
   "kind": "policy_families",
   "items": [
-    // --- Rescue deal for a plant losing jobs (§2.16) ------------------------------------
-    {
-      "id": "family.plant_rescue",
-      "name_key": "family-plant-rescue",
-      "desc_key": "family-plant-rescue-desc",
-      "tier": "local", "category": "economic_development", "requires": "propose_ordinance",
-      "draw": { "rarity": "common", "weight": 3 },
-      // The plant losing the most jobs, its sector, whoever runs it (else
-      // the power broker), and the union, if the town has one.
-      "slots": [
-        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "pick": "most_at_risk" } },
-        { "id": "sector", "bind": { "type": "sector", "of_slot": "plant" } },
-        { "id": "owner", "bind": { "type": "person", "occupations": ["occupation.plant_manager", "occupation.harbourmaster"], "at_slot": "plant", "fallback": "broker" } },
-        { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
-      ],
-      // On the table while the plant is open and its sector is shedding jobs.
-      "trigger": {
-        "all": [ { "type": "place_open", "slot": "plant" } ],
-        "any": [
-          { "type": "sector_decline", "slot": "sector", "min": 0.02 },
-          { "type": "crisis", "kind": "crisis.plant_closure" },
-        ],
-        "reason_key": "reason-plant-at-risk",
-      },
-      // Too late once it closes (the fresh start takes over).
-      "expiry": {
-        "when": { "any": [ { "type": "place_closed", "slot": "plant" } ], "reason_key": "reason-plant-closed" },
-        "grace_months": 3, "max_months": 18, "cooldown_months": 24,
-      },
-      "base": {
-        "params": [ { "id": "aid", "name_key": "param-wage-aid", "min": 2, "max": 12, "default": 5, "step": 1, "unit_key": "unit-percent-wages" } ],
-        "cost": { "per_capita_per_unit": 8, "param": "aid" },
-        "mechanisms": [ { "type": "sector_subsidy", "sector": "@sector", "param": "aid", "elasticity": 1.4 } ],
-        "implementation_months": 3,
-        "signature": { "localism": 0.3, "redistribution": 0.2, "tradition": 0.1 },
-        "secondary_keys": ["secondary-rescue-precedent"],
-        "side_effects": [ { "type": "grievance", "class": "high", "per_unit": 0.006, "param": "aid" } ],
-      },
-      "axes": [
-        { "id": "terms", "name_key": "axis-rescue-terms", "default": "no_strings",
-          "options": [
-            // Fast and full strength; workers resent a blank cheque.
-            { "id": "no_strings", "name_key": "opt-rescue-no-strings", "desc_key": "opt-rescue-no-strings-desc",
-              "signature": { "tax_tolerance": -0.1 },
-              "side_effects": [ { "type": "grievance", "class": "low", "per_unit": 0.006, "param": "aid" } ] },
-            // More jobs kept per unit of aid; longer talks; the owners grumble.
-            { "id": "job_guarantee", "name_key": "opt-rescue-guarantee", "desc_key": "opt-rescue-guarantee-desc",
-              "effect_factor": 1.2, "months": 2,
-              "signature": { "redistribution": 0.2 },
-              "side_effects": [ { "type": "grievance", "class": "high", "per_unit": 0.006, "param": "aid" } ] },
-            // Money back if it closes anyway: cheaper, but the firm is less keen.
-            { "id": "clawback", "name_key": "opt-rescue-clawback", "desc_key": "opt-rescue-clawback-desc",
-              "cost_factor": 0.75, "effect_factor": 0.85,
-              "signature": { "tax_tolerance": 0.1 } },
-          ] },
-        { "id": "pay", "name_key": "axis-paid-by", "default": "budget",
-          "options": [
-            { "id": "budget", "name_key": "opt-pay-budget", "desc_key": "opt-pay-budget-desc" },
-            { "id": "bond", "name_key": "opt-pay-bond", "desc_key": "opt-pay-bond-desc",
-              "mechanisms": [ { "type": "borrow", "share": 1.0 } ],
-              "signature": { "tax_tolerance": 0.1 } },
-            { "id": "levy", "name_key": "opt-pay-levy", "desc_key": "opt-pay-levy-desc",
-              "params": [ { "id": "levy", "name_key": "param-levy", "min": 0.05, "max": 0.3, "default": 0.1, "step": 0.05, "unit_key": "unit-percent-points" } ],
-              "mechanisms": [ { "type": "local_tax_rate", "param": "levy" } ],
-              "side_effects": [ { "type": "grievance", "min_age_band": 1, "per_unit": 0.4, "param": "levy" } ] },
-          ] },
-      ],
-      "sponsors": [
-        { "id": "union", "slot": "union", "name_key": "sponsor-union-version",
-          "preset": { "terms": "job_guarantee", "pay": "bond" }, "params": { "aid": 7 },
-          "price": { "type": "endorsement", "classes": ["low"], "approval": 0.03, "backlash": 0.02 } },
-        { "id": "owner", "slot": "owner", "name_key": "sponsor-owner-version",
-          "preset": { "terms": "no_strings", "pay": "budget" }, "params": { "aid": 6 },
-          "price": { "type": "favour", "count": 1, "context_key": "favour-rescue" } },
-      ],
-      "knowledge": {
-        "heard": [ { "type": "overheard", "at": ["union_hall", "diner", "market"] }, { "type": "visit", "slot": "plant" } ],
-        "known": [ { "type": "meet", "slot": "owner" }, { "type": "meet", "slot": "union" } ],
-        "detailed": [ { "type": "service", "service": "budget_papers" } ],
-        "lead": { "key": "lead-plant-rescue", "to": { "type": "slot", "slot": "union" },
-                  "else": { "key": "lead-plant-rescue-owner", "to": { "type": "slot", "slot": "owner" } } },
-      },
-    },
+    // The rescue deal for a works in trouble is in industry.jsonc (I4).
 
     // --- After a closure: a fresh start (§2.20, was policy.closure_response) -------------
     {
@@ -99,10 +17,11 @@
       "tier": "local", "category": "economic_development", "requires": "propose_ordinance",
       "draw": { "rarity": "always", "weight": 4 },
       // The plant that shut (the hardest-hit of the town's works), its
-      // sector, the union, and the business association's chair.
+      // industry (DEC-110 §7: the rehiring subsidy is that industry's, not
+      // its whole sector's), the union, and the business association's chair.
       "slots": [
         { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "open_only": false, "pick": "most_at_risk" } },
-        { "id": "sector", "bind": { "type": "sector", "of_slot": "plant" } },
+        { "id": "industry", "bind": { "type": "industry", "of_slot": "plant" }, "optional": true },
         { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
         { "id": "business", "bind": { "type": "person", "occupations": ["occupation.business_leader"], "fallback": "broker" }, "optional": true },
       ],
@@ -135,7 +54,7 @@
               "params": [ { "id": "rehire", "name_key": "param-rehire", "min": 1, "max": 8, "default": 3, "step": 1, "unit_key": "unit-percent-wages" } ],
               "cost": { "per_capita": 8 },
               "mechanisms": [
-                { "type": "sector_subsidy", "sector": "@sector", "param": "rehire", "elasticity": 1.5 },
+                { "type": "sector_subsidy", "industry": "@industry", "param": "rehire", "elasticity": 1.5 },
                 { "type": "sector_subsidy", "sector": "sector.construction", "param": "rehire", "elasticity": 1.2 },
               ],
               "signature": { "localism": 0.1, "redistribution": -0.1 },

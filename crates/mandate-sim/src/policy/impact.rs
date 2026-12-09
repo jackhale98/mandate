@@ -110,7 +110,7 @@ pub struct Books<'a> {
     pub lag: f64,
     pub demolition: f64,
     pub net: &'a AttributionParams,
-    /// Jobs capacity of a sector, by content key.
+    /// Jobs capacity of a sector or an industry, by content key.
     pub capacity: &'a dyn Fn(&str) -> f64,
     /// Private housing starts last month (all starts less public
     /// programmes'), where a zoning law is in effect.
@@ -141,13 +141,16 @@ pub fn book(
                 b.net.homes_net,
             );
         }
+        // A law on one industry counts that industry's capacity, and books
+        // under its sector's line (DEC-110 §7).
         MechanismDef::SectorSubsidy {
             sector,
+            industry,
             param,
             elasticity,
         } => {
-            let supported =
-                jobs_supported((b.capacity)(sector), *elasticity, level(params, param), k);
+            let of = industry.as_deref().unwrap_or(sector);
+            let supported = jobs_supported((b.capacity)(of), *elasticity, level(params, param), k);
             let s = super::sector_key(sector);
             ledger.insert(format!("jobs_supported_{s}"), supported);
             ledger.insert(format!("jobs_added_{s}"), supported * b.net.jobs_net);
@@ -223,11 +226,26 @@ pub fn book(
             sector,
             param,
             per_unit,
+            ..
         } => {
             let created = linear(*per_unit, level(params, param), k);
             let s = super::sector_key(sector);
             ledger.insert(format!("jobs_created_{s}"), created);
             ledger.insert(format!("jobs_added_{s}"), created * b.net.jobs_net);
+        }
+        MechanismDef::PlantSupport {
+            param, per_unit, ..
+        } => {
+            ledger.insert(
+                "plant_support_pts".into(),
+                linear(*per_unit, level(params, param), k) * 100.0,
+            );
+        }
+        MechanismDef::Investment { param, per_unit } => {
+            ledger.insert(
+                "investment_jobs".into(),
+                linear(*per_unit, level(params, param), k),
+            );
         }
         MechanismDef::Borrow { share } => {
             ledger.insert("borrowed_pct".into(), share * 100.0);
@@ -260,9 +278,12 @@ pub struct ImpactInputs {
     pub jobs: f64,
     /// The labour force (what jobs added are felt against).
     pub labour_force: f64,
-    /// Jobs and capacity by sector content key.
+    /// Jobs by sector content key; capacity by sector or industry key.
     pub sector_jobs: BTreeMap<String, f64>,
     pub sector_capacity: BTreeMap<String, f64>,
+    /// Jobs at each open named plant, by its place (what `plant_support`
+    /// is costed by).
+    pub plant_jobs: BTreeMap<u32, f64>,
     /// Income per working-age adult by class (low, middle, high).
     pub class_income: [f64; 3],
     pub stock: f64,
@@ -318,8 +339,8 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
             .map(|(k, s)| (k.to_string(), f(s)))
             .collect()
     };
-    let public =
-        super::mods_for(policy, content, town.0, &|id| fin.funded_share(id)).housing_units_per_year;
+    let public = super::mods_for(policy, content, r.world, town.0, &|id| fin.funded_share(id))
+        .housing_units_per_year;
     let months_to_election = content
         .constitutions
         .get(&r.meta.constitution)
@@ -342,7 +363,19 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         jobs: e.total_jobs(),
         labour_force: e.labour_force,
         sector_jobs: by_sector(&|s| s.jobs),
-        sector_capacity: by_sector(&|s| s.capacity),
+        sector_capacity: {
+            let mut c = by_sector(&|s| s.capacity);
+            for st in &e.industries {
+                if let Some(d) = content.industries.get(st.k as usize) {
+                    c.insert(d.id.clone(), st.capacity);
+                }
+            }
+            c
+        },
+        plant_jobs: crate::economy::plants::of_town(econ, town)
+            .filter(|p| p.is_open())
+            .map(|p| (p.place.0, p.capacity))
+            .collect_map(),
         class_income: e.class_income,
         stock: e.housing.stock,
         hood_stock: e
@@ -516,7 +549,9 @@ pub fn project(
             .sum(),
         None => x.residents,
     };
-    let yearly = super::annual_cost(t, p, residents, x.price_level);
+    let yearly = super::annual_cost(t, p, residents, x.price_level, &|pl| {
+        x.plant_jobs.get(&pl).copied().unwrap_or(0.0)
+    });
     let revenue = super::annual_revenue(t, p, residents, x.price_level);
     let borrow = super::borrow_share(t);
     // Funding: finance's two rules, with this bill beside the programmes
@@ -739,6 +774,8 @@ pub fn project(
                         / x.budget.pmax(1.0),
                 ),
                 MechanismDef::HazardProtection { .. }
+                | MechanismDef::PlantSupport { .. }
+                | MechanismDef::Investment { .. }
                 | MechanismDef::Borrow { .. }
                 | MechanismDef::Revenue { .. } => {}
             }
@@ -955,6 +992,8 @@ fn purpose(m: &MechanismDef) -> Option<ImpactOutcome> {
         MechanismDef::Service { .. } | MechanismDef::LocalTaxRate { .. } => ImpactOutcome::Services,
         MechanismDef::RentCap { .. } => ImpactOutcome::Rent,
         MechanismDef::HazardProtection { .. }
+        | MechanismDef::PlantSupport { .. }
+        | MechanismDef::Investment { .. }
         | MechanismDef::Borrow { .. }
         | MechanismDef::Revenue { .. } => return None,
     })
@@ -1082,7 +1121,10 @@ pub fn estimate(
                     });
                 }
             }
-            MechanismDef::Borrow { .. } | MechanismDef::Revenue { .. } => {}
+            MechanismDef::PlantSupport { .. }
+            | MechanismDef::Investment { .. }
+            | MechanismDef::Borrow { .. }
+            | MechanismDef::Revenue { .. } => {}
         }
     }
 

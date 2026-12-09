@@ -229,6 +229,7 @@ fn binding_json(e: &Engine, b: &SlotBinding) -> Value {
                 .map(|p| p.full_name()),
         ),
         Bound::Sector { sector } => ("sector", Some(sector.clone())),
+        Bound::Industry { industry } => ("industry", Some(industry.clone())),
         Bound::Crisis { kind } => ("crisis", Some(kind.clone())),
         Bound::Hazard { hazard } => ("hazard", Some(families::hazard_word(*hazard).to_string())),
         Bound::Unbound => ("unbound", None),

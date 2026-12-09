@@ -80,8 +80,9 @@ fn the_services_worry_reads_service_levels() {
     assert_eq!(st.policy.instances[id].status, PolicyStatus::InEffect);
     let c = content();
     let r = Reads::of_state(st, &c);
-    let mods =
-        mandate_sim::policy::mods_for(&st.policy, &c, m as u32, &|i| st.finance.funded_share(i));
+    let mods = mandate_sim::policy::mods_for(&st.policy, &c, &st.world, m as u32, &|i| {
+        st.finance.funded_share(i)
+    });
     // Schools and health care read their own lines and laws (DEC-106).
     let care = [
         mandate_content::BudgetCategory::Education,

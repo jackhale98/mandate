@@ -82,7 +82,8 @@ pub struct FamilyInstance {
     /// Bills drafted from it.
     pub drafts: Vec<PolicyInstanceId>,
     /// Fluent arguments of its slots as bound: names, and `<slot>_key` for
-    /// sectors, crises and hazards.
+    /// sectors, industries, crises and hazards (an industry also
+    /// `<slot>_talk_key`, as residents name it).
     #[serde(default)]
     pub args: BTreeMap<String, String>,
 }
@@ -154,12 +155,28 @@ pub struct SlotBinding {
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Bound {
-    Place { place: PlaceId },
-    Neighborhood { hood: NeighborhoodId },
-    Person { person: CharacterId },
-    Sector { sector: ContentKey },
-    Crisis { kind: ContentKey },
-    Hazard { hazard: HazardKey },
+    Place {
+        place: PlaceId,
+    },
+    Neighborhood {
+        hood: NeighborhoodId,
+    },
+    Person {
+        person: CharacterId,
+    },
+    Sector {
+        sector: ContentKey,
+    },
+    /// One industry (DEC-110 §7).
+    Industry {
+        industry: ContentKey,
+    },
+    Crisis {
+        kind: ContentKey,
+    },
+    Hazard {
+        hazard: HazardKey,
+    },
     Unbound,
 }
 
@@ -318,20 +335,7 @@ impl<'a> Binder<'a> {
         let econ = self.r.economy();
         let mut jobs = 0.0;
         let mut base = 0.0;
-        let towns: Vec<usize> = match self.at {
-            Jurisdiction::Municipality { id } => vec![id.index()],
-            _ => {
-                let mut v: Vec<usize> = self
-                    .hoods
-                    .iter()
-                    .filter_map(|h| self.r.world.neighborhoods.get(*h))
-                    .map(|n| n.municipality.index())
-                    .collect();
-                v.dedup();
-                v
-            }
-        };
-        for m in towns {
+        for m in self.towns() {
             if let Some(s) = econ.munis.get(m).and_then(|mu| mu.sectors.get(k)) {
                 jobs += s.jobs;
                 base += s.baseline_jobs as f64;
@@ -376,6 +380,77 @@ impl<'a> Binder<'a> {
             }
         }
         best.map(|(_, k)| k.clone())
+    }
+
+    /// The towns inside the jurisdiction, in index order.
+    fn towns(&self) -> Vec<usize> {
+        match self.at {
+            Jurisdiction::Municipality { id } => vec![id.index()],
+            _ => {
+                let mut v: Vec<usize> = self
+                    .hoods
+                    .iter()
+                    .filter_map(|h| self.r.world.neighborhoods.get(*h))
+                    .map(|n| n.municipality.index())
+                    .collect();
+                v.dedup();
+                v
+            }
+        }
+    }
+
+    /// The industry with the most jobs in the jurisdiction (DEC-110 §7);
+    /// ties go to the first in the registry.
+    fn defining_industry(&self) -> Option<ContentKey> {
+        let econ = self.r.economy();
+        let mut jobs = vec![0.0; self.r.content.industries.len()];
+        for m in self.towns() {
+            for st in econ.munis.get(m).map_or(&[][..], |mu| &mu.industries[..]) {
+                if let Some(x) = jobs.get_mut(st.k as usize) {
+                    *x += st.jobs;
+                }
+            }
+        }
+        let mut best: Option<(usize, f64)> = None;
+        for (k, j) in jobs.into_iter().enumerate() {
+            if j > 0.0 && best.is_none_or(|b| j > b.1) {
+                best = Some((k, j));
+            }
+        }
+        best.map(|(k, _)| self.r.content.industries[k].id.clone())
+    }
+
+    /// The industry of the largest plant under notice in the jurisdiction.
+    fn threatened_industry(&self) -> Option<ContentKey> {
+        let towns = self.towns();
+        let mut best: Option<&crate::economy::plants::Plant> = None;
+        for p in &self.r.economy().plants {
+            if matches!(
+                p.status,
+                crate::economy::plants::PlantStatus::Threatened { .. }
+            ) && towns.contains(&p.municipality.index())
+                && best.is_none_or(|b| p.capacity > b.capacity)
+            {
+                best = Some(p);
+            }
+        }
+        best.map(|p| p.industry.clone())
+    }
+
+    /// How far a place's plant is from its lines: 2 less its margin-adjusted
+    /// demand (higher is worse off); 0 without a plant.
+    fn plant_strain(&self, place: PlaceId) -> f64 {
+        let econ = self.r.economy();
+        let Some(pl) = crate::economy::plants::at_place(econ, place) else {
+            return 0.0;
+        };
+        let k = self.r.content.industry_index(&pl.industry);
+        let demand = econ
+            .munis
+            .get(pl.municipality.index())
+            .and_then(|mu| mu.industries.iter().find(|x| Some(x.k as usize) == k))
+            .map_or(1.0, |st| st.smoothed_demand());
+        2.0 - demand * (1.0 + pl.margin as f64 + pl.relief as f64)
     }
 
     fn exposure(&self, hood: usize, h: HazardKey) -> f64 {
@@ -511,6 +586,7 @@ impl<'a> Binder<'a> {
                 drivers,
                 in_slot,
                 open_only,
+                plant,
                 pick,
             } => {
                 let hood = match (in_slot, get(in_slot)) {
@@ -535,7 +611,18 @@ impl<'a> Binder<'a> {
                             continue;
                         }
                     }
+                    // Only a works whose plant is in one of these states.
+                    if !plant.is_empty()
+                        && !crate::economy::plants::at_place(self.r.economy(), p.id).is_some_and(
+                            |x| plant.contains(&crate::condition::plant_state(&x.status)),
+                        )
+                    {
+                        continue;
+                    }
                     let score = match pick {
+                        // A works chosen by its plant: the one furthest under
+                        // its lines.
+                        Pick::MostAtRisk if !plant.is_empty() => self.plant_strain(p.id),
                         Pick::MostAtRisk => self
                             .sector_of_place(p.id)
                             .map(|s| self.decline(&s))
@@ -697,6 +784,30 @@ impl<'a> Binder<'a> {
                     .filter(|b| !exclude.contains(b))
                     .unwrap_or(Bound::Unbound)
             }
+            BindDef::Industry {
+                of_slot,
+                defining,
+                threatened,
+            } => {
+                let i = if of_slot.is_some() {
+                    match get(of_slot) {
+                        Some(Bound::Place { place }) => {
+                            crate::economy::plants::at_place(self.r.economy(), *place)
+                                .map(|p| p.industry.clone())
+                        }
+                        _ => None,
+                    }
+                } else if *defining {
+                    self.defining_industry()
+                } else if *threatened {
+                    self.threatened_industry()
+                } else {
+                    None
+                };
+                i.map(|industry| Bound::Industry { industry })
+                    .filter(|b| !exclude.contains(b))
+                    .unwrap_or(Bound::Unbound)
+            }
             BindDef::Crisis { kinds } => self
                 .town_character()
                 .and_then(|t| {
@@ -806,6 +917,15 @@ pub fn binding_args(r: &Reads<'_>, bindings: &[SlotBinding]) -> BTreeMap<String,
             Bound::Sector { sector } => {
                 if let Some(s) = r.content.sector(sector) {
                     a.insert(format!("{}_key", b.slot), s.name_key.clone());
+                }
+            }
+            Bound::Industry { industry } => {
+                if let Some(d) = r.content.industry(industry) {
+                    a.insert(format!("{}_key", b.slot), d.name_key.clone());
+                    a.insert(
+                        format!("{}_talk_key", b.slot),
+                        d.talk_key.clone().unwrap_or_else(|| d.name_key.clone()),
+                    );
                 }
             }
             Bound::Crisis { kind } => {

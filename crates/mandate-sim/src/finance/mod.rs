@@ -515,7 +515,8 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     let funded = |id: u32| fin.funded_share(id);
     let deltas: Vec<f64> = (0..world.municipalities.len())
         .map(|m| {
-            crate::policy::mods_for(policy_state, content, m as u32, &funded).property_tax_delta
+            crate::policy::mods_for(policy_state, content, world, m as u32, &funded)
+                .property_tax_delta
         })
         .collect();
     let f = annual_flows(world, r.population(), econ, e, &fin.taxes, &|m| {
@@ -584,7 +585,9 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
         let town = f.population_by_muni.get(m).copied().unwrap_or(0.0);
         // Per-capita costs count the area's residents (an `area` clause).
         let residents = crate::policy::cost_residents(world, r.population(), p, town);
-        let cost = crate::policy::annual_cost(&t, p, residents, price);
+        let cost = crate::policy::annual_cost(&t, p, residents, price, &|pl| {
+            crate::economy::plants::jobs_at(r.economy(), pl)
+        });
         let borrow = crate::policy::borrow_share(&t);
         let revenue = crate::policy::annual_revenue(&t, p, residents, price);
         if revenue > 0.0 {

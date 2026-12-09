@@ -1282,7 +1282,9 @@ pub fn policy_preview(
     let probe = mandate_sim::policy::probe(t, m.0, &given);
     let residents = st.population.municipality_total(&st.world, m) as f64;
     let price = st.economy.national.price_level;
-    let cost = mandate_sim::policy::annual_cost(t, &probe, residents, price);
+    let cost = mandate_sim::policy::annual_cost(t, &probe, residents, price, &|pl| {
+        mandate_sim::economy::plants::jobs_at(&st.economy, pl)
+    });
     let budget = st
         .finance
         .local
@@ -1385,7 +1387,9 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
                 est_cost_default: if stub {
                     0.0
                 } else {
-                    mandate_sim::policy::annual_cost(t, &probe, residents, price)
+                    mandate_sim::policy::annual_cost(t, &probe, residents, price, &|pl| {
+                        mandate_sim::economy::plants::jobs_at(&st.economy, pl)
+                    })
                 },
                 side_effects: if stub {
                     Vec::new()

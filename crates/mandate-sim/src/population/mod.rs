@@ -1691,7 +1691,9 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             }
             _ => 0.0,
         };
-        let mods = crate::policy::mods_for(policy, r.content, m as u32, &|id| fin.funded_share(id));
+        let mods = crate::policy::mods_for(policy, r.content, r.world, m as u32, &|id| {
+            fin.funded_share(id)
+        });
         let services: f64 = mods.services.iter().sum();
         // The baseline services the town's budget buys against need (the
         // services worry reads both): programmes that crowd it out cost

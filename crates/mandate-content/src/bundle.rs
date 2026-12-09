@@ -1077,6 +1077,16 @@ fn assemble(
             .iter()
             .map(|a| p.signature.get(&a.key).copied().unwrap_or(0.0))
             .collect();
+        // A law on one industry is booked under its sector (DEC-110 §7).
+        let sector_of = |i: &str| {
+            industries
+                .iter()
+                .find(|d| d.id == i)
+                .map(|d| d.sector.clone())
+        };
+        for m in p.mechanisms.iter_mut() {
+            m.fill_sector(&sector_of);
+        }
     }
     // Likewise concern weights.
     for c in concerns.iter_mut() {

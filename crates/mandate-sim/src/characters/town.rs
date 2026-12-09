@@ -504,6 +504,7 @@ pub fn interest(
                 sector,
                 param,
                 per_unit,
+                ..
             } if ours(sector) => per_unit * inst.param(param),
             _ => 0.0,
         };

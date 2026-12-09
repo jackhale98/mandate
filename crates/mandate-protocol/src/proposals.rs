@@ -54,12 +54,13 @@ pub struct ChoiceValue {
 #[ts(export)]
 pub struct BindingView {
     pub slot: String,
-    /// `place` | `neighborhood` | `person` | `sector` | `crisis` | `hazard`.
+    /// `place` | `neighborhood` | `person` | `sector` | `industry` | `crisis` | `hazard`.
     pub kind: String,
     /// A place's or a neighbourhood's name, or a person's as the player
-    /// knows it; empty for a sector, a crisis or a hazard (`name_key`).
+    /// knows it; empty for a sector, an industry, a crisis or a hazard
+    /// (`name_key`).
     pub name: String,
-    /// Fluent key of a sector, a crisis or a hazard.
+    /// Fluent key of a sector, an industry, a crisis or a hazard.
     pub name_key: Option<String>,
     /// Where it is: the place, or the streets of the neighbourhood.
     pub location: Option<LocationView>,
@@ -92,7 +93,8 @@ pub struct ProposalView {
     pub name_key: String,
     pub desc_key: String,
     /// Arguments of every Fluent key of the proposal and its options: the
-    /// bound things' names by slot, `<slot>_key` for a sector, a crisis or
+    /// bound things' names by slot, `<slot>_key` for a sector, an industry
+    /// (and `<slot>_talk_key`, the industry as residents name it), a crisis or
     /// a hazard; a place with no proper name as keys (`<slot>_key`: a named
     /// plant's `plant-name-<form>` with `stem` and `works_key`, else its
     /// kind). A person the player has not heard of is an empty name.
@@ -434,7 +436,10 @@ fn binding_view(
             v.name = p.name.clone();
             v.person = Some(p);
         }
-        Bound::Sector { .. } | Bound::Crisis { .. } | Bound::Hazard { .. } => v.name_key = key,
+        Bound::Sector { .. }
+        | Bound::Industry { .. }
+        | Bound::Crisis { .. }
+        | Bound::Hazard { .. } => v.name_key = key,
         Bound::Unbound => return None,
     }
     Some(v)

@@ -1198,8 +1198,9 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
             }
         })
         .collect();
-    let mods =
-        mandate_sim::policy::mods_for(&st.policy, content, id, &|p| st.finance.funded_share(p));
+    let mods = mandate_sim::policy::mods_for(&st.policy, content, &st.world, id, &|p| {
+        st.finance.funded_share(p)
+    });
     let last_disaster = st.events.iter().rev().find_map(|ev| match &ev.kind {
         mandate_sim::events::EventKind::Disaster {
             municipality,

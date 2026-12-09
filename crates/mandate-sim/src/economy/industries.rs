@@ -1253,13 +1253,12 @@ pub(super) fn step_town(
             home,
         ];
         let driver = demand * nat[2] * nat[3] * stock.1 * water * nat[4] * labour * sup;
+        // A law on its sector, and one on this industry alone (DEC-110 §7).
+        let at = |v: &[f64], i: usize| v.get(i).copied().unwrap_or(0.0);
         let support = 1.0
-            + t.mods
-                .subsidy_elasticity
-                .get(def.sector_index)
-                .copied()
-                .unwrap_or(0.0)
-                * t.mods.subsidy.get(def.sector_index).copied().unwrap_or(0.0);
+            + at(&t.mods.subsidy_elasticity, def.sector_index)
+                * at(&t.mods.subsidy, def.sector_index)
+            + at(&t.mods.industry_elasticity, k) * at(&t.mods.industry_subsidy, k);
         let floor = 1.0 - 0.4 * e.low_pay * t.mods.wage_floor;
         // What the closure rule reads: demand as policy leaves it. A
         // disruption (a hazard's shock) stays out, so a flooded works is
@@ -1299,6 +1298,13 @@ pub(super) fn step_town(
             let step = plants::Step {
                 market: mo.market[k],
                 effective,
+                // A law's support on this works' margin (`plant_support`).
+                support: t
+                    .mods
+                    .plant_support
+                    .get(&all_plants[i].place.0)
+                    .copied()
+                    .unwrap_or(0.0),
                 def,
                 date: mo.date,
                 seed: mo.seed,
@@ -1348,7 +1354,7 @@ pub(super) fn step_town(
         ) {
             (Some(x), Some(c)) if *c > 0.0 => x * st.capacity / c,
             _ => 0.0,
-        };
+        } + at(&t.mods.industry_capacity, k);
         let target = (st.capacity + extra).pmax(0.0) * effective * disruption;
         let speed = if target < st.jobs { 0.16 } else { 0.1 };
         st.jobs = (st.jobs + (target - st.jobs) * speed).pmax(0.0);
@@ -1360,6 +1366,8 @@ pub(super) fn step_town(
     }
     // What idle labour drew this month: a closed works reopens when the
     // pool is a plant's size; with none to reopen, the unnamed firms grow.
+    // Laws drawing investment to the town add to it (DEC-110 §7).
+    invest += t.mods.investment / 12.0;
     if invest > 0.0 || mu.prospect > 0.0 {
         plants::invest(
             mo, p, t, mu, all_plants, plant_ids, invest, class, town_jobs, out,

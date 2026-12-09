@@ -6,8 +6,9 @@
 //!
 //! **The closure process** is per plant, deterministic and explained. Each
 //! month the plant's margin-adjusted demand is `m`: `effective` times (1 plus
-//! its margin plus any relief), where `effective` is its industry's demand
-//! in the town as policy leaves it:
+//! its margin plus any relief a request granted plus the support of laws in
+//! force, `plant_support`), where `effective` is its industry's demand in
+//! the town as policy leaves it:
 //!
 //! 1. *Short time* when `m` is under the short line for some months running.
 //!    It ends early in full time when `m` is back over the full-time line
@@ -222,6 +223,9 @@ pub(super) struct Step<'a> {
     pub market: industries::MarketId,
     /// Its industry's demand in the town as policy leaves it.
     pub effective: f64,
+    /// Relief on this plant's margin from laws in force (`plant_support`,
+    /// DEC-110 §7), beside any a request granted (`relief`).
+    pub support: f64,
     pub def: &'a IndustryDef,
     pub date: SimDate,
     pub seed: u64,
@@ -268,7 +272,7 @@ pub(super) fn process(
     out: &mut Outs<'_>,
 ) {
     let date = step.date;
-    let m = step.effective * (1.0 + plant.margin as f64 + plant.relief as f64);
+    let m = step.effective * (1.0 + plant.margin as f64 + plant.relief as f64 + step.support);
     if plant.relief_months > 0 {
         plant.relief_months -= 1;
         if plant.relief_months == 0 {
@@ -1920,6 +1924,14 @@ pub fn at_place(econ: &EconomyState, place: PlaceId) -> Option<&Plant> {
         .rev()
         .find(|p| p.place == place && p.is_open())
         .or_else(|| econ.plants.iter().rev().find(|p| p.place == place))
+}
+
+/// The jobs of the open plant at a place (its capacity; 0 with none): what
+/// a law's `plant_support` is costed by (DEC-110 §7).
+pub fn jobs_at(econ: &EconomyState, place: u32) -> f64 {
+    at_place(econ, PlaceId(place))
+        .filter(|p| p.is_open())
+        .map_or(0.0, |p| p.capacity)
 }
 
 /// A town's plants, open and closed, in id order.

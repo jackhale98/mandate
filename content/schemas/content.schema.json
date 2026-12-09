@@ -2472,6 +2472,13 @@
               "$ref": "#/$defs/Pick",
               "default": "first"
             },
+            "plant": {
+              "description": "Only places whose named plant (the open one, else the last that\nclosed there) is in one of these states (DEC-110 §7); none\ngiven: any place, with a plant or not.",
+              "items": {
+                "$ref": "#/$defs/PlantState"
+              },
+              "type": "array"
+            },
             "type": {
               "const": "place",
               "type": "string"
@@ -2628,6 +2635,34 @@
             },
             "type": {
               "const": "sector",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One industry (DEC-110 §7): the industry of a bound place's plant,\nthe one with the most jobs in the jurisdiction (`defining`), or\nthe one whose plant under notice there has the most jobs\n(`threatened`). The first of these that is given decides.",
+          "properties": {
+            "defining": {
+              "default": false,
+              "type": "boolean"
+            },
+            "of_slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "threatened": {
+              "default": false,
+              "type": "boolean"
+            },
+            "type": {
+              "const": "industry",
               "type": "string"
             }
           },
@@ -17361,17 +17396,24 @@
           "type": "object"
         },
         {
-          "description": "Subsidy as a share of a sector's wage bill; jobs respond with `elasticity`.",
+          "description": "Subsidy as a share of a sector's wage bill; jobs respond with\n`elasticity`. With `industry`, of one industry's wage bill only\n(DEC-110 §7): the rest of its sector is untouched.",
           "properties": {
             "elasticity": {
               "format": "double",
               "type": "number"
             },
+            "industry": {
+              "description": "One industry in place of the sector: its content key, or (in a\npolicy family) `@slot`, an industry slot.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "param": {
               "type": "string"
             },
             "sector": {
-              "description": "Content key of the sector, e.g. `sector.retail`.",
+              "description": "Content key of the sector, e.g. `sector.retail`. Left out when\n`industry` is given: it is then the industry's sector, filled in\nas the content loads or a family bill is composed.",
               "type": "string"
             },
             "type": {
@@ -17381,7 +17423,6 @@
           },
           "required": [
             "type",
-            "sector",
             "param",
             "elasticity"
           ],
@@ -17496,8 +17537,14 @@
           "type": "object"
         },
         {
-          "description": "Economy: structural jobs in a sector, `per_unit` × param.",
+          "description": "Economy: structural jobs in a sector, `per_unit` × param. With\n`industry`, in that one industry (as `sector_subsidy`).",
           "properties": {
+            "industry": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "param": {
               "type": "string"
             },
@@ -17515,7 +17562,59 @@
           },
           "required": [
             "type",
-            "sector",
+            "param",
+            "per_unit"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Economy (DEC-110 §7): relief on one named plant's margin,\n`per_unit` × param, while the law runs: what lifts a plant under\nreview over its lines. A family's only (`plant` is `@slot`, a place\nslot: the plant at that place). Costs `per_job` × param a year for\neach job at the plant (its capacity), at price level 1.",
+          "properties": {
+            "param": {
+              "type": "string"
+            },
+            "per_job": {
+              "default": 0.0,
+              "format": "double",
+              "type": "number"
+            },
+            "per_unit": {
+              "format": "double",
+              "type": "number"
+            },
+            "plant": {
+              "$ref": "#/$defs/PlantRef"
+            },
+            "type": {
+              "const": "plant_support",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "plant",
+            "param",
+            "per_unit"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Economy (DEC-110 §3, §7): capacity, `per_unit` × param jobs a year,\nadded to what idle labour draws to the town's investing industries:\nit gathers toward a works that waits (or a free plot), so a works\nopens sooner, else it grows their unnamed firms.",
+          "properties": {
+            "param": {
+              "type": "string"
+            },
+            "per_unit": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "investment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
             "param",
             "per_unit"
           ],
@@ -19741,6 +19840,21 @@
           "type": "string"
         }
       ]
+    },
+    "PlantRef": {
+      "anyOf": [
+        {
+          "description": "The place, once a family bill is composed.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "description": "`@slot`: a family's place slot (composition replaces it).",
+          "type": "string"
+        }
+      ],
+      "description": "The plant a `plant_support` names: in a family, `@slot` (a place slot);\nonce composed, the place's id."
     },
     "PlantState": {
       "description": "A named plant's state in its review (DEC-110, `INDUSTRIES.md` §3).",
