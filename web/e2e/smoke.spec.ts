@@ -40,10 +40,11 @@ test("new game, end turn, save, resume offline", async ({ page, context }) => {
   await expect(page.getByRole("heading", { name: "Mandate" })).toBeVisible();
   await page.getByPlaceholder("e.g. 20260").fill("4242");
   await page.getByRole("button", { name: "Begin", exact: true }).click();
-  await expect(page.getByText("Turn 0")).toBeVisible();
+  // The world is built before the first turn shows: as long as the town may take on a loaded CI machine.
+  await expect(page.getByText("Turn 0")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "End turn" }).click();
-  await expect(page.getByText("Turn 1")).toBeVisible();
+  await expect(page.getByText("Turn 1")).toBeVisible({ timeout: 30_000 });
   const hash = await stateHash(page);
   const menu = await pocketMenu(page);
   await menu.getByRole("button", { name: "Save & quit" }).click();
