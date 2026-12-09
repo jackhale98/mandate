@@ -58,7 +58,7 @@
       "cast": [
         {
           "role": "steward",
-          "id": 1746,
+          "id": 1745,
           "name": "Sofi Tamsinby",
           "role_key": "occupation-shop_steward"
         },
@@ -232,7 +232,7 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1611,
+          "id": 1610,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
@@ -244,7 +244,7 @@
         },
         {
           "role": "steward",
-          "id": 1613,
+          "id": 1612,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }

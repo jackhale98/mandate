@@ -171,6 +171,10 @@
     "seed": 73,
     "needs": "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt"
   },
+  "union_hall_shows_the_works_yard": {
+    "seed": 1,
+    "needs": "a small world whose home town has a union hall and a hidden works yard (G2: the hall's introduction shows the yard)"
+  },
   "voices_close_unequally": {
     "seed": 36,
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"

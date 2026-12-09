@@ -247,7 +247,7 @@
           "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "neighbour": "Neve Abbotwood",
+          "neighbour": "Senna Ormeer",
           "neighbour_role_key": "occupation-retiree",
           "office_key": "talk-office-mayor",
           "organiser": "Amara Barrow",
@@ -280,7 +280,7 @@
           "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "neighbour": "Neve Abbotwood",
+          "neighbour": "Senna Ormeer",
           "neighbour_role_key": "occupation-retiree",
           "office_key": "talk-office-mayor",
           "organiser": "Amara Barrow",
@@ -380,6 +380,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.D.S0.-.B2GE.BR43.-.6A2VS.CRA",
-  "build": "0.1.0 · 7efe70fb"
+  "code": "M1.D.S0.-.B2GE.BR43.-.5QPH1.735",
+  "build": "0.1.0 · fba481a8"
 }

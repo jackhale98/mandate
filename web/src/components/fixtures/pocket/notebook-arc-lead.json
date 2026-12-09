@@ -1268,6 +1268,92 @@
         }
       ],
       "key": "neighbourhoods"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "hood": "Bridgegate",
+            "kind_key": "place-allotments",
+            "place": "",
+            "place_key": "place-allotments"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "kind_key": "place-community_centre",
+                "place": ""
+              },
+              "exchange": null,
+              "key": "learned-visit",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": {
+            "args": {
+              "hood": "Bridgegate",
+              "kind_key": "place-allotments",
+              "place": "",
+              "place_key": "place-allotments",
+              "to_hood": "Bridgegate"
+            },
+            "key": "lead-notebook-hidden-place",
+            "level": "known",
+            "route": {
+              "action": "go",
+              "here": false,
+              "late_night": false,
+              "neighborhood": 104,
+              "to": {
+                "kind_key": "streets",
+                "location": {
+                  "neighborhood": 104,
+                  "type": "street"
+                },
+                "name": "",
+                "neighborhood": 104,
+                "neighborhood_name": "Bridgegate"
+              }
+            },
+            "since": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "subject": {
+              "place": 476,
+              "type": "place"
+            },
+            "to": {
+              "kind_key": "streets",
+              "location": {
+                "neighborhood": 104,
+                "type": "street"
+              },
+              "name": "",
+              "neighborhood": 104,
+              "neighborhood_name": "Bridgegate"
+            }
+          },
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "place": 476,
+            "type": "place"
+          },
+          "title_key": "notebook-place"
+        }
+      ],
+      "key": "places"
     }
   ],
   "zone": "Halobridge"

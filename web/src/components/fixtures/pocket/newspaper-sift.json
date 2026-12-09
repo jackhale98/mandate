@@ -17,7 +17,7 @@
       "event": 4449,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 638,
+      "id": 639,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -39,10 +39,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6264,
+      "event": 6275,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 634,
+      "id": 635,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -63,10 +63,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6263,
+      "event": 6274,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 633,
+      "id": 634,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -87,10 +87,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6262,
+      "event": 6273,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 632,
+      "id": 633,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -98,6 +98,35 @@
         "name_key": "outlet-local_paper",
         "place": "The Mireenwick Chronicle"
       }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "framing": "hostile",
+        "name": "Xan Sallow",
+        "no": "0",
+        "policy_key": "policy-police",
+        "town": "Mireenwick",
+        "yes": "1"
+      },
+      "date": {
+        "day": 14,
+        "day_number": 739046,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6214,
+      "framing": "hostile",
+      "headline_key": "headline-work-law-voted",
+      "id": 627,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      },
+      "text_key": "story-work-law-voted"
     },
     {
       "about_you": true,
@@ -164,7 +193,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6148,
+      "event": 6156,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
       "id": 624,
@@ -213,7 +242,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6100,
+      "event": 6102,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
       "id": 622,
@@ -272,29 +301,6 @@
       }
     },
     {
-      "about_you": true,
-      "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 5,
-        "day_number": 738976,
-        "month": 8,
-        "year": 2024
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 603,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
       "about_you": false,
       "args": {
         "backers": "4",
@@ -330,7 +336,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6026,
+      "event": 6028,
       "framing": "straight",
       "headline_key": "arc-budget-passed",
       "id": 599,
@@ -355,7 +361,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6022,
+      "event": 6024,
       "framing": "hostile",
       "headline_key": "headline-case-investigation",
       "id": 598,
@@ -380,7 +386,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6022,
+      "event": 6024,
       "framing": "straight",
       "headline_key": "headline-case-investigation",
       "id": 597,
@@ -405,7 +411,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6022,
+      "event": 6024,
       "framing": "straight",
       "headline_key": "headline-case-investigation",
       "id": 596,
@@ -430,7 +436,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6022,
+      "event": 6024,
       "framing": "straight",
       "headline_key": "headline-case-investigation",
       "id": 593,
@@ -485,7 +491,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 5998,
+      "event": 6000,
       "framing": "straight",
       "headline_key": "headline-arc-plant-notice",
       "id": 588,
@@ -511,7 +517,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 578,
@@ -537,7 +543,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 577,
@@ -563,7 +569,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 576,
@@ -589,7 +595,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 574,
@@ -615,7 +621,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 573,
@@ -641,7 +647,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5904,
+      "event": 5905,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 572,
@@ -673,7 +679,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5933,
+      "event": 5934,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
       "id": 570,

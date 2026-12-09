@@ -30,6 +30,11 @@ const ICONS: Record<string, string> = {
   regional_assembly: "🏛️",
   parliament: "🏛️",
   executive_residence: "🏰",
+  // Hidden places, once found (G2).
+  back_room: "🚪",
+  works_yard: "🧱",
+  allotments: "🥕",
+  lookout: "🔭",
 };
 
 export function placeIcon(kind: string): string {

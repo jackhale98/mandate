@@ -66,20 +66,16 @@
             "action": "go",
             "here": false,
             "late_night": false,
-            "neighborhood": 98,
+            "neighborhood": 99,
             "to": {
-              "kind_key": "market",
+              "kind_key": "streets",
               "location": {
-                "place": 140,
-                "type": "place"
+                "neighborhood": 99,
+                "type": "street"
               },
               "name": "",
-              "neighborhood": 98,
-              "neighborhood_args": {
-                "centre_town": "Mireenwick"
-              },
-              "neighborhood_key": "ui-hood-centre",
-              "neighborhood_name": "Mireenwick"
+              "neighborhood": 99,
+              "neighborhood_name": "Quarryrow"
             }
           },
           "since": {
@@ -93,18 +89,14 @@
             "type": "proposal"
           },
           "to": {
-            "kind_key": "market",
+            "kind_key": "streets",
             "location": {
-              "place": 140,
-              "type": "place"
+              "neighborhood": 99,
+              "type": "street"
             },
             "name": "",
-            "neighborhood": 98,
-            "neighborhood_args": {
-              "centre_town": "Mireenwick"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Mireenwick"
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
           }
         },
         "level": "heard",
@@ -160,7 +152,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1767,
+            "id": 1765,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-resident",

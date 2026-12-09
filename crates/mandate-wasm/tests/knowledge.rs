@@ -545,7 +545,17 @@ fn ordinary_places_are_always_listed() {
         .count();
     let st = e.state();
     let mu = &st.world.municipalities[town(&e).index()];
-    assert_eq!(listed, mu.places.len());
+    // Every place but the hidden ones (G2: those wait to be found, and are
+    // sent only as layout lots).
+    let ordinary = mu
+        .places
+        .iter()
+        .filter(|p| {
+            !mandate_sim::player::knowledge::is_hidden(e.content(), &st.world.places[p.index()])
+        })
+        .count();
+    assert_eq!(listed, ordinary);
+    assert_eq!(v.hidden.len(), mu.places.len() - ordinary);
 }
 
 #[test]
@@ -589,6 +599,20 @@ fn never_gated_with_an_empty_ledger() {
     assert_eq!(omni_town.top_concerns.len(), 3);
     omni_town.top_concerns.clear();
     wiped_town.top_concerns.clear();
+    // Hidden places (G2) are a learned subject too: the lab lists them all,
+    // an empty ledger only as layout lots, the same places either way.
+    assert!(omni_town.hidden.is_empty());
+    let mut lots: Vec<u32> = wiped_town.places.iter().map(|p| p.id).collect();
+    lots.extend(wiped_town.hidden.iter().map(|h| h.place));
+    lots.sort_unstable();
+    let mut all: Vec<u32> = omni_town.places.iter().map(|p| p.id).collect();
+    all.sort_unstable();
+    assert_eq!(lots, all);
+    assert!(!wiped_town.hidden.is_empty());
+    omni_town
+        .places
+        .retain(|p| wiped_town.places.iter().any(|w| w.id == p.id));
+    wiped_town.hidden.clear();
     assert_eq!(wiped_town, omni_town);
 }
 

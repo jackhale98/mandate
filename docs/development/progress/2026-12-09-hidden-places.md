@@ -46,6 +46,10 @@ A place `heard` of has a standing notebook lead, `lead-notebook-hidden-place`, t
 
 `mandate-wasm/tests/hidden_places.rs`: towns have hidden places after every other; redaction until known (and the lab lists all); walking by day part or after a tip; being shown (union hall, lookout verb); an overheard tip; a talk lead followed; the K6 guard (an omniscient and a default ledger give the same world apart from the ledger). Web: `townInput.test.ts` (same plan before and after, plain building until found). E2E: `web/e2e/hidden-places.spec.ts` (phone at 390 px and desktop; its seed is the new requirement `union_hall_shows_the_works_yard` in `mandate-seeds`). Screenshots (`HIDDEN_SHOTS=<dir>`): `img/hidden-places-*.png`.
 
+Re-recorded: the spine proof pins (`mandate-cli/src/lab/proof.rs`), `tests/seeds.json` (the new requirement; no other seed moved), the base layout recipe (`web/src/hub/layoutV2/registry/base.json`, the four kinds' layouts) and the web fixtures written by `mandate-wasm` tests (`MANDATE_WRITE_FIXTURES=1`). Two older tests in `mandate-wasm/tests/knowledge.rs` assumed every place is listed with an empty ledger; they now check the ordinary places are and the hidden ones come as lots.
+
+Engine size (`scripts/build-wasm.sh`): 8,210,021 bytes raw (2,545,589 gzipped) on the base, 8,222,858 (2,550,383) after: 12,837 raw and 4,794 gzipped more.
+
 ## Seams left for E9–E11
 
 - E9 secrets: a hidden place is a `Subject::Place`; a secret can be told at one (a visit intro grant) or point to one (`reveal_place`).

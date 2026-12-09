@@ -420,9 +420,9 @@
         "policy_key": "family-clean-air",
         "product_key": "product-steel",
         "proposal": "2",
-        "residents": "Marek Kemper",
+        "residents": "Hana Ibarra",
         "stem": "Yates",
-        "to_person": "Marek Kemper",
+        "to_person": "Hana Ibarra",
         "to_role_key": "occupation-resident",
         "works_key": "works-steelworks"
       },
@@ -432,20 +432,16 @@
         "action": "go",
         "here": false,
         "late_night": false,
-        "neighborhood": 100,
+        "neighborhood": 102,
         "to": {
-          "kind_key": "market",
+          "kind_key": "streets",
           "location": {
-            "place": 136,
-            "type": "place"
+            "neighborhood": 102,
+            "type": "street"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
+          "neighborhood": 102,
+          "neighborhood_name": "Abbey Green"
         }
       },
       "since": {
@@ -459,18 +455,14 @@
         "type": "proposal"
       },
       "to": {
-        "kind_key": "market",
+        "kind_key": "streets",
         "location": {
-          "place": 136,
-          "type": "place"
+          "neighborhood": 102,
+          "type": "street"
         },
         "name": "",
-        "neighborhood": 100,
-        "neighborhood_args": {
-          "centre_town": "Halobridge"
-        },
-        "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Halobridge"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
@@ -2730,7 +2722,7 @@
         },
         {
           "args": {
-            "name": "Gil North",
+            "name": "Elsa Novak",
             "role_key": "occupation-plant_manager"
           },
           "as_of": null,
@@ -2753,7 +2745,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1665,
+            "person": 1666,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2795,7 +2787,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1739,
+            "person": 1738,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2850,7 +2842,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1740,
+            "person": 1739,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2880,7 +2872,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1741,
+            "person": 1740,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2922,7 +2914,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1742,
+            "person": 1741,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2977,14 +2969,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1743,
+            "person": 1742,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Ulric Rookwell",
+            "name": "Fiora Arden",
             "role_key": "occupation-shop_steward"
           },
           "as_of": null,
@@ -3007,14 +2999,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1878,
+            "person": 1877,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Vic Wester",
+            "name": "Gil Ironley",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3046,6 +3038,61 @@
           ],
           "lead": null,
           "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1890,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-law_and_order",
+            "name": "Kai Rowewell",
+            "role_key": "occupation-retiree"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3056,9 +3103,8 @@
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Piet Stonewell",
-            "role_key": "occupation-retiree"
+            "name": "Maeve Wareley",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3073,34 +3119,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3111,8 +3133,8 @@
         },
         {
           "args": {
-            "name": "Goran Iron",
-            "role_key": "occupation-resident"
+            "name": "Cass Gold",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3127,10 +3149,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "heard",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3141,8 +3175,9 @@
         },
         {
           "args": {
-            "name": "Stellan Okaforley",
-            "role_key": "occupation-retiree"
+            "cares_key": "issue-tradition",
+            "name": "Hana Ibarra",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3169,10 +3204,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3183,9 +3230,8 @@
         },
         {
           "args": {
-            "cares_key": "issue-social_liberalism",
-            "name": "Marek Kemper",
-            "role_key": "occupation-resident"
+            "name": "Celia Cobb",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3200,34 +3246,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3238,8 +3260,8 @@
         },
         {
           "args": {
-            "name": "Cosmo Lang",
-            "role_key": "occupation-retiree"
+            "name": "Bettina Reeder",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3254,10 +3276,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "heard",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3268,8 +3302,9 @@
         },
         {
           "args": {
-            "name": "Noor Brook",
-            "role_key": "occupation-resident"
+            "cares_key": "issue-tradition",
+            "name": "Lars Thatch",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3296,10 +3331,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3310,62 +3357,7 @@
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Ada Rookby",
-            "role_key": "occupation-retiree"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 1898,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Xan Pike",
+            "name": "Ines Orme",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3388,14 +3380,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1899,
+            "person": 1898,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Cass Novakwell",
+            "name": "Jonah Crane",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3430,15 +3422,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1900,
+            "person": 1899,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-social_liberalism",
-            "name": "Thea Wareson",
+            "cares_key": "issue-tradition",
+            "name": "Dorian Stoneson",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3485,14 +3477,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1901,
+            "person": 1900,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Frida Alderwood",
+            "name": "Hugo Leachson",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3515,7 +3507,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1902,
+            "person": 1901,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3797,6 +3789,92 @@
         }
       ],
       "key": "proposals"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "hood": "Bridgegate",
+            "kind_key": "place-allotments",
+            "place": "",
+            "place_key": "place-allotments"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "kind_key": "place-community_centre",
+                "place": ""
+              },
+              "exchange": null,
+              "key": "learned-visit",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": {
+            "args": {
+              "hood": "Bridgegate",
+              "kind_key": "place-allotments",
+              "place": "",
+              "place_key": "place-allotments",
+              "to_hood": "Bridgegate"
+            },
+            "key": "lead-notebook-hidden-place",
+            "level": "known",
+            "route": {
+              "action": "go",
+              "here": false,
+              "late_night": false,
+              "neighborhood": 104,
+              "to": {
+                "kind_key": "streets",
+                "location": {
+                  "neighborhood": 104,
+                  "type": "street"
+                },
+                "name": "",
+                "neighborhood": 104,
+                "neighborhood_name": "Bridgegate"
+              }
+            },
+            "since": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "subject": {
+              "place": 476,
+              "type": "place"
+            },
+            "to": {
+              "kind_key": "streets",
+              "location": {
+                "neighborhood": 104,
+                "type": "street"
+              },
+              "name": "",
+              "neighborhood": 104,
+              "neighborhood_name": "Bridgegate"
+            }
+          },
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "place": 476,
+            "type": "place"
+          },
+          "title_key": "notebook-place"
+        }
+      ],
+      "key": "places"
     },
     {
       "entries": [
