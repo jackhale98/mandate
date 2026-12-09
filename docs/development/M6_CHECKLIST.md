@@ -82,7 +82,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 - **Content toward DEC-100's targets** (large, content pipeline): asks 17 (and 6 promises) of 40+; conversation lines 418 of about 800.
 
 **Town, structure and quality**
-- **G2 hidden places**, medium (`place_is_hidden` is a stub in `mandate-protocol/src/knowledge.rs`).
+- **G2 hidden places**, medium. **Done 2026-12-09** (`progress/2026-12-09-hidden-places.md`): four hidden kinds (back room, works yard, allotments, lookout), found by walking, being shown, tips, talk leads and arriving; left out of the views until known.
 - **Layout polish**, small to medium: two pavement cells on busy 45° streets; the town map's bake moved into the town worker (`web/src/hub/town.worker.ts`, `web/src/hub/render/townMapRenderer.ts`); per-district street fields.
 - **Character appearance as a registry**, with pronouns, medium (pixel-art P1; `web/src/components/portrait/look.ts` stands in).
 - **Detours** (one or two organisation posts, DEC-020 note), medium; not in IMPLEMENTATION_PLAN's waves, so possibly M7.
@@ -250,7 +250,7 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **L1:** the odds calibration gate. **Open:** no `calibration` command in `mandate-cli`.
 
 ## Town and places
-- **G2:** hidden places on the knowledge ledger. **Open:** `place_is_hidden` returns false for every place (`mandate-protocol/src/knowledge.rs`); `Subject::Place` exists.
+- **G2:** hidden places on the knowledge ledger. **Done 2026-12-09** (`progress/2026-12-09-hidden-places.md`; `crates/mandate-wasm/tests/hidden_places.rs`, `web/e2e/hidden-places.spec.ts`): `places.jsonc` `hidden` kinds, worldgen appends them, `place_is_hidden` reads the content and `place_listed` gates the views at `known`; the layout plans them from the start and draws them as ordinary buildings until found. Left: a glimpse in the plan (TOWN_GENERATION §11 "Visible hints"), the notebook's Places tab of places found, base storylines using `reveal_place`.
 - **Layout polish:** two-cell diagonal pavements, per-district street fields, and the map bake moved into the worker. **Open:** one pavement a side on 45° streets (`docs/design/research/TOWN_GENERATION.md`, "Not yet"); the town worker plans and packs art only (`web/src/hub/townJobs.ts`), the map bakes on the main thread.
 - **Rooms for PL1 places**, such as the factory, school and clinic, in later art rounds. **Done 2026-12-02** (`progress/2026-12-02-interiors-round10.md`; `web/e2e/interiors-round10.spec.ts`): the works, the clinic, the school, the business association. The hotel, the university and the higher tiers' chambers come by need.
 - **Character appearance as a registry** (pixel-art P1, DEC-098 §4). **Open:** the look is a stable pick from the person's key (`web/src/components/portrait/look.ts`); pronouns come with it (M6_ENGINE_CONTRACTS §5, question 16).

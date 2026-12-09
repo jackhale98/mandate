@@ -2,6 +2,7 @@
 import type { CommunityShareView } from "./CommunityShareView";
 import type { ConcernView } from "./ConcernView";
 import type { GeoIndexView } from "./GeoIndexView";
+import type { HiddenLotView } from "./HiddenLotView";
 import type { MuniEconomyView } from "./MuniEconomyView";
 import type { NeighborhoodView } from "./NeighborhoodView";
 import type { PlaceView } from "./PlaceView";
@@ -10,7 +11,15 @@ export type MunicipalityView = { id: number, name: string, region: string, class
 /**
  * Biome discriminant name in snake case, e.g. `temperate_forest`.
  */
-biome: string, resources: Array<GeoIndexView>, hazards: Array<GeoIndexView>, neighborhoods: Array<NeighborhoodView>, places: Array<PlaceView>, economy: MuniEconomyView | null, 
+biome: string, resources: Array<GeoIndexView>, hazards: Array<GeoIndexView>, neighborhoods: Array<NeighborhoodView>, 
+/**
+ * Its places, less the hidden ones the player has not found (G2).
+ */
+places: Array<PlaceView>, 
+/**
+ * Those hidden places, for the town layout only (`HiddenLotView`).
+ */
+hidden: Array<HiddenLotView>, economy: MuniEconomyView | null, 
 /**
  * Communities with adults here, in registry order (DEC-075). The base
  * game has one, which the UI does not show.

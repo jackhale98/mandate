@@ -54,7 +54,7 @@ notebook-policy-support = Who supports { $policy }
 notebook-bill-impact = What { $policy } would do
 notebook-proposal = A proposal
 notebook-situational = { $policy }
-notebook-place = { $place }
+notebook-place = { $place }, { $hood }
 notebook-layer = A map of { $town }
 notebook-secret = Gossip about someone
 

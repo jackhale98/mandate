@@ -65,6 +65,8 @@
       "union_hall": [
         { "subject": "people_at", "which": "here", "level": "known" },
         { "subject": "broker", "which": "here", "level": "heard" },
+        // The steward shows you the yard where the shifts meet (G2).
+        { "subject": "hidden_places", "which": "works_yard", "level": "known" },
       ],
       "business_association": [
         { "subject": "people_at", "which": "here", "level": "known" },
@@ -75,8 +77,23 @@
       "mine": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "port": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "market": [ { "subject": "hood_concerns", "which": "here", "level": "heard" } ],
-      "diner": [ { "subject": "hood_concerns", "which": "here", "level": "heard" } ],
-      "community_centre": [ { "subject": "hood_concerns", "which": "here", "level": "heard" } ],
+      // A nod at the door behind the counter: there is a back room somewhere
+      // (a tip: `heard`, with a lead to the streets where it is; G2).
+      "diner": [
+        { "subject": "hood_concerns", "which": "here", "level": "heard" },
+        { "subject": "hidden_places", "which": "back_room", "level": "heard" },
+      ],
+      "community_centre": [
+        { "subject": "hood_concerns", "which": "here", "level": "heard" },
+        { "subject": "hidden_places", "which": "allotments", "level": "heard" },
+      ],
+      // The sign to the path up the hill.
+      "park": [ { "subject": "hidden_places", "which": "lookout", "level": "heard" } ],
+      // Hidden places (G2): who is there, and who really runs things.
+      "back_room": [
+        { "subject": "people_at", "which": "here", "level": "known" },
+        { "subject": "broker", "which": "town", "level": "heard" },
+      ],
     },
     "fresh_days": 90,   // older readings are flagged stale (nothing is removed)
     "leads_cap": 24,    // leads kept at once, oldest dropped first

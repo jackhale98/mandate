@@ -244,7 +244,10 @@ pub struct MunicipalityView {
     pub resources: Vec<GeoIndexView>,
     pub hazards: Vec<GeoIndexView>,
     pub neighborhoods: Vec<NeighborhoodView>,
+    /// Its places, less the hidden ones the player has not found (G2).
     pub places: Vec<PlaceView>,
+    /// Those hidden places, for the town layout only (`HiddenLotView`).
+    pub hidden: Vec<crate::knowledge::HiddenLotView>,
     pub economy: Option<MuniEconomyView>,
     /// Communities with adults here, in registry order (DEC-075). The base
     /// game has one, which the UI does not show.
@@ -409,6 +412,7 @@ pub fn municipality_view(engine: &Engine, id: u32) -> Option<MunicipalityView> {
     let st = engine.state();
     let w = &st.world;
     let m = w.municipalities.get(id as usize)?;
+    let gate = crate::knowledge::Gate::of(engine);
     let g = &m.geo;
     let idx = |k: &str, v: f64| GeoIndexView {
         key: k.into(),
@@ -461,6 +465,7 @@ pub fn municipality_view(engine: &Engine, id: u32) -> Option<MunicipalityView> {
         places: m
             .places
             .iter()
+            .filter(|p| crate::knowledge::place_listed(&gate, st, **p))
             .map(|p| {
                 let pl = &w.places[p.index()];
                 PlaceView {
@@ -471,6 +476,7 @@ pub fn municipality_view(engine: &Engine, id: u32) -> Option<MunicipalityView> {
                 }
             })
             .collect(),
+        hidden: crate::knowledge::hidden_lots(&gate, MunicipalityId(id)),
         economy: st.economy.munis.get(id as usize).map(|e| {
             let t = st.finance.local.get(id as usize);
             let detailed = precise_figures(engine, id);

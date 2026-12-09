@@ -760,6 +760,13 @@
     { "id": "line.runs.fb.diner", "part": "substance", "topic": "topic.who_runs", "weight": 3,
       "key": "talk-runs-fb-diner", "fallback": true,
       "when": [ { "type": "occupation", "slot": "speaker", "occupations": ["occupation.diner_owner"] } ] },
+    // The owner points past the counter: the back room (a hidden place, G2;
+    // following the lead finds it).
+    { "id": "line.runs.fb.diner.back", "part": "substance", "topic": "topic.who_runs", "weight": 2,
+      "key": "talk-runs-fb-diner-back", "fallback": true,
+      "when": [ { "type": "occupation", "slot": "speaker", "occupations": ["occupation.diner_owner"] } ],
+      "lead": { "key": "lead-ask-back-room", "to": { "type": "place_kind", "kind": "back_room" },
+                "subject": { "type": "broker" }, "level": "heard" } },
     { "id": "line.runs.fb.politician", "part": "substance", "topic": "topic.who_runs", "weight": 3,
       "key": "talk-runs-fb-politician", "fallback": true,
       "when": [ { "type": "occupation", "slot": "speaker", "occupations": ["councillor", "mayor"] } ],

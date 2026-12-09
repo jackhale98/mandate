@@ -1,8 +1,12 @@
 //! Points of interest per municipality (DATA_MODEL §1). Every hub POI is a
 //! Place; organisations attach to them in later milestones.
 
-use mandate_core::SimRng;
-use mandate_sim::world::{GeoProfile, NeighborhoodKind, PlaceKind, SettlementClass};
+use mandate_content::{ContentBundle, HiddenPlaceDef};
+use mandate_core::rng::keyed;
+use mandate_core::{SimRng, Stream};
+use mandate_sim::world::{
+    GeoProfile, NeighborhoodKind, Place, PlaceId, PlaceKind, PlaceStatus, SettlementClass, World,
+};
 
 pub struct PlacePlan {
     pub kind: PlaceKind,
@@ -104,4 +108,64 @@ pub fn plan(rng: &mut SimRng, c: &Ctx<'_>) -> Vec<PlacePlan> {
 /// engine's rule, which a works opened on a new plot in a run reads too (I3).
 pub fn works_area(kind: PlaceKind) -> Option<NeighborhoodKind> {
     mandate_sim::economy::plants::works_area(kind)
+}
+
+/// A neighbourhood kind as content names it (`NEIGHBORHOOD_KINDS`).
+fn hood_key(k: NeighborhoodKind) -> &'static str {
+    match k {
+        NeighborhoodKind::Core => "core",
+        NeighborhoodKind::Inner => "inner",
+        NeighborhoodKind::Waterfront => "waterfront",
+        NeighborhoodKind::Industrial => "industrial",
+        NeighborhoodKind::Suburb => "suburb",
+        NeighborhoodKind::Rural => "rural",
+    }
+}
+
+/// Hidden places (DEC-090 D7, TOWN_GENERATION §11, M6 G2): for each town,
+/// each hidden kind of the place registry (registry order) stands in the
+/// first neighbourhood of its `hoods` the town has, when a keyed draw (by
+/// town and kind) falls under its `chance`. They are appended after every
+/// other place, the works' among them, so no place id moves; they have no
+/// proper name (talk and the views name them by kind).
+pub fn hidden(world: &mut World, content: &ContentBundle, seed: u64) {
+    let kinds: Vec<(u64, PlaceKind, &HiddenPlaceDef)> = content
+        .places
+        .iter()
+        .enumerate()
+        .filter_map(|(i, d)| Some((i as u64, PlaceKind::from_key(&d.key)?, d.hidden.as_ref()?)))
+        .collect();
+    for m in 0..world.municipalities.len() {
+        for (i, kind, h) in &kinds {
+            let mu = &world.municipalities[m];
+            let hood = h.hoods.iter().find_map(|want| {
+                mu.neighborhoods.iter().copied().find(|n| {
+                    world
+                        .neighborhoods
+                        .get(n.index())
+                        .is_some_and(|x| hood_key(x.kind) == want)
+                })
+            });
+            let Some(hood) = hood else { continue };
+            if h.chance < 1.0
+                && !keyed(seed, Stream::Worldgen, &[0x4849_4444, m as u64, *i]).chance(h.chance)
+            {
+                continue;
+            }
+            let Ok(raw) = u32::try_from(world.places.len()) else {
+                return;
+            };
+            let id = PlaceId(raw);
+            world.places.push(Place {
+                id,
+                kind: *kind,
+                municipality: mu.id,
+                neighborhood: hood,
+                name: String::new(),
+                status: PlaceStatus::Open,
+                opened: None,
+            });
+            world.municipalities[m].places.push(id);
+        }
+    }
 }

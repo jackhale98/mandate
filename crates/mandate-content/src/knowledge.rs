@@ -101,6 +101,11 @@ pub enum GrantSubject {
     /// The real need the place's service meets (`which`: `here`; visits
     /// only).
     Service,
+    /// Hidden places (DEC-090 D7, G2): being shown one, or a tip (`which`:
+    /// `here`, the hidden places of the place's neighbourhood; or a hidden
+    /// place kind, that kind's place in the town). Visits only; never in a
+    /// start, the local option or a primer (depth comes from exploring).
+    HiddenPlaces,
 }
 
 impl GrantSubject {
@@ -117,6 +122,7 @@ impl GrantSubject {
             GrantSubject::Sector => "sector",
             GrantSubject::Site => "site",
             GrantSubject::Service => "service",
+            GrantSubject::HiddenPlaces => "hidden_places",
         }
     }
 
@@ -126,7 +132,10 @@ impl GrantSubject {
             GrantSubject::HoodConcerns => &["home", "ward", "town", "here"],
             GrantSubject::Broker => &["town", "here"],
             GrantSubject::PeopleAt => &["town", "here"],
-            GrantSubject::Sector | GrantSubject::Site | GrantSubject::Service => &["here"],
+            GrantSubject::Sector
+            | GrantSubject::Site
+            | GrantSubject::Service
+            | GrantSubject::HiddenPlaces => &["here"],
             _ => &["town"],
         }
     }
@@ -320,10 +329,15 @@ fn check_grants(b: &ContentBundle, owner: &str, grants: &[GrantDef], u: Use, out
         let place_kind = g.subject == GrantSubject::PeopleAt
             && b.place_kind(&g.which).is_some()
             && !crate::types::PSEUDO_PLACES.contains(&g.which.as_str());
-        if !place_kind && !g.subject.selectors().contains(&g.which.as_str()) {
+        let hidden_kind = g.subject == GrantSubject::HiddenPlaces
+            && b.place_kind(&g.which).is_some_and(|k| k.hidden.is_some());
+        if !place_kind && !hidden_kind && !g.subject.selectors().contains(&g.which.as_str()) {
             let mut ok: Vec<&str> = g.subject.selectors().to_vec();
             if g.subject == GrantSubject::PeopleAt {
                 ok.push("<place kind>");
+            }
+            if g.subject == GrantSubject::HiddenPlaces {
+                ok.push("<hidden place kind>");
             }
             out.push(Issue::error(
                 owner,
@@ -340,6 +354,13 @@ fn check_grants(b: &ContentBundle, owner: &str, grants: &[GrantDef], u: Use, out
             out.push(Issue::error(
                 owner,
                 &format!("{what}: a primer is about the new zone's town, not the player's ward"),
+            ));
+        }
+        // DEC-090 D7: hidden places are found by exploring, never handed out.
+        if g.subject == GrantSubject::HiddenPlaces && u != Use::Visit {
+            out.push(Issue::error(
+                owner,
+                &format!("{what}: hidden places are shown on a visit, never given"),
             ));
         }
         // DEC-091: even a native doesn't know who really runs things.

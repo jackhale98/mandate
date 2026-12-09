@@ -198,6 +198,7 @@ ui-policies-known = Who supports what
 ui-local-knowledge = Start with local knowledge
 ui-local-knowledge-help = You grew up here: start knowing the town's people and worries, and who really runs things.
 lead-notebook-canvass = Canvass { $to_hood } to hear what worries people there.
+lead-notebook-hidden-place = { $place }: you have heard it is in { $hood }. Walk the streets of { $to_hood } to find it.
 lead-notebook-worries = Ask around at the { $to_kind }: people there talk about what worries the town.
 lead-notebook-rival = The party's internal polls would show what { $rival } is planning.
 lead-notebook-polls = The party's internal polls would show who supports { $policy }.

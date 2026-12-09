@@ -7,6 +7,7 @@ import type { TownStateView } from "../engine/protocol/TownStateView";
 import { dressStateOf, dressStats, dressedTown, planPlayerTown, townState } from "../hub/gameTown";
 import type { TownPlan } from "../hub/layoutV2/plan";
 import type { TownMap } from "../hub/townLayout";
+import { townInputFromView } from "../hub/townInput";
 import type { PlanSource } from "../hub/townPlanCache";
 import { useGame } from "../state/gameStore";
 
@@ -28,9 +29,13 @@ declare global {
 }
 const probe = (): PlanProbe => (window.__townPlan ??= { loads: [], dress: dressStats });
 
-/** The places the plan is made from (ids, kinds, names, neighbourhoods): not where the player is. */
+/**
+ * The places the plan is made from (ids, kinds, names, neighbourhoods): not where the player is.
+ * Hidden places count whether found or not (G2), so finding one keeps the plan.
+ */
 function placesKey(town: TownPlacesView): string {
-  return JSON.stringify(town.neighborhoods.map((h) => [h.id, h.kind, h.name, h.spots.map((s) => [s.location.location, s.location.kind_key, s.location.name])]));
+  const input = townInputFromView(town);
+  return JSON.stringify([town.neighborhoods.map((h) => [h.id, h.kind, h.name]), input.places.map((p) => [p.id, p.kind, p.name, p.neighborhood])]);
 }
 
 export function useTownLayout(town: TownPlacesView): TownLayout {
@@ -78,10 +83,13 @@ export function useTownLayout(town: TownPlacesView): TownLayout {
   // A new turn's state arrives a moment after the turn: keep the last one meanwhile (no loader flash).
   const ready = plan !== null && plan.key === planFor && state !== null;
   const home = town.home_neighborhood;
+  // Hidden places not found yet (G2): drawn as ordinary buildings until the engine lists them.
+  const hiddenKey = JSON.stringify(town.hidden.map((h) => [h.place, h.looks_like]));
   const map = useMemo(() => {
     if (!ready || !plan || !state) return null;
-    return dressedTown(plan.plan, dressStateOf(state.view, home));
-  }, [ready, plan, state, home]);
+    const hidden = (JSON.parse(hiddenKey) as [number, string][]).map(([place, looksLike]) => ({ place, looksLike }));
+    return dressedTown(plan.plan, dressStateOf(state.view, home, hidden));
+  }, [ready, plan, state, home, hiddenKey]);
 
   if (error) return { status: "error", message: error };
   if (!map || !plan) return { status: "loading" };

@@ -433,10 +433,20 @@ pub enum PlaceKind {
     /// A club's ground (STAGED_ARCS §8 item 10): never generated with a
     /// town; it opens during a run where a town gives its club a ground.
     Club,
+    /// Hidden places (DEC-090 D7, G2): generated after every other place,
+    /// drawn as ordinary buildings until the player finds them. A back room
+    /// behind a pub (the broker's haunt).
+    BackRoom,
+    /// The old works yard on the industrial edge: meetings away from the press.
+    WorksYard,
+    /// The allotments: an informal meeting spot, older voters' talk.
+    Allotments,
+    /// The lookout on the high ground over the town.
+    Lookout,
 }
 
 impl PlaceKind {
-    pub const ALL: [PlaceKind; 24] = [
+    pub const ALL: [PlaceKind; 28] = [
         PlaceKind::TownHall,
         PlaceKind::CouncilChamber,
         PlaceKind::Diner,
@@ -461,6 +471,10 @@ impl PlaceKind {
         PlaceKind::Parliament,
         PlaceKind::ExecutiveResidence,
         PlaceKind::Club,
+        PlaceKind::BackRoom,
+        PlaceKind::WorksYard,
+        PlaceKind::Allotments,
+        PlaceKind::Lookout,
     ];
 
     /// Snake-case key: the place-kind registry key (DEC-079) and Fluent suffix.
@@ -490,6 +504,10 @@ impl PlaceKind {
             PlaceKind::Parliament => "parliament",
             PlaceKind::ExecutiveResidence => "executive_residence",
             PlaceKind::Club => "club",
+            PlaceKind::BackRoom => "back_room",
+            PlaceKind::WorksYard => "works_yard",
+            PlaceKind::Allotments => "allotments",
+            PlaceKind::Lookout => "lookout",
         }
     }
 

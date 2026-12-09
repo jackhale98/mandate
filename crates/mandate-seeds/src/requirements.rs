@@ -260,7 +260,17 @@ pub const ALL: &[Requirement] = &[
         needs: "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor",
         holds: favour_called_on_a_bill_taken_up,
     },
+    Requirement {
+        name: "union_hall_shows_the_works_yard",
+        needs: "a small world whose home town has a union hall and a hidden works yard (G2: the hall's introduction shows the yard)",
+        holds: union_hall_shows_the_works_yard,
+    },
 ];
+
+fn union_hall_shows_the_works_yard(seed: u64) -> bool {
+    let e = small(seed);
+    place_in(&e, PlaceKind::UnionHall) && place_in(&e, PlaceKind::WorksYard)
+}
 
 // --- A favour called in (story gaps) ------------------------------------------------------
 

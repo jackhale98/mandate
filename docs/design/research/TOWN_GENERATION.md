@@ -456,6 +456,8 @@ The layout presents; the engine decides. Each link is marked by what it needs.
 
 ## 11. Hidden and optional places
 
+**Status (2026-12-09, M6 G2):** built for four kinds (back room, works yard, allotments, lookout) as `hidden` blocks in `places.jsonc`. As built: discovery state is the knowledge ledger's `place` subject at `known` (DEC-091), not a separate `known_places`; a tip leaves it `heard` with a notebook lead to the streets where it is; the views send unfound places only as layout lots (`HiddenLotView`), drawn as their `looks_like` building. Not built yet: the plan's glimpses, a `knows_place` condition, the other kinds below. See `docs/development/progress/2026-12-09-hidden-places.md`.
+
 **Kinds** (optional place kinds in `places.jsonc`; each town gets 1–4, chosen by its geography and history):
 
 | Kind | Typical site | What it gives |
