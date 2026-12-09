@@ -7573,6 +7573,110 @@
         },
         {
           "additionalProperties": false,
+          "description": "The event in focus (a sifting pattern's step) is of one of these\nkinds (its tag, `plant_closure`); with `detail`, its detail is one of\nthese (`sift::EVENT_KINDS` says what each kind's detail is: a race's\n`won`, `lost` or `npc`, an ask's outcome, a case's stage, a works'\nstage, a scandal's fact kind, a template). Only a sifting pattern\nhas an event in focus.",
+          "properties": {
+            "detail": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "kinds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "event",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "kinds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The event in focus names among its causes the player's act (`by:\nplayer`; one of `acts`, any if empty) or someone's own choice (`by:\nsomeone`; with `role`, the person bound to that role of the\npattern). `is: false`: it names no such cause.",
+          "properties": {
+            "acts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "by": {
+              "$ref": "#/$defs/EventAgent"
+            },
+            "is": {
+              "type": "boolean"
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "event_by",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "by"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The person in the slot is one of the tellers of a match of a\nsifting pattern (one of `patterns`; any with a `talk`, if empty)\nwhose last event is within the last `within_days` days: a story they\nwere part of (the latest such). Gives `$sift_key` (the pattern's\n`talk-sift-<name>`), `$sift_pattern` (its id), `$days` (since its\nlast event) and the match's facts: each bound role as `$<role>` (a\nperson's name, once the player has heard of them; a town's name) or\n`$<role>_key` (a bill's name key).",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "patterns": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "sifted",
+              "type": "string"
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "within_days"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "The old spelling of a `crisis` without a `kind`.",
           "properties": {
             "min_severity": {
@@ -10747,6 +10851,46 @@
             "any"
           ],
           "type": "object"
+        }
+      ]
+    },
+    "EventAgent": {
+      "description": "Whose doing an event is, for `event_by`.",
+      "oneOf": [
+        {
+          "const": "player",
+          "description": "The player's act (a root `Player`).",
+          "type": "string"
+        },
+        {
+          "const": "someone",
+          "description": "Someone's own choice (a root `Actor`).",
+          "type": "string"
+        }
+      ]
+    },
+    "EventFacet": {
+      "description": "What of an event a role is bound to.",
+      "oneOf": [
+        {
+          "const": "person",
+          "description": "The person the event is about (the politician a scandal, a case, a\nrumour or a race is about; a bill's sponsor; a broker's deal's\npolitician), else whoever chose it (`actor`).",
+          "type": "string"
+        },
+        {
+          "const": "actor",
+          "description": "Whoever chose it: the first `Actor` among its causes (the asker of\nan ask, a schemer), else the player when it names the player's act.",
+          "type": "string"
+        },
+        {
+          "const": "town",
+          "description": "The jurisdiction it happened in (its town, or the jurisdiction it\nnames).",
+          "type": "string"
+        },
+        {
+          "const": "bill",
+          "description": "The bill or law it is about.",
+          "type": "string"
         }
       ]
     },
@@ -21846,6 +21990,238 @@
       ],
       "type": "object"
     },
+    "SiftBeside": {
+      "additionalProperties": false,
+      "description": "An event beside the chain: not linked to it, after one of its steps,\nwithin a window, binding the same roles.",
+      "properties": {
+        "after": {
+          "description": "The step (0-based) it comes after; the chain's last when left out.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "bind": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EventFacet"
+          },
+          "type": "object"
+        },
+        "test": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "type": "array"
+        },
+        "within_days": {
+          "description": "Within this many days of that step's event.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "within_terms": {
+          "description": "Within this many terms of it: the term of the post the event names\n(a race's), else the longest term of the run's constitution.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "test"
+      ],
+      "type": "object"
+    },
+    "SiftLink": {
+      "description": "How an earlier event led to a later one (the spine's `Link`).",
+      "enum": [
+        "caused",
+        "continues",
+        "prompted",
+        "revealed",
+        "ended"
+      ],
+      "type": "string"
+    },
+    "SiftPatternDef": {
+      "additionalProperties": false,
+      "description": "A sifting pattern (`sift.jsonc`).",
+      "properties": {
+        "beside": {
+          "items": {
+            "$ref": "#/$defs/SiftBeside"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Content id, `sift.<name>`.",
+          "type": "string"
+        },
+        "press": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiftPress"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roles": {
+          "description": "The roles it binds (besides `player`).",
+          "items": {
+            "$ref": "#/$defs/SiftRole"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/SiftStep"
+          },
+          "type": "array"
+        },
+        "talk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiftTalk"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "SiftPress": {
+      "additionalProperties": false,
+      "description": "How the press tells a match (`headline-sift-<name>`, and the line\nunder it, `story-sift-<name>`, which selects on `$framing`).",
+      "properties": {
+        "about": {
+          "description": "The person role the story is about (its subject).",
+          "type": "string"
+        },
+        "score": {
+          "description": "Its newsworthiness to the town paper (against the coverage's\n`min_score`).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "about",
+        "score"
+      ],
+      "type": "object"
+    },
+    "SiftRole": {
+      "additionalProperties": false,
+      "description": "A role a pattern binds.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/SiftRoleKind"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "SiftRoleKind": {
+      "description": "What a role stands for.",
+      "oneOf": [
+        {
+          "const": "person",
+          "description": "Someone (a character).",
+          "type": "string"
+        },
+        {
+          "const": "town",
+          "description": "A town, a region or the nation (a jurisdiction).",
+          "type": "string"
+        },
+        {
+          "const": "bill",
+          "description": "A bill or a law.",
+          "type": "string"
+        }
+      ]
+    },
+    "SiftStep": {
+      "additionalProperties": false,
+      "description": "One step of the chain.",
+      "properties": {
+        "bind": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EventFacet"
+          },
+          "description": "Roles bound from the event: role id → facet. A role bound already\nmust be bound to the same thing.",
+          "type": "object"
+        },
+        "test": {
+          "description": "What must hold of the event (all of them): `event` and `event_by`\nconditions, or an `any` of them.",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "type": "array"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiftLink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last of those links is of this type. Unused on the first step."
+        },
+        "within": {
+          "default": 1,
+          "description": "At most this many links on from the step before (1: the next event\non the chain). Unused on the first step.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "test"
+      ],
+      "type": "object"
+    },
+    "SiftTalk": {
+      "additionalProperties": false,
+      "description": "Who may mention a match in talk (`talk-sift-<name>`): people bound to\nthese person roles, by the `sifted` condition of a line.",
+      "properties": {
+        "tellers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "tellers"
+      ],
+      "type": "object"
+    },
     "SiteFlag": {
       "description": "A yes-or-no fact about a town an industry's siting needs or likes.",
       "oneOf": [
@@ -26940,6 +27316,27 @@
         },
         "kind": {
           "const": "calendar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Story sifting (W3.4): patterns that find stories in the causal graph.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/SiftPatternDef"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "sift_patterns",
           "type": "string"
         }
       },

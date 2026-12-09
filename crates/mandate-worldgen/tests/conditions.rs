@@ -2232,6 +2232,91 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             seen.insert(k.into());
         }
     }
+    // --- Story sifting (W3.4): `event` and `event_by` read only the event a
+    // pattern has in focus, so they never hold of the world; `sifted` holds
+    // of someone bound as a teller in a recent match, not of anyone else.
+    {
+        use mandate_sim::events::EventKind as K;
+        use mandate_sim::spine::{Cause, Causes, Link, PlayerAct, Process};
+        let mut w6 = world();
+        let content = w6.e.content_arc();
+        let at = Jurisdiction::town(w6.town);
+        let held = |e: &Engine, s: &str, cast: &[CastEntry]| {
+            let st = e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let mut cx = Ctx::new(&v, Some(st), Some(at));
+            cx.cast = cast;
+            let mut a = Args::new();
+            (condition::holds(&cx, &parse(s), &mut a), a)
+        };
+        let as_who = |id: CharacterId| {
+            vec![CastEntry {
+                role: "who".into(),
+                actor: Actor::Person { id },
+            }]
+        };
+        let speaker = as_who(w6.speaker);
+        assert!(
+            !held(
+                &w6.e,
+                r#"{ "type": "event", "kinds": ["ask_offered"] }"#,
+                &[]
+            )
+            .0
+        );
+        assert!(!held(&w6.e, r#"{ "type": "event_by", "by": "player" }"#, &[]).0);
+        let sifted = r#"{ "type": "sifted", "slot": "who", "patterns": ["sift.word_kept"], "within_days": 180 }"#;
+        assert!(!held(&w6.e, sifted, &speaker).0, "no match yet");
+        let s = w6.speaker;
+        w6.e.setup(|st| {
+            let on = st.calendar.date;
+            let offered = st.events.record(
+                on,
+                K::AskOffered {
+                    ask: 90_001,
+                    template: "ask.vote".into(),
+                    big: false,
+                },
+                [Cause::Process(Process::Asks), Cause::Actor(s)],
+            );
+            let accepted = st.events.record(
+                on,
+                K::AskAccepted {
+                    ask: 90_001,
+                    template: "ask.vote".into(),
+                    big: false,
+                },
+                Causes::from(Cause::Player(PlayerAct::RespondAsk))
+                    .and_event(Some(offered), Link::Continues),
+            );
+            st.events.record(
+                on,
+                K::AskResolved {
+                    ask: 90_001,
+                    template: "ask.vote".into(),
+                    outcome: "kept".into(),
+                    public: false,
+                },
+                Causes::from(Cause::Process(Process::Asks)).and_event(Some(accepted), Link::Ended),
+            );
+        });
+        let (ok, a) = held(&w6.e, sifted, &speaker);
+        assert!(ok, "the asker tells a word kept");
+        assert_eq!(
+            a.get("sift_key").map(String::as_str),
+            Some("talk-sift-word-kept")
+        );
+        assert_eq!(a.get("days").map(String::as_str), Some("0"));
+        assert!(
+            !held(&w6.e, sifted, &as_who(w6.rival)).0,
+            "not someone else"
+        );
+        assert!(!held(&w6.e, sifted, &as_who(w6.me)).0, "not the player");
+        for k in ["event", "event_by", "sifted"] {
+            seen.insert(k.into());
+        }
+    }
     // Every variant was evaluated.
     let missing: Vec<String> = every_variant().difference(&seen).cloned().collect();
     assert!(missing.is_empty(), "not evaluated: {missing:?}");

@@ -158,6 +158,10 @@ pub enum ContentFile {
     Calendar {
         items: Vec<crate::calendar::CalendarEventDef>,
     },
+    /// Story sifting (W3.4): patterns that find stories in the causal graph.
+    SiftPatterns {
+        items: Vec<crate::sift::SiftPatternDef>,
+    },
     /// Upkeep made visible (DEC-114): the rules and the fault kinds.
     Faults {
         value: Box<crate::faults::UpkeepDef>,

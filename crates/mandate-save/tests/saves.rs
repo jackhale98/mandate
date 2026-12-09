@@ -253,7 +253,12 @@ fn state_shape_matches_format_version() {
     // written while empty), the arc templates' `scheme` and `move_key`; the
     // sample game's NPCs now log deeds and run the schemes. Migration:
     // `npc_deeds` (nothing to carry).
-    const EXPECTED: (u16, &str) = (53, "f68fc023ff4a2abd");
+    // v53 -> v55: v54 is held for a change on another branch
+    // (`held_for_merge`, a no-op here). Story sifting (W3.4): a story's
+    // source may be `sifted` (a content pattern and the events it matched);
+    // the sample game's press now runs sifted stories. Migration:
+    // `story_sifting` (nothing to carry).
+    const EXPECTED: (u16, &str) = (55, "f68fc023ff4a2abd");
     let c = content();
     let mut e = generate(
         &WorldConfig {

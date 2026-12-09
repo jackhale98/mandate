@@ -927,7 +927,10 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
         | C::Proposal { .. }
         | C::HoldsPost { .. }
         | C::Charges { .. }
-        | C::NpcDid { .. } => {}
+        | C::NpcDid { .. }
+        | C::Event { .. }
+        | C::EventBy { .. }
+        | C::Sifted { .. } => {}
         // The party's secrets there, hidden and out (the truth).
         C::PartySecret { .. } => {
             if let Some(at) = cx.at {

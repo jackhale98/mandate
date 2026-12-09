@@ -273,23 +273,23 @@ fn digests(
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "e9104fd1024df4f7", "6862b6c39a29605f"), // 2984 events
-    (2026, "mixed", 96, "89e0c3e1bd27aa00", "497415d110648d0b"), // 4724 events
-    (7, "idle", 96, "b0f796afd8079039", "7a0bee810151ac26"),    // 3011 events
-    (7, "corrupt", 96, "4304d13c8439c2ff", "8e36a720fcb24753"), // 4267 events
-    (31, "idle", 96, "825e3e6ffa900f71", "da3469dc3766bf8d"),   // 3291 events
+    (2026, "mixed", 96, "89e0c3e1bd27aa00", "b394bda610b8f27c"), // 4724 events
+    (7, "idle", 96, "b0f796afd8079039", "257d69208312f630"),    // 3011 events
+    (7, "corrupt", 96, "4304d13c8439c2ff", "acf50ccb5d89ca48"), // 4267 events
+    (31, "idle", 96, "825e3e6ffa900f71", "f501af080d36c71f"),   // 3291 events
     (
         31,
         "explorer_legislator",
         96,
         "9fb2d08618476468",
-        "50fffb338e2da2a9",
+        "84645bc24c5f7fc1",
     ), // 4708 events
     (
         2026,
         "mixed+prison",
         96,
         "63f6da400e100aeb",
-        "784ff995483a0eed",
+        "e80373c8c5ef6969",
     ), // 3703 events
     (
         2026,
@@ -371,23 +371,23 @@ fn the_spine_changes_no_outcome() {
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "1d216e7fd5c90f8a", "fbe9b3a08baca59c"), // 2727 events
-    (2026, "mixed", 96, "e917527377632462", "80dc4b03313943cf"), // 4336 events
-    (7, "idle", 96, "e06bed06a7fa9d4a", "958d779050be74a6"),    // 2728 events
-    (7, "corrupt", 96, "d4fd634d7d0c9799", "d8f1bd3fc45054e3"), // 4250 events
-    (31, "idle", 96, "6ecf2d28c4a68a28", "c1a6d35ad14e5e56"),   // 2932 events
+    (2026, "mixed", 96, "e917527377632462", "8a89b6fa0e7bf55d"), // 4336 events
+    (7, "idle", 96, "e06bed06a7fa9d4a", "b1fc72e9c20d7865"),    // 2728 events
+    (7, "corrupt", 96, "d4fd634d7d0c9799", "f5476a2c2c1b7da4"), // 4250 events
+    (31, "idle", 96, "6ecf2d28c4a68a28", "cf1e77e415c0cc17"),   // 2932 events
     (
         31,
         "explorer_legislator",
         96,
         "ce48df986be8a608",
-        "e0d2b730d42279e6",
+        "359231f9be3d3bce",
     ), // 4331 events
     (
         2026,
         "mixed+prison",
         96,
         "1134462236ff5bab",
-        "7aae2ee89ac41c98",
+        "ebce843600dafddf",
     ), // 3435 events
     (
         2026,

@@ -969,6 +969,59 @@ pub enum Condition {
         status: AskOutcomeKind,
         within_days: u32,
     },
+    // --- The event in focus (story sifting, W3.4; tier-generic) ---------------------
+    /// The event in focus (a sifting pattern's step) is of one of these
+    /// kinds (its tag, `plant_closure`); with `detail`, its detail is one of
+    /// these (`sift::EVENT_KINDS` says what each kind's detail is: a race's
+    /// `won`, `lost` or `npc`, an ask's outcome, a case's stage, a works'
+    /// stage, a scandal's fact kind, a template). Only a sifting pattern
+    /// has an event in focus.
+    Event {
+        kinds: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        detail: Vec<String>,
+    },
+    /// The event in focus names among its causes the player's act (`by:
+    /// player`; one of `acts`, any if empty) or someone's own choice (`by:
+    /// someone`; with `role`, the person bound to that role of the
+    /// pattern). `is: false`: it names no such cause.
+    EventBy {
+        by: EventAgent,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        acts: Vec<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        role: Option<String>,
+        #[serde(default = "yes", skip_serializing_if = "is_yes")]
+        is: bool,
+    },
+    // --- Stories that happened (story sifting, W3.4; tier-generic) ------------------
+    /// The person in the slot is one of the tellers of a match of a
+    /// sifting pattern (one of `patterns`; any with a `talk`, if empty)
+    /// whose last event is within the last `within_days` days: a story they
+    /// were part of (the latest such). Gives `$sift_key` (the pattern's
+    /// `talk-sift-<name>`), `$sift_pattern` (its id), `$days` (since its
+    /// last event) and the match's facts: each bound role as `$<role>` (a
+    /// person's name, once the player has heard of them; a town's name) or
+    /// `$<role>_key` (a bill's name key).
+    Sifted {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        patterns: Vec<ContentKey>,
+        within_days: u32,
+    },
+}
+
+/// Whose doing an event is, for `event_by`.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum EventAgent {
+    /// The player's act (a root `Player`).
+    Player,
+    /// Someone's own choice (a root `Actor`).
+    Someone,
 }
 
 /// A kind of the player's deed (the deed log, ENGAGEMENT §3.6), as
@@ -1379,6 +1432,8 @@ pub struct Needs {
     /// It reads an arc run (its marks, heat, days, or what a role of it is
     /// cast to): only inside an arc.
     pub arc: bool,
+    /// It reads the event in focus (a sifting pattern's step).
+    pub event: bool,
 }
 
 impl Condition {
@@ -1475,6 +1530,9 @@ impl Condition {
             C::Charges { .. } => "charges",
             C::Proposal { .. } => "proposal",
             C::NpcDid { .. } => "npc_did",
+            C::Event { .. } => "event",
+            C::EventBy { .. } => "event_by",
+            C::Sifted { .. } => "sifted",
             C::Any { .. } => "any",
         }
     }
@@ -1585,9 +1643,14 @@ impl Condition {
                     DeedScope::Here => n.here = true,
                 }
             }
-            C::AskOutcome { .. } => {
+            C::AskOutcome { .. } | C::Sifted { .. } => {
                 n.slot = true;
                 n.state = true;
+            }
+            C::Event { .. } => n.event = true,
+            C::EventBy { role, .. } => {
+                n.event = true;
+                n.slot = role.is_some();
             }
             C::Present { .. } | C::Shedding { .. } => {
                 n.state = true;
@@ -1690,7 +1753,8 @@ impl Condition {
             | C::Union { slot, .. }
             | C::Heatwave { slot, .. }
             | C::PartySecret { slot, .. } => slot.iter().map(|s| s.as_str()).collect(),
-            C::WorksOpened { slot } => vec![slot.as_str()],
+            C::WorksOpened { slot } | C::Sifted { slot, .. } => vec![slot.as_str()],
+            C::EventBy { role, .. } => role.iter().map(|s| s.as_str()).collect(),
             C::NpcDid { slot, with, .. } => {
                 slot.iter().chain(with.iter()).map(|s| s.as_str()).collect()
             }
@@ -1735,6 +1799,8 @@ impl Condition {
                 _ => set(&["deed_key", "days", "count"]),
             },
             C::AskOutcome { .. } => set(&["ask_key", "ask_template", "days"]),
+            // The match's facts are the pattern's own roles.
+            C::Sifted { .. } => None,
             C::Favour { .. } => set(&["n"]),
             C::BillCosts { .. } => set(&["law_key", "bind"]),
             C::IsBroker { is: true, .. } => set(&["broker", "broker_place", "stake_key"]),
@@ -1892,6 +1958,9 @@ pub enum ConditionUse {
     /// Whether a town holds a calendar event (DEC-114): its situation, on
     /// the whole state.
     Calendar,
+    /// A sifting pattern's step or an event beside its chain (W3.4): the
+    /// event in focus, and the pattern's roles.
+    Sift,
 }
 
 /// Which slots a use binds.
@@ -1921,10 +1990,13 @@ pub struct Provides {
     pub decides: bool,
     /// An arc run is bound: its marks, heat and days, and its roles.
     pub arc: bool,
+    /// An event is in focus (a sifting pattern): only what reads it is
+    /// allowed, so a match is a function of the log.
+    pub event: bool,
 }
 
 impl ConditionUse {
-    pub const ALL: [ConditionUse; 18] = [
+    pub const ALL: [ConditionUse; 19] = [
         ConditionUse::DilemmaTrigger,
         ConditionUse::GoalCondition,
         ConditionUse::SceneVariant,
@@ -1943,6 +2015,7 @@ impl ConditionUse {
         ConditionUse::ArcFacts,
         ConditionUse::ArcReply,
         ConditionUse::Calendar,
+        ConditionUse::Sift,
     ];
 
     /// How content and messages name it.
@@ -1966,6 +2039,7 @@ impl ConditionUse {
             ConditionUse::ArcFacts => "an arc's facts",
             ConditionUse::ArcReply => "a reply to an arc's choice",
             ConditionUse::Calendar => "a calendar event's requirements",
+            ConditionUse::Sift => "a sifting pattern",
         }
     }
 
@@ -1977,6 +2051,7 @@ impl ConditionUse {
             here,
             decides,
             arc: false,
+            event: false,
         };
         let arc = |slots, state, here| Provides {
             slots,
@@ -1984,6 +2059,7 @@ impl ConditionUse {
             here,
             decides: true,
             arc: true,
+            event: false,
         };
         match self {
             // Inside the simulation's systems: the scheduler's reads only.
@@ -2000,6 +2076,15 @@ impl ConditionUse {
             U::ArcEdge | U::ArcGate | U::ArcFacts => arc(Slots::Cast, false, false),
             // In a conversation (the whole state, its place).
             U::ArcReply => arc(Slots::Talk, true, true),
+            // The pattern's roles are its slots; nothing but the event.
+            U::Sift => Provides {
+                slots: Slots::Cast,
+                state: false,
+                here: false,
+                decides: true,
+                arc: false,
+                event: true,
+            },
         }
     }
 
@@ -2010,6 +2095,17 @@ impl ConditionUse {
         let p = self.provides();
         let what = self.label();
         let t = c.key();
+        if p.event && !n.event && !matches!(c, Condition::Any { .. }) {
+            return Some(format!(
+                "a `{t}` condition in {what}: a pattern reads what happened (`event`, \
+                 `event_by`), never the world as it is now"
+            ));
+        }
+        if n.event && !p.event {
+            return Some(format!(
+                "`{t}` reads the event in focus; only a sifting pattern has one, and {what} has none"
+            ));
+        }
         if n.ledger && p.decides {
             return Some(format!(
                 "a `{t}` condition in {what}: what the player knows frames what they are \
@@ -2803,6 +2899,76 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         C::NpcDid { within_days, .. } => {
             if !(1..=3650).contains(within_days) {
                 err(issues, "npc_did: within_days must be 1–3650".into());
+            }
+        }
+        C::Event { kinds, detail } => {
+            use crate::sift::{Detail, event_kind};
+            if kinds.is_empty() {
+                err(issues, "an `event` condition needs kinds".into());
+            }
+            for k in kinds {
+                match event_kind(k) {
+                    None => err(issues, format!("event: unknown event kind `{k}`")),
+                    Some(Detail::None) if !detail.is_empty() => {
+                        err(issues, format!("event: a `{k}` has no detail to test"))
+                    }
+                    Some(Detail::Words(ws)) => {
+                        for d in detail {
+                            if !ws.contains(&d.as_str()) {
+                                err(
+                                    issues,
+                                    format!(
+                                        "event: `{d}` is no detail of a `{k}` (one of {})",
+                                        ws.join(", ")
+                                    ),
+                                );
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        C::EventBy { by, acts, role, .. } => match by {
+            EventAgent::Player => {
+                if role.is_some() {
+                    err(
+                        issues,
+                        "event_by: `role` is for `by: someone` (the player is `player`)".into(),
+                    );
+                }
+                for a in acts {
+                    if !crate::sift::PLAYER_ACTS.contains(&a.as_str()) {
+                        err(issues, format!("event_by: unknown player act `{a}`"));
+                    }
+                }
+            }
+            EventAgent::Someone => {
+                if !acts.is_empty() {
+                    err(
+                        issues,
+                        "event_by: `acts` are the player's (`by: player`)".into(),
+                    );
+                }
+            }
+        },
+        C::Sifted {
+            patterns,
+            within_days,
+            ..
+        } => {
+            if !(1..=3650).contains(within_days) {
+                err(issues, "sifted: within_days must be 1–3650".into());
+            }
+            for p in patterns {
+                match b.sift_pattern(p) {
+                    None => err(issues, format!("sifted: unknown sifting pattern `{p}`")),
+                    Some(x) if x.talk.is_none() => err(
+                        issues,
+                        format!("sifted: `{p}` has no `talk`: nobody tells it"),
+                    ),
+                    Some(_) => {}
+                }
             }
         }
         C::Proposal { family } => {

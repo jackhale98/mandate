@@ -136,6 +136,9 @@ pub struct ContentBundle {
     /// The town calendar (DEC-114), in load order.
     #[serde(default)]
     pub calendar: Vec<crate::calendar::CalendarEventDef>,
+    /// Story sifting patterns (W3.4), in load order.
+    #[serde(default)]
+    pub sift_patterns: Vec<crate::sift::SiftPatternDef>,
     /// Upkeep and its fault kinds (DEC-114); empty without a `faults` file.
     #[serde(default)]
     pub upkeep: crate::faults::UpkeepDef,
@@ -498,6 +501,7 @@ fn assemble(
     let mut interiors: Vec<crate::interiors::InteriorRecipe> = Vec::new();
     let mut routines: Vec<crate::routines::RoutineDef> = Vec::new();
     let mut calendar: Vec<crate::calendar::CalendarEventDef> = Vec::new();
+    let mut sift_patterns: Vec<crate::sift::SiftPatternDef> = Vec::new();
     let mut upkeep: Option<(crate::faults::UpkeepDef, String)> = None;
     let mut talk_topics: Vec<crate::conversation::TopicDef> = Vec::new();
     let mut talk_lines: Vec<crate::conversation::TalkLineDef> = Vec::new();
@@ -868,6 +872,13 @@ fn assemble(
                     }
                 }
             }
+            ContentFile::SiftPatterns { items } => {
+                for x in items {
+                    if claim(&x.id, &mut issues) {
+                        sift_patterns.push(x);
+                    }
+                }
+            }
             ContentFile::TalkTopics { items } => {
                 for x in items {
                     if claim(&x.id, &mut issues) {
@@ -1178,6 +1189,7 @@ fn assemble(
         interiors,
         routines,
         calendar,
+        sift_patterns,
         upkeep: upkeep.map(|(v, _)| v).unwrap_or_default(),
         talk_topics,
         talk_lines,

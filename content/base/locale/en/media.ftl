@@ -272,6 +272,46 @@ story-work-repair = { $framing ->
         [hostile] The repair of { $fault } in { $hood } is done. The paper asks which job waited so that { $name }'s could go first.
        *[straight] { $name } had { $fault } in { $hood } moved up the repair queue. It is mended now.
     }
+# Stories that happened (story sifting, W3.4; `content/base/sift.jsonc`):
+# the paper looks back over a chain of events once it is complete.
+# Arguments: `name` (whom it is about), `town`, the pattern's roles (`bill`,
+# `fallen`) and `framing` (the paper's slant, as for a statement).
+headline-sift-favour-repaid = Asked for help after the closure, { $name } came through
+story-sift-favour-repaid = { $framing ->
+        [sympathetic] When the works in { $town } shut, people went to { $name } for help. { $name } gave a word and kept it.
+        [hostile] { $name } was asked for help when the works in { $town } shut, and did what was asked. The paper says one favour does not bring the jobs back.
+       *[straight] After the works in { $town } shut, { $name } was asked for help, promised it, and delivered.
+    }
+headline-sift-bribe-ended-career = From a bribe to a sentence: how { $name }'s career ended
+story-sift-bribe-ended-career = { $framing ->
+        [sympathetic] It began with money that changed hands, then a story, then a case. The court convicted { $name }, and the sentence ended the career.
+        [hostile] The money came out, prosecutors followed it, and the court convicted { $name }. The career is over, and the paper says it is no loss.
+       *[straight] A bribe came to light, a case followed, and the court convicted { $name }. The sentence ended the career.
+    }
+headline-sift-promise-reelected = { $name } kept a promise, and { $town } returned the favour
+story-sift-promise-reelected = { $framing ->
+        [sympathetic] { $name } promised, delivered, and won the vote in { $town }. The paper says voters were paying attention.
+        [hostile] { $name } kept one promise and won in { $town }. The paper asks whether one kept word is a record.
+       *[straight] { $name } kept a promise made to a resident and then won the race in { $town }.
+    }
+headline-sift-closure-cost-seat = The closure that cost { $name } the seat in { $town }
+story-sift-closure-cost-seat = { $framing ->
+        [sympathetic] The works in { $town } closed, and the voters made { $name } pay for what nobody could stop.
+        [hostile] The works in { $town } closed on { $name }'s watch, and at the next count the voters said so.
+       *[straight] A works in { $town } closed, and at the next race { $name } lost the seat.
+    }
+headline-sift-law-works-opened = { $name }'s law opens its doors: { $bill } built in { $town }
+story-sift-law-works-opened = { $framing ->
+        [sympathetic] { $name } brought in { $bill }. It became law, the money came, and the works in { $town } is open.
+        [hostile] { $name }'s { $bill } is finally built in { $town }. The paper is still counting what it cost.
+       *[straight] { $name } brought in { $bill }; it passed, and the works it paid for in { $town } has opened.
+    }
+headline-sift-fall-from-grace = The fall of { $name }: from the first story to a conviction
+story-sift-fall-from-grace = { $framing ->
+        [sympathetic] A story broke, prosecutors took it up, and the court convicted { $name }. The paper says the case was thinner than it looked.
+        [hostile] A story broke, prosecutors took it up, and the court convicted { $name }. The paper says it saw it coming.
+       *[straight] A story broke, prosecutors took it up, and the court convicted { $name }.
+    }
 sentence-fine = a fine
 sentence-removed = removal from office
 sentence-prison = prison
