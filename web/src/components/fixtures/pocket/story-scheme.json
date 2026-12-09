@@ -54,7 +54,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3657,
+      "event": 3796,
       "id": 56,
       "text_key": "event-polls-published"
     },
@@ -68,7 +68,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3659,
+      "event": 3798,
       "id": 54,
       "text_key": "event-decision-defaulted"
     },
@@ -82,7 +82,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3649,
+      "event": 3788,
       "id": 51,
       "text_key": "event-polls-published"
     },
@@ -96,7 +96,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3646,
+      "event": 3785,
       "id": 50,
       "text_key": "event-development-rival"
     },
@@ -110,7 +110,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3622,
+      "event": 3761,
       "id": 44,
       "text_key": "event-polls-published"
     },
@@ -124,7 +124,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3634,
+      "event": 3773,
       "id": 43,
       "text_key": "event-decision-opened"
     },
@@ -140,7 +140,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3620,
+      "event": 3759,
       "id": 35,
       "text_key": "event-broker-dealt-favour"
     },
@@ -156,7 +156,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3586,
+      "event": 3725,
       "id": 22,
       "text_key": "event-campaign-opened"
     },
@@ -170,7 +170,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3609,
+      "event": 3748,
       "id": 21,
       "text_key": "event-chapter-began"
     },
@@ -185,7 +185,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3543,
+      "event": 3682,
       "id": 18,
       "text_key": "event-policy-introduced"
     },
@@ -199,7 +199,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3542,
+      "event": 3681,
       "id": 17,
       "text_key": "event-decision-defaulted"
     },
@@ -213,7 +213,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3522,
+      "event": 3654,
       "id": 16,
       "text_key": "event-decision-defaulted"
     },
@@ -227,7 +227,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3519,
+      "event": 3651,
       "id": 15,
       "text_key": "event-decision-opened"
     },
@@ -241,7 +241,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3512,
+      "event": 3644,
       "id": 13,
       "text_key": "event-decision-opened"
     },
@@ -255,7 +255,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3500,
+      "event": 3632,
       "id": 12,
       "text_key": "event-decision-defaulted"
     },
@@ -269,7 +269,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3484,
+      "event": 3616,
       "id": 11,
       "text_key": "event-decision-opened"
     },
@@ -283,7 +283,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3476,
+      "event": 3608,
       "id": 9,
       "text_key": "event-decision-defaulted"
     },
@@ -297,7 +297,7 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3453,
+      "event": 3585,
       "id": 8,
       "text_key": "event-decision-defaulted"
     },
@@ -311,7 +311,7 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3450,
+      "event": 3582,
       "id": 7,
       "text_key": "event-decision-opened"
     },
@@ -325,7 +325,7 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3448,
+      "event": 3580,
       "id": 6,
       "text_key": "event-decision-opened"
     },
@@ -339,7 +339,7 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3395,
+      "event": 3527,
       "id": 4,
       "text_key": "event-decision-defaulted"
     },
@@ -353,7 +353,7 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3394,
+      "event": 3526,
       "id": 3,
       "text_key": "event-decision-defaulted"
     },
@@ -367,7 +367,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3365,
+      "event": 3497,
       "id": 2,
       "text_key": "event-decision-opened"
     },
@@ -381,7 +381,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3363,
+      "event": 3495,
       "id": 1,
       "text_key": "event-decision-opened"
     },
@@ -395,7 +395,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3306,
+      "event": 3435,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -410,7 +410,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3659,
+        "event": 3798,
         "key": "dilemma-steer-contract-leave-after",
         "label_key": "dilemma-steer-contract-leave",
         "lines": [
@@ -579,6 +579,7 @@
       },
       "situation_key": "dilemma-steer-contract-situation",
       "status": "defaulted",
+      "storyline_args": {},
       "storyline_key": null,
       "template": "dilemma.steer_contract",
       "title_key": "dilemma-steer-contract"
@@ -592,7 +593,7 @@
           "month": 8,
           "year": 2020
         },
-        "event": 3542,
+        "event": 3681,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
@@ -791,7 +792,18 @@
         },
         {
           "args": {
-            "title_key": "arc-budget"
+            "chamber_key": "talk-body-council",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Maud Pryce",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_role_key": "role-mayor",
+            "title_key": "arc-budget",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -817,6 +829,19 @@
       },
       "situation_key": "dilemma-budget-row-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Halobridge",
+        "hood": "Abbey Green",
+        "member": "Maud Pryce",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_role_key": "role-mayor",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-budget",
       "template": "dilemma.budget_row",
       "title_key": "dilemma-budget-row"
@@ -830,7 +855,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3522,
+        "event": 3654,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -1006,7 +1031,18 @@
         },
         {
           "args": {
-            "title_key": "arc-budget"
+            "chamber_key": "talk-body-council",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Maud Pryce",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_role_key": "role-mayor",
+            "title_key": "arc-budget",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1032,6 +1068,19 @@
       },
       "situation_key": "dilemma-budget-line-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Halobridge",
+        "hood": "Abbey Green",
+        "member": "Maud Pryce",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_role_key": "role-mayor",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-budget",
       "template": "dilemma.budget_line",
       "title_key": "dilemma-budget-line"
@@ -1045,7 +1094,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3500,
+        "event": 3632,
         "key": "dilemma-donor-offer-lapse-after",
         "label_key": "dilemma-donor-offer-lapse",
         "lines": [
@@ -1245,6 +1294,7 @@
       },
       "situation_key": "dilemma-donor-offer-situation",
       "status": "defaulted",
+      "storyline_args": {},
       "storyline_key": null,
       "template": "dilemma.donor_offer",
       "title_key": "dilemma-donor-offer"
@@ -1258,7 +1308,7 @@
           "month": 6,
           "year": 2020
         },
-        "event": 3476,
+        "event": 3608,
         "key": "dilemma-strike-offer-lapse-after",
         "label_key": "dilemma-strike-offer-lapse",
         "lines": [
@@ -1471,7 +1521,22 @@
         },
         {
           "args": {
-            "title_key": "arc-strike"
+            "chamber_key": "talk-body-council",
+            "hall": "Abbey Green",
+            "hood": "Wharfvale",
+            "manager": "Pavel Dacewell",
+            "manager_role_key": "occupation-plant_manager",
+            "office_key": "talk-office-mayor",
+            "official": "Nadia Gallowaywood",
+            "official_cast": "yes",
+            "official_role_key": "role-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "steward": "Bram Garrow",
+            "steward_role_key": "occupation-shop_steward",
+            "title_key": "arc-strike",
+            "town": "Halobridge",
+            "works": "Wharfvale"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1493,6 +1558,23 @@
       },
       "situation_key": "dilemma-strike-offer-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hall": "Abbey Green",
+        "hood": "Wharfvale",
+        "manager": "Pavel Dacewell",
+        "manager_role_key": "occupation-plant_manager",
+        "office_key": "talk-office-mayor",
+        "official": "Nadia Gallowaywood",
+        "official_cast": "yes",
+        "official_role_key": "role-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "steward": "Bram Garrow",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge",
+        "works": "Wharfvale"
+      },
       "storyline_key": "arc-strike",
       "template": "dilemma.strike_offer",
       "title_key": "dilemma-strike-offer"
@@ -1506,7 +1588,7 @@
           "month": 5,
           "year": 2020
         },
-        "event": 3453,
+        "event": 3585,
         "key": "dilemma-water-inspection-lapse-after",
         "label_key": "dilemma-water-inspection-lapse",
         "lines": [
@@ -1723,7 +1805,21 @@
         },
         {
           "args": {
-            "title_key": "arc-water"
+            "chamber_key": "talk-body-council",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
+            "hood": "Abbey Green",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "site": "Abbey Green",
+            "steward": "Alba Hartfield",
+            "steward_cast": "yes",
+            "steward_role_key": "occupation-shop_steward",
+            "title_key": "arc-water",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1749,6 +1845,22 @@
       },
       "situation_key": "dilemma-water-inspection-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "doctor": "Basil Teagueer",
+        "doctor_role_key": "occupation-nurse",
+        "hood": "Abbey Green",
+        "manager": "Anders Nashwell",
+        "manager_role_key": "occupation-plant_manager",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "site": "Abbey Green",
+        "steward": "Alba Hartfield",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-water",
       "template": "dilemma.water_inspection",
       "title_key": "dilemma-water-inspection"
@@ -1762,7 +1874,7 @@
           "month": 3,
           "year": 2020
         },
-        "event": 3395,
+        "event": 3527,
         "key": "dilemma-institution-vote-let-go-after",
         "label_key": "dilemma-institution-vote-let-go",
         "lines": [
@@ -1941,7 +2053,22 @@
         },
         {
           "args": {
-            "title_key": "arc-institution"
+            "chamber_key": "talk-body-council",
+            "hood": "Bridgegate",
+            "member": "Nils Teagueer",
+            "member_cast": "yes",
+            "member_role_key": "role-councillor",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Nadia Gallowaywood",
+            "proposer_cast": "yes",
+            "proposer_role_key": "role-mayor",
+            "regular": "Maeve Kemp",
+            "regular_role_key": "occupation-retiree",
+            "site": "Bridgegate",
+            "title_key": "arc-institution",
+            "town": "Halobridge"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1967,6 +2094,23 @@
       },
       "situation_key": "dilemma-institution-vote-situation",
       "status": "defaulted",
+      "storyline_args": {
+        "chamber_key": "talk-body-council",
+        "hood": "Bridgegate",
+        "member": "Nils Teagueer",
+        "member_cast": "yes",
+        "member_role_key": "role-councillor",
+        "office_key": "talk-office-mayor",
+        "place": "Halobridge",
+        "player": "Oona Harrow",
+        "proposer": "Nadia Gallowaywood",
+        "proposer_cast": "yes",
+        "proposer_role_key": "role-mayor",
+        "regular": "Maeve Kemp",
+        "regular_role_key": "occupation-retiree",
+        "site": "Bridgegate",
+        "town": "Halobridge"
+      },
       "storyline_key": "arc-institution",
       "template": "dilemma.institution_vote",
       "title_key": "dilemma-institution-vote"
@@ -1980,7 +2124,7 @@
           "month": 3,
           "year": 2020
         },
-        "event": 3394,
+        "event": 3526,
         "key": "dilemma-building-protest-ignore-after",
         "label_key": "dilemma-building-protest-ignore",
         "lines": [
@@ -2220,6 +2364,7 @@
       },
       "situation_key": "dilemma-building-protest-situation",
       "status": "defaulted",
+      "storyline_args": {},
       "storyline_key": null,
       "template": "dilemma.building_protest",
       "title_key": "dilemma-building-protest"
@@ -2315,8 +2460,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3671,
-          "id": 3671,
+          "event": 3810,
+          "id": 3810,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -2390,8 +2535,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3631,
-          "id": 3631,
+          "event": 3770,
+          "id": 3770,
           "text_key": "arc-rival-shadow"
         },
         {
@@ -2428,8 +2573,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3642,
-          "id": 3642,
+          "event": 3781,
+          "id": 3781,
           "text_key": "arc-rival-offer"
         },
         {
@@ -2466,8 +2611,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3643,
-          "id": 3643,
+          "event": 3782,
+          "id": 3782,
           "text_key": "arc-rival-lead-up"
         },
         {
@@ -2506,8 +2651,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3644,
-          "id": 3644,
+          "event": 3783,
+          "id": 3783,
           "text_key": "arc-rival-showdown"
         }
       ],
@@ -2571,8 +2716,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3492,
-          "id": 3492,
+          "event": 3624,
+          "id": 3624,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -2605,8 +2750,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3508,
-          "id": 3508,
+          "event": 3640,
+          "id": 3640,
           "text_key": "arc-budget-line"
         },
         {
@@ -2639,8 +2784,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3518,
-          "id": 3518,
+          "event": 3650,
+          "id": 3650,
           "text_key": "arc-budget-turn-line"
         },
         {
@@ -2673,8 +2818,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3558,
-          "id": 3558,
+          "event": 3697,
+          "id": 3697,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2750,8 +2895,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3422,
-          "id": 3422,
+          "event": 3554,
+          "id": 3554,
           "text_key": "arc-water-colour"
         },
         {
@@ -2790,8 +2935,8 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3447,
-          "id": 3447,
+          "event": 3579,
+          "id": 3579,
           "text_key": "arc-water-report"
         },
         {
@@ -2830,8 +2975,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3482,
-          "id": 3482,
+          "event": 3614,
+          "id": 3614,
           "text_key": "arc-water-exposed"
         }
       ],
@@ -2911,8 +3056,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3401,
-          "id": 3401,
+          "event": 3533,
+          "id": 3533,
           "text_key": "arc-strike-claim"
         },
         {
@@ -2953,8 +3098,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3427,
-          "id": 3427,
+          "event": 3559,
+          "id": 3559,
           "text_key": "arc-strike-walkout"
         },
         {
@@ -2995,8 +3140,8 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3449,
-          "id": 3449,
+          "event": 3581,
+          "id": 3581,
           "text_key": "arc-strike-table"
         },
         {
@@ -3037,8 +3182,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3480,
-          "id": 3480,
+          "event": 3612,
+          "id": 3612,
           "text_key": "arc-strike-won"
         }
       ],
@@ -3106,8 +3251,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3420,
-          "id": 3420,
+          "event": 3552,
+          "id": 3552,
           "text_key": "arc-plant-scare"
         }
       ],
@@ -3187,8 +3332,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3302,
-          "id": 3302,
+          "event": 3431,
+          "id": 3431,
           "text_key": "arc-institution-list"
         },
         {
@@ -3229,8 +3374,8 @@
             "month": 2,
             "year": 2020
           },
-          "event": 3364,
-          "id": 3364,
+          "event": 3496,
+          "id": 3496,
           "text_key": "arc-institution-vote"
         },
         {
@@ -3271,8 +3416,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3398,
-          "id": 3398,
+          "event": 3530,
+          "id": 3530,
           "text_key": "arc-institution-closed"
         }
       ],

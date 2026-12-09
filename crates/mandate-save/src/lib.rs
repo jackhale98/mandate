@@ -105,7 +105,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v54: story sifting (W3.4): a story's source may be `sifted`
 /// (`StorySource::Sifted`: a content pattern and the events it matched),
 /// which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 54;
+/// v55: held for the industries builder (a no-op step until it merges).
+/// v56: vote on impact, tasks 4 and 8 (DEC-111 §4): a bill's `claims`
+/// (absent until tabled), the event `claim_scored` and the knowledge
+/// subject `bill_impact`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 56;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -476,6 +480,13 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Story sifting (W3.4): a story's source may be `sifted`; an older
         // save has none (the step names no version).
         (53, story_sifting),
+        // Held for the industries builder's v55 (swapped at merge): a no-op.
+        (54, held_for_merge),
+        // Vote on impact, tasks 4 and 8: claims, the event `claim_scored`
+        // and the subject `bill_impact` are new and optional; an older save
+        // has none (a bill before a body is claimed at the next week's
+        // stages). The step names no version.
+        (55, impact_claims),
     ];
     let mut value = value;
     let mut v = from;
@@ -1430,6 +1441,14 @@ fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
 /// before. Matches are derived from the event log and never saved; the
 /// press's cursor is its existing `last_event`.
 fn story_sifting(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+fn held_for_merge(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+fn impact_claims(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

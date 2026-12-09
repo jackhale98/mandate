@@ -257,7 +257,12 @@ fn state_shape_matches_format_version() {
     // (a content pattern and the events it matched); the sample game's
     // press now runs sifted stories. Migration: `story_sifting` (nothing to
     // carry).
-    const EXPECTED: (u16, &str) = (54, "eaeeabcfea2d7108");
+    // v54 -> v55: held for the industries builder (a no-op step until its
+    // merge). v55 -> v56: vote on impact, tasks 4 and 8 (DEC-111 §4). A
+    // bill gained `claims` (absent until tabled), the log the event
+    // `claim_scored`, the ledger the subject `bill_impact`. Migration:
+    // `impact_claims` (nothing to carry).
+    const EXPECTED: (u16, &str) = (56, "7212bf9e4cbb3ffd");
     let c = content();
     let mut e = generate(
         &WorldConfig {

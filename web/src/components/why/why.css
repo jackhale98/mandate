@@ -58,3 +58,10 @@
 .why-root-player .why-mark { color: var(--accent); }
 .why-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0 0 14px; margin-left: 13px; border-left: 2px dashed var(--border); }
 .why-more p { margin: 0; }
+
+/* A law's account beside its chain: said then, so far. */
+.why-account { margin-top: 12px; }
+.why-account-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.85rem; line-height: 1.3; }
+.why-account-table th, .why-account-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.why-account-table thead th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.why-account-table tbody th { font-weight: 400; width: 40%; }

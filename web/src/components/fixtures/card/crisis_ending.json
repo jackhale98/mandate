@@ -57,7 +57,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -45
+          "margin_pm": -44
         }
       ]
     }
@@ -558,6 +558,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.B.S0.-.B2GE.BR43.-.K8CAU.R62",
-  "build": "0.1.0 · dc79511b"
+  "code": "M1.B.S0.-.B2GE.BR43.-.J8BRS.65F",
+  "build": "0.1.0 · aba55486"
 }

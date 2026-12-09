@@ -1071,6 +1071,7 @@ fn act(
                 ledger: BTreeMap::new(),
                 family: None,
                 estimate: None,
+                claims: None,
             });
             deed(state, id, NpcDeedKind::File, None, |d| d.policy(pid.0));
         }

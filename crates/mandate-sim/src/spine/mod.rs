@@ -534,6 +534,8 @@ pub fn thread(kind: &EventKind, date: SimDate) -> Option<(Thread, Role)> {
             deed: crate::asks::Deed::Introduce { policy },
         } => (Thread::Bill(*policy), Role::Notes),
         K::PolicyEnacted { policy, .. } => (Thread::Bill(*policy), Role::Advances),
+        // A claim on the law, read against what it did (DEC-111 §4).
+        K::ClaimScored { policy, .. } => (Thread::Bill(*policy), Role::Notes),
         K::PolicyFailed { policy, .. }
         | K::PolicyExpired { policy, .. }
         | K::PolicyWithdrawn { policy, .. } => (Thread::Bill(*policy), Role::Closes),
@@ -704,6 +706,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::Recount { .. }
         | K::Fiscal { .. }
         | K::Works { .. }
+        | K::ClaimScored { .. }
         | K::AskResolved { .. } => Salience::Notable,
         K::GameStarted { .. }
         | K::HistoryBegan { .. }
@@ -754,6 +757,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::PolicyFailed { .. } => "policy_failed",
         K::PolicyExpired { .. } => "policy_expired",
         K::PolicyWithdrawn { .. } => "policy_withdrawn",
+        K::ClaimScored { .. } => "claim_scored",
         K::CampaignOpened { .. } => "campaign_opened",
         K::PollsPublished { .. } => "polls_published",
         K::RaceDecided { .. } => "race_decided",

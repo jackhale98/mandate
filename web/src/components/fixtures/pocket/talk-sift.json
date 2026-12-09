@@ -29,7 +29,7 @@
     "ambient_slot": null,
     "can_talk": true,
     "has_news": true,
-    "id": 1816,
+    "id": 1814,
     "level": "known",
     "name": "Bram Wexler",
     "role_key": "role-councillor",
@@ -484,7 +484,7 @@
         },
         {
           "about": {
-            "person": 1814,
+            "person": 1812,
             "type": "person"
           },
           "available": true,
@@ -1253,26 +1253,13 @@
         },
         {
           "about": {
-            "person": 1739,
+            "person": 1737,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Milo Rasku",
+          "label": "Zia Oak",
           "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1740,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Marek Dunmore",
-          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1331,13 +1318,13 @@
         },
         {
           "about": {
-            "person": 1748,
+            "person": 1747,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Bettina Thatchwood",
-          "label_key": "occupation-retiree",
+          "label": "Vera Arden",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1349,7 +1336,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Lena Bircher",
+          "label": "Zora Whitley",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1357,20 +1344,7 @@
         },
         {
           "about": {
-            "person": 1750,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ulric Rasku",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1752,
+            "person": 1751,
             "type": "person"
           },
           "available": true,
@@ -1383,12 +1357,12 @@
         },
         {
           "about": {
-            "person": 1756,
+            "person": 1753,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Fiora Abboter",
+          "label": "Arlo Fairwell",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1396,20 +1370,33 @@
         },
         {
           "about": {
-            "person": 1813,
+            "person": 1754,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Hana Dorne",
-          "label_key": "occupation-teacher",
+          "label": "Cosmo Vane",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1815,
+            "person": 1811,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hana Dorne",
+          "label_key": "occupation-organiser",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1813,
             "type": "person"
           },
           "available": true,
@@ -1422,39 +1409,13 @@
         },
         {
           "about": {
-            "person": 1911,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Lars Yatesfield",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1912,
+            "person": 1908,
             "type": "person"
           },
           "available": true,
           "kind": "person",
           "label": "Reuben Moss",
           "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1913,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Rolf Zellerby",
-          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null

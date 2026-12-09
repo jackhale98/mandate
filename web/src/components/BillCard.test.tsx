@@ -95,6 +95,8 @@ function impact(over: Partial<ImpactView>): ImpactView {
     in_time: true,
     sureness: "fair",
     source: { key: "impact-source-statistician", args: {} },
+    level: "detailed",
+    claims: [],
     ...over,
   };
 }
@@ -293,6 +295,42 @@ describe("ImpactLines", () => {
     expect(screen.getByTestId("impact").textContent).not.toMatch(
       /⟦|\{\s*\$|impact-/,
     );
+  });
+
+  it("below the papers says no sizes, only words and the claims heard, each in its maker's name (DEC-111 §4)", () => {
+    const claim = (role: string, who: Record<string, string>, lo: number, score: string | null, record: string | null) => ({
+      role,
+      who: { key: `impact-who-${role}${who.name ? "-named" : ""}`, args: who },
+      line: line({ form: "about", lo, hi: null, lead: false }),
+      score,
+      key: score ? `impact-claim-${score}` : "impact-claim",
+      record_key: record,
+    });
+    render(
+      <ImpactLines
+        impact={impact({
+          lines: [line({ form: "words", lo: null, hi: null })],
+          sureness: "none",
+          source: { key: "impact-source-claims", args: {} },
+          level: "heard",
+          claims: [
+            claim("sponsor", { name: "Ana Reyes" }, 400, null, null),
+            claim("rival", { party: "Civic Union" }, 60, "understated", "impact-record-undersells"),
+            claim("press", { outlet: "The Iverland Courier" }, 150, "held", null),
+          ],
+        })}
+      />,
+    );
+    expect(screen.getByTestId("impact-lines")).toHaveTextContent(/^More homes than there would otherwise be\.$/);
+    expect(screen.getByTestId("impact-when")).toHaveTextContent("No figures yet. Only what its backers and critics claim.");
+    const claims = screen.getByTestId("impact-claims");
+    expect(claims).toHaveTextContent(/^What they claim/);
+    expect([...claims.querySelectorAll("li")].map((l) => l.textContent)).toEqual([
+      "Ana Reyes, the sponsor: “About 400 more homes than there would otherwise be.”",
+      "Civic Union, against it: “About 60 more homes than there would otherwise be.” It was understated. Tends to undersell.",
+      "The Iverland Courier: “About 150 more homes than there would otherwise be.” It held up.",
+    ]);
+    expect(screen.getByTestId("impact").textContent).not.toMatch(/⟦|\{\s*\$|impact-/);
   });
 
   it("shows nothing for a bill the engine gave no estimate (a law in effect, a tier the table does not cover)", () => {

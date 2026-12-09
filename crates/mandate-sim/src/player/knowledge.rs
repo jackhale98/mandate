@@ -93,6 +93,17 @@ pub enum Subject {
     Service {
         place: PlaceId,
     },
+    /// What a bill of a policy would do in a jurisdiction (DEC-111 §4): the
+    /// sizes of its estimate. The papers circulated to the body's members
+    /// give `known` (read by the views from the posts the player holds);
+    /// the claims made on a bill tabled there, `heard`; the statistician's
+    /// note, read at a place with `town_data_detailed`, `detailed` (dated,
+    /// kept in the notebook). The cost, who pays, when and the direction of
+    /// every effect are never gated (DEC-091).
+    BillImpact {
+        at: crate::world::Jurisdiction,
+        policy: PolicyRef,
+    },
 }
 
 impl Subject {
@@ -113,6 +124,7 @@ impl Subject {
             Subject::Sector { .. } => "sector",
             Subject::Site { .. } => "site",
             Subject::Service { .. } => "service",
+            Subject::BillImpact { .. } => "bill_impact",
         }
     }
 }
@@ -1019,6 +1031,80 @@ pub fn note_sightings(state: &mut State, content: &ContentBundle) -> usize {
         return 0;
     };
     here.into_iter().filter(|c| pl.knowledge.saw(*c, s)).count()
+}
+
+/// The policy a bill is of, as the ledger keys it: its template, or the
+/// family proposal it was drafted from (DEC-092).
+pub fn policy_ref(p: &crate::policy::PolicyInstance) -> PolicyRef {
+    match &p.family {
+        Some(d) => PolicyRef::Proposal {
+            proposal: d.instance,
+        },
+        None => PolicyRef::Template {
+            template: p.template.clone(),
+        },
+    }
+}
+
+/// The subject of what a bill would do, in its own jurisdiction (DEC-111 §4).
+pub fn bill_impact(p: &crate::policy::PolicyInstance) -> Subject {
+    Subject::BillImpact {
+        at: p.at(),
+        policy: policy_ref(p),
+    }
+}
+
+/// The statistician's note (DEC-111 §4, `detailed`): at a place with
+/// `town_data_detailed`, the player reads the note on every measure on the
+/// table in that place's town: the standard menu, the open proposals and
+/// every bill drafted or before the body there. Dated and kept in the
+/// notebook. A read of public papers: nothing here decides what happens
+/// (K6). Returns how many subjects changed.
+pub fn read_bill_notes(state: &mut State, content: &ContentBundle, place: PlaceId) -> usize {
+    let Some(p) = state.world.places.get(place.index()) else {
+        return 0;
+    };
+    let at = crate::world::Jurisdiction::town(p.municipality);
+    let mut refs: BTreeSet<PolicyRef> = BTreeSet::new();
+    for t in content.policies.values() {
+        if t.tier == at.tier()
+            && !t.retired
+            && crate::policy::unlocked(state, content, t, p.municipality.0)
+        {
+            refs.insert(PolicyRef::Template {
+                template: t.id.clone(),
+            });
+        }
+    }
+    for i in state.policy.families.open_at(at) {
+        refs.insert(PolicyRef::Proposal { proposal: i.id });
+    }
+    for b in &state.policy.instances {
+        if b.at() == at
+            && matches!(
+                b.status,
+                crate::policy::PolicyStatus::Draft
+                    | crate::policy::PolicyStatus::UnderConsideration
+            )
+        {
+            refs.insert(policy_ref(b));
+        }
+    }
+    let grants: Vec<Grant> = refs
+        .into_iter()
+        .map(|policy| Grant {
+            subject: Subject::BillImpact { at, policy },
+            level: Level::Detailed,
+        })
+        .collect();
+    teach(
+        state,
+        grants,
+        &Source::Service {
+            place,
+            service: "town_data_detailed".into(),
+        },
+    )
 }
 
 pub fn arrive_at(state: &mut State, content: &ContentBundle, place: PlaceId) -> usize {

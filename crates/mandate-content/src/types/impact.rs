@@ -295,10 +295,30 @@ pub fn impact_fluent_keys(sectors: &[SectorDef]) -> Vec<String> {
         v.push(format!("impact-horizon-{h}"));
     }
     v.push("impact-in-time".into());
-    for s in ["rough", "fair", "firm"] {
+    for s in ["rough", "fair", "firm", "none"] {
         v.push(format!("impact-sure-{s}"));
     }
-    v.push("impact-source-statistician".into());
+    for s in ["statistician", "note", "papers", "claims", "none"] {
+        v.push(format!("impact-source-{s}"));
+    }
+    // Claims (DEC-111 §4) and the account (§3).
+    for k in ["", "-held", "-overstated", "-understated"] {
+        v.push(format!("impact-claim{k}"));
+    }
+    for r in ["sponsor", "party", "rival", "press"] {
+        v.push(format!("impact-who-{r}"));
+        v.push(format!("impact-who-{r}-named"));
+        v.push(format!("claim-role-{r}"));
+    }
+    for r in ["oversells", "undersells", "reliable"] {
+        v.push(format!("impact-record-{r}"));
+    }
+    for g in ["funding", "progress", "ended", "stalled"] {
+        v.push(format!("account-gap-{g}"));
+    }
+    for s in ["held", "overstated", "understated"] {
+        v.push(format!("event-claim-scored-{s}"));
+    }
     for h in ["flood", "storm", "wildfire"] {
         v.push(format!("impact-hazard-{h}"));
     }

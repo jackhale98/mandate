@@ -20,6 +20,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub mod backing;
+pub mod claims;
 pub mod district;
 pub mod drafting;
 pub mod families;
@@ -116,6 +117,11 @@ pub struct PolicyInstance {
     /// v28 or in a tier the impact table does not cover.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub estimate: Option<impact::FrozenEstimate>,
+    /// What its sponsor, the parties and the paper claimed it would do, made
+    /// as it was tabled (DEC-111 §4; `claims`), each scored once the law
+    /// reaches the claim's horizon. `None` until tabled.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub claims: Option<Vec<claims::Claim>>,
 }
 
 impl PolicyInstance {
@@ -625,6 +631,7 @@ pub fn probe(t: &PolicyTemplate, m: u32, params: &BTreeMap<String, f64>) -> Poli
         ledger: Default::default(),
         family: None,
         estimate: None,
+        claims: None,
     }
 }
 
@@ -1146,6 +1153,9 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     // Bills brought for someone (`Effect::Table`): before the week's
     // stages, so a bill tabled today starts its deliberation today.
     tabled::apply(st, r, out);
+    // What each bill before a body is claimed to do (DEC-111 §4): made
+    // before the week's stages, so a bill is claimed before it is voted.
+    claims::table(st, r, out);
     let pol = r.politics();
     let pop = r.population();
     let seed = r.meta.seed;
@@ -1528,6 +1538,8 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             _ => {}
         }
     }
+    // Claims whose horizon has come, read against the month just booked.
+    claims::score(st, r, out);
 }
 
 /// Homes a law started this month: counted (a programme's own) or

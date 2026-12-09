@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "record",
-          "key": "factor-record",
-          "margin_pm": 190
-        },
-        {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 187
+          "margin_pm": 199
+        },
+        {
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": 161
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 48
+          "margin_pm": 53
         }
       ]
     }
@@ -561,6 +561,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.K8CAU.Z6E",
-  "build": "0.1.0 · dc79511b"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.J8BRS.AUW",
+  "build": "0.1.0 · aba55486"
 }

@@ -301,6 +301,10 @@ fn subject_town(state: &State, s: &Subject) -> Option<MunicipalityId> {
         | Subject::Situational { town, .. }
         | Subject::Layer { town, .. }
         | Subject::Sector { town, .. } => Some(*town),
+        Subject::BillImpact { at, .. } => match at {
+            crate::world::Jurisdiction::Municipality { id } => Some(*id),
+            _ => None,
+        },
         Subject::Site { place } | Subject::Service { place } => state
             .world
             .places

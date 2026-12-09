@@ -3,6 +3,9 @@ import { useGame } from "../../state/gameStore";
 import { useSheetClose } from "../useSheetClose";
 import { WhyBars } from "../ElectionCharts";
 import type { FactorView } from "../../engine/protocol/FactorView";
+import type { AccountView } from "../../engine/protocol/AccountView";
+import { ClaimLines } from "../BillCard";
+import { cellText } from "../impact/ImpactSheet";
 import { layoutWhy, type RootKind } from "./whyModel";
 import { useWhy, type WhyFactors } from "./whyStore";
 import "./why.css";
@@ -120,6 +123,7 @@ export function WhyPanel() {
             </div>
           )}
           {layout && w.factors && w.factors.factors.length > 0 && <Factors f={w.factors} />}
+          {layout && view?.account && <Account a={view.account} />}
         </div>
       </aside>
     </>
@@ -135,6 +139,57 @@ function Factors({ f }: { f: WhyFactors }) {
       <h3 className="sub">{tr.t("ui-why-result")}</h3>
       <p className="hint">{tr.t(f.sign < 0 ? "ui-why-lost-help" : "ui-why-result-help")}</p>
       <WhyBars factors={factors} sign={f.sign} />
+    </section>
+  );
+}
+
+/** A law's account beside its chain (DEC-111 §3, §6): what the bill said at enactment, at the horizon nearest its
+ *  age, beside what its ledger holds now; why the two differ; and the claims made on it, scored. The engine's figures,
+ *  sized as the player knows them; nothing is computed here. */
+function Account({ a }: { a: AccountView }) {
+  const tr = useGame((s) => s.tr);
+  return (
+    <section className="card why-account" data-testid="why-account">
+      <h3 className="sub">{tr.t("account-heading")}</h3>
+      <p className="small">
+        <strong>{tr.event(a.name_key, a.args)}</strong>
+      </p>
+      <p className="hint">{tr.t("account-in-force", { months: a.months, horizon: a.horizon_months })}</p>
+      {a.rows.length > 0 && (
+        <table className="why-account-table" data-testid="why-account-table">
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className="visually-hidden">{tr.t("ui-impact-table-what")}</span>
+              </th>
+              <th scope="col">{tr.t("account-then")}</th>
+              <th scope="col">{tr.t("account-now")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {a.rows.map((r, i) => (
+              <tr key={i} data-kind={r.kind}>
+                <th scope="row">{tr.event(r.label_key, r.label_args)}</th>
+                <td>{cellText(tr, r.then)}</td>
+                <td>
+                  {cellText(tr, r.now)} <span className="muted">· {tr.t(`account-${r.kind}`)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {a.gaps.length > 0 && (
+        <ul className="plain small" data-testid="why-account-gaps">
+          {a.gaps.map((g, i) => (
+            <li key={i}>{tr.event(g.key, g.args)}</li>
+          ))}
+        </ul>
+      )}
+      <p className="small muted">
+        {tr.t(`impact-sure-${a.sureness}`)} {tr.event(a.source.key, a.source.args)}
+      </p>
+      <ClaimLines claims={a.claims} />
     </section>
   );
 }

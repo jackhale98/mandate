@@ -162,6 +162,26 @@ pub struct WhyView {
     /// for (a client offers "further back" while `depth < max_depth`).
     pub depth: u8,
     pub max_depth: u8,
+    /// A law's account, when the event is one of its steps (introduced,
+    /// enacted, ended, a claim scored) or a step of a works it builds:
+    /// what it said it would do beside what it did (DEC-111 §6, task 8).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub account: Option<crate::impact::AccountView>,
+}
+
+/// The law an event is a step of, or a works of (DEC-111 §6).
+fn law_of(kind: &EventKind) -> Option<u32> {
+    match kind {
+        EventKind::PolicyIntroduced { policy, .. }
+        | EventKind::PolicyEnacted { policy, .. }
+        | EventKind::PolicyFailed { policy, .. }
+        | EventKind::PolicyExpired { policy, .. }
+        | EventKind::PolicyWithdrawn { policy, .. }
+        | EventKind::ClaimScored { policy, .. }
+        | EventKind::Works { policy, .. } => Some(*policy),
+        _ => None,
+    }
 }
 
 /// The depth a chain is walked when none is asked for, and the most.
@@ -515,6 +535,7 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
             })
         })
         .collect();
+    let account = law_of(&start.kind).and_then(|id| crate::impact::account_of(engine, id));
     Some(WhyView {
         event,
         chain,
@@ -522,5 +543,6 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
         player,
         depth: max,
         max_depth: WHY_MAX_DEPTH,
+        account,
     })
 }

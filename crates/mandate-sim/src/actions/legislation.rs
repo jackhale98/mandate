@@ -462,6 +462,7 @@ pub(crate) fn draft(
         ledger: BTreeMap::new(),
         family: None,
         estimate: None,
+        claims: None,
     });
     Ok(id.0)
 }

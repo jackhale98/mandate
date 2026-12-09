@@ -197,6 +197,7 @@ fn table(
         ledger: BTreeMap::new(),
         family: None,
         estimate: None,
+        claims: None,
     });
     debug_assert!(resolve(content, st, &st.instances[st.instances.len() - 1]).is_some());
 }

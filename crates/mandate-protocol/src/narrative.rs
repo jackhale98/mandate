@@ -38,6 +38,13 @@ pub struct DecisionOptionView {
     pub gains: Vec<EffectLineView>,
     /// Why it cannot be chosen now (Fluent key), if it cannot.
     pub unavailable_key: Option<String>,
+    /// What the bill it drafts, votes on or amends would probably do
+    /// (DEC-111 §8): the same estimate as the bill's, sized as the player
+    /// knows it. `None` for an option that only moves opinions, a settled
+    /// decision, or a tier the impact table does not cover.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub impact: Option<crate::impact::ImpactView>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -99,8 +106,9 @@ pub struct DecisionView {
     /// Why this came up (Fluent keys with arguments).
     pub reasons: Vec<EffectLineView>,
     pub scene: SceneView,
-    /// The arc whose beat it is (its title key).
+    /// The arc whose beat it is (its title key), and its title's arguments.
     pub storyline_key: Option<String>,
+    pub storyline_args: BTreeMap<String, String>,
     pub aftermath: Option<AftermathView>,
 }
 
@@ -867,6 +875,30 @@ fn applied_line(engine: &Engine, a: &Applied) -> EffectLineView {
     }
 }
 
+/// The arc a decision is a beat of: its template, title key and the title's
+/// arguments (a live run's, or an ended one's from its cast).
+fn storyline_of(
+    engine: &Engine,
+    d: &Decision,
+) -> Option<(String, String, BTreeMap<String, String>)> {
+    let st = engine.state();
+    let content = engine.content();
+    let a = d.arc.as_ref()?;
+    match st.arcs.run(a.run) {
+        Some(r) => {
+            let def = content.arc(&r.template)?;
+            let args = crate::arcs::run_args(engine, r, def);
+            Some((r.template.to_string(), def.title_key.clone(), args))
+        }
+        None => {
+            let p = st.arcs.past.iter().find(|p| p.id == a.run)?;
+            let def = content.arc(&p.template)?;
+            let args = crate::arcs::text_args(engine, &p.template, &p.cast, p.at, Vec::new());
+            Some((p.template.to_string(), def.title_key.clone(), args))
+        }
+    }
+}
+
 fn reason_line(engine: &Engine, d: &Decision, r: &Reason) -> Option<EffectLineView> {
     let content = engine.content();
     let town = cast_args(engine, &d.cast)
@@ -904,11 +936,20 @@ fn reason_line(engine: &Engine, d: &Decision, r: &Reason) -> Option<EffectLineVi
             "mixed",
         ),
         Reason::Election { .. } => line("why-election", vec![], "mixed"),
-        Reason::Arc { arc } => line(
-            "why-storyline",
-            vec![("title_key", content.arc(arc)?.title_key.clone())],
-            "mixed",
-        ),
+        Reason::Arc { arc } => {
+            let mut l = line(
+                "why-storyline",
+                vec![("title_key", content.arc(arc)?.title_key.clone())],
+                "mixed",
+            );
+            // The title's own arguments (its place, its people), when it is this decision's run.
+            if let Some((_, _, args)) =
+                storyline_of(engine, d).filter(|(t, _, _)| t == arc.as_str())
+            {
+                l.args.extend(args);
+            }
+            l
+        }
         Reason::Memory { person } => line(
             "why-memory",
             vec![("name", name_of(engine, *person))],
@@ -1063,6 +1104,10 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
                 } else {
                     None
                 },
+                impact: pending
+                    .then(|| mandate_sim::narrative::option_bill(st, content, &d.cast, &o.effects))
+                    .flatten()
+                    .and_then(|bill| crate::impact::impact_of(engine, &bill)),
             }
         })
         .collect();
@@ -1115,6 +1160,7 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
             args.insert("outlet_place".into(), place);
         }
     }
+    let storyline = storyline_of(engine, d).map(|(_, k, a)| (k, a));
     Some(DecisionView {
         id: d.id.0,
         template: d.template.clone(),
@@ -1141,13 +1187,8 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
             .collect(),
         scene: scene_view(engine, d),
         // The arc whose beat it is (storylines are arcs, DEC-109).
-        storyline_key: d.arc.as_ref().and_then(|a| {
-            let template = match st.arcs.run(a.run) {
-                Some(r) => &r.template,
-                None => &st.arcs.past.iter().find(|p| p.id == a.run)?.template,
-            };
-            content.arc(template).map(|s| s.title_key.clone())
-        }),
+        storyline_key: storyline.as_ref().map(|s| s.0.clone()),
+        storyline_args: storyline.map(|s| s.1).unwrap_or_default(),
         aftermath,
     })
 }

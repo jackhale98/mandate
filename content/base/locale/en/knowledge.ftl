@@ -51,6 +51,7 @@ notebook-broker = Who really runs { $town }
 notebook-person = { $name }
 notebook-rival-plans = What the rival is planning
 notebook-policy-support = Who supports { $policy }
+notebook-bill-impact = What { $policy } would do
 notebook-proposal = A proposal
 notebook-situational = { $policy }
 notebook-place = { $place }

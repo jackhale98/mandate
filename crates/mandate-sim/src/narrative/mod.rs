@@ -200,6 +200,55 @@ pub fn person_of(cast: &[CastEntry], role: &str) -> Option<CharacterId> {
     }
 }
 
+/// The bill an option's effects act on, for its estimate (DEC-111 §8, task
+/// 8): the bill a `draft` would make (not stored: a family's open proposal
+/// in the player's focus at its defaults, else the template in the player's
+/// home town, as the answer drafts them), or the cast bill a `vote`, a
+/// `rider` or a `call_in` names. Read-only; the first such effect wins.
+/// `None` for an option that only moves opinions.
+pub fn option_bill(
+    state: &crate::state::State,
+    content: &ContentBundle,
+    cast: &[CastEntry],
+    effects: &[mandate_content::EffectDef],
+) -> Option<crate::policy::PolicyInstance> {
+    use mandate_content::EffectDef as E;
+    let cast_bill = |role: &str| match actor_of(cast, role)? {
+        Actor::Policy { id } => state.policy.instances.get(id as usize).cloned(),
+        _ => None,
+    };
+    effects.iter().find_map(|e| match e {
+        E::Draft { template, params } => {
+            match content.family(template) {
+                Some(_) => {
+                    let focus = state.focus();
+                    let i =
+                        state.policy.families.instances.iter().find(|i| {
+                            i.is_open() && &i.family == template && focus.contains(&i.at)
+                        })?;
+                    let p = crate::policy::drafting::prepare_any(
+                        state,
+                        content,
+                        i.id,
+                        &BTreeMap::new(),
+                        params,
+                    )
+                    .ok()?;
+                    Some(crate::policy::drafting::probe_bill(content, &p))
+                }
+                None => {
+                    let t = content.policies.get(template)?;
+                    let home = crate::player::home(state)?;
+                    Some(crate::policy::probe(t, home.0, params))
+                }
+            }
+        }
+        E::Vote { role, .. } | E::Rider { role, .. } => cast_bill(role),
+        E::CallIn { bill, .. } => cast_bill(bill),
+        _ => None,
+    })
+}
+
 /// The weight of a decision in the chapter's budgets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

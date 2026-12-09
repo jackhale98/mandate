@@ -14,7 +14,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 4213,
+      "event": 4387,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
       "id": 633,
@@ -39,7 +39,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5896,
+      "event": 6133,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 630,
@@ -63,7 +63,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5895,
+      "event": 6132,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 629,
@@ -87,7 +87,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5894,
+      "event": 6131,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
       "id": 628,
@@ -121,7 +121,7 @@
         "month": 10,
         "year": 2024
       },
-      "event": 5862,
+      "event": 6097,
       "framing": "sympathetic",
       "headline_key": "headline-work-promise-kept",
       "id": 618,
@@ -137,7 +137,7 @@
     {
       "about_you": true,
       "args": {
-        "ally": "Osric Sallow",
+        "ally": "Vic Kader",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Wilma Hale",
@@ -173,7 +173,7 @@
         "month": 10,
         "year": 2024
       },
-      "event": 5854,
+      "event": 6089,
       "framing": "sympathetic",
       "headline_key": "exchange-debate-headline-won",
       "id": 617,
@@ -211,7 +211,7 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Osric Sallow",
+        "ally": "Vic Kader",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Wilma Hale",
@@ -245,7 +245,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5810,
+      "event": 6037,
       "framing": "straight",
       "headline_key": "headline-arc-rival-challenge",
       "id": 612,
@@ -283,7 +283,7 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Osric Sallow",
+        "ally": "Vic Kader",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Wilma Hale",
@@ -317,7 +317,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5788,
+      "event": 6015,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
       "id": 610,
@@ -343,7 +343,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 609,
@@ -369,7 +369,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 608,
@@ -395,7 +395,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 607,
@@ -421,7 +421,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5763,
+      "event": 5990,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
       "id": 605,
@@ -447,7 +447,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 604,
@@ -473,7 +473,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 602,
@@ -499,7 +499,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 601,
@@ -531,7 +531,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5749,
+      "event": 5976,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
       "id": 596,
@@ -574,7 +574,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5733,
+      "event": 5960,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
       "id": 595,
@@ -600,7 +600,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 594,
@@ -626,7 +626,7 @@
         "month": 8,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 589,
@@ -652,7 +652,7 @@
         "month": 8,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 588,
@@ -701,7 +701,7 @@
         "month": 8,
         "year": 2024
       },
-      "event": 5718,
+      "event": 5947,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 585,

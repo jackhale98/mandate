@@ -3,13 +3,21 @@
 //! engine decides what is shown and how it is rounded; the UI formats
 //! numbers and renders the keys, and computes nothing.
 //!
-//! This build shows the estimate at full knowledge (the lab range, to two
-//! significant figures). Knowledge levels, sources and claims (the design's
-//! §4) gate and widen these ranges here, in this crate, when they are built.
+//! **Sizes are earned (DEC-111 §4, decision 6).** The cost, who pays, when
+//! it starts and the kind and direction of every effect are never gated.
+//! A size reaches the view only at the level the player holds of the bill
+//! (`Gate::bill_impact`): the statistician's note (`detailed`) gives the
+//! lab range to two significant figures; the members' papers (`known`) the
+//! range widened by half and rounded outwards to one; below that, words
+//! only, and the claims made on the bill in their makers' names. A shown
+//! range is the true one rounded outwards, so the truth stays inside it
+//! and its midpoint says nothing finer than its grid.
 
 use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
+use mandate_sim::player::knowledge::Level;
 use mandate_sim::policy::PolicyInstance;
+use mandate_sim::policy::claims::{Claim, Claimant};
 use mandate_sim::policy::impact::{DirectLine, Estimate, HORIZONS, OutcomeLine, Range, Unit};
 use mandate_sim::{Engine, State};
 use serde::{Deserialize, Serialize};
@@ -150,11 +158,42 @@ pub struct ImpactView {
     pub horizon_months: u32,
     /// That horizon falls before the next election (`impact-in-time`).
     pub in_time: bool,
-    /// How sure the sizes are: `rough` | `fair` | `firm`
+    /// How sure the sizes are: `rough` (the papers) | `fair` (the
+    /// statistician's note) | `none` (no sizes: words and claims only)
     /// (`impact-sure-<sureness>`).
     pub sureness: String,
-    /// Where the sizes come from (`impact-source-<source>`).
+    /// Where the sizes come from (`impact-source-<source>`, the note with
+    /// its `date`).
     pub source: ImpactText,
+    /// What the player knows of the sizes (DEC-111 §4).
+    pub level: crate::knowledge::KnowledgeLevelDto,
+    /// What its sponsor, the parties and the paper claimed it would do, in
+    /// their names, scored once the law reaches each claim's horizon. Only
+    /// once heard (from `heard`).
+    pub claims: Vec<ClaimView>,
+}
+
+/// A claim made on a bill (DEC-111 §4): who said it and the figure they
+/// gave, as a line of the estimate.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ClaimView {
+    /// `sponsor` | `party` | `rival` | `press`
+    pub role: String,
+    /// Who says it: `impact-who-<role>` (with `party`, `outlet`), or
+    /// `impact-who-<role>-named` with `name` for a person the player knows.
+    pub who: ImpactText,
+    /// The figure claimed, said as the estimate's own line would say it
+    /// (`form` `about`, at the claim's horizon).
+    pub line: ImpactLine,
+    /// `held` | `overstated` | `understated`, once scored.
+    pub score: Option<String>,
+    /// `impact-claim` (with `who` and `line`, the two rendered) or
+    /// `impact-claim-<score>`.
+    pub key: String,
+    /// The claimant's record over every scored claim, from two:
+    /// `impact-record-<oversells|undersells|reliable>`.
+    pub record_key: Option<String>,
 }
 
 /// Round away from zero to `figures` significant figures (`up`), or
@@ -178,10 +217,17 @@ fn round_sig(v: f64, figures: i32, up: bool) -> f64 {
     n * step
 }
 
-/// A range as the view shows it: (direction, form, near end, far end).
-fn shown(r: Range, unit: Unit) -> (&'static str, &'static str, Option<f64>, Option<f64>) {
+/// A range as the view shows it at a level: (direction, form, near end,
+/// far end). The direction is never gated; the size is given only at
+/// `known` (the range widened by half, to one significant figure) and
+/// `detailed` (to two).
+fn shown(
+    r: Range,
+    unit: Unit,
+    level: Level,
+) -> (&'static str, &'static str, Option<f64>, Option<f64>) {
     let dir = r.direction();
-    if dir == "flat" {
+    if dir == "flat" || level < Level::Known {
         return (dir, "words", None, None);
     }
     let (near, far) = if dir == "up" {
@@ -189,13 +235,25 @@ fn shown(r: Range, unit: Unit) -> (&'static str, &'static str, Option<f64>, Opti
     } else {
         (-r.hi, -r.lo)
     };
+    // The members' papers: half as wide again about the middle, the near
+    // end kept clear of zero (the direction is not gated, so it is never
+    // widened away), then one significant figure.
+    let (near, far, figures) = if level >= Level::Detailed {
+        (near, far, 2)
+    } else {
+        let mid = (near + far) / 2.0;
+        (mid - 1.5 * (mid - near), mid + 1.5 * (far - mid), 1)
+    };
     // Not vacuous: a range whose far end is over three times its near
     // one is said in words (the design's rule for counts, kept for every
     // unit: "0.0025% to 1.6%" says no more than "higher").
-    if r.vague() {
+    if near <= 0.0 || far > 3.0 * near {
         return (dir, "words", None, None);
     }
-    let (lo, hi) = (round_sig(near, 2, false), round_sig(far, 2, true));
+    let (lo, hi) = (
+        round_sig(near, figures, false),
+        round_sig(far, figures, true),
+    );
     // A count below one is nobody: say it in words.
     if lo <= 0.0 || (unit == Unit::Count && hi < 1.0) {
         return (dir, "words", None, None);
@@ -228,6 +286,7 @@ fn direct_line(
     h: usize,
     in_time: bool,
     lead: bool,
+    level: Level,
 ) -> ImpactLine {
     let mut args = BTreeMap::new();
     if let Some(s) = &d.sector {
@@ -264,13 +323,15 @@ fn direct_line(
         }
         _ => round_sig(v.abs(), 2, false),
     };
+    // The bill's own arithmetic is firm, but still a size: from `known`.
+    let sized = level >= Level::Known;
     ImpactLine {
         outcome: "target".into(),
         direction: direction.into(),
         horizon_months: HORIZONS[h],
         in_time,
-        form: "exact".into(),
-        lo: Some(n),
+        form: if sized { "exact" } else { "words" }.into(),
+        lo: sized.then_some(n),
         hi: None,
         unit: unit.key().into(),
         key: format!("impact-target-{}", d.kind.replace('_', "-")),
@@ -286,8 +347,9 @@ fn outcome_line(
     h: usize,
     in_time: bool,
     lead: bool,
+    level: Level,
 ) -> ImpactLine {
-    let (direction, form, lo, hi) = shown(o.at[h], o.unit);
+    let (direction, form, lo, hi) = shown(o.at[h], o.unit, level);
     let mut args = BTreeMap::new();
     if let Some(s) = &o.sector {
         args.insert("sector_key".to_string(), sector_name_key(content, s));
@@ -315,12 +377,37 @@ fn outcome_line(
     }
 }
 
-/// The view of an estimate, at full knowledge.
+/// What the player knows of a bill's sizes and where it comes from
+/// (`Gate::bill_impact`), and the claims they have heard.
+pub struct Knows {
+    pub level: Level,
+    /// `statistician` | `papers` | `claims` | `none`
+    pub source: &'static str,
+    /// The day the statistician's note was read.
+    pub on: Option<mandate_core::SimDate>,
+    pub claims: Vec<ClaimView>,
+}
+
+impl Knows {
+    /// Full knowledge (the lab, tests).
+    pub fn all() -> Self {
+        Knows {
+            level: Level::Detailed,
+            source: "statistician",
+            on: None,
+            claims: Vec::new(),
+        }
+    }
+}
+
+/// The view of an estimate, at what the player knows of it.
 pub fn impact_view(
     st: &State,
     content: &mandate_content::ContentBundle,
     e: &Estimate,
+    k: Knows,
 ) -> ImpactView {
+    let level = k.level;
     let f = e.focus;
     // The card: the bill's own count, its purpose, and up to two other
     // clear effects (costs first). Approval is the ward's and the party's
@@ -352,11 +439,12 @@ pub fn impact_view(
                 h,
                 in_time,
                 h == f && lead_direct(i, d),
+                level,
             ));
         }
         for (i, o) in e.outcomes.iter().enumerate() {
             let lead = h == f && (Some(i) == lead_outcome || others.contains(&i));
-            lines.push(outcome_line(content, o, h, in_time, lead));
+            lines.push(outcome_line(content, o, h, in_time, lead, level));
         }
     }
     // Lead lines first: counts, then the purpose, then the rest.
@@ -466,12 +554,184 @@ pub fn impact_view(
         horizon_key: format!("impact-horizon-{}", ["y1", "y3", "y5"][f.min(2)]),
         horizon_months: HORIZONS[f.min(2)],
         in_time: e.in_time,
-        // Arithmetic is firm; the lab's ranges at full knowledge are fair.
-        sureness: "fair".into(),
+        // The note's ranges are fair, the papers' rough; below them there
+        // is no size to be sure of.
+        sureness: match level {
+            Level::Detailed => "fair",
+            Level::Known => "rough",
+            _ => "none",
+        }
+        .into(),
         source: ImpactText {
-            key: "impact-source-statistician".into(),
-            args: BTreeMap::new(),
+            key: if k.on.is_some() {
+                "impact-source-note".to_string()
+            } else {
+                format!("impact-source-{}", k.source)
+            },
+            args: k
+                .on
+                .map(|d| {
+                    let c = d.calendar();
+                    BTreeMap::from([
+                        ("day".to_string(), c.day.to_string()),
+                        ("month_key".to_string(), format!("month-{}", c.month)),
+                    ])
+                })
+                .unwrap_or_default(),
         },
+        level: level.into(),
+        claims: if level >= Level::Heard {
+            k.claims
+        } else {
+            Vec::new()
+        },
+    }
+}
+
+/// A claim as the view gives it: the figure said as the estimate's line
+/// for its outcome would say it (`about`, two significant figures: it is
+/// the claimant's number, not the player's knowledge), in their name.
+fn claim_view(engine: &Engine, c: &Claim) -> Option<ClaimView> {
+    let st = engine.state();
+    let content = engine.content();
+    let gate = crate::knowledge::Gate::of(engine);
+    let v = c.figure as f64 / 1000.0;
+    let stem = c.outcome.split('.').next().unwrap_or("");
+    let sector = c.outcome.split_once('.').map(|(_, s)| s.to_string());
+    let unit = match stem {
+        "homes" | "jobs" | "sector_jobs" => Unit::Count,
+        "approval" => Unit::Points,
+        _ => Unit::Percent,
+    };
+    let direction = if v > 0.0 {
+        "up"
+    } else if v < 0.0 {
+        "down"
+    } else {
+        "flat"
+    };
+    let n = round_sig(v.abs(), 2, false);
+    let n = if unit == Unit::Count {
+        mandate_core::math::round_half_away(n)
+    } else {
+        n
+    };
+    let mut args = BTreeMap::from([("group".to_string(), "all".to_string())]);
+    if let Some(s) = sector {
+        // The ledger's key names the sector by its suffix.
+        if let Some(def) = content
+            .sectors
+            .iter()
+            .find(|d| mandate_sim::policy::sector_key(&d.id) == s)
+        {
+            args.insert("sector_key".into(), def.name_key.clone());
+        }
+    }
+    let form = if direction == "flat" || n <= 0.0 {
+        "words"
+    } else {
+        "about"
+    };
+    let line = ImpactLine {
+        outcome: stem.into(),
+        direction: direction.into(),
+        horizon_months: HORIZONS[(c.horizon as usize).min(2)],
+        in_time: false,
+        form: form.into(),
+        lo: (form == "about").then_some(n),
+        hi: None,
+        unit: unit.key().into(),
+        key: format!("impact-{}-{direction}", stem.replace('_', "-")),
+        args,
+        lead: true,
+        tradeoff: false,
+    };
+    let role = c.role.key();
+    let mut who = BTreeMap::new();
+    let mut named = false;
+    if let Some(party) = c.party.and_then(|x| st.politics.party(x)) {
+        who.insert("party".to_string(), party.short.clone());
+    }
+    match c.claimant {
+        Claimant::Person { person } => {
+            if let Some(pr) = mandate_sim::characters::profile(&st.politics, &st.world, person) {
+                let name = gate.name(person, pr.full_name());
+                if !name.trim().is_empty() {
+                    who.insert("name".to_string(), name);
+                    named = true;
+                }
+            }
+        }
+        Claimant::Outlet { outlet } => {
+            if let Some(o) = st.media.outlets.iter().find(|o| o.id == outlet) {
+                who.insert("outlet".to_string(), o.name.clone());
+            }
+        }
+    }
+    let score = c.score.map(|s| s.key().to_string());
+    Some(ClaimView {
+        role: role.into(),
+        who: ImpactText {
+            key: format!("impact-who-{role}{}", if named { "-named" } else { "" }),
+            args: who,
+        },
+        line,
+        key: match &score {
+            Some(s) => format!("impact-claim-{s}"),
+            None => "impact-claim".into(),
+        },
+        score,
+        record_key: record_of(st, c.claimant).map(|r| format!("impact-record-{r}")),
+    })
+}
+
+/// A claimant's record over every scored claim they made, once there are
+/// two: `oversells` or `undersells` when most went that way, else
+/// `reliable`.
+fn record_of(st: &State, who: Claimant) -> Option<&'static str> {
+    use mandate_sim::policy::claims::Score;
+    let (mut held, mut over, mut under) = (0u32, 0u32, 0u32);
+    for c in st
+        .policy
+        .instances
+        .iter()
+        .filter_map(|p| p.claims.as_ref())
+        .flatten()
+        .filter(|c| c.claimant == who)
+    {
+        match c.score {
+            Some(Score::Held) => held += 1,
+            Some(Score::Overstated) => over += 1,
+            Some(Score::Understated) => under += 1,
+            None => {}
+        }
+    }
+    let n = held + over + under;
+    if n < 2 {
+        None
+    } else if over * 2 > n {
+        Some("oversells")
+    } else if under * 2 > n {
+        Some("undersells")
+    } else {
+        Some("reliable")
+    }
+}
+
+/// What the player knows of a bill's sizes, and the claims made on it.
+pub fn knows_of(engine: &Engine, p: &PolicyInstance) -> Knows {
+    let gate = crate::knowledge::Gate::of(engine);
+    let (level, source, on) = gate.bill_impact(p);
+    Knows {
+        level,
+        source,
+        on,
+        claims: p
+            .claims
+            .iter()
+            .flatten()
+            .filter_map(|c| claim_view(engine, c))
+            .collect(),
     }
 }
 
@@ -483,7 +743,252 @@ pub fn impact_of(engine: &Engine, p: &PolicyInstance) -> Option<ImpactView> {
     let content = engine.content();
     let r = mandate_sim::scheduler::Reads::of_state(st, content);
     let e = mandate_sim::policy::impact::estimate_for(&r, &st.policy, p)?;
-    Some(impact_view(st, content, &e))
+    Some(impact_view(st, content, &e, knows_of(engine, p)))
+}
+
+// --- The account: what a law said, against what it did -----------------------------
+
+/// One quantity of a law's account (DEC-111 §3, "the ledger afterwards"):
+/// what the bill said at enactment, at the horizon nearest the law's age,
+/// beside what its ledger holds now.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct AccountRowView {
+    /// The row's name: `ui-impact-row-<…>` with `label_args`.
+    pub label_key: String,
+    pub label_args: BTreeMap<String, String>,
+    /// What the bill said then, sized as the player knows it now.
+    pub then: ImpactLine,
+    /// The ledger now: a count it booked (`started`, `exact`), or the net
+    /// effect estimated with the same coefficients (`added`, `about`).
+    pub now: ImpactLine,
+    /// `started` | `added`
+    pub kind: String,
+}
+
+/// "Estimated then, started, added since" (DEC-111 §3 and §6, task 8): the
+/// account "Why?" lays beside a law's chain, in the estimate's own units.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct AccountView {
+    pub policy: u32,
+    /// The law's name and its keys' arguments (a family's slots).
+    pub name_key: String,
+    pub args: BTreeMap<String, String>,
+    pub enacted: crate::views::DateView,
+    /// Whole months in force, and the horizon `then` is read at.
+    pub months: u32,
+    pub horizon_months: u32,
+    pub rows: Vec<AccountRowView>,
+    /// Why what it did differs from what it said:
+    /// `account-gap-<funding|progress|ended|stalled>`.
+    pub gaps: Vec<ImpactText>,
+    /// How sure the figures said then are, and where they come from.
+    pub sureness: String,
+    pub source: ImpactText,
+    pub level: crate::knowledge::KnowledgeLevelDto,
+    /// The claims made on it, with their scores.
+    pub claims: Vec<ClaimView>,
+}
+
+/// A row's name and unit from a ledger key of the frozen estimate's direct
+/// counts: (row stem, unit, sector suffix).
+fn direct_row(key: &str) -> Option<(&'static str, Unit, Option<&str>)> {
+    Some(match key {
+        "homes_started" => ("target-homes-started", Unit::Count, None),
+        "extra_building_pct" => ("target-extra-building", Unit::Percent, None),
+        "wage_uplift_pct" => ("target-wage-uplift", Unit::Percent, None),
+        "service_gain_pct" => ("target-service-level", Unit::Percent, None),
+        "tax_change_pts" => ("target-tax-points", Unit::Points, None),
+        "rent_cap_pct" => ("target-rent-cap", Unit::Percent, None),
+        k => match k.strip_prefix("jobs_supported_") {
+            Some(s) => ("target-jobs-supported", Unit::Count, Some(s)),
+            None => (
+                "target-jobs-created",
+                Unit::Count,
+                Some(k.strip_prefix("jobs_created_")?),
+            ),
+        },
+    })
+}
+
+/// A plain figure as a line (`exact` or `about`), for the account's cells.
+fn figure_line(v: f64, unit: Unit, form: &str, h: usize, sized: bool) -> ImpactLine {
+    let direction = if v < 0.0 { "down" } else { "up" };
+    let n = round_sig(v.abs(), 2, false);
+    let n = if unit == Unit::Count {
+        mandate_core::math::round_half_away(n)
+    } else {
+        n
+    };
+    let sized = sized && n > 0.0;
+    ImpactLine {
+        outcome: "target".into(),
+        direction: if sized || v != 0.0 { direction } else { "flat" }.into(),
+        horizon_months: HORIZONS[h],
+        in_time: false,
+        form: if sized { form } else { "words" }.into(),
+        lo: sized.then_some(n),
+        hi: None,
+        unit: unit.key().into(),
+        key: String::new(),
+        args: BTreeMap::new(),
+        lead: false,
+        tradeoff: false,
+    }
+}
+
+/// The account of a law with a frozen estimate (DEC-111 §3): `None` for a
+/// bill that never passed, or one passed where the table has no rows.
+pub fn account_of(engine: &Engine, id: u32) -> Option<AccountView> {
+    let st = engine.state();
+    let content = engine.content();
+    let p = st.policy.instances.get(id as usize)?;
+    let frozen = p.estimate.as_ref()?;
+    let on = p.enacted_on?;
+    let k = knows_of(engine, p);
+    let level = k.level;
+    let (a, b) = (on.calendar(), st.calendar.date.calendar());
+    let months = (b.year * 12 + b.month).saturating_sub(a.year * 12 + a.month);
+    let h = HORIZONS.iter().position(|m| *m >= months).unwrap_or(2);
+    let sector_name = |suffix: &str| {
+        content
+            .sectors
+            .iter()
+            .find(|d| mandate_sim::policy::sector_key(&d.id) == suffix)
+            .map(|d| d.name_key.clone())
+    };
+    let category = mandate_sim::policy::resolve(content, &st.policy, p).and_then(|t| {
+        t.mechanisms.iter().find_map(|m| match m {
+            mandate_content::MechanismDef::Service { category, .. } => Some(*category),
+            _ => None,
+        })
+    });
+    let mut rows: Vec<AccountRowView> = Vec::new();
+    for (key, at) in &frozen.direct {
+        let (Some((stem, unit, sector)), Some(now)) = (direct_row(key), p.ledger.get(key)) else {
+            continue;
+        };
+        let mut label_args = BTreeMap::new();
+        if let Some(s) = sector.and_then(sector_name) {
+            label_args.insert("sector_key".to_string(), s);
+        }
+        if stem == "target-service-level"
+            && let Some(c) = category
+        {
+            label_args.insert(
+                "category_key".to_string(),
+                format!("impact-category-{}", crate::office::snake(&c)),
+            );
+        }
+        rows.push(AccountRowView {
+            label_key: format!("ui-impact-row-{stem}"),
+            label_args,
+            then: figure_line(
+                at[h] as f64 / 1000.0,
+                unit,
+                "exact",
+                h,
+                level >= Level::Known,
+            ),
+            now: figure_line(*now, unit, "exact", h, true),
+            kind: "started".into(),
+        });
+    }
+    for (key, at) in &frozen.outcomes {
+        let (Some(ledger), stem) = (
+            mandate_sim::policy::impact::ledger_key(key),
+            key.split('.').next().unwrap_or(""),
+        ) else {
+            continue;
+        };
+        let Some(now) = p.ledger.get(&ledger) else {
+            continue;
+        };
+        let unit = if stem == "low_income" {
+            Unit::Percent
+        } else {
+            Unit::Count
+        };
+        let [lo, mid, hi] = at[h].map(|v| v as f64 / 1000.0);
+        let (direction, form, slo, shi) = shown(Range { lo, mid, hi }, unit, level);
+        let mut label_args = BTreeMap::new();
+        if let Some(s) = key.split_once('.').and_then(|(_, s)| sector_name(s)) {
+            label_args.insert("sector_key".to_string(), s);
+        }
+        rows.push(AccountRowView {
+            label_key: format!("ui-impact-row-{}", stem.replace('_', "-")),
+            label_args,
+            then: ImpactLine {
+                direction: direction.into(),
+                form: form.into(),
+                lo: slo,
+                hi: shi,
+                ..figure_line(0.0, unit, "about", h, false)
+            },
+            now: figure_line(*now, unit, "about", h, true),
+            kind: "added".into(),
+        });
+    }
+
+    let pct = |v: f64| mandate_core::math::round_half_away(v).pmax(0.0) as u32;
+    let text = |key: &str, args: Vec<(&str, String)>| ImpactText {
+        key: key.into(),
+        args: args.into_iter().map(|(k, v)| (k.to_string(), v)).collect(),
+    };
+    let mut gaps: Vec<ImpactText> = Vec::new();
+    if let Some(f) = p.ledger.get("funded_pct").filter(|f| **f < 99.5) {
+        gaps.push(text(
+            "account-gap-funding",
+            vec![("funded", pct(*f).to_string())],
+        ));
+    }
+    if p.active() && p.progress < 0.995 {
+        gaps.push(text(
+            "account-gap-progress",
+            vec![("progress", pct(f64::from(p.progress) * 100.0).to_string())],
+        ));
+    }
+    if p.status == mandate_sim::policy::PolicyStatus::Ended {
+        gaps.push(text("account-gap-ended", vec![]));
+    }
+    // A works it built that stands half-built: started, not delivered.
+    if st.policy.works.projects.iter().any(|w| {
+        w.policy == p.id
+            && matches!(
+                w.stage,
+                mandate_sim::policy::works::WorksStage::Stalled { .. }
+                    | mandate_sim::policy::works::WorksStage::Abandoned { .. }
+            )
+    }) {
+        gaps.push(text("account-gap-stalled", vec![]));
+    }
+
+    let name_key = mandate_sim::policy::resolve(content, &st.policy, p)
+        .map(|t| t.name_key.clone())
+        .unwrap_or_default();
+    Some(AccountView {
+        policy: id,
+        name_key,
+        args: crate::proposals::family_record_args(engine, p),
+        enacted: crate::views::DateView::of(on),
+        months,
+        horizon_months: HORIZONS[h],
+        rows,
+        gaps,
+        sureness: match level {
+            Level::Detailed => "fair",
+            Level::Known => "rough",
+            _ => "none",
+        }
+        .into(),
+        source: ImpactText {
+            key: format!("impact-source-{}", k.source),
+            args: BTreeMap::new(),
+        },
+        level: level.into(),
+        claims: k.claims,
+    })
 }
 
 #[cfg(test)]
@@ -503,7 +1008,7 @@ mod tests {
                 mid: (lo + hi) / 2.0,
                 hi,
             };
-            let (dir, form, a, b) = shown(r, Unit::Percent);
+            let (dir, form, a, b) = shown(r, Unit::Percent, Level::Detailed);
             assert_eq!(dir, "up");
             let a = a.unwrap_or(0.0);
             let b = b.unwrap_or(a);
@@ -518,6 +1023,7 @@ mod tests {
                 hi: -113.4,
             },
             Unit::Count,
+            Level::Detailed,
         );
         assert_eq!((dir, form), ("down", "range"));
         assert_eq!((a, b), (Some(110.0), Some(190.0)));
@@ -530,22 +1036,34 @@ mod tests {
             mid: 1.0,
             hi: 5.0,
         };
-        assert_eq!(shown(flat, Unit::Percent), ("flat", "words", None, None));
+        assert_eq!(
+            shown(flat, Unit::Percent, Level::Detailed),
+            ("flat", "words", None, None)
+        );
         // The far end more than three times the near one: no number.
         let wide = Range {
             lo: 20.0,
             mid: 60.0,
             hi: 100.0,
         };
-        assert_eq!(shown(wide, Unit::Count), ("up", "words", None, None));
-        assert_eq!(shown(wide, Unit::Percent), ("up", "words", None, None));
+        assert_eq!(
+            shown(wide, Unit::Count, Level::Detailed),
+            ("up", "words", None, None)
+        );
+        assert_eq!(
+            shown(wide, Unit::Percent, Level::Detailed),
+            ("up", "words", None, None)
+        );
         // A range barely clear of zero is a direction, not a figure.
         let hair = Range {
             lo: 0.0025,
             mid: 0.8,
             hi: 1.6,
         };
-        assert_eq!(shown(hair, Unit::Percent), ("up", "words", None, None));
+        assert_eq!(
+            shown(hair, Unit::Percent, Level::Detailed),
+            ("up", "words", None, None)
+        );
         assert_eq!(round_sig(150.0, 2, true), 150.0);
         assert_eq!(round_sig(151.0, 2, true), 160.0);
         assert_eq!(round_sig(159.0, 2, false), 150.0);
