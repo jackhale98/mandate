@@ -1,8 +1,95 @@
 {
   "openings": [
     {
-      "town": 23,
-      "town_name": "Ashgate",
+      "town": 28,
+      "town_name": "Wexaford",
+      "town_class": "rural",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
+      "args": {
+        "clock_day": "30",
+        "clock_month_key": "month-1",
+        "day": "2",
+        "founded": "1921",
+        "hall": "Greenrow",
+        "hood": "North Cross",
+        "industry_key": "industry-mining",
+        "jobs": "525",
+        "manager": "Lio Quint",
+        "month_key": "month-1",
+        "official": "Dal Quint",
+        "official_cast": "yes",
+        "place": "Wexaford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-ore",
+        "stem": "Excelsior",
+        "steward": "Sofi Tamsinby",
+        "town": "Wexaford",
+        "union_share": "52",
+        "weeks": "0",
+        "works": "North Cross",
+        "works_key": "works-ore_mine",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 28,
+          "name": "Wexaford",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 3,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
+      "paper": {
+        "id": 27,
+        "name_key": "outlet-regional_paper",
+        "place": "Valaia",
+        "kind": "region",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1746,
+          "name": "Sofi Tamsinby",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1532,
+          "name": "Lio Quint",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "official",
+          "id": 695,
+          "name": "Dal Quint",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.strike",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "rural"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 443
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
+      "town": 24,
+      "town_name": "Quarroport",
       "town_class": "town",
       "template": "arc.zoning",
       "title_key": "arc-zoning",
@@ -12,16 +99,16 @@
         "concern_key": "concern-housing",
         "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "developer": "Stellan Mercerwell",
-        "hall": "Ashgate",
-        "hood": "Ashgate",
-        "member": "Ines Harrowley",
+        "developer": "Kerstin Stoneer",
+        "hall": "Quarroport",
+        "hood": "Quarroport",
+        "member": "Oona Hartwell",
         "member_cast": "yes",
         "month_key": "month-1",
-        "neighbour": "Bram Holliser",
-        "organiser": "Elan Janssen",
-        "place": "Ashgate",
-        "town": "Ashgate",
+        "neighbour": "Tariq Quint",
+        "organiser": "Saul Iron",
+        "place": "Quarroport",
+        "town": "Quarroport",
         "weeks": "0",
         "year": "2020"
       },
@@ -32,46 +119,46 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 23,
-          "name": "Ashgate",
+          "id": 24,
+          "name": "Quarroport",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 2,
+        "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-zoning",
       "standfirst_key": "pitch-zoning-standfirst",
       "paper": {
-        "id": 23,
+        "id": 24,
         "name_key": "outlet-local_paper",
-        "place": "The Ashgate Ledger",
+        "place": "The Quarroport Courier",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
           "role": "developer",
-          "id": 1708,
-          "name": "Stellan Mercerwell",
-          "role_key": "occupation-hotel_manager"
+          "id": 1488,
+          "name": "Kerstin Stoneer",
+          "role_key": "occupation-business_leader"
         },
         {
           "role": "organiser",
-          "id": 1467,
-          "name": "Elan Janssen",
+          "id": 1486,
+          "name": "Saul Iron",
           "role_key": "occupation-organiser"
         },
         {
           "role": "neighbour",
-          "id": 1464,
-          "name": "Bram Holliser",
+          "id": 1484,
+          "name": "Tariq Quint",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "member",
-          "id": 1171,
-          "name": "Ines Harrowley",
+          "id": 849,
+          "name": "Oona Hartwell",
           "role_key": "role-councillor"
         }
       ],
@@ -83,100 +170,13 @@
       },
       "picture": {
         "kind": "hood",
-        "id": 184
+        "id": 188
       },
       "picture_caption_key": "pitch-zoning-picture"
     },
     {
-      "town": 12,
-      "town_name": "Stratherwick",
-      "town_class": "town",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "4",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "0",
-        "day": "1",
-        "debt": "32",
-        "hood": "Eastend",
-        "laws": "3",
-        "member": "Sofi Dunmore",
-        "member_cast": "yes",
-        "members": "5",
-        "month_key": "month-1",
-        "place": "Stratherwick",
-        "proposer": "Otto Dorneley",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Valen Brookwell",
-        "site": "Eastend",
-        "spread": "18",
-        "step": "borrowing",
-        "town": "Stratherwick",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 12,
-          "name": "Stratherwick",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 4,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 12,
-        "name_key": "outlet-local_paper",
-        "place": "The Stratherwick Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1343,
-          "name": "Valen Brookwell",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "member",
-          "id": 962,
-          "name": "Sofi Dunmore",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 959,
-          "name": "Otto Dorneley",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 201
-      },
-      "picture_caption_key": "pitch-institution-picture"
-    },
-    {
-      "town": 1,
-      "town_name": "Pellenwick",
+      "town": 6,
+      "town_name": "Elderford",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -186,22 +186,22 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Abel Wexler",
-        "founded": "1978",
-        "hood": "Lowerrow",
+        "doctor": "Pavel Farrow",
+        "founded": "1927",
+        "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "17242",
-        "manager": "Una Rasku",
-        "month_key": "month-12",
-        "place": "Pellenwick",
+        "jobs": "4232",
+        "manager": "Juno Fenn",
+        "month_key": "month-10",
+        "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
-        "site": "Lowerrow",
-        "stem": "Albion",
-        "steward": "Edda Wareson",
+        "site": "Orchard Hill",
+        "stem": "Beacon",
+        "steward": "Jasper Wren",
         "steward_cast": "yes",
-        "town": "Pellenwick",
-        "weeks": "56",
+        "town": "Elderford",
+        "weeks": "65",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -212,52 +212,52 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 1,
-          "name": "Pellenwick",
+          "id": 6,
+          "name": "Elderford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 11,
+        "constituency_number": 9,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 1,
+        "id": 6,
         "name_key": "outlet-local_paper",
-        "place": "The Pellenwick Courier",
+        "place": "The Elderford Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1563,
-          "name": "Abel Wexler",
+          "id": 1611,
+          "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1224,
-          "name": "Una Rasku",
+          "id": 1287,
+          "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1565,
-          "name": "Edda Wareson",
+          "id": 1613,
+          "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.manufacturing",
+        "matter": "sector.retail",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 33
+        "id": 115
       },
       "picture_caption_key": "pitch-water-picture"
     }

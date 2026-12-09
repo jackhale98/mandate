@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.11931268442844796,
+        "risk": 0.12989212380955356,
         "shady": null
       }
     ],
@@ -31,7 +31,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1301,
+        "id": 1299,
         "ambient_slot": null,
         "name": "Bodil Alderwell",
         "role_key": "occupation-organiser",
@@ -907,7 +907,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "news_office": {
     "location": {
@@ -935,9 +936,9 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1302,
+          "id": 1300,
           "ambient_slot": null,
-          "name": "Mara Blackby",
+          "name": "Mara Ibarra",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -970,9 +971,9 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1302,
+          "id": 1300,
           "ambient_slot": null,
-          "name": "Mara Blackby",
+          "name": "Mara Ibarra",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -1026,9 +1027,9 @@
     },
     "people": [
       {
-        "id": 1302,
+        "id": 1300,
         "ambient_slot": null,
-        "name": "Mara Blackby",
+        "name": "Mara Ibarra",
         "role_key": "occupation-editor",
         "tier": "principal",
         "level": "heard",
@@ -1699,7 +1700,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "party_office": {
     "location": {
@@ -1727,7 +1729,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1297,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1747,7 +1749,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1297,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1791,7 +1793,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1297,
+        "id": 1295,
         "ambient_slot": null,
         "name": "Anouk Carr",
         "role_key": "occupation-party_chair",
@@ -1802,10 +1804,32 @@
         "has_news": false
       },
       {
-        "id": 1303,
+        "id": 1301,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1303,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1304,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
         "tier": "principal",
         "level": "unknown",
         "rumoured": false,
@@ -1824,29 +1848,7 @@
         "has_news": false
       },
       {
-        "id": 1306,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1307,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1539,
+        "id": 1542,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -2471,7 +2473,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "union_hall": {
     "location": {
@@ -2516,15 +2519,6 @@
       "neighborhood_name": "Quarryrow",
       "lines": [
         {
-          "id": "overheard.broker.say_so",
-          "key": "heard-broker-say-so",
-          "args": {
-            "broker": "Ida Reedwell",
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
-          }
-        },
-        {
           "id": "overheard.housing.cranes",
           "key": "heard-housing-cranes",
           "args": {
@@ -2540,13 +2534,21 @@
             "industry_key": "talk-sector-retail",
             "town": "Mireenwick"
           }
+        },
+        {
+          "id": "overheard.development.traffic",
+          "key": "heard-development-traffic",
+          "args": {
+            "hood": "Quarryrow",
+            "town": "Mireenwick"
+          }
         }
       ]
     },
     "newspaper": null,
     "people": [
       {
-        "id": 1304,
+        "id": 1302,
         "ambient_slot": null,
         "name": "Cosmo Stone",
         "role_key": "occupation-union_steward",
@@ -3217,6 +3219,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   }
 }

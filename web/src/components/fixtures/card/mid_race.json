@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Hedda Tallis",
+  "name": "Goran Crane",
   "party": "Open Society Party",
   "town": "Norton",
   "world": {
@@ -28,7 +28,7 @@
         "name": "Norton",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 472
-        },
-        {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 50
+          "margin_pm": 361
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 17
+          "margin_pm": 104
+        },
+        {
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 25
         }
       ]
     }
@@ -74,7 +74,7 @@
           "name": "Norton",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 7,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -97,19 +97,19 @@
         },
         "facts": [
           {
+            "factor": "party",
+            "key": "factor-party",
+            "margin_pm": 227
+          },
+          {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 364
+            "margin_pm": 146
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 267
-          },
-          {
-            "factor": "shock",
-            "key": "factor-shock",
-            "margin_pm": 90
+            "margin_pm": 84
           }
         ]
       },
@@ -127,7 +127,7 @@
       "name": "Norton",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 7,
+    "constituency_number": 3,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -137,132 +137,221 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-team",
+        "key": "arc-layoffs",
         "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
+          "clock_day": "21",
           "clock_month_key": "month-3",
-          "crowd": "3250",
-          "crowd_share": "3",
-          "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "club": "Crossside",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Foundrytown",
+          "member": "Toma Carrwood",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-5",
+          "office_key": "talk-office-mayor",
+          "owner": "Arlo Marshfield",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Norton",
+          "player": "Goran Crane",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Norton",
+          "weeks": "202",
+          "year": "2016"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-layoffs-answered",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "21",
+          "clock_month_key": "month-3",
+          "club": "Crossside",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Foundrytown",
+          "member": "Toma Carrwood",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-5",
+          "office_key": "talk-office-mayor",
+          "owner": "Arlo Marshfield",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Norton",
+          "player": "Goran Crane",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Norton",
+          "weeks": "202",
+          "year": "2016"
+        }
+      },
+      "on": {
+        "day_number": 737379,
+        "year": 2020,
+        "month": 3,
+        "day": 21
+      },
+      "under_way": false,
+      "crisis": {
+        "key": "crisis-plant_closure",
+        "args": {}
+      }
+    },
+    {
+      "title": {
+        "key": "arc-institution",
+        "args": {
+          "backers": "5",
+          "chamber_key": "talk-body-council",
+          "clock_day": "27",
+          "clock_month_key": "month-3",
+          "cut": "1",
+          "day": "1",
+          "debt": "0",
+          "hood": "Churchwood",
+          "laws": "3",
+          "member": "Dov Novakby",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
           "office_key": "talk-office-mayor",
-          "other": "Ashafield",
-          "pitch": "Norton",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
+          "proposer": "Celia Dace",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "regular": "Milo Brook",
+          "regular_role_key": "occupation-retiree",
+          "site": "Churchwood",
+          "spread": "0",
+          "step": "services_cut",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "12",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-team-moved",
+        "key": "arc-institution-closed",
         "args": {
-          "backers": "6",
-          "chair": "Arlo Marshfield",
-          "chair_role_key": "occupation-business_leader",
+          "backers": "5",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
+          "clock_day": "27",
           "clock_month_key": "month-3",
-          "crowd": "3250",
-          "crowd_share": "3",
-          "day": "4",
-          "fan": "Abel Tamsin",
-          "fan_role_key": "occupation-teacher",
-          "hood": "Norton",
-          "member": "Bodil Eskerfield",
+          "cut": "1",
+          "day": "1",
+          "debt": "0",
+          "hood": "Churchwood",
+          "laws": "3",
+          "member": "Dov Novakby",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-1",
           "office_key": "talk-office-mayor",
-          "other": "Ashafield",
-          "pitch": "Norton",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
+          "proposer": "Celia Dace",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "regular": "Milo Brook",
+          "regular_role_key": "occupation-retiree",
+          "site": "Churchwood",
+          "spread": "0",
+          "step": "services_cut",
           "town": "Norton",
-          "weeks": "10",
+          "weeks": "12",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737377,
+        "day_number": 737385,
         "year": 2020,
         "month": 3,
-        "day": 19
+        "day": 27
       },
       "under_way": false,
       "crisis": null
     },
     {
       "title": {
-        "key": "arc-favour",
+        "key": "arc-strike",
         "args": {
-          "bind": "seat",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
+          "clock_day": "27",
           "clock_month_key": "month-5",
-          "colleague": "Bodil Eskerfield",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Nico Loweby",
-          "creditor_role_key": "role-councillor",
-          "day": "25",
-          "law_key": "policy-affordable-housing",
-          "month_key": "month-1",
+          "day": "1",
+          "founded": "1910",
+          "hall": "Crossside",
+          "hood": "Crossside",
+          "industry_key": "industry-food_processing",
+          "jobs": "3193",
+          "manager": "Arlo Marshfield",
+          "manager_role_key": "occupation-business_leader",
+          "month_key": "month-9",
           "office_key": "talk-office-mayor",
-          "other": "Rhea Moreauer",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
+          "official": "Celia Dace",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "plant_key": "plant-name-place",
+          "player": "Goran Crane",
+          "product_key": "product-canned_fish",
+          "stem": "Norton",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
           "town": "Norton",
-          "weeks": "16",
-          "year": "2020"
+          "union_share": "55",
+          "weeks": "90",
+          "works": "Crossside",
+          "works_key": "works-cannery",
+          "year": "2018"
         }
       },
       "text": {
-        "key": "arc-favour-burned",
+        "key": "legacy-arc-strike-won",
         "args": {
-          "bind": "seat",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
+          "clock_day": "27",
           "clock_month_key": "month-5",
-          "colleague": "Bodil Eskerfield",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Nico Loweby",
-          "creditor_role_key": "role-councillor",
-          "day": "25",
-          "law_key": "policy-affordable-housing",
-          "month_key": "month-1",
+          "day": "1",
+          "founded": "1910",
+          "hall": "Crossside",
+          "hood": "Crossside",
+          "industry_key": "industry-food_processing",
+          "jobs": "3193",
+          "manager": "Arlo Marshfield",
+          "manager_role_key": "occupation-business_leader",
+          "month_key": "month-9",
           "office_key": "talk-office-mayor",
-          "other": "Rhea Moreauer",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
+          "official": "Celia Dace",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "plant_key": "plant-name-place",
+          "player": "Goran Crane",
+          "product_key": "product-canned_fish",
+          "stem": "Norton",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
           "town": "Norton",
-          "weeks": "16",
-          "year": "2020"
+          "union_share": "55",
+          "weeks": "90",
+          "works": "Crossside",
+          "works_key": "works-cannery",
+          "year": "2018"
         }
       },
       "on": {
-        "day_number": 737438,
+        "day_number": 737446,
         "year": 2020,
         "month": 5,
-        "day": 19
+        "day": 27
       },
       "under_way": false,
       "crisis": null
@@ -271,60 +360,60 @@
       "title": {
         "key": "arc-budget",
         "args": {
-          "backers": "6",
-          "books": "over",
+          "backers": "5",
+          "books": "level",
           "chamber_key": "talk-body-council",
-          "clock_day": "11",
+          "clock_day": "27",
           "clock_month_key": "month-8",
           "day": "7",
-          "gap": "3",
+          "gap": "1",
           "hall": "Norton",
-          "hood": "Norton",
-          "member": "Rhea Moreauer",
+          "hood": "Churchwood",
+          "member": "Toma Carrwood",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
           "proposer": "Celia Dace",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "9",
+          "weeks": "11",
           "year": "2020"
         }
       },
       "text": {
         "key": "arc-budget-passed",
         "args": {
-          "backers": "6",
-          "books": "over",
+          "backers": "5",
+          "books": "level",
           "chamber_key": "talk-body-council",
-          "clock_day": "11",
+          "clock_day": "27",
           "clock_month_key": "month-8",
           "day": "7",
-          "gap": "3",
+          "gap": "1",
           "hall": "Norton",
-          "hood": "Norton",
-          "member": "Rhea Moreauer",
+          "hood": "Churchwood",
+          "member": "Toma Carrwood",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-6",
           "office_key": "talk-office-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
           "proposer": "Celia Dace",
           "proposer_role_key": "role-mayor",
           "town": "Norton",
-          "weeks": "9",
+          "weeks": "11",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737522,
+        "day_number": 737538,
         "year": 2020,
         "month": 8,
-        "day": 11
+        "day": 27
       },
       "under_way": false,
       "crisis": null
@@ -334,16 +423,16 @@
         "key": "arc-heatwave",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "5",
+          "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
-          "hall": "Churchwood",
+          "hall": "Crossside",
           "heat_day": "4",
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "33003",
-          "hood": "Foundrytown",
+          "heat_old": "32973",
+          "hood": "Foundryside",
           "month_key": "month-8",
           "nurse": "Marek Orme",
           "nurse_role_key": "occupation-gp",
@@ -352,12 +441,12 @@
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
           "town": "Norton",
-          "volunteer": "Olek Dorne",
+          "volunteer": "Milo Tull",
           "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-retiree",
-          "weeks": "5",
+          "volunteer_role_key": "occupation-resident",
+          "weeks": "6",
           "year": "2020"
         }
       },
@@ -365,16 +454,16 @@
         "key": "arc-heatwave-toll",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "5",
+          "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
-          "hall": "Churchwood",
+          "hall": "Crossside",
           "heat_day": "4",
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "33003",
-          "hood": "Foundrytown",
+          "heat_old": "32973",
+          "hood": "Foundryside",
           "month_key": "month-8",
           "nurse": "Marek Orme",
           "nurse_role_key": "occupation-gp",
@@ -383,20 +472,20 @@
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Norton",
-          "player": "Hedda Tallis",
+          "player": "Goran Crane",
           "town": "Norton",
-          "volunteer": "Olek Dorne",
+          "volunteer": "Milo Tull",
           "volunteer_cast": "yes",
-          "volunteer_role_key": "occupation-retiree",
-          "weeks": "5",
+          "volunteer_role_key": "occupation-resident",
+          "weeks": "6",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737547,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 5
+        "day": 13
       },
       "under_way": false,
       "crisis": null
@@ -405,17 +494,17 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Kerstin Teague",
+          "ally": "Osric Oakson",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Benno Dornefield",
+          "backer": "Ilse Leach",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-clergy",
+          "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "21",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -424,11 +513,11 @@
           "paper": "The Norton Herald",
           "paper_cast": "yes",
           "place": "Norton",
-          "player": "Hedda Tallis",
-          "rival": "Gideon Grayer",
+          "player": "Goran Crane",
+          "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Churchwood",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -437,17 +526,17 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Kerstin Teague",
+          "ally": "Osric Oakson",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Benno Dornefield",
+          "backer": "Ilse Leach",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-clergy",
+          "backer_role_key": "occupation-union_steward",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "21",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -456,11 +545,11 @@
           "paper": "The Norton Herald",
           "paper_cast": "yes",
           "place": "Norton",
-          "player": "Hedda Tallis",
-          "rival": "Gideon Grayer",
+          "player": "Goran Crane",
+          "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Norton",
+          "ward": "Churchwood",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -540,7 +629,7 @@
         "name": "Norton",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -551,6 +640,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.51VZ9.DQX",
-  "build": "0.1.0 · db9e0cb0"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.428KD.91H",
+  "build": "0.1.0 · 2705b05c"
 }

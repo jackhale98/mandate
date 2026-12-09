@@ -1151,9 +1151,35 @@
             "args": {},
             "key": "know-person-name-only"
           },
+          "seen": {
+            "args": {
+              "kind_key": "place-community_centre",
+              "part_key": "day-part-morning",
+              "place_key": "talk-place-community_centre"
+            },
+            "at": {
+              "kind_key": "community_centre",
+              "location": {
+                "place": 139,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 104,
+              "neighborhood_name": "Bridgegate"
+            },
+            "key": "seen-last",
+            "on": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "part": "morning",
+            "part_key": "day-part-morning"
+          },
           "stale": false,
           "subject": {
-            "person": 1414,
+            "person": 1427,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1165,7 +1191,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-housing",
+            "concern_key": "concern-development",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1188,7 +1214,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-housing",
+              "concern_key": "concern-development",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },

@@ -190,7 +190,11 @@ fn a_review_in_progress_survives_a_save() {
     use mandate_sim::events::EventKind;
     let c = mandate_testkit::no_arcs();
     let p = c.economy.industries.clone();
-    let mut e = mandate_testkit::world(&c, 1);
+    // Seed 2, re-picked after the I3/vote-impact/sifting merges
+    // (2026-12-09): in seed 1 another works in the same town now takes a
+    // notice in the first month, and the review waits out the town's gap
+    // (one notice a town); seed 1 until then.
+    let mut e = mandate_testkit::world(&c, 2);
     let st = e.state();
     let plant = st
         .economy

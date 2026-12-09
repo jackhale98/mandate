@@ -44,7 +44,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1040,
+          "id": 1044,
           "level": "known",
           "name": "Nils Teagueer",
           "role_key": "role-councillor",
@@ -80,7 +80,7 @@
         }
       },
       "stage": "dealing",
-      "topic": "choice.arc.5.dealing.ask",
+      "topic": "choice.arc.6.dealing.ask",
       "verb": null
     }
   ],
@@ -99,7 +99,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1417,
+        "id": 1430,
         "level": "heard",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -116,7 +116,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1040,
+        "id": 1044,
         "level": "known",
         "name": "Nils Teagueer",
         "role_key": "role-councillor",
@@ -133,7 +133,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1416,
+        "id": 1429,
         "level": "unknown",
         "name": "Imre Rasku",
         "role_key": "occupation-journalist",
@@ -148,7 +148,7 @@
   "ended": null,
   "headline": null,
   "history": [],
-  "id": 5,
+  "id": 6,
   "lead": null,
   "level": "known",
   "next": {
@@ -191,7 +191,7 @@
     }
   },
   "stage": {
-    "event": 3645,
+    "event": 3669,
     "id": "dealing",
     "since": {
       "day": 1,

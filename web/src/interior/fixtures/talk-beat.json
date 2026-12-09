@@ -1,5 +1,5 @@
 {
-  "person": 1717,
+  "person": 1729,
   "label": {
     "key": "talk-arc-plant-short",
     "args": {
@@ -12,7 +12,7 @@
       "hall": "Castle Green",
       "hood": "Castle Green",
       "industry_key": "industry-metals",
-      "jobs": "1308",
+      "jobs": "1317",
       "month_key": "month-3",
       "office_key": "talk-office-mayor",
       "owner": "Jonah Holliswood",

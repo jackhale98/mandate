@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "record",
-          "key": "factor-record",
-          "margin_pm": -286
-        },
-        {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 283
+          "margin_pm": 265
         },
         {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": 68
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": -170
+        },
+        {
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": 85
         }
       ]
     }
@@ -77,36 +77,96 @@
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 84,
-  "years_tenths": 2,
+  "days_served": 140,
+  "years_tenths": 4,
   "decisions": [],
   "arcs": [
+    {
+      "title": {
+        "key": "arc-favour",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "8",
+          "clock_month_key": "month-5",
+          "colleague": "Osric Varga",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Bram Rowewood",
+          "creditor_role_key": "occupation-teacher",
+          "crisis_key": "crisis-plant_closure",
+          "day": "25",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "other": "Esme Tull",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "town": "Selbridge",
+          "weeks": "14",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-favour-burned",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "8",
+          "clock_month_key": "month-5",
+          "colleague": "Osric Varga",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Bram Rowewood",
+          "creditor_role_key": "occupation-teacher",
+          "crisis_key": "crisis-plant_closure",
+          "day": "25",
+          "month_key": "month-1",
+          "office_key": "talk-office-mayor",
+          "other": "Esme Tull",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "town": "Selbridge",
+          "weeks": "14",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737427,
+        "year": 2020,
+        "month": 5,
+        "day": 8
+      },
+      "under_way": false,
+      "crisis": null
+    },
     {
       "title": {
         "key": "arc-layoffs",
         "args": {
           "chamber_key": "talk-body-council",
           "clock_day": "17",
-          "clock_month_key": "month-3",
+          "clock_month_key": "month-10",
           "club": "Abbey Green",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Abbey Green",
+          "hood": "Milltown",
           "member": "Esme Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-12",
+          "month_key": "month-2",
           "office_key": "talk-office-mayor",
-          "owner": "Rania Tull",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Hana Petrov",
+          "owner_role_key": "occupation-business_leader",
           "place": "Selbridge",
           "player": "Rafe Kemp",
           "steward": "Orla Tuller",
           "steward_role_key": "occupation-shop_steward",
           "town": "Selbridge",
           "weeks": "15",
-          "year": "2019"
+          "year": "2020"
         }
       },
       "text": {
@@ -114,32 +174,32 @@
         "args": {
           "chamber_key": "talk-body-council",
           "clock_day": "17",
-          "clock_month_key": "month-3",
+          "clock_month_key": "month-10",
           "club": "Abbey Green",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Abbey Green",
+          "hood": "Milltown",
           "member": "Esme Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-12",
+          "month_key": "month-2",
           "office_key": "talk-office-mayor",
-          "owner": "Rania Tull",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Hana Petrov",
+          "owner_role_key": "occupation-business_leader",
           "place": "Selbridge",
           "player": "Rafe Kemp",
           "steward": "Orla Tuller",
           "steward_role_key": "occupation-shop_steward",
           "town": "Selbridge",
           "weeks": "15",
-          "year": "2019"
+          "year": "2020"
         }
       },
       "on": {
-        "day_number": 737375,
+        "day_number": 737436,
         "year": 2020,
-        "month": 3,
+        "month": 5,
         "day": 17
       },
       "under_way": false,
@@ -150,144 +210,58 @@
     },
     {
       "title": {
-        "key": "arc-fiscal",
+        "key": "arc-zoning",
         "args": {
-          "above": "Hesteland",
-          "backers": "5",
           "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
           "crisis_key": "crisis-plant_closure",
-          "cut": "0",
-          "day": "1",
-          "debt": "22",
-          "hall": "Selbridge",
-          "hood": "Selbridge",
-          "laws": "3",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
           "member": "Esme Tull",
+          "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Neve Abbotwood",
+          "neighbour_role_key": "occupation-retiree",
           "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
           "place": "Selbridge",
           "player": "Rafe Kemp",
-          "proposer": "Lorcan Marshby",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "spread": "0",
-          "step": "borrowing",
           "town": "Selbridge",
-          "weeks": "12",
+          "weeks": "19",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-fiscal-borrowing",
+        "key": "arc-zoning-chamber",
         "args": {
-          "above": "Hesteland",
-          "backers": "5",
           "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
           "crisis_key": "crisis-plant_closure",
-          "cut": "0",
-          "day": "1",
-          "debt": "22",
-          "hall": "Selbridge",
-          "hood": "Selbridge",
-          "laws": "3",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
           "member": "Esme Tull",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "office_key": "talk-office-mayor",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "proposer": "Lorcan Marshby",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "spread": "0",
-          "step": "borrowing",
-          "town": "Selbridge",
-          "weeks": "12",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737303,
-        "year": 2020,
-        "month": 1,
-        "day": 4
-      },
-      "under_way": true,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-institution",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-3",
-          "crisis_key": "crisis-plant_closure",
-          "cut": "0",
-          "day": "1",
-          "debt": "22",
-          "hood": "Eastgate",
-          "laws": "3",
-          "member": "Osric Varga",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "members": "6",
           "month_key": "month-1",
+          "neighbour": "Neve Abbotwood",
+          "neighbour_role_key": "occupation-retiree",
           "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
           "place": "Selbridge",
           "player": "Rafe Kemp",
-          "proposer": "Lorcan Marshby",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "regular": "Mina Brackenby",
-          "regular_role_key": "occupation-retiree",
-          "site": "Eastgate",
-          "spread": "0",
-          "step": "borrowing",
           "town": "Selbridge",
-          "weeks": "12",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-institution-vote",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-3",
-          "crisis_key": "crisis-plant_closure",
-          "cut": "0",
-          "day": "1",
-          "debt": "22",
-          "hood": "Eastgate",
-          "laws": "3",
-          "member": "Osric Varga",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "office_key": "talk-office-mayor",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "proposer": "Lorcan Marshby",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "regular": "Mina Brackenby",
-          "regular_role_key": "occupation-retiree",
-          "site": "Eastgate",
-          "spread": "0",
-          "step": "borrowing",
-          "town": "Selbridge",
-          "weeks": "12",
+          "weeks": "19",
           "year": "2020"
         }
       },
@@ -308,10 +282,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737384,
+      "day_number": 737440,
       "year": 2020,
-      "month": 3,
-      "day": 26
+      "month": 5,
+      "day": 21
     },
     "facts": [
       {
@@ -349,10 +323,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737384,
+    "day_number": 737440,
     "year": 2020,
-    "month": 3,
-    "day": 26
+    "month": 5,
+    "day": 21
   },
   "ended_posts": [
     {
@@ -376,6 +350,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.D.S0.-.B2GE.BR43.-.51VZ9.FNH",
-  "build": "0.1.0 · db9e0cb0"
+  "code": "M1.D.S0.-.B2GE.BR43.-.428KD.DBE",
+  "build": "0.1.0 · 2705b05c"
 }

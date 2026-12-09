@@ -52,8 +52,10 @@ const SEED: u64 = 3;
 /// ahead on the pack without the strike, as the team (`town_life`)
 /// qualifies as play begins in every world probed; `session_ahead` drops
 /// it too, and of seeds 1 to 200 seed 192 alone looks ahead there (four
-/// months on).
-const AHEAD: u64 = 192;
+/// months on). Re-picked after the I3/vote-impact/sifting merges
+/// (2026-12-09): seed 192 drafts as play begins there, and of seeds 1 to
+/// 33 and 601 to 627 seed 626 alone looks ahead (two months on).
+const AHEAD: u64 = 626;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

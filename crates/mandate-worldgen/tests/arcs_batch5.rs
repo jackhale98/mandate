@@ -88,9 +88,10 @@ const PAST: f64 = 0.005;
 /// the worlds: seed 4 is the first after it that holds).
 const RECOUNT_SEED: u64 = 4;
 /// A world whose planted race (inside the error) turns over at the count
-/// (the grader's seed 3; until industries I3, 2026-12-09, moved the
-/// worlds: seed 6 is the first after it that holds).
-const OVERTURN_SEED: u64 = 6;
+/// (the grader's seed 3; 11 since members read the impact estimate,
+/// 2026-12-08, and 6 on industries I3's side; re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 11 is the first
+/// that holds).
+const OVERTURN_SEED: u64 = 11;
 
 /// The town's latest race is decided again today by a lead of `gap`.
 fn close_race(e: &mut Engine, gap: f64) {
@@ -273,9 +274,10 @@ const ROW_SEED: u64 = 3;
 /// accused stay, an engaged one sees them go (re-chosen at the merge with
 /// industries and why-left, where seed 3 has both players see them go; 2
 /// until the broker's NPC openings, 2026-12-07, moved the worlds, where it
-/// has no colleague to plant a secret on; seed 11 until industries I3,
-/// 2026-12-09, moved them again; seed 12 is the first after it that holds).
-const BRANCH_SEED: u64 = 12;
+/// has no colleague to plant a secret on; seed 11 until members read the
+/// impact estimate, 2026-12-08; 1 on that side and 12 on industries I3's;
+/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 5 is the first that holds).
+const BRANCH_SEED: u64 = 5;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.

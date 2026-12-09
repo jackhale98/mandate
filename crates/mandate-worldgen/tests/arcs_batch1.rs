@@ -77,9 +77,10 @@ fn one_hash(template: &str, seed: u64) {
 const INSTITUTION: &str = "arc.institution";
 /// A small world whose home town cuts its services within the wait, with
 /// a hall to cut (the grader's seed 13 until housing by neighbourhood,
-/// 2026-12-02, moved the towns; seed 2 is the first that holds every
-/// institution test).
-const INSTITUTION_SEED: u64 = 2;
+/// 2026-12-02, moved the towns; seed 2 until members read the impact
+/// estimate, 2026-12-08, moved the worlds; seed 7 until the I3 merge;
+/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 6 is the first that holds every institution test).
+const INSTITUTION_SEED: u64 = 6;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -183,9 +184,10 @@ fn the_institution_is_one_hash_twice_and_through_save_and_load() {
 const DEVELOPER: &str = "arc.developer";
 /// A small world whose home town has few homes standing empty within the
 /// wait (the grader's seed 2 until the broker's NPC openings, 2026-12-07,
-/// moved the worlds; seed 32 until industries I3, 2026-12-09, moved them
-/// again; seed 34 is the first after it that holds every developer test).
-const DEVELOPER_SEED: u64 = 34;
+/// moved the worlds; seed 32 until members read the impact estimate,
+/// 2026-12-08, moved them; 10 on that side and 34 on industries I3's;
+/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 2 is the first that holds every developer test).
+const DEVELOPER_SEED: u64 = 2;
 
 #[test]
 fn few_empty_homes_bring_an_application_with_its_own_people() {

@@ -20,7 +20,7 @@
       "args": {
         "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "owner": "Jasper Garrow",
+        "owner": "",
         "plant_key": "plant-name-place",
         "product_key": "product-steel",
         "residents": "",
@@ -42,10 +42,71 @@
       "desc_key": "family-clean-air-desc",
       "est_annual_cost": null,
       "family": "family.clean_air",
-      "id": 0,
+      "id": 1,
       "knowledge": {
         "as_of": null,
-        "lead": null,
+        "lead": {
+          "args": {
+            "hood": "Quarryrow",
+            "industry_key": "industry-metals",
+            "owner": "",
+            "plant_key": "plant-name-place",
+            "policy_key": "family-clean-air",
+            "product_key": "product-steel",
+            "proposal": "1",
+            "residents": "",
+            "stem": "Mireenwick",
+            "to_person": "",
+            "to_role_key": "occupation-resident",
+            "works_key": "works-steelworks"
+          },
+          "key": "lead-clean-air",
+          "level": "known",
+          "route": {
+            "action": "go",
+            "here": false,
+            "late_night": false,
+            "neighborhood": 98,
+            "to": {
+              "kind_key": "market",
+              "location": {
+                "place": 140,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 98,
+              "neighborhood_args": {
+                "centre_town": "Mireenwick"
+              },
+              "neighborhood_key": "ui-hood-centre",
+              "neighborhood_name": "Mireenwick"
+            }
+          },
+          "since": {
+            "day": 1,
+            "day_number": 737331,
+            "month": 2,
+            "year": 2020
+          },
+          "subject": {
+            "proposal": 1,
+            "type": "proposal"
+          },
+          "to": {
+            "kind_key": "market",
+            "location": {
+              "place": 140,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          }
+        },
         "level": "heard",
         "stale": false
       },
@@ -98,8 +159,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1764,
+            "has_news": true,
+            "id": 1767,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-resident",
@@ -113,10 +174,10 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1305,
-            "level": "heard",
-            "name": "Jasper Garrow",
+            "has_news": false,
+            "id": 1303,
+            "level": "unknown",
+            "name": "",
             "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"

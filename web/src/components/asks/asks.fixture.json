@@ -18,13 +18,13 @@
         "days": "7",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Farah Leach",
+        "player": "Alba Wexler",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1278,
+          "id": 1293,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -157,13 +157,13 @@
         "days": "25",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Farah Leach",
+        "player": "Alba Wexler",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1278,
+          "id": 1293,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -284,13 +284,13 @@
         "days": "20",
         "history": "none",
         "office_key": "talk-office-mayor",
-        "player": "Farah Leach",
+        "player": "Alba Wexler",
         "town": "Vellenbridge"
       },
       "asker": {
         "type": "person",
         "person": {
-          "id": 1278,
+          "id": 1293,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -394,9 +394,9 @@
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "1",
+          "number": "5",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -448,9 +448,9 @@
           "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
-          "number": "1",
+          "number": "5",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-days",
@@ -494,9 +494,9 @@
           "constituency_key": "ask-constituency",
           "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
-          "number": "1",
+          "number": "5",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-term",
@@ -534,16 +534,16 @@
     "voters": {
       "type": "constituency",
       "name_key": "ask-constituency",
-      "number": 1
+      "number": 5
     },
     "voters_args": {
       "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
       "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
-      "number": "1",
+      "number": "5",
       "office_key": "talk-office-mayor",
-      "player": "Farah Leach",
+      "player": "Alba Wexler",
       "town": "Vellenbridge"
     }
   },
@@ -567,13 +567,13 @@
           "days": "7",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1278,
+            "id": 1293,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -706,13 +706,13 @@
           "days": "25",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1278,
+            "id": 1293,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -833,13 +833,13 @@
           "days": "20",
           "history": "none",
           "office_key": "talk-office-mayor",
-          "player": "Farah Leach",
+          "player": "Alba Wexler",
           "town": "Vellenbridge"
         },
         "asker": {
           "type": "person",
           "person": {
-            "id": 1278,
+            "id": 1293,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -931,11 +931,11 @@
     "tally": {
       "offered": 11,
       "accepted": 0,
-      "declined": 9,
-      "lapsed": 9,
+      "declined": 10,
+      "lapsed": 10,
       "kept": 0,
       "broken": 0,
-      "void": 2,
+      "void": 0,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

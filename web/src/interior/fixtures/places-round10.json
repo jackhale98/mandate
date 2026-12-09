@@ -25,12 +25,12 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1303,
+          "id": 1295,
           "ambient_slot": null,
-          "name": "Wilma Hale",
-          "role_key": "occupation-business_leader",
+          "name": "",
+          "role_key": "occupation-party_chair",
           "tier": "principal",
-          "level": "known",
+          "level": "unknown",
           "rumoured": false,
           "can_talk": true,
           "has_news": false
@@ -63,7 +63,18 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1303,
+        "id": 1295,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-party_chair",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1301,
         "ambient_slot": null,
         "name": "Wilma Hale",
         "role_key": "occupation-business_leader",
@@ -74,10 +85,21 @@
         "has_news": false
       },
       {
-        "id": 1297,
+        "id": 1303,
         "ambient_slot": null,
         "name": "",
-        "role_key": "occupation-party_chair",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1304,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
         "tier": "principal",
         "level": "unknown",
         "rumoured": false,
@@ -96,29 +118,7 @@
         "has_news": false
       },
       {
-        "id": 1306,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1307,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1539,
+        "id": 1542,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -130,8 +130,8 @@
       }
     ],
     "here_as": [
-      "presiding",
       "visitor",
+      "presiding",
       "visitor",
       "visitor",
       "visitor",
@@ -791,7 +791,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "clinic": {
     "location": {
@@ -1436,7 +1437,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "school": {
     "location": {
@@ -1482,7 +1484,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1300,
+        "id": 1298,
         "ambient_slot": null,
         "name": "Ivo Tamsin",
         "role_key": "occupation-teacher",
@@ -2285,7 +2287,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "works": {
     "location": {
@@ -2308,13 +2311,13 @@
       "product_key": "product-steel",
       "industry_key": "industry-metals",
       "town": "Mireenwick",
-      "status": "short_time",
-      "status_key": "plant-status-short_time",
-      "month": 12,
-      "year": 2019,
+      "status": "threatened",
+      "status_key": "plant-status-threatened",
+      "month": 5,
+      "year": 2020,
       "why_key": "plant-why-competitiveness",
       "upstream_key": null,
-      "jobs_about": 400
+      "jobs_about": 390
     },
     "actions": [],
     "services": [],
@@ -2347,7 +2350,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.09750289201679005
+        "risk": 0.13006375404695245
       }
     ],
     "town_data": null,
@@ -2357,7 +2360,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1305,
+        "id": 1303,
         "ambient_slot": null,
         "name": "Jasper Garrow",
         "role_key": "occupation-plant_manager",
@@ -2559,6 +2562,32 @@
           "w": 1,
           "x": 10,
           "y": 10
+        },
+        {
+          "facing": "left",
+          "h": 1,
+          "id": "managers_desk",
+          "stand": {
+            "x": 3,
+            "y": 1
+          },
+          "talk": "manager",
+          "w": 2,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "h": 1,
+          "id": "stewards_corner",
+          "stand": {
+            "x": 1,
+            "y": 7
+          },
+          "talk": "steward",
+          "w": 1,
+          "x": 1,
+          "y": 6
         }
       ],
       "id": "interior.works",
@@ -2984,6 +3013,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   }
 }
