@@ -881,6 +881,14 @@ talk-ask = { $ask_template ->
        *[other] what I asked of you
     }
 
+# Stories that happened (story sifting, W3.4): someone who was part of a
+# chain the engine found tells it back (`sifted`; `content/base/sift.jsonc`).
+# Arguments: `speaker`, `days` (since it was complete), the pattern's roles
+# (`town`).
+talk-sift-favour-repaid = { $speaker } catches your sleeve. "When the works in { $town } shut, I asked you for help and you gave your word. You kept it. I haven't forgotten."
+talk-sift-word-kept = { $speaker } smiles. "I asked, you promised, and it got done. Not many keep their word round here."
+talk-sift-promise-reelected = { $speaker } shakes your hand. "You kept your word to me, and { $town } kept you in. I told people that would count."
+
 # Openers.
 talk-open-did-canvass-home = { $speaker } nods. "You've been knocking on doors on our street lately."
 talk-open-did-canvass-home-cool = { $speaker } folds both arms. "I saw you on our street with your leaflets."

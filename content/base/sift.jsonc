@@ -1,0 +1,137 @@
+// Story sifting (W3.4, docs/design/CAUSAL_SPINE.md §8): patterns that find
+// stories that really happened in the causal graph.
+//
+// A pattern is a chain of `steps`. The first step is any event whose `test`
+// holds; each later one is reached from the step before within `within`
+// links (default 1), the last of them of type `via` (caused, continues,
+// prompted, revealed, ended) when given. A step's test reads only the event
+// in focus: `event` (its kinds and `detail`) and `event_by` (the player's
+// act, or someone's own choice). `bind` binds roles from the event (`person`:
+// whom it is about; `actor`: who chose it; `town`; `bill`); a role bound
+// twice must be the same. `player` is always bound to the player.
+//
+// `beside` joins what the engine does not link (a closure and a lost race:
+// approval is continuous): the first event after a step (`after`, default
+// the chain's last) within `within_days` or `within_terms` (the term of the
+// race's post) that holds and binds a shared role. No link is pretended.
+//
+// `press`: the town paper of the match's first bound town (else the
+// player's home) runs `headline-sift-<name>` with `story-sift-<name>`
+// (selects on `$framing`) when the match completes, about the person of
+// `about`. `talk`: people bound to these roles may mention it, through a
+// line's `sifted` condition (`talk-sift-<name>`). Fluent arguments: each
+// role as `$<role>` (a person's or a town's name), a bill as `$<role>_key`;
+// the press adds `$name` (its subject) and `$town`.
+{
+  "kind": "sift_patterns",
+  "items": [
+    // A favour repaid: a closure prompted someone to ask the player for
+    // help; the player promised, and kept it. (The first worked pattern of
+    // the spine's tests, ported.)
+    {
+      "id": "sift.favour_repaid",
+      "roles": [ { "id": "asker", "kind": "person" }, { "id": "town", "kind": "town" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["plant_closure"] } ], "bind": { "town": "town" } },
+        { "test": [ { "type": "event", "kinds": ["ask_offered"] } ], "via": "prompted",
+          "bind": { "asker": "actor" } },
+        { "test": [ { "type": "event", "kinds": ["ask_accepted"] }, { "type": "event_by", "by": "player" } ] },
+        { "test": [ { "type": "event", "kinds": ["ask_resolved"], "detail": ["kept"] } ], "via": "ended" }
+      ],
+      "press": { "about": "player", "score": 0.5 },
+      "talk": { "tellers": ["asker"] }
+    },
+    // The bribe that ended a career: the player's own act left evidence, a
+    // story broke, prosecutors took it up, the court convicted, and the
+    // sentence ended the career. (The second worked pattern, ported.)
+    {
+      "id": "sift.bribe_ended_career",
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["fact_discoverable"] }, { "type": "event_by", "by": "player" } ] },
+        { "test": [ { "type": "event", "kinds": ["scandal_broke"] } ], "via": "revealed" },
+        { "test": [ { "type": "event", "kinds": ["case_opened"] } ], "via": "prompted" },
+        // However many stages the case took.
+        { "test": [ { "type": "event", "kinds": ["case_developed"], "detail": ["convicted"] } ], "within": 4 },
+        { "test": [ { "type": "event", "kinds": ["career_ended"] } ], "via": "caused" }
+      ],
+      "press": { "about": "player", "score": 0.6 }
+    },
+    // A word kept: someone asked, the player promised, and it was done. The
+    // asker remembers it (the press already ran the ask kept, E5).
+    {
+      "id": "sift.word_kept",
+      "roles": [ { "id": "asker", "kind": "person" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["ask_offered"] } ], "bind": { "asker": "actor" } },
+        { "test": [ { "type": "event", "kinds": ["ask_accepted"] }, { "type": "event_by", "by": "player" } ],
+          "via": "continues" },
+        { "test": [ { "type": "event", "kinds": ["ask_resolved"], "detail": ["kept"] } ], "via": "ended" }
+      ],
+      "talk": { "tellers": ["asker"] }
+    },
+    // A promise kept to a town that then re-elected the player: the word
+    // kept, then, beside the chain, a race the player won within a term.
+    {
+      "id": "sift.promise_reelected",
+      "roles": [ { "id": "asker", "kind": "person" }, { "id": "town", "kind": "town" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["ask_offered"] } ], "bind": { "asker": "actor" } },
+        { "test": [ { "type": "event", "kinds": ["ask_accepted"] }, { "type": "event_by", "by": "player" } ],
+          "via": "continues" },
+        { "test": [ { "type": "event", "kinds": ["ask_resolved"], "detail": ["kept"] } ], "via": "ended" }
+      ],
+      "beside": [
+        { "test": [ { "type": "event", "kinds": ["race_decided"], "detail": ["won"] } ],
+          "bind": { "player": "person", "town": "town" }, "within_terms": 1 }
+      ],
+      "press": { "about": "player", "score": 0.5 },
+      "talk": { "tellers": ["asker"] }
+    },
+    // The closure that ended a career: a plant closed in a town, and the
+    // player lost a race there within a term. Not a causal chain (approval
+    // is continuous): the race is beside the closure, joined by the town.
+    {
+      "id": "sift.closure_cost_seat",
+      "roles": [ { "id": "town", "kind": "town" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["plant_closure"] } ], "bind": { "town": "town" } }
+      ],
+      "beside": [
+        { "test": [ { "type": "event", "kinds": ["race_decided"], "detail": ["lost"] } ],
+          "bind": { "town": "town" }, "within_terms": 1 }
+      ],
+      "press": { "about": "player", "score": 0.5 }
+    },
+    // A law the player brought in whose works opened: their bill, enacted,
+    // approved a works, and the works opened.
+    {
+      "id": "sift.law_works_opened",
+      "roles": [ { "id": "bill", "kind": "bill" }, { "id": "town", "kind": "town" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["policy_introduced"] },
+                    { "type": "event_by", "by": "player", "acts": ["introduce"] } ],
+          "bind": { "bill": "bill" } },
+        // The player's own vote may stand between (a step on the bill).
+        { "test": [ { "type": "event", "kinds": ["policy_enacted"] } ], "within": 3, "bind": { "bill": "bill" } },
+        { "test": [ { "type": "event", "kinds": ["works"], "detail": ["approved"] } ], "via": "caused",
+          "bind": { "bill": "bill", "town": "town" } },
+        { "test": [ { "type": "event", "kinds": ["works"], "detail": ["opened"] } ], "within": 6,
+          "bind": { "bill": "bill" } }
+      ],
+      "press": { "about": "player", "score": 0.6 }
+    },
+    // A fall from grace: a scandal broke about someone, prosecutors took it
+    // up, and the court convicted them.
+    {
+      "id": "sift.fall_from_grace",
+      "roles": [ { "id": "fallen", "kind": "person" }, { "id": "town", "kind": "town" } ],
+      "steps": [
+        { "test": [ { "type": "event", "kinds": ["scandal_broke"] } ], "bind": { "fallen": "person", "town": "town" } },
+        { "test": [ { "type": "event", "kinds": ["case_opened"] } ], "via": "prompted", "bind": { "fallen": "person" } },
+        { "test": [ { "type": "event", "kinds": ["case_developed"], "detail": ["convicted"] } ], "within": 4,
+          "bind": { "fallen": "person" } }
+      ],
+      "press": { "about": "fallen", "score": 0.5 }
+    }
+  ]
+}

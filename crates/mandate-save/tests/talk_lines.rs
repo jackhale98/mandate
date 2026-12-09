@@ -1031,6 +1031,77 @@ fn every_memory_line_renders_in_four_towns() {
                     ] {
                         st.asks.deeds.push(DeedRecord { on: ago(d), deed });
                     }
+                    // Stories that happened (W3.4): in the log, a closure
+                    // in town prompts their ask, the player promises and
+                    // keeps it, then wins a race there; so each sifting
+                    // pattern that tells them (`sifted`) matches.
+                    {
+                        use mandate_sim::events::EventKind as K;
+                        use mandate_sim::spine::{
+                            Cause, Causes, Link, PlayerAct, Pressure, Process,
+                        };
+                        let pl = st.player.as_ref().unwrap();
+                        let (town, mine) = (pl.home().0, pl.politician.0);
+                        let ask = ids[1];
+                        let shut = st.events.record(
+                            ago(30),
+                            K::PlantClosure {
+                                municipality: town,
+                                sector: "sector.manufacturing".into(),
+                                jobs: 120,
+                                industry: None,
+                                plant: None,
+                                factor: None,
+                                upstream: None,
+                            },
+                            Cause::Pressure(Pressure::WorldDemand),
+                        );
+                        let offered = st.events.record(
+                            ago(20),
+                            K::AskOffered {
+                                ask,
+                                template: tpl(1),
+                                big: false,
+                            },
+                            Causes::from(Cause::Process(Process::Asks))
+                                .and(Cause::Actor(s))
+                                .and_event(Some(shut), Link::Prompted),
+                        );
+                        let accepted = st.events.record(
+                            ago(19),
+                            K::AskAccepted {
+                                ask,
+                                template: tpl(1),
+                                big: false,
+                            },
+                            Causes::from(Cause::Player(PlayerAct::RespondAsk))
+                                .and_event(Some(offered), Link::Continues),
+                        );
+                        st.events.record(
+                            ago(6),
+                            K::AskResolved {
+                                ask,
+                                template: tpl(1),
+                                outcome: "kept".into(),
+                                public: false,
+                            },
+                            Causes::from(Cause::Process(Process::Asks))
+                                .and_event(Some(accepted), Link::Ended),
+                        );
+                        st.events.record(
+                            ago(2),
+                            K::RaceDecided {
+                                municipality: town,
+                                mayor: false,
+                                winner: mine,
+                                incumbent_defeated: false,
+                                player_won: true,
+                                player_ran: true,
+                                post: None,
+                            },
+                            Cause::Process(Process::Elections),
+                        );
+                    }
                     for kind in characters::MemoryKind::ALL {
                         for _ in 0..1 + (n % 2) {
                             characters::remember(

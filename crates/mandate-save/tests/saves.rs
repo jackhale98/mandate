@@ -253,7 +253,11 @@ fn state_shape_matches_format_version() {
     // written while empty), the arc templates' `scheme` and `move_key`; the
     // sample game's NPCs now log deeds and run the schemes. Migration:
     // `npc_deeds` (nothing to carry).
-    const EXPECTED: (u16, &str) = (53, "eaeeabcfea2d7108");
+    // v53 -> v54: story sifting (W3.4): a story's source may be `sifted`
+    // (a content pattern and the events it matched); the sample game's
+    // press now runs sifted stories. Migration: `story_sifting` (nothing to
+    // carry).
+    const EXPECTED: (u16, &str) = (54, "eaeeabcfea2d7108");
     let c = content();
     let mut e = generate(
         &WorldConfig {
@@ -1473,7 +1477,10 @@ fn older_saves_migrate_to_the_knowledge_ledger() {
     assert!(k.zone.is_some());
     // Generous: at least what a fresh run of today's start knows, and more.
     for (s, entry) in &fresh.entries {
-        assert!(k.level(s) >= entry.level, "{s:?} was known before ({entry:?})");
+        assert!(
+            k.level(s) >= entry.level,
+            "{s:?} was known before ({entry:?})"
+        );
     }
     assert!(k.entries.len() > fresh.entries.len());
     for person in related {

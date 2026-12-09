@@ -102,7 +102,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`EnvironmentState::droughts`, absent while none).
 /// v53: NPC schemes (E4): the NPC deeds log (`PoliticsState::npc_deeds`,
 /// absent while empty).
-pub const SAVE_FORMAT_VERSION: u16 = 53;
+/// v54: story sifting (W3.4): a story's source may be `sifted`
+/// (`StorySource::Sifted`: a content pattern and the events it matched),
+/// which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 54;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -470,6 +473,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // NPC schemes (E4): the deeds log is new and optional; an older
         // save has none (the step names no version).
         (52, npc_deeds),
+        // Story sifting (W3.4): a story's source may be `sifted`; an older
+        // save has none (the step names no version).
+        (53, story_sifting),
     ];
     let mut value = value;
     let mut v = from;
@@ -1417,6 +1423,13 @@ fn drought_marks(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// v52 → v53 (E4, NPC schemes): nothing to carry; no NPC deed was logged
 /// before, and the log starts empty.
 fn npc_deeds(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v53 → v54 (W3.4, story sifting): nothing to carry; no story was sifted
+/// before. Matches are derived from the event log and never saved; the
+/// press's cursor is its existing `last_event`.
+fn story_sifting(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

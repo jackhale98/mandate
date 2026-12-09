@@ -286,7 +286,12 @@ fn extend(
 
 /// Events reached from `from` in 1..=`links` links (the last of type `via`
 /// when given), in id order, each once at its least depth.
-fn within(fwd: &Forward, from: EventId, links: u8, via: Option<Link>) -> Vec<(EventId, u8)> {
+pub(crate) fn within(
+    fwd: &Forward,
+    from: EventId,
+    links: u8,
+    via: Option<Link>,
+) -> Vec<(EventId, u8)> {
     // Breadth-first over the forward index.
     let mut seen: Vec<(EventId, u8)> = vec![(from, 0)];
     let mut hits: Vec<(EventId, u8)> = Vec::new();

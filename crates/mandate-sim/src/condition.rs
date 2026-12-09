@@ -1230,6 +1230,14 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             status,
             within_days,
         } => ask_outcome(cx, slot, *status, *within_days, args),
+        // Only a sifting pattern has an event in focus (`spine::sift`
+        // evaluates these there); the validator refuses them elsewhere.
+        C::Event { .. } | C::EventBy { .. } => false,
+        C::Sifted {
+            slot,
+            patterns,
+            within_days,
+        } => sifted(cx, slot, patterns, *within_days, args),
         C::Favour {
             slot,
             owed_to_player,
@@ -2712,6 +2720,74 @@ fn ask_outcome(
         return true;
     }
     false
+}
+
+/// `sifted` (W3.4): the latest match of a told pattern (one of
+/// `patterns`, any if empty) with the person in the slot among its tellers,
+/// whose last event is within the window. `$sift_key`, `$sift_pattern`,
+/// `$days` and the match's facts (people the player has not heard of are
+/// not named).
+fn sifted(
+    cx: &Ctx<'_>,
+    slot: &str,
+    patterns: &[mandate_content::ContentKey],
+    within: u32,
+    args: &mut Args,
+) -> bool {
+    use crate::spine::sift::{self, Lens, Sifter};
+    let (Some(st), Some(p)) = (cx.st, cx.person(slot)) else {
+        return false;
+    };
+    if Some(p) == cx.me() {
+        return false;
+    }
+    let content = cx.v.content();
+    let told: Vec<usize> = content
+        .sift_patterns
+        .iter()
+        .enumerate()
+        .filter(|(_, x)| x.talk.is_some() && (patterns.is_empty() || patterns.contains(&x.id)))
+        .map(|(i, _)| i)
+        .collect();
+    if told.is_empty() {
+        return false;
+    }
+    let today = st.calendar.date;
+    let from = mandate_core::SimDate(today.0.saturating_sub(within));
+    // Matches complete within the window: their last event is after the
+    // last event before it.
+    let Some(first) = st.events.iter().find(|e| e.date >= from) else {
+        return false;
+    };
+    let since = crate::events::EventId(first.id.0.saturating_sub(1));
+    let sifter = Sifter::new(&st.events, content, Lens::of_state(st, content));
+    let mut best: Option<sift::SiftMatch> = None;
+    for i in told {
+        let Some(tellers) = content.sift_patterns[i].talk.as_ref().map(|t| &t.tellers) else {
+            continue;
+        };
+        for m in sifter.pattern(i, Some(since), sift::MAX_MATCHES) {
+            let tells = m.roles_of(p).any(|r| tellers.iter().any(|t| t == r));
+            if tells && best.as_ref().is_none_or(|b| m.last() > b.last()) {
+                best = Some(m);
+            }
+        }
+    }
+    let Some(m) = best else { return false };
+    let Some(def) = content.sift_patterns.get(m.pattern) else {
+        return false;
+    };
+    let on = st.events.get(m.last()).map_or(today, |e| e.date);
+    let heard = |c: CharacterId| {
+        c == p
+            || knowledge::level_of(st.player.as_ref(), &Subject::Person { person: c })
+                >= knowledge::Level::Heard
+    };
+    args.extend(sift::facts(&m.bound, st, content, heard));
+    args.insert("sift_key".into(), def.talk_key());
+    args.insert("sift_pattern".into(), def.id.to_string());
+    args.insert("days".into(), on.days_until(today).to_string());
+    true
 }
 
 /// Evaluate with a context on the whole state, built here.

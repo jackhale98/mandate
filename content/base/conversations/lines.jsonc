@@ -1887,6 +1887,18 @@
                 { "type": "opinion", "slot": "speaker", "min": -15 } ] },
     { "id": "line.open.story.broken", "priority": 3, "part": "opener", "key": "talk-open-story-broken", "once": "speaker",
       "when": [ { "type": "ask_outcome", "slot": "speaker", "status": "broken", "within_days": 60 } ] },
+    // Stories that happened (story sifting, W3.4): someone bound in a match
+    // of a sifting pattern (`sift.jsonc`, its `talk` tellers) tells it back,
+    // once, within a year of it being complete. Keyed by the pattern.
+    { "id": "line.open.sift.favour_repaid", "priority": 3, "part": "opener", "key": "talk-sift-favour-repaid",
+      "once": "speaker",
+      "when": [ { "type": "sifted", "slot": "speaker", "patterns": ["sift.favour_repaid"], "within_days": 365 } ] },
+    { "id": "line.open.sift.promise_reelected", "priority": 3, "part": "opener", "key": "talk-sift-promise-reelected",
+      "once": "speaker",
+      "when": [ { "type": "sifted", "slot": "speaker", "patterns": ["sift.promise_reelected"], "within_days": 365 } ] },
+    { "id": "line.open.sift.word_kept", "priority": 3, "part": "opener", "key": "talk-sift-word-kept",
+      "once": "speaker",
+      "when": [ { "type": "sifted", "slot": "speaker", "patterns": ["sift.word_kept"], "within_days": 180 } ] },
 
     // Small talk: what people round the speaker noticed.
     { "id": "line.small.did.vote.home", "priority": 2, "part": "substance", "topic": "topic.small_talk",

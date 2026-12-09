@@ -16,12 +16,19 @@
 //! - [`graph`]: the queries (back to the roots, forward to the
 //!   consequences, the nearest player act, patterns along a chain).
 //! - [`prune`]: the bound (age and salience), and what live state holds.
+//! - [`sift`]: story sifting (W3.4, §8): the content's patterns
+//!   (`sift_patterns`) matched over the log, with roles bound as they
+//!   match and conditions beside the chain; a match is facts and keys.
 
 pub mod graph;
 pub mod prune;
+pub mod sift;
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod sift_tests;
 
 use crate::actions::{Action, PlayerCommand};
 use crate::characters::CharacterId;
@@ -87,6 +94,41 @@ pub enum PlayerAct {
 }
 
 impl PlayerAct {
+    /// Snake-case name (its serde tag): how sifting patterns name it
+    /// (`mandate_content::sift::PLAYER_ACTS`).
+    pub fn key(self) -> &'static str {
+        match self {
+            PlayerAct::Start => "start",
+            PlayerAct::Vote => "vote",
+            PlayerAct::File => "file",
+            PlayerAct::Draft => "draft",
+            PlayerAct::Amend => "amend",
+            PlayerAct::Introduce => "introduce",
+            PlayerAct::Withdraw => "withdraw",
+            PlayerAct::Move => "move",
+            PlayerAct::Meet => "meet",
+            PlayerAct::Answer => "answer",
+            PlayerAct::LetPass => "let_pass",
+            PlayerAct::Talk => "talk",
+            PlayerAct::RespondAsk => "respond_ask",
+            PlayerAct::Promise => "promise",
+            PlayerAct::Lobby => "lobby",
+            PlayerAct::TradeFavor => "trade_favor",
+            PlayerAct::TownHall => "town_hall",
+            PlayerAct::Press => "press",
+            PlayerAct::Canvass => "canvass",
+            PlayerAct::Fundraise => "fundraise",
+            PlayerAct::Rest => "rest",
+            PlayerAct::Advertise => "advertise",
+            PlayerAct::TakeBribe => "take_bribe",
+            PlayerAct::DipFunds => "dip_funds",
+            PlayerAct::LeakFile => "leak_file",
+            PlayerAct::Visit => "visit",
+            PlayerAct::Casework => "casework",
+            PlayerAct::Exchange => "exchange",
+        }
+    }
+
     pub fn of_action(a: &Action) -> PlayerAct {
         match a {
             Action::Lobby { .. } => PlayerAct::Lobby,

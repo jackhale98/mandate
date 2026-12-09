@@ -189,6 +189,11 @@ fn story_event(engine: &Engine, s: &Story) -> Option<u32> {
         StorySource::Town { event }
         | StorySource::Exchange { event }
         | StorySource::Work { event, .. } => crate::why::askable(log, *event),
+        // A story that happened (W3.4): "Why?" opens its chain, walked back
+        // from the chain's last event (the events beside it are not linked).
+        StorySource::Sifted { events, chain, .. } => events
+            .get(usize::from(*chain).saturating_sub(1))
+            .and_then(|e| crate::why::askable(log, *e)),
         StorySource::Scandal { id }
         | StorySource::Response { scandal: id, .. }
         | StorySource::Backfire { scandal: id } => {
@@ -327,6 +332,29 @@ pub fn article(engine: &Engine, s: &Story) -> Option<ArticleView> {
             let k = kind.key().replace('_', "-");
             text_key = Some(format!("story-work-{k}"));
             format!("headline-work-{k}")
+        }
+        // A story that happened (W3.4): the pattern's keys, with the
+        // match's facts. The paper names its subject; anyone else only
+        // once the player has heard of them (DEC-091).
+        StorySource::Sifted { pattern, bound, .. } => {
+            let def = content.sift_pattern(pattern)?;
+            let subject = s
+                .subject
+                .and_then(|p| st.politics.get(p))
+                .map(|p| p.character);
+            let named = |c: mandate_sim::characters::CharacterId| {
+                Some(c) == subject
+                    || mandate_sim::player::knowledge::level_of(
+                        st.player.as_ref(),
+                        &mandate_sim::player::knowledge::Subject::Person { person: c },
+                    ) >= mandate_sim::player::knowledge::Level::Heard
+            };
+            for (k, v) in mandate_sim::spine::sift::facts(bound, st, content, named) {
+                args.entry(k).or_insert(v);
+            }
+            args.insert("framing".into(), framing.into());
+            text_key = Some(def.story_key());
+            def.headline_key()
         }
     };
     Some(ArticleView {

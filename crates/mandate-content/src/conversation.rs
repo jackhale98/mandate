@@ -1463,11 +1463,12 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                     Condition::PlayerDid { .. }
                         | Condition::AskOutcome { .. }
                         | Condition::Remembers { .. }
+                        | Condition::Sifted { .. }
                 )
             }) {
                 issues.push(Issue::error(
                     id,
-                    "a reactive line (priority 2) carries a `player_did`, `ask_outcome` or `remembers` condition",
+                    "a reactive line (priority 2) carries a `player_did`, `ask_outcome`, `remembers` or `sifted` condition",
                 ));
             }
         }

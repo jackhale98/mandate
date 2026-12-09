@@ -256,6 +256,20 @@ pub enum StorySource {
         event: EventId,
         kind: WorkKind,
     },
+    /// A story that happened (W3.4): a sifting pattern's match in the
+    /// causal graph, as the press found it complete. Its events (the
+    /// chain's, then those beside it) and what it bound are kept as they
+    /// were, so the story reads the same once the log has moved on. About
+    /// the person of the pattern's `about` role; a look back, with no
+    /// perception effect of its own.
+    Sifted {
+        pattern: ContentKey,
+        events: Vec<EventId>,
+        /// How many of `events` are the chain's ("Why?" walks back from
+        /// the last of them).
+        chain: u8,
+        bound: Vec<(String, crate::spine::sift::Bound)>,
+    },
 }
 
 /// What of the player's work a story reports (E5), read from its event.
@@ -1477,6 +1491,7 @@ fn source_order(s: &StorySource) -> (u8, u32) {
         StorySource::Town { event } => (7, event.0),
         StorySource::Exchange { event } => (8, event.0),
         StorySource::Work { event, .. } => (9, event.0),
+        StorySource::Sifted { events, .. } => (10, events.iter().map(|e| e.0).max().unwrap_or(0)),
     }
 }
 
@@ -1638,6 +1653,7 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
             });
         }
     }
+    sifted(m, r, out, &mut ran);
     // Apply what ran: counts, rumour spread, perception (DEC-034).
     let player = r.player.map(|p| p.politician);
     for s in &ran {
@@ -1753,6 +1769,86 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
     m.last_event = last;
 }
 
+/// Stories that happened (W3.4): the matches sifting finds complete since
+/// the press last read the log (`media.last_event`, read before this week's
+/// news moves it on). The town paper of a match's town (its first bound
+/// town, else the player's home) runs one a week, the pattern listed first
+/// and then the earliest match, beside its usual stories (not in their
+/// place) if the pattern's score clears `min_score`. Slanted as a
+/// statement is (the outlet's hostility to its subject); no perception
+/// effect: what happened already moved people when it happened.
+fn sifted(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>, ran: &mut Vec<Story>) {
+    use crate::spine::sift::{Bound, Lens, Sifter};
+    let Some(pl) = r.player else { return };
+    let content = r.content;
+    if content.sift_patterns.is_empty() {
+        return;
+    }
+    let pol = r.politics();
+    let lens = Lens::new(
+        pol,
+        r.world,
+        content,
+        &r.meta.constitution,
+        Some(pl.politician),
+    );
+    let sifter = Sifter::new(out.events, content, lens);
+    let mut next = m.next_story;
+    let mut taken: Vec<u32> = Vec::new();
+    for mt in sifter.since(EventId(m.last_event)) {
+        let Some(def) = content.sift_patterns.get(mt.pattern) else {
+            continue;
+        };
+        let Some(press) = &def.press else { continue };
+        if press.score < content.media.coverage.min_score {
+            continue;
+        }
+        let town = mt
+            .bound
+            .iter()
+            .find_map(|(_, b)| match b {
+                Bound::Town { at } => at.municipality().map(|x| x.0),
+                _ => None,
+            })
+            .unwrap_or(pl.home().0);
+        let Some(o) = m.town_outlet(town) else {
+            continue;
+        };
+        if taken.contains(&o.id) {
+            continue;
+        }
+        taken.push(o.id);
+        let outlet = o.id;
+        let subject = match mt.get(&press.about) {
+            Some(Bound::Person { id }) => pol.characters.get(id).and_then(|c| c.politician),
+            _ => None,
+        };
+        let hostile = subject
+            .and_then(|s| pol.get(s))
+            .map_or(0.0, |p| hostility(o, p));
+        let id = next;
+        next += 1;
+        ran.push(Story {
+            id,
+            outlet,
+            date: r.date,
+            source: StorySource::Sifted {
+                pattern: def.id.clone(),
+                events: mt.events.clone(),
+                chain: mt.chain as u8,
+                bound: mt.bound.clone(),
+            },
+            subject,
+            town,
+            framing: clamp(0.6 - 1.2 * hostile, -1.0, 1.0) as f32,
+            impact: 0.0,
+            aware: 0.0,
+            score: press.score as f32,
+        });
+    }
+    m.next_story = next;
+}
+
 /// What a story makes known, as a cause: the latest event of the scandal,
 /// case or rumour it covers, or the town event itself; a statement (or a
 /// matter whose thread has closed) is the press's own doing.
@@ -1768,6 +1864,9 @@ fn story_cause(log: &crate::events::EventLog, source: &StorySource) -> Cause {
         StorySource::Town { event }
         | StorySource::Exchange { event }
         | StorySource::Work { event, .. } => Some(*event),
+        StorySource::Sifted { events, chain, .. } => {
+            events.get(usize::from(*chain).saturating_sub(1)).copied()
+        }
         StorySource::Statement { .. } => None,
     };
     Cause::event_or(about, Link::Revealed, Cause::Process(Process::Press))
@@ -2216,6 +2315,25 @@ pub fn audit_story(state: &State, s: &Story) -> Vec<String> {
                 Some((k, _)) if k != *kind => bad(format!("the deed is {}", k.key())),
                 Some((_, town)) if town != s.town => bad("the deed is in another town".into()),
                 Some(_) => {}
+            }
+        }
+        // A story that happened (W3.4): its events are kept, in the order
+        // of the chain (each after the one before). That they match the
+        // pattern is `spine::sift::Sifter::verify` (with the content).
+        StorySource::Sifted { events, chain, .. } => {
+            if events.is_empty() || usize::from(*chain) > events.len() || *chain == 0 {
+                bad("a sifted story names no chain".into());
+            }
+            for e in events {
+                if state.events.get(*e).is_none() {
+                    bad(format!("event {} is not kept", e.0));
+                }
+            }
+            if events[..usize::from(*chain).min(events.len())]
+                .windows(2)
+                .any(|w| w[0] >= w[1])
+            {
+                bad("the chain's events are out of order".into());
             }
         }
     }

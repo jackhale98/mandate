@@ -167,6 +167,11 @@ pub fn holds(state: &crate::State) -> Holds {
         {
             h.events.push(*event);
         }
+        // A story that happened (W3.4) holds its whole match: the chain
+        // (its last event holds the rest) and the events beside it.
+        if let crate::media::StorySource::Sifted { events, .. } = &s.source {
+            h.events.extend(events.iter().copied());
+        }
     }
     for c in &state.justice.cases {
         if c.stage.open() {

@@ -203,6 +203,9 @@ pub(crate) fn parse_content_file(json: &str) -> Result<ContentFile, serde_json::
                 serde_json::from_str::<ValueFile<crate::faults::UpkeepDef>>(json)?.value,
             ),
         },
+        "sift_patterns" => ContentFile::SiftPatterns {
+            items: serde_json::from_str::<ItemsFile<crate::sift::SiftPatternDef>>(json)?.items,
+        },
         "calendar" => ContentFile::Calendar {
             items: serde_json::from_str::<ItemsFile<crate::calendar::CalendarEventDef>>(json)?
                 .items,

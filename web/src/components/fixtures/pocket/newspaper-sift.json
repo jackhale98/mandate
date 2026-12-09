@@ -1,0 +1,822 @@
+{
+  "articles": [
+    {
+      "about_you": true,
+      "args": {
+        "bill_key": "policy-affordable-housing",
+        "name": "Maud Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement-bill",
+      "id": 110,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "asker": "Ilka Zeller",
+        "framing": "sympathetic",
+        "name": "Maud Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 3573,
+      "framing": "sympathetic",
+      "headline_key": "headline-sift-promise-reelected",
+      "id": 108,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      },
+      "text_key": "story-sift-promise-reelected"
+    },
+    {
+      "about_you": false,
+      "args": {
+        "name": "Leda Tull",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 3831,
+      "framing": "straight",
+      "headline_key": "headline-councillor-elected",
+      "id": 94,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "name": "Ilka Zeller",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 3830,
+      "framing": "straight",
+      "headline_key": "headline-councillor-elected",
+      "id": 93,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "name": "Rania Wrenfield",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 3829,
+      "framing": "straight",
+      "headline_key": "headline-mayor-elected",
+      "id": 92,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "ask_key": "promise-town-halls",
+        "chamber_key": "talk-body-council",
+        "constituency_key": "ask-constituency",
+        "days": "164",
+        "framing": "sympathetic",
+        "history": "none",
+        "name": "Maud Bakr",
+        "number": "6",
+        "office_key": "talk-office-mayor",
+        "outcome": "kept",
+        "player": "Maud Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 18,
+        "day_number": 737590,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3792,
+      "framing": "sympathetic",
+      "headline_key": "headline-work-promise-kept",
+      "id": 80,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      },
+      "text_key": "story-work-promise-kept"
+    },
+    {
+      "about_you": true,
+      "args": {
+        "ally": "Anouk Carr",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Cosmo Stone",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-union_steward",
+        "chair": "Mara Wrenfield",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-editor",
+        "chamber_key": "talk-body-council",
+        "clock_day": "20",
+        "clock_month_key": "month-10",
+        "day": "27",
+        "hall": "Harbourgate",
+        "month_key": "month-9",
+        "name": "Maud Bakr",
+        "office_key": "talk-office-mayor",
+        "outcome": "won",
+        "paper": "The Mireenwick Chronicle",
+        "paper_cast": "yes",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "rival": "Esme Brookwood",
+        "rival_role_key": "occupation-organiser",
+        "town": "Mireenwick",
+        "ward": "Westend",
+        "ward_cast": "yes",
+        "weeks": "2",
+        "year": "2020"
+      },
+      "date": {
+        "day": 18,
+        "day_number": 737590,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3783,
+      "framing": "sympathetic",
+      "headline_key": "exchange-debate-headline-won",
+      "id": 79,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Maud Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 11,
+        "day_number": 737583,
+        "month": 10,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement",
+      "id": 74,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Maud Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 11,
+        "day_number": 737583,
+        "month": 10,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement",
+      "id": 73,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "arrivals": "3107",
+        "chamber_key": "talk-body-council",
+        "clinic": "Mireenwick",
+        "clinic_cast": "yes",
+        "clock_day": "29",
+        "clock_month_key": "month-11",
+        "day": "4",
+        "doctor": "Nell Yates",
+        "doctor_role_key": "occupation-gp",
+        "empty": "2565",
+        "headline_key": "headline-arc-newcomers-waits",
+        "hood": "Westend",
+        "member": "Ida Reedwell",
+        "member_cast": "yes",
+        "member_role_key": "role-councillor",
+        "month_key": "month-10",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "rival": "Esme Brookwood",
+        "rival_cast": "yes",
+        "rival_role_key": "occupation-organiser",
+        "town": "Mireenwick",
+        "vacancy": "4.0",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 737576,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3752,
+      "framing": "straight",
+      "headline_key": "headline-arc-newcomers-waits",
+      "id": 70,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "ally": "Anouk Carr",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Cosmo Stone",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-union_steward",
+        "chair": "Mara Wrenfield",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-editor",
+        "chamber_key": "talk-body-council",
+        "day": "27",
+        "hall": "Harbourgate",
+        "headline_key": "headline-arc-rival-statement",
+        "month_key": "month-9",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "paper": "The Mireenwick Chronicle",
+        "paper_cast": "yes",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "rival": "Esme Brookwood",
+        "rival_role_key": "occupation-organiser",
+        "town": "Mireenwick",
+        "ward": "Westend",
+        "ward_cast": "yes",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "date": {
+        "day": 27,
+        "day_number": 737569,
+        "month": 9,
+        "year": 2020
+      },
+      "event": 3731,
+      "framing": "straight",
+      "headline_key": "headline-arc-rival-statement",
+      "id": 68,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "8",
+        "clock_month_key": "month-9",
+        "day": "1",
+        "hall": "Harbourgate",
+        "heat_day": "30",
+        "heat_days": "12",
+        "heat_deaths": "0",
+        "heat_month_key": "month-8",
+        "heat_old": "30232",
+        "hood": "Westend",
+        "month_key": "month-8",
+        "nurse": "Nell Yates",
+        "nurse_role_key": "occupation-gp",
+        "office_key": "talk-office-mayor",
+        "official": "Cora Esker",
+        "official_cast": "yes",
+        "official_role_key": "occupation-park_keeper",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "town": "Mireenwick",
+        "volunteer": "Bodil Alderwell",
+        "volunteer_cast": "yes",
+        "volunteer_role_key": "occupation-organiser",
+        "weeks": "5",
+        "year": "2020"
+      },
+      "date": {
+        "day": 13,
+        "day_number": 737555,
+        "month": 9,
+        "year": 2020
+      },
+      "event": 3675,
+      "framing": "straight",
+      "headline_key": "arc-heatwave-toll",
+      "id": 61,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "hazard_key": "hazard-heatwave",
+        "severity": "52",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 30,
+        "day_number": 737541,
+        "month": 8,
+        "year": 2020
+      },
+      "event": 3658,
+      "framing": "straight",
+      "headline_key": "headline-disaster",
+      "id": 50,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "backers": "6",
+        "books": "over",
+        "chamber_key": "talk-body-council",
+        "clock_day": "8",
+        "clock_month_key": "month-8",
+        "day": "24",
+        "gap": "2",
+        "hall": "Mireenwick",
+        "hood": "Market Hill",
+        "member": "Ilka Zeller",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-5",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "occupation-park_keeper",
+        "town": "Mireenwick",
+        "weeks": "10",
+        "year": "2020"
+      },
+      "date": {
+        "day": 9,
+        "day_number": 737520,
+        "month": 8,
+        "year": 2020
+      },
+      "event": 3629,
+      "framing": "straight",
+      "headline_key": "arc-budget-carried",
+      "id": 49,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "10",
+        "clock_month_key": "month-8",
+        "day": "1",
+        "hall": "Harbourgate",
+        "headline_key": "headline-arc-heatwave-forecast",
+        "heat_day": "30",
+        "heat_days": "12",
+        "heat_deaths": "0",
+        "heat_month_key": "month-8",
+        "heat_old": "30232",
+        "hood": "Westend",
+        "month_key": "month-8",
+        "nurse": "Nell Yates",
+        "nurse_role_key": "occupation-gp",
+        "office_key": "talk-office-mayor",
+        "official": "Cora Esker",
+        "official_cast": "yes",
+        "official_role_key": "occupation-park_keeper",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "town": "Mireenwick",
+        "volunteer": "Bodil Alderwell",
+        "volunteer_cast": "yes",
+        "volunteer_role_key": "occupation-organiser",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 737513,
+        "month": 8,
+        "year": 2020
+      },
+      "event": 3626,
+      "framing": "straight",
+      "headline_key": "headline-arc-heatwave-forecast",
+      "id": 47,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "backers": "5",
+        "books": "over",
+        "chamber_key": "talk-body-council",
+        "clock_day": "8",
+        "clock_month_key": "month-8",
+        "day": "24",
+        "gap": "2",
+        "hall": "Mireenwick",
+        "headline_key": "headline-arc-budget-estimates",
+        "hood": "Market Hill",
+        "member": "Ilka Zeller",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-5",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "player": "Maud Bakr",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "occupation-park_keeper",
+        "town": "Mireenwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "date": {
+        "day": 24,
+        "day_number": 737443,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 3537,
+      "framing": "straight",
+      "headline_key": "headline-arc-budget-estimates",
+      "id": 36,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "21",
+        "clock_month_key": "month-3",
+        "day": "1",
+        "doctor": "Nell Yates",
+        "doctor_role_key": "occupation-gp",
+        "founded": "1956",
+        "hood": "Westend",
+        "industry_key": "industry-timber_paper",
+        "jobs": "2370",
+        "manager": "Farah Everby",
+        "manager_role_key": "occupation-plant_manager",
+        "month_key": "month-12",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Maud Bakr",
+        "product_key": "product-sawn_timber",
+        "site": "Westend",
+        "stem": "Mireenwick",
+        "steward": "Rhea Ibarra",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "10",
+        "works_key": "works-sawmill",
+        "year": "2019"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737345,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3438,
+      "framing": "straight",
+      "headline_key": "arc-water-cleaner",
+      "id": 15,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "founded": "1954",
+        "hall": "Quarryrow",
+        "hood": "Quarryrow",
+        "industry_key": "industry-metals",
+        "jobs": "388",
+        "month_key": "month-12",
+        "office_key": "talk-office-mayor",
+        "owner": "Jasper Garrow",
+        "owner_role_key": "occupation-plant_manager",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Maud Bakr",
+        "product_key": "product-steel",
+        "site": "Quarryrow",
+        "stem": "Mireenwick",
+        "steward": "Goran Kader",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "9",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737338,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3425,
+      "framing": "straight",
+      "headline_key": "arc-plant-reprieved",
+      "id": 14,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "industry_key": "industry-metals",
+        "jobs": "390",
+        "plant_key": "plant-name-place",
+        "product_key": "product-steel",
+        "stem": "Mireenwick",
+        "town": "Mireenwick",
+        "works_key": "works-steelworks"
+      },
+      "date": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3415,
+      "framing": "straight",
+      "headline_key": "headline-plant-reprieved",
+      "id": 6,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "10",
+        "clock_month_key": "month-2",
+        "day": "1",
+        "doctor": "Nell Yates",
+        "doctor_role_key": "occupation-gp",
+        "founded": "1956",
+        "headline_key": "headline-arc-water-colour",
+        "hood": "Westend",
+        "industry_key": "industry-timber_paper",
+        "jobs": "2375",
+        "manager": "Farah Everby",
+        "manager_role_key": "occupation-plant_manager",
+        "month_key": "month-12",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Maud Bakr",
+        "product_key": "product-sawn_timber",
+        "site": "Westend",
+        "stem": "Mireenwick",
+        "steward": "Rhea Ibarra",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "4",
+        "works_key": "works-sawmill",
+        "year": "2019"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 737303,
+        "month": 1,
+        "year": 2020
+      },
+      "event": 3369,
+      "framing": "straight",
+      "headline_key": "headline-arc-water-colour",
+      "id": 1,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "closes_day": "1",
+        "closes_month_key": "month-5",
+        "closes_year": "2020",
+        "day": "1",
+        "founded": "1954",
+        "hall": "Quarryrow",
+        "headline_key": "headline-arc-plant-notice",
+        "hood": "Quarryrow",
+        "industry_key": "industry-metals",
+        "jobs": "390",
+        "month_key": "month-12",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "owner": "Jasper Garrow",
+        "owner_role_key": "occupation-plant_manager",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Maud Bakr",
+        "product_key": "product-steel",
+        "site": "Quarryrow",
+        "stem": "Mireenwick",
+        "steward": "Goran Kader",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "4",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 737303,
+        "month": 1,
+        "year": 2020
+      },
+      "event": 3366,
+      "framing": "straight",
+      "headline_key": "headline-arc-plant-notice",
+      "id": 0,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    }
+  ],
+  "outlets": [
+    {
+      "credibility": "high",
+      "id": 8,
+      "kind": "town",
+      "name_key": "outlet-local_paper",
+      "place": "The Mireenwick Chronicle"
+    },
+    {
+      "credibility": "high",
+      "id": 26,
+      "kind": "region",
+      "name_key": "outlet-regional_paper",
+      "place": "Ferrimark"
+    },
+    {
+      "credibility": "high",
+      "id": 32,
+      "kind": "nation",
+      "name_key": "outlet-national_broadcaster",
+      "place": ""
+    },
+    {
+      "credibility": "low",
+      "id": 33,
+      "kind": "social",
+      "name_key": "outlet-social",
+      "place": ""
+    }
+  ]
+}

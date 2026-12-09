@@ -1,0 +1,1314 @@
+{
+  "cost_halves": 1,
+  "greeting": {
+    "args": {
+      "asker": "Ilka Zeller",
+      "body_key": "talk-body-council",
+      "chamber_key": "talk-body-council",
+      "days": "14",
+      "here": "Marketheath",
+      "office_key": "talk-office-mayor",
+      "player": "Maud Bakr",
+      "post_key": "talk-body-council-member",
+      "sift_key": "talk-sift-word-kept",
+      "sift_pattern": "sift.word_kept",
+      "speaker": "Ilka Zeller",
+      "town": "Mireenwick",
+      "work_key": "talk-place-council_chamber"
+    },
+    "key": "talk-sift-word-kept",
+    "part": "opener"
+  },
+  "half_slot_left": false,
+  "here": true,
+  "late_night": false,
+  "late_night_possible": false,
+  "opinion_band": "neutral",
+  "out_of_time": false,
+  "person": {
+    "ambient_slot": null,
+    "can_talk": true,
+    "has_news": true,
+    "id": 92,
+    "level": "known",
+    "name": "Ilka Zeller",
+    "role_key": "role-councillor",
+    "rumoured": false,
+    "tier": "principal"
+  },
+  "route": null,
+  "slots_left": 3,
+  "topics": [
+    {
+      "about": [],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
+      "id": "topic.open",
+      "mechanic": "open",
+      "name_key": "talk-topic-open",
+      "odds": null,
+      "unavailable_key": null
+    },
+    {
+      "about": [
+        {
+          "about": {
+            "id": 8,
+            "tier": "local",
+            "type": "jurisdiction"
+          },
+          "available": true,
+          "kind": "jurisdiction",
+          "label": "",
+          "label_key": "talk-whole-local",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 102,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Marketheath",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 98,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Mireenwick",
+          "label_args": {
+            "centre_town": "Mireenwick"
+          },
+          "label_key": "ui-hood-centre",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 99,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Quarryrow",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 100,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Harbourgate",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 101,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Westend",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 103,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Castlelands",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 104,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Market Hill",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        }
+      ],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
+      "id": "topic.worries",
+      "mechanic": "inform",
+      "name_key": "talk-topic-worries",
+      "odds": null,
+      "unavailable_key": null
+    },
+    {
+      "about": [],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
+      "id": "topic.who_runs",
+      "mechanic": "inform",
+      "name_key": "talk-topic-who-runs",
+      "odds": null,
+      "unavailable_key": null
+    },
+    {
+      "about": [
+        {
+          "about": {
+            "place": 137,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-council_chamber",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 102,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Marketheath",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 393,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-parks",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 424,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 448,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 588,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-small-business",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 93,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Linus Marshley",
+          "label_key": "occupation-journalist",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 94,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ewan Leachfield",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 95,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Nico Bakr",
+          "label_key": "occupation-park_keeper",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 98,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Agnes Roweby",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 342,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Kasia Elm",
+          "label_key": "occupation-park_keeper",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 762,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ida Reedwell",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 942,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Cora Esker",
+          "label_key": "role-mayor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1117,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Leda Tull",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1119,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Rania Wrenfield",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 98,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Mireenwick",
+          "label_args": {
+            "centre_town": "Mireenwick"
+          },
+          "label_key": "ui-hood-centre",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 99,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Quarryrow",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 100,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Harbourgate",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 101,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Westend",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 103,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Castlelands",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 104,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Market Hill",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 402,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 437,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 576,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "type": "rival"
+          },
+          "available": true,
+          "kind": "rival",
+          "label": "Silas Quill",
+          "label_key": "ui-your-rival",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 136,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-town_hall",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 138,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-party_office",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 139,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "Fen's",
+          "label_key": "place-diner",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 140,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-market",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 141,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-school",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 142,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-clinic",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 143,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-community_centre",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 144,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-park",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 145,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "The Mireenwick Chronicle",
+          "label_key": "place-news_office",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 146,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-business_association",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 147,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-union_hall",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 148,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-factory",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 149,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-mine",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 150,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-mill",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 345,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Anders Vanefield",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 586,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Goran Zellerwell",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1118,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Rolf Vargafield",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1300,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Anouk Carr",
+          "label_key": "occupation-party_chair",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1301,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hana Kaderson",
+          "label_key": "occupation-diner_owner",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1302,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Jonah Ash",
+          "label_key": "occupation-shopkeeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1304,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Bodil Alderwell",
+          "label_key": "occupation-organiser",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1305,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Mara Wrenfield",
+          "label_key": "occupation-editor",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1306,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Wilma Hale",
+          "label_key": "occupation-business_leader",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1307,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Cosmo Stone",
+          "label_key": "occupation-union_steward",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1308,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Jasper Garrow",
+          "label_key": "occupation-plant_manager",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1310,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Farah Everby",
+          "label_key": "occupation-plant_manager",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1602,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Benno Nash",
+          "label_key": "occupation-head_teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1603,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Nell Yates",
+          "label_key": "occupation-gp",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1605,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Goran Kader",
+          "label_key": "occupation-shop_steward",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1607,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Rhea Ibarra",
+          "label_key": "occupation-shop_steward",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1738,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Gabe West",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1739,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ulric Tamsin",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.affordable_housing",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.hardship_fund",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.parks",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-parks",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.police_staffing",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-police",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.property_tax",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.small_business_grants",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-small-business",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.transit_frequency",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.upzoning",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        }
+      ],
+      "about_required": true,
+      "asked_this_week": false,
+      "available": false,
+      "id": "topic.about",
+      "mechanic": "inform",
+      "name_key": "talk-topic-about",
+      "odds": null,
+      "unavailable_key": "talk-why-needs-subject"
+    },
+    {
+      "about": [
+        {
+          "about": {
+            "policy": 402,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 437,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 576,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.affordable_housing",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.hardship_fund",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.parks",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-parks",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.police_staffing",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-police",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.property_tax",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.small_business_grants",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-small-business",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.transit_frequency",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "template": "policy.upzoning",
+            "type": "template"
+          },
+          "available": true,
+          "kind": "template",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        }
+      ],
+      "about_required": true,
+      "asked_this_week": false,
+      "available": false,
+      "id": "topic.pitch",
+      "mechanic": "pitch",
+      "name_key": "talk-topic-pitch",
+      "odds": null,
+      "unavailable_key": "talk-why-needs-subject"
+    },
+    {
+      "about": [
+        {
+          "about": {
+            "policy": 402,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": 0.5119154997611136,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 437,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": 0.5119154997611136,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 576,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": 0.5119154997611136,
+          "unavailable_key": null
+        }
+      ],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
+      "id": "topic.support",
+      "mechanic": "ask_support",
+      "name_key": "talk-topic-support",
+      "odds": 0.5119154997611136,
+      "unavailable_key": null
+    },
+    {
+      "about": [
+        {
+          "about": {
+            "policy": 402,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 437,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 576,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        }
+      ],
+      "about_required": true,
+      "asked_this_week": false,
+      "available": false,
+      "id": "topic.favour",
+      "mechanic": "favour",
+      "name_key": "talk-topic-favour",
+      "odds": null,
+      "unavailable_key": "talk-why-needs-subject"
+    },
+    {
+      "about": [],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
+      "id": "topic.small_talk",
+      "mechanic": "small_talk",
+      "name_key": "talk-topic-small-talk",
+      "odds": null,
+      "unavailable_key": null
+    }
+  ],
+  "trust_band": "high",
+  "voice": "voice.folksy"
+}

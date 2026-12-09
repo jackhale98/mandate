@@ -103,11 +103,13 @@ What story sifting (W3) adds, and no more:
 3. **Conditions beside the chain.** Some stories are not causal chains in the engine: "the closure that ended a career" joins a closure to a lost race through approval, which is continuous. Such a pattern uses a chain step for what is linked and a condition (same town, within a term) for what is not. The spine does not pretend the link exists.
 4. **Consumers.** The director, the press and conversation callbacks ask for matches since a cursor; a match is facts and keys.
 
+**Status (2026-12-09, W3.4): items 1–4 built**, except the director (a follow-up). Patterns are content (`content/base/sift.jsonc`, `mandate-content/src/sift.rs`), with the conditions `event` and `event_by` for a step and `sifted` for a talk line; the walk is `mandate-sim/src/spine/sift.rs` (`Sifter::since`, `pattern`, `verify`). The two worked patterns are ported (`sift.favour_repaid`, `sift.bribe_ended_career`) and match what `graph::matches` found; five more are new. The press runs a sifted story from its cursor (`media.last_event`), a person bound in a match mentions it in a line keyed by the pattern, and "Why?" on the story opens its chain. Matches are derived from the log, never saved. Measured counts and the patterns that never fired: `docs/development/progress/2026-12-09-story-sifting.md`.
+
 ## 9. What the first consumers should build next
 
 - **"Why?" surfaces: built** (below).
 - **Credit and blame (V1):** `nearest_player_act` plus the lab's twins for size. A vote behind a law is one of many: weigh it by the margin.
-- **Sifting:** §8.
+- **Sifting:** §8 (first patterns built; the director is next).
 
 ### 9.1 The "Why?" panel (built)
 
