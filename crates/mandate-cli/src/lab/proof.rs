@@ -273,7 +273,7 @@ fn digests(
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "d7d39f7e54d08027", "b90f4e674b0f8169"), // 3050 events
-    (2026, "mixed", 96, "f252aba93a105953", "943b2c7688115cd4"), // 4756 events
+    (2026, "mixed", 96, "d524b288c97a671a", "8df528783082a85b"), // 4758 events
     (7, "idle", 96, "74c2afe04502f0e0", "72935aa1d67c6c3b"),    // 3044 events
     (7, "corrupt", 96, "2692358f324dbb61", "07220c94b756137a"), // 4310 events
     (31, "idle", 96, "6214b6aa975407cd", "e56dd438f9389d45"),   // 3309 events
@@ -374,7 +374,7 @@ const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "mixed", 96, "5bab1dbe0536daff", "b2d7372130d49a0e"), // 4464 events
     (7, "idle", 96, "448c1b3624f55c7b", "854055871fc7f983"),    // 2750 events
     (7, "corrupt", 96, "06ab31add9370f50", "6a0e3ab0450e356f"), // 4351 events
-    (31, "idle", 96, "4f81a6e3e5ca2f99", "3e54794e7af227ef"),   // 2963 events
+    (31, "idle", 96, "208512bbc300523a", "ae9432a3bc3d6a86"),   // 2962 events
     (
         31,
         "explorer_legislator",
@@ -386,8 +386,8 @@ const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
         2026,
         "mixed+prison",
         96,
-        "85f315f09b530389",
-        "e497f048671426f5",
+        "e93a5b1d86c18d9f",
+        "f1bb11b5003b72f3",
     ), // 3477 events
     (
         2026,

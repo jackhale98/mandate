@@ -47,12 +47,12 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 479
+          "margin_pm": 480
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 48
+          "margin_pm": 47
         },
         {
           "factor": "shock",
@@ -99,12 +99,12 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 376
+            "margin_pm": 375
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 267
+            "margin_pm": 266
           },
           {
             "factor": "shock",
@@ -601,6 +601,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.GJPDE.QHR",
-  "build": "0.1.0 · 9087fa0d"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.GAR1A.S4T",
+  "build": "0.1.0 · 65a7e6b7"
 }
