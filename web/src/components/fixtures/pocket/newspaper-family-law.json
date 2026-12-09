@@ -1,0 +1,70 @@
+{
+  "outlets": [
+    {
+      "id": 8,
+      "name_key": "outlet-local_paper",
+      "place": "The Mireenwick Chronicle",
+      "kind": "town",
+      "credibility": "high"
+    },
+    {
+      "id": 26,
+      "name_key": "outlet-regional_paper",
+      "place": "Ferrimark",
+      "kind": "region",
+      "credibility": "high"
+    },
+    {
+      "id": 32,
+      "name_key": "outlet-national_broadcaster",
+      "place": "",
+      "kind": "nation",
+      "credibility": "high"
+    },
+    {
+      "id": 33,
+      "name_key": "outlet-social",
+      "place": "",
+      "kind": "social",
+      "credibility": "low"
+    }
+  ],
+  "articles": [
+    {
+      "id": 4294967279,
+      "outlet": {
+        "id": 8,
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "date": {
+        "day_number": 737300,
+        "year": 2020,
+        "month": 1,
+        "day": 1
+      },
+      "headline_key": "headline-work-law-voted",
+      "args": {
+        "framing": "straight",
+        "hood": "Green Hill",
+        "industry_key": "industry-metals",
+        "name": "Xan Sallow",
+        "no": "2",
+        "owner": "Farah Kaderby",
+        "plant_key": "plant-name-family",
+        "policy_key": "family-clean-air",
+        "product_key": "product-metal",
+        "stem": "Iron",
+        "town": "Talholm",
+        "works_key": "works-smelter",
+        "yes": "5"
+      },
+      "framing": "straight",
+      "about_you": true,
+      "text_key": "story-work-law-voted",
+      "event": 3388
+    }
+  ]
+}

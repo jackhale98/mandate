@@ -705,7 +705,13 @@ export function validateRecipe(r: InteriorRecipe): string[] {
     for (const h of arr.hotspots) {
       if (hids.has(h.id)) errs.push(`${tag} duplicate hotspot id ${h.id}`);
       hids.add(h.id);
-      if (!h.actions?.length && !h.services?.length && !h.verbs?.length && !h.agenda) errs.push(`${tag} hotspot ${h.id} offers nothing`);
+      if (!h.actions?.length && !h.services?.length && !h.verbs?.length && !h.agenda && !h.talk) errs.push(`${tag} hotspot ${h.id} offers nothing`);
+      // A word with whoever sits on a spot beside it.
+      if (h.talk !== undefined) {
+        const s = arr.spots.find((x) => x.id === h.talk);
+        if (!s) errs.push(`${tag} hotspot ${h.id}: no spot \`${h.talk}\` to talk to`);
+        else if (!(s.x >= h.x - 1 && s.x <= h.x + h.w && s.y >= h.y - 1 && s.y <= h.y + h.h)) errs.push(`${tag} hotspot ${h.id}: spot \`${h.talk}\` is not beside it`);
+      }
       if (!inside(h.x, h.y) || !inside(h.x + h.w - 1, h.y + h.h - 1)) errs.push(`${tag} hotspot ${h.id} outside the room`);
       check(`hotspot ${h.id}'s stand`, h.stand.x, h.stand.y);
       const touches = h.stand.x >= h.x - 1 && h.stand.x <= h.x + h.w && h.stand.y >= h.y - 1 && h.stand.y <= h.y + h.h;

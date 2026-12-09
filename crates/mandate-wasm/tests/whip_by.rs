@@ -2,9 +2,12 @@
 //! party line, their ward's view and the broker's pull each carry the
 //! points that term adds to or takes from their chance of a yes (the chance
 //! with it against the chance without it: `policy::LeanParts`), the
-//! engine's own vote model, never the client's sum.
+//! engine's own vote model, never the client's sum. A term that moves the
+//! shown chance by no whole point (a member already at 0% or 100%) gives no
+//! reason: never "+0 points" (small notes 8).
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+use mandate_content::ContentBundle;
 use mandate_protocol::office_view;
 use mandate_sim::Command;
 use mandate_sim::actions::PlayerCommand;
@@ -13,12 +16,47 @@ use mandate_sim::policy::{legislature_parts, yes_probability};
 use mandate_sim::politics::PoliticianId;
 use mandate_sim::world::NeighborhoodId;
 use mandate_testkit::{self as kit, no_arcs, world};
+use std::sync::Arc;
 
 const SEED: u64 = 31;
 
+/// What the whip count said, member by member, against the engine's terms.
+#[derive(Default)]
+struct Seen {
+    /// Party and ward reasons given with their points.
+    party: u32,
+    ward: u32,
+    /// Members whose ward is known and whose ward term moves their shown
+    /// chance by no whole point: their ward reason is left out.
+    ward_left_out: u32,
+}
+
 #[test]
 fn the_whip_reasons_carry_the_points_each_term_moves() {
-    let mut e = world(&no_arcs(), SEED);
+    let seen = whip_reasons(no_arcs());
+    assert!(
+        seen.ward > 0,
+        "the ward's view is known: its points are given"
+    );
+    let _ = seen.party;
+}
+
+/// With the vote's slope made steep, most members sit at 0% or 100%: their
+/// party, ward, broker and district terms move the shown chance by nothing,
+/// and the count gives no such reason (it said "+0 points" before).
+#[test]
+fn a_term_that_moves_the_chance_by_no_point_gives_no_reason() {
+    let mut c: ContentBundle = (*no_arcs()).clone();
+    c.legislature.vote_sharpness *= 60.0;
+    let seen = whip_reasons(Arc::new(c));
+    assert!(
+        seen.ward_left_out > 0,
+        "some member with a known ward sits at 0% or 100%"
+    );
+}
+
+fn whip_reasons(c: Arc<ContentBundle>) -> Seen {
+    let mut e = world(&c, SEED);
     let c = e.content_arc();
     let template = c
         .policies
@@ -117,7 +155,7 @@ fn the_whip_reasons_carry_the_points_each_term_moves() {
             if d < 0.0 { "down" } else { "up" },
         )
     };
-    let (mut party, mut ward) = (0, 0);
+    let mut seen = Seen::default();
     for w in b
         .whip
         .iter()
@@ -129,14 +167,27 @@ fn the_whip_reasons_carry_the_points_each_term_moves() {
             .unwrap();
         // The row's chance is the parts' lean.
         assert_eq!(w.yes_probability, yes_probability(&c.legislature, p.lean));
+        // Their ward is known (every neighbourhood's worries are): its
+        // reason is given exactly when it moves the chance by a point.
+        if w.ward_number > 0 {
+            let given = w.reasons.iter().any(|r| r.key == "whip-why-ward");
+            let moves = points(p.lean, p.ward).0 > 0;
+            assert_eq!(given, moves, "{}: {:?}", w.name, w.reasons);
+            if !moves {
+                seen.ward_left_out += 1;
+            }
+        }
         for r in &w.reasons {
+            if let Some(n) = r.args.get("points") {
+                assert_ne!(n, "0", "{}: a reason at +0 points: {r:?}", w.name);
+            }
             let term = match r.key.as_str() {
                 "whip-why-party" if r.args["line"] != "free" => {
-                    party += 1;
+                    seen.party += 1;
                     p.party
                 }
                 "whip-why-ward" => {
-                    ward += 1;
+                    seen.ward += 1;
                     p.ward
                 }
                 "whip-why-broker" => p.broker,
@@ -149,6 +200,5 @@ fn the_whip_reasons_carry_the_points_each_term_moves() {
             assert_eq!(r.args["dir"], dir, "{}: {:?}", w.name, r);
         }
     }
-    assert!(ward > 0, "the ward's view is known: its points are given");
-    let _ = party;
+    seen
 }

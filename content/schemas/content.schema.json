@@ -14296,6 +14296,13 @@
         "stand": {
           "$ref": "#/$defs/TilePos"
         },
+        "talk": {
+          "description": "A word is had here (small notes 8): with whoever sits on this spot\n(a spot id of the recipe, beside the hotspot), as the place view puts\npeople on spots; the steward's corner, the manager's desk. The room\noffers talk with them, and an arc's talk beat with them\n(`PlacePanelView.talks_here`). Presentation: the engine says who is\nhere and what beats they have; the client which spot they take.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "verbs": {
           "description": "Visit verbs done here (round 10: the gate's, the floor's): the place\nkind's own (`verbs` ids, `verb.tour_works`), or an arc's visit beat\nby its button (`verb_key`, `visit-arc-plant-gate`), which the place\nview lists as `VerbOfferView.name_key`. Presentation: the client lists\nthe view's verbs that match here, and an `agenda` hotspot the rest.",
           "items": {
@@ -22193,6 +22200,13 @@
           "description": "Its newsworthiness to the town paper (against the coverage's\n`min_score`).",
           "format": "double",
           "type": "number"
+        },
+        "within_days": {
+          "default": 28,
+          "description": "How long, in days after the match's last event, it is still news:\na match the paper had no room for (its outlet ran a sifted story\nthat week) is offered again each week until then. 1 to 365.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [

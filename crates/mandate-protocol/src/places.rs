@@ -630,6 +630,70 @@ pub struct PlacePanelView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub doors: Option<crate::doors::StreetDoorsView>,
+    /// An arc's word with someone here (small notes 8): the talk beats the
+    /// player can take now whose person is among `people`, of arcs the
+    /// player knows. A room lists each at the hotspot where that person
+    /// sits (`HotspotDef.talk`: the steward's corner, the manager's desk);
+    /// taking it is talking to them, where the beat is a topic.
+    #[serde(default)]
+    #[ts(as = "Option<Vec<TalkHereView>>", optional)]
+    pub talks_here: Vec<TalkHereView>,
+}
+
+/// A talk beat with someone at a place (`PlacePanelView.talks_here`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct TalkHereView {
+    /// Whom with: a person of `PlacePanelView.people` (their `id`).
+    pub person: u32,
+    /// The beat's button, as the arc words it (`ArcBeatView.label`).
+    pub label: crate::pocket::TextView,
+    /// The arc run (`QueryDto::Arc`) and the beat (`ArcBeatView.stage`,
+    /// `.beat`).
+    pub arc: u32,
+    pub stage: String,
+    pub beat: String,
+    /// The `Talk` topic the beat is had as.
+    pub topic: String,
+}
+
+/// The talk beats with someone among `people` (`PlacePanelView.talks_here`):
+/// the arcs' own offers, of runs the player knows (as "Needs you" and the
+/// arc's sheet), in the offers' order.
+fn talks_here(engine: &Engine, people: &[crate::characters::PersonRefView]) -> Vec<TalkHereView> {
+    use mandate_sim::arcs::beats::{self, BeatAction};
+    let st = engine.state();
+    let content = engine.content();
+    let mut out = Vec::new();
+    for o in beats::offers(st, content) {
+        let BeatAction::Talk { person, topic } = &o.action else {
+            continue;
+        };
+        if !people.iter().any(|p| p.id == Some(person.0)) {
+            continue;
+        }
+        let Some(run) = st.arcs.run(o.run) else {
+            continue;
+        };
+        let Some(def) = content.arc(&run.template) else {
+            continue;
+        };
+        if crate::arcs::arc_level(engine, run, def) < Level::Known {
+            continue;
+        }
+        let Some(label) = crate::arcs::beat_label(engine, run, def, &o.beat) else {
+            continue;
+        };
+        out.push(TalkHereView {
+            person: person.0,
+            label,
+            arc: run.id.0,
+            stage: o.beat.stage.clone(),
+            beat: o.beat.beat.clone(),
+            topic: topic.clone(),
+        });
+    }
+    out
 }
 
 pub fn location_view(st: &State, loc: Location) -> LocationView {
@@ -1444,6 +1508,7 @@ pub fn place_panel_view(engine: &Engine, loc: LocationDto) -> Option<PlacePanelV
         .collect();
     let has = |s: &str| here && services.iter().any(|x| x == s);
     let people = crate::characters::people_at(engine, loc);
+    let talks = talks_here(engine, &people);
     Some(PlacePanelView {
         location: location_view(st, loc),
         here,
@@ -1513,6 +1578,7 @@ pub fn place_panel_view(engine: &Engine, loc: LocationDto) -> Option<PlacePanelV
             })
             .collect(),
         proposals_here: crate::proposals::proposals_here(engine, loc),
+        talks_here: talks,
         services,
     })
 }

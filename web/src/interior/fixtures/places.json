@@ -907,7 +907,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "news_office": {
     "location": {
@@ -1699,7 +1700,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "party_office": {
     "location": {
@@ -2459,7 +2461,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "union_hall": {
     "location": {
@@ -3204,6 +3207,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   }
 }

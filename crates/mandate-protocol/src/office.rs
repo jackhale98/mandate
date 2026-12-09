@@ -775,15 +775,20 @@ fn whip_reasons(
     let content = engine.content();
     // By how much a term moves their chance of a yes, in whole points (the
     // chance with it against the chance without it), and which way: `up`
-    // or `down` (Fluent `$points`, `$dir`).
+    // or `down` (Fluent `$points`, `$dir`). `None` when it moves the shown
+    // chance by no whole point (a member already at 0% or 100%): a reason
+    // that changes nothing they can see is left out, never "+0 points"
+    // (small notes 8).
     let by = |term: f64| {
         let k = &content.legislature;
         let d = yes_probability(k, parts.lean) - yes_probability(k, parts.lean - term);
         let n = mandate_core::math::round_half_away(d.abs() * 100.0) as u32;
-        [
-            ("points", n.to_string()),
-            ("dir", if d < 0.0 { "down" } else { "up" }.to_string()),
-        ]
+        (n > 0).then(|| {
+            [
+                ("points", n.to_string()),
+                ("dir", if d < 0.0 { "down" } else { "up" }.to_string()),
+            ]
+        })
     };
     let mut out = Vec::new();
     let mut push = |key: &str, args: &[(&str, String)]| {
@@ -817,13 +822,15 @@ fn whip_reasons(
             governing,
             &t.signature_weights,
         ) {
-            let line = match s.line {
-                1 => "yes",
-                -1 => "no",
-                _ => "free",
-            };
-            let [n, d] = by(parts.party);
-            push("party", &[("line", line.into()), n, d]);
+            match (s.line, by(parts.party)) {
+                // A free vote has no pull to put in points.
+                (0, _) => push("party", &[("line", "free".into())]),
+                (line, Some([n, d])) => {
+                    let line = if line > 0 { "yes" } else { "no" };
+                    push("party", &[("line", line.into()), n, d]);
+                }
+                (_, None) => {}
+            }
         }
     }
     if let Some(ward) = m.role.constituency() {
@@ -836,15 +843,18 @@ fn whip_reasons(
         if known {
             let (lean, _, _, _) =
                 ward_words(Level::Known, public_support(t, &st.population, &hoods));
-            let [n, d] = by(parts.ward);
-            push("ward", &[("lean_key", format!("ward-lean-{lean}")), n, d]);
+            if let Some([n, d]) = by(parts.ward) {
+                push("ward", &[("lean_key", format!("ward-lean-{lean}")), n, d]);
+            }
         }
     }
     if let Some(b) = broker {
         let town = mandate_sim::characters::town::leading_town(&st.world, &st.population, p.at());
         let known = town.is_some_and(|town| gate.level(&Subject::Broker { town }) >= Level::Known);
-        if known && b.broker != m.character {
-            let [n, d] = by(parts.broker);
+        if known
+            && b.broker != m.character
+            && let Some([n, d]) = by(parts.broker)
+        {
             let way = if b.pull > 0.0 { "for" } else { "against" };
             push(
                 "broker",
@@ -891,8 +901,8 @@ fn whip_reasons(
     if parts.district != 0.0
         && gate.person(m.character) >= Level::Known
         && let Some(outcome) = parts.gain.by
+        && let Some([n, d]) = by(parts.district)
     {
-        let [n, d] = by(parts.district);
         let tier = match p.at().tier() {
             TierKey::Local => "local",
             TierKey::Regional => "regional",

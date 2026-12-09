@@ -72,6 +72,12 @@ export interface HotspotDef {
    * events held here today. The editor's desk, the meeting room's lectern.
    */
   agenda?: boolean;
+  /**
+   * A word is had here (small notes 8): with whoever sits on this spot (a spot id beside the hotspot), as the
+   * room puts the place view's people on its spots. The steward's corner, the manager's desk: the room offers
+   * talk with them, and an arc's talk beat with them (the place view's `talks_here`).
+   */
+  talk?: string;
 }
 
 /** One placed part. Floor parts take tiles; wall parts take a column and a height on the wall. */

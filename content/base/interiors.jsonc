@@ -1132,6 +1132,11 @@
         { "id": "clocking_board", "agenda": true, "x": 10, "y": 0, "w": 3, "h": 1, "stand": { "x": 11, "y": 1 }, "facing": "up" },
         { "id": "shop_floor", "verbs": ["verb.tour_works", "visit-arc-plant-tour"], "x": 5, "y": 4, "w": 2, "h": 1, "stand": { "x": 5, "y": 5 }, "facing": "up" },
         { "id": "works_gate", "verbs": ["verb.listen_at_gate", "verb.photo_op_gate", "visit-arc-plant-gate"], "x": 10, "y": 10, "w": 1, "h": 1, "stand": { "x": 10, "y": 9 }, "facing": "down" },
+        // A word with whoever sits there (small notes 8): the manager at
+        // the desk, the steward at the tea table; an arc's talk with them
+        // (the plant's need, short time) is listed with it.
+        { "id": "managers_desk", "talk": "manager", "x": 1, "y": 1, "w": 2, "h": 1, "stand": { "x": 3, "y": 1 }, "facing": "left" },
+        { "id": "stewards_corner", "talk": "steward", "x": 1, "y": 6, "w": 1, "h": 1, "stand": { "x": 1, "y": 7 }, "facing": "up" },
       ],
       "cast": { "presiding": ["head", "worker", "public"], "member": ["public"], "works": ["worker", "public"], "visitor": ["public"] },
       "extras": ["worker"],

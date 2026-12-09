@@ -2,17 +2,17 @@
   "cost_halves": 1,
   "greeting": {
     "args": {
-      "asker": "Ilka Zeller",
+      "asker": "Bram Wexler",
       "body_key": "talk-body-council",
       "chamber_key": "talk-body-council",
       "days": "14",
-      "here": "Marketheath",
+      "here": "Quarryrow",
       "office_key": "talk-office-mayor",
-      "player": "Maud Bakr",
+      "player": "Xan Sallow",
       "post_key": "talk-body-council-member",
       "sift_key": "talk-sift-word-kept",
       "sift_pattern": "sift.word_kept",
-      "speaker": "Ilka Zeller",
+      "speaker": "Bram Wexler",
       "town": "Mireenwick",
       "work_key": "talk-place-council_chamber"
     },
@@ -29,9 +29,9 @@
     "ambient_slot": null,
     "can_talk": true,
     "has_news": true,
-    "id": 92,
+    "id": 1816,
     "level": "known",
-    "name": "Ilka Zeller",
+    "name": "Bram Wexler",
     "role_key": "role-councillor",
     "rumoured": false,
     "tier": "principal"
@@ -68,12 +68,12 @@
         },
         {
           "about": {
-            "hood": 102,
+            "hood": 99,
             "type": "hood"
           },
           "available": true,
           "kind": "hood",
-          "label": "Marketheath",
+          "label": "Quarryrow",
           "label_key": null,
           "likely": true,
           "odds": null,
@@ -91,19 +91,6 @@
             "centre_town": "Mireenwick"
           },
           "label_key": "ui-hood-centre",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 99,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Quarryrow",
-          "label_key": null,
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -129,6 +116,19 @@
           "available": true,
           "kind": "hood",
           "label": "Westend",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 102,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Marketheath",
           "label_key": null,
           "likely": true,
           "odds": null,
@@ -198,12 +198,12 @@
         },
         {
           "about": {
-            "hood": 102,
+            "hood": 99,
             "type": "hood"
           },
           "available": true,
           "kind": "hood",
-          "label": "Marketheath",
+          "label": "Quarryrow",
           "label_key": null,
           "likely": true,
           "odds": null,
@@ -211,52 +211,13 @@
         },
         {
           "about": {
-            "policy": 393,
-            "type": "bill"
+            "person": 92,
+            "type": "person"
           },
           "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-parks",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 424,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-property-tax",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 448,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-affordable-housing",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 588,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-small-business",
+          "kind": "person",
+          "label": "Ilka Zeller",
+          "label_key": "occupation-shopkeeper",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -282,7 +243,7 @@
           "available": true,
           "kind": "person",
           "label": "Ewan Leachfield",
-          "label_key": "role-councillor",
+          "label_key": "occupation-park_keeper",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -302,13 +263,52 @@
         },
         {
           "about": {
+            "person": 96,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Damaris Lang",
+          "label_key": "occupation-organiser",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 97,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Marek Mercerby",
+          "label_key": "occupation-journalist",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 98,
             "type": "person"
           },
           "available": true,
           "kind": "person",
           "label": "Agnes Roweby",
-          "label_key": "role-councillor",
+          "label_key": "occupation-teacher",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 336,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hal Loweson",
+          "label_key": "occupation-clergy",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -328,12 +328,12 @@
         },
         {
           "about": {
-            "person": 762,
+            "person": 343,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ida Reedwell",
+          "label": "Petra Bakr",
           "label_key": "role-councillor",
           "likely": true,
           "odds": null,
@@ -341,7 +341,124 @@
         },
         {
           "about": {
-            "person": 942,
+            "person": 344,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Maud Bakr",
+          "label_key": "occupation-nurse",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 581,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ruth Hollis",
+          "label_key": "occupation-clergy",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 582,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Linus Tamsinson",
+          "label_key": "occupation-teacher",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 760,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hedda Hollis",
+          "label_key": "occupation-teacher",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 761,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Cosmo Blackby",
+          "label_key": "occupation-park_keeper",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 762,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ida Reedwell",
+          "label_key": "occupation-diner_owner",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 763,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Quin Rowe",
+          "label_key": "occupation-shop_steward",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 939,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Pia Reed",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 941,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Amos Lark",
+          "label_key": "role-councillor",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 943,
             "type": "person"
           },
           "available": true,
@@ -354,25 +471,25 @@
         },
         {
           "about": {
-            "person": 1117,
+            "person": 1108,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Leda Tull",
-          "label_key": "role-councillor",
+          "label": "Rolf Ibarra",
+          "label_key": "occupation-shop_steward",
           "likely": true,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1119,
+            "person": 1814,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Rania Wrenfield",
+          "label": "Lorcan Iron",
           "label_key": "role-councillor",
           "likely": true,
           "odds": null,
@@ -390,19 +507,6 @@
             "centre_town": "Mireenwick"
           },
           "label_key": "ui-hood-centre",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 99,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Quarryrow",
-          "label_key": null,
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -428,6 +532,19 @@
           "available": true,
           "kind": "hood",
           "label": "Westend",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 102,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Marketheath",
           "label_key": null,
           "likely": true,
           "odds": null,
@@ -461,20 +578,20 @@
         },
         {
           "about": {
-            "policy": 402,
+            "policy": 398,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-transit",
+          "label_key": "policy-parks",
           "likely": true,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 437,
+            "policy": 447,
             "type": "bill"
           },
           "available": true,
@@ -487,7 +604,20 @@
         },
         {
           "about": {
-            "policy": 576,
+            "policy": 512,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 522,
             "type": "bill"
           },
           "available": true,
@@ -500,12 +630,90 @@
         },
         {
           "about": {
+            "policy": 581,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "family-clean-air",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 582,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 591,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 606,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "type": "rival"
           },
           "available": true,
           "kind": "rival",
-          "label": "Silas Quill",
+          "label": "Silas Vargaer",
           "label_key": "ui-your-rival",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 147,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-union_hall",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 148,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-factory",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -642,32 +850,6 @@
         },
         {
           "about": {
-            "place": 147,
-            "type": "place"
-          },
-          "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-union_hall",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "place": 148,
-            "type": "place"
-          },
-          "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-factory",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "place": 149,
             "type": "place"
           },
@@ -694,6 +876,32 @@
         },
         {
           "about": {
+            "person": 340,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ysolde Beck",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 341,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Nico Ueda",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 345,
             "type": "person"
           },
@@ -707,12 +915,38 @@
         },
         {
           "about": {
-            "person": 586,
+            "person": 580,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Goran Zellerwell",
+          "label": "Bianca Petrov",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 585,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ines Rook",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 587,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Mina Quill",
           "label_key": "occupation-teacher",
           "likely": false,
           "odds": null,
@@ -720,12 +954,12 @@
         },
         {
           "about": {
-            "person": 1118,
+            "person": 588,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Rolf Vargafield",
+          "label": "Senna Kader",
           "label_key": "occupation-teacher",
           "likely": false,
           "odds": null,
@@ -733,7 +967,85 @@
         },
         {
           "about": {
-            "person": 1300,
+            "person": 940,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Juno Tallisfield",
+          "label_key": "occupation-journalist",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 942,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Noor Lark",
+          "label_key": "occupation-clergy",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 945,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Veda Marshley",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1107,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ulla Wade",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1110,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Nils Dell",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1111,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Bram Thorne",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1297,
             "type": "person"
           },
           "available": true,
@@ -746,7 +1058,7 @@
         },
         {
           "about": {
-            "person": 1301,
+            "person": 1298,
             "type": "person"
           },
           "available": true,
@@ -759,7 +1071,7 @@
         },
         {
           "about": {
-            "person": 1302,
+            "person": 1299,
             "type": "person"
           },
           "available": true,
@@ -772,7 +1084,20 @@
         },
         {
           "about": {
-            "person": 1304,
+            "person": 1300,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ivo Tamsin",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1301,
             "type": "person"
           },
           "available": true,
@@ -785,12 +1110,12 @@
         },
         {
           "about": {
-            "person": 1305,
+            "person": 1302,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Mara Wrenfield",
+          "label": "Mara Ibarra",
           "label_key": "occupation-editor",
           "likely": false,
           "odds": null,
@@ -798,7 +1123,7 @@
         },
         {
           "about": {
-            "person": 1306,
+            "person": 1303,
             "type": "person"
           },
           "available": true,
@@ -811,7 +1136,7 @@
         },
         {
           "about": {
-            "person": 1307,
+            "person": 1304,
             "type": "person"
           },
           "available": true,
@@ -824,7 +1149,7 @@
         },
         {
           "about": {
-            "person": 1308,
+            "person": 1305,
             "type": "person"
           },
           "available": true,
@@ -837,7 +1162,20 @@
         },
         {
           "about": {
-            "person": 1310,
+            "person": 1306,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Sabine Thorne",
+          "label_key": "occupation-plant_manager",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1307,
             "type": "person"
           },
           "available": true,
@@ -850,7 +1188,7 @@
         },
         {
           "about": {
-            "person": 1602,
+            "person": 1599,
             "type": "person"
           },
           "available": true,
@@ -863,7 +1201,7 @@
         },
         {
           "about": {
-            "person": 1603,
+            "person": 1600,
             "type": "person"
           },
           "available": true,
@@ -876,7 +1214,7 @@
         },
         {
           "about": {
-            "person": 1605,
+            "person": 1602,
             "type": "person"
           },
           "available": true,
@@ -889,7 +1227,20 @@
         },
         {
           "about": {
-            "person": 1607,
+            "person": 1603,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hector Ueda",
+          "label_key": "occupation-shop_steward",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1604,
             "type": "person"
           },
           "available": true,
@@ -902,12 +1253,25 @@
         },
         {
           "about": {
-            "person": 1738,
+            "person": 1739,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Gabe West",
+          "label": "Milo Rasku",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1740,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Marek Dunmore",
           "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
@@ -915,12 +1279,181 @@
         },
         {
           "about": {
-            "person": 1739,
+            "person": 1741,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ulric Tamsin",
+          "label": "Lio Mercer",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1742,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Bettina Quarrywell",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1745,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ilse Kader",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1746,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Fen Alderson",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1748,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Bettina Thatchwood",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1749,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Lena Bircher",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1750,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ulric Rasku",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1752,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Perrin Fair",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1756,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Fiora Abboter",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1813,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hana Dorne",
+          "label_key": "occupation-teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1815,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ulla Elmer",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1911,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Lars Yatesfield",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1912,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Reuben Moss",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1913,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Rolf Zellerby",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1044,20 +1577,20 @@
       "about": [
         {
           "about": {
-            "policy": 402,
+            "policy": 398,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-transit",
+          "label_key": "policy-parks",
           "likely": true,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 437,
+            "policy": 447,
             "type": "bill"
           },
           "available": true,
@@ -1070,13 +1603,78 @@
         },
         {
           "about": {
-            "policy": 576,
+            "policy": 512,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 522,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 581,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "family-clean-air",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 582,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 591,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 606,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -1199,20 +1797,20 @@
       "about": [
         {
           "about": {
-            "policy": 402,
+            "policy": 398,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-transit",
+          "label_key": "policy-parks",
           "likely": true,
-          "odds": 0.5119154997611136,
+          "odds": 0.41127729606098284,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 437,
+            "policy": 447,
             "type": "bill"
           },
           "available": true,
@@ -1220,12 +1818,25 @@
           "label": "",
           "label_key": "policy-hardship",
           "likely": true,
-          "odds": 0.5119154997611136,
+          "odds": 0.41127729606098284,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 576,
+            "policy": 512,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": 0.41127729606098284,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 522,
             "type": "bill"
           },
           "available": true,
@@ -1233,7 +1844,59 @@
           "label": "",
           "label_key": "policy-upzoning",
           "likely": true,
-          "odds": 0.5119154997611136,
+          "odds": 0.41127729606098284,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 581,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "family-clean-air",
+          "likely": true,
+          "odds": 0.41127729606098284,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 582,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": true,
+          "odds": 0.41127729606098284,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 591,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": true,
+          "odds": 0.41127729606098284,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 606,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": true,
+          "odds": 0.41127729606098284,
           "unavailable_key": null
         }
       ],
@@ -1243,27 +1906,27 @@
       "id": "topic.support",
       "mechanic": "ask_support",
       "name_key": "talk-topic-support",
-      "odds": 0.5119154997611136,
+      "odds": 0.41127729606098284,
       "unavailable_key": null
     },
     {
       "about": [
         {
           "about": {
-            "policy": 402,
+            "policy": 398,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-transit",
+          "label_key": "policy-parks",
           "likely": true,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 437,
+            "policy": 447,
             "type": "bill"
           },
           "available": true,
@@ -1276,13 +1939,78 @@
         },
         {
           "about": {
-            "policy": 576,
+            "policy": 512,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 522,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-upzoning",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 581,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "family-clean-air",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 582,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 591,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 606,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -1309,6 +2037,6 @@
       "unavailable_key": null
     }
   ],
-  "trust_band": "high",
-  "voice": "voice.folksy"
+  "trust_band": "some",
+  "voice": "voice.anxious"
 }

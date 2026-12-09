@@ -6,10 +6,11 @@
 // hotspot lists the rest.
 import { describe, expect, it } from "vitest";
 import type { PlacePanelView } from "../engine/protocol/PlacePanelView";
+import type { TalkHereView } from "../engine/protocol/TalkHereView";
 import type { VerbOfferView } from "../engine/protocol/VerbOfferView";
 import { composeInterior, interiorSeed, paletteData } from "../../../tools/pixelkit/art/mandate/pack";
 import type { HotspotDef } from "../../../tools/pixelkit/art/mandate/interiorsRecipes";
-import { castRoom } from "./cast";
+import { castRoom, rankCast } from "./cast";
 import { tapTarget, TILE_PX } from "./tap";
 import { hotspotOffers, offersSomething, placedVerbs, type HotspotContext } from "./offers";
 import { enterable, recipeFromView } from "./recipes";
@@ -108,6 +109,51 @@ describe("round 10's hotspots", () => {
     const table = spot(v, "members_table");
     expect(table.agenda).toBe(true);
     expect(hotspotOffers(table, v, ctxOf(v)).actions).toEqual(["lobby", "trade_favor"]);
+  });
+});
+
+describe("a talk beat at a hotspot (small notes 8)", () => {
+  const beat = (person: number, b: string): TalkHereView => ({ person, label: { key: `talk-arc-plant-${b}`, args: {} }, arc: 7, stage: "notice", beat: b, topic: `arc.7.notice.${b}` });
+
+  it("offers a word at the manager's desk and the steward's corner with whoever the room seated there, and their talk beats here", () => {
+    const base = views.works;
+    const { recipe, room } = roomOf(base);
+    const cast = base.people.map((p, i) => ({ key: p.id !== null ? `c${p.id}` : `a${p.ambient_slot ?? i}`, hereAs: base.here_as[i] ?? "visitor" }));
+    const placed = castRoom(room, recipe, cast, { fullStaff: true });
+    const seated = Object.fromEntries(placed.filter((p) => !p.extra && p.spot !== null).map((p) => [p.spot as string, p.key]));
+    const manager = seated.manager;
+    expect(manager, "someone presides at the works").toBeDefined();
+    const id = Number((manager ?? "c0").slice(1));
+    const v: PlacePanelView = { ...base, talks_here: [beat(id, "need"), beat(id + 100000, "short")] };
+    const desk = hotspotOffers(spot(v, "managers_desk"), v, ctxOf(v, { seated }));
+    expect(desk.talk?.key).toBe(manager);
+    // Only the beats with the one who sits there.
+    expect(desk.talk?.beats.map((b) => b.beat)).toEqual(["need"]);
+    expect(offersSomething(desk)).toBe(true);
+    // The steward's corner: whoever sits on the steward's spot, if anyone.
+    const corner = hotspotOffers(spot(v, "stewards_corner"), v, ctxOf(v, { seated }));
+    expect(corner.talk?.key ?? null).toBe(seated.steward ?? null);
+    // Nobody seated there: the hotspot offers nothing and is not shown.
+    const empty = hotspotOffers(spot(v, "managers_desk"), v, ctxOf(v, { seated: {} }));
+    expect(empty.talk).toBeNull();
+    expect(offersSomething(empty)).toBe(false);
+    // Other hotspots have no word to offer.
+    expect(hotspotOffers(spot(v, "shop_floor"), v, ctxOf(v, { seated })).talk).toBeNull();
+  });
+
+  it("seats whoever has a talk beat here first, so the steward's corner is theirs", () => {
+    const base = views.works;
+    const { recipe, room } = roomOf(base);
+    // Three people who work here; the third has the arc's word with the player (as the room ranks them).
+    const cast = [
+      { key: "c1", hereAs: "works" },
+      { key: "c2", hereAs: "works" },
+      { key: "c3", hereAs: "works" },
+    ];
+    const placed = castRoom(room, recipe, rankCast(cast, new Set(["c3"]), new Set(["c2"])), { fullStaff: false });
+    expect(placed.find((p) => p.key === "c3")?.spot).toBe("steward");
+    // Then the "!", then the rest, in the engine's order.
+    expect(rankCast(cast, new Set(["c3"]), new Set(["c2"])).map((p) => p.key)).toEqual(["c3", "c2", "c1"]);
   });
 });
 

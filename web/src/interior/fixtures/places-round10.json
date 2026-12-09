@@ -779,7 +779,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "clinic": {
     "location": {
@@ -1424,7 +1425,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "school": {
     "location": {
@@ -2273,7 +2275,8 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   },
   "works": {
     "location": {
@@ -2547,6 +2550,32 @@
           "w": 1,
           "x": 10,
           "y": 10
+        },
+        {
+          "facing": "left",
+          "h": 1,
+          "id": "managers_desk",
+          "stand": {
+            "x": 3,
+            "y": 1
+          },
+          "talk": "manager",
+          "w": 2,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "facing": "up",
+          "h": 1,
+          "id": "stewards_corner",
+          "stand": {
+            "x": 1,
+            "y": 7
+          },
+          "talk": "steward",
+          "w": 1,
+          "x": 1,
+          "y": 6
         }
       ],
       "id": "interior.works",
@@ -2972,6 +3001,7 @@
     },
     "decisions_here": [],
     "proposals_here": [],
-    "faults": []
+    "faults": [],
+    "talks_here": []
   }
 }

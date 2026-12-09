@@ -1795,13 +1795,49 @@ fn sifted(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>, ran: &mut Vec<S
     let sifter = Sifter::new(out.events, content, lens);
     let mut next = m.next_story;
     let mut taken: Vec<u32> = Vec::new();
-    for mt in sifter.since(EventId(m.last_event)) {
+    // A match the paper had no room for (its outlet ran one that week) is
+    // still news within its pattern's `press.within_days` of its last event:
+    // the press looks back that far each week, past its own cursor, and
+    // skips what it already ran. Nothing saved: the stories kept say what ran.
+    let days = content
+        .sift_patterns
+        .iter()
+        .filter_map(|p| p.press.as_ref().map(|x| x.within_days))
+        .max()
+        .unwrap_or(0);
+    let from = r.date.0.saturating_sub(days);
+    let back = out
+        .events
+        .iter()
+        .take_while(|e| e.date.0 < from)
+        .last()
+        .map_or(0, |e| e.id.0);
+    let seen = EventId(m.last_event);
+    for mt in sifter.since(EventId(back.min(m.last_event))) {
         let Some(def) = content.sift_patterns.get(mt.pattern) else {
             continue;
         };
         let Some(press) = &def.press else { continue };
         if press.score < content.media.coverage.min_score {
             continue;
+        }
+        let Some(&end) = mt.events.iter().max() else {
+            continue;
+        };
+        if end <= seen {
+            // Seen in an earlier week: offered again only within its window
+            // and only if the paper has not run it.
+            let fresh = out
+                .events
+                .get(end)
+                .is_some_and(|e| e.date.0 >= r.date.0.saturating_sub(press.within_days));
+            let ran = m.stories.iter().any(|s| {
+                matches!(&s.source, StorySource::Sifted { pattern, events, .. }
+                    if *pattern == def.id && *events == mt.events)
+            });
+            if !fresh || ran {
+                continue;
+            }
         }
         let town = mt
             .bound

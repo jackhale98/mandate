@@ -118,6 +118,12 @@ test("the street, the pocket, a conversation, the town map, the turn's passage, 
   for (const theme of ["dark", "light"] as const) {
     await page.getByRole("button", { name: "End turn" }).click();
     await expect(page.getByTestId("turn-passage")).toBeVisible();
+    // Read once its fade-in is over (small notes 8): axe blends a fading element's colours, and the date
+    // (12.5:1 on the card in the dark theme, in every phase) once measured under 4.5:1 mid-fade on CI.
+    await page.waitForFunction(() => {
+      const el = document.querySelector("[data-testid='turn-passage']");
+      return !el || el.getAnimations().every((a) => a.playState !== "running" || (a as CSSAnimation).animationName !== "fade-in");
+    });
     await audit(page, info, `passage-${theme}`, { include: "[data-testid='turn-passage']", themes: [theme] });
     await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   }

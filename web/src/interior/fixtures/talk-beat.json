@@ -1,0 +1,38 @@
+{
+  "person": 1717,
+  "label": {
+    "key": "talk-arc-plant-short",
+    "args": {
+      "chamber_key": "talk-body-council",
+      "closes_day": "1",
+      "closes_month_key": "month-5",
+      "closes_year": "2021",
+      "day": "1",
+      "founded": "1963",
+      "hall": "Castle Green",
+      "hood": "Castle Green",
+      "industry_key": "industry-metals",
+      "jobs": "1308",
+      "month_key": "month-3",
+      "office_key": "talk-office-mayor",
+      "owner": "Jonah Holliswood",
+      "owner_role_key": "occupation-business_leader",
+      "place": "Belenwick",
+      "plant_key": "plant-name-place",
+      "player": "Ilse Brackenson",
+      "product_key": "product-steel",
+      "site": "Castle Green",
+      "stem": "Belenwick",
+      "steward": "Keir Wexler",
+      "steward_role_key": "occupation-shop_steward",
+      "town": "Belenwick",
+      "weeks": "31",
+      "works_key": "works-steelworks",
+      "year": "2020"
+    }
+  },
+  "arc": 0,
+  "stage": "notice",
+  "beat": "short",
+  "topic": "choice.arc.0.notice.short"
+}

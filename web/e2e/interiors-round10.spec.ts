@@ -169,6 +169,14 @@ test("the works by a tap on its building and the clinic by the town map: entered
   await expect(floor.getByTestId("verb-verb.listen_at_gate")).toHaveCount(0);
   await doVerb(page, floor, "verb.tour_works", /You toured/);
   await closeSheet(page.getByTestId("interior-hotspot"));
+  // The manager's desk: a word with whoever the room seats there (small notes 8).
+  const office = await openHotspot(page, info, "managers_desk", { x: 1, y: 1 });
+  await expect(office.getByTestId("hotspot-talk")).toBeVisible();
+  await office.getByTestId("hotspot-talk-open").click();
+  const talking = page.getByRole("dialog", { name: /^Talking with / });
+  await expect(talking).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(talking).toHaveCount(0, { timeout: 10_000 });
   await leave(page);
 
   // The clinic, by the town map: walked to and entered on arrival.
@@ -252,7 +260,7 @@ test.describe("on a 390 × 844 phone at 2×", () => {
     const errors = watchErrors(page);
     await start(page);
     const tiles: Record<string, Record<string, { x: number; y: number }>> = {
-      works: { clocking_board: { x: 11, y: 0 }, shop_floor: { x: 5, y: 4 }, works_gate: { x: 10, y: 10 } },
+      works: { clocking_board: { x: 11, y: 0 }, shop_floor: { x: 5, y: 4 }, works_gate: { x: 10, y: 10 }, managers_desk: { x: 1, y: 1 }, stewards_corner: { x: 1, y: 6 } },
       clinic: { waiting_list: { x: 1, y: 0 }, consulting_room: { x: 5, y: 0 }, reception: { x: 9, y: 3 } },
       school: { school_lectern: { x: 8, y: 1 }, school_notices: { x: 1, y: 0 }, heads_office: { x: 11, y: 0 } },
       business_association: { chairs_desk: { x: 5, y: 1 }, members_table: { x: 5, y: 5 } },

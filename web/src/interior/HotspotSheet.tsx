@@ -4,7 +4,9 @@
 // uses (DEC-079: the actions cost and route as anywhere else). The press,
 // fundraising, the bribe and the leak are had with someone here (DEC-114,
 // B5); an agenda hotspot also lists the place's visits, the decisions whose
-// scene is here, an arc's scenes held here and today's events here. Services open the place panel,
+// scene is here, an arc's scenes held here and today's events here. A talk hotspot (the steward's corner,
+// the manager's desk) offers a word with whoever sits there, and the arcs' talk beats with them, through the
+// store's `openTalk` as anywhere (the beat is a topic in the conversation). Services open the place panel,
 // where their figures are. Nothing here decides an outcome.
 import { useRef } from "react";
 import type { CalendarEventView } from "../engine/protocol/CalendarEventView";
@@ -23,7 +25,8 @@ import { capital } from "../components/DecisionSheet";
 import { useSheetClose } from "../components/useSheetClose";
 import { Verbs, WaitingHere } from "../screens/PlacePanel";
 import { actionKey } from "../places/labels";
-import { FORM_ACTIONS, hotspotOffers, TALK_VERBS, TALKED, type HotspotContext } from "./offers";
+import { streetPeople } from "../components/talk/streetPeople";
+import { FORM_ACTIONS, hotspotOffers, TALK_VERBS, TALKED, type HotspotContext, type TalkOffer } from "./offers";
 
 export { hotspotOffers };
 
@@ -89,18 +92,58 @@ function ScenesHere({ scenes, onOpen }: { scenes: readonly NeedView[]; onOpen: (
   );
 }
 
+/**
+ * A word with whoever sits at a talk hotspot (small notes 8): the arcs' talk beats with them first, each in its
+ * own words ("Ask about short time"), then a plain word. Each opens the conversation with them, where the beat is
+ * a topic; the conversation says what it costs.
+ */
+function TalkHere({ talk, view, onOpen }: { talk: TalkOffer; view: PlacePanelView; onOpen: () => void }) {
+  const tr = useGame((s) => s.tr);
+  const busy = useGame((s) => s.busy);
+  const openTalk = useGame((s) => s.openTalk);
+  const name = streetPeople(tr, view.people).find((e) => e.key === talk.key)?.name ?? "";
+  const id = Number(talk.key.slice(1));
+  const go = () => {
+    onOpen();
+    void openTalk(talk.key.startsWith("c") ? { type: "person", person: id } : { type: "ambient", slot: id });
+  };
+  return (
+    <section className="card" data-testid="hotspot-talk" data-person={talk.key}>
+      <h2>{name}</h2>
+      {talk.beats.length > 0 && (
+        <ul className="plain-list">
+          {talk.beats.map((b) => {
+            const title = capital(tr.event(b.label.key, b.label.args));
+            return (
+              <li key={`${b.arc}:${b.stage}.${b.beat}`} className="hotspot-scene" data-testid={`hotspot-talk-beat-${b.beat}`}>
+                <strong>{title}</strong>
+                <button type="button" className="btn btn-sm btn-primary" disabled={busy} aria-label={`${tr.t("ui-talk")}: ${title}`} onClick={go}>
+                  {tr.t("ui-talk")}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <button type="button" className={talk.beats.length > 0 ? "btn" : "btn btn-primary"} disabled={busy} onClick={go} data-testid="hotspot-talk-open">
+        {tr.t("ui-talk-to", { name })}
+      </button>
+    </section>
+  );
+}
+
 export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: HotspotDef; view: PlacePanelView; onClose: () => void; ctx: HotspotContext }) {
   const tr = useGame((s) => s.tr);
   const campaign = useGame((s) => s.campaign);
   const openPanel = useGame((s) => s.openPanel);
   const ref = useRef<HTMLElement>(null);
   const [closing, requestClose, sheetRef] = useSheetClose(onClose, ref);
-  const { actions, services, verbs, decisions, scenes, events } = hotspotOffers(hotspot, view, ctx);
+  const { actions, services, verbs, decisions, scenes, events, talk } = hotspotOffers(hotspot, view, ctx);
   const has = (a: string) => actions.includes(a);
   // The player's bills at the stages this hotspot handles.
   const statuses = [...new Set([...(has("introduce") || has("withdraw") || has("draft") ? ["draft"] : []), ...(has("amend") || has("withdraw") ? ["under_consideration"] : [])])];
   const whip = has("vote");
-  const nothing = actions.length + services.length + verbs.length + decisions.length + scenes.length + events.length === 0;
+  const nothing = actions.length + services.length + verbs.length + decisions.length + scenes.length + events.length === 0 && talk === null;
   return (
     <>
       <div className={closing ? "sheet-scrim sheet-closing" : "sheet-scrim"} onClick={requestClose} aria-hidden="true" />
@@ -127,6 +170,7 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
           {decisions.length > 0 && <WaitingHere v={{ decisions_here: decisions }} />}
           {scenes.length > 0 && <ScenesHere scenes={scenes} onOpen={onClose} />}
           {events.length > 0 && <EventsHere events={events} />}
+          {talk && <TalkHere talk={talk} view={view} onOpen={onClose} />}
           {actions
             .filter((a) => TALK_VERBS.has(a) && !whip)
             .map((a) => (

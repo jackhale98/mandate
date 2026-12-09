@@ -262,6 +262,14 @@ pub struct HotspotDef {
     /// there. Presentation: the client lists them at this hotspot.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub agenda: bool,
+    /// A word is had here (small notes 8): with whoever sits on this spot
+    /// (a spot id of the recipe, beside the hotspot), as the place view puts
+    /// people on spots; the steward's corner, the manager's desk. The room
+    /// offers talk with them, and an arc's talk beat with them
+    /// (`PlacePanelView.talks_here`). Presentation: the engine says who is
+    /// here and what beats they have; the client which spot they take.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub talk: Option<String>,
 }
 
 /// One arrangement of a part of the room.
@@ -637,8 +645,33 @@ fn tile_rules(r: &InteriorRecipe, cat: &Catalog, issues: &mut Vec<Issue>) {
             if !hids.insert(h.id.as_str()) {
                 errs.insert(format!("{tag} duplicate hotspot id {}", h.id));
             }
-            if h.actions.is_empty() && h.services.is_empty() && h.verbs.is_empty() && !h.agenda {
+            if h.actions.is_empty()
+                && h.services.is_empty()
+                && h.verbs.is_empty()
+                && !h.agenda
+                && h.talk.is_none()
+            {
                 errs.insert(format!("{tag} hotspot {} offers nothing", h.id));
+            }
+            // A word with whoever sits on a spot beside it.
+            if let Some(t) = &h.talk {
+                match spots.iter().find(|s| &s.id == t) {
+                    None => {
+                        errs.insert(format!("{tag} hotspot {}: no spot `{t}` to talk to", h.id));
+                    }
+                    Some(s) => {
+                        let beside = s.x >= h.x - 1
+                            && s.x <= h.x + h.w
+                            && s.y >= h.y - 1
+                            && s.y <= h.y + h.h;
+                        if !beside {
+                            errs.insert(format!(
+                                "{tag} hotspot {}: spot `{t}` is not beside it",
+                                h.id
+                            ));
+                        }
+                    }
+                }
             }
             if h.w < 1 || h.h < 1 || !inside(h.x, h.y) || !inside(h.x + h.w - 1, h.y + h.h - 1) {
                 errs.insert(format!("{tag} hotspot {} outside the room", h.id));
