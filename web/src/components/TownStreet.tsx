@@ -294,20 +294,6 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, plan, slotsKey]);
 
-  // The light: ease forward to the turn's time (instant with reduced motion); repaint the moods once, at the target.
-  useEffect(() => {
-    const v = viewRef.current;
-    const art = artRef.current;
-    if (!ready || !v || !art) return;
-    if (Math.abs(v.clock.target - minutes) < 0.5) return;
-    const quick = reducedMotion();
-    v.easeClockTo(minutes, quick ? 0 : easeMs);
-    if (art.setClock(minutes)) {
-      v.renderer.crossFade(quick ? 0 : Math.min(900, easeMs));
-      v.wake();
-    }
-  }, [minutes, easeMs, ready]);
-
   // Nothing animates where nobody sees it: behind the map overlay, a modal, or a sheet over most of the
   // street (a phone). A sheet beside the street (wide screens) leaves it live: zoom and pan keep working.
   const sheetCovers = useSheetsCover(stageRef, [sheets, doorOpen && "door"].filter(Boolean).join(" "));
@@ -319,6 +305,35 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
   useEffect(() => {
     if (viewRef.current) viewRef.current.paused = covered;
   }, [covered, ready]);
+
+  // The light: ease forward to the turn's time (instant with reduced motion); repaint the moods once, at the target.
+  // The night between turns is shown once, wherever the player is when it falls (owner, 2026-12-09: ended in a
+  // building, it played again on the street when they came out). A paused street's clock only moves on the frames it
+  // draws, so an ease begun behind the interior, the map or a sheet waited and played the whole night when uncovered.
+  // Covered while a passage runs (or once it ended there), the street takes each time at once; an action's ease
+  // behind a sheet still plays when the sheet closes (the light moving forward is how a spent slot shows).
+  const passedCovered = useRef(false);
+  useEffect(() => {
+    if (!covered) passedCovered.current = false;
+    else if (passage !== null) {
+      passedCovered.current = true;
+      // Covered mid-ease (the night had begun on the street): the rest is not kept for later either.
+      const v = viewRef.current;
+      if (v?.clock.easing) v.setClock(v.clock.target);
+    }
+  }, [covered, passage]);
+  useEffect(() => {
+    const v = viewRef.current;
+    const art = artRef.current;
+    if (!ready || !v || !art) return;
+    if (Math.abs(v.clock.target - minutes) < 0.5) return;
+    const quick = reducedMotion() || passedCovered.current;
+    v.easeClockTo(minutes, quick ? 0 : easeMs);
+    if (art.setClock(minutes)) {
+      v.renderer.crossFade(quick ? 0 : Math.min(900, easeMs));
+      v.wake();
+    }
+  }, [minutes, easeMs, ready]);
 
   // Settings changed with the street made: the battery saver and the motion setting apply from the next frame.
   const saver = useSettings((s) => s.batterySaver);

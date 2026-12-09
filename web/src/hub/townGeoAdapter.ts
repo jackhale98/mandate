@@ -104,6 +104,7 @@ export function stateFromEngine(v: TownStateView, home: number | null, location:
     faults: dressFaults(v.faults),
     disasters: dressDisasters(v.neighborhoods),
     laws: dressLawMarks(v.neighborhoods),
+    pitches: v.places.filter((p) => p.pitch === true && p.status !== "closed").map((p) => p.id),
   };
 }
 

@@ -26,6 +26,11 @@
 // reporting them. A homes programme's sites take only land kept for
 // building (reserved plots), never a standing home.
 //
+// Pitches (the team, STAGED_ARCS §8 item 10): where the engine says a club
+// plays, a pitch lies on open grass beside that place, with its goals, placed
+// by the registry (./dressing `placePitches`); the park's trees and benches
+// on it are cleared, and it is walked on as grass.
+//
 // Stage A state comes from what the game sends today (see `stateFromViews`):
 // current neighbourhood populations, the town's vacancy and unemployment.
 // Gaps (TownStateView, §4.2, task E3): baselines (the plan's populations
@@ -36,7 +41,7 @@ import type { TownLocation } from "../townInput";
 import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDisasterNote, type TownDistrict, type TownMap } from "../townLayout";
 import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
-import { lawNotes, placeCues, placeDisasters, placeLawMarks, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
+import { lawNotes, placeCues, placeDisasters, placeLawMarks, placePitches, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
 import type { TownPlan } from "./plan";
 import { WaterKind, type PlanPlot } from "./work";
 
@@ -62,6 +67,8 @@ export interface TownState {
   disasters?: DressHoodDisaster[];
   /** The marks the town's laws leave (`TownStateView.neighborhoods[].marks`). */
   laws?: DressLawMark[];
+  /** Places a club plays at (`TownStateView.places[].pitch`): each has a pitch beside it. */
+  pitches?: number[];
 }
 
 /** The dress state from what the game sends today (stage A). */
@@ -121,6 +128,9 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   const lawTaken = new Set([...cues.map((c) => c.cell), ...(disasters?.props ?? []).map((p) => p.y * W + p.x)]);
   const laws = state.laws?.length ? placeLawMarks(plan, state.laws, lawTaken, (i) => states[i] as PlotState) : null;
   for (const [i, st] of laws?.sites ?? []) if (states[i] === "reserved") states[i] = st;
+  // Pitches: on open grass beside their place, on no other mark's cell; walked on as grass.
+  const pitches = state.pitches?.length ? placePitches(plan, state.pitches, laws?.used ?? lawTaken) : null;
+  for (const c of pitches?.cells ?? []) terrain[c] = Terrain.Grass;
   // Closed places stand boarded up (a closed works: gates shut, no smoke).
   plan.plots.forEach((p, i) => {
     if (p.place !== null) states[i] = closed.has(p.place) ? "boarded" : "built";
@@ -194,6 +204,8 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   }
   // Viaducts carry the railway, not walkers.
   for (const k of plan.connectors) if (k.kind === "viaduct") for (let y = k.y; y < k.y + k.h; y++) for (let x = k.x; x < k.x + k.w; x++) if (terrain[y * W + x] === Terrain.Rail) solid[y * W + x] = 1;
+  // A pitch's ground is clear (the trees and benches it cleared blocked it in the plan).
+  for (const c of pitches?.cells ?? []) solid[c] = 0;
   // An open sinkhole's cordon blocks walking (walkers go round it), where the ground about it leaves a way round.
   for (const p of disasters?.props ?? []) if (p.kind === "cue_sinkhole_open") cordon(solid, W, H, p.y * W + p.x);
 
@@ -209,12 +221,13 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   }));
   // Faults: each cue on its spot; a street light's cue stands in for its lamp. Then the disasters' marks.
   let props = plan.props;
-  if (cues.length) {
-    const gone = new Set(cues.map((c) => c.replaces).filter((i): i is number => i !== null));
+  if (cues.length || pitches?.cleared.size) {
+    const gone = new Set([...cues.map((c) => c.replaces).filter((i): i is number => i !== null), ...(pitches?.cleared ?? [])]);
     props = [...plan.props.filter((_, i) => !gone.has(i)), ...cues.map((c) => c.prop)];
   }
   if (disasters?.props.length) props = [...props, ...disasters.props];
   if (laws?.props.length) props = [...props, ...laws.props];
+  if (pitches?.props.length) props = [...props, ...pitches.props];
   const places = buildings
     .filter((b) => b.place !== null)
     .map((b) => ({ place: b.place as number, building: b.index }))
@@ -245,6 +258,7 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   if (laws?.works.length) map.works = laws.works;
   if (state.laws?.length) map.laws = lawNotes(state.laws);
   if (state.disasters?.length) map.disasters = disasterNotes(state.disasters);
+  if (pitches?.pitches.length) map.pitches = pitches.pitches;
   const core = plan.districts.find((d) => d.kind === "core") ?? plan.districts[0];
   map.start = locationCell(map, state.location) ?? core?.street ?? plan.square.y * W + plan.square.x;
   return map;

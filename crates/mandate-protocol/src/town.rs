@@ -19,7 +19,8 @@ use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 use mandate_sim::Engine;
 use mandate_sim::world::{
-    Biome, COMPASS_NONE, Cover, LinkMode, MunicipalityId, PlaceStatus, SettlementClass, TerrainData,
+    Biome, COMPASS_NONE, Cover, LinkMode, MunicipalityId, PlaceKind, PlaceStatus, SettlementClass,
+    TerrainData,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -1026,6 +1027,33 @@ pub struct TownPlaceStateView {
     pub status: TownPlaceStatus,
     /// Whole months since it closed or opened (0 while open since play began).
     pub months: u32,
+    /// The town's club plays its matches here (STAGED_ARCS §8 item 10, the
+    /// team): its own ground, or while it has none, the park whose pitch it
+    /// rents ([`club_pitch`]). The street draws a pitch beside it. Written
+    /// only when true.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pitch: Option<bool>,
+}
+
+/// Where a town's club plays (STAGED_ARCS §8 item 10, the team): its own
+/// ground (an open `club` place) if it has one, else the first open park by
+/// id, the park the team's `pitch` role casts (`place` cast: kind order,
+/// then id). None in a town with neither, or with nobody to come to a match
+/// (`mandate_sim::places::crowd`).
+pub fn club_pitch(engine: &Engine, id: MunicipalityId) -> Option<mandate_sim::world::PlaceId> {
+    let st = engine.state();
+    let w = &st.world;
+    mandate_sim::places::crowd(w, &st.population, engine.content(), id)
+        .filter(|c| c.crowd >= 1.0)?;
+    let open_of = |kind: PlaceKind| {
+        w.places
+            .iter()
+            .filter(|p| p.municipality == id && p.is_open() && p.kind == kind)
+            .map(|p| p.id)
+            .min_by_key(|p| p.0)
+    };
+    open_of(PlaceKind::Club).or_else(|| open_of(PlaceKind::Park))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -1177,6 +1205,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
     } else {
         Vec::new()
     };
+    let pitch = club_pitch(engine, mid);
     let places = m
         .places
         .iter()
@@ -1195,6 +1224,7 @@ pub fn town_state_view(engine: &Engine, id: u32) -> Option<TownStateView> {
                 id: p.id.0,
                 status,
                 months,
+                pitch: (pitch == Some(p.id)).then_some(true),
             }
         })
         .collect();

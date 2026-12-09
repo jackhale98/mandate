@@ -4,7 +4,7 @@
 // softly tinted districts and dotted borders), the main routes between
 // places, quiet filler blocks, trees and water, and every named place as a
 // small recognisable landmark at map scale (the town hall's clock tower, the
-// chamber's dome, the market's canopies, …), in the pixel-art pack's palette
+// chamber's dome, the market's canopies, …), and a club's pitch, in the pixel-art pack's palette
 // (./townMapPalette). A second, transparent layer holds the lit windows and
 // street lamps, faded in at dusk. Per frame: one scaled blit, an optional
 // gentle time-of-day grade, and the overlays (the route being previewed or
@@ -13,7 +13,7 @@
 // Text is never drawn here: names are HTML over the canvas (DEC-080, DEC-051).
 import { gradeAt } from "../dayCycle";
 import { mix } from "../rng";
-import { ROOF_ROWS, StreetAxis, Terrain, type TownBuilding, type TownMap, type TownProp } from "../townLayout";
+import { ROOF_ROWS, StreetAxis, Terrain, type TownBuilding, type TownMap, type TownPitch, type TownProp } from "../townLayout";
 import type { Point } from "../pathfinding";
 import type { TownMapScene } from "../townMapScene";
 import { domCanvasFactory, type CanvasFactory, type Ctx } from "./art";
@@ -893,6 +893,26 @@ function prop(p: Pen, pr: TownProp, seed: number) {
   }
 }
 
+/** A pitch at map scale: mown stripes, the touchlines, the halfway line, the centre spot and the two goals. */
+function pitch(ctx: Ctx, p: TownPitch, px: number) {
+  const x = p.x * px;
+  const y = p.y * px;
+  const w = p.w * px;
+  const h = p.h * px;
+  rect(ctx, MAP.grass, x, y, w, h);
+  const band = Math.max(2, Math.round(px * 0.75));
+  for (let k = 1; k * band < w; k += 2) rect(ctx, MAP.grassLight, x + k * band, y, Math.min(band, w - k * band), h);
+  const m = Math.max(1, Math.round(px * 0.2));
+  ctx.strokeStyle = MAP.chalk;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(Math.round(x + m) + 0.5, Math.round(y + m) + 0.5, Math.round(w - 2 * m) - 1, Math.round(h - 2 * m) - 1);
+  rect(ctx, MAP.chalk, x + w / 2, y + m, 1, h - 2 * m);
+  rect(ctx, MAP.chalk, x + w / 2 - 1, y + h / 2 - 1, 3, 2);
+  const g = Math.max(2, Math.round(px * 0.6));
+  rect(ctx, MAP.chalk, x + m - 1, y + h / 2 - g / 2, 2, g);
+  rect(ctx, MAP.chalk, x + w - m - 1, y + h / 2 - g / 2, 2, g);
+}
+
 /**
  * How far (tiles) a place's glyph rises above its roof row: clock towers,
  * chimneys, cranes, flags. Name chips sit above it, so a name never hides a
@@ -939,6 +959,8 @@ export function bakeTownMap(scene: TownMapScene, options: BakeOptions = {}): Bak
     drawStreetEnds(ctx, map, px);
     drawV2(ctx, map, px);
   }
+  // Pitches (the team): mown stripes and the chalk, under the buildings.
+  for (const p of map.pitches ?? []) pitch(ctx, p, px);
   const t1 = performance.now();
   // Main routes: the streets that join the square to every place, drawn as a lighter line along them.
   ctx.lineJoin = "round";

@@ -93,3 +93,4 @@ export { composeInterior, renderInterior, flattenInterior, interiorSeed, placeho
 export { parseInteriorRecipes, recipeFor, HERE_AS, type InteriorRecipe, type SpotDef, type HotspotDef, type HereAs, type Facing } from "./interiorsRecipes";
 export { worksLook, workerLook, wearLevel, WORKS_KINDS, WORKS_PHASES, WORKS_RULES, WORKS_RULES_VERSION, type WorksKind, type WorksPhase, type WorksLook, type WorksPart } from "./works";
 export { composeWorks, worksKit, type WorksSite, type ComposedWorks } from "./worksCompose";
+export { composePitch, PITCH_INSET, PITCH_RULES_VERSION, type PitchRect, type ComposedPitch } from "./pitch";

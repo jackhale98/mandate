@@ -5,4 +5,11 @@ export type TownPlaceStateView = { id: number, status: TownPlaceStatus,
 /**
  * Whole months since it closed or opened (0 while open since play began).
  */
-months: number, };
+months: number, 
+/**
+ * The town's club plays its matches here (STAGED_ARCS §8 item 10, the
+ * team): its own ground, or while it has none, the park whose pitch it
+ * rents ([`club_pitch`]). The street draws a pitch beside it. Written
+ * only when true.
+ */
+pitch?: boolean, };
