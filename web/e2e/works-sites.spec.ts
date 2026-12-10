@@ -160,7 +160,7 @@ test("a flood wall approved in the player's town stands on its bank by its stage
   const hood = p.getByTestId(`map-streets-${approved.hood}`);
   await expect(hood).toHaveAttribute("data-laws", /works/);
   await expect(hood).toHaveAttribute("aria-label", /laws you can see here: works approved, not yet begun/);
-  await expect(p.getByTestId("town-map-canvas")).toHaveAttribute("aria-label", /neighbourhoods? shows? .*marks?/);
+  await expect(p.getByTestId("town-map-canvas")).toHaveAttribute("aria-label", /neighborhoods? shows? .*marks?/);
   await p.waitForTimeout(800);
   const map = await p.screenshot();
   writeFileSync(info.outputPath(`works-map-${info.project.name}.png`), map);

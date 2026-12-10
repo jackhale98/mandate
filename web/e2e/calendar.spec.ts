@@ -31,7 +31,7 @@ test("go to the fortnight's event from Today, and find it full", async ({ page }
   await startRun(page, SEED);
 
   // The bar names the day played, with its weekday.
-  await expect(page.getByTestId("bar-day")).toHaveText(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d+ \w+ \d+$/);
+  await expect(page.getByTestId("bar-day")).toHaveText(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), \w+ \d+, \d+$/);
 
   // Today: this fortnight's events, each with its part and place.
   const pocket = await openPocket(page, "today");
