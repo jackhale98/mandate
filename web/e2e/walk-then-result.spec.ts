@@ -4,7 +4,7 @@ import { openAgenda, quickMode } from "./pocket";
 // An action chosen from the pocket somewhere else walks the player there first; what happened
 // shows only once they have arrived (owner report: fundraising's result appeared before the
 // player finished walking). The engine resolves the action at once; the UI holds the outcome.
-// (Fundraising is now a conversation, DEC-114 B5: the town hall meeting is a one-action verb.)
+// (Fundraising is now a conversation, DEC-114 B5; the town hall meeting is a scene.)
 // Walking first (DEC-088, amended 2026-12-09): in the default mode the agenda's "Go to …" walks
 // there and opens the place, and nothing is done on arrival; quick mode keeps acting from the list,
 // with the result after the walk.
@@ -50,10 +50,12 @@ test("quick mode: an action from the pocket shows its result only after the walk
   await agenda.getByText("Hold a town hall", { exact: true }).first().click();
   await agenda.getByRole("button", { name: "Go" }).click();
 
-  // On the way: walking, and no result yet.
+  // On the way: walking, and no result yet. (The meeting is an exchange scene since
+  // EXCHANGE_SCENES §17: its result is the scene itself, not a toast.)
   await expect.poll(() => moving(page)).toBe(true);
   await expect(page.getByTestId("toast")).toHaveCount(0);
-  // Arrived: the result, and the player is no longer walking.
-  await expect(page.getByTestId("toast")).toHaveText(/town hall meeting/, { timeout: 20_000 });
+  await expect(page.getByTestId("scene")).toHaveCount(0);
+  // Arrived: the meeting opens, and the player is no longer walking.
+  await expect(page.getByTestId("scene")).toHaveAttribute("data-phase", "under_way", { timeout: 20_000 });
   expect(await moving(page)).toBe(false);
 });

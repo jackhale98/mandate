@@ -95,8 +95,22 @@ test("asks: accept one, decline one, keep one and see it kept", async ({ page },
   const hall = panel.getByTestId("place-action-town_hall");
   await expect(hall).toBeVisible();
   await press(hall.getByRole("button", { name: /^Do it|^Go$/ }));
-  await expect(page.getByTestId("toast")).toBeVisible({ timeout: 15_000 });
-  await panel.getByRole("button", { name: "Close" }).click();
+  // The meeting is an exchange scene (EXCHANGE_SCENES §17): play it to its result and close it.
+  const scene = page.getByTestId("scene");
+  await expect(scene).toHaveAttribute("data-phase", "under_way", { timeout: 15_000 });
+  if ((await scene.getAttribute("data-mode")) === "stage") await scene.getByTestId("scene-plain-toggle").click();
+  await expect(scene).toHaveAttribute("data-mode", "plain");
+  const result = scene.getByTestId("scene-result");
+  const option = scene.locator("[data-testid='scene-option'] [data-choice]:not([aria-disabled='true'])").first();
+  for (let round = 0; round < 6; round++) {
+    await expect(option.or(result)).toBeVisible({ timeout: 15_000 });
+    if (await result.isVisible()) break;
+    await option.click();
+  }
+  await expect(result).toBeVisible({ timeout: 15_000 });
+  await scene.getByTestId("scene-close").click();
+  await expect(scene).toHaveCount(0);
+  if (await panel.isVisible()) await panel.getByRole("button", { name: "Close" }).click();
   await endTurn(page);
   pocket = await openPocket(page, "today");
   await openFold(pocket.locator('[data-fold="today-settled"]'));

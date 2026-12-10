@@ -453,6 +453,8 @@ export function oneTap(cmd: CommandDto): boolean {
 }
 /** An outcome held back until the walk to where it happened is over (owner: no result before arriving). */
 let heldToast: { key: string; args: Record<string, string> } | null = null;
+/** A scene a verb opened at the end of a walk (quick mode): held, as the toast is, until the player arrives. */
+let heldScene: { arc: number; beat: string } | null = null;
 /** How long an action's walk on the street may take before the result shows anyway (the walk is brisk, about 2.5 s; a stuck route never hides the result). */
 export const STREET_WALK_MAX_MS = 4_000;
 
@@ -890,7 +892,8 @@ export const useGame = create<GameState>((set, get) => {
         if (opened) {
           // The conversation it came from gives way to the scene.
           set({ talk: null, talkTo: null, exchange: null, talkLate: false, talkAsked: null });
-          await useScene.getState().openScene(opened.arc, opened.beat);
+          if (opts?.deferToast) heldScene = opened;
+          else await useScene.getState().openScene(opened.arc, opened.beat);
           return null;
         }
         return applied.result?.created ?? null;
@@ -922,12 +925,19 @@ export const useGame = create<GameState>((set, get) => {
         window.setTimeout(resolve, reducedMotion() ? 0 : get().streetWalks ? STREET_WALK_MAX_MS : WALK_MS);
       });
       heldToast = null;
+      heldScene = null;
       try {
         const [id] = await Promise.all([get().command({ type: "go", location: to.location, then: cmd }, { deferToast: true }), walk]);
         if (heldToast) set({ toast: heldToast });
+        if (heldScene) {
+          const opened: { arc: number; beat: string } = heldScene;
+          heldScene = null;
+          await useScene.getState().openScene(opened.arc, opened.beat);
+        }
         return id;
       } finally {
         heldToast = null;
+        heldScene = null;
         skipResolve = null;
         set({ walking: null });
       }
