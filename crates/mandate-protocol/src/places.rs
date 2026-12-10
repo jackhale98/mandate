@@ -111,6 +111,8 @@ pub struct AlertView {
 pub struct PocketBillView {
     pub id: u32,
     pub name_key: String,
+    /// The name's arguments (`BillView.name_args`).
+    pub name_args: std::collections::BTreeMap<String, String>,
     pub status: String,
     pub next_vote: Option<DateView>,
     pub next_stage_key: Option<String>,
@@ -509,6 +511,8 @@ pub struct TownDataView {
 pub struct ProgrammeCostView {
     pub id: u32,
     pub name_key: String,
+    /// The name's arguments (`BillView.name_args`).
+    pub name_args: BTreeMap<String, String>,
     pub status: String,
     pub est_annual_cost: f64,
     pub funded_pct: f64,
@@ -856,6 +860,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
         .map(|b| PocketBillView {
             id: b.id,
             name_key: b.name_key,
+            name_args: b.name_args,
             status: b.status,
             next_vote: b.next_vote,
             next_stage_key: b.next_stage_key,
@@ -1329,6 +1334,7 @@ fn budget_papers(engine: &Engine) -> Option<BudgetPapersView> {
                 Some(ProgrammeCostView {
                     id: p.id.0,
                     name_key: t.name_key.clone(),
+                    name_args: crate::office::bill_name_args(engine, p),
                     status: crate::office::snake(&p.status),
                     est_annual_cost: mandate_sim::actions::estimate_cost(st, engine.content(), p),
                     funded_pct: st.finance.funded_share(p.id.0) * 100.0,

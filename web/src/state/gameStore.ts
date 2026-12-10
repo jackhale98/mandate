@@ -425,6 +425,8 @@ export const STREET_WALK_MAX_MS = 4_000;
 /** Going somewhere or opening a sheet closes the pocket, unless it is docked open beside the town; an arc's sheet closes either way (it opened over the pocket). */
 const pocketAfterMove = (s: { pocketOpen: boolean; pocketDocked: boolean }) => ({ pocketOpen: s.pocketOpen && s.pocketDocked && isWide(), arc: null });
 let passageCount = 0;
+/** How long the engine is left alone before idle work takes a play (ms). */
+const IDLE_QUIET_MS = 800;
 let interiorCount = 0;
 let walkCount = 0;
 
@@ -432,14 +434,18 @@ export const useGame = create<GameState>((set, get) => {
   /**
    * Work the engine keeps off the start of a game (the rating of a race open as play begins, for the career
    * card): asked for once the town shows, one play a message, while the same run is on screen. A command sent
-   * meanwhile waits for at most one play, and the engine finishes the rest before applying it.
+   * meanwhile waits for at most one play, and the engine finishes the rest before applying it. Each play waits
+   * for a quiet moment (nothing else asked of the engine for a while), so a burst of the player's requests
+   * never waits behind one play after another (playtest fixes 1: a new game's opening is rated here too).
    */
   function idleWork() {
     const runId = get().run?.runId;
+    const here = () => !!runId && get().run?.runId === runId && get().screen === "game";
     void (async () => {
       try {
         for (;;) {
-          if (!runId || get().run?.runId !== runId || get().screen !== "game") return;
+          while (here() && !engine().quietFor(IDLE_QUIET_MS)) await new Promise((r) => setTimeout(r, IDLE_QUIET_MS / 4));
+          if (!here()) return;
           const b = await engine().request({ kind: "query", payload: { type: "idle_work" } });
           if (!expectKind(b, "idle_work").more) return;
         }
@@ -1363,7 +1369,10 @@ export const useGame = create<GameState>((set, get) => {
         const night = lastDay !== null && lastDay !== before && (after?.results.length ?? 0) > 0;
         const p = get().passage;
         const ov = get().overview;
-        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [] }, afterPassage: { electionNight: night } });
+        // "N days later" counts between the two days the bar shows (the days played, DEC-114), not the turn's length
+        // (playtest fixes 1: "2 weeks later" between dates 13 to 23 days apart).
+        const days = ov ? ov.day.day_number - (p?.from.day_number ?? ov.day.day_number) : 0;
+        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [], days: days > 0 ? days : p.days }, afterPassage: { electionNight: night } });
         else if (night) set({ electionNight: true });
       } catch (e) {
         set({ error: errText(e), passage: null });

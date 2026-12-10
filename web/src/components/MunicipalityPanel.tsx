@@ -4,7 +4,7 @@ import type { MunicipalityView } from "../engine/protocol/MunicipalityView";
 import type { GeoIndexView } from "../engine/protocol/GeoIndexView";
 import { useGame } from "../state/gameStore";
 import { formatCount, formatMoney, formatPct } from "../i18n/format";
-import { StatTile } from "./StatTile";
+import { StatTile, signedDelta } from "./StatTile";
 import type { MuniEconomyView } from "../engine/protocol/MuniEconomyView";
 import { useSheetClose } from "./useSheetClose";
 import { FinanceCase } from "./FinanceCase";
@@ -42,7 +42,7 @@ function LocalEconomy({ e }: { e: MuniEconomyView }) {
         <StatTile
           label={tr.t("ui-unemployment")}
           value={formatPct(e.unemployment, 1)}
-          delta={d === undefined ? undefined : { text: `${d >= 0 ? "+" : "−"}${formatPct(Math.abs(d), 1)}`, good: Math.abs(d) < 1e-4 ? null : d < 0 }}
+          delta={d === undefined ? undefined : signedDelta(d, false, (v) => formatPct(v, 1))}
           trend={hist}
           formatPoint={(v, ago) => `${formatPct(v, 1)} · ${tr.t("ui-months-ago", { n: ago })}`}
           trendLabel={tr.t("ui-trend-12m", { what: tr.t("ui-unemployment") })}

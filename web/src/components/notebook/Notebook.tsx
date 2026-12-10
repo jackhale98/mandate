@@ -16,6 +16,7 @@ import { PlaceList, Spot } from "../PlaceList";
 import { TownTab } from "../TownCard";
 import { placeName } from "../../places/labels";
 import { BillRow } from "./Bills";
+import { billName } from "../BillCard";
 import { Lead } from "./Leads";
 import { PeopleList, PeopleTab, roleLine } from "./People";
 import { Row, RowList, Section } from "./rows";
@@ -216,7 +217,7 @@ function SearchResults({ q, groups, freshPeople }: { q: string; groups: Notebook
   const keep = (i: NotebookItem) => matches(itemText(tr, i), q);
   const worries = [...groups.places, ...groups.town].filter((i) => (i.subject.type === "hood_concerns" || i.subject.type === "town_concerns") && keep(i));
   const known = [...groups.places.filter((i) => i.subject.type !== "hood_concerns"), ...groups.town.filter((i) => i.subject.type !== "town_concerns"), ...groups.policies].filter(keep);
-  const bills = (pocket?.bills ?? []).filter((b) => matches(tr.t(b.name_key), q));
+  const bills = (pocket?.bills ?? []).filter((b) => matches(billName(tr, b), q));
   const gaps = groups.gaps.filter((g) => matches(`${tr.event(g.title_key, g.args)} ${g.lead ? tr.event(g.lead.key, g.lead.args) : ""}`, q));
   const none = who.length + spots.length + worries.length + known.length + bills.length + gaps.length === 0;
   return (

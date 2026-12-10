@@ -446,6 +446,18 @@ pub(super) fn fluent_checks(
             check(out, &sc.id, &beat.line, &provided, "the scene's cast");
         }
     }
+    // A family's name is shown wherever its bill is (a row, a vote, the
+    // career card), with the slots the bill carries: it may use only those
+    // always bound (playtest fixes 1: "Clean air at { $plant }").
+    for f in &b.policy_families {
+        let provided: BTreeSet<String> = f
+            .slots
+            .iter()
+            .filter(|s| !s.optional)
+            .map(|s| s.id.clone())
+            .collect();
+        check(out, &f.id, &f.name_key, &provided, "its always-bound slots");
+    }
     for o in &b.overheard {
         let mut provided: BTreeSet<String> =
             ["town", "hood"].iter().map(|x| x.to_string()).collect();

@@ -1113,6 +1113,14 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                 .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
                 .map(|t| t.name_key.clone())
                 .unwrap_or_default();
+            // A family law's name takes its slots ("Clean air at { $plant }").
+            if let Some(p) = st.policy.instances.get(*policy as usize) {
+                for (k, v) in crate::proposals::family_record_args(engine, p) {
+                    if k != "place" {
+                        put(&k, v);
+                    }
+                }
+            }
             put("policy_key", key);
             use mandate_sim::policy::works::{StallCause as C, WorksNews as N};
             match (stage, cause) {

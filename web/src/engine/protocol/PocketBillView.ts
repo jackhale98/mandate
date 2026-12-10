@@ -5,7 +5,11 @@ import type { TextView } from "./TextView";
 /**
  * A bill in the pocket: status and an approximate count only.
  */
-export type PocketBillView = { id: number, name_key: string, status: string, next_vote: DateView | null, next_stage_key: string | null, 
+export type PocketBillView = { id: number, name_key: string, 
+/**
+ * The name's arguments (`BillView.name_args`).
+ */
+name_args: { [key in string]: string }, status: string, next_vote: DateView | null, next_stage_key: string | null, 
 /**
  * "About N of M": the expected yes count, rounded.
  */

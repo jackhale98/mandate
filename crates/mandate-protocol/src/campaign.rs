@@ -686,10 +686,12 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
             }
         }
     };
+    let clock = crate::calendar::TurnClock::of(engine);
     Some(CampaignView {
-        election_day: day.map(DateView::of),
+        election_day: day.map(|d| clock.on(d).0),
         campaign_opens: opens.map(DateView::of),
-        days_to_election: day.map(|d| today.days_until(d)),
+        // From the day played; 0: polling day falls in this turn.
+        days_to_election: day.map(|d| clock.left_on(d)),
         in_campaign: !el.races.is_empty(),
         filing: match pl.filing {
             Some(Filing::Stand { post }) => Some(FilingView::Stand {

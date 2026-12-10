@@ -267,6 +267,33 @@ pub fn family_record_args(engine: &Engine, p: &PolicyInstance) -> BTreeMap<Strin
         .unwrap_or_default()
 }
 
+/// The outcome of a command that names a bill by its key (`bill_key`: a
+/// word with a colleague about it, "came round on { $bill }"): a family
+/// bill's slots come with it, the record's, so the toast renders whole.
+/// The command's own arguments win a clash.
+pub fn command_bill_args(
+    engine: &Engine,
+    command: &mandate_sim::Command,
+    args: &mut BTreeMap<String, String>,
+) {
+    use mandate_sim::actions::{PlayerCommand, lobbying};
+    if !args.contains_key("bill_key") {
+        return;
+    }
+    let policy = match command {
+        mandate_sim::Command::Player(PlayerCommand::Talk { topic, .. }) => {
+            lobbying::parse_id(topic).map(|(p, _)| p)
+        }
+        _ => None,
+    };
+    let Some(p) = policy.and_then(|p| engine.state().policy.instances.get(p as usize)) else {
+        return;
+    };
+    for (k, v) in family_record_args(engine, p) {
+        args.entry(k).or_insert(v);
+    }
+}
+
 /// A family bill's draft, for its bill view.
 pub fn bill_family(engine: &Engine, p: &PolicyInstance) -> Option<BillFamilyView> {
     let st = engine.state();

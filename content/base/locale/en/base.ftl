@@ -48,7 +48,9 @@ ui-start-help = Begin starts at once, in the largest town.
 ui-draft-start = Begin a career
 ui-draft-heading = Where to begin
 ui-draft-intro = Each town's paper leads on what is under way there. You hold a seat in the one you choose.
-ui-draft-opens = Play begins on { $date }.
+# The first turn's first day: the bar then shows the day played within it
+# (DEC-114), so this names the turn, not the day (playtest fixes 1).
+ui-draft-opens = Your first turn begins on { $date }.
 ui-draft-choose = Begin in { $town }
 ui-draft-surprise = Surprise me
 ui-draft-reroll = Other openings
@@ -329,6 +331,9 @@ param-protection = Protection level
 param-wage-uplift = Wage floor above market
 param-payment = Payment per person
 unit-level = level
+# A parameter on a scale (its unit `unit-level`), with its value: "Service
+# level 2 of 5", not "Service level 2 level" (playtest fixes 1).
+ui-param-scale = { $value } of { $max }
 unit-homes-per-year = homes / year
 unit-percent-wages = % of wages
 unit-percent = %
@@ -519,24 +524,36 @@ whip-why-party = { $line ->
     [yes] party for it ({ $dir ->
         [down] −
        *[up] +
-    }{ $points } points)
+    }{ $points } { $points ->
+        [one] point
+       *[other] points
+    })
     [no] party against it ({ $dir ->
         [down] −
        *[up] +
-    }{ $points } points)
+    }{ $points } { $points ->
+        [one] point
+       *[other] points
+    })
    *[free] free vote
 }
 whip-why-ward = ward { $lean } ({ $dir ->
     [down] −
    *[up] +
-}{ $points } points)
+}{ $points } { $points ->
+    [one] point
+   *[other] points
+})
 whip-why-broker = { $broker } leaning on them { $way ->
     [against] against it
    *[for] for it
 } ({ $dir ->
     [down] −
    *[up] +
-}{ $points } points)
+}{ $points } { $points ->
+    [one] point
+   *[other] points
+})
 whip-why-owes-you = owes you { $n ->
     [one] a favour
    *[other] { $n } favours
@@ -555,11 +572,17 @@ whip-why-lobbied = you talked this week
 vote-reason-district-gains = { $district } gains: { $outcome } ({ $dir ->
     [down] −
    *[up] +
-}{ $points } points)
+}{ $points } { $points ->
+    [one] point
+   *[other] points
+})
 vote-reason-district-loses = { $district } loses: { $outcome } ({ $dir ->
     [down] −
    *[up] +
-}{ $points } points)
+}{ $points } { $points ->
+    [one] point
+   *[other] points
+})
 vote-reason-whole = { $tier ->
     [local] the town
     [regional] the region
@@ -713,7 +736,7 @@ ui-campaign = Campaign
 ui-campaign-season = Campaign season
 ui-next-election = Next local election
 ui-days-left = { $n ->
-    [0] Today
+    [0] This turn
     [one] 1 day
    *[other] { $n } days
 }
@@ -902,6 +925,11 @@ ui-also-here = Also here: { $list }
 ui-not-here = You are not here. What is done here is listed below; the details are only on site.
 ui-go-here = Go here
 ui-do-here = Do it
+# An action sheet's button once its action is done (playtest fixes 1): the
+# outcome shows above it, and it stays spent until the choice changes.
+ui-action-spent = Done
+# The outcome of an action that has no line of its own.
+ui-action-done = Done.
 ui-nothing-here = Nothing to do here yet.
 ui-walking-to = Walking to { $place }…
 ui-tap-to-skip = Tap to skip

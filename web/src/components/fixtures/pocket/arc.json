@@ -8,15 +8,69 @@
   },
   "beats": [
     {
+      "ask": null,
+      "available": true,
+      "beat": "money",
+      "blocked_key": null,
+      "days_left": 0,
+      "decision": 0,
+      "due": {
+        "day": 16,
+        "day_number": 737346,
+        "month": 2,
+        "year": 2020
+      },
+      "kind": "decision",
+      "label": {
+        "args": {
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-disaster_recovery",
+          "hood": "Orchardfield",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "official": "Nadia Gallowaywood",
+          "official_role_key": "role-mayor",
+          "organiser": "Sana Vargawell",
+          "organiser_role_key": "occupation-shopkeeper",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Halobridge"
+        },
+        "key": "dilemma-flood-money"
+      },
+      "needs": {
+        "halves": 0,
+        "person": null,
+        "place": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 101,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
+        },
+        "power": "office"
+      },
+      "route": null,
+      "stage": "struck",
+      "topic": null,
+      "verb": null
+    },
+    {
       "ask": 2,
       "available": true,
       "beat": "shelter",
       "blocked_key": null,
-      "days_left": 9,
+      "days_left": 0,
       "decision": null,
       "due": {
-        "day": 21,
-        "day_number": 737351,
+        "day": 16,
+        "day_number": 737346,
         "month": 2,
         "year": 2020
       },
@@ -29,7 +83,7 @@
           "asker_role_key": "occupation-shopkeeper",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-disaster_recovery",
-          "days": "9",
+          "days": "0",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -100,63 +154,9 @@
     {
       "ask": null,
       "available": true,
-      "beat": "money",
-      "blocked_key": null,
-      "days_left": 10,
-      "decision": 0,
-      "due": {
-        "day": 22,
-        "day_number": 737352,
-        "month": 2,
-        "year": 2020
-      },
-      "kind": "decision",
-      "label": {
-        "args": {
-          "chamber_key": "talk-body-council",
-          "crisis_key": "crisis-disaster_recovery",
-          "hood": "Orchardfield",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "official": "Nadia Gallowaywood",
-          "official_role_key": "role-mayor",
-          "organiser": "Sana Vargawell",
-          "organiser_role_key": "occupation-shopkeeper",
-          "player": "Selma Rookley",
-          "region": "Loreshire",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Halobridge"
-        },
-        "key": "dilemma-flood-money"
-      },
-      "needs": {
-        "halves": 0,
-        "person": null,
-        "place": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 101,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
-        },
-        "power": "office"
-      },
-      "route": null,
-      "stage": "struck",
-      "topic": null,
-      "verb": null
-    },
-    {
-      "ask": null,
-      "available": true,
       "beat": "box",
       "blocked_key": null,
-      "days_left": 20,
+      "days_left": 16,
       "decision": null,
       "due": {
         "day": 4,
@@ -316,7 +316,7 @@
     }
   ],
   "clock": {
-    "days_left": 20,
+    "days_left": 16,
     "due": {
       "day": 4,
       "day_number": 737362,
@@ -325,12 +325,12 @@
     },
     "text": {
       "args": {
-        "days": "20"
+        "days": "16"
       },
       "key": "now-clock-days"
     }
   },
-  "days": 11,
+  "days": 15,
   "ended": null,
   "headline": {
     "args": {

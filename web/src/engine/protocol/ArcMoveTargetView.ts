@@ -16,7 +16,11 @@ name: string,
 /**
  * A bill's template name (a Fluent key).
  */
-name_key: string | null, person: PersonRefView | null, 
+name_key: string | null, 
+/**
+ * A family bill's slots, for its name ("Clean air at { $plant }").
+ */
+name_args: { [key in string]: string }, person: PersonRefView | null, 
 /**
  * A bill (`QueryDto::Bill`).
  */

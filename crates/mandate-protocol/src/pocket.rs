@@ -21,6 +21,7 @@
 //!
 //! Views never write: everything here reads the state.
 
+use crate::calendar::TurnClock;
 use crate::places::{RouteView, TownHoodView};
 use crate::views::DateView;
 use mandate_core::SimDate;
@@ -192,7 +193,17 @@ pub struct NowReasonView {
 }
 
 impl NowReasonView {
-    fn new(kind: NowKind, line: NowLine, today: SimDate, due: Option<SimDate>) -> Self {
+    /// A reason with its deadline, if any, read on the turn's clock: an
+    /// ask's lapses once its day has passed, the others' fall on their day
+    /// (`TurnClock::after`, `TurnClock::on`).
+    fn new(kind: NowKind, line: NowLine, clock: TurnClock, due: Option<SimDate>) -> Self {
+        let due = due.map(|d| {
+            if kind == NowKind::Ask {
+                clock.after(d)
+            } else {
+                clock.on(d)
+            }
+        });
         NowReasonView {
             kind,
             key: line.key().into(),
@@ -202,8 +213,8 @@ impl NowReasonView {
             arc: None,
             decision: None,
             bill: None,
-            due: due.map(DateView::of),
-            days_left: due.map(|d| today.days_until(d)),
+            days_left: due.as_ref().map(|d| d.1),
+            due: due.map(|d| d.0),
         }
     }
 
@@ -249,9 +260,10 @@ pub(crate) fn order_key(now: &[NowReasonView], here: bool) -> OrderKey {
     (due, !here, kind)
 }
 
-/// The clock of something under way, in a sentence (`now-clock-*`).
-pub(crate) fn clock_text(today: SimDate, due: SimDate) -> TextView {
-    match today.days_until(due) {
+/// The clock of something under way, in a sentence (`now-clock-*`), by the
+/// days left on the turn's clock (0: it runs out this turn).
+pub(crate) fn clock_text(left: u32) -> TextView {
+    match left {
         0 => TextView::new(NowLine::ClockToday.key()),
         1 => TextView::new(NowLine::ClockTomorrow.key()),
         n => TextView::new(NowLine::ClockDays.key()).with("days", n.to_string()),
@@ -276,7 +288,7 @@ impl Matters {
             return m;
         };
         let me = characters::player_character(st);
-        let today = st.calendar.date;
+        let today = TurnClock::of(engine);
         let person = |m: &mut Matters, who: CharacterId, r: NowReasonView| {
             if Some(who) != me {
                 m.people.entry(who).or_default().push(r);
@@ -399,7 +411,6 @@ impl Matters {
         // gives the count member by member (DEC-079), those who are
         // undecided; elsewhere, whoever has a vote on it.
         let focus = pl.focus();
-        let until = today.add_days(engine.turn_days());
         let constitution = content.constitutions.get(&st.meta.constitution);
         for p in st.policy.instances.iter().filter(|p| {
             p.sponsor == Some(pl.politician)
@@ -409,15 +420,15 @@ impl Matters {
             let Some(b) = crate::office::bill_view(engine, p) else {
                 continue;
             };
-            let Some(day) = b.next_vote.as_ref().map(|d| SimDate(d.day_number)) else {
+            let Some(day) = p.next_stage_on else {
                 continue;
             };
-            if day > until {
+            if today.left_on(day) > 0 {
                 continue;
             }
             let make = |line: NowLine| {
                 let mut r = NowReasonView::new(NowKind::Vote, line, today, Some(day));
-                r.title = Some(TextView::new(b.name_key.clone()));
+                r.title = Some(crate::office::bill_title(&b));
                 r.bill = Some(b.id);
                 r
             };
@@ -492,7 +503,7 @@ impl Matters {
             v.push(NowReasonView::new(
                 NowKind::Here,
                 NowLine::Here,
-                engine.state().calendar.date,
+                TurnClock::of(engine),
                 None,
             ));
         }
@@ -629,15 +640,20 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
     let Some(pl) = st.player.as_ref() else {
         return Vec::new();
     };
-    let today = st.calendar.date;
-    let until = today.add_days(engine.turn_days());
+    let clock = TurnClock::of(engine);
     let mut out: Vec<(u32, NeedKind, u32, NeedView)> = Vec::new();
+    // An ask lapses once its day has passed; a decision, a vote, an arc's
+    // clock and a scene's last chance fall on their day (`TurnClock`).
     let mut push = |kind: NeedKind,
                     id: u32,
                     title: TextView,
                     due: Option<SimDate>,
                     target: NeedTargetDto,
                     arc: Option<u32>| {
+        let shown = due.map(|d| match kind {
+            NeedKind::AskOffer | NeedKind::AskDue | NeedKind::Scene => clock.after(d),
+            _ => clock.on(d),
+        });
         out.push((
             due.map_or(u32::MAX, |d| d.0),
             kind,
@@ -646,8 +662,8 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
                 kind,
                 title_key: title.key,
                 args: title.args,
-                due: due.map(DateView::of),
-                days_left: due.map(|d| today.days_until(d)),
+                days_left: shown.as_ref().map(|d| d.1),
+                due: shown.map(|d| d.0),
                 target,
                 arc,
             },
@@ -671,7 +687,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
     for a in st.asks.open() {
         let kind = if a.offered() {
             NeedKind::AskOffer
-        } else if a.due <= until && a.current().is_some_and(|n| !n.watch()) {
+        } else if clock.left_after(a.due) == 0 && a.current().is_some_and(|n| !n.watch()) {
             NeedKind::AskDue
         } else {
             continue;
@@ -698,8 +714,8 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
         push(
             NeedKind::Vote,
             b.id,
-            TextView::new(b.name_key),
-            b.next_vote.map(|d| SimDate(d.day_number)),
+            crate::office::bill_title(&b),
+            p.next_stage_on,
             NeedTargetDto::Bill { id: b.id },
             None,
         );
@@ -714,7 +730,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
         let Some(def) = content.arc(&run.template) else {
             continue;
         };
-        let Some(clock) = run.clock.filter(|c| *c <= until) else {
+        let Some(ends) = run.clock.filter(|c| clock.left_on(*c) == 0) else {
             continue;
         };
         if crate::arcs::arc_level(engine, run, def) < Level::Known {
@@ -727,7 +743,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
             NeedKind::Beat,
             run.id.0,
             label,
-            Some(clock),
+            Some(ends),
             NeedTargetDto::Beat {
                 arc: run.id.0,
                 stage: o.beat.stage.clone(),
@@ -932,12 +948,19 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
     let content = engine.content();
     let pl = st.player.as_ref()?;
     let today = st.calendar.date;
+    let clock = TurnClock::of(engine);
     let mut out: Vec<(u32, NextKind, u32, NextUpView)> = Vec::new();
     let mut push =
         |kind: NextKind, line: NowLine, id: u32, on: SimDate, title: Option<TextView>| {
             if on < today {
                 return;
             }
+            // An ask's due date passes; the rest fall on their day.
+            let (date, left) = if kind == NextKind::Ask {
+                clock.after(on)
+            } else {
+                clock.on(on)
+            };
             out.push((
                 on.0,
                 kind,
@@ -947,8 +970,8 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
                     key: line.key().into(),
                     args: BTreeMap::new(),
                     title,
-                    date: DateView::of(on),
-                    days_left: today.days_until(on),
+                    date,
+                    days_left: left,
                     ask: (kind == NextKind::Ask).then_some(id),
                     arc: (kind == NextKind::Arc).then_some(id),
                     bill: (kind == NextKind::Vote).then_some(id),
@@ -970,24 +993,21 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
         if !(b.sponsor_is_player || b.my_vote.is_some()) {
             continue;
         }
-        if let Some(d) = b.next_vote {
+        if let Some(d) = p.next_stage_on {
             push(
                 NextKind::Vote,
                 NowLine::NextVote,
                 b.id,
-                SimDate(d.day_number),
-                Some(TextView::new(b.name_key)),
+                d,
+                Some(crate::office::bill_title(&b)),
             );
         }
     }
     // An accepted ask's due date (one with something to do that falls due
     // within the turn is a need already).
-    let until = today.add_days(engine.turn_days());
-    for a in st
-        .asks
-        .open()
-        .filter(|a| a.accepted() && !(a.due <= until && a.current().is_some_and(|n| !n.watch())))
-    {
+    for a in st.asks.open().filter(|a| {
+        a.accepted() && !(clock.left_after(a.due) == 0 && a.current().is_some_and(|n| !n.watch()))
+    }) {
         let v = crate::asks::ask_view(engine, a);
         push(
             NextKind::Ask,
@@ -1116,10 +1136,9 @@ mod tests {
 
     #[test]
     fn the_clock_reads_by_days() {
-        let today = SimDate(100);
-        assert_eq!(clock_text(today, SimDate(100)).key, "now-clock-today");
-        assert_eq!(clock_text(today, SimDate(101)).key, "now-clock-tomorrow");
-        let t = clock_text(today, SimDate(109));
+        assert_eq!(clock_text(0).key, "now-clock-today");
+        assert_eq!(clock_text(1).key, "now-clock-tomorrow");
+        let t = clock_text(9);
         assert_eq!(t.key, "now-clock-days");
         assert_eq!(t.args.get("days").map(String::as_str), Some("9"));
     }
@@ -1128,7 +1147,10 @@ mod tests {
     /// reason a matter.
     #[test]
     fn reasons_are_ordered_and_one_a_matter() {
-        let today = SimDate(10);
+        let today = TurnClock {
+            today: SimDate(10),
+            next: SimDate(11),
+        };
         let due = Some(SimDate(30));
         let mut late = NowReasonView::new(NowKind::Ask, NowLine::AskOffer, today, due);
         late.ask = Some(1);

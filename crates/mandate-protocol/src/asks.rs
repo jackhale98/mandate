@@ -8,12 +8,12 @@
 //! electorate of a jurisdiction, named from the world, never from an office
 //! word.
 
+use crate::calendar::TurnClock;
 use crate::characters::{PersonRefView, person_ref};
 use crate::narrative::EffectLineView;
 use crate::places::{RouteView, location_view};
 use crate::views::DateView;
 use mandate_content::{EffectDef, Scope};
-use mandate_core::SimDate;
 use mandate_core::{CollectBTree, StableSort};
 use mandate_sim::Engine;
 use mandate_sim::asks::{Ask, AskId, AskStatus, Asker, History, Need};
@@ -536,14 +536,16 @@ fn progress_of(a: &Ask, n: &Need) -> Option<AskProgressView> {
     }
 }
 
-/// Whether an open ask waits on the player within `days` of `date`: an
-/// offer to answer, or an accepted ask or promise with something left to
-/// do (one kept by not acting needs nothing) due in that time.
-fn waits_within(a: &Ask, date: SimDate, days: u32) -> bool {
-    let until = date.add_days(days);
+/// Whether an open ask waits on the player this turn: an offer that lapses
+/// as the turn ends, or an accepted ask or promise with something left to
+/// do (one kept by not acting needs nothing) that falls due as it ends
+/// (`TurnClock::left_after`: the engine settles it once its day has passed).
+fn waits_this_turn(a: &Ask, clock: TurnClock) -> bool {
     match a.status {
-        AskStatus::Offered => a.respond_by <= until,
-        AskStatus::Accepted { .. } => a.due <= until && a.current().is_some_and(|n| !n.watch()),
+        AskStatus::Offered => clock.left_after(a.respond_by) == 0,
+        AskStatus::Accepted { .. } => {
+            clock.left_after(a.due) == 0 && a.current().is_some_and(|n| !n.watch())
+        }
         _ => false,
     }
 }
@@ -552,7 +554,7 @@ fn waits_within(a: &Ask, date: SimDate, days: u32) -> bool {
 pub fn ask_view(engine: &Engine, a: &Ask) -> AskView {
     let st = engine.state();
     let content = engine.content();
-    let date = st.calendar.date;
+    let clock = TurnClock::of(engine);
     let [title_key, detail_key, need_key, kept_key, broken_key] = template_keys(engine, a);
     let (keep, broken, decline) = template_effects(engine, a);
     let open = a.open();
@@ -639,11 +641,15 @@ pub fn ask_view(engine: &Engine, a: &Ask) -> AskView {
         public: a.public,
         big: a.big,
         opened: DateView::of(a.opened),
-        respond_by: a.offered().then(|| DateView::of(a.respond_by)),
-        due: DateView::of(a.due),
-        days_left: a.next_date().map_or(0, |d| date.days_until(d)),
+        respond_by: a.offered().then(|| clock.after(a.respond_by).0),
+        due: if open {
+            clock.after(a.due).0
+        } else {
+            DateView::of(a.due)
+        },
+        days_left: a.next_date().map_or(0, |d| clock.left_after(d)),
         resolved_on: resolved_on.map(DateView::of),
-        due_this_turn: waits_within(a, date, engine.turn_days()),
+        due_this_turn: waits_this_turn(a, clock),
         needs,
         progress: shown.and_then(|n| progress_of(a, n)),
         how: shown.and_then(|n| need_route(engine, a, n)),
@@ -696,10 +702,10 @@ pub fn recent_outcomes(engine: &Engine, days: u32, n: usize) -> Vec<AskView> {
 /// something to do that fall due within the turn.
 pub fn asks_due_soon(engine: &Engine) -> u32 {
     let st = engine.state();
-    let (date, days) = (st.calendar.date, engine.turn_days());
+    let clock = TurnClock::of(engine);
     st.asks
         .open()
-        .filter(|a| a.offered() || waits_within(a, date, days))
+        .filter(|a| a.offered() || waits_this_turn(a, clock))
         .count() as u32
 }
 

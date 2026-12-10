@@ -295,14 +295,11 @@ fn an_asker_matters_now_and_the_row_agrees_with_their_sheet() {
         .expect("the ask is the reason");
     assert_eq!(why.key, "now-ask-offer");
     assert_eq!(why.arc, flood_run(&e));
-    assert_eq!(
-        why.due.as_ref().map(|d| d.day_number),
-        Some(ask.respond_by.0)
-    );
-    assert_eq!(
-        why.days_left,
-        Some(st.calendar.date.days_until(ask.respond_by))
-    );
+    // Counted from the day the bar shows; "this turn" (0, on that day) when
+    // it lapses as the turn ends (playtest fixes 1).
+    let (due, left) = TurnClock::of(&e).after(ask.respond_by);
+    assert_eq!(why.due.as_ref(), Some(&due));
+    assert_eq!(why.days_left, Some(left));
     assert!(
         why.title.is_some(),
         "the opened row has the ask's own title"
@@ -374,7 +371,10 @@ fn needs_you_is_the_engines_list_soonest_first() {
                 .unwrap_or_else(|| panic!("seed {seed}: offer {}", a.id.0));
             assert_eq!(n.kind, NeedKind::AskOffer);
             assert_eq!(n.arc, a.arc.as_ref().map(|x| x.run.0));
-            assert_eq!(n.due.as_ref().map(|d| d.day_number), Some(a.respond_by.0));
+            assert_eq!(
+                n.due.as_ref(),
+                Some(&TurnClock::of(&e).after(a.respond_by).0)
+            );
         }
         for b in p.bills.iter().filter(|b| b.can_vote) {
             assert!(
@@ -396,12 +396,17 @@ fn needs_you_is_the_engines_list_soonest_first() {
             days.windows(2).all(|w| w[0] <= w[1]),
             "seed {seed}: {days:?}"
         );
+        // Counted from the day the bar shows, never dated before it: 0 is
+        // "this turn", on that day (playtest fixes 1).
+        let today = TurnClock::of(&e).today;
         for n in &p.needs_you {
             assert!(!n.title_key.is_empty());
-            assert_eq!(
-                n.days_left,
-                n.due.as_ref().map(|d| d.day_number - st.calendar.date.0)
-            );
+            if let (Some(due), Some(left)) = (n.due.as_ref(), n.days_left) {
+                assert!(due.day_number >= today.0, "seed {seed}: {n:?}");
+                assert_eq!(left, due.day_number - today.0, "seed {seed}: {n:?}");
+            } else {
+                assert_eq!(n.due.is_some(), n.days_left.is_some());
+            }
         }
         assert!(
             p.needs_you.iter().any(|n| n.arc == flood_run(&e)),
@@ -443,16 +448,31 @@ fn an_arcs_beat_needs_you_in_its_last_turn() {
     let n = beat_need(&e).expect("the last turn: a need");
     assert_eq!(n.kind, NeedKind::Beat);
     assert_eq!(n.arc, Some(id));
-    assert_eq!(n.days_left, Some(turn));
+    // The clock moves as this turn ends (on the next turn's first day):
+    // "this turn", 0 days (playtest fixes 1).
+    assert_eq!(n.days_left, Some(0));
     assert!(
         n.title_key.starts_with("visit-arc-"),
         "the beat's button: {}",
         n.title_key
     );
     let clock = row(&e).clock.unwrap();
-    assert_eq!(clock.days_left, turn);
+    assert_eq!(clock.days_left, 0);
+    assert_eq!(clock.text.key, "now-clock-today");
+    assert_eq!(clock.due, DateView::of(TurnClock::of(&e).today));
+    // A day later it is the next turn's: counted from the day the bar shows.
+    e.setup(|st| {
+        let today = st.calendar.date;
+        st.arcs.run_mut(mandate_sim::arcs::ArcId(id)).unwrap().clock =
+            Some(today.add_days(turn + 1));
+    });
+    let clock = row(&e).clock.unwrap();
+    let today = TurnClock::of(&e).today;
+    assert_eq!(
+        clock.days_left,
+        today.days_until(e.state().calendar.date.add_days(turn + 1))
+    );
     assert_eq!(clock.text.key, "now-clock-days");
-    assert_eq!(clock.text.args.get("days"), Some(&turn.to_string()));
 }
 
 #[test]
@@ -486,8 +506,9 @@ fn arcs_under_way_and_what_comes_next() {
     // What comes next is dated, ahead, and the soonest of its kind.
     let next = p.next_up.expect("a running arc has a clock ahead");
     assert!(next.key.starts_with("now-next-"));
-    assert!(next.date.day_number >= st.calendar.date.0);
-    assert_eq!(next.days_left, next.date.day_number - st.calendar.date.0);
+    let today = TurnClock::of(&e).today;
+    assert!(next.date.day_number >= today.0);
+    assert_eq!(next.days_left, next.date.day_number - today.0);
     let soonest_clock = clocks.iter().min().copied().unwrap();
     assert!(next.date.day_number <= soonest_clock);
 }

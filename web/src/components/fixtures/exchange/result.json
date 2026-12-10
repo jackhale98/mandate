@@ -191,7 +191,7 @@
     "month": 10,
     "day": 24
   },
-  "days_left": 16,
+  "days_left": 10,
   "other": {
     "id": 1787,
     "ambient_slot": null,
@@ -476,7 +476,7 @@
           "args": {
             "chamber_key": "talk-body-council",
             "constituency_key": "ask-constituency",
-            "days": "1486",
+            "days": "1480",
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -503,7 +503,7 @@
           "args": {
             "chamber_key": "talk-body-council",
             "constituency_key": "ask-constituency",
-            "days": "206",
+            "days": "200",
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",

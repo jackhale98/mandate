@@ -58,52 +58,13 @@
         {
           "arc": 0,
           "args": {},
-          "ask": 2,
-          "bill": null,
-          "days_left": 9,
-          "decision": null,
-          "due": {
-            "day": 21,
-            "day_number": 737351,
-            "month": 2,
-            "year": 2020
-          },
-          "key": "now-ask-talk",
-          "kind": "ask",
-          "title": {
-            "args": {
-              "asker": "Sana Vargawell",
-              "asker_hood": "Orchardfield",
-              "asker_occupation": "shopkeeper",
-              "asker_role_key": "occupation-shopkeeper",
-              "chamber_key": "talk-body-council",
-              "crisis_key": "ask-crisis-disaster_recovery",
-              "days": "9",
-              "history": "none",
-              "nation_chamber_key": "talk-body-house",
-              "nation_office_key": "talk-office-president",
-              "office_key": "talk-office-mayor",
-              "official": "Nadia Gallowaywood",
-              "official_role_key": "role-mayor",
-              "player": "Selma Rookley",
-              "region": "Loreshire",
-              "region_chamber_key": "talk-body-regional-assembly",
-              "region_office_key": "talk-office-governor",
-              "town": "Halobridge"
-            },
-            "key": "ask-flood-shelter"
-          }
-        },
-        {
-          "arc": 0,
-          "args": {},
           "ask": null,
           "bill": null,
-          "days_left": 10,
+          "days_left": 0,
           "decision": 0,
           "due": {
-            "day": 22,
-            "day_number": 737352,
+            "day": 16,
+            "day_number": 737346,
             "month": 2,
             "year": 2020
           },
@@ -128,6 +89,45 @@
               "town": "Halobridge"
             },
             "key": "dilemma-flood-money"
+          }
+        },
+        {
+          "arc": 0,
+          "args": {},
+          "ask": 2,
+          "bill": null,
+          "days_left": 0,
+          "decision": null,
+          "due": {
+            "day": 16,
+            "day_number": 737346,
+            "month": 2,
+            "year": 2020
+          },
+          "key": "now-ask-talk",
+          "kind": "ask",
+          "title": {
+            "args": {
+              "asker": "Sana Vargawell",
+              "asker_hood": "Orchardfield",
+              "asker_occupation": "shopkeeper",
+              "asker_role_key": "occupation-shopkeeper",
+              "chamber_key": "talk-body-council",
+              "crisis_key": "ask-crisis-disaster_recovery",
+              "days": "0",
+              "history": "none",
+              "nation_chamber_key": "talk-body-house",
+              "nation_office_key": "talk-office-president",
+              "office_key": "talk-office-mayor",
+              "official": "Nadia Gallowaywood",
+              "official_role_key": "role-mayor",
+              "player": "Selma Rookley",
+              "region": "Loreshire",
+              "region_chamber_key": "talk-body-regional-assembly",
+              "region_office_key": "talk-office-governor",
+              "town": "Halobridge"
+            },
+            "key": "ask-flood-shelter"
           }
         }
       ],
@@ -184,52 +184,13 @@
         {
           "arc": 0,
           "args": {},
-          "ask": 2,
-          "bill": null,
-          "days_left": 9,
-          "decision": null,
-          "due": {
-            "day": 21,
-            "day_number": 737351,
-            "month": 2,
-            "year": 2020
-          },
-          "key": "now-ask-offer",
-          "kind": "ask",
-          "title": {
-            "args": {
-              "asker": "Sana Vargawell",
-              "asker_hood": "Orchardfield",
-              "asker_occupation": "shopkeeper",
-              "asker_role_key": "occupation-shopkeeper",
-              "chamber_key": "talk-body-council",
-              "crisis_key": "ask-crisis-disaster_recovery",
-              "days": "9",
-              "history": "none",
-              "nation_chamber_key": "talk-body-house",
-              "nation_office_key": "talk-office-president",
-              "office_key": "talk-office-mayor",
-              "official": "Nadia Gallowaywood",
-              "official_role_key": "role-mayor",
-              "player": "Selma Rookley",
-              "region": "Loreshire",
-              "region_chamber_key": "talk-body-regional-assembly",
-              "region_office_key": "talk-office-governor",
-              "town": "Halobridge"
-            },
-            "key": "ask-flood-shelter"
-          }
-        },
-        {
-          "arc": 0,
-          "args": {},
           "ask": null,
           "bill": null,
-          "days_left": 10,
+          "days_left": 0,
           "decision": 0,
           "due": {
-            "day": 22,
-            "day_number": 737352,
+            "day": 16,
+            "day_number": 737346,
             "month": 2,
             "year": 2020
           },
@@ -254,6 +215,45 @@
               "town": "Halobridge"
             },
             "key": "dilemma-flood-money"
+          }
+        },
+        {
+          "arc": 0,
+          "args": {},
+          "ask": 2,
+          "bill": null,
+          "days_left": 0,
+          "decision": null,
+          "due": {
+            "day": 16,
+            "day_number": 737346,
+            "month": 2,
+            "year": 2020
+          },
+          "key": "now-ask-offer",
+          "kind": "ask",
+          "title": {
+            "args": {
+              "asker": "Sana Vargawell",
+              "asker_hood": "Orchardfield",
+              "asker_occupation": "shopkeeper",
+              "asker_role_key": "occupation-shopkeeper",
+              "chamber_key": "talk-body-council",
+              "crisis_key": "ask-crisis-disaster_recovery",
+              "days": "0",
+              "history": "none",
+              "nation_chamber_key": "talk-body-house",
+              "nation_office_key": "talk-office-president",
+              "office_key": "talk-office-mayor",
+              "official": "Nadia Gallowaywood",
+              "official_role_key": "role-mayor",
+              "player": "Selma Rookley",
+              "region": "Loreshire",
+              "region_chamber_key": "talk-body-regional-assembly",
+              "region_office_key": "talk-office-governor",
+              "town": "Halobridge"
+            },
+            "key": "ask-flood-shelter"
           }
         }
       ],

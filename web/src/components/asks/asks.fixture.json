@@ -15,7 +15,7 @@
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
-        "days": "7",
+        "days": "4",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -63,9 +63,9 @@
         "month": 10,
         "day": 10
       },
-      "days_left": 7,
+      "days_left": 4,
       "resolved_on": null,
-      "due_this_turn": true,
+      "due_this_turn": false,
       "needs": [
         {
           "kind": "casework",
@@ -159,7 +159,7 @@
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
-        "days": "25",
+        "days": "22",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -202,7 +202,7 @@
         "month": 10,
         "day": 5
       },
-      "days_left": 25,
+      "days_left": 22,
       "resolved_on": null,
       "due_this_turn": false,
       "needs": [
@@ -291,7 +291,7 @@
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-fiscal_hole",
-        "days": "20",
+        "days": "17",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -599,7 +599,7 @@
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
-          "days": "7",
+          "days": "4",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -647,9 +647,9 @@
           "month": 10,
           "day": 10
         },
-        "days_left": 7,
+        "days_left": 4,
         "resolved_on": null,
-        "due_this_turn": true,
+        "due_this_turn": false,
         "needs": [
           {
             "kind": "casework",
@@ -743,7 +743,7 @@
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
-          "days": "25",
+          "days": "22",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -786,7 +786,7 @@
           "month": 10,
           "day": 5
         },
-        "days_left": 25,
+        "days_left": 22,
         "resolved_on": null,
         "due_this_turn": false,
         "needs": [
@@ -875,7 +875,7 @@
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-fiscal_hole",
-          "days": "20",
+          "days": "17",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",

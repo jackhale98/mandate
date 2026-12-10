@@ -16,6 +16,7 @@ import { formatDate } from "../i18n/format";
 import { placeIcon, placeName } from "../places/labels";
 import { useGame } from "../state/gameStore";
 import { capital } from "./DecisionSheet";
+import { billName } from "./BillCard";
 import { personName } from "./Knowing";
 import { useSheetClose } from "./useSheetClose";
 import { WhyButton } from "./why/WhyButton";
@@ -92,7 +93,7 @@ function Beat({ b, arc }: { b: ArcBeatView; arc: number }) {
       disabled={!act || busy}
       end={
         <>
-          {!act && b.days_left !== null && b.due && <When top={tr.t("ui-days-left", { n: b.days_left })} under={shortDate(tr, b.due)} />}
+          {!act && b.days_left !== null && b.due && <When top={tr.t("ui-days-left", { n: b.days_left })} under={b.days_left === 0 ? null : shortDate(tr, b.due)} />}
           {act && (
             <button type="button" className={b.kind === "decision" ? "btn btn-sm btn-primary rw-go" : "btn btn-sm rw-go"} tabIndex={-1} disabled={busy || (!b.available && b.kind !== "exchange")} aria-label={`${act.text}: ${label}`} onClick={act.run} data-testid={`arc-beat-act-${b.beat}`}>
               {act.text}
@@ -162,7 +163,7 @@ export function moveTarget(tr: ReturnType<typeof useGame.getState>["tr"], n: Arc
   const t = n.target;
   if (!t) return null;
   if (t.kind === "player") return tr.t("ui-arc-next-at-you");
-  const name = t.kind === "bill" ? (t.name_key ? tr.t(t.name_key) : "") : personName(tr, t.name);
+  const name = t.kind === "bill" ? (t.name_key ? billName(tr, { name_key: t.name_key, name_args: t.name_args }) : "") : personName(tr, t.name);
   return name ? tr.t("ui-arc-next-at", { name }) : null;
 }
 

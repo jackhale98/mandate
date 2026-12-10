@@ -146,6 +146,11 @@ pub const ALL: &[Requirement] = &[
         holds: proposal_with_budget_room_at_the_desk,
     },
     Requirement {
+        name: "family_bill_with_slots",
+        needs: "a small world with local knowledge where, within four turns, the player at the town hall may draft a family proposal whose name takes arguments (\"Clean air at { $plant }\")",
+        holds: family_bill_with_slots,
+    },
+    Requirement {
         name: "worries_noted_at_a_place",
         needs: "a medium world where the first person the place panel lists to talk to (the chamber's, else the first diner's) answers topic.worries with something learned",
         holds: worries_noted_at_a_place,
@@ -1621,6 +1626,41 @@ fn proposal_at_the_desk_and_the_mine(seed: u64) -> bool {
         return false;
     }
     mandate_protocol::place_panel_view(&e, mine).is_some_and(|v| !v.proposals_here.is_empty())
+}
+
+/// The unrendered-text guard's world (`mandate-wasm/tests/unrendered_text.rs`):
+/// a family proposal the player may draft at the town hall within four
+/// turns, whose name takes arguments.
+fn family_bill_with_slots(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    let ph = mandate_content::validate::fluent_placeholders(&e.content().locale_text("en"));
+    for turn in 0..4 {
+        if turn > 0 && !end_turn(&mut e) {
+            return false;
+        }
+        let Some(hall) = first_listed(&e, "town_hall") else {
+            return false;
+        };
+        if e.apply(Command::Player(PlayerCommand::MoveTo {
+            location: hall.to_sim(),
+        }))
+        .is_err()
+        {
+            return false;
+        }
+        let found = mandate_protocol::office_view(&e).is_some_and(|o| {
+            o.proposals
+                .iter()
+                .any(|p| p.can_draft && ph.get(&p.name_key).is_some_and(|v| !v.is_empty()))
+        });
+        if found {
+            return true;
+        }
+    }
+    false
 }
 
 /// As `fiscal.spec.ts` plays it: six turns in, at the town hall, a desk

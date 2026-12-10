@@ -4,6 +4,11 @@ import type { ImpactView } from "./ImpactView";
 
 export type DecisionOptionView = { id: string, label_key: string, default: boolean, costs: Array<EffectLineView>, gains: Array<EffectLineView>, 
 /**
+ * What cuts both ways (a vote that wins some and loses others): shown
+ * once, under its own heading, never under both gains and costs.
+ */
+mixed: Array<EffectLineView>, 
+/**
  * Why it cannot be chosen now (Fluent key), if it cannot.
  */
 unavailable_key: string | null, 

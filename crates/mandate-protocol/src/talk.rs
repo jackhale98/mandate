@@ -609,6 +609,17 @@ fn choices(engine: &Engine, kinds: &[AboutKind]) -> Vec<AboutChoiceView> {
             AboutKind::Proposal => {}
         }
     }
+    // A family bill is named by its proposal, with its slots' names.
+    for c in &mut out {
+        if let AboutRefDto::Bill { policy } = c.about
+            && let Some(p) = st.policy.instances.get(policy as usize)
+        {
+            let args = crate::office::bill_name_args(engine, p);
+            if !args.is_empty() {
+                c.label_args = Some(args);
+            }
+        }
+    }
     // The centre is named as the town centre.
     for c in &mut out {
         if let AboutRefDto::Hood { hood } = c.about
@@ -858,7 +869,17 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
                 available: reason.is_none(),
                 unavailable_key: reason.map(String::from),
                 asked_this_week: false,
-                name_args: Some(c.args.iter().cloned().collect()),
+                // A family bill's slots come with its key ("Argue { $bill }"
+                // whose name is "Clean air at { $plant }").
+                name_args: Some({
+                    let mut a: BTreeMap<String, String> = c.args.iter().cloned().collect();
+                    if let Some(p) = c.bill.and_then(|b| st.policy.instances.get(b as usize)) {
+                        for (k, v) in crate::office::bill_name_args(engine, p) {
+                            a.entry(k).or_insert(v);
+                        }
+                    }
+                    a
+                }),
                 say_key: Some(c.say_key.clone()),
                 costs: (!c.costs.is_empty()).then(|| {
                     c.costs
@@ -1072,6 +1093,12 @@ fn exchange_view_of(engine: &Engine, e: &Exchange) -> Option<ExchangeView> {
         topic_key,
         about_label_args: match &e.about {
             Some(AboutRef::Hood { hood }) => hood_centre_label(st, *hood).map(|(_, a)| a),
+            Some(AboutRef::Bill { policy }) => st
+                .policy
+                .instances
+                .get(policy.index())
+                .map(|p| crate::office::bill_name_args(engine, p))
+                .filter(|a| !a.is_empty()),
             Some(AboutRef::Person { .. }) => namesake.map(|(_, a)| a),
             _ => None,
         },

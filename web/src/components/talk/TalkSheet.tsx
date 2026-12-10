@@ -124,12 +124,12 @@ export function onBillChoice(t: TopicView): boolean {
 /** A choice's costs as one line (the engine's keys), or null. */
 const costLine = (tr: { event(key: string, args: Record<string, string>): string }, t: TopicView) => (t.costs && t.costs.length > 0 ? t.costs.map((c) => tr.event(c.key, c.args)).join(" · ") : null);
 
-/** The bills the engine offers arguments on, in its order, with the Fluent key of each one's name. */
-export function lobbyBills(topics: readonly TopicView[]): { bill: number; nameKey: string }[] {
-  const out: { bill: number; nameKey: string }[] = [];
+/** The bills the engine offers arguments on, in its order, with the Fluent key of each one's name and its arguments (a family bill's slots). */
+export function lobbyBills(topics: readonly TopicView[]): { bill: number; nameKey: string; args: Record<string, string> }[] {
+  const out: { bill: number; nameKey: string; args: Record<string, string> }[] = [];
   for (const t of topics) {
     if (t.bill === undefined || out.some((b) => b.bill === t.bill)) continue;
-    out.push({ bill: t.bill, nameKey: t.name_args?.bill_key ?? "" });
+    out.push({ bill: t.bill, nameKey: t.name_args?.bill_key ?? "", args: t.name_args ?? {} });
   }
   return out;
 }
@@ -516,11 +516,11 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
 
   const bills = lobbyBills(v.topics);
   const topicItems = () => [
-    ...bills.map(({ bill, nameKey }) => {
+    ...bills.map(({ bill, nameKey, args: nameArgs }) => {
       const args = v.topics.filter((t) => t.bill === bill);
       const available = args.some((t) => t.available);
       return choice(`bill-${bill}`, {
-        label: tr.t("ui-dlg-lobby-bill", { bill: tr.t(nameKey) }),
+        label: tr.t("ui-dlg-lobby-bill", { bill: tr.event(nameKey, nameArgs) }),
         disabled: !available,
         why: available ? null : (args[0]?.unavailable_key ?? null),
         opens: true,
@@ -606,7 +606,8 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
   /** The arguments on one bill (lobbying): each with its chance and what it costs, before it is made. */
   const billStep = (bill: number) => {
     const args = v.topics.filter((t) => t.bill === bill);
-    const nameKey = lobbyBills(v.topics).find((b) => b.bill === bill)?.nameKey ?? "";
+    const named = lobbyBills(v.topics).find((b) => b.bill === bill);
+    const nameKey = named?.nameKey ?? "";
     return (
       <>
         <div className="dlg-step-head">
@@ -615,7 +616,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
             {tr.t("ui-dlg-back")}
           </button>
           <h3 className="dlg-step-title" id="dlg-step-title">
-            {tr.t("ui-dlg-lobby-bill", { bill: tr.t(nameKey) })}
+            {tr.t("ui-dlg-lobby-bill", { bill: tr.event(nameKey, named?.args ?? {}) })}
           </h3>
         </div>
         <p className="dlg-hint">{tr.t("ui-dlg-lobby-hint")}</p>

@@ -3,8 +3,8 @@ import type { MemberView } from "../engine/protocol/MemberView";
 import type { BillView } from "../engine/protocol/BillView";
 import type { VoteDto } from "../engine/protocol/VoteDto";
 import { useGame } from "../state/gameStore";
-import { formatDate } from "../i18n/format";
-import { ImpactLines } from "./BillCard";
+import { formatDate, formatExpected } from "../i18n/format";
+import { ImpactLines, billName } from "./BillCard";
 import { personName } from "./Knowing";
 import { legislature, signerText } from "./posts";
 import { useTalkFocus } from "./talk/focus";
@@ -58,8 +58,7 @@ export function DecidedLately() {
   const rows = (o.decided ?? []).flatMap((d) => {
     const b = o.bills.find((x) => x.id === d.bill);
     if (!b) return [];
-    const name = b.family ? tr.event(b.name_key, b.family.args) : tr.t(b.name_key);
-    return [{ d, name: name.charAt(0).toUpperCase() + name.slice(1) }];
+    return [{ d, name: billName(tr, b) }];
   });
   return (
     <section className="card" data-testid="decided-lately">
@@ -178,19 +177,19 @@ export function ChamberWhip() {
                 <select className="input" value={bill.id} onChange={(e) => setSel(Number(e.target.value))}>
                   {pending.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {tr.t(b.name_key)}
+                      {billName(tr, b)}
                     </option>
                   ))}
                 </select>
               </label>
             )}
-            <h3 className="bill-title">{tr.t(bill.name_key)}</h3>
+            <h3 className="bill-title">{billName(tr, bill)}</h3>
             <ImpactLines impact={bill.impact} bill={bill.id} />
             {bill.next_vote && bill.next_stage_key && (
               <p className="small">{tr.t("ui-next-vote", { stage: tr.t(bill.next_stage_key), date: formatDate(tr, bill.next_vote) })}</p>
             )}
             <p className="small">
-              <strong>{bill.whip_exact ? tr.t("ui-whip", { yes: bill.expected_yes.toFixed(1), seats: bill.seats, needed: bill.needed }) : tr.t("ui-whip-about", { yes: bill.expected_yes, seats: bill.seats, needed: bill.needed })}</strong>
+              <strong>{bill.whip_exact ? tr.t("ui-whip", { yes: formatExpected(bill.expected_yes), seats: bill.seats, needed: bill.needed }) : tr.t("ui-whip-about", { yes: bill.expected_yes, seats: bill.seats, needed: bill.needed })}</strong>
               {bill.signer && <span data-testid="signer-lean"> · {signerText(tr, bill.signer)}</span>}
             </p>
             <YourVote bill={bill} />

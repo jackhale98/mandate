@@ -255,6 +255,30 @@ pub(crate) fn post_key(engine: &Engine, post: Post) -> String {
         .unwrap_or_default()
 }
 
+/// A post's holder by its role word (`role-<member_key>`,
+/// `role-<office id>`): "Councillor", "Mayor".
+pub(crate) fn post_role_key(engine: &Engine, post: Post) -> String {
+    engine
+        .content()
+        .constitutions
+        .get(&engine.state().meta.constitution)
+        .and_then(|c| post.def(c))
+        .map(|d| format!("role-{}", d.word()))
+        .unwrap_or_default()
+}
+
+/// A bill or law named in a line (`$policy`): its name's key and, for a
+/// family bill, the slots its name takes ("Living wage deal with
+/// { $union }"), as the record has them.
+fn policy_args(engine: &Engine, policy: u32, args: &mut BTreeMap<String, String>) {
+    args.insert("policy_key".into(), policy_key(engine, policy));
+    if let Some(p) = engine.state().policy.instances.get(policy as usize) {
+        for (k, v) in crate::proposals::family_record_args(engine, p) {
+            args.entry(k).or_insert(v);
+        }
+    }
+}
+
 fn policy_key(engine: &Engine, policy: u32) -> String {
     let st = engine.state();
     st.policy
@@ -368,7 +392,7 @@ fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLin
             }
         }
         SummaryItem::LawEnacted { policy, mine } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             if *mine {
                 "skip-item-law-mine"
             } else {
@@ -376,7 +400,7 @@ fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLin
             }
         }
         SummaryItem::BillFailed { policy } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             "skip-item-bill-failed"
         }
         SummaryItem::Answered {
@@ -414,12 +438,12 @@ fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLin
             "skip-item-plant-closure"
         }
         SummaryItem::Voted { policy, vote } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             args.insert("vote".into(), vote.clone());
             "skip-item-voted"
         }
         SummaryItem::LawEnded { policy, reason } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             if reason == "repealed" {
                 "skip-item-law-repealed"
             } else {
@@ -427,7 +451,7 @@ fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLin
             }
         }
         SummaryItem::BillWithdrawn { policy } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             "skip-item-bill-withdrawn"
         }
         SummaryItem::AskOffered { ask, template } => {
@@ -742,10 +766,12 @@ pub(crate) fn entry_line(
     let key = match k {
         LegacyKind::PostTaken { post } => {
             args.insert("post_key".into(), post_key(engine, *post));
+            args.insert("role_key".into(), post_role_key(engine, *post));
             "legacy-post_taken"
         }
         LegacyKind::PostLeft { post } => {
             args.insert("post_key".into(), post_key(engine, *post));
+            args.insert("role_key".into(), post_role_key(engine, *post));
             "legacy-post_left"
         }
         LegacyKind::Election { post, won, share } => {
@@ -758,11 +784,11 @@ pub(crate) fn entry_line(
             }
         }
         LegacyKind::LawPassed { policy, .. } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             "legacy-law_passed"
         }
         LegacyKind::BillFailed { policy, .. } => {
-            args.insert("policy_key".into(), policy_key(engine, *policy));
+            policy_args(engine, *policy, &mut args);
             "legacy-bill_failed"
         }
         LegacyKind::Decision {

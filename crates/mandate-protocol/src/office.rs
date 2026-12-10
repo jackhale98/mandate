@@ -317,6 +317,11 @@ pub struct BillView {
     pub id: u32,
     pub template: String,
     pub name_key: String,
+    /// The name's arguments: a bill drafted from a family proposal is
+    /// named by it ("Clean air at { $plant }"), with its slots' names as the
+    /// player knows them (`family.args`); empty for a standard bill. Every
+    /// line that names the bill renders `name_key` with these.
+    pub name_args: std::collections::BTreeMap<String, String>,
     /// `draft` | `under_consideration` | `enacted` | `in_effect` | `ended`
     pub status: String,
     /// `defeated` | `vetoed` | `withdrawn` | `repealed` | `expired`
@@ -940,8 +945,27 @@ fn whip_reasons(
     out
 }
 
+/// A bill's name's arguments as the player sees them: a family bill's
+/// slots, as its bill view gives them (`BillView.name_args`); empty for a
+/// standard bill.
+pub(crate) fn bill_name_args(
+    engine: &Engine,
+    p: &PolicyInstance,
+) -> std::collections::BTreeMap<String, String> {
+    crate::proposals::bill_family(engine, p)
+        .map(|f| f.args)
+        .unwrap_or_default()
+}
+
+/// A bill's name as a line: its key with its arguments (a family bill's
+/// slots), so it never renders a raw `{ $plant }`.
+pub(crate) fn bill_title(b: &BillView) -> crate::pocket::TextView {
+    crate::pocket::TextView::of(b.name_key.clone(), b.name_args.clone())
+}
+
 pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView> {
     let st = engine.state();
+    let family = crate::proposals::bill_family(engine, p);
     let content = engine.content();
     let gate = Gate::of(engine);
     let town = MunicipalityId(p.jurisdiction);
@@ -1163,7 +1187,8 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         ward_certainty: ward_certainty.into(),
         ward_support,
         owe_sponsor,
-        family: crate::proposals::bill_family(engine, p),
+        name_args: family.as_ref().map(|f| f.args.clone()).unwrap_or_default(),
+        family,
         broker_pull: broker
             .filter(|b| {
                 pending
@@ -1211,7 +1236,11 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         sponsor_name: sponsor
             .map(|s| gate.name(s.character, full_name(s)))
             .unwrap_or_default(),
-        next_vote: p.next_stage_on.map(DateView::of),
+        // The vote is held as its turn ends: on the day played when it falls
+        // in this turn (DEC-114: the sitting is on the day played).
+        next_vote: p
+            .next_stage_on
+            .map(|d| crate::calendar::TurnClock::of(engine).on(d).0),
         next_stage_key,
         est_annual_cost: mandate_sim::actions::estimate_cost(st, content, p),
         funded_pct: st.finance.funded_share(p.id.0) * 100.0,

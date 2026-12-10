@@ -476,8 +476,26 @@ fn stepping_away_mid_race_and_mid_scene() {
 /// file has no rating of it yet.
 #[test]
 fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
-    // No race is open as a new world begins: nothing is left to do.
+    // No race is open as a new world begins: only the opening is left to
+    // rate (playtest fixes 1), and once it is, nothing.
     let mut fresh = new_game(SEED);
+    assert!(mandate_sim::career::races_open(fresh.engine().unwrap().state()).is_empty());
+    let mut steps = 0;
+    while let ResponseBody::IdleWork(w) =
+        send(&mut fresh, 2, RequestBody::Query(QueryDto::IdleWork))
+    {
+        steps += 1;
+        assert!(steps < 100, "idle work never ends");
+        if !w.more {
+            break;
+        }
+    }
+    assert!(log_of(&fresh)["opening_rating"].is_object());
+    assert!(
+        log_of(&fresh)["ratings"]
+            .as_array()
+            .is_none_or(|r| r.is_empty())
+    );
     match send(&mut fresh, 2, RequestBody::Query(QueryDto::IdleWork)) {
         ResponseBody::IdleWork(w) => assert!(!w.more),
         b => panic!("{b:?}"),
@@ -603,4 +621,33 @@ fn a_crisis_told_by_an_arc_is_named_beside_its_ending_on_the_card() {
     b.import_save(&save_of(&s)).unwrap();
     assert_eq!(card(&mut b).as_ref(), Some(&c));
     fixture("crisis_ending", &c);
+}
+
+/// Playtest fixes 1, bug 4: the opening is rated in the idle moments after
+/// the start (on a copy of the world as play began), so the card is ready
+/// when the act ends rather than "Measuring how your career began…" while
+/// the world is rebuilt; the rating is the one the run file rebuilds.
+#[test]
+fn the_opening_is_rated_while_the_player_plays() {
+    let mut a = new_game(SEED);
+    let before = save_of(&a);
+    let mut steps = 0;
+    while let ResponseBody::IdleWork(w) = send(&mut a, 12, RequestBody::Query(QueryDto::IdleWork)) {
+        steps += 1;
+        assert!(steps < 100, "idle work never ends");
+        if !w.more {
+            break;
+        }
+    }
+    assert!(steps > 1, "one play a message");
+    // Rated before the card is asked for, and kept in the run file.
+    assert!(log_of(&a)["opening_rating"].is_object());
+    command(&mut a, CommandDto::StepAway);
+    let c = card(&mut a).expect("a card once the act is over");
+    assert!(c.opening.rating.is_some());
+    // The same as rebuilt from the file made before it was rated.
+    let mut b = Session::new().unwrap();
+    b.import_save(&before).unwrap();
+    command(&mut b, CommandDto::StepAway);
+    assert_eq!(card(&mut b).map(|x| x.opening), Some(c.opening));
 }

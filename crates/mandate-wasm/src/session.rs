@@ -44,6 +44,28 @@ pub struct Session {
     /// (`QueryDto::IdleWork`), one play a message, or all at once before
     /// the next command is applied, so the input is the same either way.
     start_ratings: Option<StartRatings>,
+    /// The opening's rating for the career card, made on a copy of the
+    /// world as play began in idle moments after the start ratings
+    /// (playtest fixes 1, bug 4: made only at the card, it rebuilt the
+    /// world and played the race out while the card said "Measuring how
+    /// your career began…" for longer than anyone waits).
+    opening_work: Option<OpeningWork>,
+}
+
+/// The opening's race, rated on the world as play began, one play a
+/// message.
+struct OpeningWork {
+    /// The world as play began (what `start_game` rebuilds from the run
+    /// file), kept until the rating is made.
+    start: Box<mandate_sim::state::State>,
+    /// Under way, once begun.
+    rater: Option<RaceRater>,
+}
+
+/// How far a rating is played (0 to 1).
+fn played(r: &RaceRater) -> f64 {
+    let (done, of) = r.progress();
+    done as f64 / of.max(1) as f64
 }
 
 /// The races open as play began, rated off the start's path.
@@ -179,6 +201,7 @@ impl Session {
             unratable: Vec::new(),
             opening_unratable: false,
             start_ratings: None,
+            opening_work: None,
         }
     }
 
@@ -301,6 +324,7 @@ impl Session {
                     .engine
                     .as_mut()
                     .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?;
+                let named = command.clone();
                 let outcome = engine
                     .apply(command)
                     .map_err(|e| err(ErrorCode::InvalidCommand, e.to_string()))?;
@@ -326,6 +350,7 @@ impl Session {
                         if about_ask && let Some(id) = r.created {
                             outcome_args(engine, id, &mut r.args);
                         }
+                        command_bill_args(engine, &named, &mut r.args);
                         ActionResultView {
                             created: r.created,
                             outcome_key: r.outcome_key,
@@ -472,7 +497,7 @@ impl Session {
                     }
                 }
                 QueryDto::IdleWork => Ok(ResponseBody::IdleWork(IdleWorkView {
-                    more: self.idle_step(),
+                    more: self.idle_work(),
                 })),
                 QueryDto::CareerCard => self.career_card().map(ResponseBody::CareerCard),
                 QueryDto::WorldCode { code } => Ok(ResponseBody::WorldCode(world_code_view(
@@ -671,6 +696,7 @@ impl Session {
         self.log = Some(log);
         self.draft = None;
         self.queue_start_ratings();
+        self.queue_opening();
         Ok(ResponseBody::GameStarted(view))
     }
 
@@ -682,12 +708,79 @@ impl Session {
         self.engine = Some(engine);
         self.log = Some(log);
         self.queue_start_ratings();
+        self.queue_opening();
     }
 
     fn reset_ratings(&mut self) {
         self.unratable.clear();
         self.opening_unratable = false;
         self.start_ratings = None;
+        self.opening_work = None;
+    }
+
+    /// A new game: its opening is rated in idle moments, on a copy of the
+    /// world as play begins (a loaded save rebuilds it at the card).
+    fn queue_opening(&mut self) {
+        self.opening_work = None;
+        let (Some(engine), Some(log)) = (self.engine.as_ref(), self.log.as_ref()) else {
+            return;
+        };
+        if log.opening_rating.is_none() && log.new_game.is_some() {
+            self.opening_work = Some(OpeningWork {
+                start: Box::new(engine.state().clone()),
+                rater: None,
+            });
+        }
+    }
+
+    /// One play of the opening's rating; whether more is left.
+    fn opening_step(&mut self) -> bool {
+        let Some(mut work) = self.opening_work.take() else {
+            return false;
+        };
+        let content = self.content.clone();
+        let made = (|| -> Result<Option<RaceRating>, String> {
+            let OpeningWork { start, rater } = &mut work;
+            let r = match rater {
+                Some(r) => r,
+                None => rater.insert(RaceRater::begin(start, &content, None)?),
+            };
+            if !r.done() {
+                r.step(start, &content)?;
+            }
+            match rater.take() {
+                Some(r) if r.done() => r.finish(start, &content).map(Some),
+                r => {
+                    *rater = r;
+                    Ok(None)
+                }
+            }
+        })();
+        match made {
+            Ok(None) => {
+                self.opening_work = Some(work);
+                true
+            }
+            // Made: kept in the run file.
+            Ok(Some(r)) => {
+                if let Some(log) = self.log.as_mut() {
+                    log.opening_rating = Some(r);
+                }
+                false
+            }
+            Err(_) => {
+                self.opening_unratable = true;
+                false
+            }
+        }
+    }
+
+    /// Idle work: the start's races first, then the opening.
+    fn idle_work(&mut self) -> bool {
+        if self.start_ratings.is_some() {
+            return self.idle_step() || self.opening_work.is_some();
+        }
+        self.opening_step()
     }
 
     /// The races the player stands in as the game stands that the run log
@@ -799,16 +892,33 @@ impl Session {
     }
 
     /// The career card (`QueryDto::CareerCard`): `None` while the act runs.
-    /// The first time, the opening is rated on the world as play began,
-    /// rebuilt from the run file, and the rating kept in it.
+    /// The first time, the opening is rated on the world as play began (a
+    /// new game's copy, else rebuilt from the run file), and the rating
+    /// kept in it.
     fn career_card(&mut self) -> Result<Option<CareerCardView>, ProtocolError> {
         self.finish_start_ratings();
-        let engine = self
+        let over = self
             .engine
             .as_ref()
-            .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?;
-        if !engine.state().act.over() {
+            .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?
+            .state()
+            .act
+            .over();
+        if !over {
             return Ok(None);
+        }
+        // Begun in idle moments: the rest of its plays now, each a step of
+        // the card's progress.
+        while self.opening_work.is_some() {
+            let done = self
+                .opening_work
+                .as_ref()
+                .and_then(|w| w.rater.as_ref())
+                .map_or(0.0, played);
+            if let Some(f) = self.progress.as_mut() {
+                f("progress-card", done);
+            }
+            self.opening_step();
         }
         if let Some(log) = self.log.as_mut()
             && log.opening_rating.is_none()
@@ -826,9 +936,14 @@ impl Session {
                     })
                     .ok()
                     .and_then(|start| {
-                        let r = career::rate_race(start.state(), &start.content_arc(), None).ok();
-                        progress("progress-card", 1.0);
-                        r
+                        // Play by play, so the card's progress moves.
+                        let (st, content) = (start.state(), start.content_arc());
+                        let mut r = RaceRater::begin(st, &content, None).ok()?;
+                        while !r.done() {
+                            r.step(st, &content).ok()?;
+                            progress("progress-card", 0.6 + 0.4 * played(&r));
+                        }
+                        r.finish(st, &content).ok()
                     });
                     match rated {
                         Some(r) => log.opening_rating = Some(r),
@@ -839,6 +954,10 @@ impl Session {
             }
         }
         let log = self.log.as_ref();
+        let engine = self
+            .engine
+            .as_ref()
+            .ok_or_else(|| err(ErrorCode::NoGame, "no game is running"))?;
         let st = engine.state();
         let code = log.and_then(|l| l.new_game.as_ref()).map(|s| {
             s.world_code(&st.meta.constitution, &this_build(&self.content))

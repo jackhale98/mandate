@@ -5,8 +5,29 @@ import { useId, useState } from "react";
 
 export interface Delta {
   text: string;
-  /** true = good, false = bad, null = neutral */
+  /** The colour: true = good, false = bad, null = neutral. */
   good: boolean | null;
+  /** The arrow: which way the figure moved (true = up, false = down,
+   * null or absent = no arrow, a dot). Never the colour's job: a rise in
+   * unemployment is ▲ in the bad colour (playtest fixes 1, bug 6). */
+  up?: boolean | null;
+}
+
+/** The arrow of a delta: its direction, not whether it is good. */
+export function deltaArrow(d: Delta): string {
+  return d.up === true ? "▲" : d.up === false ? "▼" : "•";
+}
+
+/** A signed change, its arrow and its colour: `d` the change, `upIsGood`
+ * whether a rise is good (null: neither). */
+export function signedDelta(d: number, upIsGood: boolean | null, fmt: (v: number) => string): Delta {
+  const flat = Math.abs(d) < 1e-4;
+  const sign = flat ? "±" : d > 0 ? "+" : "−";
+  return {
+    text: `${sign}${fmt(Math.abs(d))}`,
+    good: upIsGood === null || flat ? null : d > 0 === upIsGood,
+    up: flat ? null : d > 0,
+  };
 }
 
 interface Props {
@@ -50,7 +71,7 @@ export function StatTile({ label, value, delta, trend, formatPoint, trendLabel }
       <span className="stat-value">{value}</span>
       {delta && (
         <span className={`stat-delta ${delta.good === null ? "" : delta.good ? "delta-good" : "delta-bad"}`}>
-          <span aria-hidden="true">{delta.good === null ? "•" : delta.good ? "▲" : "▼"}</span> {delta.text}
+          <span aria-hidden="true">{deltaArrow(delta)}</span> {delta.text}
         </span>
       )}
       {pts && (

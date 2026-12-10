@@ -129,7 +129,14 @@ fn the_pocket_lists_offers_then_accepted_asks_with_their_next_step() {
     let o = find(&p, offer);
     assert_eq!(o.status, "offered");
     assert!(o.respond_by.is_some() && o.odds.is_none());
-    assert_eq!(o.days_left, 7);
+    // Answered a week into a longer turn: it lapses as this turn ends, so it
+    // reads "this turn" (0), shown on the day the bar shows (playtest fixes 1).
+    assert!(e.turn_days() > 7);
+    assert_eq!(o.days_left, 0);
+    assert_eq!(
+        o.respond_by.as_ref().map(|d| d.day_number),
+        Some(mandate_sim::characters::calendar::play_day(e.state(), e.content()).0)
+    );
     assert_eq!(o.title_key, "ask-casework");
     assert!(o.args.contains_key("asker") && o.args.contains_key("asker_hood"));
     assert!(matches!(o.asker, AskerView::Person { .. }));

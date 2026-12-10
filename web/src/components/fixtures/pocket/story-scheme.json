@@ -329,9 +329,9 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 25,
-        "day_number": 737597,
-        "month": 10,
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
         "year": 2020
       },
       "default_option": "market_sorts_it",
@@ -383,6 +383,7 @@
           ],
           "id": "build_up",
           "label_key": "dilemma-shared-flats-build",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -424,6 +425,7 @@
           ],
           "id": "landlords_list",
           "label_key": "dilemma-shared-flats-list",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -450,6 +452,7 @@
           ],
           "id": "market_sorts_it",
           "label_key": "dilemma-shared-flats-market",
+          "mixed": [],
           "unavailable_key": null
         }
       ],
@@ -555,9 +558,9 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 26,
-        "day_number": 737506,
-        "month": 7,
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
         "year": 2020
       },
       "default_option": "abstain",
@@ -602,6 +605,7 @@
           ],
           "id": "back_member",
           "label_key": "dilemma-budget-row-member",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -643,6 +647,7 @@
           ],
           "id": "back_proposer",
           "label_key": "dilemma-budget-row-proposer",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -676,6 +681,7 @@
           ],
           "id": "abstain",
           "label_key": "dilemma-budget-row-abstain",
+          "mixed": [],
           "unavailable_key": null
         }
       ],
@@ -824,9 +830,9 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 21,
-        "day_number": 737471,
-        "month": 6,
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
         "year": 2020
       },
       "default_option": "wait",
@@ -871,6 +877,7 @@
           ],
           "id": "press",
           "label_key": "dilemma-budget-line-press",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -905,6 +912,7 @@
           ],
           "id": "fall_in",
           "label_key": "dilemma-budget-line-fall-in",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -930,6 +938,7 @@
           ],
           "id": "wait",
           "label_key": "dilemma-budget-line-wait",
+          "mixed": [],
           "unavailable_key": null
         }
       ],
@@ -1080,9 +1089,9 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 14,
-        "day_number": 737372,
-        "month": 3,
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
         "year": 2020
       },
       "default_option": "lapse",
@@ -1126,6 +1135,7 @@
           ],
           "id": "meet",
           "label_key": "dilemma-strike-offer-meet",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -1152,6 +1162,7 @@
           ],
           "id": "claim",
           "label_key": "dilemma-strike-offer-claim",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -1185,6 +1196,7 @@
           ],
           "id": "firm",
           "label_key": "dilemma-strike-offer-firm",
+          "mixed": [],
           "unavailable_key": null
         },
         {
@@ -1210,6 +1222,7 @@
           ],
           "id": "lapse",
           "label_key": "dilemma-strike-offer-lapse",
+          "mixed": [],
           "unavailable_key": null
         }
       ],
@@ -1259,6 +1272,7 @@
             "chamber_key": "talk-body-council",
             "hall": "Abbey Green",
             "hood": "Wharfvale",
+            "industry_key": "industry-quarrying",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
             "nation_chamber_key": "talk-body-house",
@@ -1268,15 +1282,19 @@
             "official_cast": "yes",
             "official_role_key": "role-mayor",
             "place": "Halobridge",
+            "plant_key": "plant-name-place",
             "player": "Selma Rookley",
+            "product_key": "product-bricks",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
+            "stem": "Halobridge",
             "steward": "Bram Garrow",
             "steward_role_key": "occupation-shop_steward",
             "title_key": "arc-strike",
             "town": "Halobridge",
-            "works": "Wharfvale"
+            "works": "Wharfvale",
+            "works_key": "works-brickworks"
           },
           "key": "why-storyline",
           "tone": "mixed"
@@ -1302,6 +1320,7 @@
         "chamber_key": "talk-body-council",
         "hall": "Abbey Green",
         "hood": "Wharfvale",
+        "industry_key": "industry-quarrying",
         "manager": "Pavel Dacewell",
         "manager_role_key": "occupation-plant_manager",
         "nation_chamber_key": "talk-body-house",
@@ -1311,14 +1330,18 @@
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "place": "Halobridge",
+        "plant_key": "plant-name-place",
         "player": "Selma Rookley",
+        "product_key": "product-bricks",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
+        "stem": "Halobridge",
         "steward": "Bram Garrow",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge",
-        "works": "Wharfvale"
+        "works": "Wharfvale",
+        "works_key": "works-brickworks"
       },
       "storyline_key": "arc-strike",
       "template": "dilemma.strike_offer",

@@ -10,7 +10,8 @@ import type { SupportView } from "../engine/protocol/SupportView";
 import type { TemplateView } from "../engine/protocol/TemplateView";
 import type { TownView } from "../engine/protocol/TownView";
 import { useGame } from "../state/gameStore";
-import { formatDate, formatMoney, formatWhole } from "../i18n/format";
+import type { Translator } from "../i18n/fluent";
+import { formatDate, formatExpected, formatMoney, formatWhole } from "../i18n/format";
 import { ParamSliders } from "./ParamSliders";
 import { TradeOffs } from "./TradeOffs";
 import { personName } from "./Knowing";
@@ -65,6 +66,17 @@ export function SupportBars({ s }: { s: SupportView }) {
 }
 
 /** A size as the locale writes it. The engine has already rounded it; nothing is computed here. */
+/**
+ * A bill's name: a family bill's key takes its slots (`name_args`: "Clean air at { $plant }"), so no view shows
+ * a raw variable (playtest fixes 1, bug 2); it starts with a capital, as a family's name is a phrase.
+ */
+export function billName(tr: Translator, b: { name_key: string; name_args?: Record<string, string> | null | undefined }): string {
+  const args = b.name_args ?? {};
+  if (Object.keys(args).length === 0) return tr.t(b.name_key);
+  const s = tr.event(b.name_key, args);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export function impactSize(v: number | null, unit: string): string {
   if (v === null) return "";
   if (unit === "money") return formatMoney(v);
@@ -271,7 +283,7 @@ export function BillCard({
   const hasClause = (t: ClauseDto["type"]) => clauses.some((c) => c.type === t);
   // A bill drafted from a proposal (DEC-092): its name takes the proposal's arguments, and it is amended on the proposal's sheet.
   const fam = bill.family;
-  const name = fam ? tr.event(bill.name_key, fam.args) : tr.t(bill.name_key);
+  const name = billName(tr, bill);
   const amendOnSheet = (e: { currentTarget: HTMLElement }) => {
     if (!fam) return;
     void useProposal
@@ -312,7 +324,7 @@ export function BillCard({
           <strong>
             {bill.whip_exact
               ? tr.t("ui-whip", {
-                  yes: bill.expected_yes.toFixed(1),
+                  yes: formatExpected(bill.expected_yes),
                   seats: bill.seats,
                   needed: bill.needed,
                 })

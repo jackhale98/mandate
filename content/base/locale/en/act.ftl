@@ -176,8 +176,10 @@ epilogue-fact-scandals = Scandals
 epilogue-fact-mandate = Mandate
 epilogue-fact-standing = Standing
 epilogue-fact-viability = Viability
-legacy-post_taken = Took up the post of { $post }.
-legacy-post_left = Left the post of { $post }.
+# $role: the holder's word ("Councillor", "Mayor"); $post the body or office
+# ("Town council"), which reads as a place, not a post.
+legacy-post_taken = Took office as { $role }.
+legacy-post_left = Left office as { $role }.
 legacy-election-won = Won the election for { $post } ({ $share }).
 legacy-election-lost = Lost the election for { $post } ({ $share }).
 legacy-law_passed = Passed a bill: { $policy }.

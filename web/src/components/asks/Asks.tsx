@@ -155,8 +155,10 @@ export function AskRow({ a, mark = "🤝" }: { a: AskView; mark?: string | undef
   const title = askTitle(tr, a);
   const offered = a.status === "offered";
   const who = a.promise ? tr.t("ui-ask-promise") : askerText(tr, a);
-  const sub = offered ? tr.t("ui-need-asks", { who }) : a.status === "accepted" ? tr.t("ui-ask-next", { need: tr.event(a.need_key, a.args) }) : askStatusText(tr, a);
+  // A settled ask's status is on the right, once (not again under its title).
+  const sub = offered ? tr.t("ui-need-asks", { who }) : a.status === "accepted" ? tr.t("ui-ask-next", { need: tr.event(a.need_key, a.args) }) : undefined;
   const progress = a.progress ? tr.t("ui-ask-progress", { done: a.progress.done, total: a.progress.total }) : null;
+  const subLine = progress ? [sub, progress].filter(Boolean).join(" · ") : sub;
   const due = offered && a.respond_by ? a.respond_by : a.due;
   const live = offered || a.status === "accepted";
   return (
@@ -164,8 +166,8 @@ export function AskRow({ a, mark = "🤝" }: { a: AskView; mark?: string | undef
       mark={a.promise ? "📣" : mark}
       title={title}
       role={offered ? undefined : who}
-      sub={progress ? `${sub} · ${progress}` : sub}
-      end={live ? <When top={tr.t("ui-days-left", { n: a.days_left })} under={shortDate(tr, due)} /> : <When top={askStatusText(tr, a)} under={a.resolved_on ? shortDate(tr, a.resolved_on) : null} />}
+      sub={subLine}
+      end={live ? <When top={tr.t("ui-days-left", { n: a.days_left })} under={a.days_left === 0 ? null : shortDate(tr, due)} /> : <When top={askStatusText(tr, a)} under={a.resolved_on ? shortDate(tr, a.resolved_on) : null} />}
       open={open}
       onToggle={() => setOpen(!open)}
       li={{ "data-testid": `ask-${a.id}`, "data-status": a.status, "data-template": a.template, "data-need": offered ? "ask_offer" : undefined }}

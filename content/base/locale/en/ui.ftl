@@ -127,7 +127,7 @@ ui-today-do = Things to do
 ui-take-action = Take an action
 ui-take-action-hint = Canvass, press, fundraise, lobby and { $n } more. Choosing one walks you there.
 ui-election-in = { $n ->
-    [0] Election today
+    [0] Election this turn
     [one] Election tomorrow
    *[other] Election in { $n } days
 }
@@ -550,8 +550,9 @@ now-place-scene = A decision can be faced here
 now-place-ask = Something asked of you is here
 now-place-beat = There is something to do here
 now-place-here = You are here
-# The clock of something under way ($days: 2 or more).
-now-clock-today = Moves on today
+# The clock of something under way, counted from the day played: "today"
+# is this turn (it runs out before the next turn begins); $days 2 or more.
+now-clock-today = Moves on this turn
 now-clock-tomorrow = Moves on tomorrow
 now-clock-days = Moves on in { $days } days
 # The next dated thing, when nothing is waiting on the player.

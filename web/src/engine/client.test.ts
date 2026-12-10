@@ -29,6 +29,32 @@ describe("EngineClient", () => {
     await expect(p2).rejects.toBeInstanceOf(EngineError);
   });
 
+  it("is quiet only when nothing but idle work has been asked for a while", async () => {
+    vi.useFakeTimers();
+    try {
+      const w = new FakeWorker();
+      const c = new EngineClient(w);
+      vi.advanceTimersByTime(1000);
+      expect(c.quietFor(800)).toBe(true);
+      // Idle work does not count.
+      void c.request({ kind: "query", payload: { type: "idle_work" } });
+      expect(c.quietFor(800)).toBe(true);
+      // The player's request does, while open and for a while after its answer.
+      const p = c.request({ kind: "query", payload: { type: "overview" } });
+      const sent = w.sent.at(-1);
+      const id = sent?.type === "request" ? (JSON.parse(sent.json) as Request).request_id : 0;
+      vi.advanceTimersByTime(2000);
+      expect(c.quietFor(800)).toBe(false);
+      w.emit({ type: "response", json: JSON.stringify({ request_id: id, result: { status: "ok", body: { kind: "locale", payload: { lang: "en", ftl: "" } } } }) });
+      await p;
+      expect(c.quietFor(800)).toBe(false);
+      vi.advanceTimersByTime(800);
+      expect(c.quietFor(800)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("rejects pending requests on a fatal worker error", async () => {
     const w = new FakeWorker();
     const c = new EngineClient(w);
