@@ -9804,6 +9804,7 @@
             "rate_cap": 0.025,
             "rate_share": 0.5,
             "rate_step": 0.03,
+            "recover_days": 365,
             "reserve": 0.03,
             "reserve_cap": 0.15,
             "sale": 0.1,
@@ -12460,6 +12461,13 @@
         "rate_step": {
           "format": "double",
           "type": "number"
+        },
+        "recover_days": {
+          "default": 365,
+          "description": "A town that has held a better step of the ladder than its worst\nsince it was last sound for this many days has its worst set back to\nthat step, so a fresh slide is news again (DEC-115, amended\n2026-12-09: a second fall is news). 0: never; only Sound re-arms.\nAbsent: a year.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
         },
         "reserve": {
           "description": "Cash kept back before surplus repays debt.",

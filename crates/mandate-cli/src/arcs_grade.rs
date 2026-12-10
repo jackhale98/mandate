@@ -163,6 +163,36 @@ pub const UNVISITED: &[(&str, &str, &str)] = &[
         "reached by the world, not a player: an affordable-housing law comes into force while the application is open (2026-12-01, arcs batch 1; still so on 2026-12-02, in the 2 worlds of 16 that raise it)",
     ),
     (
+        "arc.developer",
+        "committee",
+        "the developer is an opportunity since 2026-12-10 (DEC-109 power 3): it waits for a home with no story for `director.quiet_arc_turns` turns. Its `raise` held at home within 14 months in 5 worlds of 16 (seeds 2, 4, 8, 9, 14), as before, and it arrived in one (seed 4, where an affordable-housing law came into force while the application was open: public_homes); the other four homes had no quiet stretch while homes stayed short. As a matter (to 2026-12-09) the stand-ins visited every stage and exit; tests/arcs_batch1.rs plays them in a world with the developer alone. How often an opportunity arrives is the tuning pass's (progress/2026-12-10-opportunity-arcs.md)",
+    ),
+    (
+        "arc.developer",
+        "vote",
+        "comes only after the application (see `committee`): the developer arrived in one world of 16 on 2026-12-10, an opportunity",
+    ),
+    (
+        "arc.developer",
+        "approved",
+        "comes only after the application (see `committee`): the developer arrived in one world of 16 on 2026-12-10, an opportunity",
+    ),
+    (
+        "arc.developer",
+        "turned_down",
+        "comes only after the application (see `committee`): the developer arrived in one world of 16 on 2026-12-10, an opportunity",
+    ),
+    (
+        "arc.developer",
+        "withdrawn",
+        "comes only after the application (see `committee`): the developer arrived in one world of 16 on 2026-12-10, an opportunity",
+    ),
+    (
+        "arc.team",
+        "folded",
+        "the team is an opportunity since 2026-12-10 (DEC-109 power 3): it waits for a home with no story for `director.quiet_arc_turns` turns, and arrived within 14 months in 2 worlds of 16 (seeds 3 and 11; its `raise` held in seed 10 too, whose home was never quiet while it did). Both clubs drew enough to be courted: the passive player's moved. Folded came in seed 10 as a matter (to 2026-12-09)",
+    ),
+    (
         "arc.newcomers",
         "eased",
         "reached by the world, not a player: vacancy recovers to 4.5% while the wait lasts (2026-12-01, arcs batch 1; still so on 2026-12-02, in the 6 worlds of 16 that raise it)",

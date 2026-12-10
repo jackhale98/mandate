@@ -122,7 +122,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`VoteRecord::blocs`, `crossed`, `player`), and the summary items
 /// `rival_changed`, `arc` and `plant_notice`, which an older build cannot
 /// read.
-pub const SAVE_FORMAT_VERSION: u16 = 60;
+/// v63: opportunity arcs and news (M6 (b)): a talk record's worries named
+/// (`Told::worries`) and a treasury's recovery (`Strain::better`), both
+/// absent while none. v61 and v62 are other branches' (parallel builders).
+pub const SAVE_FORMAT_VERSION: u16 = 63;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -510,6 +513,13 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The night's recap: every new field is optional and an older save
         // has none (the first night after loading keeps one).
         (59, night_recap),
+        // Opportunity arcs and news: a talk record's worries named and a
+        // treasury's recovery are new and optional; an older save has
+        // none. v61 and v62 are held by parallel branches: until they
+        // land, every step to v63 carries nothing.
+        (60, worries_named),
+        (61, worries_named),
+        (62, worries_named),
     ];
     let mut value = value;
     let mut v = from;
@@ -1493,6 +1503,13 @@ fn verb_scenes(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v59 → v60 (the night's recap): recaps, the snapshots' new figures and
 /// the votes' breakdowns are new and optional; nothing to carry.
 fn night_recap(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v60 → v63 (opportunity arcs and news): `Told::worries` and
+/// `Strain::better` are new and optional; nothing to carry (a worry heard
+/// before loading is not named, so it is not news until heard again).
+fn worries_named(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

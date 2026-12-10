@@ -30,7 +30,7 @@
     "ambient_slot": null,
     "can_talk": true,
     "has_news": true,
-    "id": 1846,
+    "id": 1845,
     "level": "known",
     "name": "Bram Wexler",
     "role_key": "role-councillor",
@@ -498,7 +498,7 @@
         },
         {
           "about": {
-            "person": 1844,
+            "person": 1843,
             "type": "person"
           },
           "available": true,
@@ -1329,6 +1329,19 @@
         },
         {
           "about": {
+            "person": 1767,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Wim Wadeer",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 1769,
             "type": "person"
           },
@@ -1394,12 +1407,51 @@
         },
         {
           "about": {
+            "person": 1775,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Toma Goldwood",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1776,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ulla Barrowby",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 1777,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Arlo Ardenson",
+          "label": "Zora Gray",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1778,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Amara Dunmoreson",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1412,8 +1464,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Delphine Everwood",
-          "label_key": "occupation-retiree",
+          "label": "Nico Hale",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1433,33 +1485,20 @@
         },
         {
           "about": {
-            "person": 1782,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Aldo Mercerwell",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1843,
+            "person": 1842,
             "type": "person"
           },
           "available": true,
           "kind": "person",
           "label": "Hana Dorne",
-          "label_key": "occupation-clergy",
+          "label_key": "occupation-teacher",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1845,
+            "person": 1844,
             "type": "person"
           },
           "available": true,
@@ -1472,26 +1511,13 @@
         },
         {
           "about": {
-            "person": 1943,
+            "person": 1946,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Jasper Arden",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1945,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Amos Dunmorewood",
-          "label_key": "occupation-resident",
+          "label": "Ursel Everley",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null

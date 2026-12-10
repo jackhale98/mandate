@@ -77,6 +77,7 @@
       "administered_hold": 0.85,            // an administrator holds each budget at this
       "administered_debt": 0.5,             // and takes over this share of the debt
       "administered_programmes": 0.1,       // and funds programmes only up to this share of the budget
+      "recover_days": 365,                  // a better step held this long re-arms the warnings: a second fall is news
       // Money missing from the accounts (STAGED_ARCS §8 item 7): it goes
       // quietly (a real loss), the audit finds it as the year closes, and
       // whoever signed for it took it or lost it to an error, decided as

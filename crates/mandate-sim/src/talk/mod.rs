@@ -461,8 +461,10 @@ pub fn told_now(
 /// Whether this speaker has news on a topic that tells things (the name
 /// tag's "!"; owner, 2026-12-01): something they could tell now that they
 /// could not when the player last asked them it, and that the player does
-/// not know yet. Never before the player has asked them it: someone not yet
-/// asked is only someone to talk to.
+/// not know yet; or, on the town's or a neighbourhood's worries they could
+/// tell, a top worry other than the one the player last heard named
+/// (owner, 2026-12-09), at whatever level. Never before the player has
+/// asked them it: someone not yet asked is only someone to talk to.
 pub fn news_on(
     state: &State,
     content: &ContentBundle,
@@ -480,9 +482,69 @@ pub fn news_on(
     told_now(state, content, speaker, topic, here)
         .into_iter()
         .any(|(s, l)| {
-            knowledge::knows(state, &s) < l
-                && !then.tells.iter().any(|(t, was)| *t == s && *was >= l)
+            (knowledge::knows(state, &s) < l
+                && !then.tells.iter().any(|(t, was)| *t == s && *was >= l))
+                || new_worry(state, content, &s)
         })
+}
+
+/// The worry a worry subject names now: the felt top worry of the town or
+/// the neighbourhood (`concerns::ranked`, `Worry::Felt`, the one talk
+/// names), if anyone worries about anything. `None` for other subjects.
+pub fn worry_named(state: &State, content: &ContentBundle, s: &Subject) -> Option<ContentKey> {
+    use crate::concerns::Scope;
+    let scope = match s {
+        Subject::TownConcerns { town } => Scope::town(*town),
+        Subject::HoodConcerns { hood } => {
+            state.world.neighborhoods.get(hood.index())?;
+            Scope::Neighbourhood(*hood)
+        }
+        _ => return None,
+    };
+    let ranking = crate::concerns::ranked(
+        &state.population,
+        content,
+        &state.world,
+        scope,
+        mandate_content::condition::Worry::Felt,
+    );
+    let (i, _) = crate::concerns::top(&ranking, 1).next()?;
+    content.concerns.get(i).map(|c| c.id.clone())
+}
+
+/// The worries named for the worry subjects a topic tells (what a [`Told`]
+/// keeps).
+fn worries_named(
+    state: &State,
+    content: &ContentBundle,
+    tells: &[(Subject, Level)],
+) -> Vec<(Subject, ContentKey)> {
+    tells
+        .iter()
+        .filter_map(|(s, _)| Some((s.clone(), worry_named(state, content, s)?)))
+        .collect()
+}
+
+/// A new top worry (owner, 2026-12-09: "A new top worry can be news"): the
+/// worry a worry subject names now is not the one the player last heard
+/// named for it, from anyone (the latest [`Told`] that named one). Never
+/// before the player has heard one named for it.
+fn new_worry(state: &State, content: &ContentBundle, s: &Subject) -> bool {
+    let Some(pl) = state.player.as_ref() else {
+        return false;
+    };
+    let mut last: Option<(SimDate, &ContentKey)> = None;
+    for told in pl.talk.told.values().flatten() {
+        for (x, w) in &told.worries {
+            if x == s && last.is_none_or(|(on, _)| told.on >= on) {
+                last = Some((told.on, w));
+            }
+        }
+    }
+    let Some((_, heard)) = last else {
+        return false;
+    };
+    worry_named(state, content, s).is_some_and(|now| now != *heard)
 }
 
 /// Whether a conversation with this person opens now (M6 note 19): the
@@ -1040,10 +1102,14 @@ fn talk_to(
         .talk_topic(&p.topic)
         .filter(|t| tells_things(t) && p.about.is_none())
         .zip(state.player.as_ref().map(|x| x.location))
-        .map(|(t, here)| Told {
-            topic: t.id.clone(),
-            on: date,
-            tells: told_now(state, content, speaker, t, here),
+        .map(|(t, here)| {
+            let tells = told_now(state, content, speaker, t, here);
+            Told {
+                topic: t.id.clone(),
+                on: date,
+                worries: worries_named(state, content, &tells),
+                tells,
+            }
         });
     let t = &content.talk;
     let Some(pl) = state.player.as_mut() else {

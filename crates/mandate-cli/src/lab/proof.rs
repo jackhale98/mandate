@@ -275,32 +275,32 @@ fn digests(
 /// without. The kind-by-kind counts above are from the recording before
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "607f080904e7535a", "094afe03585a71df"), // 3176 events
-    (2026, "mixed", 96, "458aebcf44768011", "dcaad14cfca2ebc8"), // 4865 events
-    (7, "idle", 96, "29cba0ea6907f57e", "66f2df0785855b28"),    // 3216 events
-    (7, "corrupt", 96, "0fed850ecd72680a", "13f51519d5875b3e"), // 4100 events
-    (31, "idle", 96, "e3246e4767d4f312", "e70348d4f0872f7c"),   // 3453 events
+    (2026, "idle", 96, "9f5819d77eccfbbc", "fcd37ac1d7fdfe68"), // 3176 events
+    (2026, "mixed", 96, "581e475812244fc9", "b969b88a69e459d9"), // 4880 events
+    (7, "idle", 96, "4f236a2b4ee32069", "42d71a7135bc37e6"),    // 3216 events
+    (7, "corrupt", 96, "e541d872867d6de9", "42d73777f39f5d24"), // 4131 events
+    (31, "idle", 96, "90cf4ca11b0aa7a7", "c81f4d9b87d3c8ac"),   // 3374 events
     (
         31,
         "explorer_legislator",
         96,
-        "03a54378c2547bcd",
-        "53f4fcbea80959f9",
-    ), // 5096 events
+        "0f064e3c6692e8ef",
+        "3e5f3aaad7649072",
+    ), // 5097 events
     (
         2026,
         "mixed+prison",
         96,
-        "8e6402d5c1b93753",
-        "7f85f2fa716fce88",
-    ), // 3924 events
+        "784ec8ce0ba7f1ae",
+        "575c5b45850f578c",
+    ), // 3871 events
     (
         2026,
         "idle+six_years",
         120,
-        "915cf4189dc5f943",
-        "c5202fdf97279353",
-    ), // 3815 events
+        "199a62bd3711d4d2",
+        "728e392b4ad0c1c4",
+    ), // 3825 events
 ];
 
 #[test]
@@ -373,32 +373,32 @@ fn the_spine_changes_no_outcome() {
 /// `SPINE_PROOF_NO_ARCS=all` plays and checks all eight, `=print` prints
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "fa27a008f823a1cc", "34d5a3b631b73403"), // 2918 events
-    (2026, "mixed", 96, "dacf9d7ab9d14407", "9c53ee83cc056350"), // 4558 events
-    (7, "idle", 96, "58af5ec4c63bfe09", "1cf487082f56c972"),    // 2898 events
-    (7, "corrupt", 96, "170e95ea86b0f058", "8fd70de82a2b5e86"), // 3887 events
-    (31, "idle", 96, "7f553cd9b954f52a", "3518ca55b6a60cc5"),   // 3128 events
+    (2026, "idle", 96, "c82e50341fa4a69f", "51e891697571b4a1"), // 2927 events
+    (2026, "mixed", 96, "b5cc7d42f7ee2178", "19a88784fdbcd919"), // 4584 events
+    (7, "idle", 96, "e1f5e0a8fbbc32bc", "8524398913da76e7"),    // 2906 events
+    (7, "corrupt", 96, "a93021aace32eaaf", "074a4a2b27870a8f"), // 3887 events
+    (31, "idle", 96, "387b4dc9268aa090", "70b8ad356fdbde0b"),   // 3136 events
     (
         31,
         "explorer_legislator",
         96,
-        "774e17f37c8f8909",
-        "6c59ebdb7e5e64bb",
-    ), // 4738 events
+        "585c58ed4fdaa7cb",
+        "d3ef498d4a36518d",
+    ), // 4756 events
     (
         2026,
         "mixed+prison",
         96,
-        "ffac9e4206232b84",
-        "7f485abdf3d112d1",
-    ), // 3586 events
+        "138fad92e2800e65",
+        "eac941e78577ec3a",
+    ), // 3602 events
     (
         2026,
         "idle+six_years",
         120,
-        "29c674057f87f63b",
-        "e62be848a5d0ca65",
-    ), // 3509 events
+        "4e0778a045a5ae22",
+        "5cb2bf91bd22a304",
+    ), // 3520 events
 ];
 
 #[test]

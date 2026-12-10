@@ -161,6 +161,7 @@ fn news_is_new_since_asked_or_a_lead() {
                 topic: topic.clone(),
                 on,
                 tells: Vec::new(),
+                worries: Vec::new(),
             },
         );
     });
@@ -203,6 +204,102 @@ fn news_is_new_since_asked_or_a_lead() {
             .all(|n| !matches!(n, News::Topic | News::Lead)),
         "a new week"
     );
+}
+
+/// A new top worry is news (owner, 2026-12-09): once the player has heard
+/// someone name the town's or a neighbourhood's top worry, a different one
+/// on top now gives whoever could tell it the "!", at a level the player
+/// already holds, until the player hears it named again (from anyone).
+#[test]
+fn a_new_top_worry_is_news() {
+    let mut e = game(41);
+    let at = party_office(&e);
+    e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
+        .unwrap();
+    let topics = tells_things(&e);
+    // Someone here who would name a worry on a topic that tells things.
+    let found = talk::present(e.state(), e.content())
+        .into_iter()
+        .flat_map(|p| topics.iter().map(move |t| (p, t.clone())))
+        .find_map(|(p, t)| {
+            let def = e.content().talk_topic(&t).unwrap();
+            if talk::check(e.state(), e.content(), p, &t, None, false).is_err() {
+                return None;
+            }
+            talk::told_now(e.state(), e.content(), p, def, at)
+                .into_iter()
+                .find(|(s, _)| talk::worry_named(e.state(), e.content(), s).is_some())
+                .map(|(s, l)| (p, t, s, l))
+        });
+    let (person, topic, subject, level) = found.expect("someone here who names a worry");
+    let named = talk::worry_named(e.state(), e.content(), &subject).unwrap();
+    ask(&mut e, person, &topic);
+    leads_to(&mut e, person, false);
+    let told = e
+        .state()
+        .player
+        .as_ref()
+        .unwrap()
+        .talk
+        .told(person, &topic)
+        .cloned()
+        .unwrap();
+    assert!(
+        told.worries.contains(&(subject.clone(), named.clone())),
+        "the ask keeps the worry named: {told:?}"
+    );
+    let has_topic = |e: &Engine| news(e, person).contains(&News::Topic);
+    assert!(!has_topic(&e), "heard: nothing new");
+
+    // Another worry was on top when the player last heard it named: the
+    // one on top now is news, though the player knows the subject at the
+    // level they would tell it.
+    let other = e
+        .content()
+        .concerns
+        .iter()
+        .map(|c| c.id.clone())
+        .find(|c| *c != named)
+        .unwrap();
+    // Heard named `ago` days before today (the latest hearing counts).
+    let reheard = |e: &mut Engine, who: CharacterId, worry: &str, ago: u32| {
+        let (subject, topic) = (subject.clone(), topic.clone());
+        let worry = worry.to_string();
+        e.setup(move |st| {
+            let on = mandate_core::SimDate(st.calendar.date.0 - ago);
+            st.player.as_mut().unwrap().talk.record_told(
+                who,
+                talk::Told {
+                    topic,
+                    on,
+                    tells: Vec::new(),
+                    worries: vec![(subject, worry)],
+                },
+            );
+        });
+    };
+    reheard(&mut e, person, &other, 9);
+    assert!(
+        mandate_sim::player::knowledge::knows(e.state(), &subject) >= level,
+        "known at the level they would tell it"
+    );
+    assert!(has_topic(&e), "a new top worry is news");
+    assert!(person_ref(&e, person).unwrap().has_news);
+
+    // Heard named since from someone else: not news.
+    let someone = talk::present(e.state(), e.content())
+        .into_iter()
+        .find(|p| *p != person)
+        .unwrap_or(CharacterId(u32::MAX));
+    reheard(&mut e, someone, &named, 8);
+    assert!(!has_topic(&e), "heard named since, from anyone");
+
+    // Asked again: what they named is recorded, so it is not news.
+    reheard(&mut e, someone, &other, 7);
+    assert!(has_topic(&e));
+    ask(&mut e, person, &topic);
+    leads_to(&mut e, person, false);
+    assert!(!has_topic(&e), "asked again");
 }
 
 /// Passers-by and the player have no news; nothing breaks without a player.

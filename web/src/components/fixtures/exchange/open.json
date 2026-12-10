@@ -6,12 +6,12 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Bianca Rook",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Arlo Marshfield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-business_leader",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -34,9 +34,9 @@
       "region_office_key": "talk-office-governor",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Arlo Marshfield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Foundrytown",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,12 +45,12 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Bianca Rook",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Arlo Marshfield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-business_leader",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -73,9 +73,9 @@
       "region_office_key": "talk-office-governor",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Arlo Marshfield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Foundrytown",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,12 +84,12 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Bianca Rook",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Arlo Marshfield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-business_leader",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
@@ -112,21 +112,21 @@
       "region_office_key": "talk-office-governor",
       "rival": "Linus Pryceer",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Arlo Marshfield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Foundrytown",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Arlo North",
+    "ally": "Bianca Rook",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
-    "backer": "Ilse Leach",
+    "backer": "Arlo Marshfield",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
+    "backer_role_key": "occupation-business_leader",
     "chair": "Ulric Dunmoreby",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
@@ -149,9 +149,9 @@
     "region_office_key": "talk-office-governor",
     "rival": "Linus Pryceer",
     "rival_role_key": "role-candidate",
-    "second": "Ilse Leach",
+    "second": "Arlo Marshfield",
     "town": "Norton",
-    "ward": "Churchwood",
+    "ward": "Foundrytown",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -159,9 +159,9 @@
   "place": {
     "location": {
       "type": "place",
-      "place": 136
+      "place": 138
     },
-    "kind_key": "school",
+    "kind_key": "community_centre",
     "name": "",
     "neighborhood": 98,
     "neighborhood_name": "Churchwood"
@@ -173,9 +173,9 @@
     "to": {
       "location": {
         "type": "place",
-        "place": 136
+        "place": 138
       },
-      "kind_key": "school",
+      "kind_key": "community_centre",
       "name": "",
       "neighborhood": 98,
       "neighborhood_name": "Churchwood"
@@ -193,7 +193,7 @@
   },
   "days_left": 10,
   "other": {
-    "id": 1786,
+    "id": 1783,
     "ambient_slot": null,
     "name": "Linus Pryceer",
     "role_key": "role-candidate",
@@ -215,12 +215,12 @@
     "has_news": true
   },
   "second": {
-    "id": 1260,
+    "id": 1259,
     "ambient_slot": null,
-    "name": "Ilse Leach",
-    "role_key": "occupation-union_steward",
+    "name": "Arlo Marshfield",
+    "role_key": "occupation-business_leader",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -279,31 +279,9 @@
   ],
   "room": [
     {
-      "id": 1254,
+      "id": 1720,
       "ambient_slot": null,
-      "name": "Abel Tamsin",
-      "role_key": "occupation-teacher",
-      "tier": "named",
-      "level": "unknown",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1568,
-      "ambient_slot": null,
-      "name": "Saul Achter",
-      "role_key": "occupation-head_teacher",
-      "tier": "named",
-      "level": "unknown",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1716,
-      "ambient_slot": null,
-      "name": "Noor Dellley",
+      "name": "Vic Flint",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -312,20 +290,9 @@
       "has_news": false
     },
     {
-      "id": 1717,
+      "id": 1721,
       "ambient_slot": null,
-      "name": "Bianca Rook",
-      "role_key": "occupation-retiree",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1724,
-      "ambient_slot": null,
-      "name": "Cora Ironfield",
+      "name": "Anders Dorneby",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",

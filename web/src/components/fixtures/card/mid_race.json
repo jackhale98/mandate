@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 364
+          "margin_pm": 347
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 101
+          "margin_pm": 107
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 24
+          "margin_pm": 25
         }
       ]
     }
@@ -99,7 +99,7 @@
           {
             "factor": "party",
             "key": "factor-party",
-            "margin_pm": 207
+            "margin_pm": 210
           },
           {
             "factor": "record",
@@ -109,7 +109,7 @@
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 106
+            "margin_pm": 102
           }
         ]
       },
@@ -137,180 +137,17 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-layoffs",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "21",
-          "clock_month_key": "month-3",
-          "club": "Crossside",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Foundrytown",
-          "member": "Toma Carrwood",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-5",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Arlo Marshfield",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "region": "Alevale",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "steward": "Teo Uedason",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Norton",
-          "weeks": "202",
-          "year": "2016"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-layoffs-answered",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "21",
-          "clock_month_key": "month-3",
-          "club": "Crossside",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Foundrytown",
-          "member": "Toma Carrwood",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-5",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Arlo Marshfield",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "region": "Alevale",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "steward": "Teo Uedason",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Norton",
-          "weeks": "202",
-          "year": "2016"
-        }
-      },
-      "on": {
-        "day_number": 737379,
-        "year": 2020,
-        "month": 3,
-        "day": 21
-      },
-      "under_way": false,
-      "crisis": {
-        "key": "crisis-plant_closure",
-        "args": {}
-      }
-    },
-    {
-      "title": {
-        "key": "arc-institution",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-3",
-          "cut": "1",
-          "day": "1",
-          "debt": "0",
-          "hood": "Churchwood",
-          "laws": "3",
-          "member": "Dov Novakby",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "proposer": "Celia Dace",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Alevale",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Bianca Rook",
-          "regular_role_key": "occupation-retiree",
-          "site": "Churchwood",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Norton",
-          "weeks": "12",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-institution-closed",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-3",
-          "cut": "1",
-          "day": "1",
-          "debt": "0",
-          "hood": "Churchwood",
-          "laws": "3",
-          "member": "Dov Novakby",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "proposer": "Celia Dace",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Alevale",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Bianca Rook",
-          "regular_role_key": "occupation-retiree",
-          "site": "Churchwood",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Norton",
-          "weeks": "12",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737385,
-        "year": 2020,
-        "month": 3,
-        "day": 27
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
         "key": "arc-strike",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-5",
+          "clock_day": "15",
+          "clock_month_key": "month-3",
           "day": "1",
           "founded": "1910",
           "hall": "Crossside",
           "hood": "Crossside",
           "industry_key": "industry-food_processing",
-          "jobs": "3193",
+          "jobs": "3204",
           "manager": "Arlo Marshfield",
           "manager_role_key": "occupation-business_leader",
           "month_key": "month-9",
@@ -332,7 +169,7 @@
           "steward_role_key": "occupation-shop_steward",
           "town": "Norton",
           "union_share": "55",
-          "weeks": "90",
+          "weeks": "80",
           "works": "Crossside",
           "works_key": "works-cannery",
           "year": "2018"
@@ -342,14 +179,14 @@
         "key": "legacy-arc-strike-won",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-5",
+          "clock_day": "15",
+          "clock_month_key": "month-3",
           "day": "1",
           "founded": "1910",
           "hall": "Crossside",
           "hood": "Crossside",
           "industry_key": "industry-food_processing",
-          "jobs": "3193",
+          "jobs": "3204",
           "manager": "Arlo Marshfield",
           "manager_role_key": "occupation-business_leader",
           "month_key": "month-9",
@@ -371,20 +208,97 @@
           "steward_role_key": "occupation-shop_steward",
           "town": "Norton",
           "union_share": "55",
-          "weeks": "90",
+          "weeks": "80",
           "works": "Crossside",
           "works_key": "works-cannery",
           "year": "2018"
         }
       },
       "on": {
-        "day_number": 737446,
+        "day_number": 737373,
         "year": 2020,
-        "month": 5,
-        "day": 27
+        "month": 3,
+        "day": 15
       },
       "under_way": false,
       "crisis": null
+    },
+    {
+      "title": {
+        "key": "arc-layoffs",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "28",
+          "clock_month_key": "month-3",
+          "club": "Crossside",
+          "crisis_key": "crisis-plant_closure",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Foundrytown",
+          "member": "Toma Carrwood",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-5",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Arlo Marshfield",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Norton",
+          "player": "Goran Crane",
+          "region": "Alevale",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Ilse Leach",
+          "steward_role_key": "occupation-union_steward",
+          "town": "Norton",
+          "weeks": "203",
+          "year": "2016"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-layoffs-answered",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "28",
+          "clock_month_key": "month-3",
+          "club": "Crossside",
+          "crisis_key": "crisis-plant_closure",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Foundrytown",
+          "member": "Toma Carrwood",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-5",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Arlo Marshfield",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Norton",
+          "player": "Goran Crane",
+          "region": "Alevale",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Ilse Leach",
+          "steward_role_key": "occupation-union_steward",
+          "town": "Norton",
+          "weeks": "203",
+          "year": "2016"
+        }
+      },
+      "on": {
+        "day_number": 737386,
+        "year": 2020,
+        "month": 3,
+        "day": 28
+      },
+      "under_way": false,
+      "crisis": {
+        "key": "crisis-plant_closure",
+        "args": {}
+      }
     },
     {
       "title": {
@@ -393,16 +307,16 @@
           "backers": "5",
           "books": "level",
           "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-8",
-          "day": "7",
+          "clock_day": "29",
+          "clock_month_key": "month-7",
+          "day": "10",
           "gap": "1",
           "hall": "Norton",
-          "hood": "Churchwood",
+          "hood": "Foundrytown",
           "member": "Toma Carrwood",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-6",
+          "month_key": "month-5",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -424,16 +338,16 @@
           "backers": "5",
           "books": "level",
           "chamber_key": "talk-body-council",
-          "clock_day": "27",
-          "clock_month_key": "month-8",
-          "day": "7",
+          "clock_day": "29",
+          "clock_month_key": "month-7",
+          "day": "10",
           "gap": "1",
           "hall": "Norton",
-          "hood": "Churchwood",
+          "hood": "Foundrytown",
           "member": "Toma Carrwood",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-6",
+          "month_key": "month-5",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -450,10 +364,10 @@
         }
       },
       "on": {
-        "day_number": 737538,
+        "day_number": 737509,
         "year": 2020,
-        "month": 8,
-        "day": 27
+        "month": 7,
+        "day": 29
       },
       "under_way": false,
       "crisis": null
@@ -466,7 +380,7 @@
           "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
-          "hall": "Crossside",
+          "hall": "Churchwood",
           "heat_day": "4",
           "heat_days": "12",
           "heat_deaths": "0",
@@ -502,7 +416,7 @@
           "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
-          "hall": "Crossside",
+          "hall": "Churchwood",
           "heat_day": "4",
           "heat_days": "12",
           "heat_deaths": "0",
@@ -544,12 +458,12 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Arlo North",
+          "ally": "Bianca Rook",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
+          "backer": "Arlo Marshfield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-business_leader",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
@@ -572,7 +486,7 @@
           "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Churchwood",
+          "ward": "Foundrytown",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -581,12 +495,12 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Arlo North",
+          "ally": "Bianca Rook",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
+          "backer": "Arlo Marshfield",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
+          "backer_role_key": "occupation-business_leader",
           "chair": "Ulric Dunmoreby",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
@@ -609,7 +523,7 @@
           "rival": "Linus Pryceer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Churchwood",
+          "ward": "Foundrytown",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -700,6 +614,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.82ATK.292",
-  "build": "0.1.0 · e038c379"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.2I31K.BMR",
+  "build": "0.1.0 · cb676de8"
 }

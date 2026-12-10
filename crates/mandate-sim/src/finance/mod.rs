@@ -120,10 +120,18 @@ pub type Step = mandate_content::FiscalStep;
 pub struct Strain {
     #[serde(default)]
     pub step: Step,
-    /// The highest step since it was last sound: a step is news (an event)
-    /// only the first time it is reached on the way down.
+    /// The highest step since it was last sound, or since it last held a
+    /// better step for `fiscal.recover_days` (DEC-115, amended
+    /// 2026-12-09): a step is news (an event) only the first time it is
+    /// reached on the way down.
     #[serde(default)]
     pub peak: Step,
+    /// While it stands at a step better than `peak`: the day it first did,
+    /// and the worst step it has stood on since. Held `fiscal.recover_days`,
+    /// `peak` is set back to that step, so a fresh slide is news again
+    /// (`ladder::settle_peak`). Absent at its peak (save v63).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub better: Option<(mandate_core::SimDate, Step)>,
     /// What the last budget year did to close its gap: the local rate
     /// raised by (a share of the rate), services cut by (a share of the
     /// year before's budget), and what it left to be borrowed (a share of

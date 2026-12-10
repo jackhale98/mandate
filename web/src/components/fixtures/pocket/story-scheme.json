@@ -54,7 +54,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3801,
+      "event": 3833,
       "id": 42,
       "text_key": "event-polls-published"
     },
@@ -68,7 +68,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3803,
+      "event": 3835,
       "id": 41,
       "text_key": "event-decision-defaulted"
     },
@@ -82,7 +82,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3788,
+      "event": 3820,
       "id": 40,
       "text_key": "event-polls-published"
     },
@@ -96,7 +96,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3756,
+      "event": 3788,
       "id": 36,
       "text_key": "event-polls-published"
     },
@@ -110,7 +110,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3770,
+      "event": 3802,
       "id": 35,
       "text_key": "event-decision-opened"
     },
@@ -126,7 +126,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3754,
+      "event": 3786,
       "id": 25,
       "text_key": "event-broker-dealt-favour"
     },
@@ -142,7 +142,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3715,
+      "event": 3747,
       "id": 12,
       "text_key": "event-campaign-opened"
     },
@@ -156,7 +156,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3740,
+      "event": 3772,
       "id": 11,
       "text_key": "event-chapter-began"
     },
@@ -171,7 +171,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3679,
+      "event": 3711,
       "id": 10,
       "text_key": "event-policy-introduced"
     },
@@ -185,7 +185,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3639,
+      "event": 3671,
       "id": 7,
       "text_key": "event-decision-defaulted"
     },
@@ -199,7 +199,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3633,
+      "event": 3665,
       "id": 5,
       "text_key": "event-decision-opened"
     },
@@ -213,7 +213,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3615,
+      "event": 3647,
       "id": 4,
       "text_key": "event-decision-defaulted"
     },
@@ -227,7 +227,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3611,
+      "event": 3643,
       "id": 3,
       "text_key": "event-decision-opened"
     },
@@ -241,7 +241,7 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3545,
+      "event": 3577,
       "id": 2,
       "text_key": "event-decision-defaulted"
     },
@@ -255,7 +255,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3516,
+      "event": 3548,
       "id": 1,
       "text_key": "event-decision-opened"
     },
@@ -269,7 +269,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3448,
+      "event": 3480,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -284,7 +284,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3803,
+        "event": 3835,
         "key": "dilemma-trade-fair-letter-after",
         "label_key": "dilemma-trade-fair-letter",
         "lines": [
@@ -501,7 +501,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3639,
+        "event": 3671,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
@@ -781,7 +781,7 @@
           "month": 6,
           "year": 2020
         },
-        "event": 3615,
+        "event": 3647,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -1038,7 +1038,7 @@
           "month": 3,
           "year": 2020
         },
-        "event": 3545,
+        "event": 3577,
         "key": "dilemma-strike-offer-lapse-after",
         "label_key": "dilemma-strike-offer-lapse",
         "lines": [
@@ -1444,8 +1444,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3811,
-          "id": 3811,
+          "event": 3843,
+          "id": 3843,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -1529,8 +1529,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3768,
-          "id": 3768,
+          "event": 3800,
+          "id": 3800,
           "text_key": "arc-rival-shadow"
         },
         {
@@ -1572,8 +1572,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3782,
-          "id": 3782,
+          "event": 3814,
+          "id": 3814,
           "text_key": "arc-rival-offer"
         },
         {
@@ -1615,8 +1615,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3783,
-          "id": 3783,
+          "event": 3815,
+          "id": 3815,
           "text_key": "arc-rival-lead-up"
         },
         {
@@ -1660,8 +1660,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3784,
-          "id": 3784,
+          "event": 3816,
+          "id": 3816,
           "text_key": "arc-rival-showdown"
         }
       ],
@@ -1737,8 +1737,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3672,
-          "id": 3672,
+          "event": 3704,
+          "id": 3704,
           "text_key": "arc-zoning-plans"
         },
         {
@@ -1777,8 +1777,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3718,
-          "id": 3718,
+          "event": 3750,
+          "id": 3750,
           "text_key": "arc-zoning-split"
         },
         {
@@ -1817,8 +1817,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3780,
-          "id": 3780,
+          "event": 3812,
+          "id": 3812,
           "text_key": "arc-zoning-meeting"
         },
         {
@@ -1857,8 +1857,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3800,
-          "id": 3800,
+          "event": 3832,
+          "id": 3832,
           "text_key": "arc-zoning-chamber"
         }
       ],
@@ -1932,8 +1932,8 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3587,
-          "id": 3587,
+          "event": 3619,
+          "id": 3619,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -1971,8 +1971,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3610,
-          "id": 3610,
+          "event": 3642,
+          "id": 3642,
           "text_key": "arc-budget-line"
         },
         {
@@ -2010,8 +2010,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3630,
-          "id": 3630,
+          "event": 3662,
+          "id": 3662,
           "text_key": "arc-budget-turn-line"
         },
         {
@@ -2049,8 +2049,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3646,
-          "id": 3646,
+          "event": 3678,
+          "id": 3678,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2134,8 +2134,8 @@
             "month": 2,
             "year": 2020
           },
-          "event": 3510,
-          "id": 3510,
+          "event": 3542,
+          "id": 3542,
           "text_key": "arc-plant-notice"
         },
         {
@@ -2175,8 +2175,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3568,
-          "id": 3568,
+          "event": 3600,
+          "id": 3600,
           "text_key": "arc-plant-reprieved"
         }
       ],
@@ -2266,8 +2266,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3446,
-          "id": 3446,
+          "event": 3478,
+          "id": 3478,
           "text_key": "arc-strike-claim"
         },
         {
@@ -2313,8 +2313,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3452,
-          "id": 3452,
+          "event": 3484,
+          "id": 3484,
           "text_key": "arc-strike-walkout"
         },
         {
@@ -2360,8 +2360,8 @@
             "month": 2,
             "year": 2020
           },
-          "event": 3515,
-          "id": 3515,
+          "event": 3547,
+          "id": 3547,
           "text_key": "arc-strike-table"
         },
         {
@@ -2407,8 +2407,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3547,
-          "id": 3547,
+          "event": 3579,
+          "id": 3579,
           "text_key": "arc-strike-won"
         }
       ],

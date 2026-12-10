@@ -39,6 +39,10 @@
   "items": [
     {
       "id": "arc.buyer", "title_key": "arc-buyer", "kind": "works", "themes": ["scheme"],
+      // An opportunity (DEC-109, amended 2026-12-09, the director's power
+      // 3): the firm's visit waits out a busy town and arrives at a quiet
+      // one, for as long as the works waits and the firm is looking.
+      "opportunity": true,
       // A town's matter: `law_in_force` reads a town, and the other town
       // is a town of the region.
       "tiers": ["local"], "cooldown_days": 730,

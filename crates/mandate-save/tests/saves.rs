@@ -277,7 +277,7 @@ fn state_shape_matches_format_version() {
     // the skip snapshot's approval, record and worry. All optional;
     // migration `night_recap` (nothing to carry). The fingerprint did not
     // move.
-    const EXPECTED: (u16, &str) = (60, "4f49d26be0719de1");
+    const EXPECTED: (u16, &str) = (63, "c38d0df3b6b8daf8");
     let c = content();
     let mut e = generate(
         &WorldConfig {

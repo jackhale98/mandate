@@ -307,7 +307,7 @@
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3513,
+      "event": 3545,
       "history": "none",
       "how": null,
       "id": 1,
@@ -424,7 +424,7 @@
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3512,
+      "event": 3544,
       "history": "none",
       "how": null,
       "id": 0,
@@ -944,7 +944,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3508,
+      "event": 3540,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
       "id": 22,
@@ -976,7 +976,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3486,
+      "event": 3518,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
       "id": 7,
@@ -1001,7 +1001,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3480,
+      "event": 3512,
       "framing": "straight",
       "headline_key": "headline-disaster",
       "id": 6,

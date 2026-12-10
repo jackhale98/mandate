@@ -33,6 +33,10 @@
   "items": [
     {
       "id": "arc.institution", "title_key": "arc-institution", "kind": "budget", "themes": ["scheme"],
+      // An opportunity (DEC-109, amended 2026-12-09, the director's power
+      // 3): the hall on the cuts list waits out a busy town and arrives at
+      // a quiet one, for as long as services stay cut.
+      "opportunity": true,
       // A town's matter: the places and the fiscal step are a town's.
       "tiers": ["local"], "cooldown_days": 1095,
       "raise": [ { "type": "fiscal", "from": "services_cut" } ],
