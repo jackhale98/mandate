@@ -60,7 +60,8 @@
       "rumoured": false,
       "tier": "named"
     },
-    "rival_plan": null
+    "rival_plan": null,
+    "rival_why_key": "rival-why-runner_up"
   },
   "hidden": [
     {
