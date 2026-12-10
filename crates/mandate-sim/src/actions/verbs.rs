@@ -764,6 +764,7 @@ fn chosen(
         return Done {
             outcome_key: res.outcome_key,
             args,
+            reply_key: None,
         };
     }
     let Some((action, late)) = action_of(&choice.id) else {
