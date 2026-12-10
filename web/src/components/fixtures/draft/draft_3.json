@@ -195,7 +195,7 @@
       "template": "arc.rival",
       "title_key": "arc-rival",
       "args": {
-        "ally": "Jalen Dunmoreson",
+        "ally": "Dov Harrowson",
         "ally_cast": "yes",
         "backer": "Thea Haddadwell",
         "backer_cast": "yes",
@@ -270,9 +270,9 @@
         },
         {
           "role": "ally",
-          "id": 1272,
-          "name": "Jalen Dunmoreson",
-          "role_key": "occupation-organiser"
+          "id": 1270,
+          "name": "Dov Harrowson",
+          "role_key": "occupation-teacher"
         }
       ],
       "tag": {
@@ -295,7 +295,7 @@
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Jalen Dunmoreson",
+      "ally": "Dov Harrowson",
       "ally_cast": "yes",
       "backer": "Thea Haddadwell",
       "backer_cast": "yes",
@@ -370,9 +370,9 @@
       },
       {
         "role": "ally",
-        "id": 1272,
-        "name": "Jalen Dunmoreson",
-        "role_key": "occupation-organiser"
+        "id": 1270,
+        "name": "Dov Harrowson",
+        "role_key": "occupation-teacher"
       }
     ],
     "tag": {

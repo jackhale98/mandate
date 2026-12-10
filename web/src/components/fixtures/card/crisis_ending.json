@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 487
+          "margin_pm": 462
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -433
+          "margin_pm": -444
         },
         {
-          "factor": "campaign",
-          "key": "factor-campaign",
-          "margin_pm": 124
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": 84
         }
       ]
     }
@@ -96,8 +96,8 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Lorcan West",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Leda Alder",
+          "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
           "plant_key": "plant-name-place",
           "player": "Halle Sedge",
@@ -107,8 +107,8 @@
           "region_office_key": "talk-office-governor",
           "site": "Northend",
           "stem": "Noroton",
-          "steward": "Wim Wrenwell",
-          "steward_role_key": "occupation-shop_steward",
+          "steward": "Effie Fenn",
+          "steward_role_key": "occupation-organiser",
           "town": "Noroton",
           "weeks": "53",
           "works_key": "works-auction_mart",
@@ -129,8 +129,8 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Lorcan West",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Leda Alder",
+          "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
           "plant_key": "plant-name-place",
           "player": "Halle Sedge",
@@ -140,8 +140,8 @@
           "region_office_key": "talk-office-governor",
           "site": "Northend",
           "stem": "Noroton",
-          "steward": "Wim Wrenwell",
-          "steward_role_key": "occupation-shop_steward",
+          "steward": "Effie Fenn",
+          "steward_role_key": "occupation-organiser",
           "town": "Noroton",
           "weeks": "53",
           "works_key": "works-auction_mart",
@@ -159,98 +159,10 @@
     },
     {
       "title": {
-        "key": "arc-institution",
-        "args": {
-          "backers": "1",
-          "chamber_key": "talk-body-council",
-          "clock_day": "21",
-          "clock_month_key": "month-3",
-          "cut": "1",
-          "day": "1",
-          "debt": "0",
-          "hood": "Queens Green",
-          "laws": "3",
-          "member": "Xan Arden",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Noroton",
-          "player": "Halle Sedge",
-          "proposer": "Ida Reedfield",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Aliward",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Lars Lindqvister",
-          "regular_role_key": "occupation-retiree",
-          "site": "Queens Green",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Noroton",
-          "weeks": "11",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-institution-closed",
-        "args": {
-          "backers": "1",
-          "chamber_key": "talk-body-council",
-          "clock_day": "21",
-          "clock_month_key": "month-3",
-          "cut": "1",
-          "day": "1",
-          "debt": "0",
-          "hood": "Queens Green",
-          "laws": "3",
-          "member": "Xan Arden",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Noroton",
-          "player": "Halle Sedge",
-          "proposer": "Ida Reedfield",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Aliward",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Lars Lindqvister",
-          "regular_role_key": "occupation-retiree",
-          "site": "Queens Green",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Noroton",
-          "weeks": "11",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737379,
-        "year": 2020,
-        "month": 3,
-        "day": 21
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
         "key": "arc-layoffs",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "28",
+          "clock_day": "17",
           "clock_month_key": "month-8",
           "club": "Queens Green",
           "crisis_told": "crisis.plant_closure",
@@ -270,8 +182,8 @@
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Wim Wrenwell",
-          "steward_role_key": "occupation-shop_steward",
+          "steward": "Effie Fenn",
+          "steward_role_key": "occupation-organiser",
           "town": "Noroton",
           "weeks": "61",
           "year": "2019"
@@ -281,7 +193,7 @@
         "key": "arc-layoffs-recovered",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "28",
+          "clock_day": "17",
           "clock_month_key": "month-8",
           "club": "Queens Green",
           "crisis_told": "crisis.plant_closure",
@@ -301,8 +213,8 @@
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Wim Wrenwell",
-          "steward_role_key": "occupation-shop_steward",
+          "steward": "Effie Fenn",
+          "steward_role_key": "occupation-organiser",
           "town": "Noroton",
           "weeks": "61",
           "year": "2019"
@@ -330,8 +242,8 @@
           "colleague_role_key": "role-councillor",
           "creditor": "Elio Rowewood",
           "creditor_role_key": "occupation-farmhand",
-          "day": "22",
-          "month_key": "month-3",
+          "day": "8",
+          "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -344,12 +256,12 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Noroton",
-          "weeks": "6",
+          "weeks": "12",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-favour-debt",
+        "key": "arc-favour-reminder",
         "args": {
           "chamber_key": "talk-body-council",
           "colleague": "Xan Arden",
@@ -357,8 +269,8 @@
           "colleague_role_key": "role-councillor",
           "creditor": "Elio Rowewood",
           "creditor_role_key": "occupation-farmhand",
-          "day": "22",
-          "month_key": "month-3",
+          "day": "8",
+          "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -371,15 +283,15 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Noroton",
-          "weeks": "6",
+          "weeks": "12",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737380,
+        "day_number": 737338,
         "year": 2020,
-        "month": 3,
-        "day": 22
+        "month": 2,
+        "day": 8
       },
       "under_way": true,
       "crisis": null
@@ -460,6 +372,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.G.S0.-.B2GE.BR43.-.U3ZVW.88G",
-  "build": "0.1.0 · dd73d3e1"
+  "code": "M1.G.S0.-.B2GE.BR43.-.W6ATH.QNS",
+  "build": "0.1.0 · e7d0592f"
 }

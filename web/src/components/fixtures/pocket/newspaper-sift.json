@@ -14,7 +14,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 4810,
+      "event": 4860,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
       "id": 614,
@@ -39,7 +39,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5967,
+      "event": 6010,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 608,
@@ -63,7 +63,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5966,
+      "event": 6009,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 607,
@@ -87,7 +87,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 5965,
+      "event": 6008,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
       "id": 606,
@@ -171,7 +171,7 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Teo Leacher",
+        "ally": "Bea Kemp",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Cosmo Stone",
@@ -210,7 +210,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5864,
+      "event": 5912,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
       "id": 586,
@@ -259,7 +259,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 5816,
+      "event": 5865,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
       "id": 580,
@@ -330,7 +330,7 @@
         "month": 8,
         "year": 2024
       },
-      "event": 5777,
+      "event": 5826,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
       "id": 564,
@@ -385,7 +385,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 5721,
+      "event": 5770,
       "framing": "straight",
       "headline_key": "headline-arc-plant-notice",
       "id": 545,
@@ -417,7 +417,7 @@
         "month": 6,
         "year": 2024
       },
-      "event": 5680,
+      "event": 5729,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
       "id": 531,
@@ -467,7 +467,7 @@
         "month": 4,
         "year": 2024
       },
-      "event": 5619,
+      "event": 5668,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
       "id": 516,
@@ -496,7 +496,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "organiser": "Kalinda Langby",
+        "organiser": "Lena Janssen",
         "organiser_role_key": "occupation-resident",
         "place": "Mireenwick",
         "player": "Xan Sallow",
@@ -517,7 +517,7 @@
         "month": 3,
         "year": 2024
       },
-      "event": 5551,
+      "event": 5599,
       "framing": "straight",
       "headline_key": "arc-streets-funded",
       "id": 486,
@@ -543,7 +543,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 460,
@@ -569,7 +569,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 456,
@@ -595,7 +595,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 455,
@@ -621,7 +621,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 450,
@@ -647,7 +647,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 449,
@@ -673,7 +673,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 448,
@@ -699,7 +699,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 447,
@@ -725,7 +725,7 @@
         "month": 10,
         "year": 2023
       },
-      "event": 5391,
+      "event": 5438,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 445,

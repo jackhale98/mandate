@@ -371,7 +371,7 @@
       "month": 2,
       "year": 2020
     },
-    "id": 3490,
+    "id": 3523,
     "text_key": "event-arc-press"
   },
   "history": [
@@ -414,7 +414,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3490,
+      "id": 3523,
       "text_key": "event-arc-press"
     },
     {
@@ -454,7 +454,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3489,
+      "id": 3522,
       "text_key": "arc-flood-struck"
     }
   ],
@@ -463,7 +463,7 @@
   "level": "known",
   "next": null,
   "stage": {
-    "event": 3489,
+    "event": 3522,
     "id": "struck",
     "since": {
       "day": 8,

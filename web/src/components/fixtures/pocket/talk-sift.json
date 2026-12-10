@@ -534,7 +534,7 @@
         },
         {
           "about": {
-            "person": 1840,
+            "person": 1842,
             "type": "person"
           },
           "available": true,
@@ -547,7 +547,7 @@
         },
         {
           "about": {
-            "person": 1842,
+            "person": 1844,
             "type": "person"
           },
           "available": true,
@@ -1196,6 +1196,19 @@
         },
         {
           "about": {
+            "person": 1297,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hana Kaderson",
+          "label_key": "occupation-diner_owner",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 1298,
             "type": "person"
           },
@@ -1203,19 +1216,6 @@
           "kind": "person",
           "label": "Jonah Ash",
           "label_key": "occupation-shopkeeper",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1299,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ivo Tamsin",
-          "label_key": "occupation-teacher",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1391,12 +1391,12 @@
         },
         {
           "about": {
-            "person": 1761,
+            "person": 1759,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Lena Haleer",
+          "label": "Nadia Ferrante",
           "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
@@ -1411,19 +1411,6 @@
           "kind": "person",
           "label": "Enzo Wade",
           "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1763,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Edda Goldson",
-          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1526,7 +1513,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Arlo Ardenson",
+          "label": "Vic Haleer",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1539,7 +1526,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Tess Okafor",
+          "label": "Kasia Beckby",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1560,12 +1547,12 @@
         },
         {
           "about": {
-            "person": 1775,
+            "person": 1776,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ruth Kellley",
+          "label": "Rolf Hollis",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1573,12 +1560,12 @@
         },
         {
           "about": {
-            "person": 1776,
+            "person": 1777,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ulla Barrowby",
+          "label": "Maud Achter",
           "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
@@ -1586,13 +1573,13 @@
         },
         {
           "about": {
-            "person": 1839,
+            "person": 1778,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Hana Dorne",
-          "label_key": "occupation-clergy",
+          "label": "Aldo Mercerwell",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1600,6 +1587,19 @@
         {
           "about": {
             "person": 1841,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Hana Dorne",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1843,
             "type": "person"
           },
           "available": true,
@@ -1612,12 +1612,51 @@
         },
         {
           "about": {
-            "person": 1934,
+            "person": 1935,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Xan Hollis",
+          "label": "Jory Kaderer",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1936,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Rania Varga",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1938,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Lena Janssen",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1939,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Bea Kemp",
           "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
@@ -1630,8 +1669,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Liv Rasku",
-          "label_key": "occupation-resident",
+          "label": "Ada Vargaby",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1643,8 +1682,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Dorian Kader",
-          "label_key": "occupation-resident",
+          "label": "Jalen Norther",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null

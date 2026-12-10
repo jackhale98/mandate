@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 14,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 9,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -275,7 +275,7 @@
   ],
   "asks_recent": [
     {
-      "id": 12,
+      "id": 8,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -520,7 +520,7 @@
   "asks": {
     "open": [
       {
-        "id": 14,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -663,7 +663,7 @@
         ]
       },
       {
-        "id": 13,
+        "id": 9,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -794,7 +794,7 @@
     ],
     "recent": [
       {
-        "id": 12,
+        "id": 8,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -911,13 +911,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 12,
+      "offered": 8,
       "accepted": 0,
-      "declined": 11,
-      "lapsed": 11,
+      "declined": 8,
+      "lapsed": 8,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 0,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,
