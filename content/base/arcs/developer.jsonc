@@ -39,6 +39,10 @@
   "items": [
     {
       "id": "arc.developer", "title_key": "arc-developer", "kind": "housing", "themes": ["scheme"],
+      // An opportunity (DEC-109, amended 2026-12-09, the director's power
+      // 3): an application waits out a busy town and arrives at a quiet
+      // one, for as long as homes stay short.
+      "opportunity": true,
       // A town's matter: `law_in_force` and the broker are a town's.
       "tiers": ["local"], "cooldown_days": 1460,
       "raise": [

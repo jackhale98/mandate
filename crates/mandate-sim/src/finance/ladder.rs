@@ -292,12 +292,43 @@ pub(super) fn ladder(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) 
             }
             t.strain.event = Some(ev);
         }
-        if step == Step::Sound {
-            t.strain.peak = Step::Sound;
-        } else {
-            t.strain.peak = t.strain.peak.max(step);
-        }
+        settle_peak(&mut t.strain, step, today, f.recover_days);
         t.strain.step = step;
+    }
+}
+
+/// The worst step since the treasury was last sound, after a month at
+/// `step` (DEC-115, amended 2026-12-09: a second fall is news). Sound
+/// clears it; a step at or past it is the new worst. A better step starts
+/// (or continues) a recovery: held `recover_days` (0: never), the worst is
+/// set back to the worst step stood on during it, and a recovery that goes
+/// on below that starts again today. Moving within the same step changes
+/// nothing.
+pub(super) fn settle_peak(
+    s: &mut Strain,
+    step: Step,
+    today: mandate_core::SimDate,
+    recover_days: u32,
+) {
+    if step == Step::Sound {
+        s.peak = Step::Sound;
+        s.better = None;
+        return;
+    }
+    if step >= s.peak {
+        s.peak = step;
+        s.better = None;
+        return;
+    }
+    let (since, worst) = match s.better {
+        Some((since, worst)) => (since, worst.max(step)),
+        None => (today, step),
+    };
+    if recover_days > 0 && since <= today && since.days_until(today) >= recover_days {
+        s.peak = worst;
+        s.better = (step < worst).then_some((today, step));
+    } else {
+        s.better = Some((since, worst));
     }
 }
 
@@ -453,5 +484,82 @@ pub(super) fn change(
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mandate_core::SimDate;
+
+    /// The steps announced over a run of months (a step is news when it is
+    /// past the worst since, as `ladder` reads it).
+    fn announced(months: &[Step], recover_days: u32) -> Vec<(usize, Step)> {
+        let mut s = Strain::default();
+        let mut out = Vec::new();
+        for (i, step) in months.iter().enumerate() {
+            if *step > s.peak && *step != Step::Administered {
+                out.push((i, *step));
+            }
+            settle_peak(&mut s, *step, SimDate(i as u32 * 30), recover_days);
+            s.step = *step;
+        }
+        out
+    }
+
+    #[test]
+    fn a_second_fall_after_a_year_at_a_better_step_is_news() {
+        let mut months = vec![Step::ServicesCut, Step::Borrowing, Step::Hole];
+        // Climbed back to borrowing and held there a year and more.
+        months.extend(std::iter::repeat_n(Step::Borrowing, 14));
+        months.push(Step::Hole);
+        let got = announced(&months, 365);
+        assert_eq!(
+            got,
+            vec![
+                (0, Step::ServicesCut),
+                (1, Step::Borrowing),
+                (2, Step::Hole),
+                (17, Step::Hole)
+            ]
+        );
+        // Without re-arming (0), the second fall is silent, as before.
+        assert_eq!(announced(&months, 0).len(), 3);
+    }
+
+    #[test]
+    fn a_short_recovery_or_moving_within_a_step_is_not_news() {
+        // Back to borrowing for half a year, then the hole again: silent.
+        let mut months = vec![Step::Hole];
+        months.extend(std::iter::repeat_n(Step::Borrowing, 6));
+        months.push(Step::Hole);
+        assert_eq!(announced(&months, 365), vec![(0, Step::Hole)]);
+        // Standing on one step for years announces it once.
+        let months = vec![Step::Borrowing; 40];
+        assert_eq!(announced(&months, 365), vec![(0, Step::Borrowing)]);
+    }
+
+    #[test]
+    fn the_worst_step_of_the_recovery_is_kept_and_sound_clears_all() {
+        // From the hole, a year between borrowing and cut: re-armed at
+        // borrowing, so lenders (worse) is news and borrowing is not.
+        let mut months = vec![Step::Hole];
+        for i in 0..14 {
+            months.push(if i % 2 == 0 {
+                Step::ServicesCut
+            } else {
+                Step::Borrowing
+            });
+        }
+        months.push(Step::Borrowing);
+        months.push(Step::Lenders);
+        let got = announced(&months, 365);
+        assert_eq!(got, vec![(0, Step::Hole), (16, Step::Lenders)]);
+        // Sound clears the worst at once, whatever the time.
+        let months = vec![Step::Hole, Step::Sound, Step::ServicesCut];
+        assert_eq!(
+            announced(&months, 365),
+            vec![(0, Step::Hole), (2, Step::ServicesCut)]
+        );
     }
 }

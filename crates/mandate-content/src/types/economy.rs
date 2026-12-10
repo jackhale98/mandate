@@ -480,6 +480,13 @@ pub struct FiscalParams {
     /// the budget (pro rata beyond it), and sets the budget to what
     /// revenue leaves after the debt's paydown: the books balance.
     pub administered_programmes: f64,
+    /// A town that has held a better step of the ladder than its worst
+    /// since it was last sound for this many days has its worst set back to
+    /// that step, so a fresh slide is news again (DEC-115, amended
+    /// 2026-12-09: a second fall is news). 0: never; only Sound re-arms.
+    /// Absent: a year.
+    #[serde(default = "recover_days")]
+    pub recover_days: u32,
     /// Money missing from the accounts, and the audit that finds it
     /// (STAGED_ARCS §8 item 7). Absent: it never goes missing.
     #[serde(default)]
@@ -574,9 +581,16 @@ impl Default for FiscalParams {
             administered_hold: 0.85,
             administered_debt: 0.5,
             administered_programmes: 0.1,
+            recover_days: recover_days(),
             audit: AuditParams::default(),
         }
     }
+}
+
+/// `FiscalParams::recover_days` when absent: a year (a placeholder until
+/// the M6 tuning pass).
+fn recover_days() -> u32 {
+    365
 }
 
 /// Pass-through of a law's direct counts to what it added, net (the

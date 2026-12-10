@@ -117,6 +117,12 @@ pub struct Told {
     pub topic: ContentKey,
     pub on: SimDate,
     pub tells: Vec<(Subject, Level)>,
+    /// The worry named for each worry subject it told (the town's, a
+    /// neighbourhood's: its felt top worry then, `super::worry_named`), so
+    /// a new top worry is news even at a level the player holds (owner,
+    /// 2026-12-09). Absent while none (save v63).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub worries: Vec<(Subject, ContentKey)>,
 }
 
 impl TalkState {
@@ -380,6 +386,7 @@ mod tests {
                     },
                     Level::Heard,
                 )],
+                worries: Vec::new(),
             },
         );
         t.record_told(
@@ -388,6 +395,7 @@ mod tests {
                 topic: "topic.who_runs".into(),
                 on: SimDate(5),
                 tells: Vec::new(),
+                worries: Vec::new(),
             },
         );
         assert_eq!(t.told[&CharacterId(1)].len(), 1, "one entry a topic");

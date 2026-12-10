@@ -127,7 +127,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// ledger entry holds (`Entry::claims`) and the conditions `power_shape`,
 /// `seat_share`, `organisations`, `kin_in_posts`, `outlet` and
 /// `believes_nobody`, which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 61;
+/// v62: opportunity arcs and news (M6 (b)): a talk record's worries named
+/// (`Told::worries`) and a treasury's recovery (`Strain::better`), both
+/// absent while none.
+pub const SAVE_FORMAT_VERSION: u16 = 62;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -519,6 +522,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // next monthly pass, and the claims of what the player knows are
         // recorded from live state as the save loads (`knowledge::on_load`).
         (60, power_shapes),
+        // Opportunity arcs and news: a talk record's worries named and a
+        // treasury's recovery are new and optional; an older save has none.
+        (61, worries_named),
     ];
     let mut value = value;
     let mut v = from;
@@ -1511,6 +1517,13 @@ fn night_recap(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// loads (FALLIBLE_ANSWERS §6.7, `knowledge::on_load`); nothing to carry
 /// here.
 fn power_shapes(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v61 → v62 (opportunity arcs and news): `Told::worries` and
+/// `Strain::better` are new and optional; nothing to carry (a worry heard
+/// before loading is not named, so it is not news until heard again).
+fn worries_named(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 
