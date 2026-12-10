@@ -12,6 +12,22 @@
 .scn-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding: 8px 8px 4px; }
 .scn-stage-row { display: flex; align-items: flex-end; gap: 8px; width: min(680px, 100%); min-height: 0; }
 .scn-face { flex: none; }
+
+/* An interview (EXCHANGE_SCENES §17): two faces across a desk, portrait for a phone. */
+.scn-layer[data-layout="interview"] .scn-stage { flex-direction: column; align-items: center; justify-content: flex-end; }
+.scn-layer[data-layout="interview"] .scn-bubbles { padding-bottom: 6px; }
+.scn-face-you { transform: scaleX(-1); }
+.scn-desk {
+  flex: none; width: min(680px, 100%); height: 10px; margin-top: -4px;
+  background: var(--dlg-paper-2); border: 2px solid var(--dlg-rim); border-bottom-width: 4px;
+}
+/* A crowd's room: small faces behind the one who asks, cut off rather than scrolled. */
+.scn-layer[data-layout="crowd"] .scn-stage { flex-direction: column; align-items: center; justify-content: flex-end; }
+.scn-room-faces {
+  flex: none; display: flex; gap: 4px; justify-content: center; width: min(680px, 100%);
+  overflow: hidden; max-width: 100%; margin-bottom: 4px; opacity: 0.85;
+}
+.portrait.scn-room-face { --p: 3px; flex: none; }
 .scn-bubbles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 14px; }
 .scn-layer .scn-bubble { position: relative; transform: none; max-width: 100%; width: auto; }
 .scn-layer .scn-bubble.dlg-bubble-side .dlg-bubble-body { border-left-width: 6px; }
@@ -120,9 +136,12 @@
 
 @media (max-width: 480px) {
   .scn-face { --p: 5px; }
+  .portrait.scn-room-face { --p: 2px; }
+  /* Two faces and the bubble share 390 px: the faces give way first. */
+  .scn-layer[data-layout="interview"] .scn-face { --p: 4px; }
 }
 @media (max-height: 640px) {
-  .scn-face { display: none; }
+  .scn-face, .scn-room-faces, .scn-desk { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   :where(:root:not([data-motion="full"])) .scn-layer, :where(:root:not([data-motion="full"])) .scn-box-wrap { animation: none; }

@@ -268,11 +268,15 @@ fn state_shape_matches_format_version() {
     // v56 -> v57: industries I4 (DEC-110 §7): a proposal's slot may be
     // bound to an industry (`Bound::Industry`). Migration: `industry_slots`
     // (nothing to carry).
-    // v57 -> v60 (v58 and v59 are left to other builders): the night's
-    // recap ("While you were away", M6): `act.recaps`, a vote's blocs, who
-    // crossed and the player's own vote, the skip snapshot's approval,
-    // record and worry. All optional; migration `night_recap` (nothing to
-    // carry). The fingerprint did not move.
+    // v57 -> v59 (v58 skipped): interviews and speeches (EXCHANGE_SCENES
+    // §17). The scenes a verb opened (`ArcsState::scenes`, absent while
+    // empty), `What::Crisis` and the command `scene`; the sample game opens
+    // none, so the shape holds. Migration: `verb_scenes` (nothing to carry).
+    // v59 -> v60: the night's recap ("While you were away", M6):
+    // `act.recaps`, a vote's blocs, who crossed and the player's own vote,
+    // the skip snapshot's approval, record and worry. All optional;
+    // migration `night_recap` (nothing to carry). The fingerprint did not
+    // move.
     const EXPECTED: (u16, &str) = (60, "4f49d26be0719de1");
     let c = content();
     let mut e = generate(

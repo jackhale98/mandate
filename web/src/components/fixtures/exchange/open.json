@@ -277,6 +277,63 @@
       "moved_points": null
     }
   ],
+  "room": [
+    {
+      "id": 1254,
+      "ambient_slot": null,
+      "name": "Abel Tamsin",
+      "role_key": "occupation-teacher",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1568,
+      "ambient_slot": null,
+      "name": "Saul Achter",
+      "role_key": "occupation-head_teacher",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1716,
+      "ambient_slot": null,
+      "name": "Noor Dellley",
+      "role_key": "occupation-resident",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1717,
+      "ambient_slot": null,
+      "name": "Bianca Rook",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1724,
+      "ambient_slot": null,
+      "name": "Cora Ironfield",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    }
+  ],
   "round": 0,
   "rounds": 3,
   "prompt": null,

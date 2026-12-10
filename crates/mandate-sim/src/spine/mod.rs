@@ -169,6 +169,13 @@ impl PlayerAct {
             PlayerCommand::RespondAsk { .. } => PlayerAct::RespondAsk,
             PlayerCommand::Promise { .. } => PlayerAct::Promise,
             PlayerCommand::Exchange { .. } => PlayerAct::Exchange,
+            // A verb whose result is a scene is the verb (a speech: the
+            // scene itself).
+            PlayerCommand::Scene { verb } => match verb.key() {
+                mandate_content::arcs::SceneVerbKey::Press => PlayerAct::Press,
+                mandate_content::arcs::SceneVerbKey::TownHall => PlayerAct::TownHall,
+                mandate_content::arcs::SceneVerbKey::Speech => PlayerAct::Exchange,
+            },
         }
     }
 }

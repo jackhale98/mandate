@@ -78,6 +78,7 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             out.effects.push_request(q);
         }
     }
+    verb_scenes(a, r, out);
     // The opening the player chose (`arcs::opening`): raised today, so its
     // first stage's beats are on offer on turn 1.
     let opens = out.take(|e| matches!(e, Effect::OpenArc { .. }));
@@ -103,6 +104,42 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
         .any(|x| x.clock == Some(r.date) || x.exchange.is_some())
     {
         run_all(a, r, out, false);
+    }
+}
+
+/// Scenes a verb opened (EXCHANGE_SCENES §17): one left under way as the
+/// turn ended forfeits its rounds left, as an arc's does (a scene never
+/// spans a turn), and the finished beyond [`super::SCENES_KEPT`] are let
+/// go, oldest first.
+fn verb_scenes(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    use exchange::play;
+    if r.player.is_some() && a.scenes.iter().any(|x| x.exchange.is_some()) {
+        let pol = r.politics();
+        let v = View::new(r, pol);
+        let today = r.date;
+        for i in 0..a.scenes.len() {
+            let Some(mut xs) = a.scenes[i].exchange.take() else {
+                continue;
+            };
+            let mut run = a.scenes[i].clone();
+            if let Some(sc) = exchange::scene(r.content, &run, &xs.beat) {
+                let planned = play::plan(&v, out.events, &sc, &mut run, &mut xs, false);
+                let (requests, ev) =
+                    play::commit(planned, &sc, &mut run, xs, today, &mut |kind, causes| {
+                        out.events.record(today, kind, causes)
+                    });
+                post(out, &mut a.deferred, requests, Cause::caused_by(ev));
+            }
+            a.scenes[i] = run;
+        }
+    }
+    let mut done = a.scenes.iter().filter(|x| x.exchange.is_none()).count();
+    while done > super::SCENES_KEPT {
+        let Some(i) = a.scenes.iter().position(|x| x.exchange.is_none()) else {
+            break;
+        };
+        a.scenes.remove(i);
+        done -= 1;
     }
 }
 
@@ -1227,6 +1264,11 @@ fn ready(
         0
     };
     let cap = usize::from(content.director.arcs_active);
+    // A verb's scene (EXCHANGE_SCENES §17) is opened by its verb, never
+    // raised.
+    if def.verb.is_some() {
+        return Err(Held::NotYet);
+    }
     if !def.tiers.contains(&at.tier()) {
         return Err(Held::Tier);
     }

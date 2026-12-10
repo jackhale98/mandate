@@ -313,10 +313,10 @@ function People({ v }: { v: PlacePanelView }) {
 /** Generic actions a place offers, each with its costs and risks. */
 function Actions({ v, skip }: { v: PlacePanelView; skip: Set<string> }) {
   const tr = useGame((s) => s.tr);
-  const forms = new Set<string>(["canvass", "town_hall", "rest", "advertise", "dip_funds", ...TALK_VERBS]);
+  const forms = new Set<string>(["canvass", "town_hall", "speech", "rest", "advertise", "dip_funds", ...TALK_VERBS]);
   const campaign = useGame((s) => s.campaign);
   // Late-only actions (an envelope at the diner) are listed by their late variant.
-  const shown = v.actions.filter((a) => (!a.late_night || a.action === "take_bribe") && !skip.has(a.action) && forms.has(a.action) && (a.action !== "advertise" || campaign?.in_campaign));
+  const shown = v.actions.filter((a) => (!a.late_night || a.action === "take_bribe") && !skip.has(a.action) && forms.has(a.action) && ((a.action !== "advertise" && a.action !== "speech") || campaign?.in_campaign));
   if (shown.length === 0) return null;
   return (
     <>
@@ -327,7 +327,7 @@ function Actions({ v, skip }: { v: PlacePanelView; skip: Set<string> }) {
           {TALK_VERBS.has(a.action) ? (
             <VerbTalk action={a.action} person={a.with} to={v.location} here={v.here} topic={a.topic} />
           ) : (
-            <ActionForm action={a.action as FormAction} hood={a.action === "canvass" || a.action === "town_hall" ? v.location.neighborhood : null} />
+            <ActionForm action={a.action as FormAction} hood={a.action === "canvass" || a.action === "town_hall" || a.action === "speech" ? v.location.neighborhood : null} />
           )}
         </section>
       ))}

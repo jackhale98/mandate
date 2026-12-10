@@ -177,6 +177,51 @@ pub fn action_of(id: &str) -> Option<(Action, bool)> {
     })
 }
 
+/// The local part of an interview's choice (`choice.press.interview`,
+/// `choice.press.interview.<bill>`): the press as a scene (EXCHANGE_SCENES
+/// §17), the player's way to the press. The statement (`general`, a bill's
+/// id) stays the one action's, for the routed `Act` the bots, stand-ins and
+/// the proxy send; the talk panel lists the interview in its place
+/// ([`listed`]).
+pub const INTERVIEW: &str = "interview";
+
+/// The choice that gives an interview, about a bill or not.
+pub fn interview_choice(policy: Option<u32>) -> String {
+    match policy {
+        None => hooks::choice_id(Verb::Press.owner(), INTERVIEW),
+        Some(p) => hooks::choice_id(Verb::Press.owner(), &format!("{INTERVIEW}.{p}")),
+    }
+}
+
+/// The bill an interview's choice is about (`Some(None)`: none), or
+/// `None` when the topic is not an interview.
+pub fn interview_of(id: &str) -> Option<Option<u32>> {
+    let rest = id
+        .strip_prefix(hooks::PREFIX)?
+        .strip_prefix(Verb::Press.owner())?
+        .strip_prefix('.')?
+        .strip_prefix(INTERVIEW)?;
+    match rest {
+        "" => Some(None),
+        r => Some(Some(r.strip_prefix('.')?.parse().ok()?)),
+    }
+}
+
+/// The choice the talk panel offers for a verb (what a place's "Talk to
+/// them" focuses): the interview for the press, else [`choice_for`].
+pub fn listed_choice_for(action: &Action, late_night: bool) -> Option<String> {
+    match action {
+        Action::Press { policy } if !late_night => Some(interview_choice(*policy)),
+        _ => choice_for(action, late_night),
+    }
+}
+
+/// Whether a choice is listed on the talk panel: every choice but the
+/// press statement the interview stands in for there.
+pub fn listed(id: &str) -> bool {
+    !matches!(action_of(id), Some((Action::Press { .. }, _)))
+}
+
 /// Everyone the verb can be had with now, by id: whoever is offering (the
 /// bribe), else the Named people of `actions.talks.<verb>.with` whose own
 /// place is in the player's home town.
@@ -644,10 +689,47 @@ fn offer(verb: Verb, state: &State, content: &ContentBundle, speaker: CharacterI
             }
         }
     }
-    plans
+    let mut out: Vec<Choice> = plans
         .iter()
         .filter_map(|(a, late)| choice(state, content, verb, a, *late))
-        .collect()
+        .collect();
+    if verb == Verb::Press {
+        let interviews: Vec<Choice> = out.iter().filter_map(|c| interview(content, c)).collect();
+        out.extend(interviews);
+    }
+    out
+}
+
+/// The interview a press statement's choice stands for: the same person,
+/// time, health and place, opening the scene (`actions::scenes`). Its
+/// odds are the scene's, shown on each line (the slip), so none here.
+fn interview(content: &ContentBundle, statement: &Choice) -> Option<Choice> {
+    let (Action::Press { policy }, false) = action_of(&statement.id)? else {
+        return None;
+    };
+    crate::arcs::exchange::verbs::template(content, mandate_content::arcs::SceneVerbKey::Press)?;
+    let (label, say) = match policy {
+        None => ("press-choice-interview", "press-say-interview"),
+        Some(_) => ("press-choice-interview-bill", "press-say-interview-bill"),
+    };
+    Some(Choice {
+        id: interview_choice(policy),
+        label_key: label.into(),
+        say_key: say.into(),
+        odds: None,
+        costs: statement
+            .costs
+            .iter()
+            .filter(|(k, _)| k != "press-cost-gaffe")
+            .cloned()
+            .chain(std::iter::once((
+                "press-cost-scene".to_string(),
+                Vec::new(),
+            )))
+            .collect(),
+        bill: policy,
+        ..statement.clone()
+    })
 }
 
 /// The choice was made: the one action's effect, at the odds shown, with
@@ -664,6 +746,26 @@ fn chosen(
         args: Vec::new(),
         reply_key: None,
     };
+    // An interview: the verb's scene, opened where the player sits with
+    // them; the scene's run and beat ride on the outcome for the screen.
+    if let Some(policy) = interview_of(&choice.id) {
+        let Some(pl) = state.player.clone() else {
+            return fail();
+        };
+        let verb = crate::arcs::exchange::verbs::SceneVerb::Interview {
+            with: Some(speaker.0),
+            policy,
+        };
+        let Ok(res) = super::scenes::scene(state, content, &pl, pl.home().0, &verb) else {
+            return fail();
+        };
+        let mut args: Vec<(String, String)> = vec![("name".into(), name(state, speaker))];
+        args.extend(res.args);
+        return Done {
+            outcome_key: res.outcome_key,
+            args,
+        };
+    }
     let Some((action, late)) = action_of(&choice.id) else {
         return fail();
     };

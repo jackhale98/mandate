@@ -144,8 +144,37 @@ pub struct ArcDef {
     /// from `known`, the stage and the schemer's next move.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scheme: Option<SchemeDef>,
+    /// A scene an everyday verb opens (EXCHANGE_SCENES §17; BEING_THERE
+    /// §2): the director never raises it. The verb casts its roles where
+    /// the player stands and begins its one scene at once, keeping the
+    /// verb's own time and place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verb: Option<SceneVerbKey>,
     /// The first stage is where a run starts.
     pub stages: Vec<StageDef>,
+}
+
+/// The verbs whose result is a scene.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SceneVerbKey {
+    /// The press interview, across the desk from a reporter.
+    Press,
+    /// A public meeting in a neighborhood: the floor asks.
+    TownHall,
+    /// A campaign speech on a neighborhood's streets.
+    Speech,
+}
+
+impl SceneVerbKey {
+    /// Its action key (`action_costs`, the places that offer it).
+    pub fn key(self) -> &'static str {
+        match self {
+            SceneVerbKey::Press => "press",
+            SceneVerbKey::TownHall => "town_hall",
+            SceneVerbKey::Speech => "speech",
+        }
+    }
 }
 
 /// Whose scheme an arc tells, and what knowing of it is (`ArcDef::scheme`).
@@ -1534,9 +1563,9 @@ impl Checker<'_> {
 
 /// Arguments an exchange's sentences may use beside the arc's own: the
 /// thing a prompt or a line names, as names and keys (facts, never prose).
-pub const EXCHANGE_ARGS: [&str; 14] = [
+pub const EXCHANGE_ARGS: [&str; 19] = [
     "answer", "group", "worry", "law", "promise", "fact", "other", "second", "size", "n", "of",
-    "round", "outcome", "last_day",
+    "round", "outcome", "last_day", "record", "crisis", "outlet", "pct", "matter",
 ];
 
 /// The sentences every scene shares (`locale/en/exchange.ftl`): labels,
@@ -1550,6 +1579,7 @@ pub fn exchange_shared_keys() -> Vec<String> {
         .collect();
     for k in [
         "record",
+        "record-worry",
         "heard",
         "turn-unknown",
         "turn-nothing",
@@ -1572,6 +1602,7 @@ pub fn exchange_shared_keys() -> Vec<String> {
         "cost-second",
         "cost-public",
         "risk-secondhand",
+        "risk-slip",
         "note-votes",
         "note-cools",
         "room-well",
@@ -1654,7 +1685,9 @@ pub fn lints(b: &ContentBundle) -> Vec<Issue> {
 /// not which ending it is.
 pub fn unread_scenes(b: &ContentBundle) -> Vec<(&str, String)> {
     let mut out = Vec::new();
-    for a in &b.arcs {
+    // A verb's scene (`verb`) is the verb's result, not a turn of a story:
+    // it has no ending to reach.
+    for a in b.arcs.iter().filter(|a| a.verb.is_none()) {
         let mut edge_conds: Vec<&Condition> = Vec::new();
         for s in &a.stages {
             for e in &s.next {
@@ -1734,7 +1767,13 @@ impl Checker<'_> {
         if !beat.once {
             err(issues, "a scene is played once".into());
         }
-        self.role(at, &x.at, RoleKind::Place, issues);
+        // A verb's scene may be held on a street (a speech): an area.
+        let held = if self.a.verb.is_some() {
+            RoleKind::Spot
+        } else {
+            RoleKind::Place
+        };
+        self.role(at, &x.at, held, issues);
         if self.a.role(&x.at).is_some_and(|r| r.optional) {
             err(issues, format!("its place `{}` must always be cast", x.at));
         }
@@ -2103,6 +2142,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         }
     }
     let mut ids: BTreeSet<&str> = BTreeSet::new();
+    let mut verbs: Vec<SceneVerbKey> = Vec::new();
     for a in &b.arcs {
         let owner = a.id.as_str();
         let err = |issues: &mut Vec<Issue>, msg: String| issues.push(Issue::error(owner, &msg));
@@ -2378,7 +2418,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         ck.conditions(ConditionUse::ArcRaise, &[], &a.raise, issues);
         // Raised by the world: by conditions at the jurisdiction, or by
         // who its cast binds to and what holds of them (`given`).
-        if a.raise.is_empty() && a.given.is_empty() {
+        if a.raise.is_empty() && a.given.is_empty() && a.verb.is_none() {
             err(
                 issues,
                 "an arc is raised by conditions over simulated state: `raise` and `given` \
@@ -2419,6 +2459,53 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 }
                 ck.key(&p.caption_key, &[], issues);
             }
+        }
+
+        // A verb's scene (§17): one stage, its turn, holding one scene. It
+        // is never raised and never ends by an edge: the graph's rules are
+        // an arc's, not a scene's.
+        if let Some(verb) = a.verb {
+            if verbs.contains(&verb) {
+                err(
+                    issues,
+                    format!("a second scene for the verb `{}`", verb.key()),
+                );
+            }
+            verbs.push(verb);
+            if a.frame.is_some() || a.standing.is_some() || a.opportunity || a.scheme.is_some() {
+                err(
+                    issues,
+                    "a verb's scene is opened by its verb: no frame, standing, opportunity or scheme"
+                        .into(),
+                );
+            }
+            let (mut set, mut seen, mut engine) =
+                (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+            match a.stages.as_slice() {
+                [s] if s.exit.is_none() && s.next.is_empty() => match s.beats.as_slice() {
+                    [beat] => match &beat.kind {
+                        BeatKind::Exchange(x) => {
+                            let at = format!("beat `{}.{}`", s.id, beat.id);
+                            ck.exchange(&at, s, beat, x, &mut set, &mut seen, &mut engine, issues);
+                            if !x.outcome.is_empty() {
+                                err(
+                                    issues,
+                                    format!(
+                                        "{at}: a verb's scene has no run to mark: no `outcome`"
+                                    ),
+                                );
+                            }
+                        }
+                        _ => err(issues, "a verb's scene holds an exchange beat".into()),
+                    },
+                    _ => err(issues, "a verb's scene holds one beat".into()),
+                },
+                _ => err(
+                    issues,
+                    "a verb's scene is one stage, with no edges and no exit".into(),
+                ),
+            }
+            continue;
         }
 
         // Stages: unique ids, a graph with exits, every stage ending on time.

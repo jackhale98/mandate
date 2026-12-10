@@ -11,7 +11,8 @@ import { billName } from "./BillCard";
 
 // Lobbying is a conversation (M6 note 29): talk to the member (the whip's list, their sheet), not a form.
 // So are fundraising, the press, the bribe and the leak (DEC-114, B5): ./talk/VerbTalk.
-export type FormAction = "canvass" | "town_hall" | "rest" | "advertise" | "dip_funds";
+// The town hall meeting and a campaign speech open a scene as their result (EXCHANGE_SCENES §17): `CommandDto::Scene`.
+export type FormAction = "canvass" | "town_hall" | "speech" | "rest" | "advertise" | "dip_funds";
 
 /**
  * One action with its choices, cost, and risks (DEC-073). Choosing it
@@ -41,18 +42,20 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
   const hood = fixedHood ?? hoodSel ?? o.town.neighborhoods[0]?.id ?? 0;
   const live = o.bills.filter((b) => b.status === "under_consideration" || b.status === "enacted" || b.status === "in_effect");
   const cost = p.action_costs.find((c) => c.action === action) ?? { action, slots: 1, health: 0 };
-  const hoodScoped = action === "canvass" || action === "town_hall";
+  const hoodScoped = action === "canvass" || action === "town_hall" || action === "speech";
   const route = routeFor(pocket, { action, lateNight: false, neighborhood: hoodScoped ? hood : null });
-  const hoodIndex = o.town.neighborhoods.findIndex((h) => h.id === hood);
-  const pct = (v: number) => Math.round(v * 100);
 
-  let act: ActionDto | null;
+  let act: ActionDto | null = null;
+  let scene: CommandDto | null = null;
   switch (action) {
     case "canvass":
       act = issue ? { type: "canvass", neighborhood: hood, issue } : { type: "canvass", neighborhood: hood };
       break;
     case "town_hall":
-      act = { type: "town_hall", neighborhood: hood, policy: bill };
+      scene = { type: "scene", verb: bill === null ? { type: "town_hall", neighborhood: hood } : { type: "town_hall", neighborhood: hood, policy: bill } };
+      break;
+    case "speech":
+      scene = { type: "scene", verb: { type: "speech", neighborhood: hood } };
       break;
     case "rest":
       act = { type: "rest" };
@@ -64,7 +67,7 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       act = { type: action };
       break;
   }
-  const cmd: CommandDto | null = act ? { type: "act", action: act, late_night: false } : null;
+  const cmd: CommandDto | null = scene ?? (act ? { type: "act", action: act, late_night: false } : null);
   // Walking first (DEC-088, amended 2026-12-09): away from where it is done, the default mode points there ("Go to …")
   // and the action is taken there; rest, advertising and dipping into funds stay one tap anywhere, as quick mode's form.
   const goFirst = !quick && route?.to && !route.here && cmd !== null && !oneTap(cmd) ? route.to : null;
@@ -130,7 +133,6 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
             {tr.t("ui-cost-line", { slots: cost.slots, health: Math.max(0, cost.health) })} {tr.t(`tradeoff-${action.replace(/_/g, "-")}`)}
           </>
         )}
-        {action === "town_hall" && <strong> {tr.t("ui-risk-hostile", { pct: pct(o.town.town_hall_risk[hoodIndex] ?? 0) })}</strong>}
       </p>
       {/* DEC-073: the chance it comes out, before you commit (a coarse band). */}
       {shady && (
@@ -195,4 +197,4 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
 }
 
 /** The agenda kinds, in the order the pocket lists them: forms, and the verbs had in conversation (./talk/VerbTalk). */
-export const AGENDA: string[] = ["canvass", "town_hall", "press", "fundraise", "rest", "advertise", "take_bribe", "dip_funds", "leak_file"];
+export const AGENDA: string[] = ["canvass", "town_hall", "speech", "press", "fundraise", "rest", "advertise", "take_bribe", "dip_funds", "leak_file"];

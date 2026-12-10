@@ -825,6 +825,12 @@ press-reply-editor = "Sit down. What do you want the town reading tomorrow?"
 press-reply-wary = "Go on, then. I'll print what you say, not what you meant."
 press-reply = "Go on, then. I'm writing."
 press-cost-gaffe = a { $risk }% chance of a gaffe
+# The interview as a scene (EXCHANGE_SCENES §17): two rounds across the desk.
+press-choice-interview = Sit down for an interview
+press-choice-interview-bill = Sit down for an interview about { $bill }
+press-say-interview = "Ask me anything. I have the time."
+press-say-interview-bill = "I want to talk about { $bill }. Ask me what you like."
+press-cost-scene = two rounds of questions, the odds of a slip shown on each answer
 fundraise-choice-day = Ask them to give to the campaign
 fundraise-choice-late = Ask them over a late dinner
 fundraise-say-day = "The campaign needs friends. Can I count on you?"

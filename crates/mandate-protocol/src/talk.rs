@@ -854,6 +854,9 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
     // word" is why the player came. Checked as the command checks them.
     let mut choices: Vec<TopicView> = talk::hooks::offered(st, content, id)
         .into_iter()
+        // The press statement is the routed one action's; the panel
+        // offers the interview in its place (EXCHANGE_SCENES §17).
+        .filter(|c| mandate_sim::actions::verbs::listed(&c.id))
         .map(|c| {
             // Lobbying needs no walk (DEC-051): it is checked as sent, with
             // the late flag of the view (a day's argument is refused late).

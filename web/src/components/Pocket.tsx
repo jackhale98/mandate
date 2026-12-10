@@ -83,7 +83,7 @@ function Agenda({ p }: { p: PocketView }) {
   const visit = useGame((s) => s.visit);
   // Nothing is chosen until the player picks an action.
   const [kind, setKind] = useState<string | null>(null);
-  const kinds = AGENDA.filter((k) => k !== "advertise" || p.in_campaign);
+  const kinds = AGENDA.filter((k) => (k !== "advertise" && k !== "speech") || p.in_campaign);
   const go = (action: string) => {
     const to = routeFor(p, { action, lateNight: false, neighborhood: null })?.to;
     if (to) void visit(to.location);

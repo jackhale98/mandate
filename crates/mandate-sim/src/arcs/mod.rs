@@ -348,7 +348,17 @@ pub struct ArcsState {
     /// jurisdiction) (save v40; not written while none waits).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub waiting: Vec<ArcWait>,
+    /// Scenes an everyday verb opened (EXCHANGE_SCENES §17): a run of a
+    /// verb's arc (`ArcDef::verb`) each, with ids from `ids`. Never raised,
+    /// never ticked: one under way is forfeited as the turn ends, and the
+    /// last [`SCENES_KEPT`] finished are kept for their result and their
+    /// events' text (save v59; not written while none).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub scenes: Vec<ArcRun>,
 }
+
+/// Finished verb scenes kept (`ArcsState::scenes`).
+pub const SCENES_KEPT: usize = 6;
 
 impl ArcsState {
     /// Nothing has ever run: not written to a save (a game no arc has
@@ -359,15 +369,20 @@ impl ArcsState {
             && self.cooldowns.is_empty()
             && self.deferred.is_empty()
             && self.waiting.is_empty()
+            && self.scenes.is_empty()
             && self.ids.peek_next() == 0
     }
 
+    /// A live run, or a verb's scene.
     pub fn run(&self, id: ArcId) -> Option<&ArcRun> {
-        self.runs.iter().find(|r| r.id == id)
+        self.runs.iter().chain(&self.scenes).find(|r| r.id == id)
     }
 
     pub fn run_mut(&mut self, id: ArcId) -> Option<&mut ArcRun> {
-        self.runs.iter_mut().find(|r| r.id == id)
+        self.runs
+            .iter_mut()
+            .chain(self.scenes.iter_mut())
+            .find(|r| r.id == id)
     }
 
     /// The live runs at a jurisdiction, in id order.

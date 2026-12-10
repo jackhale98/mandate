@@ -36,6 +36,7 @@ pub mod landing;
 pub mod moves;
 pub mod play;
 pub mod state;
+pub mod verbs;
 pub mod view;
 
 pub use play::{ExchangeAct, apply};
@@ -151,10 +152,14 @@ pub fn day_passed(run: &ArcRun, today: SimDate) -> bool {
     run.clock.is_some_and(|c| today >= c)
 }
 
-/// Where a scene is held: the cast place.
+/// Where a scene is held: the cast place, or a neighborhood's streets (a
+/// verb's scene held outdoors: a speech).
 pub fn place(run: &ArcRun, def: &ArcExchangeDef) -> Option<Location> {
     match run.actor(&def.at)? {
         crate::arcs::ArcActor::Place { id } => Some(Location::Place { place: id }),
+        crate::arcs::ArcActor::Area {
+            area: crate::world::Area::Hood { id },
+        } => Some(Location::Street { neighborhood: id }),
         _ => None,
     }
 }

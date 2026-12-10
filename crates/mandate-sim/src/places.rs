@@ -51,7 +51,7 @@ pub enum Offer<'a> {
 }
 
 /// Actions done in a particular neighbourhood (the target neighbourhood).
-pub const NEIGHBORHOOD_ACTIONS: [&str; 2] = ["canvass", "town_hall"];
+pub const NEIGHBORHOOD_ACTIONS: [&str; 3] = ["canvass", "town_hall", "speech"];
 
 fn bad(msg: String) -> EngineError {
     EngineError::InvalidCommand(msg)
@@ -217,6 +217,7 @@ pub fn action_of(state: &State, cmd: &PlayerCommand) -> Option<(&'static str, bo
         | PlayerCommand::Exchange { .. } => {
             return None;
         }
+        PlayerCommand::Scene { verb } => (verb.key().key(), false, verb.hood()),
         PlayerCommand::CastVote { .. } => ("vote", false, None),
         PlayerCommand::File { .. } => ("file", false, None),
         PlayerCommand::DraftPolicy { .. } | PlayerCommand::DraftFamily { .. } => {

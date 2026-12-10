@@ -654,6 +654,10 @@
             "sides": {
               "$ref": "#/$defs/SidesDef"
             },
+            "slip": {
+              "description": "Any line but `pass` may slip (a press interview): its chance is the\nline's own times one less the player's gaffe risk (the press's\nrule), shown on the line; a slip lands as a line that did not stand.",
+              "type": "boolean"
+            },
             "table": {
               "anyOf": [
                 {
@@ -1280,6 +1284,17 @@
         },
         "title_key": {
           "type": "string"
+        },
+        "verb": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SceneVerbKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A scene an everyday verb opens (EXCHANGE_SCENES §17; BEING_THERE\n§2): the director never raises it. The verb casts its roles where\nthe player stands and begins its one scene at once, keeping the\nverb's own time and place."
         }
       },
       "required": [
@@ -2148,6 +2163,11 @@
         {
           "const": "person",
           "description": "One cast person.",
+          "type": "string"
+        },
+        {
+          "const": "readers",
+          "description": "The areas one level down, weighed by an outlet's readers there (its\nreach by class and age) and starting where its lean pulls them: the\noutlet of the scene's `outlet` reading (an interview's paper).",
           "type": "string"
         }
       ]
@@ -8501,7 +8521,19 @@
           },
           "type": "array"
         },
+        "hostile_personal": {
+          "default": 0.2,
+          "description": "Weight added to the personal sources by an outlet's hostility to\nthe player.",
+          "format": "double",
+          "type": "number"
+        },
         "integrity_bar": {
+          "format": "double",
+          "type": "number"
+        },
+        "interest": {
+          "default": 0.5,
+          "description": "An outlet's interests: an attack on one of its worries weighs this\nmuch more in its reporter's deck.",
           "format": "double",
           "type": "number"
         },
@@ -11232,6 +11264,12 @@
         },
         "public_share": {
           "description": "A public fault counts at this: people have heard it.",
+          "format": "double",
+          "type": "number"
+        },
+        "readers_lean": {
+          "default": 0.2,
+          "description": "How far an outlet's hostility to the player pulls its readers'\nstarting lean (`readers`).",
           "format": "double",
           "type": "number"
         },
@@ -16351,6 +16389,11 @@
         {
           "const": "table",
           "description": "Two short lists: what is asked and what is offered (a negotiation).",
+          "type": "string"
+        },
+        {
+          "const": "interview",
+          "description": "Two people across a desk, the readers as a strip (a press\ninterview; portrait on a phone).",
           "type": "string"
         }
       ]
@@ -21872,6 +21915,26 @@
         }
       ]
     },
+    "SceneVerbKey": {
+      "description": "The verbs whose result is a scene.",
+      "oneOf": [
+        {
+          "const": "press",
+          "description": "The press interview, across the desk from a reporter.",
+          "type": "string"
+        },
+        {
+          "const": "town_hall",
+          "description": "A public meeting in a neighborhood: the floor asks.",
+          "type": "string"
+        },
+        {
+          "const": "speech",
+          "description": "A campaign speech on a neighborhood's streets.",
+          "type": "string"
+        }
+      ]
+    },
     "SchemeDef": {
       "additionalProperties": false,
       "description": "Whose scheme an arc tells, and what knowing of it is (`ArcDef::scheme`).",
@@ -22702,6 +22765,12 @@
           "format": "double",
           "type": "number"
         },
+        "crisis": {
+          "default": 0.5,
+          "description": "A crisis let pass with no answer of the player's (`crisis_record`),\nand one answered with a law of theirs (`record`).",
+          "format": "double",
+          "type": "number"
+        },
         "failed_line": {
           "description": "A law whose ledger delivers less than this is \"failed\".",
           "format": "double",
@@ -22722,6 +22791,12 @@
           "type": "number"
         },
         "gravity_misconduct": {
+          "format": "double",
+          "type": "number"
+        },
+        "kept": {
+          "default": 0.5,
+          "description": "A promise kept, as the player's record (`record`), fading as a\nbroken one does.",
           "format": "double",
           "type": "number"
         },
@@ -22831,29 +22906,38 @@
     },
     "SourceKind": {
       "description": "Where a prompt comes from (§4.1): code that reads one owner's state and\ngives zero or more true things to put to the player.",
-      "enum": [
-        "broken_promise",
-        "vote_against_lean",
-        "failed_law",
-        "thin_record",
-        "absent",
-        "scandal",
-        "hidden_fact",
-        "governing_record",
-        "the_matter",
-        "who_pays",
-        "demand",
-        "debt_record",
-        "bind",
-        "terms",
-        "the_fact",
-        "contradiction",
-        "who_else",
-        "evidence_held",
-        "fitness",
-        "top_worry"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "enum": [
+            "broken_promise",
+            "vote_against_lean",
+            "failed_law",
+            "thin_record",
+            "absent",
+            "scandal",
+            "hidden_fact",
+            "governing_record",
+            "the_matter",
+            "who_pays",
+            "demand",
+            "debt_record",
+            "bind",
+            "terms",
+            "the_fact",
+            "contradiction",
+            "who_else",
+            "evidence_held",
+            "fitness",
+            "top_worry"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "crisis_record",
+          "description": "A crisis in a place the player held a post that ended with no law\nof theirs among its answers (the record's other side, §17).",
+          "type": "string"
+        }
+      ]
     },
     "Speaker": {
       "description": "Who puts a round's prompt.",

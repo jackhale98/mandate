@@ -165,6 +165,23 @@ fn crowd_reading(v: &View<'_>, g: &Group) -> (f64, f64) {
     (voters, if aware > 0.0 { acc / aware } else { 0.0 })
 }
 
+/// An outlet's readers in a crowd group: its voters, each weighed by the
+/// outlet's reach into their class and age.
+fn readers(v: &View<'_>, g: &Group, o: &crate::media::Outlet) -> f64 {
+    let pop = v.r.population();
+    let mut w = 0.0;
+    for (h, ci) in cohorts(v, g) {
+        let c = &pop.hoods[h].cohorts[ci];
+        w += f64::from(c.count)
+            * f64::from(c.turnout)
+            * o.weight(
+                crate::population::age_of(ci),
+                crate::population::class_of(ci),
+            );
+    }
+    w * f64::from(o.reach)
+}
+
 /// A member's support of the player: their opinion, a step for sharing a
 /// party and a step for owing the player a favour (the three terms the
 /// `body_support` condition counts).
@@ -268,6 +285,34 @@ fn source(
                         class: None,
                         community: Some(k),
                     })
+                })
+                .collect()
+        }
+        AudienceFrom::Readers => {
+            let Some(base) = base_area(v, run, a.of.as_deref()) else {
+                return Vec::new();
+            };
+            // The paper's readers: its reach by class and age; its lean
+            // pulls where they start by how far it is from the player.
+            let outlet = super::verbs::outlet_of(v.r.media(), run);
+            let pull = outlet
+                .zip(v.player().and_then(|pl| v.pol.get(pl.politician)))
+                .map_or(0.0, |(o, me)| crate::media::hostility(o, me))
+                * p.readers_lean;
+            below(world, base)
+                .into_iter()
+                .map(|area| {
+                    let g = Group::Area {
+                        area,
+                        class: None,
+                        community: None,
+                    };
+                    let (voters, approval) = crowd_reading(v, &g);
+                    let w = match outlet {
+                        Some(o) => readers(v, &g, o),
+                        None => voters,
+                    };
+                    (g, w, (approval - pull).clamp(-1.0, 1.0))
                 })
                 .collect()
         }

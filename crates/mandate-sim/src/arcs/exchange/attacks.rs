@@ -523,10 +523,99 @@ pub fn attacks(
             }
         }
         SourceKind::TopWorry => vec![question(v, p, groups, &[])],
+        // A crisis let pass (§17): one that ended where the player looks,
+        // with answers to it in the book and none of them a law of theirs.
+        SourceKind::CrisisRecord => crises(v, p)
+            .into_iter()
+            .filter(|c| !c.answered)
+            .map(|c| Attack {
+                subject: Subject::of(What::Crisis { arc: c.arc }, c.concern),
+                ..flat(source, What::None, p.size.crisis * c.recency, None)
+            })
+            .collect(),
         // Not built yet (`SourceKind::built`): an arc that lists one is
         // never raised.
         _ => Vec::new(),
     }
+}
+
+/// A crisis that ended where the player looks (their focus): an arc of
+/// rank `crisis` with answers in the book (`ArcDef::answers`), whether a
+/// law of the player's among them is in force, and how long ago.
+pub struct CrisisSeen {
+    pub arc: u32,
+    pub title_key: String,
+    pub concern: Option<String>,
+    pub answered: bool,
+    /// Fades to half over `size.recency_days`.
+    pub recency: f64,
+}
+
+/// The crises the player's record answers for (`crisis_record`, and the
+/// `record` line of one answered), oldest first. Empty while the arcs are
+/// being stepped (the arcs' own state is not readable then).
+pub fn crises(v: &View<'_>, p: &ExchangeParams) -> Vec<CrisisSeen> {
+    let (Some(pl), Some(arcs)) = (v.player(), v.r.arcs()) else {
+        return Vec::new();
+    };
+    let content = v.content();
+    let focus = pl.focus();
+    let today = v.date();
+    arcs.past
+        .iter()
+        .filter(|s| focus.contains(&s.at))
+        .filter_map(|s| {
+            let def = content.arc(&s.template)?;
+            if def.rank.is_matter() || def.answers.is_empty() {
+                return None;
+            }
+            let answered = sponsored(v).any(|i| i.active() && def.answers.contains(&i.template));
+            let days = f64::from(s.ended.days_until(today.max(s.ended)));
+            let concern = def
+                .answers
+                .iter()
+                .filter_map(|t| content.policies.get(t))
+                .find_map(|t| worry_of_template(content, p, t));
+            Some(CrisisSeen {
+                arc: s.id.0,
+                title_key: def.title_key.clone(),
+                concern,
+                answered,
+                recency: mandate_core::math::pow(0.5, days / f64::from(p.size.recency_days.max(1))),
+            })
+        })
+        .collect()
+}
+
+/// The matter a verb's scene is about (§17, `the_matter`): the bill it was
+/// called on, else the room's question, leaning to what the paper cares
+/// about (an outlet's interests, among the room's three strongest worries).
+pub fn matter(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    run: &ArcRun,
+    groups: &[GroupLean],
+    asked: &[String],
+) -> Attack {
+    if let Some(policy) = super::verbs::reading(run, super::verbs::BILL)
+        && let Some(inst) = v.r.policy().instances.get(policy as usize)
+    {
+        let a = Attack {
+            source: SourceKind::TheMatter,
+            subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst)),
+            size: p.size.question as f32,
+            anchor: None,
+            p: 1.0,
+            group: None,
+        };
+        if !asked.contains(&a.key()) {
+            return a;
+        }
+    }
+    let prefer: Vec<String> = super::verbs::outlet_of(v.r.media(), run)
+        .map(|o| o.interests.clone())
+        .unwrap_or_default();
+    ask(v, p, groups, asked, SourceKind::TheMatter, &prefer)
 }
 
 /// The room's question (§4.5): the audience's strongest worry, as its
@@ -538,6 +627,19 @@ pub fn question(
     p: &ExchangeParams,
     groups: &[GroupLean],
     asked: &[String],
+) -> Attack {
+    ask(v, p, groups, asked, SourceKind::TopWorry, &[])
+}
+
+/// A question about a worry of the room's, by `source`: the strongest not
+/// asked yet, or among the three strongest the first in `prefer`.
+fn ask(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    groups: &[GroupLean],
+    asked: &[String],
+    source: SourceKind,
+    prefer: &[String],
 ) -> Attack {
     let mut hoods: Vec<usize> = groups
         .iter()
@@ -557,15 +659,19 @@ pub fn question(
             let ids: Vec<String> = crate::concerns::top(&ranking, usize::MAX)
                 .filter_map(|(i, _)| v.content().concerns.get(i).map(|c| c.id.clone()))
                 .collect();
-            let key = |c: &String| format!("{}:{c}", SourceKind::TopWorry.key());
-            ids.iter()
-                .find(|c| !asked.contains(&key(c)))
+            let key = |c: &String| format!("{}:{c}", source.key());
+            let open: Vec<&String> = ids.iter().filter(|c| !asked.contains(&key(c))).collect();
+            open.iter()
+                .take(3)
+                .find(|c| prefer.contains(c))
+                .or(open.first())
+                .copied()
                 .or(ids.first())
                 .cloned()
         })
         .flatten();
     Attack {
-        source: SourceKind::TopWorry,
+        source,
         subject: Subject::of(What::Worry, concern),
         size: p.size.question as f32,
         anchor: None,
@@ -578,6 +684,7 @@ pub fn question(
 fn weighted_bite(
     v: &View<'_>,
     p: &ExchangeParams,
+    run: &ArcRun,
     groups: &[GroupLean],
     opp: &Opponent,
     a: &Attack,
@@ -605,6 +712,22 @@ fn weighted_bite(
     }
     if a.source == SourceKind::TopWorry {
         w += p.deck.warm_question * opp.warmth;
+    }
+    // A reporter writes for a paper (§17): what it cares about weighs
+    // more, and a paper against the player reaches for the personal.
+    if let Some(o) = super::verbs::outlet_of(v.r.media(), run) {
+        if a.subject
+            .concern
+            .as_ref()
+            .is_some_and(|c| o.interests.contains(c))
+        {
+            w += p.deck.interest;
+        }
+        if a.source.personal()
+            && let Some(me) = v.player().and_then(|pl| v.pol.get(pl.politician))
+        {
+            w += p.deck.hostile_personal * crate::media::hostility(o, me);
+        }
     }
     bite * w
 }
@@ -650,7 +773,7 @@ pub fn deck(
         .filter(|s| !s.always() && !bars.contains(s))
         .flat_map(|s| attacks(v, log, p, run, groups, opp, s))
         .filter(|a| a.size > 0.0)
-        .map(|a| (weighted_bite(v, p, groups, opp, &a), a))
+        .map(|a| (weighted_bite(v, p, run, groups, opp, &a), a))
         .collect();
     all.stable_sort_by(|x, y| y.0.pcmp(&x.0).then_with(|| x.1.key().cmp(&y.1.key())));
     let n = (p.deck.base + (p.deck.per_skill * opp.skill).round()).pmax(1.0) as usize;
@@ -825,7 +948,11 @@ pub fn draw(
             continue;
         }
         if s.always() {
-            attack = Some(question(v, p, groups, retired));
+            attack = Some(if *s == SourceKind::TheMatter {
+                matter(v, p, run, groups, retired)
+            } else {
+                question(v, p, groups, retired)
+            });
             break;
         }
         let cands: Vec<&Attack> = deck

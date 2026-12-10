@@ -7,8 +7,9 @@ use super::*;
 /// The player actions a place can offer. The kinds of action stay in code
 /// (DEC-078 decision 7); these keys match the action-cost keys in tuning
 /// where an action costs time. `vote`, `draft`, `file`, and `withdraw` are free.
-pub const PLACE_ACTIONS: [&str; 18] = [
+pub const PLACE_ACTIONS: [&str; 19] = [
     "canvass",
+    "speech",
     "town_hall",
     "press",
     "fundraise",

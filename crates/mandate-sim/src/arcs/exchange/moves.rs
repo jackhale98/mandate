@@ -111,6 +111,9 @@ pub struct Opt {
     /// Arguments of its label and its sentence.
     pub args: Vec<(String, String)>,
     pub answer_seen: AnswerSeen,
+    /// About another worry than the prompt's: never shown (§17, the
+    /// round's topic). A line with no worry of its own is not.
+    pub off_topic: bool,
 }
 
 /// The line the scene allows and the player cannot say, with a route.
@@ -239,6 +242,14 @@ pub fn options(
     } else {
         Vec::new()
     };
+    // A scene where any line may slip (an interview): the press's own
+    // gaffe risk, on every line but the safe one.
+    let slip = if def.slip {
+        crate::actions::press_gaffe_risk(st, content)
+    } else {
+        0.0
+    };
+    let topic = prompt.attack.subject.concern.clone();
     crate::condition::on_state(st, content, |v| {
         let Some(pl) = v.player() else {
             return Vec::new();
@@ -290,6 +301,17 @@ pub fn options(
                 || o.subject.same(&prompt.attack.subject)
                 || (o.kind == MoveKind::Proof
                     && (prompt.attack.source.fault() || prompt.attack.source.deniable()));
+            o.off_topic = !o.line.answers
+                && topic.is_some()
+                && o.subject.concern.is_some()
+                && o.subject.concern != topic;
+            if slip > 0.0 && o.kind != MoveKind::Pass {
+                o.line.p *= 1.0 - slip;
+                o.notes.push(note(
+                    "exchange-risk-slip",
+                    &[("pct", format!("{}", (slip * 100.0).round() as i64))],
+                ));
+            }
             out.push(o);
         };
         let blank = |id: String, kind: MoveKind, subject: Subject, strength: f64| Opt {
@@ -311,6 +333,7 @@ pub fn options(
             deeds: Vec::new(),
             args: Vec::new(),
             answer_seen: AnswerSeen::Never,
+            off_topic: false,
         };
         for kind in MoveKind::ALL {
             if !def.moves.contains(&kind) {
@@ -342,9 +365,128 @@ pub fn options(
                             .and_then(|i| content.policies.get(&i.template))
                             .map(|t| t.name_key.clone())
                             .unwrap_or_default();
+                        // Works the player opened (the Legacy's works
+                        // categories) speak as works, the rest as laws.
+                        let works = inst
+                            .and_then(|i| crate::policy::resolve(content, v.r.policy(), i))
+                            .is_some_and(|t| {
+                                content
+                                    .act_flow
+                                    .legacy
+                                    .works_categories
+                                    .contains(&t.category)
+                            });
                         o.args = vec![
+                            ("record".into(), if works { "works" } else { "law" }.into()),
                             ("law_key".into(), law_key),
                             ("worry_key".into(), concern_key(content, &concern)),
+                        ];
+                        push(o, false);
+                    }
+                    // The rest of the record speaks too (§17): a vote cast
+                    // the way the room leans, a promise kept, a crisis met
+                    // with a law of the player's.
+                    let laws: Vec<u32> = attacks::laws(v, p).iter().map(|x| x.0).collect();
+                    for (policy, vote) in attacks::declared(v, pl.politician) {
+                        if laws.contains(&policy) {
+                            continue;
+                        }
+                        let Some((_, with)) = attacks::against_lean(v, groups, policy, -vote)
+                        else {
+                            continue;
+                        };
+                        if with < p.size.lean_line {
+                            continue;
+                        }
+                        let Some(inst) = v.r.policy().instances.get(policy as usize) else {
+                            continue;
+                        };
+                        let concern = attacks::worry_of(v, p, inst);
+                        let mut o = blank(
+                            format!("record:vote.{policy}"),
+                            kind,
+                            Subject::of(What::Bill { policy }, concern.clone()),
+                            with * p.public_share * repeat(kind),
+                        );
+                        o.args = vec![
+                            (
+                                "record".into(),
+                                if vote > 0 { "vote_for" } else { "vote_against" }.into(),
+                            ),
+                            (
+                                "law_key".into(),
+                                content
+                                    .policies
+                                    .get(&inst.template)
+                                    .map(|t| t.name_key.clone())
+                                    .unwrap_or_default(),
+                            ),
+                            (
+                                "worry_key".into(),
+                                concern
+                                    .as_deref()
+                                    .map(|c| concern_key(content, c))
+                                    .unwrap_or_default(),
+                            ),
+                        ];
+                        push(o, false);
+                    }
+                    for a in v.r.asks().asks.iter().filter(|a| a.promise || a.public) {
+                        let crate::asks::AskStatus::Kept { on } = a.status else {
+                            continue;
+                        };
+                        let days = f64::from(on.days_until(today.max(on)));
+                        let recency = mandate_core::math::pow(
+                            0.5,
+                            days / f64::from(p.size.recency_days.max(1)),
+                        );
+                        let concern = content.promise(&a.template).and_then(|t| match &t.answers {
+                            mandate_content::asks::PromiseAnswers::Concern { concern } => {
+                                Some(concern.clone())
+                            }
+                            _ => None,
+                        });
+                        let name_key = content
+                            .promise(&a.template)
+                            .map(|t| t.name_key.clone())
+                            .or_else(|| content.ask(&a.template).map(|t| t.name_key.clone()))
+                            .unwrap_or_default();
+                        let mut o = blank(
+                            format!("record:kept.{}", a.id.0),
+                            kind,
+                            Subject::of(What::Promise { ask: a.id.0 }, concern.clone()),
+                            p.size.kept * recency * repeat(kind),
+                        );
+                        o.args = vec![
+                            ("record".into(), "kept".into()),
+                            ("promise_key".into(), name_key),
+                            (
+                                "worry_key".into(),
+                                concern
+                                    .as_deref()
+                                    .map(|c| concern_key(content, c))
+                                    .unwrap_or_default(),
+                            ),
+                        ];
+                        push(o, false);
+                    }
+                    for c in attacks::crises(v, p).into_iter().filter(|c| c.answered) {
+                        let mut o = blank(
+                            format!("record:crisis.{}", c.arc),
+                            kind,
+                            Subject::of(What::Crisis { arc: c.arc }, c.concern.clone()),
+                            p.size.crisis * c.recency * repeat(kind),
+                        );
+                        o.args = vec![
+                            ("record".into(), "crisis".into()),
+                            ("crisis_key".into(), c.title_key.clone()),
+                            (
+                                "worry_key".into(),
+                                c.concern
+                                    .as_deref()
+                                    .map(|x| concern_key(content, x))
+                                    .unwrap_or_default(),
+                            ),
                         ];
                         push(o, false);
                     }
@@ -360,7 +502,19 @@ pub fn options(
                         if level == Level::Unknown {
                             continue;
                         }
-                        let Some((concern, felt)) = audience::top_worry(v, &g.group) else {
+                        // What the group said about the prompt's worry, where
+                        // it feels it (§17: the line keeps to the round's
+                        // topic); else its own strongest.
+                        let on_topic = topic.as_deref().and_then(|t| {
+                            let i = content.concerns.iter().position(|c| c.id == t)?;
+                            audience::worries(v, &g.group, mandate_content::condition::Worry::Felt)
+                                .into_iter()
+                                .find(|(ci, w)| *ci == i && *w > 0.0)
+                                .map(|(_, w)| (t.to_string(), w))
+                        });
+                        let Some((concern, felt)) =
+                            on_topic.or_else(|| audience::top_worry(v, &g.group))
+                        else {
                             continue;
                         };
                         let visits = audience::hoods_of(v.r.world, &g.group)
@@ -582,6 +736,20 @@ pub fn options(
                     let home = pl.home();
                     let at = Jurisdiction::town(home);
                     let mut templates: Vec<String> = arc.answers.clone();
+                    // A verb's scene (§17) has no matter of its own: a
+                    // law that answers the round's worry.
+                    if arc.verb.is_some()
+                        && let Some(topic) = topic.as_deref()
+                    {
+                        for (id, t) in &content.policies {
+                            if !templates.contains(id)
+                                && attacks::worry_of_template(content, p, t).as_deref()
+                                    == Some(topic)
+                            {
+                                templates.push(id.clone());
+                            }
+                        }
+                    }
                     if let Some(k) = crate::asks::offers::live_crisis(v.r) {
                         for t in crate::asks::resolve::crisis_answers(content, &k) {
                             if !templates.contains(&t) {
@@ -801,6 +969,8 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
             picked.push(i);
         }
     };
+    // A line on another worry than the prompt's is never shown (§17).
+    order.retain(|i| !opts[*i].off_topic);
     take(
         opts.iter().position(|o| o.kind == MoveKind::Pass),
         &mut picked,
@@ -848,7 +1018,11 @@ pub fn locked(
     opts: &[Opt],
 ) -> Option<Locked> {
     crate::condition::on_state(st, content, |v| {
-        let has = |k: MoveKind| opts.iter().any(|o| o.kind == k);
+        let has = |k: MoveKind| opts.iter().any(|o| o.kind == k && !o.off_topic);
+        let topic = xs
+            .prompt
+            .as_ref()
+            .and_then(|x| x.attack.subject.concern.as_deref());
         let other = def.sides.other.as_str();
         let other_id = run.person(other);
         let other_name = other_id
@@ -866,7 +1040,14 @@ pub fn locked(
                 continue;
             }
             let (reason, args): (&str, Vec<(String, String)>) = match kind {
-                MoveKind::Record => ("record", Vec::new()),
+                // On the round's worry, the route names it.
+                MoveKind::Record => match topic {
+                    Some(c) => (
+                        "record-worry",
+                        vec![("worry_key".into(), concern_key(content, c))],
+                    ),
+                    None => ("record", Vec::new()),
+                },
                 MoveKind::Heard => {
                     // The heaviest group the player has not heard from.
                     let g = xs

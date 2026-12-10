@@ -142,6 +142,8 @@ pub enum What {
     Found { mark: String },
     /// Time: staying for every question.
     Time,
+    /// A crisis that ended where the player held a post (an arc run's id).
+    Crisis { arc: u32 },
 }
 mandate_core::internally_tagged!(What, "type");
 
@@ -171,6 +173,7 @@ impl Subject {
                     | What::Promise { .. }
                     | What::Scandal { .. }
                     | What::Hidden { .. }
+                    | What::Crisis { .. }
             )
         };
         if named(&self.what) && self.what == other.what {
@@ -225,6 +228,7 @@ impl Attack {
             What::Promise { ask } => format!("ask.{ask}"),
             What::Scandal { id } => format!("story.{id}"),
             What::Hidden { id } => format!("secret.{id}"),
+            What::Crisis { arc } => format!("crisis.{arc}"),
             _ => self.subject.concern.clone().unwrap_or_default(),
         };
         format!("{}:{what}", self.source.key())
