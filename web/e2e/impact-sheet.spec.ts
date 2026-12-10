@@ -133,7 +133,7 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   await page.keyboard.press("Home");
   await expect(sheet.getByTestId("impact-horizon-panel")).toHaveAttribute("data-months", "12");
   await expect(sheet.getByTestId("impact-sheet-cost")).toHaveText(/^Costs .+ a year, .+% of the budget\./);
-  await expect(sheet.getByTestId("impact-sheet-when").locator("li")).toContainText(["Fair estimate.", /The statistician's note, read \d+ \w+\./]);
+  await expect(sheet.getByTestId("impact-sheet-when").locator("li")).toContainText(["Fair estimate.", /The statistician's note, read \w+ \d+\./]);
   await expectWords(page, "impact-sheet", "the sheet as sentences");
   await expectFits(page, "impact-sheet", "the sheet as sentences at 390");
   if (process.env.IMPACT_SHEET_SHOTS) {
