@@ -296,7 +296,9 @@ pub fn scan(state: &State, content: &ContentBundle, recent: &[Opening]) -> Vec<C
         for (index, def) in content.arcs.iter().enumerate() {
             // An arc is an opening only with a frame (how the player
             // arrives into it).
-            if def.frame.is_none()
+            // A challenger's frame is found by its own path
+            // ([`race_candidate`]).
+            if def.frame.as_ref().is_none_or(|f| f.challenger)
                 || !def.tiers.contains(&at.tier())
                 || !super::not_yet(def).is_empty()
             {
@@ -345,6 +347,52 @@ pub fn scan(state: &State, content: &ContentBundle, recent: &[Opening]) -> Vec<C
         }
     }
     out
+}
+
+/// The challenger's opening (DEC-101, amended 2026-12-09): the race most
+/// worth running in the world as it stands, for the first template whose
+/// frame is a challenger's. The race is the entry seat (the start rule's,
+/// `player::start`) won by the narrowest margin last time, among the towns
+/// an opening may be in (ties: the lower town); the player would stand
+/// against its holder. Day-0 facts only: the race's own are read once the
+/// world is at its eve (the arrival).
+pub fn race_candidate(
+    state: &State,
+    content: &ContentBundle,
+    recent: &[Opening],
+) -> Option<Candidate> {
+    let (index, def) = content.arcs.iter().enumerate().find(|(_, d)| {
+        d.frame.as_ref().is_some_and(|f| f.challenger) && super::not_yet(d).is_empty()
+    })?;
+    let (_, town, holder) = towns(state, content)
+        .into_iter()
+        .filter(|t| def.tiers.contains(&Jurisdiction::town(*t).tier()))
+        .filter_map(|t| {
+            let id = entry_seat(state, content, t)?;
+            Some((crate::player::start::margin(&state.politics, id), t, id))
+        })
+        .min_by(|a, b| a.0.pcmp(&b.0).then(a.1.cmp(&b.1)))?;
+    let at = Jurisdiction::town(town);
+    let post = state.politics.get(holder).and_then(|p| p.role.post());
+    let kind_of = |t: &str| content.arc(t).map_or(t, |d| d.kind()).to_string();
+    let opening = score::opening(state, content, def, at, post);
+    Some(Candidate {
+        at,
+        town,
+        template: def.id.clone(),
+        kind: def.kind().to_string(),
+        index,
+        title_key: def.title_key.clone(),
+        situation: Situation::Holds,
+        args: Args::new(),
+        post,
+        variety: score::variety_by(&opening, recent, |a, b| kind_of(a) == kind_of(b)),
+        heat: def.heat.start.clamp(0.0, 1.0),
+        opening,
+        material: def.standing.is_none(),
+        last_resort: def.frame.as_ref().is_some_and(|f| f.last_resort),
+        luck: luck(state, town, index),
+    })
 }
 
 /// The heat a run of `def` would open at in a town: its start, or its
@@ -849,6 +897,10 @@ pub struct Draft {
     pub auditioned: Vec<Auditioned>,
     /// The openings offered: indices into `auditioned`, best first.
     pub openings: Vec<usize>,
+    /// The challenger's opening (`frame.challenger`): its index into
+    /// `auditioned`, whether or not it is offered among the openings (the
+    /// player may choose it outright). None: no race to stand in.
+    pub challenger: Option<usize>,
     pub forks: u32,
     /// Days simulated across every fork.
     pub fork_days: u64,
@@ -857,6 +909,16 @@ pub struct Draft {
 impl Draft {
     pub fn offered(&self) -> impl Iterator<Item = &Auditioned> {
         self.openings.iter().filter_map(|i| self.auditioned.get(*i))
+    }
+
+    /// The challenger's opening, offered or not.
+    pub fn challenger(&self) -> Option<&Auditioned> {
+        self.challenger.and_then(|i| self.auditioned.get(i))
+    }
+
+    /// Whether the challenger's opening is among those offered.
+    pub fn challenger_offered(&self) -> bool {
+        self.challenger.is_some_and(|i| self.openings.contains(&i))
     }
 }
 
@@ -870,6 +932,9 @@ pub struct Audition {
     months_ahead: u32,
     found: usize,
     auditioned: Vec<Auditioned>,
+    /// The challenger's opening: its place in `auditioned`, and the world
+    /// its forks are taken from (the race's eve).
+    race: Option<(usize, State)>,
     /// Forks still to play: (candidate, stand-in).
     queue: std::collections::VecDeque<(usize, Kind)>,
     /// The fork under way: its candidate, and its play.
@@ -912,13 +977,60 @@ enum Phase {
     },
     /// Too few kept: advance the world a step.
     Advance,
-    Done {
+    /// The draft's world found.
+    Scanned {
         found: usize,
         kept: Vec<(Candidate, Arrival)>,
         /// The world of an earlier month (the best), when no month had
         /// enough: `Some(None)` is the world as given.
         chosen: Option<Option<Box<State>>>,
     },
+    /// The challenger's race ([`race_candidate`]): a copy of the draft's
+    /// world advanced to the eve of its campaign a step a unit
+    /// (`opening::advance_step`), then its frame tried.
+    Race {
+        found: usize,
+        kept: Vec<(Candidate, Arrival)>,
+        chosen: Option<Option<Box<State>>>,
+        work: Box<RaceWork>,
+    },
+    Done {
+        found: usize,
+        kept: Vec<(Candidate, Arrival)>,
+        chosen: Option<Option<Box<State>>>,
+        challenger: Option<Box<Challenger>>,
+    },
+}
+
+/// The challenger's world on its way to the race's eve.
+struct RaceWork {
+    engine: Engine,
+    /// Days still to advance.
+    left: u32,
+    candidate: Candidate,
+}
+
+/// The challenger's opening as the scan found it: the candidate, what the
+/// player would find on turn 1, and the world its forks are taken from
+/// (the draft's world at the eve of the race's campaign).
+pub struct Challenger {
+    pub candidate: Candidate,
+    pub arrival: Arrival,
+    pub world: State,
+}
+
+/// The draft's world in the scan: an earlier month's (`chosen`), the world
+/// advanced, or the world as given.
+fn draft_world<'a>(
+    ahead: &'a Option<Engine>,
+    chosen: &'a Option<Option<Box<State>>>,
+    state: &'a State,
+) -> &'a State {
+    match chosen {
+        Some(Some(w)) => w,
+        Some(None) => state,
+        None => ahead.as_ref().map_or(state, |e| e.state()),
+    }
 }
 
 impl Scan {
@@ -1034,6 +1146,75 @@ impl Scan {
                 cost = 1;
                 Phase::Look
             }
+            Phase::Scanned {
+                found,
+                kept,
+                chosen,
+            } => {
+                let world = draft_world(&self.ahead, &chosen, state);
+                let work =
+                    race_candidate(world, &self.content, &self.params.recent).and_then(|c| {
+                        let left = opening::race_eve(world, &self.content, c.town)?;
+                        let engine =
+                            Engine::from_state(world.clone(), self.content.clone()).ok()?;
+                        Some(Box::new(RaceWork {
+                            engine,
+                            left,
+                            candidate: c,
+                        }))
+                    });
+                cost = 1;
+                match work {
+                    Some(work) => Phase::Race {
+                        found,
+                        kept,
+                        chosen,
+                        work,
+                    },
+                    None => Phase::Done {
+                        found,
+                        kept,
+                        chosen,
+                        challenger: None,
+                    },
+                }
+            }
+            Phase::Race {
+                found,
+                kept,
+                chosen,
+                mut work,
+            } => {
+                cost = 1;
+                if work.left > 0 {
+                    work.left -= opening::advance_step(&mut work.engine, work.left)?;
+                    Phase::Race {
+                        found,
+                        kept,
+                        chosen,
+                        work,
+                    }
+                } else {
+                    self.frames += 1;
+                    let RaceWork {
+                        engine, candidate, ..
+                    } = *work;
+                    let challenger = arrival(engine.state(), &self.content, &candidate, &Framed)
+                        .map(|arrival| {
+                            Box::new(Challenger {
+                                candidate,
+                                arrival,
+                                world: engine.into_state(),
+                            })
+                        });
+                    Phase::Done {
+                        found,
+                        kept,
+                        chosen,
+                        challenger,
+                    }
+                }
+            }
             done @ Phase::Done { .. } => done,
         };
         Ok(cost)
@@ -1046,7 +1227,7 @@ impl Scan {
     fn decide(&mut self, n: usize, kept: Vec<(Candidate, Arrival)>) -> Phase {
         let got = mix(kept.iter().map(|k| &k.0), self.params.draft);
         if got.0 >= self.params.draft {
-            return Phase::Done {
+            return Phase::Scanned {
                 found: n,
                 kept,
                 chosen: None,
@@ -1062,13 +1243,13 @@ impl Scan {
             return match self.best.take() {
                 Some((_, m, n, kept, world)) => {
                     self.months_ahead = m;
-                    Phase::Done {
+                    Phase::Scanned {
                         found: n,
                         kept,
                         chosen: Some(world.map(Box::new)),
                     }
                 }
-                None => Phase::Done {
+                None => Phase::Scanned {
                     found: n,
                     kept: Vec::new(),
                     chosen: None,
@@ -1085,12 +1266,41 @@ impl Scan {
             found,
             kept,
             chosen,
+            challenger,
         } = self.phase
         else {
             return Err("the scan is not done".into());
         };
-        let queue = (0..kept.len()).map(|i| (i, Kind::Passive)).collect();
-        let kept_n = kept.len();
+        let mut auditioned: Vec<Auditioned> = kept
+            .into_iter()
+            .map(|(candidate, arrival)| Auditioned {
+                candidate,
+                arrival,
+                forks: Vec::new(),
+                score: None,
+                error: None,
+            })
+            .collect();
+        // The challenger's opening is auditioned with the rest, from its
+        // own world: offered among the three if it earns a place, and
+        // always to be chosen outright (`Draft::challenger`).
+        let race = challenger.map(|c| {
+            let Challenger {
+                candidate,
+                arrival,
+                world,
+            } = *c;
+            auditioned.push(Auditioned {
+                candidate,
+                arrival,
+                forks: Vec::new(),
+                score: None,
+                error: None,
+            });
+            (auditioned.len() - 1, world)
+        });
+        let queue = (0..auditioned.len()).map(|i| (i, Kind::Passive)).collect();
+        let kept_n = auditioned.len();
         Ok(Audition {
             content: self.content,
             base: match chosen {
@@ -1101,16 +1311,8 @@ impl Scan {
             params: self.params,
             months_ahead: self.months_ahead,
             found,
-            auditioned: kept
-                .into_iter()
-                .map(|(candidate, arrival)| Auditioned {
-                    candidate,
-                    arrival,
-                    forks: Vec::new(),
-                    score: None,
-                    error: None,
-                })
-                .collect(),
+            auditioned,
+            race,
             queue,
             playing: None,
             second_planned: false,
@@ -1190,9 +1392,13 @@ impl Audition {
                 return false;
             };
             let a = &mut self.auditioned[i];
+            let base = match &self.race {
+                Some((r, world)) if *r == i => world,
+                _ => &self.base,
+            };
             if a.error.is_none() {
                 match Playing::begin(
-                    &self.base,
+                    base,
                     &self.content,
                     &a.candidate,
                     kind,
@@ -1300,6 +1506,7 @@ impl Audition {
                 found: self.found,
                 auditioned: self.auditioned,
                 openings,
+                challenger: self.race.map(|r| r.0),
                 forks,
                 fork_days,
             },
@@ -1587,6 +1794,8 @@ mod tests {
             arrival: Arrival {
                 run: Some(super::super::ArcId(1)),
                 post: None,
+                stands: false,
+                opens: mandate_core::SimDate(0),
                 first_beat: true,
                 args: Args::new(),
                 cast: Vec::new(),
@@ -1726,6 +1935,7 @@ mod tests {
             found: all.len(),
             auditioned: all.clone(),
             openings,
+            challenger: None,
             forks: 0,
             fork_days: 0,
         };

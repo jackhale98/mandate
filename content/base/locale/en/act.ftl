@@ -72,6 +72,8 @@ ending-executive-text = You won the top office at home after { $years ->
 }. Act 1 is over.
 ending-deselected = Dropped by the party
 ending-deselected-text = Your party would not put you on the ballot again.
+ending-not_elected = Not elected
+ending-not_elected-text = The voters chose someone else. You ran for a seat and did not win it.
 ending-lost_seat = Voted out
 ending-lost_seat-text = The voters chose someone else. After { $years ->
     [one] a year

@@ -18,11 +18,16 @@ use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
 
 /// What the player starts as (EXTENSIBILITY_AUDIT §3.9): a constitution
-/// post, by id, and which of its seats.
+/// post, by id, which of its seats, and whether they hold it or stand for
+/// it (DEC-101, amended 2026-12-09: a challenger holds no post and stands
+/// in its next race).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Start {
     pub post: StartPost,
     pub constituency: Selector,
+    /// No post: the player stands against the seat's holder in its next
+    /// race ([`take_stand`]). Else they hold it ([`take_seat`]).
+    pub stands: bool,
 }
 
 /// The post a start names, by constitution id.
@@ -57,7 +62,14 @@ impl Start {
         Some(Start {
             post: StartPost::Body(body.id.clone()),
             constituency: Selector::Marginal,
+            stands: false,
         })
+    }
+
+    /// The challenger's start (DEC-077 §2, DEC-101 amended): the entry
+    /// post's marginal seat, stood for rather than held.
+    pub fn challenger(c: &ConstitutionDef) -> Option<Start> {
+        Start::sitting_member(c).map(|s| Start { stands: true, ..s })
     }
 
     /// The constitution's entry start for a state's rules.
@@ -66,6 +78,14 @@ impl Start {
             .constitutions
             .get(&state.meta.constitution)
             .and_then(Start::sitting_member)
+    }
+
+    /// The entry start as a challenger's, for a state's rules.
+    pub fn entry_challenger(state: &crate::State, content: &ContentBundle) -> Option<Start> {
+        content
+            .constitutions
+            .get(&state.meta.constitution)
+            .and_then(Start::challenger)
     }
 }
 
@@ -86,6 +106,23 @@ fn district_of(
     })
 }
 
+/// How far a politician won their seat by, last time: the winner's share
+/// less the runner-up's (0.5 when no result of theirs is kept).
+pub fn margin(politics: &PoliticsState, id: PoliticianId) -> f32 {
+    politics
+        .elections
+        .results
+        .iter()
+        .rev()
+        .find(|r| r.winner == id)
+        .map(|r| {
+            let mut s: Vec<f32> = r.candidates.iter().map(|c| c.share).collect();
+            s.stable_sort_by(|a, b| b.pcmp(a));
+            s[0] - s.get(1).copied().unwrap_or(0.0)
+        })
+        .unwrap_or(0.5)
+}
+
 /// The seat a start takes in a town: among the post's holders there (the
 /// members of the body, or the office's holder), those sitting for the
 /// district that holds `near` if any do, else all of them; of those, the
@@ -99,20 +136,7 @@ pub fn choose_seat(
     near: Option<NeighborhoodId>,
 ) -> Option<PoliticianId> {
     let at = Jurisdiction::town(town);
-    let margin_of = |id: PoliticianId| -> f32 {
-        politics
-            .elections
-            .results
-            .iter()
-            .rev()
-            .find(|r| r.winner == id)
-            .map(|r| {
-                let mut s: Vec<f32> = r.candidates.iter().map(|c| c.share).collect();
-                s.stable_sort_by(|a, b| b.pcmp(a));
-                s[0] - s.get(1).copied().unwrap_or(0.0)
-            })
-            .unwrap_or(0.5)
-    };
+    let margin_of = |id: PoliticianId| margin(politics, id);
     let all: Vec<PoliticianId> = match &start.post {
         StartPost::Body(id) => members_of(politics, id, at).to_vec(),
         StartPost::Office(id) => holder_of(politics, id, at).into_iter().collect(),
@@ -191,8 +215,118 @@ pub fn take_seat(
             }
         }
     }
-    Some(PlayerState {
-        politician: seat,
+    Some(new_player(content, seat, town, ward))
+}
+
+/// Keyed-draw tag of a challenger's making ([`take_stand`]; `Stream::Npc`,
+/// keyed on the world seed, the town and the seat's holder).
+pub const KEY_CHALLENGER: u64 = 0xC4A1_1E6E;
+
+/// Make the player a challenger for `against`'s seat in `town` (DEC-077 §2,
+/// DEC-101 amended): a new politician of another party than the holder's
+/// (the first in the party order: a major one), living in the seat's
+/// district, holding no post (`Role::Private`), filed to stand for the
+/// seat in its next race (`Filing::Stand`). The start's stats are
+/// [`take_seat`]'s, with no years in office; the district's voters have
+/// barely heard of them. Drawn from a keyed stream, so no stream of the
+/// world moves. A new [`PlayerState`] is returned; its ledger is empty, as
+/// [`take_seat`]'s.
+#[allow(clippy::too_many_arguments)]
+pub fn take_stand(
+    world: &World,
+    politics: &mut PoliticsState,
+    population: &mut PopulationState,
+    content: &ContentBundle,
+    against: PoliticianId,
+    town: MunicipalityId,
+    year: u32,
+    seed: u64,
+) -> Option<PlayerState> {
+    use crate::politics::{PartyId, Role};
+    let holder = politics.get(against)?;
+    let post = holder.role.post()?;
+    let theirs = holder.party;
+    let ward = district_of(world, politics, town, against)?;
+    let hoods: Vec<NeighborhoodId> = world
+        .constituencies
+        .get(ward.index())
+        .map(|c| c.neighborhoods.clone())
+        .unwrap_or_default();
+    let party = (0..politics.parties.len() as u32)
+        .map(PartyId)
+        .find(|p| theirs != Some(*p))?;
+    let mut rng = mandate_core::rng::keyed(
+        seed,
+        mandate_core::Stream::Npc,
+        &[KEY_CHALLENGER, u64::from(town.0), u64::from(against.0)],
+    );
+    let home = rng.pick(&hoods).copied()?;
+    let idx: Vec<usize> = hoods.iter().map(|h| h.index()).collect();
+    let local = crate::politics::mean_attitudes(population, &idx);
+    let platform = politics
+        .party(party)
+        .map(|p| p.platform.clone())
+        .unwrap_or_else(|| local.clone());
+    let attitudes: Vec<f32> = (0..local.len())
+        .map(|k| {
+            let p = f64::from(platform.get(k).copied().unwrap_or(0.0));
+            (0.55 * p + 0.45 * f64::from(local[k]) + rng.normal(0.0, 0.12)).clamp(-1.0, 1.0) as f32
+        })
+        .collect();
+    let names = |id: &str| {
+        content
+            .name_pools
+            .get(id)
+            .map(|p| p.prefixes.clone())
+            .unwrap_or_default()
+    };
+    let me = crate::politics::new_politician(
+        politics,
+        &mut rng,
+        &names("names.given"),
+        &names("names.family"),
+        Role::Private { home: town },
+        attitudes,
+        Some(party),
+        home.0,
+        year,
+        content,
+        seed,
+    );
+    let p = politics.get_mut(me)?;
+    p.is_player = true;
+    p.oratory = 0.6;
+    p.negotiation = 0.6;
+    p.birth_year = year - 38;
+    p.years_in_office = 0;
+    p.terms_in_office = 0;
+    p.scandal = 0.0;
+    // A modest record, as a sitting member's start: what they have done
+    // in the town outside office.
+    p.record = 0.3;
+    for h in &hoods {
+        if let Some(hood) = population.hoods.get_mut(h.index()) {
+            for c in hood.cohorts.iter_mut() {
+                c.player_awareness = 0.2;
+                c.player_approval = 0.1;
+            }
+        }
+    }
+    let mut pl = new_player(content, me, town, ward);
+    pl.filing = Some(crate::politics::elections::Filing::Stand { post });
+    Some(pl)
+}
+
+/// A new player's state as a start makes it: the start's resources, no
+/// action taken, nothing known yet, no filing.
+fn new_player(
+    content: &ContentBundle,
+    politician: PoliticianId,
+    town: MunicipalityId,
+    ward: ConstituencyId,
+) -> PlayerState {
+    PlayerState {
+        politician,
         municipality: town,
         ward,
         standard_slots: content.tuning.standard_slots,
@@ -221,24 +355,25 @@ pub fn take_seat(
         talk: Default::default(),
         // No doorsteps knocked yet (DEC-097 §1).
         ground: Default::default(),
-    })
+    }
 }
 
-/// Seat the player afresh in `town` (an opening the draft chose): the
+/// Start the player afresh in `town` (an opening the draft chose): the
 /// start's seat there ([`choose_seat`], for the district holding `near`
-/// if one does), taken by the start rule ([`take_seat`]). Whoever the
-/// player was before is an ordinary politician again, and what the voters
-/// knew of them is forgotten; the new player's ledger is seeded from the
-/// same start profile and option, their policy decks dealt, their day
-/// chosen.
-pub fn seat_in(
+/// if one does), taken by the start rule ([`take_seat`]), or stood for
+/// against its holder when the start is a challenger's ([`take_stand`]).
+/// Whoever the player was before is an ordinary politician again, and
+/// what the voters knew of them is forgotten; the new player's ledger is
+/// seeded from the same start profile and option, their policy decks
+/// dealt, their day chosen.
+pub fn start_in(
     state: &mut crate::State,
     content: &ContentBundle,
+    start: &Start,
     town: MunicipalityId,
     near: Option<NeighborhoodId>,
 ) -> Result<(), String> {
-    let start = Start::entry(state, content).ok_or("the constitution has no entry post")?;
-    let seat = choose_seat(&state.world, &state.politics, &start, town, near)
+    let seat = choose_seat(&state.world, &state.politics, start, town, near)
         .ok_or("no seat to take in the town")?;
     let year = state.calendar.date.calendar().year;
     let old = state.player.as_ref().ok_or("no player")?;
@@ -258,15 +393,29 @@ pub fn seat_in(
             c.player_approval = 0.0;
         }
     }
-    let mut pl = take_seat(
-        &state.world,
-        &mut state.politics,
-        &mut state.population,
-        content,
-        seat,
-        town,
-        year,
-    )
+    let seed = state.meta.seed;
+    let mut pl = if start.stands {
+        take_stand(
+            &state.world,
+            &mut state.politics,
+            &mut state.population,
+            content,
+            seat,
+            town,
+            year,
+            seed,
+        )
+    } else {
+        take_seat(
+            &state.world,
+            &mut state.politics,
+            &mut state.population,
+            content,
+            seat,
+            town,
+            year,
+        )
+    }
     .ok_or("the seat has no district")?;
     pl.knowledge.lab_omniscient = lab;
     state.player = Some(pl);
@@ -277,4 +426,15 @@ pub fn seat_in(
     crate::policy::families::on_load(state, content);
     state.calendar.day = crate::characters::calendar::choose_day(state, content);
     Ok(())
+}
+
+/// [`start_in`] with the constitution's entry start: the player seated.
+pub fn seat_in(
+    state: &mut crate::State,
+    content: &ContentBundle,
+    town: MunicipalityId,
+    near: Option<NeighborhoodId>,
+) -> Result<(), String> {
+    let start = Start::entry(state, content).ok_or("the constitution has no entry post")?;
+    start_in(state, content, &start, town, near)
 }

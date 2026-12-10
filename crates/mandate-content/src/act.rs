@@ -433,6 +433,9 @@ pub enum EndingWhen {
     WonPostWith { powers: Vec<Power> },
     /// The player stood in an election this act, lost, and holds no post.
     LostSeat,
+    /// As `lost_seat`, and the player has held no post this act: a
+    /// challenger who never took the seat they ran for (DEC-101 amended).
+    NotElected,
     /// Something happened to the player this act.
     Event { event: PlayerEventKey },
     /// The run's status is one of these.

@@ -436,6 +436,12 @@ fn the_world_a_draft_opens_on_is_the_games_own_future() {
     assert_eq!(st.calendar.date, d.opens);
     let found = audition::scan(st, &content, &[]);
     for a in d.offered() {
+        if a.arrival.stands {
+            // The challenger's race is found by its own rule on the same world.
+            let race = audition::race_candidate(st, &content, &[]);
+            assert_eq!(race.as_ref(), Some(&a.candidate));
+            continue;
+        }
         assert!(found.contains(&a.candidate), "{:?}", a.candidate);
     }
 }
@@ -717,8 +723,21 @@ fn the_sliced_scan_is_the_one_shot_scan() {
         let a = scan.audition(e.state()).unwrap();
         assert_eq!(a.months_ahead(), months, "{what}: months ahead");
         assert_eq!(a.found(), found, "{what}: candidates found");
-        let got: Kept = a.kept().map(|(c, x)| (c.clone(), x.clone())).collect();
+        // The challenger's race is auditioned after the scan's kept (found by
+        // `race_candidate` on the draft's world, framed on the eve of its campaign).
+        let (race, got): (Kept, Kept) = a
+            .kept()
+            .map(|(c, x)| (c.clone(), x.clone()))
+            .partition(|(_, x)| x.stands);
         assert_eq!(got, kept, "{what}: candidates kept and their arrivals");
+        assert!(race.len() <= 1, "{what}: one race at most");
+        if let Some((c, _)) = race.first() {
+            assert_eq!(
+                audition::race_candidate(a.world(), &content, &params.recent).as_ref(),
+                Some(c),
+                "{what}: the race is found on the draft's world"
+            );
+        }
         assert_eq!(
             a.world().hash(),
             world,

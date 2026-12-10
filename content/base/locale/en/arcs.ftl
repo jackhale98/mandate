@@ -417,8 +417,23 @@ pitch-budget-standfirst = { $books ->
 pitch-budget-picture = Outside the town hall, { $place }
 pitch-favour = { $creditor } has not forgotten the favor
 pitch-favour-standfirst = You owe { $creditor } one, and sooner or later it will be asked for as a vote.
-pitch-rival = Election in { $place }: { $rival } wants the seat
-pitch-rival-standfirst = The campaign is open, and { $rival } is running against you. They turn up wherever you go; on Election Day the voters decide.
+## The challenger's page (arc.rival's frame, DEC-101 amended): the player
+## holds no seat and stands for one. Beside the run's arguments, the race's:
+## `$race_month` `$race_day` (Election Day), `$holder_stands` (`yes`, `no`:
+## the seat's member runs again) and `$margin` (the points they won it by,
+## rounded: 0 is under half a point; the draft picks a close seat).
+pitch-rival = { $holder_stands ->
+        [yes] Election in { $place }: you take on { $rival }
+       *[no] Election in { $place }: an open seat, and { $rival } wants it
+    }
+pitch-rival-standfirst = You hold no seat yet. { $holder_stands ->
+        [yes] { $rival } won the district { $margin ->
+            [0] by a handful of votes
+            [one] by one point
+           *[other] by { $margin } points
+        } last time and is running again.
+       *[no] Its member is standing down, and { $rival } is running for it.
+    } The campaign is open: { $rival } will turn up wherever you go, and on { $race_month } { $race_day } the voters decide.
 pitch-rival-picture = Outside the town hall, { $place }
 pitch-zoning = { $developer } plans to build higher in { $hood }
 pitch-zoning-standfirst = Housing costs are { $place }'s biggest worry, but the rules in { $hood } allow two stories. { $organiser } wants the new homes built; { $neighbour } wants the street left as it is.

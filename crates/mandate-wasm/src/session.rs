@@ -296,6 +296,7 @@ impl Session {
                 Ok(ResponseBody::GameStarted(view))
             }
             RequestBody::ChooseOpening { index } => self.choose_opening(index as usize),
+            RequestBody::ChooseChallenger => self.choose_challenger(),
             RequestBody::StartFromCode { code } => self.start_from_code(&code),
             RequestBody::Command(c) => {
                 let command = match c {
@@ -650,22 +651,46 @@ impl Session {
 
     /// Begin play on the draft's opening `index` (`RequestBody::ChooseOpening`).
     fn choose_opening(&mut self, index: usize) -> Result<ResponseBody, ProtocolError> {
+        self.begin_on(|d| {
+            d.openings.get(index).copied().ok_or_else(|| {
+                err(
+                    ErrorCode::BadRequest,
+                    format!("no opening {index} in the draft"),
+                )
+            })
+        })
+    }
+
+    /// Begin play on the draft's challenger opening, chosen outright
+    /// (`RequestBody::ChooseChallenger`; DEC-101 amended).
+    fn choose_challenger(&mut self) -> Result<ResponseBody, ProtocolError> {
+        self.begin_on(|d| {
+            d.challenger
+                .ok_or_else(|| err(ErrorCode::BadRequest, "the draft has no race to stand in"))
+        })
+    }
+
+    /// Begin play on a candidate of the draft (`pick`: its place among
+    /// those auditioned).
+    fn begin_on(
+        &mut self,
+        pick: impl FnOnce(&Draft) -> Result<usize, ProtocolError>,
+    ) -> Result<ResponseBody, ProtocolError> {
         let mut setup = self.fresh_setup()?;
         let (choice, scores, world) = match self.draft.as_mut() {
             Some(DraftWork::Done(d, world)) => {
-                let a = d.offered().nth(index).ok_or_else(|| {
-                    err(
-                        ErrorCode::BadRequest,
-                        format!("no opening {index} in the draft"),
-                    )
-                })?;
+                let i = pick(d)?;
+                let a = d
+                    .auditioned
+                    .get(i)
+                    .ok_or_else(|| err(ErrorCode::Internal, "no such candidate"))?;
                 (
                     OpeningChoice {
                         months_ahead: d.months_ahead,
                         town: a.candidate.town.0,
                         template: a.candidate.template.clone(),
                     },
-                    DraftLog::of(d, Some(index)),
+                    DraftLog::of_auditioned(d, Some(i)),
                     world.take(),
                 )
             }

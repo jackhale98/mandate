@@ -52,6 +52,8 @@ import { deviceId, randomHex, type RunSummary } from "../persistence/saveStore";
 import { noteCommand, recordError } from "./reportStore";
 import { isWide, placeTab, readFolds, readMapScope, readNotebookTab, readPocketDocked, readPocketTab, readQuickMode, readRecentOpenings, rememberOpening, writeFolds, writeMapScope, writeNotebookTab, writePocketDocked, writePocketTab, writeQuickMode, type MapScope, type NotebookTab, type PocketSide, type PocketTab } from "./devicePrefs";
 import type { DraftView } from "../engine/protocol/DraftView";
+import type { OpeningView } from "../engine/protocol/OpeningView";
+import type { RequestBody } from "../engine/protocol/RequestBody";
 import type { CareerCardView } from "../engine/protocol/CareerCardView";
 import type { WorldCodeCheckView } from "../engine/protocol/WorldCodeCheckView";
 import { sceneView, useScene } from "../components/exchange/sceneStore";
@@ -265,6 +267,10 @@ interface GameState {
   draftGame(opts: NewGameOpts): Promise<void>;
   /** Begin play on the draft's opening `index` (its place in `draft.openings`). */
   chooseOpening(index: number): Promise<void>;
+  /** Begin play on the draft's challenger start, chosen outright (`draft.challenger`; DEC-101 amended). */
+  chooseChallenger(): Promise<void>;
+  /** Begin play on a drafted opening by `request` (an opening's place, or the challenger's); `chosen` is remembered for variety. */
+  beginOpening(chosen: OpeningView, request: RequestBody): Promise<void>;
   /** Other openings: a new world with a new seed and the same choices. */
   rerollDraft(): Promise<void>;
   /** Back to the title, dropping the draft's world. */
@@ -763,12 +769,21 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     async chooseOpening(index) {
-      const opts = get().draftOpts;
       const chosen = get().draft?.openings[index];
-      if (!opts || !chosen || get().busy) return;
+      if (chosen) await get().beginOpening(chosen, { kind: "choose_opening", payload: { index } });
+    },
+
+    async chooseChallenger() {
+      const chosen = get().draft?.challenger;
+      if (chosen) await get().beginOpening(chosen, { kind: "choose_challenger" });
+    },
+
+    async beginOpening(chosen, request) {
+      const opts = get().draftOpts;
+      if (!opts || get().busy) return;
       set({ busy: true, error: null });
       try {
-        const overview = expectKind(await engine().request({ kind: "choose_opening", payload: { index } }), "game_started");
+        const overview = expectKind(await engine().request(request), "game_started");
         rememberOpening(chosen.tag);
         set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
         await persist();

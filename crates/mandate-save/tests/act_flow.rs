@@ -497,6 +497,28 @@ fn each_ending_condition_fires() {
             });
         }),
     ));
+    // A challenger who never held a seat this act loses (DEC-101 amended).
+    cases.push((
+        "ending.not_elected",
+        Box::new(move |s| {
+            let date = s.calendar.date;
+            s.politics.get_mut(me).unwrap().role = Role::Private {
+                home: town.municipality().unwrap(),
+            };
+            let r = s.act.records.last_mut().unwrap();
+            r.start_posts.clear();
+            r.holding.clear();
+            r.entries.push(LegacyEntry {
+                date,
+                kind: LegacyKind::Election {
+                    post: my_seat,
+                    won: false,
+                    share: 0.4,
+                },
+                source_event: None,
+            });
+        }),
+    ));
     cases.push((
         "ending.served",
         Box::new(move |s| {

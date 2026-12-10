@@ -47,7 +47,7 @@ ui-start-help = Begin starts at once, in the largest town.
 ## The draft of openings (DEC-101 §3): three real towns, each with something under way.
 ui-draft-start = Begin a career
 ui-draft-heading = Where to begin
-ui-draft-intro = Each town's paper leads on what is underway there. You hold a seat in the one you choose.
+ui-draft-intro = Each town's paper leads on what is underway there. In the one you choose you hold a seat, or run for one.
 # The first turn's first day: the bar then shows the day played within it
 # (DEC-114), so this names the turn, not the day (playtest fixes 1).
 ui-draft-opens = Your first turn begins on { $date }.
@@ -58,6 +58,11 @@ ui-draft-none = Nothing in this world is ready to begin on. Try other openings.
 ui-draft-seat = { $role }
 ui-draft-seat-district = { $role } for district { $n }
 ui-draft-tags = What it is
+# The challenger's start chosen outright (DEC-101 amended), under the papers:
+# no seat, running for one at the next election.
+ui-draft-challenger-kicker = Or begin with no seat
+ui-draft-challenger-help = You hold no seat. Run for { $seat } in { $town } at the next election: the campaign is open when your first turn begins, on { $date }.
+ui-draft-challenger-choose = Run in { $town }
 ## The title page and the draft as front pages: the landing page's broadsheet.
 ui-front-strip-free = Free to play
 ui-front-strip-offline = Works offline
@@ -75,6 +80,8 @@ ui-papers = Front pages
 ui-paper-dots = Choose a front page
 ui-paper-dot = Front page { $n } of { $count }: { $town }
 ui-paper-seat = Your seat: { $seat }
+# A challenger's paper (DEC-101 amended): no seat yet, standing for this one.
+ui-paper-stands = Running for: { $seat }
 ui-paper-photo = The center of { $town }
 ui-paper-cast = In the story
 ui-paper-fallback = The { $town } Gazette

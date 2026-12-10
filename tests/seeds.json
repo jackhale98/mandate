@@ -27,8 +27,12 @@
     "seed": 779,
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
+  "draft_offers_the_challenger": {
+    "seed": 4,
+    "needs": "a small world whose opening draft (no recent openings) offers the challenger's start (no seat, running for one) as one of its front pages"
+  },
   "draft_paper_with_five_people": {
-    "seed": 191,
+    "seed": 202,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "drought_hard_or_carried": {
