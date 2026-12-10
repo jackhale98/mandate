@@ -16,7 +16,7 @@ The default way to play is the town. A menu informs and points somewhere; its "G
 - `goToTalk` (the talk sheet's "Go to …"): walks there and reopens the talk on arrival (it moved without a walk before).
 - `walkIn` honours quick mode: a door tapped in the street opens the panel, not the room (the audit's side finding).
 - `seeWorks` (Today's works "See it") uses the action walk too (`walkWorks`; `HubView.goToWorks` takes `withinSeconds`).
-- A walk cut short (Skip, or the 4 s cap on a slow device) puts the player at the place before the room or panel opens (the street's `walking` effect), so the label and the room agree.
+- A walk cut short (Skip, or the 4 s cap on a slow device) puts the player at the place before the room or panel opens (the street's `walking` effect), so the label and the room agree. The Walking card ignores a click in its first 400 ms: a finger's tap on the town map lands on the card once the map closes, and skipped the walk it had just started (`Walking.tsx`).
 - `streetWalk`/`walkTo` (the normal-pace, unskippable list walk) are gone; the street registers its seed and drawable rooms with `setStreetWalks(true, rooms)`.
 
 **Entry points.**
