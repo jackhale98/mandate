@@ -33,8 +33,9 @@ describe("the draft as front pages", () => {
     const papers = within(list).getAllByTestId("draft-opening");
     expect(papers).toHaveLength(draft.openings.length);
     expect(draft.openings.length).toBe(3);
-    const date = formatDate(tr, draft.opens);
     draft.openings.forEach((o, i) => {
+      // The day play begins: the draft's, or the race's own day when the paper is the challenger's.
+      const date = formatDate(tr, o.opens);
       const p = papers[i] as HTMLElement;
       // The masthead: the town's own paper (the engine's outlet), the day play begins, the town.
       expect(within(p).getByTestId("paper-name").textContent).toBe(paperName(tr, o));
@@ -61,7 +62,7 @@ describe("the draft as front pages", () => {
       // A still of the town's centre, named for a screen reader.
       expect(within(p).getByRole("img", { name: tr.t("ui-paper-photo", { town: o.town_name }) })).toBeTruthy();
       // The foot: the seat, and the button to begin there.
-      expect(within(p).getByTestId("draft-seat").textContent).toBe(tr.t("ui-paper-seat", { seat: seatLine(tr, o) ?? "" }));
+      expect(within(p).getByTestId("draft-seat").textContent).toBe(tr.t(o.stands ? "ui-paper-stands" : "ui-paper-seat", { seat: seatLine(tr, o) ?? "" }));
       for (const w of tagWords(tr, o)) expect(p.textContent).toContain(w);
       expect(within(p).getByRole("button", { name: `Begin in ${o.town_name}` })).toBeTruthy();
     });
@@ -117,9 +118,10 @@ describe("the draft as front pages", () => {
     const c = draft.challenger;
     if (!c) throw new Error("the fixture's world has no race to stand in");
     expect(c.stands).toBe(true);
-    expect(draft.openings.some((o) => o.stands)).toBe(false);
+    // The papers without the race (the fixture's world may draft it as one of them).
+    const papers = draft.openings.filter((o) => !o.stands);
     const chooseChallenger = vi.fn(() => Promise.resolve());
-    const { chooseOpening } = setup({ chooseChallenger });
+    const { chooseOpening } = setup({ chooseChallenger, draft: { ...draft, openings: papers } });
     const { unmount } = render(<Draft />);
     const box = screen.getByTestId("draft-challenger");
     expect(within(box).getByTestId("draft-challenger-pitch").textContent).toBe(tr.event(c.pitch_key ?? "", c.args));
@@ -131,7 +133,7 @@ describe("the draft as front pages", () => {
     expect(chooseOpening).not.toHaveBeenCalled();
     unmount();
     // Drafted as one of the three: its paper says what the player runs for, and the box under them is gone.
-    setup({ chooseChallenger, draft: { ...draft, openings: [draft.openings[0], c, draft.openings[1]].filter((o) => o !== undefined) } });
+    setup({ chooseChallenger, draft: { ...draft, openings: [papers[0], c, papers[1]].filter((o) => o !== undefined) } });
     render(<Draft />);
     expect(screen.queryByTestId("draft-challenger")).toBeNull();
     const paper = screen.getAllByTestId("draft-opening")[1] as HTMLElement;
