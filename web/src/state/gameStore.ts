@@ -53,7 +53,7 @@ import { isWide, placeTab, readFolds, readMapScope, readNotebookTab, readPocketD
 import type { DraftView } from "../engine/protocol/DraftView";
 import type { CareerCardView } from "../engine/protocol/CareerCardView";
 import type { WorldCodeCheckView } from "../engine/protocol/WorldCodeCheckView";
-import { useScene } from "../components/exchange/sceneStore";
+import { sceneView, useScene } from "../components/exchange/sceneStore";
 
 export type { MapScope, NotebookTab, PocketSide, PocketTab } from "./devicePrefs";
 
@@ -210,11 +210,6 @@ interface GameState {
   pocketDocked: boolean;
   /** Quick mode (DEC-051, DEC-088): going to a place opens its panel, not its room. Remembered on this device. */
   quickMode: boolean;
-  /**
-   * A place to walk to in the street (the town map, the Places tab): a new `id` is a new request. With `works`,
-   * the walk ends at that works' site on those streets (Today's "See it", DEC-099), not at their streets' cell.
-   */
-  streetWalk: { location: LocationDto; id: number; works?: number } | null;
   /** Bumped to move the keyboard into the pocket's open tab (the "Skip to Places" link). */
   pocketFocus: number;
   /** The map overlay over the street, full screen: the town map (DEC-086) or the country's. */
@@ -222,8 +217,10 @@ interface GameState {
   /** Which map the overlay shows, remembered per device. */
   mapScope: MapScope;
   view: GameView;
-  /** Auto-routing in progress: where the player is walking to. */
+  /** Auto-routing in progress: where the player is walking to (an action's walk, or a list's "Go": brisk and skippable). */
   walking: LocationView | null;
+  /** The walk under way ends at this works' site on those streets (Today's "See it", DEC-099), not at their streets' cell. */
+  walkWorks: number | null;
   /** Shown after an election the player took part in. */
   electionNight: boolean;
   /** The night between turns, while it is shown. */
@@ -278,17 +275,36 @@ interface GameState {
   /** Run a player command, save the whole game (Ironman), and refresh views. */
   /** `deferToast`: keep the outcome's toast until `perform`'s walk is over (it shows it on arrival). */
   command(cmd: CommandDto, opts?: { deferToast?: boolean }): Promise<number | null>;
-  /** Run a command where it is done: walks there first if needed (auto-routing, DEC-079). */
+  /**
+   * Run a command where it is done (auto-routing, DEC-079). Where the player is, or for the one-tap actions (rest,
+   * advertise, dip into funds: BEING_THERE §2), or in quick mode: walk there first if needed, then act. Elsewhere in
+   * the default mode (DEC-088, amended 2026-12-09: walking first): walk there and open the place, and act nothing;
+   * the player takes the action there. Null when nothing was done.
+   */
   perform(cmd: CommandDto): Promise<number | null>;
-  /** Walk to a location (free) and open its panel. */
-  visit(location: LocationDto): Promise<void>;
+  /**
+   * Go to a location from a list (DEC-088, amended 2026-12-09). The default mode with the street shown: the brisk,
+   * skippable walk there (as an action's), then in: a place's room, else its panel (a neighbourhood's streets:
+   * their own "List" opens it again). Quick mode, or no street: there at once, and its panel opens.
+   * `then` runs on arrival (a conversation, a scene), in either mode.
+   */
+  visit(location: LocationDto, then?: () => Promise<void> | void): Promise<void>;
+  /**
+   * Talk to someone from a list (DEC-088, amended: lobbying face to face). Here: the talk opens. Elsewhere, in the
+   * default mode: walk to where they are (`at`, else where the engine's routines have them), go in, and the talk
+   * opens there. Quick mode keeps the list's talk: `quick` "talk" (the default) opens it wherever the player is, after
+   * going to `at` at once when given; "place" goes to where they are and opens its panel (the People tab's Go).
+   */
+  goToPerson(to: TalkTargetDto, opts?: { at?: LocationDto | null; quick?: "talk" | "place" }): Promise<void>;
+  /** A scene from a list (DEC-112): the default mode walks to its place first and opens it there; quick mode opens it at once. */
+  goToScene(arc: number, beat: string): Promise<void>;
   /** Open a location's panel without moving. */
   openPanel(location: LocationDto | null): Promise<void>;
   /**
    * Walk in from the street (DEC-088): move there (free) and enter the place's
    * interior when its view carries one the client can draw (`canEnter` gives
-   * its recipe id), else open its panel, as `visit` does. The Places tab and
-   * the town map use `visit`.
+   * its recipe id), else open its panel. Quick mode opens the panel (no rooms).
+   * Lists and the town map use `visit`, which ends here.
    */
   walkIn(location: LocationDto, townSeed: number, canEnter: (interior: unknown) => string | null): Promise<void>;
   /** Out of the interior, back to the street at its door. */
@@ -347,7 +363,7 @@ interface GameState {
   talkAbout(topic: string, about: AboutRefDto | null): Promise<void>;
   /** The talk panel for a late-night conversation, or not. */
   setTalkLate(late: boolean): Promise<void>;
-  /** Go (free) to where the person in the talk panel is, keeping the panel open. */
+  /** Go (free) to where the person in the talk panel is: walked to and opened there (`goToPerson`); quick mode keeps the panel open. */
   goToTalk(): Promise<void>;
   /** The worries the player can canvass on in a neighbourhood, with the engine's match (null if unavailable). */
   previewCanvass(neighborhood: number): Promise<CanvassView | null>;
@@ -360,7 +376,8 @@ interface GameState {
   arrived(): void;
   /** Whether the walkable street is shown (walks then end on arrival, not after `WALK_MS`). */
   streetWalks: boolean;
-  setStreetWalks(on: boolean): void;
+  /** The street is shown (or gone): `rooms` is its layout's seed and the rooms it can draw, to walk into on arrival. */
+  setStreetWalks(on: boolean, rooms?: StreetRooms): void;
   setPocketOpen(open: boolean): void;
   /** Open the pocket on a side or a Notebook tab; `focus` moves the keyboard into it. */
   openPocket(tab?: PocketTab, focus?: boolean): void;
@@ -375,20 +392,13 @@ interface GameState {
   setNotebookQuery(q: string | null): void;
   setPocketDocked(docked: boolean): void;
   setQuickMode(on: boolean): void;
-  /** Walk to a place in the street (free); arriving enters its room when it has one, else opens its panel (`walkIn`). */
-  walkTo(location: LocationDto): void;
   /**
-   * "See it" for a works (DEC-099 §4): walk in the street to its site on its streets (`location`), and arrive
-   * there; in quick mode or without the street, as `visit` (go to its streets, open their panel).
+   * "See it" for a works (DEC-099 §4): the brisk, skippable walk in the street to its site on its streets
+   * (`location`); in quick mode or without the street, as `visit` (go to its streets, open their panel).
    */
   seeWorks(location: LocationDto, works: number): Promise<void>;
-  /**
-   * Go to a place from a list (the Places tab, an event's "Go"; M6 note 6): a
-   * place with a room the client can draw (`canEnter`) is walked to in the
-   * street and entered on arrival; in quick mode, without the street, or for
-   * a place with no room, as `visit` (go there, open its panel).
-   */
-  goInto(location: LocationDto, canEnter: (interior: unknown) => string | null): Promise<void>;
+  /** Go to a place from a list (the Places tab, an event's "Go"; M6 note 6): as `visit`. */
+  goInto(location: LocationDto): Promise<void>;
   setTownMapOpen(open: boolean): void;
   setMapScope(scope: MapScope): void;
   /** Open the map overlay (over the town, from any view) on a map. */
@@ -417,6 +427,20 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 
 let skipResolve: (() => void) | null = null;
+/** The walkable street's layout seed and which rooms it can draw (`interior/recipes`' `enterable`), while it is shown. */
+export interface StreetRooms {
+  seed: number;
+  canEnter: (interior: unknown) => string | null;
+}
+let streetRooms: StreetRooms | null = null;
+/** Counts list walks: arriving after a newer one began does nothing. */
+let listWalks = 0;
+/** The actions done from anywhere in the default mode too, with a short walk (BEING_THERE §2; DEC-088, amended 2026-12-09). */
+const ONE_TAP = new Set(["rest", "advertise", "dip_funds"]);
+/** Whether a command is one of those (`act` of rest, advertise or dip into funds). */
+export function oneTap(cmd: CommandDto): boolean {
+  return cmd.type === "act" && ONE_TAP.has(cmd.action.type);
+}
 /** An outcome held back until the walk to where it happened is over (owner: no result before arriving). */
 let heldToast: { key: string; args: Record<string, string> } | null = null;
 /** How long an action's walk on the street may take before the result shows anyway (the walk is brisk, about 2.5 s; a stuck route never hides the result). */
@@ -428,7 +452,6 @@ let passageCount = 0;
 /** How long the engine is left alone before idle work takes a play (ms). */
 const IDLE_QUIET_MS = 800;
 let interiorCount = 0;
-let walkCount = 0;
 
 export const useGame = create<GameState>((set, get) => {
   /**
@@ -486,6 +509,62 @@ export const useGame = create<GameState>((set, get) => {
     set({ run: { ...run, revision } });
   }
 
+  /** The town's own view of a location (a place, home, a neighbourhood's streets): what the walk's card names. */
+  function viewOf(loc: LocationDto): LocationView | null {
+    for (const h of get().town?.neighborhoods ?? []) for (const x of h.spots) if (sameLocation(x.location.location, loc)) return x.location;
+    return null;
+  }
+
+  /** Until no command is running: an arrival is never dropped as a command sent while the engine answers another. */
+  function idle(): Promise<void> {
+    if (!get().busy) return Promise.resolve();
+    return new Promise((resolve) => {
+      const off = useGame.subscribe((st) => {
+        if (st.busy) return;
+        off();
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * A list's walk (DEC-088, amended 2026-12-09): the action walk's (`perform`): brisk, about 2.5 s whatever the
+   * distance, skippable (the Walking card), and over by STREET_WALK_MAX_MS. The street walks it (`walking`); a works'
+   * walk ends at its site (`walkWorks`). `seq`: a newer walk takes over the card.
+   */
+  async function briskWalk(to: LocationView, works: number | null, seq: number) {
+    set({ walking: to, walkWorks: works });
+    try {
+      await new Promise<void>((resolve) => {
+        skipResolve = resolve;
+        window.setTimeout(resolve, STREET_WALK_MAX_MS);
+      });
+    } finally {
+      if (seq === listWalks) {
+        skipResolve = null;
+        set({ walking: null, walkWorks: null });
+      }
+    }
+  }
+
+  /**
+   * Arrived from a list's walk: into a place's room when the street can draw it (`walkIn`), else its panel (home, a
+   * neighbourhood's streets: their "List" opens it again). `panel` false: come to see someone or something (a talk,
+   * a scene, which opens next), so no panel where there is no room.
+   */
+  async function arriveFromList(location: LocationDto, panel = true) {
+    await idle();
+    const rooms = streetRooms;
+    if (location.type === "place" && rooms) {
+      await get().walkIn(location, rooms.seed, rooms.canEnter);
+      if (!panel && !get().interior) set({ openPlace: null, place: null });
+      return;
+    }
+    const here = get().pocket?.location.location;
+    if (!here || !sameLocation(here, location)) await get().command({ type: "move_to", location });
+    if (panel) await get().openPanel(location);
+  }
+
   return {
     screen: "title",
     booting: true,
@@ -532,12 +611,12 @@ export const useGame = create<GameState>((set, get) => {
     notebookTab: readNotebookTab(),
     pocketDocked: readPocketDocked(),
     quickMode: readQuickMode(),
-    streetWalk: null,
     pocketFocus: 0,
     townMapOpen: false,
     mapScope: readMapScope(),
     view: "town",
     walking: null,
+    walkWorks: null,
     electionNight: false,
     passage: null,
     interior: null,
@@ -805,6 +884,12 @@ export const useGame = create<GameState>((set, get) => {
     async perform(cmd) {
       const route = findRoute(get().pocket, get().office, cmd);
       if (!route?.to || route.here) return get().command(cmd);
+      // Walking first (DEC-088, amended 2026-12-09): away from where it is done, the default mode goes there and in,
+      // and the player takes the action there. Rest, advertising and dipping into funds stay one tap anywhere.
+      if (!get().quickMode && !oneTap(cmd)) {
+        await get().visit(route.to.location);
+        return null;
+      }
       const to = route.to;
       // A place panel that is open follows the player to where the action is done.
       if (get().openPlace) set({ openPlace: to.location });
@@ -827,11 +912,82 @@ export const useGame = create<GameState>((set, get) => {
       }
     },
 
-    async visit(location) {
-      const here = get().pocket?.location.location;
-      set({ ...pocketAfterMove(get()), view: "town" });
-      if (!here || !sameLocation(here, location)) await get().command({ type: "move_to", location });
-      await get().openPanel(location);
+    async visit(location, then) {
+      const s = get();
+      const seq = ++listWalks;
+      const here = s.pocket?.location.location;
+      const at = here !== undefined && sameLocation(here, location);
+      if (s.quickMode || !s.streetWalks) {
+        // Quick mode, or no street to walk in: there at once (free), and its panel.
+        set({ ...pocketAfterMove(s), view: "town" });
+        if (!at) await s.command({ type: "move_to", location });
+        await get().openPanel(location);
+        if (then) await then();
+        return;
+      }
+      // Walking first: the sheets give way (the pocket unless docked), out of any other room, and walk.
+      const inside = s.interior !== null && sameLocation(s.interior.location, location);
+      set({
+        ...pocketAfterMove(s),
+        view: "town",
+        openPlace: null,
+        place: null,
+        character: null,
+        decision: null,
+        talk: null,
+        talkTo: null,
+        exchange: null,
+        talkLate: false,
+        talkAsked: null,
+        ...(inside ? {} : { interior: null, interiorPlace: null }),
+      });
+      const to = viewOf(location);
+      if (!inside && !at && to && !reducedMotion()) await briskWalk(to, null, seq);
+      if (seq !== listWalks) return;
+      if (!inside) await arriveFromList(location, !then);
+      if (then) await then();
+    },
+
+    async goToPerson(to, opts) {
+      const s = get();
+      const at = opts?.at ?? null;
+      if (s.quickMode && opts?.quick !== "place") {
+        // Quick mode keeps the list's talk: opened wherever the player is (after going to `at` at once, when given).
+        const here = s.pocket?.location.location;
+        if (at && (!here || !sameLocation(here, at))) {
+          // A place panel that is open follows the player.
+          if (s.openPlace) set({ openPlace: at });
+          await s.command({ type: "move_to", location: at });
+        }
+        return get().openTalk(to);
+      }
+      // Where they are now (the engine's routines), unless given.
+      let where = at;
+      if (!where) {
+        try {
+          const v = expectKind(await engine().request({ kind: "query", payload: { type: "talk", to, late_night: false } }), "talk");
+          if (v.here) return get().openTalk(to);
+          where = v.route?.to?.location ?? null;
+        } catch {
+          where = null;
+        }
+      }
+      // Nowhere to walk to: the talk panel says where they are, or why not.
+      if (!where) return get().openTalk(to);
+      // Quick mode's "place" (the People tab's and the map's Go): their place's panel, at once.
+      if (s.quickMode) return get().visit(where);
+      // Face to face: walked to; the talk opens there.
+      await get().visit(where, () => get().openTalk(to));
+    },
+
+    async goToScene(arc, beat) {
+      const scene = useScene.getState();
+      if (get().quickMode) return scene.openScene(arc, beat);
+      // As "Turn up" goes (`begin`): its route, else its place; walked to, and the scene opens there.
+      const v = await sceneView(arc, beat);
+      const to = v ? (v.route?.to ?? v.place) : null;
+      if (!v || !to || v.route?.here) return scene.openScene(arc, beat);
+      await get().visit(to.location, () => useScene.getState().openScene(arc, beat));
     },
 
     setQuickMode(on) {
@@ -839,35 +995,19 @@ export const useGame = create<GameState>((set, get) => {
       set({ quickMode: on });
     },
 
-    walkTo(location) {
-      set({ streetWalk: { location, id: ++walkCount } });
-    },
-
     async seeWorks(location, works) {
       const s = get();
       if (s.quickMode || !s.streetWalks) return s.visit(location);
-      // Out of any room, the sheets down, and walk: the street's arrival moves the engine to those streets.
-      set({ ...pocketAfterMove(s), view: "town", openPlace: null, place: null, interior: null, interiorPlace: null, streetWalk: { location, id: ++walkCount, works } });
+      // Out of any room, the sheets down, and the brisk walk to its site; arriving moves the engine to those streets.
+      const seq = ++listWalks;
+      set({ ...pocketAfterMove(s), view: "town", openPlace: null, place: null, interior: null, interiorPlace: null });
+      const to = viewOf(location);
+      if (to && !reducedMotion()) await briskWalk(to, works, seq);
+      if (seq === listWalks) await arriveFromList(location);
     },
 
-    async goInto(location, canEnter) {
-      const s = get();
-      if (s.quickMode || !s.streetWalks || location.type !== "place") return s.visit(location);
-      // Already inside: nothing to walk.
-      if (s.interior && sameLocation(s.interior.location, location)) {
-        set({ ...pocketAfterMove(s), view: "town", openPlace: null, place: null });
-        return;
-      }
-      try {
-        const v = expectKind(await engine().request({ kind: "query", payload: { type: "place", location } }), "place");
-        if (!canEnter(v.interior)) return get().visit(location);
-      } catch (e) {
-        set({ error: errText(e) });
-        return;
-      }
-      // Out of any room, the sheets down, and walk: the street's arrival goes in (`walkIn`).
-      set({ ...pocketAfterMove(get()), view: "town", openPlace: null, place: null, interior: null, interiorPlace: null });
-      get().walkTo(location);
+    async goInto(location) {
+      await get().visit(location);
     },
 
     async walkIn(location, townSeed, canEnter) {
@@ -877,7 +1017,8 @@ export const useGame = create<GameState>((set, get) => {
       if (!here || !sameLocation(here, location)) await get().command({ type: "move_to", location });
       try {
         const v = expectKind(await engine().request({ kind: "query", payload: { type: "place", location } }), "place");
-        const recipe = v.here ? canEnter(v.interior) : null;
+        // Quick mode is fully quick (DEC-088, amended 2026-12-09): a door tapped in the street opens the panel.
+        const recipe = v.here && !get().quickMode ? canEnter(v.interior) : null;
         if (recipe) {
           set({ interior: { location, place: location.place, recipe, townSeed, id: ++interiorCount }, interiorPlace: v, openPlace: null, place: null });
           return;
@@ -1168,7 +1309,10 @@ export const useGame = create<GameState>((set, get) => {
 
     async goToTalk() {
       const to = get().talk?.route?.to;
+      const who = get().talkTo;
       if (!to) return;
+      // Walking first: the talk gives way, the player walks there, and it opens again on arrival.
+      if (!get().quickMode && who) return get().goToPerson(who, { at: to.location });
       // A place panel that is open follows the player.
       if (get().openPlace) set({ openPlace: to.location });
       await get().command({ type: "move_to", location: to.location });
@@ -1201,7 +1345,8 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     streetWalks: false,
-    setStreetWalks(on) {
+    setStreetWalks(on, rooms) {
+      streetRooms = on ? (rooms ?? null) : null;
       set({ streetWalks: on });
     },
     arrived() {

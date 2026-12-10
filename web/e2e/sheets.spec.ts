@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { openAgenda, openPocket, pocketMenu } from "./pocket";
+import { openAgenda, openPocket, pocketMenu, quickMode } from "./pocket";
 
 // UI polish (owner, 2026-11-19): sheet heads, the pocket's slide, swipe to
 // close, the player's town on the map, and the pocket's agenda picker.
@@ -27,6 +27,10 @@ const expectHeadFlush = async (sheet: Locator) => {
     )
     .toBe("flush");
 };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("sheet heads stay flush with the top of the sheet when scrolled", async ({ page }) => {
   await start(page, "4242");

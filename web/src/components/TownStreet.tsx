@@ -1,10 +1,13 @@
 // The walkable town (DEC-079, DEC-080, DEC-088): the game's main screen, the
 // town's streets full screen, drawn by the hub renderer (../hub/hubView) in
-// the pixel-art pack (DEC-084). Tap a building, or a place on the town map
-// overlay (`walkTo`), and the player walks there along the streets; arriving
-// moves the player there (free) and enters the place when it has an interior,
-// else opens its panel (`walkIn`). With reduced motion there is no walk: the
-// player is there at once. Townsfolk walk about, and
+// the pixel-art pack (DEC-084). Tap a building and the player walks there
+// along the streets; arriving moves the player there (free) and enters the
+// place when it has an interior, else opens its panel (`walkIn`; quick mode:
+// the panel). A list's "Go" or a place on the town map overlay is the store's
+// `visit`: the brisk, skippable walk (`walking`, as an action's), then in. With
+// reduced motion there is no walk: the player is there at once. On a
+// neighbourhood's streets, "List" opens their panel in place (its faults, the
+// canvass, its doors: DEC-051, DEC-088 amended 2026-12-09). Townsfolk walk about, and
 // the light follows the turn's slots like the town map's (../hub/turnClock):
 // it holds still between actions and eases forward when one is done.
 // Presentation only: the engine moves the player and says what a place offers.
@@ -38,23 +41,13 @@ import type { TownPlan } from "../hub/layoutV2/plan";
 import { useDoor } from "./doors/doorStore";
 import { powerProfile, reducedMotion, useSettings } from "../state/settings";
 
-/** Walk to a place picked on the town map; a new `id` is a new request. */
-/** How long an action's auto-walk takes on the street, about (seconds): brisk, then the result. */
+/** How long an action's or a list's walk takes on the street, about (seconds): brisk, then the result or the place. */
 const ACTION_WALK_S = 2.5;
-
-export interface WalkRequest {
-  location: LocationDto;
-  id: number;
-  /** Today's "See it" for a works (DEC-099 §4): end the walk at its site on those streets. */
-  works?: number;
-}
 
 export interface TownStreetProps {
   town: TownPlacesView;
   /** The dressed layout v2 map (the same the town map draws). */
   map: TownMap;
-  /** The latest place picked on the town map, to walk to. */
-  walkTo: WalkRequest | null;
   /** The plan the map was dressed from: its fill ranks put the street's doors on its houses (DEC-114 §2). */
   plan?: TownPlan;
 }
@@ -79,7 +72,7 @@ declare global {
 }
 
 
-export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps) {
+export default function TownStreet({ town, map, plan }: TownStreetProps) {
   const tr = useGame((s) => s.tr);
   const pocket = useGame((s) => s.pocket);
   const busy = useGame((s) => s.busy);
@@ -91,6 +84,7 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
   const modal = useGame((s) => s.townMapOpen || s.electionNight || s.interior !== null);
   // The door hook (DEC-088): walk into a place's interior, or open its panel.
   const walkIn = useGame((s) => s.walkIn);
+  const openPanel = useGame((s) => s.openPanel);
   const inside = useGame((s) => s.interior !== null);
   const sheets = useGame((s) => [s.pocketOpen && "pocket", s.openPlace !== null && "place", s.character !== null && "character", s.decision !== null && "decision", s.story !== null && "story", s.talk !== null && "talk"].filter(Boolean).join(" "));
   // A doorstep open (DEC-114 §3.3) covers the street as the other sheets do.
@@ -392,9 +386,30 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     // The store holds an action's result until the player is there (`arrived`). The walk is
     // brisk (about ACTION_WALK_S whatever the distance), and arrival is checked every frame: a
     // later re-route must not lose it.
-    const done = () => useGame.getState().arrived();
+    let arrived = false;
+    const done = () => {
+      arrived = true;
+      useGame.getState().arrived();
+    };
     if (!walking || !ready || !v) return;
+    // A walk cut short (Skip, or the store's cap on a slow device) ends with the player there, not
+    // left on the way: what follows (a room, a panel, the place in the label) is at the place.
     const there = () => !v.scene.playerMoving && atLocation(v.map, walking.location, v.scene.playerCell);
+    const works = useGame.getState().walkWorks;
+    const settle = () => {
+      if (arrived || useGame.getState().walking) return; // arrived, or another walk took over from here
+      if (works !== null && v.placeAtWorks(works)) return;
+      if (there()) return;
+      const at = locationCell(v.map, walking.location);
+      if (at === null) return;
+      v.scene.placePlayer(at);
+      v.wake();
+    };
+    // "See it" for a works (DEC-099 §4): to its site, wherever on its streets the player stands.
+    if (works !== null) {
+      if (coveredNow.current && v.placeAtWorks(works)) return done();
+      if (!coveredNow.current && v.goToWorks(works, false, done, ACTION_WALK_S)) return settle;
+    }
     if (there()) return done();
     const cell = coveredNow.current ? locationCell(v.map, walking.location) : null;
     if (cell !== null) {
@@ -408,14 +423,17 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
       off();
       done();
     });
-    return off;
+    return () => {
+      off();
+      settle();
+    };
   }, [walking, ready]);
   // While the street is shown, a walk ends when the player arrives (not after a fixed time).
   useEffect(() => {
     if (!ready) return;
-    useGame.getState().setStreetWalks(true);
+    useGame.getState().setStreetWalks(true, { seed: map.seed, canEnter: enterable });
     return () => useGame.getState().setStreetWalks(false);
-  }, [ready]);
+  }, [ready, map.seed]);
 
   // Where the player stands, for the location label: the neighbourhood under them (from the dressed
   // map's districts) and whether they stand at the engine's location (not walking, at its door).
@@ -507,26 +525,6 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [peopleKey, pocket, ready, peopleAt, whereIs, tr]);
 
-  // A place picked on the town map: walk there (at once with reduced motion), then arrive as on a tap.
-  // Each request is walked once (the view is remade when the town is redressed).
-  const walked = useRef(0);
-  useEffect(() => {
-    const v = viewRef.current;
-    if (!walkTo || !ready || !v || walkTo.id <= walked.current) return;
-    walked.current = walkTo.id;
-    // Taken: a street made again later (a new game, the town redressed) does not walk it again.
-    if (useGame.getState().streetWalk?.id === walkTo.id) useGame.setState({ streetWalk: null });
-    // "See it" for a works (DEC-099 §4): to its site, wherever on its streets the player stands; with reduced
-    // motion, there at once. A works the street lays no site for: its streets, as any neighbourhood.
-    if (walkTo.works !== undefined) {
-      if (reducedMotion() ? v.placeAtWorks(walkTo.works) : v.goToWorks(walkTo.works, true)) {
-        if (reducedMotion()) arriveAt.current(walkTo.location);
-        return;
-      }
-    }
-    if (sameLocation(walkTo.location, latest.current.here) || reducedMotion() || !v.goToLocation(walkTo.location, true)) arriveAt.current(walkTo.location);
-  }, [walkTo, ready]);
-
   // The engine moved the player some other way (a skipped walk, an action elsewhere): stand there. On a
   // neighbourhood's streets, anywhere in it will do: a tap on open ground walks there and then moves the
   // engine to those streets, and the player stays where they walked to (or walks on from: the answer to the
@@ -589,6 +587,14 @@ export default function TownStreet({ town, map, walkTo, plan }: TownStreetProps)
           {status}
         </p>
       </div>
+      {/* On a neighbourhood's streets: what is done here as a list, in place (DEC-051), as a room's "List" is. */}
+      {ready && !inside && hereNow?.type === "street" && (
+        <div className="town-street-bar">
+          <button type="button" className="btn btn-sm town-street-list" onClick={() => void openPanel(hereNow)} disabled={busy} aria-label={tr.t("ui-street-list-label", { place: zone })} data-testid="town-street-list">
+            {tr.t("ui-street-list")}
+          </button>
+        </div>
+      )}
       {/* Announced only when the neighbourhood changes, not at every step. */}
       <span className="visually-hidden" aria-live="polite" data-testid="where-announce">
         {tr.t("ui-town-where-zone", { zone })}

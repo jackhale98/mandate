@@ -1,5 +1,5 @@
 import { expect, test } from "./csp";
-import { openAgenda } from "./pocket";
+import { openAgenda, quickMode } from "./pocket";
 
 // Fundraising, the press, the bribe and the leak are conversations (DEC-114,
 // B5). From the agenda, the press names whom it is had with and where;
@@ -8,6 +8,10 @@ import { openAgenda } from "./pocket";
 // with a Why. No toast, and no raw keys anywhere.
 
 const raw = /⟦|\{\s*\$|\b(press|verb|why|fundraise|talk|ui)-[a-z]+(-[a-z]+)*\b/;
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("the press is an interview: whom with, the odds and costs shown, the result with its Why", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { startRun, playTo } from "./midrun";
-import { openPeople, openPocket, openRow } from "./pocket";
+import { openPeople, openPocket, openRow, quickMode } from "./pocket";
 
 // Screenshots of the reworked pocket for review (DEC-113): Today, People, a
 // person opened and an arc's sheet at 393 px wide (2x), light and dark, and
@@ -17,6 +17,10 @@ async function settle(page: Page) {
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined)));
   });
 }
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("the pocket at 393 px, light and dark, and at 1280 px", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "one run makes every size");

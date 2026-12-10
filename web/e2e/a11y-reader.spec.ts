@@ -94,9 +94,13 @@ test("the town: landmarks, headings, the bar's date, the pocket by heading, a co
   }
   await cleanNames(pocket);
 
-  // A conversation: a dialog named for who; its choices a list; the reply read politely.
+  // A conversation: a dialog named for who; its choices a list; the reply read politely. The default mode
+  // (DEC-051's promise: every action by lists, walking first, DEC-088 amended 2026-12-09): "Go to them"
+  // goes there and the talk opens at them; Talk when they are here.
   await openPeople(page);
-  await officeFigures(pocket).getByTestId("talk-button").first().click();
+  const first = officeFigures(pocket).first();
+  if ((await first.getByTestId("talk-button").count()) > 0) await first.getByTestId("talk-button").first().click();
+  else await first.getByRole("button", { name: /^Go to them: / }).click();
   const talk = page.getByRole("dialog", { name: /^Talking with / });
   await expect(talk).toBeVisible();
   await expect.poll(() => talk.evaluate((d) => d.contains(document.activeElement))).toBe(true);

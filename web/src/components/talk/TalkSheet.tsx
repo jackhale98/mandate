@@ -150,6 +150,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
   const goToTalk = useGame((s) => s.goToTalk);
   const setLate = useGame((s) => s.setTalkLate);
   const visit = useGame((s) => s.visit);
+  const quick = useGame((s) => s.quickMode);
   const openPocket = useGame((s) => s.openPocket);
   const stage = useTalkStage((s) => s.stage);
   const street = conv.mode === "street";
@@ -735,6 +736,9 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
 
   const away = !v.here;
   const dest = v.route?.to ?? null;
+  // Face to face (DEC-088, amended 2026-12-09): away from them, the default mode says where they are and offers to
+  // walk there (the talk opens again on arrival); talking and lobbying from afar are quick mode's.
+  const farOff = away && !quick;
 
   return (
     <div ref={layerRef} className={`dlg-layer dlg-${conv.mode}`} data-mode={conv.mode} data-testid="talk-layer">
@@ -830,11 +834,11 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
                 {tr.t("ui-dlg-lobby-done")}
               </p>
             )}
-            {onBill !== null ? (
+            {onBill !== null && !farOff ? (
               billStep(onBill)
-            ) : step.kind === "group" && v.topics.some(onBillChoice) ? (
+            ) : step.kind === "group" && !farOff && v.topics.some(onBillChoice) ? (
               groupStep()
-            ) : step.kind === "subjects" && topic ? (
+            ) : step.kind === "subjects" && !farOff && topic ? (
               subjects()
             ) : (
               <ul className="dlg-choices dlg-topics" aria-label={tr.t("ui-dlg-choices")} data-testid="talk-topics">
@@ -855,7 +859,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
                     onChoose: () => void goToTalk(),
                   })}
                 {atEnd && x?.leads.map(leadGo)}
-                {topicItems()}
+                {!farOff && topicItems()}
                 {choice("goodbye", { label: tr.t("ui-dlg-goodbye"), kind: "bye", testId: "talk-goodbye", onChoose: leave })}
               </ul>
             )}

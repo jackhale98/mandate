@@ -21,7 +21,6 @@ import { personName } from "./Knowing";
 import { useSheetClose } from "./useSheetClose";
 import { WhyButton } from "./why/WhyButton";
 import { AskRow } from "./asks/Asks";
-import { useScene } from "./exchange/sceneStore";
 import { ArcLead } from "./notebook/Leads";
 import { Face } from "./notebook/People";
 import { Fold, Row, RowList, Section, When, shortDate } from "./notebook/rows";
@@ -47,7 +46,8 @@ function Beat({ b, arc }: { b: ArcBeatView; arc: number }) {
   const busy = useGame((s) => s.busy);
   const pocket = useGame((s) => s.pocket);
   const openDecision = useGame((s) => s.openDecision);
-  const openTalk = useGame((s) => s.openTalk);
+  const goToPerson = useGame((s) => s.goToPerson);
+  const goToScene = useGame((s) => s.goToScene);
   const visit = useGame((s) => s.visit);
   const openPanel = useGame((s) => s.openPanel);
   const openArc = useGame((s) => s.openArc);
@@ -64,13 +64,13 @@ function Beat({ b, arc }: { b: ArcBeatView; arc: number }) {
   let act: { text: string; run: () => void } | null = null;
   if (b.kind === "exchange") {
     const beat = `${b.stage}.${b.beat}`;
-    act = { text: tr.t("ui-go"), run: () => void useScene.getState().openScene(arc, beat) };
+    act = { text: tr.t("ui-go"), run: () => void goToScene(arc, beat) };
   } else if (b.kind === "decision" && b.decision !== null) {
     const id = b.decision;
     act = { text: tr.t("ui-choose"), run: () => void openDecision(id) };
   } else if (b.kind === "talk" && b.needs.person?.id != null) {
     const person = b.needs.person.id;
-    act = { text: tr.t("ui-talk"), run: () => void openTalk({ type: "person", person }) };
+    act = { text: tr.t("ui-talk"), run: () => void goToPerson({ type: "person", person }) };
   } else if (b.kind === "visit") {
     const to = b.route?.to ?? b.needs.place;
     if (to) {
@@ -110,7 +110,7 @@ function Beat({ b, arc }: { b: ArcBeatView; arc: number }) {
 function Cast({ c }: { c: ArcCastView }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
-  const openTalk = useGame((s) => s.openTalk);
+  const goToPerson = useGame((s) => s.goToPerson);
   const visit = useGame((s) => s.visit);
   const openArc = useGame((s) => s.openArc);
   const p = c.person;
@@ -122,9 +122,9 @@ function Cast({ c }: { c: ArcCastView }) {
         mark={<Face id={id} />}
         title={name}
         sub={tr.t(p.role_key)}
-        onActivate={() => void openTalk({ type: "person", person: id })}
+        onActivate={() => void goToPerson({ type: "person", person: id })}
         end={
-          <button type="button" className="btn btn-sm rw-go" tabIndex={-1} disabled={busy} aria-label={tr.t("ui-talk-to", { name })} onClick={() => void openTalk({ type: "person", person: id })}>
+          <button type="button" className="btn btn-sm rw-go" tabIndex={-1} disabled={busy} aria-label={tr.t("ui-talk-to", { name })} onClick={() => void goToPerson({ type: "person", person: id })}>
             {tr.t("ui-talk")}
           </button>
         }

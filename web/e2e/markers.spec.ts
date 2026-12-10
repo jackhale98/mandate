@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { officeFigures, openPeople, openPocket, showPlaces } from "./pocket";
+import { officeFigures, openPeople, openPocket, quickMode, showPlaces } from "./pocket";
 
 // Who can be talked to, at a glance (DEC-093): every person's name tag in the
 // street and in rooms carries a pixel marker, a bubble with dots ("can talk")
@@ -135,6 +135,8 @@ test("talk markers: everyone to talk to in the street and in a room has a marker
 });
 
 test("the Notebook's People: everyone in office, each opened with Talk (the dialogue opens) and Go to them; the Notebook has four tabs", async ({ page }, info) => {
+  // The list's Talk and Go (quick mode's, DEC-088 amended 2026-12-09; the default mode's "Go to them": walk-first.spec.ts).
+  await quickMode(page);
   await start(page, "7311");
   const pocket = await openPeople(page);
   await expect(pocket.getByRole("tablist", { name: "Notebook" }).getByRole("tab")).toHaveCount(4);

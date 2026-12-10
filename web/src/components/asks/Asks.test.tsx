@@ -4,7 +4,7 @@
 // types by crates/mandate-wasm/tests/asks.rs) with every string in Fluent,
 // keyboard-reachable buttons with screen-reader labels, and commands in the
 // protocol's shape.
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,11 +39,12 @@ describe("asks and promises", () => {
   const casework = vi.fn(async () => {});
   const openPromises = vi.fn(async () => {});
   const makePromise = vi.fn(async () => {});
+  const visit = vi.fn(async () => {});
   beforeEach(() => {
     respondAsk.mockClear();
     casework.mockClear();
     makePromise.mockClear();
-    useGame.setState({ tr: englishTranslator(), busy: false, pocket: pocket(), respondAsk, casework, openPromises, makePromise, promiseMenu: null, asks: null });
+    useGame.setState({ tr: englishTranslator(), busy: false, pocket: pocket(), respondAsk, casework, visit, quickMode: false, openPromises, makePromise, promiseMenu: null, asks: null });
   });
 
   it("an ask as a row: two lines closed, opened in place to read its price, then Accept and Decline, or the next step with the engine's odds", () => {
@@ -80,6 +81,18 @@ describe("asks and promises", () => {
     expect(within(item).getByTestId("ask-odds").textContent).toContain(`${Math.round((work.odds ?? 0) * 100)}%`);
     expect(within(item).getByTestId("ask-need").textContent).toMatch(/^Next: /);
     expect(item.textContent).toMatch(/Due .* left|Due .* today/);
+    // Walking first (DEC-088, amended 2026-12-09): away from the desk, the default mode goes there (the odds still read).
+    const desk = work.how?.to && !work.how.here ? work.how.to : null;
+    if (desk) {
+      const go = within(item).getByTestId(`ask-go-${work.id}`);
+      expect(go.getAttribute("aria-label")).toMatch(new RegExp(`% chance\\)$`));
+      fireEvent.click(go);
+      expect(visit).toHaveBeenCalledWith(desk.location);
+      expect(casework).not.toHaveBeenCalled();
+      expect(within(item).queryByTestId(`ask-casework-${work.id}`)).toBeNull();
+      // Quick mode keeps "Sort it out" from the list.
+      act(() => useGame.setState({ quickMode: true }));
+    }
     const sort = within(item).getByTestId(`ask-casework-${work.id}`);
     expect(sort.getAttribute("aria-label")).toMatch(/^Sort it out at the town hall: /);
     fireEvent.click(sort);

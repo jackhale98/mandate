@@ -1,7 +1,8 @@
 // Fundraising, the press, the bribe and the leak are conversations
 // (DEC-114, B5): an agenda card, a place's action or a booth names whom the
 // verb is had with and where, and "Talk to them" opens the talk panel on
-// them, at the verb's choice (going there first, free). The choice shows its
+// them, at the verb's choice (going there first, free: walked to in the
+// default mode, at once in quick mode; `goToPerson`). The choice shows its
 // chance and costs; the result is the exchange, with its Why. The engine
 // says who, where and what it costs (`VerbTalkView`, `OfferView.with`).
 import type { LocationView } from "../../engine/protocol/LocationView";
@@ -24,14 +25,10 @@ export function VerbTalk({ action, person, to, here, topic, onOpen }: { action: 
     if (!who || who.id === null) return;
     // The sheet it was opened from gives way (in a room, the conversation is had there).
     onOpen?.();
-    const g = useGame.getState();
     useTalkFocus.getState().setTopic(topic ?? null);
-    // Where it is done: go there first (moving is free, DEC-079).
-    if (!here && to) {
-      if (g.openPlace) useGame.setState({ openPlace: to.location });
-      await g.command({ type: "move_to", location: to.location });
-    }
-    await useGame.getState().openTalk({ type: "person", person: who.id });
+    // Where it is done: go there first (moving is free, DEC-079): walked to and gone into in the default mode,
+    // there at once in quick mode (DEC-088, amended 2026-12-09); the talk opens there.
+    await useGame.getState().goToPerson({ type: "person", person: who.id }, { at: here || !to ? null : to.location });
   };
   return (
     <div className="action-form" data-testid={`verb-talk-${action}`}>

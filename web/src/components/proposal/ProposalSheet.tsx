@@ -23,6 +23,9 @@ import { formatMoney } from "../../i18n/format";
 import { useGame } from "../../state/gameStore";
 import { ImpactLines, SupportBars, billName, impactLine } from "../BillCard";
 import { ActionResult, useActionResult } from "../ActionResult";
+import { findRoute } from "../../state/routing";
+import { placeName } from "../../places/labels";
+import type { CommandDto } from "../../engine/protocol/CommandDto";
 import { capital } from "../DecisionSheet";
 import { personName } from "../Knowing";
 import { ParamSliders, valueText } from "../ParamSliders";
@@ -284,6 +287,9 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
   const tr = useGame((s) => s.tr);
   const gameBusy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);
+  const visit = useGame((s) => s.visit);
+  const quick = useGame((s) => s.quickMode);
+  const pocket = useGame((s) => s.pocket);
   const office = useGame((s) => s.office);
   const o = useProposal((s) => s.open);
   const markDone = useProposal((s) => s.markDone);
@@ -326,29 +332,45 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
   if (amending) {
     const pending = amending.status === "under_consideration";
     const disabled = gameBusy || o.busy || unavailable !== null;
+    const amend: CommandDto = { type: "amend_policy", policy: amending.id, params, clauses: amending.clauses, choices };
+    // Walking first: amended where it is done (the clerk's desk, the chamber's floor); away, the default mode goes there first.
+    const route = findRoute(pocket, office, amend);
+    const there = !quick && route?.to && !route.here ? route.to : null;
     return (
       <section className="pp-sec pp-act" data-testid="proposal-command">
         {unavailable && <p className="small pp-warn">{unavailable}</p>}
         <p className="hint">{tr.t(pending ? "ui-amend-cost" : "ui-proposal-amend-help")}</p>
-        <button
-          type="button"
-          className="btn btn-primary btn-block"
-          disabled={disabled}
-          data-testid="proposal-amend"
-          onClick={() => {
-            useGame.setState({ error: null });
-            void run(perform({ type: "amend_policy", policy: amending.id, params, clauses: amending.clauses, choices })).then((t) => {
-              if (t !== null) markDone("amended", amending.id);
-            });
-          }}
-        >
-          {tr.t("ui-proposal-amend-save")}
-        </button>
+        {there ? (
+          <button type="button" className="btn btn-primary btn-block" disabled={gameBusy || o.busy} data-testid="proposal-go-to" onClick={() => void visit(there.location)}>
+            <span aria-hidden="true">🚶 </span>
+            {tr.t("ui-walk-to", { place: placeName(tr, there) })}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            disabled={disabled}
+            data-testid="proposal-amend"
+            onClick={() => {
+              useGame.setState({ error: null });
+              void run(perform(amend)).then((t) => {
+                if (t !== null) markDone("amended", amending.id);
+              });
+            }}
+          >
+            {tr.t("ui-proposal-amend-save")}
+          </button>
+        )}
       </section>
     );
   }
   const blocked = p.blocked_key ? tr.t(p.blocked_key) : null;
   const disabled = gameBusy || o.busy || !p.can_draft || !v.available;
+  const draft: CommandDto = { type: "draft_family", proposal: p.id, choices, params, sponsor: sponsor?.id ?? null };
+  // Walking first (DEC-088, amended 2026-12-09): drafted at the clerk's desk; away from it, the default mode goes
+  // there first (this sheet stays open over the room), and drafting is done there.
+  const route = findRoute(pocket, office, draft);
+  const desk = !quick && route?.to && !route.here ? route.to : null;
   return (
     <section className="pp-sec pp-act" data-testid="proposal-command">
       {unavailable && <p className="small pp-warn">{unavailable}</p>}
@@ -360,24 +382,31 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
       )}
       {sponsor && <p className="small">{tr.t("ui-proposal-adopt-help")}</p>}
       <p className="hint">{tr.t("ui-proposal-draft-help")}</p>
-      <button
-        type="button"
-        className="btn btn-primary btn-block"
-        disabled={disabled}
-        data-testid="proposal-draft"
-        onClick={() => {
-          let id: number | null = null;
-          void run(
-            perform({ type: "draft_family", proposal: p.id, choices, params, sponsor: sponsor?.id ?? null }).then((x) => {
-              id = x;
-            }),
-          ).then(() => {
-            if (id !== null) markDone("drafted", id);
-          });
-        }}
-      >
-        {tr.t(sponsor ? "ui-proposal-draft-sponsor" : "ui-proposal-draft")}
-      </button>
+      {desk ? (
+        <button type="button" className="btn btn-primary btn-block" disabled={gameBusy || o.busy} data-testid="proposal-go-to" onClick={() => void visit(desk.location)}>
+          <span aria-hidden="true">🚶 </span>
+          {tr.t("ui-walk-to", { place: placeName(tr, desk) })}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="btn btn-primary btn-block"
+          disabled={disabled}
+          data-testid="proposal-draft"
+          onClick={() => {
+            let id: number | null = null;
+            void run(
+              perform(draft).then((x) => {
+                id = x;
+              }),
+            ).then(() => {
+              if (id !== null) markDone("drafted", id);
+            });
+          }}
+        >
+          {tr.t(sponsor ? "ui-proposal-draft-sponsor" : "ui-proposal-draft")}
+        </button>
+      )}
     </section>
   );
 }

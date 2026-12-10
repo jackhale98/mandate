@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openFold, openPeople, openPocket } from "./pocket";
+import { openFold, openPeople, openPocket, quickMode } from "./pocket";
 
 // The Notebook (DEC-091, DEC-113): what the player knows, under four tabs.
 // Only what is known is listed: no placeholders, no meter, nothing counts how
@@ -29,6 +29,10 @@ const expectNoChecklist = async (page: Page) => {
   await expect(pocket).not.toContainText(/[●○]/);
   await expect(pocket).not.toContainText(/\d+ of \d+ known/);
 };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("without local knowledge: no placeholders; a search for what is not known says how to find out; following it fills the entry; the badge rises, then clears when seen", async ({ page }, info) => {
   await start(page, "4242");

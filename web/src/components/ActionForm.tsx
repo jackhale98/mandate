@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ActionDto } from "../engine/protocol/ActionDto";
 import type { CommandDto } from "../engine/protocol/CommandDto";
-import { useGame } from "../state/gameStore";
+import { oneTap, useGame } from "../state/gameStore";
 import { routeFor } from "../state/routing";
 import { formatMoney } from "../i18n/format";
 import { placeName } from "../places/labels";
@@ -24,6 +24,8 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
   const o = useGame((s) => s.office);
   const pocket = useGame((s) => s.pocket);
   const perform = useGame((s) => s.perform);
+  const visit = useGame((s) => s.visit);
+  const quick = useGame((s) => s.quickMode);
   const [hoodSel, setHood] = useState<number | null>(null);
   const [bill, setBill] = useState<number | null>(null);
   // Canvassing on a worry (DEC-091): the worries and their match come from the engine's preview.
@@ -63,6 +65,9 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       break;
   }
   const cmd: CommandDto | null = act ? { type: "act", action: act, late_night: false } : null;
+  // Walking first (DEC-088, amended 2026-12-09): away from where it is done, the default mode points there ("Go to …")
+  // and the action is taken there; rest, advertising and dipping into funds stay one tap anywhere, as quick mode's form.
+  const goFirst = !quick && route?.to && !route.here && cmd !== null && !oneTap(cmd) ? route.to : null;
   const enough = (action === "advertise" ? p.ads_left > 0 && p.money >= p.ad_cost : p.slots_left >= cost.slots) && !shady?.unavailable_key;
 
   return (
@@ -139,7 +144,7 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       )}
       {showRoute && route?.to && (
         <p className="route small" data-testid="route">
-          {route.here ? tr.t("ui-route-here") : tr.t("ui-route-to", { place: placeName(tr, route.to) })}
+          {route.here ? tr.t("ui-route-here") : tr.t(goFirst ? "ui-route-go" : "ui-route-to", { place: placeName(tr, route.to) })}
         </p>
       )}
       {result && <ActionResult text={result} />}
@@ -148,6 +153,19 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
           {tr.t(`ui-canvass-landed-${landed.fit}`, { issue: tr.t(landed.nameKey) })}
         </p>
       )}
+      {goFirst ? (
+        <button
+          type="button"
+          className="btn btn-primary btn-block"
+          disabled={busy}
+          aria-label={tr.t("ui-walk-to-label", { place: placeName(tr, goFirst), what: tr.t(`action-${action.replace(/_/g, "-")}`).toLowerCase() })}
+          onClick={() => void visit(goFirst.location)}
+          data-testid="action-go-to"
+        >
+          <span aria-hidden="true">🚶 </span>
+          {tr.t("ui-walk-to", { place: placeName(tr, goFirst) })}
+        </button>
+      ) : (
       <button
         type="button"
         className="btn btn-primary btn-block"
@@ -171,6 +189,7 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       >
         {result !== null ? tr.t("ui-action-spent") : action === "advertise" ? tr.t("ui-buy-ads", { cost: formatMoney(p.ad_cost), left: p.ads_left }) : route?.here ? tr.t("ui-do-here") : tr.t("ui-do")}
       </button>
+      )}
     </div>
   );
 }

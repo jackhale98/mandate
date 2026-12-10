@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { officeFigures, openPeople } from "./pocket";
+import { officeFigures, openPeople, quickMode } from "./pocket";
 import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
 
@@ -23,6 +23,10 @@ const fits = async (page: Page) => {
   expect(r.left).toBeGreaterThanOrEqual(0);
   expect(r.right).toBeLessThanOrEqual(r.width + 0.5);
 };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("a conversation lists the likely subjects first, the rest behind Something else…, and asks what's on their mind", async ({ page, isMobile }) => {
   test.setTimeout(120_000);

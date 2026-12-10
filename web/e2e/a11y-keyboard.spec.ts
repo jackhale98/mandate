@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { quickMode } from "./pocket";
 
 // A career by keyboard alone (DEC-051; REQUIREMENTS UI-001: "Playwright
 // keyboard-only and screen-reader-label tests complete a full turn"): no
@@ -40,6 +41,10 @@ async function ringed(page: Page) {
 async function noRaw(page: Page) {
   await expect(page.locator("body")).not.toContainText("⟦");
 }
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("a turn by keyboard alone: set up, a front page, an action, a conversation, end the turn, the passage", async ({ page }, info) => {
   test.setTimeout(360_000);

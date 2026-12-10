@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { openFold, openPocket, openRow, pocketMenu } from "./pocket";
+import { openFold, openPocket, openRow, pocketMenu, quickMode } from "./pocket";
 import { seedFor } from "./seeds";
 
 // Asks and promises (E7; DEC-097 §2, ENGAGEMENT §3.9): offers under Today's
@@ -37,6 +37,10 @@ const press = async (l: Locator) => {
   await l.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await l.click();
 };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("asks: accept one, decline one, keep one and see it kept", async ({ page }, info) => {
   // A town-hall ask and one other offered in its first turns (the seed is

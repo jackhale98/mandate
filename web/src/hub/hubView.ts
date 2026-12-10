@@ -599,12 +599,16 @@ export class HubView {
     return ok;
   }
 
-  /** Walk to a works' site (Today's "See it", DEC-099 §4); `notify`: call `onArrive` there. False when the street lays no site for it. */
-  goToWorks(works: number, notify = true, onDone?: () => void): boolean {
-    const ok = this.scene.goToWorks(works, () => {
-      onDone?.();
-      if (notify) this.arrived(null);
-    });
+  /** Walk to a works' site (Today's "See it", DEC-099 §4); `notify`: call `onArrive` there; `withinSeconds`: briskly. False when the street lays no site for it. */
+  goToWorks(works: number, notify = true, onDone?: () => void, withinSeconds?: number): boolean {
+    const ok = this.scene.goToWorks(
+      works,
+      () => {
+        onDone?.();
+        if (notify) this.arrived(null);
+      },
+      withinSeconds,
+    );
     if (ok) this.follow = true;
     this.wake();
     return ok;

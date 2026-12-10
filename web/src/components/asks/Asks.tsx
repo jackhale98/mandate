@@ -72,7 +72,10 @@ function NextStep({ a }: { a: AskView }) {
   const busy = useGame((s) => s.busy);
   const visit = useGame((s) => s.visit);
   const casework = useGame((s) => s.casework);
+  const quick = useGame((s) => s.quickMode);
   const title = askTitle(tr, a);
+  // Walking first (DEC-088, amended 2026-12-09): casework is done at the desk; away from it, the default mode goes there.
+  const desk = !quick && a.how?.to && !a.how.here ? a.how.to : null;
   const current = a.needs.find((n) => n.state === "current");
   return (
     <div className="ask-next">
@@ -92,16 +95,30 @@ function NextStep({ a }: { a: AskView }) {
             <p className="tradeoff small" data-testid="ask-odds">
               <strong>{tr.t("ui-ask-odds", { pct: Math.round(a.odds * 100) })}</strong>
             </p>
-            <button
-              type="button"
-              className="btn btn-sm btn-primary"
-              disabled={busy}
-              aria-label={tr.t("ui-ask-casework-label", { ask: title, pct: Math.round(a.odds * 100) })}
-              onClick={() => void casework(a.id)}
-              data-testid={`ask-casework-${a.id}`}
-            >
-              {tr.t("ui-ask-casework")}
-            </button>
+            {desk ? (
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                disabled={busy}
+                aria-label={tr.t("ui-ask-go-to-sort", { place: placeName(tr, desk), ask: title, pct: Math.round(a.odds * 100) })}
+                onClick={() => void visit(desk.location)}
+                data-testid={`ask-go-${a.id}`}
+              >
+                <span aria-hidden="true">{placeIcon(desk.kind_key)} </span>
+                {tr.t("ui-walk-to", { place: placeName(tr, desk) })}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                disabled={busy}
+                aria-label={tr.t("ui-ask-casework-label", { ask: title, pct: Math.round(a.odds * 100) })}
+                onClick={() => void casework(a.id)}
+                data-testid={`ask-casework-${a.id}`}
+              >
+                {tr.t("ui-ask-casework")}
+              </button>
+            )}
           </>
         ) : (
           a.how?.to &&

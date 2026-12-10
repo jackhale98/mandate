@@ -4,7 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
-import { officeFigures, openPeople, pocketMenu, showPlaces } from "./pocket";
+import { officeFigures, openPeople, pocketMenu, showPlaces, quickMode } from "./pocket";
 
 // "Report a problem" (bug bundles for the M6 testers): play a few turns
 // (canvass, talk, end turn), save a report from the pocket, read the file,
@@ -52,6 +52,10 @@ const endTurn = async (page: Page, turn: number) => {
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.getByText(`Turn ${turn}`)).toBeVisible();
 };
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test("report a problem: the file holds the run, and it replays to the same hashes", async ({ page }, testInfo) => {
   test.setTimeout(180_000);

@@ -54,7 +54,8 @@ interface SceneState {
   setPlain(plain: boolean): void;
 }
 
-async function query(arc: number, beat: string): Promise<ArcSceneView | null> {
+/** The engine's view of a scene (null: refused, or no such scene the player knows of). */
+export async function sceneView(arc: number, beat: string): Promise<ArcSceneView | null> {
   try {
     return expectKind(await engine().request({ kind: "query", payload: { type: "arc_exchange", arc, beat } }), "arc_exchange");
   } catch {
@@ -81,14 +82,14 @@ export const useScene = create<SceneState>((set, get) => {
       const g = useGame.getState();
       g.setPocketOpen(false);
       if (g.arc) void g.openArc(null);
-      const view = await query(arc, beat);
+      const view = await sceneView(arc, beat);
       set({ open: { arc, beat }, view, said: {} });
     },
 
     async refresh() {
       const o = get().open;
       if (!o) return;
-      const view = await query(o.arc, o.beat);
+      const view = await sceneView(o.arc, o.beat);
       // Gone (its arc ended and the player knows nothing of it): the scene closes.
       if (!view) set({ open: null, view: null, said: {} });
       else set({ view });

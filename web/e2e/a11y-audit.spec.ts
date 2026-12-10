@@ -93,8 +93,11 @@ test("the street, the pocket, a conversation, the town map, the turn's passage, 
   await openPeople(page);
   await audit(page, info, "notebook-people");
 
-  // A conversation from the Notebook's People.
-  await officeFigures(pocket).getByTestId("talk-button").first().click();
+  // A conversation from the Notebook's People: Talk when they are here, else (walking first, DEC-088 amended
+  // 2026-12-09) "Go to them" goes there and the talk opens at them.
+  const first = officeFigures(pocket).first();
+  if ((await first.getByTestId("talk-button").count()) > 0) await first.getByTestId("talk-button").first().click();
+  else await first.getByRole("button", { name: /^Go to them: / }).click();
   const talk = page.getByRole("dialog", { name: /^Talking with / });
   await expect(talk).toBeVisible();
   await settle(page);

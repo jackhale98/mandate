@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { playTo, startRun } from "./midrun";
 import { seedFor } from "./seeds";
-import { openPeople, openPocket, openFold, openRow, pocketMenu } from "./pocket";
+import { openPeople, openPocket, openFold, openRow, pocketMenu, quickMode } from "./pocket";
 import { useWideFont } from "./wide-font";
 
 // The pocket's length budget (POCKET_REWORK §5, DEC-113 clause 6): rules a
@@ -154,6 +154,10 @@ async function budget(page: Page) {
   await arc.getByRole("button", { name: "Close" }).click();
   await expect(arc).toHaveCount(0);
 }
+
+// Quick mode (DEC-088, amended 2026-12-09): this spec drives the lists' own actions (acting, talking and going
+// from a list), which are quick mode's; the default mode's walk-first contract is e2e/walk-first.spec.ts.
+test.beforeEach(async ({ page }) => quickMode(page));
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
