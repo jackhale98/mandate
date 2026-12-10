@@ -5,6 +5,7 @@
 pub mod act;
 pub mod arcs;
 pub mod asks;
+pub mod beliefs;
 pub mod calendar;
 pub mod campaign;
 pub mod card;
@@ -41,6 +42,7 @@ pub mod why;
 pub use act::*;
 pub use arcs::*;
 pub use asks::*;
+pub use beliefs::*;
 pub use calendar::*;
 pub use campaign::*;
 pub use card::*;

@@ -139,6 +139,11 @@ impl<'a> Gate<'a> {
         self.engine.state()
     }
 
+    /// The engine the gate reads.
+    pub fn engine(&self) -> &'a Engine {
+        self.engine
+    }
+
     /// The level of a subject (`knows`: `detailed` without a player or with
     /// the lab switch on).
     pub fn level(&self, s: &Subject) -> Level {
@@ -868,6 +873,13 @@ pub struct NotebookEntryView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub note: Option<crate::pocket::TextView>,
+    /// On a subject people can be wrong about (who runs things, the
+    /// rival's plans, gossip about a person): what the player believes,
+    /// with the confidence word, and every claim heard with its sources,
+    /// refuted ones marked (FALLIBLE_ANSWERS §6.5).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub belief: Option<crate::beliefs::BeliefView>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -971,24 +983,15 @@ pub(crate) fn rival_seat(engine: &Engine) -> Option<mandate_sim::politics::Post>
     }
 }
 
-/// The notebook's words for the rival's post: `rival-seat-ward` (`$ward`)
-/// for a districted seat, else `rival-seat-office` (`$post`, the
-/// constitution's label).
+/// The notebook's words for the rival's post (`beliefs::seat_args`):
+/// `rival-seat-ward` (`$ward`) for the player's own districted seat,
+/// `rival-seat-ward-other` for another, else `rival-seat-office` (`$post`,
+/// the constitution's label).
 pub(crate) fn rival_seat_args(
     engine: &Engine,
     post: mandate_sim::politics::Post,
 ) -> Vec<(&'static str, String)> {
-    let dto = crate::post::post_dto(engine, post);
-    match dto.constituency_number {
-        Some(n) => vec![
-            ("seat_key", "rival-seat-ward".into()),
-            ("ward", n.to_string()),
-        ],
-        None => vec![
-            ("seat_key", "rival-seat-office".into()),
-            ("post_key", dto.label_key),
-        ],
-    }
+    crate::beliefs::seat_args(engine, post)
 }
 
 /// The issue a rival campaigns on: their strongest conviction (Fluent
@@ -1051,19 +1054,20 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
         }
         Subject::Broker { town } => {
             put!("town", town_name(st, *town));
-            let broker = st
-                .politics
-                .characters
-                .towns
-                .get(town.index())
-                .and_then(|t| t.broker);
+            // Whom the player believes runs it (FALLIBLE_ANSWERS §6.4),
+            // never the truth they have not been told.
             if level >= Level::Heard
-                && let Some(b) = broker
+                && let Some((v, _)) = k::believed(st, s)
             {
-                let name = characters::profile(&st.politics, &st.world, b)
-                    .map(|p| p.full_name())
-                    .unwrap_or_default();
-                put!("name", name);
+                match v.person() {
+                    Some(b) => {
+                        let name = characters::profile(&st.politics, &st.world, b)
+                            .map(|p| p.full_name())
+                            .unwrap_or_default();
+                        put!("name", name);
+                    }
+                    None => put!("nobody", "true".to_string()),
+                }
                 put!("rumoured", (level == Level::Heard).to_string());
             }
             if level >= Level::Detailed
@@ -1108,11 +1112,18 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
                 if let Some(p) = characters::profile(&st.politics, &st.world, r) {
                     put!("rival", p.full_name());
                 }
+                // What the player believes they will stand for (§6.4).
                 if level >= Level::Known
-                    && let Some(post) = rival_seat(engine)
+                    && let Some((v, _)) = k::believed(st, s)
                 {
-                    for (k, v) in rival_seat_args(engine, post) {
-                        put!(k, v);
+                    match v {
+                        k::ClaimValue::Stands { post } => {
+                            for (k, v) in rival_seat_args(engine, post) {
+                                put!(k, v);
+                            }
+                        }
+                        k::ClaimValue::NotStanding => put!("not_standing", "true".to_string()),
+                        _ => {}
                     }
                 }
                 if level >= Level::Detailed
@@ -1261,7 +1272,7 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
     args
 }
 
-fn source_args(gate: &Gate<'_>, src: &Source) -> BTreeMap<String, String> {
+pub(crate) fn source_args(gate: &Gate<'_>, src: &Source) -> BTreeMap<String, String> {
     let engine = gate.engine;
     let st = gate.st();
     let mut args = BTreeMap::new();
@@ -1341,11 +1352,16 @@ fn source_args(gate: &Gate<'_>, src: &Source) -> BTreeMap<String, String> {
     args
 }
 
+/// Fluent key of how something was learned (`learned-<source type>`).
+pub(crate) fn learned_key(src: &Source) -> String {
+    format!("learned-{}", src.key().replace('_', "-"))
+}
+
 fn learned_view(gate: &Gate<'_>, s: &Subject, l: &Learned) -> LearnedView {
     LearnedView {
         level: l.level.into(),
         on: DateView::of(l.on),
-        key: format!("learned-{}", l.source.key().replace('_', "-")),
+        key: learned_key(&l.source),
         args: source_args(gate, &l.source),
         exchange: match &l.source {
             Source::Talk { person, topic } => {
@@ -1431,6 +1447,7 @@ pub fn notebook_view(engine: &Engine) -> Option<NotebookView> {
                     _ => None,
                 },
                 note: notes.entry(s, e),
+                belief: crate::beliefs::belief_view(engine, s),
             });
     }
     Some(NotebookView {

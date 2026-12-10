@@ -3,6 +3,7 @@ import type { ConcernView } from "./ConcernView";
 import type { CrisisView } from "./CrisisView";
 import type { KnowledgeView } from "./KnowledgeView";
 import type { PersonRefView } from "./PersonRefView";
+import type { PowerBeliefView } from "./PowerBeliefView";
 import type { RivalPlanView } from "./RivalPlanView";
 import type { SectorRefView } from "./SectorRefView";
 
@@ -21,7 +22,13 @@ broker: PersonRefView | null, broker_knowledge: KnowledgeView,
 /**
  * The broker's stake (the industry behind them), in detail only.
  */
-broker_stake_key: string | null, rival: PersonRefView | null, 
+broker_stake_key: string | null, 
+/**
+ * How the player believes power is held here (POWER_SHAPES §4): the
+ * shape their claims point to, its holders as they believe them, the
+ * confidence word, and the claims with their sources. Once heard of.
+ */
+power?: PowerBeliefView, rival: PersonRefView | null, 
 /**
  * Why they are the rival (`rival-why-<word>`: `race`, `holder`,
  * `runner_up`, `ambition`; `characters::town::RivalWhy`), for the

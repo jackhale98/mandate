@@ -9,6 +9,7 @@
 import type { ArcLeadView } from "../engine/protocol/ArcLeadView";
 import type { LeadView } from "../engine/protocol/LeadView";
 import type { PersonRefView } from "../engine/protocol/PersonRefView";
+import type { PowerBeliefView } from "../engine/protocol/PowerBeliefView";
 import type { PocketView } from "../engine/protocol/PocketView";
 import type { RivalPlanView } from "../engine/protocol/RivalPlanView";
 import type { TownCharacterView } from "../engine/protocol/TownCharacterView";
@@ -22,6 +23,7 @@ import { RecapLink } from "./recap/RecapSheet";
 import { StatTile } from "./StatTile";
 import { Fold, Row, RowList } from "./notebook/rows";
 import { ArcLead, Lead } from "./notebook/Leads";
+import { BeliefList, ConfidenceWord } from "./notebook/Beliefs";
 import { itemFacts, itemTitle, type NotebookItem } from "./notebook/notebookModel";
 
 /** Someone in a list: their name as known (a role for a stranger), opening their sheet. */
@@ -38,17 +40,53 @@ export function Who({ p }: { p: PersonRefView }) {
   );
 }
 
-/** What the rival is planning, as far as the player knows (`rival-plan-*`). */
+/** What the rival is planning, as far as the player believes it (`rival-plan-*`). */
 export function rivalPlanText(tr: Translator, plan: RivalPlanView, rival: PersonRefView | null): string {
-  // A districted seat by its number, any other post by its constitution label.
+  // A districted seat by its number (the player's own, or another), any other post by its constitution label.
   const p = plan.post;
-  const seat = !p ? "" : p.constituency_number !== null ? tr.t("rival-seat-ward", { ward: p.constituency_number }) : tr.t("rival-seat-office", { post: tr.t(p.label_key) });
+  const wardKey = plan.seat_key && plan.seat_key !== "rival-seat-office" ? plan.seat_key : "rival-seat-ward";
+  const seat = !p ? "" : p.constituency_number !== null ? tr.t(wardKey, { ward: p.constituency_number }) : tr.t("rival-seat-office", { post: tr.t(p.label_key) });
   return tr.t(plan.key, { rival: personName(tr, rival?.name ?? ""), seat, focus: plan.focus_key ? tr.t(plan.focus_key) : "" });
 }
 
 function signed(v: number): string {
   const n = Math.round(v * 100);
   return n > 0 ? `+${n}` : String(n);
+}
+
+/** How the player believes power is held here (POWER_SHAPES §4): the shape their claims point to, whom they take for
+ *  its holders, how sure they can be, and what people said (folded). Never the town's own shape. */
+function Power({ p }: { p: PowerBeliefView }) {
+  const tr = useGame((s) => s.tr);
+  const said = p.belief.claims.length;
+  return (
+    <div className="town-power" data-testid="town-power" data-shape={p.shape ?? undefined}>
+      {p.name_key ? (
+        <span className="town-power-shape">
+          <strong data-testid="town-power-shape">{tr.t(p.name_key)}</strong> {p.confidence && <ConfidenceWord c={p.confidence} />}
+        </span>
+      ) : (
+        <span className="muted" data-testid="town-power-unknown">
+          {tr.t("knowledge-broker-unknown")}
+        </span>
+      )}
+      {p.family && <span className="small">{tr.t("ui-power-family", { family: p.family })}</span>}
+      {p.holders.length > 0 && (
+        <span className="town-power-holders" data-testid="town-power-holders">
+          {p.holders.map((h, i) => (
+            <Who key={h.id ?? i} p={h} />
+          ))}
+        </span>
+      )}
+      {said > 0 && (
+        <Fold id="town-power-claims" title={tr.t("ui-belief-what-people-say")} count={said} testId="town-power-claims">
+          <div className="rw-pad">
+            <BeliefList b={p.belief} testId="town-power-belief" />
+          </div>
+        </Fold>
+      )}
+    </div>
+  );
 }
 
 /** The town's character (DEC-077 §1): what it lives on, what it is going through, and who matters. */
@@ -75,10 +113,10 @@ function Character({ c }: { c: TownCharacterView }) {
             )}
           </dd>
         </div>
-        {(c.broker || c.broker_knowledge.level !== "unknown") && (
+        {(c.broker || c.power || c.broker_knowledge.level !== "unknown") && (
           <div>
             <dt>{tr.t("ui-power-broker-line")}</dt>
-            <dd data-testid="town-broker">{c.broker ? <Who p={c.broker} /> : tr.t("ui-nobody")}</dd>
+            <dd data-testid="town-broker">{c.power ? <Power p={c.power} /> : c.broker ? <Who p={c.broker} /> : tr.t("ui-nobody")}</dd>
           </div>
         )}
         <div>
@@ -93,8 +131,21 @@ function Character({ c }: { c: TownCharacterView }) {
             {c.rival_plan && (
               <span className="town-rival-plan small" data-testid="town-rival-plan">
                 {rivalPlanText(tr, c.rival_plan, c.rival)}
+                {c.rival_plan.belief?.confidence && (
+                  <>
+                    {" "}
+                    <ConfidenceWord c={c.rival_plan.belief.confidence} />
+                  </>
+                )}
                 {c.rival_plan.knowledge.level !== "detailed" && <LeadLine lead={c.rival_plan.knowledge.lead} />}
               </span>
+            )}
+            {c.rival_plan?.belief && c.rival_plan.belief.claims.some((x) => x.sources.length > 0 || x.refuted) && (
+              <Fold id="town-rival-claims" title={tr.t("ui-belief-what-people-say")} count={c.rival_plan.belief.claims.length} testId="town-rival-claims">
+                <div className="rw-pad">
+                  <BeliefList b={c.rival_plan.belief} testId="town-rival-belief" />
+                </div>
+              </Fold>
             )}
           </dd>
         </div>

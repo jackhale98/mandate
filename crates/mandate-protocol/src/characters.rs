@@ -215,6 +215,12 @@ pub struct TownCharacterView {
     pub broker_knowledge: KnowledgeView,
     /// The broker's stake (the industry behind them), in detail only.
     pub broker_stake_key: Option<String>,
+    /// How the player believes power is held here (POWER_SHAPES §4): the
+    /// shape their claims point to, its holders as they believe them, the
+    /// confidence word, and the claims with their sources. Once heard of.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub power: Option<crate::beliefs::PowerBeliefView>,
     pub rival: Option<PersonRefView>,
     /// Why they are the rival (`rival-why-<word>`: `race`, `holder`,
     /// `runner_up`, `ambition`; `characters::town::RivalWhy`), for the
@@ -236,13 +242,27 @@ pub struct TownCharacterView {
 #[ts(export)]
 pub struct RivalPlanView {
     /// Fluent key: `rival-plan-something` (heard), `rival-plan-seat`
-    /// (known), `rival-plan-focus` (detailed: also `$focus_key`).
+    /// (known), `rival-plan-focus` (detailed: also `$focus_key`),
+    /// `rival-plan-not-standing` (known: the player believes they will not
+    /// stand).
     pub key: String,
-    /// The post they mean to contest, once known (the player's).
+    /// The post the player believes they will stand for, once known
+    /// (FALLIBLE_ANSWERS §6.4: what the claims say, not the truth).
     pub post: Option<crate::post::PostDto>,
+    /// The words for that post (`rival-seat-ward` for the player's own
+    /// districted seat, `rival-seat-ward-other` for another,
+    /// `rival-seat-office`).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seat_key: Option<String>,
     /// The issue they campaign on (`issue-<attitude key>`), in detail.
     pub focus_key: Option<String>,
     pub knowledge: KnowledgeView,
+    /// How sure the player can be of the plan, and what they heard
+    /// (`crate::beliefs`).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub belief: Option<crate::beliefs::BeliefView>,
 }
 
 fn band(v: f64, cuts: &[(f64, &'static str)], top: &'static str) -> String {
@@ -859,22 +879,41 @@ pub fn town_character_view(engine: &Engine, m: usize) -> Option<TownCharacterVie
     let plans_subject = Subject::RivalPlans { town };
     let plans = gate.level(&plans_subject);
     let rival_plan = t.rival.filter(|_| plans >= Level::Heard).map(|r| {
-        let seat = (plans >= Level::Known)
-            .then(|| crate::knowledge::rival_seat(engine))
-            .flatten();
-        let focus_key = (plans >= Level::Detailed)
+        // What the player believes they will stand for (FALLIBLE_ANSWERS
+        // §6.4), never the truth they have not been told.
+        let believed = (plans >= Level::Known)
+            .then(|| mandate_sim::player::knowledge::believed(st, &plans_subject))
+            .flatten()
+            .map(|(v, _)| v);
+        let seat = match believed {
+            Some(mandate_sim::player::knowledge::ClaimValue::Stands { post }) => Some(post),
+            _ => None,
+        };
+        let not_standing = matches!(
+            believed,
+            Some(mandate_sim::player::knowledge::ClaimValue::NotStanding)
+        );
+        let focus_key = (plans >= Level::Detailed && seat.is_some())
             .then(|| crate::knowledge::rival_focus(engine, r))
             .flatten();
         RivalPlanView {
             key: match plans {
+                _ if not_standing => "rival-plan-not-standing",
                 Level::Detailed if focus_key.is_some() => "rival-plan-focus",
                 Level::Known | Level::Detailed if seat.is_some() => "rival-plan-seat",
                 _ => "rival-plan-something",
             }
             .into(),
             post: seat.map(|p| crate::post::post_dto(engine, p)),
+            seat_key: seat.and_then(|p| {
+                crate::beliefs::seat_args(engine, p)
+                    .into_iter()
+                    .find(|(k, _)| *k == "seat_key")
+                    .map(|(_, v)| v)
+            }),
             focus_key,
             knowledge: gate.view(&plans_subject),
+            belief: crate::beliefs::belief_view(engine, &plans_subject),
         }
     });
     Some(TownCharacterView {
@@ -893,6 +932,7 @@ pub fn town_character_view(engine: &Engine, m: usize) -> Option<TownCharacterVie
         broker_stake_key: (broker_level >= Level::Detailed)
             .then(|| crate::knowledge::broker_stake(engine, town))
             .flatten(),
+        power: crate::beliefs::power_view(engine, town),
         // The rival's identity is never gated (DEC-091).
         rival: t.rival.and_then(|id| person_ref(engine, id)),
         rival_why_key: st

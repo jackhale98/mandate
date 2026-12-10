@@ -22,6 +22,7 @@ import { districtLabel } from "../posts";
 import { capital } from "../DecisionSheet";
 import { Fold, Row, RowList, Section, ShowMore, stanceMark, useShowMore } from "./rows";
 import { itemFacts, leadText, type NotebookItem } from "./notebookModel";
+import { BeliefList } from "./Beliefs";
 
 /** Where the player saw them: where they usually are once seen twice, else the last sighting (S1). */
 export function seenText(tr: Translator, s: SeenView): string {
@@ -151,6 +152,12 @@ function Opened({ p, item }: { p: PersonRowView; item: NotebookItem | null }) {
         <p className="muted" data-testid="notebook-seen">
           {seenText(tr, seen)}
         </p>
+      )}
+      {item?.entry?.belief && item.entry.belief.claims.length > 0 && (
+        <div className="nb-gossip" data-testid="person-gossip">
+          <p className="nb-gossip-h">{tr.t("ui-belief-what-people-say")}</p>
+          <BeliefList b={item.entry.belief} testId="person-gossip-belief" />
+        </div>
       )}
       <div className="rw-acts">
         {/* Someone elsewhere is talked to face to face: "Go to them" walks there and opens the talk (quick mode keeps the talk from here). */}

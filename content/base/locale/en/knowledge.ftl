@@ -110,3 +110,24 @@ shape-nobody = Nobody in charge
 confidence-one_says = One person says
 confidence-people_agree = People agree
 confidence-seen = You have seen it
+
+## What the player believes (FALLIBLE_ANSWERS §4, §6.5): each claim heard,
+## who said it and how close they stand to power, and what showed a claim wrong.
+claim-person = { $name }
+claim-nobody = Nobody runs things
+claim-stands = Will run for { $seat }
+claim-not-standing = Won't run again
+claim-gossip-close-to = Close to { $other }
+claim-gossip-owes = Owes { $other }
+claim-gossip-hides = Has something to hide
+closeness-near = well placed to know
+closeness-middling = might have heard
+closeness-far = far from it
+refuted-broker-lobby = Shown wrong: lobbying them moved nobody
+refuted-broker-favour = Shown wrong: the favor delivered nothing
+refuted-broker-oppose = Shown wrong: standing up to them changed nothing
+refuted-broker-expose = Shown wrong: the story fell apart
+refuted-filed = Shown wrong: they filed for another race
+refuted-other = Shown wrong
+rival-plan-not-standing = { $rival } doesn't mean to run again.
+rival-seat-ward-other = the seat in ward { $ward }
