@@ -93,7 +93,7 @@ test("the pocket's agenda starts with no action chosen", async ({ page }) => {
   await expect(agenda.locator(".agenda-kinds .seg-on")).toHaveCount(0);
   await expect(agenda.locator('.agenda-kinds input[type="radio"]:checked')).toHaveCount(0);
   await expect(agenda.getByRole("button", { name: "Go" })).toHaveCount(0);
-  await agenda.getByText("Canvass a neighbourhood", { exact: true }).click();
+  await agenda.getByText("Canvass a neighborhood", { exact: true }).click();
   await expect(agenda.locator(".agenda-kinds .seg-on")).toHaveCount(1);
   await expect(agenda.getByTestId("route")).toContainText("Streets of");
   await expect(agenda.getByTestId("agenda-choose")).toHaveCount(0);

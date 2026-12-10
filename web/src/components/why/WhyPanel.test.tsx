@@ -47,7 +47,7 @@ describe("the Why control and its panel", () => {
     ]);
     expect(within(panel).getAllByTestId("why-join").map((j) => j.textContent)).toEqual(["after", "after", "prompted by"]);
     // The line at the top: the player's own act is behind it, named, with its day.
-    expect(within(panel).getByTestId("why-player")).toHaveTextContent("Something you did is behind this. You declared your vote on a bill. · 5 March 2031");
+    expect(within(panel).getByTestId("why-player")).toHaveTextContent("Something you did is behind this. You declared your vote on a bill. · March 5, 2031");
     // What a step names as a start is under that step.
     expect(within(steps[2] as HTMLElement).getByTestId("why-root")).toHaveTextContent("You introduced a bill.");
     expect(within(panel).queryByTestId("why-more")).toBeNull();

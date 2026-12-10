@@ -3,7 +3,7 @@
 ## turn's passage. The engine names every key here (crates/mandate-protocol/
 ## src/mark.rs) and counts everything; the line shows the change first, then
 ## the player's act. $policy is a law's name, $town its town, $district a
-## neighbourhood; counts arrive as whole numbers.
+## neighborhood; counts arrive as whole numbers.
 
 ui-mark-card = What you changed
 ui-mark-card-none = Nothing in the town changed because of you.
@@ -26,7 +26,7 @@ mark-homes-town = { $count ->
 mark-works-open = { $district } has its new { $kind }.
 mark-works-building = Work has begun on { $district }'s { $kind }.
 mark-works-approved = Approved: { $district }'s { $kind }. Building starts when the money comes.
-mark-rent = Rent rises are capped at { $cap }% a year for { $count } households in { $town }.
+mark-rent = Rent increases are capped at { $cap }% a year for { $count } households in { $town }.
 mark-grants = { $count ->
     [one] One local business in { $place } gets wage grants.
    *[other] { $count } local businesses in { $place } get wage grants.
@@ -36,7 +36,7 @@ mark-law = Now law in { $town }: { $policy }. { $desc }
 
 ## The works a law builds, as a noun after "its new" or "'s".
 
-mark-works-kind-community-centre = community centre
+mark-works-kind-community-centre = community center
 mark-works-kind-flood-wall = flood wall
 mark-works-kind-incubator = incubator
 mark-works-kind-market-stalls = market stalls

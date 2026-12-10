@@ -97,13 +97,13 @@ test("a turn by keyboard alone: set up, a front page, an action, a conversation,
   await expect(pocket).toBeVisible();
   await expect.poll(() => pocket.evaluate((p) => p.contains(document.activeElement))).toBe(true);
 
-  // An action from the agenda: "Take an action", Canvass a neighbourhood, Go.
+  // An action from the agenda: "Take an action", Canvass a neighborhood, Go.
   const agendaHead = pocket.getByTestId("agenda").locator(":scope > h3 > button.rw-fold-head");
   await pressTo(page, agendaHead);
   await ringed(page);
   if ((await agendaHead.getAttribute("aria-expanded")) !== "true") await page.keyboard.press("Enter");
   await expect(agendaHead).toHaveAttribute("aria-expanded", "true");
-  const canvass = pocket.getByRole("radio", { name: "Canvass a neighbourhood" });
+  const canvass = pocket.getByRole("radio", { name: "Canvass a neighborhood" });
   await pressTo(page, pocket.locator("input[name='agenda']").first());
   await ringed(page);
   for (let i = 0; i < 12 && !(await canvass.isChecked()); i++) await page.keyboard.press("ArrowRight");

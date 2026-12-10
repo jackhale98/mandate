@@ -5,7 +5,7 @@ export function formatDate(tr: Translator, d: DateView): string {
   return tr.t("ui-date", { day: d.day, month: tr.t(`month-${d.month}`), year: String(d.year) });
 }
 
-/** A day with its weekday ("Saturday 14 July 2031"): the day played (DEC-114), as the engine names it (`weekday_key`). */
+/** A day with its weekday ("Saturday, July 14, 2031"): the day played (DEC-114), as the engine names it (`weekday_key`). */
 export function formatDay(tr: Translator, d: DateView, weekdayKey: string): string {
   if (!weekdayKey) return formatDate(tr, d);
   return tr.t("ui-date-weekday", { weekday: tr.t(weekdayKey), day: d.day, month: tr.t(`month-${d.month}`), year: String(d.year) });

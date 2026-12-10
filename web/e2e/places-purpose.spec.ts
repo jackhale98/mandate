@@ -21,7 +21,7 @@ test("walk to the factory, tour the works, and see what was learned", async ({ p
   // The factory is no longer "nothing to do here yet": its spot lists the verbs.
   const places = await showPlaces(page);
   const spot = places.getByTestId("spot-factory").first();
-  await expect(spot).toContainText("Tour the works");
+  await expect(spot).toContainText("Tour the plant");
   await spot.click();
   const panel = page.getByTestId("place-panel");
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();

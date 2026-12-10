@@ -194,7 +194,7 @@ test("the works by a tap on its building and the clinic by the town map: entered
   await expect(door.getByTestId("verb-verb.talk_to_head")).toBeVisible();
   await closeSheet(door);
   const desk = await openHotspot(page, info, "reception", { x: 9, y: 3 });
-  await doVerb(page, desk, "verb.visit_service", /You looked round/);
+  await doVerb(page, desk, "verb.visit_service", /You looked around/);
   await closeSheet(page.getByTestId("interior-hotspot"));
   await leave(page);
   expect(errors).toEqual([]);

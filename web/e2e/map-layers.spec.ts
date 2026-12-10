@@ -166,7 +166,7 @@ test("the layers follow the turns: each turn's figures are fetched again", async
   const before = Number(await map.getAttribute("data-figures-day"));
   await page.getByTestId("town-map-close").click();
   await page.getByRole("button", { name: "End turn" }).click();
-  const skip = page.getByText("Tap to carry on");
+  const skip = page.getByText("Tap to continue");
   if (await skip.isVisible().catch(() => false)) await skip.click();
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await page.getByTestId("town-map-button").click();

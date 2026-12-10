@@ -66,11 +66,11 @@ describe("filing and races follow the constitution's posts", () => {
     const perform = setup();
     render(<Calendar c={campaign()} />);
     const radios = within(screen.getByTestId("election-calendar")).getAllByRole("radio");
-    expect(radios.map((r) => r.parentElement?.textContent)).toEqual(["Stand again: Ward 3", "Run for Reeve", "Stand down"]);
+    expect(radios.map((r) => r.parentElement?.textContent)).toEqual(["Run again: Ward 3", "Run for Reeve", "Step down"]);
     expect((radios[0] as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByLabelText("Run for Reeve"));
     expect(perform).toHaveBeenCalledWith({ type: "file", post: office, retire: false });
-    fireEvent.click(screen.getByLabelText("Stand down"));
+    fireEvent.click(screen.getByLabelText("Step down"));
     expect(perform).toHaveBeenLastCalledWith({ type: "file", post: null, retire: true });
   });
 
@@ -96,10 +96,10 @@ describe("filing and races follow the constitution's posts", () => {
     const notes = screen.getByTestId("nomination-notes");
     expect(notes.textContent).toContain("Held by Ann Kerr");
     expect(notes.textContent).toContain("Civic Union");
-    expect(notes.textContent).toContain("usually stands again");
+    expect(notes.textContent).toContain("usually runs again");
     expect(notes.textContent).not.toMatch(/%/);
-    expect(within(notes).getByText("Your party backs its own holder when they stand again.")).toBeTruthy();
-    expect(within(notes).getByText("If Ann Kerr stands again, the party nominates them and you stand for your seat instead.")).toBeTruthy();
+    expect(within(notes).getByText("Your party backs its own holder when they run again.")).toBeTruthy();
+    expect(within(notes).getByText("If Ann Kerr runs again, the party nominates them and you run for your seat instead.")).toBeTruthy();
     expect(within(notes).getByText("Your party asks Standing of 40 for this. Yours is 55.")).toBeTruthy();
   });
 
@@ -111,7 +111,7 @@ describe("filing and races follow the constitution's posts", () => {
     };
     render(<Calendar c={campaign({ in_campaign: true, refusal })} />);
     expect(screen.getByTestId("nomination-notes").textContent).toContain("Nobody holds it now.");
-    expect(screen.getByTestId("nomination-refused").textContent).toBe("Your party has nominated Ann Kerr again for Reeve. You are standing for your seat in Ward 3.");
+    expect(screen.getByTestId("nomination-refused").textContent).toBe("Your party has nominated Ann Kerr again for Reeve. You are running for your seat in Ward 3.");
   });
 
   it("shows election night when the player was on no ballot: the races, who won, and their seat", () => {

@@ -47,8 +47,8 @@ describe("the paper on the player's work (E5)", () => {
     expect(items[0]).toHaveTextContent("brought in by Ana Ruiz");
     expect(text(0)).toHaveTextContent("A good day for Iverland");
     expect(text(1)).toHaveTextContent("The paper doubts Iverland will see much for it");
-    expect(items[2]).toHaveTextContent("Promise kept: Ana Ruiz on “No rise in taxes”");
-    expect(text(4)).toHaveTextContent("Ana Ruiz had the pothole in Old Hill moved up the repair queue");
+    expect(items[2]).toHaveTextContent("Promise kept: Ana Ruiz on “No tax increase”");
+    expect(text(4)).toHaveTextContent("Ana Ruiz had the pothole in Old Hill moved up the repair list");
     expect(screen.getByTestId("newspaper")).not.toHaveTextContent(/⟦|\{\s*\$/);
   });
 

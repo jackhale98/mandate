@@ -126,7 +126,7 @@ test("the night of the player's vote: the recap names the count by party, why, a
   const groups = sheet.locator("[data-testid^='recap-group-']");
   await expect(groups.first()).toHaveAttribute("data-testid", /recap-group-(you|vote)/);
   const item = sheet.getByTestId("recap-item").filter({ has: page.getByTestId("recap-vote") }).first();
-  await expect(item).toContainText("Affordable housing programme");
+  await expect(item).toContainText("Affordable housing program");
   await expect(item).toContainText(/\d+ to \d+/);
   await expect(item.getByTestId("recap-blocs").locator("li").first()).toBeVisible();
   await expect(item.getByTestId("recap-why")).toContainText("It was your bill.");
@@ -146,7 +146,7 @@ test("the night of the player's vote: the recap names the count by party, why, a
   await pocket.getByTestId("notebook-recap").click();
   await readable(page);
   const again = sheet.getByTestId("recap-item").filter({ has: page.getByTestId("recap-vote") }).first();
-  await expect(again).toContainText("Affordable housing programme");
+  await expect(again).toContainText("Affordable housing program");
   await again.getByTestId("recap-go").click();
   await expect(sheet).toHaveCount(0);
   await expect(page.locator("[data-testid='interior'][data-ready='1'], [data-testid='place-panel']").first()).toBeVisible({ timeout: 60_000 });

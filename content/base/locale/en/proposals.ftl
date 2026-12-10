@@ -11,8 +11,8 @@ option-unavailable-needs = This needs powers this place does not have.
 option-unavailable-excludes = This cannot go with { $with }.
 
 sponsor-price-favour = { $count ->
-    [1] You would owe them a favour for { $context }.
-   *[other] You would owe them { $count } favours for { $context }.
+    [1] You would owe them a favor for { $context }.
+   *[other] You would owe them { $count } favors for { $context }.
   }
 sponsor-price-endorsement = { $who ->
     [area] You would stand with them in public: { $area } would think better of you, and some others less.

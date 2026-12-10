@@ -15,7 +15,7 @@ fact-donor-deal = a donor's quiet deal
 fact-back-room-deal = a late-night back-room deal
 fact-late-night-money = late-night fundraising
 fact-buried-report = a buried inspection report
-fact-donation = an undeclared donor's favour
+fact-donation = an undeclared donor's favor
 fact-smear = a doctored quote in an attack ad
 fact-consultancy-fee = a developer's "consultancy fee"
 fact-theft = money taken from the public accounts
@@ -71,7 +71,7 @@ dilemma-personal-bills-use = Put the household bills on the campaign card
 dilemma-personal-bills-use-after = The bills are paid and you slept for the first time in weeks. The card statements are filed with the campaign's accounts.
 dilemma-personal-bills-ask = Ask the party for an advance
 dilemma-personal-bills-ask-after = The party advanced you a little, and made a note of who asked.
-dilemma-personal-bills-carry-on = Grit your teeth and carry on
+dilemma-personal-bills-carry-on = Grit your teeth and keep going
 dilemma-personal-bills-carry-on-after = You carried on. It showed.
 scene-bills-treasurer = { $treasurer }: "It's your campaign. Who's going to look?"
 
@@ -93,8 +93,8 @@ dilemma-scandal-response-deny = Deny it flatly
 dilemma-scandal-response-deny-after = You denied it. If they had little, the story died; if they had a lot, the denial became the story.
 dilemma-scandal-response-explain = Give a full explanation
 dilemma-scandal-response-explain-after = You spent a day explaining. Some of it landed; the story cooled.
-dilemma-scandal-response-apologise = Apologise in public
-dilemma-scandal-response-apologise-after = You apologised. The story ended faster, the party was embarrassed, and prosecutors read the apology too.
+dilemma-scandal-response-apologise = Apologize in public
+dilemma-scandal-response-apologise-after = You apologized. The story ended faster, the party was embarrassed, and prosecutors read the apology too.
 dilemma-scandal-response-counter = Hit back at the paper
 dilemma-scandal-response-counter-after = You went after { $outlet }. Your supporters rallied; the paper will dig harder now.
 dilemma-scandal-response-nothing = Say nothing
@@ -123,11 +123,11 @@ action-dip-funds = Pay bills from campaign funds
 action-leak-file = Leak a rival's file
 tradeoff-take-bribe = Cash for your campaign tonight, from someone who will want something. It is a crime.
 tradeoff-dip-funds = The campaign card pays your household bills: rest without losing a day. It is misconduct, and there is a paper trail.
-tradeoff-leak-file = A reporter gets your rival's confidential file. If there is dirt in it, it comes out now; if not, a rumour starts. Leaking it is misconduct.
+tradeoff-leak-file = A reporter gets your rival's confidential file. If there is dirt in it, it comes out now; if not, a rumor starts. Leaking it is misconduct.
 outcome-take-bribe = { $name } slipped you an envelope: { $amount } for the campaign.
 outcome-dip-funds = The bills are paid from the campaign card. You feel better.
 outcome-leak-file-exposed = The file had something in it. { $name }'s secret is out.
-outcome-leak-file-rumour = There was nothing solid in { $name }'s file, but a rumour is spreading.
+outcome-leak-file-rumour = There was nothing solid in { $name }'s file, but a rumor is spreading.
 ui-risk-exposure = Risk: { $risk } chance this comes out within a year ({ $severity }).
 ui-shady-no-offer = Nobody is offering tonight.
 ui-shady-no-rival = You have no rival to leak about.
@@ -151,7 +151,7 @@ effect-responded = You answered: { $response }
 response-none = said nothing
 response-deny = denied it
 response-explain = explained
-response-apologise = apologised
+response-apologise = apologized
 response-counter-attack = hit back
 response-cooperate = cooperated
 response-lawyer = hired a lawyer
@@ -194,7 +194,7 @@ headline-scandal = More on { $name } and { $fact }
 headline-response-none = { $name } silent on { $fact }
 headline-response-deny = { $name } denies claims of { $fact }
 headline-response-explain = { $name } answers claims of { $fact }
-headline-response-apologise = { $name } apologises for { $fact }
+headline-response-apologise = { $name } apologizes for { $fact }
 headline-response-counter-attack = { $name } hits back over claims of { $fact }
 headline-backfire = { $name }'s denial unravels: { $fact }
 headline-case-investigation = Prosecutors look into { $name } over { $fact }
@@ -223,7 +223,7 @@ headline-player-elected-mayor = { $name } elected mayor of { $town }
 headline-player-defeated = { $name } wins in { $town }
 headline-mayor-ousted = { $town } throws out its mayor: { $name } wins
 headline-mayor-elected = { $name } elected mayor of { $town }
-headline-councillor-ousted = { $name } unseats a sitting councillor in { $town }
+headline-councillor-ousted = { $name } unseats a sitting councilor in { $town }
 headline-councillor-elected = { $name } wins a council seat in { $town }
 # The player's own work (E5): a law they brought in or voted for, enacted;
 # a public ask or a campaign promise kept or broken; a repair they pressed
@@ -271,7 +271,7 @@ story-work-promise-broken = { $framing ->
 story-work-repair = { $framing ->
         [sympathetic] { $name } pressed for it, and the repair of { $fault } in { $hood } went ahead and is done.
         [hostile] The repair of { $fault } in { $hood } is done. The paper asks which job waited so that { $name }'s could go first.
-       *[straight] { $name } had { $fault } in { $hood } moved up the repair queue. It is mended now.
+       *[straight] { $name } had { $fault } in { $hood } moved up the repair list. It is mended now.
     }
 # Stories that happened (story sifting, W3.4; `content/base/sift.jsonc`):
 # the paper looks back over a chain of events once it is complete.
@@ -279,9 +279,9 @@ story-work-repair = { $framing ->
 # `fallen`) and `framing` (the paper's slant, as for a statement).
 headline-sift-favour-repaid = Asked for help after the closure, { $name } came through
 story-sift-favour-repaid = { $framing ->
-        [sympathetic] When the works in { $town } shut, people went to { $name } for help. { $name } gave a word and kept it.
-        [hostile] { $name } was asked for help when the works in { $town } shut, and did what was asked. The paper says one favour does not bring the jobs back.
-       *[straight] After the works in { $town } shut, { $name } was asked for help, promised it, and delivered.
+        [sympathetic] When the plant in { $town } shut, people went to { $name } for help. { $name } gave a word and kept it.
+        [hostile] { $name } was asked for help when the plant in { $town } shut, and did what was asked. The paper says one favor does not bring the jobs back.
+       *[straight] After the plant in { $town } shut, { $name } was asked for help, promised it, and delivered.
     }
 headline-sift-bribe-ended-career = From a bribe to a sentence: how { $name }'s career ended
 story-sift-bribe-ended-career = { $framing ->
@@ -289,7 +289,7 @@ story-sift-bribe-ended-career = { $framing ->
         [hostile] The money came out, prosecutors followed it, and the court convicted { $name }. The career is over, and the paper says it is no loss.
        *[straight] A bribe came to light, a case followed, and the court convicted { $name }. The sentence ended the career.
     }
-headline-sift-promise-reelected = { $name } kept a promise, and { $town } returned the favour
+headline-sift-promise-reelected = { $name } kept a promise, and { $town } returned the favor
 story-sift-promise-reelected = { $framing ->
         [sympathetic] { $name } promised, delivered, and won the vote in { $town }. The paper says voters were paying attention.
         [hostile] { $name } kept one promise and won in { $town }. The paper asks whether one kept word is a record.
@@ -297,15 +297,15 @@ story-sift-promise-reelected = { $framing ->
     }
 headline-sift-closure-cost-seat = The closure that cost { $name } the seat in { $town }
 story-sift-closure-cost-seat = { $framing ->
-        [sympathetic] The works in { $town } closed, and the voters made { $name } pay for what nobody could stop.
-        [hostile] The works in { $town } closed on { $name }'s watch, and at the next count the voters said so.
-       *[straight] A works in { $town } closed, and at the next race { $name } lost the seat.
+        [sympathetic] The plant in { $town } closed, and the voters made { $name } pay for what nobody could stop.
+        [hostile] The plant in { $town } closed on { $name }'s watch, and at the next count the voters said so.
+       *[straight] A plant in { $town } closed, and at the next race { $name } lost the seat.
     }
 headline-sift-law-works-opened = { $name }'s law opens its doors: { $bill } built in { $town }
 story-sift-law-works-opened = { $framing ->
-        [sympathetic] { $name } brought in { $bill }. It became law, the money came, and the works in { $town } is open.
+        [sympathetic] { $name } brought in { $bill }. It became law, the money came, and the project in { $town } is open.
         [hostile] { $name }'s { $bill } is finally built in { $town }. The paper is still counting what it cost.
-       *[straight] { $name } brought in { $bill }; it passed, and the works it paid for in { $town } has opened.
+       *[straight] { $name } brought in { $bill }; it passed, and the project it paid for in { $town } has opened.
     }
 headline-sift-fall-from-grace = The fall of { $name }: from the first story to a conviction
 story-sift-fall-from-grace = { $framing ->
@@ -346,8 +346,8 @@ event-case-developed = The case against { $name }: { $stage }.
 event-player-imprisoned = You were sentenced to { $years } years in prison, until { $year }.
 event-player-released = You were released from prison.
 event-career-ended = Your career is over: { $reason }.
-event-rumour-spread = A rumour about { $name } began to spread.
-event-rumour-corrected = The rumour about { $name } was corrected.
+event-rumour-spread = A rumor about { $name } began to spread.
+event-rumour-corrected = The rumor about { $name } was corrected.
 # The power broker (M6 note 27): who runs things changed hands, others'
 # dealings with them, their money against someone.
 event-broker-changed = Power in { $town } has shifted: people now go to { $broker }, not { $was }.
@@ -355,7 +355,7 @@ event-broker-changed-unknown = Word is that power in { $town } has changed hands
 event-rival-changed = { $rival } is now your rival in { $town }, not { $was }: { $why }.
 event-rival-named = { $rival } is now your rival in { $town }: { $why }.
 event-broker-dealt-lobby = { $name } got { $broker } to lean on members over the { $policy } bill.
-event-broker-dealt-favour = { $name } did { $broker } a favour.
+event-broker-dealt-favour = { $name } did { $broker } a favor.
 event-broker-dealt-oppose = { $name } came out against { $broker } in { $town }.
 event-broker-dealt-expose = { $name } went to the press about { $broker }.
 event-broker-dealt-expose-misfired = { $name } went to the press about { $broker }, and the story fell apart.

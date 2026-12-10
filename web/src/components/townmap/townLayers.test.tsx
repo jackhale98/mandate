@@ -38,7 +38,7 @@ describe("town map layers as lists (DEC-051)", () => {
     const first = areas[0] as HTMLElement;
     expect(within(first).getByRole("heading")).toHaveTextContent("Ward 1");
     expect(first).toHaveTextContent("Your seat");
-    expect(first).toHaveTextContent("Covers Ashford town centre, Eastfield");
+    expect(first).toHaveTextContent("Covers Ashford town center, Eastfield");
     expect(within(first).getByTestId("town-map-row-person")).toHaveTextContent("You");
     // A member the player has not heard of: the role, the district and the party are public; the name is not.
     const second = areas[1] as HTMLElement;
@@ -71,7 +71,7 @@ describe("town map layers as lists (DEC-051)", () => {
     const { container, rerender } = render(<TownLayerList tr={tr} view={view} layer={worries} option={chosenOption(options, "top")} filter="all" onPerson={noop} />);
     const hoods = screen.getAllByTestId("town-map-list-hood");
     expect(hoods).toHaveLength(3);
-    expect(hoods[0]).toHaveTextContent("Ashford town centre");
+    expect(hoods[0]).toHaveTextContent("Ashford town center");
     expect(hoods[0]).toHaveTextContent("Top worry: Jobs");
     expect(hoods[0]).toHaveTextContent("Worries you know of: Jobs, Housing costs, Taxes");
     // Not known: said in words, with the engine's placeholder, and never as a class.
@@ -115,13 +115,13 @@ describe("town map layer legend and cards", () => {
     expect(items.map((li) => li.textContent?.trim())).toEqual(["Gains a lot (1)", "Gains (0)", "Little change (1)", "Loses (1)", "Loses a lot (0)"]);
     // Colour is never alone: the loss arm's swatches carry stripes.
     expect(items.map((li) => li.querySelector(".map-swatch")?.classList.contains("tml-loss"))).toEqual([false, false, false, true, true]);
-    expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Affordable housing programme: Loses");
+    expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Affordable housing program: Loses");
     expect(screen.getByTestId("town-map-readout-detail")).toHaveTextContent("Mostly through streets dug up while it builds.");
     expectWords(container);
     // The list says the same, with what weighs most where it moves the class.
     rerender(<TownLayerList tr={tr} view={view} layer={bills} option={o} filter="all" onPerson={noop} />);
     const hoods = screen.getAllByTestId("town-map-list-hood");
-    expect(hoods[0]).toHaveTextContent("Affordable housing programme: Gains a lot");
+    expect(hoods[0]).toHaveTextContent("Affordable housing program: Gains a lot");
     expect(hoods[0]).toHaveTextContent("Mostly through homes.");
     expect(hoods[1]).toHaveTextContent("Little change");
     expect(hoods[2]).toHaveTextContent("Loses");
@@ -137,14 +137,14 @@ describe("town map layer legend and cards", () => {
     expect([...legend.querySelectorAll(".tml-bins li")].map((li) => li.textContent?.trim())).toEqual(["Several asks (1)", "One ask (1)", "No asks (1)"]);
     expect(screen.getByTestId("town-map-readout-value")).toHaveTextContent("Asks: Several asks");
     const items = within(screen.getByTestId("town-map-readout-items")).getAllByRole("listitem");
-    expect(items.map((li) => li.textContent)).toEqual(["To answer, 12 days left: Get the blocked drain repaired", "Your promise, a day left: Get the Affordable housing programme bill passed"]);
+    expect(items.map((li) => li.textContent)).toEqual(["To answer, 12 days left: Get the blocked drain repaired", "Your promise, a day left: Get the Affordable housing program bill passed"]);
     expect(within(screen.getByTestId("town-map-elsewhere")).getByRole("listitem")).toHaveTextContent("To keep, 30 days left: The party counts heads");
     expectWords(container);
     rerender(<TownLayerList tr={tr} view={view} layer={asks} option={o} filter="all" onPerson={noop} />);
     const hoods = screen.getAllByTestId("town-map-list-hood");
     expect(hoods[0]).toHaveTextContent("Asks: No asks");
     expect(within(hoods[2] as HTMLElement).getByTestId("town-map-list-items")).toHaveTextContent("To keep, due today: Get the pothole repaired");
-    expect(screen.getByTestId("town-map-list-elsewhere")).toHaveTextContent("Not from one neighbourhood");
+    expect(screen.getByTestId("town-map-list-elsewhere")).toHaveTextContent("Not from one neighborhood");
     expectWords(container);
   });
 

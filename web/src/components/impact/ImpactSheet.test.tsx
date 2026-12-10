@@ -138,7 +138,7 @@ describe("the full sheet", () => {
     // Where: the layer's reading, by class.
     const where = await within(sheet).findByTestId("impact-where-table");
     expect(where).toHaveTextContent("Gains a lot");
-    expect(where).toHaveTextContent("Ashford town centre");
+    expect(where).toHaveTextContent("Ashford town center");
     expect(where).toHaveTextContent("Loses");
     expect(where).toHaveTextContent("Riverside");
     expectWords(sheet);

@@ -62,7 +62,7 @@ test("vote, see the signer's lean, file for the executive office and see its rac
   const calendar = panel.getByTestId("election-calendar");
   await expect(calendar).toBeVisible({ timeout: 30_000 });
   await expect(calendar.getByRole("radio")).toHaveCount(3);
-  await expect(calendar.getByRole("radio", { name: /^Stand again: Ward \d+$/ })).toBeChecked();
+  await expect(calendar.getByRole("radio", { name: /^Run again: Ward \d+$/ })).toBeChecked();
   await calendar.getByText("Run for Mayor").click();
   await expect(calendar.getByRole("radio", { name: "Run for Mayor" })).toBeChecked();
 

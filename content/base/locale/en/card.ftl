@@ -19,7 +19,7 @@ progress-card = Measuring how your career began…
 ui-step-away = Step away from politics
 ui-step-away-title = Step away from politics?
 ui-step-away-body = Your career ends here, unfinished. The record closes with today's date and the post you hold, and you get your career card. This cannot be undone.
-ui-step-away-race = A race you are standing in is under way: you will walk away from it.
+ui-step-away-race = A race you are running in is underway: you will walk away from it.
 ui-step-away-yes = Step away
 ui-step-away-no = Keep going
 
@@ -64,7 +64,7 @@ ui-card-decisions = Notable decisions
 ui-card-decisions-none = None recorded.
 ui-card-arcs = How each matter ended
 ui-card-arcs-none = No matter of yours came to an end.
-ui-card-arc-under-way = still under way
+ui-card-arc-under-way = still underway
 # A matter that told one of the town's crises: the crisis's name, then the line.
 ui-card-arc-crisis = { $crisis }: { $line }
 ui-card-ended = How it ended

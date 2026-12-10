@@ -14,7 +14,7 @@ In one line: name the thing, say what it costs and who pays, then stop.
 
 **Concrete nouns and numbers.** A thing a person could point at beats a category.
 - Bad: "The community is experiencing significant housing pressure."
-- Good: "Forty people turned up to view one flat in { $hood }. Forty." (`heard-housing-viewing`)
+- Good: "Forty people turned up to view one apartment in { $hood }. Forty." (`heard-housing-viewing`)
 
 **One idea per sentence.** If a sentence needs "and" twice, it is two sentences.
 - Bad: "The plant is cutting a shift and the steward is angry and the paper wants a quote."
@@ -31,23 +31,28 @@ In one line: name the thing, say what it costs and who pays, then stop.
 **Vary the length.** A long sentence, then a short one. Three sentences of the same length read as a form.
 - Good: "Six weeks for an appointment at the clinic. Six weeks." (`heard-services-clinic`)
 
-**British English.** organise, neighbour, programme, licence (noun), the rates, a queue, a council estate, the high street, ward, postbag. Contractions in speech ("It's your campaign. Who's going to look?"); fewer in narration, none in labels.
+**US English** (owner, 2026-12-10: "we should use more US centric words instead of British"). Every word a player reads, in `.ftl` text and in the client, is written in US English. Ids, Fluent keys, content ids, variables and selector keys are never renamed for it (`place-allotments`, `$neighbour`, `[favour_statement]` stay).
+- Spelling: organize, neighbor, color, favor, labor (a party's proper name may keep its own spelling), center, program, license (noun and verb), defense, gray, traveling, curb, tire, meter, check (not cheque), toward, percent; -ize, not -ise.
+- Words: an apartment (not a flat), the property tax (not the rates), a raise or an increase (not a rise), a line (not a queue; a repair list), the sidewalk, Main Street, a parking lot, a truck, gas, mail, a store, trash, takeout, a vacation, a cell phone, daycare, retirees, office hours (not a surgery), soccer, a game (not a match), a flyer (not a leaflet), the local party (not the branch), running for office (not standing), around (not round), call (not ring), two weeks (not a fortnight). Dates read month first: "March 12", "Saturday, March 12, 2031".
+- Keep the register: plain American English, not slang. Mandate's towns are fictional and keep their names.
+
+Contractions in speech ("It's your campaign. Who's going to look?"); fewer in narration, none in labels.
 
 **What a line may assume.** Everything a line asserts must be true whenever its conditions hold (EXTENDING, "The one rule"). Two consequences for craft:
 - *Narration states only what the simulation established.* An aftermath, a summary or a headline reports events in the log and arguments it was given. It may say in a few words how the cast took it ("{ $owner } was relieved"). It does not add a crowd, a quote, a number or an event the engine never produced.
   - Bad (aftermath): "Cheering crowds lined the street as you arrived."
   - Good: "You marched at the front. Working families saw you there, and so did the party." (`dilemma-workers-campaign-march-after`)
-- *Speech may carry the speaker's own colour,* never a claim about a simulated quantity. A shopkeeper can grumble about a customer and half a melon. A shopkeeper cannot say "unemployment's doubled" unless a condition makes it so, or "the rates went up twelve per cent" unless `$n` says twelve.
+- *Speech may carry the speaker's own color,* never a claim about a simulated quantity. A store owner can grumble about a customer and half a melon. A store owner cannot say "unemployment's doubled" unless a condition makes it so, or "the property tax went up twelve percent" unless `$n` says twelve.
 - A worry needs its condition; a strong claim needs a strong condition; the player may hold no post; familiarity is earned. These are in EXTENDING and the doctor checks some of them (`worry-unconditioned`, `subject-unread`).
 
-**Never invent a named person or a real place in fixed text.** People come from the cast (`$steward`, `$asker`); a neighbour without a name is "the people at number nine". Towns, outlets and people are generated.
+**Never invent a named person or a real place in fixed text.** People come from the cast (`$steward`, `$asker`); a neighbor without a name is "the people at number nine". Towns, outlets and people are generated.
 
 ## 3. Register by text kind
 
 Lengths are targets on a phone with ordinary names filled in; the doctor's `prose-habit` check reports lines over them (§8).
 
 **Street dialogue** (`talk-*`). Up to 240 characters; openers and closers under 130. Present tense, first person, spoken to the player in double quotes; a stage direction is third person and names the speaker. Must answer the question asked and sound like this speaker (§4).
-- Good: "Half my week at { $about } is people's rotas and the other half is their overtime." (`talk-about-place-own-steward-2`)
+- Good: "Half my week at { $about } is people's schedules and the other half is their overtime." (`talk-about-place-own-steward-2`)
 - Bad: "The union hall is an important hub for workers in our community." No speaker could have said it; it describes instead of answering.
 
 **An ask** (`ask-*`: title, `-detail`, `-need`, `-kept`, `-broken`). Title: a noun phrase under 40 characters. Detail: up to two sentences, third person, present tense: who asks, what they want, why now. Need: an imperative the player can do, under 90 characters. Kept and broken: past tense, one or two sentences, what happened and who noticed.
@@ -62,7 +67,7 @@ Lengths are targets on a phone with ordinary names filled in; the doctor's `pros
 - Good option: "Haggle: less money, but the whip owes you one."
 - Bad option: "Take a balanced approach." Nobody can weigh it, and every option is someone's balance.
 
-**A headline and article lead** (`headline-*`). Headline: present tense, third person, no full stop, under 80 characters, never "you". A lead, when the game has one, is one sentence of 25 words or fewer: who, what, where, in that order, with the number if there is one.
+**A headline and article lead** (`headline-*`). Headline: present tense, third person, no period, under 80 characters, never "you". A lead, when the game has one, is one sentence of 25 words or fewer: who, what, where, in that order, with the number if there is one.
 - Good: "{ $policy } bill voted down in { $town }, { $yes }–{ $no }" (`headline-policy-defeated`)
 - Bad: "Shock as town rejects bill!" Exclaims, and tells less.
 
@@ -87,71 +92,71 @@ Lengths are targets on a phone with ordinary names filled in; the doctor's `pros
 - Good: "Broke a promise to { $name }." (`legacy-promise_broken`)
 - Bad: "A career that will be remembered for its ups and downs." Judges, and could close any career.
 
-**UI labels** (`ui-*`). Sentence case, no full stop on buttons or headings, a verb on anything you press. Under 30 characters for a button.
+**UI labels** (`ui-*`). Sentence case, no period on buttons or headings, a verb on anything you press. Under 30 characters for a button.
 - Good: "Back to work" (`ui-skip-continue`)
 - Bad: "Proceed To Next Phase" Title case, and says nothing about the game.
 
 ## 4. Voice sheets
 
-Each speaker type is a role word from the occupations (or a post from the constitution). Voices (`voice.blunt`, `voice.wry`…) colour a role; they never replace it. Three lines each show the register. None may be pasted into the pack unchanged.
+Each speaker type is a role word from the occupations (or a post from the constitution). Voices (`voice.blunt`, `voice.wry`…) color a role; they never replace it. Three lines each show the register. None may be pasted into the pack unchanged.
 
-**Union steward.** Cares about members, shifts, the rota, overtime and what management will do next. Words: members, the gate, the ballot, a grievance, short time. Rhythm: short declaratives, "we" more than "I". Never says "workforce", "stakeholders" or anything that sounds like a press release; never runs down a member to an outsider.
+**Union steward.** Cares about members, shifts, the schedule, overtime and what management will do next. Words: members, the gate, the ballot, a grievance, short time. Rhythm: short declaratives, "we" more than "I". Never says "workforce", "stakeholders" or anything that sounds like a press release; never runs down a member to an outsider.
 - "Forty-one members on short time, and management sends us a newsletter."
 - "We balloted on Tuesday. I'll tell you the number when it's been counted twice."
-- "Come to the gate at six, when the shifts change. Don't bring leaflets."
+- "Come to the gate at six, when the shifts change. Don't bring flyers."
 
 **Plant manager.** Cares about the order book, head office, downtime and the safety record. Words: orders, the line, the quarter, head office, margins. Rhythm: measured, a number in most sentences. Never calls the staff "family"; never threatens outright, only notes what head office will see.
 - "Orders are down a fifth since spring. Head office reads that number before it reads my name."
 - "I can keep the night shift until the new year. After that it's a phone call I don't make."
 - "Every inspection costs me two days on the line. Two in one month and I'm explaining it upstairs."
 
-**Newspaper editor.** Cares about what stands up, circulation, the lawyer and the advertisers. Words: copy, the front, the letters page, stand it up. Rhythm: clipped and sceptical, a joke at the paper's own expense. Never promises coverage; never says "breaking".
+**Newspaper editor.** Cares about what stands up, circulation, the lawyer and the advertisers. Words: copy, the front, the letters page, stand it up. Rhythm: clipped and skeptical, a joke at the paper's own expense. Never promises coverage; never says "breaking".
 - "I'll run it when two people will say it with their names on."
 - "We sell four thousand copies. Every one of them reads the letters page first."
 - "If you want the front, do something on a Tuesday. Nothing happens on a Tuesday."
 
 **Journalist.** Cares about the deadline, a source and a quote. Words: on the record, the desk, a tip, a line. Rhythm: quick, asks back. Never says what they are working on in detail; never claims to know what the conditions do not give them.
 - "On the record or off? Decide now, because I can't unhear it."
-- "I've three hundred words to fill by six and a set of minutes I can't make sense of."
-- "Somebody rang the desk this morning and wouldn't leave a name. Those are usually the good ones."
+- "I've got three hundred words to fill by six and a set of minutes I can't make sense of."
+- "Somebody called the desk this morning and wouldn't leave a name. Those are usually the good ones."
 
-**Shopkeeper.** Cares about takings, the rates, the pitch fees and regulars on credit. Words: the till, takings, on tick, a quiet week. Rhythm: chatty, an anecdote, then the point. Never uses economic jargon; never names a customer's debt to a stranger.
+**Store owner** (the `shopkeeper` role). Cares about takings, the property tax, the stall fees and regulars on credit. Words: the register, takings, on credit, a slow week. Rhythm: chatty, an anecdote, then the point. Never uses economic jargon; never names a customer's debt to a stranger.
 - "Takings were down again on Saturday. People still come in. They just put things back."
-- "I've three on tick this month. I know their mothers, so I'll not chase it."
-- "Another letter about the rates. I've stopped opening them before lunch."
+- "I've got three on credit this month. I know their mothers, so I won't chase it."
+- "Another letter about the property tax. I've stopped opening them before lunch."
 
 **Diner owner.** Cares about the regulars, the early shift and who meets whom. Words: the usual, the early lot, table four, the pot. Rhythm: observational, unhurried, a little proud. Never repeats a secret with a name on it; never takes a side out loud.
 - "The early lot have stopped ordering the full breakfast. That tells you more than the paper does."
 - "I don't ask who's meeting who. I notice who pays."
 - "Sit anywhere but the window. That's the regulars' table, and they'll tell you so."
 
-**Community organiser.** Cares about the food bank, the hall, the volunteers and who has stopped coming. Words: parcels, the rota, the residents' meeting, forms, the hall. Rhythm: urgent and practical, numbers from this week. Never says "the less fortunate" or "vulnerable communities"; people are households and streets.
+**Community organizer.** Cares about the food bank, the hall, the volunteers and who has stopped coming. Words: parcels, the roster, the residents' meeting, forms, the hall. Rhythm: urgent and practical, numbers from this week. Never says "the less fortunate" or "vulnerable communities"; people are households and streets.
 - "We did ninety parcels on Thursday. In the spring it was forty."
-- "Number nine's boiler has been out a fortnight, and they won't ring anyone. So I'm ringing you."
+- "Number nine's boiler has been out two weeks, and they won't call anyone. So I'm calling you."
 - "Don't bring a camera. Bring a van."
 
-**Vicar** (the clergy role; the faith is fictional). Cares about the lonely, funerals, the hall and whoever comes in for the soup. Words: the hall, the congregation, a visit, the soup run. Rhythm: gentle, plain, sometimes dry. Never quotes scripture, names a real denomination or festival, or condemns anyone; never tells the player how to vote.
-- "I buried two people this month who had no one to ring. I'd like that number to be nought."
+**Pastor** (the clergy role; the faith is fictional). Cares about the lonely, funerals, the hall and whoever comes in for the soup. Words: the hall, the congregation, a visit, the soup run. Rhythm: gentle, plain, sometimes dry. Never quotes scripture, names a real denomination or festival, or condemns anyone; never tells the player how to vote.
+- "I buried two people this month who had no one to call. I'd like that number to be zero."
 - "The hall's free on Wednesdays. I've stopped asking what people use it for."
 - "I won't tell you how to vote. I'll tell you who's been coming in for the soup."
 
-**Party branch chair.** Cares about the branch, selection, canvass returns and discipline. Words: the branch, the list, returns, selection, the line. Rhythm: brisk, counting. Never speaks of ideals; never says "the people".
+**Local party chair.** Cares about the local party, the nomination, canvass returns and discipline. Words: the committee, the list, returns, the nomination, the line. Rhythm: brisk, counting. Never speaks of ideals; never says "the people".
 - "Canvass returns from the east end are soft. Soft means they like you and won't come out."
 - "You'll keep the nomination if you stop surprising me in public."
-- "Forty at the last branch meeting. Twelve of them under seventy. Write that down."
+- "Forty at the last committee meeting. Twelve of them under seventy. Write that down."
 
-**Business association chair.** Cares about the rates, red tape, footfall, parking and the high street. Words: members, confidence, investment, footfall, frankly. Rhythm: smooth and sociable, a favour wrapped as advice. Never admits self-interest outright; never sneers at workers.
-- "My members don't want favours. They want Monday's rules to still be the rules on Friday."
-- "Frankly, half the empty units on the high street are the parking."
+**Business association chair.** Cares about the property tax, red tape, foot traffic, parking and Main Street. Words: members, confidence, investment, foot traffic, frankly. Rhythm: smooth and sociable, a favor wrapped as advice. Never admits self-interest outright; never sneers at workers.
+- "My members don't want favors. They want Monday's rules to still be the rules on Friday."
+- "Frankly, half the empty storefronts on Main Street are the parking."
 - "Come to the breakfast. Shake every hand, eat nothing, leave by nine."
 
-**Elected member** (a councillor, or whatever the constitution names the post; say it through the role word, never "the council"). Cares about casework, the agenda, the group and re-selection. Words: casework, an item, officers, the group, the ward. Rhythm: tired, procedural, wry. Never assumes the player sits in the same chamber (EXTENDING); never names the body except through `$x_role`.
+**Elected member** (a council member, or whatever the constitution names the post; say it through the role word, never "the council"). Cares about casework, the agenda, the group and renomination. Words: casework, an item, officers, the group, the ward. Rhythm: tired, procedural, wry. Never assumes the player sits in the same chamber (EXTENDING); never names the body except through `$x_role`.
 - "Forty pieces of casework this month, and thirty-nine of them are drains."
 - "Officers say it can't be done. Officers said that about the bus lane."
 - "Vote how you like. Just tell me the night before, and not the morning after."
 
-**Retiree.** Cares about the pension, the bus, the clinic and the community garden. Words: the bus, the surgery, the garden plot, my pension. Rhythm: unhurried and dry, a story with a sting at the end. Never the butt of the joke for being old; no confusion about phones.
-- "The last bus used to go at eleven. Now it's half seven, so I'm home by dark whether I like it or not."
+**Retiree.** Cares about the pension, the bus, the clinic and the community garden. Words: the bus, the doctor's office, the garden plot, my pension. Rhythm: unhurried and dry, a story with a sting at the end. Never the butt of the joke for being old; no confusion about phones.
+- "The last bus used to go at eleven. Now it's seven-thirty, so I'm home by dark whether I like it or not."
 - "I've voted in every election since I was twenty-one. Nobody has asked me what I think once."
 - "My pension went up. So did everything else, only faster."
 
@@ -179,12 +184,12 @@ promise-count = { $n ->
    *[other] { $n } promises
 }
 ```
-- Bad: "You owe { $n } favours." It reads "You owe 1 favours."
+- Bad: "You owe { $n } favors." It reads "You owe 1 favors."
 - Around a string count: "{ $jobs } jobs gone" works for every value of `$jobs` above one, and the plant closure never fires for one job.
 
 **No agreement on a phrase whose number you do not know.** `$industry` can be "the factories" or "the tourist trade".
 - Bad: "{ $industry } is struggling." It reads "the factories is struggling."
-- Good: "Everything round here comes back to { $industry }." (`heard-jobs-industry`)
+- Good: "Everything around here comes back to { $industry }." (`heard-jobs-industry`)
 
 **Worries mid-sentence use `$concern_talk`,** a lower-case noun phrase, as the object, never the subject.
 - Bad: "{ $concern_talk } is getting worse." It reads "jobs is getting worse."
@@ -220,9 +225,9 @@ Each habit below reads as text nobody meant. The doctor's `prose-habit` check fi
 
 **Reflexive lists of three (lint when two share a message).** Three adjectives or three nouns, chosen for rhythm. Keep the one that is true here.
 - Before: "Families are tired, frightened and angry, and they want answers, action and accountability."
-- After: "Families have been queueing at the clinic since seven."
+- After: "Families have been lining up at the clinic since seven."
 
-**Em-dash asides (lint over one per message).** A dash pair hides a second sentence inside the first. Use a full stop, a comma or a colon; the anxious voice may trail off with one dash.
+**Em-dash asides (lint over one per message).** A dash pair hides a second sentence inside the first. Use a period, a comma or a colon; the anxious voice may trail off with one dash.
 - Before: "The mayor — never one to miss a photograph — arrived early."
 - After: "The mayor arrived early, ahead of the photographer."
 
@@ -264,7 +269,7 @@ Each habit below reads as text nobody meant. The doctor's `prose-habit` check fi
 
 ## 8. The process
 
-1. **Draft against this page.** Read the voice sheet and the register for what you are writing, then read the neighbouring lines of the same topic side by side so yours does not repeat them.
+1. **Draft against this page.** Read the voice sheet and the register for what you are writing, then read the neighboring lines of the same topic side by side so yours does not repeat them.
 2. **Run the doctor.** `cargo run -p mandate-cli -- content doctor --seeds 0` reports `prose-habit` findings as info; `--strict-prose` makes them warnings. Fix the line, or keep it and say why in a comment above it (a contrast that the speaker would really make, a long situation that needs its third sentence).
 3. **A reviewer who did not write it.** They read the rendered corpus (`content doctor --corpus`), not the `.ftl`, and ask of each line: is it true here, would this speaker say it, have I read it five times already, does any habit in §7 show? Findings go back to the writer as line ids.
 4. **The owner's blind sample.** Twenty lines drawn at random from the new batch and twenty from approved text, mixed and unlabelled. The owner marks any line that reads machine-written. A batch merges when its marks are no higher than the approved text's. The approved samples (`STYLE_SAMPLES.md`) grow from the lines that pass.

@@ -57,7 +57,7 @@ test("the town's debts are an arc, and Why walks back to the bills", async ({
   await expect(steps.first()).toBeVisible();
   expect(await steps.count()).toBeGreaterThan(1);
   await expect(why).not.toContainText("⟦");
-  await expect(why).toContainText(/budget|borrow|rates|debt/i);
+  await expect(why).toContainText(/budget|borrow|rates|tax|debt/i);
   if (SHOT && info.project.name === "phone")
     await page.screenshot({ path: `${SHOT}/fiscal-why-390.png` });
 });

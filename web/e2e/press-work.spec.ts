@@ -94,7 +94,7 @@ test("the player's bill becomes law and the paper runs it as their story", async
   }
   expect(found, `the paper ran the player's law within ${TURNS} turns`).toBe(true);
   const article = story.first();
-  await expect(article).toContainText("Affordable housing programme");
+  await expect(article).toContainText("Affordable housing program");
   await expect(article).toContainText("about you");
   // The paper's own line, in its slant.
   await expect(article.getByTestId("article-text")).toContainText(/(brought|got) the bill/);

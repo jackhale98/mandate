@@ -15,11 +15,11 @@ ui-town-map-zoom-out = Zoom out
 ui-town-map-waiting = { $what } waiting
 ui-town-map-vote = Vote to cast
 ui-town-map-quiet = { $place }: nothing to do here yet.
-# The laws' marks on a neighbourhood (a row of badges under its name; read with its button).
+# The laws' marks on a neighborhood (a row of badges under its name; read with its button).
 ui-town-map-laws = laws you can see here: { $list }
 ui-town-map-laws-count = { $n ->
-    [one] One neighbourhood shows a law's mark; its badge is read with its name.
-   *[other] { $n } neighbourhoods show laws' marks; their badges are read with their names.
+    [one] One neighborhood shows a law's mark; its badge is read with its name.
+   *[other] { $n } neighborhoods show laws' marks; their badges are read with their names.
 }
 ui-town-map-law-works-approved = works approved, not yet begun
 ui-town-map-law-works-building = works being built
@@ -28,16 +28,16 @@ ui-town-map-law-works-stalled = works stalled, half-built
 ui-town-map-law-works-abandoned = works abandoned
 ui-town-map-law-homes = new homes being built
 ui-town-map-law-rent = rents capped, notices on doors
-ui-town-map-law-grants = shops trading on business grants
+ui-town-map-law-grants = stores trading on business grants
 ui-town-map-law-kept = greens kept, new planting
 ui-town-map-law-transit = a new bus timetable at the stop
 ui-town-map-law-clinic = the clinic's longer hours posted
 ui-town-map-law-other = a law's mark
-# A disaster's marks on a neighbourhood (badges before the laws'; read with its button).
+# A disaster's marks on a neighborhood (badges before the laws'; read with its button).
 ui-town-map-disasters = a disaster here: { $list }
 ui-town-map-disasters-count = { $n ->
-    [one] One neighbourhood shows a disaster's mark; its badge is read with its name.
-   *[other] { $n } neighbourhoods show disasters' marks; their badges are read with their names.
+    [one] One neighborhood shows a disaster's mark; its badge is read with its name.
+   *[other] { $n } neighborhoods show disasters' marks; their badges are read with their names.
 }
 ui-town-map-disaster-sinkhole = a sinkhole, the road closed
 ui-town-map-disaster-sinkhole_works = works over a sinkhole
@@ -67,7 +67,7 @@ ui-town-where-zone = You are in { $zone }
 ui-build-id = Build { $id }
 ui-build-id-hint = Which build of the game this is: say it when you report a problem.
 ## The bottom bar's date on a narrow phone: the day and a short month.
-ui-date-short = { $day } { $month }
+ui-date-short = { $month } { $day }
 month-short-1 = Jan
 month-short-2 = Feb
 month-short-3 = Mar
@@ -87,7 +87,7 @@ ui-passage-week = A week later
 ui-passage-weeks = { $n } weeks later
 ui-passage-days = { $n } days later
 ui-passage-working = The days pass…
-ui-passage-skip = Tap to carry on
+ui-passage-skip = Tap to continue
 
 # The bar and the pocket (DEC-113): two sides under one switch, Today and the
 # Notebook; the ⋯ menu at the top; the bar's two counts.
@@ -110,7 +110,7 @@ ui-town-hood-worry = Worried most about { $concern }
 
 ## Today: what needs you, what is under way, and what comes next.
 ui-needs-you = Needs you
-ui-under-way = Under way
+ui-under-way = Underway
 ui-nothing-waiting = Nothing is waiting on you.
 ui-need-decision = Decision
 ui-need-vote = Your vote
@@ -166,8 +166,8 @@ ui-notebook-lead = To find out
 ui-notebook-go = Go there
 ui-notebook-here = You are here
 ui-notebook-cares = Cares about { $issue }
-ui-notebook-owes = Owes favours to { $name }
-ui-notebook-rumoured = (rumoured)
+ui-notebook-owes = Owes favors to { $name }
+ui-notebook-rumoured = (rumored)
 ui-notebook-stake = Their stake: { $stake }
 ui-notebook-top-worry = Top worry: { $a }
 ui-notebook-worries-2 = Worries: { $a }, { $b }
@@ -211,7 +211,7 @@ map-layer-density = Density
 map-layer-density-unit = Residents per km²
 map-layer-unemployment = Unemployment
 map-layer-unemployment-unit = Share of workers without a job
-map-layer-unemployment-note = Grey: close to the national rate of { $mid }. Blue is lower, red is higher.
+map-layer-unemployment-note = Gray: close to the national rate of { $mid }. Blue is lower, red is higher.
 map-layer-median-income = Median income
 map-layer-median-income-unit = A year, per working-age adult
 map-layer-rent = Rent
@@ -284,22 +284,22 @@ ui-talk-away = They're at { $place }.
 ui-talk-moved-on = You've talked. The day moved on, and they've gone to { $place }.
 ui-talk-go = Go to { $place }
 ui-talk-nowhere = You can't find them anywhere you can go right now.
-ui-talk-opinion-hostile = Hostile towards you
-ui-talk-opinion-cool = Cool towards you
-ui-talk-opinion-neutral = Neutral towards you
-ui-talk-opinion-warm = Warm towards you
-ui-talk-opinion-friendly = Friendly towards you
+ui-talk-opinion-hostile = Hostile toward you
+ui-talk-opinion-cool = Cool toward you
+ui-talk-opinion-neutral = Neutral toward you
+ui-talk-opinion-warm = Warm toward you
+ui-talk-opinion-friendly = Friendly toward you
 ui-talk-kind-place = Places
 ui-talk-kind-person = People
-ui-talk-kind-hood = Neighbourhoods
+ui-talk-kind-hood = Neighborhoods
 ui-talk-kind-bill = Bills
 ui-talk-kind-template = Policies
 ui-talk-kind-rival = Your rival
 ui-talk-kind-proposal = Proposals
-# A neighbourhood with its town's name, named as the town centre (M6 note 19).
-ui-hood-centre = { $centre_town } town centre
-ui-talk-warmer = { $name } seems warmer towards you.
-ui-talk-cooler = { $name } seems cooler towards you.
+# A neighborhood with its town's name, named as the town center (M6 note 19).
+ui-hood-centre = { $centre_town } town center
+ui-talk-warmer = { $name } seems warmer toward you.
+ui-talk-cooler = { $name } seems cooler toward you.
 ui-talk-street-hint = Enter: talk to { $name }
 ui-talk-street-someone = Someone
 ui-talk-street-near = { $name } is here. Press Enter to talk.
@@ -386,7 +386,7 @@ interior-hotspot-clerk = The clerk's table
 interior-hotspot-window1 = Window 1: filings
 interior-hotspot-window2 = Window 2: drafting
 interior-hotspot-notices = Notice board
-interior-hotspot-leaflets = Budget leaflets
+interior-hotspot-leaflets = Budget flyers
 interior-hotspot-offices = The offices
 interior-hotspot-forms = Forms counter
 interior-hotspot-booth_mid = A quiet booth
@@ -400,7 +400,7 @@ interior-hotspot-canvass_map = The canvass map
 interior-hotspot-accounts = The accounts
 interior-hotspot-lectern = The meeting room
 interior-hotspot-stewards_table = The steward's table
-interior-hotspot-tea_urn = The tea urn
+interior-hotspot-tea_urn = The coffee urn
 interior-hotspot-clocking_board = The clocking-in board
 interior-hotspot-shop_floor = The shop floor
 interior-hotspot-works_gate = The gate
@@ -567,11 +567,11 @@ now-clock-days = Moves on in { $days } days
 # The next dated thing, when nothing is waiting on the player.
 now-next-vote = A bill comes to a vote
 now-next-ask = A promise of yours falls due
-now-next-arc = Something under way moves on
+now-next-arc = Something underway moves on
 now-next-election = Election day
 
 ## Knowledge in words (DEC-113; DEC-091: knowledge is not a checklist): the
-## engine's notes (`note` on a person, a neighbourhood, a place, a bill and
+## engine's notes (`note` on a person, a neighborhood, a place, a bill and
 ## a notebook entry) and the lead toward an arc only heard of. One whole
 ## sentence or two, said only where the gap or the fact changes something
 ## the player could do. $month is a month's name.
@@ -626,7 +626,7 @@ ui-scene-lands-none = Barely moves { $group }
 ui-scene-lands-unknown = Not known how it lands with { $group }
 ui-scene-chip = { $group }: { $lean }
 ui-scene-chip-moved = { $group }: { $lean }; { $moved }
-ui-scene-moved-up = moved towards you
+ui-scene-moved-up = moved toward you
 ui-scene-moved-down = moved away from you
 ui-scene-you-said = You: { $line }
 ui-scene-not-known = Not known

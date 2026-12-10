@@ -111,7 +111,7 @@ describe("DecidedLately (M6 note 24)", () => {
     const rows = screen.getAllByTestId("decided-bill");
     expect(rows.map((r) => r.getAttribute("data-outcome"))).toEqual(["defeated", "enacted"]);
     expect(rows[1]).toHaveTextContent("Transit frequency · Passed 5–2");
-    expect(rows[1]).toHaveTextContent("5 March 2031");
+    expect(rows[1]).toHaveTextContent("March 5, 2031");
     expect(rows[0]).toHaveTextContent("Transit frequency · Voted down 2–5");
     expect(screen.getByTestId("decided-lately")).not.toHaveTextContent(/⟦|decided-|\{\s*\$/);
     // The control asks the engine about the vote's event.

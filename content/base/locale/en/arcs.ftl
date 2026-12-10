@@ -37,7 +37,7 @@ action-arc-visit = Lent a hand
 ## After the water (arc.flood), from the day it strikes. `$official` (whoever
 ## draws up the budget) is optional: `$official_cast`.
 arc-flood = after the water
-arc-flood-struck = The water came through { $hood } on { $day } { $month }. { $homes } homes are damaged, and { $away } people are sleeping somewhere else.
+arc-flood-struck = The water came through { $hood } on { $month } { $day }. { $homes } homes are damaged, and { $away } people are sleeping somewhere else.
 arc-flood-counting = The water has gone from { $hood }. { $repaired } of { $homes } damaged homes are fit to live in, and { $away } people are still not home. { $official_cast ->
         [yes] { $official }, who draws up the budget, decides where the repair crews go.
        *[no] Nobody has said where the repair crews will go.
@@ -53,10 +53,10 @@ headline-arc-flood-weeks = { $weeks } weeks on, { $away } still out of their hom
 headline-arc-flood-wall = Flood wall for { $hood } voted through
 headline-arc-flood-hollowed = { $hood }, { $weeks } weeks on: { $repaired } of { $homes } homes mended
 
-heard-flood-skips = "There's a skip outside every door in { $hood }. Carpets, mostly. You forget how much of a house is carpet."
+heard-flood-skips = "There's a dumpster outside every door in { $hood }. Carpets, mostly. You forget how much of a house is carpet."
 
 visit-arc-flood-box = Carry boxes for the relief
-outcome-arc-flood-box = You sorted donations at { $hall } for an afternoon. { $organiser } gave you the tinned food and no speech.
+outcome-arc-flood-box = You sorted donations at { $hall } for an afternoon. { $organiser } gave you the canned food and no speech.
 visit-arc-flood-works = Walk the repairs
 outcome-arc-flood-works = You walked the streets of { $hood } where the work is going on. The people on the ladders saw who had come to look.
 
@@ -66,24 +66,24 @@ talk-arc-flood-crew-yes = "Fine. I'll move a crew over on Monday. If anyone ring
 talk-arc-flood-crew-owe = "I can find you a crew. I'll want something back one day, and I won't have to remind you what for."
 talk-arc-flood-crew-no = "Every crew I have is spoken for. Bring me a reason I can show the others, and ask me again."
 
-skip-item-arc-flood-petition = { $organiser } took a petition round { $hood } asking when the repairs start.
+skip-item-arc-flood-petition = { $organiser } took a petition around { $hood } asking when the repairs start.
 
 legacy-arc-flood-defended = Saw { $hood } rebuilt after the flood, with a wall voted through.
 legacy-arc-flood-rebuilt = Saw { $hood } rebuilt after the flood.
 
 ## Who pays first (the flood's first decision)
 dilemma-flood-money = who pays first
-dilemma-flood-money-situation = No repair starts in { $hood } until someone says who pays. The town could put up the money now and argue with the region afterwards, or wait for the region to offer. { $organiser } ({ $organiser_role }) has a hall full of people who cannot wait.
+dilemma-flood-money-situation = No repair starts in { $hood } until someone says who pays. The town could put up the money now and argue with the region afterward, or wait for the region to offer. { $organiser } ({ $organiser_role }) has a hall full of people who cannot wait.
 dilemma-flood-money-now = Press for the town's money now, and send the region the bill
 dilemma-flood-money-now-after = You pressed for the town's money, and the first crews went into { $hood }. { $organiser } told the hall who had asked.
 dilemma-flood-money-worst = Pay for the worst streets now, and hold the rest back
 dilemma-flood-money-worst-after = You got money for the worst streets of { $hood } and held the rest back. { $organiser } asked which streets counted as the rest.
 dilemma-flood-money-wait = Wait for the region: nothing starts until it answers
-dilemma-flood-money-wait-after = You waited for the region. Nothing started in { $hood }, and { $organiser } stopped ringing you.
+dilemma-flood-money-wait-after = You waited for the region. Nothing started in { $hood }, and { $organiser } stopped calling you.
 scene-flood-hall-organiser = "People came through that door all night, and I've beds for half of them. Tell me who pays for the houses, and when."
 
 ## The meeting at the hall (the flood's turn): the scene is `exchange-flood-*`
-## in exchange.ftl; the date is given to the organiser in person.
+## in exchange.ftl; the date is given to the organizer in person.
 talk-arc-flood-date = Give a date for the repairs, and put your name to it
 talk-arc-flood-date-say = "Tell them every home in { $hood } will have its repairs started by the date I give you. Hold me to it."
 talk-arc-flood-date-known = "You carried boxes at this hall in the first weeks, so they'll hear it from you. Miss it, and they'll hear that too."
@@ -108,7 +108,7 @@ arc-rival-shadow = The campaign is open, and { $rival } turns up wherever you go
 arc-rival-offer = { $rival } has made you an offer.
 arc-rival-pact = The pact with { $rival } is holding.
 arc-rival-lead-up = { $rival } has called you out to a public debate at { $hall } before the vote.
-arc-rival-showdown = The debate with { $rival } at { $hall } is on { $clock_day } { $clock_month }. { $chair_cast ->
+arc-rival-showdown = The debate with { $rival } at { $hall } is on { $clock_month } { $clock_day }. { $chair_cast ->
         [yes] { $chair }, from the paper, is in the chair and puts the last question.
        *[no] Nobody is in the chair, so { $rival } puts every question.
     }
@@ -126,17 +126,17 @@ arc-rival-won = You won the race you fought against { $rival }.
 arc-rival-lost = You lost the race you fought against { $rival }.
 arc-rival-cooled = The rivalry with { $rival } has cooled.
 
-## The favour (arc.favour_debt). Arguments: `$creditor`, `$colleague`, `$other`
+## The favor (arc.favour_debt). Arguments: `$creditor`, `$colleague`, `$other`
 ## (both optional: `$colleague_cast`, `$other_cast`); while their bill is up,
 ## `$law` (it) and `$bind` (`seat`, `party` or `promise`: what a yes would
 ## cost); `$clock_day` and `$clock_month` (their day).
-arc-favour = the favour
-arc-favour-debt = You owe { $creditor } a favour.
+arc-favour = the favor
+arc-favour-debt = You owe { $creditor } a favor.
 arc-favour-reminder = { $creditor } has reminded you, pleasantly, of what you owe. { $colleague_cast ->
         [yes] { $colleague }, of your own party, may know what they are after.
        *[no] Nobody has said what they are after.
     }
-arc-favour-called-in = { $creditor } wants your vote for { $law } by { $clock_day } { $clock_month }, and it would cost you. { $bind ->
+arc-favour-called-in = { $creditor } wants your vote for { $law } by { $clock_month } { $clock_day }, and it would cost you. { $bind ->
         [seat] Your own streets are against it.
         [party] Your party is against it.
        *[promise] It breaks a promise you made.
@@ -146,11 +146,11 @@ arc-favour-called-in = { $creditor } wants your vote for { $law } by { $clock_da
     }
 arc-favour-repaid = You paid { $creditor } back.
 arc-favour-deferred = { $creditor } has agreed to wait for another vote. The debt stands.
-arc-favour-burned = { $creditor } called the favour in and did not get paid.
-arc-favour-settled = { $creditor } has stopped mentioning the favour.
+arc-favour-burned = { $creditor } called the favor in and did not get paid.
+arc-favour-settled = { $creditor } has stopped mentioning the favor.
 skip-item-arc-favour-bring = { $creditor } is asking members to bring a measure of theirs to the vote, and reminding people what you owe them.
 
-talk-arc-favour-want = Ask what they will want for the favour
+talk-arc-favour-want = Ask what they will want for the favor
 talk-arc-favour-want-say = "I know I owe you. What will you want for it?"
 talk-arc-favour-want-yes = "A vote, when it matters to me. I'll tell you which. You'll know it when it comes up."
 talk-arc-favour-want-no = "You'll find out when I ask. That's how it works."
@@ -168,10 +168,10 @@ talk-arc-favour-time-yes = "The next one, then. I won't ask twice."
 talk-arc-favour-time-no = "I need this one. The next one isn't the one I asked for."
 talk-arc-favour-cost = Tell them what the vote would cost you
 talk-arc-favour-cost-say = "I owe you, and I'm not disputing it. But a yes on this would cost me, and you know why."
-talk-arc-favour-cost-cold = "Everything costs something. You took the favour when it suited you."
-talk-arc-favour-cost-yes = "I know what it costs you. That's what makes it a favour."
+talk-arc-favour-cost-cold = "Everything costs something. You took the favor when it suited you."
+talk-arc-favour-cost-yes = "I know what it costs you. That's what makes it a favor."
 
-## Their price, in another coin (the favour's ask).
+## Their price, in another coin (the favor's ask).
 ask-favour-statement = A word in public
 ask-favour-statement-detail = { $asker } ({ $asker_role }) would take a word from you in public for { $bill } in place of your vote, and call the debt square.
 ask-favour-statement-need = Say in public that you support { $bill }
@@ -185,9 +185,9 @@ ask-favour-statement-broken = You said you would speak up for { $bill }, and you
 ## `$closes_month`, `$closes_year` (the date).
 arc-plant = the plant
 arc-plant-short-time = Short weeks at { $plant } since { $month } { $year }, and nobody has said for how long.
-arc-plant-notice = A closure notice is up at { $plant }: it shuts on { $closes_day } { $closes_month } { $closes_year } unless orders come back.
-arc-plant-hall = { $steward } has called the members of { $plant } to { $hall }. The notice runs out on { $closes_day } { $closes_month }.
-arc-plant-eve = The last weeks of the notice at { $plant }. It shuts on { $closes_day } { $closes_month } unless orders come back.
+arc-plant-notice = A closure notice is up at { $plant }: it shuts on { $closes_month } { $closes_day }, { $closes_year } unless orders come back.
+arc-plant-hall = { $steward } has called the members of { $plant } to { $hall }. The notice runs out on { $closes_month } { $closes_day }.
+arc-plant-eve = The last weeks of the notice at { $plant }. It shuts on { $closes_month } { $closes_day } unless orders come back.
 arc-plant-reprieved = The notice at { $plant } has been lifted. { $jobs } jobs stay, on short weeks for now.
 arc-plant-scare = Full weeks are back at { $plant }. The short time ended before any notice went up.
 arc-plant-answered = The gates of { $plant } have shut, and { $jobs } jobs went with them. Help for those laid off was in place first.
@@ -197,23 +197,23 @@ headline-arc-plant-notice = Closure notice at { $plant }: { $jobs } jobs at risk
 headline-arc-plant-reprieved = Closure notice lifted at { $plant }
 headline-arc-plant-closed = Gates shut at { $plant }: { $jobs } jobs go in { $place }
 
-heard-plant-hours = "Short weeks at the works again, and nobody upstairs will say for how long."
+heard-plant-hours = "Short weeks at the plant again, and nobody upstairs will say for how long."
 
-visit-arc-plant-tour = Ask to be shown round the works
-outcome-arc-plant-tour = { $owner } showed you round { $plant }. Part of the floor stood idle, and the order board had gaps in it.
+visit-arc-plant-tour = Ask to be shown around the plant
+outcome-arc-plant-tour = { $owner } showed you around { $plant }. Part of the floor stood idle, and the order board had gaps in it.
 visit-arc-plant-gate = Stand at the gate when the shifts change
 outcome-arc-plant-gate = You stood at the gate of { $plant } as the shifts changed. { $steward } saw you there, and so did the people going in.
 
 talk-arc-plant-need = Ask what would keep the plant open
 talk-arc-plant-need-say = "What would it take to keep { $plant } open?"
-talk-arc-plant-need-yes = "Off the record? Orders. Failing that, costs. Short weeks from the floor and something from round here would buy months."
+talk-arc-plant-need-yes = "Off the record? Orders. Failing that, costs. Short weeks from the floor and something from around here would buy months."
 talk-arc-plant-need-no = "I can't go through the numbers with you. Not yet."
 talk-arc-plant-short = Ask them to put short weeks to the members
 talk-arc-plant-short-say = "Would the members take short weeks, if it kept the gates open?"
 talk-arc-plant-short-yes = "Four days, I can put to them. A pay cut, I can't. I think they'll take it."
 talk-arc-plant-short-no = "We've not seen you at the gate. I don't carry that to the members for someone I don't know."
 talk-arc-plant-case = Ask them to make the case for keeping the plant
-talk-arc-plant-case-say = "If the floor takes short weeks, and there's help from round here, will you make the case for keeping { $plant }?"
+talk-arc-plant-case-say = "If the floor takes short weeks, and there's help from around here, will you make the case for keeping { $plant }?"
 talk-arc-plant-case-yes = "With that in writing, I can buy you months. I can't promise more than months."
 talk-arc-plant-case-no = "Make the case with what? Bring me something I can put on paper."
 
@@ -225,32 +225,32 @@ legacy-arc-plant-answered = Saw { $plant } close, with help in place for those l
 ## The budget round (arc.budget_round): the standing arc of a session.
 ## Arguments: `$proposer` (whoever proposes the budget), `$member` (a colleague
 ## with a vote on it), `$hall`, `$hood`; `$books` (`short`, `over` or `level`) and
-## `$gap` (last year's balance, in per cent of revenue); `$backers` of `$members`
+## `$gap` (last year's balance, in percent of revenue); `$backers` of `$members`
 ## (the others with a vote who would back the player); `$clock_day` and
 ## `$clock_month` (the day of the vote).
 arc-budget = the budget round
 arc-budget-estimates = { $books ->
-        [short] { $place } spent { $gap } per cent more than it took last year. The vote on next year's budget is on { $clock_day } { $clock_month }.
-        [over] { $place } took { $gap } per cent more than it spent last year. The vote on next year's budget is on { $clock_day } { $clock_month }.
-       *[level] { $place } closed last year level. The vote on next year's budget is on { $clock_day } { $clock_month }.
+        [short] { $place } spent { $gap } percent more than it took last year. The vote on next year's budget is on { $clock_month } { $clock_day }.
+        [over] { $place } took { $gap } percent more than it spent last year. The vote on next year's budget is on { $clock_month } { $clock_day }.
+       *[level] { $place } closed last year level. The vote on next year's budget is on { $clock_month } { $clock_day }.
     }
-arc-budget-line = The budget vote is on { $clock_day } { $clock_month }. { $backers } of the { $members } others with a vote would back a change you moved.
+arc-budget-line = The budget vote is on { $clock_month } { $clock_day }. { $backers } of the { $members } others with a vote would back a change you moved.
 arc-budget-turn-hole = { $books ->
-        [short] { $place } closed last year { $gap } per cent short. The vote on { $clock_day } { $clock_month } closes the gap with cuts or with the rates.
-       *[level] { $place } closed last year a little short. The vote on { $clock_day } { $clock_month } closes the gap with cuts or with the rates.
+        [short] { $place } closed last year { $gap } percent short. The vote on { $clock_month } { $clock_day } closes the gap with cuts or with the property tax.
+       *[level] { $place } closed last year a little short. The vote on { $clock_month } { $clock_day } closes the gap with cuts or with the property tax.
     }
 arc-budget-turn-surplus = { $books ->
-        [over] { $place } closed last year { $gap } per cent over. The vote on { $clock_day } { $clock_month } decides where the money goes.
-       *[level] { $place } closed last year with a little to spare. The vote on { $clock_day } { $clock_month } decides where it goes.
+        [over] { $place } closed last year { $gap } percent over. The vote on { $clock_month } { $clock_day } decides where the money goes.
+       *[level] { $place } closed last year with a little to spare. The vote on { $clock_month } { $clock_day } decides where it goes.
     }
-arc-budget-turn-deal = No party in { $place } has a vote to spare on the budget. The vote is on { $clock_day } { $clock_month }.
-arc-budget-turn-line = { $member } has an amendment down: more for { $hood }, out of the reserve. The vote is on { $clock_day } { $clock_month }.
+arc-budget-turn-deal = No party in { $place } has a vote to spare on the budget. The vote is on { $clock_month } { $clock_day }.
+arc-budget-turn-line = { $member } has filed an amendment: more for { $hood }, out of the reserve. The vote is on { $clock_month } { $clock_day }.
 arc-budget-carried = The budget for { $place } passed with your change in it. { $backers } of the { $members } others with a vote backed it.
 arc-budget-defeated = Your change to the budget fell: { $backers } of the { $members } others with a vote backed it. The budget passed without it.
 arc-budget-passed = The budget for { $place } passed as { $proposer } wrote it.
 arc-budget-late = No budget passed in { $place }. The new year's spending is held a fiftieth under the estimates.
 
-headline-arc-budget-estimates = { $place } sets budget vote for { $clock_day } { $clock_month }
+headline-arc-budget-estimates = { $place } sets budget vote for { $clock_month } { $clock_day }
 headline-arc-budget-carried = { $place } budget passes with a late change
 headline-arc-budget-passed = { $place } passes its budget unchanged
 headline-arc-budget-late = No budget for { $place }: vote finds no majority
@@ -263,7 +263,7 @@ talk-arc-budget-room-say = "If someone moved a change, where is there room for i
 talk-arc-budget-room-yes = "One place, and it isn't large. Ask for one thing and I can live with it. Ask for three and I'll fight all of them."
 talk-arc-budget-room-no = "The estimates are on the table at { $hall }. Read them first, then ask me again."
 
-skip-item-arc-budget-names = { $member } went round the others with a vote, counting heads on the budget.
+skip-item-arc-budget-names = { $member } went around the others with a vote, counting heads on the budget.
 
 legacy-arc-budget-carried = Carried a change to the budget of { $place }.
 
@@ -279,23 +279,23 @@ scene-budget-line-member = "Everyone in that room wants one more thing in the es
 
 dilemma-budget-hole = the hole in the books
 dilemma-budget-hole-situation = { $town } spent more than it took last year, and the budget has to close the gap. { $proposer } ({ $proposer_role }) wants it done with cuts. { $member } ({ $member_role }) would sooner raise the money from householders.
-dilemma-budget-hole-tax = Draft a rise in the rates to close it
-dilemma-budget-hole-tax-after = You drafted a rise in the rates. { $member } was glad of it, and { $proposer } asked who would explain it on the doorstep.
-dilemma-budget-hole-cuts = Move the cuts yourself: three per cent off every line
-dilemma-budget-hole-cuts-after = You moved three per cent off every line. { $proposer } thanked you for saying it first. { $member } did not.
+dilemma-budget-hole-tax = Draft a property tax increase to close it
+dilemma-budget-hole-tax-after = You drafted a property tax increase. { $member } was glad of it, and { $proposer } asked who would explain it on the doorstep.
+dilemma-budget-hole-cuts = Move the cuts yourself: three percent off every line
+dilemma-budget-hole-cuts-after = You moved three percent off every line. { $proposer } thanked you for saying it first. { $member } did not.
 dilemma-budget-hole-leave = Leave it to { $proposer }
 dilemma-budget-hole-leave-after = You left the gap to { $proposer }. The budget went to the vote as written.
-scene-budget-hole-proposer = "We spent more than came in. I can take it off every line or I can put the rates up, and I know which one passes. I need your vote for it."
+scene-budget-hole-proposer = "We spent more than came in. I can take it off every line or I can raise the property tax, and I know which one passes. I need your vote for it."
 
 dilemma-budget-surplus = the money left over
 dilemma-budget-surplus-situation = { $town } took more than it spent last year. { $proposer } ({ $proposer_role }) wants it kept in reserve. { $member } ({ $member_role }) has a list of what it could pay for, and { $hood } is on it.
-dilemma-budget-surplus-spend = Move that it is spent: three per cent more on every line
+dilemma-budget-surplus-spend = Move that it is spent: three percent more on every line
 dilemma-budget-surplus-spend-after = You moved that the money be spent. { $member } read out the list, and { $proposer } asked what happens in a bad year.
-dilemma-budget-surplus-relief = Draft a cut in the rates instead
-dilemma-budget-surplus-relief-after = You drafted a cut in the rates. Homeowners will see it on a bill. { $member } crossed { $hood } off the list.
+dilemma-budget-surplus-relief = Draft a property tax cut instead
+dilemma-budget-surplus-relief-after = You drafted a property tax cut. Homeowners will see it on a bill. { $member } crossed { $hood } off the list.
 dilemma-budget-surplus-bank = Leave it in reserve
 dilemma-budget-surplus-bank-after = You left the money where it was. { $proposer } was content, and { $member } kept the list.
-scene-budget-surplus-member = "There's money left over, and { $proposer } wants to sit on it. I've a list. Help me move it before the vote."
+scene-budget-surplus-member = "There's money left over, and { $proposer } wants to sit on it. I've got a list. Help me move it before the vote."
 
 dilemma-budget-deal = the votes for the budget
 dilemma-budget-deal-situation = No party has a vote to spare on the budget. { $member } ({ $member_role }) can bring votes across, and wants someone to sit down first. { $proposer } ({ $proposer_role }) wants it passed before the year turns.
@@ -308,7 +308,7 @@ dilemma-budget-deal-wait-after = You kept out of it. { $proposer } noticed who w
 scene-budget-deal-member = "You can't lose a single vote, and nor can we. I can bring mine across, but not for nothing. Sit down with me before the vote."
 
 dilemma-budget-row = the amendment
-dilemma-budget-row-situation = { $member } ({ $member_role }) has an amendment down: more for { $hood }, taken from the reserve. { $proposer } ({ $proposer_role }) says the reserve is for a bad year. Both have asked how you will vote.
+dilemma-budget-row-situation = { $member } ({ $member_role }) has filed an amendment: more for { $hood }, taken from the reserve. { $proposer } ({ $proposer_role }) says the reserve is for a bad year. Both have asked how you will vote.
 dilemma-budget-row-member = Vote for the amendment, and say why
 dilemma-budget-row-member-after = You voted for the amendment and said why. { $member } shook your hand. { $proposer } did not look up.
 dilemma-budget-row-proposer = Vote it down: the reserve stays where it is
@@ -327,12 +327,12 @@ ask-say-budget-second = "{ $asker } has a change to the estimates. Hear it befor
 talk-ask-budget-second-yes = "Send { $asker } in on Thursday. I'll listen. I'm not promising to like it."
 talk-ask-budget-second-no = "I've heard from { $asker } already, at length. Not again before the vote."
 
-## The zoning fight (arc.zoning): a builder's plans in a neighbourhood whose
+## The zoning fight (arc.zoning): a builder's plans in a neighborhood whose
 ## rules will not let them build that high. The meeting is `exchange-zoning-*`.
 ## Cast: `$hood`, `$developer`, `$organiser`, `$neighbour`, `$hall`, `$member`
 ## (optional: a member of the body that makes the rules, by `$member_role`).
 arc-zoning = the plans for { $hood }
-arc-zoning-plans = Since { $day } { $month }, { $developer } has had plans for new homes in { $hood }. The rules there say two storeys, and the drawings say more.
+arc-zoning-plans = Since { $month } { $day }, { $developer } has had plans for new homes in { $hood }. The rules there say two stories, and the drawings say more.
 arc-zoning-split = { $hood } has split over the plans. { $organiser } wants the homes built; { $neighbour } wants the street left as it is.
 arc-zoning-meeting = { $neighbour } has called a meeting at { $hall } about the plans for { $hood }, and the hall will be full.
 arc-zoning-chamber = { $weeks } weeks on, the plans for { $hood } wait on the rules. Only a bill changes them. { $member_cast ->
@@ -352,24 +352,24 @@ headline-arc-zoning-voted-down = Members turn down the bill behind the { $hood }
 headline-arc-zoning-kept = { $hood } plans go no further
 headline-arc-zoning-shelved = Land in { $hood } sold on, and the plans with it
 
-heard-zoning-plans = "Seen the drawings for { $hood }? Four floors where the yard is. Half of us have waited years for a flat we can afford; the rest count parking spaces."
+heard-zoning-plans = "Seen the drawings for { $hood }? Four floors where the yard is. Half of us have waited years for an apartment we can afford; the rest count parking spaces."
 
-visit-arc-zoning-site = Walk the site with the neighbours
+visit-arc-zoning-site = Walk the site with the neighbors
 outcome-arc-zoning-site = You walked the site in { $hood } with whoever came out. Half of them showed you where the light would go, and the other half asked when they could put their names down.
 
 talk-arc-zoning-drawings = Ask to see the drawings for { $hood }
 talk-arc-zoning-drawings-say = "People in { $hood } are talking about ten floors. Show me what you actually want to build."
-talk-arc-zoning-drawings-yes = "Four floors, set back from the road, with a share for local people. Take a copy. I'd rather they argued with the drawings than the rumour."
+talk-arc-zoning-drawings-yes = "Four floors, set back from the road, with a share for local people. Take a copy. I'd rather they argued with the drawings than the rumor."
 talk-arc-zoning-drawings-no = "I'll show them to whoever is voting on the rules. Until then they stay in my office."
 
 talk-arc-zoning-objections = Hear what the street fears
 talk-arc-zoning-objections-say = "Tell me what worries you about the plans. All of it."
-talk-arc-zoning-objections-known = "You walked it, so you saw. Four floors, and the back gardens go dark by three. Forty years I've lived here. Nobody asked us before they drew it."
+talk-arc-zoning-objections-known = "You walked it, so you saw. Four floors, and the backyards go dark by three. Forty years I've lived here. Nobody asked us before they drew it."
 talk-arc-zoning-objections-yes = "The light, the parking, and a builder who'll be gone when the cracks show. I've lived here forty years, and nobody asked us before they drew it."
 
 talk-arc-zoning-speak = Ask { $organiser } to speak at the meeting
 talk-arc-zoning-speak-say = "There'll be a meeting about the plans. Would you stand up and say why the homes matter?"
-talk-arc-zoning-speak-yes = "I'll speak. I've a list of families in { $hood } paying half of what they earn in rent. They can hear it from me."
+talk-arc-zoning-speak-yes = "I'll speak. I've got a list of families in { $hood } paying half of what they earn in rent. They can hear it from me."
 talk-arc-zoning-speak-no = "I'll be there, but I won't stand up for you. I don't know yet whose side you're on."
 
 talk-arc-zoning-count = Ask { $member } how they will vote on the rules
@@ -377,24 +377,24 @@ talk-arc-zoning-count-say = "If a bill to loosen the rules in { $hood } comes to
 talk-arc-zoning-count-yes = "Bring me the bill and the numbers on rents, and I'll read both. I'm not against homes. I'm against being rushed."
 talk-arc-zoning-count-no = "My side will vote it down, and I'll be with them. Count me out before you count anyone else."
 
-skip-item-arc-zoning-petition = { $neighbour } took a petition round { $hood } against the plans. Most doors signed.
+skip-item-arc-zoning-petition = { $neighbour } took a petition around { $hood } against the plans. Most doors signed.
 
 legacy-arc-zoning-upzoned = Changed the rules so new homes could go up in { $hood }.
 legacy-arc-zoning-public-homes = Saw public homes built when the { $hood } plans stalled.
 legacy-arc-zoning-kept = Spoke for { $hood } as it was when a builder wanted more.
 
-## The homes (the zoning fight's ask, from the organiser)
+## The homes (the zoning fight's ask, from the organizer)
 ask-zoning-homes = A bill for the homes
-ask-zoning-homes-detail = { $asker } ({ $asker_role }) says talk will not build a single flat. The rules have to change, and they want the bill that changes them put forward by you.
+ask-zoning-homes-detail = { $asker } ({ $asker_role }) says talk will not build a single apartment. The rules have to change, and they want the bill that changes them put forward by you.
 ask-zoning-homes-need = Put forward a bill that loosens the rules or builds homes
 ask-zoning-homes-kept = Your bill is down for a vote, and { $asker } has told everyone on the waiting list.
 ask-zoning-homes-broken = No bill came. { $asker } told the waiting list who had been asked.
 
-## The street (the zoning fight's ask, from the neighbour)
+## The street (the zoning fight's ask, from the neighbor)
 ask-zoning-street = A word for the street
 ask-zoning-street-detail = { $asker } ({ $asker_role }) wants you to say in public that the street will be heard before anything is built.
 ask-zoning-street-need = Say in public where you stand on homes
-ask-zoning-street-kept = You said it in public. { $asker } cut it out of the paper and pinned it up in the shop window.
+ask-zoning-street-kept = You said it in public. { $asker } cut it out of the paper and pinned it up in the store window.
 ask-zoning-street-broken = You said nothing in public. { $asker } took that as an answer.
 
 ## The draft's front pages (`pitch-*`, DEC-101 §3; tasks A8 and the front
@@ -403,10 +403,10 @@ ask-zoning-street-broken = You said nothing in public. { $asker } took that as a
 ## `-standfirst` the paragraph under it, both built from facts on that day.
 ## The seat the player would hold is shown at the foot, not in them.
 pitch-flood = Water through { $hood }: { $homes } homes damaged
-pitch-flood-standfirst = The water came up on { $day } { $month }, and { $away } people are sleeping away from home. No repairs start until someone says who pays; { $organiser } wants them started now.
+pitch-flood-standfirst = The water came up on { $month } { $day }, and { $away } people are sleeping away from home. No repairs start until someone says who pays; { $organiser } wants them started now.
 pitch-flood-picture = A street in { $hood }
 pitch-plant = Closure notice at { $plant }: { $jobs } jobs at stake
-pitch-plant-standfirst = The works shuts on { $closes_day } { $closes_month } unless orders come back. { $steward } wants the jobs saved; { $owner }, who runs it, says it needs orders or help with its costs.
+pitch-plant-standfirst = The plant shuts on { $closes_month } { $closes_day } unless orders come back. { $steward } wants the jobs saved; { $owner }, who runs it, says it needs orders or help with its costs.
 pitch-plant-picture = The gates of { $plant }
 pitch-budget = Next year's budget goes to the vote in { $place }
 pitch-budget-standfirst = { $books ->
@@ -415,13 +415,13 @@ pitch-budget-standfirst = { $books ->
        *[level] { $place } spent about what it took last year.
     } { $proposer } wants next year's budget passed as written; { $member } is counting votes to change it.
 pitch-budget-picture = Outside the town hall, { $place }
-pitch-favour = { $creditor } has not forgotten the favour
+pitch-favour = { $creditor } has not forgotten the favor
 pitch-favour-standfirst = You owe { $creditor } one, and sooner or later it will be asked for as a vote.
 pitch-rival = Election in { $place }: { $rival } wants the seat
-pitch-rival-standfirst = The campaign is open, and { $rival } is standing against you. They turn up wherever you go; on polling day the voters decide.
+pitch-rival-standfirst = The campaign is open, and { $rival } is running against you. They turn up wherever you go; on Election Day the voters decide.
 pitch-rival-picture = Outside the town hall, { $place }
 pitch-zoning = { $developer } plans to build higher in { $hood }
-pitch-zoning-standfirst = Housing costs are { $place }'s biggest worry, but the rules in { $hood } allow two storeys. { $organiser } wants the new homes built; { $neighbour } wants the street left as it is.
+pitch-zoning-standfirst = Housing costs are { $place }'s biggest worry, but the rules in { $hood } allow two stories. { $organiser } wants the new homes built; { $neighbour } wants the street left as it is.
 pitch-zoning-picture = A street in { $hood }
 
 ## The beloved institution (arc.institution): a hall or a park the town pays
@@ -433,10 +433,10 @@ arc-institution-list = The cuts list for next year has the hall in { $site } on 
        *[no] It is there to make the budget add up.
     }
 arc-institution-vote = The cuts go to the vote, the hall in { $site } with them. { $regular } wants to know where you stand.
-arc-institution-rota = The money for the hall in { $site } has stopped; the regulars keep it open on a rota, and it needs names.
+arc-institution-rota = The money for the hall in { $site } has stopped; the regulars keep it open on a roster, and it needs names.
 arc-institution-restored = The line for the hall in { $site } is back in next year's budget. The doors stay open.
 arc-institution-spared = The books recovered, and the hall in { $site } came off the cuts list.
-arc-institution-volunteers = The regulars run the hall in { $site } now, on a rota with your name on it.
+arc-institution-volunteers = The regulars run the hall in { $site } now, on a roster with your name on it.
 arc-institution-closed = The doors of the hall in { $site } are shut. The regulars meet somewhere else, when they meet.
 
 headline-arc-institution-list = Cuts list puts the hall in { $site } at risk
@@ -444,16 +444,16 @@ headline-arc-institution-restored = Reprieve for the hall in { $site }: the mone
 headline-arc-institution-volunteers = Volunteers take over the hall in { $site }
 headline-arc-institution-closed = Doors shut at the hall in { $site } after the cuts
 
-heard-institution-list = "They want to shut the hall in { $hood } to save less than they spend on one roundabout. Where are we meant to go on a Tuesday?"
+heard-institution-list = "They want to shut the hall in { $hood } to save less than they spend on one traffic circle. Where are we meant to go on a Tuesday?"
 
 visit-arc-institution-afternoon = Spend an afternoon there
 outcome-arc-institution-afternoon = You spent an afternoon at the hall in { $site }. { $regular } showed you who comes, and when, and where they will go instead.
-visit-arc-institution-shift = Do a shift on the rota
-outcome-arc-institution-shift = You did a shift at the hall in { $site }: the doors at nine, the urn, the chairs stacked at five. { $regular } crossed a gap off the rota.
+visit-arc-institution-shift = Do a shift on the roster
+outcome-arc-institution-shift = You did a shift at the hall in { $site }: the doors at nine, the coffee urn, the chairs stacked at five. { $regular } crossed a gap off the roster.
 
 talk-arc-institution-run = Ask who would keep it going
 talk-arc-institution-run-say = "If the money stops, could the people who use it keep it open?"
-talk-arc-institution-run-yes = "We would. A rota, a key, the bills paid from a tin. We'd need names on it, and one of them yours."
+talk-arc-institution-run-yes = "We would. A roster, a key, the bills paid from a cash box. We'd need names on it, and one of them yours."
 talk-arc-institution-run-no = "Come and see what it is first. Then ask me who'll run it."
 
 talk-arc-institution-line = Ask { $member } to put the line back in the budget
@@ -462,19 +462,19 @@ talk-arc-institution-line-yes = "The numbers are there if we move the line. I'll
 talk-arc-institution-line-no = "I've counted. It won't carry, and I'm not putting a line to be voted down in public."
 
 skip-item-arc-institution-petition = { $regular } got up a petition to keep the hall in { $site } open. It filled in a week.
-skip-item-arc-institution-thin = The rota at the hall in { $site } has gaps. { $regular } covered two of them and said so.
+skip-item-arc-institution-thin = The roster at the hall in { $site } has gaps. { $regular } covered two of them and said so.
 
 legacy-arc-institution-restored = Put the money for the hall in { $site } back in the budget.
-legacy-arc-institution-volunteers = Kept the hall in { $site } open on a volunteers' rota, with shifts of your own.
+legacy-arc-institution-volunteers = Kept the hall in { $site } open on a volunteer roster, with shifts of your own.
 
-scene-institution-vote-regular = "It costs less than a roundabout and half the street uses it. Vote against the cut, and say so to their faces."
+scene-institution-vote-regular = "It costs less than a traffic circle and half the street uses it. Vote against the cut, and say so to their faces."
 
 dilemma-institution-vote = the vote on the cuts
 dilemma-institution-vote-situation = The cuts go to the vote, and a place people use is on them. { $regular } ({ $regular_role }) wants your vote against, or a word that it won't simply be shut.
 dilemma-institution-vote-keep = Vote against the cut, and say why
 dilemma-institution-vote-keep-after = You voted against the cut and said why. If enough of the others did, the money is back next year.
 dilemma-institution-vote-hand-over = Back the cut, and offer it to the regulars to run
-dilemma-institution-vote-hand-over-after = You backed the cut and offered the place to the people who use it. They will want help with the rota.
+dilemma-institution-vote-hand-over-after = You backed the cut and offered the place to the people who use it. They will want help with the roster.
 dilemma-institution-vote-let-go = Let the cut go through without a word
 dilemma-institution-vote-let-go-after = You said nothing, and the cut went through. { $regular } noticed.
 
@@ -483,7 +483,7 @@ dilemma-institution-vote-let-go-after = You said nothing, and the cut went throu
 ## `$broker` and `$member` (of another party) are optional (`$broker_cast`,
 ## `$member_cast`).
 arc-developer = the plot in { $hood }
-arc-developer-application = { $developer } has applied to build flats on a plot in { $hood }. Only { $vacancy }% of homes stand empty. { $broker_cast ->
+arc-developer-application = { $developer } has applied to build apartments on a plot in { $hood }. Only { $vacancy }% of homes stand empty. { $broker_cast ->
         [yes] { $broker }, who has a hand in most deals in { $place }, has a stake in what goes up there.
        *[no] Nobody else in { $place } has a stake in it.
     }
@@ -491,33 +491,33 @@ arc-developer-committee = The application for { $hood } is before the members, a
         [yes] { $member }, of another party, has not said how they will vote.
        *[no] Nobody has counted the votes yet.
     }
-arc-developer-vote = { $weeks } weeks on, the flats in { $hood } wait on the rules. Only a bill changes them. { $member_cast ->
+arc-developer-vote = { $weeks } weeks on, the apartments in { $hood } wait on the rules. Only a bill changes them. { $member_cast ->
         [yes] { $member }, of another party, knows how their side would vote on one.
        *[no] Nobody has counted the votes for one.
     }
-arc-developer-approved = The rules were loosened, and { $developer } can build the flats in { $hood }.
+arc-developer-approved = The rules were loosened, and { $developer } can build the apartments in { $hood }.
 arc-developer-public-homes = Homes are going up in { $place } on public money. The plot in { $hood } waits.
 arc-developer-turned-down = The bill that would have let { $developer } build in { $hood } was voted down.
 arc-developer-withdrawn = Nothing was put forward. { $developer } withdrew the application and sold the plot in { $hood }.
 
-headline-arc-developer-application = Flats planned for a plot in { $hood }
-headline-arc-developer-approved = Go-ahead for the flats in { $hood }
+headline-arc-developer-application = Apartments planned for a plot in { $hood }
+headline-arc-developer-approved = Go-ahead for the apartments in { $hood }
 headline-arc-developer-public-homes = Public homes to go up as the { $hood } plot waits
-headline-arc-developer-turned-down = Members turn down the bill behind the { $hood } flats
+headline-arc-developer-turned-down = Members turn down the bill behind the { $hood } apartments
 headline-arc-developer-withdrawn = Builder pulls out of { $hood } and sells the plot
 
-heard-developer-application = "Flats on the old yard in { $hood }, they say. My daughter's been on the list for two years. My neighbour's counting parking spaces."
+heard-developer-application = "Apartments on the old yard in { $hood }, they say. My daughter's been on the list for two years. My neighbor's counting parking spaces."
 
 visit-arc-developer-plot = Walk the plot
 outcome-arc-developer-plot = You walked the plot in { $hood }. Someone had already chalked where the doors would go; someone else had rubbed half of it out.
 
 talk-arc-developer-terms = Ask the builder what it would take
 talk-arc-developer-terms-say = "What would it take to build on the plot in { $hood }?"
-talk-arc-developer-terms-yes = "Four floors where the rules say two. Give me that and a share of the flats go at rents a nurse can pay. Without it the numbers don't work."
+talk-arc-developer-terms-yes = "Four floors where the rules say two. Give me that and a share of the apartments go at rents a nurse can pay. Without it the numbers don't work."
 talk-arc-developer-terms-no = "I'll set out my terms to whoever votes on the rules. Not over a coffee."
 
-talk-arc-developer-fears = Hear what the neighbours fear
-talk-arc-developer-fears-say = "Tell me what worries you about the flats. All of it."
+talk-arc-developer-fears = Hear what the neighbors fear
+talk-arc-developer-fears-say = "Tell me what worries you about the apartments. All of it."
 talk-arc-developer-fears-yes = "The light, the parking, and a builder who'll be gone when the cracks show. Nobody asked us before they drew it."
 
 talk-arc-developer-stake = Ask { $broker } where they stand
@@ -526,34 +526,34 @@ talk-arc-developer-stake-yes = "Not this time. Homes are good for trade, and I'l
 talk-arc-developer-stake-no = "I have plans of my own for that end of { $place }. We'll see who the members listen to."
 
 talk-arc-developer-count = Ask { $member } how they will vote on the rules
-talk-arc-developer-count-say = "If a bill to let the flats in { $hood } be built comes to a vote, where will you be?"
+talk-arc-developer-count-say = "If a bill to let the apartments in { $hood } be built comes to a vote, where will you be?"
 talk-arc-developer-count-yes = "Bring me the bill and the waiting list, and I'll read both. I'm not against homes."
 talk-arc-developer-count-no = "My side will vote it down, and I'll be with them."
 
 skip-item-arc-developer-word = { $broker } let it be known that the plot in { $hood } suits other plans.
 
-legacy-arc-developer-approved = Saw the rules changed so flats could go up in { $hood }.
+legacy-arc-developer-approved = Saw the rules changed so apartments could go up in { $hood }.
 legacy-arc-developer-public-homes = Saw public homes built while the plot in { $hood } waited.
 
-scene-developer-fee-developer = "Planning is a maze, and you know the way through it. Advice is worth paying for."
+scene-developer-fee-developer = "Zoning is a maze, and you know the way through it. Advice is worth paying for."
 scene-developer-stand-tenant = "I've been on the list for two years. Tell them which side you're on."
 
 dilemma-developer-fee = the builder's fee
-dilemma-developer-fee-situation = { $developer } ({ $developer_role }) wants your support for the flats and offers a "consultancy fee" for your advice. Cash, no paperwork.
+dilemma-developer-fee-situation = { $developer } ({ $developer_role }) wants your support for the apartments and offers a "consultancy fee" for your advice. Cash, no paperwork.
 dilemma-developer-fee-decline = Decline it
 dilemma-developer-fee-decline-after = You turned the fee down. { $developer } took it badly; your party liked that you kept clean.
 dilemma-developer-fee-take = Take the fee
 dilemma-developer-fee-take-after = You took { $developer }'s money. You owe them, and a bank somewhere has a record of the transfer.
 dilemma-developer-fee-report = Report the offer to the auditors
-dilemma-developer-fee-report-after = You reported the offer. Word got round that you cannot be bought; { $developer } took it as an insult.
+dilemma-developer-fee-report-after = You reported the offer. Word got around that you cannot be bought; { $developer } took it as an insult.
 dilemma-developer-fee-lapse = Say nothing and let it pass
 dilemma-developer-fee-lapse-after = You never answered. { $developer } took the silence as a no.
 
 dilemma-developer-stand = the application
-dilemma-developer-stand-situation = The application for flats is before the members. { $tenant } ({ $tenant_role }) has waited two years for a home; { $neighbour } ({ $neighbour_role }) wants the street left as it is.
-dilemma-developer-stand-back = Back the flats, and say who they are for
-dilemma-developer-stand-back-after = You backed the flats. { $tenant } thanked you; { $neighbour } did not.
-dilemma-developer-stand-oppose = Oppose the flats: the street comes first
+dilemma-developer-stand-situation = The application for apartments is before the members. { $tenant } ({ $tenant_role }) has waited two years for a home; { $neighbour } ({ $neighbour_role }) wants the street left as it is.
+dilemma-developer-stand-back = Back the apartments, and say who they are for
+dilemma-developer-stand-back-after = You backed the apartments. { $tenant } thanked you; { $neighbour } did not.
+dilemma-developer-stand-oppose = Oppose the apartments: the street comes first
 dilemma-developer-stand-oppose-after = You spoke for the street as it is. { $neighbour } thanked you; { $tenant } went back to the list.
 dilemma-developer-stand-abstain = Keep out of it
 dilemma-developer-stand-abstain-after = You kept out of it. Both sides noticed.
@@ -585,12 +585,12 @@ headline-arc-newcomers-housed = New homes and clinic hours for { $place }
 headline-arc-newcomers-stretched = No end to the waits in { $place }
 headline-arc-newcomers-soured = Row over the waits divides { $place }
 
-heard-newcomers-waits = "Six weeks to be seen at the clinic. Six weeks. And the flat above us went in a day, at forty more a month."
+heard-newcomers-waits = "Six weeks to be seen at the clinic. Six weeks. And the apartment above us went in a day, at forty more a month."
 
 visit-arc-newcomers-wait = Sit an hour in the waiting room
 outcome-arc-newcomers-wait = You sat an hour in the waiting room at { $clinic }. Nobody was seen in that hour who had not been waiting since the morning.
 visit-arc-newcomers-streets = Walk the streets and ask about rents
-outcome-arc-newcomers-streets = You walked { $hood } and asked about rents. Two households were sharing a flat meant for one, and the letting board had gone by noon.
+outcome-arc-newcomers-streets = You walked { $hood } and asked about rents. Two households were sharing an apartment meant for one, and the For Rent sign was gone by noon.
 
 talk-arc-newcomers-need = Ask what the clinic needs
 talk-arc-newcomers-need-say = "The waiting list. What would it take to bring it down?"
@@ -602,8 +602,8 @@ talk-arc-newcomers-line-say = "{ $place } has grown faster than its homes. Will 
 talk-arc-newcomers-line-yes = "If you can count the votes, I'll put my name to it. People can't work here if they can't live here."
 talk-arc-newcomers-line-no = "I've counted. It won't carry this year."
 
-visit-arc-newcomers-surgery = Hold a surgery for people on the lists
-outcome-arc-newcomers-surgery = You held a surgery for people waiting for a home or to be seen. You wrote down every name and every date, and said which you could chase.
+visit-arc-newcomers-surgery = Hold office hours for people on the lists
+outcome-arc-newcomers-surgery = You held office hours for people waiting for a home or to be seen. You wrote down every name and every date, and said which you could chase.
 
 skip-item-arc-newcomers-speech = { $rival } made the waiting lists a speech about who belongs in { $place }.
 
@@ -622,7 +622,7 @@ dilemma-newcomers-hall-absent-after = You sent apologies. { $doctor } read them 
 
 ## The homes (the newcomers' ask, from the doctor)
 ask-newcomers-homes = A bill for homes
-ask-newcomers-homes-detail = { $asker } ({ $asker_role }) says the clinic cannot keep staff who cannot find a flat. They want a bill for homes put forward by you.
+ask-newcomers-homes-detail = { $asker } ({ $asker_role }) says the clinic cannot keep staff who cannot find an apartment. They want a bill for homes put forward by you.
 ask-newcomers-homes-need = Put forward a bill that builds homes or loosens the rules
 ask-newcomers-homes-kept = Your bill is down for a vote. { $asker } told the waiting room.
 ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
@@ -631,8 +631,8 @@ ask-newcomers-homes-broken = No bill came. { $asker } stopped asking.
 pitch-institution = The hall in { $site } on the cuts list
 pitch-institution-standfirst = { $place } is short of money and cutting its services, and the hall in { $site } is on the list. { $regular }, one of the people who use it, wants it kept open.
 pitch-institution-picture = The hall in { $site }
-pitch-developer = Flats planned for a plot in { $hood }
-pitch-developer-standfirst = { $place } is short of homes ({ $vacancy }% stand empty), and { $tenant } is among those waiting for one. { $developer } wants to build flats in { $hood }; { $neighbour } wants the street left as it is.
+pitch-developer = Apartments planned for a plot in { $hood }
+pitch-developer-standfirst = { $place } is short of homes ({ $vacancy }% stand empty), and { $tenant } is among those waiting for one. { $developer } wants to build apartments in { $hood }; { $neighbour } wants the street left as it is.
 pitch-developer-picture = The plot in { $hood }
 pitch-newcomers = { $place } grows faster than its homes
 pitch-newcomers-standfirst = In the past year { $arrivals } people moved to { $place }, most for work. Only { $vacancy }% of homes stand empty, the doctors cannot keep up, and { $doctor } wants to know what will be done.
@@ -647,35 +647,35 @@ pitch-newcomers-picture = A street in { $hood }
 ## district), `$site` (the district's name), `$rival` (the other town),
 ## `$opened_jobs` (the jobs a works opened there brought).
 arc-buyer = the buyer for { $plant }
-arc-buyer-looking = A firm has been round { $plant }, shut with { $jobs } jobs. { $manager } showed them the floor; nobody has said who they are.
-arc-buyer-bidding = { $rival } has an empty works too, and has made the firm an offer. The firm decides by { $clock_day } { $clock_month }.
+arc-buyer-looking = A firm has toured { $plant }, shut with { $jobs } jobs. { $manager } showed them the floor; nobody has said who they are.
+arc-buyer-bidding = { $rival } has an empty plant too, and has made the firm an offer. The firm decides by { $clock_month } { $clock_day }.
 arc-buyer-signing = The firm has made its choice, and the papers are being drawn up. Nobody in { $hood } has seen them.
-arc-buyer-bought = The gates in { $hood } are open again: { $plant } has taken the old works, with { $jobs } jobs to start.
-arc-buyer-elsewhere = The firm chose { $rival }, and { $opened_jobs } jobs went with it. The old works in { $hood } stays boarded.
-arc-buyer-gone = The firm that looked round the old works in { $hood } has gone, and nobody else has come.
+arc-buyer-bought = The gates in { $hood } are open again: { $plant } has taken the old plant, with { $jobs } jobs to start.
+arc-buyer-elsewhere = The firm chose { $rival }, and { $opened_jobs } jobs went with it. The old plant in { $hood } stays boarded.
+arc-buyer-gone = The firm that looked around the old plant in { $hood } has gone, and nobody else has come.
 
-headline-arc-buyer-looking = A buyer looks round the old works in { $hood }
+headline-arc-buyer-looking = A buyer looks around the old plant in { $hood }
 headline-arc-buyer-bought = Works in { $hood } reopens: { $jobs } jobs
 headline-arc-buyer-elsewhere = Firm picks { $rival } over { $place }
-headline-arc-buyer-gone = Buyer walks away from the old works in { $hood }
+headline-arc-buyer-gone = Buyer walks away from the old plant in { $hood }
 
-heard-buyer-looking = "Cars at the old works again, and men in good coats. If it's a buyer, I hope someone's offered them a reason to stay."
+heard-buyer-looking = "Cars at the old plant again, and men in good coats. If it's a buyer, I hope someone's offered them a reason to stay."
 
-visit-arc-buyer-walk = Walk past the old works with its manager
+visit-arc-buyer-walk = Walk past the old plant with its manager
 outcome-arc-buyer-walk = { $manager } walked you along the fence of { $plant } and pointed out what still works and what the damp has had.
 
 talk-arc-buyer-terms = Ask what the firm wants
-talk-arc-buyer-terms-say = "The people who came round { $plant }. What would they need to stay?"
+talk-arc-buyer-terms-say = "The people who toured { $plant }. What would they need to stay?"
 talk-arc-buyer-terms-yes = "Help with the start, in writing. { $rival } is offering the same and more. A grant for local firms would put us in the running."
 talk-arc-buyer-terms-no = "They asked me not to talk about it. Come and see the place first."
 
 talk-arc-buyer-cost = Hear the case against paying a firm to come
 talk-arc-buyer-cost-say = "If public money goes on the table for this firm, what does that cost you?"
-talk-arc-buyer-cost-yes = "My rates pay for it, and the next firm will want the same. If they need paying to come, they'll want paying to stay."
+talk-arc-buyer-cost-yes = "My property taxes pay for it, and the next firm will want the same. If they need paying to come, they'll want paying to stay."
 
 talk-arc-buyer-case = Ask the manager to put an offer to the firm
 talk-arc-buyer-case-say = "There's a grant for local firms now. Will you put it to them as our offer?"
-talk-arc-buyer-case-yes = "With that in writing, I'll ring them today. It's their money and their call, but they'll read it."
+talk-arc-buyer-case-yes = "With that in writing, I'll call them today. It's their money and their call, but they'll read it."
 talk-arc-buyer-case-no = "Put what to them? Until the members vote something through, I have nothing to send."
 
 talk-arc-buyer-papers = Ask how the firm's papers stand
@@ -684,52 +684,52 @@ talk-arc-buyer-papers-yes = "Their lawyers have the papers. They'll say where wh
 
 skip-item-arc-buyer-courted = { $manager } says the firm has gone back to { $rival } to talk terms.
 
-legacy-arc-buyer-bought = Saw the old works in { $hood } open again under a new owner.
+legacy-arc-buyer-bought = Saw the old plant in { $hood } open again under a new owner.
 
 scene-buyer-offer-steward = "Everyone on that floor lost their job when it shut. If a grant gets the gates open again, vote for the grant."
 
 dilemma-buyer-offer = what the town offers
-dilemma-buyer-offer-situation = A firm wants help to take the old works, and another town is offering it. { $steward } ({ $steward_role }) wants a grant on the table; { $ratepayer } ({ $ratepayer_role }) says the town cannot pay firms to come.
+dilemma-buyer-offer-situation = A firm wants help to take the old plant, and another town is offering it. { $steward } ({ $steward_role }) wants a grant on the table; { $ratepayer } ({ $ratepayer_role }) says the town cannot pay firms to come.
 dilemma-buyer-offer-grant = Back a grant for local firms, tied to the jobs
-dilemma-buyer-offer-grant-after = You backed a grant to bring the works back. { $steward } thanked you; { $ratepayer } asked who pays.
+dilemma-buyer-offer-grant-after = You backed a grant to bring the plant back. { $steward } thanked you; { $ratepayer } asked who pays.
 dilemma-buyer-offer-nothing = Say the town will not pay a firm to come
 dilemma-buyer-offer-nothing-after = You said the town would not pay. { $ratepayer } agreed in public; { $steward } did not.
 dilemma-buyer-offer-lapse = Keep out of it
-dilemma-buyer-offer-lapse-after = You said nothing about the works. Both sides noticed.
+dilemma-buyer-offer-lapse-after = You said nothing about the plant. Both sides noticed.
 
 ## The grant (the buyer's ask, from the steward)
-ask-buyer-grant = A grant for the works
+ask-buyer-grant = A grant for the plant
 ask-buyer-grant-detail = { $asker } ({ $asker_role }) says the firm will go where it is wanted. They want a grant for local firms put forward by you, before the other town wins it.
 ask-buyer-grant-need = Put forward a bill for grants to local firms
 ask-buyer-grant-kept = Your bill is down for a vote. { $asker } has told the old floor.
 ask-buyer-grant-broken = No bill came. { $asker } told the old floor who had been asked.
 
-pitch-buyer = A buyer looks at the old works in { $hood }
-pitch-buyer-standfirst = The works shut with the loss of { $jobs } jobs, and { $manager } is showing a firm round. { $steward } wants { $place } to bid for it against { $rival }; { $ratepayer } would rather not pay.
+pitch-buyer = A buyer looks at the old plant in { $hood }
+pitch-buyer-standfirst = The plant shut with the loss of { $jobs } jobs, and { $manager } is showing a firm around. { $steward } wants { $place } to bid for it against { $rival }; { $ratepayer } would rather not pay.
 pitch-buyer-picture = The gates of { $plant }
 
-## The water (arc.water): the brook below a works runs a colour it should not,
+## The water (arc.water): the brook below a works runs a color it should not,
 ## and the inspection that would prove it stops part of the line. Arguments:
 ## `$plant` (the works' name, as a noun with its article, never opening a
 ## sentence), `$jobs` (its jobs), `$doctor`, `$manager`, `$steward` (optional),
 ## `$hood` (the district below it), `$site` (the district's name).
 arc-water = the brook below { $plant }
-arc-water-colour = The brook below { $plant } has run a colour since { $month }, and { $hood } has noticed. Nobody at the works has said a word.
+arc-water-colour = The brook below { $plant } has run a color since { $month }, and { $hood } has noticed. Nobody at the plant has said a word.
 arc-water-report = { $doctor } has the clinic's figures for { $hood }. An inspection would prove it, and stop part of the line at { $plant } while it does. { $steward_cast ->
         [yes] { $steward }, the steward on the floor, knows what that would cost the people on the line.
        *[no] Nobody has asked the people on the line what that would cost them.
     }
 arc-water-cleaner = The inspectors went into { $plant }. Part of the line stopped while the outfall was fixed, and the brook in { $hood } is clearing.
 arc-water-exposed = The clinic's figures for { $hood } are in the paper, and so is what was done about them.
-arc-water-muddied = Nothing was proved about the brook in { $hood }, and nothing was done. It still runs a colour after rain.
+arc-water-muddied = Nothing was proved about the brook in { $hood }, and nothing was done. It still runs a color after rain.
 
-headline-arc-water-colour = The brook below { $plant } changes colour
+headline-arc-water-colour = The brook below { $plant } changes color
 headline-arc-water-cleaner = Inspectors at { $plant }: outfall to be fixed
-headline-arc-water-exposed = Clinic figures link coughs in { $hood } to the works
+headline-arc-water-exposed = Clinic figures link coughs in { $hood } to the plant
 
-heard-water-colour = "Brown after rain, and a smell off it in the mornings. The kids aren't let near it now. The works says it's all within the licence."
+heard-water-colour = "Brown after rain, and a smell off it in the mornings. The kids aren't let near it now. The plant says it's all within the license."
 
-visit-arc-water-brook = Walk the brook below the works
+visit-arc-water-brook = Walk the brook below the plant
 outcome-arc-water-brook = You walked the brook below { $plant } with the outfall in sight. The stones are stained a hand's height up the bank.
 
 talk-arc-water-clinic = Ask what the clinic is seeing
@@ -738,9 +738,9 @@ talk-arc-water-clinic-yes = "Coughs, and rashes on children who paddle in the br
 talk-arc-water-clinic-no = "I'd rather not talk about patients with a politician. Go and look at the brook first."
 
 talk-arc-water-outfall = Ask the manager what the outfall carries
-talk-arc-water-outfall-say = "What comes out of the outfall below the works?"
+talk-arc-water-outfall-say = "What comes out of the outfall below the plant?"
 talk-arc-water-outfall-yes = "Between us? More than it should after rain. Fixing it means stopping part of the line, and that's wages."
-talk-arc-water-outfall-no = "Everything we put out is within the licence. You're welcome to read it."
+talk-arc-water-outfall-no = "Everything we put out is within the license. You're welcome to read it."
 
 talk-arc-water-floor = Ask { $steward } what an inspection would cost the floor
 talk-arc-water-floor-say = "If inspectors go in, what does it cost the people on the line?"
@@ -748,12 +748,12 @@ talk-arc-water-floor-yes = "Short weeks while they fix it, maybe. Most of us liv
 
 skip-item-arc-water-paper = { $doctor } took the clinic's figures for { $hood } to the paper.
 
-legacy-arc-water-cleaner = Sent the inspectors into { $plant } when the brook ran a colour.
+legacy-arc-water-cleaner = Sent the inspectors into { $plant } when the brook ran a color.
 
-scene-water-inspection-doctor = "These are this year's figures from below the works, and these are last year's. Read them, then tell me what you'll do."
+scene-water-inspection-doctor = "These are this year's figures from below the plant, and these are last year's. Read them, then tell me what you'll do."
 
 dilemma-water-inspection = the clinic's figures
-dilemma-water-inspection-situation = { $doctor } ({ $doctor_role }) has the clinic's figures from the district below the works and wants an inspection. { $manager } ({ $manager_role }) says the outfall is within its licence, and an inspection would stop the line.
+dilemma-water-inspection-situation = { $doctor } ({ $doctor_role }) has the clinic's figures from the district below the plant and wants an inspection. { $manager } ({ $manager_role }) says the outfall is within its license, and an inspection would stop the line.
 dilemma-water-inspection-inspect = Call in the inspectors
 dilemma-water-inspection-inspect-after = You called in the inspectors. { $doctor } thanked you; { $manager } is counting the weeks the line will stand.
 dilemma-water-inspection-word = Have a quiet word with the manager first
@@ -763,7 +763,7 @@ dilemma-water-inspection-bury-after = The figures went in a drawer. { $manager }
 dilemma-water-inspection-lapse = Wait for more data
 dilemma-water-inspection-lapse-after = You said you would wait for more data. { $doctor } stopped waiting for you.
 
-pitch-water = The brook in { $hood } runs a colour it should not
+pitch-water = The brook in { $hood } runs a color it should not
 pitch-water-standfirst = Pollution is one of { $place }'s biggest worries. { $doctor } wants { $plant } inspected; { $manager }, who runs it, says that would stop the line and cost wages.
 pitch-water-picture = Outside { $plant }
 
@@ -869,7 +869,7 @@ pitch-missing-money-picture = Outside the town hall, { $place }
 ## `$hand` (optional: `$hand_cast`) worked the seam; `$official` (whoever
 ## draws up the budget) is optional too (`$official_cast`).
 arc-sinkhole = the sinkhole in { $hood }
-arc-sinkhole-dropped = A street in { $hood } dropped into the old workings of { $plant } on { $day } { $month }. { $away } people are sleeping somewhere else. { $hand_cast ->
+arc-sinkhole-dropped = A street in { $hood } dropped into the old workings of { $plant } on { $month } { $day }. { $away } people are sleeping somewhere else. { $hand_cast ->
         [yes] { $hand } worked the seam, and knows where the galleries ran.
        *[no] Nobody on the street remembers where the galleries ran.
     }
@@ -878,7 +878,7 @@ arc-sinkhole-street = The hole in { $hood } is shored up for now. The street wan
        *[no] Nobody in charge has said.
     }
 arc-sinkhole-settled = The street in { $hood } is being rebuilt on firm ground. The old plans put the galleries under the lease of { $plant }, and its owners are paying.
-arc-sinkhole-moved = The street in { $hood } is being rebuilt on firm ground, paid for out of the rates.
+arc-sinkhole-moved = The street in { $hood } is being rebuilt on firm ground, paid for out of property taxes.
 arc-sinkhole-filled = The hole in { $hood } is filled and the street is open again, over the same galleries.
 arc-sinkhole-condemned = The street in { $hood } is still fenced off. Most of those who were moved out have found homes somewhere else.
 
@@ -925,52 +925,52 @@ pitch-sinkhole-picture = Fenced off in { $hood }
 ## and its gate falls as the young leave. The club takes its town's name ($place).
 ## `$member` is optional (`$member_cast`).
 arc-team = the club at the park in { $hood }
-arc-team-gate = Fewer come to watch { $place } Athletic at the park in { $hood } each season, and the gate no longer covers the rent on the pitch. { $chair } has had an offer from { $other }.
-arc-team-season = The last home match of the season is close. { $place } Athletic needs a ground of its own, or { $chair } takes the offer from { $other }.
-arc-team-home = { $place } Athletic will have a ground of its own in { $hood }, in next year's budget.
+arc-team-gate = Fewer come to watch { $place } Athletic at the park in { $hood } each season, and ticket sales no longer cover the rent on the field. { $chair } has had an offer from { $other }.
+arc-team-season = The last home game of the season is close. { $place } Athletic needs a field of its own, or { $chair } takes the offer from { $other }.
+arc-team-home = { $place } Athletic will have a field of its own in { $hood }, in next year's budget.
 arc-team-lodgers = { $place } Athletic plays on the school's field for now. Nobody has promised it anything longer.
-arc-team-moved = { $place } Athletic has moved to { $other }, which gave it a ground. The pitch at the park in { $hood } is just a pitch again.
-arc-team-folded = { $place } Athletic has folded. The last match at the park in { $hood } drew { $crowd }, and they sang to the end.
+arc-team-moved = { $place } Athletic has moved to { $other }, which gave it a field. The field at the park in { $hood } is just a field again.
+arc-team-folded = { $place } Athletic has folded. The last game at the park in { $hood } drew { $crowd }, and they sang to the end.
 
 headline-arc-team-gate = { $place } Athletic may not see another season at the park
-headline-arc-team-home = A ground of its own for { $place } Athletic
+headline-arc-team-home = A field of its own for { $place } Athletic
 headline-arc-team-moved = { $place } Athletic leaves for { $other }
-headline-arc-team-folded = { $place } Athletic folds after its last match at the park
+headline-arc-team-folded = { $place } Athletic folds after its last game at the park
 
-heard-team-gate = "Forty years I've stood on that touchline. My lad's in the city now, and so is half the team. If the club goes up the road, I'm not following it."
+heard-team-gate = "Forty years I've stood on that sideline. My boy's in the city now, and so is half the team. If the club goes up the road, I'm not following it."
 
-visit-arc-team-match = Watch a match from the touchline
-outcome-arc-team-match = You watched { $place } Athletic from the touchline in { $hood }. { $fan } introduced you at half time, and people looked.
+visit-arc-team-match = Watch a game from the sideline
+outcome-arc-team-match = You watched { $place } Athletic from the sideline in { $hood }. { $fan } introduced you at halftime, and people looked.
 
 talk-arc-team-books = Ask what the club needs
 talk-arc-team-books-say = "What would keep the club here?"
-talk-arc-team-books-yes = "A ground of its own. No rent, a lease we can stand on, a gate we can lock. Without it we're one bad winter from folding."
+talk-arc-team-books-yes = "A field of its own. No rent, a lease we can stand on, a gate we can lock. Without it we're one bad winter from folding."
 talk-arc-team-books-no = "Come and watch us first. Then ask me."
 
-talk-arc-team-line = Ask { $member } for a ground in the budget
-talk-arc-team-line-say = "Put a ground for { $place } Athletic in next year's budget. Land on the edge of { $place } and a lease, not a stadium."
+talk-arc-team-line = Ask { $member } for a field in the budget
+talk-arc-team-line-say = "Put a field for { $place } Athletic in next year's budget. Land on the edge of { $place } and a lease, not a stadium."
 talk-arc-team-line-yes = "There are votes for it, just. I'll put it if you'll speak for it."
 talk-arc-team-line-no = "I've counted. It won't carry, and I won't put up a line to be laughed down."
 
-skip-item-arc-team-courted = { $chair } went to see { $other } about a ground for the club. People saw the car.
+skip-item-arc-team-courted = { $chair } went to see { $other } about a field for the club. People saw the car.
 
-legacy-arc-team-home = Found { $place } Athletic a ground of its own when its gate fell.
+legacy-arc-team-home = Found { $place } Athletic a field of its own when its crowds fell.
 
-scene-team-ground-fan = "Last home match. Look at them. You tell this lot whether there's a next season."
+scene-team-ground-fan = "Last home game. Look at them. You tell this lot whether there's a next season."
 
-dilemma-team-ground = the club's ground
-dilemma-team-ground-situation = The club needs a ground of its own or it goes. { $fan } ({ $fan_role }) wants you to back one. { $chair } ({ $chair_role }) has an offer from another town and says the club cannot wait.
-dilemma-team-ground-ground = Back a ground of its own for the club
-dilemma-team-ground-ground-after = You backed a ground for the club. { $fan } shook your hand in front of the crowd; the money still has to get through the budget.
+dilemma-team-ground = the club's field
+dilemma-team-ground-situation = The club needs a field of its own or it goes. { $fan } ({ $fan_role }) wants you to back one. { $chair } ({ $chair_role }) has an offer from another town and says the club cannot wait.
+dilemma-team-ground-ground = Back a field of its own for the club
+dilemma-team-ground-ground-after = You backed a field for the club. { $fan } shook your hand in front of the crowd; the money still has to get through the budget.
 dilemma-team-ground-share = Ask the school to lend its field
 dilemma-team-ground-share-after = You asked the school to lend its field. { $fan } said it would do for now; { $chair } said nothing.
-dilemma-team-ground-let-go = Say the town's money is not for football
-dilemma-team-ground-let-go-after = You said the town's money is not for football. { $chair } will make the call, and { $fan } heard who said it.
+dilemma-team-ground-let-go = Say the town's money is not for soccer
+dilemma-team-ground-let-go-after = You said the town's money is not for soccer. { $chair } will make the call, and { $fan } heard who said it.
 dilemma-team-ground-lapse = Say nothing yet
 dilemma-team-ground-lapse-after = You said nothing yet. { $fan } took that as an answer.
 
 pitch-team = { $place } Athletic may not see another season
-pitch-team-standfirst = { $crowd } come to watch on a Saturday, fewer every year as the young leave for work. { $chair } has an offer from { $other }, where there is a ground.
+pitch-team-standfirst = { $crowd } come to watch on a Saturday, fewer every year as the young leave for work. { $chair } has an offer from { $other }, where there is a field.
 pitch-team-picture = Saturday at the park in { $hood }
 
 ## Their streets (arc.streets): the district whose streets are in the worst
@@ -998,7 +998,7 @@ outcome-arc-streets-walk = You walked { $hood } with { $organiser }: the dead li
 talk-arc-streets-sign = Offer to sign the petition
 talk-arc-streets-sign-say = "Put my name on it. I've seen the streets."
 talk-arc-streets-sign-yes = "Then it's yours as much as ours. I'll make sure they know who signed."
-talk-arc-streets-sign-no = "Come and walk round first. Names are easy."
+talk-arc-streets-sign-no = "Come and walk around first. Names are easy."
 
 talk-arc-streets-line = Ask { $member } for money for the streets
 talk-arc-streets-line-say = "Put a line for the streets of { $hood } in next year's budget. I'll find the votes with you."
@@ -1021,7 +1021,7 @@ legacy-arc-streets-funded = Found money for the streets of { $hood } when its pe
 ## up the budget) is optional (`$official_cast`).
 arc-strike = the pay claim at { $plant }
 arc-strike-claim = Pay at { $plant } has not kept up with prices this year. { $steward } has put in a claim for the members; { $manager } says the firm cannot meet it.
-arc-strike-walkout = The members at { $plant } have walked out, and the works stands idle. { $steward } is on the gate. { $manager } says nothing moves until they are back.
+arc-strike-walkout = The members at { $plant } have walked out, and the plant stands idle. { $steward } is on the gate. { $manager } says nothing moves until they are back.
 arc-strike-table = { $steward } and { $manager } have agreed to sit down. { $official_cast ->
         [yes] { $official }, who draws up the budget, wants to know whether there is public money for a deal.
        *[no] Both want to know whether there is public money for a deal.
@@ -1031,12 +1031,12 @@ arc-strike-won = The members at { $plant } are back with their claim paid in ful
 arc-strike-broken = The members at { $plant } are back at work with nothing. The claim is where it started.
 
 headline-arc-strike-claim = Pay claim at { $plant } as prices outrun wages
-headline-arc-strike-walkout = Walkout at { $plant }: the works stands idle
+headline-arc-strike-walkout = Walkout at { $plant }: the plant stands idle
 headline-arc-strike-settled = Deal at { $plant }: half the claim, with public money to help
 headline-arc-strike-won = Members at { $plant } win their claim in full
 headline-arc-strike-broken = Pay claim at { $plant } ends with nothing gained
 
-heard-strike-claim = "Everything's gone up but the wage. The shop's dearer every week, and the payslip says what it said last year."
+heard-strike-claim = "Everything's gone up but the wage. The groceries cost more every week, and the payslip says what it said last year."
 
 visit-arc-strike-meeting = Go to the members' meeting
 outcome-arc-strike-meeting = You sat at the back of the members' meeting at { $hall }. { $steward } read out the claim, and the room went quiet when someone pointed you out.
@@ -1061,8 +1061,8 @@ legacy-arc-strike-won = Backed the members at { $plant } until their claim was p
 
 scene-strike-offer-steward = "Prices went up and the wage stood still. We're not asking for the moon. We're asking whose side you're on."
 
-dilemma-strike-offer = the pay claim at the works
-dilemma-strike-offer-situation = Pay at the works has fallen behind prices. { $steward } ({ $steward_role }) wants the claim met in full. { $manager } ({ $manager_role }) says the firm can pay half, and only with help.
+dilemma-strike-offer = the pay claim at the plant
+dilemma-strike-offer-situation = Pay at the plant has fallen behind prices. { $steward } ({ $steward_role }) wants the claim met in full. { $manager } ({ $manager_role }) says the firm can pay half, and only with help.
 dilemma-strike-offer-meet = Put public money in for a deal at half the claim
 dilemma-strike-offer-meet-after = You offered public money for a deal at half the claim. { $steward } will put it to the members. { $manager } called it a start.
 dilemma-strike-offer-claim = Back the claim in full
@@ -1084,8 +1084,8 @@ pitch-strike-picture = At the gate of { $plant }
 ## begins), `$heat_days`, `$heat_old` (the town's 65s and over) and, once it
 ## has broken, `$heat_deaths`.
 arc-heatwave = the heat in { $hood }
-arc-heatwave-forecast = { $heat_days } days of heat are forecast from { $heat_day } { $heat_month }. { $heat_old } people in { $place } are 65 or over, and { $hood } has more of them than anywhere. { $nurse } wants the ones who live alone found before it comes.
-arc-heatwave-heat = The heat runs from { $heat_day } { $heat_month } for { $heat_days } days. { $nurse } wants { $hall } open through the nights. { $official_cast ->
+arc-heatwave-forecast = { $heat_days } days of heat are forecast from { $heat_month } { $heat_day }. { $heat_old } people in { $place } are 65 or over, and { $hood } has more of them than anywhere. { $nurse } wants the ones who live alone found before it comes.
+arc-heatwave-heat = The heat runs from { $heat_month } { $heat_day } for { $heat_days } days. { $nurse } wants { $hall } open through the nights. { $official_cast ->
         [yes] { $official }, who draws up the budget, has not said who pays.
        *[no] Nobody has said who pays.
     }
@@ -1120,15 +1120,15 @@ outcome-arc-heatwave-hall = You opened { $hall } as a cool room: chairs, water, 
 
 talk-arc-heatwave-list = Ask who lives alone
 talk-arc-heatwave-list-say = "Who in { $hood } lives on their own and won't cope with the heat?"
-talk-arc-heatwave-list-yes = "I've a list. Forty names in { $hood } alone, and half of them won't ring anyone. Someone has to knock."
+talk-arc-heatwave-list-yes = "I've got a list. Forty names in { $hood } alone, and half of them won't call anyone. Someone has to knock."
 
 talk-arc-heatwave-rounds = Ask for people to knock on the doors
 talk-arc-heatwave-rounds-say = "The clinic has a list of people living alone. Can you find people to knock on their doors?"
-talk-arc-heatwave-rounds-yes = "Give me the list and I'll have the street sorted by tonight. Twice a day while it lasts."
+talk-arc-heatwave-rounds-yes = "Give me the list and I'll have the street covered by tonight. Twice a day while it lasts."
 talk-arc-heatwave-rounds-no = "Knock on whose doors? Get the list from the clinic first."
 
-visit-arc-heatwave-walk = Go round the doors with the volunteers
-outcome-arc-heatwave-walk = You went round { $hood } in the heat, knocking. Two people needed water; one needed the clinic, and got there.
+visit-arc-heatwave-walk = Go around the doors with the volunteers
+outcome-arc-heatwave-walk = You went around { $hood } in the heat, knocking. Two people needed water; one needed the clinic, and got there.
 
 skip-item-arc-heatwave-warned = { $nurse } went to the paper: the heat is days away and no hall is open.
 
@@ -1146,7 +1146,7 @@ dilemma-heatwave-nights-lapse = Wait to see how hot it gets
 dilemma-heatwave-nights-lapse-after = You said you would wait and see. { $nurse } did not wait.
 
 pitch-heatwave = Heat on the way, and { $hood } is where the old live
-pitch-heatwave-standfirst = { $heat_days } days of heat from { $heat_day } { $heat_month }. { $heat_old } people in { $place } are 65 or over. { $nurse } has a list of those who live alone, and nobody to knock on their doors.
+pitch-heatwave-standfirst = { $heat_days } days of heat from { $heat_month } { $heat_day }. { $heat_old } people in { $place } are 65 or over. { $nurse } has a list of those who live alone, and nobody to knock on their doors.
 pitch-heatwave-picture = { $hall }, the blinds down
 
 ## The recount (arc.recount): a race for a post of the town ended inside
@@ -1164,9 +1164,9 @@ arc-recount-count = { $declared } won the race in { $seat_area } by { $margin ->
         [one] a single vote
        *[other] { $margin } votes
     }, { $declared_votes } to { $runner_votes }. { $runner_up } has days to ask for the ballots to be counted again, and wants to know who will say they should be.
-arc-recount-recount = The ballots in { $seat_area } are counted again at { $hall } on { $count_day } { $count_month }. Each side may have people there to challenge the doubtful ones.
+arc-recount-recount = The ballots in { $seat_area } are counted again at { $hall } on { $count_month } { $count_day }. Each side may have people there to challenge the doubtful ones.
 arc-recount-court = The recount kept { $declared } ahead by { $recount_margin }, with { $doubtful } ballots set aside in dispute. { $runner_up } can ask the court to have the race run again.
-arc-recount-again = The court has ordered the race in { $seat_area } run again on { $rerun_day } { $rerun_month }. { $declared } and { $runner_up } are back on the doorsteps of { $district }.
+arc-recount-again = The court has ordered the race in { $seat_area } run again on { $rerun_month } { $rerun_day }. { $declared } and { $runner_up } are back on the doorsteps of { $district }.
 arc-recount-confirmed = The count in { $seat_area } stands. { $declared } keeps the seat { $runner_up } wanted counted again.
 arc-recount-overturned = The recount turned the race in { $seat_area } over. { $runner_up } takes the seat, and { $declared } loses it to the same ballots.
 arc-recount-rerun = The race in { $seat_area } has been run again, and { $overturned ->
@@ -1196,7 +1196,7 @@ visit-arc-recount-watch = Watch the count
 outcome-arc-recount-watch = You stood behind the tables at { $hall } while the ballots were counted again. { $runner_up }'s people challenged every one that was not plain.
 
 visit-arc-recount-canvass = Knock doors for the re-run
-outcome-arc-recount-canvass = You went round { $district } with { $runner_up }'s leaflets. Most doors knew there was a second vote; some had not heard there was a first.
+outcome-arc-recount-canvass = You went around { $district } with { $runner_up }'s flyers. Most doors knew there was a second vote; some had not heard there was a first.
 
 skip-item-arc-recount-asked = { $runner_up } asked for the ballots in { $seat_area } to be counted again.
 skip-item-arc-recount-petition = { $runner_up } asked the court to have the race in { $seat_area } run again.
@@ -1236,18 +1236,18 @@ arc-row-whispers = { $reporter_cast ->
         [yes] { $reporter } is asking people about { $accused }.
        *[no] Someone is asking people about { $accused }.
     } Nothing has been printed.
-arc-row-story = The paper has run a story on { $accused } over { $fact }. The party's branch will meet on it.
+arc-row-story = The paper has run a story on { $accused } over { $fact }. The local party will meet on it.
 arc-row-sides = { $challenger } has a letter asking { $accused } to go. { $against } of { $group_n } in the group are against them; it carries with { $needed }.
-arc-row-meeting = The branch votes on whether { $accused } keeps the party's backing. { $against } of { $group_n } are against them; it carries with { $needed }.
+arc-row-meeting = The local party votes on whether { $accused } keeps the party's backing. { $against } of { $group_n } are against them; it carries with { $needed }.
 arc-row-went = { $accused } has gone, and the party has named someone in their place.
-arc-row-stayed = The branch kept { $accused }. { $challenger } let the letter drop.
-arc-row-charged = Prosecutors charged { $accused } over { $fact }. The branch never voted.
-arc-row-quiet = { $accused } stood down before anything was printed.
+arc-row-stayed = The local party kept { $accused }. { $challenger } let the letter drop.
+arc-row-charged = Prosecutors charged { $accused } over { $fact }. The local party never voted.
+arc-row-quiet = { $accused } stepped down before anything was printed.
 
 headline-arc-row-story = { $accused } faces questions over { $fact }
 headline-arc-row-letter = { $against } party colleagues want { $accused } to go
-headline-arc-row-went = { $accused } goes after the branch turns
-headline-arc-row-stayed = Party branch backs { $accused }
+headline-arc-row-went = { $accused } goes after the local party turns
+headline-arc-row-stayed = Local party backs { $accused }
 headline-arc-row-charged = { $accused } charged over { $fact }
 
 heard-row-asking = "That reporter was in again, asking who { $accused } has lunch with. I said I only see who pays."
@@ -1259,7 +1259,7 @@ talk-arc-row-working-no = "I ask about everybody. This week it's { $accused }. N
 
 talk-arc-row-warn = Warn { $accused }
 talk-arc-row-warn-say = "Someone from the paper is asking about you. I thought you should hear it from me."
-talk-arc-row-warn-reply = "Then they've rung the wrong people. Who told you? No. Don't tell me. Thank you."
+talk-arc-row-warn-reply = "Then they've called the wrong people. Who told you? No. Don't tell me. Thank you."
 
 talk-arc-row-sign = Sign { $challenger }'s letter
 talk-arc-row-sign-say = "Give me the letter. I'll sign it."
@@ -1268,36 +1268,36 @@ talk-arc-row-sign-reply = "I'd hoped you would. Your name goes near the top, whe
 talk-arc-row-lobby = Ask { $colleague } to sign the letter
 talk-arc-row-lobby-say = "{ $challenger } has a letter. It would carry more with your name on it."
 talk-arc-row-lobby-yes = "I'd have signed on Monday if anyone had asked. Give it here."
-talk-arc-row-lobby-no = "Not on a newspaper's say-so. Bring me something that isn't a cutting."
+talk-arc-row-lobby-no = "Not on a newspaper's say-so. Bring me something that isn't a clipping."
 
 talk-arc-row-wait = Ask { $colleague } to wait for the meeting
-talk-arc-row-wait-say = "Don't sign anything yet. Let the branch hear { $accused } out first."
+talk-arc-row-wait-say = "Don't sign anything yet. Let the local party hear { $accused } out first."
 talk-arc-row-wait-yes = "Till the meeting, then. Not a day after it."
 talk-arc-row-wait-no = "I've waited. So have the people who voted for me, and they read the paper."
 
-skip-item-arc-row-quiet = { $accused } stood down, before anything was printed.
+skip-item-arc-row-quiet = { $accused } stepped down, before anything was printed.
 skip-item-arc-row-letter = { $challenger } began collecting names on a letter asking { $accused } to go.
-skip-item-arc-row-resign = { $accused } resigned after losing the branch.
+skip-item-arc-row-resign = { $accused } resigned after losing the local party.
 
-legacy-arc-row-went = Was in the branch the week { $accused } went.
+legacy-arc-row-went = Was in the local party the week { $accused } went.
 
 ask-row-hold = Nothing before the meeting
-ask-row-hold-detail = { $asker } ({ $asker_role }) is trying to keep the branch in one piece until it meets. They want your word that you will brief nobody about { $accused } before then.
-ask-row-hold-need = Say nothing to the press about { $accused } until the branch meets
-ask-row-hold-kept = You said nothing before the meeting. { $asker } told the branch so from the chair.
+ask-row-hold-detail = { $asker } ({ $asker_role }) is trying to keep the local party in one piece until it meets. They want your word that you will brief nobody about { $accused } before then.
+ask-row-hold-need = Say nothing to the press about { $accused } until the local party meets
+ask-row-hold-kept = You said nothing before the meeting. { $asker } told the local party so from the chair.
 ask-row-hold-broken = You gave { $asker } your word and then went to the press about { $accused }. { $asker } read your name out.
 
 dilemma-row-line = a line for the paper
-dilemma-row-line-situation = The paper has run a story on { $accused } ({ $accused_role }). The reporter wants a line from you by six. Anyone in the party who speaks now will be quoted ahead of the branch's meeting.
+dilemma-row-line-situation = The paper has run a story on { $accused } ({ $accused_role }). The reporter wants a line from you by six. Anyone in the party who speaks now will be quoted ahead of the local party's meeting.
 dilemma-row-line-stand-by = Stand by { $accused } in print
 dilemma-row-line-stand-by-after = You stood by { $accused } in print. { $accused } thanked you. { $challenger } did not.
-dilemma-row-line-go = Say { $accused } should consider their position
-dilemma-row-line-go-after = You said { $accused } should consider their position. { $challenger } rang to say well done.
+dilemma-row-line-go = Say { $accused } should step down
+dilemma-row-line-go-after = You said { $accused } should step down. { $challenger } called to say well done.
 dilemma-row-line-lapse = Say nothing: the paper will print that you were asked
 dilemma-row-line-lapse-after = The paper printed that you were asked and said nothing.
 
-dilemma-row-vote = the vote at the branch
-dilemma-row-vote-situation = The branch votes tonight on whether { $accused } keeps the party's backing. { $challenger } has a letter asking them to go. Your vote is counted with the rest, and read out.
+dilemma-row-vote = the local party's vote
+dilemma-row-vote-situation = The local party votes tonight on whether { $accused } keeps the party's backing. { $challenger } has a letter asking them to go. Your vote is counted with the rest, and read out.
 dilemma-row-vote-against = Vote to withdraw the party's backing
 dilemma-row-vote-against-after = You voted to withdraw the party's backing. { $accused } watched you put your hand up.
 dilemma-row-vote-for = Vote to keep { $accused }
@@ -1309,7 +1309,7 @@ dilemma-row-vote-lapse-after = You abstained. Nobody on either side thanked you 
 ## after a storm, a fire or an earthquake. `$hazard` is the strike's kind
 ## (`storm`, `wildfire`, `earthquake`, `drought`; any other reads as "the
 ## damage"); `$away` how many are sleeping elsewhere; `$repaired` the share
-## of damaged homes mended, in per cent. `$official` (whoever draws up the
+## of damaged homes mended, in percent. `$official` (whoever draws up the
 ## budget) is optional (`$official_cast`).
 arc-recovery = the clear-up in { $hood }
 arc-recovery-clear-up = { $hood } is clearing up after { $hazard ->
@@ -1363,7 +1363,7 @@ headline-arc-recovery-hollowed = Families leave { $hood } as repairs stall
 
 arc-recovery-rebuilding = The crews are working through { $hood }, street by street. Some families are home; others are still waiting for a date.
 
-heard-recovery-skips = "Three skips on our street and the sheeting's still on next door's roof. Somebody said a crew would be sent. Which week?"
+heard-recovery-skips = "Three dumpsters on our street and the sheeting's still on next door's roof. Somebody said a crew would be sent. Which week?"
 
 visit-arc-recovery-hall = Help at the hall for an afternoon
 outcome-arc-recovery-hall = You spent an afternoon at { $hall } sorting donations with { $helper }. People from { $hood } saw who turned up.
@@ -1423,7 +1423,7 @@ headline-arc-layoffs-answered = Help for laid-off workers voted through in { $pl
 headline-arc-layoffs-retrained = Retraining for laid-off workers in { $place } budget
 headline-arc-layoffs-lean = Lean years in { $hood } as lost jobs stay lost
 
-heard-layoffs-queue = "Twelve years on the line and a letter on a Friday. The job club says there's warehouse work two towns over, nights. My lad's got school."
+heard-layoffs-queue = "Twelve years on the line and a letter on a Friday. The job club says there's warehouse work two towns over, nights. My boy's got school."
 
 visit-arc-layoffs-club = Spend a morning at the job club
 outcome-arc-layoffs-club = You spent a morning at { $club } with those laid off from { $hood }. { $steward } read you the list of names, and people saw you listen.
@@ -1456,7 +1456,7 @@ dilemma-layoffs-answer-wait-after = You said the orders would come back in time.
 ## `$hood`; `$official` (whoever draws up the budget) is optional
 ## (`$official_cast`); `$above` is the tier above.
 arc-drought = the dry year in { $place }
-arc-drought-dry = The fields round { $place } are bare and the wells are low. { $grower } says the harvest will be short, and the trades in { $hood } that live on it are already counting.
+arc-drought-dry = The fields around { $place } are bare and the wells are low. { $grower } says the harvest will be short, and the trades in { $hood } that live on it are already counting.
 arc-drought-meeting = { $hood } is meeting at { $hall } to hear what will be done before the year's money runs out. { $official_cast ->
         [yes] { $official }, who draws up the budget, has not said.
        *[no] Nobody in charge has said.
@@ -1464,17 +1464,17 @@ arc-drought-meeting = { $hood } is meeting at { $hall } to hear what will be don
 arc-drought-harvest = The months go by to the next harvest in { $place }. { $grower } is still waiting to hear whether anything is coming from { $above }.
 arc-drought-carried = { $place } carried its farms through the dry year. { $grower } says there will be seed in the ground next spring.
 arc-drought-relieved = Something came from { $above } for the dry year in { $place }: late, and less than was asked for.
-arc-drought-weathered = The hardship fund already in law saw the farms round { $place } through the dry year. Nobody was seen to do anything more.
-arc-drought-hard-year = The dry year in { $place } ended with nothing done. Some of the farms round { $hood } will not be sown next spring.
+arc-drought-weathered = The hardship fund already in law saw the farms around { $place } through the dry year. Nobody was seen to do anything more.
+arc-drought-hard-year = The dry year in { $place } ended with nothing done. Some of the farms around { $hood } will not be sown next spring.
 
 headline-arc-drought-dry = Bare fields and low wells as drought hits { $place }
 headline-arc-drought-carried = { $place } helps its farms through the dry year
 headline-arc-drought-hard-year = A hard year in { $hood } after the drought
 
-heard-drought-wells = "Third week the tanker's come round instead of the tap. The beet's not worth lifting. Who buys seed on what this year paid?"
+heard-drought-wells = "Third week the tanker's come around instead of the faucet. The beet's not worth lifting. Who buys seed on what this year paid?"
 
 visit-arc-drought-fields = Walk the dry fields
-outcome-arc-drought-fields = You walked the fields round { $hood } with { $grower }. The ground cracked under your shoes, and people saw who came out.
+outcome-arc-drought-fields = You walked the fields around { $hood } with { $grower }. The ground cracked under your shoes, and people saw who came out.
 visit-arc-drought-session = Face the meeting at the hall
 outcome-arc-drought-session = You stood in front of { $hood } at { $hall } and took their questions about the dry year. Nobody left early.
 
@@ -1491,7 +1491,7 @@ legacy-arc-drought-relieved = Pressed { $above } for help when the drought hit {
 scene-drought-hall-grower = "Half the district lives off what the fields give, and this year they gave nothing. They want to know what the town will do, and they want to hear it from you."
 
 dilemma-drought-answer = the dry year in { $hood }
-dilemma-drought-answer-situation = The drought has left the fields round { $town } bare. { $grower } ({ $grower_role }) has { $hood } at the hall, and they want to know what will carry them to the next harvest.
+dilemma-drought-answer-situation = The drought has left the fields around { $town } bare. { $grower } ({ $grower_role }) has { $hood } at the hall, and they want to know what will carry them to the next harvest.
 dilemma-drought-answer-line = Put a hardship line for the farms in next year's budget
 dilemma-drought-answer-line-after = You put a line for the farms to the room. { $grower } will tell the district tonight; the money has to be found.
 dilemma-drought-answer-above = Spend a day pressing the tier above for drought help
@@ -1520,7 +1520,7 @@ headline-arc-rents-relieved = Relief carries { $hood } tenants through the winte
 headline-arc-rents-tided = Budget line tides { $hood } tenants over
 headline-arc-rents-priced-out = Families priced out of { $hood }
 
-heard-rents-stairs = "Another notice on the stairs. Forty more a month from March. They say the new flats are coming. Coming when?"
+heard-rents-stairs = "Another notice on the stairs. Forty more a month from March. They say the new apartments are coming. Coming when?"
 
 visit-arc-rents-walk = Knock on doors in the district
 outcome-arc-rents-walk = You went up and down the stairs in { $hood } with { $tenant } and read the notices. People saw who came.
@@ -1529,14 +1529,14 @@ outcome-arc-rents-session = You stood in front of the tenants of { $hood } at { 
 
 talk-arc-rents-need = Ask what would help the tenants
 talk-arc-rents-need-say = "What would help the people on your stairs most?"
-talk-arc-rents-need-yes = "Something towards the rent until the new homes are built, and a word to the landlords that someone is watching. Most of them can stay if it is only for a year."
+talk-arc-rents-need-yes = "Something toward the rent until the new homes are built, and a word to the landlords that someone is watching. Most of them can stay if it is only for a year."
 talk-arc-rents-need-no = "Come and read the notices first. Then ask me."
 
 skip-item-arc-rents-letters = The tenants of { $hood } wrote to the paper: nobody with a say over the rents has been up their stairs.
 
 legacy-arc-rents-tided = Put a line in the budget to tide the tenants of { $hood } over in a housing squeeze.
 
-scene-rents-hall-tenant = "Every flat on my stair has had a notice. The law says homes are coming, and the rent is due on Friday. They want to hear from you what happens between."
+scene-rents-hall-tenant = "Every apartment in my building has had a notice. The law says homes are coming, and the rent is due on Friday. They want to hear from you what happens between."
 
 dilemma-rents-answer = the rents in { $hood }
 dilemma-rents-answer-situation = { $tenant } ({ $tenant_role }) has the tenants of { $hood } at the hall. What they pay goes up every quarter while the homes the law promised are built, and they want to know what will be done until then.
@@ -1570,7 +1570,7 @@ arc-rival-scheme-held = { $ally_cast ->
 arc-rival-scheme-outflanked = { $rival }'s move stood, and you did nothing about it.
 talk-arc-rival-scheme-ask = Ask { $ally } what { $rival } is up to
 talk-arc-rival-scheme-ask-say = "Is { $rival } working on something? You sit near them."
-talk-arc-rival-scheme-ask-yes = "They are. They're going round the members, one at a time. I'll tell you who."
+talk-arc-rival-scheme-ask-yes = "They are. They're going around the members, one at a time. I'll tell you who."
 talk-arc-rival-scheme-ask-no = "Something, maybe. I don't know what."
 talk-arc-rival-scheme-confront = Tell { $rival } you know what they are doing
 talk-arc-rival-scheme-confront-say = "I know who you've been talking to, and what about. So does everyone else, soon."
@@ -1581,14 +1581,14 @@ talk-arc-rival-scheme-hold-yes = "You have me. They can ask all they like."
 talk-arc-rival-scheme-hold-no = "I'll vote how I see it. Not how you or they want."
 
 ## The broker's scheme (arc.broker_scheme, E4): the power broker gathers
-## favours and leans on the town. `$broker`; `$ally` (optional,
+## favors and leans on the town. `$broker`; `$ally` (optional,
 ## `$ally_cast`), a member of the player's party; `$reporter` (optional,
 ## `$reporter_cast`).
 arc-broker-scheme = what { $broker } is up to
 arc-broker-scheme-dealing = { $broker } is dealing quietly, as always.
-arc-broker-scheme-favours = Members have been going to { $broker } to make deals, and now they owe favours.
+arc-broker-scheme-favours = Members have been going to { $broker } to make deals, and now they owe favors.
 arc-broker-scheme-pressure = { $broker } is leaning on people: money behind a candidate, or a story put about.
-arc-broker-scheme-move-favours = Members will go to { $broker } to make deals, and come away owing favours.
+arc-broker-scheme-move-favours = Members will go to { $broker } to make deals, and come away owing favors.
 arc-broker-scheme-move-pressure = { $broker } will lean on people: money behind a candidate, or a story put about.
 arc-broker-scheme-dropped = Whatever { $broker } was arranging came to nothing.
 arc-broker-scheme-kept = { $ally_cast ->

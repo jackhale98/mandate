@@ -1,4 +1,4 @@
-## Upkeep made visible (DEC-114): faults at spots on a neighbourhood's
+## Upkeep made visible (DEC-114): faults at spots on a neighborhood's
 ## streets, the repair queue, and casework on a fault.
 
 ## The fault kinds (`faults.jsonc` `text`): a name to use mid-sentence, and
@@ -16,10 +16,10 @@ fault-swing-what = A swing on the green in { $hood } is broken and the play area
 
 ## Events (the overview, "Why?").
 event-fault-opened = In { $hood }, { $fault } needs repair.
-event-fault-expedited = You had { $fault } in { $hood } moved up the repair queue.
+event-fault-expedited = You had { $fault } in { $hood } moved up the repair list.
 event-fault-repairing = Work began on { $fault } in { $hood }, paid from the town's budget for it.
 event-fault-repairing-ahead = Work began on { $fault } in { $hood }, ahead of { $other } in { $other_hood }.
-event-fault-delayed = In { $hood }, the repair of { $fault } was put back: the money went to { $other } in { $other_hood }, moved up the queue.
+event-fault-delayed = In { $hood }, the repair of { $fault } was put back: the money went to { $other } in { $other_hood }, moved up the list.
 event-fault-fixed = In { $hood }, { $fault } was repaired.
 
 ## The ask a resident brings about a fault (asks.jsonc `ask.fault`).
@@ -29,12 +29,12 @@ ask-fault-detail = { $history ->
         [broken] { $asker } ({ $asker_role }) has not forgotten the last time.{ " " }
        *[none] { "" }
     }{ $asker } stops you: { $fault_what } It has been like that since { $fault_month }, and nobody has come.
-ask-fault-need = Get { $fault } in { $fault_hood } repaired (the services desk can move it up the repair queue)
-ask-fault-kept = Repaired: { $fault } in { $fault_hood }. { $asker } noticed, and so did the neighbours.
+ask-fault-need = Get { $fault } in { $fault_hood } repaired (the services desk can move it up the repair list)
+ask-fault-kept = Repaired: { $fault } in { $fault_hood }. { $asker } noticed, and so did the neighbors.
 ask-fault-broken = Still broken: { $fault } in { $fault_hood }. { $asker } has stopped expecting you to help.
 ask-void-fixed = It was repaired before you answered.
 ask-void-fault-gone = What you were asked about is no longer on those streets.
-outcome-casework-queued = At the services desk you had { $fault } in { $fault_hood } moved up the repair queue for { $name }.
+outcome-casework-queued = At the services desk you had { $fault } in { $fault_hood } moved up the repair list for { $name }.
 
 ## The fault view (Today's ask, the street's panel).
 ui-faults-here = On these streets
@@ -44,7 +44,7 @@ ui-fault-status-open = Waiting for repair
 ui-fault-status-repairing = Being repaired
 ui-fault-status-fixed = Repaired
 ui-fault-since = since { $date }
-ui-fault-moved-up = Moved up the repair queue
+ui-fault-moved-up = Moved up the repair list
 ui-fault-ahead = Fixed ahead of { $other } in { $other_hood }
 ui-fault-put-back = Put back for { $other } in { $other_hood }
-ui-fault-next = Next in the repair queue
+ui-fault-next = Next on the repair list

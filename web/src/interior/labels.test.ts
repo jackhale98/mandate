@@ -18,7 +18,7 @@ const hotspots = retargetHotspots(room, room.hotspots);
 const NAMES: Record<string, string> = { chairs_desk: "The chair's desk", canvass_map: "The canvass map", accounts: "The accounts" };
 // Every third has something for the player (the "!"); the rest show the plain dot.
 const MARKER = (i: number) => (i % 3 === 0 ? "news" : "talk");
-const ROLES = ["Park keeper", "Vicar", "Software engineer", "Head teacher", "Dean", "Plant manager", "Zeno Larkby", "Vicar", "Nurse", "Bus driver", "Shopkeeper", "Retired teacher"];
+const ROLES = ["Park keeper", "Pastor", "Software engineer", "Principal", "Dean", "Plant manager", "Zeno Larkby", "Pastor", "Nurse", "Bus driver", "Store owner", "Retired teacher"];
 // A tag's size in CSS px: the marker, the gap, the name at about 6.5 px a letter, the padding.
 const tagSize = (text: string) => ({ w: Math.round(24 + text.length * 6.5), h: 18 });
 const WIDTH = 390;

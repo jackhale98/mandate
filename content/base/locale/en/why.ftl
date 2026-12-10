@@ -30,10 +30,10 @@ why-player-talk = You talked to someone.
 why-player-respond_ask = You answered what someone asked of you.
 why-player-promise = You made a promise.
 why-player-lobby = You lobbied someone.
-why-player-trade_favor = You traded a favour.
+why-player-trade_favor = You traded a favor.
 why-player-town_hall = You held a town hall.
 why-player-press = You talked to the press.
-why-player-canvass = You canvassed a neighbourhood.
+why-player-canvass = You canvassed a neighborhood.
 why-player-fundraise = You raised money.
 why-player-rest = You rested.
 why-player-advertise = You bought advertising.
@@ -52,7 +52,7 @@ why-actor-unnamed = Someone's own choice. You have not heard who.
 why-process-calendar = The calendar: time moved on.
 why-process-markets = The economy's monthly round of demand, jobs and wages.
 why-process-central_bank = The central bank's rule for setting interest rates.
-why-process-budget = The budget year coming round.
+why-process-budget = The budget year coming around.
 why-process-lawmaking = The rules for making law: debate, votes, signing and expiry.
 why-process-agenda = The agenda: proposals come up, and drop off, as conditions call for them.
 why-process-elections = The election calendar: campaigns, polls and election day.
@@ -76,17 +76,17 @@ why-pressure-world_demand = What weighed most on the sector: weak world demand.
 why-pressure-commodity_prices = What weighed most on the sector: low commodity prices.
 why-pressure-depletion = What weighed most on the sector: the resource it lives on is running down.
 why-pressure-competitiveness = What weighed most on the sector: the country's industry has lost ground to its competitors.
-why-pressure-labour_costs = What weighed most on the sector: high local labour costs.
+why-pressure-labour_costs = What weighed most on the sector: high local labor costs.
 why-pressure-track = One of your pressure tracks had reached danger.
 # An industry's demand (DEC-110): the weakest term when a plant goes on short
 # time, gets its notice or closes; the last two are what opens a works.
 why-pressure-external_demand = What weighed most on the industry: orders from abroad for what it makes had fallen.
 why-pressure-home_demand = What weighed most on the industry: people at home were buying less of what it makes.
-why-pressure-input_costs = What weighed most on the industry: its materials and fuel had grown dear.
+why-pressure-input_costs = What weighed most on the industry: its materials and fuel had grown expensive.
 why-pressure-supply = What weighed most on the industry: less was coming in from the industries nearby that it runs on.
 why-pressure-water = What weighed most on the industry: the region was short of water.
-why-pressure-slack_labour = People in the town were out of work, and idle hands draw a new works.
-why-pressure-boom = Demand for what the works makes had run high for two years.
+why-pressure-slack_labour = People in the town were out of work, and idle hands draw a new plant.
+why-pressure-boom = Demand for what the plant makes had run high for two years.
 # A matter raised by the town's own worry (the zoning fight, by housing): the
 # concern named when the view carries it.
 why-pressure-worry = It was what people in the town worried about most.

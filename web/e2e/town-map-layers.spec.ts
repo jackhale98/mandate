@@ -120,14 +120,14 @@ test("the town map's layers: districts, people and worries, a member's card, and
   // A member's portrait (not the player's own, which offers no way to oneself), from the keyboard: their card,
   // with the way to them.
   const member = page.locator("[data-testid=town-map-person][data-member=true]:not([data-you=true])").first();
-  await expect(member).toHaveAttribute("aria-label", /.+, Councillor/);
+  await expect(member).toHaveAttribute("aria-label", /.+, Councilor/);
   await member.focus();
   await page.keyboard.press("Enter");
   const card = page.getByTestId("town-map-person-card");
   await expect(card).toBeVisible();
   const name = (await card.getByRole("heading").innerText()).trim();
   expect(name.length).toBeGreaterThan(1);
-  await expect(card).toContainText("Councillor · Ward");
+  await expect(card).toContainText("Councilor · Ward");
   await expect(card.getByTestId("town-map-person-go")).toBeVisible();
   await expectNoRawKeys(page, "a member's card");
   // Their full card: the map closes for the sheet.
@@ -179,7 +179,7 @@ test("the town map's layers: districts, people and worries, a member's card, and
   const param = page.getByTestId("town-map-param");
   await expect(param.locator("option").first()).toHaveText("Top worry");
   expect(await param.locator("option").count()).toBeGreaterThan(2);
-  await expect(page.getByTestId("town-map-readout")).toHaveText("Tap a neighbourhood to read it.");
+  await expect(page.getByTestId("town-map-readout")).toHaveText("Tap a neighborhood to read it.");
   await page.locator("[data-testid=town-map-hood][data-shown=\"1\"]").first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("town-map-readout-value")).toBeVisible();
