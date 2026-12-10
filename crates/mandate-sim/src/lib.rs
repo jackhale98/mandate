@@ -34,6 +34,7 @@ pub mod policy;
 pub mod politics;
 pub mod population;
 pub mod proxy;
+pub mod recap;
 pub mod scheduler;
 pub mod skip;
 pub mod spine;

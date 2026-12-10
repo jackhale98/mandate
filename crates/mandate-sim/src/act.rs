@@ -54,6 +54,11 @@ pub struct ActState {
     /// (save v44; not written while empty).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub hands: Vec<u32>,
+    /// The last nights' recaps, oldest first, at most
+    /// [`crate::recap::KEPT`] (M6 "While you were away"; save v60, not
+    /// written while empty).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub recaps: Vec<crate::recap::Recap>,
 }
 
 impl ActState {

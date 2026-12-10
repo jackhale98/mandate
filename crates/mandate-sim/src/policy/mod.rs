@@ -80,6 +80,87 @@ pub struct VoteRecord {
     pub passed: bool,
     /// Signature stages record a veto as `passed = false` before any override.
     pub veto: bool,
+    /// How it went by party (the night's recap, M6 "While you were away"):
+    /// one tally per party among the members, independents last (`party`
+    /// none), in party id order. Kept only for a vote at a jurisdiction in
+    /// the player's focus or on a bill of theirs (save v60; absent
+    /// elsewhere and before).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub blocs: Vec<BlocTally>,
+    /// The members who voted against their party's line (a party that
+    /// whipped the bill, not a free vote), in seat order, with how they
+    /// voted (`true`: yes). Kept as `blocs` is.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub crossed: Vec<(u32, bool)>,
+    /// How the player voted, when they sat in the body (kept as `blocs`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub player: Option<bool>,
+}
+
+/// One party's votes in a tally (`VoteRecord::blocs`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BlocTally {
+    /// The party's id; none for members of no party.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub party: Option<u32>,
+    /// The party's line on it: 1 yes, −1 no, 0 a free vote.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub line: i8,
+    pub yes: u32,
+    pub no: u32,
+}
+
+fn is_zero(x: &i8) -> bool {
+    *x == 0
+}
+
+/// A vote's tally member by member, in seat order: (member, voted yes,
+/// their party's pull on the bill, the lean units of `LeanParts::party`).
+type Ballots = Vec<(PoliticianId, bool, f64)>;
+
+/// The party tallies, the members who crossed their party's line and the
+/// player's vote (`VoteRecord::blocs`, `crossed`, `player`).
+fn breakdown(
+    pol: &PoliticsState,
+    ballots: &Ballots,
+    player: Option<PoliticianId>,
+) -> (Vec<BlocTally>, Vec<(u32, bool)>, Option<bool>) {
+    let mut blocs: Vec<BlocTally> = Vec::new();
+    let mut crossed = Vec::new();
+    let mut mine = None;
+    for (id, yes, pull) in ballots {
+        let party = pol.get(*id).and_then(|p| p.party).map(|p| p.0);
+        let at = match blocs.iter().position(|b| b.party == party) {
+            Some(i) => i,
+            None => {
+                blocs.push(BlocTally {
+                    party,
+                    line: 0,
+                    yes: 0,
+                    no: 0,
+                });
+                blocs.len() - 1
+            }
+        };
+        // A party's members share its line (`party_line::npc_pull`).
+        if blocs[at].line == 0 && pull.abs() > 1e-9 {
+            blocs[at].line = if *pull > 0.0 { 1 } else { -1 };
+        }
+        if *yes {
+            blocs[at].yes += 1;
+        } else {
+            blocs[at].no += 1;
+        }
+        if pull.abs() > 1e-9 && (*pull > 0.0) != *yes {
+            crossed.push((id.0, *yes));
+        }
+        if Some(*id) == player {
+            mine = Some(*yes);
+        }
+    }
+    // Parties by id, independents last.
+    blocs.sort_by_key(|b| (b.party.is_none(), b.party));
+    (blocs, crossed, mine)
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -1377,36 +1458,53 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         // the same pure function the whip count reads; the members' leans
         // are `body_parts`, which the whip count's equal.
         let gains = district::gains(r, st, &inst);
-        let leans_of = |body: Option<&str>| -> Vec<(PoliticianId, f64)> {
+        let leans_of = |body: Option<&str>| -> Vec<(PoliticianId, f64, f64)> {
             body.map(|b| body_parts(r, st, &inst, b))
                 .unwrap_or_default()
                 .into_iter()
-                .map(|(id, x)| (id, x.lean))
+                .map(|(id, x)| (id, x.lean, x.party))
                 .collect()
         };
-        let tally = |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64)]| -> u32 {
+        // Each member's vote, drawn in seat order (one draw each, as ever).
+        let tally = |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64, f64)]| -> Ballots {
             leans
                 .iter()
-                .filter(|(_, l)| rng.chance(yes_probability(k, *l)))
-                .count() as u32
+                .map(|(id, l, pull)| (*id, rng.chance(yes_probability(k, *l)), *pull))
+                .collect()
         };
+        // The recap's breakdown, kept where the player is looking (or on
+        // their bill) so the state stays small.
+        let player = r.player.map(|p| p.politician);
+        let watched = r
+            .player
+            .is_some_and(|p| p.focus().contains(&at) || inst.sponsor == Some(p.politician));
+        let record_of = |ballots: &Ballots, ok: bool, veto: bool| -> VoteRecord {
+            let yes = ballots.iter().filter(|b| b.1).count() as u32;
+            let (blocs, crossed, mine) = if watched {
+                breakdown(pol, ballots, player)
+            } else {
+                (Vec::new(), Vec::new(), None)
+            };
+            VoteRecord {
+                stage: inst.stage,
+                date: r.date,
+                yes,
+                no: ballots.len() as u32 - yes,
+                passed: ok,
+                veto,
+                blocs,
+                crossed,
+                player: mine,
+            }
+        };
+        let count = |b: &Ballots| b.iter().filter(|x| x.1).count() as u32;
         let (passed, record) = match stage {
             StageDef::Vote { body, rule } => {
                 let leans = leans_of(Some(body));
                 let total = leans.len() as u32;
-                let yes = tally(rng, &leans);
-                let ok = passes(*rule, yes, total);
-                (
-                    ok,
-                    VoteRecord {
-                        stage: inst.stage,
-                        date: r.date,
-                        yes,
-                        no: total - yes,
-                        passed: ok,
-                        veto: false,
-                    },
-                )
+                let ballots = tally(rng, &leans);
+                let ok = passes(*rule, count(&ballots), total);
+                (ok, record_of(&ballots, ok, false))
             }
             StageDef::Sign {
                 office,
@@ -1426,46 +1524,28 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                     holder,
                     gains.as_ref(),
                 );
+                // A signature is one person's: no blocs.
+                let signed = |yes: bool| VoteRecord {
+                    stage: inst.stage,
+                    date: r.date,
+                    yes: yes as u32,
+                    no: (!yes) as u32,
+                    passed: yes,
+                    veto: !yes,
+                    blocs: Vec::new(),
+                    crossed: Vec::new(),
+                    player: None,
+                };
                 if rng.chance(sign_probability(k, lean)) {
-                    (
-                        true,
-                        VoteRecord {
-                            stage: inst.stage,
-                            date: r.date,
-                            yes: 1,
-                            no: 0,
-                            passed: true,
-                            veto: false,
-                        },
-                    )
+                    (true, signed(true))
                 } else if let Some(rule) = override_rule {
                     let leans = leans_of(override_body.as_deref().or(first_body));
                     let total = leans.len() as u32;
-                    let yes = tally(rng, &leans);
-                    let ok = passes(*rule, yes, total);
-                    (
-                        ok,
-                        VoteRecord {
-                            stage: inst.stage,
-                            date: r.date,
-                            yes,
-                            no: total - yes,
-                            passed: ok,
-                            veto: true,
-                        },
-                    )
+                    let ballots = tally(rng, &leans);
+                    let ok = passes(*rule, count(&ballots), total);
+                    (ok, record_of(&ballots, ok, true))
                 } else {
-                    (
-                        false,
-                        VoteRecord {
-                            stage: inst.stage,
-                            date: r.date,
-                            yes: 0,
-                            no: 1,
-                            passed: false,
-                            veto: true,
-                        },
-                    )
+                    (false, signed(false))
                 }
             }
         };

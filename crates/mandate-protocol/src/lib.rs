@@ -29,6 +29,7 @@ pub mod places;
 pub mod pocket;
 pub mod post;
 pub mod proposals;
+pub mod recap;
 pub mod scars;
 pub mod talk;
 pub mod town;
@@ -61,6 +62,7 @@ pub use places::*;
 pub use pocket::*;
 pub use post::*;
 pub use proposals::*;
+pub use recap::*;
 pub use scars::*;
 use serde::{Deserialize, Serialize};
 pub use talk::*;
@@ -488,6 +490,13 @@ pub enum QueryDto {
     TermReview,
     /// The last skip's summary (the interrupt or homecoming summary).
     SkipSummary,
+    /// The night's recap (M6 "While you were away"): the latest night's
+    /// (`turn` none), or the night that ended `turn` while it is kept.
+    Recap {
+        #[ts(optional)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        turn: Option<u32>,
+    },
     /// The act's Legacy record, with its epilogue once the act is over.
     Legacy,
     /// Asks and promises (DEC-097 §2): open, recent, promises, counts.
@@ -651,6 +660,8 @@ pub enum ResponseBody {
     TermReview(TermReviewView),
     /// `None` before any skip.
     SkipSummary(Option<SkipSummaryView>),
+    /// `None` before the first night (or for a night no longer kept).
+    Recap(Option<RecapView>),
     /// `None` before play began.
     Legacy(Option<LegacyView>),
     /// `None` before play began.

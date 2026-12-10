@@ -160,7 +160,7 @@ fn a_summary_keeps_its_disasters_and_closures() {
         },
         Cause::Exogenous(Shock::WorldEconomy),
     );
-    mandate_sim::skip::observe(&mut run, &st);
+    mandate_sim::skip::observe(&mut run, &st, &content);
     assert_eq!(run.events, vec![flood.0, closure.0]);
     // Saved with the summary, and named by its line.
     let summary =

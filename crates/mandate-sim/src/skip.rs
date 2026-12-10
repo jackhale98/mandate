@@ -130,6 +130,16 @@ pub struct Snapshot {
     pub executive: Option<PoliticianId>,
     /// Laws in force at home.
     pub laws: u32,
+    /// The player's approval across their focus (−1..1, residents
+    /// weighted), their record of work (0..1, DEC-076) and the focus's
+    /// strongest worry as residents feel it (a concern id): the night's
+    /// recap reads their change (save v60; absent before).
+    #[serde(default)]
+    pub approval: f32,
+    #[serde(default)]
+    pub record: f32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub worry: Option<String>,
 }
 
 /// Something that happened during a skip.
@@ -251,6 +261,28 @@ pub enum SummaryItem {
         family: String,
         opened: bool,
     },
+    /// The player's rival changed (`EventKind::RivalChanged`): character
+    /// ids, and the rule that names them.
+    RivalChanged {
+        rival: u32,
+        was: Option<u32>,
+        why: String,
+    },
+    /// A storyline in the player's focus moved (DEC-109): `raised`, a
+    /// `stage` it entered (never a hidden one) or the exit it `ended` at.
+    Arc {
+        run: u32,
+        template: String,
+        stage: String,
+        step: String,
+    },
+    /// A closure notice was served on a plant in the player's focus
+    /// (`EventKind::PlantThreatened`).
+    PlantNotice {
+        plant: u32,
+        jobs: u32,
+        closes_on: SimDate,
+    },
 }
 mandate_core::internally_tagged!(SummaryItem, "type");
 
@@ -262,6 +294,9 @@ impl SummaryItem {
             SummaryItem::Election { .. }
                 | SummaryItem::Disaster { .. }
                 | SummaryItem::PlantClosure { .. }
+                | SummaryItem::RivalChanged { .. }
+                | SummaryItem::PlantNotice { .. }
+                | SummaryItem::Arc { .. }
         )
     }
 }
@@ -491,7 +526,67 @@ pub fn snapshot(state: &crate::State, content: &ContentBundle) -> Snapshot {
         unemployment,
         executive,
         laws,
+        approval: pl.map_or(0.0, |p| focus_approval(state, &p.focus())),
+        record: pl
+            .and_then(|p| state.politics.get(p.politician))
+            .map_or(0.0, |p| p.record),
+        worry: pl
+            .and_then(|p| p.focus().first().copied())
+            .and_then(|j| top_worry(state, content, j)),
     }
+}
+
+/// The player's approval across jurisdictions (−1..1), weighted by
+/// residents (each neighbourhood once).
+fn focus_approval(state: &crate::State, focus: &[crate::world::Jurisdiction]) -> f32 {
+    let mut hoods: Vec<usize> = focus.iter().flat_map(|j| j.hoods(&state.world)).collect();
+    hoods.stable_sort();
+    hoods.dedup();
+    let (mut acc, mut w) = (0.0f64, 0.0f64);
+    for h in hoods {
+        for c in state.population.hoods.get(h).map_or(&[][..], |x| &x.cohorts[..]) {
+            acc += c.player_approval as f64 * c.count as f64;
+            w += c.count as f64;
+        }
+    }
+    if w > 0.0 { (acc / w) as f32 } else { 0.0 }
+}
+
+/// A jurisdiction's strongest worry as its residents feel it (the one
+/// ranking, `concerns::ranked`): its concern id.
+fn top_worry(
+    state: &crate::State,
+    content: &ContentBundle,
+    at: crate::world::Jurisdiction,
+) -> Option<String> {
+    let ranking = crate::concerns::ranked(
+        &state.population,
+        content,
+        &state.world,
+        crate::concerns::Scope::Jurisdiction(at),
+        mandate_content::condition::Worry::Felt,
+    );
+    crate::concerns::top(&ranking, 1)
+        .next()
+        .and_then(|(i, _)| content.concerns.get(i))
+        .map(|c| c.id.clone())
+}
+
+/// Whether a town is in the player's focus, itself or within a region or
+/// nation of it (tier-generic, DEC-098).
+pub fn town_in_focus(
+    state: &crate::State,
+    focus: &[crate::world::Jurisdiction],
+    m: u32,
+) -> bool {
+    let mut j = Some(crate::world::Jurisdiction::town(crate::world::MunicipalityId(m)));
+    while let Some(x) = j {
+        if focus.contains(&x) {
+            return true;
+        }
+        j = x.parent(&state.world);
+    }
+    false
 }
 
 fn weight_key(w: crate::narrative::Weight) -> WeightKey {
@@ -878,13 +973,37 @@ pub fn check_interrupts(
     fired
 }
 
+/// A run that reads one turn's end (the night's recap, `crate::recap`):
+/// what a skip's summary would say of it. Its target and date are unused.
+pub fn night(state: &crate::State, content: &ContentBundle) -> SkipRun {
+    SkipRun {
+        target: SkipTargetKind::NextSession,
+        until: state.calendar.date,
+        start: snapshot(state, content),
+        turns: 0,
+        seen: Vec::new(),
+        cursor: state.events.next_id().0,
+        items: Vec::new(),
+        crises: Some(home_crises(state)),
+        events: Vec::new(),
+    }
+}
+
 /// Read the turn's events into the summary.
-pub fn observe(run: &mut SkipRun, state: &crate::State) {
+pub fn observe(run: &mut SkipRun, state: &crate::State, content: &ContentBundle) {
     let Some(pl) = state.player.as_ref() else {
         return;
     };
     let me = pl.politician;
     let home = pl.home().0;
+    let focus = pl.focus();
+    // A stage the player may know of (a hidden one is not theirs to know).
+    let shown = |template: &str, stage: &str| {
+        content
+            .arc(template)
+            .and_then(|d| d.stage(stage))
+            .is_some_and(|s| !s.hidden)
+    };
     let cursor = run.cursor;
     let mut last = cursor;
     let mine = |policy: u32| {
@@ -1041,6 +1160,52 @@ pub fn observe(run: &mut SkipRun, state: &crate::State) {
                     opened: false,
                 })
             }
+            K::RivalChanged { rival, was, why, .. } => Some(SummaryItem::RivalChanged {
+                rival: *rival,
+                was: *was,
+                why: why.clone(),
+            }),
+            K::ArcRaised { arc, template, at } if focus.contains(at) => Some(SummaryItem::Arc {
+                run: *arc,
+                template: template.clone(),
+                stage: String::new(),
+                step: "raised".into(),
+            }),
+            K::ArcStage {
+                arc,
+                template,
+                stage,
+                at,
+                ..
+            } if focus.contains(at) && shown(template, stage) => Some(SummaryItem::Arc {
+                run: *arc,
+                template: template.clone(),
+                stage: stage.clone(),
+                step: "stage".into(),
+            }),
+            K::ArcEnded {
+                arc,
+                template,
+                exit,
+                at,
+                ..
+            } if focus.contains(at) => Some(SummaryItem::Arc {
+                run: *arc,
+                template: template.clone(),
+                stage: exit.clone(),
+                step: "ended".into(),
+            }),
+            K::PlantThreatened {
+                municipality,
+                plant,
+                jobs,
+                closes_on,
+                ..
+            } if town_in_focus(state, &focus, *municipality) => Some(SummaryItem::PlantNotice {
+                plant: *plant,
+                jobs: *jobs,
+                closes_on: *closes_on,
+            }),
             _ => None,
         };
         if let Some(i) = item {
