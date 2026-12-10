@@ -14,6 +14,7 @@ const SCREENS = process.env.HUB_V2_SCREENS ?? "";
 interface Probe {
   ready: boolean;
   layout: number;
+  town: { neighborhoods: { spots: { location: { location: { type: string } } }[] }[] } | null;
   map: {
     version: number;
     width: number;
@@ -51,7 +52,7 @@ async function open(page: Page, query: string) {
 
 const probe = (page: Page) => page.evaluate(() => {
   const h = (window as unknown as { __hub: Probe }).__hub;
-  return { layout: h.layout, version: h.map?.version, w: h.map?.width, h: h.map?.height, districts: h.plan?.districts.length ?? 0, places: h.map?.buildings.filter((b) => b.place !== null).length ?? 0, routes: h.text?.routes.length ?? 0, timings: h.timings };
+  return { layout: h.layout, version: h.map?.version, w: h.map?.width, h: h.map?.height, districts: h.plan?.districts.length ?? 0, places: h.map?.buildings.filter((b) => b.place !== null).length ?? 0, routes: h.text?.routes.length ?? 0, listed: h.town?.neighborhoods.flatMap((n) => n.spots).filter((x) => x.location.location.type === "place").length ?? 0, timings: h.timings };
 });
 
 test.describe("hub town prototype, layout v2", () => {
@@ -69,8 +70,11 @@ test.describe("hub town prototype, layout v2", () => {
       expect(p.districts).toBeGreaterThan(2);
       expect(p.places).toBeGreaterThan(8);
       expect(p.routes).toBe(p.places);
-      // Every place is in the list (the keyboard and screen-reader route, DEC-051).
-      await expect(page.locator("#place-list button[data-testid^='go-place-']")).toHaveCount(p.places);
+      // Every place the player knows is in the list (the keyboard and screen-reader route, DEC-051).
+      // The plan also stands the hidden places not found yet (G2), drawn plain and left out of the list.
+      expect(p.listed).toBeGreaterThan(8);
+      expect(p.listed).toBeLessThanOrEqual(p.places);
+      await expect(page.locator("#place-list button[data-testid^='go-place-']")).toHaveCount(p.listed);
       expect(errors).toEqual([]);
     });
   }
