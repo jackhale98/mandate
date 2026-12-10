@@ -1,6 +1,6 @@
 {
   "act_skip_spans_two_turns": {
-    "seed": 22,
+    "seed": 23,
     "needs": "the first NextSession skip, one turn in, spans at least two turns"
   },
   "ask_town_hall_and_another_offered": {
@@ -20,7 +20,7 @@
     "needs": "a non-player councillor, and a regular whose own place is one in the town, there at the start"
   },
   "crisis_arc_ends_early": {
-    "seed": 13,
+    "seed": 16,
     "needs": "a small idle world (the whole base pack) where, within 12 turns, an arc that tells one of the town's crises (`CrisisDef::arcs`) ends at home while the crisis is live, so its ending names the crisis, and a run of it is live at the end of some earlier turn"
   },
   "decision_waits_early": {
@@ -56,7 +56,7 @@
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
   },
   "favour_called_on_a_bill_taken_up": {
-    "seed": 38,
+    "seed": 39,
     "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "fiscal_arc_early": {
@@ -80,7 +80,7 @@
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
   },
   "homes_law_mark_at_home_early": {
-    "seed": 97,
+    "seed": 116,
     "needs": "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)"
   },
   "introduction_ask_offered_early": {
@@ -176,7 +176,7 @@
     "needs": "the player's town has a works (a factory, mill, mine or port), a clinic, a school and a business association (small world)"
   },
   "town_worry_readings_differ": {
-    "seed": 73,
+    "seed": 76,
     "needs": "a small world, three turns in, where the player's town's strongest worry by level is not the one most felt"
   },
   "union_hall_shows_the_works_yard": {
@@ -188,7 +188,7 @@
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
   },
   "works_opened_at_home_early": {
-    "seed": 132,
+    "seed": 181,
     "needs": "a small idle world where, within 40 turns, a works opens on a new plot in the player's town (`PlantOpened`, not reopened), the town's places view lists its place, and the town's paper prints its opening within 3 turns more"
   },
   "works_site_at_home_early": {
