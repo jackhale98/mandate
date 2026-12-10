@@ -21,6 +21,7 @@ import { seedFor } from "./seeds";
 interface Opening {
   town: number;
   town_name: string;
+  stands?: boolean;
   template: string;
 }
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -69,7 +70,7 @@ test("title → Begin a career → the presses → the papers → choose the sec
     await expect(p.getByTestId("paper-name")).not.toBeEmpty();
     await expect(p.getByTestId("draft-pitch")).not.toBeEmpty();
     await expect(p.getByTestId("draft-standfirst")).not.toBeEmpty();
-    await expect(p.getByTestId("draft-seat")).toContainText("Your seat:");
+    await expect(p.getByTestId("draft-seat")).toContainText(o.stands ? "Running for:" : "Your seat:");
     await expect(p.getByTestId("paper-cast").locator("li").first()).toBeAttached();
   }
   await expect(draft).not.toContainText("⟦");

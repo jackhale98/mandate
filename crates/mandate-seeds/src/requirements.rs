@@ -226,6 +226,11 @@ pub const ALL: &[Requirement] = &[
         holds: draft_offers_the_challenger,
     },
     Requirement {
+        name: "draft_challenger_outright",
+        needs: "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them",
+        holds: draft_challenger_outright,
+    },
+    Requirement {
         name: "layoffs_recovered_or_retrained",
         needs: "a small world holding the lost jobs alone (arc.layoffs), whose own jobs crisis raises it: a passive player ends it `recovered`, an engaged one (every lever, the best line shown) `retrained`",
         holds: layoffs_recovered_or_retrained,
@@ -630,6 +635,14 @@ fn draft_offers_the_challenger(seed: u64) -> bool {
     let e = small(seed);
     audition::audition(e.state(), &content(), Params::for_state(e.state()))
         .is_ok_and(|d| d.challenger_offered())
+}
+
+fn draft_challenger_outright(seed: u64) -> bool {
+    use mandate_sim::arcs::audition::{self, Params};
+    let e = small(seed);
+    audition::audition(e.state(), &content(), Params::for_state(e.state())).is_ok_and(|d| {
+        d.offered().count() == 3 && d.challenger().is_some() && !d.challenger_offered()
+    })
 }
 
 fn fiscal_arc_early(seed: u64) -> bool {

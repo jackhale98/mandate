@@ -27,6 +27,10 @@
     "seed": 779,
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
+  "draft_challenger_outright": {
+    "seed": 2,
+    "needs": "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them"
+  },
   "draft_offers_the_challenger": {
     "seed": 4,
     "needs": "a small world whose opening draft (no recent openings) offers the challenger's start (no seat, running for one) as one of its front pages"

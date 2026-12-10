@@ -55,7 +55,7 @@ test("a dilemma is opened from the pocket, answered, and explained", async ({
   );
   await expect(sheet.getByTestId("decision-situation")).not.toBeEmpty();
   await expect(sheet.getByTestId("decision-deadline")).toContainText(
-    "Decide by",
+    /Decide (by|this turn)/,
   );
   // Every option states what it costs before the player commits.
   const options = sheet.getByTestId("decision-options");

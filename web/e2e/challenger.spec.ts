@@ -1,7 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { endTurnSettled } from "./midrun";
 import { openPocket } from "./pocket";
 import { seedFor } from "./seeds";
@@ -16,13 +13,6 @@ import { seedFor } from "./seeds";
 // election night with the player's own result. Phone screenshots go to
 // CHALLENGER_SHOTS when it is set (the progress note's pictures).
 
-interface Opening {
-  town: number;
-  town_name: string;
-  stands: boolean;
-}
-const here = path.dirname(fileURLToPath(import.meta.url));
-const fixture = JSON.parse(readFileSync(path.resolve(here, "../src/components/fixtures/draft/draft_3.json"), "utf8")) as { openings: Opening[]; challenger: Opening | null };
 
 function shot(info: { outputPath: (name: string) => string }, name: string) {
   return process.env.CHALLENGER_SHOTS ? `${process.env.CHALLENGER_SHOTS}/${name}` : info.outputPath(name);
@@ -45,19 +35,18 @@ test("no paper is the race: it is chosen outright under them, turn 1 is the camp
   test.setTimeout(420_000);
   const phone = info.project.name === "phone";
   if (phone) await page.setViewportSize({ width: 390, height: 844 });
-  const c = fixture.challenger;
-  if (!c) throw new Error("the fixture's world has no race to stand in");
-  expect(fixture.openings.some((o) => o.stands)).toBe(false);
-  const papers = await draftWorld(page, "3");
+  const papers = await draftWorld(page, seedFor("draft_challenger_outright"));
   for (const s of await papers.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.stands))) expect(s).toBe("0");
 
   // Under the papers: the race's headline, where and when, and one button.
   const box = page.getByTestId("draft-challenger");
   await expect(box).toBeVisible();
   await expect(box).toContainText("Or begin with no seat");
-  await expect(box.getByTestId("draft-challenger-pitch")).toContainText(c.town_name);
   await expect(box).not.toContainText("⟦");
-  const run = box.getByRole("button", { name: `Run in ${c.town_name}` });
+  const run = box.getByRole("button", { name: /^Run in / });
+  const c = { town_name: ((await run.textContent()) ?? "").replace(/^Run in /, "").trim() };
+  expect(c.town_name.length).toBeGreaterThan(0);
+  await expect(box.getByTestId("draft-challenger-pitch")).toContainText(c.town_name);
   const b = (await run.boundingBox()) ?? { height: 0, width: 0 };
   expect(b.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
@@ -106,7 +95,8 @@ test("a world whose draft offers the race prints it as a paper that says what th
   if (phone) {
     // On the phone the papers are a carousel: turn to the race's.
     if (i > 0) await page.getByTestId("paper-dots").getByRole("button").nth(i).click();
-    await expect.poll(async () => Math.round((await paper.boundingBox())?.x ?? -1)).toBeLessThan(40);
+    // Turned to: the race's paper is wholly in view (the last one rests against the right edge).
+    await expect.poll(async () => { const b = await paper.boundingBox(); return !!b && b.x >= 0 && b.x + b.width <= 391; }).toBe(true);
     await expect(paper.getByTestId("paper-photo")).toHaveAttribute("data-drawn", "1", { timeout: 60_000 });
     await page.screenshot({ path: shot(info, "challenger-paper.png") });
   }
