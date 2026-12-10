@@ -369,6 +369,7 @@ pub const EVENT_KINDS: &[(&str, Detail)] = &[
         ]),
     ),
     ("fiscal", Detail::Open),
+    ("rival_changed", Detail::None),
 ];
 
 /// The detail rule of an event kind (`None`: no such kind).
