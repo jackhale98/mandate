@@ -85,7 +85,7 @@
         }
       },
       "stage": "dealing",
-      "topic": "choice.arc.6.dealing.ask",
+      "topic": "choice.arc.5.dealing.ask",
       "verb": null
     }
   ],
@@ -104,7 +104,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1430,
+        "id": 1429,
         "level": "heard",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -138,7 +138,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1429,
+        "id": 1428,
         "level": "unknown",
         "name": "Imre Rasku",
         "role_key": "occupation-journalist",
@@ -153,7 +153,7 @@
   "ended": null,
   "headline": null,
   "history": [],
-  "id": 6,
+  "id": 5,
   "lead": null,
   "level": "known",
   "next": {
@@ -201,7 +201,7 @@
     }
   },
   "stage": {
-    "event": 3811,
+    "event": 3782,
     "id": "dealing",
     "since": {
       "day": 1,

@@ -356,13 +356,11 @@ fn knows_ward(state: &State, target: PoliticianId) -> bool {
         })
 }
 
-/// The broker of the bill's jurisdiction and their pull on it, when the
-/// player knows who they are.
-fn known_pull(
-    state: &State,
-    content: &ContentBundle,
-    policy: u32,
-) -> Option<crate::characters::town::BrokerPull> {
+/// The holder the player believes runs the bill's jurisdiction and their
+/// pull on it, when the player knows who that is (`known` or better) and
+/// the belief names someone with pull (the leading holder or the rival
+/// camp; FALLIBLE_ANSWERS §5).
+fn known_pull(state: &State, content: &ContentBundle, policy: u32) -> Option<(CharacterId, f64)> {
     let inst = state.policy.instances.get(policy as usize)?;
     let t = crate::policy::resolve(content, &state.policy, inst)?;
     let pull = broker_pull(
@@ -374,8 +372,16 @@ fn known_pull(
         inst,
     )?;
     let m = town::leading_town(&state.world, &state.population, inst.at())?;
-    (knowledge::knows(state, &knowledge::Subject::Broker { town: m }) >= Level::Known)
-        .then_some(pull)
+    let s = knowledge::Subject::Broker { town: m };
+    if knowledge::knows(state, &s) < Level::Known {
+        return None;
+    }
+    let b = knowledge::believed(state, &s)?.0.person()?;
+    if b == pull.broker {
+        Some((b, pull.pull))
+    } else {
+        pull.rival.filter(|r| r.0 == b)
+    }
 }
 
 /// Whether the target brings others: an ally of the actor, or the whip of
@@ -505,13 +511,10 @@ pub fn pitch(
             } else {
                 return None;
             };
-            if pull.broker == tc || pull.pull * side <= 0.0 {
+            if pull.0 == tc || pull.1 * side <= 0.0 {
                 return None;
             }
-            p.odds = odds(
-                args.broker * compliance(&state.politics, tc, pull.broker),
-                false,
-            );
+            p.odds = odds(args.broker * compliance(&state.politics, tc, pull.0), false);
         }
         Argument::CallIn => {
             if !me.is_player || characters::favours_owed(&state.politics, tc, ac) == 0 {
@@ -688,7 +691,7 @@ fn args(
     if p.argument == Argument::Broker
         && let Some(b) = known_pull(state, content, p.policy)
     {
-        a.push(("broker".into(), name(state, b.broker)));
+        a.push(("broker".into(), name(state, b.0)));
     }
     if p.argument == Argument::Rally {
         a.push(("members".into(), p.others.len().to_string()));

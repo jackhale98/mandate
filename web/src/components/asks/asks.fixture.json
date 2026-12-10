@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 13,
+      "id": 14,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -14,13 +14,12 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "4",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Alba Wexler",
+        "player": "Mags Northby",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -29,7 +28,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1293,
+          "id": 1310,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -145,7 +144,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -158,13 +157,12 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "22",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Alba Wexler",
+        "player": "Mags Northby",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -173,7 +171,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1293,
+          "id": 1310,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -277,7 +275,7 @@
   ],
   "asks_recent": [
     {
-      "id": 11,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -290,13 +288,12 @@
         "asker_occupation": "party_chair",
         "asker_role_key": "occupation-party_chair",
         "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-fiscal_hole",
         "days": "17",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Alba Wexler",
+        "player": "Mags Northby",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -305,7 +302,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1293,
+          "id": 1310,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -397,65 +394,6 @@
   "menu": {
     "options": [
       {
-        "template": "promise.answer_crisis",
-        "answer": "policy.property_tax",
-        "concern": "concern.services",
-        "title_key": "promise-answer-crisis",
-        "detail_key": "promise-answer-crisis-detail",
-        "need_key": "promise-answer-crisis-need",
-        "args": {
-          "answer_key": "policy-property-tax",
-          "chamber_key": "talk-body-council",
-          "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
-          "history": "none",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "number": "5",
-          "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
-          "region": "Loroward",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Vellenbridge"
-        },
-        "due_key": "ui-promise-due-term",
-        "keep_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "+2",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "gain"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "+1"
-            },
-            "tone": "gain"
-          }
-        ],
-        "break_lines": [
-          {
-            "key": "effect-approval",
-            "args": {
-              "delta": "−3",
-              "who_key": "effect-who-ward"
-            },
-            "tone": "cost"
-          },
-          {
-            "key": "effect-standing",
-            "args": {
-              "delta": "−1"
-            },
-            "tone": "cost"
-          }
-        ]
-      },
-      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -465,14 +403,13 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "due_days": "180",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "number": "5",
           "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
+          "player": "Mags Northby",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -517,13 +454,12 @@
         "args": {
           "chamber_key": "talk-body-council",
           "constituency_key": "ask-constituency",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "number": "5",
           "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
+          "player": "Mags Northby",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -569,13 +505,12 @@
     "voters_args": {
       "chamber_key": "talk-body-council",
       "constituency_key": "ask-constituency",
-      "crisis_key": "ask-crisis-fiscal_hole",
       "history": "none",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "number": "5",
       "office_key": "talk-office-mayor",
-      "player": "Alba Wexler",
+      "player": "Mags Northby",
       "region": "Loroward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -585,7 +520,7 @@
   "asks": {
     "open": [
       {
-        "id": 13,
+        "id": 14,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -598,13 +533,12 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "4",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
+          "player": "Mags Northby",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -613,7 +547,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1293,
+            "id": 1310,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -729,7 +663,7 @@
         ]
       },
       {
-        "id": 12,
+        "id": 13,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -742,13 +676,12 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "22",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
+          "player": "Mags Northby",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -757,7 +690,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1293,
+            "id": 1310,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -861,7 +794,7 @@
     ],
     "recent": [
       {
-        "id": 11,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -874,13 +807,12 @@
           "asker_occupation": "party_chair",
           "asker_role_key": "occupation-party_chair",
           "chamber_key": "talk-body-council",
-          "crisis_key": "ask-crisis-fiscal_hole",
           "days": "17",
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Alba Wexler",
+          "player": "Mags Northby",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -889,7 +821,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1293,
+            "id": 1310,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -979,13 +911,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 11,
+      "offered": 12,
       "accepted": 0,
-      "declined": 10,
-      "lapsed": 10,
+      "declined": 11,
+      "lapsed": 11,
       "kept": 0,
       "broken": 0,
-      "void": 0,
+      "void": 1,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

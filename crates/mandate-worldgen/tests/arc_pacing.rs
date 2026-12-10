@@ -27,8 +27,10 @@ use mandate_testkit::{self as kit, pack, world};
 use std::sync::Arc;
 
 /// A small world whose draft offers the hall on the cuts list (and the
-/// developer, until audit fixes 4 and 7 moved its elections, 2026-12-02).
-const SEED: u64 = 2;
+/// developer, until audit fixes 4 and 7 moved its elections, 2026-12-02;
+/// seed 2 until power shapes, 2026-12-10, moved the worlds: seed 3 is the
+/// first whose draft offers it).
+const SEED: u64 = 3;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
 /// towns; 27 until arc reach, 2026-12-02, read the shortage in the tightest

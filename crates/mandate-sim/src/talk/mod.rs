@@ -588,6 +588,9 @@ struct Prepared {
     /// opens now: remembered as a line the speaker used.
     greeting: Option<SpokenLine>,
     teach: Vec<(Subject, Level)>,
+    /// What the lines claimed on subjects people can be wrong about
+    /// (FALLIBLE_ANSWERS §3): the subject, the value, first-hand.
+    claims: Vec<(Subject, knowledge::ClaimValue, bool)>,
     leads: Vec<Lead>,
     effects: Vec<TalkEffectDef>,
     small_talks: usize,
@@ -727,6 +730,7 @@ fn prepare(
     };
     let mut parts = Vec::new();
     let mut teach: Vec<(Subject, Level)> = Vec::new();
+    let mut claims = Vec::new();
     let mut leads = Vec::new();
     let mut effects = Vec::new();
     for c in &composed.parts {
@@ -736,6 +740,12 @@ fn prepare(
         // no name (nothing the player was not told is in an exchange).
         let withheld = mandate_content::conversation::withheld_args(c.line);
         args.retain(|k, _| !withheld.contains(k));
+        if let Some(cl) = &c.line.claim
+            && let Some(s) = ctx.subject(&cl.subject)
+            && let Some(claim) = line_claim(&ctx, &s, cl.says)
+        {
+            claims.push(claim);
+        }
         parts.push(SpokenLine {
             part: c.part,
             line: c.line.id.clone(),
@@ -784,6 +794,7 @@ fn prepare(
         parts,
         greeting,
         teach,
+        claims,
         leads,
         effects,
         small_talks,
@@ -791,6 +802,28 @@ fn prepare(
         miss,
         odds: odds(state, content, speaker, &topic.id, about, late_night),
     })
+}
+
+/// What a line claims on a fallible subject (FALLIBLE_ANSWERS §3): the
+/// speaker's belief (right or wrong), the visible power (the safe answer),
+/// or the speaker owning up (first-hand).
+fn line_claim(
+    ctx: &Ctx<'_>,
+    s: &Subject,
+    says: mandate_content::conversation::TeachClaim,
+) -> Option<(Subject, knowledge::ClaimValue, bool)> {
+    use mandate_content::conversation::TeachClaim as T;
+    let value = match (says, s) {
+        (T::SpeakerBelief, _) => knows::belief(ctx.st, ctx.content, ctx.speaker, s)?,
+        (T::VisiblePower, Subject::Broker { town }) => {
+            knows::visible_claim(ctx.st, ctx.content, *town)?
+        }
+        (T::Admitted, Subject::Broker { .. }) => knowledge::ClaimValue::Person {
+            person: ctx.speaker,
+        },
+        _ => return None,
+    };
+    Some((s.clone(), value, says == T::Admitted))
 }
 
 /// `$speaker`, `$player`, `$town`, `$here`, and `$about` / `$about_key`.
@@ -962,6 +995,21 @@ fn talk_to(
             person: speaker,
             topic: p.topic.clone(),
         };
+        // What they claimed is noted whatever it teaches (a safe answer
+        // naming the visible power is a claim too).
+        let circle = knowledge::circle_of(&state.politics, speaker);
+        for (subject, value, first_hand) in &p.claims {
+            pl.knowledge.claim(
+                subject.clone(),
+                value.clone(),
+                knowledge::ClaimSource {
+                    on: date,
+                    source: source.clone(),
+                    circle,
+                    first_hand: *first_hand,
+                },
+            );
+        }
         for (subject, level) in &p.teach {
             if !p.learn && *subject != (Subject::Person { person: speaker }) {
                 continue;

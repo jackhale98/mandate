@@ -430,6 +430,14 @@ talk-runs-coy = "People do say my name. People say all sorts."
 talk-runs-coy-2 = "Me? I just get asked a lot of questions. Like this one."
 talk-runs-broker-cool = "Ask the voters. I'm told that's how it works."
 
+# Fallible answers by shape (DEC-117): what the speaker believes, right or wrong.
+talk-runs-believed-nobody = "Honestly? Nobody. { $office } signs things, { $chamber } argues, and nothing anyone planned ever happens."
+talk-runs-believed-nobody-2 = "People keep looking for someone pulling the strings. I don't think there's anyone holding them."
+talk-runs-shape-camps = "Depends which side you ask. Ask my side and it's { $broker }. The other side would give you a different name."
+talk-runs-shape-family = "Look at the surnames on the committee lists. { $broker } is the one the rest of the family answers to."
+talk-runs-shape-paper = "Read the front page. Whatever this town argues about this week, { $broker } decided it last week."
+talk-runs-shape-open = "{ $broker }, and it's no secret. The votes are there and everyone knows it."
+
 ## About a subject.
 
 # Deflections, by role.
@@ -735,6 +743,13 @@ broker-say-expose = "Someone should write about how { $broker } really runs this
 broker-reply-expose = "Give me what you have. If it stands up, we'll run it."
 outcome-broker-expose = The story about { $broker } will run. The members are keeping their distance from them.
 outcome-broker-expose-misfired = The story about { $broker } fell apart, and it made you look bad.
+
+# Acting on a wrong belief (FALLIBLE_ANSWERS §5): the claim acted on was wrong.
+broker-reply-lobby-wrong = "Me? I wish I had that kind of pull. I can't help you with that."
+outcome-broker-lobby-wrong = { $broker } had no pull to use. Nobody moved, and the favor is spent: whoever runs things, it isn't them.
+outcome-broker-favour-wrong = { $broker } owes you one, but they can't deliver the town: whoever runs things, it isn't them.
+outcome-broker-oppose-wrong = You stood against { $broker }, who runs nothing. They are offended, and the members think you foolish.
+outcome-broker-expose-wrong = The story about { $broker } fell apart: they run nothing, and it made you look bad.
 
 # Lobbying is a conversation (M6 note 29). Each argument on a bill is a
 # choice: its label, the player's line, the member's answer (said before

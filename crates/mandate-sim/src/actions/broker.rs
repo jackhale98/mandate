@@ -29,8 +29,20 @@
 //! abstracted as scandal valence (`npc_valence_per_approval`); each opening
 //! an NPC takes is a `BrokerDealt` fact the log and the town paper carry.
 //! A stand against the broker costs them standing (DEC-096 §4).
+//! **The player acts on what they believe** (FALLIBLE_ANSWERS §5): the
+//! openings are offered with whom the player believes runs the town
+//! (`knowledge::believed`), and the label shows what it would do were that
+//! right. When it is wrong (the person holds none of the town's power;
+//! `town::is_holder`), the price is paid and nothing else follows: lobbying
+//! moves no member, a favour delivers no town, opposing them offends them
+//! and the members think the player foolish (`wrong_oppose_opinion`), and an
+//! exposé misfires for certain. The outcome says so, and the claim acted on
+//! is refuted (only that one). An exposé of a holder whose power is in the
+//! open (the shape's `exposable: false`) misfires too, refuting nothing.
+//! NPCs act on the truth.
+//!
 //! Tier-generic (DEC-098): a broker per jurisdiction of the player's focus,
-//! from live state (`characters::town::broker_of`). The player's command
+//! from live state (`characters::town::broker_of`) for NPCs. The player's command
 //! writes the sway and favours it settles, as lobbying does; approval and
 //! opinions go through effect requests with the player's act as their
 //! cause. Facts and Fluent keys only.
@@ -44,7 +56,7 @@ use crate::scheduler::{Effect, Request};
 use crate::spine::{Cause, PlayerAct};
 use crate::state::State;
 use crate::talk::hooks::{self, Choice, ChoiceCost, Done, Hook, Reply};
-use crate::world::{Area, Jurisdiction};
+use crate::world::{Area, Jurisdiction, MunicipalityId};
 use mandate_content::{Condition, ContentBundle};
 use mandate_core::Stream;
 use mandate_core::math::PortableFloat;
@@ -104,25 +116,38 @@ impl Opening {
     }
 }
 
+/// Whom the player believes runs a jurisdiction's leading town, when they
+/// know (`known` or better) and believe it is someone (FALLIBLE_ANSWERS §5).
+pub fn believed_broker(state: &State, at: Jurisdiction) -> Option<(MunicipalityId, CharacterId)> {
+    let m = town::leading_town(&state.world, &state.population, at)?;
+    let s = Subject::Broker { town: m };
+    if knowledge::knows(state, &s) < Level::Known {
+        return None;
+    }
+    let b = knowledge::believed(state, &s)?.0.person()?;
+    Some((m, b))
+}
+
+/// Whether someone holds any of the power in a jurisdiction's leading town
+/// (`town::is_holder`): acting on anyone else as its broker is acting on a
+/// wrong belief.
+pub fn holds_power(state: &State, at: Jurisdiction, who: CharacterId) -> bool {
+    town::leading_town(&state.world, &state.population, at)
+        .and_then(|m| state.politics.characters.towns.get(m.index()))
+        .is_some_and(|t| town::is_holder(t, who))
+}
+
 /// The brokers the player knows (`known` or better), one per jurisdiction
-/// of their focus whose leading town's broker they have found.
+/// of their focus whose leading town's broker they believe they have found
+/// (whom they believe, right or wrong).
 pub fn known_brokers(state: &State) -> Vec<(Jurisdiction, CharacterId)> {
     let Some(pl) = state.player.as_ref() else {
         return Vec::new();
     };
-    let mut out = Vec::new();
-    for at in pl.focus() {
-        let Some(m) = town::leading_town(&state.world, &state.population, at) else {
-            continue;
-        };
-        if knowledge::knows(state, &Subject::Broker { town: m }) < Level::Known {
-            continue;
-        }
-        if let Some(b) = broker_of(&state.politics, &state.world, &state.population, at) {
-            out.push((at, b));
-        }
-    }
-    out
+    pl.focus()
+        .into_iter()
+        .filter_map(|at| believed_broker(state, at).map(|(_, b)| (at, b)))
+        .collect()
 }
 
 /// What an opening will do: the label shows it, and the choice applies it.
@@ -151,6 +176,13 @@ pub struct Preview {
     pub standing: f64,
     /// Where it happens.
     pub at: Option<Jurisdiction>,
+    /// The player acts on a wrong belief: the person holds none of the
+    /// town's power (FALLIBLE_ANSWERS §5). Never shown; it decides what the
+    /// choice does.
+    pub wrong: bool,
+    /// An exposé of power held in the open (the shape's `exposable: false`):
+    /// there is no story, so it misfires.
+    pub unexposable: bool,
 }
 
 fn me(state: &State) -> Option<CharacterId> {
@@ -231,7 +263,20 @@ pub fn preview_by(
         gaffe_approval: 0.0,
         standing: 0.0,
         at: Some(at),
+        wrong: false,
+        unexposable: false,
     };
+    let player = characters::player_character(state) == Some(me);
+    // Whom the actor takes for the broker of `at`: the player's belief, an
+    // NPC's the truth.
+    let seen = |at: Jurisdiction| {
+        if player {
+            believed_broker(state, at).map(|x| x.1)
+        } else {
+            broker_of(&state.politics, &state.world, &state.population, at)
+        }
+    };
+    let mut where_ = at;
     let liking = |m: PoliticianId| {
         state
             .politics
@@ -242,12 +287,10 @@ pub fn preview_by(
     match opening {
         Opening::Lobby { policy } => {
             let inst = state.policy.instances.get(policy as usize)?;
-            if inst.status != PolicyStatus::UnderConsideration
-                || broker_of(&state.politics, &state.world, &state.population, inst.at())
-                    != Some(broker)
-            {
+            if inst.status != PolicyStatus::UnderConsideration || seen(inst.at()) != Some(broker) {
                 return None;
             }
+            where_ = inst.at();
             let t = crate::policy::resolve(content, &state.policy, inst)?;
             let t = t.template();
             // Not a bill that cuts against their stake.
@@ -374,8 +417,13 @@ pub fn preview_by(
             if !resent.is_empty() {
                 p.approval.push((k.expose_resent_approval, resent));
             }
+            p.unexposable = town::leading_town(&state.world, &state.population, at)
+                .and_then(|m| state.politics.characters.towns.get(m.index()))
+                .and_then(|t| town::shape_def(content, t))
+                .is_some_and(|d| !d.exposable);
         }
     }
+    p.wrong = player && !holds_power(state, where_, broker);
     Some(p)
 }
 
@@ -555,10 +603,16 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
     };
     let mut reqs: Vec<Request> = Vec::new();
     let push = |reqs: &mut Vec<Request>, effect: Effect| reqs.push(Request { effect, cause });
+    // Acting on a wrong belief (FALLIBLE_ANSWERS §5): the price is paid,
+    // the person is offended by a stand, and nothing else follows.
+    let wrong = p.wrong;
+    let misfired = misfired || (o == Opening::Expose && (wrong || p.unexposable));
     match o {
         Opening::Lobby { policy } => {
-            for (id, amount) in &p.sway {
-                *state.politics.sway.entry((id.0, policy)).or_default() += *amount as f32;
+            if !wrong {
+                for (id, amount) in &p.sway {
+                    *state.politics.sway.entry((id.0, policy)).or_default() += *amount as f32;
+                }
             }
             let subject = Some(characters::Subject::Policy { id: policy });
             if p.owe {
@@ -600,6 +654,11 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
         if o == Opening::Expose && misfired && !to_broker {
             continue;
         }
+        // The members' liking of the broker moves nothing when the person
+        // is no broker: they think the player foolish instead (below).
+        if wrong && !to_broker {
+            continue;
+        }
         let memory = match (o, to_broker) {
             (Opening::Favour, true) => Some(MemoryKind::StoodWithMe),
             (Opening::Oppose | Opening::Expose, true) => Some(MemoryKind::StoodAgainstMe),
@@ -616,7 +675,31 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
             },
         );
     }
-    if p.standing != 0.0 && !misfired {
+    if wrong && o == Opening::Oppose {
+        let k = content.talk.fallible.wrong_oppose_opinion;
+        if k != 0.0
+            && let Some(at) = p.at
+        {
+            for m in members(state, content, at) {
+                let Some(x) = state.politics.get(m) else {
+                    continue;
+                };
+                if x.is_player || x.character == p.broker || x.character == me {
+                    continue;
+                }
+                push(
+                    &mut reqs,
+                    Effect::Opinion {
+                        holder: x.character,
+                        toward: me,
+                        delta: k,
+                        memory: None,
+                    },
+                );
+            }
+        }
+    }
+    if p.standing != 0.0 && !misfired && !wrong {
         push(
             &mut reqs,
             Effect::BrokerStanding {
@@ -628,6 +711,8 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
     // Approval: by class for the player; an NPC's, abstracted.
     let approval: Vec<(f64, Vec<u8>)> = if o == Opening::Expose && misfired {
         vec![(p.gaffe_approval, Vec::new())]
+    } else if wrong {
+        Vec::new()
     } else {
         p.approval.clone()
     };
@@ -662,6 +747,23 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
         (None, None) => {}
     }
     crate::asks::effects::apply_now(state, content, reqs);
+    // The outcome shows the player's claim was wrong: it is refuted (only
+    // the one acted on), and the truth is not revealed.
+    if wrong
+        && npc.is_none()
+        && let Some(m) =
+            p.at.and_then(|at| town::leading_town(&state.world, &state.population, at))
+    {
+        knowledge::refute(
+            state,
+            &Subject::Broker { town: m },
+            &knowledge::ClaimValue::Person { person: p.broker },
+            knowledge::Source::Action {
+                action: format!("broker.{}", o.word()),
+                place: None,
+            },
+        );
+    }
     if let Some(id) = npc {
         let municipality =
             p.at.and_then(|a| a.municipality())
@@ -722,8 +824,17 @@ fn chosen(
             reply_key: None,
         };
     }
-    let misfired = o == Opening::Expose && p.risk.is_some_and(|r| expose_misfires(state, b, r));
-    apply(state, content, o, &p, misfired);
+    let rolled = o == Opening::Expose && p.risk.is_some_and(|r| expose_misfires(state, b, r));
+    apply(state, content, o, &p, rolled);
+    if p.wrong {
+        return Done {
+            outcome_key: format!("outcome-broker-{w}-wrong"),
+            args,
+            reply_key: matches!(o, Opening::Lobby { .. })
+                .then(|| "broker-reply-lobby-wrong".into()),
+        };
+    }
+    let misfired = rolled || (o == Opening::Expose && p.unexposable);
     Done {
         outcome_key: if misfired {
             "outcome-broker-expose-misfired".into()

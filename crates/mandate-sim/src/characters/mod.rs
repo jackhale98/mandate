@@ -1647,6 +1647,17 @@ pub fn refresh_towns(state: &mut crate::State, content: &ContentBundle) {
     state.politics.characters.crisis_keys = content.crisis_keys().cloned().collect();
 }
 
+/// Draw every town's power shape afresh as play begins (DEC-117): once the
+/// towns have their people and their press, so every shape can fit (what
+/// history drew is forgotten). Called once by worldgen for a new game,
+/// after the press is founded and before the player's knowledge is seeded.
+pub fn draw_shapes(state: &mut crate::State, content: &ContentBundle) {
+    for t in &mut state.politics.characters.towns {
+        t.shape = None;
+    }
+    refresh_towns(state, content);
+}
+
 /// The rival of the player's town, recomputed now (the player's plans
 /// changed): a new rival is a fact for the log, caused by the filing.
 pub fn refresh_rival(state: &mut crate::State, content: &ContentBundle) {

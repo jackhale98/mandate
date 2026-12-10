@@ -1,114 +1,29 @@
 {
   "openings": [
     {
-      "town": 28,
-      "town_name": "Wexaford",
-      "town_class": "rural",
-      "template": "arc.strike",
-      "title_key": "arc-strike",
-      "args": {
-        "clock_day": "30",
-        "clock_month_key": "month-1",
-        "day": "2",
-        "founded": "1921",
-        "hall": "Greenrow",
-        "hood": "North Cross",
-        "industry_key": "industry-mining",
-        "jobs": "525",
-        "manager": "Lio Quint",
-        "month_key": "month-1",
-        "official": "Dal Quint",
-        "official_cast": "yes",
-        "place": "Wexaford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-ore",
-        "stem": "Excelsior",
-        "steward": "Sofi Tamsinby",
-        "town": "Wexaford",
-        "union_share": "52",
-        "weeks": "0",
-        "works": "North Cross",
-        "works_key": "works-ore_mine",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 28,
-          "name": "Wexaford",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 3,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-strike",
-      "standfirst_key": "pitch-strike-standfirst",
-      "paper": {
-        "id": 27,
-        "name_key": "outlet-regional_paper",
-        "place": "Valaia",
-        "kind": "region",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "steward",
-          "id": 1745,
-          "name": "Sofi Tamsinby",
-          "role_key": "occupation-shop_steward"
-        },
-        {
-          "role": "manager",
-          "id": 1532,
-          "name": "Lio Quint",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "official",
-          "id": 695,
-          "name": "Dal Quint",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.strike",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "rural"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 443
-      },
-      "picture_caption_key": "pitch-strike-picture"
-    },
-    {
-      "town": 24,
-      "town_name": "Quarroport",
+      "town": 18,
+      "town_name": "Gariwick",
       "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "template": "arc.team",
+      "title_key": "arc-team",
       "args": {
-        "clock_day": "11",
+        "backers": "2",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
+        "crowd": "1820",
+        "crowd_share": "3",
         "day": "2",
-        "developer": "Kerstin Stoneer",
-        "hall": "Quarroport",
-        "hood": "Quarroport",
-        "member": "Oona Hartwell",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Nadia Grayley",
         "member_cast": "yes",
+        "members": "4",
         "month_key": "month-1",
-        "neighbour": "Tariq Quint",
-        "organiser": "Saul Iron",
-        "place": "Quarroport",
-        "town": "Quarroport",
+        "other": "Garton",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -119,60 +34,141 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 24,
-          "name": "Quarroport",
+          "id": 18,
+          "name": "Gariwick",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 24,
+        "id": 18,
         "name_key": "outlet-local_paper",
-        "place": "The Quarroport Courier",
+        "place": "The Gariwick Ledger",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
-          "role": "developer",
-          "id": 1488,
-          "name": "Kerstin Stoneer",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1486,
-          "name": "Saul Iron",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "neighbour",
-          "id": 1484,
-          "name": "Tariq Quint",
+          "role": "fan",
+          "id": 1414,
+          "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
+          "role": "chair",
+          "id": 1420,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
           "role": "member",
-          "id": 849,
-          "name": "Oona Hartwell",
+          "id": 653,
+          "name": "Nadia Grayley",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.team",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
-        "kind": "hood",
-        "id": 188
+        "kind": "place",
+        "id": 293
       },
-      "picture_caption_key": "pitch-zoning-picture"
+      "picture_caption_key": "pitch-team-picture"
+    },
+    {
+      "town": 5,
+      "town_name": "Rosiridge",
+      "town_class": "city",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
+      "args": {
+        "backers": "7",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "0",
+        "day": "1",
+        "debt": "0",
+        "hood": "Westend",
+        "laws": "3",
+        "member": "Ursel Yates",
+        "member_cast": "yes",
+        "members": "8",
+        "month_key": "month-1",
+        "place": "Rosiridge",
+        "proposer": "Liv Quarryer",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Dov Harrowson",
+        "site": "Westend",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Rosiridge",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 5,
+          "name": "Rosiridge",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
+      "paper": {
+        "id": 5,
+        "name_key": "outlet-local_paper",
+        "place": "The Rosiridge Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "regular",
+          "id": 1270,
+          "name": "Dov Harrowson",
+          "role_key": "occupation-teacher"
+        },
+        {
+          "role": "member",
+          "id": 573,
+          "name": "Ursel Yates",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 1085,
+          "name": "Liv Quarryer",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.institution",
+        "matter": "sector.manufacturing",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 94
+      },
+      "picture_caption_key": "pitch-institution-picture"
     },
     {
       "town": 6,
@@ -190,7 +186,7 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4232",
+        "jobs": "4248",
         "manager": "Juno Fenn",
         "month_key": "month-10",
         "place": "Elderford",
@@ -232,7 +228,7 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1610,
+          "id": 1609,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
@@ -244,7 +240,7 @@
         },
         {
           "role": "steward",
-          "id": 1612,
+          "id": 1611,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }

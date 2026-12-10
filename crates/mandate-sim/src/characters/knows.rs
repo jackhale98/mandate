@@ -21,11 +21,12 @@
 //! content; who counts is read from the constitution's posts, never by name.
 
 use super::CharacterId;
-use crate::player::knowledge::{Level, Subject};
+use crate::player::knowledge::{self, ClaimValue, GossipFact, Level, Subject};
 use crate::state::State;
 use crate::world::MunicipalityId;
 use mandate_content::ContentBundle;
 use mandate_content::conversation::{KnownSubject, KnowsWho};
+use mandate_core::math::PortableFloat;
 
 /// A speaker's role for topics and fallback lines: their occupation id, or
 /// their post's role word from the constitution (a body's `member_key`, an
@@ -357,7 +358,8 @@ fn is_who(
             driver.is_some_and(|d| o.stake.drivers.contains(&d))
                 || crisis.is_some_and(|k| o.stake.crises.iter().any(|x| x == k))
         }
-        KnowsWho::Broker => tc.and_then(|t| t.broker) == Some(speaker),
+        // Any holder of the town's power (DEC-117: both camps, the family).
+        KnowsWho::Broker => tc.is_some_and(|t| super::town::is_holder(t, speaker)),
         KnowsWho::Politician => c.politician.is_some(),
         // Sponsors arrive with policy families (F-series): nobody yet.
         KnowsWho::Sponsor => false,
@@ -528,6 +530,419 @@ pub fn tells(
     cap: Level,
 ) -> Level {
     speaker_knows(state, content, speaker, s).min(cap)
+}
+
+// --- What a speaker believes (FALLIBLE_ANSWERS §3) ---------------------------------
+
+/// Keyed-RNG tag of a speaker's accuracy draw (DEC-041): never reused.
+pub const KEY_BELIEF: u64 = 0xBE11_EF01;
+
+/// Who holds what a subject is about: the town's holders (who runs
+/// things), the rival (their plans), the person (gossip).
+fn power_of(state: &State, s: &Subject) -> Vec<CharacterId> {
+    let pol = &state.politics;
+    match s {
+        Subject::Broker { town } => pol
+            .characters
+            .towns
+            .get(town.index())
+            .map(super::town::holders)
+            .unwrap_or_default(),
+        Subject::RivalPlans { town } => pol
+            .characters
+            .towns
+            .get(town.index())
+            .and_then(|t| t.rival)
+            .into_iter()
+            .collect(),
+        Subject::Person { person } => vec![*person],
+        _ => Vec::new(),
+    }
+}
+
+/// How close a speaker stands to power on a subject (0..1; §3): what
+/// public facts say they know of it, a post or an organisation they lead,
+/// working at a holder's place, and any relationship with a holder
+/// (`talk_params.fallible`).
+pub fn closeness(state: &State, content: &ContentBundle, speaker: CharacterId, s: &Subject) -> f64 {
+    let k = &content.talk.fallible;
+    let pol = &state.politics;
+    let level = Level::ALL
+        .iter()
+        .position(|l| *l == expected_knows(state, content, speaker, s))
+        .unwrap_or(0) as f64
+        / (Level::ALL.len() - 1).max(1) as f64;
+    let c = pol.characters.get(speaker);
+    let post = c
+        .and_then(|c| c.politician)
+        .and_then(|p| pol.get(p))
+        .is_some_and(|p| p.in_office())
+        || c.and_then(|c| c.named.as_deref())
+            .and_then(|n| content.occupation(&n.occupation))
+            .is_some_and(|o| o.leader);
+    let place = |id: CharacterId| {
+        pol.characters
+            .get(id)
+            .and_then(|c| c.named.as_deref()?.place)
+    };
+    let holders: Vec<CharacterId> = power_of(state, s)
+        .into_iter()
+        .filter(|h| *h != speaker)
+        .collect();
+    let works_with =
+        place(speaker).is_some() && holders.iter().any(|h| place(*h) == place(speaker));
+    let tie = holders.iter().any(|h| {
+        pol.characters.edge(speaker, *h).is_some() || pol.characters.edge(*h, speaker).is_some()
+    });
+    (k.level * level
+        + k.post * f64::from(u8::from(post))
+        + k.works_with * f64::from(u8::from(works_with))
+        + k.tie * f64::from(u8::from(tie)))
+    .clamp(0.0, 1.0)
+}
+
+/// The chance a speaker's belief on a subject is right (§3):
+/// `base + closeness × slope`, within [min, max].
+pub fn accuracy(state: &State, content: &ContentBundle, speaker: CharacterId, s: &Subject) -> f64 {
+    let k = &content.talk.fallible;
+    (k.base + closeness(state, content, speaker, s) * k.slope).clamp(k.min, k.max)
+}
+
+/// A stable number for a subject (keys the accuracy draw).
+fn subject_key(s: &Subject) -> u64 {
+    let (kind, n) = match s {
+        Subject::Broker { town } => ("broker", u64::from(town.0)),
+        Subject::RivalPlans { town } => ("rival_plans", u64::from(town.0)),
+        Subject::Person { person } => ("person", u64::from(person.0)),
+        other => (other.key(), 0),
+    };
+    mandate_core::hash::derive_u64(kind, &[n])
+}
+
+/// Whether a speaker's belief on a subject is right this month: one keyed
+/// draw per speaker, subject and month (DEC-041; no stream moves), so the
+/// same person gives the same answer all month.
+pub fn is_right(state: &State, content: &ContentBundle, speaker: CharacterId, s: &Subject) -> bool {
+    let d = state.calendar.date.calendar();
+    let month = u64::from(d.year) * 12 + u64::from(d.month);
+    mandate_core::rng::keyed(
+        state.meta.seed,
+        mandate_core::Stream::Dialogue,
+        &[KEY_BELIEF, u64::from(speaker.0), subject_key(s), month],
+    )
+    .chance(accuracy(state, content, speaker, s))
+}
+
+/// What a speaker believes of a subject people can be wrong about (§3):
+/// the truth when their draw this month is right, else the wrong answer
+/// their position makes likely. A holder of the pull names themself (they
+/// stay coy, never naming someone else); the rival knows their own plans.
+/// `None` for a subject nobody can be wrong about, or with no truth.
+pub fn belief(
+    state: &State,
+    content: &ContentBundle,
+    speaker: CharacterId,
+    s: &Subject,
+) -> Option<ClaimValue> {
+    let pol = &state.politics;
+    match s {
+        Subject::Broker { town } => {
+            let truth = knowledge::broker_truth(pol, *town)?;
+            let t = pol.characters.towns.get(town.index())?;
+            if super::town::is_holder(t, speaker) {
+                return Some(ClaimValue::Person { person: speaker });
+            }
+            if is_right(state, content, speaker, s) {
+                return Some(truth);
+            }
+            Some(wrong_broker(state, content, speaker, *town, t).unwrap_or(truth))
+        }
+        Subject::RivalPlans { town } => {
+            let rival = pol.characters.towns.get(town.index())?.rival?;
+            let truth = knowledge::rival_plan(pol, rival);
+            if speaker == rival || is_right(state, content, speaker, s) {
+                return Some(truth);
+            }
+            Some(wrong_plans(state, content, rival, &truth))
+        }
+        Subject::Person { person } => {
+            let truth = gossip_truth(state, *person)?;
+            if is_right(state, content, speaker, s) {
+                return Some(ClaimValue::Gossip { fact: truth });
+            }
+            Some(ClaimValue::Gossip {
+                fact: wrong_gossip(state, content, *person, truth).unwrap_or(truth),
+            })
+        }
+        _ => None,
+    }
+}
+
+/// The holder of a town's executive office, as a person (not the player).
+fn visible_power(
+    state: &State,
+    content: &ContentBundle,
+    town: MunicipalityId,
+) -> Option<CharacterId> {
+    let c = content.constitutions.get(&state.meta.constitution)?;
+    let p =
+        crate::politics::executive_of(&state.politics, c, crate::world::Jurisdiction::town(town))?;
+    state
+        .politics
+        .get(p)
+        .filter(|p| !p.is_player)
+        .map(|p| p.character)
+}
+
+/// The visible power as a claim: the executive's holder (the safe answer).
+pub fn visible_claim(
+    state: &State,
+    content: &ContentBundle,
+    town: MunicipalityId,
+) -> Option<ClaimValue> {
+    visible_power(state, content, town).map(|person| ClaimValue::Person { person })
+}
+
+/// A wrong answer on who runs a town (§3, POWER_SHAPES §2): the first of
+/// the shape's `errors` that applies to the speaker and is not a holder.
+fn wrong_broker(
+    state: &State,
+    content: &ContentBundle,
+    speaker: CharacterId,
+    town: MunicipalityId,
+    t: &super::TownCharacter,
+) -> Option<ClaimValue> {
+    use mandate_content::power_shapes::ErrorDef as E;
+    let pol = &state.politics;
+    let k = &content.talk.fallible;
+    let me = super::player_character(state);
+    let holders = super::town::holders(t);
+    let nobody_truth = holders.is_empty();
+    let patron = [E::Boss, E::Resented, E::VisiblePower];
+    let errors: &[E] = match super::town::shape_def(content, t) {
+        Some(d) => &d.errors,
+        None => &patron,
+    };
+    let ok = |c: CharacterId| c != speaker && Some(c) != me && !holders.contains(&c);
+    let in_town = |c: CharacterId| super::municipality_of(pol, &state.world, c) == Some(town.0);
+    let place = |id: CharacterId| {
+        pol.characters
+            .get(id)
+            .and_then(|c| c.named.as_deref()?.place)
+    };
+    let leader = |id: CharacterId| {
+        pol.characters
+            .get(id)
+            .and_then(|c| c.named.as_deref())
+            .and_then(|n| content.occupation(&n.occupation))
+            .is_some_and(|o| o.leader)
+    };
+    let opinion =
+        |a: CharacterId, b: CharacterId| pol.characters.edge(a, b).map(|e| f64::from(e.opinion));
+    for e in errors {
+        let named = match e {
+            E::Boss => place(speaker).and_then(|p| {
+                pol.characters
+                    .people
+                    .iter()
+                    .map(|c| c.id)
+                    .find(|c| *c != speaker && place(*c) == Some(p) && leader(*c))
+            }),
+            E::Resented => pol
+                .characters
+                .edges
+                .range((speaker.0, 0)..=(speaker.0, u32::MAX))
+                .map(|((_, o), r)| (CharacterId(*o), f64::from(r.opinion)))
+                .filter(|(o, x)| *x < k.resent_below && ok(*o) && in_town(*o))
+                .min_by(|a, b| a.1.pcmp(&b.1).then(a.0.cmp(&b.0)))
+                .map(|x| x.0),
+            E::VisiblePower => visible_power(state, content, town),
+            E::RivalCamp => {
+                // Their side: where they work, else whom they think better of.
+                let side = match holders.as_slice() {
+                    [a, b] => {
+                        if place(speaker).is_some() && place(speaker) == place(*a) {
+                            Some(*b)
+                        } else if place(speaker).is_some() && place(speaker) == place(*b) {
+                            Some(*a)
+                        } else {
+                            match (opinion(speaker, *a), opinion(speaker, *b)) {
+                                (Some(x), Some(y)) if x > y => Some(*b),
+                                (Some(x), Some(y)) if y > x => Some(*a),
+                                (Some(_), None) => Some(*b),
+                                (None, Some(_)) => Some(*a),
+                                _ => None,
+                            }
+                        }
+                    }
+                    _ => None,
+                };
+                // Naming the other camp's leader: a holder too, but not the
+                // one who leads, so it is wrong only when it is not the lead.
+                if let Some(o) = side
+                    && Some(o) != t.broker
+                    && o != speaker
+                {
+                    return Some(ClaimValue::Person { person: o });
+                }
+                None
+            }
+            E::Relative => {
+                let kin: Vec<CharacterId> = holders.iter().skip(1).copied().collect();
+                let dealt = kin
+                    .iter()
+                    .filter(|c| **c != speaker)
+                    .max_by(|a, b| {
+                        let w = |c: CharacterId| {
+                            opinion(speaker, c).map_or(-1.0, f64::abs)
+                                + if place(speaker).is_some() && place(speaker) == place(c) {
+                                    200.0
+                                } else {
+                                    0.0
+                                }
+                        };
+                        w(**a).pcmp(&w(**b)).then(b.cmp(a))
+                    })
+                    .copied();
+                if let Some(o) = dealt {
+                    return Some(ClaimValue::Person { person: o });
+                }
+                None
+            }
+            E::Occupation { occupations } => pol
+                .characters
+                .people
+                .iter()
+                .filter(|c| {
+                    c.named
+                        .as_deref()
+                        .is_some_and(|n| occupations.contains(&n.occupation))
+                })
+                .map(|c| c.id)
+                .find(|c| ok(*c) && in_town(*c)),
+            E::Nobody => {
+                if nobody_truth {
+                    None
+                } else {
+                    return Some(ClaimValue::Nobody);
+                }
+            }
+        };
+        if let Some(c) = named.filter(|c| ok(*c)) {
+            return Some(ClaimValue::Person { person: c });
+        }
+    }
+    None
+}
+
+/// A wrong answer on the rival's plans (§3): they will defend the post
+/// they hold, or take the obvious step up (the executive office of their
+/// post's jurisdiction), else they will not stand.
+fn wrong_plans(
+    state: &State,
+    content: &ContentBundle,
+    rival: CharacterId,
+    truth: &ClaimValue,
+) -> ClaimValue {
+    let pol = &state.politics;
+    let held = pol
+        .characters
+        .get(rival)
+        .and_then(|c| c.politician)
+        .and_then(|p| pol.get(p))
+        .and_then(|p| p.role.post());
+    let up = held.and_then(|post| {
+        content
+            .constitutions
+            .get(&state.meta.constitution)
+            .and_then(|c| crate::politics::executive_post(c, post.at()))
+    });
+    let tries = [
+        held.map(|post| ClaimValue::Stands { post }),
+        up.map(|post| ClaimValue::Stands { post }),
+        Some(ClaimValue::NotStanding),
+    ];
+    tries
+        .into_iter()
+        .flatten()
+        .find(|v| v != truth)
+        .unwrap_or_else(|| truth.clone())
+}
+
+/// What is true of a person that gossip could tell (§2): something they
+/// hide (a hidden fact about them not yet out), else whom they owe, else
+/// whom they are close to (their warmest tie, at least 30). `None`:
+/// nothing to tell.
+pub fn gossip_truth(state: &State, person: CharacterId) -> Option<GossipFact> {
+    let pol = &state.politics;
+    let politician = pol.characters.get(person).and_then(|c| c.politician);
+    let hides = state.narrative.hidden.iter().any(|h| {
+        !h.surfaced
+            && (h
+                .actors
+                .iter()
+                .any(|a| matches!(a, crate::narrative::Actor::Person { id } if *id == person))
+                || (politician.is_some() && h.subject == politician))
+    });
+    if hides {
+        return Some(GossipFact::Hides);
+    }
+    let me = super::player_character(state);
+    if let Some(f) = pol
+        .characters
+        .favours
+        .iter()
+        .find(|f| f.debtor == person && Some(f.creditor) != me)
+    {
+        return Some(GossipFact::Owes { other: f.creditor });
+    }
+    pol.characters
+        .edges
+        .range((person.0, 0)..=(person.0, u32::MAX))
+        .map(|((_, o), r)| (CharacterId(*o), f64::from(r.opinion)))
+        .filter(|(o, x)| *x >= 30.0 && Some(*o) != me)
+        .max_by(|a, b| a.1.pcmp(&b.1).then(b.0.cmp(&a.0)))
+        .map(|(other, _)| GossipFact::CloseTo { other })
+}
+
+/// The rumour most told of someone in their role (§3): an officeholder
+/// owes someone (the town's leading holder, else its visible power); a
+/// leader is close to the visible power; anyone else has something to hide.
+fn wrong_gossip(
+    state: &State,
+    content: &ContentBundle,
+    person: CharacterId,
+    truth: GossipFact,
+) -> Option<GossipFact> {
+    let pol = &state.politics;
+    let town = MunicipalityId(super::municipality_of(pol, &state.world, person)?);
+    let c = pol.characters.get(person)?;
+    let office = c
+        .politician
+        .and_then(|p| pol.get(p))
+        .is_some_and(|p| p.in_office());
+    let leader = c
+        .named
+        .as_deref()
+        .and_then(|n| content.occupation(&n.occupation))
+        .is_some_and(|o| o.leader);
+    let visible = visible_power(state, content, town).filter(|v| *v != person);
+    let lead = pol
+        .characters
+        .towns
+        .get(town.index())
+        .and_then(|t| t.broker)
+        .filter(|b| *b != person);
+    let guess = if office {
+        lead.or(visible).map(|other| GossipFact::Owes { other })
+    } else if leader {
+        visible.map(|other| GossipFact::CloseTo { other })
+    } else {
+        Some(GossipFact::Hides)
+    };
+    guess
+        .filter(|g| *g != truth)
+        .or_else(|| (truth != GossipFact::Hides).then_some(GossipFact::Hides))
 }
 
 #[cfg(test)]

@@ -949,6 +949,8 @@ pub fn generate_with_progress(
         mandate_sim::characters::refresh_towns(state, &content2);
         // The press, as play begins (DEC-034): outlets and their journalists.
         mandate_sim::media::generate(state, &content2);
+        // How power is held in each town, now that its people and press exist.
+        mandate_sim::characters::draw_shapes(state, &content2);
         // The towns as play begins: the baselines their layouts are planned
         // from (TOWN_GENERATION §15 E1). Never recorded again.
         state.record_baselines();

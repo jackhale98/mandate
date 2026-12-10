@@ -99,3 +99,14 @@ notebook-service = What { $place } needs{ $need ->
         [low] : coping
        *[other] {""}
     }
+
+## Power shapes (DEC-117) and how sure the player can be (FALLIBLE_ANSWERS §4).
+shape-patron = One patron
+shape-open = Power in the open
+shape-camps = Two camps
+shape-family = A family
+shape-paper = The paper
+shape-nobody = Nobody in charge
+confidence-one_says = One person says
+confidence-people_agree = People agree
+confidence-seen = You have seen it

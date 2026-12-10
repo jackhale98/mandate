@@ -100,5 +100,22 @@
       "refused_opinion": -1.0,
     },
     "favour": { "sway_share": 0.5 },
+    // Fallible answers (FALLIBLE_ANSWERS §3, §5; placeholders until the M6
+    // tuning pass). A speaker's belief about who runs things is right with
+    // chance `base + closeness × slope` within [min, max], drawn once per
+    // speaker, subject and month. Closeness (0..1): `level` × what public
+    // facts say they know of it (unknown 0 … detailed 1), `post` for a post
+    // or an organisation they lead, `works_with` for working at a holder's
+    // place, `tie` for any relationship with a holder. Below `resent_below`
+    // they resent someone. The `wrong_*` and `gossip_*` numbers are what
+    // acting on a belief costs beyond the action's own price.
+    "fallible": {
+      "base": 0.35, "slope": 0.6, "min": 0.15, "max": 0.95,
+      "level": 0.5, "post": 0.2, "works_with": 0.25, "tie": 0.2,
+      "resent_below": -25.0,
+      "wrong_oppose_opinion": -4.0,
+      "gossip_opinion": -6.0, "gossip_wrong_opinion": -12.0,
+      "gossip_listener_opinion": -5.0, "gossip_source_opinion": -10.0,
+    },
   },
 }

@@ -888,7 +888,13 @@ fn whip_reasons(
     }
     if let Some(b) = broker {
         let town = mandate_sim::characters::town::leading_town(&st.world, &st.population, p.at());
-        let known = town.is_some_and(|town| gate.level(&Subject::Broker { town }) >= Level::Known);
+        // Only a pull the player believes in (FALLIBLE_ANSWERS §6.4).
+        let known = town.is_some_and(|town| {
+            let s = Subject::Broker { town };
+            gate.level(&s) >= Level::Known
+                && mandate_sim::player::knowledge::believed(st, &s).and_then(|(v, _)| v.person())
+                    == Some(b.broker)
+        });
         if known
             && b.broker != m.character
             && let Some([n, d]) = by(parts.broker)

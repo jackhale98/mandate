@@ -94,6 +94,10 @@ pub enum ContentFile {
     Occupations { items: Vec<OccupationDef> },
     /// Kinds of live local crisis a town can have (DEC-077 §1).
     Crises { items: Vec<CrisisDef> },
+    /// How power is held in a town (DEC-117): the shapes a town draws from.
+    PowerShapes {
+        items: Vec<crate::power_shapes::PowerShapeDef>,
+    },
     /// Character, memory, relationship, and town-character numbers (DEC-031, DEC-077).
     Characters { value: Box<CharacterParams> },
     /// The narrative director's pacing, fairness, and chance numbers (DEC-033).

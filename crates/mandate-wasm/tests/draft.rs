@@ -54,8 +54,11 @@ const SEED: u64 = 3;
 /// it too, and of seeds 1 to 200 seed 192 alone looks ahead there (four
 /// months on). Re-picked after the I3/vote-impact/sifting merges
 /// (2026-12-09): seed 192 drafts as play begins there, and of seeds 1 to
-/// 33 and 601 to 627 seed 626 alone looks ahead (two months on).
-const AHEAD: u64 = 626;
+/// 33 and 601 to 627 seed 626 alone looks ahead (two months on). Since
+/// power shapes (2026-12-10: the burn-in's votes moved) seed 626 drafts as
+/// play begins there; of seeds 627 to 780 seed 686 is the first to look
+/// ahead (two months on).
+const AHEAD: u64 = 686;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

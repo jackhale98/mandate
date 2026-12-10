@@ -404,9 +404,11 @@ fn depth_follows_the_trust_steps() {
         let tc = &e.state().politics.characters.towns[t.index()];
         let broker = tc.broker;
         for who in townsfolk(&e) {
-            // Someone who knows who runs things, is not the broker, and is
-            // not in a post (officeholders: the next test).
+            // Someone who knows who runs things, holds none of the town's
+            // power (a holder answers coy, as the broker does: DEC-117), and
+            // is not in a post (officeholders: the next test).
             if Some(who) == broker
+                || mandate_sim::characters::town::is_holder(tc, who)
                 || knows::speaker_knows(e.state(), &c, who, &s) < Level::Known
                 || e.state()
                     .politics
@@ -486,8 +488,13 @@ fn an_officeholder_asked_who_runs_things_answers_from_their_office() {
             .politicians
             .iter()
             .filter(|p| !p.is_player && p.role.post().is_some_and(|post| post.at() == at))
-            // The broker stays coy, in lines of their own.
-            .filter(|p| e.state().politics.characters.towns[t.index()].broker != Some(p.character))
+            // The broker (any holder: DEC-117) stays coy, in lines of their own.
+            .filter(|p| {
+                !mandate_sim::characters::town::is_holder(
+                    &e.state().politics.characters.towns[t.index()],
+                    p.character,
+                )
+            })
             .map(|p| p.character)
             .collect();
         assert!(holders.len() >= 3, "seed {seed}: officeholders");

@@ -47,10 +47,35 @@ pub struct TownCharacter {
     pub industry_share: f32,
     /// Crises in progress, in registry order.
     pub crises: Vec<ActiveCrisis>,
+    /// Who leads the pull this month: the shape's first holder (a patron,
+    /// the visible power, the stronger camp's leader, a family's head, the
+    /// paper's owner); `None` where nobody does.
     pub broker: Option<CharacterId>,
     pub rival: Option<CharacterId>,
     /// The town's top concerns (content ids), strongest first.
     pub priorities: Vec<ContentKey>,
+    /// How power is held here (DEC-117): absent until drawn, and without a
+    /// shape registry (today's broker then holds it alone).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shape: Option<PowerShape>,
+}
+
+/// How power is held in a town (DEC-117): the shape it drew from
+/// `power_shapes.jsonc` and who holds it now.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PowerShape {
+    /// The shape's content id (`shape.patron`, ...).
+    pub id: ContentKey,
+    /// Who holds the pull this month, the leading one first (empty:
+    /// nobody does).
+    pub holders: Vec<CharacterId>,
+    /// A family's name (the `family` holders).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
+    /// How many shapes the town drew before this one (keys the draw).
+    pub generation: u32,
+    /// When it was drawn.
+    pub since: SimDate,
 }
 
 impl TownCharacter {
@@ -178,6 +203,7 @@ pub fn compute_all_from(
                     r.player,
                     m,
                 ),
+                shape: None,
                 priorities: crate::concerns::top(
                     &crate::concerns::ranked(
                         r.population(),
@@ -191,7 +217,7 @@ pub fn compute_all_from(
                 .filter_map(|(i, _)| content.concerns.get(i).map(|c| c.id.clone()))
                 .collect(),
             };
-            t.broker = broker(
+            let patron = broker(
                 pol,
                 r,
                 &t,
@@ -199,9 +225,345 @@ pub fn compute_all_from(
                 &leaders[m],
                 old.and_then(|o| o.broker),
             );
+            let found = Found {
+                patron,
+                officeholders: &officeholders[m],
+                leaders: &leaders[m],
+            };
+            t.shape = draw_shape(pol, r, m, &t, old.and_then(|o| o.shape.as_ref()), &found);
+            t.broker = match &t.shape {
+                Some(s) => s.holders.first().copied(),
+                None => patron,
+            };
             t
         })
         .collect()
+}
+
+/// Keyed-RNG tag of a town's shape draw (DEC-041): never reused.
+const KEY_SHAPE: u64 = 0x5A9E_0001;
+
+/// What the monthly pass found in a town, for the holders.
+struct Found<'a> {
+    patron: Option<CharacterId>,
+    officeholders: &'a [PoliticianId],
+    leaders: &'a [CharacterId],
+}
+
+/// The town's shape this month: the one it has while its `when` holds and
+/// its holders are found, else a new draw by weight among those that hold
+/// (keyed by the town and its generation; DEC-041). `None` without a
+/// shape registry.
+fn draw_shape(
+    pol: &PoliticsState,
+    r: &Reads<'_>,
+    m: usize,
+    t: &TownCharacter,
+    prev: Option<&PowerShape>,
+    found: &Found<'_>,
+) -> Option<PowerShape> {
+    let content = r.content;
+    if content.power_shapes.is_empty() {
+        return None;
+    }
+    let at = Jurisdiction::town(MunicipalityId(m as u32));
+    let v = crate::narrative::cast::View::new(r, pol);
+    let cx = crate::condition::Ctx::new(&v, None, Some(at));
+    let fits = |d: &mandate_content::power_shapes::PowerShapeDef| {
+        let ok = d
+            .when
+            .iter()
+            .all(|c| crate::condition::holds(&cx, c, &mut crate::condition::Args::new()));
+        if !ok {
+            return None;
+        }
+        holders_of(pol, r, at, t, d, found)
+    };
+    if let Some(p) = prev
+        && let Some(d) = content.power_shape(&p.id)
+        && let Some((holders, family)) = fits(d)
+    {
+        return Some(PowerShape {
+            id: p.id.clone(),
+            holders,
+            family,
+            generation: p.generation,
+            since: p.since,
+        });
+    }
+    let generation = prev.map_or(0, |p| p.generation + 1);
+    let open: Vec<_> = content
+        .power_shapes
+        .iter()
+        .filter_map(|d| fits(d).map(|h| (d, h)))
+        .collect();
+    let total: f64 = open.iter().map(|(d, _)| d.weight).sum();
+    if open.is_empty() || total <= 0.0 {
+        return None;
+    }
+    let mut x = mandate_core::rng::keyed(
+        r.meta.seed,
+        mandate_core::Stream::Npc,
+        &[KEY_SHAPE, m as u64, u64::from(generation)],
+    )
+    .next_f64()
+        * total;
+    let last = open.len() - 1;
+    for (i, (d, (holders, family))) in open.into_iter().enumerate() {
+        x -= d.weight;
+        if x < 0.0 || i == last {
+            return Some(PowerShape {
+                id: d.id.clone(),
+                holders,
+                family,
+                generation,
+                since: r.date,
+            });
+        }
+    }
+    None
+}
+
+/// A person's family name (a politician's or a Named character's).
+pub fn family_name(pol: &PoliticsState, id: CharacterId) -> Option<&str> {
+    let c = pol.characters.get(id)?;
+    if let Some(p) = c.politician.and_then(|p| pol.get(p)) {
+        return Some(p.family.as_str());
+    }
+    c.named.as_deref().map(|n| n.family.as_str())
+}
+
+/// A leader's weight in town: their organisation's influence, its stake
+/// in the town's industry and live crisis (× `broker_stake`), and their
+/// standing; with their occupation.
+fn leader_score(
+    content: &mandate_content::ContentBundle,
+    pol: &PoliticsState,
+    t: &TownCharacter,
+    id: CharacterId,
+) -> Option<(f64, ContentKey)> {
+    let n = pol.characters.get(id)?.named.as_deref()?;
+    let o = content.occupation(&n.occupation)?;
+    let driver = t
+        .industry
+        .as_deref()
+        .and_then(|s| content.sector(s))
+        .map(|s| s.driver);
+    let crisis = t.crisis().map(|c| c.kind.as_str());
+    let stake = driver.is_some_and(|d| o.stake.drivers.contains(&d)) as u8 as f64
+        + crisis.is_some_and(|c| o.stake.crises.iter().any(|x| x == c)) as u8 as f64;
+    Some((
+        o.influence + content.characters.town.broker_stake * stake + standing(pol, id),
+        o.id.clone(),
+    ))
+}
+
+/// Who holds a shape's pull in a town (and a family's name), or `None`
+/// when they cannot be found (the shape does not fit).
+fn holders_of(
+    pol: &PoliticsState,
+    r: &Reads<'_>,
+    at: Jurisdiction,
+    t: &TownCharacter,
+    d: &mandate_content::power_shapes::PowerShapeDef,
+    found: &Found<'_>,
+) -> Option<(Vec<CharacterId>, Option<String>)> {
+    use mandate_content::power_shapes::HoldersDef as H;
+    let content = r.content;
+    match &d.holders {
+        H::Broker => found.patron.map(|b| (vec![b], None)),
+        H::Executive => {
+            let c = content.constitutions.get(&r.meta.constitution)?;
+            let p = crate::politics::executive_of(pol, c, at)?;
+            let id = pol.get(p).filter(|p| !p.is_player)?.character;
+            Some((vec![id], None))
+        }
+        H::Camps => {
+            let mut scored: Vec<(f64, CharacterId, ContentKey)> = found
+                .leaders
+                .iter()
+                .filter(|id| {
+                    pol.characters
+                        .get(**id)
+                        .and_then(|c| c.named.as_deref())
+                        .and_then(|n| content.occupation(&n.occupation))
+                        .is_some_and(|o| !o.stake.drivers.is_empty() || !o.stake.crises.is_empty())
+                })
+                .filter_map(|id| leader_score(content, pol, t, *id).map(|(s, o)| (s, *id, o)))
+                .collect();
+            scored.stable_sort_by(|a, b| b.0.pcmp(&a.0).then(a.1.cmp(&b.1)));
+            let first = scored.first()?.clone();
+            let second = scored.iter().find(|x| x.2 != first.2)?;
+            Some((vec![first.1, second.1], None))
+        }
+        H::Family => {
+            // Everyone in a post or leading an organisation, by family name.
+            let mut people: Vec<(CharacterId, f64)> = Vec::new();
+            for pid in found.officeholders {
+                if let Some(p) = pol.get(*pid) {
+                    let office = p.role.post().is_some_and(|q| q.is_office());
+                    let w = 10.0
+                        + p.years_in_office as f64 * if office { 2.0 } else { 1.0 }
+                        + if office { 5.0 } else { 0.0 };
+                    people.push((p.character, w));
+                }
+            }
+            for id in found.leaders {
+                if let Some((s, _)) = leader_score(content, pol, t, *id) {
+                    people.push((*id, s));
+                }
+            }
+            let mut names: Vec<(&str, usize)> = Vec::new();
+            for (id, _) in &people {
+                let Some(f) = family_name(pol, *id).filter(|f| !f.is_empty()) else {
+                    continue;
+                };
+                match names.iter_mut().find(|x| x.0 == f) {
+                    Some(x) => x.1 += 1,
+                    None => names.push((f, 1)),
+                }
+            }
+            let (name, n) = names
+                .into_iter()
+                .max_by(|a, b| a.1.cmp(&b.1).then(b.0.cmp(a.0)))?;
+            if n < 2 {
+                return None;
+            }
+            let mut kin: Vec<(CharacterId, f64)> = people
+                .into_iter()
+                .filter(|(id, _)| family_name(pol, *id) == Some(name))
+                .collect();
+            kin.stable_sort_by(|a, b| b.1.pcmp(&a.1).then(a.0.cmp(&b.0)));
+            Some((
+                kin.into_iter().map(|x| x.0).collect(),
+                Some(name.to_string()),
+            ))
+        }
+        H::OutletOwner { occupations } => {
+            let owner = found
+                .leaders
+                .iter()
+                .filter(|id| {
+                    pol.characters
+                        .get(**id)
+                        .and_then(|c| c.named.as_deref())
+                        .is_some_and(|n| occupations.contains(&n.occupation))
+                })
+                .filter_map(|id| leader_score(content, pol, t, *id).map(|(s, _)| (s, *id)))
+                .max_by(|a, b| a.0.pcmp(&b.0).then(b.1.cmp(&a.1)))?;
+            Some((vec![owner.1], None))
+        }
+        H::Nobody => Some((Vec::new(), None)),
+    }
+}
+
+/// The shape's definition for a town character (`None`: no shape drawn).
+pub fn shape_def<'a>(
+    content: &'a mandate_content::ContentBundle,
+    t: &TownCharacter,
+) -> Option<&'a mandate_content::power_shapes::PowerShapeDef> {
+    content.power_shape(&t.shape.as_ref()?.id)
+}
+
+/// Everyone who really holds the pull in a town: the leading holder (the
+/// `broker`) first, then the shape's other holders.
+pub fn holders(t: &TownCharacter) -> Vec<CharacterId> {
+    let mut out: Vec<CharacterId> = t.broker.into_iter().collect();
+    for h in t.shape.iter().flat_map(|s| s.holders.iter()) {
+        if !out.contains(h) {
+            out.push(*h);
+        }
+    }
+    out
+}
+
+/// Whether someone really holds pull in a town.
+pub fn is_holder(t: &TownCharacter, who: CharacterId) -> bool {
+    t.broker == Some(who) || t.shape.as_ref().is_some_and(|s| s.holders.contains(&who))
+}
+
+// --- What the shapes' conditions read (DEC-117) --------------------------------------
+
+/// The share of the town legislature's seats one party holds: the party of
+/// the executive's holder, or the largest (`None`: no seats, or no
+/// executive's party).
+pub fn seat_share(
+    pol: &PoliticsState,
+    c: &ConstitutionDef,
+    at: Jurisdiction,
+    executive: bool,
+) -> Option<f64> {
+    let seats = crate::politics::legislature_of(pol, c, at);
+    if seats.is_empty() {
+        return None;
+    }
+    let mut parties: Vec<(crate::politics::PartyId, usize)> = Vec::new();
+    for p in seats.iter().filter_map(|id| pol.get(*id)) {
+        let Some(party) = p.party else { continue };
+        match parties.iter_mut().find(|x| x.0 == party) {
+            Some(x) => x.1 += 1,
+            None => parties.push((party, 1)),
+        }
+    }
+    let n = if executive {
+        let party = crate::politics::executive_of(pol, c, at)
+            .and_then(|p| pol.get(p))
+            .and_then(|p| p.party)?;
+        parties.iter().find(|x| x.0 == party).map_or(0, |x| x.1)
+    } else {
+        parties.iter().map(|x| x.1).max().unwrap_or(0)
+    };
+    Some(n as f64 / seats.len() as f64)
+}
+
+/// The organisation leaders of a town (Named characters whose occupation
+/// leads one), in id order.
+pub fn leaders_in(
+    pol: &PoliticsState,
+    world: &World,
+    content: &mandate_content::ContentBundle,
+    m: MunicipalityId,
+) -> Vec<CharacterId> {
+    pol.characters
+        .people
+        .iter()
+        .filter(|c| {
+            c.named
+                .as_deref()
+                .and_then(|n| content.occupation(&n.occupation))
+                .is_some_and(|o| o.leader)
+        })
+        .filter(|c| super::municipality_of(pol, world, c.id) == Some(m.0))
+        .map(|c| c.id)
+        .collect()
+}
+
+/// The most people of one family name holding posts or leading
+/// organisations in a town (the player not counted).
+pub fn kin_in_posts(
+    pol: &PoliticsState,
+    world: &World,
+    content: &mandate_content::ContentBundle,
+    m: MunicipalityId,
+) -> usize {
+    let mut people: Vec<CharacterId> = pol
+        .politicians
+        .iter()
+        .filter(|p| p.in_office() && !p.is_player && p.municipality() == m.0)
+        .map(|p| p.character)
+        .collect();
+    people.extend(leaders_in(pol, world, content, m));
+    let mut names: Vec<(&str, usize)> = Vec::new();
+    for id in people {
+        let Some(f) = family_name(pol, id).filter(|f| !f.is_empty()) else {
+            continue;
+        };
+        match names.iter_mut().find(|x| x.0 == f) {
+            Some(x) => x.1 += 1,
+            None => names.push((f, 1)),
+        }
+    }
+    names.iter().map(|x| x.1).max().unwrap_or(0)
 }
 
 pub fn compute_all(pol: &PoliticsState, r: &Reads<'_>) -> Vec<TownCharacter> {
@@ -571,11 +933,49 @@ pub fn interest(
 pub struct BrokerPull {
     pub broker: CharacterId,
     pub pull: f64,
+    /// Two camps (DEC-117): the other camp's leader and their own pull,
+    /// which each member feels as far as they go along with them.
+    pub rival: Option<(CharacterId, f64)>,
+    /// A family (DEC-117): its own people in posts go along with its head
+    /// whatever they think of them.
+    pub family: bool,
 }
 
-/// The broker of a bill's jurisdiction leans on its members when the bill
-/// touches their stake (`characters.broker.vote_pull` × influence × the
-/// way it touches it); `None` when it does not touch it.
+impl BrokerPull {
+    /// One holder's pull, as today.
+    pub fn single(broker: CharacterId, pull: f64) -> Self {
+        BrokerPull {
+            broker,
+            pull,
+            rival: None,
+            family: false,
+        }
+    }
+
+    /// The pull a member feels (the vote model's `broker` term, DEC-117):
+    /// the leading holder's pull × how far they go along with them (all
+    /// the way for the family's own), plus the other camp's.
+    pub fn felt(&self, pol: &PoliticsState, member: CharacterId) -> f64 {
+        let kin = self.family
+            && member != self.broker
+            && family_name(pol, member).is_some_and(|f| family_name(pol, self.broker) == Some(f));
+        let lead = if kin {
+            1.0
+        } else {
+            compliance(pol, member, self.broker)
+        };
+        self.pull * lead
+            + self
+                .rival
+                .map_or(0.0, |(r, p)| p * compliance(pol, member, r))
+    }
+}
+
+/// The holders of a bill's jurisdiction lean on its members when the bill
+/// touches their stake (`characters.broker.vote_pull` × the shape's
+/// `vote_scale` × influence × the way it touches it): one holder, a family
+/// through its head, or two camps each on its own stake; `None` when it
+/// touches none of theirs, or nobody holds the pull (DEC-117).
 pub fn broker_pull(
     content: &mandate_content::ContentBundle,
     pol: &PoliticsState,
@@ -584,15 +984,41 @@ pub fn broker_pull(
     t: &mandate_content::PolicyTemplate,
     inst: &crate::policy::PolicyInstance,
 ) -> Option<BrokerPull> {
+    use mandate_content::power_shapes::HoldersDef as H;
     let m = leading_town(world, pop, inst.at())?;
     let town = pol.characters.towns.get(m.index())?;
-    let broker = town.broker?;
-    let stake = stake_of(content, pol, town, broker);
-    let way = interest(content, t, inst, &stake);
-    (way != 0.0).then_some(BrokerPull {
-        broker,
-        pull: content.characters.broker.vote_pull * stake.influence * way,
-    })
+    let def = shape_def(content, town);
+    let scale = def.map_or(1.0, |d| d.vote_scale);
+    if scale <= 0.0 {
+        return None;
+    }
+    let pull_of = |who: CharacterId| {
+        let stake = stake_of(content, pol, town, who);
+        content.characters.broker.vote_pull
+            * scale
+            * stake.influence
+            * interest(content, t, inst, &stake)
+    };
+    let holders = holders(town);
+    let lead = *holders.first()?;
+    let camps = def.is_some_and(|d| matches!(d.holders, H::Camps));
+    let family = def.is_some_and(|d| matches!(d.holders, H::Family));
+    let first = (lead, pull_of(lead));
+    let second = holders
+        .get(1)
+        .filter(|_| camps)
+        .map(|r| (*r, pull_of(*r)))
+        .filter(|x| x.1 != 0.0);
+    match (first.1 != 0.0, second) {
+        (true, rival) => Some(BrokerPull {
+            broker: first.0,
+            pull: first.1,
+            rival,
+            family,
+        }),
+        (false, Some((r, p))) => Some(BrokerPull::single(r, p)),
+        (false, None) => None,
+    }
 }
 
 /// How far someone goes along with the broker (0..1): ½ when they have no

@@ -265,6 +265,16 @@ fn the_broker_funds_the_rival_of_someone_they_oppose() {
         if st.politics.get(who).unwrap().is_player {
             continue;
         }
+        // A world where the broker already worked against them this
+        // campaign has told it (once): the test needs one that has not
+        // (re-picked as power shapes moved the worlds, 2026-12-10).
+        let told_before = st.events.iter().any(|x| {
+            matches!(x.kind, EventKind::BrokerFundedRival { broker, politician, against, .. }
+                if broker == b.0 && politician == who.0 && against == target.0)
+        });
+        if told_before {
+            continue;
+        }
         let mut z = Engine::from_state(a.state().clone(), quiet.clone()).unwrap();
         let first = mark(&a);
         a.apply(Command::AdvanceDays { days: 7 }).unwrap();
