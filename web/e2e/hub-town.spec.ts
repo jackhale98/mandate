@@ -15,7 +15,7 @@ const built = existsSync(path.join(process.cwd(), "dist", "spike-hub", "index.ht
 interface HubProbe {
   ready: boolean;
   map: { municipality: string; buildings: { index: number; place: number | null; kind: string; home: boolean }[] } | null;
-  town: { location: unknown } | null;
+  town: { location: unknown; neighborhoods: { spots: { location: { location: { type: string } } }[] }[] } | null;
   view: { scene: { playerCell: number; player: { walk: unknown } }; renderer: { stats: { frames: number; baseBakes: number } } } | null;
   timings: Record<string, number>;
   setClock(m: number): void;
@@ -43,10 +43,18 @@ test.describe("hub town prototype", () => {
     const town = await page.evaluate(() => (window as unknown as { __hub: HubProbe }).__hub.map?.municipality);
     expect(town).toBeTruthy();
     await expect(page.locator("#town-name")).toHaveText(town as string);
-    // Every place is in the list (keyboard and screen-reader route, DEC-051).
-    const places = await page.evaluate(() => (window as unknown as { __hub: HubProbe }).__hub.map?.buildings.filter((b) => b.place !== null).length ?? 0);
-    expect(places).toBeGreaterThan(8);
-    await expect(page.locator("#place-list button[data-testid^='go-place-']")).toHaveCount(places);
+    // Every place the player knows is in the list (keyboard and screen-reader route, DEC-051); the plan
+    // also stands the hidden places not found yet (G2), drawn plain and left out of the list.
+    const { places, listed } = await page.evaluate(() => {
+      const h = (window as unknown as { __hub: HubProbe }).__hub;
+      return {
+        places: h.map?.buildings.filter((b) => b.place !== null).length ?? 0,
+        listed: h.town?.neighborhoods.flatMap((n) => n.spots).filter((x) => x.location.location.type === "place").length ?? 0,
+      };
+    });
+    expect(listed).toBeGreaterThan(8);
+    expect(listed).toBeLessThanOrEqual(places);
+    await expect(page.locator("#place-list button[data-testid^='go-place-']")).toHaveCount(listed);
     // Labels over the canvas name the places.
     expect(await page.locator(".hub-label").count()).toBeGreaterThan(places / 2);
 
