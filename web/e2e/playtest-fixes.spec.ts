@@ -88,21 +88,27 @@ test("playtest fixes 1: one calendar, whole names, and results where the button 
   await shot(page, "bug2-town-hall-bill-after");
   expect(await page.getByTestId("pocket").textContent()).not.toMatch(/\{\s*\$/);
 
-  // Bug 3: done where it is held, the outcome shows in the form and its button is spent.
-  const go = form.getByTestId("action-do");
-  if ((await go.textContent())?.trim() !== "Do it") {
-    await go.click();
-    await expect(page.getByTestId("toast")).toBeVisible({ timeout: 20_000 });
+  // Bug 3: the outcome shows in the form and its button is spent. (The town hall meeting is an
+  // exchange scene since EXCHANGE_SCENES §17, its result the scene itself; resting is one tap
+  // anywhere, its result in the form.)
+  agenda = await openAgenda(page);
+  await agenda.getByText("Rest", { exact: true }).first().click();
+  let here = agenda.getByTestId("form-rest");
+  if ((await here.getByTestId("action-do").textContent())?.trim() !== "Do it") {
+    // Away from home: it walks there first, and the result follows the walk.
+    await here.getByTestId("action-do").click();
+    await expect(page.getByTestId("toast")).toContainText(/rested/i, { timeout: 20_000 });
+    await expect(page.getByTestId("walking")).toHaveCount(0);
     agenda = await openAgenda(page);
-    await agenda.getByText("Hold a town hall", { exact: true }).first().click();
+    await agenda.getByText("Rest", { exact: true }).first().click();
+    here = agenda.getByTestId("form-rest");
   }
-  const here = agenda.getByTestId("form-town_hall");
   await expect(here.getByTestId("action-do")).toHaveText("Do it");
   await here.getByTestId("action-do").click();
-  await expect(here.getByTestId("action-result")).toContainText(/town hall/i);
+  await expect(here.getByTestId("action-result")).toContainText(/rested/i);
   await expect(here.getByTestId("action-do")).toHaveText("Done");
   await expect(here.getByTestId("action-do")).toBeDisabled();
-  await shot(page, "bug3-town-hall-done-after");
+  await shot(page, "bug3-rest-done-after");
 
   // Bug 1: a decision's countdown from the bar's day, on a date not before it.
   await openPocket(page, "today");
