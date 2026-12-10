@@ -8,6 +8,15 @@ import type { OpeningView } from "./OpeningView";
  */
 export type DraftView = { openings: Array<OpeningView>, 
 /**
+ * The challenger's opening (DEC-101, amended 2026-12-09): the race the
+ * audition found most worth running, with the player holding no post
+ * and standing in it. Always to be chosen outright
+ * (`RequestBody::ChooseChallenger`), whether or not it is also among
+ * `openings` (then it is the one whose `stands` is set). None: no
+ * race to stand in.
+ */
+challenger: OpeningView | null, 
+/**
  * Steps of `scan_step_days` the world is advanced, with nobody
  * playing, before play begins (0: it begins as generated).
  */

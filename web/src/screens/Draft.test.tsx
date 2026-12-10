@@ -113,6 +113,33 @@ describe("the draft as front pages", () => {
     expect(leaveDraft).toHaveBeenCalledTimes(1);
   });
 
+  it("the challenger's start is always there: under the papers, chosen outright, and not repeated when it is one of them", () => {
+    const c = draft.challenger;
+    if (!c) throw new Error("the fixture's world has no race to stand in");
+    expect(c.stands).toBe(true);
+    expect(draft.openings.some((o) => o.stands)).toBe(false);
+    const chooseChallenger = vi.fn(() => Promise.resolve());
+    const { chooseOpening } = setup({ chooseChallenger });
+    const { unmount } = render(<Draft />);
+    const box = screen.getByTestId("draft-challenger");
+    expect(within(box).getByTestId("draft-challenger-pitch").textContent).toBe(tr.event(c.pitch_key ?? "", c.args));
+    expect(box.textContent).toContain(c.town_name);
+    expect(box.textContent).toContain(formatDate(tr, c.opens));
+    expect(box.textContent).not.toMatch(/\{|\}|\$|⟦/);
+    fireEvent.click(within(box).getByRole("button", { name: `Run in ${c.town_name}` }));
+    expect(chooseChallenger).toHaveBeenCalledTimes(1);
+    expect(chooseOpening).not.toHaveBeenCalled();
+    unmount();
+    // Drafted as one of the three: its paper says what the player runs for, and the box under them is gone.
+    setup({ chooseChallenger, draft: { ...draft, openings: [draft.openings[0], c, draft.openings[1]].filter((o) => o !== undefined) } });
+    render(<Draft />);
+    expect(screen.queryByTestId("draft-challenger")).toBeNull();
+    const paper = screen.getAllByTestId("draft-opening")[1] as HTMLElement;
+    expect(paper.dataset.stands).toBe("1");
+    expect(within(paper).getByTestId("draft-seat").textContent).toBe(tr.t("ui-paper-stands", { seat: seatLine(tr, c) ?? "" }));
+    expect(paper.textContent).toContain(formatDate(tr, c.opens));
+  });
+
   it("while the world is made, the presses roll and no sheet has landed", () => {
     setup({ draft: null, draftProgress: null, progress: { stage: "progress-terrain", fraction: 0.4 } });
     render(<Draft />);

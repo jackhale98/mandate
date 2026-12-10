@@ -79,7 +79,7 @@ fn candidate(i: usize, a: &Auditioned, offered: Option<usize>) -> Value {
             audition::Situation::Holds => json!("holds"),
         },
         "args": c.args,
-        "arrival": { "run": a.arrival.run.map(|r| r.0), "first_beat": a.arrival.first_beat, "post": a.arrival.post.map(|p| format!("{p:?}")), "pitch_args": a.arrival.args },
+        "arrival": { "run": a.arrival.run.map(|r| r.0), "first_beat": a.arrival.first_beat, "post": a.arrival.post.map(|p| format!("{p:?}")), "stands": a.arrival.stands, "opens": a.arrival.opens.0, "pitch_args": a.arrival.args },
         "opening": { "matter": c.opening.matter, "post": c.opening.post, "town_class": c.opening.town_class },
         "material": c.material,
         "second_pass": a.second_pass(),
@@ -122,6 +122,11 @@ fn report(d: &Draft) -> Value {
         "draft": d.offered().map(|a| json!({ "town": a.candidate.town.0, "template": a.candidate.template, "kind": a.candidate.kind, "total": a.score.as_ref().map(|s| r3(s.total)) })).collect::<Vec<_>>(),
         "kinds_repeated": audition::kinds_repeated(d),
         "kinds_kept": kinds(d.auditioned.iter().map(|a| a.candidate.kind.as_str())),
+        // The challenger's opening (DEC-101 amended): its index among the
+        // candidates, and whether it is among the three.
+        "challenger": d.challenger,
+        "challenger_offered": d.challenger_offered(),
+        "challenger_days_ahead": d.challenger().map(|a| d.opens.days_until(a.arrival.opens)),
         "candidates": d.auditioned.iter().enumerate().map(|(i, a)| candidate(i, a, d.openings.iter().position(|x| *x == i))).collect::<Vec<_>>(),
     })
 }
@@ -257,7 +262,15 @@ pub fn text(v: &Value) -> String {
             "  {:<2} {:<5} {:<22} {:<6} {} {} {} {} {:.3}  {:.3}  {:<4} {}{}{}\n",
             c["index"],
             c["town"],
-            c["template"].as_str().unwrap_or(""),
+            format!(
+                "{}{}",
+                c["template"].as_str().unwrap_or(""),
+                if c["arrival"]["stands"].as_bool().unwrap_or(false) {
+                    " (stands)"
+                } else {
+                    ""
+                }
+            ),
             c["offered"]
                 .as_u64()
                 .map_or("-".into(), |x| (x + 1).to_string()),
@@ -315,6 +328,7 @@ pub fn probe(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, St
     let mut short_kept = Vec::new();
     let mut short_drafts = Vec::new();
     let mut repeated = 0u64;
+    let (mut challengers, mut challengers_offered) = (0u32, 0u32);
     let mut sizes: BTreeMap<usize, u32> = BTreeMap::new();
     let (mut audition_ms, mut longest, mut scan_longest) = (Vec::new(), 0.0f64, 0.0f64);
     let (mut frames, mut forks) = (0u64, 0u64);
@@ -353,6 +367,15 @@ pub fn probe(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, St
             short_kept.push(name.clone());
         }
         repeated += au["kinds_repeated"].as_u64().unwrap_or(0);
+        let challenger = if au["challenger_offered"].as_bool().unwrap_or(false) {
+            "offered"
+        } else if au["challenger"].is_null() {
+            "none"
+        } else {
+            "outright"
+        };
+        challengers += u32::from(challenger != "none");
+        challengers_offered += u32::from(challenger == "offered");
         let m = au["months_ahead"].as_u64().unwrap_or(0);
         months.push(m);
         let c = &v["cost"];
@@ -370,6 +393,8 @@ pub fn probe(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, St
             "draft": draft.iter().map(|o| o["template"].clone()).collect::<Vec<_>>(),
             "kinds": ks,
             "kinds_kept": au["kinds_kept"],
+            "challenger": challenger,
+            "challenger_days_ahead": au["challenger_days_ahead"],
             "audition_ms": f("audition_ms"),
         }));
     }
@@ -386,6 +411,7 @@ pub fn probe(content: &Arc<ContentBundle>, a: &AuditionArgs) -> Result<Value, St
         "drafts_short_of_three_kinds": short_drafts,
         "worlds_keeping_fewer_than_three_kinds": short_kept,
         "kinds_repeated": repeated,
+        "challenger": { "worlds": challengers, "offered": challengers_offered },
         "months_ahead": { "median": median, "max": sorted.last().copied().unwrap_or(0) },
         "cost": {
             "audition_ms_total": r3(audition_ms.iter().sum()),
@@ -412,11 +438,12 @@ pub fn probe_text(v: &Value) -> String {
                 .join(" / ")
         };
         out.push_str(&format!(
-            "  {:<10} m{:<3} {:<58} {:<28} {:>7.0} ms\n",
+            "  {:<10} m{:<3} {:<58} {:<28} {:<8} {:>7.0} ms\n",
             w["world"].as_str().unwrap_or(""),
             w["months_ahead"],
             list("draft"),
             list("kinds"),
+            w["challenger"].as_str().unwrap_or(""),
             w["audition_ms"].as_f64().unwrap_or(0.0),
         ));
     }
@@ -427,6 +454,7 @@ pub fn probe_text(v: &Value) -> String {
         "drafts_short_of_three_kinds",
         "worlds_keeping_fewer_than_three_kinds",
         "kinds_repeated",
+        "challenger",
         "months_ahead",
         "cost",
     ] {

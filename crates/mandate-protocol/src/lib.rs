@@ -597,6 +597,10 @@ pub enum RequestBody {
     ChooseOpening {
         index: u32,
     },
+    /// Start play on the draft's challenger opening (`DraftView.challenger`,
+    /// DEC-101 amended): chosen outright, whether or not it is among the
+    /// openings. Only before any command; answers `GameStarted`.
+    ChooseChallenger,
     /// Start a new game from a world code (M6 note 23; `QueryDto::WorldCode`
     /// reads it first): the same seed, size, scenario, storyteller,
     /// starting knowledge and opening, so the first turn is the one the

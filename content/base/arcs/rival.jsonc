@@ -64,8 +64,14 @@
         { "id": "ward", "optional": true, "cast": { "type": "area", "pick": "least_pleased" } },
       ],
       "heat": { "start": 0.3 },
-      // The draft: the seat the player arrives in, and its line (A8).
-      "frame": { "picture": { "role": "hall", "caption_key": "pitch-rival-picture" }, "pitch_key": "pitch-rival", "standfirst_key": "pitch-rival-standfirst" },
+      // The draft (A8): the challenger's start (DEC-101, amended
+      // 2026-12-09). The player arrives holding no post, standing against
+      // the holder of a marginal seat in its next race: the world is
+      // advanced to the eve of the campaign, they file, and the campaign
+      // opens on the day before turn 1 with this run raised. The rival is
+      // whoever stands for the seat against them (the holder, unless they
+      // retire). Offered sometimes among the three, always to be chosen.
+      "frame": { "picture": { "role": "hall", "caption_key": "pitch-rival-picture" }, "pitch_key": "pitch-rival", "standfirst_key": "pitch-rival-standfirst", "challenger": true },
       "stages": [
         // The campaign opens, and the rival turns up wherever the player goes.
         { "id": "shadow", "key": "arc-rival-shadow", "rise": 0.03,

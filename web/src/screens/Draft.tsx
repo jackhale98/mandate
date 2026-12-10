@@ -8,7 +8,9 @@
 // work: it is a list); on a desktop they lie side by side. While the engine
 // auditions the world the presses roll and blank sheets land as its forks are
 // played. Everything shown comes from the engine's `DraftView`; the screen
-// computes nothing.
+// computes nothing. Under the papers, the challenger's start (DEC-101,
+// amended 2026-12-09): no seat, running for one at the next election, to be
+// chosen outright when it is not one of the papers.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGame } from "../state/gameStore";
 import { reducedMotion } from "../state/settings";
@@ -92,13 +94,14 @@ function TownPrint({ o }: { o: OpeningView }) {
   );
 }
 
-/** One opening as its town's front page. */
-function FrontPage({ o, index, count, opens, onChoose, busy }: { o: OpeningView; index: number; count: number; opens: string; onChoose: (i: number) => void; busy: boolean }) {
+/** One opening as its town's front page, dated the day play would begin there. */
+function FrontPage({ o, index, count, onChoose, busy }: { o: OpeningView; index: number; count: number; onChoose: (i: number) => void; busy: boolean }) {
   const tr = useGame((s) => s.tr);
   const seat = seatLine(tr, o);
+  const opens = formatDate(tr, o.opens);
   const head = `paper-${index}-head`;
   return (
-    <li className="paper" data-testid="draft-opening" data-template={o.template} data-town={o.town} aria-labelledby={head} aria-posinset={index + 1} aria-setsize={count}>
+    <li className="paper" data-testid="draft-opening" data-template={o.template} data-town={o.town} data-stands={o.stands ? "1" : "0"} aria-labelledby={head} aria-posinset={index + 1} aria-setsize={count}>
       <header className="paper-mast">
         <p className="paper-name" data-testid="paper-name">
           {paperName(tr, o)}
@@ -137,7 +140,7 @@ function FrontPage({ o, index, count, opens, onChoose, busy }: { o: OpeningView;
       <footer className="paper-foot">
         {seat && (
           <p className="paper-seat" data-testid="draft-seat">
-            {tr.t("ui-paper-seat", { seat })}
+            {tr.t(o.stands ? "ui-paper-stands" : "ui-paper-seat", { seat })}
           </p>
         )}
         <button type="button" className={index === 0 ? "btn btn-primary btn-block" : "btn btn-block"} disabled={busy} onClick={() => onChoose(index)} data-testid="draft-choose">
@@ -162,6 +165,29 @@ function inView(list: HTMLElement): number {
     }
   });
   return best;
+}
+
+/**
+ * The challenger's start chosen outright (DEC-101, amended 2026-12-09): under the papers when none of them is it.
+ * The race's headline as its paper would run it, where and what the player would run for, and when play begins.
+ */
+export function ChallengerOption({ draft, busy, onChoose }: { draft: DraftView; busy: boolean; onChoose: () => void }) {
+  const tr = useGame((s) => s.tr);
+  const c = draft.challenger;
+  if (!c || draft.openings.some((o) => o.stands)) return null;
+  const seat = seatLine(tr, c) ?? "";
+  return (
+    <section className="draft-challenger" aria-labelledby="draft-challenger-head" data-testid="draft-challenger" data-town={c.town}>
+      <p className="front-kicker">{tr.t("ui-draft-challenger-kicker")}</p>
+      <h2 id="draft-challenger-head" className="draft-challenger-head" data-testid="draft-challenger-pitch">
+        {c.pitch_key ? tr.event(c.pitch_key, c.args) : tr.event(c.title_key, c.args)}
+      </h2>
+      <p className="muted small">{tr.t("ui-draft-challenger-help", { seat, town: c.town_name, date: formatDate(tr, c.opens) })}</p>
+      <button type="button" className="btn" disabled={busy} onClick={onChoose} data-testid="draft-challenger-choose">
+        {tr.t("ui-draft-challenger-choose", { town: c.town_name })}
+      </button>
+    </section>
+  );
 }
 
 /** The openings once the audition is done: the front pages, best first. */
@@ -206,7 +232,7 @@ export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; bus
         }}
       >
         {draft.openings.map((o, i) => (
-          <FrontPage key={`${o.town}-${o.template}`} o={o} index={i} count={count} opens={opens} onChoose={onChoose} busy={busy} />
+          <FrontPage key={`${o.town}-${o.template}`} o={o} index={i} count={count} onChoose={onChoose} busy={busy} />
         ))}
       </ol>
       {count > 1 && (
@@ -276,6 +302,7 @@ export function Draft() {
   const draft = useGame((s) => s.draft);
   const busy = useGame((s) => s.busy);
   const choose = useGame((s) => s.chooseOpening);
+  const challenge = useGame((s) => s.chooseChallenger);
   const reroll = useGame((s) => s.rerollDraft);
   const leave = useGame((s) => s.leaveDraft);
   const working = draft === null;
@@ -287,6 +314,7 @@ export function Draft() {
         <p className="muted">{tr.t(working ? "ui-press-intro" : "ui-draft-intro")}</p>
       </header>
       {working ? <Presses /> : <DraftOpenings draft={draft} busy={busy} onChoose={(i) => void choose(i)} />}
+      {!working && <ChallengerOption draft={draft} busy={busy} onChoose={() => void challenge()} />}
       <div className="draft-actions">
         {!working && draft.openings.length > 0 && (
           <button type="button" className="btn" disabled={busy} onClick={() => void choose(0)} data-testid="draft-surprise">

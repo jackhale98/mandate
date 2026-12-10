@@ -58,6 +58,13 @@
       "facts": ["years", "posts_held", "laws_passed", "elections_won", "standing", "viability"],
     },
     {
+      // A challenger who ran for a seat and never took one (DEC-101,
+      // amended 2026-12-09): before the seat lost, which it would also be.
+      "id": "ending.not_elected", "title_key": "ending-not_elected", "text_key": "ending-not_elected-text", "tone": "defeat",
+      "when": { "type": "not_elected" },
+      "facts": ["years", "elections_lost", "mandate", "standing"],
+    },
+    {
       "id": "ending.lost_seat", "title_key": "ending-lost_seat", "text_key": "ending-lost_seat-text", "tone": "defeat",
       "when": { "type": "lost_seat" },
       "facts": ["years", "posts_held", "laws_passed", "elections_won", "elections_lost", "mandate"],

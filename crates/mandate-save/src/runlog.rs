@@ -104,6 +104,10 @@ pub struct DraftLog {
     pub digest: String,
     /// The candidate chosen (an index into `candidates`).
     pub chosen: Option<u32>,
+    /// The challenger's opening (an index into `candidates`), offered or
+    /// not (DEC-101 amended).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub challenger: Option<u32>,
     pub candidates: Vec<DraftEntry>,
 }
 
@@ -129,13 +133,21 @@ impl DraftLog {
     /// The scores of a draft, and which of its openings (by its place in
     /// the draft) was chosen.
     pub fn of(d: &Draft, chosen: Option<usize>) -> Self {
+        DraftLog::of_auditioned(d, chosen.and_then(|i| d.openings.get(i)).copied())
+    }
+
+    /// The scores of a draft, and which candidate (by its place among
+    /// those auditioned) was chosen: an opening offered, or the
+    /// challenger's chosen outright.
+    pub fn of_auditioned(d: &Draft, chosen: Option<usize>) -> Self {
         let r = |x: f64| (x * 1000.0).round() / 1000.0;
         DraftLog {
             months_ahead: d.months_ahead,
             found: d.found as u32,
             forks: d.forks,
             digest: mandate_sim::arcs::audition::digest(d),
-            chosen: chosen.and_then(|i| d.openings.get(i)).map(|i| *i as u32),
+            chosen: chosen.map(|i| i as u32),
+            challenger: d.challenger.map(|i| i as u32),
             candidates: d
                 .auditioned
                 .iter()

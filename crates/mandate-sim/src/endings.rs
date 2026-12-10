@@ -42,6 +42,9 @@ fn holds(state: &crate::State, c: &ConstitutionDef, rec: &LegacyRecord, w: &Endi
                 && pl.status.active()
                 && rec.count(|k| matches!(k, LegacyKind::Election { won: false, .. })) > 0
         }
+        EndingWhen::NotElected => {
+            holds(state, c, rec, &EndingWhen::LostSeat) && rec.posts_held().is_empty()
+        }
         EndingWhen::Event { event } => {
             rec.count(|k| match event {
                 PlayerEventKey::Deselected => matches!(k, LegacyKind::Deselected),

@@ -69,8 +69,15 @@ pub struct OpeningView {
     /// The matter is under way there already (else it opens on the first
     /// day of play).
     pub live: bool,
-    /// The seat the player would hold.
+    /// The seat the player would hold, or stand for ([`OpeningView::stands`]).
     pub post: Option<PostDto>,
+    /// The challenger's start (DEC-101, amended): the player holds no post
+    /// and stands for `post` in a race whose campaign is open as play
+    /// begins.
+    pub stands: bool,
+    /// The day play begins on this opening: the draft's (`DraftView.opens`),
+    /// or for a challenger the day after their race's campaign opens.
+    pub opens: DateView,
     /// The frame's line (`pitch-*`): the front page's headline.
     pub pitch_key: Option<String>,
     /// The paragraph under it (`pitch-*`, the same arguments), if the
@@ -147,6 +154,13 @@ fn paper_of(engine: &Engine, town: u32) -> Option<OutletView> {
 #[ts(export)]
 pub struct DraftView {
     pub openings: Vec<OpeningView>,
+    /// The challenger's opening (DEC-101, amended 2026-12-09): the race the
+    /// audition found most worth running, with the player holding no post
+    /// and standing in it. Always to be chosen outright
+    /// (`RequestBody::ChooseChallenger`), whether or not it is also among
+    /// `openings` (then it is the one whose `stands` is set). None: no
+    /// race to stand in.
+    pub challenger: Option<OpeningView>,
     /// Steps of `scan_step_days` the world is advanced, with nobody
     /// playing, before play begins (0: it begins as generated).
     pub months_ahead: u32,
@@ -188,6 +202,8 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         args,
         live: matches!(c.situation, audition::Situation::Live { .. }),
         post: a.arrival.post.or(c.post).map(|p| post_dto(engine, p)),
+        stands: a.arrival.stands,
+        opens: DateView::of(a.arrival.opens),
         pitch_key: frame.map(|f| f.pitch_key.clone()),
         standfirst_key: frame.and_then(|f| f.standfirst_key.clone()),
         paper: paper_of(engine, c.town.0),
@@ -223,6 +239,7 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
 pub fn draft_view_of(engine: &Engine, d: &Draft) -> DraftView {
     DraftView {
         openings: d.offered().map(|a| opening_view(engine, a)).collect(),
+        challenger: d.challenger().map(|a| opening_view(engine, a)),
         months_ahead: d.months_ahead,
         scan_step_days: SCAN_STEP_DAYS,
         opens: DateView::of(d.opens.add_days(1)),

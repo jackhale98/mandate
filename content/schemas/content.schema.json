@@ -10874,6 +10874,20 @@
         },
         {
           "additionalProperties": false,
+          "description": "As `lost_seat`, and the player has held no post this act: a\nchallenger who never took the seat they ran for (DEC-101 amended).",
+          "properties": {
+            "type": {
+              "const": "not_elected",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "Something happened to the player this act.",
           "properties": {
             "event": {
@@ -12588,6 +12602,10 @@
       "additionalProperties": false,
       "description": "An arc as an opening (DEC-101 §2): the seat the player arrives in and\nthe draft's line. The run is raised the day play begins, so its first\nstage's beats are on offer on turn 1 (the first-beat guarantee); the\nally and the opponent are the arc's `sides`; the clock is its stages'.\n(The design's hidden fact to uncover, `secret`, is not built.)",
       "properties": {
+        "challenger": {
+          "description": "The challenger's start (DEC-101, amended 2026-12-09; DEC-077 §2):\nthe player arrives holding no post, standing against the holder of\nthe entry post's marginal seat in its next race. The world is\nadvanced to the eve of that race's campaign, the player files, and\nthe run is raised once the campaign is open. The audition offers\none such opening per draft (the race it finds most worth running),\namong the three or to be chosen outright.",
+          "type": "boolean"
+        },
         "last_resort": {
           "description": "Drafted only when nothing else qualifies: the audition fills the\ndraft with every other opening first (owner, 2026-11-26: the\nbudget round, which a calm town has every year).",
           "type": "boolean"

@@ -54,8 +54,14 @@ pub struct OpeningChoice {
 pub struct Arrival {
     /// The opening's run (none: it could not be raised).
     pub run: Option<ArcId>,
-    /// The post the player holds.
+    /// The post the player holds, or stands for ([`Arrival::stands`]).
     pub post: Option<Post>,
+    /// The player holds no post and stands for `post` in a race now
+    /// running (the challenger's start, `frame.challenger`).
+    pub stands: bool,
+    /// The day play begins (the challenger's is the race's, later than the
+    /// draft's).
+    pub opens: mandate_core::SimDate,
     /// A beat of the run is on offer on turn 1, and the player knows of it.
     pub first_beat: bool,
     /// The pitch's arguments: the run's text arguments now.
@@ -120,8 +126,95 @@ fn seat_for(
     hood_of(&bound)
 }
 
+/// The most days the world is advanced to a challenger's race
+/// ([`race_eve`]): a local term and a little more.
+pub const RACE_EVE_MAX_DAYS: u32 = 5 * mandate_core::time::DAYS_PER_YEAR;
+
+/// Days from today to the eve of the campaign for the next race of the
+/// entry post in `town` (the challenger's start, `frame.challenger`): the
+/// first election day of the constitution's cycle (`next_cycle`, as the
+/// elections read it) on which the post is chosen and whose campaign has
+/// not opened yet. On the eve the player files; the next day the campaign
+/// opens with them on its ballot. `None`: no such race within
+/// [`RACE_EVE_MAX_DAYS`], or no entry post.
+pub fn race_eve(state: &State, content: &ContentBundle, town: MunicipalityId) -> Option<u32> {
+    use crate::player::start::{Start, StartPost};
+    use crate::politics::elections::{calendar_for, next_cycle, next_election_day};
+    let c = content.constitutions.get(&state.meta.constitution)?;
+    let start = Start::entry_challenger(state, content)?;
+    let at = Jurisdiction::town(town);
+    let post = match &start.post {
+        StartPost::Body(id) => Post::Seat {
+            body: mandate_content::PostKey::new(id)?,
+            at,
+            constituency: None,
+        },
+        StartPost::Office(id) => Post::Office {
+            office: mandate_content::PostKey::new(id)?,
+            at,
+        },
+    };
+    let (cal, term) = calendar_for(c, post)?;
+    let today = state.calendar.date;
+    let mut after = mandate_core::SimDate(today.0.saturating_sub(1));
+    loop {
+        let (day, weeks) = next_cycle(c, after)?;
+        let open = mandate_core::SimDate(day.0.saturating_sub(u32::from(weeks) * 7));
+        let elected = next_election_day(cal, term, mandate_core::SimDate(day.0 - 1)) == day;
+        if elected && open > today {
+            let days = today.days_until(open) - 1;
+            return (days <= RACE_EVE_MAX_DAYS).then_some(days);
+        }
+        if today.days_until(day) > RACE_EVE_MAX_DAYS {
+            return None;
+        }
+        after = day;
+    }
+}
+
+/// Advance the world `days` with nobody playing, in steps of
+/// [`SCAN_STEP_DAYS`] (the audition's forward scan's), the last shorter:
+/// the same steps however the days are cut ([`advance_step`]). Not
+/// logged.
+pub fn advance_days(engine: &mut Engine, days: u32) -> Result<(), String> {
+    let mut left = days;
+    while left > 0 {
+        left -= advance_step(engine, left)?;
+    }
+    Ok(())
+}
+
+/// One step of [`advance_days`] with `left` days to go: the days stepped.
+pub fn advance_step(engine: &mut Engine, left: u32) -> Result<u32, String> {
+    let step = left.min(SCAN_STEP_DAYS);
+    if step == 0 {
+        return Ok(0);
+    }
+    let log = engine.command_log().to_vec();
+    engine
+        .apply(Command::AdvanceDays { days: step })
+        .map_err(|e| e.to_string())?;
+    engine.restore_log(log);
+    Ok(step)
+}
+
+/// One day stepped with nobody playing. Not logged.
+fn step_day(engine: &mut Engine) -> Result<(), String> {
+    let log = engine.command_log().to_vec();
+    engine
+        .apply(Command::AdvanceDays { days: 1 })
+        .map_err(|e| e.to_string())?;
+    engine.restore_log(log);
+    Ok(())
+}
+
 /// Arrive in `town` on the opening of `template` (the frame): the player
-/// seated, the run raised on the one day stepped. Not logged.
+/// seated, the run raised on the one day stepped. A challenger's frame
+/// (`frame.challenger`) first advances the world to the eve of the next
+/// race's campaign ([`race_eve`]; nothing when it is there already), the
+/// player starts with no post, filed for the marginal seat, and a day is
+/// stepped for the campaign to open with them on its ballot before the
+/// run is raised. Not logged.
 pub fn arrive(
     engine: &mut Engine,
     town: MunicipalityId,
@@ -132,15 +225,32 @@ pub fn arrive(
         .arc(template)
         .ok_or_else(|| format!("no arc `{template}`"))?;
     let at = Jurisdiction::town(town);
+    let challenger = def.frame.as_ref().is_some_and(|f| f.challenger);
+    if challenger {
+        let days = race_eve(engine.state(), &content, town).ok_or("no race to stand in")?;
+        advance_days(engine, days)?;
+    }
     let near = seat_for(engine.state(), &content, def, at);
     let mut seated = Ok(());
     engine.setup(|s| {
-        seated = crate::player::start::seat_in(s, &content, town, near);
+        seated = match challenger {
+            true => crate::player::start::Start::entry_challenger(s, &content)
+                .ok_or_else(|| "the constitution has no entry post".to_string())
+                .and_then(|start| crate::player::start::start_in(s, &content, &start, town, near)),
+            false => crate::player::start::seat_in(s, &content, town, near),
+        };
         if seated.is_ok() {
             forget_elsewhere(s);
         }
     });
     seated?;
+    if challenger {
+        // The campaign opens, the player on its ballot.
+        step_day(engine)?;
+        if !crate::standin::campaigning(engine.state()) {
+            return Err("the party did not put the challenger on the ballot".into());
+        }
+    }
     if !engine.state().arcs.at(at).any(|r| r.template == def.id) {
         engine.seed_request(Request {
             effect: Effect::OpenArc {
@@ -150,11 +260,7 @@ pub fn arrive(
             cause: Cause::Player(PlayerAct::Start),
         });
     }
-    let log = engine.command_log().to_vec();
-    engine
-        .apply(Command::AdvanceDays { days: 1 })
-        .map_err(|e| e.to_string())?;
-    engine.restore_log(log);
+    step_day(engine)?;
     engine.setup(|s| {
         // The act's record begins where the player does (DEC-006), and the
         // first turn's day played follows the day stepped.
@@ -164,12 +270,25 @@ pub fn arrive(
     });
     let st = engine.state();
     let run = st.arcs.at(at).find(|r| r.template == def.id);
+    let held = crate::player::posts(st).first().cloned();
+    let filed = match st.player.as_ref().and_then(|p| p.filing) {
+        Some(crate::politics::elections::Filing::Stand { post }) => Some(post),
+        _ => None,
+    };
     Ok(Arrival {
         run: run.map(|r| r.id),
-        post: crate::player::posts(st).first().cloned(),
+        post: held.or(filed),
+        stands: held.is_none() && filed.is_some(),
+        opens: st.calendar.date,
         first_beat: run.is_some_and(|r| first_beat(st, &content, r)),
         args: run
-            .map(|r| pitch_args(st, &content, def, r))
+            .map(|r| {
+                let mut a = pitch_args(st, &content, def, r);
+                if challenger {
+                    a.extend(race_args(st));
+                }
+                a
+            })
             .unwrap_or_default(),
         cast: run
             .map(|r| {
@@ -202,6 +321,41 @@ pub fn arrive(
 pub fn open(engine: &mut Engine, choice: &OpeningChoice) -> Result<Arrival, String> {
     advance(engine, choice.months_ahead)?;
     arrive(engine, MunicipalityId(choice.town), &choice.template)
+}
+
+/// A challenger's race as the front page tells it: its day
+/// (`race_day`, `race_month_key`), whether the seat's holder stands again
+/// (`holder_stands`, `yes` or `no`) and by how many points they won it
+/// last time (`margin`). Facts, no prose (DEC-054).
+pub fn race_args(state: &State) -> Args {
+    let mut a = Args::new();
+    let Some(me) = state.player.as_ref().map(|p| p.politician) else {
+        return a;
+    };
+    let Some(race) = state
+        .politics
+        .elections
+        .races
+        .iter()
+        .find(|r| r.candidates.iter().any(|c| c.politician == me))
+    else {
+        return a;
+    };
+    let day = race.election_day.calendar();
+    a.insert("race_day".into(), day.day.to_string());
+    a.insert("race_month_key".into(), format!("month-{}", day.month));
+    let stands = race
+        .incumbent
+        .is_some_and(|i| race.candidates.iter().any(|c| c.politician == i));
+    a.insert(
+        "holder_stands".into(),
+        if stands { "yes" } else { "no" }.into(),
+    );
+    if let Some(i) = race.incumbent {
+        let m = crate::player::start::margin(&state.politics, i);
+        a.insert("margin".into(), format!("{:.0}", f64::from(m) * 100.0));
+    }
+    a
 }
 
 /// What was put to whoever the player was before lapses (they are someone

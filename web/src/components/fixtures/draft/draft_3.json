@@ -1,114 +1,29 @@
 {
   "openings": [
     {
-      "town": 28,
-      "town_name": "Wexaford",
-      "town_class": "rural",
-      "template": "arc.strike",
-      "title_key": "arc-strike",
-      "args": {
-        "clock_day": "30",
-        "clock_month_key": "month-1",
-        "day": "2",
-        "founded": "1921",
-        "hall": "Greenrow",
-        "hood": "North Cross",
-        "industry_key": "industry-mining",
-        "jobs": "525",
-        "manager": "Lio Quint",
-        "month_key": "month-1",
-        "official": "Dal Quint",
-        "official_cast": "yes",
-        "place": "Wexaford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-ore",
-        "stem": "Excelsior",
-        "steward": "Sofi Tamsinby",
-        "town": "Wexaford",
-        "union_share": "52",
-        "weeks": "0",
-        "works": "North Cross",
-        "works_key": "works-ore_mine",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 28,
-          "name": "Wexaford",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 3,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "pitch_key": "pitch-strike",
-      "standfirst_key": "pitch-strike-standfirst",
-      "paper": {
-        "id": 27,
-        "name_key": "outlet-regional_paper",
-        "place": "Valaia",
-        "kind": "region",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "steward",
-          "id": 1745,
-          "name": "Sofi Tamsinby",
-          "role_key": "occupation-shop_steward"
-        },
-        {
-          "role": "manager",
-          "id": 1532,
-          "name": "Lio Quint",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "official",
-          "id": 695,
-          "name": "Dal Quint",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.strike",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "rural"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 443
-      },
-      "picture_caption_key": "pitch-strike-picture"
-    },
-    {
-      "town": 24,
-      "town_name": "Quarroport",
+      "town": 18,
+      "town_name": "Gariwick",
       "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
+      "template": "arc.team",
+      "title_key": "arc-team",
       "args": {
-        "clock_day": "11",
+        "backers": "2",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
         "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
+        "crowd": "1810",
+        "crowd_share": "3",
         "day": "2",
-        "developer": "Kerstin Stoneer",
-        "hall": "Quarroport",
-        "hood": "Quarroport",
-        "member": "Oona Hartwell",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Nadia Grayley",
         "member_cast": "yes",
+        "members": "4",
         "month_key": "month-1",
-        "neighbour": "Tariq Quint",
-        "organiser": "Saul Iron",
-        "place": "Quarroport",
-        "town": "Quarroport",
+        "other": "Garton",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -119,60 +34,155 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 24,
-          "name": "Quarroport",
+          "id": 18,
+          "name": "Gariwick",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 1,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 24,
+        "id": 18,
         "name_key": "outlet-local_paper",
-        "place": "The Quarroport Courier",
+        "place": "The Gariwick Ledger",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
-          "role": "developer",
-          "id": 1488,
-          "name": "Kerstin Stoneer",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1486,
-          "name": "Saul Iron",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "neighbour",
-          "id": 1484,
-          "name": "Tariq Quint",
+          "role": "fan",
+          "id": 1414,
+          "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
+          "role": "chair",
+          "id": 1420,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
           "role": "member",
-          "id": 849,
-          "name": "Oona Hartwell",
+          "id": 653,
+          "name": "Nadia Grayley",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.zoning",
+        "template": "arc.team",
         "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
-        "kind": "hood",
-        "id": 188
+        "kind": "place",
+        "id": 293
       },
-      "picture_caption_key": "pitch-zoning-picture"
+      "picture_caption_key": "pitch-team-picture"
+    },
+    {
+      "town": 12,
+      "town_name": "Stratherwick",
+      "town_class": "town",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
+      "args": {
+        "backers": "3",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "0",
+        "day": "1",
+        "debt": "29",
+        "hood": "Eastend",
+        "laws": "3",
+        "member": "Sunniva Dell",
+        "member_cast": "yes",
+        "members": "5",
+        "month_key": "month-1",
+        "place": "Stratherwick",
+        "proposer": "Leda Lark",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Valen Brookwell",
+        "site": "Eastend",
+        "spread": "14",
+        "step": "borrowing",
+        "town": "Stratherwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 12,
+          "name": "Stratherwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 4,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
+      "paper": {
+        "id": 12,
+        "name_key": "outlet-local_paper",
+        "place": "The Stratherwick Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "regular",
+          "id": 1351,
+          "name": "Valen Brookwell",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "member",
+          "id": 796,
+          "name": "Sunniva Dell",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "proposer",
+          "id": 1128,
+          "name": "Leda Lark",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.institution",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 201
+      },
+      "picture_caption_key": "pitch-institution-picture"
     },
     {
       "town": 6,
@@ -220,6 +230,13 @@
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
@@ -262,6 +279,99 @@
       "picture_caption_key": "pitch-water-picture"
     }
   ],
+  "challenger": {
+    "town": 4,
+    "town_name": "Fenaton",
+    "town_class": "city",
+    "template": "arc.rival",
+    "title_key": "arc-rival",
+    "args": {
+      "ally": "Valen Janssenson",
+      "ally_cast": "yes",
+      "backer": "Bea Ardenson",
+      "backer_cast": "yes",
+      "chair": "Teo Ibarrason",
+      "chair_cast": "yes",
+      "day": "9",
+      "hall": "Southtown",
+      "holder_stands": "no",
+      "margin": "1",
+      "month_key": "month-9",
+      "paper": "The Fenaton Courier",
+      "paper_cast": "yes",
+      "place": "Fenaton",
+      "race_day": "3",
+      "race_month_key": "month-11",
+      "rival": "Lorcan Stoneson",
+      "town": "Fenaton",
+      "ward": "Fenaton",
+      "ward_cast": "yes",
+      "weeks": "0",
+      "year": "2020"
+    },
+    "live": false,
+    "post": {
+      "kind": "seat",
+      "id": "council",
+      "at": {
+        "kind": "municipality",
+        "tier": "local",
+        "id": 4,
+        "name": "Fenaton",
+        "name_key": "jurisdiction-municipality"
+      },
+      "constituency_number": 1,
+      "label_key": "body-council",
+      "role_key": "role-councillor"
+    },
+    "stands": true,
+    "opens": {
+      "day_number": 737551,
+      "year": 2020,
+      "month": 9,
+      "day": 9
+    },
+    "pitch_key": "pitch-rival",
+    "standfirst_key": "pitch-rival-standfirst",
+    "paper": {
+      "id": 4,
+      "name_key": "outlet-local_paper",
+      "place": "The Fenaton Courier",
+      "kind": "town",
+      "credibility": "medium"
+    },
+    "cast": [
+      {
+        "role": "chair",
+        "id": 1262,
+        "name": "Teo Ibarrason",
+        "role_key": "occupation-journalist"
+      },
+      {
+        "role": "backer",
+        "id": 1260,
+        "name": "Bea Ardenson",
+        "role_key": "occupation-clergy"
+      },
+      {
+        "role": "ally",
+        "id": 1259,
+        "name": "Valen Janssenson",
+        "role_key": "occupation-organiser"
+      }
+    ],
+    "tag": {
+      "template": "arc.rival",
+      "matter": "sector.knowledge",
+      "post": "councillor",
+      "town_class": "city"
+    },
+    "picture": {
+      "kind": "place",
+      "id": 77
+    },
+    "picture_caption_key": "pitch-rival-picture"
+  },
   "months_ahead": 0,
   "scan_step_days": 30,
   "opens": {

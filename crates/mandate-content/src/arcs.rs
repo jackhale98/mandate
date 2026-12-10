@@ -226,7 +226,21 @@ pub struct FrameDef {
     /// budget round, which a calm town has every year).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub last_resort: bool,
+    /// The challenger's start (DEC-101, amended 2026-12-09; DEC-077 §2):
+    /// the player arrives holding no post, standing against the holder of
+    /// the entry post's marginal seat in its next race. The world is
+    /// advanced to the eve of that race's campaign, the player files, and
+    /// the run is raised once the campaign is open. The audition offers
+    /// one such opening per draft (the race it finds most worth running),
+    /// among the three or to be chosen outright.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub challenger: bool,
 }
+
+/// The arguments a challenger's front page has beside its run's
+/// (`mandate_sim::arcs::opening::race_args`): the race's day, whether the
+/// seat's holder stands again (`yes`, `no`) and the points they won it by.
+pub const CHALLENGER_ARGS: &[&str] = &["race_day", "race_month", "holder_stands", "margin"];
 
 /// The front page's picture: a role of the cast, a place (the works, the
 /// hall) pictured at its door or an area (the neighbourhood), and its
@@ -2433,16 +2447,32 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             if !f.pitch_key.starts_with("pitch-") {
                 err(issues, "a frame's line is a `pitch-*` key".into());
             }
-            // Built from facts, without the cast's role words.
-            ck.key(&f.pitch_key, &[], issues);
+            // Built from facts, without the cast's role words; a
+            // challenger's also from its race's.
+            let extra: &[&str] = if f.challenger { CHALLENGER_ARGS } else { &[] };
+            ck.key(&f.pitch_key, extra, issues);
             if let Some(k) = &f.standfirst_key {
                 if !k.starts_with("pitch-") {
                     err(issues, "a frame's standfirst is a `pitch-*` key".into());
                 }
-                ck.key(k, &[], issues);
+                ck.key(k, extra, issues);
             }
             if let Some(p) = &f.post {
                 ck.role("frame", &p.seat_for, RoleKind::Area, issues);
+            }
+            // A challenger stands for the seat the start rule picks, in a
+            // campaign: the run is a standing arc of the campaign's.
+            if f.challenger && f.post.is_some() {
+                err(
+                    issues,
+                    "a challenger's frame names no seat (the start rule picks it)".into(),
+                );
+            }
+            if f.challenger && a.standing != Some(Standing::Campaign) {
+                err(
+                    issues,
+                    "a challenger's frame is a campaign's standing arc's".into(),
+                );
             }
             if let Some(p) = &f.picture {
                 let kind = if p.plot {
@@ -2457,7 +2487,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                         "a frame's picture caption is a `pitch-*` key".into(),
                     );
                 }
-                ck.key(&p.caption_key, &[], issues);
+                ck.key(&p.caption_key, extra, issues);
             }
         }
 
