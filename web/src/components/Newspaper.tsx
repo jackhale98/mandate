@@ -6,6 +6,7 @@ import { useGame } from "../state/gameStore";
 import type { Translator } from "../i18n/fluent";
 import { formatDate } from "../i18n/format";
 import { WhyButton } from "./why/WhyButton";
+import { RecapFront } from "./recap/RecapSheet";
 
 /** An outlet's name (a town paper is named after its office, DEC-079). */
 export function outletName(tr: Translator, o: OutletView): string {
@@ -30,6 +31,8 @@ export function Newspaper({ n }: { n: NewspaperView }) {
       <p className="muted small">
         {n.outlets.map((o) => `${outletName(tr, o)} (${tr.t(`credibility-${o.credibility}`)})`).join(" · ")}
       </p>
+      {/* Its front: last night's recap ("While you were away", M6), readable again from here. */}
+      <RecapFront />
       {n.articles.length === 0 ? (
         <p className="muted small">{tr.t("ui-newspaper-empty")}</p>
       ) : (

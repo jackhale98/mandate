@@ -384,7 +384,9 @@ pub(crate) fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>
     // event does in the log, while it keeps it.
     if matches!(
         it,
-        SummaryItem::RivalChanged { .. } | SummaryItem::Arc { .. } | SummaryItem::PlantNotice { .. }
+        SummaryItem::RivalChanged { .. }
+            | SummaryItem::Arc { .. }
+            | SummaryItem::PlantNotice { .. }
     ) && let Some(e) = kept.and_then(|id| engine.state().events.get(id))
     {
         let v = crate::views::event_view(e, engine);

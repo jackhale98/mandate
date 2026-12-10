@@ -18,6 +18,7 @@ import { useGame } from "../state/gameStore";
 import { roleText } from "./CharacterSheet";
 import { LeadLine, personName } from "./Knowing";
 import { Headlines } from "./Newspaper";
+import { RecapLink } from "./recap/RecapSheet";
 import { StatTile } from "./StatTile";
 import { Fold, Row, RowList } from "./notebook/rows";
 import { ArcLead, Lead } from "./notebook/Leads";
@@ -180,6 +181,7 @@ export function TownTab({ items = [], leads = [], arcs = [] }: { items?: Noteboo
       <Figures p={p} />
       <LooseEnds leads={leads} arcs={arcs} />
       <Talk items={talk} />
+      <RecapLink />
       {p.news.length > 0 && (
         <Fold id="town-news" title={tr.t("ui-news")} count={p.news.length}>
           <div className="rw-pad">

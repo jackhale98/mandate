@@ -1,0 +1,27 @@
+/* The night's recap (M6 "While you were away"): a sheet of short groups, most
+   important first, that wraps inside 320 px with no sideways scroll; every
+   target is at least 44 px (DEC-113 L7). */
+/* Over the pocket and the place panel it may be opened from. */
+.recap-scrim { z-index: 7; }
+.sheet.recap-sheet { z-index: 7; }
+.recap-sheet h2 { margin: 0; }
+.recap-masthead { margin: 0 0 2px; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+.recap-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.recap-group .sub { margin: 6px 0 0; }
+.recap-item { padding: 4px 0 8px; border-bottom: 1px solid var(--border); min-width: 0; }
+.recap-item:last-child { border-bottom: 0; }
+.recap-line { display: flex; align-items: center; gap: 6px; margin: 0; overflow-wrap: anywhere; }
+.recap-line > span:first-child { flex: 1; padding: 6px 0; }
+.recap-line .link-btn { flex: 1; min-height: 44px; }
+.recap-why { margin: 0; color: var(--muted); line-height: 1.35; }
+.recap-why li { margin-top: 2px; }
+.recap-vote { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); }
+.recap-vote p { margin: 0; }
+.recap-blocs { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; font-size: 0.875rem; }
+.recap-bloc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.recap-swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.recap-bloc-name { font-weight: 600; }
+.recap-bloc-count { font-variant-numeric: tabular-nums; }
+.recap-change { padding: 4px 0; }
+.recap-nights { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; }
+.recap-front { display: flex; flex-direction: column; gap: 6px; }

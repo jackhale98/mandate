@@ -1466,12 +1466,13 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .collect()
         };
         // Each member's vote, drawn in seat order (one draw each, as ever).
-        let tally = |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64, f64)]| -> Ballots {
-            leans
-                .iter()
-                .map(|(id, l, pull)| (*id, rng.chance(yes_probability(k, *l)), *pull))
-                .collect()
-        };
+        let tally =
+            |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64, f64)]| -> Ballots {
+                leans
+                    .iter()
+                    .map(|(id, l, pull)| (*id, rng.chance(yes_probability(k, *l)), *pull))
+                    .collect()
+            };
         // The recap's breakdown, kept where the player is looking (or on
         // their bill) so the state stays small.
         let player = r.player.map(|p| p.politician);

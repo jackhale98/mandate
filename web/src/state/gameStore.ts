@@ -1,7 +1,7 @@
 // App state (Zustand). Simulation data shown here is a cache of the latest
 // view model from the engine; the engine stays authoritative.
 import { create } from "zustand";
-import { reducedMotion } from "./settings";
+import { reducedMotion, useSettings } from "./settings";
 import { engine, expectKind } from "../engine/client";
 import type { OverviewView } from "../engine/protocol/OverviewView";
 import type { MapView } from "../engine/protocol/MapView";
@@ -37,6 +37,7 @@ import type { TalkTargetDto } from "../engine/protocol/TalkTargetDto";
 import type { TermReviewView } from "../engine/protocol/TermReviewView";
 import type { SkipProgressView } from "../engine/protocol/SkipProgressView";
 import type { SkipSummaryView } from "../engine/protocol/SkipSummaryView";
+import type { RecapView } from "../engine/protocol/RecapView";
 import type { SkipTargetDto } from "../engine/protocol/SkipTargetDto";
 import type { LegacyView } from "../engine/protocol/LegacyView";
 import type { AsksView } from "../engine/protocol/AsksView";
@@ -159,6 +160,10 @@ interface GameState {
   skipCancel: boolean;
   /** What happened while the player was away (the interrupt or homecoming summary), when shown. */
   skipSummary: SkipSummaryView | null;
+  /** The night's recap ("While you were away", M6): the latest night's after a turn, or the one asked for. */
+  recap: RecapView | null;
+  /** The recap's sheet is open. */
+  recapOpen: boolean;
   /** The act's Legacy record and epilogue (DEC-006), when open. */
   legacy: LegacyView | null;
   /** The career card (M6 note 23), once the act is over and it has been asked for. */
@@ -229,8 +234,8 @@ interface GameState {
   interior: InteriorState | null;
   /** The place view for the interior (who is here, what it offers now), refreshed after every command. */
   interiorPlace: PlacePanelView | null;
-  /** Opens when the passage ends (it never covers the passage). */
-  afterPassage: { electionNight: boolean };
+  /** Opens when the passage ends (it never covers the passage): election night, else the night's recap. */
+  afterPassage: { electionNight: boolean; recap?: boolean };
   toast: { key: string; args: Record<string, string> } | null;
   progress: { stage: string; fraction: number } | null;
   /** The new game's draft, once auditioned (the engine's view: no score). */
@@ -328,6 +333,11 @@ interface GameState {
   /** Stop the skip at the next safe point (between turns). */
   cancelSkip(): void;
   closeSkipSummary(): void;
+  /** Open the night's recap: the latest (no `turn`), or the night that ended `turn` while it is kept. */
+  openRecap(turn?: number): Promise<void>;
+  closeRecap(): void;
+  /** Fetch the latest night's recap (after a turn, and for the paper and the Notebook). */
+  loadRecap(): Promise<void>;
   /** Open (or close) the Legacy record and epilogue. */
   openLegacy(open: boolean): Promise<void>;
   /** Ask the engine for the career card (once the act is over); kept in the run file. */
@@ -586,6 +596,8 @@ export const useGame = create<GameState>((set, get) => {
     skipProgress: null,
     skipCancel: false,
     skipSummary: null,
+    recap: null,
+    recapOpen: false,
     legacy: null,
     careerCard: null,
     cardLoading: false,
@@ -686,7 +698,7 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const body = await engine().request({ kind: "new_game", payload: { seed: seed ?? randomSeed(), size, scenario, storyteller: storyteller ?? null, local_knowledge: localKnowledge ?? false, recent_openings: [] } });
         const overview = expectKind(body, "game_started");
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
+        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
         await persist();
         await get().refreshDesk();
         idleWork();
@@ -756,7 +768,7 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const overview = expectKind(await engine().request({ kind: "choose_opening", payload: { index } }), "game_started");
         rememberOpening(chosen.tag);
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
+        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
         await persist();
         await get().refreshDesk();
         idleWork();
@@ -1124,7 +1136,7 @@ export const useGame = create<GameState>((set, get) => {
 
     async skip(target) {
       if (get().busy || !get().run) return;
-      set({ busy: true, error: null, skipCancel: false, skipSummary: null, skipProgress: null });
+      set({ busy: true, error: null, skipCancel: false, skipSummary: null, recap: null, recapOpen: false, skipProgress: null });
       try {
         // A turn at a time: the engine keeps the skip between chunks, so the
         // player sees it move and can stop it between turns (a safe point).
@@ -1160,6 +1172,28 @@ export const useGame = create<GameState>((set, get) => {
 
     closeSkipSummary() {
       set({ skipSummary: null });
+    },
+
+    async loadRecap() {
+      try {
+        set({ recap: expectKind(await engine().request({ kind: "query", payload: { type: "recap" } }), "recap") });
+      } catch {
+        // No night yet, or the engine refused: nothing to tell.
+        set({ recap: null });
+      }
+    },
+
+    async openRecap(turn) {
+      try {
+        const r = expectKind(await engine().request({ kind: "query", payload: turn === undefined ? { type: "recap" } : { type: "recap", turn } }), "recap");
+        if (r) set({ recap: r, recapOpen: true });
+      } catch (e) {
+        set({ error: errText(e) });
+      }
+    },
+
+    closeRecap() {
+      set({ recapOpen: false });
     },
 
     async respondAsk(ask, accept) {
@@ -1234,7 +1268,7 @@ export const useGame = create<GameState>((set, get) => {
         await persist("ended");
         // Whatever was open (a scene, a talk, a sheet) closes: the run is over.
         useScene.getState().close();
-        set({ overview: applied.overview, stepAwayOpen: false, toast: null, decision: null, character: null, talk: null, talkTo: null, exchange: null, openPlace: null, place: null, interior: null, interiorPlace: null, termReview: null, skipSummary: null, promiseMenu: null, story: null, arc: null, pocketOpen: false, townMapOpen: false });
+        set({ overview: applied.overview, stepAwayOpen: false, toast: null, decision: null, character: null, talk: null, talkTo: null, exchange: null, openPlace: null, place: null, interior: null, interiorPlace: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, promiseMenu: null, story: null, arc: null, pocketOpen: false, townMapOpen: false });
         await get().refreshDesk();
       } catch (e) {
         set({ error: errText(e), stepAwayOpen: false });
@@ -1253,7 +1287,7 @@ export const useGame = create<GameState>((set, get) => {
       const off = engine().onProgress((stage, fraction) => set({ progress: { stage, fraction } }));
       try {
         const overview = expectKind(await engine().request({ kind: "start_from_code", payload: { code } }), "game_started");
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
+        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
         await persist();
         await get().refreshDesk();
       } catch (e) {
@@ -1443,6 +1477,7 @@ export const useGame = create<GameState>((set, get) => {
       if (s.legacy) void s.openLegacy(false);
       if (s.promiseMenu) void s.openPromises(false);
       if (s.skipSummary) s.closeSkipSummary();
+      if (s.recapOpen) s.closeRecap();
     },
 
     setNotebookQuery(q) {
@@ -1485,13 +1520,14 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     async endTurn() {
+      if (get().recapOpen) set({ recapOpen: false });
       const running = get().passage;
       if (running) {
         // Ending the turn again while the night passes: let it pass now; if something waited for it, show that first.
         if (!running.to) return;
-        const waited = get().afterPassage.electionNight;
+        const waited = get().afterPassage;
         get().finishPassage();
-        if (waited) return;
+        if (waited.electionNight || waited.recap) return;
       }
       if (get().busy) return;
       const from = get().overview;
@@ -1512,13 +1548,18 @@ export const useGame = create<GameState>((set, get) => {
         // Election night whenever an election was held where the player
         // lives, on a ballot or not (play note 20).
         const night = lastDay !== null && lastDay !== before && (after?.results.length ?? 0) > 0;
+        // The night's recap: it opens after the passage when the night held something worth it (and the player
+        // has not turned it off); election night tells its own night first.
+        await get().loadRecap();
+        const recap = !night && (get().recap?.notable ?? false) && useSettings.getState().recapAfterTurn;
         const p = get().passage;
         const ov = get().overview;
         // "N days later" counts between the two days the bar shows (the days played, DEC-114), not the turn's length
         // (playtest fixes 1: "2 weeks later" between dates 13 to 23 days apart).
         const days = ov ? ov.day.day_number - (p?.from.day_number ?? ov.day.day_number) : 0;
-        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [], days: days > 0 ? days : p.days }, afterPassage: { electionNight: night } });
+        if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [], days: days > 0 ? days : p.days }, afterPassage: { electionNight: night, recap } });
         else if (night) set({ electionNight: true });
+        else if (recap) set({ recapOpen: true });
       } catch (e) {
         set({ error: errText(e), passage: null });
       } finally {
@@ -1533,14 +1574,14 @@ export const useGame = create<GameState>((set, get) => {
 
     finishPassage() {
       const after = get().afterPassage;
-      set({ passage: null, afterPassage: { electionNight: false }, ...(after.electionNight ? { electionNight: true } : {}) });
+      set({ passage: null, afterPassage: { electionNight: false }, ...(after.electionNight ? { electionNight: true } : {}), ...(after.recap ? { recapOpen: true } : {}) });
     },
 
     async saveAndQuit() {
       set({ busy: true });
       try {
         await persist();
-        set({ screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null });
+        set({ screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null });
         await get().refreshRuns();
       } catch (e) {
         set({ error: errText(e) });
@@ -1555,7 +1596,7 @@ export const useGame = create<GameState>((set, get) => {
         const rec = await saveStore().getRun(runId);
         if (!rec) throw new Error("Save not found");
         const overview = await engine().importSave(rec.bytes);
-        set({ overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
+        set({ overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
         await get().refreshDesk();
         idleWork();
       } catch (e) {

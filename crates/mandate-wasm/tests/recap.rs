@@ -117,7 +117,11 @@ fn the_night_s_votes_are_named_with_their_counts() {
         assert!(v.my_vote.is_some(), "the player sits in the body");
         assert!(v.needed.is_some());
         assert!(["yours", "crossed", "whip", "free"].contains(&v.how.as_str()));
-        assert!(i.why.iter().any(|w| w.key == format!("recap-how-{}", v.how)));
+        assert!(
+            i.why
+                .iter()
+                .any(|w| w.key == format!("recap-how-{}", v.how))
+        );
         assert!(i.why.iter().any(|w| w.key == "recap-you-sponsored"));
         assert!(i.why.iter().any(|w| w.key == "recap-you-voted"));
     }
@@ -135,9 +139,11 @@ fn an_ask_left_to_lapse_is_named() {
             e.apply(Command::EndTurn).unwrap();
             let r = recap_view(&e, None).unwrap();
             renders(&e, &r);
-            if let Some(i) = r.items.iter().find(|i| {
-                i.text.key == "recap-ask-lapsed" || i.text.key == "recap-ask-came-lapsed"
-            }) {
+            if let Some(i) = r
+                .items
+                .iter()
+                .find(|i| i.text.key == "recap-ask-lapsed" || i.text.key == "recap-ask-came-lapsed")
+            {
                 assert_eq!(i.group, "ask");
                 assert!(r.notable);
                 assert!(i.text.args.contains_key("ask_key"));

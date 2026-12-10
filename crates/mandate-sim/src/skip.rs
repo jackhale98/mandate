@@ -544,7 +544,12 @@ fn focus_approval(state: &crate::State, focus: &[crate::world::Jurisdiction]) ->
     hoods.dedup();
     let (mut acc, mut w) = (0.0f64, 0.0f64);
     for h in hoods {
-        for c in state.population.hoods.get(h).map_or(&[][..], |x| &x.cohorts[..]) {
+        for c in state
+            .population
+            .hoods
+            .get(h)
+            .map_or(&[][..], |x| &x.cohorts[..])
+        {
             acc += c.player_approval as f64 * c.count as f64;
             w += c.count as f64;
         }
@@ -574,12 +579,10 @@ fn top_worry(
 
 /// Whether a town is in the player's focus, itself or within a region or
 /// nation of it (tier-generic, DEC-098).
-pub fn town_in_focus(
-    state: &crate::State,
-    focus: &[crate::world::Jurisdiction],
-    m: u32,
-) -> bool {
-    let mut j = Some(crate::world::Jurisdiction::town(crate::world::MunicipalityId(m)));
+pub fn town_in_focus(state: &crate::State, focus: &[crate::world::Jurisdiction], m: u32) -> bool {
+    let mut j = Some(crate::world::Jurisdiction::town(
+        crate::world::MunicipalityId(m),
+    ));
     while let Some(x) = j {
         if focus.contains(&x) {
             return true;
@@ -1160,7 +1163,9 @@ pub fn observe(run: &mut SkipRun, state: &crate::State, content: &ContentBundle)
                     opened: false,
                 })
             }
-            K::RivalChanged { rival, was, why, .. } => Some(SummaryItem::RivalChanged {
+            K::RivalChanged {
+                rival, was, why, ..
+            } => Some(SummaryItem::RivalChanged {
                 rival: *rival,
                 was: *was,
                 why: why.clone(),

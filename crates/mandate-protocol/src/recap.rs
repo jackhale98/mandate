@@ -715,7 +715,10 @@ fn items(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
                     .iter()
                     .find(|p| p.id.0 == *plant)
                     .and_then(|p| {
-                        place_target(engine, mandate_sim::places::Location::Place { place: p.place })
+                        place_target(
+                            engine,
+                            mandate_sim::places::Location::Place { place: p.place },
+                        )
                     });
             }
             _ => {}
@@ -882,9 +885,10 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
     }
     for e in night_events(engine, r) {
         match &e.kind {
-            EventKind::ScandalBroke { politician, .. } if *politician == me.0 => {
-                add(&["standing", "approval"], TextView::new("recap-why-scandal"))
-            }
+            EventKind::ScandalBroke { politician, .. } if *politician == me.0 => add(
+                &["standing", "approval"],
+                TextView::new("recap-why-scandal"),
+            ),
             EventKind::PolicyEnacted { policy, .. } if my_bill(*policy) => add(
                 &["record", "standing", "approval"],
                 policy_text("recap-why-law-mine", *policy),
