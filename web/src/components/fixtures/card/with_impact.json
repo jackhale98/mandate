@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Birgit Carrwell",
-  "party": "New Dawn League",
+  "name": "Keir Quarryson",
+  "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,7 +28,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,7 +45,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 2,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -72,7 +72,7 @@
           "town": "Belenmouth"
         }
       },
-      "law": 593,
+      "law": 575,
       "arc": null,
       "hood": 102,
       "count": 5,
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -159,5 +159,5 @@
     "over_pm": 0
   },
   "code": null,
-  "build": "0.1.0 · e038c379"
+  "build": "0.1.0 · dd73d3e1"
 }

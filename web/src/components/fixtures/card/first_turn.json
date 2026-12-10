@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Birgit Carrwell",
-  "party": "New Dawn League",
+  "name": "Keir Quarryson",
+  "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 1,
-      "win_pm": 250,
+      "wins": 0,
+      "win_pm": 0,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": -147
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": -482
         },
         {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 30
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -67
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 30
+          "margin_pm": 43
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 2,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -145,7 +145,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.82ATK.S7F",
-  "build": "0.1.0 · e038c379"
+  "code": "M1.3.S0.-.B2GE.BR43.-.U3ZVW.TYI",
+  "build": "0.1.0 · dd73d3e1"
 }
