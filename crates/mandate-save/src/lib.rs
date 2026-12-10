@@ -122,7 +122,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// (`VoteRecord::blocs`, `crossed`, `player`), and the summary items
 /// `rival_changed`, `arc` and `plant_notice`, which an older build cannot
 /// read.
-pub const SAVE_FORMAT_VERSION: u16 = 60;
+/// v61: fallible answers and power shapes (DEC-117, DEC-091 amended): a
+/// town's power shape and holders (`TownCharacter::shape`), the claims a
+/// ledger entry holds (`Entry::claims`) and the conditions `power_shape`,
+/// `seat_share`, `organisations`, `kin_in_posts`, `outlet` and
+/// `believes_nobody`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 61;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -510,6 +515,10 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // The night's recap: every new field is optional and an older save
         // has none (the first night after loading keeps one).
         (59, night_recap),
+        // Fallible answers and power shapes: the shape is drawn at the
+        // next monthly pass, and the claims of what the player knows are
+        // recorded from live state as the save loads (`knowledge::on_load`).
+        (60, power_shapes),
     ];
     let mut value = value;
     let mut v = from;
@@ -1493,6 +1502,15 @@ fn verb_scenes(value: serde_json::Value) -> Result<serde_json::Value, SaveError>
 /// v59 → v60 (the night's recap): recaps, the snapshots' new figures and
 /// the votes' breakdowns are new and optional; nothing to carry.
 fn night_recap(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v60 → v61 (fallible answers and power shapes): a town's shape is drawn
+/// at the next monthly pass, and what the player knows of who runs things
+/// and the rival's plans becomes a claim of the live truth as the save
+/// loads (FALLIBLE_ANSWERS §6.7, `knowledge::on_load`); nothing to carry
+/// here.
+fn power_shapes(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

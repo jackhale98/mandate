@@ -668,11 +668,15 @@ pub fn character_view(engine: &Engine, id: u32) -> Option<CharacterView> {
         memories,
         is_player,
         is_rival: town.is_some_and(|t| t.rival == Some(id)),
+        // Whom the player believes runs the town (FALLIBLE_ANSWERS §6.4).
         is_broker: m.is_some_and(|m| {
-            gate.level(&Subject::Broker {
+            let s = Subject::Broker {
                 town: MunicipalityId(m),
-            }) >= Level::Known
-        }) && town.is_some_and(|t| t.broker == Some(id)),
+            };
+            gate.level(&s) >= Level::Known
+                && mandate_sim::player::knowledge::believed(st, &s).and_then(|(v, _)| v.person())
+                    == Some(id)
+        }),
         goals,
         favours_with_others,
         knowledge: {
@@ -842,8 +846,10 @@ pub fn town_character_view(engine: &Engine, m: usize) -> Option<TownCharacterVie
     );
     let broker_subject = Subject::Broker { town };
     let broker_level = gate.level(&broker_subject);
-    let broker = t
-        .broker
+    // Whom the player believes it is (FALLIBLE_ANSWERS §6.4), never the
+    // truth they have not been told.
+    let broker = mandate_sim::player::knowledge::believed(st, &broker_subject)
+        .and_then(|(v, _)| v.person())
         .filter(|_| broker_level >= Level::Heard)
         .and_then(|id| person_ref(engine, id))
         .map(|p| PersonRefView {

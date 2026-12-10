@@ -560,7 +560,11 @@ fn ordinary_places_are_always_listed() {
 
 #[test]
 fn never_gated_with_an_empty_ledger() {
-    let mut e = game(19);
+    // Seed 19 until power shapes (2026-12-10): its world moved, and the
+    // plant closure's hidden first stage (learned, so gated) entered its
+    // story. Of seeds 19 to 34, 29 is the first whose story has no hidden
+    // stage after 14 turns and whose decisions cite no learned source.
+    let mut e = game(29);
     for _ in 0..14 {
         e.apply(Command::EndTurn).unwrap();
     }

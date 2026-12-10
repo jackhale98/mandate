@@ -325,6 +325,18 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         .scandals
         .iter()
         .any(|x| x.running() && x.town == w.town.0);
+    // The town's own paper (power shapes' `outlet`, DEC-117).
+    let paper = st
+        .media
+        .outlets
+        .iter()
+        .any(|o| !o.social && o.scope.at() == mandate_sim::world::Jurisdiction::town(w.town));
+    let shapes: Vec<String> = c
+        .power_shapes
+        .iter()
+        .map(|s| format!("{:?}", s.id))
+        .collect();
+    let all_shapes = shapes.join(", ");
     let headline = st.media.stories.iter().any(|s| {
         s.town == w.town.0
             && s.date.days_until(st.calendar.date) <= condition::NEWS_DAYS
@@ -461,6 +473,42 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             parse(r#"{ "type": "rival_record", "min": 0, "max": 1 }"#),
             At::Here(street),
             true,
+        ),
+        // Power shapes (DEC-117): every town has one of them; the shares
+        // are of a legislature with seats; the town's leaders and kin.
+        (
+            parse(&format!(
+                r#"{{ "type": "power_shape", "shapes": [{all_shapes}] }}"#
+            )),
+            At::Town,
+            true,
+        ),
+        (
+            parse(&format!(
+                r#"{{ "type": "power_shape", "shapes": [{all_shapes}], "is": false }}"#
+            )),
+            At::Town,
+            false,
+        ),
+        (
+            parse(r#"{ "type": "seat_share", "party": "largest", "min": 0.0, "max": 1.0 }"#),
+            At::Town,
+            true,
+        ),
+        (
+            parse(r#"{ "type": "organisations", "min": 1 }"#),
+            At::Town,
+            true,
+        ),
+        (
+            parse(r#"{ "type": "kin_in_posts", "min": 1 }"#),
+            At::Town,
+            true,
+        ),
+        (
+            parse(r#"{ "type": "outlet", "reach_min": 0.0 }"#),
+            At::Town,
+            paper,
         ),
         (
             Condition::Scandal {
@@ -731,6 +779,17 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             parse(r#"{ "type": "is_broker", "slot": "speaker" }"#),
             At::Talk(None),
             true,
+        ),
+        // The broker names themself: they never believe nobody runs things.
+        (
+            parse(r#"{ "type": "believes_nobody", "is": false }"#),
+            At::Talk(None),
+            true,
+        ),
+        (
+            parse(r#"{ "type": "believes_nobody" }"#),
+            At::Talk(None),
+            false,
         ),
         (
             parse(r#"{ "type": "is_rival", "slot": "speaker", "is": false }"#),

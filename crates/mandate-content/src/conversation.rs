@@ -294,6 +294,10 @@ pub struct TalkLineDef {
     /// Where the line points the player.
     #[serde(default)]
     pub lead: Option<TalkLeadDef>,
+    /// The claim it records on a subject people can be wrong about (who
+    /// runs things): what it names, with the speaker as its source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub claim: Option<LineClaimDef>,
     /// Changes to the relationship.
     #[serde(default)]
     pub effects: Vec<TalkEffectDef>,
@@ -467,6 +471,88 @@ pub enum HoodOf {
 pub struct TeachDef {
     pub subject: SubjectRef,
     pub level: Level,
+}
+
+/// The claim a line records on a subject people can be wrong about (who
+/// runs things, the rival's plans, gossip; FALLIBLE_ANSWERS §6): whatever
+/// the line names, with the
+/// speaker as its source. Recorded whether or not the line teaches a level
+/// (a safe answer naming the visible power is a claim, not a miss).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct LineClaimDef {
+    pub subject: SubjectRef,
+    pub says: TeachClaim,
+}
+
+/// What a line that teaches a fallible subject claims (FALLIBLE_ANSWERS §3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum TeachClaim {
+    /// What the speaker believes (right or wrong): the `$broker` they name,
+    /// or that nobody runs things.
+    SpeakerBelief,
+    /// The visible power: the holder of the executive office (the safe
+    /// answer, at "one person says").
+    VisiblePower,
+    /// The speaker admits it is them (first-hand: "you have seen it").
+    Admitted,
+}
+
+/// Fallible answers (FALLIBLE_ANSWERS §3, §5): how often a speaker is right
+/// about who runs things, by how close to power they stand, and what
+/// acting on a wrong belief costs beyond the action's own price.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FallibleParams {
+    /// The chance a speaker's belief is right: `base + closeness × slope`,
+    /// within [`min`, `max`].
+    pub base: f64,
+    pub slope: f64,
+    pub min: f64,
+    pub max: f64,
+    /// Closeness to power (0..1) is the sum of: the level public facts give
+    /// them on the subject (× `level`: unknown 0, heard ⅓, known ⅔,
+    /// detailed 1), a post or an organisation they lead (`post`), working
+    /// at a holder's place (`works_with`), and a relationship with a holder
+    /// either way (`tie`); clamped to 1.
+    pub level: f64,
+    pub post: f64,
+    pub works_with: f64,
+    pub tie: f64,
+    /// Someone they think this little of (opinion) is someone they resent.
+    pub resent_below: f64,
+    /// Opposing the wrong person openly: each member of the body who knows
+    /// better thinks less of the player (opinion change before personality).
+    pub wrong_oppose_opinion: f64,
+    /// Repeating gossip about someone: their opinion of the player, more
+    /// when the gossip is wrong; the listener's opinion of them when it is
+    /// believed; and the gossiped-about's opinion of whoever told the player.
+    pub gossip_opinion: f64,
+    pub gossip_wrong_opinion: f64,
+    pub gossip_listener_opinion: f64,
+    pub gossip_source_opinion: f64,
+}
+
+impl Default for FallibleParams {
+    fn default() -> Self {
+        FallibleParams {
+            base: 1.0,
+            slope: 0.0,
+            min: 1.0,
+            max: 1.0,
+            level: 0.0,
+            post: 0.0,
+            works_with: 0.0,
+            tie: 0.0,
+            resent_below: -100.0,
+            wrong_oppose_opinion: 0.0,
+            gossip_opinion: 0.0,
+            gossip_wrong_opinion: 0.0,
+            gossip_listener_opinion: 0.0,
+            gossip_source_opinion: 0.0,
+        }
+    }
 }
 
 /// A lead a line opens (a deflecting line usually points somewhere).
@@ -776,6 +862,9 @@ pub struct TalkParams {
     pub pitch: PitchParams,
     pub support: SupportParams,
     pub favour: FavourParams,
+    /// Fallible answers (FALLIBLE_ANSWERS §3): absent, everyone is right.
+    #[serde(default)]
+    pub fallible: FallibleParams,
 }
 
 impl Default for TalkParams {
@@ -815,6 +904,7 @@ impl Default for TalkParams {
                 refused_opinion: 0.0,
             },
             favour: FavourParams { sway_share: 0.5 },
+            fallible: FallibleParams::default(),
         }
     }
 }
@@ -1478,6 +1568,25 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 issues.push(Issue::error(
                     id,
                     "a reactive line (priority 2) carries a `player_did`, `ask_outcome`, `remembers` or `sifted` condition",
+                ));
+            }
+        }
+        // A claim (FALLIBLE_ANSWERS §6) is on a subject people can be
+        // wrong about: who runs things, the rival's plans, or gossip about
+        // the person the reply is about. Only who runs things has a visible
+        // power or a holder who admits it.
+        if let Some(c) = &l.claim {
+            let fallible = matches!(&c.subject, SubjectRef::Broker | SubjectRef::RivalPlans)
+                || matches!(&c.subject, SubjectRef::Person { slot } if slot == "about");
+            if !fallible {
+                issues.push(Issue::error(
+                    id,
+                    "a line's `claim` is on `broker`, `rival_plans` or the `about` person only",
+                ));
+            } else if c.says != TeachClaim::SpeakerBelief && c.subject != SubjectRef::Broker {
+                issues.push(Issue::error(
+                    id,
+                    "only a claim on who runs things (`broker`) names the visible power or is admitted",
                 ));
             }
         }

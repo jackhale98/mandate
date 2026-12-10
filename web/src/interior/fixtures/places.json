@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.12989212380955356,
+        "risk": 0.12840475016385203,
         "shady": null
       }
     ],
@@ -31,7 +31,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1299,
+        "id": 1300,
         "ambient_slot": null,
         "name": "Bodil Alderwell",
         "role_key": "occupation-organiser",
@@ -936,7 +936,7 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1300,
+          "id": 1301,
           "ambient_slot": null,
           "name": "Mara Ibarra",
           "role_key": "occupation-editor",
@@ -971,7 +971,7 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1300,
+          "id": 1301,
           "ambient_slot": null,
           "name": "Mara Ibarra",
           "role_key": "occupation-editor",
@@ -1027,7 +1027,7 @@
     },
     "people": [
       {
-        "id": 1300,
+        "id": 1301,
         "ambient_slot": null,
         "name": "Mara Ibarra",
         "role_key": "occupation-editor",
@@ -1729,7 +1729,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1295,
+          "id": 1296,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1749,7 +1749,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1295,
+          "id": 1296,
           "ambient_slot": null,
           "name": "Anouk Carr",
           "role_key": "occupation-party_chair",
@@ -1793,7 +1793,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1295,
+        "id": 1296,
         "ambient_slot": null,
         "name": "Anouk Carr",
         "role_key": "occupation-party_chair",
@@ -1804,21 +1804,10 @@
         "has_news": false
       },
       {
-        "id": 1301,
+        "id": 1302,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1303,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
         "tier": "principal",
         "level": "unknown",
         "rumoured": false,
@@ -1848,7 +1837,7 @@
         "has_news": false
       },
       {
-        "id": 1540,
+        "id": 1306,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1861,7 +1850,6 @@
     ],
     "here_as": [
       "presiding",
-      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -2548,7 +2536,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1302,
+        "id": 1303,
         "ambient_slot": null,
         "name": "Cosmo Stone",
         "role_key": "occupation-union_steward",

@@ -19,6 +19,7 @@ pub mod media;
 pub mod narrative;
 pub mod overrides;
 pub mod policy_family;
+pub mod power_shapes;
 pub mod routines;
 pub mod sift;
 pub mod town_map_layers;

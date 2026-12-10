@@ -4976,6 +4976,146 @@
         },
         {
           "additionalProperties": false,
+          "description": "The town's power shape (`power_shapes.jsonc`) is (or is not) one of\nthese: `$shape_key`. The truth, so it frames and decides like any\nsituation; it is never the player's belief.",
+          "properties": {
+            "is": {
+              "default": true,
+              "type": "boolean"
+            },
+            "shapes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "power_shape",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "shapes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The share of the seats of the town's legislature (the constitution's)\nheld by one party within [min, max] (0..1): the party of the\nexecutive office's holder, or the largest party.",
+          "properties": {
+            "max": {
+              "default": null,
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "default": null,
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "party": {
+              "$ref": "#/$defs/SeatParty"
+            },
+            "type": {
+              "const": "seat_share",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "party"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "At least `min` organisation leaders in the town (`stake`: any with a\nstake at all, or a stake in the town's industry or live crisis).",
+          "properties": {
+            "min": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "stake": {
+              "$ref": "#/$defs/OrgStake",
+              "default": "any"
+            },
+            "type": {
+              "const": "organisations",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "min"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "At least `min` people of one family name hold posts or lead\norganisations in the town.",
+          "properties": {
+            "min": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": {
+              "const": "kin_in_posts",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "min"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A paper of the town's own (not social media) reaches at least\n`reach_min` of its adults.",
+          "properties": {
+            "reach_min": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "outlet",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "reach_min"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Asked who runs things, the speaker would say that nobody does\n(their belief, FALLIBLE_ANSWERS §3; `is: false`: they would name\nsomeone). Needs a conversation.",
+          "properties": {
+            "is": {
+              "default": true,
+              "type": "boolean"
+            },
+            "type": {
+              "const": "believes_nobody",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "description": "The rival's record of visible work within [min, max] (0..1): `$rival`.",
           "properties": {
             "max": {
@@ -11006,6 +11146,116 @@
         }
       ]
     },
+    "ErrorDef": {
+      "description": "Whom a wrong answer names (FALLIBLE_ANSWERS §3, POWER_SHAPES §2).",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Their own boss: the leader of the place they work at.",
+          "properties": {
+            "type": {
+              "const": "boss",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The person in town they think least of, below\n`talk_params.fallible.resent_below`.",
+          "properties": {
+            "type": {
+              "const": "resented",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The holder of the jurisdiction's executive office.",
+          "properties": {
+            "type": {
+              "const": "visible_power",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Two camps: the other camp's leader (for someone on one side).",
+          "properties": {
+            "type": {
+              "const": "rival_camp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A family: the relative in a post they deal with, not the head.",
+          "properties": {
+            "type": {
+              "const": "relative",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Someone in town of one of these occupations (the paper's editor).",
+          "properties": {
+            "occupations": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "occupation",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "occupations"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "That nobody runs anything.",
+          "properties": {
+            "type": {
+              "const": "nobody",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "EventAgent": {
       "description": "Whose doing an event is, for `event_by`.",
       "oneOf": [
@@ -11716,6 +11966,90 @@
         "threat",
         "repeat_days",
         "response_days"
+      ],
+      "type": "object"
+    },
+    "FallibleParams": {
+      "additionalProperties": false,
+      "description": "Fallible answers (FALLIBLE_ANSWERS §3, §5): how often a speaker is right\nabout who runs things, by how close to power they stand, and what\nacting on a wrong belief costs beyond the action's own price.",
+      "properties": {
+        "base": {
+          "description": "The chance a speaker's belief is right: `base + closeness × slope`,\nwithin [`min`, `max`].",
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_listener_opinion": {
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_opinion": {
+          "description": "Repeating gossip about someone: their opinion of the player, more\nwhen the gossip is wrong; the listener's opinion of them when it is\nbelieved; and the gossiped-about's opinion of whoever told the player.",
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_source_opinion": {
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_wrong_opinion": {
+          "format": "double",
+          "type": "number"
+        },
+        "level": {
+          "description": "Closeness to power (0..1) is the sum of: the level public facts give\nthem on the subject (× `level`: unknown 0, heard ⅓, known ⅔,\ndetailed 1), a post or an organisation they lead (`post`), working\nat a holder's place (`works_with`), and a relationship with a holder\neither way (`tie`); clamped to 1.",
+          "format": "double",
+          "type": "number"
+        },
+        "max": {
+          "format": "double",
+          "type": "number"
+        },
+        "min": {
+          "format": "double",
+          "type": "number"
+        },
+        "post": {
+          "format": "double",
+          "type": "number"
+        },
+        "resent_below": {
+          "description": "Someone they think this little of (opinion) is someone they resent.",
+          "format": "double",
+          "type": "number"
+        },
+        "slope": {
+          "format": "double",
+          "type": "number"
+        },
+        "tie": {
+          "format": "double",
+          "type": "number"
+        },
+        "works_with": {
+          "format": "double",
+          "type": "number"
+        },
+        "wrong_oppose_opinion": {
+          "description": "Opposing the wrong person openly: each member of the body who knows\nbetter thinks less of the player (opinion change before personality).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "base",
+        "slope",
+        "min",
+        "max",
+        "level",
+        "post",
+        "works_with",
+        "tie",
+        "resent_below",
+        "wrong_oppose_opinion",
+        "gossip_opinion",
+        "gossip_wrong_opinion",
+        "gossip_listener_opinion",
+        "gossip_source_opinion"
       ],
       "type": "object"
     },
@@ -14228,6 +14562,102 @@
         "detailed"
       ],
       "type": "object"
+    },
+    "HoldersDef": {
+      "description": "Who holds a shape's pull.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One person behind the scenes: the organisation leader with the most\nweight and stake, or the most senior officeholder (today's broker).",
+          "properties": {
+            "type": {
+              "const": "broker",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The holder of the jurisdiction's executive office (the constitution's).",
+          "properties": {
+            "type": {
+              "const": "executive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The leaders of the two organisations with the largest stakes, of\ndifferent occupations: the stronger first.",
+          "properties": {
+            "type": {
+              "const": "camps",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The family name with the most people in posts or leading\norganisations: its members there, the most senior first (the head).",
+          "properties": {
+            "type": {
+              "const": "family",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The owner of the town's paper: a leader of one of these occupations\n(the most influential).",
+          "properties": {
+            "occupations": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "outlet_owner",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "occupations"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Nobody: a fractured body.",
+          "properties": {
+            "type": {
+              "const": "nobody",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "HoodOf": {
       "description": "Which neighbourhood a subject names.",
@@ -16860,6 +17290,23 @@
         }
       ]
     },
+    "LineClaimDef": {
+      "additionalProperties": false,
+      "description": "The claim a line records on a subject people can be wrong about (who\nruns things, the rival's plans, gossip; FALLIBLE_ANSWERS §6): whatever\nthe line names, with the\nspeaker as its source. Recorded whether or not the line teaches a level\n(a safe answer naming the visible power is a claim, not a miss).",
+      "properties": {
+        "says": {
+          "$ref": "#/$defs/TeachClaim"
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectRef"
+        }
+      },
+      "required": [
+        "subject",
+        "says"
+      ],
+      "type": "object"
+    },
     "LobbyArguments": {
       "additionalProperties": false,
       "description": "The arguments of a lobbying conversation (M6 note 29). Each replaces\nthe plain pitch's ties term (the member's opinion of the player /\n`legislature.lobby.opinion_scale`) in the lobbying logit with its own.",
@@ -19046,6 +19493,21 @@
       },
       "type": "object"
     },
+    "OrgStake": {
+      "description": "Which leaders an `organisations` condition counts.",
+      "oneOf": [
+        {
+          "const": "any",
+          "description": "Every leader whose organisation has a stake at all.",
+          "type": "string"
+        },
+        {
+          "const": "town",
+          "description": "Leaders with a stake in the town's industry or live crisis.",
+          "type": "string"
+        }
+      ]
+    },
     "Outcome": {
       "description": "How a scene ends.",
       "oneOf": [
@@ -20433,6 +20895,63 @@
         "set_local_taxes"
       ],
       "type": "string"
+    },
+    "PowerShapeDef": {
+      "additionalProperties": false,
+      "description": "One way power can be held in a town.",
+      "properties": {
+        "errors": {
+          "default": [],
+          "description": "The order a wrong answer about who runs the town names someone in\n(FALLIBLE_ANSWERS §3): the first that applies to the speaker and is\nnot the truth.",
+          "items": {
+            "$ref": "#/$defs/ErrorDef"
+          },
+          "type": "array"
+        },
+        "exposable": {
+          "default": true,
+          "description": "Whether exposing a holder through the press can stand up (`false`:\nnothing is hidden, so the story has no legs).",
+          "type": "boolean"
+        },
+        "holders": {
+          "$ref": "#/$defs/HoldersDef",
+          "description": "Who holds the pull."
+        },
+        "id": {
+          "description": "`shape.<name>`.",
+          "type": "string"
+        },
+        "name_key": {
+          "description": "Fluent key of its name.",
+          "type": "string"
+        },
+        "vote_scale": {
+          "default": 1.0,
+          "description": "The holders' pull on a vote, × the broker's `vote_pull` (1: as a\npatron leans; 0: no pull on votes).",
+          "format": "double",
+          "type": "number"
+        },
+        "weight": {
+          "description": "The draw weight among the shapes whose `when` holds (> 0).",
+          "format": "double",
+          "type": "number"
+        },
+        "when": {
+          "default": [],
+          "description": "When a town can have this shape (the one condition language; a\ntown's situation, inside the simulation). Empty: always.",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name_key",
+        "weight",
+        "holders"
+      ],
+      "type": "object"
     },
     "PrepDef": {
       "additionalProperties": false,
@@ -21996,6 +22515,21 @@
         "autumn"
       ],
       "type": "string"
+    },
+    "SeatParty": {
+      "description": "Whose seats a `seat_share` condition counts.",
+      "oneOf": [
+        {
+          "const": "executive",
+          "description": "The party of the executive office's holder.",
+          "type": "string"
+        },
+        {
+          "const": "largest",
+          "description": "The party with the most seats.",
+          "type": "string"
+        }
+      ]
     },
     "SectorClass": {
       "enum": [
@@ -24045,6 +24579,17 @@
           },
           "type": "array"
         },
+        "claim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineClaimDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The claim it records on a subject people can be wrong about (who\nruns things): what it names, with the speaker as its source."
+        },
         "effects": {
           "default": [],
           "description": "Changes to the relationship.",
@@ -24207,6 +24752,26 @@
         },
         "discretion": {
           "$ref": "#/$defs/DiscretionDef"
+        },
+        "fallible": {
+          "$ref": "#/$defs/FallibleParams",
+          "default": {
+            "base": 1.0,
+            "gossip_listener_opinion": 0.0,
+            "gossip_opinion": 0.0,
+            "gossip_source_opinion": 0.0,
+            "gossip_wrong_opinion": 0.0,
+            "level": 0.0,
+            "max": 1.0,
+            "min": 1.0,
+            "post": 0.0,
+            "resent_below": -100.0,
+            "slope": 0.0,
+            "tie": 0.0,
+            "works_with": 0.0,
+            "wrong_oppose_opinion": 0.0
+          },
+          "description": "Fallible answers (FALLIBLE_ANSWERS §3): absent, everyone is right."
         },
         "favour": {
           "$ref": "#/$defs/FavourParams"
@@ -24383,6 +24948,26 @@
         "business"
       ],
       "type": "object"
+    },
+    "TeachClaim": {
+      "description": "What a line that teaches a fallible subject claims (FALLIBLE_ANSWERS §3).",
+      "oneOf": [
+        {
+          "const": "speaker_belief",
+          "description": "What the speaker believes (right or wrong): the `$broker` they name,\nor that nobody runs things.",
+          "type": "string"
+        },
+        {
+          "const": "visible_power",
+          "description": "The visible power: the holder of the executive office (the safe\nanswer, at \"one person says\").",
+          "type": "string"
+        },
+        {
+          "const": "admitted",
+          "description": "The speaker admits it is them (first-hand: \"you have seen it\").",
+          "type": "string"
+        }
+      ]
     },
     "TeachDef": {
       "additionalProperties": false,
@@ -27395,6 +27980,27 @@
         },
         "kind": {
           "const": "crises",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "How power is held in a town (DEC-117): the shapes a town draws from.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PowerShapeDef"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "power_shapes",
           "type": "string"
         }
       },

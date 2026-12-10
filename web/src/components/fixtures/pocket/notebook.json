@@ -373,9 +373,9 @@
         "policy_key": "family-clean-air",
         "product_key": "product-steel",
         "proposal": "3",
-        "residents": "Hana Ibarra",
+        "residents": "Saul Moss",
         "stem": "Yates",
-        "to_person": "Hana Ibarra",
+        "to_person": "Saul Moss",
         "to_role_key": "occupation-resident",
         "works_key": "works-steelworks"
       },
@@ -385,16 +385,20 @@
         "action": "go",
         "here": false,
         "late_night": false,
-        "neighborhood": 102,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "market",
           "location": {
-            "neighborhood": 102,
-            "type": "street"
+            "place": 136,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "since": {
@@ -408,14 +412,18 @@
         "type": "proposal"
       },
       "to": {
-        "kind_key": "streets",
+        "kind_key": "market",
         "location": {
-          "neighborhood": 102,
-          "type": "street"
+          "place": 136,
+          "type": "place"
         },
         "name": "",
-        "neighborhood": 102,
-        "neighborhood_name": "Abbey Green"
+        "neighborhood": 100,
+        "neighborhood_args": {
+          "centre_town": "Halobridge"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -802,7 +810,7 @@
           "args": {
             "cares_key": "issue-tax_tolerance",
             "name": "Tobias Petrov",
-            "owes": "Maud Ueda",
+            "owes": "Ines Kellby",
             "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
@@ -1454,7 +1462,6 @@
           "args": {
             "cares_key": "issue-law_and_order",
             "name": "Celia Novakfield",
-            "owes": "Maud Ueda",
             "role_key": "occupation-clergy"
           },
           "as_of": null,
@@ -1582,7 +1589,7 @@
           "args": {
             "cares_key": "issue-social_liberalism",
             "name": "Maud Pryce",
-            "owes": "Maud Ueda",
+            "owes": "Celia Novakfield",
             "role_key": "role-councillor"
           },
           "as_of": null,
@@ -2249,7 +2256,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1423,
+            "person": 1422,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2304,7 +2311,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1424,
+            "person": 1423,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2341,7 +2348,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1425,
+            "person": 1424,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2383,7 +2390,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1426,
+            "person": 1425,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2466,7 +2473,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1427,
+            "person": 1426,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2496,7 +2503,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1428,
+            "person": 1427,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2540,7 +2547,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1429,
+            "person": 1428,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2595,7 +2602,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1430,
+            "person": 1429,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2625,7 +2632,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1431,
+            "person": 1430,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2667,7 +2674,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1432,
+            "person": 1431,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2722,7 +2729,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1433,
+            "person": 1432,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2752,7 +2759,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1666,
+            "person": 1665,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2794,7 +2801,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1738,
+            "person": 1737,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2849,7 +2856,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1739,
+            "person": 1738,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2879,7 +2886,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1740,
+            "person": 1739,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2921,7 +2928,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1741,
+            "person": 1740,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2976,7 +2983,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1742,
+            "person": 1741,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3006,14 +3013,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1877,
+            "person": 1876,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Gil Ironley",
+            "name": "Reuben Janssenfield",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3045,6 +3052,61 @@
           ],
           "lead": null,
           "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1889,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "cares_key": "issue-redistribution",
+            "name": "Abel Gray",
+            "role_key": "occupation-retiree"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3055,9 +3117,8 @@
         },
         {
           "args": {
-            "cares_key": "issue-law_and_order",
-            "name": "Kai Rowewell",
-            "role_key": "occupation-retiree"
+            "name": "Joss Janssenson",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3072,34 +3133,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3110,8 +3147,8 @@
         },
         {
           "args": {
-            "name": "Maeve Wareley",
-            "role_key": "occupation-resident"
+            "name": "Mara Ware",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3126,10 +3163,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "heard",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3140,8 +3189,9 @@
         },
         {
           "args": {
-            "name": "Cass Gold",
-            "role_key": "occupation-retiree"
+            "cares_key": "issue-tax_tolerance",
+            "name": "Saul Moss",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3168,10 +3218,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3182,9 +3244,8 @@
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Hana Ibarra",
-            "role_key": "occupation-resident"
+            "name": "Emeric Shawer",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3199,34 +3260,10 @@
                 "month": 2,
                 "year": 2020
               }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
             }
           ],
           "lead": null,
-          "level": "detailed",
+          "level": "heard",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3237,8 +3274,8 @@
         },
         {
           "args": {
-            "name": "Celia Cobb",
-            "role_key": "occupation-retiree"
+            "name": "Zia Ironley",
+            "role_key": "occupation-resident"
           },
           "as_of": null,
           "history": [
@@ -3253,10 +3290,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "known",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "heard",
+          "level": "known",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3267,8 +3316,9 @@
         },
         {
           "args": {
-            "name": "Bettina Reeder",
-            "role_key": "occupation-resident"
+            "cares_key": "issue-tradition",
+            "name": "Senna Gold",
+            "role_key": "occupation-retiree"
           },
           "as_of": null,
           "history": [
@@ -3295,10 +3345,22 @@
                 "month": 2,
                 "year": 2020
               }
+            },
+            {
+              "args": {},
+              "exchange": null,
+              "key": "learned-lab",
+              "level": "detailed",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
             }
           ],
           "lead": null,
-          "level": "known",
+          "level": "detailed",
           "new_this_turn": true,
           "stale": false,
           "subject": {
@@ -3309,62 +3371,7 @@
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Lars Thatch",
-            "role_key": "occupation-retiree"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "known",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            },
-            {
-              "args": {},
-              "exchange": null,
-              "key": "learned-lab",
-              "level": "detailed",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "detailed",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "person": 1897,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
-        {
-          "args": {
-            "name": "Ines Orme",
+            "name": "Quin Carrwood",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3387,14 +3394,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1898,
+            "person": 1897,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Jonah Crane",
+            "name": "Cosmo Calder",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3429,15 +3436,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1899,
+            "person": 1898,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-tradition",
-            "name": "Dorian Stoneson",
+            "cares_key": "issue-redistribution",
+            "name": "Ursel Tuller",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3484,14 +3491,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1900,
+            "person": 1899,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Hugo Leachson",
+            "name": "Hugo Wren",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3514,7 +3521,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1901,
+            "person": 1900,
             "type": "person"
           },
           "title_key": "notebook-person"

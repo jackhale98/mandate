@@ -586,10 +586,22 @@ fn exchanges_leak_nothing_hidden() {
                                     _ => false,
                                 })
                             });
+                        // Who runs things is named as the speaker believes
+                        // it (FALLIBLE_ANSWERS §3): someone they name, right
+                        // or wrong, is a claim the player now holds.
+                        let claimed = x.state().player.as_ref().is_some_and(|pl| {
+                            pl.knowledge
+                                .entries
+                                .get(&Subject::Broker { town: t })
+                                .is_some_and(|e| {
+                                    e.claims.iter().any(|cl| cl.value.person() == Some(*c))
+                                })
+                        });
                         assert!(
                             knows(*c) >= Level::Heard
                                 || arc_cast
                                 || (Some(*c) == broker && broker_heard)
+                                || (claimed && broker_heard)
                                 || e.state().politics.characters.towns[t.index()].rival == Some(*c),
                             "{name} named in an exchange the player has not heard of: {json}"
                         );

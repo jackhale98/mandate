@@ -170,7 +170,7 @@
       },
       "group": "now",
       "here": false,
-      "id": 1425,
+      "id": 1424,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -292,7 +292,7 @@
       },
       "group": "now",
       "here": true,
-      "id": 1427,
+      "id": 1426,
       "is_rival": false,
       "last_seen": {
         "args": {
@@ -1555,7 +1555,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1423,
+      "id": 1422,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1584,21 +1584,25 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 102,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 102,
-            "type": "street"
+            "place": 135,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
+          "name": "Rolf's",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1424,
+      "id": 1423,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -1645,7 +1649,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1426,
+      "id": 1425,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1692,7 +1696,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1428,
+      "id": 1427,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -1739,7 +1743,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1429,
+      "id": 1428,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1786,7 +1790,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1430,
+      "id": 1429,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -1829,7 +1833,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1431,
+      "id": 1430,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -1872,7 +1876,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1432,
+      "id": 1431,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1915,7 +1919,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1433,
+      "id": 1432,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -1958,7 +1962,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1666,
+      "id": 1665,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -2001,7 +2005,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1738,
+      "id": 1737,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -2048,7 +2052,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1739,
+      "id": 1738,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -2095,7 +2099,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1740,
+      "id": 1739,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -2126,9 +2130,9 @@
         "late_night": false,
         "neighborhood": 102,
         "to": {
-          "kind_key": "factory",
+          "kind_key": "union_hall",
           "location": {
-            "place": 144,
+            "place": 143,
             "type": "place"
           },
           "name": "",
@@ -2138,7 +2142,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1741,
+      "id": 1740,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -2181,7 +2185,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1742,
+      "id": 1741,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -2224,7 +2228,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1877,
+      "id": 1876,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -2271,11 +2275,11 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1890,
+      "id": 1889,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Gil Ironley",
+      "name": "Reuben Janssenfield",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2302,56 +2306,9 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "park",
           "location": {
-            "neighborhood": 100,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1891,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Kai Rowewell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": null,
-      "rank": 38,
-      "role_key": "occupation-retiree",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 136,
+            "place": 140,
             "type": "place"
           },
           "name": "",
@@ -2365,11 +2322,54 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1892,
+      "id": 1890,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Abel Gray",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 38,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 101,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 101,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1891,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Maeve Wareley",
+      "name": "Joss Janssenson",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2412,11 +2412,11 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1893,
+      "id": 1892,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Cass Gold",
+      "name": "Mara Ware",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2441,25 +2441,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 102,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "market",
           "location": {
-            "neighborhood": 102,
-            "type": "street"
+            "place": 136,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1894,
+      "id": 1893,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Hana Ibarra",
+      "name": "Saul Moss",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2498,19 +2502,66 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1895,
+      "id": 1894,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Celia Cobb",
+      "name": "Emeric Shawer",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": null,
+      "rank": 42,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 136,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1895,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Zia Ironley",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 42,
-      "role_key": "occupation-retiree",
+      "rank": 43,
+      "role_key": "occupation-resident",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -2548,55 +2599,8 @@
       "id": 1896,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
-      "name": "Bettina Reeder",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 43,
-      "role_key": "occupation-resident",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "park",
-          "location": {
-            "place": 140,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1897,
-      "is_rival": false,
-      "last_seen": null,
       "level": "detailed",
-      "name": "Lars Thatch",
+      "name": "Senna Gold",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2635,11 +2639,11 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1898,
+      "id": 1897,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Ines Orme",
+      "name": "Quin Carrwood",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2664,25 +2668,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 104,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "park",
           "location": {
-            "neighborhood": 104,
-            "type": "street"
+            "place": 140,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Bridgegate"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1899,
+      "id": 1898,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Jonah Crane",
+      "name": "Cosmo Calder",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2721,11 +2729,11 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1900,
+      "id": 1899,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Dorian Stoneson",
+      "name": "Ursel Tuller",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -2750,29 +2758,25 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 100,
+        "neighborhood": 105,
         "to": {
-          "kind_key": "park",
+          "kind_key": "streets",
           "location": {
-            "place": 140,
-            "type": "place"
+            "neighborhood": 105,
+            "type": "street"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
+          "neighborhood": 105,
+          "neighborhood_name": "Churchfield"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1901,
+      "id": 1900,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Hugo Leachson",
+      "name": "Hugo Wren",
       "new_this_turn": true,
       "note": null,
       "now": [],

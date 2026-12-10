@@ -158,6 +158,21 @@ pub fn effects(pl: &mut PlayerState, r: &Reads<'_>, out: &mut Outs<'_>) {
             e @ (crate::scheduler::Effect::Learn { .. }
             | crate::scheduler::Effect::Read { .. }
             | crate::scheduler::Effect::Lead { .. }) => {
+                if let crate::scheduler::Effect::Learn {
+                    subject,
+                    level,
+                    source,
+                } = &e
+                {
+                    knowledge::learned_truth(
+                        &mut pl.knowledge,
+                        r.politics(),
+                        subject,
+                        *level,
+                        r.date,
+                        source,
+                    );
+                }
                 knowledge::apply_effect(&mut pl.knowledge, e, r.date, r.content);
             }
             crate::scheduler::Effect::PlayerTrack {
@@ -236,6 +251,9 @@ pub fn effects(pl: &mut PlayerState, r: &Reads<'_>, out: &mut Outs<'_>) {
             _ => {}
         }
     }
+    // The rival filed: the player sees it (FALLIBLE_ANSWERS §4, §5).
+    let home = pl.home();
+    knowledge::settle_rival_plans(&mut pl.knowledge, r.politics(), home, r.date);
     // Out of prison: back in town, out of office, with a long way back.
     if let RunStatus::Imprisoned { until, .. } = pl.status
         && until <= r.date

@@ -65,6 +65,13 @@ impl Ctx<'_> {
         self.town_character().and_then(|t| t.broker)
     }
 
+    /// Whom the speaker believes runs the town (FALLIBLE_ANSWERS §3):
+    /// their belief, right or wrong; `None` when they believe nobody does.
+    pub fn believed_broker(&self) -> Option<CharacterId> {
+        let s = Subject::Broker { town: self.town };
+        characters::knows::belief(self.st, self.content, self.speaker, &s)?.person()
+    }
+
     pub fn rival(&self) -> Option<CharacterId> {
         self.town_character().and_then(|t| t.rival)
     }
@@ -129,7 +136,10 @@ impl Ctx<'_> {
                 let h = self.st.world.neighborhoods.get(hood.index())?;
                 (h.municipality == town).then_some(Subject::HoodConcerns { hood })
             }
-            SubjectRef::Broker => self.broker().map(|_| Subject::Broker { town }),
+            // Who runs things is a subject wherever the town has a power
+            // shape, even one held by nobody (DEC-117).
+            SubjectRef::Broker => crate::player::knowledge::broker_truth(&self.st.politics, town)
+                .map(|_| Subject::Broker { town }),
             SubjectRef::Person { slot } => {
                 let person = self.person(slot)?;
                 (person != self.me).then_some(Subject::Person { person })
@@ -365,8 +375,9 @@ impl Ctx<'_> {
                     }
                 }
             }
+            // The speaker names whom they believe (§3), right or wrong.
             Subject::Broker { .. } => {
-                if let Some(b) = self.broker() {
+                if let Some(b) = self.believed_broker() {
                     self.broker_args(b, args);
                 }
             }

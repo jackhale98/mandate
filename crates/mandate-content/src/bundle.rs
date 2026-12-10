@@ -73,6 +73,9 @@ pub struct ContentBundle {
     /// Kinds of live local crisis (DEC-077 §1), in load order.
     #[serde(default)]
     pub crises: Vec<CrisisDef>,
+    /// How power is held in a town (DEC-117), in load order.
+    #[serde(default)]
+    pub power_shapes: Vec<crate::power_shapes::PowerShapeDef>,
     /// Character, memory, and town-character numbers (DEC-031, DEC-077).
     pub characters: CharacterParams,
     /// The narrative director (DEC-033).
@@ -381,6 +384,11 @@ impl ContentBundle {
     }
 
     /// Registry index of a crisis kind by content id.
+    /// A power shape by id (DEC-117).
+    pub fn power_shape(&self, id: &str) -> Option<&crate::power_shapes::PowerShapeDef> {
+        self.power_shapes.iter().find(|s| s.id == id)
+    }
+
     pub fn crisis_index(&self, id: &str) -> Option<usize> {
         self.crises.iter().position(|c| c.id == id)
     }
@@ -479,6 +487,7 @@ fn assemble(
     let mut traits: Vec<TraitDef> = Vec::new();
     let mut occupations: Vec<OccupationDef> = Vec::new();
     let mut crises: Vec<CrisisDef> = Vec::new();
+    let mut power_shapes: Vec<crate::power_shapes::PowerShapeDef> = Vec::new();
     let mut constitutions: BTreeMap<ContentKey, ConstitutionDef> = BTreeMap::new();
     let mut policies: BTreeMap<ContentKey, PolicyTemplate> = BTreeMap::new();
     let mut sectors: Vec<SectorDef> = Vec::new();
@@ -688,6 +697,13 @@ fn assemble(
                 for c in items {
                     if claim(&c.id, &mut issues) {
                         crises.push(c);
+                    }
+                }
+            }
+            ContentFile::PowerShapes { items } => {
+                for c in items {
+                    if claim(&c.id, &mut issues) {
+                        power_shapes.push(c);
                     }
                 }
             }
@@ -1178,6 +1194,7 @@ fn assemble(
         traits,
         occupations,
         crises,
+        power_shapes,
         characters,
         director,
         storytellers,

@@ -895,7 +895,9 @@ fn knowledge_opens_a_different_line_never_a_stronger_one() {
 fn second_hand_knowledge_gives_the_line_with_its_risk_shown() {
     let c = content();
     let hold = c.exchange.hold.heard;
-    for seed in [1, 99] {
+    // Seed 99 until power shapes (2026-12-10) moved the worlds: its debate
+    // no longer has a group whose failing band sits below its standing one.
+    for seed in [1, 3] {
         let (mut e, d) = at_debate(seed);
         begin(&mut e, &d);
         // (Walking to the hall is being in its neighbourhood, which

@@ -374,6 +374,30 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
                 .map(pname)
                 .unwrap_or_else(|| "none".into()),
         ),
+        C::PowerShape { .. }
+        | C::SeatShare { .. }
+        | C::Organisations { .. }
+        | C::KinInPosts { .. }
+        | C::Outlet { .. }
+        | C::BelievesNobody { .. } => {
+            put(
+                "shape",
+                town.and_then(|t| t.shape.as_ref())
+                    .map(|s| s.id.clone())
+                    .unwrap_or_else(|| "none".into()),
+            );
+            put(
+                "holders",
+                town.map(|t| {
+                    crate::characters::town::holders(t)
+                        .into_iter()
+                        .map(pname)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                })
+                .unwrap_or_default(),
+            );
+        }
         C::Rival | C::RivalRecord { .. } | C::IsRival { .. } => {
             let rival = town.and_then(|t| t.rival);
             put("rival", rival.map(pname).unwrap_or_else(|| "none".into()));

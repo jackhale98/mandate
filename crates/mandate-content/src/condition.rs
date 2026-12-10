@@ -132,6 +132,46 @@ pub enum Condition {
     Broker,
     /// The player has a named rival in the town: `$rival`.
     Rival,
+    // --- How power is held (DEC-117, local-only) --------------------------------------
+    /// The town's power shape (`power_shapes.jsonc`) is (or is not) one of
+    /// these: `$shape_key`. The truth, so it frames and decides like any
+    /// situation; it is never the player's belief.
+    PowerShape {
+        shapes: Vec<ContentKey>,
+        #[serde(default = "yes")]
+        is: bool,
+    },
+    /// The share of the seats of the town's legislature (the constitution's)
+    /// held by one party within [min, max] (0..1): the party of the
+    /// executive office's holder, or the largest party.
+    SeatShare {
+        party: SeatParty,
+        #[serde(default)]
+        min: Option<f64>,
+        #[serde(default)]
+        max: Option<f64>,
+    },
+    /// At least `min` organisation leaders in the town (`stake`: any with a
+    /// stake at all, or a stake in the town's industry or live crisis).
+    #[serde(alias = "organizations")]
+    Organisations {
+        min: u32,
+        #[serde(default)]
+        stake: OrgStake,
+    },
+    /// At least `min` people of one family name hold posts or lead
+    /// organisations in the town.
+    KinInPosts { min: u32 },
+    /// A paper of the town's own (not social media) reaches at least
+    /// `reach_min` of its adults.
+    Outlet { reach_min: f64 },
+    /// Asked who runs things, the speaker would say that nobody does
+    /// (their belief, FALLIBLE_ANSWERS §3; `is: false`: they would name
+    /// someone). Needs a conversation.
+    BelievesNobody {
+        #[serde(default = "yes")]
+        is: bool,
+    },
     /// The rival's record of visible work within [min, max] (0..1): `$rival`.
     RivalRecord {
         #[serde(default)]
@@ -1227,6 +1267,27 @@ impl Familiarity {
     }
 }
 
+/// Whose seats a `seat_share` condition counts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SeatParty {
+    /// The party of the executive office's holder.
+    Executive,
+    /// The party with the most seats.
+    Largest,
+}
+
+/// Which leaders an `organisations` condition counts.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum OrgStake {
+    /// Every leader whose organisation has a stake at all.
+    #[default]
+    Any,
+    /// Leaders with a stake in the town's industry or live crisis.
+    Town,
+}
+
 fn face() -> Familiarity {
     Familiarity::Face
 }
@@ -1455,6 +1516,12 @@ impl Condition {
             C::Dry => "dry",
             C::Broker => "broker",
             C::Rival => "rival",
+            C::PowerShape { .. } => "power_shape",
+            C::SeatShare { .. } => "seat_share",
+            C::Organisations { .. } => "organisations",
+            C::KinInPosts { .. } => "kin_in_posts",
+            C::Outlet { .. } => "outlet",
+            C::BelievesNobody { .. } => "believes_nobody",
             C::RivalRecord { .. } => "rival_record",
             C::Scandal { .. } => "scandal",
             C::Headline => "headline",
@@ -1565,6 +1632,12 @@ impl Condition {
             | C::Present { .. }
             | C::IsBroker { .. }
             | C::IsRival { .. }
+            | C::PowerShape { .. }
+            | C::SeatShare { .. }
+            | C::Organisations { .. }
+            | C::KinInPosts { .. }
+            | C::Outlet { .. }
+            | C::BelievesNobody { .. }
             | C::HoodConcern { .. }
             | C::HoodHazard { .. }
             | C::SectorDecline { .. }
@@ -1592,7 +1665,7 @@ impl Condition {
                 n.ledger = true;
                 n.talk = true;
             }
-            C::Voice { .. } | C::About { .. } => n.talk = true,
+            C::Voice { .. } | C::About { .. } | C::BelievesNobody { .. } => n.talk = true,
             C::Concern { of, .. } => match of {
                 ConcernOf::Speaker => n.talk = true,
                 ConcernOf::Here => n.here = true,
@@ -1805,6 +1878,7 @@ impl Condition {
             C::Sifted { .. } => None,
             C::Favour { .. } => set(&["n"]),
             C::BillCosts { .. } => set(&["law_key", "bind"]),
+            C::PowerShape { is: true, .. } => set(&["shape_key"]),
             C::IsBroker { is: true, .. } => set(&["broker", "broker_place", "stake_key"]),
             C::IsRival { is: true, .. } => set(&["rival"]),
             C::FormerOfficeholder { is: true, .. } => {
@@ -1960,6 +2034,9 @@ pub enum ConditionUse {
     /// Whether a town holds a calendar event (DEC-114): its situation, on
     /// the whole state.
     Calendar,
+    /// Whether a town can have a power shape (DEC-117): its situation,
+    /// inside the simulation (the town characters' monthly pass).
+    PowerShape,
     /// A sifting pattern's step or an event beside its chain (W3.4): the
     /// event in focus, and the pattern's roles.
     Sift,
@@ -1998,7 +2075,7 @@ pub struct Provides {
 }
 
 impl ConditionUse {
-    pub const ALL: [ConditionUse; 19] = [
+    pub const ALL: [ConditionUse; 20] = [
         ConditionUse::DilemmaTrigger,
         ConditionUse::GoalCondition,
         ConditionUse::SceneVariant,
@@ -2017,6 +2094,7 @@ impl ConditionUse {
         ConditionUse::ArcFacts,
         ConditionUse::ArcReply,
         ConditionUse::Calendar,
+        ConditionUse::PowerShape,
         ConditionUse::Sift,
     ];
 
@@ -2041,6 +2119,7 @@ impl ConditionUse {
             ConditionUse::ArcFacts => "an arc's facts",
             ConditionUse::ArcReply => "a reply to an arc's choice",
             ConditionUse::Calendar => "a calendar event's requirements",
+            ConditionUse::PowerShape => "a power shape's conditions",
             ConditionUse::Sift => "a sifting pattern",
         }
     }
@@ -2074,7 +2153,7 @@ impl ConditionUse {
             U::VisitVerb | U::VisitRisk => p(Slots::None, true, true, true),
             // Inside the simulation (the arcs system), at a jurisdiction;
             // the ledger never decides (STAGED_ARCS §2).
-            U::ArcRaise => p(Slots::None, false, false, true),
+            U::ArcRaise | U::PowerShape => p(Slots::None, false, false, true),
             U::ArcEdge | U::ArcGate | U::ArcFacts => arc(Slots::Cast, false, false),
             // In a conversation (the whole state, its place).
             U::ArcReply => arc(Slots::Talk, true, true),
@@ -2675,6 +2754,28 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 err(issues, "an arc_last_turn condition names a stage".into());
             }
         }
+        C::PowerShape { shapes, .. } => {
+            if shapes.is_empty() {
+                err(issues, "a power_shape condition names a shape".into());
+            }
+            for x in shapes {
+                if b.power_shape(x).is_none() {
+                    warn(issues, format!("power_shape: unknown shape `{x}`"));
+                }
+            }
+        }
+        C::SeatShare { min, max, .. } => range(owner, "seat_share", min, max, 0.0, 1.0, issues),
+        C::Organisations { min, .. } | C::KinInPosts { min } => {
+            if *min == 0 || *min > 20 {
+                err(issues, format!("{}: `min` is 1–20", c.key()));
+            }
+        }
+        C::Outlet { reach_min } => {
+            if !(reach_min.is_finite() && (0.0..=1.0).contains(reach_min)) {
+                err(issues, "outlet: `reach_min` is within [0, 1]".into());
+            }
+        }
+        C::BelievesNobody { .. } => {}
         C::BodyMajority { share, .. } => {
             if share.is_some_and(|s| !(0.5..=1.0).contains(&s)) {
                 err(issues, "body_majority: `share` is 0.5..1".into());

@@ -59,6 +59,7 @@ fn line(id: &str, priority: u8, once: TalkOnce, after: &[&str]) -> TalkLineDef {
         weight: 1.0,
         fallback: false,
         miss: false,
+        claim: None,
         teaches: Vec::new(),
         lead: None,
         effects: Vec::new(),

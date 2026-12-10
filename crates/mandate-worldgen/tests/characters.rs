@@ -480,7 +480,10 @@ fn every_town_has_a_character() {
                     .is_some_and(|s| s.driver != mandate_content::SectorDriver::Public)
             );
             assert!(t.industry_share > 0.0 && t.industry_share <= 1.0);
-            assert!(t.broker.is_some());
+            // Power has a shape (DEC-117): a leading holder unless nobody
+            // holds it.
+            let shape = t.shape.as_ref().expect("a power shape");
+            assert_eq!(t.broker.is_some(), shape.id != "shape.nobody");
             assert!(t.priorities.len() <= 3);
         }
         let pl = st.player.as_ref().unwrap();

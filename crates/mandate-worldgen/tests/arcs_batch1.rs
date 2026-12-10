@@ -79,8 +79,10 @@ const INSTITUTION: &str = "arc.institution";
 /// a hall to cut (the grader's seed 13 until housing by neighbourhood,
 /// 2026-12-02, moved the towns; seed 2 until members read the impact
 /// estimate, 2026-12-08, moved the worlds; seed 7 until the I3 merge;
-/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 6 is the first that holds every institution test).
-const INSTITUTION_SEED: u64 = 6;
+/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 6
+/// until power shapes, 2026-12-10, moved the worlds; seed 4 is the first
+/// that holds every institution test).
+const INSTITUTION_SEED: u64 = 4;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {

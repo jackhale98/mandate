@@ -1180,16 +1180,7 @@ pub fn member_parts(
                         ),
                         declared: pol.declared_votes.get(&(p.id.0, inst.id.0)).copied(),
                         noise: noise_for(k, seed, p.id.0, inst.id.0),
-                        broker: broker
-                            .map(|b| {
-                                b.pull
-                                    * crate::characters::town::compliance(
-                                        pol,
-                                        p.character,
-                                        b.broker,
-                                    )
-                            })
-                            .unwrap_or(0.0),
+                        broker: broker.map(|b| b.felt(pol, p.character)).unwrap_or(0.0),
                         district: gains.map(|g| g.member(r_world, p)).unwrap_or_default(),
                     },
                 )
@@ -1670,18 +1661,18 @@ fn broker_standing(
 ) {
     let Some(b) = broker else { return };
     let k = &content.characters.broker;
-    let delta = if passed == (b.pull > 0.0) {
-        k.standing_win
-    } else {
-        -k.standing_loss
-    };
-    out.effects.push(
-        crate::scheduler::Effect::BrokerStanding {
-            broker: b.broker,
-            delta,
-        },
-        Cause::caused_by(ev),
-    );
+    // Each camp that leaned wins or loses on its own side (DEC-117).
+    for (who, pull) in std::iter::once((b.broker, b.pull)).chain(b.rival) {
+        let delta = if passed == (pull > 0.0) {
+            k.standing_win
+        } else {
+            -k.standing_loss
+        };
+        out.effects.push(
+            crate::scheduler::Effect::BrokerStanding { broker: who, delta },
+            Cause::caused_by(ev),
+        );
+    }
 }
 
 /// Monthly: implementation progress, sunsets, awareness decay, attribution.

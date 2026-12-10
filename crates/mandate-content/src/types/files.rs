@@ -138,6 +138,10 @@ pub(crate) fn parse_content_file(json: &str) -> Result<ContentFile, serde_json::
         "crises" => ContentFile::Crises {
             items: serde_json::from_str::<ItemsFile<CrisisDef>>(json)?.items,
         },
+        "power_shapes" => ContentFile::PowerShapes {
+            items: serde_json::from_str::<ItemsFile<crate::power_shapes::PowerShapeDef>>(json)?
+                .items,
+        },
         "characters" => ContentFile::Characters {
             value: Box::new(serde_json::from_str::<ValueFile<CharacterParams>>(json)?.value),
         },

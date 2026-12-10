@@ -1,22 +1,22 @@
 {
-  "arc": 5,
+  "arc": 4,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Aurel Black",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -24,19 +24,19 @@
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Juno Haddadfield",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
+      "player": "Halle Lark",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Linus Pryceer",
+      "rival": "Juno Haddadfield",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,17 +45,17 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Aurel Black",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -63,19 +63,19 @@
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Juno Haddadfield",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
+      "player": "Halle Lark",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Linus Pryceer",
+      "rival": "Juno Haddadfield",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,17 +84,17 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Arlo North",
+      "ally": "Aurel Black",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Benno Dornefield",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
+      "backer_role_key": "occupation-clergy",
       "chair": "Ulric Dunmoreby",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "21",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -102,36 +102,36 @@
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Linus Pryceer",
+      "other": "Juno Haddadfield",
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Goran Crane",
+      "player": "Halle Lark",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Linus Pryceer",
+      "rival": "Juno Haddadfield",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
+      "second": "Benno Dornefield",
       "town": "Norton",
-      "ward": "Churchwood",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Arlo North",
+    "ally": "Aurel Black",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
-    "backer": "Ilse Leach",
+    "backer": "Benno Dornefield",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
+    "backer_role_key": "occupation-clergy",
     "chair": "Ulric Dunmoreby",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "25",
+    "clock_day": "21",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -139,19 +139,19 @@
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Linus Pryceer",
+    "other": "Juno Haddadfield",
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
-    "player": "Goran Crane",
+    "player": "Halle Lark",
     "region": "Alevale",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Linus Pryceer",
+    "rival": "Juno Haddadfield",
     "rival_role_key": "role-candidate",
-    "second": "Ilse Leach",
+    "second": "Benno Dornefield",
     "town": "Norton",
-    "ward": "Churchwood",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -159,9 +159,9 @@
   "place": {
     "location": {
       "type": "place",
-      "place": 136
+      "place": 138
     },
-    "kind_key": "school",
+    "kind_key": "community_centre",
     "name": "",
     "neighborhood": 98,
     "neighborhood_name": "Churchwood"
@@ -173,9 +173,9 @@
     "to": {
       "location": {
         "type": "place",
-        "place": 136
+        "place": 138
       },
-      "kind_key": "school",
+      "kind_key": "community_centre",
       "name": "",
       "neighborhood": 98,
       "neighborhood_name": "Churchwood"
@@ -186,25 +186,25 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737596,
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 24
+    "day": 20
   },
-  "days_left": 10,
+  "days_left": 6,
   "other": {
-    "id": 1786,
+    "id": 1777,
     "ambient_slot": null,
-    "name": "Linus Pryceer",
+    "name": "Juno Haddadfield",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1258,
+    "id": 1254,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -215,36 +215,59 @@
     "has_news": true
   },
   "second": {
-    "id": 1260,
+    "id": 1253,
     "ambient_slot": null,
-    "name": "Ilse Leach",
-    "role_key": "occupation-union_steward",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Benno Dornefield",
+    "role_key": "occupation-clergy",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "groups": [
     {
-      "key": "hood.96",
+      "key": "hood.98.c0",
       "label": {
-        "key": "exchange-group-named",
+        "key": "exchange-group-class",
         "args": {
-          "name": "Crossside"
+          "class_key": "exchange-class-0",
+          "name": "Churchwood"
         }
       },
       "short": {
-        "key": "exchange-group-named",
+        "key": "exchange-class-0",
+        "args": {}
+      },
+      "person": null,
+      "size": 2,
+      "lean": {
+        "step": -1,
+        "points": -23,
+        "key": "exchange-lean-against-1"
+      },
+      "lean_key": "exchange-lean-against-1",
+      "moved_steps": -1,
+      "moved_points": -7
+    },
+    {
+      "key": "hood.98.c1",
+      "label": {
+        "key": "exchange-group-class",
         "args": {
-          "name": "Crossside"
+          "class_key": "exchange-class-1",
+          "name": "Churchwood"
         }
+      },
+      "short": {
+        "key": "exchange-class-1",
+        "args": {}
       },
       "person": null,
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -22,
+        "points": -14,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -252,37 +275,36 @@
       "moved_points": -4
     },
     {
-      "key": "hood.97",
+      "key": "hood.98.c2",
       "label": {
-        "key": "exchange-group-named",
+        "key": "exchange-group-class",
         "args": {
-          "name": "Foundryside"
+          "class_key": "exchange-class-2",
+          "name": "Churchwood"
         }
       },
       "short": {
-        "key": "exchange-group-named",
-        "args": {
-          "name": "Foundryside"
-        }
+        "key": "exchange-class-2",
+        "args": {}
       },
       "person": null,
-      "size": 3,
+      "size": 2,
       "lean": {
-        "step": -2,
-        "points": -30,
-        "key": "exchange-lean-against-2"
+        "step": -1,
+        "points": -8,
+        "key": "exchange-lean-against-1"
       },
-      "lean_key": "exchange-lean-against-2",
+      "lean_key": "exchange-lean-against-1",
       "moved_steps": -1,
       "moved_points": -4
     }
   ],
   "room": [
     {
-      "id": 1254,
+      "id": 1252,
       "ambient_slot": null,
-      "name": "Abel Tamsin",
-      "role_key": "occupation-teacher",
+      "name": "Bettina Birchfield",
+      "role_key": "occupation-organiser",
       "tier": "named",
       "level": "heard",
       "rumoured": false,
@@ -290,31 +312,20 @@
       "has_news": false
     },
     {
-      "id": 1568,
+      "id": 1707,
       "ambient_slot": null,
-      "name": "Saul Achter",
-      "role_key": "occupation-head_teacher",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": true,
-      "has_news": false
-    },
-    {
-      "id": 1716,
-      "ambient_slot": null,
-      "name": "Noor Dellley",
+      "name": "Bettina Ironley",
       "role_key": "occupation-resident",
       "tier": "named",
-      "level": "unknown",
+      "level": "heard",
       "rumoured": false,
       "can_talk": false,
       "has_news": false
     },
     {
-      "id": 1717,
+      "id": 1708,
       "ambient_slot": null,
-      "name": "Bianca Rook",
+      "name": "Anouk Haddad",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "heard",
@@ -323,10 +334,21 @@
       "has_news": false
     },
     {
-      "id": 1724,
+      "id": 1721,
       "ambient_slot": null,
-      "name": "Cora Ironfield",
+      "name": "Yusuf Alder",
       "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1725,
+      "ambient_slot": null,
+      "name": "Pia Whitley",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -342,49 +364,59 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-failed_law-3",
+      "prompt_key": "exchange-debate-prompt-thin_record-3",
       "said_key": "exchange-debate-say-promise-1",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-well",
+      "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
-          "group": "hood.96",
-          "steps": 1,
-          "points": 7
+          "group": "hood.98.c0",
+          "steps": -1,
+          "points": -4
         },
         {
-          "group": "hood.97",
-          "steps": 1,
-          "points": 7
+          "group": "hood.98.c1",
+          "steps": -1,
+          "points": -4
+        },
+        {
+          "group": "hood.98.c2",
+          "steps": -1,
+          "points": -4
         }
       ],
-      "event": 4093
+      "event": 4065
     },
     {
       "round": 2,
       "prompt_key": "exchange-debate-prompt-top_worry-2",
-      "said_key": "exchange-debate-say-turn-2",
-      "option": "turn:record",
-      "kind": "turn",
+      "said_key": "exchange-debate-say-heard-1",
+      "option": "heard:hood.98.c2",
+      "kind": "heard",
       "reply_key": null,
-      "room_key": "exchange-room-failed",
-      "stood": false,
+      "room_key": "exchange-room-flat",
+      "stood": true,
       "moved": [
         {
-          "group": "hood.96",
-          "steps": -3,
-          "points": -34
+          "group": "hood.98.c0",
+          "steps": -1,
+          "points": -4
         },
         {
-          "group": "hood.97",
-          "steps": -3,
-          "points": -34
+          "group": "hood.98.c1",
+          "steps": -1,
+          "points": -6
+        },
+        {
+          "group": "hood.98.c2",
+          "steps": 0,
+          "points": -2
         }
       ],
-      "event": 4095
+      "event": 4067
     },
     {
       "round": 3,
@@ -397,17 +429,22 @@
       "stood": true,
       "moved": [
         {
-          "group": "hood.96",
+          "group": "hood.98.c0",
+          "steps": -1,
+          "points": -7
+        },
+        {
+          "group": "hood.98.c1",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.97",
+          "group": "hood.98.c2",
           "steps": -1,
           "points": -4
         }
       ],
-      "event": 4096
+      "event": 4068
     }
   ],
   "result": {
@@ -416,17 +453,17 @@
     "text": {
       "key": "exchange-debate-result-lost",
       "args": {
-        "ally": "Arlo North",
+        "ally": "Aurel Black",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Ilse Leach",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -434,19 +471,19 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Linus Pryceer",
+        "other": "Juno Haddadfield",
         "paper": "The Norton Herald",
         "paper_cast": "yes",
         "place": "Norton",
-        "player": "Goran Crane",
+        "player": "Halle Lark",
         "region": "Alevale",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Linus Pryceer",
+        "rival": "Juno Haddadfield",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "town": "Norton",
-        "ward": "Churchwood",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -455,17 +492,17 @@
     "headline": {
       "key": "exchange-debate-headline-lost",
       "args": {
-        "ally": "Arlo North",
+        "ally": "Aurel Black",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
-        "backer": "Ilse Leach",
+        "backer": "Benno Dornefield",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
+        "backer_role_key": "occupation-clergy",
         "chair": "Ulric Dunmoreby",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "21",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -473,19 +510,19 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Linus Pryceer",
+        "other": "Juno Haddadfield",
         "paper": "The Norton Herald",
         "paper_cast": "yes",
         "place": "Norton",
-        "player": "Goran Crane",
+        "player": "Halle Lark",
         "region": "Alevale",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Linus Pryceer",
+        "rival": "Juno Haddadfield",
         "rival_role_key": "role-candidate",
-        "second": "Ilse Leach",
+        "second": "Benno Dornefield",
         "town": "Norton",
-        "ward": "Churchwood",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -493,35 +530,51 @@
     },
     "groups": [
       {
-        "group": "hood.96",
+        "group": "hood.98.c0",
         "before": {
-          "step": 1,
-          "points": 10,
-          "key": "exchange-lean-with-1"
+          "step": -1,
+          "points": -8,
+          "key": "exchange-lean-against-1"
         },
         "after": {
           "step": -1,
-          "points": -22,
+          "points": -23,
           "key": "exchange-lean-against-1"
         },
-        "steps": -3,
-        "points": -32,
+        "steps": -2,
+        "points": -15,
         "moved_key": "exchange-moved-against-much"
       },
       {
-        "group": "hood.97",
+        "group": "hood.98.c1",
+        "before": {
+          "step": 0,
+          "points": 0,
+          "key": "exchange-lean-even"
+        },
+        "after": {
+          "step": -1,
+          "points": -14,
+          "key": "exchange-lean-against-1"
+        },
+        "steps": -2,
+        "points": -15,
+        "moved_key": "exchange-moved-against-much"
+      },
+      {
+        "group": "hood.98.c2",
         "before": {
           "step": 0,
           "points": 2,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": -2,
-          "points": -30,
-          "key": "exchange-lean-against-2"
+          "step": -1,
+          "points": -8,
+          "key": "exchange-lean-against-1"
         },
-        "steps": -3,
-        "points": -32,
+        "steps": -2,
+        "points": -10,
         "moved_key": "exchange-moved-against-much"
       }
     ],
@@ -537,9 +590,9 @@
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "number": "3",
+            "number": "1",
             "office_key": "talk-office-mayor",
-            "player": "Goran Crane",
+            "player": "Halle Lark",
             "region": "Alevale",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -554,6 +607,6 @@
         }
       }
     ],
-    "event": 4097
+    "event": 4069
   }
 }

@@ -241,6 +241,9 @@ pub struct Reading {
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Entry {
+    /// How much was heard (heard of a name, told plainly, told the detail).
+    /// On a subject people can be wrong about it does not imply the answer
+    /// is true: the claims say what was heard (FALLIBLE_ANSWERS §6.2).
     pub level: Level,
     /// The first time each level was reached, lowest first (at most three).
     pub learned: Vec<Learned>,
@@ -250,6 +253,231 @@ pub struct Entry {
     /// above it are new. Left out of the save while `unknown`.
     #[serde(default, skip_serializing_if = "is_unknown")]
     pub seen: Level,
+    /// What the player has been told on a subject people can be wrong
+    /// about (who runs things, the rival's plans, gossip about a person),
+    /// each with its sources (FALLIBLE_ANSWERS §6.1). Left out of the save
+    /// while empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub claims: Vec<Claim>,
+}
+
+// --- Claims (FALLIBLE_ANSWERS §4, §6; DEC-091 amended) ----------------------------
+
+/// What a claim says. Ordered, so a claim's value can be compared.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+pub enum ClaimValue {
+    /// Who runs things: this person (a patron, a camp's leader, a family's
+    /// member, the paper's owner, the visible power).
+    Person { person: CharacterId },
+    /// Who runs things: nobody does.
+    Nobody,
+    /// The rival's plans: they will stand for this post.
+    Stands { post: crate::politics::Post },
+    /// The rival's plans: they will not stand.
+    NotStanding,
+    /// Gossip about a person: one fact about them.
+    Gossip { fact: GossipFact },
+}
+mandate_core::internally_tagged!(ClaimValue, "type");
+
+impl ClaimValue {
+    /// Snake-case type key (Fluent suffixes: `claim-<key>`).
+    pub fn key(&self) -> &'static str {
+        match self {
+            ClaimValue::Person { .. } => "person",
+            ClaimValue::Nobody => "nobody",
+            ClaimValue::Stands { .. } => "stands",
+            ClaimValue::NotStanding => "not_standing",
+            ClaimValue::Gossip { .. } => "gossip",
+        }
+    }
+
+    /// The person a claim names, if it names one.
+    pub fn person(&self) -> Option<CharacterId> {
+        match self {
+            ClaimValue::Person { person } => Some(*person),
+            _ => None,
+        }
+    }
+}
+
+/// One fact gossip can tell of a person (FALLIBLE_ANSWERS §2).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+pub enum GossipFact {
+    /// They are close to this person.
+    CloseTo { other: CharacterId },
+    /// They owe this person.
+    Owes { other: CharacterId },
+    /// They have something to hide.
+    Hides,
+}
+mandate_core::internally_tagged!(GossipFact, "type");
+
+impl GossipFact {
+    pub fn key(&self) -> &'static str {
+        match self {
+            GossipFact::CloseTo { .. } => "close_to",
+            GossipFact::Owes { .. } => "owes",
+            GossipFact::Hides => "hides",
+        }
+    }
+}
+
+/// The circle a source belongs to, for independence (§4): who said it,
+/// where they work, and their party. Empty for a source that is no person
+/// (a decision, the paper, what the player knew from the start).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Circle {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub person: Option<CharacterId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub place: Option<PlaceId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub party: Option<PartyId>,
+}
+
+impl Circle {
+    /// Two sources are independent: not the same person, not working at
+    /// the same place, and not of the same party (the second did not just
+    /// repeat the first). A source that is no person is independent of
+    /// every person.
+    pub fn independent(&self, o: &Circle) -> bool {
+        let same = |a: Option<u32>, b: Option<u32>| a.is_some() && a == b;
+        !(same(self.person.map(|x| x.0), o.person.map(|x| x.0))
+            || same(self.place.map(|x| x.0), o.place.map(|x| x.0))
+            || same(self.party.map(|x| x.0), o.party.map(|x| x.0)))
+    }
+}
+
+/// One source of a claim: when, how, their circle, and whether the player
+/// saw it first-hand (the holder admitting it at depth, the rival filing).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ClaimSource {
+    pub on: SimDate,
+    pub source: Source,
+    #[serde(default)]
+    pub circle: Circle,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub first_hand: bool,
+}
+
+impl ClaimSource {
+    /// What the player knew before play, or was briefed (the start, the
+    /// local option, a party primer, a migrated save, the lab): counts as
+    /// people agreeing.
+    pub fn background(&self) -> bool {
+        matches!(
+            self.source,
+            Source::Start { .. }
+                | Source::LocalOption
+                | Source::Primer { .. }
+                | Source::Migrated
+                | Source::Lab
+        )
+    }
+}
+
+/// An action showed a claim wrong: when, and what showed it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Refuted {
+    pub on: SimDate,
+    pub source: Source,
+}
+
+/// A claim the player has heard, with its sources.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Claim {
+    pub value: ClaimValue,
+    /// Oldest first.
+    pub sources: Vec<ClaimSource>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub refuted: Option<Refuted>,
+}
+
+/// How sure the player can be of a claim, in words (never a number,
+/// FALLIBLE_ANSWERS §4 and §10.2).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Confidence {
+    /// A single source, or several from one circle.
+    OneSays,
+    /// Two independent sources name it (or the player knew it before play).
+    PeopleAgree,
+    /// First-hand.
+    Seen,
+}
+
+impl Confidence {
+    /// Fluent suffix (`confidence-<key>`).
+    pub fn key(self) -> &'static str {
+        match self {
+            Confidence::OneSays => "one_says",
+            Confidence::PeopleAgree => "people_agree",
+            Confidence::Seen => "seen",
+        }
+    }
+}
+
+impl Claim {
+    /// How many independent sources say it (a background source counts as
+    /// two: people agree).
+    pub fn independent(&self) -> usize {
+        let mut picked: Vec<Circle> = Vec::new();
+        let mut n = 0;
+        for s in &self.sources {
+            if s.background() {
+                n += 2;
+                continue;
+            }
+            if picked.iter().all(|c| c.independent(&s.circle)) {
+                picked.push(s.circle);
+                n += 1;
+            }
+        }
+        n
+    }
+
+    pub fn first_hand(&self) -> bool {
+        self.sources.iter().any(|s| s.first_hand)
+    }
+
+    pub fn confidence(&self) -> Confidence {
+        if self.first_hand() {
+            Confidence::Seen
+        } else if self.independent() >= 2 {
+            Confidence::PeopleAgree
+        } else {
+            Confidence::OneSays
+        }
+    }
+
+    /// When it was last heard.
+    pub fn latest(&self) -> SimDate {
+        self.sources.iter().map(|s| s.on).max().unwrap_or_default()
+    }
+}
+
+impl Entry {
+    /// What the player believes (§4): of the claims not refuted, a
+    /// first-hand one first, then the most independent sources, then the
+    /// most recently heard. Derived, never stored.
+    pub fn belief(&self) -> Option<(&Claim, Confidence)> {
+        self.claims
+            .iter()
+            .filter(|c| c.refuted.is_none())
+            .max_by(|a, b| {
+                (a.first_hand(), a.independent(), a.latest()).cmp(&(
+                    b.first_hand(),
+                    b.independent(),
+                    b.latest(),
+                ))
+            })
+            .map(|c| (c, c.confidence()))
+    }
 }
 
 fn is_unknown(l: &Level) -> bool {
@@ -392,6 +620,60 @@ impl KnowledgeLedger {
         }
         e.level = level;
         true
+    }
+
+    /// Record that a source claims `value` on a subject (FALLIBLE_ANSWERS
+    /// §6): a new claim, or another source of the same one (a source with
+    /// the same circle and kind is not added twice). The level is not
+    /// touched. Returns whether anything changed.
+    pub fn claim(&mut self, s: Subject, value: ClaimValue, src: ClaimSource) -> bool {
+        let e = self.entries.entry(s).or_default();
+        match e.claims.iter_mut().find(|c| c.value == value) {
+            Some(c) => {
+                if c.sources.iter().any(|x| {
+                    x.circle == src.circle
+                        && x.source == src.source
+                        && x.first_hand == src.first_hand
+                }) {
+                    return false;
+                }
+                c.sources.push(src);
+                true
+            }
+            None => {
+                e.claims.push(Claim {
+                    value,
+                    sources: vec![src],
+                    refuted: None,
+                });
+                true
+            }
+        }
+    }
+
+    /// An action showed a claim wrong (§5): mark it refuted, once. The
+    /// true answer is not revealed. Returns whether it changed.
+    pub fn refute(&mut self, s: &Subject, value: &ClaimValue, on: SimDate, src: Source) -> bool {
+        let Some(c) = self
+            .entries
+            .get_mut(s)
+            .and_then(|e| e.claims.iter_mut().find(|c| &c.value == value))
+        else {
+            return false;
+        };
+        if c.refuted.is_some() {
+            return false;
+        }
+        c.refuted = Some(Refuted { on, source: src });
+        true
+    }
+
+    /// What the player believes of a subject, recorded (no lab switch).
+    pub fn belief(&self, s: &Subject) -> Option<(&ClaimValue, Confidence)> {
+        self.entries
+            .get(s)
+            .and_then(|e| e.belief())
+            .map(|(c, conf)| (&c.value, conf))
     }
 
     /// Store a dated reading; requires the subject at `known` or above and
@@ -778,6 +1060,23 @@ pub fn seed(
         },
     );
     ledger.apply(&option_grants, on, &Source::LocalOption);
+    let start_src = Source::Start {
+        profile: start.id.clone(),
+    };
+    claim_truths(
+        &mut ledger,
+        &state.politics,
+        &profile_grants,
+        on,
+        &start_src,
+    );
+    claim_truths(
+        &mut ledger,
+        &state.politics,
+        &option_grants,
+        on,
+        &Source::LocalOption,
+    );
     pl.knowledge = ledger;
     Ok(())
 }
@@ -789,6 +1088,7 @@ pub fn seed(
 /// its decisions named (as opening one teaches). A run in progress never loses
 /// what its player plainly knew. A seeded ledger is left as it is.
 pub fn on_load(state: &mut State, content: &ContentBundle) {
+    migrate_claims(state);
     let Some(pl) = state.player.as_ref() else {
         return;
     };
@@ -854,6 +1154,7 @@ pub fn on_load(state: &mut State, content: &ContentBundle) {
         ..Default::default()
     };
     ledger.apply(&grants, on, &Source::Migrated);
+    claim_truths(&mut ledger, &state.politics, &grants, on, &Source::Migrated);
     pl.knowledge = ledger;
 }
 
@@ -876,8 +1177,9 @@ pub fn enter_zone(state: &mut State, content: &ContentBundle, z: Zone, party: Op
     let grants = primer(state, content, z);
     let on = state.calendar.date;
     if let Some(pl) = state.player.as_mut() {
-        pl.knowledge
-            .enter_zone(z, &grants, on, Source::Primer { party });
+        let src = Source::Primer { party };
+        claim_truths(&mut pl.knowledge, &state.politics, &grants, on, &src);
+        pl.knowledge.enter_zone(z, &grants, on, src);
     }
 }
 
@@ -919,12 +1221,39 @@ pub fn level_of(player: Option<&crate::player::PlayerState>, s: &Subject) -> Lev
 }
 
 /// Raise each grant in the player's ledger (dated today, from `src`).
-/// Returns how many subjects changed; nothing without a player.
+/// Returns how many subjects changed; nothing without a player. A grant on
+/// a subject people can be wrong about records the truth as a claim from
+/// `src` (FALLIBLE_ANSWERS §9, FA1): what a decision, the paper, a place
+/// or the player's own act shows is so. Conversations record what the
+/// speaker believes instead (`talk`), never through here.
 pub fn teach(state: &mut State, grants: impl IntoIterator<Item = Grant>, src: &Source) -> usize {
     let on = state.calendar.date;
+    let grants: Vec<Grant> = grants.into_iter().collect();
+    let truths: Vec<(Subject, ClaimValue)> = if matches!(src, Source::Talk { .. }) {
+        Vec::new()
+    } else {
+        grants
+            .iter()
+            .filter(|g| g.level > Level::Unknown)
+            .filter_map(|g| truth(&state.politics, &g.subject).map(|v| (g.subject.clone(), v)))
+            .collect()
+    };
+    let circle = source_circle(&state.politics, src);
     let Some(pl) = state.player.as_mut() else {
         return 0;
     };
+    for (s, v) in truths {
+        pl.knowledge.claim(
+            s,
+            v,
+            ClaimSource {
+                on,
+                source: src.clone(),
+                circle,
+                first_hand: false,
+            },
+        );
+    }
     grants
         .into_iter()
         .filter(|g| {
@@ -932,6 +1261,298 @@ pub fn teach(state: &mut State, grants: impl IntoIterator<Item = Grant>, src: &S
                 .learn(g.subject.clone(), g.level, on, src.clone())
         })
         .count()
+}
+
+// --- What is true, and what the player believes (FALLIBLE_ANSWERS) ----------------
+
+/// Who runs a town, from live state: the shape's leading holder, or
+/// nobody under a shape with none (`None`: no town character yet).
+pub fn broker_truth(
+    pol: &crate::politics::PoliticsState,
+    town: MunicipalityId,
+) -> Option<ClaimValue> {
+    let t = pol.characters.towns.get(town.index())?;
+    match (t.broker, &t.shape) {
+        (Some(person), _) => Some(ClaimValue::Person { person }),
+        (None, Some(_)) => Some(ClaimValue::Nobody),
+        (None, None) => None,
+    }
+}
+
+/// A rival's plans, from live state: the seat they stand for in a running
+/// race (filed), else the post they hold (they will defend it), else the
+/// seat they last stood for, else not standing.
+pub fn rival_plan(pol: &crate::politics::PoliticsState, rival: CharacterId) -> ClaimValue {
+    let Some(p) = pol
+        .characters
+        .get(rival)
+        .and_then(|c| c.politician)
+        .and_then(|p| pol.get(p))
+    else {
+        return ClaimValue::NotStanding;
+    };
+    if let Some(r) = filed(pol, rival) {
+        return ClaimValue::Stands { post: r };
+    }
+    if let Some(post) = p.role.post() {
+        return ClaimValue::Stands { post };
+    }
+    if let Some(post) = p.last_post.map(|l| l.post) {
+        return ClaimValue::Stands { post };
+    }
+    ClaimValue::NotStanding
+}
+
+/// The seat someone stands for in a running race (they filed: public).
+pub fn filed(
+    pol: &crate::politics::PoliticsState,
+    who: CharacterId,
+) -> Option<crate::politics::Post> {
+    pol.elections
+        .races
+        .iter()
+        .find(|r| {
+            r.candidates
+                .iter()
+                .any(|c| pol.get(c.politician).is_some_and(|p| p.character == who))
+        })
+        .map(|r| r.seat)
+}
+
+/// The truth of a subject people can be wrong about (who runs a town, the
+/// rival's plans); `None` for every other subject, or when there is none.
+pub fn truth(pol: &crate::politics::PoliticsState, s: &Subject) -> Option<ClaimValue> {
+    match s {
+        Subject::Broker { town } => broker_truth(pol, *town),
+        Subject::RivalPlans { town } => {
+            let rival = pol.characters.towns.get(town.index())?.rival?;
+            Some(rival_plan(pol, rival))
+        }
+        _ => None,
+    }
+}
+
+/// A person's circle, for independence (§4): them, where they work, their party.
+pub fn circle_of(pol: &crate::politics::PoliticsState, person: CharacterId) -> Circle {
+    let c = pol.characters.get(person);
+    Circle {
+        person: Some(person),
+        place: c.and_then(|c| c.named.as_deref()).and_then(|n| n.place),
+        party: c
+            .and_then(|c| c.politician)
+            .and_then(|p| pol.get(p))
+            .and_then(|p| p.party),
+    }
+}
+
+/// The circle of a source: the person it names (a conversation, a meeting,
+/// a sponsor), else none.
+pub fn source_circle(pol: &crate::politics::PoliticsState, src: &Source) -> Circle {
+    match src {
+        Source::Talk { person, .. } | Source::Met { person } | Source::Sponsor { person, .. } => {
+            circle_of(pol, *person)
+        }
+        _ => Circle::default(),
+    }
+}
+
+/// Record a claim in the player's ledger, dated today. Returns whether it
+/// changed; nothing without a player.
+pub fn record_claim(
+    state: &mut State,
+    s: Subject,
+    value: ClaimValue,
+    src: Source,
+    first_hand: bool,
+) -> bool {
+    let on = state.calendar.date;
+    let circle = source_circle(&state.politics, &src);
+    let Some(pl) = state.player.as_mut() else {
+        return false;
+    };
+    pl.knowledge.claim(
+        s,
+        value,
+        ClaimSource {
+            on,
+            source: src,
+            circle,
+            first_hand,
+        },
+    )
+}
+
+/// Mark a claim refuted in the player's ledger, dated today (§5).
+pub fn refute(state: &mut State, s: &Subject, value: &ClaimValue, src: Source) -> bool {
+    let on = state.calendar.date;
+    state
+        .player
+        .as_mut()
+        .is_some_and(|pl| pl.knowledge.refute(s, value, on, src))
+}
+
+/// What the player believes of a subject, with its confidence: the truth,
+/// seen, without a player or with the lab switch on (K4: beliefs never
+/// gate what happens; they decide what the player aims at). An entry at
+/// `heard` or above that holds no claim at all (a level set before claims,
+/// or by a path that records none) reads as the truth, as it did before
+/// claims: one says at `heard`, people agree above.
+pub fn believed(state: &State, s: &Subject) -> Option<(ClaimValue, Confidence)> {
+    match state.player.as_ref() {
+        Some(p) if !p.knowledge.lab_omniscient => {
+            let k = &p.knowledge;
+            let level = k.level(s);
+            let unclaimed = k.entries.get(s).is_none_or(|e| e.claims.is_empty());
+            if unclaimed && level >= Level::Heard {
+                let conf = if level == Level::Heard {
+                    Confidence::OneSays
+                } else {
+                    Confidence::PeopleAgree
+                };
+                return truth(&state.politics, s).map(|v| (v, conf));
+            }
+            k.belief(s).map(|(v, c)| (v.clone(), c))
+        }
+        _ => truth(&state.politics, s).map(|v| (v, Confidence::Seen)),
+    }
+}
+
+/// Every truth claim the grants of a background source carry (the start,
+/// the local option, a primer, a migrated ledger).
+/// A save from before claims (§6.7): every entry on who runs things or the
+/// rival's plans at `known` or better that holds no claim gets one claim
+/// of the live truth, `Migrated` ("people agree"); one at `heard` gets none
+/// (a rumour without a name). Since claims, every such entry holds one (a
+/// source that is not talk claims the truth, a line its speaker's belief),
+/// so this changes nothing in a save made since.
+fn migrate_claims(state: &mut State) {
+    let on = state.calendar.date;
+    let Some(pl) = state.player.as_mut() else {
+        return;
+    };
+    let grants: Vec<Grant> = pl
+        .knowledge
+        .entries
+        .iter()
+        .filter(|(s, e)| {
+            matches!(s, Subject::Broker { .. } | Subject::RivalPlans { .. })
+                && e.level >= Level::Known
+                && e.claims.is_empty()
+        })
+        .map(|(s, e)| Grant {
+            subject: s.clone(),
+            level: e.level,
+        })
+        .collect();
+    claim_truths(
+        &mut pl.knowledge,
+        &state.politics,
+        &grants,
+        on,
+        &Source::Migrated,
+    );
+}
+
+fn claim_truths(
+    ledger: &mut KnowledgeLedger,
+    pol: &crate::politics::PoliticsState,
+    grants: &[Grant],
+    on: SimDate,
+    src: &Source,
+) {
+    for g in grants {
+        if g.level == Level::Unknown {
+            continue;
+        }
+        if let Some(v) = truth(pol, &g.subject) {
+            ledger.claim(
+                g.subject.clone(),
+                v,
+                ClaimSource {
+                    on,
+                    source: src.clone(),
+                    circle: source_circle(pol, src),
+                    first_hand: false,
+                },
+            );
+        }
+    }
+}
+
+/// What other systems taught the player (`Effect::Learn`, applied by the
+/// player domain): a subject people can be wrong about records the truth
+/// as a claim from that source (FA1).
+pub fn learned_truth(
+    ledger: &mut KnowledgeLedger,
+    pol: &crate::politics::PoliticsState,
+    s: &Subject,
+    level: Level,
+    on: SimDate,
+    src: &Source,
+) {
+    if matches!(src, Source::Talk { .. }) {
+        return;
+    }
+    claim_truths(
+        ledger,
+        pol,
+        &[Grant {
+            subject: s.clone(),
+            level,
+        }],
+        on,
+        src,
+    );
+}
+
+/// The rival filed (§4: "you have seen it"): once they stand in a race,
+/// the player sees the seat first-hand, and every other claim on their
+/// plans is refuted by the filing (row 5 of §5: a player who prepared for
+/// another race learns it here). Daily, the player domain's own write.
+pub fn settle_rival_plans(
+    ledger: &mut KnowledgeLedger,
+    pol: &crate::politics::PoliticsState,
+    town: MunicipalityId,
+    on: SimDate,
+) -> bool {
+    let s = Subject::RivalPlans { town };
+    let Some(rival) = pol.characters.towns.get(town.index()).and_then(|t| t.rival) else {
+        return false;
+    };
+    let Some(seat) = filed(pol, rival) else {
+        return false;
+    };
+    let seen = ClaimValue::Stands { post: seat };
+    let Some(e) = ledger.entries.get(&s) else {
+        return false;
+    };
+    if e.claims.iter().any(|c| c.value == seen && c.first_hand()) {
+        return false;
+    }
+    let wrong: Vec<ClaimValue> = e
+        .claims
+        .iter()
+        .filter(|c| c.value != seen && c.refuted.is_none())
+        .map(|c| c.value.clone())
+        .collect();
+    let src = Source::Action {
+        action: "filed".into(),
+        place: None,
+    };
+    for v in &wrong {
+        ledger.refute(&s, v, on, src.clone());
+    }
+    ledger.claim(
+        s,
+        seen,
+        ClaimSource {
+            on,
+            source: src,
+            circle: Circle::default(),
+            first_hand: true,
+        },
+    );
+    true
 }
 
 /// Raise one subject in the player's ledger. Returns whether it changed.
@@ -1342,18 +1963,34 @@ impl<'a> Knowing<'a> {
         self.ranked(level, keys)
     }
 
-    /// Who really runs the player's town, once confirmed (`known`).
+    /// Who the player believes runs their town, once told plainly
+    /// (`known`): [`Knowing::believed_broker`]'s person.
     pub fn broker(&self) -> Option<CharacterId> {
         let town = self.town()?;
         if self.level(&Subject::Broker { town }) < Level::Known {
             return None;
         }
-        self.state
-            .politics
-            .characters
-            .towns
-            .get(town.index())
-            .and_then(|t| t.broker)
+        self.believed_broker().map(|(b, _)| b)
+    }
+
+    /// Who the player believes runs their town, and how sure they can be
+    /// (FALLIBLE_ANSWERS §6.3): derived from the claims, never stored. The
+    /// truth, seen, without a player or with the lab switch on. `None`
+    /// when they have no claim naming a person (or believe nobody does).
+    pub fn believed_broker(&self) -> Option<(CharacterId, Confidence)> {
+        let town = self.town()?;
+        self.believed_broker_of(town)
+    }
+
+    /// [`Knowing::believed_broker`] for any town.
+    pub fn believed_broker_of(&self, town: MunicipalityId) -> Option<(CharacterId, Confidence)> {
+        let (v, c) = believed(self.state, &Subject::Broker { town })?;
+        v.person().map(|p| (p, c))
+    }
+
+    /// What the player believes of any subject people can be wrong about.
+    pub fn believed(&self, s: &Subject) -> Option<(ClaimValue, Confidence)> {
+        believed(self.state, s)
     }
 
     /// A person's goals (goal content ids, DEC-032), at `detailed`.
@@ -1686,5 +2323,87 @@ mod tests {
         )
         .unwrap();
         assert_eq!(empty, KnowledgeLedger::default());
+    }
+
+    fn said(by: u32, place: Option<u32>, on: u32) -> ClaimSource {
+        ClaimSource {
+            on: d(on),
+            source: Source::Talk {
+                person: CharacterId(by),
+                topic: "topic.who_runs".into(),
+            },
+            circle: Circle {
+                person: Some(CharacterId(by)),
+                place: place.map(PlaceId),
+                party: None,
+            },
+            first_hand: false,
+        }
+    }
+
+    fn named(n: u32) -> ClaimValue {
+        ClaimValue::Person {
+            person: CharacterId(n),
+        }
+    }
+
+    /// FALLIBLE_ANSWERS §4: one says, people agree (independent sources:
+    /// not the same person or place), seen (first-hand); the belief is
+    /// the claim with the most, derived, and a refuted claim is no belief.
+    #[test]
+    fn claims_derive_the_belief_and_refute_only_one() {
+        let broker = Subject::Broker {
+            town: MunicipalityId(0),
+        };
+        let mut k = KnowledgeLedger::default();
+        assert!(k.belief(&broker).is_none());
+        assert!(k.claim(broker.clone(), named(5), said(1, Some(3), 1)));
+        // The same source again adds nothing.
+        assert!(!k.claim(broker.clone(), named(5), said(1, Some(3), 2)));
+        assert_eq!(k.belief(&broker), Some((&named(5), Confidence::OneSays)));
+        // A colleague of the first (same workplace) repeats them: still one.
+        k.claim(broker.clone(), named(6), said(2, Some(3), 3));
+        k.claim(broker.clone(), named(5), said(4, Some(3), 4));
+        assert_eq!(k.entry(&broker).unwrap().claims[0].independent(), 1);
+        // Someone independent agrees: people agree, and it leads.
+        k.claim(broker.clone(), named(6), said(7, Some(8), 5));
+        assert_eq!(
+            k.belief(&broker),
+            Some((&named(6), Confidence::PeopleAgree))
+        );
+        // A background source counts as people agreeing.
+        let bg = ClaimSource {
+            on: d(1),
+            source: Source::Migrated,
+            circle: Circle::default(),
+            first_hand: false,
+        };
+        assert!(bg.background());
+        // Refuting the belief leaves the other claim, untouched.
+        assert!(k.refute(&broker, &named(6), d(9), Source::Lab));
+        assert!(!k.refute(&broker, &named(6), d(10), Source::Lab));
+        let e = k.entry(&broker).unwrap();
+        assert!(
+            e.claims
+                .iter()
+                .find(|c| c.value == named(5))
+                .unwrap()
+                .refuted
+                .is_none()
+        );
+        assert_eq!(k.belief(&broker), Some((&named(5), Confidence::OneSays)));
+        // First-hand beats any number of people.
+        let mut seen = said(5, None, 11);
+        seen.first_hand = true;
+        k.claim(broker.clone(), named(9), seen);
+        assert_eq!(k.belief(&broker), Some((&named(9), Confidence::Seen)));
+        // Claims survive the save.
+        let j = serde_json::to_string(&k).unwrap();
+        let back: KnowledgeLedger = serde_json::from_str(&j).unwrap();
+        assert_eq!(back, k);
+        // A subject with no claims writes none.
+        let mut plain = KnowledgeLedger::default();
+        plain.learn(person(1), Level::Known, d(1), Source::Lab);
+        assert!(!serde_json::to_string(&plain).unwrap().contains("claims"));
     }
 }

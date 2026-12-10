@@ -926,6 +926,82 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             args.insert("broker".into(), n);
             true
         }
+        C::PowerShape { shapes, is } => {
+            let Some(id) = cx
+                .town_character()
+                .and_then(|t| t.shape.as_ref())
+                .map(|s| s.id.clone())
+            else {
+                return false;
+            };
+            let yes = shapes.contains(&id);
+            if yes
+                && *is
+                && let Some(d) = content.power_shape(&id)
+            {
+                args.insert("shape_key".into(), d.name_key.clone());
+            }
+            yes == *is
+        }
+        C::SeatShare { party, min, max } => {
+            let (Some(at), Some(c)) = (cx.at, content.constitutions.get(&v.r.meta.constitution))
+            else {
+                return false;
+            };
+            let exec = *party == mandate_content::condition::SeatParty::Executive;
+            crate::characters::town::seat_share(pol, c, at, exec)
+                .is_some_and(|x| in_range(x, *min, *max))
+        }
+        C::Organisations { min, stake } => {
+            let t = cx.town_character();
+            let driver = t
+                .and_then(|t| t.industry.as_deref())
+                .and_then(|s| content.sector(s))
+                .map(|s| s.driver);
+            let crisis = t.and_then(|t| t.crisis()).map(|c| c.kind.clone());
+            let n = crate::characters::town::leaders_in(pol, v.r.world, content, MunicipalityId(m))
+                .into_iter()
+                .filter_map(|id| {
+                    pol.characters
+                        .get(id)
+                        .and_then(|c| c.named.as_deref())
+                        .and_then(|n| content.occupation(&n.occupation))
+                })
+                .filter(|o| match stake {
+                    mandate_content::condition::OrgStake::Any => {
+                        !o.stake.drivers.is_empty() || !o.stake.crises.is_empty()
+                    }
+                    mandate_content::condition::OrgStake::Town => {
+                        driver.is_some_and(|d| o.stake.drivers.contains(&d))
+                            || crisis.as_ref().is_some_and(|k| o.stake.crises.contains(k))
+                    }
+                })
+                .count();
+            n >= *min as usize
+        }
+        C::KinInPosts { min } => {
+            crate::characters::town::kin_in_posts(pol, v.r.world, content, MunicipalityId(m))
+                >= *min as usize
+        }
+        C::Outlet { reach_min } => {
+            let at = Jurisdiction::town(MunicipalityId(m));
+            v.r.media()
+                .outlets
+                .iter()
+                .any(|o| !o.social && o.scope.at() == at && o.reach as f64 >= *reach_min)
+        }
+        C::BelievesNobody { is } => {
+            let Some(t) = cx.talk else { return false };
+            let s = Subject::Broker { town: t.town };
+            if t.told(&s) < knowledge::Level::Heard {
+                return false;
+            }
+            let nobody = matches!(
+                crate::characters::knows::belief(t.st, t.content, t.speaker, &s),
+                Some(knowledge::ClaimValue::Nobody)
+            );
+            nobody == *is
+        }
         C::Rival => {
             let Some(n) = cx
                 .town_character()
@@ -1283,7 +1359,11 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             let Some(p) = cx.person(slot) else {
                 return false;
             };
-            let yes = cx.town_character().and_then(|t| t.broker) == Some(p);
+            // Any holder of the town's pull (DEC-117): a camp's leader, a
+            // family's member in a post.
+            let yes = cx
+                .town_character()
+                .is_some_and(|t| crate::characters::town::is_holder(t, p));
             if yes
                 && *is
                 && let Some(t) = cx.talk
@@ -1359,6 +1439,11 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                 Subject::TownConcerns { .. } | Subject::HoodConcerns { .. }
             ) && !a.contains_key("concern_key")
             {
+                return false;
+            }
+            // Someone who believes nobody runs things names no one: the
+            // `believes_nobody` lines speak for them (FALLIBLE_ANSWERS §3).
+            if matches!(s, Subject::Broker { .. }) && !a.contains_key("broker") {
                 return false;
             }
             args.extend(a);

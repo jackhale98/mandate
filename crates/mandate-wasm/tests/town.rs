@@ -19,7 +19,9 @@ use std::sync::Arc;
 /// Re-pinned (b9a9760d -> fc8b7717) when the power broker began to lean on
 /// votes and back candidates (M6 note 27), recorded with the conversations
 /// work and the exchange scenes merged: the burn-in's history changed.
-const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "fe9d87bb");
+/// Re-pinned (fe9d87bb -> a572d890) when towns took power shapes whose vote
+/// term differs (FA1–FA3 with PS1–PS3): the burn-in's history changed.
+const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "a572d890");
 
 fn fnv1a(s: &str) -> String {
     let mut h: u32 = 0x811c_9dc5;

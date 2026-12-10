@@ -52,7 +52,7 @@
         "industry_key": "industry-metals",
         "name": "Xan Sallow",
         "no": "2",
-        "owner": "Wilma Fair",
+        "owner": "Keir Brook",
         "plant_key": "plant-name-place",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3551
+      "event": 3550
     }
   ]
 }

@@ -1,0 +1,57 @@
+// How power is held in a town (DEC-117, POWER_SHAPES.md): every town draws
+// one shape from those whose `when` holds, by `weight` (a keyed draw on the
+// town and its generation, DEC-041), and keeps it until its `when` stops
+// holding or its holders cannot be found. `holders`: who holds the pull
+// (`broker`: today's scoring; `executive`: the executive office's holder,
+// from the constitution; `camps`: two organisations' leaders; `family`: the
+// family name with the most people in posts; `outlet_owner`: a leader of
+// one of `occupations`; `nobody`). `vote_scale`: their pull on a vote, x
+// `characters.broker.vote_pull` (0: none). `exposable`: whether exposing a
+// holder can stand up. `errors`: the order a wrong answer about who runs
+// the town names someone in (FALLIBLE_ANSWERS §3): `boss`, `resented`,
+// `visible_power`, `rival_camp`, `relative`, `occupation`, `nobody`.
+// Weights and thresholds are placeholders for the M6 tuning pass.
+{
+  "kind": "power_shapes",
+  "items": [
+    // One person behind the scenes (today's broker).
+    { "id": "shape.patron", "name_key": "shape-patron", "weight": 3.0,
+      "when": [],
+      "holders": { "type": "broker" },
+      "errors": [ { "type": "boss" }, { "type": "resented" }, { "type": "visible_power" } ] },
+    // The executive's holder runs it in the open: the dull answer is true;
+    // the far-off still suspect a hidden hand.
+    { "id": "shape.open", "name_key": "shape-open", "weight": 1.5,
+      "when": [ { "type": "seat_share", "party": "executive", "min": 0.5 } ],
+      "holders": { "type": "executive" },
+      "exposable": false,
+      "errors": [ { "type": "resented" }, { "type": "boss" } ] },
+    // Two organisations' leaders pull against each other; each camp's
+    // people name the other camp's leader.
+    { "id": "shape.camps", "name_key": "shape-camps", "weight": 1.5,
+      "when": [ { "type": "organisations", "min": 2, "stake": "any" } ],
+      "holders": { "type": "camps" },
+      "errors": [ { "type": "rival_camp" }, { "type": "visible_power" } ] },
+    // One family name across posts and organisations; people name the
+    // relative they deal with, not the head.
+    { "id": "shape.family", "name_key": "shape-family", "weight": 1.0,
+      "when": [ { "type": "kin_in_posts", "min": 2 } ],
+      "holders": { "type": "family" },
+      "errors": [ { "type": "relative" }, { "type": "visible_power" } ] },
+    // The paper's owner: pull through coverage more than votes; people name
+    // the editor.
+    { "id": "shape.paper", "name_key": "shape-paper", "weight": 0.75,
+      "when": [ { "type": "outlet", "reach_min": 0.5 } ],
+      "holders": { "type": "outlet_owner", "occupations": ["occupation.business_leader"] },
+      "vote_scale": 0.5,
+      "errors": [ { "type": "occupation", "occupations": ["occupation.editor"] }, { "type": "visible_power" } ] },
+    // A fractured body (no party holds a majority): no one to court; people
+    // name someone anyway.
+    { "id": "shape.nobody", "name_key": "shape-nobody", "weight": 1.0,
+      "when": [ { "type": "seat_share", "party": "largest", "max": 0.5 } ],
+      "holders": { "type": "nobody" },
+      "vote_scale": 0.0,
+      "exposable": false,
+      "errors": [ { "type": "visible_power" }, { "type": "resented" }, { "type": "boss" } ] },
+  ],
+}
