@@ -386,15 +386,30 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
     // The store holds an action's result until the player is there (`arrived`). The walk is
     // brisk (about ACTION_WALK_S whatever the distance), and arrival is checked every frame: a
     // later re-route must not lose it.
-    const done = () => useGame.getState().arrived();
+    let arrived = false;
+    const done = () => {
+      arrived = true;
+      useGame.getState().arrived();
+    };
     if (!walking || !ready || !v) return;
-    // "See it" for a works (DEC-099 §4): to its site, wherever on its streets the player stands.
+    // A walk cut short (Skip, or the store's cap on a slow device) ends with the player there, not
+    // left on the way: what follows (a room, a panel, the place in the label) is at the place.
+    const there = () => !v.scene.playerMoving && atLocation(v.map, walking.location, v.scene.playerCell);
     const works = useGame.getState().walkWorks;
+    const settle = () => {
+      if (arrived || useGame.getState().walking) return; // arrived, or another walk took over from here
+      if (works !== null && v.placeAtWorks(works)) return;
+      if (there()) return;
+      const at = locationCell(v.map, walking.location);
+      if (at === null) return;
+      v.scene.placePlayer(at);
+      v.wake();
+    };
+    // "See it" for a works (DEC-099 §4): to its site, wherever on its streets the player stands.
     if (works !== null) {
       if (coveredNow.current && v.placeAtWorks(works)) return done();
-      if (!coveredNow.current && v.goToWorks(works, false, done, ACTION_WALK_S)) return;
+      if (!coveredNow.current && v.goToWorks(works, false, done, ACTION_WALK_S)) return settle;
     }
-    const there = () => !v.scene.playerMoving && atLocation(v.map, walking.location, v.scene.playerCell);
     if (there()) return done();
     const cell = coveredNow.current ? locationCell(v.map, walking.location) : null;
     if (cell !== null) {
@@ -408,7 +423,10 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
       off();
       done();
     });
-    return off;
+    return () => {
+      off();
+      settle();
+    };
   }, [walking, ready]);
   // While the street is shown, a walk ends when the player arrives (not after a fixed time).
   useEffect(() => {

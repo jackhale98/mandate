@@ -16,6 +16,7 @@ The default way to play is the town. A menu informs and points somewhere; its "G
 - `goToTalk` (the talk sheet's "Go to …"): walks there and reopens the talk on arrival (it moved without a walk before).
 - `walkIn` honours quick mode: a door tapped in the street opens the panel, not the room (the audit's side finding).
 - `seeWorks` (Today's works "See it") uses the action walk too (`walkWorks`; `HubView.goToWorks` takes `withinSeconds`).
+- A walk cut short (Skip, or the 4 s cap on a slow device) puts the player at the place before the room or panel opens (the street's `walking` effect), so the label and the room agree.
 - `streetWalk`/`walkTo` (the normal-pace, unskippable list walk) are gone; the street registers its seed and drawable rooms with `setStreetWalks(true, rooms)`.
 
 **Entry points.**
@@ -38,6 +39,8 @@ The default way to play is the town. A menu informs and points somewhere; its "G
 - e2e: `web/e2e/walk-first.spec.ts` (new, phone and desktop): People "Go to them" → the walk → the talk open there, no Talk from the list; the agenda shows "Go to …" and no remote act, Rest keeps "Go"; council business → the walk → the chamber's room → its List; a street from Places → its panel there → its own List reopens it; quick mode: the agenda acts, People talk from the list, a place's panel at once with no walk.
 - `walk-then-result.spec.ts` rewritten: the default mode's agenda "Go to …" walks and acts nothing; quick mode keeps "the result only after the walk".
 - Quick mode turned on (they drive the lists' own actions): arcs, asks, verb-talk, report, talk-menu, sheets, faults, exchange, pocket-shots, pocket-budget, a11y-keyboard, notebook (whole files); markers (the People test) and doors (the "by the list" test). No assertion was weakened.
+- `a11y-audit.spec.ts`'s conversation step: Talk when they are here, else "Go to them", as a11y-reader's.
+- The career card fixtures (`web/src/components/fixtures/card/*.json`) re-recorded (`MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm --test career_card`): the build tag and world codes hash the content, which the new `ui-` strings change. Only `code` and `build` moved.
 - a11y-reader stays in the default mode, as the DEC-051 promise: its conversation step uses "Go to them" for someone elsewhere (the talk opens at them), the rest is unchanged (Places → streets → panel; Places → town hall → the room → its List).
 
 ## Screenshots (390 px, scale 2)
