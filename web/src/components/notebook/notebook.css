@@ -144,3 +144,23 @@
 /* The setup screen's "Start with local knowledge" (DEC-091). */
 .local-knowledge .check input { margin: 0; }
 .local-knowledge .hint { margin-top: 0; }
+
+/* What the player believes (FALLIBLE_ANSWERS §4): claims side by side, the belief first; the confidence is a word,
+   never a meter; a refuted claim is struck through with what showed it (words, not colour alone, DEC-051). */
+.belief { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.belief-disagree { margin: 0; font-weight: 600; }
+.belief-claims { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.belief-claim { padding-left: 10px; border-left: 3px solid var(--border); }
+.belief-claim[data-believed="true"] { border-left-color: var(--info); }
+.belief-claim[data-refuted="true"] { color: var(--muted); }
+.belief-claim-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.belief-conf { display: inline-block; padding: 0 7px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.75rem; line-height: 1.5; white-space: nowrap; color: var(--text); background: var(--surface); }
+.belief-conf-seen { border-color: var(--info); }
+.belief-refuted { margin: 2px 0 0; font-size: 0.82rem; }
+.belief-sources { list-style: none; margin: 2px 0 0; padding: 0; font-size: 0.8rem; color: var(--muted); }
+.belief-sources li + li { margin-top: 2px; }
+.nb-gossip { display: flex; flex-direction: column; gap: 4px; }
+.nb-gossip-h { margin: 0; font-weight: 600; font-size: 0.86rem; }
+.town-power { display: flex; flex-direction: column; gap: 4px; }
+.town-power-holders { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.town-power .rw-fold { margin-top: 2px; }

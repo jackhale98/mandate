@@ -1,0 +1,195 @@
+{
+  "groups": [
+    {
+      "count": 4,
+      "group": "rest",
+      "show": 12
+    }
+  ],
+  "rows": [
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 98,
+        "to": {
+          "kind_key": "party_office",
+          "location": {
+            "place": 138,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1296,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Anouk Carr",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": null,
+      "rank": 0,
+      "role_key": "occupation-party_chair",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 98,
+        "to": {
+          "kind_key": "diner",
+          "location": {
+            "place": 139,
+            "type": "place"
+          },
+          "name": "Fen's",
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1297,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Hana Kaderson",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 1,
+      "role_key": "occupation-diner_owner",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 98,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 140,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1298,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Jonah Ash",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 2,
+      "role_key": "occupation-shopkeeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "school",
+          "location": {
+            "place": 141,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_name": "Harbourgate"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1299,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Ivo Tamsin",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 3,
+      "role_key": "occupation-teacher",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    }
+  ]
+}

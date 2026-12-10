@@ -1,0 +1,1491 @@
+{
+  "gaps": [
+    {
+      "args": {
+        "centre_town": "Mireenwick",
+        "hood": "Mireenwick",
+        "hood_key": "ui-hood-centre"
+      },
+      "lead": {
+        "args": {
+          "centre_town": "Mireenwick",
+          "hood": "Mireenwick",
+          "hood_key": "ui-hood-centre",
+          "to_hood": "Mireenwick",
+          "to_hood_key": "ui-hood-centre"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 98,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 98,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 98,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 98,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 98,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "hood": "Quarryrow"
+      },
+      "lead": {
+        "args": {
+          "hood": "Quarryrow",
+          "to_hood": "Quarryrow"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 99,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 99,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 99,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 99,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 99,
+          "neighborhood_name": "Quarryrow"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 99,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "hood": "Harbourgate"
+      },
+      "lead": {
+        "args": {
+          "hood": "Harbourgate",
+          "to_hood": "Harbourgate"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 100,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 100,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Harbourgate"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 100,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 100,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_name": "Harbourgate"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 100,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "hood": "Marketheath"
+      },
+      "lead": {
+        "args": {
+          "hood": "Marketheath",
+          "to_hood": "Marketheath"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 102,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 102,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Marketheath"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 102,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 102,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 102,
+          "neighborhood_name": "Marketheath"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 102,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "hood": "Castlelands"
+      },
+      "lead": {
+        "args": {
+          "hood": "Castlelands",
+          "to_hood": "Castlelands"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 103,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 103,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Castlelands"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 103,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 103,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 103,
+          "neighborhood_name": "Castlelands"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 103,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
+        "hood": "Market Hill"
+      },
+      "lead": {
+        "args": {
+          "hood": "Market Hill",
+          "to_hood": "Market Hill"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 104,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 104,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 104,
+            "neighborhood_name": "Market Hill"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 104,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 104,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 104,
+          "neighborhood_name": "Market Hill"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 104,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    }
+  ],
+  "leads": [],
+  "origin": "profile",
+  "sections": [
+    {
+      "entries": [
+        {
+          "args": {
+            "name": "Anouk Carr",
+            "role_key": "occupation-party_chair"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1296,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Hana Kaderson",
+            "role_key": "occupation-diner_owner"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "person": "Hana Kaderson",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1297,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Jonah Ash",
+            "role_key": "occupation-shopkeeper"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "person": "Jonah Ash",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1298,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Ivo Tamsin",
+            "role_key": "occupation-teacher"
+          },
+          "as_of": null,
+          "belief": {
+            "claims": [
+              {
+                "args": {
+                  "other": "Bodil Alderwell"
+                },
+                "believed": false,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-gossip-owes",
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1300,
+                  "level": "unknown",
+                  "name": "Bodil Alderwell",
+                  "role_key": "occupation-organiser",
+                  "rumoured": false,
+                  "tier": "named"
+                },
+                "post": null,
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Anouk Carr",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1296,
+                      "level": "heard",
+                      "name": "Anouk Carr",
+                      "role_key": "occupation-party_chair",
+                      "rumoured": false,
+                      "tier": "principal"
+                    }
+                  }
+                ]
+              },
+              {
+                "args": {},
+                "believed": true,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-gossip-hides",
+                "person": null,
+                "post": null,
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Hana Kaderson",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1297,
+                      "level": "heard",
+                      "name": "Hana Kaderson",
+                      "role_key": "occupation-diner_owner",
+                      "rumoured": false,
+                      "tier": "named"
+                    }
+                  }
+                ]
+              }
+            ],
+            "confidence": "one_says",
+            "disagree": true
+          },
+          "history": [
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "person": 1299,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        }
+      ],
+      "key": "people"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "concern2_key": "concern-housing",
+            "concern3_key": "concern-development",
+            "concern_key": "concern-environment",
+            "town": "Mireenwick"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "town": 8,
+            "type": "town_concerns"
+          },
+          "title_key": "notebook-town-concerns"
+        },
+        {
+          "args": {
+            "concern2_key": "concern-young-leaving",
+            "concern3_key": "concern-development",
+            "concern_key": "concern-environment",
+            "hood": "Westend"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "hood": 101,
+            "type": "hood_concerns"
+          },
+          "title_key": "notebook-hood-concerns"
+        }
+      ],
+      "key": "neighbourhoods"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "name": "Wilma Hale",
+            "rumoured": "false",
+            "town": "Mireenwick"
+          },
+          "as_of": null,
+          "belief": {
+            "claims": [
+              {
+                "args": {
+                  "name": "Wilma Hale"
+                },
+                "believed": true,
+                "confidence": "people_agree",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-person",
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1302,
+                  "level": "unknown",
+                  "name": "Wilma Hale",
+                  "role_key": "occupation-business_leader",
+                  "rumoured": false,
+                  "tier": "principal"
+                },
+                "post": null,
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Jonah Ash",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1298,
+                      "level": "heard",
+                      "name": "Jonah Ash",
+                      "role_key": "occupation-shopkeeper",
+                      "rumoured": false,
+                      "tier": "named"
+                    }
+                  },
+                  {
+                    "args": {
+                      "person": "Hana Kaderson",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1297,
+                      "level": "heard",
+                      "name": "Hana Kaderson",
+                      "role_key": "occupation-diner_owner",
+                      "rumoured": false,
+                      "tier": "named"
+                    }
+                  }
+                ]
+              },
+              {
+                "args": {
+                  "name": "Ivo Tamsin"
+                },
+                "believed": false,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-person",
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1299,
+                  "level": "known",
+                  "name": "Ivo Tamsin",
+                  "role_key": "occupation-teacher",
+                  "rumoured": false,
+                  "tier": "named"
+                },
+                "post": null,
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Anouk Carr",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "near",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1296,
+                      "level": "heard",
+                      "name": "Anouk Carr",
+                      "role_key": "occupation-party_chair",
+                      "rumoured": false,
+                      "tier": "principal"
+                    }
+                  }
+                ]
+              },
+              {
+                "args": {
+                  "name": "Bodil Alderwell"
+                },
+                "believed": false,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-person",
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1300,
+                  "level": "unknown",
+                  "name": "Bodil Alderwell",
+                  "role_key": "occupation-organiser",
+                  "rumoured": false,
+                  "tier": "named"
+                },
+                "post": null,
+                "refuted": {
+                  "key": "refuted-broker-lobby",
+                  "on": {
+                    "day": 1,
+                    "day_number": 737300,
+                    "month": 1,
+                    "year": 2020
+                  }
+                },
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Anouk Carr",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "near",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1296,
+                      "level": "heard",
+                      "name": "Anouk Carr",
+                      "role_key": "occupation-party_chair",
+                      "rumoured": false,
+                      "tier": "principal"
+                    }
+                  }
+                ]
+              }
+            ],
+            "confidence": "people_agree",
+            "disagree": true
+          },
+          "history": [
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "town": 8,
+            "type": "broker"
+          },
+          "title_key": "notebook-broker"
+        }
+      ],
+      "key": "power"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "not_standing": "true",
+            "rival": "Aurel Barrowwood",
+            "town": "Mireenwick"
+          },
+          "as_of": null,
+          "belief": {
+            "claims": [
+              {
+                "args": {},
+                "believed": true,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-not-standing",
+                "person": null,
+                "post": null,
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Anouk Carr",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1296,
+                      "level": "heard",
+                      "name": "Anouk Carr",
+                      "role_key": "occupation-party_chair",
+                      "rumoured": false,
+                      "tier": "principal"
+                    }
+                  }
+                ]
+              }
+            ],
+            "confidence": "one_says",
+            "disagree": false
+          },
+          "history": [
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "person": "Anouk Carr",
+                "topic": "topic.who_runs"
+              },
+              "exchange": null,
+              "key": "learned-talk",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": true,
+          "stale": false,
+          "subject": {
+            "town": 8,
+            "type": "rival_plans"
+          },
+          "title_key": "notebook-rival-plans"
+        }
+      ],
+      "key": "rival"
+    },
+    {
+      "entries": [
+        {
+          "args": {
+            "band_key": "support-band-popular",
+            "policy_key": "policy-affordable-housing",
+            "support": "20"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.affordable_housing",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-popular",
+            "policy_key": "policy-hardship",
+            "support": "20"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.hardship_fund",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-popular",
+            "policy_key": "policy-parks",
+            "support": "20"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.parks",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-unpopular",
+            "policy_key": "policy-police",
+            "support": "-20"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.police_staffing",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-divisive",
+            "policy_key": "policy-property-tax",
+            "support": "10"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.property_tax",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-divisive",
+            "policy_key": "policy-small-business",
+            "support": "-10"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.small_business_grants",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-popular",
+            "policy_key": "policy-transit",
+            "support": "20"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.transit_frequency",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-divisive",
+            "policy_key": "policy-upzoning",
+            "support": "10"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.upzoning",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        }
+      ],
+      "key": "support"
+    }
+  ],
+  "zone": "Mireenwick"
+}

@@ -1,0 +1,1127 @@
+{
+  "character": {
+    "broker": {
+      "ambient_slot": null,
+      "can_talk": false,
+      "has_news": false,
+      "id": 1302,
+      "level": "unknown",
+      "name": "Wilma Hale",
+      "role_key": "occupation-business_leader",
+      "rumoured": false,
+      "tier": "principal"
+    },
+    "broker_knowledge": {
+      "as_of": null,
+      "lead": null,
+      "level": "known",
+      "stale": false
+    },
+    "broker_stake_key": null,
+    "crisis": null,
+    "industry": {
+      "id": "sector.retail",
+      "name_key": "sector-retail"
+    },
+    "industry_share": 0.25,
+    "power": {
+      "belief": {
+        "claims": [
+          {
+            "args": {
+              "name": "Wilma Hale"
+            },
+            "believed": true,
+            "confidence": "people_agree",
+            "heard": {
+              "day": 1,
+              "day_number": 737300,
+              "month": 1,
+              "year": 2020
+            },
+            "key": "claim-person",
+            "person": {
+              "ambient_slot": null,
+              "can_talk": false,
+              "has_news": false,
+              "id": 1302,
+              "level": "unknown",
+              "name": "Wilma Hale",
+              "role_key": "occupation-business_leader",
+              "rumoured": false,
+              "tier": "principal"
+            },
+            "post": null,
+            "refuted": null,
+            "sources": [
+              {
+                "args": {
+                  "person": "Jonah Ash",
+                  "topic": "topic.who_runs"
+                },
+                "closeness": "far",
+                "exchange": null,
+                "first_hand": false,
+                "key": "learned-talk",
+                "on": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1298,
+                  "level": "heard",
+                  "name": "Jonah Ash",
+                  "role_key": "occupation-shopkeeper",
+                  "rumoured": false,
+                  "tier": "named"
+                }
+              },
+              {
+                "args": {
+                  "person": "Hana Kaderson",
+                  "topic": "topic.who_runs"
+                },
+                "closeness": "far",
+                "exchange": null,
+                "first_hand": false,
+                "key": "learned-talk",
+                "on": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1297,
+                  "level": "heard",
+                  "name": "Hana Kaderson",
+                  "role_key": "occupation-diner_owner",
+                  "rumoured": false,
+                  "tier": "named"
+                }
+              }
+            ]
+          },
+          {
+            "args": {
+              "name": "Ivo Tamsin"
+            },
+            "believed": false,
+            "confidence": "one_says",
+            "heard": {
+              "day": 1,
+              "day_number": 737300,
+              "month": 1,
+              "year": 2020
+            },
+            "key": "claim-person",
+            "person": {
+              "ambient_slot": null,
+              "can_talk": false,
+              "has_news": false,
+              "id": 1299,
+              "level": "known",
+              "name": "Ivo Tamsin",
+              "role_key": "occupation-teacher",
+              "rumoured": false,
+              "tier": "named"
+            },
+            "post": null,
+            "refuted": null,
+            "sources": [
+              {
+                "args": {
+                  "person": "Anouk Carr",
+                  "topic": "topic.who_runs"
+                },
+                "closeness": "near",
+                "exchange": null,
+                "first_hand": false,
+                "key": "learned-talk",
+                "on": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1296,
+                  "level": "heard",
+                  "name": "Anouk Carr",
+                  "role_key": "occupation-party_chair",
+                  "rumoured": false,
+                  "tier": "principal"
+                }
+              }
+            ]
+          },
+          {
+            "args": {
+              "name": "Bodil Alderwell"
+            },
+            "believed": false,
+            "confidence": "one_says",
+            "heard": {
+              "day": 1,
+              "day_number": 737300,
+              "month": 1,
+              "year": 2020
+            },
+            "key": "claim-person",
+            "person": {
+              "ambient_slot": null,
+              "can_talk": false,
+              "has_news": false,
+              "id": 1300,
+              "level": "unknown",
+              "name": "Bodil Alderwell",
+              "role_key": "occupation-organiser",
+              "rumoured": false,
+              "tier": "named"
+            },
+            "post": null,
+            "refuted": {
+              "key": "refuted-broker-lobby",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            "sources": [
+              {
+                "args": {
+                  "person": "Anouk Carr",
+                  "topic": "topic.who_runs"
+                },
+                "closeness": "near",
+                "exchange": null,
+                "first_hand": false,
+                "key": "learned-talk",
+                "on": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1296,
+                  "level": "heard",
+                  "name": "Anouk Carr",
+                  "role_key": "occupation-party_chair",
+                  "rumoured": false,
+                  "tier": "principal"
+                }
+              }
+            ]
+          }
+        ],
+        "confidence": "people_agree",
+        "disagree": true
+      },
+      "confidence": "people_agree",
+      "family": null,
+      "holders": [
+        {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1302,
+          "level": "unknown",
+          "name": "Wilma Hale",
+          "role_key": "occupation-business_leader",
+          "rumoured": false,
+          "tier": "principal"
+        }
+      ],
+      "name_key": "shape-paper",
+      "shape": "shape.paper"
+    },
+    "priorities": [
+      {
+        "id": "concern.environment",
+        "name_key": "concern-environment",
+        "weight": 0.6000000000000001
+      },
+      {
+        "id": "concern.housing",
+        "name_key": "concern-housing",
+        "weight": 0.4
+      },
+      {
+        "id": "concern.development",
+        "name_key": "concern-development",
+        "weight": 0.30000000000000004
+      }
+    ],
+    "priorities_knowledge": {
+      "as_of": null,
+      "lead": null,
+      "level": "known",
+      "stale": false
+    },
+    "rival": {
+      "ambient_slot": null,
+      "can_talk": false,
+      "has_news": false,
+      "id": 337,
+      "level": "unknown",
+      "name": "Aurel Barrowwood",
+      "role_key": "occupation-park_keeper",
+      "rumoured": false,
+      "tier": "named"
+    },
+    "rival_plan": {
+      "belief": {
+        "claims": [
+          {
+            "args": {},
+            "believed": true,
+            "confidence": "one_says",
+            "heard": {
+              "day": 1,
+              "day_number": 737300,
+              "month": 1,
+              "year": 2020
+            },
+            "key": "claim-not-standing",
+            "person": null,
+            "post": null,
+            "refuted": null,
+            "sources": [
+              {
+                "args": {
+                  "person": "Anouk Carr",
+                  "topic": "topic.who_runs"
+                },
+                "closeness": "far",
+                "exchange": null,
+                "first_hand": false,
+                "key": "learned-talk",
+                "on": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "person": {
+                  "ambient_slot": null,
+                  "can_talk": false,
+                  "has_news": false,
+                  "id": 1296,
+                  "level": "heard",
+                  "name": "Anouk Carr",
+                  "role_key": "occupation-party_chair",
+                  "rumoured": false,
+                  "tier": "principal"
+                }
+              }
+            ]
+          }
+        ],
+        "confidence": "one_says",
+        "disagree": false
+      },
+      "focus_key": null,
+      "key": "rival-plan-not-standing",
+      "knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "known",
+        "stale": false
+      },
+      "post": null
+    },
+    "rival_why_key": "rival-why-runner_up"
+  },
+  "hidden": [
+    {
+      "kind_key": "back_room",
+      "looks_like": "shop",
+      "neighborhood": 98,
+      "place": 489
+    },
+    {
+      "kind_key": "works_yard",
+      "looks_like": "warehouse",
+      "neighborhood": 99,
+      "place": 490
+    },
+    {
+      "kind_key": "allotments",
+      "looks_like": "shed",
+      "neighborhood": 100,
+      "place": 491
+    }
+  ],
+  "home_neighborhood": 101,
+  "location": {
+    "type": "home"
+  },
+  "municipality": "Mireenwick",
+  "neighborhoods": [
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 98,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "core",
+      "name": "Mireenwick",
+      "name_args": {
+        "centre_town": "Mireenwick"
+      },
+      "name_key": "ui-hood-centre",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 98,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 1,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "draft",
+            "file",
+            "withdraw",
+            "casework"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "town_hall",
+            "location": {
+              "place": 136,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 2,
+          "services": [
+            "town_data_detailed",
+            "budget_papers"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor",
+            "introduce",
+            "amend",
+            "vote",
+            "withdraw"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "council_chamber",
+            "location": {
+              "place": 137,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 3,
+          "services": [
+            "whip_exact"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "dip_funds"
+          ],
+          "here": false,
+          "late_night": [
+            "fundraise"
+          ],
+          "location": {
+            "kind_key": "party_office",
+            "location": {
+              "place": 138,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 4,
+          "services": [
+            "internal_polls"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [
+            "lobby",
+            "trade_favor",
+            "take_bribe"
+          ],
+          "location": {
+            "kind_key": "diner",
+            "location": {
+              "place": 139,
+              "type": "place"
+            },
+            "name": "Fen's",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 5,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "market",
+            "location": {
+              "place": 140,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 6,
+          "services": [
+            "overheard"
+          ],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "clinic",
+            "location": {
+              "place": 142,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 7,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "park",
+            "location": {
+              "place": 144,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 8,
+          "services": [],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [
+            "press",
+            "advertise",
+            "leak_file"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "news_office",
+            "location": {
+              "place": 145,
+              "type": "place"
+            },
+            "name": "The Mireenwick Chronicle",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 9,
+          "services": [
+            "newspaper"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "business_association",
+            "location": {
+              "place": 146,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Mireenwick"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Mireenwick"
+          },
+          "now": [],
+          "rank": 10,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 4
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 99,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "industrial",
+      "name": "Quarryrow",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 99,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          },
+          "now": [],
+          "rank": 11,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 147,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          },
+          "now": [],
+          "rank": 12,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 148,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          },
+          "now": [],
+          "rank": 13,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 563,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
+          },
+          "now": [],
+          "rank": 14,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 6
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 100,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Harbourgate",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 100,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Harbourgate"
+          },
+          "now": [],
+          "rank": 15,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "school",
+            "location": {
+              "place": 141,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Harbourgate"
+          },
+          "now": [],
+          "rank": 16,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "community_centre",
+            "location": {
+              "place": 143,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Harbourgate"
+          },
+          "now": [],
+          "rank": 17,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 2
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "known",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 101,
+      "in_ward": true,
+      "is_home": true,
+      "kind": "rural",
+      "name": "Westend",
+      "spots": [
+        {
+          "actions": [
+            "rest"
+          ],
+          "here": true,
+          "late_night": [],
+          "location": {
+            "kind_key": "home",
+            "location": {
+              "type": "home"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Westend"
+          },
+          "now": [
+            {
+              "arc": null,
+              "args": {},
+              "ask": null,
+              "bill": null,
+              "days_left": null,
+              "decision": null,
+              "due": null,
+              "key": "now-place-here",
+              "kind": "here",
+              "title": null
+            }
+          ],
+          "rank": 0,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 101,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Westend"
+          },
+          "now": [],
+          "rank": 18,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "mine",
+            "location": {
+              "place": 149,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Westend"
+          },
+          "now": [],
+          "rank": 19,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "mill",
+            "location": {
+              "place": 150,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Westend"
+          },
+          "now": [],
+          "rank": 20,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": "concern-environment",
+      "ward_number": 7
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 102,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Marketheath",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 102,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Marketheath"
+          },
+          "now": [],
+          "rank": 21,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 1
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 103,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Castlelands",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 103,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Castlelands"
+          },
+          "now": [],
+          "rank": 22,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 5
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 104,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Market Hill",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 104,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 104,
+            "neighborhood_name": "Market Hill"
+          },
+          "now": [],
+          "rank": 23,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 3
+    }
+  ]
+}

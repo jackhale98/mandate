@@ -20,6 +20,7 @@
 
 pub mod audition;
 pub mod cli;
+pub mod fallible;
 pub mod fiscal;
 pub mod impact;
 pub mod impact_report;

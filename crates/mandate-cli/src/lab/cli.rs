@@ -25,7 +25,10 @@ use std::sync::Arc;
 
 #[derive(clap::Args, Clone)]
 pub struct LabCmd {
-    /// `run`, `twin`, `impact` (with `calibrate`), `impact-report` (twin
+    /// `run`, `twin`, `fallible` (FA5: wrong answers by closeness, the
+    /// stand-ins that act early or wait, the power shapes and what each
+    /// changes in lobbying, K4: `--seeds`, `--first-seed`, `--turns`,
+    /// `--text`; report-only), `impact` (with `calibrate`), `impact-report` (twin
     /// terms of one opening under several decision styles: `--seeds`,
     /// `--medium`, `--first-seed`, `--styles`, `--turns`, `--text`;
     /// report-only), `fiscal` (DEC-115: can a
@@ -157,6 +160,7 @@ pub struct LabCmd {
     #[arg(long)]
     pub styles: Option<String>,
     /// `impact-report`: turns to play instead of the player's term.
+    /// `fallible`: idle turns before the measures (default 12).
     #[arg(long)]
     pub turns: Option<u32>,
     /// `audition`: the draft probe instead of one world: 16 small worlds
@@ -358,6 +362,25 @@ pub fn run(content: Arc<ContentBundle>, c: LabCmd) -> Result<Value, String> {
                 years,
             ));
         }
+        // FA5 (FALLIBLE_ANSWERS §8, POWER_SHAPES §6 item 5): wrong answers
+        // by closeness, acting early against waiting, the shapes and what
+        // each changes in lobbying, K4 (`--seeds`, default 16, from
+        // `--first-seed`; `--turns`, default 12). Report-only.
+        "fallible" => {
+            let v = super::fallible::run(
+                &content,
+                &super::fallible::FallibleArgs {
+                    first_seed: c.first_seed,
+                    seeds: c.seeds.unwrap_or(16),
+                    turns: c.turns.unwrap_or(12),
+                },
+            );
+            return Ok(if c.text {
+                Value::String(super::fallible::text(&v))
+            } else {
+                v
+            });
+        }
         "repetition" => {
             return super::repetition::repetition(
                 &content,
@@ -421,7 +444,7 @@ pub fn run(content: Arc<ContentBundle>, c: LabCmd) -> Result<Value, String> {
             }))
         }
         m => Err(format!(
-            "lab mode `{m}`: use run, twin, impact, rate-start, repetition or audition"
+            "lab mode `{m}`: use run, twin, fallible, impact, rate-start, repetition or audition"
         )),
     }
 }

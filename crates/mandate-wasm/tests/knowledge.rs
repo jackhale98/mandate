@@ -7,7 +7,7 @@
 use mandate_protocol::*;
 use mandate_sim::characters::CharacterId;
 use mandate_sim::places::Location;
-use mandate_sim::player::knowledge::{LedgerOrigin, Level, PolicyRef, Source, Subject};
+use mandate_sim::player::knowledge::{self, LedgerOrigin, Level, PolicyRef, Source, Subject};
 use mandate_sim::world::{MunicipalityId, PlaceKind};
 use mandate_sim::{Command, Engine};
 use mandate_wasm::session::Session;
@@ -367,11 +367,23 @@ fn rival_plans_by_level() {
     let c = town_places_view(&e).unwrap().character.unwrap();
     assert!(c.rival.is_some(), "the town has a rival");
     let s = Subject::RivalPlans { town: town(&e) };
+    // From known, the plan shown is what the player believes (FA4); with no
+    // claim heard that is the truth: a seat they will run for, or not
+    // running again (2026-12-10).
+    let stands = matches!(
+        knowledge::truth(&e.state().politics, &s),
+        Some(knowledge::ClaimValue::Stands { .. })
+    );
+    let (known, detailed) = if stands {
+        ("rival-plan-seat", "rival-plan-focus")
+    } else {
+        ("rival-plan-not-standing", "rival-plan-not-standing")
+    };
     for (level, key) in [
         (Level::Unknown, None),
         (Level::Heard, Some("rival-plan-something")),
-        (Level::Known, Some("rival-plan-seat")),
-        (Level::Detailed, Some("rival-plan-focus")),
+        (Level::Known, Some(known)),
+        (Level::Detailed, Some(detailed)),
     ] {
         set(&mut e, &s, level);
         let c = town_places_view(&e).unwrap().character.unwrap();
@@ -381,8 +393,12 @@ fn rival_plans_by_level() {
         assert_eq!(plan.map(|p| p.key.as_str()), key, "{level:?}");
         if let Some(p) = plan {
             assert_eq!(p.knowledge.level, level.into());
-            assert_eq!(p.post.is_some(), level >= Level::Known);
-            assert_eq!(p.focus_key.is_some(), level == Level::Detailed);
+            assert_eq!(p.post.is_some(), stands && level >= Level::Known);
+            assert_eq!(p.focus_key.is_some(), stands && level == Level::Detailed);
+            if level >= Level::Known {
+                let b = p.belief.as_ref().expect("a belief from known");
+                assert_eq!(b.confidence, Some(ConfidenceDto::PeopleAgree));
+            }
         }
     }
 }

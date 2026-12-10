@@ -125,7 +125,9 @@ export function itemFacts(tr: Translator, i: NotebookItem): string[] {
     }
     case "broker":
       if (a.name) out.push(a.rumoured === "true" ? `${a.name} ${tr.t("ui-notebook-rumoured")}` : a.name);
+      else if (a.nobody === "true") out.push(tr.t("ui-notebook-nobody"));
       if (a.stake_key) out.push(tr.t("ui-notebook-stake", { stake: k(a.stake_key) }));
+      pushConfidence(tr, i, out);
       break;
     case "person":
       if (a.role_key) out.push(k(a.role_key));
@@ -137,7 +139,9 @@ export function itemFacts(tr: Translator, i: NotebookItem): string[] {
       if (i.entry) {
         if (a.seat_key) out.push(tr.t("ui-notebook-rival-seat", { seat: tr.t(a.seat_key, { ward: a.ward ?? "", post: a.post_key ? tr.t(a.post_key) : "" }) }));
         if (a.focus_key) out.push(tr.t("ui-notebook-rival-focus", { issue: k(a.focus_key) }));
-        if (!a.seat_key && !a.focus_key) out.push(tr.t("ui-notebook-rival-something"));
+        if (a.not_standing === "true") out.push(tr.t("ui-notebook-rival-not-standing"));
+        else if (!a.seat_key && !a.focus_key) out.push(tr.t("ui-notebook-rival-something"));
+        if (a.seat_key || a.not_standing) pushConfidence(tr, i, out);
       }
       break;
     case "policy_support":
@@ -162,6 +166,12 @@ function signedPoints(v: string): string {
   return Number.isFinite(n) && n > 0 ? `+${n}` : v;
 }
 
+/** The confidence word of what the player believes on an entry, where people can be wrong about it (never a number). */
+function pushConfidence(tr: Translator, i: NotebookItem, out: string[]) {
+  const c = i.entry?.belief?.confidence;
+  if (c) out.push(tr.t(`confidence-${c}`));
+}
+
 /** A lead in words. */
 export function leadText(tr: Translator, l: LeadView): string {
   return tr.event(l.key, l.args);
@@ -169,7 +179,8 @@ export function leadText(tr: Translator, l: LeadView): string {
 
 /** Everything an item says, for the search box. */
 export function itemText(tr: Translator, i: NotebookItem): string {
-  return [itemTitle(tr, i), ...itemFacts(tr, i), i.lead ? leadText(tr, i.lead) : ""].join(" ").toLowerCase();
+  const said = (i.entry?.belief?.claims ?? []).map((c) => tr.event(c.key, c.args));
+  return [itemTitle(tr, i), ...itemFacts(tr, i), ...said, i.lead ? leadText(tr, i.lead) : ""].join(" ").toLowerCase();
 }
 
 /** Whether a text matches a search. An empty search matches everything. */
