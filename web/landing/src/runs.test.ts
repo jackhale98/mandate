@@ -38,7 +38,7 @@ describe("latestRun", () => {
     await store.putRun(rec("done", "ended", "2026-01-04T00:00:00Z", "Larkobridge"));
     const run = await latestRun(name);
     expect(run?.name).toBe("Thornerhaven");
-    expect(describeRun(run ?? {})).toBe("Thornerhaven · turn 26 · 5 November 2020");
+    expect(describeRun(run ?? {})).toBe("Thornerhaven · turn 26 · November 5, 2020");
   });
 
   it("returns nothing when every run has ended", async () => {

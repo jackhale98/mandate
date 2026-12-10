@@ -84,7 +84,7 @@ async function serve() {
 
 /** A fresh game in a fresh context with the clock paused. */
 async function begin(browser, device, seed, scenario = "") {
-  const ctx = await browser.newContext({ ...device, colorScheme: "dark", reducedMotion: "reduce", locale: "en-GB" });
+  const ctx = await browser.newContext({ ...device, colorScheme: "dark", reducedMotion: "reduce", locale: "en-US" });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.warn(`page error: ${e.message}`));
   await page.clock.install({ time: EPOCH });

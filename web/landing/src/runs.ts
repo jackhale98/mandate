@@ -49,6 +49,6 @@ export function describe(run: RunRow): string {
   if (run.name) parts.push(run.name);
   if (run.meta?.turn !== undefined) parts.push(`turn ${run.meta.turn}`);
   const d = run.meta?.date;
-  if (d) parts.push(`${d.day} ${MONTHS[d.month - 1] ?? ""} ${d.year}`.trim());
+  if (d) parts.push(`${MONTHS[d.month - 1] ?? ""} ${d.day}, ${d.year}`.trim());
   return parts.join(" · ");
 }

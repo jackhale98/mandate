@@ -42,7 +42,7 @@ test("landing page: one action to the game, no errors, sound structure", async (
   await page.goto(LANDING);
 
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("Unknown councillor sets sights");
+  await expect(page.locator("h1")).toContainText("Unknown councilor sets sights");
   await expect(page.getByRole("banner")).toHaveCount(1);
   await expect(page.getByRole("main")).toHaveCount(1);
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
@@ -173,7 +173,7 @@ test("the landing page never creates the game's database, and offers to continue
   const cont = page.locator("[data-continue]");
   await expect(cont).toBeVisible();
   await expect(cont.getByRole("link", { name: "Continue your run" })).toBeVisible();
-  await expect(cont).toContainText(/turn 0 · 1 January 2020/);
+  await expect(cont).toContainText(/turn 0 · January 1, 2020/);
   await expect(page.locator("[data-free-line]")).toBeHidden();
 });
 
