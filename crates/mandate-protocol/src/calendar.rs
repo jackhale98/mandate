@@ -70,7 +70,7 @@ fn view(engine: &Engine, h: &Held) -> CalendarEventView {
             .part
             .map(|p| format!("day-part-{}", p.key().replace('_', "-"))),
         part: h.part.map(|p| p.key().to_string()),
-        place: location_view(st, h.location()),
+        place: location_view(engine, h.location()),
         today: h.today(),
         main: h.main,
         now: h.part == Some(now),

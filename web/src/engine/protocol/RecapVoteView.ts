@@ -37,6 +37,11 @@ my_vote: string | null, sponsor_is_player: boolean,
  */
 lobbied: number, 
 /**
+ * Members others had lobbied for and against it (the NPCs' deeds,
+ * while the log keeps them).
+ */
+others_for: number, others_against: number, 
+/**
  * How it was decided: `yours` (the player's vote turned it), `crossed`
  * (members who crossed their line turned it), `whip` (the parties'
  * lines held it), `free` (no party whipped it), `signed`, `vetoed`.

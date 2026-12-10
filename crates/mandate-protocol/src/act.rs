@@ -90,6 +90,8 @@ pub struct DirectiveChoiceDto {
 #[ts(export)]
 pub struct SkipProgressView {
     pub target: SkipTargetDto,
+    /// The days the bar shows (DEC-114, the day played): when the skip
+    /// began, and the turn it has reached, so the dates never run back.
     pub from: DateView,
     pub date: DateView,
     pub until: DateView,
@@ -104,8 +106,8 @@ impl SkipProgressView {
     pub fn of(p: &SkipProgress) -> Self {
         SkipProgressView {
             target: SkipTargetDto::of(p.target),
-            from: DateView::of(p.from),
-            date: DateView::of(p.date),
+            from: DateView::of(p.from_day),
+            date: DateView::of(p.day),
             until: DateView::of(p.until),
             turns: p.turns,
             progress_pm: (p.fraction() * 1000.0).round() as u32,
@@ -170,7 +172,14 @@ pub fn term_review_view(engine: &Engine) -> TermReviewView {
         .act
         .skip
         .as_ref()
-        .map(|r| SkipProgressView::of(&SkipProgress::of(r, st.calendar.date, false)));
+        .map(|r| {
+            SkipProgressView::of(&SkipProgress::of(
+                r,
+                st.calendar.date,
+                mandate_sim::characters::calendar::play_day(st, content),
+                false,
+            ))
+        });
     TermReviewView {
         directives,
         targets,
@@ -699,8 +708,9 @@ fn summary_view(engine: &Engine, s: &SkipSummary) -> SkipSummaryView {
         target: SkipTargetDto::of(s.target),
         stop: stop_view(&s.stop, &target_key),
         target_key,
-        from: DateView::of(s.start.date),
-        to: DateView::of(s.end.date),
+        // The days the bar showed before and shows after (DEC-114).
+        from: DateView::of(s.start.shown()),
+        to: DateView::of(s.end.shown()),
         turns: s.turns,
         changes: changes(&s.start, &s.end),
         items,

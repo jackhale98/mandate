@@ -365,7 +365,7 @@ impl Ctx<'_> {
             && let Some(loc) = routines::workplace(self.st, self.engine.content(), id)
             && self.in_town(loc)
         {
-            return (Some(location_view(self.st, loc)), "works", None);
+            return (Some(location_view(self.engine, loc)), "works", None);
         }
         let ledger = self.st.player.as_ref().map(|p| &p.knowledge);
         if let Some(s) = ledger.and_then(|k| k.usually(id))

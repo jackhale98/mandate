@@ -881,7 +881,7 @@ pub fn works_news(engine: &Engine) -> Vec<WorksNewsView> {
         };
         let see = mandate_sim::places::validate_move(st, loc)
             .is_ok()
-            .then(|| crate::places::location_view(st, loc));
+            .then(|| crate::places::location_view(engine, loc));
         out.push((
             e.date.0,
             w.id.0,
@@ -1058,7 +1058,7 @@ pub(crate) fn route_to(engine: &Engine, action: &str, loc: Location) -> Option<R
         action: action.into(),
         late_night: false,
         neighborhood: mandate_sim::places::hood_of(st, loc).map(|h| h.0),
-        to: Some(crate::places::location_view(st, loc)),
+        to: Some(crate::places::location_view(engine, loc)),
         here: pl.location == loc,
     })
 }

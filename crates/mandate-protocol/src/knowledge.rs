@@ -426,6 +426,17 @@ pub struct HiddenLotView {
 
 /// The town's hidden places not yet listed (`place_listed`), by id.
 pub fn hidden_lots(gate: &Gate<'_>, town: MunicipalityId) -> Vec<HiddenLotView> {
+    lots(gate, town, false)
+}
+
+/// The town's hidden places the player has found, by id: listed and named
+/// like any other, and still drawn as the building they stand in
+/// (`looks_like`), so finding one changes its sign, not its walls.
+pub fn found_lots(gate: &Gate<'_>, town: MunicipalityId) -> Vec<HiddenLotView> {
+    lots(gate, town, true)
+}
+
+fn lots(gate: &Gate<'_>, town: MunicipalityId, found: bool) -> Vec<HiddenLotView> {
     let engine = gate.engine;
     let st = engine.state();
     let Some(mu) = st.world.municipalities.get(town.index()) else {
@@ -434,7 +445,7 @@ pub fn hidden_lots(gate: &Gate<'_>, town: MunicipalityId) -> Vec<HiddenLotView> 
     mu.places
         .iter()
         .filter_map(|id| st.world.places.get(id.index()))
-        .filter(|p| !place_listed(gate, st, p.id))
+        .filter(|p| place_listed(gate, st, p.id) == found)
         .filter_map(|p| {
             let h = engine.content().place_kind(p.kind.key())?.hidden.as_ref()?;
             Some(HiddenLotView {
@@ -568,12 +579,12 @@ pub(crate) fn lead_view(gate: &Gate<'_>, l: &Lead) -> LeadView {
         key: l.key.clone(),
         args,
         level: l.level.into(),
-        to: loc.map(|loc| location_view(st, loc)),
+        to: loc.map(|loc| location_view(gate.engine, loc)),
         route: loc.map(|loc| RouteView {
             action: "go".into(),
             late_night: false,
             neighborhood: places::hood_of(st, loc).map(|h| h.0),
-            to: Some(location_view(st, loc)),
+            to: Some(location_view(gate.engine, loc)),
             here: here == Some(loc),
         }),
         since: DateView::of(l.since),
@@ -586,7 +597,8 @@ fn part_key(p: DayPart) -> String {
     format!("day-part-{}", p.key().replace('_', "-"))
 }
 
-fn seen_view(st: &State, key: &str, s: Sighting) -> SeenView {
+fn seen_view(engine: &Engine, key: &str, s: Sighting) -> SeenView {
+    let st = engine.state();
     let mut args = BTreeMap::new();
     let kind = match s.at {
         Location::Place { place } => {
@@ -611,7 +623,7 @@ fn seen_view(st: &State, key: &str, s: Sighting) -> SeenView {
     SeenView {
         key: key.into(),
         args,
-        at: location_view(st, s.at),
+        at: location_view(engine, s.at),
         part: s.part.key().into(),
         part_key: part_key(s.part),
         on: DateView::of(s.on),
@@ -622,7 +634,7 @@ fn seen_view(st: &State, key: &str, s: Sighting) -> SeenView {
 pub fn last_seen(engine: &Engine, person: CharacterId) -> Option<SeenView> {
     let st = engine.state();
     let s = st.player.as_ref()?.knowledge.last_seen(person)?;
-    Some(seen_view(st, "seen-last", s))
+    Some(seen_view(engine, "seen-last", s))
 }
 
 /// Where someone usually is, as far as the player has seen: a place and
@@ -640,7 +652,7 @@ pub fn usually_seen(engine: &Engine, person: CharacterId) -> Option<SeenView> {
         2 => "seen-usually-on-2",
         _ => "seen-usually",
     };
-    let mut v = seen_view(st, key, s);
+    let mut v = seen_view(engine, key, s);
     if key != "seen-usually" {
         for (i, d) in days.iter().enumerate() {
             v.args
@@ -685,12 +697,12 @@ pub(crate) fn usual_lead(gate: &Gate<'_>, person: CharacterId) -> Option<LeadVie
         key: key.into(),
         args,
         level: have.into(),
-        to: ok.then(|| location_view(st, s.at)),
+        to: ok.then(|| location_view(gate.engine, s.at)),
         route: ok.then(|| RouteView {
             action: "go".into(),
             late_night: false,
             neighborhood: places::hood_of(st, s.at).map(|h| h.0),
-            to: Some(location_view(st, s.at)),
+            to: Some(location_view(gate.engine, s.at)),
             here: pl.location == s.at,
         }),
         since: DateView::of(s.on),

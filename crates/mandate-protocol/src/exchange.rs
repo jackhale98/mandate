@@ -866,7 +866,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         title: text("title"),
         offer: text("offer"),
         opening: text("open"),
-        place: v.place.map(|l| location_view(st, l)),
+        place: v.place.map(|l| location_view(engine, l)),
         route,
         halves: halves(v.time),
         available,

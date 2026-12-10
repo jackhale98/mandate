@@ -248,6 +248,10 @@ pub struct MunicipalityView {
     pub places: Vec<PlaceView>,
     /// Those hidden places, for the town layout only (`HiddenLotView`).
     pub hidden: Vec<crate::knowledge::HiddenLotView>,
+    /// The hidden places found (listed in `places`), drawn still as the
+    /// building they stand in.
+    #[serde(default)]
+    pub found: Vec<crate::knowledge::HiddenLotView>,
     pub economy: Option<MuniEconomyView>,
     /// Communities with adults here, in registry order (DEC-075). The base
     /// game has one, which the UI does not show.
@@ -477,6 +481,7 @@ pub fn municipality_view(engine: &Engine, id: u32) -> Option<MunicipalityView> {
             })
             .collect(),
         hidden: crate::knowledge::hidden_lots(&gate, MunicipalityId(id)),
+        found: crate::knowledge::found_lots(&gate, MunicipalityId(id)),
         economy: st.economy.munis.get(id as usize).map(|e| {
             let t = st.finance.local.get(id as usize);
             let detailed = precise_figures(engine, id);

@@ -156,7 +156,7 @@ pub fn fault_view(engine: &Engine, f: &Fault) -> FaultView {
         next_in_queue: f.open()
             && mandate_sim::upkeep::ahead_in_queue(&st.upkeep, content, &st.world, f.id).is_empty(),
         note_key,
-        see: location_view(st, loc),
+        see: location_view(engine, loc),
         here,
         event: crate::why::thread_event(
             &st.events,

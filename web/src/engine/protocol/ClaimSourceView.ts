@@ -17,7 +17,7 @@ person: PersonRefView | null,
 /**
  * How close they stand to power on the subject, from what anyone can
  * see of them (what their position lets them know, a post, an
- * organisation they lead): `near` | `middling` | `far` (Fluent
+ * organization they lead): `near` | `middling` | `far` (Fluent
  * `closeness-<band>`). `None` for a source that is no person.
  */
 closeness: string | null, 

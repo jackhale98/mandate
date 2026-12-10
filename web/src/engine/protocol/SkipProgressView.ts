@@ -5,7 +5,12 @@ import type { SkipTargetDto } from "./SkipTargetDto";
 /**
  * Where a skip has got to.
  */
-export type SkipProgressView = { target: SkipTargetDto, from: DateView, date: DateView, until: DateView, turns: number, 
+export type SkipProgressView = { target: SkipTargetDto, 
+/**
+ * The days the bar shows (DEC-114, the day played): when the skip
+ * began, and the turn it has reached, so the dates never run back.
+ */
+from: DateView, date: DateView, until: DateView, turns: number, 
 /**
  * The share of the way, per mille (the engine's figure).
  */

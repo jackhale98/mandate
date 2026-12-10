@@ -14,8 +14,12 @@
 //!   how it was decided (`how`, from the tallies alone);
 //! - **the player's mark**: the impact lines new in the turn
 //!   (`crate::mark::turn_impact`);
+//! - **lobbying by others**: who worked on members for or against the
+//!   player's bills and the bills before a body the player sits in (the
+//!   NPC deeds log, `PoliticsState::npc_deeds`), and on a vote, how many
+//!   members others had lobbied each way;
 //! - **the press**: stories about the player the night ran (sifted ones
-//!   among them);
+//!   among them), then the top stories in the player's home town;
 //! - **a new top worry** in the player's focus (the snapshots');
 //! - **changes in standing** with their reasons: the night's events that
 //!   move each figure, and the month's own rules when a month turned.
@@ -27,6 +31,7 @@
 use crate::act::{ask_args, item_line, policy_args};
 use crate::places::LocationDto;
 use crate::{DateView, TextView};
+use mandate_content::condition::NpcDeedKind;
 use mandate_content::{DecisionRule, StageDef};
 use mandate_core::StableSort;
 use mandate_core::time::Cadence;
@@ -41,6 +46,10 @@ use ts_rs::TS;
 
 /// Stories about the player the recap names at most.
 pub const PRESS_LINES: usize = 3;
+/// The town's own top stories (about others) it names at most.
+pub const TOWN_PRESS_LINES: usize = 2;
+/// Lobbying lines (one per lobbyist, bill and side) it names at most.
+pub const LOBBY_LINES: usize = 3;
 /// Crossed members named on a vote at most.
 pub const CROSSED_NAMED: usize = 6;
 
@@ -136,6 +145,10 @@ pub struct RecapVoteView {
     pub sponsor_is_player: bool,
     /// Members of the body the player lobbied on the bill.
     pub lobbied: u32,
+    /// Members others had lobbied for and against it (the NPCs' deeds,
+    /// while the log keeps them).
+    pub others_for: u32,
+    pub others_against: u32,
     /// How it was decided: `yours` (the player's vote turned it), `crossed`
     /// (members who crossed their line turned it), `whip` (the parties'
     /// lines held it), `free` (no party whipped it), `signed`, `vetoed`.
@@ -193,9 +206,10 @@ struct Ranked {
 
 /// An item's weight (lower first): news about the player, the votes they
 /// had a part in, their mark, asks that ended, the rival, the town's bad
-/// news, a new top worry and the other votes are worth the sheet; a
-/// storyline's step, a new ask (both in Today already), the press and the
-/// rest are told when it opens.
+/// news, a new top worry, the other votes and others lobbying on the
+/// player's own bills are worth the sheet; a storyline's step, lobbying on
+/// the other bills the player votes on, a new ask (both in Today already),
+/// the press and the rest are told when it opens.
 fn rank_of(group: &str) -> u8 {
     match group {
         "you" => 0,
@@ -205,8 +219,10 @@ fn rank_of(group: &str) -> u8 {
         "rival" => 4,
         "town" => 5,
         "worry" => 6,
+        "lobby_mine" => 7,
         "vote" => 7,
         "story" => 8,
+        "lobby" => 9,
         "ask_new" => 9,
         "press" => 10,
         _ => 11,
@@ -223,6 +239,7 @@ fn item(group: &str, text: TextView) -> Ranked {
             group: match group {
                 "vote_mine" => "vote",
                 "ask_new" => "ask",
+                "lobby_mine" => "lobby",
                 g => g,
             }
             .into(),
@@ -249,14 +266,15 @@ pub fn recap_view(engine: &Engine, turn: Option<u32>) -> Option<RecapView> {
     marks(engine, r, &mut out);
     items(engine, r, &mut out);
     worry(engine, r, &mut out);
+    lobbying(engine, r, &mut out);
     press(engine, r, &mut out);
     out.stable_sort_by_key(|x| x.rank);
     let notable = out.iter().any(|x| x.rank <= NOTABLE_RANK);
     let items: Vec<RecapItemView> = out.into_iter().map(|x| x.item).collect();
     Some(RecapView {
         turn: r.turn,
-        from: DateView::of(r.start.date),
-        to: DateView::of(r.end.date),
+        from: DateView::of(r.start.shown()),
+        to: DateView::of(r.end.shown()),
         outlet: masthead(engine),
         changes: changes(engine, r),
         notable,
@@ -487,6 +505,25 @@ fn vote_view(
             .count() as u32,
         _ => 0,
     };
+    // Members others worked on, each way (one count per member and side).
+    let (mut others_for, mut others_against) = (Vec::new(), Vec::new());
+    for d in st
+        .politics
+        .npc_deeds
+        .iter()
+        .filter(|d| d.policy == Some(p.id.0) && d.on <= v.date && Some(d.by) != my_char)
+    {
+        let side = match d.deed {
+            NpcDeedKind::LobbyFor => &mut others_for,
+            NpcDeedKind::LobbyAgainst => &mut others_against,
+            _ => continue,
+        };
+        if let Some(m) = d.person
+            && !side.contains(&m)
+        {
+            side.push(m);
+        }
+    }
     let need = rule.map(|r| needed(r, total));
     let how = match rule {
         None => if v.passed { "signed" } else { "vetoed" }.to_string(),
@@ -525,6 +562,8 @@ fn vote_view(
         my_vote: v.player.map(|y| if y { "yes" } else { "no" }.to_string()),
         sponsor_is_player: mine,
         lobbied,
+        others_for: others_for.len() as u32,
+        others_against: others_against.len() as u32,
         how,
     }
 }
@@ -556,6 +595,13 @@ fn vote_why(v: &RecapVoteView) -> Vec<TextView> {
     }
     if v.lobbied > 0 {
         out.push(TextView::new("recap-you-lobbied").with("n", v.lobbied.to_string()));
+    }
+    if v.others_for + v.others_against > 0 {
+        out.push(
+            TextView::new("recap-others-lobbied")
+                .with("for", v.others_for.to_string())
+                .with("against", v.others_against.to_string()),
+        );
     }
     out
 }
@@ -780,37 +826,173 @@ fn worry(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
     out.push(item("worry", t));
 }
 
-/// Stories about the player the night ran.
-fn press(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
+/// Whether the player sits in the body that votes a bill first (the
+/// constitution's procedure for its tier).
+fn votes_on(engine: &Engine, p: &mandate_sim::policy::PolicyInstance) -> bool {
     let st = engine.state();
-    let Some(me) = st.player.as_ref().map(|p| p.politician) else {
+    let Some(me) = st.player.as_ref().map(|x| x.politician) else {
+        return false;
+    };
+    engine
+        .content()
+        .constitutions
+        .get(&st.meta.constitution)
+        .and_then(|c| c.tier(p.tier))
+        .and_then(|t| t.procedure("ordinance"))
+        .and_then(|x| {
+            x.stages.iter().find_map(|s| match s {
+                StageDef::Vote { body, .. } => Some(body),
+                StageDef::Sign { .. } => None,
+            })
+        })
+        .is_some_and(|b| mandate_sim::politics::members_of(&st.politics, b, p.at()).contains(&me))
+}
+
+/// One lobbying line while it is gathered: whose bill, who lobbied, the
+/// bill, the side, and the members they worked on.
+struct Lobbying {
+    mine: bool,
+    by: u32,
+    policy: u32,
+    pro: bool,
+    members: Vec<u32>,
+}
+
+/// Others' lobbying in the turn that ended (the NPCs' deeds): on the
+/// player's own bills, then on the bills before a body the player sits in.
+/// One line per lobbyist, bill and side, with the members they worked on;
+/// the player's bills first, at most [`LOBBY_LINES`].
+fn lobbying(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
+    let st = engine.state();
+    let Some(pl) = st.player.as_ref() else {
         return;
     };
-    let mut n = 0;
-    for s in st
+    let me = pl.politician;
+    let my_char = st.politics.get(me).map(|p| p.character);
+    let mut lines: Vec<Lobbying> = Vec::new();
+    for d in st
+        .politics
+        .npc_deeds
+        .iter()
+        .filter(|d| d.on >= r.start.date && d.on < r.end.date && Some(d.by) != my_char)
+    {
+        let pro = match d.deed {
+            NpcDeedKind::LobbyFor => true,
+            NpcDeedKind::LobbyAgainst => false,
+            _ => continue,
+        };
+        let (Some(policy), Some(member)) = (d.policy, d.person) else {
+            continue;
+        };
+        let Some(p) = st.policy.instances.get(policy as usize) else {
+            continue;
+        };
+        let mine = p.sponsor == Some(me);
+        if !mine && !votes_on(engine, p) {
+            continue;
+        }
+        match lines
+            .iter_mut()
+            .find(|l| l.by == d.by.0 && l.policy == policy && l.pro == pro)
+        {
+            Some(l) => {
+                if !l.members.contains(&member.0) {
+                    l.members.push(member.0);
+                }
+            }
+            None => lines.push(Lobbying {
+                mine,
+                by: d.by.0,
+                policy,
+                pro,
+                members: vec![member.0],
+            }),
+        }
+    }
+    lines.stable_sort_by_key(|l| !l.mine);
+    for l in lines.into_iter().take(LOBBY_LINES) {
+        let mut args = BTreeMap::new();
+        policy_args(engine, l.policy, &mut args);
+        args.insert(
+            "name".into(),
+            crate::person_ref(engine, mandate_sim::characters::CharacterId(l.by))
+                .map(|p| p.name)
+                .unwrap_or_default(),
+        );
+        args.insert("n".into(), l.members.len().to_string());
+        let key = match (l.mine, l.pro) {
+            (true, true) => "recap-lobby-mine-for",
+            (true, false) => "recap-lobby-mine-against",
+            (false, true) => "recap-lobby-for",
+            (false, false) => "recap-lobby-against",
+        };
+        let group = if l.mine { "lobby_mine" } else { "lobby" };
+        let mut it = item(group, TextView::of(key, args));
+        it.item.to = Some(RecapTargetDto::Person { character: l.by });
+        out.push(it);
+    }
+}
+
+/// Stories the night ran: about the player, then the home town's top
+/// stories about others (by the paper's own weight).
+fn press(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
+    about_player(engine, r, out);
+    town_press(engine, r, out);
+}
+
+/// A story as a press line, with who ran it and how it framed it.
+fn press_line(engine: &Engine, s: &mandate_sim::media::Story) -> Option<Ranked> {
+    let a = crate::media::article(engine, s)?;
+    let mut it = item("press", TextView::of(a.headline_key, a.args));
+    it.item.why = vec![
+        TextView::new("recap-press-by")
+            .with("outlet_key", a.outlet.name_key)
+            .with("outlet_place", a.outlet.place)
+            .with("framing_key", format!("framing-{}", a.framing)),
+    ];
+    it.item.event = a.event;
+    Some(it)
+}
+
+/// The home town's top stories of the night that are not about the player
+/// (the heaviest by the papers' own score, the newest on a tie), at most
+/// [`TOWN_PRESS_LINES`].
+fn town_press(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
+    let st = engine.state();
+    let Some(pl) = st.player.as_ref() else {
+        return;
+    };
+    let (me, home) = (pl.politician, pl.home().0);
+    let mut top: Vec<&mandate_sim::media::Story> = st
         .media
         .stories
         .iter()
         .rev()
-        .filter(|s| s.subject == Some(me) && in_night(r, s.date))
-    {
-        if n >= PRESS_LINES {
-            break;
-        }
-        let Some(a) = crate::media::article(engine, s) else {
-            continue;
-        };
-        let mut it = item("press", TextView::of(a.headline_key, a.args));
-        it.item.why = vec![
-            TextView::new("recap-press-by")
-                .with("outlet_key", a.outlet.name_key)
-                .with("outlet_place", a.outlet.place)
-                .with("framing_key", format!("framing-{}", a.framing)),
-        ];
-        it.item.event = a.event;
-        out.push(it);
-        n += 1;
-    }
+        .filter(|s| s.town == home && s.subject != Some(me) && in_night(r, s.date))
+        .collect();
+    top.stable_sort_by(|a, b| b.score.total_cmp(&a.score));
+    out.extend(
+        top.into_iter()
+            .filter_map(|s| press_line(engine, s))
+            .take(TOWN_PRESS_LINES),
+    );
+}
+
+/// Stories about the player the night ran.
+fn about_player(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
+    let st = engine.state();
+    let Some(me) = st.player.as_ref().map(|p| p.politician) else {
+        return;
+    };
+    out.extend(
+        st.media
+            .stories
+            .iter()
+            .rev()
+            .filter(|s| s.subject == Some(me) && in_night(r, s.date))
+            .filter_map(|s| press_line(engine, s))
+            .take(PRESS_LINES),
+    );
 }
 
 /// The figures that moved, with the night's reasons.

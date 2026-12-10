@@ -13,7 +13,13 @@ kind_key: string,
 /**
  * A generated proper name (e.g. "The Ashford Herald"), or empty.
  */
-name: string, neighborhood: number | null, neighborhood_name: string, 
+name: string, 
+/**
+ * Without a proper name, the place's own name as a Fluent key and its
+ * arguments, where it has one (a plant: `plant-name-<form>` with
+ * `stem` and `works_key`); else none, and the kind names it.
+ */
+name_key?: string, name_args?: { [key in string]: string }, neighborhood: number | null, neighborhood_name: string, 
 /**
  * For the centre (a neighbourhood with its town's name): the Fluent key
  * that names it to the player in place of `neighborhood_name` ("Larkowick

@@ -130,7 +130,9 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v62: opportunity arcs and news (M6 (b)): a talk record's worries named
 /// (`Told::worries`) and a treasury's recovery (`Strain::better`), both
 /// absent while none.
-pub const SAVE_FORMAT_VERSION: u16 = 62;
+/// v63: small notes 9: a skip's or a night's snapshot keeps the day played
+/// then (`Snapshot::day`, absent before: the turn's first day stands in).
+pub const SAVE_FORMAT_VERSION: u16 = 63;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -525,6 +527,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Opportunity arcs and news: a talk record's worries named and a
         // treasury's recovery are new and optional; an older save has none.
         (61, worries_named),
+        // Small notes 9: a snapshot's day played is new and optional; an
+        // older one shows the turn's first day (the step names no version).
+        (62, worries_named),
     ];
     let mut value = value;
     let mut v = from;

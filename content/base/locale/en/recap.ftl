@@ -41,6 +41,33 @@ recap-you-lobbied = { $n ->
     [one] You had lobbied one member on it.
    *[other] You had lobbied { $n } members on it.
 }
+recap-others-lobbied = Others had lobbied { $for ->
+        [0] nobody
+        [one] one member
+       *[other] { $for } members
+    } for it and { $against ->
+        [0] nobody
+        [one] one member
+       *[other] { $against } members
+    } against it.
+
+## Others' lobbying (the turn that ended)
+recap-lobby-mine-for = { $name } lobbied { $n ->
+        [one] a member
+       *[other] { $n } members
+    } for your bill, { $policy }.
+recap-lobby-mine-against = { $name } lobbied { $n ->
+        [one] a member
+       *[other] { $n } members
+    } against your bill, { $policy }.
+recap-lobby-for = { $name } lobbied { $n ->
+        [one] a member
+       *[other] { $n } members
+    } for { $policy }, which comes to your vote.
+recap-lobby-against = { $name } lobbied { $n ->
+        [one] a member
+       *[other] { $n } members
+    } against { $policy }, which comes to your vote.
 
 ## Asks that ended in the night
 recap-ask-kept = You kept your word: { $ask }.
@@ -106,6 +133,7 @@ ui-recap-group-town = In town
 ui-recap-group-story = Storylines
 ui-recap-group-worry = Worries
 ui-recap-group-press = In the papers
+ui-recap-group-lobby = Lobbying
 ui-recap-group-other = Also
 ui-recap-changes = Your standing
 ui-recap-continue = On to the day
