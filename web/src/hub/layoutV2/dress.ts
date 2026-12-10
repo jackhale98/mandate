@@ -37,7 +37,7 @@
 // stand in), housing stock and pipeline, place status (closed works),
 // protections and disasters.
 import type { MunicipalityView } from "../../engine/protocol/MunicipalityView";
-import type { TownLocation } from "../townInput";
+import type { HiddenLot, TownLocation } from "../townInput";
 import { Terrain, locationCell, type PlotState, type TownBuilding, type TownConnector, type TownDisasterNote, type TownDistrict, type TownMap } from "../townLayout";
 import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
@@ -69,6 +69,12 @@ export interface TownState {
   laws?: DressLawMark[];
   /** Places a club plays at (`TownStateView.places[].pitch`): each has a pitch beside it. */
   pitches?: number[];
+  /**
+   * Hidden places the player has not found (G2, `TownPlacesView.hidden`): their plots stand as
+   * the ordinary building each looks like, unnamed and with no door to the place, until found.
+   * The plan is the same either way, so finding one moves nothing.
+   */
+  hidden?: HiddenLot[];
 }
 
 /** The dress state from what the game sends today (stage A). */
@@ -158,10 +164,12 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     }
   }
 
-  // Paint what stands.
+  // Paint what stands. A hidden place not found yet is an ordinary building (G2).
+  const hidden = new Map((state.hidden ?? []).map((h) => [h.place, h.looksLike]));
   const buildings: TownBuilding[] = plan.plots.map((p: PlanPlot, i) => {
     const st = states[i] as PlotState;
     const home = i === homePlot;
+    const looks = p.place !== null ? hidden.get(p.place) : undefined;
     for (let y = p.y; y < p.y + p.h; y++) for (let x = p.x; x < p.x + p.w; x++) terrain[y * W + x] = st === "reserved" ? p.ground : Terrain.Building;
     if (st !== "reserved") terrain[(p.y + p.h - 1) * W + p.doorX] = Terrain.Door;
     return {
@@ -173,12 +181,12 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
       doorX: p.doorX,
       doorY: p.y + p.h - 1,
       front: p.front,
-      place: p.place,
-      kind: home ? "home" : p.kind,
-      name: p.name,
+      place: looks !== undefined ? null : p.place,
+      kind: home ? "home" : (looks ?? p.kind),
+      name: looks !== undefined ? "" : p.name,
       district: p.district,
       home,
-      landmark: p.landmark,
+      landmark: looks !== undefined ? false : p.landmark,
       style: mix(plan.seed, p.x, p.y, p.w * 31 + p.h),
       state: st,
     };

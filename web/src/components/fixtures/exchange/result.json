@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -121,7 +121,7 @@
     }
   },
   "args": {
-    "ally": "Osric Oakson",
+    "ally": "Arlo North",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -193,7 +193,7 @@
   },
   "days_left": 16,
   "other": {
-    "id": 1787,
+    "id": 1786,
     "ambient_slot": null,
     "name": "Linus Pryceer",
     "role_key": "role-candidate",
@@ -359,7 +359,7 @@
     "text": {
       "key": "exchange-debate-result-lost",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Arlo North",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -398,7 +398,7 @@
     "headline": {
       "key": "exchange-debate-headline-lost",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Arlo North",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",

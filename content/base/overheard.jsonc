@@ -28,6 +28,10 @@
     { "id": "overheard.jobs.shifts", "key": "heard-jobs-shifts", "concern": "concern.jobs", "teaches": [ { "type": "hood_concerns" } ] },
     { "id": "overheard.jobs.broker", "key": "heard-jobs-broker", "concern": "concern.jobs", "weight": 0.8,
       "when": [ { "type": "broker" } ], "teaches": [ { "type": "hood_concerns" }, { "type": "broker" } ] },
+    // A tip about a hidden place nearby (G2): the back room, where it is
+    // heard (a town's centre has one); the notebook's lead says where to walk.
+    { "id": "overheard.tip.back_room", "key": "heard-tip-back-room", "weight": 0.6,
+      "when": [ { "type": "broker" } ], "teaches": [ { "type": "place", "kinds": ["back_room"] }, { "type": "broker" } ] },
 
     // --- Housing ------------------------------------------------------------------------
     { "id": "overheard.housing.rent", "key": "heard-housing-rent", "concern": "concern.housing", "teaches": [ { "type": "hood_concerns" } ] },

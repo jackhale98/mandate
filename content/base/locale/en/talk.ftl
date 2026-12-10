@@ -49,6 +49,10 @@ talk-place-regional_assembly = the regional assembly
 talk-place-parliament = parliament
 talk-place-executive_residence = the executive residence
 talk-place-club = the ground
+talk-place-back_room = the back room
+talk-place-works_yard = the old works yard
+talk-place-allotments = the community garden
+talk-place-lookout = the lookout
 
 # Posts and bodies, as talk names them mid-sentence (from the constitution's
 # name keys: $office and an office's $post, talk-<office name key>; a seat's
@@ -365,6 +369,7 @@ talk-runs-deflect = "Runs things? Nobody runs anything round here. Ask at the di
 talk-runs-nobody = "Supposedly { $chamber }. Isn't that you lot?"
 talk-runs-easier = "Who runs anything? Ask me something easier."
 talk-runs-fb-diner = "People talk in here all day. Most of it's rubbish and the rest is libel."
+talk-runs-fb-diner-back = "Not out here. The ones who matter do their talking in a back room, after hours. You didn't hear it from me."
 talk-runs-fb-politician = "Ask at the party office. They keep a list of the people they daren't upset."
 talk-runs-fb-politician-2 = "Officially, we do. You'll find out what that's worth."
 talk-runs-fb-party = "Hard work and good candidates. Next question."
@@ -628,7 +633,7 @@ talk-small-clergy = "We've a jumble sale on Saturday. Bring something. Last time
 talk-small-nurse = "Twelve-hour shift. I'm running on biscuits and spite."
 talk-small-teacher = "Thirty reports to write. Every one of them 'a pleasure to teach'. Most of them are, honestly."
 talk-small-resident = "Our dog's learned to open the back gate. We're very proud and very tired."
-talk-small-retiree = "I've taken the allotment on again. The slugs are winning, but I'm not done."
+talk-small-retiree = "I've got my plot at the community garden again. The slugs are winning, but I'm not done."
 
 ## Closers, by voice.
 talk-close-blunt-1 = "That's it. That's all there is."
@@ -680,6 +685,7 @@ lead-ask-diner = The diner hears everything. Someone there might say who really 
 lead-ask-market = The stallholders at the market know everyone's business. One of them might know who really runs this town.
 lead-ask-community-centre = The community centre sees who turns up when something needs doing, and who pays for it.
 lead-ask-party-office = The party office keeps a list of the people it daren't upset. Someone there might show you.
+lead-ask-back-room = There is a back room where the people who matter talk after hours. Find it, and you may find out who really runs this town.
 # Leads to who would know ($to_person, $to_hood).
 lead-ask-person-broker = { $to_person } is in a position to know who really runs this town. Ask them.
 lead-ask-person-hood = { $to_person } would know what worries people there. Ask them.

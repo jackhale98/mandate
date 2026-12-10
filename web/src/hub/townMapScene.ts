@@ -484,6 +484,7 @@ export function alongRoute(points: readonly Point[], distance: number): Point {
 
 /** A `TownPlacesView` for a bare town input (measurements of other towns; every place counts as active). */
 export function viewForInput(input: TownInput): TownPlacesView {
+  const lots = new Map((input.hidden ?? []).map((l) => [l.place, l.looksLike]));
   return {
     municipality: input.municipality,
     location: input.location,
@@ -502,12 +503,15 @@ export function viewForInput(input: TownInput): TownPlacesView {
           ...(h.id === input.home ? [{ location: { location: { type: "home" as const }, kind_key: "home", name: "", neighborhood: h.id, neighborhood_name: h.name }, actions: ["rest"], late_night: [], services: [], verbs: [], here: false }] : []),
           { location: { location: { type: "street" as const, neighborhood: h.id }, kind_key: "streets", name: "", neighborhood: h.id, neighborhood_name: h.name }, actions: ["canvass"], late_night: [], services: [], verbs: [], here: false },
           ...input.places
-            .filter((p) => p.neighborhood === h.id)
+            .filter((p) => p.neighborhood === h.id && !lots.has(p.id))
             .map((p) => ({ location: { location: { type: "place" as const, place: p.id }, kind_key: p.kind, name: p.name, neighborhood: h.id, neighborhood_name: h.name }, actions: ["lobby"], late_night: [], services: [], verbs: [], here: false })),
         ],
         top_concern_key: null,
         concern_knowledge: { level: "unknown" as const, as_of: null, stale: false, lead: null },
       })),
+    hidden: input.places
+      .filter((p) => lots.has(p.id))
+      .map((p) => ({ place: p.id, neighborhood: p.neighborhood, kind_key: p.kind, looks_like: lots.get(p.id) ?? "shed" })),
   };
 }
 

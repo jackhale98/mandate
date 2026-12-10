@@ -62,6 +62,26 @@
     },
     "rival_plan": null
   },
+  "hidden": [
+    {
+      "kind_key": "back_room",
+      "looks_like": "shop",
+      "neighborhood": 100,
+      "place": 474
+    },
+    {
+      "kind_key": "works_yard",
+      "looks_like": "warehouse",
+      "neighborhood": 102,
+      "place": 475
+    },
+    {
+      "kind_key": "allotments",
+      "looks_like": "shed",
+      "neighborhood": 104,
+      "place": 476
+    }
+  ],
   "home_neighborhood": 103,
   "location": {
     "place": 139,
@@ -546,7 +566,7 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 458,
+              "place": 542,
               "type": "place"
             },
             "name": "",

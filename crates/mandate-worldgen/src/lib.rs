@@ -826,6 +826,8 @@ pub fn generate_with_progress(
         start_date,
         places::works_area,
     );
+    // Hidden places (DEC-090 D7, G2), after every other place: no id moves.
+    places::hidden(&mut world, &content, config.seed);
     let finance = mandate_sim::finance::init(&world, &population, &economy, &content.economy);
     let mut environment =
         mandate_sim::environment::init(&world, &meta, &content, rng.get(Stream::Environment));

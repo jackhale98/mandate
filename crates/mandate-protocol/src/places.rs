@@ -314,6 +314,9 @@ pub struct TownPlacesView {
     /// The town's character (DEC-077 §1): industry, crisis, broker, rival,
     /// priorities.
     pub character: Option<crate::characters::TownCharacterView>,
+    /// Hidden places not found yet (G2), for the town layout only: never
+    /// listed, named or routed to (`HiddenLotView`).
+    pub hidden: Vec<crate::knowledge::HiddenLotView>,
 }
 
 /// A verb of the visit action offered at a place (places with purpose):
@@ -1185,6 +1188,7 @@ pub fn town_places_view(engine: &Engine) -> Option<TownPlacesView> {
         home_neighborhood: home.map(|h| h.0),
         neighborhoods,
         character: crate::characters::town_character_view(engine, pl.home().index()),
+        hidden: crate::knowledge::hidden_lots(&gate, pl.home()),
     })
 }
 

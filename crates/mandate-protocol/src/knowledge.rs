@@ -385,16 +385,61 @@ pub fn gate_ward_support(level: Level, v: f64) -> f64 {
 
 // --- Hidden places (DEC-090 D7) ----------------------------------------------------------
 
-/// Whether a place is hidden until found. Ordinary places are always known;
-/// no generated place is hidden yet (G2 adds them, on `Subject::Place`).
-pub fn place_is_hidden(_st: &State, _place: PlaceId) -> bool {
-    false
+/// Whether a place is of a hidden kind (`places.jsonc` `hidden`, G2).
+/// Ordinary places are always known.
+pub fn place_is_hidden(engine: &Engine, place: PlaceId) -> bool {
+    engine
+        .state()
+        .world
+        .places
+        .get(place.index())
+        .is_some_and(|p| k::is_hidden(engine.content(), p))
 }
 
 /// Whether the town lists a place: always, unless it is hidden and not yet
-/// found (`known`; a hint at `heard` lives in the notebook's leads).
-pub fn place_listed(gate: &Gate<'_>, st: &State, place: PlaceId) -> bool {
-    !place_is_hidden(st, place) || gate.level(&Subject::Place { place }) >= Level::Known
+/// found (`known`; a hint at `heard` lives in the notebook, with a lead to
+/// the streets where it is). The lab switch and player-less runs list all.
+pub fn place_listed(gate: &Gate<'_>, _st: &State, place: PlaceId) -> bool {
+    !place_is_hidden(gate.engine, place) || gate.level(&Subject::Place { place }) >= Level::Known
+}
+
+/// A hidden place the player has not found, as the town layout needs it
+/// (G2): it stands in the plan from the start, so finding it never moves
+/// anything (TOWN_GENERATION §11), and the street and the town map draw it
+/// as the ordinary building `looks_like` until then. Its kind is layout
+/// data only (where it stands, its footprint): a client never names it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct HiddenLotView {
+    pub place: u32,
+    pub neighborhood: u32,
+    /// The place-registry key, for the layout's placement rules only.
+    pub kind_key: String,
+    /// The ordinary building drawn until it is found (`shop`, `warehouse`, `shed`, `terrace`).
+    pub looks_like: String,
+}
+
+/// The town's hidden places not yet listed (`place_listed`), by id.
+pub fn hidden_lots(gate: &Gate<'_>, town: MunicipalityId) -> Vec<HiddenLotView> {
+    let engine = gate.engine;
+    let st = engine.state();
+    let Some(mu) = st.world.municipalities.get(town.index()) else {
+        return Vec::new();
+    };
+    mu.places
+        .iter()
+        .filter_map(|id| st.world.places.get(id.index()))
+        .filter(|p| !place_listed(gate, st, p.id))
+        .filter_map(|p| {
+            let h = engine.content().place_kind(p.kind.key())?.hidden.as_ref()?;
+            Some(HiddenLotView {
+                place: p.id.0,
+                neighborhood: p.neighborhood.0,
+                kind_key: p.kind.key().to_string(),
+                looks_like: h.looks_like.clone(),
+            })
+        })
+        .collect()
 }
 
 // --- Leads ----------------------------------------------------------------------------
@@ -1125,9 +1170,18 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
             }
         }
         Subject::Place { place } => {
-            put!("place", place_name(st, *place));
+            // A place without a proper name (a hidden one) by its kind
+            // (`place_key`), and where it is (G2).
+            let name = place_name(st, *place);
+            if name.is_empty()
+                && let Some(p) = st.world.places.get(place.index())
+            {
+                put!("place_key", format!("place-{}", p.kind.key()));
+            }
+            put!("place", name);
             if let Some(p) = st.world.places.get(place.index()) {
                 put!("kind_key", format!("place-{}", p.kind.key()));
+                put_hood(st, &mut args, "hood", p.neighborhood);
             }
         }
         Subject::Layer { layer, town } => {
@@ -1511,6 +1565,15 @@ fn standing_lead(gate: &Gate<'_>, s: &Subject, have: Level) -> Option<Lead> {
             Level::Known,
             LeadTarget::Place {
                 place: service_in_town(engine, *town, "internal_polls")?,
+            },
+        ),
+        // A hidden place heard of (G2): walk the streets where it is said to
+        // be, and it is found (the lead never routes to the place itself).
+        Subject::Place { place } if have >= Level::Heard => (
+            "lead-notebook-hidden-place".to_string(),
+            Level::Known,
+            LeadTarget::Streets {
+                hood: st.world.places.get(place.index())?.neighborhood,
             },
         ),
         _ => return None,

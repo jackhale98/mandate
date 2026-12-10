@@ -21,6 +21,7 @@ heard-jobs-applications = "Three applications this week and not one call back."
 heard-jobs-young = "The young ones are all leaving for the city. Can't say I blame them."
 heard-jobs-shifts = "They've cut my shifts again. Twenty hours, if I'm lucky."
 heard-jobs-broker = "If { $broker } wanted the jobs kept in { $town }, they'd be kept. That's how it works here."
+heard-tip-back-room = "Looking for { $broker }? Not in here. There's a room behind a bar round here where that lot talk after hours. You knock."
 
 heard-housing-rent = "The rent went up again. My kids can't afford to live here."
 heard-housing-viewing = "Forty people turned up to view one flat in { $hood }. Forty."

@@ -456,6 +456,8 @@ The layout presents; the engine decides. Each link is marked by what it needs.
 
 ## 11. Hidden and optional places
 
+**Status (2026-12-09, M6 G2):** built for four kinds (back room, works yard, allotments, lookout) as `hidden` blocks in `places.jsonc`. As built: discovery state is the knowledge ledger's `place` subject at `known` (DEC-091), not a separate `known_places`; a tip leaves it `heard` with a notebook lead to the streets where it is; the views send unfound places only as layout lots (`HiddenLotView`), drawn as their `looks_like` building. Not built yet: the plan's glimpses, a `knows_place` condition, the other kinds below. See `docs/development/progress/2026-12-09-hidden-places.md`.
+
 **Kinds** (optional place kinds in `places.jsonc`; each town gets 1–4, chosen by its geography and history):
 
 | Kind | Typical site | What it gives |
@@ -465,7 +467,7 @@ The layout presents; the engine decides. Each link is marked by what it needs.
 | Back room (club) | Behind the diner or a harbour pub | Late-night lobbying with local power brokers; gossip about rivals (leads, not proof) |
 | Disused rail yard or old works | The industrial edge | A private meeting place away from the press; regeneration or dumping storylines |
 | Community kitchen | A run-down quarter | Overheard concerns of the poorest, at better precision |
-| Allotments | The edge of the terraces | Older voters' talk; small favours |
+| Community garden (`allotments`) | The edge of the terraces | Older voters' talk; small favours |
 | Boathouse or fishermen's hut | River bank or harbour | Local news early; a contact |
 | Pit memorial | Near the mine | Memory of a past disaster; a safety-dilemma hook |
 

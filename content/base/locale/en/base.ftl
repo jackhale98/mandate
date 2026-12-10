@@ -212,6 +212,10 @@ place-regional_assembly = Regional assembly
 place-parliament = Parliament
 place-executive_residence = Executive residence
 place-club = Club ground
+place-back_room = Back room
+place-works_yard = Old works yard
+place-allotments = Community garden
+place-lookout = Lookout
 place-home = Home
 place-streets = Streets
 
@@ -1235,6 +1239,7 @@ verb-walk_fields = Walk the fields
 verb-be_seen = Be seen
 verb-meet_young_staff = Lunch with the young staff
 verb-public_gallery = Sit in the public gallery
+verb-take_in_view = Take in the view
 action-visit = A visit
 action-verb-tour-works = Toured the works
 action-verb-listen-at-gate = Listened at the gate
@@ -1245,6 +1250,8 @@ action-verb-walk-fields = Walked the fields
 action-verb-be-seen = Was seen about
 action-verb-meet-young-staff = Lunch with the young staff
 action-verb-public-gallery = Sat in the public gallery
+action-verb-take-in-view = Took in the view
+action-walk = Walking the streets
 outcome-verb-tour_works = You toured { $place }. { $outlook ->
         [growing] The order book is full and they are taking people on.
         [shedding] The manager talks about "difficult months". Shifts are being cut.
@@ -1259,6 +1266,7 @@ outcome-verb-walk_fields = You walked the fields at { $place } with the people w
 outcome-verb-be_seen = You took a turn round { $place } and said a few hellos.
 outcome-verb-meet_young_staff = You had lunch with the young staff at { $place }.
 outcome-verb-public_gallery = You watched from the public gallery at { $place }.
+outcome-verb-take_in_view = From { $place } the whole town lies at your feet: the yards behind the works, the plots by the terraces, everything the streets hide.
 visit-blocked-hours = Not at this time of day.
 visit-blocked-late = Not late at night.
 visit-blocked-situation = Not while things stand as they do.

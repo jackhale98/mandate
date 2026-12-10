@@ -2637,6 +2637,115 @@
         "slot": "green"
       },
       "name_key": "place-club"
+    },
+    {
+      "id": "place.back_room",
+      "key": "back_room",
+      "layout": {
+        "art": {
+          "family": "commercial",
+          "kit": "kit.diner"
+        },
+        "footprint": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "landmark": false,
+        "place": [
+          "central",
+          "quiet"
+        ],
+        "slot": "commercial"
+      },
+      "name_key": "place-back_room"
+    },
+    {
+      "id": "place.works_yard",
+      "key": "works_yard",
+      "layout": {
+        "art": {
+          "family": "industrial"
+        },
+        "footprint": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "landmark": false,
+        "place": [
+          "edge",
+          "near_rail",
+          "quiet"
+        ],
+        "slot": "works"
+      },
+      "name_key": "place-works_yard"
+    },
+    {
+      "id": "place.allotments",
+      "key": "allotments",
+      "layout": {
+        "art": {
+          "family": "civic",
+          "kit": "kit.park_lodge"
+        },
+        "footprint": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "landmark": false,
+        "place": [
+          "edge",
+          "quiet"
+        ],
+        "slot": "green"
+      },
+      "name_key": "place-allotments"
+    },
+    {
+      "id": "place.lookout",
+      "key": "lookout",
+      "layout": {
+        "art": {
+          "family": "civic",
+          "kit": "kit.park_lodge"
+        },
+        "footprint": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "landmark": false,
+        "place": [
+          "high_ground",
+          "quiet",
+          "edge"
+        ],
+        "slot": "green"
+      },
+      "name_key": "place-lookout"
     }
   ]
 }

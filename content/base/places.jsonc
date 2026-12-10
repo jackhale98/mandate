@@ -225,5 +225,54 @@
       "attendance": { "share": 0.03, "ages": [1.5, 1.1, 0.9, 0.5], "classes": [1.25, 1.0, 0.6] },
       "layout": { "slot": "green", "footprint": [[5, 3], [6, 4]], "place": ["edge", "quiet"], "landmark": false, "art": { "kit": "kit.park_lodge", "family": "civic" } },
     },
+
+    // Hidden places (DEC-090 D7, TOWN_GENERATION §11, M6 G2). Worldgen adds
+    // one of a kind to a town with a neighbourhood of one of `hidden.hoods`
+    // (the first it has) when a keyed draw falls under `chance`, after every
+    // other place, so no id moves. Until the player knows one (the ledger's
+    // `place` subject at `known`) the views leave it out and the street and
+    // the town map draw it as the ordinary building `looks_like` (shop,
+    // warehouse, shed, terrace). It is found by walking its neighbourhood's
+    // streets in the `walk` day parts (any if empty; at any time once heard
+    // of; never by chance with `no_walk`), by being shown or told
+    // (`hidden_places` grants of a visit's introduction or a verb, an
+    // overheard line's `place` tip, a narrative `reveal_place`), or by
+    // arriving there (a lead that points to it). Nothing critical lives only
+    // there (validation): its actions are an ordinary kind's too.
+    {
+      // Behind a pub off the high street: where the people who matter
+      // talk after hours (the broker's haunt).
+      "id": "place.back_room", "key": "back_room", "name_key": "place-back_room",
+      "actions": ["lobby", "trade_favor"],
+      "late_night": ["lobby", "trade_favor"],
+      "services": ["overheard"],
+      "hidden": { "hoods": ["core", "inner"], "walk": ["evening", "late_night"], "looks_like": "shop" },
+      "layout": { "slot": "commercial", "footprint": [[3, 2], [3, 3]], "place": ["central", "quiet"], "landmark": false, "art": { "kit": "kit.diner", "family": "commercial" } },
+    },
+    {
+      // A yard behind the old works on the industrial edge: meetings away
+      // from the press.
+      "id": "place.works_yard", "key": "works_yard", "name_key": "place-works_yard",
+      "actions": ["lobby", "trade_favor"],
+      "hidden": { "hoods": ["industrial"], "walk": ["morning", "afternoon"], "looks_like": "warehouse" },
+      "layout": { "slot": "works", "footprint": [[4, 3], [5, 3]], "place": ["edge", "near_rail", "quiet"], "landmark": false, "art": { "family": "industrial" } },
+    },
+    {
+      // The allotments at the edge of the terraces: an informal meeting
+      // spot, older voters' talk over the fence.
+      "id": "place.allotments", "key": "allotments", "name_key": "place-allotments",
+      "verbs": ["verb.be_seen"],
+      "services": ["overheard"],
+      "hidden": { "hoods": ["suburb", "inner"], "chance": 0.6, "walk": ["morning", "afternoon"], "looks_like": "shed" },
+      "layout": { "slot": "green", "footprint": [[4, 3], [5, 3]], "place": ["edge", "quiet"], "landmark": false, "art": { "kit": "kit.park_lodge", "family": "civic" } },
+    },
+    {
+      // A path up to the high ground: the whole town at your feet, and the
+      // yards and plots the streets hide.
+      "id": "place.lookout", "key": "lookout", "name_key": "place-lookout",
+      "verbs": ["verb.take_in_view"],
+      "hidden": { "hoods": ["rural", "suburb", "inner"], "chance": 0.5, "looks_like": "shed" },
+      "layout": { "slot": "green", "footprint": [[3, 2], [3, 2]], "place": ["high_ground", "quiet", "edge"], "landmark": false, "art": { "kit": "kit.park_lodge", "family": "civic" } },
+    },
   ],
 }

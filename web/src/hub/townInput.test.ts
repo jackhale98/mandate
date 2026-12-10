@@ -23,6 +23,7 @@ describe("adapters from the protocol views", () => {
         { id: 1, name: "Centre", kind: "core", is_home: false, in_ward: false, ward_number: 1, top_concern_key: null, concern_knowledge: { level: "unknown", as_of: null, stale: false, lead: null }, spots: [loc({ type: "street", neighborhood: 1 }, "streets", "", 1), loc({ type: "place", place: 7 }, "town_hall", "", 1)] },
         { id: 2, name: "Leafy", kind: "suburb", is_home: true, in_ward: true, ward_number: 1, top_concern_key: null, concern_knowledge: { level: "unknown", as_of: null, stale: false, lead: null }, spots: [loc({ type: "home" }, "home", "", 2), loc({ type: "place", place: 9 }, "diner", "Vera's", 2)] },
       ],
+      hidden: [],
     };
     const input = townInputFromView(view);
     expect(input).toEqual({
@@ -35,6 +36,7 @@ describe("adapters from the protocol views", () => {
         { id: 7, kind: "town_hall", name: "", neighborhood: 1 },
         { id: 9, kind: "diner", name: "Vera's", neighborhood: 2 },
       ],
+      hidden: [],
       home: 2,
       location: { type: "place", place: 7 },
     });
@@ -59,5 +61,50 @@ describe("adapters from the protocol views", () => {
     expect(checkTownV2(map, plan, input)).toEqual([]);
     expect(map.homeBuilding).toBeNull();
     expect(map.districts[map.district[map.start] as number]?.id).toBe(5);
+  });
+
+  it("plans a hidden place not found yet with the others, and dresses it as the ordinary building it looks like (G2)", () => {
+    const loc = (location: TownPlacesView["location"], kind_key: string, hood: number) => ({
+      location: { location, kind_key, name: "", neighborhood: hood, neighborhood_name: "" },
+      actions: [],
+      late_night: [],
+      services: [],
+      verbs: [],
+      here: false,
+    });
+    const base = {
+      municipality: "Ashford",
+      location: { type: "street" as const, neighborhood: 1 },
+      home_neighborhood: null,
+      character: null,
+    };
+    const hood = { id: 1, name: "Centre", kind: "core", is_home: false, in_ward: false, ward_number: 1, top_concern_key: null, concern_knowledge: { level: "unknown" as const, as_of: null, stale: false, lead: null } };
+    const before: TownPlacesView = {
+      ...base,
+      neighborhoods: [{ ...hood, spots: [loc({ type: "street", neighborhood: 1 }, "streets", 1), loc({ type: "place", place: 7 }, "town_hall", 1)] }],
+      hidden: [{ place: 30, neighborhood: 1, kind_key: "back_room", looks_like: "shop" }],
+    };
+    const after: TownPlacesView = {
+      ...base,
+      neighborhoods: [{ ...hood, spots: [...(before.neighborhoods[0]?.spots ?? []), loc({ type: "place", place: 30 }, "back_room", 1)] }],
+      hidden: [],
+    };
+    const a = townInputFromView(before);
+    const b = townInputFromView(after);
+    // The same places either way: finding it moves nothing.
+    expect(a.places).toEqual(b.places);
+    expect(a.hidden).toEqual([{ place: 30, looksLike: "shop" }]);
+    expect(b.hidden).toEqual([]);
+    const geo = geoFromInput(a);
+    const hiddenMap = layoutTownV2(a, geo, 3, { home: null, location: a.location, hidden: a.hidden ?? [] });
+    const foundMap = layoutTownV2(b, geo, 3, { home: null, location: b.location, hidden: [] });
+    expect(buildingOfPlace(hiddenMap.map, 30)).toBeNull();
+    const found = buildingOfPlace(foundMap.map, 30);
+    expect(found?.kind).toBe("back_room");
+    const plain = hiddenMap.map.buildings.find((x) => x.x === found?.x && x.y === found?.y);
+    expect(plain).toMatchObject({ place: null, kind: "shop", name: "", landmark: false });
+    // Every other building is the same.
+    const others = (m: typeof foundMap.map) => m.buildings.filter((x) => x.x !== found?.x || x.y !== found?.y);
+    expect(others(hiddenMap.map)).toEqual(others(foundMap.map));
   });
 });

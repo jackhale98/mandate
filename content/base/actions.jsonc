@@ -174,6 +174,8 @@
             { "type": "learn", "grants": [
               { "subject": "hood_concerns", "which": "here", "level": "known" },
               { "subject": "sector", "which": "here", "level": "known" },
+              // The yard where the shifts meet away from the gate (G2).
+              { "subject": "hidden_places", "which": "works_yard", "level": "known" },
             ] },
             { "type": "people", "occupations": ["occupation.shop_steward"], "level": "known", "opinion": 1 },
           ],
@@ -261,6 +263,18 @@
             { "type": "learn", "grants": [ { "subject": "sector", "which": "here", "level": "detailed" } ] },
             { "type": "awareness", "amount": 0.05, "among": { "reach": "town", "ages": [0] } },
             { "type": "approval", "amount": 0.005, "among": { "reach": "town", "ages": [0] } },
+          ],
+        },
+        {
+          // From the lookout (a hidden place, G2): the yards and plots the
+          // streets hide, and what the town looks like from above.
+          "id": "verb.take_in_view", "name_key": "verb-take_in_view", "outcome_key": "outcome-verb-take_in_view",
+          "time": "half", "parts": ["morning", "afternoon", "evening"],
+          "effects": [
+            { "type": "learn", "grants": [
+              { "subject": "hidden_places", "which": "works_yard", "level": "known" },
+              { "subject": "hidden_places", "which": "allotments", "level": "known" },
+            ] },
           ],
         },
         // --- Seats of government (any tier) --------------------------------------

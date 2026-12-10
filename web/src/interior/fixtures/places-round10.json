@@ -118,7 +118,7 @@
         "has_news": false
       },
       {
-        "id": 1542,
+        "id": 1540,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -842,7 +842,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1612,
+        "id": 1610,
         "ambient_slot": null,
         "name": "Nell Yates",
         "role_key": "occupation-gp",
@@ -1495,7 +1495,7 @@
         "has_news": false
       },
       {
-        "id": 1611,
+        "id": 1609,
         "ambient_slot": null,
         "name": "Benno Nash",
         "role_key": "occupation-head_teacher",
@@ -2371,7 +2371,7 @@
         "has_news": false
       },
       {
-        "id": 1614,
+        "id": 1612,
         "ambient_slot": null,
         "name": "Goran Kader",
         "role_key": "occupation-shop_steward",

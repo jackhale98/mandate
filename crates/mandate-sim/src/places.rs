@@ -405,6 +405,10 @@ pub fn validate_move(state: &State, loc: Location) -> Result<(), EngineError> {
 pub fn arrive(state: &mut State, content: &ContentBundle, loc: Location) -> usize {
     // Who is here is noted (where the player last saw them, S1).
     crate::player::knowledge::note_sightings(state, content);
+    // Walking a neighbourhood's streets finds what is hidden there (G2).
+    if let Location::Street { neighborhood } = loc {
+        return crate::player::knowledge::walk_streets(state, content, neighborhood);
+    }
     let Location::Place { place } = loc else {
         return 0;
     };

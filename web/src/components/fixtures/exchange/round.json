@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Osric Oakson",
+      "ally": "Arlo North",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -121,7 +121,7 @@
     }
   },
   "args": {
-    "ally": "Osric Oakson",
+    "ally": "Arlo North",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -193,7 +193,7 @@
   },
   "days_left": 16,
   "other": {
-    "id": 1787,
+    "id": 1786,
     "ambient_slot": null,
     "name": "Linus Pryceer",
     "role_key": "role-candidate",
@@ -281,7 +281,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 1787,
+      "id": 1786,
       "ambient_slot": null,
       "name": "Linus Pryceer",
       "role_key": "role-candidate",
@@ -296,7 +296,7 @@
     "text": {
       "key": "exchange-debate-prompt-failed_law-3",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Arlo North",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -363,7 +363,7 @@
       "label": {
         "key": "exchange-label-turn",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -467,7 +467,7 @@
         {
           "key": "exchange-cost-remembers",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -506,7 +506,7 @@
         {
           "key": "exchange-risk-secondhand",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -552,7 +552,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -640,7 +640,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -688,7 +688,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -776,7 +776,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -824,7 +824,7 @@
       "label": {
         "key": "exchange-label-own",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -907,7 +907,7 @@
         {
           "key": "exchange-cost-retires",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -946,7 +946,7 @@
         {
           "key": "exchange-cost-standing",
           "args": {
-            "ally": "Osric Oakson",
+            "ally": "Arlo North",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -993,7 +993,7 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -1082,7 +1082,7 @@
     "text": {
       "key": "exchange-locked-act",
       "args": {
-        "ally": "Osric Oakson",
+        "ally": "Arlo North",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",

@@ -1848,7 +1848,7 @@
         "has_news": false
       },
       {
-        "id": 1542,
+        "id": 1540,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -2519,27 +2519,27 @@
       "neighborhood_name": "Quarryrow",
       "lines": [
         {
-          "id": "overheard.housing.cranes",
-          "key": "heard-housing-cranes",
+          "id": "overheard.housing.damp",
+          "key": "heard-housing-damp",
           "args": {
             "hood": "Quarryrow",
             "town": "Mireenwick"
           }
         },
         {
-          "id": "overheard.environment.industry",
-          "key": "heard-environment-industry",
+          "id": "overheard.environment.washing",
+          "key": "heard-environment-washing",
           "args": {
             "hood": "Quarryrow",
-            "industry_key": "talk-sector-retail",
             "town": "Mireenwick"
           }
         },
         {
-          "id": "overheard.development.traffic",
-          "key": "heard-development-traffic",
+          "id": "overheard.rival.idle",
+          "key": "heard-rival-idle",
           "args": {
             "hood": "Quarryrow",
+            "rival": "Aurel Barrowwood",
             "town": "Mireenwick"
           }
         }
@@ -2557,22 +2557,10 @@
         "rumoured": false,
         "can_talk": true,
         "has_news": false
-      },
-      {
-        "id": 1615,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shop_steward",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
       }
     ],
     "here_as": [
-      "presiding",
-      "visitor"
+      "presiding"
     ],
     "interior": {
       "cast": {

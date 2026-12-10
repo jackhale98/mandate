@@ -674,6 +674,24 @@ pub fn resolve(
                     subjects.extend(here_place.map(|p| Subject::Service { place: p.id }));
                 }
             }
+            GrantSubject::HiddenPlaces => {
+                // Being shown (or told of) a hidden place: those in the
+                // neighbourhood of the place visited, or the town's of a kind.
+                let hood = here_place.map(|p| p.neighborhood);
+                subjects.extend(
+                    state
+                        .world
+                        .places
+                        .iter()
+                        .filter(|p| p.municipality == town && p.is_open())
+                        .filter(|p| is_hidden(content, p))
+                        .filter(|p| match g.which.as_str() {
+                            "here" => Some(p.neighborhood) == hood,
+                            kind => p.kind.key() == kind,
+                        })
+                        .map(|p| Subject::Place { place: p.id }),
+                );
+            }
             GrantSubject::Proposals => {
                 // Open family proposals in the town (DEC-092).
                 for i in state
@@ -1142,11 +1160,85 @@ pub fn arrive_at(state: &mut State, content: &ContentBundle, place: PlaceId) -> 
         Some(pl) => pl.knowledge.visit(place),
         None => return 0,
     };
+    // Arriving at a hidden place (led there, or by its id) is finding it
+    // (DEC-090 D7): it is never refused, and from now on it is listed.
+    let found = state
+        .world
+        .places
+        .get(place.index())
+        .is_some_and(|p| is_hidden(content, p))
+        && teach_one(
+            state,
+            Subject::Place { place },
+            Level::Known,
+            Source::Visit { place },
+        );
     if !first {
-        return 0;
+        return usize::from(found);
     }
     let intro = visit_intro(state, content, place);
-    teach(state, intro, &Source::Visit { place })
+    usize::from(found) + teach(state, intro, &Source::Visit { place })
+}
+
+// --- Hidden places (DEC-090 D7, G2) -------------------------------------------------
+
+/// Whether a place is of a hidden kind (`places.jsonc` `hidden`): left out
+/// of the views until the ledger holds it at `known`. Ordinary places are
+/// always known and are never ledger subjects for being found.
+pub fn is_hidden(content: &ContentBundle, place: &crate::world::Place) -> bool {
+    content
+        .place_kind(place.kind.key())
+        .is_some_and(|k| k.hidden.is_some())
+}
+
+/// The hidden places of a neighbourhood that walking its streets finds now
+/// (DEC-090 D7, TOWN_GENERATION §11 "Walking"): those whose kind's `walk`
+/// day parts hold (any, if empty; never with `no_walk`), and any the
+/// player has heard of (a tip says where to look). Arriving on the streets
+/// is the `MoveTo`/`Go` the map, the List view and quick mode all send, so
+/// each finds the same (DEC-051); the client-side walk teaches nothing.
+pub fn findable_on_streets(
+    state: &State,
+    content: &ContentBundle,
+    hood: NeighborhoodId,
+) -> Vec<PlaceId> {
+    let Some(pl) = state.player.as_ref() else {
+        return Vec::new();
+    };
+    let part = crate::characters::routines::day_part(state);
+    state
+        .world
+        .places
+        .iter()
+        .filter(|p| p.neighborhood == hood && p.is_open())
+        .filter_map(|p| {
+            let h = content.place_kind(p.kind.key())?.hidden.as_ref()?;
+            let have = pl.knowledge.level(&Subject::Place { place: p.id });
+            let by_chance = !h.no_walk && (h.walk.is_empty() || h.walk.contains(&part));
+            (have < Level::Known && (by_chance || have >= Level::Heard)).then_some(p.id)
+        })
+        .collect()
+}
+
+/// Arriving on a neighbourhood's streets (the arrival hook): the hidden
+/// places walking finds there become `known`. Returns how many.
+pub fn walk_streets(state: &mut State, content: &ContentBundle, hood: NeighborhoodId) -> usize {
+    let found = findable_on_streets(state, content, hood);
+    let src = Source::Action {
+        action: "walk".into(),
+        place: None,
+    };
+    found
+        .into_iter()
+        .filter(|place| {
+            teach_one(
+                state,
+                Subject::Place { place: *place },
+                Level::Known,
+                src.clone(),
+            )
+        })
+        .count()
 }
 
 // --- Effects (OVERVIEW §4.3) ------------------------------------------------------

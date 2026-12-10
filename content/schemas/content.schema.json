@@ -13806,6 +13806,11 @@
           "const": "service",
           "description": "The real need the place's service meets (`which`: `here`; visits\nonly).",
           "type": "string"
+        },
+        {
+          "const": "hidden_places",
+          "description": "Hidden places (DEC-090 D7, G2): being shown one, or a tip (`which`:\n`here`, the hidden places of the place's neighbourhood; or a hidden\nplace kind, that kind's place in the town). Visits only; never in a\nstart, the local option or a primer (depth comes from exploring).",
+          "type": "string"
         }
       ]
     },
@@ -14069,6 +14074,46 @@
       },
       "required": [
         "chance"
+      ],
+      "type": "object"
+    },
+    "HiddenPlaceDef": {
+      "additionalProperties": false,
+      "description": "A hidden kind of place (DEC-090 D7, TOWN_GENERATION §11, M6 G2).\nWorldgen adds one to each town that has a neighbourhood of one of\n`hoods` and whose keyed draw falls under `chance`, after every other\nplace (so no place id moves). Until the player's ledger holds it at\n`known` (`Subject::Place`) the views leave it out and the street draws\nit as a building like its neighbours (`looks_like`). Nothing critical\nlives only there: its actions are offered by an ordinary kind too.",
+      "properties": {
+        "chance": {
+          "default": 1.0,
+          "description": "The share of eligible towns that have one (a keyed draw per town\nand kind).",
+          "format": "double",
+          "type": "number"
+        },
+        "hoods": {
+          "description": "Neighbourhood kinds it may stand in, in order of preference\n(`NEIGHBORHOOD_KINDS`): the first the town has.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "looks_like": {
+          "description": "The ordinary building the street and the town map draw until it is\nfound (`HIDDEN_LOOKS`).",
+          "type": "string"
+        },
+        "no_walk": {
+          "description": "Walking past never finds it by chance (only a tip, being shown or a\nstory, then walking or a visit).",
+          "type": "boolean"
+        },
+        "walk": {
+          "default": [],
+          "description": "Walking the streets of its neighbourhood (arriving there) finds it\nin these day parts (any, if empty). A player who has heard of it\nfinds it there at any time.",
+          "items": {
+            "$ref": "#/$defs/DayPart"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hoods",
+        "looks_like"
       ],
       "type": "object"
     },
@@ -19674,6 +19719,17 @@
             }
           ],
           "description": "The gateway this kind of place is (DEC-110): where trade passes."
+        },
+        "hidden": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HiddenPlaceDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A hidden place (DEC-090 D7, G2): which towns have one, how walking\nfinds it, and what it looks like until found. Ordinary kinds have\nnone and are always known."
         },
         "id": {
           "description": "Content id, e.g. `place.council_chamber`.",

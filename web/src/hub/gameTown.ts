@@ -16,7 +16,7 @@ import { dressTown, type TownState } from "./layoutV2/dress";
 import type { TownPlan } from "./layoutV2/plan";
 import { recipeFromView } from "./layoutV2/registry";
 import { geoFromEngine, stateFromEngine } from "./townGeoAdapter";
-import { townInputFromMunicipality, townInputFromView } from "./townInput";
+import { townInputFromMunicipality, townInputFromView, type HiddenLot } from "./townInput";
 import { townSeed, type TownMap } from "./townLayout";
 import { IdbPlanStore, TownPlanCache, type PlanResult } from "./townPlanCache";
 import { TOWN_GENERATOR, planInWorker, townJobs } from "./townWorkerClient";
@@ -88,7 +88,7 @@ export async function dressedAnyTown(runSeed: string, id: number): Promise<TownM
   const input = townInputFromMunicipality(muni);
   const geo = geoFromEngine(geoView, input);
   const r = await townPlans().get({ runSeed, town: id, contentHash: view.content_hash, geo, seed: townSeed(runSeed, muni.name), recipe: recipeFromView(view) });
-  return dressedTown(r.plan, dressStateOf(state, null));
+  return dressedTown(r.plan, dressStateOf(state, null, input.hidden));
 }
 
 const coarse = (v: number, step: number) => Math.round(v / step) * step;
@@ -99,7 +99,7 @@ const coarse = (v: number, step: number) => Math.round(v / step) * step;
  * view is precise when the player stands in their own town hall (DEC-079);
  * without this the town would redress itself as they walk in and out.
  */
-export function dressStateOf(v: TownStateView, home: number | null): TownState {
+export function dressStateOf(v: TownStateView, home: number | null, hidden: HiddenLot[] = []): TownState {
   const c: TownStateView = v.detailed
     ? {
         ...v,
@@ -114,12 +114,13 @@ export function dressStateOf(v: TownStateView, home: number | null): TownState {
       }
     : v;
   // Where the player stands is not part of the dress (the map's start cell only): home.
-  return stateFromEngine(c, home, { type: "home" });
+  // Hidden places not found yet stand as ordinary buildings (G2).
+  return { ...stateFromEngine(c, home, { type: "home" }), hidden };
 }
 
 /** A key for what the dress reads (the same key: the same map). */
 export function dressKey(s: TownState): string {
-  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue]), s.disasters, s.laws, s.pitches]);
+  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue]), s.disasters, s.laws, s.pitches, s.hidden?.map((h) => h.place)]);
 }
 
 const dressed = new WeakMap<TownPlan, { key: string; map: TownMap }>();

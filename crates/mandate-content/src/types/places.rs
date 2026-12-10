@@ -121,6 +121,50 @@ pub struct PlaceKindDef {
     /// condition reads as a town's crowd.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attendance: Option<AttendanceDef>,
+    /// A hidden place (DEC-090 D7, G2): which towns have one, how walking
+    /// finds it, and what it looks like until found. Ordinary kinds have
+    /// none and are always known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hidden: Option<HiddenPlaceDef>,
+}
+
+/// What a hidden place looks like until it is found: an ordinary building
+/// of the town layout (presentation, never read by the simulation).
+pub const HIDDEN_LOOKS: [&str; 4] = ["shop", "warehouse", "shed", "terrace"];
+
+/// A hidden kind of place (DEC-090 D7, TOWN_GENERATION §11, M6 G2).
+/// Worldgen adds one to each town that has a neighbourhood of one of
+/// `hoods` and whose keyed draw falls under `chance`, after every other
+/// place (so no place id moves). Until the player's ledger holds it at
+/// `known` (`Subject::Place`) the views leave it out and the street draws
+/// it as a building like its neighbours (`looks_like`). Nothing critical
+/// lives only there: its actions are offered by an ordinary kind too.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HiddenPlaceDef {
+    /// Neighbourhood kinds it may stand in, in order of preference
+    /// (`NEIGHBORHOOD_KINDS`): the first the town has.
+    pub hoods: Vec<String>,
+    /// The share of eligible towns that have one (a keyed draw per town
+    /// and kind).
+    #[serde(default = "one_chance")]
+    pub chance: f64,
+    /// Walking the streets of its neighbourhood (arriving there) finds it
+    /// in these day parts (any, if empty). A player who has heard of it
+    /// finds it there at any time.
+    #[serde(default)]
+    pub walk: Vec<crate::routines::DayPart>,
+    /// Walking past never finds it by chance (only a tip, being shown or a
+    /// story, then walking or a visit).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub no_walk: bool,
+    /// The ordinary building the street and the town map draw until it is
+    /// found (`HIDDEN_LOOKS`).
+    pub looks_like: String,
+}
+
+fn one_chance() -> f64 {
+    1.0
 }
 
 /// Who comes to a place's own occasions (STAGED_ARCS §8 item 10, a club's
