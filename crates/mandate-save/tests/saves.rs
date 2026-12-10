@@ -268,7 +268,11 @@ fn state_shape_matches_format_version() {
     // v56 -> v57: industries I4 (DEC-110 §7): a proposal's slot may be
     // bound to an industry (`Bound::Industry`). Migration: `industry_slots`
     // (nothing to carry).
-    const EXPECTED: (u16, &str) = (57, "4f49d26be0719de1");
+    // v57 -> v59 (v58 skipped): interviews and speeches (EXCHANGE_SCENES
+    // §17). The scenes a verb opened (`ArcsState::scenes`, absent while
+    // empty), `What::Crisis` and the command `scene`; the sample game opens
+    // none, so the shape holds. Migration: `verb_scenes` (nothing to carry).
+    const EXPECTED: (u16, &str) = (59, "4f49d26be0719de1");
     let c = content();
     let mut e = generate(
         &WorldConfig {

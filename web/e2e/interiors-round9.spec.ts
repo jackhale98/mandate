@@ -253,6 +253,18 @@ async function haveIt(page: Page, sheet: ReturnType<Page["getByTestId"]>, action
   const topic = box.locator(`[data-testid^='talk-topic-${choice}']`).first();
   await expect(topic).toBeVisible();
   await topic.getByRole("button").first().click();
+  if (action === "press") {
+    // The interview is a scene (EXCHANGE_SCENES §17): the talk gives way to it; walking out forfeits it.
+    const scene = page.getByTestId("scene");
+    await expect(scene).toHaveAttribute("data-phase", "under_way", { timeout: 15_000 });
+    await expect(box).toHaveCount(0);
+    await scene.getByTestId("scene-x").click();
+    await scene.getByTestId("scene-walk-out").click();
+    await expect(scene.getByTestId("scene-result")).toBeVisible({ timeout: 15_000 });
+    await scene.getByTestId("scene-close").click();
+    await expect(scene).toHaveCount(0);
+    return;
+  }
   await expect(box.getByTestId("talk-outcome")).toBeVisible({ timeout: 15_000 });
   await page.keyboard.press("Escape");
   await expect(box).toHaveCount(0, { timeout: 10_000 });
@@ -383,10 +395,22 @@ test("the community centre by the town map and the union hall by the Places tab:
   const form = lectern.getByTestId("hotspot-action-town_hall").getByTestId("form-town_hall");
   await expect(form.getByTestId("tradeoff")).toBeVisible();
   await form.getByRole("button").last().click();
-  // The meeting is held (the engine's outcome, as anywhere else), and the player is still inside.
-  await expect(page.getByTestId("toast")).toBeVisible({ timeout: 20_000 });
+  // The meeting is a scene (EXCHANGE_SCENES §17): the floor asks; walking out forfeits it, and the player is
+  // still inside.
+  const scene = page.getByTestId("scene");
+  await expect(scene).toHaveAttribute("data-phase", "under_way", { timeout: 20_000 });
+  await expect(scene).toHaveAttribute("data-layout", "crowd");
+  await scene.getByTestId("scene-x").click();
+  await scene.getByTestId("scene-walk-out").click();
+  // The room's reaction to the question left hanging, then how it ended.
+  await expect(scene).toHaveAttribute("data-phase", "done", { timeout: 15_000 });
+  const more = scene.getByTestId("scene-continue");
+  if ((await more.count()) > 0) await more.click();
+  await expect(scene.getByTestId("scene-result")).toBeVisible({ timeout: 15_000 });
+  await scene.getByTestId("scene-close").click();
+  await expect(scene).toHaveCount(0);
   await expect(page.getByTestId("interior")).toBeVisible();
-  await lectern.getByRole("button", { name: "Close" }).click();
+  if ((await lectern.count()) > 0) await lectern.getByRole("button", { name: "Close" }).click();
   await expect(lectern).toHaveCount(0);
   await leave(page);
 

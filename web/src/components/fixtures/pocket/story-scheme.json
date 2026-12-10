@@ -60,7 +60,7 @@
     },
     {
       "args": {
-        "title_key": "dilemma-shared-flats"
+        "title_key": "dilemma-trade-fair"
       },
       "date": {
         "day": 22,
@@ -102,7 +102,7 @@
     },
     {
       "args": {
-        "title_key": "dilemma-shared-flats"
+        "title_key": "dilemma-trade-fair"
       },
       "date": {
         "day": 27,
@@ -285,47 +285,46 @@
           "year": 2020
         },
         "event": 3803,
-        "key": "dilemma-shared-flats-market-after",
-        "label_key": "dilemma-shared-flats-market",
+        "key": "dilemma-trade-fair-letter-after",
+        "label_key": "dilemma-trade-fair-letter",
         "lines": [
           {
             "args": {
-              "delta": "−8",
-              "name": "Ulric Rookwell"
+              "delta": "−4",
+              "name": "Elsa Novak"
             },
             "key": "effect-opinion",
             "tone": "cost"
           },
           {
             "args": {
-              "delta": "+3",
-              "name": "Sana Vargawell"
+              "delta": "0"
             },
-            "key": "effect-opinion",
+            "key": "effect-health",
             "tone": "gain"
           }
         ],
-        "option": "market_sorts_it"
+        "option": "send_letter"
       },
       "args": {
-        "arrivals": "3088",
         "chamber_key": "talk-body-council",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "empty": "2343",
-        "landlord": "Sana Vargawell",
-        "landlord_role_key": "occupation-shopkeeper",
+        "founded": "1907",
+        "industry_key": "talk-sector-retail",
+        "jobs": "1576",
+        "leader": "Elsa Novak",
+        "leader_role_key": "occupation-plant_manager",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
+        "plant_key": "plant-name-family",
         "player": "Selma Rookley",
+        "product_key": "product-steel",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
+        "stem": "Yates",
         "town": "Halobridge",
-        "vacancy": "4.5",
-        "young": "Ulric Rookwell",
-        "young_role_key": "occupation-shop_steward"
+        "works_key": "works-steelworks"
       },
       "days_left": 0,
       "deadline": {
@@ -334,7 +333,7 @@
         "month": 11,
         "year": 2020
       },
-      "default_option": "market_sorts_it",
+      "default_option": "send_letter",
       "id": 3,
       "kind": "significant",
       "opened": {
@@ -348,18 +347,16 @@
           "costs": [
             {
               "args": {
-                "delta": "−6",
-                "name": "Sana Vargawell"
+                "delta": "−1000"
               },
-              "key": "effect-opinion",
+              "key": "effect-money",
               "tone": "cost"
             },
             {
               "args": {
-                "delta": "−1",
-                "who_key": "effect-who-class-2"
+                "n": "1"
               },
-              "key": "effect-approval",
+              "key": "effect-slots",
               "tone": "cost"
             }
           ],
@@ -367,22 +364,30 @@
           "gains": [
             {
               "args": {
-                "bill_key": "policy-upzoning"
+                "delta": "+8",
+                "name": "Elsa Novak"
               },
-              "key": "effect-draft",
+              "key": "effect-opinion",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+8",
-                "name": "Ulric Rookwell"
+                "delta": "+2"
               },
-              "key": "effect-opinion",
+              "key": "effect-standing",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+2",
+                "who_key": "effect-who-ward"
+              },
+              "key": "effect-awareness",
               "tone": "gain"
             }
           ],
-          "id": "build_up",
-          "label_key": "dilemma-shared-flats-build",
+          "id": "go_yourself",
+          "label_key": "dilemma-trade-fair-go",
           "mixed": [],
           "unavailable_key": null
         },
@@ -397,10 +402,17 @@
             },
             {
               "args": {
-                "delta": "−8",
-                "name": "Sana Vargawell"
+                "name": "Elsa Novak"
               },
-              "key": "effect-opinion",
+              "key": "effect-favour-owed",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "risk_key": "risk-low",
+                "severity_key": "severity-ethics"
+              },
+              "key": "effect-hidden",
               "tone": "cost"
             }
           ],
@@ -408,23 +420,22 @@
           "gains": [
             {
               "args": {
-                "delta": "+6",
-                "name": "Ulric Rookwell"
+                "delta": "+10",
+                "name": "Elsa Novak"
               },
               "key": "effect-opinion",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+2",
-                "who_key": "effect-who-ward"
+                "delta": "+2"
               },
-              "key": "effect-awareness",
+              "key": "effect-standing",
               "tone": "gain"
             }
           ],
-          "id": "landlords_list",
-          "label_key": "dilemma-shared-flats-list",
+          "id": "firm_pays",
+          "label_key": "dilemma-trade-fair-firm",
           "mixed": [],
           "unavailable_key": null
         },
@@ -432,8 +443,8 @@
           "costs": [
             {
               "args": {
-                "delta": "−8",
-                "name": "Ulric Rookwell"
+                "delta": "−4",
+                "name": "Elsa Novak"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -443,15 +454,14 @@
           "gains": [
             {
               "args": {
-                "delta": "+3",
-                "name": "Sana Vargawell"
+                "delta": "+1"
               },
-              "key": "effect-opinion",
+              "key": "effect-health",
               "tone": "gain"
             }
           ],
-          "id": "market_sorts_it",
-          "label_key": "dilemma-shared-flats-market",
+          "id": "send_letter",
+          "label_key": "dilemma-trade-fair-letter",
           "mixed": [],
           "unavailable_key": null
         }
@@ -461,45 +471,26 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1878,
+          "id": 1666,
           "level": "heard",
-          "name": "Ulric Rookwell",
-          "role_key": "occupation-shop_steward",
+          "name": "Elsa Novak",
+          "role_key": "occupation-plant_manager",
           "rumoured": false,
-          "tier": "named"
-        },
-        {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": false,
-          "id": 1425,
-          "level": "heard",
-          "name": "Sana Vargawell",
-          "role_key": "occupation-shopkeeper",
-          "rumoured": false,
-          "tier": "named"
+          "tier": "principal"
         }
       ],
-      "reasons": [
-        {
-          "args": {
-            "concern_key": "concern-housing"
-          },
-          "key": "why-concern",
-          "tone": "mixed"
-        }
-      ],
+      "reasons": [],
       "scene": {
         "beats": [],
         "here": false,
         "place": null
       },
-      "situation_key": "dilemma-shared-flats-situation",
+      "situation_key": "dilemma-trade-fair-situation",
       "status": "defaulted",
       "storyline_args": {},
       "storyline_key": null,
-      "template": "dilemma.shared_flats",
-      "title_key": "dilemma-shared-flats"
+      "template": "dilemma.trade_fair",
+      "title_key": "dilemma-trade-fair"
     },
     {
       "aftermath": {
@@ -1231,7 +1222,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1743,
+          "id": 1742,
           "level": "heard",
           "name": "Bram Garrow",
           "role_key": "occupation-shop_steward",
@@ -1463,7 +1454,7 @@
     {
       "arc": 5,
       "args": {
-        "ally": "Ada Rookby",
+        "ally": "Lars Thatch",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Goran Brackenwood",
@@ -1501,7 +1492,7 @@
       "stages": [
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Lars Thatch",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1544,7 +1535,7 @@
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Lars Thatch",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1587,7 +1578,7 @@
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Lars Thatch",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1630,7 +1621,7 @@
         },
         {
           "args": {
-            "ally": "Ada Rookby",
+            "ally": "Lars Thatch",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1693,7 +1684,7 @@
         "month_key": "month-8",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "neighbour": "Stellan Okaforley",
+        "neighbour": "Cass Gold",
         "neighbour_role_key": "occupation-retiree",
         "office_key": "talk-office-mayor",
         "organiser": "Delphine Harrow",
@@ -1726,7 +1717,7 @@
             "month_key": "month-8",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "neighbour": "Stellan Okaforley",
+            "neighbour": "Cass Gold",
             "neighbour_role_key": "occupation-retiree",
             "office_key": "talk-office-mayor",
             "organiser": "Delphine Harrow",
@@ -1766,7 +1757,7 @@
             "month_key": "month-8",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "neighbour": "Stellan Okaforley",
+            "neighbour": "Cass Gold",
             "neighbour_role_key": "occupation-retiree",
             "office_key": "talk-office-mayor",
             "organiser": "Delphine Harrow",
@@ -1806,7 +1797,7 @@
             "month_key": "month-8",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "neighbour": "Stellan Okaforley",
+            "neighbour": "Cass Gold",
             "neighbour_role_key": "occupation-retiree",
             "office_key": "talk-office-mayor",
             "organiser": "Delphine Harrow",
@@ -1846,7 +1837,7 @@
             "month_key": "month-8",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "neighbour": "Stellan Okaforley",
+            "neighbour": "Cass Gold",
             "neighbour_role_key": "occupation-retiree",
             "office_key": "talk-office-mayor",
             "organiser": "Delphine Harrow",
@@ -1941,8 +1932,8 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3585,
-          "id": 3585,
+          "event": 3587,
+          "id": 3587,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -2184,8 +2175,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3566,
-          "id": 3566,
+          "event": 3568,
+          "id": 3568,
           "text_key": "arc-plant-reprieved"
         }
       ],

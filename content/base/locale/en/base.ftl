@@ -429,6 +429,7 @@ ui-agenda = Agenda
 ui-agenda-help = You have three slots a turn. Each action shows what it costs in time and health, and where it is done: choosing one walks you there (walking is free). A late-night meeting uses an extra slot but costs health and carries legal risk.
 action-canvass = Canvass a neighbourhood
 action-town-hall = Hold a town hall
+action-speech = Make a campaign speech
 action-press = Talk to the press
 action-fundraise = Fundraise
 action-rest = Rest
@@ -830,7 +831,8 @@ ui-parties = Parties
 
 ## Trade-offs (DEC-073)
 tradeoff-canvass = A long day on doorsteps: the deepest contact there is. Builds name recognition and turnout in one neighbourhood; slow but lasting.
-tradeoff-town-hall = Reaches a neighbourhood and puts a bill in the spotlight, for better or worse.
+tradeoff-town-hall = Reaches a neighborhood and puts a bill in the spotlight. The floor asks one question; how you answer decides how the room moves.
+tradeoff-speech = Reaches a neighborhood on the campaign trail. Hecklers and the crowd ask; how you answer decides how the room moves.
 tradeoff-press = Reaches the whole town a little, but a gaffe costs goodwill.
 tradeoff-fundraise = Money and party goodwill, but low-income voters notice who you court.
 tradeoff-rest = Recovers health; below 35 health you lose a slot each turn.
@@ -1002,6 +1004,7 @@ alert-legal = Your legal exposure is serious.
 alert-campaign = Campaign season: { $n } days to the election.
 short-canvass = Canvass
 short-town_hall = Town hall meetings
+short-speech = Speeches
 short-press = Press
 short-advertise = Ads
 short-fundraise = Fundraise

@@ -1,0 +1,330 @@
+//! Interviews and speeches as exchange scenes (EXCHANGE_SCENES §17;
+//! BEING_THERE §2): the press interview, the town hall meeting and a
+//! campaign speech open a scene as the verb's result.
+//!
+//! - the verb keeps its slot, health and place; the scene is under way at
+//!   once, and the same commands give the same world twice;
+//! - the interview is two rounds across a desk, the paper's readers its
+//!   room, and every line but `pass` carries the press's slip, shown on the
+//!   line (shown = rolled);
+//! - a line is on the round's topic: a line about another worry is not
+//!   offered against a prompt that has one;
+//! - the record speaks: a vote cast the way the room leans is a line;
+//! - the press's conversation offers the interview, which opens the scene;
+//! - a scene left unplayed is forfeited at the day's end (lost: it was
+//!   begun), and few are kept.
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+use mandate_content::ContentBundle;
+use mandate_content::exchange::{Layout, MoveKind, Outcome, SourceKind};
+use mandate_sim::actions::PlayerCommand;
+use mandate_sim::arcs::exchange::verbs::SceneVerb;
+use mandate_sim::arcs::exchange::{self, ExchangeAct, Phase, SceneView};
+use mandate_sim::places::{self, Location};
+use mandate_sim::{Command, Engine};
+use mandate_worldgen::{WorldConfig, WorldSize, generate};
+use std::sync::{Arc, OnceLock};
+
+const SEEDS: [u64; 4] = [1, 2, 7, 31];
+
+fn content() -> Arc<ContentBundle> {
+    static C: OnceLock<Arc<ContentBundle>> = OnceLock::new();
+    C.get_or_init(|| Arc::new(mandate_testkit::pack())).clone()
+}
+
+fn game(seed: u64) -> Engine {
+    generate(&WorldConfig::new(seed, WorldSize::Small), content()).unwrap()
+}
+
+fn fork(e: &Engine) -> Engine {
+    Engine::from_state(e.state().clone(), content()).unwrap()
+}
+
+/// A neighborhood of the player's home town.
+fn hood(e: &Engine) -> u32 {
+    let st = e.state();
+    let m = st.player.as_ref().unwrap().home();
+    st.world.hoods_of(m).next().unwrap() as u32
+}
+
+/// Where the verb is done, nearest first.
+fn place_for(e: &Engine, verb: &SceneVerb) -> Location {
+    let key = verb.key().key();
+    places::best_for(e.state(), e.content(), key, false, verb.hood())
+        .unwrap_or_else(|| panic!("nowhere to do `{key}`"))
+}
+
+/// Do the verb where it is done: the scene's run and beat.
+fn open(e: &mut Engine, verb: SceneVerb) -> (u32, String) {
+    let at = place_for(e, &verb);
+    let out = e
+        .apply(Command::Player(PlayerCommand::Go {
+            location: at,
+            then: Some(Box::new(PlayerCommand::Scene { verb })),
+        }))
+        .unwrap_or_else(|x| panic!("the verb: {x}"));
+    let r = out.result.unwrap();
+    assert!(r.outcome_key.ends_with("-open"), "{}", r.outcome_key);
+    let run: u32 = r.args["run"].parse().unwrap();
+    assert_eq!(r.created, Some(run));
+    (run, r.args["beat"].clone())
+}
+
+fn view(e: &Engine, s: &(u32, String)) -> SceneView {
+    exchange::view(e.state(), e.content(), s.0, &s.1).unwrap()
+}
+
+fn say(e: &mut Engine, s: &(u32, String), option: &str) {
+    e.apply(Command::Player(PlayerCommand::Exchange {
+        run: s.0,
+        beat: s.1.clone(),
+        act: ExchangeAct::Say {
+            option: option.to_string(),
+        },
+    }))
+    .unwrap_or_else(|x| panic!("say {option}: {x}"));
+}
+
+/// Play to the end, the first line each round.
+fn play(e: &mut Engine, s: &(u32, String)) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..6 {
+        let v = view(e, s);
+        if v.phase != Phase::UnderWay {
+            break;
+        }
+        let o = v.options[0].id.clone();
+        say(e, s, &o);
+        said.push(o);
+    }
+    said
+}
+
+fn arg<'a>(args: &'a [(String, String)], k: &str) -> Option<&'a str> {
+    args.iter().find(|(x, _)| x == k).map(|(_, v)| v.as_str())
+}
+
+#[test]
+fn an_interview_keeps_the_verbs_time_and_place_and_plays_the_same_twice() {
+    for seed in SEEDS {
+        let mut a = game(seed);
+        let mut b = fork(&a);
+        let slots = a.state().player.as_ref().unwrap().slots_left();
+        let cost = a.content().tuning.action_cost("press");
+        let s = open(
+            &mut a,
+            SceneVerb::Interview {
+                with: None,
+                policy: None,
+            },
+        );
+        let pl = a.state().player.as_ref().unwrap();
+        assert_eq!(pl.slots_left(), slots - cost.slots, "the verb's slot");
+        assert_eq!(
+            Some(pl.location),
+            Some(place_for(
+                &b,
+                &SceneVerb::Interview {
+                    with: None,
+                    policy: None
+                }
+            ))
+        );
+        let v = view(&a, &s);
+        assert_eq!(v.layout, Layout::Interview);
+        assert_eq!(v.rounds, 2);
+        assert_eq!(v.phase, Phase::UnderWay, "begun at once");
+        assert_eq!(v.prompt.as_ref().unwrap().source, SourceKind::TheMatter);
+        assert!(v.other.is_some(), "someone across the desk");
+        let said = play(&mut a, &s);
+        assert_eq!(said.len(), 2, "two rounds");
+        let done = view(&a, &s);
+        assert_eq!(done.phase, Phase::Done);
+        assert_ne!(done.result.as_ref().unwrap().outcome, Outcome::Absent);
+        // The same commands, the same world.
+        let t = open(
+            &mut b,
+            SceneVerb::Interview {
+                with: None,
+                policy: None,
+            },
+        );
+        assert_eq!(s, t);
+        for o in &said {
+            say(&mut b, &t, o);
+        }
+        assert_eq!(a.state_hash(), b.state_hash(), "seed {seed}");
+        // The paper's account follows: a story of how it went.
+        for _ in 0..2 {
+            a.apply(Command::EndTurn).unwrap();
+            b.apply(Command::EndTurn).unwrap();
+        }
+        assert_eq!(a.state_hash(), b.state_hash(), "seed {seed}");
+    }
+}
+
+#[test]
+fn every_interview_line_but_pass_shows_the_slip_it_rolls() {
+    for seed in SEEDS {
+        let mut e = game(seed);
+        let risk = mandate_sim::actions::press_gaffe_risk(e.state(), e.content());
+        let s = open(
+            &mut e,
+            SceneVerb::Interview {
+                with: None,
+                policy: None,
+            },
+        );
+        let v = view(&e, &s);
+        assert!(!v.options.is_empty());
+        for o in &v.options {
+            let slip = o.notes.iter().find(|n| n.key == "exchange-risk-slip");
+            if o.kind == MoveKind::Pass {
+                assert!(slip.is_none(), "pass cannot slip");
+                continue;
+            }
+            let pct = arg(&slip.expect("the slip is shown").args, "pct").unwrap();
+            assert_eq!(pct, format!("{}", (risk * 100.0).round() as i64));
+            assert!(
+                o.chance <= 1.0 - risk + 1e-9,
+                "{}: {} > {}",
+                o.id,
+                o.chance,
+                1.0 - risk
+            );
+        }
+    }
+}
+
+#[test]
+fn a_line_is_on_the_rounds_topic() {
+    for seed in SEEDS {
+        let mut e = game(seed);
+        let h = hood(&e);
+        let s = open(
+            &mut e,
+            SceneVerb::TownHall {
+                neighborhood: h,
+                policy: None,
+            },
+        );
+        let v = view(&e, &s);
+        assert_eq!(v.layout, Layout::Crowd);
+        let p = v.prompt.as_ref().unwrap();
+        let Some(worry) = arg(&p.args, "worry_key") else {
+            continue;
+        };
+        for o in &v.options {
+            if let Some(w) = arg(&o.args, "worry_key")
+                && !w.is_empty()
+                && o.kind == MoveKind::Heard
+            {
+                assert_eq!(w, worry, "seed {seed}: `{}` answers another worry", o.id);
+            }
+        }
+    }
+}
+
+#[test]
+fn a_vote_cast_the_way_the_room_leans_is_a_line() {
+    let mut found = 0;
+    for seed in SEEDS {
+        for side in [1i8, -1] {
+            let e = game(seed);
+            let mut st = e.state().clone();
+            let me = st.player.as_ref().unwrap().politician;
+            let home = st.player.as_ref().unwrap().home();
+            let bills: Vec<u32> = st.policy.in_municipality(home.0).map(|p| p.id.0).collect();
+            for b in bills {
+                st.politics.declared_votes.insert((me.0, b), side);
+            }
+            let mut e = Engine::from_state(st, content()).unwrap();
+            let h = hood(&e);
+            let s = open(
+                &mut e,
+                SceneVerb::TownHall {
+                    neighborhood: h,
+                    policy: None,
+                },
+            );
+            let v = view(&e, &s);
+            found += v
+                .options
+                .iter()
+                .filter(|o| o.kind == MoveKind::Record)
+                .filter(|o| matches!(arg(&o.args, "record"), Some("vote_for" | "vote_against")))
+                .count();
+        }
+    }
+    assert!(found > 0, "no vote of the player's spoke in any room");
+}
+
+#[test]
+fn the_press_conversation_offers_the_interview_and_it_opens_the_scene() {
+    use mandate_sim::actions::verbs::{self, Verb};
+    for seed in SEEDS {
+        let mut e = game(seed);
+        let at = verbs::places_for(e.state(), e.content(), "press", false)[0];
+        e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
+            .unwrap();
+        let Some(person) = verbs::partner_at(e.state(), e.content(), Verb::Press, at) else {
+            continue;
+        };
+        let choices = mandate_sim::talk::hooks::offered(e.state(), e.content(), person);
+        let id = verbs::interview_choice(None);
+        assert!(
+            choices.iter().any(|c| c.id == id),
+            "seed {seed}: no interview offered"
+        );
+        assert!(
+            !verbs::listed("choice.press.general"),
+            "the statement is not listed"
+        );
+        let out = e
+            .apply(Command::Player(PlayerCommand::Talk {
+                to: mandate_sim::talk::TalkTarget::Person { person },
+                topic: id,
+                about: None,
+                late_night: false,
+            }))
+            .unwrap();
+        let r = out.result.unwrap();
+        assert_eq!(r.outcome_key, "exchange-interview-open");
+        let run: u32 = r.args["run"].parse().unwrap();
+        let v = view(&e, &(run, r.args["beat"].clone()));
+        assert_eq!(
+            v.other,
+            Some(person),
+            "across the desk from whom it was had with"
+        );
+    }
+}
+
+#[test]
+fn a_scene_left_unplayed_is_forfeited_and_few_are_kept() {
+    let mut e = game(7);
+    let first = open(
+        &mut e,
+        SceneVerb::Interview {
+            with: None,
+            policy: None,
+        },
+    );
+    e.apply(Command::EndTurn).unwrap();
+    let v = view(&e, &first);
+    assert_eq!(v.phase, Phase::Done);
+    // Begun and walked out of: the rounds left are forfeited (§5.4).
+    assert_eq!(v.result.unwrap().outcome, Outcome::Lost);
+    for _ in 0..10 {
+        open(
+            &mut e,
+            SceneVerb::Interview {
+                with: None,
+                policy: None,
+            },
+        );
+        e.apply(Command::EndTurn).unwrap();
+    }
+    let kept = e.state().arcs.scenes.len();
+    assert!(kept <= mandate_sim::arcs::SCENES_KEPT, "{kept} kept");
+    assert!(e.state().arcs.scenes.iter().all(|r| r.exchange.is_none()));
+}

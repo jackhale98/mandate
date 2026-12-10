@@ -1264,6 +1264,9 @@ fn player_command(
             beat,
             act: act.to_sim(),
         },
+        CommandDto::Scene { verb } => P::Scene {
+            verb: verb.to_sim(),
+        },
         CommandDto::Promise { template, answer } => P::Promise {
             template,
             args: answer

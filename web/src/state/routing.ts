@@ -49,6 +49,12 @@ export function routeKey(cmd: CommandDto, office: OfficeView | null): RouteKey |
       }
       return null;
     }
+    case "scene": {
+      // A verb whose result is a scene (EXCHANGE_SCENES §17): done where the verb is.
+      const v = cmd.verb;
+      if (v.type === "interview") return k("press");
+      return k(v.type, false, v.neighborhood);
+    }
     case "end_turn":
     case "advance_days":
     case "move_to":

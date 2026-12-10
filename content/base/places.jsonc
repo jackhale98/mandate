@@ -37,7 +37,7 @@
   "items": [
     // Pseudo-locations: always present.
     { "id": "place.home", "key": "home", "name_key": "place-home", "actions": ["rest"] },
-    { "id": "place.streets", "key": "streets", "name_key": "place-streets", "actions": ["canvass"] },
+    { "id": "place.streets", "key": "streets", "name_key": "place-streets", "actions": ["canvass", "speech"] },
 
     // Civic places.
     {

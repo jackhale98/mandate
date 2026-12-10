@@ -9,6 +9,14 @@
       "slots": 2
     },
     {
+      "action": "speech",
+      "health": 2.0,
+      "late_night": false,
+      "risk": null,
+      "shady": null,
+      "slots": 1
+    },
+    {
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,

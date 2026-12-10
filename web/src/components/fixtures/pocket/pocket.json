@@ -1174,6 +1174,106 @@
       }
     },
     {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 100,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 100,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 100,
+        "neighborhood_args": {
+          "centre_town": "Halobridge"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Halobridge"
+      }
+    },
+    {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 101,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 101,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
+      }
+    },
+    {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 102,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 102,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
+      }
+    },
+    {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 103,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 103,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
+      }
+    },
+    {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 104,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 104,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
+      }
+    },
+    {
+      "action": "speech",
+      "here": false,
+      "late_night": false,
+      "neighborhood": 105,
+      "to": {
+        "kind_key": "streets",
+        "location": {
+          "neighborhood": 105,
+          "type": "street"
+        },
+        "name": "",
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
+      }
+    },
+    {
       "action": "town_hall",
       "here": false,
       "late_night": false,
@@ -1711,7 +1811,7 @@
         "neighborhood_key": "ui-hood-centre",
         "neighborhood_name": "Halobridge"
       },
-      "topic": "choice.press.general"
+      "topic": "choice.press.interview"
     },
     {
       "action": "fundraise",

@@ -269,6 +269,63 @@
       "moved_points": null
     }
   ],
+  "room": [
+    {
+      "id": 1254,
+      "ambient_slot": null,
+      "name": "Abel Tamsin",
+      "role_key": "occupation-teacher",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1568,
+      "ambient_slot": null,
+      "name": "Saul Achter",
+      "role_key": "occupation-head_teacher",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1716,
+      "ambient_slot": null,
+      "name": "Noor Dellley",
+      "role_key": "occupation-resident",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1717,
+      "ambient_slot": null,
+      "name": "Bianca Rook",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1724,
+      "ambient_slot": null,
+      "name": "Cora Ironfield",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    }
+  ],
   "round": 2,
   "rounds": 3,
   "prompt": {
@@ -348,100 +405,6 @@
     ]
   },
   "options": [
-    {
-      "id": "record:law.629",
-      "kind": "record",
-      "label": {
-        "key": "exchange-label-record",
-        "args": {
-          "ally": "Arlo North",
-          "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Ilse Leach",
-          "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Ulric Dunmoreby",
-          "chair_cast": "yes",
-          "chair_role_key": "occupation-editor",
-          "chamber_key": "talk-body-council",
-          "clock_day": "25",
-          "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Churchwood",
-          "law_key": "policy-affordable-housing",
-          "month_key": "month-9",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "other": "Linus Pryceer",
-          "paper": "The Norton Herald",
-          "paper_cast": "yes",
-          "place": "Norton",
-          "player": "Goran Crane",
-          "region": "Alevale",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "rival": "Linus Pryceer",
-          "rival_role_key": "role-candidate",
-          "second": "Ilse Leach",
-          "town": "Norton",
-          "ward": "Churchwood",
-          "ward_cast": "yes",
-          "weeks": "2",
-          "worry_key": "talk-concern-housing",
-          "year": "2020"
-        }
-      },
-      "args": {
-        "law_key": "policy-affordable-housing",
-        "worry_key": "talk-concern-housing"
-      },
-      "answers": false,
-      "safe": false,
-      "prep": false,
-      "target": null,
-      "chance": null,
-      "stands": [
-        {
-          "group": "hood.96",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        },
-        {
-          "group": "hood.97",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        }
-      ],
-      "fails": [],
-      "tags": [
-        {
-          "group": "hood.96",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        },
-        {
-          "group": "hood.97",
-          "lo": -9,
-          "hi": -1,
-          "exact": false,
-          "lo_steps": -1,
-          "hi_steps": 0
-        }
-      ],
-      "notes": [],
-      "answer": "maybe",
-      "answer_key": "exchange-answer-maybe"
-    },
     {
       "id": "promise:promise.clean_politics",
       "kind": "promise",
@@ -850,11 +813,11 @@
     {
       "round": 1,
       "prompt_key": "exchange-debate-prompt-failed_law-3",
-      "said_key": "exchange-debate-say-record-2",
-      "option": "record:law.601",
+      "said_key": "exchange-debate-say-record-1",
+      "option": "record:law.629",
       "kind": "record",
-      "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "reply_key": "exchange-debate-reply-record",
+      "room_key": "exchange-room-badly",
       "stood": true,
       "moved": [
         {

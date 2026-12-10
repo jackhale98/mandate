@@ -553,6 +553,7 @@ function Scene({ v }: { v: ArcSceneView }) {
     "data-phase": v.phase,
     "data-round": String(v.round),
     "data-mode": plain ? "plain" : "stage",
+    "data-layout": v.layout,
   };
 
   if (plain) {
@@ -611,6 +612,14 @@ function Scene({ v }: { v: ArcSceneView }) {
           if (typing) setTyped(Infinity);
         }}
       >
+        {/* A crowd's room (BEING_THERE §2): the faces of who is there, behind the one who asks. */}
+        {v.layout === "crowd" && v.room.length > 0 && (
+          <div className="scn-room-faces" data-testid="scene-room-faces">
+            {v.room.map((p) => (
+              <Portrait key={p.id ?? p.name} variant={p.id != null ? lookVariant(`c${p.id}`) : 100} className="scn-room-face" />
+            ))}
+          </div>
+        )}
         <div className="scn-stage-row">
           <Portrait variant={v.other?.id != null ? lookVariant(`c${v.other.id}`) : 100} className="dlg-face scn-face" />
           <div className="scn-bubbles">
@@ -632,7 +641,10 @@ function Scene({ v }: { v: ArcSceneView }) {
               </div>
             )}
           </div>
+          {/* An interview (EXCHANGE_SCENES §17): two people across a desk, the player on the other side of it. */}
+          {v.layout === "interview" && <Portrait variant={0} player className="dlg-face scn-face scn-face-you" />}
         </div>
+        {v.layout === "interview" && <div className="scn-desk" data-testid="scene-desk" />}
       </div>
       <div className="scn-box-wrap">
         <div className="dlg-plate dlg-frame">

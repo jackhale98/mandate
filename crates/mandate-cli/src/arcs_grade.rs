@@ -1128,7 +1128,8 @@ pub fn templates<'c>(
             .arc(id)
             .map(|d| vec![d])
             .ok_or_else(|| format!("no arc `{id}`")),
-        None => Ok(content.arcs.iter().collect()),
+        // A verb's scene is never raised (EXCHANGE_SCENES §17): nothing to grade.
+        None => Ok(content.arcs.iter().filter(|a| a.verb.is_none()).collect()),
     }
 }
 

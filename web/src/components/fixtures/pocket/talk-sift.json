@@ -29,7 +29,7 @@
     "ambient_slot": null,
     "can_talk": true,
     "has_news": true,
-    "id": 1848,
+    "id": 1846,
     "level": "known",
     "name": "Bram Wexler",
     "role_key": "role-councillor",
@@ -497,7 +497,7 @@
         },
         {
           "about": {
-            "person": 1846,
+            "person": 1844,
             "type": "person"
           },
           "available": true,
@@ -655,7 +655,7 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Jalen Nashson",
+            "residents": "Hal Rookwell",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },
@@ -730,7 +730,20 @@
         },
         {
           "about": {
-            "place": 475,
+            "place": 490,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-works_yard",
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 565,
             "type": "place"
           },
           "available": true,
@@ -893,6 +906,19 @@
           "kind": "place",
           "label": "",
           "label_key": "place-mill",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 489,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-back_room",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1224,12 +1250,12 @@
         },
         {
           "about": {
-            "person": 1542,
+            "person": 1540,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Thea Lindqvistley",
+          "label": "Ines Stoneley",
           "label_key": "occupation-plant_manager",
           "likely": false,
           "odds": null,
@@ -1237,7 +1263,7 @@
         },
         {
           "about": {
-            "person": 1611,
+            "person": 1609,
             "type": "person"
           },
           "available": true,
@@ -1250,7 +1276,7 @@
         },
         {
           "about": {
-            "person": 1612,
+            "person": 1610,
             "type": "person"
           },
           "available": true,
@@ -1263,7 +1289,7 @@
         },
         {
           "about": {
-            "person": 1614,
+            "person": 1612,
             "type": "person"
           },
           "available": true,
@@ -1276,7 +1302,7 @@
         },
         {
           "about": {
-            "person": 1615,
+            "person": 1613,
             "type": "person"
           },
           "available": true,
@@ -1289,7 +1315,7 @@
         },
         {
           "about": {
-            "person": 1616,
+            "person": 1614,
             "type": "person"
           },
           "available": true,
@@ -1302,12 +1328,12 @@
         },
         {
           "about": {
-            "person": 1771,
+            "person": 1769,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Sabine Ibarrawood",
+          "label": "Damaris Cobbley",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1315,13 +1341,26 @@
         },
         {
           "about": {
-            "person": 1772,
+            "person": 1770,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Milo Roweley",
+          "label": "Kerstin Westwell",
           "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1771,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Jory Dace",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1333,7 +1372,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Lars Northwood",
+          "label": "Kasia Beckby",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1341,13 +1380,13 @@
         },
         {
           "about": {
-            "person": 1775,
+            "person": 1774,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Ruth Kellley",
-          "label_key": "occupation-resident",
+          "label": "Bram Iron",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1359,7 +1398,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Ursel Westfield",
+          "label": "Ulla Barrowby",
           "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
@@ -1367,20 +1406,7 @@
         },
         {
           "about": {
-            "person": 1778,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Dal Raskuby",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1779,
+            "person": 1777,
             "type": "person"
           },
           "available": true,
@@ -1393,7 +1419,7 @@
         },
         {
           "about": {
-            "person": 1781,
+            "person": 1779,
             "type": "person"
           },
           "available": true,
@@ -1406,12 +1432,12 @@
         },
         {
           "about": {
-            "person": 1783,
+            "person": 1781,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Dita Dace",
+          "label": "Fiora Warewell",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1419,7 +1445,7 @@
         },
         {
           "about": {
-            "person": 1784,
+            "person": 1782,
             "type": "person"
           },
           "available": true,
@@ -1432,20 +1458,20 @@
         },
         {
           "about": {
-            "person": 1845,
+            "person": 1843,
             "type": "person"
           },
           "available": true,
           "kind": "person",
           "label": "Hana Dorne",
-          "label_key": "occupation-park_keeper",
+          "label_key": "occupation-clergy",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1847,
+            "person": 1845,
             "type": "person"
           },
           "available": true,
@@ -1458,7 +1484,7 @@
         },
         {
           "about": {
-            "person": 1945,
+            "person": 1943,
             "type": "person"
           },
           "available": true,
@@ -1471,7 +1497,7 @@
         },
         {
           "about": {
-            "person": 1946,
+            "person": 1944,
             "type": "person"
           },
           "available": true,
@@ -1484,7 +1510,7 @@
         },
         {
           "about": {
-            "person": 1948,
+            "person": 1946,
             "type": "person"
           },
           "available": true,
@@ -1677,7 +1703,7 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Jalen Nashson",
+            "residents": "Hal Rookwell",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },
@@ -1894,7 +1920,7 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Jalen Nashson",
+            "residents": "Hal Rookwell",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },
@@ -2007,7 +2033,7 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Jalen Nashson",
+            "residents": "Hal Rookwell",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },

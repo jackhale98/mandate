@@ -25,7 +25,7 @@ import { sameLocation } from "../state/routing";
 /** The agenda verbs had in conversation (DEC-114, B5): a hotspot names whom with (`OfferView.with`). */
 export const TALK_VERBS: ReadonlySet<string> = new Set(["press", "fundraise", "take_bribe", "leak_file"]);
 /** Actions with a form of their own (the place panel's `ActionForm`). */
-export const FORM_ACTIONS: ReadonlySet<string> = new Set(["canvass", "town_hall", "rest", "advertise", "dip_funds"]);
+export const FORM_ACTIONS: ReadonlySet<string> = new Set(["canvass", "town_hall", "speech", "rest", "advertise", "dip_funds"]);
 /** Lobbying is a conversation (M6 note 29): a hotspot says so. */
 export const TALKED: ReadonlySet<string> = new Set(["lobby", "trade_favor"]);
 

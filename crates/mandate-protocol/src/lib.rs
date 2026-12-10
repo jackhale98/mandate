@@ -317,6 +317,13 @@ pub enum CommandDto {
         beat: String,
         act: SceneActDto,
     },
+    /// Do a verb whose result is a scene (EXCHANGE_SCENES §17): the press
+    /// interview, the town hall meeting, a campaign speech. Done where the
+    /// player stands (send it inside `Go`); `created` is the scene's run,
+    /// its args name `run` and `beat`, and it is played with `ArcExchange`.
+    Scene {
+        verb: SceneVerbDto,
+    },
 }
 mandate_core::internally_tagged!(CommandDto, "type");
 

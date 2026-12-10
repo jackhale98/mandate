@@ -3,7 +3,7 @@
 // written by crates/mandate-wasm/tests/scene_views.rs): on offer, a round and the
 // result; staged and as a plain list. Nothing raw on screen; every line's
 // accessible name is its label and its tags in words; the keyboard plays it.
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +46,22 @@ describe("the scene's screen", () => {
     expect(screen.getByTestId("scene-offer").textContent).toMatch(/debate/);
     fireEvent.click(screen.getByTestId("scene-begin"));
     expect(c.begin).toHaveBeenCalled();
+  });
+
+  it("a crowd shows the faces in the room; an interview, two people across a desk (EXCHANGE_SCENES §17)", () => {
+    const v = load("round");
+    expect(v.layout).toBe("crowd");
+    setup(v);
+    expect(screen.getByTestId("scene").dataset.layout).toBe("crowd");
+    if (v.room.length > 0) expect(screen.getByTestId("scene-room-faces").children).toHaveLength(v.room.length);
+    expect(screen.queryByTestId("scene-desk")).toBeNull();
+    cleanup();
+    setup({ ...v, layout: "interview" });
+    expect(screen.getByTestId("scene").dataset.layout).toBe("interview");
+    expect(screen.getByTestId("scene-desk")).toBeTruthy();
+    expect(screen.queryByTestId("scene-room-faces")).toBeNull();
+    // Two faces: the other side's and the player's.
+    expect(screen.getAllByTestId("talk-portrait")).toHaveLength(2);
   });
 
   it("shows a round: the strip, the prompt, every line with whom it lands with and what it risks", () => {

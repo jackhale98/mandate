@@ -23,7 +23,14 @@
 ## `$of`, `$round`; `$clock_day` and `$clock_month` (the scene's day).
 
 ## The shared set: labels (one a kind of line).
-exchange-label-record = Answer with your record: { $law }
+exchange-label-record = { $record ->
+        [works] Answer with the works you opened: { $law }
+        [vote_for] Answer with your vote for { $law }
+        [vote_against] Answer with your vote against { $law }
+        [kept] Answer with a promise kept: { $promise }
+        [crisis] Answer with how you met { $crisis }
+       *[law] Answer with your record: { $law }
+    }
 exchange-label-heard = What you heard in { $group }
 exchange-label-turn = Turn it on their record
 exchange-label-promise = Promise it now: { $promise }
@@ -37,6 +44,7 @@ exchange-label-pass = Move on
 
 ## The locked line: one a round, and always a route to it.
 exchange-locked-record = Answer with your record: a law of yours in force would speak for you here.
+exchange-locked-record-worry = Answer with your record: a law of yours on { $worry }, a vote cast on it, or a promise kept would speak for you here.
 exchange-locked-heard = What you heard on the doorstep: someone who knows { $group } could tell you what it worries about.
 exchange-locked-turn-unknown = Turn it on their record: the paper's cuttings would tell you where { $other } stands.
 exchange-locked-turn-nothing = Turn it on their record: there is nothing on { $other } that would stand up.
@@ -57,6 +65,7 @@ exchange-cost-slot = Costs a second slot tonight.
 exchange-cost-second = { $second } spends their name on you, and will mind if you lose.
 exchange-cost-public = What you show is public from now on.
 exchange-risk-secondhand = You have this second-hand. It may not stand up.
+exchange-risk-slip = On the record: a { $pct }% chance it comes out wrong.
 exchange-note-votes = You have the votes for it.
 exchange-note-cools = It cools the room.
 
@@ -120,13 +129,30 @@ exchange-debate-prompt-absent-3 = "You have had your chances to speak up this ca
 exchange-debate-prompt-governing_record-1 = "Your party runs this town. Go to { $group } and ask how that is working out."
 exchange-debate-prompt-governing_record-2 = "You cannot stand apart from your own side. { $group } knows who has been in charge."
 exchange-debate-prompt-governing_record-3 = "What is wrong in { $group } went wrong with your people in the chairs."
+exchange-debate-prompt-crisis_record-1 = "Remember { $crisis }? This town does. Name the law you passed for it. You cannot, because there is none."
+exchange-debate-prompt-crisis_record-2 = "When { $crisis } came, you were in that chair. What did you put on the books? Nothing."
+exchange-debate-prompt-crisis_record-3 = "{ $crisis } is over, and nothing of yours came out of it. People here paid for that."
 exchange-debate-prompt-top_worry-1 = "Let me ask what this room came to ask. On { $worry }: what have you done, and what will you do?"
 exchange-debate-prompt-top_worry-2 = "Every hand I can see is up about { $worry }. What is your answer?"
 exchange-debate-prompt-top_worry-3 = "One question keeps coming from the floor, and it is { $worry }. What do you say?"
 
 ## The player's lines. Two wordings each.
-exchange-debate-say-record-1 = "Look at { $law }. It is in force, it is mine, and it is doing its work."
-exchange-debate-say-record-2 = "I will answer with what is on the books. { $law } is law because I carried it."
+exchange-debate-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, and I would again. Ask the people it was for."
+        [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
+        [kept] "I said I would: { $promise }. I did it. You can check."
+        [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+       [works] "{ $law } is open. I opened it. Go and see it working."
+       *[law] "Look at { $law }. It is in force, it is mine, and it is doing its work."
+    }
+exchange-debate-say-record-2 = { $record ->
+        [vote_for] "Look at how I voted on { $law }. I was for it, on the record, when it counted."
+        [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
+        [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
+        [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+       [works] "Walk past { $law } on your way home. That is my record."
+       *[law] "I will answer with what is on the books. { $law } is law because I carried it."
+    }
 exchange-debate-say-heard-1 = "I have stood on doorsteps in { $group }. What I heard there was { $worry }, every time."
 exchange-debate-say-heard-2 = "{ $group } told me what keeps it awake: { $worry }. I listened, and I am here."
 exchange-debate-say-turn-1 = "Since records are the subject: { $other }, shall we read yours?"
@@ -143,7 +169,14 @@ exchange-debate-say-pass-1 = "I have said what I have to say on that. Next quest
 exchange-debate-say-pass-2 = "We could go round on that all night. Let us move on."
 
 ## The rival's answers, where they hold one.
-exchange-debate-reply-record = "And who paid for it? Ask the people { $law } left worse off."
+exchange-debate-reply-record = { $record ->
+        [vote_for] "A vote is easy. Ask the people { $law } left worse off."
+        [vote_against] "Voting no is easy. What did you put in its place?"
+        [kept] "One promise kept. Shall we count the others?"
+        [crisis] "A law after the fact. People paid before it came."
+       [works] "Opened, and paid for by whom?"
+       *[law] "And who paid for it? Ask the people { $law } left worse off."
+    }
 exchange-debate-reply-promise = "Another promise. This hall has heard your promises before."
 exchange-debate-reply-turn = "You would know. Your own record has the same hole in it."
 exchange-debate-reply-act = "You have had years in that chair. Now there is a draft?"
@@ -201,6 +234,7 @@ exchange-cost-slot-short = Second slot
 exchange-cost-second-short = Spends their name
 exchange-cost-public-short = Goes public
 exchange-risk-secondhand-short = Second-hand
+exchange-risk-slip-short = { $pct }% slip
 
 ## The meeting after the water (arc.flood, the meeting): the floor, in the
 ## organiser's voice. Arguments beside the shared set: `$organiser`, `$hall`,
@@ -223,8 +257,22 @@ exchange-flood-prompt-failed_law-3 = "{ $law } was meant to be the answer. We ar
 exchange-flood-prompt-top_worry-1 = "Since the water, people here have one thing on their minds, and it is { $worry }. What will you do?"
 exchange-flood-prompt-top_worry-2 = "There are hands up all over on { $worry }. What is your answer?"
 exchange-flood-prompt-top_worry-3 = "The question from the floor is { $worry }. What do you say to { $hood }?"
-exchange-flood-say-record-1 = "{ $law } is in force, and I carried it. It is doing its work here."
-exchange-flood-say-record-2 = "I will answer with what is on the books: { $law }."
+exchange-flood-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, and I would again. Ask the people it was for."
+        [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
+        [kept] "I said I would: { $promise }. I did it. You can check."
+        [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+       [works] "{ $law } is open, and it is mine. It was built for nights like that one."
+       *[law] "{ $law } is in force, and I carried it. It is doing its work here."
+    }
+exchange-flood-say-record-2 = { $record ->
+        [vote_for] "Look at how I voted on { $law }. I was for it, on the record, when it counted."
+        [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
+        [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
+        [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+       [works] "Go and look at { $law }. I opened it, and it is working."
+       *[law] "I will answer with what is on the books: { $law }."
+    }
 exchange-flood-say-heard-1 = "I have stood on doorsteps in { $group }. What I heard was { $worry }, every time."
 exchange-flood-say-heard-2 = "{ $group } told me what keeps it up at night: { $worry }. I listened."
 exchange-flood-say-act-1 = "I will table { $law } myself. The draft goes in this week."
@@ -267,8 +315,22 @@ exchange-plant-prompt-failed_law-3 = "{ $law } was meant to be the answer. The n
 exchange-plant-prompt-top_worry-1 = "The members want to know one thing, and it is { $worry }. What will you do about it?"
 exchange-plant-prompt-top_worry-2 = "Every hand here is up about { $worry }. What is your answer?"
 exchange-plant-prompt-top_worry-3 = "The question from the floor is { $worry }. What do you say to people who may be out of work soon?"
-exchange-plant-say-record-1 = "{ $law } is in force, and I carried it. It is there for people in this hall."
-exchange-plant-say-record-2 = "I will answer with what is on the books: { $law }."
+exchange-plant-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, and I would again. Ask the people it was for."
+        [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
+        [kept] "I said I would: { $promise }. I did it. You can check."
+        [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+       [works] "{ $law } is open, and I opened it. That is work this town can see."
+       *[law] "{ $law } is in force, and I carried it. It is there for people in this hall."
+    }
+exchange-plant-say-record-2 = { $record ->
+        [vote_for] "Look at how I voted on { $law }. I was for it, on the record, when it counted."
+        [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
+        [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
+        [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+       [works] "I did not just talk about jobs. { $law } is open."
+       *[law] "I will answer with what is on the books: { $law }."
+    }
 exchange-plant-say-heard-1 = "I have stood on doorsteps in { $group }. What I heard was { $worry }, every time."
 exchange-plant-say-heard-2 = "{ $group } told me what keeps it up at night: { $worry }. I listened."
 exchange-plant-say-act-1 = "I will table { $law } myself. The draft goes in this week."
@@ -311,8 +373,22 @@ exchange-zoning-prompt-failed_law-3 = "{ $law } was going to fix it. Now a build
 exchange-zoning-prompt-top_worry-1 = "Before we talk about floors, the room wants an answer on { $worry }. What is yours?"
 exchange-zoning-prompt-top_worry-2 = "Every other hand in here is up about { $worry }. What do you say to them?"
 exchange-zoning-prompt-top_worry-3 = "The last question from the floor is { $worry }. What do you say to { $hood }?"
-exchange-zoning-say-record-1 = "{ $law } is in force, and I carried it. It is already doing its work here."
-exchange-zoning-say-record-2 = "I will answer with what is on the books: { $law }."
+exchange-zoning-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, and I would again. Ask the people it was for."
+        [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
+        [kept] "I said I would: { $promise }. I did it. You can check."
+        [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+       [works] "{ $law } is open, and I opened it. I build things here."
+       *[law] "{ $law } is in force, and I carried it. It is already doing its work here."
+    }
+exchange-zoning-say-record-2 = { $record ->
+        [vote_for] "Look at how I voted on { $law }. I was for it, on the record, when it counted."
+        [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
+        [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
+        [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+       [works] "Look at { $law }. It is open, it is mine, and it works."
+       *[law] "I will answer with what is on the books: { $law }."
+    }
 exchange-zoning-say-heard-1 = "I walked { $group } with some of you. What I heard was { $worry }, from both sides of the road."
 exchange-zoning-say-heard-2 = "{ $group } told me what keeps it up at night: { $worry }. I have not forgotten it."
 exchange-zoning-say-act-1 = "I will table { $law } myself, and every word of it will be argued in public."
@@ -338,3 +414,249 @@ exchange-zoning-headline-won = Packed meeting at { $hall } hears a way through o
 exchange-zoning-headline-split = { $hood } divided as meeting at { $hall } argues over new homes
 exchange-zoning-headline-lost = Angry meeting at { $hall }: { $hood } says no to the plans
 exchange-zoning-headline-absent = Empty chair at { $hall } as { $hood } argues over the plans
+
+## The press interview (arc.verb_interview; EXCHANGE_SCENES §17): two people
+## across a desk, the paper's readers as the room. Arguments beside the
+## shared set: `$reporter`, `$paper`; `$matter` is `bill` when the player came
+## about a bill (`$law`), else the worry the paper cares about (`$worry`).
+exchange-interview-title = An interview with { $reporter } of { $paper }
+exchange-interview-offer = { $reporter } has time for you at { $paper }.
+exchange-interview-open = You sit down across the desk from { $reporter }. A recorder is on the desk between you, and it is running.
+exchange-interview-left = You got up and left { $reporter } with the recorder still running.
+
+exchange-interview-prompt-the_matter-1 = { $matter ->
+        [bill] "You came to talk about { $law }. Tell our readers what it does, and who pays for it."
+       *[worry] "Our readers write to us about { $worry } more than anything else. What are you doing about it?"
+    }
+exchange-interview-prompt-the_matter-2 = { $matter ->
+        [bill] "{ $law }. Why this, and why now?"
+       *[worry] "Let us start with { $worry }. People say nobody in charge is listening. Are you?"
+    }
+exchange-interview-prompt-the_matter-3 = { $matter ->
+        [bill] "Sell me { $law } in a sentence. Our readers are busy people."
+       *[worry] "The letters page is full of { $worry }. What do I tell those readers?"
+    }
+exchange-interview-prompt-scandal-1 = "Before we go on: { $fact }. Our readers want to know if it is true."
+exchange-interview-prompt-scandal-2 = "I have to ask about { $fact }. Everyone else is."
+exchange-interview-prompt-scandal-3 = "There is a story going around about { $fact }. Do you want to answer it here?"
+exchange-interview-prompt-broken_promise-1 = "You said, and I quote: '{ $promise }.' What happened?"
+exchange-interview-prompt-broken_promise-2 = "We ran your promise, '{ $promise }', on page one. Should we run a correction?"
+exchange-interview-prompt-broken_promise-3 = "'{ $promise }.' Our readers remember it. Do you?"
+exchange-interview-prompt-vote_against_lean-1 = "You voted on { $law }, and { $group } did not like how. Why should they trust you now?"
+exchange-interview-prompt-vote_against_lean-2 = "{ $group } wanted the other vote on { $law }. Did you forget them?"
+exchange-interview-prompt-vote_against_lean-3 = "Your vote on { $law }: was it for { $group }, or against them?"
+exchange-interview-prompt-failed_law-1 = "{ $law } had your name on it. What became of it?"
+exchange-interview-prompt-failed_law-2 = "Our readers would like to know why { $law } went nowhere."
+exchange-interview-prompt-failed_law-3 = "{ $law } was supposed to be your big idea. What went wrong?"
+exchange-interview-prompt-crisis_record-1 = "When { $crisis } hit, what did you actually pass? I looked, and I found nothing."
+exchange-interview-prompt-crisis_record-2 = "{ $crisis } is over. Is there one law of yours to show for it?"
+exchange-interview-prompt-crisis_record-3 = "Our readers lived through { $crisis }. Where were you?"
+exchange-interview-prompt-thin_record-1 = "Name one thing you have done in office. Take your time."
+exchange-interview-prompt-thin_record-2 = "I went through our files on you. They are thin. Why is that?"
+exchange-interview-prompt-thin_record-3 = "What would you put on your record so far, if we printed it in full?"
+exchange-interview-prompt-top_worry-1 = "Our readers' biggest worry is { $worry }. What do you say to them?"
+exchange-interview-prompt-top_worry-2 = "Let me ask about { $worry }. It is what people stop us in the street about."
+exchange-interview-prompt-top_worry-3 = "On { $worry }: what is your plan, in plain words?"
+
+exchange-interview-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }. It is in the minutes, and I would do it again."
+        [vote_against] "I voted against { $law }. It is in the minutes, and I would do it again."
+        [kept] "I said I would: { $promise }. It is done. Your readers can check."
+        [crisis] "When { $crisis } hit, I put a law on the books. It is still doing its work."
+       [works] "{ $law } is open. I opened it. Send a photographer."
+       *[law] "Print this: { $law } is in force, it is mine, and it is working."
+    }
+exchange-interview-say-record-2 = { $record ->
+        [vote_for] "Look up my vote on { $law }. I was for it when it counted."
+        [vote_against] "Look up my vote on { $law }. I was against it when it counted."
+        [kept] "{ $promise }: I promised it and I delivered. Write that down."
+        [crisis] "{ $crisis } is behind us, and the law I passed for it is not going anywhere."
+       [works] "Your readers can go and see { $law }. It is open, and it is mine."
+       *[law] "You want results? { $law }. Go and see it for yourself."
+    }
+exchange-interview-say-heard-1 = "I have been to { $group }. They told me about { $worry }, and I wrote it down."
+exchange-interview-say-heard-2 = "{ $group } talks to me about { $worry }. I am here because of them."
+exchange-interview-say-act-1 = "I will put { $law } forward myself. You can print that."
+exchange-interview-say-act-2 = "Here is my answer: { $law }. The draft goes in this week."
+exchange-interview-say-own-1 = "You are right, and I got that wrong. I will not make excuses."
+exchange-interview-say-own-2 = "That one is on me. I am sorry, and I mean it."
+exchange-interview-say-deny-1 = "That is not true, and I will say so on the record."
+exchange-interview-say-deny-2 = "Whoever told you that is wrong. Print my denial."
+exchange-interview-say-pass-1 = "I will not comment on that. Next question."
+exchange-interview-say-pass-2 = "No comment. Let us move on."
+
+exchange-interview-reply-record = { $record ->
+        [vote_for] "A vote is not the same as a result. What changed?"
+        [vote_against] "Voting no is easy. What did you offer instead?"
+        [kept] "One kept promise. Our readers will remember the others too."
+        [crisis] "A law that came late. People paid in the meantime."
+       [works] "Opened, yes. Our readers will want to know what it cost."
+       *[law] "On paper, maybe. Our readers have not felt it yet."
+    }
+exchange-interview-reply-act = "A draft is not a law. We will follow it, and we will see."
+
+exchange-interview-result-won = The interview with { $reporter } went well. { $paper } will run it the way you said it.
+exchange-interview-result-split = The interview with { $reporter } was mixed. { $paper } will print the good parts and the rest.
+exchange-interview-result-lost = The interview with { $reporter } went badly. { $paper } has the quote it wanted.
+exchange-interview-result-absent = The interview with { $reporter } never happened. { $paper } will say you were asked.
+exchange-interview-headline-won = { $paper } interview: a confident answer on the record
+exchange-interview-headline-split = { $paper } interview: some answers, some questions left
+exchange-interview-headline-lost = { $paper } interview: no good answer on the record
+exchange-interview-headline-absent = No answers: interview with { $paper } did not take place
+
+## The town hall meeting (arc.verb_town_hall): the neighborhood's residents in
+## the room, and one true question from the floor. Arguments beside the shared
+## set: `$hood`, `$room`; `$floor` (optional: `$floor_cast`).
+exchange-townhall-title = The public meeting at { $room }
+exchange-townhall-offer = People from { $hood } are coming to { $room } to hear you.
+exchange-townhall-open = { $floor_cast ->
+        [yes] You stand up at the front of { $room }. The chairs are full of people from { $hood }, and { $floor } already has a hand up.
+       *[no] You stand up at the front of { $room }. The chairs are full of people from { $hood }, and the first hand is already up.
+    }
+exchange-townhall-left = You left { $room } with the question still hanging.
+
+exchange-townhall-prompt-broken_promise-1 = "You promised us '{ $promise }'. We are still waiting. Why?"
+exchange-townhall-prompt-broken_promise-2 = "I have your leaflet here. It says '{ $promise }'. What happened?"
+exchange-townhall-prompt-broken_promise-3 = "'{ $promise }.' Those were your words. Did you mean them?"
+exchange-townhall-prompt-vote_against_lean-1 = "You voted on { $law }. People like me in { $group } wanted the other way. Why?"
+exchange-townhall-prompt-vote_against_lean-2 = "{ $group } is in this room. Tell us why you voted the way you did on { $law }."
+exchange-townhall-prompt-vote_against_lean-3 = "On { $law }, whose side were you on? Not ours."
+exchange-townhall-prompt-failed_law-1 = "{ $law } was yours. It did nothing for this neighborhood. Why?"
+exchange-townhall-prompt-failed_law-2 = "You came here last time talking about { $law }. Where is it?"
+exchange-townhall-prompt-failed_law-3 = "What did { $law } ever do for us?"
+exchange-townhall-prompt-crisis_record-1 = "When { $crisis } hit us, where were you? What did you pass?"
+exchange-townhall-prompt-crisis_record-2 = "We got through { $crisis } on our own. What did you do?"
+exchange-townhall-prompt-crisis_record-3 = "{ $crisis } is over for you. It is not over for us. What will you do?"
+exchange-townhall-prompt-the_matter-1 = { $matter ->
+        [bill] "This meeting is about { $law }. What will it do for us, honestly?"
+       *[worry] "Here in { $hood } we are worried about { $worry }. What are you going to do?"
+    }
+exchange-townhall-prompt-the_matter-2 = { $matter ->
+        [bill] "We read about { $law }. Who pays for it, and who gains?"
+       *[worry] "It is { $worry }, every single day. When does it get better?"
+    }
+exchange-townhall-prompt-the_matter-3 = { $matter ->
+        [bill] "{ $law }: should we be for it or against it? Tell us straight."
+       *[worry] "Everyone in this room could tell you about { $worry }. What is your answer?"
+    }
+
+exchange-townhall-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, for people like you. I would vote that way again."
+        [vote_against] "I voted against { $law }, because it would have hurt this neighborhood."
+        [kept] "I promised you { $promise }, and I kept that promise. You can see it."
+        [crisis] "When { $crisis } hit, I passed a law for it. It is still in force."
+       [works] "{ $law } is open, a few streets from here. I opened it."
+       *[law] "{ $law } is mine, and it is working. Ask your neighbors."
+    }
+exchange-townhall-say-record-2 = { $record ->
+        [vote_for] "Check the minutes. I was for { $law } when it counted."
+        [vote_against] "Check the minutes. I was against { $law } when it counted."
+        [kept] "{ $promise }: I said it, and I did it."
+        [crisis] "{ $crisis } got an answer from me, and it is on the books."
+       [works] "You can see { $law } from your windows. I opened it."
+       *[law] "Look at { $law }. That is my answer, and it is already working."
+    }
+exchange-townhall-say-heard-1 = "I have knocked on doors in { $group }. { $worry } is what I heard, and I came back."
+exchange-townhall-say-heard-2 = "You are not the first to tell me about { $worry }. { $group } told me too, and I listened."
+exchange-townhall-say-act-1 = "I will put { $law } forward this week. You will see my name on it."
+exchange-townhall-say-act-2 = "Here is what I will do: { $law }. Hold me to it."
+exchange-townhall-say-own-1 = "You are right. I got that wrong, and I am sorry."
+exchange-townhall-say-own-2 = "I will not pretend. That one is on me."
+exchange-townhall-say-pass-1 = "I hear you. Let me come back to that another time."
+exchange-townhall-say-pass-2 = "That is a fair question. I do not have an answer tonight."
+
+exchange-townhall-reply-record = { $record ->
+        [vote_for] "A vote in a meeting room. Nothing changed on my street."
+        [vote_against] "So you voted no. What did you vote yes to?"
+        [kept] "That one, maybe. What about the rest?"
+        [crisis] "It came after we had already paid for it."
+       [works] "We walk past it. It has not changed our street."
+       *[law] "Maybe on paper. Not on my street."
+    }
+exchange-townhall-reply-act = "We have heard 'this week' before."
+
+exchange-townhall-result-won = The meeting at { $room } went your way. People from { $hood } left talking about your answer.
+exchange-townhall-result-split = The meeting at { $room } was mixed. Some people nodded, and some did not.
+exchange-townhall-result-lost = The meeting at { $room } went badly. People left { $room } angrier than they came.
+exchange-townhall-result-absent = The meeting at { $room } went ahead without you.
+exchange-townhall-headline-won = Public meeting at { $room }: { $hood } hears a straight answer
+exchange-townhall-headline-split = Public meeting at { $room }: { $hood } still divided
+exchange-townhall-headline-lost = Public meeting at { $room }: { $hood } is not convinced
+exchange-townhall-headline-absent = Public meeting at { $room } goes on without its speaker
+
+## A campaign speech on a neighborhood's streets (arc.verb_speech). Arguments
+## beside the shared set: `$hood`; `$rival` (optional: `$rival_cast`), whose
+## people heckle from the back.
+exchange-speech-title = A speech on the streets of { $hood }
+exchange-speech-offer = A crowd is gathering in { $hood } to hear you speak.
+exchange-speech-open = { $rival_cast ->
+        [yes] You climb up on a crate in { $hood }. A crowd gathers, and a few of { $rival }'s people are waiting at the back.
+       *[no] You climb up on a crate in { $hood }. A crowd gathers, and someone at the back already has a question.
+    }
+exchange-speech-left = You stepped down and walked off before the crowd was done with you.
+
+exchange-speech-prompt-broken_promise-1 = A voice from the back: "'{ $promise }!' You said that last time! What happened?"
+exchange-speech-prompt-broken_promise-2 = Someone holds up an old leaflet: "'{ $promise }.' Remember this?"
+exchange-speech-prompt-broken_promise-3 = A heckler: "Promises! Like '{ $promise }'? We are still waiting!"
+exchange-speech-prompt-vote_against_lean-1 = A voice from the back: "You voted the wrong way on { $law }! Ask { $group }!"
+exchange-speech-prompt-vote_against_lean-2 = Someone shouts: "{ $group } remembers your vote on { $law }!"
+exchange-speech-prompt-vote_against_lean-3 = A heckler: "What about { $law }? You let { $group } down!"
+exchange-speech-prompt-failed_law-1 = A voice from the back: "What happened to { $law }? Nothing!"
+exchange-speech-prompt-failed_law-2 = Someone shouts: "{ $law } was a flop, and you know it!"
+exchange-speech-prompt-failed_law-3 = A heckler: "Tell them about { $law }! Go on!"
+exchange-speech-prompt-crisis_record-1 = A voice from the back: "Where were you when { $crisis } hit?"
+exchange-speech-prompt-crisis_record-2 = Someone shouts: "{ $crisis }! What did you pass? Nothing!"
+exchange-speech-prompt-crisis_record-3 = A heckler: "We remember { $crisis }. Do you?"
+exchange-speech-prompt-thin_record-1 = A voice from the back: "What have you ever done?"
+exchange-speech-prompt-thin_record-2 = Someone shouts: "Name one thing! Just one!"
+exchange-speech-prompt-thin_record-3 = A heckler: "All talk! Where is your record?"
+exchange-speech-prompt-top_worry-1 = A woman near the front: "What about { $worry }? That is what we care about here."
+exchange-speech-prompt-top_worry-2 = A man by the curb: "Never mind all that. What will you do about { $worry }?"
+exchange-speech-prompt-top_worry-3 = Someone in the crowd: "{ $worry }! Talk about { $worry }!"
+
+exchange-speech-say-record-1 = { $record ->
+        [vote_for] "I voted for { $law }, and I would do it again for every one of you."
+        [vote_against] "I voted against { $law }, because it was wrong for { $hood }."
+        [kept] "I promised { $promise }, and I delivered. Go and look!"
+        [crisis] "When { $crisis } hit, I passed a law, and it is still working for you."
+       [works] "{ $law } is open, right here! I opened it!"
+       *[law] "{ $law } is my law, and it is working right here in { $hood }."
+    }
+exchange-speech-say-record-2 = { $record ->
+        [vote_for] "Check my vote on { $law }. I stood with you."
+        [vote_against] "Check my vote on { $law }. I stood up against it, for you."
+        [kept] "{ $promise }: promised, and done!"
+        [crisis] "{ $crisis } got an answer, and the answer was mine."
+       [works] "Go and see { $law }! It is open, and it is mine!"
+       *[law] "You want a record? { $law }. That is my record."
+    }
+exchange-speech-say-heard-1 = "I have been to { $group }. I know about { $worry }, because you told me."
+exchange-speech-say-heard-2 = "{ $worry }: I heard it on every doorstep in { $group }, and I have not forgotten it."
+exchange-speech-say-turn-1 = "You want to talk about records? Let us talk about { $other }'s."
+exchange-speech-say-turn-2 = "Ask { $other } the same question. See what they say."
+exchange-speech-say-promise-1 = "Here is my promise, in front of all of you: { $promise }."
+exchange-speech-say-promise-2 = "Hold me to this: { $promise }. Every one of you is a witness."
+exchange-speech-say-own-1 = "You are right, and I got that one wrong. I will do better."
+exchange-speech-say-own-2 = "I will not hide from it. That was my mistake."
+exchange-speech-say-pass-1 = "I hear you! Now let me tell you what I came to say."
+exchange-speech-say-pass-2 = "There is plenty of time for that. Let me go on."
+
+exchange-speech-reply-record = { $record ->
+        [vote_for] "One vote! What about the rest?"
+        [vote_against] "Voting no is easy!"
+        [kept] "One! You kept one!"
+        [crisis] "Too late, and too little!"
+       [works] "We have seen it! What else?"
+       *[law] "We have not seen it!"
+    }
+exchange-speech-reply-turn = "Do not change the subject!"
+exchange-speech-reply-promise = "We have heard promises before!"
+
+exchange-speech-result-won = The speech in { $hood } went well. The crowd cheered at the end.
+exchange-speech-result-split = The speech in { $hood } was mixed. Some people clapped, and some walked away.
+exchange-speech-result-lost = The speech in { $hood } went badly. The hecklers had the last word.
+exchange-speech-result-absent = The crowd in { $hood } waited for a speech that never came.
+exchange-speech-headline-won = Crowd in { $hood } cheers the candidate
+exchange-speech-headline-split = Mixed reception for the candidate in { $hood }
+exchange-speech-headline-lost = Hecklers drown out the candidate in { $hood }
+exchange-speech-headline-absent = Candidate does not show for the crowd in { $hood }

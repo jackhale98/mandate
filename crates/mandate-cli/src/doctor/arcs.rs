@@ -349,10 +349,13 @@ pub(super) fn static_checks(b: &ContentBundle, out: &mut Out) {
                 }
             }
         }
-        if !def
-            .stages
-            .iter()
-            .any(|s| s.exit.is_some() && reached.contains(s.id.as_str()))
+        // A verb's scene (EXCHANGE_SCENES §17) is never raised and ends with
+        // its one exchange, played or forfeited: it has no exit to reach.
+        if def.verb.is_none()
+            && !def
+                .stages
+                .iter()
+                .any(|s| s.exit.is_some() && reached.contains(s.id.as_str()))
         {
             out.add(
                 Sev::Warn,

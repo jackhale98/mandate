@@ -865,13 +865,22 @@ export const useGame = create<GameState>((set, get) => {
         // so an app update can never re-roll an outcome the player already saw.
         await persist();
         const r = applied.result;
+        // A verb whose result is a scene (EXCHANGE_SCENES §17: the interview, the town hall, a speech) names its run
+        // and beat: the scene opens, and says what happened itself (no toast over it).
+        const opened = r && r.outcome_key.endsWith("-open") && r.args.run !== undefined && r.args.beat !== undefined ? { arc: Number(r.args.run), beat: r.args.beat } : null;
         // Walking somewhere is not news; a decision's aftermath is on its sheet.
-        const toast = r && r.outcome_key !== "outcome-moved" && cmd.type !== "answer_decision" && cmd.type !== "talk" ? { key: r.outcome_key, args: r.args } : null;
+        const toast = r && !opened && r.outcome_key !== "outcome-moved" && cmd.type !== "answer_decision" && cmd.type !== "talk" ? { key: r.outcome_key, args: r.args } : null;
         if (opts?.deferToast) {
           heldToast = toast;
           set({ overview: applied.overview, toast: null });
         } else set({ overview: applied.overview, toast });
         await get().refreshDesk();
+        if (opened) {
+          // The conversation it came from gives way to the scene.
+          set({ talk: null, talkTo: null, exchange: null, talkLate: false, talkAsked: null });
+          await useScene.getState().openScene(opened.arc, opened.beat);
+          return null;
+        }
         return applied.result?.created ?? null;
       } catch (e) {
         set({ error: errText(e) });

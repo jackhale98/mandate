@@ -184,7 +184,7 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
             .map((a) => (
               <section key={a} className="card" data-testid={`hotspot-action-${a}`}>
                 <h2>{tr.t(actionKey(a))}</h2>
-                <ActionForm action={a as FormAction} hood={a === "canvass" || a === "town_hall" ? view.location.neighborhood : null} />
+                <ActionForm action={a as FormAction} hood={a === "canvass" || a === "town_hall" || a === "speech" ? view.location.neighborhood : null} />
               </section>
             ))}
           {!whip && actions.some((a) => TALKED.has(a)) && (

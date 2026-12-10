@@ -466,8 +466,13 @@ fn prompt_args(
             .unwrap_or_default()
     };
     match &a.subject.what {
-        What::Law { policy } | What::Bill { policy } => {
+        What::Law { policy } => {
             out.push(("law_key".into(), law_key(*policy)));
+        }
+        // The matter a scene is about: a bill, else a worry (`$matter`).
+        What::Bill { policy } => {
+            out.push(("law_key".into(), law_key(*policy)));
+            out.push(("matter".into(), "bill".into()));
         }
         What::Promise { ask } => {
             let key = state
@@ -492,6 +497,9 @@ fn prompt_args(
                 out.push(("fact_key".into(), format!("fact-{}", h.kind)));
             }
         }
+        What::Crisis { arc } => {
+            out.push(("crisis_key".into(), crisis_key(state, content, *arc)));
+        }
         _ => {}
     }
     if let Some(c) = &a.subject.concern
@@ -509,6 +517,7 @@ fn prompt_args(
                 .arcs
                 .runs
                 .iter()
+                .chain(&state.arcs.scenes)
                 .filter_map(|r| r.exchange.as_ref())
                 .flat_map(|x| x.groups.iter())
                 .find(|x| &x.group.key() == g)
@@ -521,6 +530,18 @@ fn prompt_args(
         format!("{}", (f64::from(a.size) * 100.0).round() as i64),
     ));
     out
+}
+
+/// The title of an ended arc, as a Fluent key.
+pub(crate) fn crisis_key(state: &State, content: &ContentBundle, arc: u32) -> String {
+    state
+        .arcs
+        .past
+        .iter()
+        .find(|p| p.id.0 == arc)
+        .and_then(|p| content.arc(&p.template))
+        .map(|d| d.title_key.clone())
+        .unwrap_or_default()
 }
 
 /// A stand-in's reading of the staging, for the arc sheet: whether this

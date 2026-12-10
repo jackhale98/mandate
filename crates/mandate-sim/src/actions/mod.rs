@@ -27,6 +27,7 @@ mod misconduct;
 mod movement;
 mod powers;
 mod publicity;
+mod scenes;
 pub mod verbs;
 
 use act::*;
@@ -235,6 +236,14 @@ pub enum PlayerCommand {
         beat: String,
         act: crate::arcs::exchange::ExchangeAct,
     },
+    /// Do a verb whose result is a scene (EXCHANGE_SCENES §17): the press
+    /// interview, the town hall meeting, a campaign speech. Done where the
+    /// verb is done, for its time and health; the result's `created` is the
+    /// scene's run and its `beat` argument the beat, played on with
+    /// `Exchange` (`Say`, `Leave`).
+    Scene {
+        verb: crate::arcs::exchange::verbs::SceneVerb,
+    },
 }
 mandate_core::internally_tagged!(PlayerCommand, "type");
 
@@ -341,6 +350,9 @@ fn apply_command(
         | PlayerCommand::RespondAsk { .. }
         | PlayerCommand::Promise { .. }
         | PlayerCommand::Exchange { .. } => {}
+        PlayerCommand::Scene { verb } => {
+            res = scenes::scene(state, content, &pl, m, verb)?;
+        }
         PlayerCommand::Talk {
             to,
             topic,

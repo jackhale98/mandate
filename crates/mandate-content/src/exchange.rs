@@ -44,6 +44,9 @@ pub enum Layout {
     Members,
     /// Two short lists: what is asked and what is offered (a negotiation).
     Table,
+    /// Two people across a desk, the readers as a strip (a press
+    /// interview; portrait on a phone).
+    Interview,
 }
 
 /// Who is across from the player, who may chair, who may speak for them.
@@ -79,6 +82,10 @@ pub enum AudienceFrom {
     Members,
     /// One cast person.
     Person,
+    /// The areas one level down, weighed by an outlet's readers there (its
+    /// reach by class and age) and starting where its lean pulls them: the
+    /// outlet of the scene's `outlet` reading (an interview's paper).
+    Readers,
 }
 
 impl AudienceFrom {
@@ -90,6 +97,7 @@ impl AudienceFrom {
                 | AudienceFrom::Classes
                 | AudienceFrom::Communities
                 | AudienceFrom::Workers
+                | AudienceFrom::Readers
         )
     }
 
@@ -101,6 +109,7 @@ impl AudienceFrom {
             AudienceFrom::Workers => "workers",
             AudienceFrom::Members => "members",
             AudienceFrom::Person => "person",
+            AudienceFrom::Readers => "readers",
         }
     }
 }
@@ -187,10 +196,13 @@ pub enum SourceKind {
     EvidenceHeld,
     Fitness,
     TopWorry,
+    /// A crisis in a place the player held a post that ended with no law
+    /// of theirs among its answers (the record's other side, §17).
+    CrisisRecord,
 }
 
 impl SourceKind {
-    pub const ALL: [SourceKind; 20] = [
+    pub const ALL: [SourceKind; 21] = [
         SourceKind::BrokenPromise,
         SourceKind::VoteAgainstLean,
         SourceKind::FailedLaw,
@@ -211,6 +223,7 @@ impl SourceKind {
         SourceKind::EvidenceHeld,
         SourceKind::Fitness,
         SourceKind::TopWorry,
+        SourceKind::CrisisRecord,
     ];
 
     pub fn key(self) -> &'static str {
@@ -235,6 +248,7 @@ impl SourceKind {
             SourceKind::EvidenceHeld => "evidence_held",
             SourceKind::Fitness => "fitness",
             SourceKind::TopWorry => "top_worry",
+            SourceKind::CrisisRecord => "crisis_record",
         }
     }
 
@@ -257,6 +271,7 @@ impl SourceKind {
                 | SourceKind::HiddenFact
                 | SourceKind::TheFact
                 | SourceKind::Contradiction
+                | SourceKind::CrisisRecord
         )
     }
 
@@ -276,12 +291,15 @@ impl SourceKind {
         )
     }
 
-    /// The engine builds it (the debate's nine). A scene that lists
-    /// another is parsed and validated, and its arc is never raised.
+    /// The engine builds it (the debate's nine, the matter a verb's scene
+    /// is about, a crisis let pass). A scene that lists another is parsed
+    /// and validated, and its arc is never raised.
     pub fn built(self) -> bool {
         matches!(
             self,
-            SourceKind::BrokenPromise
+            SourceKind::TheMatter
+                | SourceKind::CrisisRecord
+                | SourceKind::BrokenPromise
                 | SourceKind::VoteAgainstLean
                 | SourceKind::FailedLaw
                 | SourceKind::ThinRecord
@@ -594,6 +612,11 @@ pub struct ArcExchangeDef {
     pub outcome: BTreeMap<Outcome, OptionOutcome>,
     /// The key prefix of its sentences (`exchange-debate`).
     pub text: String,
+    /// Any line but `pass` may slip (a press interview): its chance is the
+    /// line's own times one less the player's gaffe risk (the press's
+    /// rule), shown on the line; a slip lands as a line that did not stand.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub slip: bool,
     /// Constants this scene sets for itself: dotted paths into
     /// [`ExchangeParams`] (`"win": 0.1`, `"cover.own": 0.5`).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -696,6 +719,22 @@ pub struct SizeParams {
     pub gravity_ethics: f64,
     pub gravity_misconduct: f64,
     pub gravity_crime: f64,
+    /// A promise kept, as the player's record (`record`), fading as a
+    /// broken one does.
+    #[serde(default = "half")]
+    pub kept: f64,
+    /// A crisis let pass with no answer of the player's (`crisis_record`),
+    /// and one answered with a law of theirs (`record`).
+    #[serde(default = "half")]
+    pub crisis: f64,
+}
+
+fn half() -> f64 {
+    0.5
+}
+
+fn fifth() -> f64 {
+    0.2
 }
 
 /// The other side's deck (§4.2).
@@ -728,6 +767,14 @@ pub struct DeckParams {
     pub grudge_traits: Vec<ContentKey>,
     /// Weight added to the room's question: × warmth.
     pub warm_question: f64,
+    /// An outlet's interests: an attack on one of its worries weighs this
+    /// much more in its reporter's deck.
+    #[serde(default = "half")]
+    pub interest: f64,
+    /// Weight added to the personal sources by an outlet's hostility to
+    /// the player.
+    #[serde(default = "fifth")]
+    pub hostile_personal: f64,
 }
 
 /// A worry's reading in a law's ledger, and the amount that answers it in
@@ -873,6 +920,10 @@ pub struct ExchangeParams {
     /// A bill is about the worry whose attitudes it lines up with at least
     /// this much (else it is no worry: `fit.flat`).
     pub worry_match: f64,
+    /// How far an outlet's hostility to the player pulls its readers'
+    /// starting lean (`readers`).
+    #[serde(default = "fifth")]
+    pub readers_lean: f64,
     /// Overrides by tier (DEC-098): dotted paths, as a scene's `params`.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub tiers: BTreeMap<TierKey, BTreeMap<String, f64>>,
@@ -907,6 +958,8 @@ impl Default for ExchangeParams {
                 gravity_ethics: 0.4,
                 gravity_misconduct: 0.7,
                 gravity_crime: 1.0,
+                kept: 0.5,
+                crisis: 0.5,
             },
             public_share: 0.6,
             voted_share: 0.5,
@@ -974,6 +1027,8 @@ impl Default for ExchangeParams {
                 grudge_personal: 0.3,
                 grudge_traits: Vec::new(),
                 warm_question: 0.2,
+                interest: 0.5,
+                hostile_personal: 0.2,
             },
             member_fit: MemberFit {
                 base: 0.6,
@@ -1004,6 +1059,7 @@ impl Default for ExchangeParams {
             },
             worries: Vec::new(),
             worry_match: 0.3,
+            readers_lean: 0.2,
             tiers: BTreeMap::new(),
         }
     }

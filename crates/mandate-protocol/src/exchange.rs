@@ -62,6 +62,55 @@ pub enum SceneActDto {
 }
 mandate_core::internally_tagged!(SceneActDto, "type");
 
+/// A verb whose result is a scene (`CommandDto::Scene`; EXCHANGE_SCENES
+/// §17): its slot, health and place are the verb's, and the scene opens at
+/// once (the command's `created` is the run; its args name `run` and
+/// `beat`), to be played with `CommandDto::ArcExchange` as any other.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(remote = "Self")]
+#[serde(rename_all = "snake_case")]
+#[ts(tag = "type")]
+pub enum SceneVerbDto {
+    /// Sit down with the press where the player stands (a paper, or where
+    /// the press is met), about a bill or not; `with` a reporter.
+    Interview {
+        #[ts(optional)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        with: Option<u32>,
+        #[ts(optional)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        policy: Option<u32>,
+    },
+    /// A town hall meeting in a neighborhood, about a bill or not.
+    TownHall {
+        neighborhood: u32,
+        #[ts(optional)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        policy: Option<u32>,
+    },
+    /// A campaign speech on a neighborhood's streets.
+    Speech { neighborhood: u32 },
+}
+mandate_core::internally_tagged!(SceneVerbDto, "type");
+
+impl SceneVerbDto {
+    pub fn to_sim(self) -> exchange::verbs::SceneVerb {
+        use exchange::verbs::SceneVerb as V;
+        match self {
+            SceneVerbDto::Interview { with, policy } => V::Interview { with, policy },
+            SceneVerbDto::TownHall {
+                neighborhood,
+                policy,
+            } => V::TownHall {
+                neighborhood,
+                policy,
+            },
+            SceneVerbDto::Speech { neighborhood } => V::Speech { neighborhood },
+        }
+    }
+}
+
 impl SceneActDto {
     pub fn to_sim(self) -> exchange::ExchangeAct {
         match self {
@@ -278,7 +327,7 @@ pub struct ArcSceneView {
     pub beat: String,
     /// `ahead` | `open` | `under_way` | `done`.
     pub phase: String,
-    /// `crowd` | `members` | `table`.
+    /// `crowd` | `members` | `table` | `interview`.
     pub layout: String,
     /// Its title (`<text>-title`), the day it is on (`<text>-offer`) and
     /// turning up (`<text>-open`).
@@ -303,6 +352,11 @@ pub struct ArcSceneView {
     pub chair: Option<PersonRefView>,
     pub second: Option<PersonRefView>,
     pub groups: Vec<SceneGroupView>,
+    /// Who is in the room, for a crowd (BEING_THERE §2): the people whose
+    /// routines have them at the scene's place now, then the people who
+    /// live on the neighborhood's streets; at most [`ROOM_FACES`], never
+    /// the player or a side. Faces only: the audience is `groups`.
+    pub room: Vec<PersonRefView>,
     /// The round on the table (from 1; 0 before it begins).
     pub round: u8,
     pub rounds: u8,
@@ -315,6 +369,9 @@ pub struct ArcSceneView {
     pub played: Vec<SceneRoundView>,
     pub result: Option<SceneResultView>,
 }
+
+/// The most faces a crowd's room shows.
+pub const ROOM_FACES: usize = 8;
 
 // --- Units ---------------------------------------------------------------------------------
 
@@ -519,6 +576,48 @@ fn scene_args(engine: &Engine, run: &ArcRun, v: &SceneView) -> BTreeMap<String, 
         a.insert("chair".into(), n);
     }
     a
+}
+
+/// Who is in a crowd's room: the people there now by their routines,
+/// then the residents of the scene's neighborhood (a run cast with one),
+/// without the player and the sides.
+fn room(engine: &Engine, run: &ArcRun, v: &SceneView) -> Vec<PersonRefView> {
+    let st = engine.state();
+    let content = engine.content();
+    let me = mandate_sim::characters::player_character(st);
+    let skip = [me, v.other, v.second, v.chair];
+    let mut ids: Vec<mandate_sim::characters::CharacterId> = v
+        .place
+        .map(|l| mandate_sim::characters::ambient::stored_at(st, content, l))
+        .unwrap_or_default();
+    for a in &run.cast {
+        if let mandate_sim::arcs::ArcActor::Area {
+            area: mandate_sim::world::Area::Hood { id },
+        } = a.actor
+        {
+            let street = mandate_sim::places::Location::Street { neighborhood: id };
+            ids.extend(mandate_sim::characters::ambient::regulars_at(
+                &st.politics,
+                st,
+                street,
+            ));
+        }
+    }
+    let mut out: Vec<PersonRefView> = Vec::new();
+    let mut seen: Vec<mandate_sim::characters::CharacterId> = Vec::new();
+    for id in ids {
+        if out.len() >= ROOM_FACES {
+            break;
+        }
+        if skip.contains(&Some(id)) || seen.contains(&id) {
+            continue;
+        }
+        seen.push(id);
+        if let Some(r) = person_ref(engine, id) {
+            out.push(r);
+        }
+    }
+    out
 }
 
 /// The promises a scene's rounds made: asks accepted with a round's event
@@ -761,6 +860,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
             mandate_content::exchange::Layout::Crowd => "crowd",
             mandate_content::exchange::Layout::Members => "members",
             mandate_content::exchange::Layout::Table => "table",
+            mandate_content::exchange::Layout::Interview => "interview",
         }
         .into(),
         title: text("title"),
@@ -781,6 +881,10 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         other: v.other.and_then(|id| person_ref(engine, id)),
         chair: v.chair.and_then(|id| person_ref(engine, id)),
         second: v.second.and_then(|id| person_ref(engine, id)),
+        room: match v.layout {
+            mandate_content::exchange::Layout::Crowd => room(engine, run, &v),
+            _ => Vec::new(),
+        },
         groups,
         round: v.round,
         rounds: v.rounds,
@@ -806,7 +910,7 @@ pub fn scenes_waiting(engine: &Engine) -> Vec<(u32, String, Option<mandate_core:
                 Some((run.0, b.key(), exchange::last_day(r)))
             })
             .collect();
-    for r in &st.arcs.runs {
+    for r in st.arcs.runs.iter().chain(&st.arcs.scenes) {
         if let Some(x) = &r.exchange
             && !out.iter().any(|o| o.0 == r.id.0 && o.1 == x.beat.key())
         {

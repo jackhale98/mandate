@@ -112,7 +112,11 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// subject `bill_impact`, which an older build cannot read.
 /// v57: industries I4 (DEC-110 §7): a proposal's slot bound to an industry
 /// (`Bound::Industry`), which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 57;
+/// v59: interviews and speeches as exchange scenes (EXCHANGE_SCENES §17):
+/// the scenes a verb opened (`ArcsState::scenes`), a crisis as an
+/// exchange subject (`What::Crisis`) and the command `scene`, which an
+/// older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 59;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -492,6 +496,11 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // stages). The step names no version.
         (55, impact_claims),
         (56, industry_slots),
+        // Interviews and speeches (EXCHANGE_SCENES §17): the scenes a verb
+        // opened are new and optional; an older save has none. v58 is
+        // skipped (left to a parallel branch), so both steps carry nothing.
+        (57, verb_scenes),
+        (58, verb_scenes),
     ];
     let mut value = value;
     let mut v = from;
@@ -1463,6 +1472,12 @@ fn impact_claims(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 
 /// v56 → v57 (industries I4): an industry slot is new; nothing to carry.
 fn industry_slots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v57 → v59 (interviews and speeches): the scenes a verb opened are new;
+/// nothing to carry.
+fn verb_scenes(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

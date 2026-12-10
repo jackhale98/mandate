@@ -34,8 +34,8 @@
     },
     "rating": {
       "plays": 4,
-      "wins": 2,
-      "win_pm": 500,
+      "wins": 1,
+      "win_pm": 250,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,7 +47,7 @@
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -146
+          "margin_pm": -147
         },
         {
           "factor": "valence",
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.QD1FM.MGA",
-  "build": "0.1.0 · 8e6b618e"
+  "code": "M1.3.S0.-.B2GE.BR43.-.BNWKN.NN1",
+  "build": "0.1.0 · c97cb413"
 }

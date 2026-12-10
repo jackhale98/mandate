@@ -1,0 +1,100 @@
+// Scenes an everyday verb opens (EXCHANGE_SCENES §17; BEING_THERE §2): the
+// press interview, the town hall meeting, a campaign speech. Each is an arc
+// the director never raises (`verb`): doing the verb casts it where the
+// player stands and begins its one scene at once. The verb keeps its own
+// time, health and place (`action_costs`, the places that offer it); the
+// scene's `time` is what the screen shows of it.
+//
+// The roles are cast by the verb, not by these `cast` rules (which say what
+// kind each is): the reporter across the desk and their paper; the
+// neighborhood, the room and whoever speaks from its floor; the rival on the
+// campaign trail. The floor and the rival may be nobody: the room asks.
+//
+// Every number is a placeholder until the end-of-M6 tuning pass.
+{
+  "kind": "arcs",
+  "items": [
+    // The press interview: two people across a desk, the paper's readers
+    // as the audience. Round 1 is the matter the player came about (a
+    // bill, else the worry the paper cares most for among the town's
+    // strongest); round 2 is the reporter's own question, from the
+    // player's record, the running stories and the town's worries. Any
+    // line but `pass` may slip at the press's gaffe risk.
+    { "id": "arc.verb_interview", "title_key": "exchange-interview-title", "tiers": ["local"],
+      "verb": "press",
+      "raise": [],
+      "roles": [
+        { "id": "reporter", "cast": { "type": "occupation", "occupations": ["occupation.journalist", "occupation.editor"] } },
+        { "id": "paper", "cast": { "type": "place", "kinds": ["news_office", "town_hall"] } } ],
+      "stages": [
+        { "id": "scene", "key": "exchange-interview-title", "climax": true,
+          "beats": [
+            { "id": "held", "type": "exchange", "once": true,
+              "at": "paper",
+              "time": "slot",
+              "sides": { "other": "reporter" },
+              "layout": "interview",
+              "audience": [ { "from": "readers", "max": 5, "start": "approval" } ],
+              "rounds": 2,
+              "prompts": [
+                { "round": 1, "by": "other", "from": ["the_matter"] },
+                { "round": 2, "by": "other", "from": ["scandal", "broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] } ],
+              "moves": ["record", "heard", "act", "own", "deny", "pass"],
+              "slip": true,
+              // A slip lands as a line that did not stand: the prompt bites,
+              // and the line costs a little more.
+              "params": { "backfire.record": 0.08, "backfire.act": 0.08, "backfire.own": 0.05, "backfire.heard": 0.12 },
+              "text": "exchange-interview" } ] } ] },
+
+    // The town hall meeting: the neighborhood's residents by income, and
+    // one true question from the floor (the player's record where it
+    // touches them, else the bill the meeting is about, else the worry the
+    // room feels most).
+    { "id": "arc.verb_town_hall", "title_key": "exchange-townhall-title", "tiers": ["local"],
+      "verb": "town_hall",
+      "raise": [],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "room", "cast": { "type": "place", "kinds": ["community_centre"] } },
+        { "id": "floor", "cast": { "type": "occupation", "near": "hood", "occupations": ["occupation.organiser", "occupation.teacher", "occupation.shopkeeper"] }, "optional": true } ],
+      "stages": [
+        { "id": "scene", "key": "exchange-townhall-title", "climax": true,
+          "beats": [
+            { "id": "held", "type": "exchange", "once": true,
+              "at": "room",
+              "time": "slot",
+              "sides": { "other": "floor" },
+              "layout": "crowd",
+              "audience": [ { "from": "classes", "of": "hood", "start": "approval" } ],
+              "rounds": 1,
+              "prompts": [
+                { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "the_matter"] } ],
+              "moves": ["record", "heard", "act", "own", "pass"],
+              "text": "exchange-townhall" } ] } ] },
+
+    // A campaign speech on a neighborhood's streets: the residents by
+    // income, the rival's people heckling from the back (or the crowd's
+    // own question), then the room's worry.
+    { "id": "arc.verb_speech", "title_key": "exchange-speech-title", "tiers": ["local"],
+      "verb": "speech",
+      "raise": [ { "type": "campaigning", "is": true } ],
+      "roles": [
+        { "id": "hood", "cast": { "type": "area", "pick": "least_pleased" } },
+        { "id": "rival", "cast": { "type": "rival" }, "optional": true } ],
+      "stages": [
+        { "id": "scene", "key": "exchange-speech-title", "climax": true,
+          "beats": [
+            { "id": "held", "type": "exchange", "once": true,
+              "at": "hood",
+              "time": "slot",
+              "sides": { "other": "rival" },
+              "layout": "crowd",
+              "audience": [ { "from": "classes", "of": "hood", "start": "approval" } ],
+              "rounds": 2,
+              "prompts": [
+                { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] },
+                { "round": 2, "by": "other", "from": ["top_worry"] } ],
+              "moves": ["record", "heard", "turn", "promise", "own", "pass"],
+              "text": "exchange-speech" } ] } ] }
+  ]
+}

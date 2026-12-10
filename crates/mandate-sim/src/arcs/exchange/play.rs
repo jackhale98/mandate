@@ -138,17 +138,31 @@ fn begin(
     if !crate::arcs::beats::has_time(state, sc.def.time) {
         return Err(bad("not enough time left this turn"));
     }
+    let (xs, aired) =
+        start(state, content, &run, sc).ok_or_else(|| bad("nobody is there to hear it"))?;
+    crate::arcs::beats::spend(state, sc.def.time);
+    Ok(opened(state, content, id, sc, xs, aired))
+}
+
+/// A scene as it begins (§5.1): the audience bound, the other side's deck
+/// and answers built, round 1 drawn. `None` when nobody binds.
+pub(crate) fn start(
+    state: &State,
+    content: &ContentBundle,
+    run: &ArcRun,
+    sc: &Scene<'_>,
+) -> Option<(ArcExchangeState, Option<(Effect, Cause)>)> {
     let p = &sc.params;
-    let built = crate::condition::on_state(state, content, |v| {
-        let groups = audience::bind(v, &run, sc.def, p);
+    crate::condition::on_state(state, content, |v| {
+        let groups = audience::bind(v, run, sc.def, p);
         if groups.is_empty() {
             return None;
         }
-        let opp = attacks::opponent(v, p, &run, sc.def);
-        let deck = attacks::deck(v, &state.events, p, &run, sc.def, &groups, &opp);
+        let opp = attacks::opponent(v, p, run, sc.def);
+        let deck = attacks::deck(v, &state.events, p, run, sc.def, &groups, &opp);
         let (answers, answers_left) =
-            attacks::answers(v, &state.events, p, &run, sc.def, &groups, &opp);
-        let prompt = attacks::draw(v, p, &run, &sc.bref, sc.def, &groups, &deck, &[], &opp, 1);
+            attacks::answers(v, &state.events, p, run, sc.def, &groups, &opp);
+        let prompt = attacks::draw(v, p, run, &sc.bref, sc.def, &groups, &deck, &[], &opp, 1);
         let aired = airs(&prompt, &opp);
         Some((
             ArcExchangeState {
@@ -167,9 +181,19 @@ fn begin(
             },
             aired,
         ))
-    });
-    let (xs, aired) = built.ok_or_else(|| bad("nobody is there to hear it"))?;
-    crate::arcs::beats::spend(state, sc.def.time);
+    })
+}
+
+/// Put a begun scene on its run, let the other side air what it opens
+/// with, and say so (`<text>-open`).
+pub(crate) fn opened(
+    state: &mut State,
+    content: &ContentBundle,
+    id: ArcId,
+    sc: &Scene<'_>,
+    xs: ArcExchangeState,
+    aired: Option<(Effect, Cause)>,
+) -> ActionResult {
     if let Some(r) = state.arcs.run_mut(id) {
         r.exchange = Some(xs);
     }
@@ -180,10 +204,12 @@ fn begin(
         outcome_key: format!("{}-open", sc.def.text),
         ..Default::default()
     };
-    res.args.extend(text_args(state, content, &run));
+    if let Some(run) = state.arcs.run(id) {
+        res.args.extend(text_args(state, content, run));
+    }
     res.args.insert("run".into(), id.0.to_string());
     res.args.insert("beat".into(), sc.bref.key());
-    Ok(res)
+    res
 }
 
 /// The causes of a round: the player's act (or their letting it pass),

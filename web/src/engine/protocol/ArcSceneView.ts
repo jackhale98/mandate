@@ -24,7 +24,7 @@ beat: string,
  */
 phase: string, 
 /**
- * `crowd` | `members` | `table`.
+ * `crowd` | `members` | `table` | `interview`.
  */
 layout: string, 
 /**
@@ -53,6 +53,13 @@ available: boolean,
  * Why not, as a Fluent key, when it is open and cannot be begun.
  */
 blocked_key: string | null, last_day: DateView | null, days_left: number | null, other: PersonRefView | null, chair: PersonRefView | null, second: PersonRefView | null, groups: Array<SceneGroupView>, 
+/**
+ * Who is in the room, for a crowd (BEING_THERE §2): the people whose
+ * routines have them at the scene's place now, then the people who
+ * live on the neighborhood's streets; at most [`ROOM_FACES`], never
+ * the player or a side. Faces only: the audience is `groups`.
+ */
+room: Array<PersonRefView>, 
 /**
  * The round on the table (from 1; 0 before it begins).
  */

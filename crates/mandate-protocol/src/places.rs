@@ -797,7 +797,7 @@ pub fn verb_talks(engine: &Engine) -> Vec<VerbTalkView> {
                 person: crate::characters::person_ref_known(engine, &gate, who)?,
                 to: location_view(st, at),
                 here: at == here,
-                topic: verbs::choice_for(a, *late)?,
+                topic: verbs::listed_choice_for(a, *late)?,
             })
         })
         .collect()
@@ -1221,7 +1221,8 @@ fn offer_view(engine: &Engine, loc: Location, key: &str, late_night: bool) -> Of
     let with = verb
         .and_then(|v| mandate_sim::actions::verbs::partner_at(st, engine.content(), v, loc))
         .and_then(|c| crate::characters::person_ref_known(engine, &gate, c));
-    let topic = verb.and_then(|v| mandate_sim::actions::verbs::choice_for(&v.action(), late_night));
+    let topic =
+        verb.and_then(|v| mandate_sim::actions::verbs::listed_choice_for(&v.action(), late_night));
     OfferView {
         action: key.into(),
         late_night,

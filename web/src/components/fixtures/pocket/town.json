@@ -110,6 +110,7 @@
         {
           "actions": [
             "canvass",
+            "speech",
             "town_hall"
           ],
           "here": false,
@@ -416,6 +417,7 @@
         {
           "actions": [
             "canvass",
+            "speech",
             "town_hall"
           ],
           "here": false,
@@ -493,6 +495,7 @@
         {
           "actions": [
             "canvass",
+            "speech",
             "town_hall"
           ],
           "here": false,
@@ -623,6 +626,7 @@
         {
           "actions": [
             "canvass",
+            "speech",
             "town_hall"
           ],
           "here": false,
@@ -685,7 +689,8 @@
       "spots": [
         {
           "actions": [
-            "canvass"
+            "canvass",
+            "speech"
           ],
           "here": false,
           "late_night": [],
@@ -832,6 +837,7 @@
         {
           "actions": [
             "canvass",
+            "speech",
             "town_hall"
           ],
           "here": false,

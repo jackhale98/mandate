@@ -40,6 +40,10 @@
       "governing_line": 0.5,  // the government's approval under which its record is put
       "recency_days": 730,    // a broken promise fades to half in this long
       "gravity_ethics": 0.4, "gravity_misconduct": 0.7, "gravity_crime": 1.0,
+      // The record speaks (§17): a promise kept, fading as a broken one
+      // does; a crisis met with a law of the player's, or let pass.
+      "kept": 0.5,
+      "crisis": 0.5,
     },
     "public_share": 0.6,
     "voted_share": 0.5,
@@ -85,6 +89,10 @@
       "weak_evidence": 0.5, "integrity_bar": 0.6, "bold_bar": 0.6,
       "bold_personal": 0.3, "grudge_personal": 0.3, "grudge_traits": ["trait.grudge_holder"],
       "warm_question": 0.2,
+      // A reporter's paper (§17): its interests weigh more in the deck, and
+      // its hostility to the player reaches for the personal.
+      "interest": 0.5,
+      "hostile_personal": 0.2,
     },
     // How a member or a person cares (a hearing, a table). No value in the
     // design.
@@ -122,5 +130,8 @@
     // A bill is about the worry whose attitudes it lines up with at least
     // this much; under it, it is about no worry (`fit.flat`).
     "worry_match": 0.3,
+    // How far a paper's hostility to the player pulls where its readers
+    // start in an interview (`readers`).
+    "readers_lean": 0.2,
   },
 }
