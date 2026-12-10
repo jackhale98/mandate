@@ -35,13 +35,13 @@ describe("the night between turns", () => {
     expect(screen.queryByTestId("turn-passage-date")).toBeNull();
     // It answers, and an election night is due: it waits for the passage.
     act(() => useGame.setState({ passage: { phase: "night", from, fromWeekday: "", to, toWeekday: "", fortnight: [], days: 14, id: 1 }, afterPassage: { electionNight: true } }));
-    expect(screen.getByTestId("turn-passage-date").textContent).toBe("15 January 2020");
+    expect(screen.getByTestId("turn-passage-date").textContent).toBe("January 15, 2020");
     act(() => vi.advanceTimersByTime(0));
     expect(useGame.getState().passage?.phase).toBe("dawn");
     expect(useGame.getState().electionNight).toBe(false);
     // The page's live region tells it, a moment after it is put there.
     act(() => vi.advanceTimersByTime(100));
-    expect(screen.getByRole("status").textContent).toBe("2 weeks later. 15 January 2020.");
+    expect(screen.getByRole("status").textContent).toBe("2 weeks later. January 15, 2020.");
     act(() => vi.advanceTimersByTime(PASSAGE_MS.dawn - 100));
     expect(useGame.getState().passage).toBeNull();
     expect(useGame.getState().electionNight).toBe(true);
@@ -81,7 +81,7 @@ describe("the night between turns", () => {
     act(() => vi.advanceTimersByTime(PASSAGE_MS.dusk));
     const mark = screen.getByTestId("turn-passage-mark");
     expect(mark.textContent).toContain("Your mark");
-    expect(mark.textContent).toMatch(/homes? started in .+\. You brought it in: Affordable housing programme\./);
+    expect(mark.textContent).toMatch(/homes? started in .+\. You brought it in: Affordable housing program\./);
     expect(mark.textContent).not.toMatch(/\{|\}|\$|⟦/);
     // The night lasts longer while the mark is there.
     act(() => vi.advanceTimersByTime(PASSAGE_MS.night + PASSAGE_MARK_MS - 50));

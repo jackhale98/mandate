@@ -121,7 +121,7 @@ describe("ImpactLines", () => {
       "No clear change in rents.",
     ]);
     expect(screen.getByTestId("impact-cost")).toHaveTextContent(
-      "Costs 12.6M a year, 9.3% of the budget. More than the budget can carry: it and every other programme would be funded at 88%.",
+      "Costs 12.6M a year, 9.3% of the budget. More than the budget can carry: it and every other program would be funded at 88%.",
     );
     expect(screen.getByTestId("impact-groups")).toHaveTextContent(
       "People on low incomes gain. Older residents lose. Streets are dug up while it builds.",
@@ -160,7 +160,7 @@ describe("ImpactLines", () => {
       />,
     );
     expect(screen.getByTestId("impact-room")).toHaveTextContent(
-      "The rest waits for the next budget, which would fund every programme at 88%.",
+      "The rest waits for the next budget, which would fund every program at 88%.",
     );
     rerender(
       <ImpactLines
@@ -168,7 +168,7 @@ describe("ImpactLines", () => {
       />,
     );
     expect(screen.getByTestId("impact-room")).toHaveTextContent(
-      "This year's budget has no room left for it (12.6M a year). The rest comes from the next budget: services or the rates give way.",
+      "This year's budget has no room left for it (12.6M a year). The rest comes from the next budget: services are cut or the property tax goes up.",
     );
     rerender(
       <ImpactLines

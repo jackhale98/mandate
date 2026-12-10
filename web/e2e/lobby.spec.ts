@@ -25,7 +25,7 @@ const toChamberWithBill = async (page: Page) => {
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();
   const catalog = panel.getByTestId("catalog");
   await catalog
-    .getByRole("button", { name: /Neighbourhood parks|Parks/ })
+    .getByRole("button", { name: /Neighborhood parks|Parks/ })
     .first()
     .click();
   await catalog.getByRole("button", { name: "Create draft" }).click();

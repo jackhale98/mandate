@@ -47,7 +47,7 @@ ui-start-help = Begin starts at once, in the largest town.
 ## The draft of openings (DEC-101 §3): three real towns, each with something under way.
 ui-draft-start = Begin a career
 ui-draft-heading = Where to begin
-ui-draft-intro = Each town's paper leads on what is under way there. You hold a seat in the one you choose.
+ui-draft-intro = Each town's paper leads on what is underway there. You hold a seat in the one you choose.
 # The first turn's first day: the bar then shows the day played within it
 # (DEC-114), so this names the turn, not the day (playtest fixes 1).
 ui-draft-opens = Your first turn begins on { $date }.
@@ -64,7 +64,7 @@ ui-front-strip-offline = Works offline
 ui-front-edition = Late edition
 ui-front-price = Price: free
 ui-front-kicker = A political career roguelike
-ui-front-headline = Unknown councillor sets sights on the top job
+ui-front-headline = Unknown councilor sets sights on the top job
 ui-front-deck = A new country, its towns' front pages, and a seat in the one you choose.
 ui-setup = Set up your country
 ui-setup-help = Size, mode, storyteller, scenario and seed. The defaults are a good start.
@@ -75,7 +75,7 @@ ui-papers = Front pages
 ui-paper-dots = Choose a front page
 ui-paper-dot = Front page { $n } of { $count }: { $town }
 ui-paper-seat = Your seat: { $seat }
-ui-paper-photo = The centre of { $town }
+ui-paper-photo = The center of { $town }
 ui-paper-cast = In the story
 ui-paper-fallback = The { $town } Gazette
 ui-back = Back
@@ -117,7 +117,7 @@ month-9 = September
 month-10 = October
 month-11 = November
 month-12 = December
-ui-date = { $day } { $month } { $year }
+ui-date = { $month } { $day }, { $year }
 
 ## World (M1)
 ui-map = Map
@@ -127,7 +127,7 @@ ui-region = Region
 ui-climate = Climate
 ui-resources = Resources
 ui-hazards = Hazards
-ui-neighborhoods = Neighbourhoods
+ui-neighborhoods = Neighborhoods
 ui-places = Places
 ui-municipalities = Towns and cities
 ui-show-towns = Show towns
@@ -183,7 +183,7 @@ geo-wildfire = Wildfire
 geo-seismic = Earthquakes
 geo-storm = Storms
 
-hood-core = Centre
+hood-core = Center
 hood-inner = Inner district
 hood-waterfront = Waterfront
 hood-industrial = Industrial district
@@ -196,7 +196,7 @@ place-diner = Diner
 place-market = Market
 place-school = School
 place-clinic = Clinic
-place-community_centre = Community centre
+place-community_centre = Community center
 place-park = Park
 place-news_office = Newspaper
 place-party_office = Party office
@@ -215,7 +215,7 @@ place-parliament = Parliament
 place-executive_residence = Executive residence
 place-club = Club ground
 place-back_room = Back room
-place-works_yard = Old works yard
+place-works_yard = Old factory yard
 place-allotments = Community garden
 place-lookout = Lookout
 place-home = Home
@@ -228,7 +228,7 @@ progress-settlements = Founding towns…
 progress-territories = Drawing municipal borders…
 progress-regions = Forming regions…
 progress-transport = Building roads and railways…
-progress-neighborhoods = Settling neighbourhoods…
+progress-neighborhoods = Settling neighborhoods…
 progress-districts = Drawing electoral districts…
 progress-finishing = Finishing touches…
 progress-done = Ready.
@@ -239,7 +239,7 @@ ui-recession = Global recession
 ui-unemployment = Unemployment
 ui-inflation = Inflation
 ui-interest-rate = Interest rate
-ui-growth = Growth (annualised)
+ui-growth = Growth (annualized)
 ui-debt = National debt / output
 ui-output = Annual output
 ui-months-ago = { $n ->
@@ -285,7 +285,7 @@ event-plant-closure = { $sector } layoffs in { $town }: { $jobs } jobs lost.
 event-rate-rise = The central bank raises rates to { $rate }%.
 event-rate-cut = The central bank cuts rates to { $rate }%.
 event-disaster = { $hazard } strikes { $town } (severity { $severity }%).
-event-heat-forecast = Heat is forecast for { $town }: { $days } days from { $day } { $month }.
+event-heat-forecast = Heat is forecast for { $town }: { $days } days from { $month } { $day }.
 event-budget-surplus = The { $year } national budget closed in surplus. Debt is { $debt }% of output.
 event-budget-deficit = The { $year } national budget closed in deficit. Debt is { $debt }% of output.
 progress-history = Living through twenty years of history…
@@ -308,17 +308,17 @@ jurisdiction-nation = the nation
 ## Policies (M3)
 policy-transit = Transit frequency
 policy-transit-desc = Run buses and trams more often and on more routes.
-policy-affordable-housing = Affordable housing programme
+policy-affordable-housing = Affordable housing program
 policy-affordable-housing-desc = The town builds homes for people on modest incomes.
 policy-upzoning = Upzoning
 policy-upzoning-desc = Allow taller and denser buildings, so private builders can add homes.
 policy-small-business = Small business grants
-policy-small-business-desc = Subsidise wages at shops, cafés, and hotels.
+policy-small-business-desc = Subsidize wages at stores, cafés, and hotels.
 policy-tech-incubator = Tech incubator
-policy-tech-incubator-desc = Subsidise start-ups and knowledge jobs.
+policy-tech-incubator-desc = Subsidize start-ups and knowledge jobs.
 policy-police = Police staffing
 policy-police-desc = Pay for more officers on the street, a service the town funds every year.
-policy-flood = Flood defences
+policy-flood = Flood defenses
 policy-flood-desc = Build levees, barriers, and drainage.
 policy-wage-floor = Local wage floor
 policy-wage-floor-desc = Require employers to pay above the going rate for low-paid work.
@@ -346,18 +346,18 @@ unit-currency-per-year = per year
 secondary-transit-congestion = Better buses draw people in, and rents rise with them.
 secondary-transit-taxes = Ongoing cost competes with other services.
 secondary-housing-rents = Rents ease over time as supply grows.
-secondary-housing-neighbours = Some neighbours object to new estates nearby.
+secondary-housing-neighbours = Some neighbors object to new developments nearby.
 secondary-upzoning-character = Older streets change character.
 secondary-upzoning-construction = A building boom adds construction jobs.
 secondary-grants-deadweight = Some grants pay for jobs that would have existed anyway.
-secondary-incubator-rents = Subsidised start-ups hire people other employers wanted.
+secondary-incubator-rents = Subsidized start-ups hire people other employers wanted.
 secondary-police-liberties = Heavier policing worries civil-liberties groups.
 secondary-flood-landscape = Barriers alter the waterfront.
 secondary-wage-floor-jobs = Some low-paid jobs may disappear.
 secondary-parks-upkeep = Parks need upkeep every year.
 secondary-hardship-work = Critics say it may discourage taking low-paid work.
 policy-property-tax = Property tax change
-policy-property-tax-desc = Raise or cut the local property tax to fund programmes or ease bills.
+policy-property-tax-desc = Raise or cut the local property tax to fund programs or ease bills.
 param-tax-change = Change in rate
 unit-percent-points = percentage points
 secondary-property-tax-owners = Homeowners feel it first: homes are worth less, and builders start fewer.
@@ -365,7 +365,7 @@ secondary-property-tax-owners = Homeowners feel it first: homes are worth less, 
 ## Office (M3)
 ui-office = Office
 # A post's holder by its role word (`role-<member_key>`, `role-<office id>`).
-role-councillor = Councillor
+role-councillor = Councilor
 role-mayor = Mayor
 role-assembly_member = Assembly member
 role-governor = Governor
@@ -427,7 +427,7 @@ talk-concern-trust = who you can trust at the town hall
 talk-concern-development = all the building going on
 ui-agenda = Agenda
 ui-agenda-help = You have three slots a turn. Each action shows what it costs in time and health, and where it is done: choosing one walks you there (walking is free). A late-night meeting uses an extra slot but costs health and carries legal risk.
-action-canvass = Canvass a neighbourhood
+action-canvass = Canvass a neighborhood
 action-town-hall = Hold a town hall
 action-speech = Make a campaign speech
 action-press = Talk to the press
@@ -435,11 +435,11 @@ action-fundraise = Fundraise
 action-rest = Rest
 action-advertise = Buy local ads
 action-lobby = Lobby
-action-trade-favor = Trade a favour
+action-trade-favor = Trade a favor
 ui-late-night-meeting = Late-night meeting
 ui-about-bill = About a bill (optional)
 ui-none = None
-ui-neighbourhood = Neighbourhood
+ui-neighbourhood = Neighborhood
 ui-do = Go
 outcome-drafted = Draft created.
 outcome-amended = Bill amended.
@@ -447,7 +447,7 @@ outcome-introduced = Bill introduced. First vote in { $days } days.
 outcome-withdrawn = Bill withdrawn.
 outcome-lobby-success = { $name } was persuaded.
 outcome-lobby-fail = { $name } was not convinced.
-outcome-favor-traded = { $name } will support you. You owe a favour.
+outcome-favor-traded = { $name } will support you. You owe a favor.
 outcome-town-hall = The town hall meeting in { $place } drew a crowd.
 outcome-press = Your statement ran in the local press.
 outcome-canvass = You knocked on doors in { $place }.{ $fresh ->
@@ -458,7 +458,7 @@ outcome-canvass = You knocked on doors in { $place }.{ $fresh ->
 outcome-fundraise = You raised { $amount }.
 outcome-rest = You rested and recovered.
 outcome-advertise = Your ads are running ({ $amount } spent).
-outcome-filed-council = You will stand for your ward at the next election.
+outcome-filed-council = You will run for your ward at the next election.
 outcome-filed-mayor = You will seek your party's nomination for mayor.
 outcome-filed-retire = You will not stand at the next election.
 ui-bills = Bills and laws
@@ -481,7 +481,7 @@ ui-whip = Expected yes { $yes } of { $seats } (needs { $needed })
 ui-pass-chance = { $pct }% chance it passes as things stand
 ui-pass-chance-about = About a { $pct }% chance it passes as things stand
 # The player's bill, tabled before play began by the politician they took over.
-ui-bill-before-play = You tabled this before play began: it is on your record, but you did not draft it.
+ui-bill-before-play = You introduced this before play began: it is on your record, but you did not draft it.
 # Who signs a bill ($office: the office's label) and how they lean.
 ui-signer-lean = { $office }: { $lean }
 ui-support = Expected public support
@@ -566,12 +566,12 @@ whip-why-broker = { $broker } leaning on them { $way ->
    *[other] points
 })
 whip-why-owes-you = owes you { $n ->
-    [one] a favour
-   *[other] { $n } favours
+    [one] a favor
+   *[other] { $n } favors
 }
 whip-why-you-owe = you owe them { $n ->
-    [one] a favour
-   *[other] { $n } favours
+    [one] a favor
+   *[other] { $n } favors
 }
 whip-why-opinion = { $band }
 whip-why-lobbied = you talked this week
@@ -633,13 +633,13 @@ vote-reason-by-burden = what it costs them
 ui-amend-cost = Amending a bill already before the council uses a slot and halves the support you have built for it.
 ui-odds = { $pct }% odds
 ui-favors = { $n ->
-    [0] No favours
-    [one] Owes you 1 favour
-   *[other] Owes you { $n } favours
+    [0] No favors
+    [one] Owes you 1 favor
+   *[other] Owes you { $n } favors
 }
 ui-owe = { $n ->
-    [one] You owe them a favour
-   *[other] You owe them { $n } favours
+    [one] You owe them a favor
+   *[other] You owe them { $n } favors
 }
 ui-opinion-of-you = Opinion of you { $n }
 ui-pragmatic = Pragmatist
@@ -684,7 +684,7 @@ ledger-tax_change_pts = Tax change (points)
 ledger-rent_cap_pct = Most rents may rise a year (%)
 ledger-rent_held_pct = Rents held below the market (estimate, %)
 ledger-borrowed_pct = Borrowed (% of its cost)
-ledger-plant_support_pts = Support on the works' costs (%)
+ledger-plant_support_pts = Support on the plant's costs (%)
 ledger-investment_jobs = Investment drawn a year (jobs)
 ledger-jobs_supported_agriculture = Farm jobs supported
 ledger-jobs_supported_resources = Resource jobs supported
@@ -723,7 +723,7 @@ conviction-anti-environment = Growth before green
 conviction-pro-law_and_order = Tough on crime
 conviction-anti-law_and_order = Civil libertarian
 conviction-pro-localism = Localist
-conviction-anti-localism = Centraliser
+conviction-anti-localism = Centralizer
 conviction-pro-tradition = Traditionalist
 conviction-anti-tradition = Modernizer
 conviction-pro-reform_appetite = Reformer
@@ -751,14 +751,14 @@ claim-role-sponsor = its sponsor
 claim-role-party = your party
 claim-role-rival = its opponents
 claim-role-press = the paper
-event-campaign-opened = Campaign season has begun. Local elections are on { $day } { $month } { $year }.
+event-campaign-opened = Campaign season has begun. Local elections are on { $month } { $day }, { $year }.
 event-polls-published = New polls are out.
 event-player-elected = You won your race in { $town }.
 event-player-elected-mayor = You were elected mayor of { $town }.
 event-player-defeated = You lost your race in { $town }. { $name } won.
 event-mayor-ousted = { $town } threw out its mayor: { $name } won.
 event-mayor-elected = { $name } was elected mayor of { $town }.
-event-councillor-ousted = { $name } unseated a sitting councillor in { $town }.
+event-councillor-ousted = { $name } unseated a sitting councilor in { $town }.
 event-councillor-elected = { $name } won a council seat in { $town }.
 event-election-held = Local elections were held ({ $races } races).
 event-recount-asked = A recount was asked for in a race in { $town } that { $name } won by a handful of votes.
@@ -782,9 +782,9 @@ ui-your-party = Your party
 ui-independent = Independent
 ui-your-plans = Your plans
 # Filing ($post: the post's label, as on the ballot).
-ui-file-defend = Stand again: { $post }
+ui-file-defend = Run again: { $post }
 ui-file-post = Run for { $post }
-ui-file-retire = Stand down
+ui-file-retire = Step down
 ui-filing-help = Candidates are fixed when the campaign opens.
 ui-filing-closed = Nominations have closed for this election.
 ui-nomination-standing = Your party will only back you for { $post } with Standing of { $min } or more.
@@ -794,12 +794,12 @@ ui-not-running = You are not on the ballot this time.
 # the party's draw is not shown), and the Standing the party asks.
 ui-nomination-holder = Held by { $holder }
 ui-nomination-vacant = Nobody holds it now.
-ui-holder-usually-stands = usually stands again
+ui-holder-usually-stands = usually runs again
 ui-holder-term-limited = has served the term limit
 ui-holder-retiring = is expected to retire
-ui-nomination-backs-holder = Your party backs its own holder when they stand again.
-ui-nomination-warn-seat = If { $holder } stands again, the party nominates them and you stand for your seat instead.
-ui-nomination-warn-none = If { $holder } stands again, the party nominates them and you will not be on the ballot.
+ui-nomination-backs-holder = Your party backs its own holder when they run again.
+ui-nomination-warn-seat = If { $holder } runs again, the party nominates them and you run for your seat instead.
+ui-nomination-warn-none = If { $holder } runs again, the party nominates them and you will not be on the ballot.
 ui-nomination-gate = Your party asks Standing of { $min } for this. Yours is { $standing }.
 # A nomination the party refused when the campaign opened (play note 20):
 # the reason, then what the player stands for now.
@@ -808,8 +808,8 @@ nomination-why-holder = Your party has nominated { $holder } again for { $post }
 nomination-why-standing = Your party will not back you for { $post } with Standing of { $standing }. It asks { $min }.
 nomination-why-party = Your party is putting no one up for { $post } this time.
 nomination-why-other = Your party did not nominate you for { $post }.
-nomination-then-seat = You are standing for your seat in { $district }.
-nomination-then-post = You are standing for { $instead } again.
+nomination-then-seat = You are running for your seat in { $district }.
+nomination-then-post = You are running for { $instead } again.
 nomination-then-none = You are not on the ballot.
 # A districted seat by its number ($tier: the post's tier); any other post
 # goes by its constitution label.
@@ -865,13 +865,13 @@ ui-continue-game = Continue
 ui-parties = Parties
 
 ## Trade-offs (DEC-073)
-tradeoff-canvass = A long day on doorsteps: the deepest contact there is. Builds name recognition and turnout in one neighbourhood; slow but lasting.
+tradeoff-canvass = A long day on doorsteps: the deepest contact there is. Builds name recognition and turnout in one neighborhood; slow but lasting.
 tradeoff-town-hall = Reaches a neighborhood and puts a bill in the spotlight. The floor asks one question; how you answer decides how the room moves.
 tradeoff-speech = Reaches a neighborhood on the campaign trail. Hecklers and the crowd ask; how you answer decides how the room moves.
 tradeoff-press = Reaches the whole town a little, but a gaffe costs goodwill.
 tradeoff-fundraise = Money and party goodwill, but low-income voters notice who you court.
 tradeoff-rest = Recovers health; below 35 health you lose a slot each turn.
-tradeoff-advertise = Costs { $cost } per buy, no time. Reaches every neighbourhood thinly; the effect fades and does little for turnout.
+tradeoff-advertise = Costs { $cost } per buy, no time. Reaches every neighborhood thinly; the effect fades and does little for turnout.
 ui-risk-hostile = Hostile-crowd risk { $pct }%.
 ui-risk-gaffe = Gaffe risk { $pct }%.
 ui-risk-late-money = Late-night money adds legal risk.
@@ -913,7 +913,7 @@ party-issue-law_and_order = policing and safety
 party-issue-localism = local self-reliance
 party-issue-tradition = tradition and community
 party-issue-reform_appetite = reforming government
-ui-owe-sponsor = You owe { $name } a favour: voting yes repays it; voting no will be remembered.
+ui-owe-sponsor = You owe { $name } a favor: voting yes repays it; voting no will be remembered.
 ui-vote-yes = Vote yes
 ui-vote-no = Vote no
 ui-vote-abstain = Abstain
@@ -992,7 +992,7 @@ ui-awaits-your-vote = awaits your vote
 ui-whip-about = About { $yes } of { $seats } yes (needs { $needed })
 ui-whip-in-chamber = The exact whip count, member by member, is in the council chamber.
 ui-headlines = Headline numbers
-ui-headlines-note = Rounded, as of last month. Precise figures by neighbourhood are at the town hall.
+ui-headlines-note = Rounded, as of last month. Precise figures by neighborhood are at the town hall.
 ui-top-concerns = Most on people's minds: { $list }.
 ui-town-concerns = Top concerns: { $list }
 ui-detail-at-town-hall = Rounded figures. The town hall's statistics desk has the detail: jobs by sector, the budget, and trends.
@@ -1007,13 +1007,13 @@ ui-risk-late-deal = Back-room deals add legal risk.
 ui-odds-in-chamber = Odds are shown in the council chamber.
 ui-late-at-diner = Diner, late night
 ui-vacancy = Vacant homes
-ui-by-neighbourhood = By neighbourhood
+ui-by-neighbourhood = By neighborhood
 ui-top-concern = Top concern
-ui-programmes = Programmes in force
+ui-programmes = Programs in force
 ui-internal-poll-note = Party polling: tighter than the public polls (about ±{ $pts } points), refreshed weekly.
 ui-overheard-intro = What people in { $hood } are saying:
 tradeoff-lobby = A private word with a colleague about a bill: it may or may not persuade them.
-tradeoff-trade-favor = Wins their support for sure, but you will owe them a favour (repaid by backing their bills).
+tradeoff-trade-favor = Wins their support for sure, but you will owe them a favor (repaid by backing their bills).
 action-vote = Vote on bills
 action-introduce = Introduce bills
 action-amend = Amend bills
@@ -1044,7 +1044,7 @@ short-press = Press
 short-advertise = Ads
 short-fundraise = Fundraise
 short-lobby = Lobby
-short-trade_favor = Favours
+short-trade_favor = Favors
 short-rest = Rest
 short-vote = Vote
 short-introduce = Introduce
@@ -1077,14 +1077,14 @@ trait-cautious = Cautious
 occupation-union_steward = Union steward
 occupation-business_leader = Business association chair
 occupation-editor = Newspaper editor
-occupation-party_chair = Party branch chair
+occupation-party_chair = Local party chair
 occupation-plant_manager = Plant manager
 occupation-farmer = Farmer
 occupation-journalist = Journalist
-occupation-shopkeeper = Shopkeeper
+occupation-shopkeeper = Store owner
 occupation-diner_owner = Diner owner
-occupation-organiser = Community organiser
-occupation-clergy = Vicar
+occupation-organiser = Community organizer
+occupation-clergy = Pastor
 occupation-teacher = Teacher
 occupation-nurse = Nurse
 occupation-resident = Local resident
@@ -1104,9 +1104,9 @@ memory-opposed-my-bill = { $subject_kind ->
    *[other] You voted against their bill ({ $year }).
 }
 memory-promised-favour = { $subject_kind ->
-    [bill] You promised them a favour over the { $subject } bill ({ $year }).
-    [decision] You promised them a favour over { $subject } ({ $year }).
-   *[other] You promised them a favour ({ $year }).
+    [bill] You promised them a favor over the { $subject } bill ({ $year }).
+    [decision] You promised them a favor over { $subject } ({ $year }).
+   *[other] You promised them a favor ({ $year }).
 }
 memory-kept-promise = { $subject_kind ->
     [bill] You kept your promise on the { $subject } bill ({ $year }).
@@ -1123,9 +1123,9 @@ memory-broke-ranks = { $subject_kind ->
    *[other] You broke ranks with the party ({ $year }).
 }
 memory-lobbied-me = { $subject_kind ->
-    [bill] You talked them round on the { $subject } bill ({ $year }).
-    [decision] You talked them round over { $subject } ({ $year }).
-   *[other] You talked them round ({ $year }).
+    [bill] You talked them around on the { $subject } bill ({ $year }).
+    [decision] You talked them around over { $subject } ({ $year }).
+   *[other] You talked them around ({ $year }).
 }
 memory-pressed-me = { $subject_kind ->
     [bill] You pressed them on the { $subject } bill and got nowhere ({ $year }).
@@ -1202,14 +1202,14 @@ ui-personality = Character
 ui-traits = Known for
 ui-expertise = Knows about
 ui-relationship = With you
-ui-favours = Favours
+ui-favours = Favors
 ui-owes-you = { $n ->
-    [one] Owes you a favour
-   *[other] Owes you { $n } favours
+    [one] Owes you a favor
+   *[other] Owes you { $n } favors
 }
 ui-you-owe-them = { $n ->
-    [one] You owe them a favour
-   *[other] You owe them { $n } favours
+    [one] You owe them a favor
+   *[other] You owe them { $n } favors
 }
 ui-remembers = Remembers
 ui-remembers-nothing = Nothing about you yet.
@@ -1265,11 +1265,11 @@ ui-import-error-failed = The run could not be imported.
 
 ## Situational policies (DEC-077 §3)
 policy-closure-response = Closure response package
-policy-closure-response-desc = Pay people who lost their jobs while they retrain, and subsidise the firms that take them on.
+policy-closure-response-desc = Pay people who lost their jobs while they retrain, and subsidize the firms that take them on.
 policy-rebuild-fund = Disaster rebuild fund
 policy-rebuild-fund-desc = Rebuild damaged homes, to a higher standard against the next flood or storm.
 policy-emergency-rent = Emergency rent measure
-policy-emergency-rent-desc = Rent relief for low-income tenants now, with an optional freeze on rent rises.
+policy-emergency-rent-desc = Rent relief for low-income tenants now, with an optional freeze on rent increases.
 policy-fiscal-bridge = Fiscal bridge levy
 policy-fiscal-bridge-desc = A temporary property levy to close the town's budget hole, with a rebate for the poorest households.
 param-stipend = Retraining stipend per person
@@ -1301,10 +1301,10 @@ ui-storyteller = Storyteller
 ui-storyteller-label = { $name } storyteller
 
 # Places with purpose (PL1): the verbs of the visit action.
-verb-tour_works = Tour the works
+verb-tour_works = Tour the plant
 verb-listen_at_gate = Listen at the gate
 verb-photo_op_gate = Photo op at the gate
-verb-visit_service = Look round
+verb-visit_service = Look around
 verb-talk_to_head = Talk to whoever runs it
 verb-walk_fields = Walk the fields
 verb-be_seen = Be seen
@@ -1312,10 +1312,10 @@ verb-meet_young_staff = Lunch with the young staff
 verb-public_gallery = Sit in the public gallery
 verb-take_in_view = Take in the view
 action-visit = A visit
-action-verb-tour-works = Toured the works
+action-verb-tour-works = Toured the plant
 action-verb-listen-at-gate = Listened at the gate
 action-verb-photo-op-gate = Photo op at the gate
-action-verb-visit-service = Looked round
+action-verb-visit-service = Looked around
 action-verb-talk-to-head = Talked to whoever runs it
 action-verb-walk-fields = Walked the fields
 action-verb-be-seen = Was seen about
@@ -1331,13 +1331,13 @@ outcome-verb-tour_works = You toured { $place }. { $outlook ->
 outcome-verb-listen_at_gate = You stood at the gate of { $place } as the shift changed, and listened.
 outcome-verb-photo_op_gate = Hard hat on, hand shaken: the photographer got the picture at { $place }.
 outcome-verb-photo_op_gate-heckled = The photo at { $place } went wrong: workers who fear for their jobs heckled you on camera.
-outcome-verb-visit_service = You looked round { $place } and saw how stretched it is.
+outcome-verb-visit_service = You looked around { $place } and saw how stretched it is.
 outcome-verb-talk_to_head = You sat down with { $name } at { $place }.
 outcome-verb-walk_fields = You walked the fields at { $place } with the people who work them.
-outcome-verb-be_seen = You took a turn round { $place } and said a few hellos.
+outcome-verb-be_seen = You took a walk around { $place } and said a few hellos.
 outcome-verb-meet_young_staff = You had lunch with the young staff at { $place }.
 outcome-verb-public_gallery = You watched from the public gallery at { $place }.
-outcome-verb-take_in_view = From { $place } the whole town lies at your feet: the yards behind the works, the plots by the terraces, everything the streets hide.
+outcome-verb-take_in_view = From { $place } the whole town lies at your feet: the yards behind the plant, the plots by the row houses, everything the streets hide.
 visit-blocked-hours = Not at this time of day.
 visit-blocked-late = Not late at night.
 visit-blocked-situation = Not while things stand as they do.
@@ -1350,10 +1350,10 @@ ui-verb-cost-slot = 1 slot
 ui-verb-risk = Risk { $pct }%.
 ui-verb-done = Do it
 occupation-shop_steward = Shop steward
-occupation-works_hand = Works hand
-occupation-harbourmaster = Harbourmaster
+occupation-works_hand = Plant worker
+occupation-harbourmaster = Harbormaster
 occupation-farmhand = Farmhand
-occupation-head_teacher = Head teacher
+occupation-head_teacher = Principal
 occupation-gp = Doctor
 occupation-dean = Dean
 occupation-student = Student

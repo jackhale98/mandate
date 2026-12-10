@@ -151,7 +151,7 @@ skip-item-imprisoned = You went to prison for { $n ->
    *[other] { $n } years
 }.
 skip-item-released = You were released from prison.
-skip-item-rumour = A rumour about you began to spread.
+skip-item-rumour = A rumor about you began to spread.
 skip-item-recession-began = A recession began.
 skip-item-recession-ended = The economy began to recover.
 skip-item-proposal-opened = A new proposal came onto the table at home.
@@ -179,7 +179,7 @@ epilogue-fact-scandals = Scandals
 epilogue-fact-mandate = Mandate
 epilogue-fact-standing = Standing
 epilogue-fact-viability = Viability
-# $role: the holder's word ("Councillor", "Mayor"); $post the body or office
+# $role: the holder's word ("Councilor", "Mayor"); $post the body or office
 # ("Town council"), which reads as a place, not a post.
 legacy-post_taken = Took office as { $role }.
 legacy-post_left = Left office as { $role }.

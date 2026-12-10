@@ -105,12 +105,12 @@ test("the player's own bill passes: the passage and the card say what it changed
   expect(told, `the passage named the bill within ${TURNS} turns`).not.toBeNull();
   expect(told?.kinds).toContain("law");
   expect(told?.text).toContain("Now law in");
-  expect(told?.text).toContain("Affordable housing programme");
+  expect(told?.text).toContain("Affordable housing program");
   expect(told?.text).toContain("You brought it in.");
   let homes: { text: string; kinds: string[] } | null = null;
   for (let t = 0; t < HOMES_TURNS && !homes?.kinds.includes("homes"); t++) homes = await endTurn("passage-homes");
   expect(homes?.kinds, `the passage named the first homes within ${HOMES_TURNS} more turns`).toContain("homes");
-  expect(homes?.text).toMatch(/homes? started (across|in) .+\. You brought it in: Affordable housing programme\./);
+  expect(homes?.text).toMatch(/homes? started (across|in) .+\. You brought it in: Affordable housing program\./);
 
   // Step away: the career card names the bill among what the player changed.
   await (await pocketMenu(page)).getByTestId("open-step-away").click();
@@ -118,7 +118,7 @@ test("the player's own bill passes: the passage and the card say what it changed
   const card = page.getByTestId("epilogue").getByTestId("career-card");
   await expect(card).toBeVisible({ timeout: 120_000 });
   const impact = card.getByTestId("card-impact");
-  await expect(impact).toContainText("Affordable housing programme");
+  await expect(impact).toContainText("Affordable housing program");
   await expect(impact).toContainText("You brought it in");
   await expect(impact.locator('[data-kind="homes"]')).toHaveCount(1);
   await expect(card).not.toContainText("⟦");

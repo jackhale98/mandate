@@ -30,9 +30,9 @@ async function shot(page: Page, name: string) {
 /** The bar's day as a day of the year (the fictional calendar has no leap years). */
 async function barDay(page: Page): Promise<number> {
   const text = (await page.locator(".gamebar-date-short").first().textContent()) ?? "";
-  const m = /(\d+) ([A-Z][a-z]{2})/.exec(text);
+  const m = /([A-Z][a-z]{2}) (\d+)/.exec(text);
   if (!m) throw new Error(`no date in the bar: ${text}`);
-  return dayOfYear(Number(m[1]), MONTHS.indexOf(m[2] ?? ""));
+  return dayOfYear(Number(m[2]), MONTHS.indexOf(m[1] ?? ""));
 }
 
 function dayOfYear(day: number, month: number): number {
@@ -126,9 +126,9 @@ test("playtest fixes 1: one calendar, whole names, and results where the button 
   await expect(deadline).toBeVisible();
   const text = (await deadline.textContent()) ?? "";
   const bar = await barDay(page);
-  const m = /Decide by (\d+) ([A-Z][a-z]+) \d+ · (\d+) days? left/.exec(text);
+  const m = /Decide by ([A-Z][a-z]+) (\d+), \d+ · (\d+) days? left/.exec(text);
   if (m) {
-    const due = dayOfYear(Number(m[1]), MONTHS.indexOf((m[2] ?? "").slice(0, 3)));
+    const due = dayOfYear(Number(m[2]), MONTHS.indexOf((m[1] ?? "").slice(0, 3)));
     const left = Number(m[3]);
     // Counted from the bar (within the year: a deadline is weeks away).
     expect((due - bar + 365) % 365).toBe(left);

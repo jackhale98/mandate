@@ -7,7 +7,7 @@
 ## $year, $n, $crisis. Every line also has $office and $chamber (who signs
 ## and who votes where the conversation is: "the mayor", "the council"); a
 ## line for named roles may have the role's facts: $post ("the mayor", "a
-## councillor") and $body for someone in a post, $work (where they work),
+## councilor") and $body for someone in a post, $work (where they work),
 ## $mystake (the industry their occupation speaks for). A place without a proper
 ## name comes as its kind's noun phrase (talk-place-*: "the union hall"), so
 ## $here, $about and $broker_place read mid-sentence. People are named, or
@@ -17,7 +17,7 @@
 ## House style (docs/development/EXTENDING.md, "Writing for Mandate"):
 ## British English. Openers are stage directions or a first remark, and name
 ## the speaker; quotes, substance and spoken closers are in double quotes.
-## Concern names are capitalised labels ("Housing costs"): mid-sentence, use
+## Concern names are capitalized labels ("Housing costs"): mid-sentence, use
 ## $concern_talk ("the rent"). Policy names are titles ("Transit
 ## frequency"): put them first, after a colon, or as "the { $policy } bill",
 ## never bare as a sentence's subject ("Small business grants was…"). Every
@@ -27,7 +27,7 @@
 # $broker_place): lower-case noun phrases.
 talk-place-town_hall = the town hall
 talk-place-council_chamber = the council chamber
-talk-place-community_centre = the community centre
+talk-place-community_centre = the community center
 talk-place-news_office = the newspaper office
 talk-place-party_office = the party office
 talk-place-diner = the diner
@@ -50,14 +50,14 @@ talk-place-parliament = parliament
 talk-place-executive_residence = the executive residence
 talk-place-club = the ground
 talk-place-back_room = the back room
-talk-place-works_yard = the old works yard
+talk-place-works_yard = the old factory yard
 talk-place-allotments = the community garden
 talk-place-lookout = the lookout
 
 # Posts and bodies, as talk names them mid-sentence (from the constitution's
 # name keys: $office and an office's $post, talk-<office name key>; a seat's
 # $post, talk-<body name key>-member; $body and $chamber, talk-<body name key>).
-talk-body-council-member = a councillor
+talk-body-council-member = a councilor
 talk-office-mayor = the mayor
 talk-body-regional-assembly-member = an assembly member
 talk-office-governor = the governor
@@ -73,7 +73,7 @@ talk-body-senate = the Senate
 talk-topic-open = What's on your mind?
 talk-topic-worries = What are people worried about?
 # Someone whose name another person shares (small notes 6): told apart by
-# their role, or by their neighbourhood where the role is the same.
+# their role, or by their neighborhood where the role is the same.
 talk-about-namesake = { $name } ({ $role })
 talk-about-namesake-hood = { $name } (of { $hood })
 # The whole jurisdiction the conversation is in, as a subject (by tier).
@@ -85,7 +85,7 @@ talk-topic-who-runs = Who really runs things here?
 talk-topic-about = Ask about…
 talk-topic-pitch = Pitch a policy
 talk-topic-support = Ask for support
-talk-topic-favour = Trade a favour
+talk-topic-favour = Trade a favor
 talk-topic-small-talk = Small talk
 talk-topic-past-office = Your time in office
 # The subject step: everything the person has no particular reason to know.
@@ -112,7 +112,7 @@ talk-open-warm-2 = "Just the person! I was hoping you'd come by," says { $speake
 talk-open-warm-3 = { $speaker } makes room for you without being asked.
 # Friendly and trusting.
 talk-open-trusted = { $speaker } draws you a little way off, out of earshot.
-talk-open-trusted-2 = "I was going to ring you, actually," says { $speaker }, and means it.
+talk-open-trusted-2 = "I was going to call you, actually," says { $speaker }, and means it.
 talk-open-trusted-3 = { $speaker } leans in, voice low, as if picking up a conversation from yesterday.
 # A familiar face (DEC-114 §5): greeted by name.
 talk-open-familiar-face = { $speaker } knows you on sight. "{ $player }, isn't it? Thought so."
@@ -129,7 +129,7 @@ talk-open-blunt-neutral = { $speaker } skips hello. "Well?"
 talk-open-blunt-warm = "Right," says { $speaker }. "You've got my attention. Don't waste it."
 talk-open-blunt-trusted = { $speaker } eyes you. "You'll want it straight. You usually do."
 # Folksy.
-talk-open-folksy-cool = { $speaker } manages a smile, just about. "Well, look who it is. I'll not pretend I'm thrilled."
+talk-open-folksy-cool = { $speaker } manages a smile, just about. "Well, look who it is. I won't pretend I'm thrilled."
 talk-open-folksy-neutral = "Hello, hello," says { $speaker }. "You look like you've not sat down all day."
 talk-open-folksy-warm = { $speaker } beams. "Come here, you. How are you keeping? Honestly, now."
 talk-open-folksy-trusted = { $speaker } squeezes your arm. "I've been fretting about you, you know."
@@ -137,11 +137,11 @@ talk-open-folksy-trusted = { $speaker } squeezes your arm. "I've been fretting a
 talk-open-smooth-cool = { $speaker } smiles as though nothing had ever passed between you. "What a lovely surprise."
 talk-open-smooth-neutral = "I've been hearing good things about you," says { $speaker }, and doesn't say what.
 talk-open-smooth-warm = { $speaker } takes your hand and holds it a beat longer than necessary.
-talk-open-smooth-trusted = "My favourite person in { $town }," says { $speaker }. "Don't tell the others."
+talk-open-smooth-trusted = "My favorite person in { $town }," says { $speaker }. "Don't tell the others."
 # Guarded.
 talk-open-guarded-cool = { $speaker } glances past your shoulder before answering at all.
 talk-open-guarded-neutral = { $speaker } looks at you as if you might be a trap. "That depends what you're after."
-talk-open-guarded-here = { $speaker } glances round { $here } before answering, voice low.
+talk-open-guarded-here = { $speaker } glances around { $here } before answering, voice low.
 talk-open-guarded-warm = { $speaker } waits until the nearest pair of ears has drifted off.
 # Earnest.
 talk-open-earnest-cool = { $speaker } meets your eye. "I'll be honest with you, because somebody ought to be."
@@ -152,7 +152,7 @@ talk-open-wry-cool = { $speaker } looks you up and down. "Well. To what do I owe
 talk-open-wry-neutral = { $speaker } raises an eyebrow, which seems to be the whole greeting.
 talk-open-wry-warm = "Well, well," says { $speaker }. "People will talk. Mostly about me, I hope."
 # Anxious.
-talk-open-anxious-cool = { $speaker } looks round as if hoping someone else will deal with you.
+talk-open-anxious-cool = { $speaker } looks around as if hoping someone else will deal with you.
 talk-open-anxious-neutral = { $speaker } starts. "Oh! Sorry, I was miles away. Is this – are you after me?"
 talk-open-anxious-warm = "Oh, it's you. Good," says { $speaker }. "I mean, hello. Sorry. Hello."
 # Pompous.
@@ -162,7 +162,7 @@ talk-open-pompous-warm = "Come, come," says { $speaker }, a little louder than n
 
 ## Openers, by role.
 talk-open-press = { $speaker } flips a notebook to a clean page, then thinks better of it and closes it.
-talk-open-politician = { $speaker } falls into step beside you. "Walk with me. I've a committee at the top of the hour."
+talk-open-politician = { $speaker } falls into step beside you. "Walk with me. I've got a committee at the top of the hour."
 talk-open-clergy = { $speaker } gives you their whole attention and doesn't hurry you, which almost nobody does.
 
 ## Memory quotes ($subject: what it was about, $subject_kind: bill, a
@@ -199,22 +199,22 @@ talk-quote-vetoed-my-bill = { $subject_kind ->
    *[other] "That was my bill you vetoed, in { $year }. All that work, and one stroke of a pen."
 }
 talk-quote-signed-my-bill = { $subject_kind ->
-    [bill] "You signed my bill, { $subject }, into law. I've the photograph on my wall, if you must know."
-   *[other] "You signed my bill into law. I've the photograph on my wall, if you must know."
+    [bill] "You signed my bill, { $subject }, into law. I have the photograph on my wall, if you must know."
+   *[other] "You signed my bill into law. I have the photograph on my wall, if you must know."
 }
 talk-quote-promised-favour = { $subject_kind ->
-    [bill] "You promised me a favour over the { $subject } bill. I'm not chasing. I'm just saying."
-    [decision] "You promised me a favour over { $subject }. I'm not chasing. I'm just saying."
-   *[other] "You promised me a favour. I'm not chasing. I'm just saying."
+    [bill] "You promised me a favor over the { $subject } bill. I'm not chasing. I'm just saying."
+    [decision] "You promised me a favor over { $subject }. I'm not chasing. I'm just saying."
+   *[other] "You promised me a favor. I'm not chasing. I'm just saying."
 }
 talk-quote-broke-ranks = { $subject_kind ->
     [bill] "You broke with the party over the { $subject } bill. Some of us had to explain that on the doorstep."
    *[other] "You broke with the party. Some of us had to explain that on the doorstep."
 }
 talk-quote-lobbied-me = { $subject_kind ->
-    [bill] "You talked me round on the { $subject } bill. Don't make a habit of it."
-    [decision] "You talked me round over { $subject }. Don't make a habit of it."
-   *[other] "You talked me round once. Don't make a habit of it."
+    [bill] "You talked me around on the { $subject } bill. Don't make a habit of it."
+    [decision] "You talked me around over { $subject }. Don't make a habit of it."
+   *[other] "You talked me around once. Don't make a habit of it."
 }
 talk-quote-pressed-me = { $subject_kind ->
     [bill] "Last time you leaned on me, over the { $subject } bill, it didn't work. Just so you know."
@@ -254,7 +254,7 @@ talk-quote-scandal = "I read about you in the paper. Everyone did."
 talk-worries-shrug = "Same as everyone, I suppose. Bills, mostly."
 talk-worries-weather = "Couldn't tell you what the rest of { $town } thinks."
 talk-worries-fb-politician = "If I knew what worried people, I'd have a bigger majority. Ask them yourself."
-talk-worries-fb-party = "If the branch knew what people wanted, we'd have won more often."
+talk-worries-fb-party = "If the local party knew what people wanted, we'd have won more often."
 talk-worries-fb-workers = "Ask the members. Oh, that's right – you'd have to come to a meeting."
 talk-worries-fb-business = "My worries are my own, and the bank's."
 talk-worries-fb-trade = "People tell me all sorts across the counter. It doesn't go any further."
@@ -264,13 +264,13 @@ talk-worries-fb-clergy = "What people tell me in confidence stays that way. I'm 
 talk-worries-fb-care = "I hear plenty. It isn't mine to pass on."
 talk-worries-fb-folk = "Me? I keep myself to myself. The stallholders at the market hear more than I do."
 
-# The town's worries: a rumour, plainly, and the speaker's own street.
+# The town's worries: a rumor, plainly, and the speaker's own street.
 talk-worries-rumour = "From what I hear, it's { $concern_talk }. People don't talk about much else."
 talk-worries-rumour-2 = "In passing? People moan about { $concern_talk }, over and over."
-talk-worries-rumour-3 = "Depends who you ask, but mostly { $concern_talk }. That's what's said in the queues, anyway."
+talk-worries-rumour-3 = "Depends who you ask, but mostly { $concern_talk }. That's what's said in line at the store, anyway."
 talk-worries-town = "It's { $concern_talk }. Ask anyone in { $town } and you'll get that answer before you've finished the question."
 talk-worries-town-2 = "If you want one thing, it's { $concern_talk }. Everything else is a long way behind."
-talk-worries-town-3 = "Honestly? You hear about { $concern_talk } at every table and in every queue."
+talk-worries-town-3 = "Honestly? You hear about { $concern_talk } at every table and in every line."
 talk-worries-press = "Every other letter we get is about { $concern_talk }. Nobody writes in about the things that are going well."
 talk-worries-street = "Round my way it's { $concern_talk }, every time. Ask anyone on my street."
 talk-worries-town-talk = "Ask ten people in { $town } what's wrong and nine will say { $concern_talk }. The tenth hasn't been paying attention."
@@ -279,18 +279,18 @@ talk-worries-home = "In { $hood }? It's { $concern_talk }, plain and simple. Kno
 talk-worries-home-2 = "I live in { $hood }, and I could name you six households on my street losing sleep over { $concern_talk }."
 talk-worries-home-3 = "You want the truth about { $hood }? It's { $concern_talk }, at the kitchen table every night, and nobody's fixed it."
 talk-worries-about-hood-heard = "{ $hood }? Not my end of town, but I hear it's mostly { $concern_talk } over there."
-talk-worries-about-hood-home = "{ $hood }? That's my way. Mostly { $concern_talk }, from what the neighbours say."
+talk-worries-about-hood-home = "{ $hood }? That's my way. Mostly { $concern_talk }, from what the neighbors say."
 talk-worries-about-hood-unknown = "{ $about }? Not my end of town, so I'd only be guessing. Ask someone who lives there."
 talk-worries-about-hood-unknown-2 = "{ $about }? I couldn't tell you. I'm never over that way; you'd want someone from there."
 talk-worries-about-hood-unknown-3 = "Don't ask me about { $about }. I only know my own street, and that's bad enough."
 talk-worries-about-hood = "{ $hood }? I'd know; it's home. It's { $concern_talk }, and you could set your watch by the complaints."
-# A neighbourhood the speaker's post covers (by report), and one they work in.
+# A neighborhood the speaker's post covers (by report), and one they work in.
 talk-worries-about-hood-office = "{ $hood }? I get the letters from there, and most of them are about { $concern_talk }. I know the complaint; I couldn't walk you to the door."
-talk-worries-about-hood-office-2 = "What comes in from { $hood } is { $concern_talk }, mostly. It's in the post every week."
+talk-worries-about-hood-office-2 = "What comes in from { $hood } is { $concern_talk }, mostly. It's in the mail every week."
 talk-worries-about-hood-office-3 = "From what reaches me, { $hood } is fretting about { $concern_talk }. You'd want someone on the doorstep for the rest."
 talk-worries-about-hood-works = "I don't live in { $hood }, but I work there. What I hear all day is { $concern_talk }."
 talk-worries-about-hood-works-2 = "{ $hood }? I'm there every working day. From what people say, it's { $concern_talk }."
-# The whole jurisdiction ($about: its name): a rumour, plainly, from the desk.
+# The whole jurisdiction ($about: its name): a rumor, plainly, from the desk.
 talk-worries-whole-heard = "The whole of { $about }? From what I hear, it's { $concern_talk }. That's what comes up, whoever you ask."
 talk-worries-whole-known = "Across { $about }, it's { $concern_talk }. Every part of it says so in its own words."
 talk-worries-whole-known-2 = "If you want one answer for all of { $about }, it's { $concern_talk }."
@@ -311,7 +311,7 @@ talk-worries-air = "Some days you can taste the air. People have stopped opening
 talk-worries-nurse-budget = "We're short on nights, and the agency staff cost double. When the money's tight, it's the waiting room that pays."
 talk-worries-nurse-air = "I've had more children in with bad chests this year than I can remember. You don't need a report to tell you why."
 talk-worries-nurse-jobs = "You see it at the clinic before it's in any figures. People put off coming in, because a day off is a day's pay."
-talk-worries-nurse-rent = "Half of what comes through our door isn't medical. It's damp flats, and worry, and parents skipping meals so the kids don't."
+talk-worries-nurse-rent = "Half of what comes through our door isn't medical. It's damp apartments, and worry, and parents skipping meals so the kids don't."
 talk-worries-teacher-rent = "Families keep moving further out, where the rent's lower. I lose children from my register halfway through the year."
 talk-worries-teacher-budget = "We're buying our own glue sticks. I'm not exaggerating; there's a receipt in my bag."
 talk-worries-teacher-care = "We've lost two teachers this year and nobody's replaced them. The classes just get bigger."
@@ -320,25 +320,25 @@ talk-worries-prices = "Everything costs more than it did a year ago, and the pay
 talk-worries-trust = "After everything that's come out this year, people don't believe a word from the town hall."
 talk-worries-teacher-jobs = "The children know before the grown-ups say anything. You can tell whose parent's been laid off by who stops bringing a snack."
 talk-worries-trade-jobs = "Takings are down. People still come in; they just put things back on the shelf."
-talk-worries-trade-tax = "The rates are the first bill I open and the last I can pay. One more rise and I'm working for { $chamber }, not for myself."
+talk-worries-trade-tax = "The property tax is the first bill I open and the last I can pay. One more increase and I'm working for { $chamber }, not for myself."
 talk-worries-trade-rent = "My Saturday help is moving away, because the family can't make the rent. That's another one I've trained up for somewhere else."
 talk-worries-workers-jobs = "We've had lay-off notices on the board. Every shift, someone asks me if they're next, and I don't know what to tell them."
 talk-worries-workers-closure = "When the plant shut, it wasn't just the jobs. It was the overtime, the suppliers, the café across the road. It runs down the street like a crack in a windscreen."
-talk-worries-workers-rent = "The pay rise we fought a year for went straight to the landlords. My members have done the sums."
-talk-worries-business-tax = "Every member I speak to says the same. The rates are the first line they look at, and the last one they can cut."
+talk-worries-workers-rent = "The raise we fought a year for went straight to the landlords. My members have done the math."
+talk-worries-business-tax = "Every member I speak to says the same. The property tax is the first line they look at, and the last one they can cut."
 talk-worries-business-budget = "The town's books are a mess, and everyone knows it. Investors read the same papers we do."
-talk-worries-manager-jobs = "I've signed more redundancy letters this year than I care to count. I read every one before it goes."
+talk-worries-manager-jobs = "I've signed more layoff letters this year than I care to count. I read every one before it goes."
 talk-worries-farm-air = "Something's not right with the water up top. The cattle won't drink from the far trough, and they've more sense than most."
 talk-worries-farm-rent = "The young ones can't afford to live out here any more, so they don't. Who's going to farm it when I can't?"
 talk-worries-farm = "What we get at the gate barely moves. What we pay for everything else does."
-talk-worries-clergy-jobs = "The food bank in our hall used to open once a week. Now it's twice, and the queue starts before we've unlocked."
+talk-worries-clergy-jobs = "The food bank in our hall used to open once a week. Now it's twice, and the line starts before we've unlocked."
 talk-worries-clergy-disaster = "We've had families sleeping on the hall floor since the disaster. Good people, who had homes until it happened."
 talk-worries-clergy = "Loneliness, if you want the honest answer. It never makes the papers, but it fills my week."
-talk-worries-press-budget = "Our postbag is all bins and potholes and library hours. When the money goes, it's the small things people notice first."
-talk-worries-folk-tax = "The rates bill came. I sat with it at the kitchen table for an hour, doing sums I already knew the answer to."
-talk-worries-folk-rent = "My grandson works full time and he's still in his old bedroom. Can't find a flat he can afford."
-talk-worries-folk-rent-2 = "We're four in a one-bed flat. The landlord calls it cosy."
-talk-worries-folk-jobs = "My neighbour got laid off. Twenty-odd years at the same place, and then a letter on a Friday."
+talk-worries-press-budget = "Our mailbag is all trash pickup and potholes and library hours. When the money goes, it's the small things people notice first."
+talk-worries-folk-tax = "The property tax bill came. I sat with it at the kitchen table for an hour, doing math I already knew the answer to."
+talk-worries-folk-rent = "My grandson works full time and he's still in his old bedroom. Can't find an apartment he can afford."
+talk-worries-folk-rent-2 = "We're four in a one-bedroom apartment. The landlord calls it cozy."
+talk-worries-folk-jobs = "My neighbor got laid off. Twenty-odd years at the same place, and then a letter on a Friday."
 talk-worries-folk-disaster = "Half our street's still waiting on builders. We've had a tarpaulin for a roof longer than I'd like to say."
 
 ## What's on your mind? (The open question: an ask of theirs, their main
@@ -347,7 +347,7 @@ talk-mind-nothing = "Nothing I'd trouble you with."
 talk-mind-busy = "Getting through the day, mostly. Ask me another time."
 talk-mind-ask = "Since you ask: I put something to you, and I'm waiting to see how it comes out. That's what's on my mind."
 talk-mind-ask-2 = "You know what's on my mind. I asked you for something. I'd sooner see it done than talk about it."
-talk-mind-worry-heard = "Honestly? It's { $concern_talk }, same as most people round { $hood }. I'll not bore you with the rest."
+talk-mind-worry-heard = "Honestly? It's { $concern_talk }, same as most people around { $hood }. I won't bore you with the rest."
 talk-mind-worry = "It's { $concern_talk }. I think about it more than I'd like, and so does everyone I know in { $hood }."
 talk-mind-worry-detailed = "I'll tell you what keeps me awake: { $concern_talk }. In { $hood } I can count the households it's hit on both hands and start again."
 talk-mind-gossip-heard = "I could tell you a thing or two about { $person }. Not today, though."
@@ -365,10 +365,10 @@ talk-mind-gossip-warm = "I've been meaning to say: { $person } is one of the goo
 ## Who really runs things.
 
 # Deflections, by role (some point somewhere).
-talk-runs-deflect = "Runs things? Nobody runs anything round here. Ask at the diner if you want gossip."
+talk-runs-deflect = "Runs things? Nobody runs anything around here. Ask at the diner if you want gossip."
 talk-runs-nobody = "Supposedly { $chamber }. Isn't that you lot?"
 talk-runs-easier = "Who runs anything? Ask me something easier."
-talk-runs-fb-diner = "People talk in here all day. Most of it's rubbish and the rest is libel."
+talk-runs-fb-diner = "People talk in here all day. Most of it's garbage and the rest is libel."
 talk-runs-fb-diner-back = "Not out here. The ones who matter do their talking in a back room, after hours. You didn't hear it from me."
 talk-runs-fb-politician = "Ask at the party office. They keep a list of the people they daren't upset."
 talk-runs-fb-politician-2 = "Officially, we do. You'll find out what that's worth."
@@ -378,11 +378,11 @@ talk-runs-fb-business = "The market. Supply and demand. Anyone who tells you dif
 talk-runs-fb-trade = "Not me. I can't even get anyone to fix the drain outside."
 talk-runs-fb-farm = "Whoever's in the town, and the town never asks us."
 talk-runs-fb-press = "If I knew for certain, I'd be printing it, not telling you for nothing."
-talk-runs-fb-clergy = "I see people at their best and their worst, but rarely at their most powerful. The community centre sees more of that than I do."
-talk-runs-fb-care = "Not us, that's for certain. Ask at the community centre; they know who gets their way round here."
+talk-runs-fb-clergy = "I see people at their best and their worst, but rarely at their most powerful. The community center sees more of that than I do."
+talk-runs-fb-care = "Not us, that's for certain. Ask at the community center; they know who gets their way around here."
 talk-runs-fb-folk = "Couldn't tell you. The stallholders at the market know everyone's business, mind."
 
-# A rumour, a name, the detail.
+# A rumor, a name, the detail.
 talk-runs-rumour = "People say nothing much happens without { $broker } hearing about it first. That's all I know."
 talk-runs-rumour-2 = "There's a name you hear: { $broker }. Whether it's true, I couldn't say."
 talk-runs-rumour-3 = "{ $broker }, if you listen to gossip. And I do, a bit."
@@ -392,10 +392,10 @@ talk-runs-named-3 = "{ $broker }. Not the loudest in the room. Never needs to be
 talk-runs-named-where = "{ $broker }. Spend an afternoon at { $broker_place } and watch who gets offered a chair."
 talk-runs-stake = "Follow the money in { $stake } and you'll find { $broker } at the end of it. Every time."
 talk-runs-stake-2 = "Ask yourself why every decision about { $stake } seems to suit { $broker } so well. Then ask them, and watch the face."
-talk-runs-stake-3 = "Everything round here comes back to { $stake }, and { $broker } has a hand in all of it. Cross them and you'll find doors shutting you didn't know were open."
+talk-runs-stake-3 = "Everything around here comes back to { $stake }, and { $broker } has a hand in all of it. Cross them and you'll find doors shutting you didn't know were open."
 talk-runs-workers = "{ $broker }. Every time we sit down with management, they've been in the room first. You can tell by how little's left to negotiate."
 talk-runs-farm = "Out here you learn who to ask before you open a gate. In town, you ask { $broker }."
-talk-runs-party = "{ $broker }. And yes, the branch has noticed, and no, there's nothing in the rulebook about it."
+talk-runs-party = "{ $broker }. And yes, the local party has noticed, and no, there's nothing in the rulebook about it."
 
 # By role, from where they stand. Officeholders: their own office and the
 # body first ($post, $chamber, $office), the name once they tell it plainly.
@@ -406,7 +406,7 @@ talk-runs-office-named-2 = "From where I sit at { $work }, most votes are settle
 # The union, the party, business, the press, the farm ($work, $mystake).
 talk-runs-workers-rumour = "There's a name that comes up whenever management goes quiet on us: { $broker }. I'd not swear to more than that yet."
 talk-runs-workers-stake = "Anything that touches { $mystake } goes past { $broker } before it reaches us. My members' jobs get settled in rooms I'm not let into, and they're in every one."
-talk-runs-party-rumour = "The branch has a name it rings before it decides anything: { $broker }. You didn't have that from a party officer."
+talk-runs-party-rumour = "The local party has a name it calls before it decides anything: { $broker }. You didn't have that from a party officer."
 talk-runs-business-rumour = "In business you learn whose call to return first. Round here that's { $broker }. I'll leave it there for now."
 talk-runs-business = "{ $broker }. Nothing that matters gets signed at { $work } until I know where they stand on it. I'm not the only one who works that way."
 talk-runs-business-stake = "It comes down to { $mystake }. { $broker } decides who gets a hearing on that and who waits. I've done both."
@@ -416,10 +416,10 @@ talk-runs-farm-rumour = "There's one name you hear at the gate when a decision g
 talk-runs-farm-stake = "Out here it's { $mystake }, and in town it's who lets you sell. That's { $broker }. I've had to go and ask, more than once."
 # Far from power: the visible power, from where they stand (safe answers).
 talk-runs-visible-organiser = "If you go by the letters I write, it's { $office } and { $chamber }. The people I work with never get past the front desk, so that's as far up as I can see."
-talk-runs-visible-business = "From { $work }, it's { $office } and { $chamber }: they grant the licences and sign the contracts. If someone decides for them, I've not been introduced."
+talk-runs-visible-business = "From { $work }, it's { $office } and { $chamber }: they grant the licenses and sign the contracts. If someone decides for them, I've not been introduced."
 talk-runs-visible-press = "On the record, it's { $office } and { $chamber }: that's who we quote. Off it, I'm still asking the question you've just asked me."
 talk-runs-visible-care = "From where I work, it's { $office } and { $chamber }: theirs are the decisions we live with at { $work }. If someone stands behind them, they've never needed anything from us."
-talk-runs-visible-trade = "From behind a counter, it's { $office } and { $chamber }: the licences, the parking, the opening hours. Whether anyone tells them what to do, nobody's said so in here."
+talk-runs-visible-trade = "From behind a counter, it's { $office } and { $chamber }: the licenses, the parking, the opening hours. Whether anyone tells them what to do, nobody's said so in here."
 talk-runs-visible-farmhand = "Out here it's whoever sets the price at the gate. In town it's { $office } and { $chamber }, as far as anyone tells the hands."
 talk-runs-visible-folk = "I'd have said { $office } and { $chamber }: theirs are the names on the letters. If it's someone else, nobody's told our street."
 
@@ -436,7 +436,7 @@ talk-runs-broker-cool = "Ask the voters. I'm told that's how it works."
 talk-about-shrug = "Can't say I know much about that."
 talk-about-dunno = "You'd have to ask someone else. I wouldn't know where to start."
 
-## Their time in office (M6 note 16): $former_post ("a councillor", "the
+## Their time in office (M6 note 16): $former_post ("a councilor", "the
 ## mayor") and $former_years; of someone still in office, $person.
 talk-past-shrug = "That's behind me now. Ask someone who still sits there."
 talk-past-self = { $former_years ->
@@ -446,23 +446,23 @@ talk-past-self = { $former_years ->
 }
 talk-past-person = "{ $person }? We sat in the same room for long enough. I know how they vote, and who they listen to."
 talk-past-person-detailed = "{ $person }? I know who they owe, and who owes them. Since it's you, I'll tell you. Write it down."
-talk-about-fb-politician = "I'll not be quoted on that. Not by you."
-talk-about-fb-party = "The branch has no view on that. Officially."
+talk-about-fb-politician = "I won't be quoted on that. Not by you."
+talk-about-fb-party = "The local party has no view on that. Officially."
 talk-about-fb-workers = "I've opinions on that. You haven't earned them yet."
 talk-about-fb-business = "For that, you'd have to make an appointment."
 talk-about-fb-trade = "Not my department. I just serve what's in front of me."
 talk-about-fb-farm = "Can't help you there. I'm out on the land most days."
 talk-about-fb-press = "Off the record, I know nothing. On the record, even less."
 talk-about-fb-clergy = "That's not really mine to talk about."
-talk-about-fb-care = "Sorry. I've a shift to get through, and that's not a quick answer."
+talk-about-fb-care = "Sorry. I've got a shift to get through, and that's not a quick answer."
 talk-about-fb-folk = "I mind my own business, mostly."
 
 # A person: a name, and what they are like.
 talk-about-person-heard = "{ $person }? I know who you mean. I'll leave it at that."
-talk-about-person = "{ $person }? Everyone round here knows them. Knowing what they'll do next is another matter."
+talk-about-person = "{ $person }? Everyone around here knows them. Knowing what they'll do next is another matter."
 talk-about-person-warm = "{ $person }? Kind as anything. Remembers your birthday, and your mother's."
 talk-about-person-cold = "{ $person } is civil. Don't mistake it for friendly."
-talk-about-person-bold = "{ $person } doesn't wait to be asked. Charges in, sorts it out, apologises later. Sometimes."
+talk-about-person-bold = "{ $person } doesn't wait to be asked. Charges in, sorts it out, apologizes later. Sometimes."
 talk-about-person-timid = "{ $person } will agree with whoever spoke last. Make sure it's you."
 talk-about-person-straight = "{ $person } is straight. You mightn't like the answer, but it'll be the real one."
 talk-about-person-crooked = "Count your fingers after you shake hands with { $person }. I'm only half joking."
@@ -480,7 +480,7 @@ talk-about-person-former = { $former_years ->
 }
 talk-about-person-maverick = "{ $person } does whatever they like, and lets everyone else catch up."
 
-# A neighbourhood or a place (the speaker's own end of town).
+# A neighborhood or a place (the speaker's own end of town).
 talk-about-hood-heard = "Round { $hood } it's mostly { $concern_talk }, I'm told. But don't quote me."
 talk-about-hood = "{ $hood }'s my end of town. If you're asking what keeps people up at night, it's { $concern_talk }."
 talk-about-hood-detailed = "I've lived in { $hood } long enough to tell you: { $concern_talk }, first and last. Anyone who says different hasn't knocked on a door there."
@@ -491,27 +491,27 @@ talk-about-place-own-press = "You mean { $about }? Two desks, one kettle and a d
 talk-about-place-own-press-2 = "The editor at { $about } reads every line twice and cuts half. You'd be amazed who rings up asking us not to run something. Some of them sit on { $chamber }."
 talk-about-place-own-editor = "I run { $about }, for my sins: four staff, falling sales and a printer that hates me. Everybody wants to be in the paper until they're in it."
 talk-about-place-own-editor-2 = "What won't run at { $about }? Anything I can't stand up twice. What will? Whatever the advertisers like least, oddly enough."
-talk-about-place-own-steward = "You mean { $about }? I've the keys, the kettle and the grievances. Thursday nights it's standing room only, and everyone wants to know what management's planning."
-talk-about-place-own-steward-2 = "Half my week at { $about } is people's rotas and the other half is their overtime. The members trust it there. It's the one room management never comes into."
+talk-about-place-own-steward = "You mean { $about }? I have the keys, the kettle and the grievances. Thursday nights it's standing room only, and everyone wants to know what management's planning."
+talk-about-place-own-steward-2 = "Half my week at { $about } is people's schedules and the other half is their overtime. The members trust it there. It's the one room management never comes into."
 talk-about-place-own-organiser = "I practically live at { $about }. Toddlers in the morning, the food bank at noon, a residents' meeting at night, and a roof that leaks on all three."
 talk-about-place-own-organiser-2 = "Everything that happens in this town happens at { $about } first, usually without a budget. Whoever turns up to help, that's who runs it."
-talk-about-place-own-clergy = "I keep a room at { $about } on Sundays and an open door the rest of the week. People come in for the tea and stay for whatever's on their mind."
+talk-about-place-own-clergy = "I keep a room at { $about } on Sundays and an open door the rest of the week. People come in for the coffee and stay for whatever's on their mind."
 talk-about-place-own-diner = "You mean { $about }? That's mine. I open at six, and by seven I know who's on the early shift and who's courting. The coffee's terrible. Nobody minds."
-talk-about-place-own-diner-2 = "Councillors on table four, the union on table six, and nobody sits at table five. I don't ask questions. I just keep { $about } running and the pot full."
-talk-about-place-own-shop = "Twenty years on the same pitch at { $about }. You see a town change from behind a till: what people put back, and what they buy on tick."
-talk-about-place-own-shop-2 = "The pitch fees at { $about } went up again, and the drains still flood on a wet Saturday. Saturdays are good, mind. The rest of the week I talk to the pigeons."
+talk-about-place-own-diner-2 = "Councilors on table four, the union on table six, and nobody sits at table five. I don't ask questions. I just keep { $about } running and the pot full."
+talk-about-place-own-shop = "Twenty years at the same stall at { $about }. You see a town change from behind a register: what people put back, and what they buy on credit."
+talk-about-place-own-shop-2 = "The stall fees at { $about } went up again, and the drains still flood on a wet Saturday. Saturdays are good, though. The rest of the week I talk to the pigeons."
 talk-about-place-own-manager = "I run { $about }. Two shifts, an order book I check every morning, and a head office that would close us on a spreadsheet if I let it."
 talk-about-place-own-manager-2 = "People think { $about } is just noise and wages. It's three hundred families' wages and one bad quarter from trouble."
 talk-about-place-own-business = "I chair the lot at { $about }. Breakfast meetings, sponsorship forms, and members who want { $chamber } off their backs and on their side at once."
-talk-about-place-own-business-2 = "What goes on at { $about }? Mostly lunches. The real business is done in the car park afterwards."
-talk-about-place-own-party = "Come up to { $about } some time: leaflets to the ceiling, a membership list I guard with my life, and a phone that only rings when someone's in trouble."
-talk-about-place-own-party-2 = "Selection meetings at { $about } get hotter than any election. I've seen friendships end over the order of names on a leaflet."
-talk-about-place-own-teacher = "At { $about } it's thirty to a class, a roof that leaks over the science room, and a head who fights for every penny. The children are brilliant."
+talk-about-place-own-business-2 = "What goes on at { $about }? Mostly lunches. The real business is done in the parking lot afterward."
+talk-about-place-own-party = "Come up to { $about } some time: flyers to the ceiling, a membership list I guard with my life, and a phone that only rings when someone's in trouble."
+talk-about-place-own-party-2 = "Nomination meetings at { $about } get hotter than any election. I've seen friendships end over the order of names on a flyer."
+talk-about-place-own-teacher = "At { $about } it's thirty to a class, a roof that leaks over the science room, and a principal who fights for every penny. The kids are wonderful."
 talk-about-place-own-teacher-2 = "Parents' evening at { $about } tells you more about this town than any council report. You hear who's working nights and who's moving away."
-talk-about-place-own-nurse = "At { $about } we see everyone sooner or later. The queue's out of the door by eight and the phones never stop. We manage. Just."
+talk-about-place-own-nurse = "At { $about } we see everyone sooner or later. The line's out the door by eight and the phones never stop. We manage. Just."
 talk-about-place-own-nurse-2 = "Work at { $about } long enough and you can tell which streets people come from by what they come in with."
 talk-about-place-own-farm = "Out at { $about } it's up before light and the weather decides the rest. Nobody from town comes out unless the road's flooded."
-talk-about-place-own-shop-steward = "On the floor at { $about } I'm the one they come to when the rota's wrong or the line's too fast. Management sees me coming and finds a meeting to be in."
+talk-about-place-own-shop-steward = "On the floor at { $about } I'm the one they come to when the schedule's wrong or the line's too fast. Management sees me coming and finds a meeting to be in."
 talk-about-place-own-harbourmaster = "Every boat in and out of { $about } goes through my book. Fewer than there were, and the dredging's three years overdue."
 talk-about-place-own-farmhand = "Out at { $about } I do whatever wants doing: fences, feed, the lambing if it comes early. The pay's seasonal. The work isn't."
 talk-about-place-own-head-teacher = "I run { $about }. Every spring I write the same letter about the roof, and every spring the answer is next year."
@@ -523,20 +523,20 @@ talk-about-place-own-park = "I keep { $about }: the beds, the paths and the benc
 talk-about-place-own-founder = "We started { $about } in a spare room. Now it's forty people, and every one of them was poached from somewhere else."
 talk-about-place-own-engineer = "At { $about } I write code for people three time zones away. Good money, and most of my team have never set foot in the town hall."
 talk-about-place-own-councillor = "In { $about }? Long evenings, longer papers, and a vote that's settled in the corridor before anyone stands up."
-talk-about-place-own-mayor = "I've an office at { $about } with a view of the car park and a diary full until spring. The building leaks. So does everything said in it."
+talk-about-place-own-mayor = "I have an office at { $about } with a view of the parking lot and a calendar full until spring. The building leaks. So does everything said in it."
 talk-about-place-own-regular = "I'm at { $about } most days. Same seat, same faces. You hear more there than you'd think."
 talk-about-place-own-cool = "You mean { $about }? I'm there every day, and what goes on there is my business, not yours."
-talk-about-place-town-hall = "You mean { $about }? Forms in, money out, and a queue either way. Everyone ends up there sooner or later."
+talk-about-place-town-hall = "You mean { $about }? Forms in, money out, and a line either way. Everyone ends up there sooner or later."
 talk-about-place-chamber = "Go and sit in the gallery at { $about } one evening. You'll learn more from who talks to whom in the break than from the votes."
-talk-about-place-centre = "Most of what matters round here happens at { $about }: toddler groups, the food bank, residents' meetings. It runs on volunteers and biscuits."
-talk-about-place-news = "The people at { $about } print what they can stand up, and what sells. Ring them with a story and you'll be in it, one way or another."
-talk-about-place-party = "Everyone knows what goes on at { $about }: leaflets, phone banks and long arguments about whose name goes first."
+talk-about-place-centre = "Most of what matters around here happens at { $about }: toddler groups, the food bank, residents' meetings. It runs on volunteers and cookies."
+talk-about-place-news = "The people at { $about } print what they can stand up, and what sells. Call them with a story and you'll be in it, one way or another."
+talk-about-place-party = "Everyone knows what goes on at { $about }: flyers, phone banks and long arguments about whose name goes first."
 talk-about-place-diner = "Everyone ends up at { $about } sooner or later. Sit near the counter and you'll hear half the town's business by lunchtime."
 talk-about-place-market = "On a Saturday at { $about } you'll meet the whole town, and every one of them has an opinion on the price of something."
 talk-about-place-union = "Thursday nights at { $about } it's standing room only. If the workers are angry about something, that's where you hear it first."
 talk-about-place-school = "Ask any parent about { $about } and you'll get the same two answers: the teachers are good, and the building isn't."
 talk-about-place-clinic = "Everyone's been to { $about }, and everyone's waited. The staff are run off their feet, and nobody blames them."
-talk-about-place-park = "On a fine day half the town's in { $about }. On a wet one it's dog walkers and the odd councillor hoping to be seen."
+talk-about-place-park = "On a fine day half the town's in { $about }. On a wet one it's dog walkers and the odd councilor hoping to be seen."
 talk-about-place-business = "Behind the door at { $about } it's breakfasts and sponsorship forms. The members want two things from { $chamber }: less of it, and more of it."
 talk-about-place-works = "This town's wages come out of { $about }, one way or another. People grumble about it, and they'd grumble a lot more if it shut."
 talk-about-place-port = "There's always something coming in or going out at { $about }. Ask the people who work it how long that'll last."
@@ -566,9 +566,9 @@ talk-pitch-fb-trade = "If it brings more people through the door, I'm for it. If
 talk-pitch-fb-farm = "Will it do anything for anyone past the last bus stop? Usually these things don't."
 talk-pitch-fb-press = "Is this on the record? Because if it is, you'll want to slow down."
 talk-pitch-fb-clergy = "I'll think on it. And I'll ask the people it's meant to help, if that's all right with you."
-talk-pitch-fb-care = "If it puts one more pair of hands where I work, you've got me. If it's leaflets, you haven't."
+talk-pitch-fb-care = "If it puts one more pair of hands where I work, you've got me. If it's flyers, you haven't."
 talk-pitch-fb-folk = "{ $about }. Sounds expensive. Is it?"
-talk-pitch-cool = "You've a nerve, coming to me with this."
+talk-pitch-cool = "You've got a nerve, coming to me with this."
 talk-pitch-cool-2 = "Sell it to me, then. I could do with a laugh."
 talk-pitch-trusted = "You know I'll hear you out. Just don't oversell it. You're better when you don't."
 talk-pitch-support = "{ $policy }. The word on the street is that { $support }. Persuade me that's enough."
@@ -578,7 +578,7 @@ talk-pitch-owed = "You want my ear on top of what you already owe me? Bold."
 talk-support-see = "Let me see what I can do."
 talk-support-depends = "That depends on what's in it for us."
 talk-support-fb-politician = "I'll look at the whip before I look at you. Nothing personal."
-talk-support-fb-party = "Support from the branch comes through selection, not over a cup of tea."
+talk-support-fb-party = "Support from the local party comes through the nomination, not over a cup of coffee."
 talk-support-fb-workers = "The members decide who we back, not me. But I'll tell them you asked."
 talk-support-fb-business = "We don't do endorsements. We do lunches. Come to one."
 talk-support-fb-trade = "I've room in my window for a poster. Whoever fixes the parking gets it."
@@ -586,7 +586,7 @@ talk-support-fb-farm = "Out here we vote for whoever turns up. You've turned up.
 talk-support-fb-press = "The paper backs nobody until the last week. You know that."
 talk-support-fb-clergy = "I won't tell anyone how to vote. I'll think kindly of you, which is free."
 talk-support-fb-care = "I can't put my name to anything. Not in my job."
-talk-support-fb-folk = "My vote? Maybe. My neighbours'? That's a bigger ask."
+talk-support-fb-folk = "My vote? Maybe. My neighbors'? That's a bigger ask."
 talk-support-cool = "Support you? After everything? You've got some neck."
 talk-support-trusted = "You've earned a fair hearing from me. More than fair."
 talk-support-owed = "Ask me again when you've paid back what you owe."
@@ -594,16 +594,16 @@ talk-support-owes = "I owe you one, I know. I'll think about it properly, I prom
 talk-support-kept = "You kept your word to me once. I'd like to keep mine."
 talk-support-bill = "{ $policy }? The public's view: { $support }. I'll go where the voters go."
 
-## Favours (politicians).
-talk-favour-ledger = "Favours are how this place works. I'll remember."
+## Favors (politicians).
+talk-favour-ledger = "Favors are how this place works. I'll remember."
 talk-favour-ledger-2 = "I'll put it in the book. Don't look like that; everybody keeps a book."
 talk-favour-noted = "Noted. Don't make me chase you for it."
 talk-favour-owed = "You owe me { $n ->
-    [one] a favour
-   *[other] { $n } favours
+    [one] a favor
+   *[other] { $n } favors
 } already."
 talk-favour-owes = "I owe you, I know. Call it in when it counts, not before."
-talk-favour-cool = "A favour? From me? I'd want it in writing first."
+talk-favour-cool = "A favor? From me? I'd want it in writing first."
 talk-favour-trusted = "That's what friends are for. I'll still write it down."
 
 ## Small talk.
@@ -616,21 +616,21 @@ talk-small-cool = "I'm not here to chat, if it's all the same to you."
 talk-small-cool-2 = "Weather's fine. Anything else?"
 talk-small-bus = "Have you seen the state of the bus shelter? Someone's had another go at it."
 talk-small-ducks = "Someone's been feeding the ducks bread again. There's a sign and everything."
-talk-small-match = "Did you see the match on Saturday? No, nor did I. I heard it, though. The whole street did."
+talk-small-match = "Did you see the game on Saturday? No, nor did I. I heard it, though. The whole street did."
 talk-small-disaster = "Everybody's got a story from when it hit. I've stopped telling mine."
-talk-small-councillor = "Did you sit through the whole planning item last week? I think I lost a year of my life."
+talk-small-councillor = "Did you sit through the whole zoning item last week? I think I lost a year of my life."
 talk-small-mayor = "I've cut so many ribbons this year I've started carrying my own scissors."
-talk-small-party = "There's a quiz night for branch funds. You're on my team; I need someone who knows the capitals."
-talk-small-steward = "Darts team lost again. We've a new captain, and it isn't helping."
-talk-small-organiser = "The youth club roof's leaking again. I've a bake sale to plan and a bucket to empty."
+talk-small-party = "There's a trivia night for party funds. You're on my team; I need someone who knows the capitals."
+talk-small-steward = "Darts team lost again. We've got a new captain, and it isn't helping."
+talk-small-organiser = "The youth club roof's leaking again. I've got a bake sale to plan and a bucket to empty."
 talk-small-business = "Golf on Sunday, if the rain holds off. It never does."
 talk-small-manager = "Machines are like children. When they go quiet, that's when you worry."
 talk-small-shopkeeper = "Had someone in this morning wanting to return half a melon. Half."
 talk-small-diner = "Someone ordered the special and asked what was in it after they'd eaten it. Never ask after."
 talk-small-farm = "Lost a ewe last week. You never get used to it, whatever anybody says."
 talk-small-press = "Do you know how hard it is to fill a paper in a quiet week? You'd not believe what's made the front."
-talk-small-clergy = "We've a jumble sale on Saturday. Bring something. Last time somebody brought a canoe."
-talk-small-nurse = "Twelve-hour shift. I'm running on biscuits and spite."
+talk-small-clergy = "We've got a rummage sale on Saturday. Bring something. Last time somebody brought a canoe."
+talk-small-nurse = "Twelve-hour shift. I'm running on vending-machine cookies and spite."
 talk-small-teacher = "Thirty reports to write. Every one of them 'a pleasure to teach'. Most of them are, honestly."
 talk-small-resident = "Our dog's learned to open the back gate. We're very proud and very tired."
 talk-small-retiree = "I've got my plot at the community garden again. The slugs are winning, but I'm not done."
@@ -642,7 +642,7 @@ talk-close-smooth-1 = "But you didn't hear that from me, of course."
 talk-close-smooth-2 = "Let's keep this between friends."
 talk-close-smooth-3 = { $speaker } smiles, as though you'd agreed to something.
 talk-close-smooth-4 = "Remember who told you first. That's all I ask."
-talk-close-smooth-5 = "Lovely to see you. Do come again when you've something to offer."
+talk-close-smooth-5 = "Lovely to see you. Do come again when you have something to offer."
 talk-close-pompous-1 = "I did say as much at the last public meeting, but nobody writes these things down."
 talk-close-pompous-2 = "You may quote me. Most people do."
 talk-close-pompous-3 = { $speaker } pauses, apparently for applause.
@@ -650,7 +650,7 @@ talk-close-pompous-4 = "I'm sure you'll find that useful. People generally do."
 talk-close-guarded-1 = "That's as far as I'll go."
 talk-close-guarded-2 = "Best not to repeat that."
 talk-close-guarded-3 = "And I'd rather you didn't mention where you heard it."
-talk-close-guarded-4 = { $speaker } looks round once more before letting you go.
+talk-close-guarded-4 = { $speaker } looks around once more before letting you go.
 talk-close-guarded-5 = "I'd rather leave it there, if it's all the same."
 talk-close-earnest-1 = "Sorry. I get carried away. But I mean it."
 talk-close-earnest-2 = "Write that down, would you? I'd like somebody to remember."
@@ -667,7 +667,7 @@ talk-close-anxious-4 = { $speaker } fiddles with a coat button until you go.
 talk-close-anxious-5 = "Sorry. Was that – sorry. I'll let you get on."
 talk-close-folksy-1 = "Now go on, before you catch your death."
 talk-close-folksy-2 = "Mind how you go, love."
-talk-close-folksy-3 = "My nan used to say a watched pot never boils. Same goes for councils."
+talk-close-folksy-3 = "My grandma used to say a watched pot never boils. Same goes for councils."
 talk-close-folksy-4 = "And eat something. You look half-starved."
 talk-close-plain-1 = "Anyway, that's how I see it."
 talk-close-plain-2 = "For what it's worth."
@@ -683,7 +683,7 @@ talk-support-split = people are split
 # Leads.
 lead-ask-diner = The diner hears everything. Someone there might say who really runs this town.
 lead-ask-market = The stallholders at the market know everyone's business. One of them might know who really runs this town.
-lead-ask-community-centre = The community centre sees who turns up when something needs doing, and who pays for it.
+lead-ask-community-centre = The community center sees who turns up when something needs doing, and who pays for it.
 lead-ask-party-office = The party office keeps a list of the people it daren't upset. Someone there might show you.
 lead-ask-back-room = There is a back room where the people who matter talk after hours. Find it, and you may find out who really runs this town.
 # Leads to who would know ($to_person, $to_hood).
@@ -697,15 +697,15 @@ lead-ask-person-about = The surest way to learn about { $to_person } is to meet 
 outcome-talk = You talked with { $name }.
 outcome-talk-again = You asked { $name } again. Nothing new came of it.
 outcome-talk-miss = { $name } couldn't help. It cost you no time.
-outcome-talk-pitch-success = { $name } came round a little on the bill.
+outcome-talk-pitch-success = { $name } came around a little on the bill.
 outcome-talk-pitch-fail = { $name } wasn't persuaded.
 outcome-talk-pitch-noted = { $name } heard you out.
 outcome-talk-support-backed = { $name } will back the bill.
 outcome-talk-support-endorsed = { $name } will speak up for you in public.
-outcome-talk-support-endorsed-favour = { $name } will speak up for you, and expects a favour in return.
+outcome-talk-support-endorsed-favour = { $name } will speak up for you, and expects a favor in return.
 outcome-talk-support-refused = { $name } turned you down.
-outcome-talk-favour-offered = You promised { $name } a favour for their support.
-outcome-talk-favour-called-in = { $name } repaid the favour on the bill.
+outcome-talk-favour-offered = You promised { $name } a favor for their support.
+outcome-talk-favour-called-in = { $name } repaid the favor on the bill.
 outcome-talk-favour-none = { $name } has nothing to trade.
 outcome-talk-small-talk = You passed the time with { $name }.
 
@@ -713,19 +713,19 @@ outcome-talk-small-talk = You passed the time with { $name }.
 action-talk = Talk to someone
 
 # What knowing the power broker opens (M6 note 27). Each label says the price.
-broker-choice-lobby = Ask them to bring the members round on { $bill } ({ $members } members, about { $votes } votes; { $price ->
-    [call_in] calls in the favour they owe you
-   *[owe] you will owe them a favour
+broker-choice-lobby = Ask them to bring the members around on { $bill } ({ $members } members, about { $votes } votes; { $price ->
+    [call_in] calls in the favor they owe you
+   *[owe] you will owe them a favor
 })
 broker-say-lobby = "{ $bill } comes up soon. A word from you would carry the members. What would it take?"
 broker-reply-lobby = "Leave it with me. You'll remember this, of course."
-broker-reply-lobby-no = "I don't see why I'd spend my favours on you."
+broker-reply-lobby-no = "I don't see why I'd spend my favors on you."
 outcome-broker-lobby = { $broker } will lean on the members. You owe them for it.
 outcome-broker-lobby-refused = { $broker } would not help you.
-broker-choice-favour = Do them a favour (they will owe you one; people who resent them will notice)
+broker-choice-favour = Do them a favor (they will owe you one; people who resent them will notice)
 broker-say-favour = "If there's something your people need from me, ask."
 broker-reply-favour = "Good of you. I won't forget it."
-outcome-broker-favour = You did { $broker } a favour. They owe you one.
+outcome-broker-favour = You did { $broker } a favor. They owe you one.
 broker-choice-oppose = Oppose them openly (popular with those who resent them, costly with those who depend on them)
 broker-say-oppose = "You don't run this town. I'll say so in public."
 broker-reply-oppose = "Say what you like. See who still takes your calls."
@@ -753,9 +753,9 @@ lobby-choice-ward = Argue from what their ward thinks of it
 lobby-choice-party = Point to their party's line
 lobby-choice-word = Remind them you kept your word to them
 lobby-choice-broker = Tell them { $broker } wants it too
-lobby-choice-rally = Ask them to bring others round ({ $members } members, about { $votes } votes)
-lobby-choice-call-in = Call in the favour they owe you
-lobby-choice-owe = Offer them a favour in return
+lobby-choice-rally = Ask them to bring others around ({ $members } members, about { $votes } votes)
+lobby-choice-call-in = Call in the favor they owe you
+lobby-choice-owe = Offer them a favor in return
 lobby-choice-after-hours = Meet after hours (better odds, a back-room deal)
 lobby-say-plain = "{ $bill } comes to a vote soon. I'd like you { $side ->
     [against] to vote it down
@@ -765,7 +765,7 @@ lobby-say-ward = "Think how { $bill } lands in your ward. Your voters will remem
 lobby-say-party = "Your party has a line on { $bill }. I'm asking you to keep to it."
 lobby-say-word = "I did what you asked of me. Trust me on { $bill }."
 lobby-say-broker = "{ $broker } wants the same as I do on { $bill }. You know what that means."
-lobby-say-rally = "People listen to you. Would you bring a few of them round on { $bill }?"
+lobby-say-rally = "People listen to you. Would you bring a few of them around on { $bill }?"
 lobby-say-call-in = "You owe me one. I'm calling it in on { $bill }."
 lobby-say-owe = "Vote with me on { $bill } and I'll owe you one."
 lobby-say-after-hours = "Not here. Let's talk properly tonight, somewhere quiet."
@@ -776,7 +776,7 @@ lobby-reply-word = "You did keep your word. I'll give you that."
 lobby-reply-broker = "Does { $broker } now. That might change things."
 lobby-reply-rally = "I can make a few calls. No promises."
 lobby-reply-call-in = "Fair enough. I owe you, and I pay what I owe."
-lobby-reply-owe = "A favour from you. I'll hold you to it."
+lobby-reply-owe = "A favor from you. I'll hold you to it."
 lobby-reply-after-hours = "All right. Not here, though."
 # The answer once the argument is settled: it worked (`won`) or not (`lost`).
 lobby-reply-plain-won = "You make a fair case. I'll look at it again."
@@ -796,16 +796,16 @@ lobby-reply-after-hours-lost = "A quiet drink won't change my mind."
 lobby-cost-time = half a slot
 lobby-cost-late = your late slot, −{ $health } health
 lobby-cost-legal = legal risk +{ $legal }
-lobby-cost-owe = you will owe { $name } a favour
-lobby-cost-call-in = spends the favour { $name } owes you
+lobby-cost-owe = you will owe { $name } a favor
+lobby-cost-call-in = spends the favor { $name } owes you
 lobby-cost-fail = if it fails, { $name } thinks less of you
 # $from and $to: their chance of a yes before and after, whole percent;
 # $now (from `now_key`): where that leaves them.
 outcome-lobby-won = { $name } moved your way on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
 outcome-lobby-lost = { $name } was not persuaded on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
-outcome-lobby-called-in = { $name } paid back the favour on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
-outcome-lobby-owe = { $name } will move on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favour.
-outcome-lobby-rallied = { $name } moved your way on { $bill } and will work on { $members } others: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favour.
+outcome-lobby-called-in = { $name } paid back the favor on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
+outcome-lobby-owe = { $name } will move on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favor.
+outcome-lobby-rallied = { $name } moved your way on { $bill } and will work on { $members } others: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favor.
 lobby-now-yes = a yes now
 lobby-now-lean_yes = leaning yes
 lobby-now-undecided = undecided
@@ -868,7 +868,7 @@ why-take-bribe = { $name } wants something for it, and will ask. Taking it is { 
 why-leak-file-exposed = There was something in { $rival }'s past to find, and { $name } ran it. Leaking it is { $severity }, with { $risk } chance that comes out too.
 why-leak-file-rumour = There was nothing solid in { $rival }'s file, so { $name } could not run it, but the talk spread. Leaking it is { $severity }, with { $risk } chance that comes out too.
 outcome-leak-talk-exposed = { $name } ran it. { $rival }'s secret is out.
-outcome-leak-talk-rumour = { $name } found nothing solid in { $rival }'s file, but a rumour is spreading.
+outcome-leak-talk-rumour = { $name } found nothing solid in { $rival }'s file, but a rumor is spreading.
 talk-why-verb-place = That is done somewhere else. Go there first.
 
 ## Conversations that remember (ENGAGEMENT §4.8, E13): lines that react to
@@ -905,7 +905,7 @@ talk-ask = { $ask_template ->
         [keep_it_quiet] what we agreed
         [introduce_me] that introduction
         [budget_second] that word before the vote
-        [buyer_grant] the grant for the works
+        [buyer_grant] the grant for the plant
         [favour_statement] that word in public
         [flood_shelter] the shelter
         [newcomers_homes] the bill for homes
@@ -919,13 +919,13 @@ talk-ask = { $ask_template ->
 # chain the engine found tells it back (`sifted`; `content/base/sift.jsonc`).
 # Arguments: `speaker`, `days` (since it was complete), the pattern's roles
 # (`town`).
-talk-sift-favour-repaid = { $speaker } catches your sleeve. "When the works in { $town } shut, I asked you for help and you gave your word. You kept it. I haven't forgotten."
-talk-sift-word-kept = { $speaker } smiles. "I asked, you promised, and it got done. Not many keep their word round here."
+talk-sift-favour-repaid = { $speaker } catches your sleeve. "When the plant in { $town } shut, I asked you for help and you gave your word. You kept it. I haven't forgotten."
+talk-sift-word-kept = { $speaker } smiles. "I asked, you promised, and it got done. Not many keep their word around here."
 talk-sift-promise-reelected = { $speaker } shakes your hand. "You kept your word to me, and { $town } kept you in. I told people that would count."
 
 # Openers.
 talk-open-did-canvass-home = { $speaker } nods. "You've been knocking on doors on our street lately."
-talk-open-did-canvass-home-cool = { $speaker } folds both arms. "I saw you on our street with your leaflets."
+talk-open-did-canvass-home-cool = { $speaker } folds both arms. "I saw you on our street with your flyers."
 talk-open-did-vote-mine = { $vote ->
         [yes] { $speaker } shakes your hand. "You voted for my bill. I saw."
         [no] { $speaker } gives you a long look. "You voted against my bill. I saw."
@@ -935,27 +935,27 @@ talk-open-did-talk = { $speaker } looks up. "Back so soon? People will think we'
 talk-open-ask-accepted = { $speaker } looks up. "Any news on { $ask }?"
 talk-open-ask-kept = { $speaker } waves you over. "There you are. You came through on { $ask }."
 talk-open-ask-broken = { $speaker } sees you coming and doesn't smile.
-talk-open-story-canvass = "You're the one going door to door round ours," says { $speaker }.
+talk-open-story-canvass = "You're the one going door to door on our side of town," says { $speaker }.
 talk-open-story-broken = { $speaker } turns away, then turns back. "Well. You've got a nerve."
 
 # Small talk.
 talk-small-did-vote-home = { $vote ->
-        [yes] "The { $law } vote: you were for it. People round here noticed."
-        [no] "The { $law } vote: you were against it. People round here noticed."
-       *[other] "The { $law } vote: you sat it out. People round here noticed that too."
+        [yes] "The { $law } vote: you were for it. People around here noticed."
+        [no] "The { $law } vote: you were against it. People around here noticed."
+       *[other] "The { $law } vote: you sat it out. People around here noticed that too."
     }
-talk-small-did-vote-home-cool = "I saw which way you went on the { $law } vote. So did my neighbours."
+talk-small-did-vote-home-cool = "I saw which way you went on the { $law } vote. So did my neighbors."
 talk-small-did-canvass-home = { $count ->
-        [one] "You've been knocking on doors round ours. Not many bother."
-       *[other] "You've been knocking on doors round ours. { $count } times now. Not many bother."
+        [one] "You've been knocking on doors on our side of town. Not many bother."
+       *[other] "You've been knocking on doors on our side of town. { $count } times now. Not many bother."
     }
-talk-small-did-canvass-home-cool = "You've been on our doorsteps. Don't expect a cup of tea."
-talk-small-did-town-hall-home = "That meeting you held round ours: people went home talking."
-talk-small-did-town-hall-home-cool = "I heard about your meeting round ours. Plenty of talk. We'll see what comes of it."
+talk-small-did-canvass-home-cool = "You've been on our doorsteps. Don't expect a cup of coffee."
+talk-small-did-town-hall-home = "That meeting you held on our side of town: people went home talking."
+talk-small-did-town-hall-home-cool = "I heard about your meeting on our side of town. Plenty of talk. We'll see what comes of it."
 talk-small-did-introduce-home = "Your bill, { $law }. It would reach our street, you know. I'm keeping an eye on it."
 talk-small-did-statement-mine = "I read what you said about my bill. I'm still deciding what I think of it."
-talk-small-did-town-hall-here = "People round here still mention that meeting you held."
-talk-small-did-canvass-here = "You were knocking on doors round here. Did anyone open up?"
+talk-small-did-town-hall-here = "People around here still mention that meeting you held."
+talk-small-did-canvass-here = "You were knocking on doors around here. Did anyone open up?"
 talk-small-did-casework-mine = "You went to the desk for me. It helped. Thank you."
 talk-small-ask-accepted = "Still waiting on { $ask }. No pressure."
 talk-small-ask-accepted-cool = "Still waiting on { $ask }. Thought I'd mention it."
@@ -985,13 +985,13 @@ talk-small-remember-broke = { $count ->
        *[other] "You've broken your word to me { $count } times. I'm still talking to you. Make of that what you will."
     }
 talk-small-story-kept = "I asked you for something, and you did it. I'll remember that when it comes to voting."
-talk-small-story-kept-after = "The neighbours have seen you about. I've told them you're one who keeps their word."
+talk-small-story-kept-after = "The neighbors have seen you about. I've told them you're one who keeps their word."
 talk-small-story-broken = "I asked you for one thing. One. I won't ask again."
 talk-small-story-mended = "After last time, I didn't think you'd come through on { $ask }. You did. We're square."
 
-# A favour.
+# A favor.
 talk-favour-did-vote-mine = { $vote ->
         [yes] "You backed my bill, so I'll hear you out."
-        [no] "You voted against my bill, and now you want a favour?"
-       *[other] "You sat out the vote on my bill. Now you want a favour?"
+        [no] "You voted against my bill, and now you want a favor?"
+       *[other] "You sat out the vote on my bill. Now you want a favor?"
     }

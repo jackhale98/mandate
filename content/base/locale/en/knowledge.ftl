@@ -9,7 +9,7 @@ knowledge-level-known = Known
 knowledge-level-detailed = Known in detail
 knowledge-as-of = as of { $month }/{ $year }
 knowledge-stale = old figures
-knowledge-rumoured = rumoured
+knowledge-rumoured = rumored
 knowledge-lead = Lead
 
 # Placeholders (unknown → the placeholder, and the lead where there is one).
@@ -38,7 +38,7 @@ rival-seat-ward = your seat in ward { $ward }
 
 # The notebook: sections and titles.
 notebook-section-people = People
-notebook-section-neighbourhoods = Neighbourhoods
+notebook-section-neighbourhoods = Neighborhoods
 notebook-section-power = Who runs things
 notebook-section-proposals = Proposals
 notebook-section-places = Places

@@ -63,7 +63,7 @@ describe("the career card", () => {
     const walked = screen.getByTestId("card-races").querySelector('[data-outcome="walked_away"]');
     expect(walked?.textContent).toContain("walked away from");
     expect(walked?.textContent).toMatch(/rated \d+%/);
-    expect(screen.getByTestId("card-arcs").textContent).toContain("still under way");
+    expect(screen.getByTestId("card-arcs").textContent).toContain("still underway");
     expect(screen.getByTestId("career-card").textContent).not.toMatch(unfilled);
   });
 
@@ -76,7 +76,7 @@ describe("the career card", () => {
     const list = screen.getByTestId("card-impact");
     const line = list.querySelector('[data-kind="homes"]')?.textContent ?? "";
     expect(line).toContain(`homes started in ${homes?.change.args.district ?? "?"}.`);
-    expect(line).toContain("You brought it in: Affordable housing programme.");
+    expect(line).toContain("You brought it in: Affordable housing program.");
     expect(list.textContent).not.toMatch(unfilled);
     expect(cardText(tr, marked)).toContain(line);
   });

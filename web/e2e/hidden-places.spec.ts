@@ -80,7 +80,7 @@ test("a hidden works yard is left out until the union hall's steward shows it", 
   places = await showPlaces(page);
   const yard = places.getByTestId("spot-works_yard").first();
   await expect(yard).toBeVisible();
-  await expect(yard).toContainText("Old works yard");
+  await expect(yard).toContainText("Old factory yard");
   await yard.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await shot(page, phone, "places-after");
   await closePocket(page);

@@ -2,7 +2,7 @@
 ## the overview) and in Today ("In the streets"), with "See it". The engine
 ## names every key (mandate-protocol `views.rs`, `pocket.rs`); $kind is
 ## the works as a noun (`mark-works-kind-*`, mark.ftl), $hood its
-## neighbourhood, $place its town, $policy the law that builds it (both
+## neighborhood, $place its town, $policy the law that builds it (both
 ## arrive as keys: `kind_key`, `policy_key`).
 
 ## Events.

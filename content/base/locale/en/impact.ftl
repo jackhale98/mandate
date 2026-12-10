@@ -59,7 +59,7 @@ impact-target-tax-points = { $direction ->
       }
   }
 impact-target-rent-cap = { $form ->
-    [words] Rent rises are capped each year.
+    [words] Rent increases are capped each year.
    *[exact] Rents may rise at most { $lo }% a year.
   }
 impact-target-protection = { $form ->
@@ -255,7 +255,7 @@ impact-cost-none = Costs nothing to run.
 impact-paid-rates = Paid from the budget as it stands.
 impact-paid-borrowing = { $borrowed }% of the cost is borrowed.
 impact-paid-levy = The tax it brings pays for it.
-impact-paid-squeeze = More than the budget can carry: it and every other programme would be funded at { $funded }%.
+impact-paid-squeeze = More than the budget can carry: it and every other program would be funded at { $funded }%.
 
 ## Who gains and who loses.
 
@@ -287,7 +287,7 @@ impact-sure-fair = Fair estimate.
 impact-sure-firm = Firm figure.
 impact-sure-none = No figures yet.
 impact-source-statistician = The statistician's figures.
-impact-source-note = The statistician's note, read { $day } { $month }.
+impact-source-note = The statistician's note, read { $month } { $day }.
 impact-source-papers = The papers sent to members.
 impact-source-claims = Only what its backers and critics claim. The statistician's note is at the town hall.
 impact-source-none = The papers go to members; the statistician's note is at the town hall.
@@ -325,7 +325,7 @@ account-in-force = { $months ->
 account-gap-funding = Funded at { $funded }%, so less was done.
 account-gap-progress = Still being put in place: { $progress }% done.
 account-gap-ended = It has ended.
-account-gap-stalled = A works it built stands half-built: started, not delivered.
+account-gap-stalled = A project it built stands half-built: started, not delivered.
 
 ## The full sheet and its tables (DEC-111, task 5): asked for by the UI. A
 ## row is named by the line's key without its direction; a cell gives the
@@ -350,9 +350,9 @@ ui-impact-in-time-mark = in time for the election
 ui-impact-no-estimate = There is no estimate for this bill: the figures cover bills still before a vote.
 ui-impact-where-loading = Reading the map…
 ui-impact-where-none = The map has no figures for this bill.
-ui-impact-where-caption = What people would feel from it, by neighbourhood
+ui-impact-where-caption = What people would feel from it, by neighborhood
 ui-impact-where-class = Feeling
-ui-impact-where-hoods = Neighbourhoods
+ui-impact-where-hoods = Neighborhoods
 ui-impact-show-map = Show on the map
 ui-impact-money-caption = The money, exact
 ui-impact-money-yearly = Yearly cost

@@ -16,10 +16,10 @@ describe("the Why panel's layout", () => {
   it("reads a law newest first, each step joined to the one above by its link", () => {
     const l = layoutWhy(tr, lawFixture());
     expect(l.rows.map((r) => [r.date, r.text, r.join])).toEqual([
-      ["12 March 2031", "Iverland passed the Transit frequency bill.", null],
-      ["5 March 2031", "You got something done.", "after"],
-      ["20 January 2031", "A new bill in Iverland: Transit frequency.", "after"],
-      ["2 November 2030", "A new proposal came onto the table.", "prompted by"],
+      ["March 12, 2031", "Iverland passed the Transit frequency bill.", null],
+      ["March 5, 2031", "You got something done.", "after"],
+      ["January 20, 2031", "A new bill in Iverland: Transit frequency.", "after"],
+      ["November 2, 2030", "A new proposal came onto the table.", "prompted by"],
     ]);
     // One line of causes: every step joins the row above it.
     expect(l.rows.every((r) => r.from === null)).toBe(true);
@@ -34,7 +34,7 @@ describe("the Why panel's layout", () => {
   });
 
   it("says the player's act is behind it, the nearest one, with the day of the step that names it", () => {
-    expect(layoutWhy(tr, lawFixture()).player).toEqual({ text: "You declared your vote on a bill.", date: "5 March 2031" });
+    expect(layoutWhy(tr, lawFixture()).player).toEqual({ text: "You declared your vote on a bill.", date: "March 5, 2031" });
     expect(layoutWhy(tr, closureFixture()).player).toBeNull();
   });
 

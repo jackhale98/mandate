@@ -26,7 +26,7 @@ describe("playtest fixes 1", () => {
   it("a deadline settled as this turn ends reads 'this turn', with no date before the bar's", () => {
     const d = { deadline: { day_number: 10, year: 2020, month: 1, day: 11 }, days_left: 0 } as DecisionView;
     expect(deadlineText(tr, d)).toBe("Decide this turn");
-    expect(deadlineText(tr, { ...d, days_left: 9 })).toBe("Decide by 11 January 2020 · 9 days left");
+    expect(deadlineText(tr, { ...d, days_left: 9 })).toBe("Decide by January 11, 2020 · 9 days left");
     const offer = fixture.pocket_asks.find((a) => a.status === "offered");
     if (!offer) throw new Error("no offer in the fixture");
     render(

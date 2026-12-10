@@ -12,7 +12,7 @@ pub(super) const WORRY_WORDS: &[(&str, &[&str])] = &[
             "rent",
             "rents",
             "landlord*",
-            "one-bed",
+            "one-bed*",
             "housing",
             "mortgage*",
         ],
@@ -33,13 +33,16 @@ pub(super) const WORRY_WORDS: &[(&str, &[&str])] = &[
         "concern.environment",
         &["pollution", "the air", "smoke", "fumes", "wheez*", "foam"],
     ),
-    (
-        "concern.taxes",
-        &["the rates", "rates bill", "property tax", "tax bills"],
-    ),
+    ("concern.taxes", &["property tax", "tax bills"]),
     (
         "concern.services",
-        &["bins", "library", "waiting room", "late bus", "glue sticks"],
+        &[
+            "trash",
+            "library",
+            "waiting room",
+            "late bus",
+            "glue sticks",
+        ],
     ),
     (
         "concern.schools_health",
@@ -60,11 +63,11 @@ pub(super) const WORRY_WORDS: &[(&str, &[&str])] = &[
     ),
     (
         "concern.young_leaving",
-        &["nothing for them here", "young ones left", "pensioners now"],
+        &["nothing for them here", "young ones left", "retirees now"],
     ),
     (
         "concern.upkeep",
-        &["tyres", "street lights", "drains back up"],
+        &["tires", "street lights", "drains back up"],
     ),
     (
         "concern.trust",
@@ -74,8 +77,8 @@ pub(super) const WORRY_WORDS: &[(&str, &[&str])] = &[
         "concern.development",
         &[
             "cranes everywhere",
-            "going to be flats",
-            "the works have been",
+            "going to be apartments",
+            "the construction has been",
         ],
     ),
     (

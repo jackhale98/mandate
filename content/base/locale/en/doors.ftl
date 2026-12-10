@@ -5,7 +5,7 @@
 ## Who answers, and what they say first.
 door-open-answers = { $given } { $family } comes to the door.
 door-open-not-in = No answer at number { $number }. The { $family } family are out.
-door-open-vacant = Number { $number } stands empty. The curtains are gone and the post is piling up.
+door-open-vacant = Number { $number } stands empty. The curtains are gone and the mail is piling up.
 door-work-plant-running = “I work at { $plant }.”
 door-work-plant-short = “I work at { $plant }, when it’s open. Short time again.”
 door-work-plant-notice = “I work at { $plant }. For now. You’ll have heard about the notice.”
@@ -27,10 +27,10 @@ door-mood-warm = They seem glad it is you.
 door-mood-neutral = They wait to hear what you want.
 door-mood-cool = They keep the door half shut.
 door-mood-stranger = They don’t know who you are.
-door-again = “You came round in { $month }.”
-door-again-worry = “You came round in { $month } about { $worry }.”
-door-again-poster = “You came round in { $month }. The poster’s still up.”
-door-again-vote = “You came round in { $month }. I said you’d have my vote.”
+door-again = “You came by in { $month }.”
+door-again-worry = “You came by in { $month } about { $worry }.”
+door-again-poster = “You came by in { $month }. The poster’s still up.”
+door-again-vote = “You came by in { $month }. I said you’d have my vote.”
 
 ## Their reply (the knock's outcome).
 door-reply-not-in = You push a card through the door.
@@ -44,7 +44,7 @@ door-reply-ask-vote-yes = “You’ve got my vote,” { $given } says.
 door-reply-ask-vote-no = “We’ll see,” { $given } says. “I haven’t decided.”
 door-reply-ask-poster-yes = { $given } takes a poster for the window.
 door-reply-ask-poster-no = “Not in the window, no,” { $given } says. “But good luck.”
-door-agreed = Door after door says the same: you know what this neighbourhood is worried about.
+door-agreed = Door after door says the same: you know what this neighborhood is worried about.
 
 ## The street and the doorstep (the pocket's rows, the door sheet).
 ui-doors = Doors

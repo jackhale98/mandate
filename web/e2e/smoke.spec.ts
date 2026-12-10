@@ -109,7 +109,7 @@ test("draft, introduce, lobby and resume mid-turn", async ({ page }) => {
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();
   await expect(panel.getByTestId("town-data")).toBeVisible();
   const catalog = panel.getByTestId("catalog");
-  await catalog.getByRole("button", { name: /Neighbourhood parks|Parks/ }).first().click();
+  await catalog.getByRole("button", { name: /Neighborhood parks|Parks/ }).first().click();
   await catalog.getByRole("button", { name: "Create draft" }).click();
   await expect(page.getByTestId("toast")).toHaveText(/Draft created/);
   // Introducing is done in the council chamber: one tap walks there and acts.
@@ -153,7 +153,7 @@ test("a full local election", async ({ page }) => {
   await page.getByRole("button", { name: "Begin", exact: true }).click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
   const pocket = await openPocket(page);
-  await expect(pocket.getByTestId("pocket-election")).toContainText("3 November 2020");
+  await expect(pocket.getByTestId("pocket-election")).toContainText("November 3, 2020");
   await pocket.getByRole("button", { name: "Close" }).click();
   await showPlaces(page);
   await page.getByTestId("spot-party_office").click();
@@ -173,7 +173,7 @@ test("a full local election", async ({ page }) => {
   await expect(page.getByText("Campaign season", { exact: true })).toBeVisible();
   // Campaign: one canvass from the agenda (it walks to the streets), then let the weeks run.
   const agenda = await openAgenda(page);
-  await agenda.getByText("Canvass a neighbourhood", { exact: true }).click();
+  await agenda.getByText("Canvass a neighborhood", { exact: true }).click();
   await expect(agenda.getByTestId("route")).toContainText("Streets of");
   const route = (await agenda.getByTestId("route").textContent()) ?? "";
   await agenda.getByRole("button", { name: "Go" }).click();

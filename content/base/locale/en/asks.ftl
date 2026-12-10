@@ -12,14 +12,14 @@ ask-casework = { $asker_occupation ->
         [nurse] A school place
         [student] A school place
         [retiree] A benefits form
-        [farmer] A planning objection
-        [farmhand] A planning objection
-        [shopkeeper] A planning objection
-        [diner_owner] A planning objection
+        [farmer] A zoning objection
+        [farmhand] A zoning objection
+        [shopkeeper] A zoning objection
+        [diner_owner] A zoning objection
        *[other] A blocked drain
     }
 ask-casework-detail = { $history ->
-        [kept] { $asker } ({ $asker_role }) remembers you sorted something out before, and has another problem.{ " " }
+        [kept] { $asker } ({ $asker_role }) remembers you fixed something before, and has another problem.{ " " }
         [broken] { $asker } ({ $asker_role }) has not forgotten the last time you said you would help.{ " " }
        *[none] { "" }
     }{ $asker_occupation ->
@@ -27,15 +27,15 @@ ask-casework-detail = { $history ->
         [nurse] { $asker } has a child in { $asker_hood } turned down for a school place, and the appeal is going nowhere.
         [student] { $asker }'s younger brother has been turned down for a school place in { $asker_hood }, and the appeal is going nowhere.
         [retiree] { $asker } has been waiting months for a benefits claim in { $asker_hood }. The town hall keeps losing the form.
-        [farmer] { $asker } is fighting a planning application next to their land in { $asker_hood } and cannot get anyone at the town hall to answer.
-        [farmhand] { $asker } is fighting a planning application at the edge of { $asker_hood } and cannot get anyone at the town hall to answer.
-        [shopkeeper] { $asker } is fighting a planning application next to their shop in { $asker_hood } and cannot get anyone at the town hall to answer.
-        [diner_owner] { $asker } is fighting a planning application next to their diner in { $asker_hood } and cannot get anyone at the town hall to answer.
+        [farmer] { $asker } is fighting a zoning application next to their land in { $asker_hood } and cannot get anyone at the town hall to answer.
+        [farmhand] { $asker } is fighting a zoning application at the edge of { $asker_hood } and cannot get anyone at the town hall to answer.
+        [shopkeeper] { $asker } is fighting a zoning application next to their store in { $asker_hood } and cannot get anyone at the town hall to answer.
+        [diner_owner] { $asker } is fighting a zoning application next to their diner in { $asker_hood } and cannot get anyone at the town hall to answer.
        *[other] The drain on { $asker }'s street in { $asker_hood } has been blocked for weeks. Every time it rains, the road floods.
     }
 ask-casework-need = Sort it out at the town hall
-ask-casework-kept = You sorted out { $asker }'s problem. Word gets around { $asker_hood }.
-ask-casework-broken = You never sorted out { $asker }'s problem. They told the neighbours.
+ask-casework-kept = You took care of { $asker }'s problem. Word gets around { $asker_hood }.
+ask-casework-broken = You never took care of { $asker }'s problem. They told the neighbors.
 
 ## Vote with me (was the request "the vote between friends")
 ask-vote-with-me = A vote between friends
@@ -86,7 +86,7 @@ ask-attend-meeting-broken = The traders met without you. { $asker } made sure ev
 
 ## The picket line (was the request "the workers' campaign")
 ask-join-picket = The picket line
-ask-join-picket-detail = { $asker } ({ $asker_role }) is organising the laid-off workers of { $town } and asks you to come to { $place }, then say publicly that the town needs those jobs back.
+ask-join-picket-detail = { $asker } ({ $asker_role }) is organizing the laid-off workers of { $town } and asks you to come to { $place }, then say publicly that the town needs those jobs back.
 ask-join-picket-need = Go to { $place }, then make a statement about jobs
 ask-join-picket-kept = You stood with the workers and said so in public. The party grumbled.
 ask-join-picket-broken = You promised the workers your voice and never gave it. { $asker } said so on the picket line.
@@ -109,7 +109,7 @@ ask-draft-answer-broken = You promised { $asker } a bill on { $crisis }, and non
 ask-broker-vote = A word from { $asker }
 ask-broker-vote-detail = { $asker } ({ $asker_role }) has an interest in the { $bill } bill and lets you know, over coffee, that a yes would be remembered.
 ask-broker-vote-need = Vote yes on the { $bill } bill
-ask-broker-vote-kept = You voted yes on the { $bill } bill. { $asker } remembers favours.
+ask-broker-vote-kept = You voted yes on the { $bill } bill. { $asker } remembers favors.
 ask-broker-vote-broken = You let { $asker } down on the { $bill } bill. They remember that too.
 
 ## After the disaster
@@ -170,7 +170,7 @@ talk-ask-introduce-curt = "Fine. Ten minutes, and they bring whatever it is in w
 talk-ask-introduce-decline = "I don't take meetings on your say-so. Ask me again when we're on better terms."
 ask-choice-introduce-asker = Tell { $asker } it is arranged
 ask-say-introduce-asker = "I spoke to { $official }. They'll see you."
-talk-ask-introduce-thanks = "They will? Thank you. I'll ring the office first thing tomorrow."
+talk-ask-introduce-thanks = "They will? Thank you. I'll call the office first thing tomorrow."
 ask-choice-second-my-bill = Hear { $asker } out on the { $bill } bill
 ask-say-second-my-bill = "Go on, then. What does the { $bill } bill do?"
 talk-ask-second-my-bill = "Thank you. Here's the page that matters, and here's who it helps. Read the rest on the bus."
@@ -194,16 +194,16 @@ promise-answer-crisis-detail = You promise { $constituency } that you will get t
 promise-answer-crisis-need = Sponsor the { $answer } bill and see it enacted
 promise-answer-crisis-kept = The { $answer } bill is law. You kept your word to { $constituency }.
 promise-answer-crisis-broken = You promised { $constituency } the { $answer } bill. It never came.
-promise-no-tax-rise = No rise in taxes
-promise-no-tax-rise-detail = You promise { $constituency } that you will not vote for or propose any rise in the town's taxes.
-promise-no-tax-rise-need = Vote against every tax rise
+promise-no-tax-rise = No tax increase
+promise-no-tax-rise-detail = You promise { $constituency } that you will not vote for or propose any increase in the town's taxes.
+promise-no-tax-rise-need = Vote against every tax increase
 promise-no-tax-rise-kept = You kept taxes where they were, as you promised.
-promise-no-tax-rise-broken = You promised no tax rise and backed one anyway. Your opponents will not let anyone forget it.
-promise-town-halls = A meeting in every neighbourhood
-promise-town-halls-detail = You promise { $constituency } a public meeting in every one of its neighbourhoods within half a year.
-promise-town-halls-need = Hold a town hall in each neighbourhood
-promise-town-halls-kept = You held a meeting in every neighbourhood, as you promised.
-promise-town-halls-broken = You promised a meeting in every neighbourhood. Some are still waiting.
+promise-no-tax-rise-broken = You promised no tax increase and backed one anyway. Your opponents will not let anyone forget it.
+promise-town-halls = A meeting in every neighborhood
+promise-town-halls-detail = You promise { $constituency } a public meeting in every one of its neighborhoods within half a year.
+promise-town-halls-need = Hold a town hall in each neighborhood
+promise-town-halls-kept = You held a meeting in every neighborhood, as you promised.
+promise-town-halls-broken = You promised a meeting in every neighborhood. Some are still waiting.
 promise-jobs = Jobs first
 promise-jobs-detail = You promise { $constituency } that you will put jobs first, and get a bill for them passed.
 promise-jobs-need = Sponsor a jobs bill and see it enacted
@@ -249,11 +249,11 @@ ask-void-lost = You lost the race: the promise no longer stands.
 outcome-ask-accepted = You said yes: { $ask }.
 outcome-ask-declined = You said no: { $ask }.
 outcome-promised = You made a promise: { $promise }.
-outcome-casework-sorted = You sorted out { $name }'s problem at the services desk.
-outcome-casework-chased = You chased it up for { $name }, but it is not sorted yet. ({ $odds }% chance each try.)
+outcome-casework-sorted = You took care of { $name }'s problem at the services desk.
+outcome-casework-chased = You chased it up for { $name }, but it is not fixed yet. ({ $odds }% chance each try.)
 action-casework = Sort it out
 
-## A favour owed over an ask (the favour ledger)
+## A favor owed over an ask (the favor ledger)
 favour-ask = A promise kept or made over an ask
 
 ## The Legacy record
@@ -302,7 +302,7 @@ ui-ask-go-label = Go to { $place } for: { $ask }
 ui-ask-talk = Talk to { $name }
 ui-ask-casework = Sort it out
 ui-ask-casework-label = Sort it out at the town hall: { $ask } ({ $pct }% chance)
-ui-ask-odds = { $pct }% chance it is sorted this try; a try takes a slot.
+ui-ask-odds = { $pct }% chance it gets fixed this try; a try takes a slot.
 ui-ask-details = What it means
 ui-ask-if-kept = If you keep it
 ui-ask-if-broken = If you break it

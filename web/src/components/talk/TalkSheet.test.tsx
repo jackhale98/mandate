@@ -114,7 +114,7 @@ describe("dialogue mode", () => {
     render(<TalkSheet />);
     expect(screen.getByRole("dialog", { name: "Talking with Dana Price" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Dana Price" })).toBeTruthy();
-    expect(screen.getByTestId("talk-opinion").textContent).toBe("Warm towards you");
+    expect(screen.getByTestId("talk-opinion").textContent).toBe("Warm toward you");
     expect(screen.getByTestId("talk-cost").textContent).toMatch(/^Talking ½ slot · 2 left.*half a slot.*2 slots left/);
     // Away from the street (no stage): over a portrait.
     expect(screen.getByTestId("talk-layer").dataset.mode).toBe("portrait");
@@ -310,7 +310,7 @@ describe("dialogue mode", () => {
     for (let i = 1; i < pages.length; i++) fireEvent.click(choice("talk-continue"));
     expect(screen.queryByTestId("talk-continue")).toBeNull();
     // The last page: the mood's change, as a stage direction.
-    expect(screen.getByTestId("talk-bubble").textContent).toContain("Dana Price seems warmer towards you.");
+    expect(screen.getByTestId("talk-bubble").textContent).toContain("Dana Price seems warmer toward you.");
     expect(screen.getByTestId("talk-outcome").textContent).toBe("You talked with Dana Price.");
     const noted = screen.getByTestId("talk-noted");
     expect(noted.textContent).toContain("Noted: What Ashford worries about: Housing");

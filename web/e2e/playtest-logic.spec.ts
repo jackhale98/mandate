@@ -53,7 +53,7 @@ test("playtest logic: the count's chance and reasons, a lobbying outcome's figur
   const panel = page.getByTestId("place-panel");
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();
   const catalog = panel.getByTestId("catalog");
-  await catalog.getByRole("button", { name: /Neighbourhood parks|Parks/ }).first().click();
+  await catalog.getByRole("button", { name: /Neighborhood parks|Parks/ }).first().click();
   await catalog.getByRole("button", { name: "Create draft" }).click();
   await expect(page.getByTestId("toast")).toHaveText(/Draft created/);
   await panel.getByTestId("bills").getByRole("button", { name: "Introduce to council" }).click();

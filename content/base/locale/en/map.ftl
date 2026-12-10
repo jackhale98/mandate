@@ -17,15 +17,15 @@ town-map-layer-people = People
 town-map-layer-people-unit = People you have heard of, where you know to find them
 town-map-layer-people-note = A number is several people at one place. Tap it for the list.
 town-map-layer-worries = Worries
-town-map-layer-worries-unit = What each neighbourhood worries about, as far as you know
+town-map-layer-worries-unit = What each neighborhood worries about, as far as you know
 town-map-layer-worries-note = Striped: you have not heard what worries people there.
 town-map-layer-bill-impact = A bill's impact
-town-map-layer-bill-impact-unit = What people in each neighbourhood would feel from the bill, at the horizon on its card
+town-map-layer-bill-impact-unit = What people in each neighborhood would feel from the bill, at the horizon on its card
 town-map-layer-bill-impact-note = How much, where you have canvassed and have the members' papers or the statistician's note; elsewhere only which way. Striped: you have not heard what people there think. Striped across: they would lose by it.
 town-map-layer-asks = Asks
 town-map-layer-asks-unit = Where your open asks and promises come from
 town-map-layer-upkeep = Upkeep
-town-map-layer-upkeep-unit = The state of each neighbourhood's streets
+town-map-layer-upkeep-unit = The state of each neighborhood's streets
 town-map-layer-upkeep-note = The more run down, the more faults open.
 
 # Engine: legend entries, filters and the worries layer's choices.
@@ -99,6 +99,6 @@ ui-town-map-cluster-title = At { $place }
 
 # UI: worries.
 ui-town-map-unknown = Not known yet
-ui-town-map-readout-hint = Tap a neighbourhood to read it.
+ui-town-map-readout-hint = Tap a neighborhood to read it.
 ui-town-map-readout-worries = Worries you know of: { $list }
-ui-town-map-elsewhere = Not from one neighbourhood
+ui-town-map-elsewhere = Not from one neighborhood

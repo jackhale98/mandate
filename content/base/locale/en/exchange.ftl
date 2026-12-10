@@ -24,7 +24,7 @@
 
 ## The shared set: labels (one a kind of line).
 exchange-label-record = { $record ->
-        [works] Answer with the works you opened: { $law }
+        [works] Answer with the public works you opened: { $law }
         [vote_for] Answer with your vote for { $law }
         [vote_against] Answer with your vote against { $law }
         [kept] Answer with a promise kept: { $promise }
@@ -34,7 +34,7 @@ exchange-label-record = { $record ->
 exchange-label-heard = What you heard in { $group }
 exchange-label-turn = Turn it on their record
 exchange-label-promise = Promise it now: { $promise }
-exchange-label-act = Say you will table it: { $law }
+exchange-label-act = Say you will introduce it: { $law }
 exchange-label-own = Own it
 exchange-label-deny = Deny it
 exchange-label-offer = Stay for every question
@@ -46,10 +46,10 @@ exchange-label-pass = Move on
 exchange-locked-record = Answer with your record: a law of yours in force would speak for you here.
 exchange-locked-record-worry = Answer with your record: a law of yours on { $worry }, a vote cast on it, or a promise kept would speak for you here.
 exchange-locked-heard = What you heard on the doorstep: someone who knows { $group } could tell you what it worries about.
-exchange-locked-turn-unknown = Turn it on their record: the paper's cuttings would tell you where { $other } stands.
+exchange-locked-turn-unknown = Turn it on their record: the paper's clippings would tell you where { $other } stands.
 exchange-locked-turn-nothing = Turn it on their record: there is nothing on { $other } that would stand up.
 exchange-locked-promise = Promise it now: you have no promise left to give this campaign.
-exchange-locked-act = Say you will table it: a post that drafts bills would let you.
+exchange-locked-act = Say you will introduce it: a post that drafts bills would let you.
 exchange-locked-second = Let someone speak for you: someone with a name in town might, if you asked first.
 exchange-locked-proof = Show them: you would need something in your hand.
 
@@ -100,14 +100,14 @@ event-arc-exchange-round = { $stood ->
 event-arc-exchange-unanswered = Round { $round } went unanswered.
 
 ## The debate (arc.rival, the showdown).
-exchange-debate-offer = { $rival } has called a debate at { $hall } on { $clock_day } { $clock_month }. If you are not there, your chair stays empty.
+exchange-debate-offer = { $rival } has called a debate at { $hall } on { $clock_month } { $clock_day }. If you are not there, your chair stays empty.
 exchange-debate-open = You take your place at { $hall }. { $rival } is across from you, and the room is full.
 exchange-debate-left = You walked out of { $hall } before it was over.
 
 ## The rival's prompts. Three wordings each; the engine draws one.
-exchange-debate-prompt-broken_promise-1 = "'{ $promise }.' Your words, on your leaflet. Tell this hall what became of them."
+exchange-debate-prompt-broken_promise-1 = "'{ $promise }.' Your words, on your flyer. Tell this hall what became of them."
 exchange-debate-prompt-broken_promise-2 = "You stood up and promised: '{ $promise }'. It did not happen. Why believe the next one?"
-exchange-debate-prompt-broken_promise-3 = "'{ $promise }.' People here kept the leaflet. When did you stop meaning it?"
+exchange-debate-prompt-broken_promise-3 = "'{ $promise }.' People here kept the flyer. When did you stop meaning it?"
 exchange-debate-prompt-vote_against_lean-1 = "You voted on { $law }. Ask { $group } what that vote did for them."
 exchange-debate-prompt-vote_against_lean-2 = "{ $group } wanted one thing from you on { $law }, and you gave them the other."
 exchange-debate-prompt-vote_against_lean-3 = "When { $law } came up, { $group } watched how you voted. They remember."
@@ -166,7 +166,7 @@ exchange-debate-say-own-2 = "I will not dress it up. It happened, and I answer f
 exchange-debate-say-second-1 = "You have heard enough from me. { $second } asked to say a word."
 exchange-debate-say-second-2 = "Do not take my word for it. { $second } knows this town better than either of us."
 exchange-debate-say-pass-1 = "I have said what I have to say on that. Next question."
-exchange-debate-say-pass-2 = "We could go round on that all night. Let us move on."
+exchange-debate-say-pass-2 = "We could go around on that all night. Let us move on."
 
 ## The rival's answers, where they hold one.
 exchange-debate-reply-record = { $record ->
@@ -200,9 +200,9 @@ talk-arc-rival-rehearse-no = "I have not the time this week. Ask me when we know
 talk-arc-rival-backer = Ask them to speak for you at the debate
 talk-arc-rival-backer-say = "Would you say a word for me at { $hall }? They listen to you there."
 talk-arc-rival-backer-yes = "I will stand up and say it. Do not make me regret it."
-talk-arc-rival-backer-no = "My name is all I have round here. I am not lending it yet."
-visit-arc-rival-cuttings = Read the cuttings on your rival
-outcome-arc-rival-cuttings = You went through the cuttings on { $rival } at { $paper }: every vote and every quote, back to the start.
+talk-arc-rival-backer-no = "My name is all I have around here. I am not lending it yet."
+visit-arc-rival-cuttings = Read the clippings on your rival
+outcome-arc-rival-cuttings = You went through the clippings on { $rival } at { $paper }: every vote and every quote, back to the start.
 
 ## The screen (task X2): how a group leans, how it moved, its name.
 exchange-lean-against-2 = Firmly against you
@@ -237,9 +237,9 @@ exchange-risk-secondhand-short = Second-hand
 exchange-risk-slip-short = { $pct }% slip
 
 ## The meeting after the water (arc.flood, the meeting): the floor, in the
-## organiser's voice. Arguments beside the shared set: `$organiser`, `$hall`,
+## organizer's voice. Arguments beside the shared set: `$organiser`, `$hall`,
 ## `$hood`.
-exchange-flood-offer = { $organiser } has called a meeting at { $hall } on { $clock_day } { $clock_month }. People from { $hood } will be there, with or without you.
+exchange-flood-offer = { $organiser } has called a meeting at { $hall } on { $clock_month } { $clock_day }. People from { $hood } will be there, with or without you.
 exchange-flood-open = You come into { $hall }. Every chair is taken, people are standing at the back, and { $organiser } has the floor.
 exchange-flood-left = You left { $hall } with hands still up.
 exchange-flood-prompt-absent-1 = "We asked for help these last weeks, and some of it never came. Where were you?"
@@ -248,7 +248,7 @@ exchange-flood-prompt-absent-3 = "You have been hard to find since the water cam
 exchange-flood-prompt-broken_promise-1 = "'{ $promise }.' You said it. What happened to it?"
 exchange-flood-prompt-broken_promise-2 = "You promised us '{ $promise }'. We are still waiting."
 exchange-flood-prompt-broken_promise-3 = "'{ $promise }.' People here remember you saying it. Do you?"
-exchange-flood-prompt-governing_record-1 = "Your side runs things round here. Ask { $group } how that has gone since the water came."
+exchange-flood-prompt-governing_record-1 = "Your side runs things around here. Ask { $group } how that has gone since the water came."
 exchange-flood-prompt-governing_record-2 = "{ $group } has watched your people in charge, and has not liked what it saw."
 exchange-flood-prompt-governing_record-3 = "What is wrong in { $group } went wrong with your side in the chairs."
 exchange-flood-prompt-failed_law-1 = "{ $law } was yours. What has it done for anyone in this room?"
@@ -282,7 +282,7 @@ exchange-flood-say-own-2 = "I will not dress it up. It happened, and I answer fo
 exchange-flood-say-offer-1 = "I am not going anywhere tonight. I will stay until the last hand goes down."
 exchange-flood-say-offer-2 = "Ask me anything. I will be here until everyone has had their say."
 exchange-flood-say-pass-1 = "I have said what I can say on that. Next question."
-exchange-flood-say-pass-2 = "We could go round on that all night. Let us take the next one."
+exchange-flood-say-pass-2 = "We could go around on that all night. Let us take the next one."
 exchange-flood-reply-record = "And who got the money from it? Not the streets that flooded."
 exchange-flood-reply-act = "A draft. We have had drafts. We want a date."
 exchange-flood-result-won = The meeting at { $hall } went your way. People from { $hood } left talking about what you said.
@@ -297,16 +297,16 @@ exchange-flood-headline-absent = Empty chair at { $hall } as { $hood } asks for 
 ## The members' meeting (arc.plant_closure, the hall): the floor, in the
 ## steward's voice. Arguments beside the shared set: `$steward`, `$owner`,
 ## `$hall`, `$hood`.
-exchange-plant-offer = { $steward } has called the members to { $hall } on { $clock_day } { $clock_month }. If you are not there, they will notice.
+exchange-plant-offer = { $steward } has called the members to { $hall } on { $clock_month } { $clock_day }. If you are not there, they will notice.
 exchange-plant-open = You come into { $hall }. The members fill the chairs in their work clothes, and { $steward } has the floor.
 exchange-plant-left = You left { $hall } before the members had finished with you.
 exchange-plant-prompt-absent-1 = "We asked you to stand with us these last weeks. We looked for you, and you were not there."
 exchange-plant-prompt-absent-2 = "People in this hall waited on a word from you, and got nothing."
 exchange-plant-prompt-absent-3 = "You kept away while the notice was up. Why come now?"
 exchange-plant-prompt-broken_promise-1 = "'{ $promise }.' Your words. Tell the members what became of them."
-exchange-plant-prompt-broken_promise-2 = "You promised '{ $promise }'. People in this hall kept the leaflet."
+exchange-plant-prompt-broken_promise-2 = "You promised '{ $promise }'. People in this hall kept the flyer."
 exchange-plant-prompt-broken_promise-3 = "'{ $promise }.' Why should anyone here believe the next one?"
-exchange-plant-prompt-governing_record-1 = "Your side has run things round here while the orders dried up. Ask { $group } how that went."
+exchange-plant-prompt-governing_record-1 = "Your side has run things around here while the orders dried up. Ask { $group } how that went."
 exchange-plant-prompt-governing_record-2 = "{ $group } has watched your people in charge. A notice on the gate is what it got."
 exchange-plant-prompt-governing_record-3 = "What has gone wrong in { $group } went wrong with your side in the chairs."
 exchange-plant-prompt-failed_law-1 = "{ $law } was yours. What did it do for anyone with a job to lose?"
@@ -340,7 +340,7 @@ exchange-plant-say-own-2 = "I will not dress it up. It happened, and I answer fo
 exchange-plant-say-offer-1 = "I am not going anywhere tonight. I will stay until the last hand goes down."
 exchange-plant-say-offer-2 = "Ask me anything. I will be here until every member has had their say."
 exchange-plant-say-pass-1 = "I have said what I can say on that. Next question."
-exchange-plant-say-pass-2 = "We could go round on that all night. Let us take the next one."
+exchange-plant-say-pass-2 = "We could go around on that all night. Let us take the next one."
 exchange-plant-reply-record = "That is on paper. The notice is on the gate."
 exchange-plant-reply-act = "A draft will not keep the line running past the date."
 exchange-plant-result-won = The members at { $hall } heard you out, and some of them clapped. { $steward } shook your hand at the door.
@@ -352,10 +352,10 @@ exchange-plant-headline-split = Divided meeting at { $hall } over the closure no
 exchange-plant-headline-lost = Angry meeting at { $hall } over the closure notice
 exchange-plant-headline-absent = Empty chair at { $hall } as the members meet over the closure
 
-## The meeting at the hall (arc.zoning's turn): the neighbour who called it
-## has the floor; the organiser may speak for the player.
+## The meeting at the hall (arc.zoning's turn): the neighbor who called it
+## has the floor; the organizer may speak for the player.
 exchange-zoning-title = The meeting about { $hood } at { $hall }
-exchange-zoning-offer ={ $neighbour } has called a meeting at { $hall } about the plans for { $hood }, on { $clock_day } { $clock_month }. The street will be there.
+exchange-zoning-offer ={ $neighbour } has called a meeting at { $hall } about the plans for { $hood }, on { $clock_month } { $clock_day }. The street will be there.
 exchange-zoning-open = You come into { $hall }. The drawings are pinned to a board at the front, the chairs are four deep, and { $neighbour } has the floor.
 exchange-zoning-left = You left { $hall } with the drawings still on the board and hands still up.
 exchange-zoning-prompt-absent-1 = "We wrote to you about these plans. We are still waiting for a reply."
@@ -400,7 +400,7 @@ exchange-zoning-say-offer-2 = "Ask me anything about the plans. I am here until 
 exchange-zoning-say-second-1 = "{ $second } knows the waiting list better than I do. Let them tell you."
 exchange-zoning-say-second-2 = "Do not take it from me. { $second } has the names of the families. Hear them."
 exchange-zoning-say-proof-1 = "These are the drawings. Four floors, set back from the road, not ten. Look for yourselves."
-exchange-zoning-say-proof-2 = "Here is what is actually planned. Pass it round: the floors, the gardens, the share for local people."
+exchange-zoning-say-proof-2 = "Here is what is actually planned. Pass it around: the floors, the yards, the share for local people."
 exchange-zoning-say-pass-1 = "I have said what I can on that. Let us take the next question."
 exchange-zoning-say-pass-2 = "We could argue that all night. Next hand."
 exchange-zoning-reply-record = "That was on paper. The drawings on that board are not."
@@ -516,7 +516,7 @@ exchange-townhall-open = { $floor_cast ->
 exchange-townhall-left = You left { $room } with the question still hanging.
 
 exchange-townhall-prompt-broken_promise-1 = "You promised us '{ $promise }'. We are still waiting. Why?"
-exchange-townhall-prompt-broken_promise-2 = "I have your leaflet here. It says '{ $promise }'. What happened?"
+exchange-townhall-prompt-broken_promise-2 = "I have your flyer here. It says '{ $promise }'. What happened?"
 exchange-townhall-prompt-broken_promise-3 = "'{ $promise }.' Those were your words. Did you mean them?"
 exchange-townhall-prompt-vote_against_lean-1 = "You voted on { $law }. People like me in { $group } wanted the other way. Why?"
 exchange-townhall-prompt-vote_against_lean-2 = "{ $group } is in this room. Tell us why you voted the way you did on { $law }."
@@ -596,7 +596,7 @@ exchange-speech-open = { $rival_cast ->
 exchange-speech-left = You stepped down and walked off before the crowd was done with you.
 
 exchange-speech-prompt-broken_promise-1 = A voice from the back: "'{ $promise }!' You said that last time! What happened?"
-exchange-speech-prompt-broken_promise-2 = Someone holds up an old leaflet: "'{ $promise }.' Remember this?"
+exchange-speech-prompt-broken_promise-2 = Someone holds up an old flyer: "'{ $promise }.' Remember this?"
 exchange-speech-prompt-broken_promise-3 = A heckler: "Promises! Like '{ $promise }'? We are still waiting!"
 exchange-speech-prompt-vote_against_lean-1 = A voice from the back: "You voted the wrong way on { $law }! Ask { $group }!"
 exchange-speech-prompt-vote_against_lean-2 = Someone shouts: "{ $group } remembers your vote on { $law }!"

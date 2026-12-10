@@ -38,9 +38,9 @@ scene-quote-opposed-my-bill = { $subject_kind ->
    *[other] You voted against my bill in { $year }.
 }
 scene-quote-promised-favour = { $subject_kind ->
-    [bill] You promised me a favour over the { $subject } bill.
-    [decision] You promised me a favour over { $subject }.
-   *[other] You promised me a favour, back in { $year }.
+    [bill] You promised me a favor over the { $subject } bill.
+    [decision] You promised me a favor over { $subject }.
+   *[other] You promised me a favor, back in { $year }.
 }
 scene-quote-kept-promise = { $subject_kind ->
     [bill] You kept your word on the { $subject } bill.
@@ -57,9 +57,9 @@ scene-quote-broke-ranks = { $subject_kind ->
    *[other] You broke with the party in { $year }.
 }
 scene-quote-lobbied-me = { $subject_kind ->
-    [bill] You talked me round on the { $subject } bill.
-    [decision] You talked me round over { $subject }.
-   *[other] You talked me round once.
+    [bill] You talked me around on the { $subject } bill.
+    [decision] You talked me around over { $subject }.
+   *[other] You talked me around once.
 }
 scene-quote-pressed-me = { $subject_kind ->
     [bill] You leaned on me over the { $subject } bill, and it didn't work.
@@ -92,7 +92,7 @@ scene-quote-ignored-me = { $subject_kind ->
 }
 
 ## NPC goals
-goal-organise-workers = Organising the workers
+goal-organise-workers = Organizing the workers
 goal-oppose-player = Out to stop you
 goal-seek-backing = Looking for your support
 goal-champion-fix = Pushing for a fix
@@ -114,7 +114,7 @@ dilemma-plant-layoffs-stay-out = Stay out of it
 dilemma-plant-layoffs-stay-out-after = You said nothing. { $steward } took it personally, and { $hood } noticed the silence. { $owner } was relieved.
 
 dilemma-workers-campaign = the union's campaign
-dilemma-workers-campaign-situation = { $steward } is organising the laid-off workers of { $town } and plans a march past the council chamber. They want you at the front.
+dilemma-workers-campaign-situation = { $steward } is organizing the laid-off workers of { $town } and plans a march past the council chamber. They want you at the front.
 dilemma-workers-campaign-march = March with them
 dilemma-workers-campaign-march-after = You marched at the front. Working families saw you there, and so did the party, which did not like it.
 dilemma-workers-campaign-statement = Send a statement of support
@@ -123,11 +123,11 @@ dilemma-workers-campaign-decline = Stay away
 dilemma-workers-campaign-decline-after = You stayed away. { $steward } marched without you and told the crowd why; better-off voters were quietly glad.
 
 dilemma-housing-squeeze = the housing squeeze
-dilemma-housing-squeeze-situation = Rents in { $town } have outrun wages. { $organiser } ({ $organiser_role }) brings families from { $hood } who are one rise away from leaving.
+dilemma-housing-squeeze-situation = Rents in { $town } have outrun wages. { $organiser } ({ $organiser_role }) brings families from { $hood } who are one rent increase away from leaving.
 dilemma-housing-squeeze-upzone = Draft an upzoning bill so builders can add homes
 dilemma-housing-squeeze-upzone-after = You drafted upzoning. Renters liked the idea; homeowners worried about towers next door.
-dilemma-housing-squeeze-build = Draft an affordable housing programme
-dilemma-housing-squeeze-build-after = You drafted a housing programme. { $organiser } is grateful; better-off voters wonder who pays, and the party worries about the bill.
+dilemma-housing-squeeze-build = Draft an affordable housing program
+dilemma-housing-squeeze-build-after = You drafted a housing program. { $organiser } is grateful; better-off voters wonder who pays, and the party worries about the bill.
 dilemma-housing-squeeze-wait = Wait for the market to settle
 dilemma-housing-squeeze-wait-after = You waited. Families in { $hood } did not feel heard, and { $organiser } said so. Homeowners liked the calm.
 
@@ -159,7 +159,7 @@ dilemma-pollution-wait = Wait for better data
 dilemma-pollution-wait-after = You asked for more data. { $voice } heard a delay; { $owner } heard a reprieve.
 
 dilemma-building-protest = the building work
-dilemma-building-protest-situation = The { $law } works have torn up streets in { $hood }. { $organiser } ({ $organiser_role }) has organised a protest and wants the work slowed down.
+dilemma-building-protest-situation = The { $law } works have torn up streets in { $hood }. { $organiser } ({ $organiser_role }) has organized a protest and wants the work slowed down.
 dilemma-building-protest-residents = Side with the residents and press { $chamber } to slow the work
 dilemma-building-protest-residents-after = You sided with { $hood }. The residents cheered; { $chamber } and your party did not.
 dilemma-building-protest-defend = Defend the project
@@ -169,9 +169,9 @@ dilemma-building-protest-meet-after = You spent an afternoon on the street with 
 dilemma-building-protest-ignore = Ignore it
 dilemma-building-protest-ignore-after = You stayed away and kept your evening. { $organiser } told the local paper you never came.
 
-dilemma-favour-called-in = the favour called in
-dilemma-favour-called-in-situation = { $creditor } has not forgotten the favour you owe. Their bill, { $bill }, is before { $chamber }, and they expect your vote.
-dilemma-favour-called-in-pay = Vote for the bill and repay the favour
+dilemma-favour-called-in = the favor called in
+dilemma-favour-called-in-situation = { $creditor } has not forgotten the favor you owe. Their bill, { $bill }, is before { $chamber }, and they expect your vote.
+dilemma-favour-called-in-pay = Vote for the bill and repay the favor
 dilemma-favour-called-in-pay-after = You voted for the { $bill } bill and paid your debt. { $creditor } got the vote and counts you good for your word.
 dilemma-favour-called-in-refuse = Vote against the bill
 dilemma-favour-called-in-refuse-after = You voted against the { $bill } bill while you still owed { $creditor }. They called it a betrayal.
@@ -264,8 +264,8 @@ effect-slots = Takes { $n } of your slots this turn
 effect-standing = Standing with your party: { $delta }
 effect-legal = Legal jeopardy: { $delta }
 effect-record = Record of work: { $delta }
-effect-favour-owed = You owe { $name } a favour
-effect-favour-owed-to-you = { $name } owes you a favour
+effect-favour-owed = You owe { $name } a favor
+effect-favour-owed-to-you = { $name } owes you a favor
 effect-repaid = You repaid { $name }
 effect-vote = Your vote on the { $bill } bill: { $vote }
 effect-draft = A draft bill: { $bill }
@@ -273,7 +273,7 @@ effect-skipped = Not possible any more: { $what }
 effect-learn = You learn about { $what }
 effect-learned = You learned about { $what }
 knows-town-concerns = what the town worries about
-knows-hood-concerns = what the neighbourhood worries about
+knows-hood-concerns = what the neighborhood worries about
 knows-broker = who really runs things
 knows-person = someone in town
 knows-rival-plans = the rival's plans
@@ -352,7 +352,7 @@ dilemma-jobs-plea = the jobless figures
 dilemma-jobs-plea-situation = Jobs come up in every conversation in { $town }. { $voice } ({ $voice_role }) asks what you will do for people out of work in { $hood }. { $employer } ({ $employer_role }) says a wage subsidy would let them hire.
 dilemma-jobs-plea-subsidy = Draft a wage subsidy for small employers
 dilemma-jobs-plea-subsidy-after = You drafted a wage subsidy. { $employer } is pleased; the party worries about the cost, and the jobless wonder when it will reach them.
-dilemma-jobs-plea-fair = Organise a jobs fair yourself
+dilemma-jobs-plea-fair = Organize a jobs fair yourself
 dilemma-jobs-plea-fair-after = You spent a day and some campaign money on a jobs fair in { $hood }. A few people found work; many more saw you try.
 dilemma-jobs-plea-wait = Say the market will recover
 dilemma-jobs-plea-wait-after = You said the market would recover. { $voice } heard a shrug, and so did working families.
@@ -365,7 +365,7 @@ dilemma-attack-ad-clean-after = You pulled the ad. The party thinks you are goin
 dilemma-attack-ad-none = Leave it unanswered
 dilemma-attack-ad-none-after = You never answered. The ad sat in a drawer and the party decided you could not make up your mind.
 dilemma-debate = the debate
-dilemma-debate-situation = { $rival } challenges you to a public debate at the community centre, a week before the vote.
+dilemma-debate-situation = { $rival } challenges you to a public debate at the community center, a week before the vote.
 dilemma-debate-accept = Accept the challenge
 dilemma-debate-accept-after = You debated { $rival } in front of a packed hall. The whole town heard you.
 dilemma-debate-decline = Decline
@@ -385,19 +385,19 @@ scene-debate-rival-fresh = "One stage, two candidates. Unless you're afraid of t
 ## in the constitution's words: `$region`, `$region_office`, `$region_chamber`,
 ## `$nation_office`, `$nation_chamber`.
 
-dilemma-works-lorries = the lorries at night
-dilemma-works-lorries-situation = { $plant } has orders to fill and wants to run its lorries through { $hood } after dark. { $manager } ({ $manager_role }) says the night run keeps { $jobs } jobs safe. { $neighbour } ({ $neighbour_role }) says nobody on their street has slept through since it started.
+dilemma-works-lorries = the trucks at night
+dilemma-works-lorries-situation = { $plant } has orders to fill and wants to run its trucks through { $hood } after dark. { $manager } ({ $manager_role }) says the night run keeps { $jobs } jobs safe. { $neighbour } ({ $neighbour_role }) says nobody on their street has slept through since it started.
 dilemma-works-lorries-night = Back the night run: the orders keep the jobs
-dilemma-works-lorries-night-after = You backed the night run. { $manager } thanked you; { $neighbour } did not, and { $hood } heard the lorries that night.
+dilemma-works-lorries-night-after = You backed the night run. { $manager } thanked you; { $neighbour } did not, and { $hood } heard the trucks that night.
 dilemma-works-lorries-days = Ask for daytime runs only: the firm will grumble
-dilemma-works-lorries-days-after = You asked { $plant } to keep its lorries to the daytime. { $neighbour } said so to everyone on the street. { $manager } said it to head office.
+dilemma-works-lorries-days-after = You asked { $plant } to keep its trucks to the daytime. { $neighbour } said so to everyone on the street. { $manager } said it to head office.
 dilemma-works-lorries-walk = Walk the route with both of them and find another way
-dilemma-works-lorries-walk-after = You walked the route with { $manager } and { $neighbour } and found a longer road round { $hood }. Neither got all they wanted.
+dilemma-works-lorries-walk-after = You walked the route with { $manager } and { $neighbour } and found a longer road around { $hood }. Neither got all they wanted.
 dilemma-works-lorries-out = Stay out of it
-dilemma-works-lorries-out-after = You stayed out of it. The lorries kept running, and { $neighbour } stopped asking you.
+dilemma-works-lorries-out-after = You stayed out of it. The trucks kept running, and { $neighbour } stopped asking you.
 
 dilemma-pay-claim = the pay claim
-dilemma-pay-claim-situation = In { $town }, { $union_share } jobs in every hundred carry a union card, and the members want a rise. { $steward } ({ $steward_role }) wants you to call the claim fair in public. { $employer } ({ $employer_role }) says the firms can't pay it with { $concern_talk } the way it is.
+dilemma-pay-claim-situation = In { $town }, { $union_share } jobs in every hundred carry a union card, and the members want a raise. { $steward } ({ $steward_role }) wants you to call the claim fair in public. { $employer } ({ $employer_role }) says the firms can't pay it with { $concern_talk } the way it is.
 dilemma-pay-claim-fair = Call the claim fair
 dilemma-pay-claim-fair-after = You called the claim fair. { $steward } read your words out at the gate; { $employer } read them in the paper.
 dilemma-pay-claim-restraint = Urge restraint: the jobs come first
@@ -408,13 +408,13 @@ dilemma-pay-claim-nothing = Say nothing
 dilemma-pay-claim-nothing-after = You said nothing. { $steward } noticed, and so did the members.
 
 dilemma-club-floodlights = the floodlights
-dilemma-club-floodlights-situation = The club draws { $crowd } on a Saturday and wants floodlights for evening matches. { $chair } ({ $chair_role }) wants your name on the application. { $neighbour } ({ $neighbour_role }) lives behind the pitch in { $hood } and wants their evenings dark.
+dilemma-club-floodlights-situation = The club draws { $crowd } on a Saturday and wants floodlights for evening games. { $chair } ({ $chair_role }) wants your name on the application. { $neighbour } ({ $neighbour_role }) lives behind the pitch in { $hood } and wants their evenings dark.
 dilemma-club-floodlights-back = Back the lights
-dilemma-club-floodlights-back-after = You backed the floodlights. { $chair } put your name in the programme; { $neighbour } drew the curtains.
+dilemma-club-floodlights-back-after = You backed the floodlights. { $chair } put your name in the program; { $neighbour } drew the curtains.
 dilemma-club-floodlights-curfew = Propose a ten o'clock curfew on the lights
 dilemma-club-floodlights-curfew-after = You proposed the lights go off at ten. { $chair } and { $neighbour } both said it was a start.
-dilemma-club-floodlights-neighbours = Side with the neighbours
-dilemma-club-floodlights-neighbours-after = You sided with the neighbours. { $hood } was grateful; the terraces were not.
+dilemma-club-floodlights-neighbours = Side with the neighbors
+dilemma-club-floodlights-neighbours-after = You sided with the neighbors. { $hood } was grateful; the bleachers were not.
 dilemma-club-floodlights-none = Keep out of it
 dilemma-club-floodlights-none-after = You kept out of it. { $chair } found someone else to sign.
 
@@ -437,11 +437,11 @@ dilemma-last-bus-not-now = Not this year
 dilemma-last-bus-not-now-after = You said not this year. { $worker } walked home again.
 
 dilemma-port-berths = the new berths
-dilemma-port-berths-situation = A proposal for more berths at { $proposal_port } is on the table. { $harbour } ({ $harbour_role }) says it means ships, and work. { $neighbour } ({ $neighbour_role }) says it means lorries through { $proposal_hood } all day.
+dilemma-port-berths-situation = A proposal for more berths at { $proposal_port } is on the table. { $harbour } ({ $harbour_role }) says it means ships, and work. { $neighbour } ({ $neighbour_role }) says it means trucks through { $proposal_hood } all day.
 dilemma-port-berths-draft = Draft the berths
-dilemma-port-berths-draft-after = You drafted the berths. { $harbour } was delighted. { $neighbour } started counting lorries.
-dilemma-port-berths-route = Ask for a lorry route away from the houses first
-dilemma-port-berths-route-after = You spent a day on the lorry route before anything else. { $neighbour } was glad of it; { $harbour } called it a delay.
+dilemma-port-berths-draft-after = You drafted the berths. { $harbour } was delighted. { $neighbour } started counting trucks.
+dilemma-port-berths-route = Ask for a truck route away from the houses first
+dilemma-port-berths-route-after = You spent a day on the truck route before anything else. { $neighbour } was glad of it; { $harbour } called it a delay.
 dilemma-port-berths-wait = Wait
 dilemma-port-berths-wait-after = You waited. { $harbour } went to someone else, and the party noticed.
 
@@ -515,7 +515,7 @@ dilemma-rival-credit-let-go-after = You let it go. Some people now think the { $
 
 dilemma-region-letter = the region's letter
 dilemma-region-letter-situation = { $step ->
-        [rates_up] { $town } raised its rates by { $rate }% to balance last year's books.
+        [rates_up] { $town } raised taxes by { $rate }% to balance last year's books.
        *[other] { $town } cut services by { $cut }% to balance last year's books.
     } A letter has come from { $region_office }, asking to see the next budget before it is voted. { $exec_role } { $exec } wants it handled quietly. { $voice } ({ $voice_role }) wants the services protected whatever the region says.
 dilemma-region-letter-back = Back { $exec }: handle it quietly
@@ -523,7 +523,7 @@ dilemma-region-letter-back-after = You backed { $exec } and kept the letter quie
 dilemma-region-letter-open = Publish the letter and the books
 dilemma-region-letter-open-after = You published the letter from { $region_office }. { $town } read it; { $exec } will not forgive the surprise.
 dilemma-region-letter-services = Say the services are not for cutting
-dilemma-region-letter-services-after = You said the services were not for cutting. { $voice } cheered; the ratepayers' association did not.
+dilemma-region-letter-services-after = You said the services were not for cutting. { $voice } cheered; the taxpayers' association did not.
 dilemma-region-letter-quiet = Keep your head down
 dilemma-region-letter-quiet-after = You kept your head down. { $voice } noticed.
 
@@ -546,9 +546,9 @@ dilemma-region-air-limits-nothing = Sign neither
 dilemma-region-air-limits-nothing-after = You signed neither letter. Both of them noticed.
 
 dilemma-prices-queue = the prices
-dilemma-prices-queue-situation = Prices are set a long way from { $town }, by { $nation_chamber } and the markets, but the queue at the till is in { $hood }. { $voice } ({ $voice_role }) says people are putting things back. They want to know what you will do here.
+dilemma-prices-queue-situation = Prices are set a long way from { $town }, by { $nation_chamber } and the markets, but the line at the register is in { $hood }. { $voice } ({ $voice_role }) says people are putting things back. They want to know what you will do here.
 dilemma-prices-queue-fund = Draft a hardship fund
-dilemma-prices-queue-fund-after = You drafted a hardship fund. { $voice } told the queue; the better-off asked who would pay.
+dilemma-prices-queue-fund-after = You drafted a hardship fund. { $voice } told the people in line; the better-off asked who would pay.
 dilemma-prices-queue-write = Write to { $nation_chamber } and publish the letter
 dilemma-prices-queue-write-after = You wrote to { $nation_chamber } and gave the letter to the paper. It was read in { $town }, at least.
 dilemma-prices-queue-not-ours = Say prices are not the town's to set
@@ -586,7 +586,7 @@ dilemma-broker-breakfast-situation = { $broker } has asked you to breakfast, to 
 dilemma-broker-breakfast-go = Go, and listen: you will owe them one
 dilemma-broker-breakfast-go-after = You went and listened. You know how { $town } really runs now, and { $broker } knows you owe them.
 dilemma-broker-breakfast-refuse = Go, and turn down what they offer
-dilemma-broker-breakfast-refuse-after = You ate the breakfast and turned down the offer. { $broker } smiled and paid the bill.
+dilemma-broker-breakfast-refuse-after = You ate the breakfast and turned down the offer. { $broker } smiled and paid the check.
 dilemma-broker-breakfast-regrets = Send your regrets
 dilemma-broker-breakfast-regrets-after = You sent your regrets. { $broker } does not ask three times.
 
@@ -599,12 +599,12 @@ dilemma-paper-endorsement-all-after = You talked to every outlet on the same day
 dilemma-paper-endorsement-none = No reply
 dilemma-paper-endorsement-none-after = You did not reply. { $editor } took that as an answer.
 
-dilemma-worn-pavements = the pavements
-dilemma-worn-pavements-situation = The pavements in { $hood } are cracked and the drains block every time it rains. { $neighbour } ({ $neighbour_role }) has a list of the worst, with photographs. They want to know who to send it to, and they think it is you.
+dilemma-worn-pavements = the sidewalks
+dilemma-worn-pavements-situation = The sidewalks in { $hood } are cracked and the drains block every time it rains. { $neighbour } ({ $neighbour_role }) has a list of the worst, with photographs. They want to know who to send it to, and they think it is you.
 dilemma-worn-pavements-press = Take the list to the officers and press for a date
 dilemma-worn-pavements-press-after = You took the list to the officers and would not leave without a date. { $neighbour } told the street.
-dilemma-worn-pavements-walk = Walk the street with them and pay for a skip
-dilemma-worn-pavements-walk-after = You walked { $hood } with { $neighbour } and paid for a skip. You know what the street worries about now.
+dilemma-worn-pavements-walk = Walk the street with them and pay for a dumpster
+dilemma-worn-pavements-walk-after = You walked { $hood } with { $neighbour } and paid for a dumpster. You know what the street worries about now.
 dilemma-worn-pavements-no = Say the budget won't stretch
 dilemma-worn-pavements-no-after = You said the budget would not stretch. { $neighbour } kept the photographs.
 
@@ -617,8 +617,8 @@ dilemma-cross-party-own-after = You wrote your own letter. It said much the same
 dilemma-cross-party-decline = Decline
 dilemma-cross-party-decline-after = You declined. { $colleague } sent the letter alone.
 
-dilemma-shared-flats = the shared flats
-dilemma-shared-flats-situation = Only { $vacancy }% of homes stand empty in { $town }, and the young are four to a flat. { $young } ({ $young_role }) wants the town to let builders go higher. { $landlord } ({ $landlord_role }) lets four houses and says the rents are what the market pays.
+dilemma-shared-flats = the shared apartments
+dilemma-shared-flats-situation = Only { $vacancy }% of homes stand empty in { $town }, and the young are four to an apartment. { $young } ({ $young_role }) wants the town to let builders go higher. { $landlord } ({ $landlord_role }) lets four houses and says the rents are what the market pays.
 dilemma-shared-flats-build = Draft rules to let the town build up
 dilemma-shared-flats-build-after = You drafted the rules to build up. { $young } was pleased; the homeowners on the hill were not.
 dilemma-shared-flats-list = Publish a list of fair landlords
@@ -627,11 +627,11 @@ dilemma-shared-flats-market = Let the market sort it out
 dilemma-shared-flats-market-after = You left it to the market. { $young } moved in with three others.
 
 
-## Bills in progress and the favour ledger (M5d part 2)
+## Bills in progress and the favor ledger (M5d part 2)
 effect-rider-ward-project = A project for your ward goes into the { $bill } bill
 effect-rider-ward-project-for = A project for { $name }'s ward goes into the { $bill } bill
 effect-rider-sunset = The { $bill } bill gets a four-year sunset
-effect-call-in = { $name } repays the favour they owe you, on the { $bill } bill
+effect-call-in = { $name } repays the favor they owe you, on the { $bill } bill
 
 dilemma-amendment-for-vote = a vote for a project
 dilemma-amendment-for-vote-situation = Your bill, { $bill }, is one vote short, and { $swing } could be that vote. The price: a project in their ward, written into the bill.
@@ -645,7 +645,7 @@ dilemma-amendment-for-vote-merits-after = You kept the { $bill } bill clean and 
 dilemma-sponsor-rider = a project for your ward
 dilemma-sponsor-rider-situation = { $sponsor } wants your yes on the { $bill } bill, and offers to write in a project for your ward.
 dilemma-sponsor-rider-take = Take the project and vote yes
-dilemma-sponsor-rider-take-after = Your ward gets its project in the { $bill } bill, and you voted yes. Other wards' councillors noticed what it cost.
+dilemma-sponsor-rider-take-after = Your ward gets its project in the { $bill } bill, and you voted yes. Other wards' councilors noticed what it cost.
 dilemma-sponsor-rider-ward = Vote as your ward wants, no project
 dilemma-sponsor-rider-ward-after = You voted on the { $bill } bill as your ward leans, and turned down the project. { $sponsor } expected better.
 dilemma-sponsor-rider-decline = Decline and abstain
@@ -662,26 +662,26 @@ dilemma-whip-deal-refuse-after = You voted with your ward on the { $bill } bill.
 dilemma-whip-deal-counted = Say nothing; the whip counts you in
 dilemma-whip-deal-counted-after = You never answered, so { $whip } counted you with the party on the { $bill } bill: no money, and your ward saw how you voted.
 
-dilemma-call-in-favour = the favour owed
-dilemma-call-in-favour-situation = { $debtor } owes you a favour, and the { $bill } bill is short of votes.
+dilemma-call-in-favour = the favor owed
+dilemma-call-in-favour-situation = { $debtor } owes you a favor, and the { $bill } bill is short of votes.
 dilemma-call-in-favour-call = Call it in quietly
-dilemma-call-in-favour-call-after = { $debtor } paid what they owed: their vote leans towards the { $bill } bill now. The debt is clear, and so is the slight chill.
+dilemma-call-in-favour-call-after = { $debtor } paid what they owed: their vote leans toward the { $bill } bill now. The debt is clear, and so is the slight chill.
 dilemma-call-in-favour-public = Call it in where others can see
-dilemma-call-in-favour-public-after = Everyone saw { $debtor } come round on the { $bill } bill. It looks like work; { $debtor } feels used.
+dilemma-call-in-favour-public-after = Everyone saw { $debtor } come around on the { $bill } bill. It looks like work; { $debtor } feels used.
 dilemma-call-in-favour-save = Save it for something bigger
-dilemma-call-in-favour-save-after = You kept the favour in your pocket. { $debtor } was relieved; the party wonders why the { $bill } bill is stuck.
+dilemma-call-in-favour-save-after = You kept the favor in your pocket. { $debtor } was relieved; the party wonders why the { $bill } bill is stuck.
 
-dilemma-favour-for-vote = a favour for a vote
-dilemma-favour-for-vote-situation = { $sponsor } needs votes for the { $bill } bill and offers you a favour in return.
+dilemma-favour-for-vote = a favor for a vote
+dilemma-favour-for-vote-situation = { $sponsor } needs votes for the { $bill } bill and offers you a favor in return.
 dilemma-favour-for-vote-deal = Vote yes; they owe you one
-dilemma-favour-for-vote-deal-after = You voted for the { $bill } bill, and { $sponsor } owes you a favour. Your ward will judge the vote on its own.
+dilemma-favour-for-vote-deal-after = You voted for the { $bill } bill, and { $sponsor } owes you a favor. Your ward will judge the vote on its own.
 dilemma-favour-for-vote-ward = Vote as your ward wants
 dilemma-favour-for-vote-ward-after = You voted on the { $bill } bill as your ward leans and took nothing for it. { $sponsor } wanted more.
 dilemma-favour-for-vote-not-yet = Say you need to think
 dilemma-favour-for-vote-not-yet-after = You put { $sponsor } off. They took the hint.
 
 dilemma-creditor-against-rival = the debt and the bill
-dilemma-creditor-against-rival-situation = { $creditor } is calling in the favour you owe: vote down { $rival }'s bill, { $bill }.
+dilemma-creditor-against-rival-situation = { $creditor } is calling in the favor you owe: vote down { $rival }'s bill, { $bill }.
 dilemma-creditor-against-rival-sink = Vote it down and clear the debt
 dilemma-creditor-against-rival-sink-after = You voted against the { $bill } bill. The debt to { $creditor } is paid; { $rival } knows who sank it.
 dilemma-creditor-against-rival-merits = Vote on the merits

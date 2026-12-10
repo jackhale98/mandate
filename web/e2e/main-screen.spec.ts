@@ -260,10 +260,10 @@ test("desktop: the pocket docks beside the town; the street makes room and the p
   await expect.poll(async () => (await page.getByTestId("town").boundingBox())?.width ?? 0).toBeCloseTo(wide, 0);
 });
 
-/** Canvass a neighbourhood from the agenda: what the doors say is new in the notebook. */
+/** Canvass a neighborhood from the agenda: what the doors say is new in the notebook. */
 const learnSomething = async (page: Page) => {
   const agenda = await openAgenda(page);
-  await agenda.getByText("Canvass a neighbourhood", { exact: true }).click();
+  await agenda.getByText("Canvass a neighborhood", { exact: true }).click();
   await agenda.getByRole("button", { name: "Go" }).click();
   await expect(page.getByTestId("toast")).toHaveText(/knocked on doors/);
   if ((await page.getByTestId("pocket").count()) > 0) await page.getByTestId("pocket").getByRole("button", { name: "Close", exact: true }).click();
