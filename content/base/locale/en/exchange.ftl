@@ -31,9 +31,26 @@ exchange-label-record = { $record ->
         [crisis] Answer with how you met { $crisis }
        *[law] Answer with your record: { $law }
     }
-exchange-label-heard = What you heard in { $group }
-exchange-label-turn = Turn it on their record
-exchange-label-promise = Promise it now: { $promise }
+exchange-label-heard = { $part ->
+        [class] What you heard from { $class } in { $group }
+       *[place] What you heard in { $group }
+    }
+exchange-label-stance = Say where you stand on { $worry }
+exchange-label-figures = { $where ->
+        [hood] The figures on { $worry }: { $group } has it worst
+       *[room] Give them the figures on { $worry }
+    }
+exchange-label-turn = { $fault ->
+        [vote] Turn it on their vote on { $law }
+        [story] Turn it on the story about { $other }
+        [secret] Turn it on what you know about { $other }
+       *[record] Turn it on their thin record
+    }
+exchange-label-promise = { $answered ->
+        [yes] Promise it now: { $promise }, by { $answer }
+       *[no] Promise it now: { $promise }
+    }
+exchange-label-pivot = Bring it back to { $worry }
 exchange-label-act = Say you will introduce it: { $law }
 exchange-label-own = Own it
 exchange-label-deny = Deny it
@@ -66,6 +83,11 @@ exchange-cost-second = { $second } spends their name on you, and will mind if yo
 exchange-cost-public = What you show is public from now on.
 exchange-risk-secondhand = You have this second-hand. It may not stand up.
 exchange-risk-slip = On the record: a { $pct }% chance it comes out wrong.
+exchange-risk-record = Your record on this is thin. It may not stand up.
+exchange-risk-stance = Your record says otherwise (votes or broken promises: { $n }). It may not stand up.
+exchange-risk-word = It rests on your word: as good as your name for keeping it.
+exchange-risk-figures = People here feel it less than the figures say. It may not land.
+exchange-risk-dodge = { $other } may call it a dodge.
 exchange-note-votes = You have the votes for it.
 exchange-note-cools = It cools the room.
 
@@ -235,6 +257,11 @@ exchange-cost-second-short = Spends their name
 exchange-cost-public-short = Goes public
 exchange-risk-secondhand-short = Second-hand
 exchange-risk-slip-short = { $pct }% slip
+exchange-risk-record-short = Thin record
+exchange-risk-stance-short = Record says otherwise
+exchange-risk-figures-short = Figures disputed
+exchange-risk-word-short = On your word
+exchange-risk-dodge-short = May read as a dodge
 
 ## The meeting after the water (arc.flood, the meeting): the floor, in the
 ## organizer's voice. Arguments beside the shared set: `$organiser`, `$hall`,
@@ -476,6 +503,18 @@ exchange-interview-say-record-2 = { $record ->
     }
 exchange-interview-say-heard-1 = "I have been to { $group }. They told me about { $worry }, and I wrote it down."
 exchange-interview-say-heard-2 = "{ $group } talks to me about { $worry }. I am here because of them."
+exchange-interview-say-stance-1 = "Where do I stand on { $worry }? With the people it hurts. That has not changed, and it will not."
+exchange-interview-say-stance-2 = "I will be plain about { $worry }: I care about it, and I always have. Print that."
+exchange-interview-say-figures-1 = { $where ->
+        [hood] "The figures say it: { $group } has it worst on { $worry }. That is where I start."
+       *[room] "The figures on { $worry } are not good. I have read them, and that is where I start."
+    }
+exchange-interview-say-figures-2 = { $where ->
+        [hood] "Check your own paper's numbers. On { $worry }, { $group } is worst off."
+       *[room] "Check your own paper's numbers on { $worry }. They are not good, and I know it."
+    }
+exchange-interview-say-pivot-1 = "That matters, but what I hear most about is { $worry }. Let me talk about that."
+exchange-interview-say-pivot-2 = "Let me bring it back to { $worry }, because that is what your readers ask me about."
 exchange-interview-say-act-1 = "I will put { $law } forward myself. You can print that."
 exchange-interview-say-act-2 = "Here is my answer: { $law }. The draft goes in this week."
 exchange-interview-say-own-1 = "You are right, and I got that wrong. I will not make excuses."
@@ -558,6 +597,18 @@ exchange-townhall-say-record-2 = { $record ->
     }
 exchange-townhall-say-heard-1 = "I have knocked on doors in { $group }. { $worry } is what I heard, and I came back."
 exchange-townhall-say-heard-2 = "You are not the first to tell me about { $worry }. { $group } told me too, and I listened."
+exchange-townhall-say-stance-1 = "I will tell you where I stand on { $worry }: with this room. I always have."
+exchange-townhall-say-stance-2 = "You want to know where I stand on { $worry }? Right here, with you."
+exchange-townhall-say-figures-1 = { $where ->
+        [hood] "The numbers back you up: on { $worry }, { $group } has it worst."
+       *[room] "The numbers back you up on { $worry }. I have read them, and it is bad here."
+    }
+exchange-townhall-say-figures-2 = { $where ->
+        [hood] "I have the figures here. On { $worry }, { $group } is worst off."
+       *[room] "I have the figures here. On { $worry }, this neighborhood is worse off than most."
+    }
+exchange-townhall-say-pivot-1 = "I hear you. But what I hear most in this room is { $worry }, so let me start there."
+exchange-townhall-say-pivot-2 = "Let me talk about { $worry } first, because that is what people stop me about."
 exchange-townhall-say-act-1 = "I will put { $law } forward this week. You will see my name on it."
 exchange-townhall-say-act-2 = "Here is what I will do: { $law }. Hold me to it."
 exchange-townhall-say-own-1 = "You are right. I got that wrong, and I am sorry."
@@ -632,7 +683,19 @@ exchange-speech-say-record-2 = { $record ->
     }
 exchange-speech-say-heard-1 = "I have been to { $group }. I know about { $worry }, because you told me."
 exchange-speech-say-heard-2 = "{ $worry }: I heard it on every doorstep in { $group }, and I have not forgotten it."
-exchange-speech-say-turn-1 = "You want to talk about records? Let us talk about { $other }'s."
+exchange-speech-say-stance-1 = "Where do I stand on { $worry }? Right here, with you!"
+exchange-speech-say-stance-2 = "I cared about { $worry } long before anyone asked me to run!"
+exchange-speech-say-figures-1 = { $where ->
+        [hood] "Look at the numbers! On { $worry }, { $group } has it worst!"
+       *[room] "Look at the numbers on { $worry }! This street is worse off than most!"
+    }
+exchange-speech-say-figures-2 = { $where ->
+        [hood] "Do not take my word for it. The figures say { $group } has it worst on { $worry }."
+       *[room] "Do not take my word for it. The figures on { $worry } say it all."
+    }
+exchange-speech-say-pivot-1 = "Let me tell you what really matters here: { $worry }!"
+exchange-speech-say-pivot-2 = "Never mind them. Let us talk about { $worry }!"
+exchange-speech-say-turn-1 ="You want to talk about records? Let us talk about { $other }'s."
 exchange-speech-say-turn-2 = "Ask { $other } the same question. See what they say."
 exchange-speech-say-promise-1 = "Here is my promise, in front of all of you: { $promise }."
 exchange-speech-say-promise-2 = "Hold me to this: { $promise }. Every one of you is a witness."

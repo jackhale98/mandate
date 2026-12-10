@@ -458,6 +458,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
+          "class_key": "exchange-class-1",
           "clock_day": "21",
           "clock_month_key": "month-10",
           "day": "20",
@@ -470,6 +471,7 @@
           "other": "Juno Haddadfield",
           "paper": "The Norton Herald",
           "paper_cast": "yes",
+          "part": "class",
           "place": "Norton",
           "player": "Halle Lark",
           "region": "Alevale",
@@ -487,7 +489,9 @@
         }
       },
       "args": {
+        "class_key": "exchange-class-1",
         "group": "Churchwood",
+        "part": "class",
         "worry_key": "talk-concern-young-leaving"
       },
       "answers": false,

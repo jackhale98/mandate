@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { devices, expect, test, type Locator, type Page } from "@playwright/test";
 import { startRun } from "./midrun";
 import { openAgenda, openPocket, quickMode } from "./pocket";
 
@@ -32,6 +32,17 @@ async function fits(page: Page, scene: Locator) {
   expect(inView.every(Boolean), JSON.stringify(inView)).toBe(true);
 }
 
+/** The answers read differently (§17.3): no two labels alike, at most one "What you heard in …", no
+ *  neighborhood named by two answers, and at least three kinds of answer. */
+async function distinct(scene: Locator) {
+  const rows = scene.getByTestId("scene-option");
+  const labels = (await rows.locator(".scn-opt-label").allInnerTexts()).map((t) => t.replace(/^\d+\.?\s*/, "").replace(/\s+/g, " ").trim());
+  expect(new Set(labels).size, JSON.stringify(labels)).toBe(labels.length);
+  expect(labels.filter((l) => l.startsWith("What you heard")).length, JSON.stringify(labels)).toBeLessThanOrEqual(1);
+  const kinds = await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-kind")));
+  expect(new Set(kinds).size, JSON.stringify(kinds)).toBeGreaterThanOrEqual(3);
+}
+
 async function shot(page: Page, name: string) {
   const dir = process.env.SHOTS;
   if (!dir) return;
@@ -46,6 +57,7 @@ async function playThrough(page: Page, scene: Locator, rounds: number, shotName:
     await expect(scene.getByTestId("scene-option").first()).toBeVisible();
     await noRaw(scene);
     await fits(page, scene);
+    await distinct(scene);
     if (round === 1 && shotName) await shot(page, shotName);
     await scene.getByTestId("scene-option").first().locator("[data-choice]").click();
     if ((await scene.getAttribute("data-mode")) === "stage") {
@@ -216,4 +228,31 @@ test("screenshots: a debate round where the record speaks", async ({ page }, inf
   await expect(scene.getByTestId("scene-result")).toBeVisible();
   await shot(page, "debate-result");
   console.log(`votes cast: ${voted}; a record line was offered: ${spoke}`);
+});
+
+// The interview's answers on an iPhone (§17.3): both rounds' lists, after the player has heard the town out
+// (local knowledge), where the playtest saw one doorstep after another. Screenshots only (SHOTS=<dir>).
+test.describe("iPhone", () => {
+  const { defaultBrowserType: _browser, ...iphone } = devices["iPhone 13"];
+  test.use(iphone);
+
+  test("screenshots: an interview's answers read differently", async ({ page }, info) => {
+    test.skip(!process.env.SHOTS || info.project.name !== "phone", "screenshots only with SHOTS=<dir>, on the phone project");
+    test.setTimeout(240_000);
+    await quickMode(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await startRun(page, SEED, true);
+    const scene = await interview(page);
+    if ((await scene.getAttribute("data-mode")) === "plain") await scene.getByTestId("scene-plain-toggle").click();
+    for (let round = 1; round <= 2; round++) {
+      await expect(scene).toHaveAttribute("data-round", String(round), { timeout: 15_000 });
+      await distinct(scene);
+      await shot(page, `interview-variety-round${round}`);
+      const line = scene.locator("[data-testid='scene-option']:not([data-safe='true'])").first();
+      await line.locator("[data-choice]").click();
+      await expect(scene.getByTestId("scene-continue")).toBeVisible({ timeout: 15_000 });
+      await scene.getByTestId("scene-continue").click();
+    }
+    await expect(scene.getByTestId("scene-result")).toBeVisible();
+  });
 });

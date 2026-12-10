@@ -39,11 +39,19 @@
               "prompts": [
                 { "round": 1, "by": "other", "from": ["the_matter"] },
                 { "round": 2, "by": "other", "from": ["scandal", "broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] } ],
-              "moves": ["record", "heard", "act", "own", "deny", "pass"],
+              // Answers from different sources (§17.3): the record, a
+              // doorstep, the player's own stance, the town's figures, a
+              // bill to table, owning or denying it, a deflection, no
+              // comment.
+              "moves": ["record", "heard", "stance", "figures", "act", "own", "deny", "pivot", "pass"],
               "slip": true,
               // A slip lands as a line that did not stand: the prompt bites,
-              // and the line costs a little more.
-              "params": { "backfire.record": 0.08, "backfire.act": 0.08, "backfire.own": 0.05, "backfire.heard": 0.12 },
+              // and the line costs a little more. The `lines.*` set the
+              // verb scenes' variety (exchange.jsonc, `lines`).
+              "params": { "backfire.record": 0.08, "backfire.act": 0.08, "backfire.own": 0.05, "backfire.heard": 0.12,
+                          "lines.heard_max": 1, "lines.vary": 1,
+                          "lines.heard_depth.heard": 0.5, "lines.heard_depth.known": 0.8,
+                          "lines.record_doubt": 0.5 },
               "text": "exchange-interview" } ] } ] },
 
     // The town hall meeting: the neighborhood's residents by income, and
@@ -69,7 +77,10 @@
               "rounds": 1,
               "prompts": [
                 { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "the_matter"] } ],
-              "moves": ["record", "heard", "act", "own", "pass"],
+              "moves": ["record", "heard", "stance", "figures", "act", "own", "pivot", "pass"],
+              "params": { "lines.heard_max": 1, "lines.vary": 1,
+                          "lines.heard_depth.heard": 0.5, "lines.heard_depth.known": 0.8,
+                          "lines.record_doubt": 0.5 },
               "text": "exchange-townhall" } ] } ] },
 
     // A campaign speech on a neighborhood's streets: the residents by
@@ -94,7 +105,10 @@
               "prompts": [
                 { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] },
                 { "round": 2, "by": "other", "from": ["top_worry"] } ],
-              "moves": ["record", "heard", "turn", "promise", "own", "pass"],
+              "moves": ["record", "heard", "stance", "figures", "turn", "promise", "own", "pivot", "pass"],
+              "params": { "lines.heard_max": 1, "lines.vary": 1,
+                          "lines.heard_depth.heard": 0.5, "lines.heard_depth.known": 0.8,
+                          "lines.record_doubt": 0.5 },
               "text": "exchange-speech" } ] } ] }
   ]
 }

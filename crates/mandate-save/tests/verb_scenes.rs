@@ -12,7 +12,11 @@
 //! - the record speaks: a vote cast the way the room leans is a line;
 //! - the press's conversation offers the interview, which opens the scene;
 //! - a scene left unplayed is forfeited at the day's end (lost: it was
-//!   begun), and few are kept.
+//!   begun), and few are kept;
+//! - the answers differ (§17.3): at least three kinds a round, no two
+//!   labels that read alike, one doorstep at most and no neighborhood named
+//!   twice, before and after the player has heard the town out; and their
+//!   odds come from state (the player's word, the questioner's skill).
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::ContentBundle;
 use mandate_content::exchange::{Layout, MoveKind, Outcome, SourceKind};
@@ -327,4 +331,205 @@ fn a_scene_left_unplayed_is_forfeited_and_few_are_kept() {
     let kept = e.state().arcs.scenes.len();
     assert!(kept <= mandate_sim::arcs::SCENES_KEPT, "{kept} kept");
     assert!(e.state().arcs.scenes.iter().all(|r| r.exchange.is_none()));
+}
+
+/// What a label reads: its key and the values of the arguments its English
+/// message uses (`$x` from `x` or `x_key`). Two lines that read alike give
+/// the same text.
+fn label_text(en: &str, o: &exchange::OptionView) -> String {
+    let mut s = o.label_key.clone();
+    for var in mandate_content::asks::message_vars(en, &o.label_key) {
+        let val = arg(&o.args, &var)
+            .or_else(|| arg(&o.args, &format!("{var}_key")))
+            .unwrap_or("");
+        s.push_str(&format!("|{var}={val}"));
+    }
+    s
+}
+
+/// The player has heard the whole town out, each neighborhood at its own
+/// depth: the playtest's interview, where every line was a doorstep.
+fn heard_the_town(e: &mut Engine) {
+    use mandate_content::knowledge::Level;
+    use mandate_sim::player::knowledge::{Source, Subject};
+    e.setup(|st| {
+        let on = st.calendar.date;
+        let m = st.player.as_ref().unwrap().home();
+        let hoods: Vec<usize> = st.world.hoods_of(m).collect();
+        let pl = st.player.as_mut().unwrap();
+        for (i, h) in hoods.into_iter().enumerate() {
+            let level = [Level::Heard, Level::Known, Level::Detailed][i % 3];
+            pl.knowledge.learn(
+                Subject::HoodConcerns {
+                    hood: mandate_sim::world::NeighborhoodId(h as u32),
+                },
+                level,
+                on,
+                Source::LocalOption,
+            );
+        }
+    });
+}
+
+/// One round's set reads as different answers.
+fn varied(en: &str, v: &SceneView, at: &str) {
+    let kinds: std::collections::BTreeSet<MoveKind> = v.options.iter().map(|o| o.kind).collect();
+    let ids: Vec<&String> = v.options.iter().map(|o| &o.id).collect();
+    assert!(kinds.len() >= 3, "{at}: {} kinds: {ids:?}", kinds.len());
+    let mut texts: Vec<String> = v.options.iter().map(|o| label_text(en, o)).collect();
+    let n = texts.len();
+    texts.sort();
+    texts.dedup();
+    assert_eq!(texts.len(), n, "{at}: two labels read alike: {ids:?}");
+    let heard = v
+        .options
+        .iter()
+        .filter(|o| o.kind == MoveKind::Heard)
+        .count();
+    assert!(heard <= 1, "{at}: {heard} doorsteps: {ids:?}");
+    let mut places: Vec<&str> = v
+        .options
+        .iter()
+        .filter_map(|o| arg(&o.args, "group"))
+        .filter(|g| !g.is_empty())
+        .collect();
+    let named = places.len();
+    places.sort_unstable();
+    places.dedup();
+    assert_eq!(
+        places.len(),
+        named,
+        "{at}: a neighborhood named twice: {ids:?}"
+    );
+}
+
+#[test]
+fn an_interview_offers_different_answers_that_read_differently() {
+    let en = content().locale_text("en");
+    let mut new_kinds = std::collections::BTreeSet::new();
+    for seed in 1..=8u64 {
+        for travelled in [false, true] {
+            let mut e = game(seed);
+            if travelled {
+                heard_the_town(&mut e);
+            }
+            let s = open(
+                &mut e,
+                SceneVerb::Interview {
+                    with: None,
+                    policy: None,
+                },
+            );
+            for round in 1..=2 {
+                let v = view(&e, &s);
+                assert_eq!(v.phase, Phase::UnderWay);
+                let at = format!("seed {seed}, travelled {travelled}, round {round}");
+                varied(&en, &v, &at);
+                new_kinds.extend(v.options.iter().map(|o| o.kind).filter(|k| {
+                    matches!(k, MoveKind::Stance | MoveKind::Figures | MoveKind::Pivot)
+                }));
+                // A line that is not the safe one, where there is one.
+                let o = v
+                    .options
+                    .iter()
+                    .find(|o| o.kind != MoveKind::Pass)
+                    .unwrap_or(&v.options[0])
+                    .id
+                    .clone();
+                say(&mut e, &s, &o);
+            }
+            // The town hall meeting, the same day: one question, the same
+            // rules.
+            let h = hood(&e);
+            let t = open(
+                &mut e,
+                SceneVerb::TownHall {
+                    neighborhood: h,
+                    policy: None,
+                },
+            );
+            let at = format!("seed {seed}, travelled {travelled}, town hall");
+            varied(&en, &view(&e, &t), &at);
+        }
+    }
+    assert_eq!(
+        new_kinds.len(),
+        3,
+        "stance, figures and pivot: {new_kinds:?}"
+    );
+}
+
+#[test]
+fn an_answers_odds_come_from_state() {
+    let interview = SceneVerb::Interview {
+        with: None,
+        policy: None,
+    };
+    // The player's word: a stance stands as far as their name for
+    // integrity goes.
+    let mut compared = 0;
+    for seed in 1..=8u64 {
+        let chance = |integrity: f32| {
+            let mut e = game(seed);
+            e.setup(|st| {
+                let me = st.player.as_ref().unwrap().politician;
+                st.politics.get_mut(me).unwrap().integrity = integrity;
+            });
+            let s = open(&mut e, interview.clone());
+            view(&e, &s)
+                .options
+                .iter()
+                .find(|o| o.kind == MoveKind::Stance)
+                .map(|o| o.chance)
+        };
+        if let (Some(hi), Some(lo)) = (chance(0.95), chance(0.05)) {
+            assert!(hi > lo, "seed {seed}: {hi} <= {lo}");
+            compared += 1;
+        }
+    }
+    assert!(compared > 0, "no world offered a stance");
+    // A deflection is caught as a dodge by a sharper questioner.
+    let mut e = game(2);
+    let s = open(&mut e, interview.clone());
+    let pivot = |e: &Engine| {
+        view(e, &s)
+            .options
+            .iter()
+            .find(|o| o.kind == MoveKind::Pivot)
+            .map(|o| o.chance)
+            .expect("a deflection")
+    };
+    let reporter = view(&e, &s).other.unwrap();
+    let mut sharp = fork(&e);
+    let mut dull = fork(&e);
+    for (eng, skill) in [(&mut sharp, 1.0f32), (&mut dull, 0.0)] {
+        eng.setup(|st| {
+            let c = st.politics.characters.get_mut(reporter).unwrap();
+            c.intrigue = skill;
+            if let Some(n) = c.named.as_mut() {
+                n.oratory = skill;
+            }
+        });
+    }
+    assert!(
+        pivot(&dull) > pivot(&sharp),
+        "{} <= {}",
+        pivot(&dull),
+        pivot(&sharp)
+    );
+    // And across worlds, a set's odds are not one number.
+    let spread = (1..=8u64).any(|seed| {
+        let mut e = game(seed);
+        let s = open(&mut e, interview.clone());
+        let mut odds: Vec<i64> = view(&e, &s)
+            .options
+            .iter()
+            .filter(|o| o.kind != MoveKind::Pass)
+            .map(|o| (o.chance * 100.0).round() as i64)
+            .collect();
+        odds.sort_unstable();
+        odds.dedup();
+        odds.len() >= 2
+    });
+    assert!(spread, "every line at the same odds in every world");
 }

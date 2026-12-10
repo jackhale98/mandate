@@ -58,10 +58,14 @@
     // `deny` and `offer`: no value in the design.
     "cover": { "record": 0.8, "proof": 0.9, "own": 0.6, "act": 0.6, "promise": 0.5,
                "heard": 0.4, "second": 0.4, "turn": 0.3, "pass": 0.2,
-               "deny": 1.0, "offer": 0.4 },
+               "deny": 1.0, "offer": 0.4,
+               // A verb's scene's own lines (§17.3): no value in the design.
+               "stance": 0.5, "figures": 0.5, "pivot": 0.35 },
     // `deny` and `heard` (a doorstep the player has only second-hand): no
     // value in the design.
-    "backfire": { "turn": 0.25, "proof": 0.15, "deny": 0.25, "heard": 0.10 },
+    "backfire": { "turn": 0.25, "proof": 0.15, "deny": 0.25, "heard": 0.10,
+                  // §17.3: no value in the design.
+                  "stance": 0.10, "figures": 0.08, "pivot": 0.10 },
     // The chance a claim stands up, by how well it is known.
     "hold": { "heard": 0.4, "known": 0.75, "detailed": 1.0 },
     "repeat": 0.6,
@@ -133,5 +137,27 @@
     // How far a paper's hostility to the player pulls where its readers
     // start in an interview (`readers`).
     "readers_lean": 0.2,
+    // What makes a verb's scene's lines differ (EXCHANGE_SCENES §17.3). The
+    // first four are off here (every scene plays as §3.3 says) and on in the
+    // verb scenes' own `params` (`arcs/verb_scenes.jsonc`): at most
+    // `heard_max` doorsteps a set, a kind not shown before a second of one
+    // that is (`vary`), a doorstep as strong as the player knows it
+    // (`heard_depth`), a thin record that may not hold (`record_doubt`).
+    // The rest size the three lines only those scenes list: `stance` (the
+    // player's own values on the worry; its chance 1 − stance_doubt × (1 −
+    // integrity), × (1 − stance_doubt) for each vote against it or promise
+    // on it broken), `figures` (the
+    // measured level where it is worst; it stands as far as residents feel
+    // it, at least `figures_floor`), `pivot` (a deflection, caught at
+    // `pivot_caught` × the questioner's skill). No value in the design.
+    "lines": {
+      "heard_max": 0,
+      "vary": 0,
+      "heard_depth": { "heard": 1.0, "known": 1.0, "detailed": 1.0 },
+      "record_doubt": 0.0,
+      "stance_base": 0.4, "stance_full": 0.5, "stance_doubt": 0.3,
+      "figures_base": 1.0, "figures_floor": 0.3,
+      "pivot_base": 0.2, "pivot_caught": 0.3,
+    },
   },
 }

@@ -11311,105 +11311,19 @@
           "type": "number"
         },
         "answer": {
-          "additionalProperties": false,
-          "description": "The size of the other side's answer, by the kind it answers.",
-          "properties": {
-            "act": {
-              "format": "double",
-              "type": "number"
-            },
-            "deny": {
-              "format": "double",
-              "type": "number"
-            },
-            "heard": {
-              "format": "double",
-              "type": "number"
-            },
-            "offer": {
-              "format": "double",
-              "type": "number"
-            },
-            "own": {
-              "format": "double",
-              "type": "number"
-            },
-            "pass": {
-              "format": "double",
-              "type": "number"
-            },
-            "promise": {
-              "format": "double",
-              "type": "number"
-            },
-            "proof": {
-              "format": "double",
-              "type": "number"
-            },
-            "record": {
-              "format": "double",
-              "type": "number"
-            },
-            "second": {
-              "format": "double",
-              "type": "number"
-            },
-            "turn": {
-              "format": "double",
-              "type": "number"
-            }
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
           },
+          "description": "The size of the other side's answer, by the kind it answers.",
           "type": "object"
         },
         "backfire": {
-          "additionalProperties": false,
-          "description": "What a line that does not stand costs.",
-          "properties": {
-            "act": {
-              "format": "double",
-              "type": "number"
-            },
-            "deny": {
-              "format": "double",
-              "type": "number"
-            },
-            "heard": {
-              "format": "double",
-              "type": "number"
-            },
-            "offer": {
-              "format": "double",
-              "type": "number"
-            },
-            "own": {
-              "format": "double",
-              "type": "number"
-            },
-            "pass": {
-              "format": "double",
-              "type": "number"
-            },
-            "promise": {
-              "format": "double",
-              "type": "number"
-            },
-            "proof": {
-              "format": "double",
-              "type": "number"
-            },
-            "record": {
-              "format": "double",
-              "type": "number"
-            },
-            "second": {
-              "format": "double",
-              "type": "number"
-            },
-            "turn": {
-              "format": "double",
-              "type": "number"
-            }
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
           },
+          "description": "What a line that does not stand costs.",
           "type": "object"
         },
         "bite": {
@@ -11423,54 +11337,11 @@
           "type": "number"
         },
         "cover": {
-          "additionalProperties": false,
-          "description": "How far a kind covers a prompt it answers.",
-          "properties": {
-            "act": {
-              "format": "double",
-              "type": "number"
-            },
-            "deny": {
-              "format": "double",
-              "type": "number"
-            },
-            "heard": {
-              "format": "double",
-              "type": "number"
-            },
-            "offer": {
-              "format": "double",
-              "type": "number"
-            },
-            "own": {
-              "format": "double",
-              "type": "number"
-            },
-            "pass": {
-              "format": "double",
-              "type": "number"
-            },
-            "promise": {
-              "format": "double",
-              "type": "number"
-            },
-            "proof": {
-              "format": "double",
-              "type": "number"
-            },
-            "record": {
-              "format": "double",
-              "type": "number"
-            },
-            "second": {
-              "format": "double",
-              "type": "number"
-            },
-            "turn": {
-              "format": "double",
-              "type": "number"
-            }
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
           },
+          "description": "How far a kind covers a prompt it answers.",
           "type": "object"
         },
         "deck": {
@@ -11495,6 +11366,27 @@
         },
         "hold": {
           "$ref": "#/$defs/HoldParams"
+        },
+        "lines": {
+          "$ref": "#/$defs/LineParams",
+          "default": {
+            "figures_base": 1.0,
+            "figures_floor": 0.3,
+            "heard_depth": {
+              "detailed": 1.0,
+              "heard": 1.0,
+              "known": 1.0
+            },
+            "heard_max": 0,
+            "pivot_base": 0.2,
+            "pivot_caught": 0.3,
+            "record_doubt": 0.0,
+            "stance_base": 0.4,
+            "stance_doubt": 0.3,
+            "stance_full": 0.5,
+            "vary": 0
+          },
+          "description": "What makes a verb's scene's lines differ (§17.3)."
         },
         "list_max": {
           "format": "uint8",
@@ -17315,6 +17207,84 @@
       ],
       "type": "object"
     },
+    "LineParams": {
+      "additionalProperties": false,
+      "description": "What makes a verb's scene's lines differ from one another (§17.3):\nwhere each comes from, its odds and its size. A scene that sets none of\nthe shared ones (`heard_max`, `vary`, `heard_depth`, `record_doubt`)\nplays as before; the three new kinds (`stance`, `figures`, `pivot`) are\noffered only where a scene lists them. Placeholders until the end-of-M6\ntuning pass.",
+      "properties": {
+        "figures_base": {
+          "description": "`figures`: strength `figures_base × the measured level` where it is\nworst; it stands with chance `felt ÷ measured` there (the figures\nagainst what residents feel), at least `figures_floor`.",
+          "format": "double",
+          "type": "number"
+        },
+        "figures_floor": {
+          "format": "double",
+          "type": "number"
+        },
+        "heard_depth": {
+          "$ref": "#/$defs/HoldParams",
+          "default": {
+            "detailed": 1.0,
+            "heard": 1.0,
+            "known": 1.0
+          },
+          "description": "A `heard` line's strength by how well the player knows the group's\nworries: what they were told, what they know, what they have read."
+        },
+        "heard_max": {
+          "default": 0,
+          "description": "At most this many `heard` lines in one set (0: no cap).",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pivot_base": {
+          "description": "`pivot`: strength `pivot_base`; caught as a dodge with chance\n`pivot_caught × the other side's skill`.",
+          "format": "double",
+          "type": "number"
+        },
+        "pivot_caught": {
+          "format": "double",
+          "type": "number"
+        },
+        "record_doubt": {
+          "default": 0.0,
+          "description": "A `record` line stands with chance `1 − record_doubt × (1 − d)`,\nwhere `d` is how far the record delivers (a law's ledger, the room's\nlean with a vote): a thin record may not hold.",
+          "format": "double",
+          "type": "number"
+        },
+        "stance_base": {
+          "description": "`stance`: strength `stance_base × min(1, alignment ÷ stance_full)`,\nthe alignment of the player's own attitudes with the worry's. It\nstands with chance `1 − stance_doubt × (1 − integrity)` (the\nplayer's word), × `1 − stance_doubt` for each vote cast against a\nbill on the worry and each public promise on it broken.",
+          "format": "double",
+          "type": "number"
+        },
+        "stance_doubt": {
+          "format": "double",
+          "type": "number"
+        },
+        "stance_full": {
+          "format": "double",
+          "type": "number"
+        },
+        "vary": {
+          "default": 0,
+          "description": "1: the list is filled with a kind not shown yet before a second line\nof a kind already shown (0: §3.3's order alone).",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stance_base",
+        "stance_full",
+        "stance_doubt",
+        "figures_base",
+        "figures_floor",
+        "pivot_base",
+        "pivot_caught"
+      ],
+      "type": "object"
+    },
     "LobbyArguments": {
       "additionalProperties": false,
       "description": "The arguments of a lobbying conversation (M6 note 29). Each replaces\nthe plain pitch's ties term (the member's opinion of the player /\n`legislature.lobby.opinion_scale`) in the lobbying logit with its own.",
@@ -18269,107 +18239,21 @@
           "type": "number"
         },
         "integrity": {
-          "additionalProperties": false,
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
           "default": {},
           "description": "× integrity, by kind (`own` up, `deny` down).",
-          "properties": {
-            "act": {
-              "format": "double",
-              "type": "number"
-            },
-            "deny": {
-              "format": "double",
-              "type": "number"
-            },
-            "heard": {
-              "format": "double",
-              "type": "number"
-            },
-            "offer": {
-              "format": "double",
-              "type": "number"
-            },
-            "own": {
-              "format": "double",
-              "type": "number"
-            },
-            "pass": {
-              "format": "double",
-              "type": "number"
-            },
-            "promise": {
-              "format": "double",
-              "type": "number"
-            },
-            "proof": {
-              "format": "double",
-              "type": "number"
-            },
-            "record": {
-              "format": "double",
-              "type": "number"
-            },
-            "second": {
-              "format": "double",
-              "type": "number"
-            },
-            "turn": {
-              "format": "double",
-              "type": "number"
-            }
-          },
           "type": "object"
         },
         "loyalty": {
-          "additionalProperties": false,
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
           "default": {},
           "description": "× loyalty, for one of the player's party, by kind.",
-          "properties": {
-            "act": {
-              "format": "double",
-              "type": "number"
-            },
-            "deny": {
-              "format": "double",
-              "type": "number"
-            },
-            "heard": {
-              "format": "double",
-              "type": "number"
-            },
-            "offer": {
-              "format": "double",
-              "type": "number"
-            },
-            "own": {
-              "format": "double",
-              "type": "number"
-            },
-            "pass": {
-              "format": "double",
-              "type": "number"
-            },
-            "promise": {
-              "format": "double",
-              "type": "number"
-            },
-            "proof": {
-              "format": "double",
-              "type": "number"
-            },
-            "record": {
-              "format": "double",
-              "type": "number"
-            },
-            "second": {
-              "format": "double",
-              "type": "number"
-            },
-            "turn": {
-              "format": "double",
-              "type": "number"
-            }
-          },
           "type": "object"
         },
         "max": {
@@ -18501,20 +18385,39 @@
     },
     "MoveKind": {
       "description": "The kinds of line (§3.1), in the order the list shows them.",
-      "enum": [
-        "record",
-        "heard",
-        "turn",
-        "promise",
-        "act",
-        "own",
-        "deny",
-        "offer",
-        "second",
-        "proof",
-        "pass"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "enum": [
+            "record",
+            "heard",
+            "turn",
+            "promise",
+            "act",
+            "own",
+            "deny",
+            "offer",
+            "second",
+            "proof",
+            "pass"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "stance",
+          "description": "Where the player stands on the worry: their own values (§17.3).",
+          "type": "string"
+        },
+        {
+          "const": "figures",
+          "description": "The town's own figures: where the worry is worst (§17.3).",
+          "type": "string"
+        },
+        {
+          "const": "pivot",
+          "description": "Bring it back to a worry of the player's choosing: a deflection\n(§17.3).",
+          "type": "string"
+        }
+      ]
     },
     "NamePoolDef": {
       "additionalProperties": false,
