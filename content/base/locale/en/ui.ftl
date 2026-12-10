@@ -281,6 +281,7 @@ ui-talk-cost-late = Late at night it uses the late slot, and costs health.
 ui-talk-out-of-time = You're out of time this turn. End the turn to talk again.
 ui-talk-late = Late at night (the late slot)
 ui-talk-away = They're at { $place }.
+ui-talk-moved-on = You've talked. The day moved on, and they've gone to { $place }.
 ui-talk-go = Go to { $place }
 ui-talk-nowhere = You can't find them anywhere you can go right now.
 ui-talk-opinion-hostile = Hostile towards you

@@ -47,7 +47,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 362
+          "margin_pm": 363
         },
         {
           "factor": "party",
@@ -99,12 +99,12 @@
           {
             "factor": "party",
             "key": "factor-party",
-            "margin_pm": 226
+            "margin_pm": 225
           },
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 148
+            "margin_pm": 149
           },
           {
             "factor": "campaign",
@@ -240,7 +240,7 @@
           "region": "Alevale",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "regular": "Milo Brook",
+          "regular": "Bianca Rook",
           "regular_role_key": "occupation-retiree",
           "site": "Churchwood",
           "spread": "0",
@@ -279,7 +279,7 @@
           "region": "Alevale",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "regular": "Milo Brook",
+          "regular": "Bianca Rook",
           "regular_role_key": "occupation-retiree",
           "site": "Churchwood",
           "spread": "0",
@@ -488,7 +488,7 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "volunteer": "Milo Tull",
+          "volunteer": "Piet Varga",
           "volunteer_cast": "yes",
           "volunteer_role_key": "occupation-resident",
           "weeks": "6",
@@ -524,7 +524,7 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "volunteer": "Milo Tull",
+          "volunteer": "Piet Varga",
           "volunteer_cast": "yes",
           "volunteer_role_key": "occupation-resident",
           "weeks": "6",
@@ -544,7 +544,7 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -581,7 +581,7 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Osric Oakson",
+          "ally": "Arlo North",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -700,6 +700,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.QD1FM.CUR",
-  "build": "0.1.0 · 8e6b618e"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.NQNSK.55P",
+  "build": "0.1.0 · c0ff7452"
 }

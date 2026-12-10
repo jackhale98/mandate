@@ -824,7 +824,8 @@ pub struct WorksNewsView {
     pub stage: String,
     /// Whole percent built.
     pub progress: u32,
-    /// The player's hand in its law: `sponsored`, `voted`; none.
+    /// The player's hand in its law: `sponsored`, `voted`, `counted` (a
+    /// vote a decision they let pass cast for them); none.
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mine: Option<String>,
@@ -893,7 +894,10 @@ pub fn works_news(engine: &Engine) -> Vec<WorksNewsView> {
                 date: DateView::of(e.date),
                 stage: w.stage.key().into(),
                 progress: (f64::from(w.progress).clamp(0.0, 1.0) * 100.0).floor() as u32,
-                mine: mine.map(|b| b.key().to_string()),
+                mine: mine.and_then(|b| {
+                    let p = st.policy.get(w.policy)?;
+                    Some(mandate_sim::policy::backing::backing_word(st, p, b).to_string())
+                }),
                 here: see.is_some() && pl.location == loc,
                 see,
                 event: e.id.0,

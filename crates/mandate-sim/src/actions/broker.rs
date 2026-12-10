@@ -702,6 +702,7 @@ fn chosen(
     let fail = |key: &str| Done {
         outcome_key: key.into(),
         args: Vec::new(),
+        reply_key: None,
     };
     let Some(o) = Opening::parse(&choice.id) else {
         return fail("outcome-talk");
@@ -718,6 +719,7 @@ fn chosen(
         return Done {
             outcome_key: format!("outcome-broker-{w}-refused"),
             args,
+            reply_key: None,
         };
     }
     let misfired = o == Opening::Expose && p.risk.is_some_and(|r| expose_misfires(state, b, r));
@@ -729,6 +731,7 @@ fn chosen(
             format!("outcome-broker-{w}")
         },
         args,
+        reply_key: None,
     }
 }
 

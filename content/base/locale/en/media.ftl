@@ -352,6 +352,8 @@ event-rumour-corrected = The rumour about { $name } was corrected.
 # dealings with them, their money against someone.
 event-broker-changed = Power in { $town } has shifted: people now go to { $broker }, not { $was }.
 event-broker-changed-unknown = Word is that power in { $town } has changed hands.
+event-rival-changed = { $rival } is now your rival in { $town }, not { $was }: { $why }.
+event-rival-named = { $rival } is now your rival in { $town }: { $why }.
 event-broker-dealt-lobby = { $name } got { $broker } to lean on members over the { $policy } bill.
 event-broker-dealt-favour = { $name } did { $broker } a favour.
 event-broker-dealt-oppose = { $name } came out against { $broker } in { $town }.

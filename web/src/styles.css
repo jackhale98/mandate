@@ -786,6 +786,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .pocket-panel:focus-visible { outline: 3px solid var(--info); outline-offset: 4px; }
 .pocket-tab-title { margin: 0; font-size: 1.05rem; }
 .town-rival-plan { display: block; margin-top: 2px; }
+.town-rival-why { display: block; }
+.town-rival-why::first-letter { text-transform: uppercase; }
 .pocket-dock { display: none; }
 @media (min-width: 900px) {
   .pocket-dock { display: inline-flex; align-items: center; }

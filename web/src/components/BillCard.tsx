@@ -340,6 +340,19 @@ export function BillCard({
               · {signerText(tr, bill.signer)}
             </span>
           )}
+          {bill.pass_pct !== undefined && (
+            <>
+              <br />
+              <span className="small" data-testid="pass-chance">
+                {tr.t(bill.whip_exact ? "ui-pass-chance" : "ui-pass-chance-about", { pct: bill.pass_pct })}
+              </span>
+            </>
+          )}
+        </p>
+      )}
+      {bill.tabled_before_play && (
+        <p className="small muted" data-testid="bill-before-play">
+          {tr.t("ui-bill-before-play")}
         </p>
       )}
       <ImpactLines impact={bill.impact} bill={bill.id} />

@@ -44,6 +44,20 @@ next_stage_key: string | null, est_annual_cost: number, funded_pct: number, prog
  */
 whip: Array<WhipView>, whip_exact: boolean, expected_yes: number, seats: number, needed: number, 
 /**
+ * The chance it passes its next vote as things stand, in whole
+ * percent: the members' chances of a yes tallied as the vote tallies
+ * them, each an independent draw ([`pass_chance`]). Exact in the
+ * chamber, else to the nearest ten. `None` unless its next stage is a
+ * vote.
+ */
+pass_pct?: number, 
+/**
+ * The player's bill, tabled before play began by the politician they
+ * took over: theirs on the record, never drafted in play (it counts
+ * for nothing on the career card).
+ */
+tabled_before_play: boolean, 
+/**
  * Who signs or vetoes the bill (the office of its procedure's `sign`
  * stage, DEC-098) and how they lean; `None` when no office signs.
  */

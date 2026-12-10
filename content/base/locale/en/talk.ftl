@@ -778,17 +778,39 @@ lobby-reply-rally = "I can make a few calls. No promises."
 lobby-reply-call-in = "Fair enough. I owe you, and I pay what I owe."
 lobby-reply-owe = "A favour from you. I'll hold you to it."
 lobby-reply-after-hours = "All right. Not here, though."
+# The answer once the argument is settled: it worked (`won`) or not (`lost`).
+lobby-reply-plain-won = "You make a fair case. I'll look at it again."
+lobby-reply-plain-lost = "I've heard a lot of pitches on this one. Yours isn't the one that moves me."
+lobby-reply-ward-won = "My ward does talk of little else. You may have a point."
+lobby-reply-ward-lost = "My ward can speak for itself, thank you."
+lobby-reply-party-won = "The party has its view. I suppose I should keep to it."
+lobby-reply-party-lost = "The party has its view. So do I."
+lobby-reply-word-won = "You did keep your word. I'll give you this one."
+lobby-reply-word-lost = "You kept your word, I grant you. It doesn't buy my vote."
+lobby-reply-broker-won = "Does { $broker } now. That changes things."
+lobby-reply-broker-lost = "{ $broker } doesn't vote in this chamber. I do."
+lobby-reply-rally-won = "I can make a few calls. Leave it with me."
+lobby-reply-rally-lost = "I'm not spending my friends on this one."
+lobby-reply-after-hours-won = "All right. Not here, though. Tonight, then."
+lobby-reply-after-hours-lost = "A quiet drink won't change my mind."
 lobby-cost-time = half a slot
 lobby-cost-late = your late slot, −{ $health } health
 lobby-cost-legal = legal risk +{ $legal }
 lobby-cost-owe = you will owe { $name } a favour
 lobby-cost-call-in = spends the favour { $name } owes you
 lobby-cost-fail = if it fails, { $name } thinks less of you
-outcome-lobby-won = { $name } came round on { $bill }.
-outcome-lobby-lost = { $name } was not persuaded on { $bill }.
-outcome-lobby-called-in = { $name } paid back the favour on { $bill }.
-outcome-lobby-owe = { $name } will move on { $bill }. You owe them a favour.
-outcome-lobby-rallied = { $name } came round on { $bill } and will work on { $members } others. You owe them a favour.
+# $from and $to: their chance of a yes before and after, whole percent;
+# $now (from `now_key`): where that leaves them.
+outcome-lobby-won = { $name } moved your way on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
+outcome-lobby-lost = { $name } was not persuaded on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
+outcome-lobby-called-in = { $name } paid back the favour on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
+outcome-lobby-owe = { $name } will move on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favour.
+outcome-lobby-rallied = { $name } moved your way on { $bill } and will work on { $members } others: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favour.
+lobby-now-yes = a yes now
+lobby-now-lean_yes = leaning yes
+lobby-now-undecided = undecided
+lobby-now-lean_no = still leaning no
+lobby-now-no = still a no
 
 ## Fundraising, the press, the bribe and the leak as conversations (DEC-114, B5).
 ## Choices (`*-choice-*`), what the player says (`*-say-*`), the replies

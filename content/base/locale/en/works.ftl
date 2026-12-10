@@ -26,5 +26,6 @@ ui-works-stage-stalled = Stopped, half-built
 ui-works-stage-abandoned = Given up
 ui-works-mine-sponsored = Your law
 ui-works-mine-voted = You voted for it
+ui-works-mine-counted = Your vote was counted for it
 ui-works-see = See it
 ui-works-see-label = See it: the { $kind } in { $hood }

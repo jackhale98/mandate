@@ -696,6 +696,7 @@
     "middle": null,
     "overall": null
   },
+  "tabled_before_play": false,
   "template": "family.living_wage_deal",
   "votes": [],
   "ward_against_pct": 35,

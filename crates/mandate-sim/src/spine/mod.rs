@@ -695,6 +695,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::PolicyEnacted { .. }
         | K::PolicyFailed { .. }
         | K::BrokerChanged { .. }
+        | K::RivalChanged { .. }
         | K::DecisionResolved { .. }
         | K::ChapterBegan { .. }
         | K::ScandalBroke { .. }
@@ -783,6 +784,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::RumourSpread { .. } => "rumour_spread",
         K::RumourCorrected { .. } => "rumour_corrected",
         K::BrokerChanged { .. } => "broker_changed",
+        K::RivalChanged { .. } => "rival_changed",
         K::BrokerDealt { .. } => "broker_dealt",
         K::BrokerFundedRival { .. } => "broker_funded_rival",
         K::PlayerDeed { .. } => "player_deed",

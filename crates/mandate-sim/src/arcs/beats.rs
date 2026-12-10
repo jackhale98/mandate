@@ -445,6 +445,7 @@ fn talk_chosen(
     let fallback = || Done {
         outcome_key: "outcome-talk".into(),
         args: Vec::new(),
+        reply_key: None,
     };
     let Some((id, b)) = choice
         .id
@@ -489,6 +490,7 @@ fn talk_chosen(
         }
         .into(),
         args: text_args(state, content, &run),
+        reply_key: None,
     }
 }
 

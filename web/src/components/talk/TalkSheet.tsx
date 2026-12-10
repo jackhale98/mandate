@@ -808,7 +808,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
           <div className="dlg-body" ref={listRef} onKeyDown={onListKey}>
             {away && (
               <p className="dlg-status" id={statusId} data-testid="talk-away">
-                {dest ? tr.t("ui-talk-away", { place: placeName(tr, dest) }) : tr.t("ui-talk-nowhere")}
+                {dest ? tr.t(v.moved_on ? "ui-talk-moved-on" : "ui-talk-away", { place: placeName(tr, dest) }) : tr.t("ui-talk-nowhere")}
               </p>
             )}
             {v.here && v.out_of_time && (

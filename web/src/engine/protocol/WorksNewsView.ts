@@ -42,7 +42,8 @@ stage: string,
  */
 progress: number, 
 /**
- * The player's hand in its law: `sponsored`, `voted`; none.
+ * The player's hand in its law: `sponsored`, `voted`, `counted` (a
+ * vote a decision they let pass cast for them); none.
  */
 mine?: string, 
 /**

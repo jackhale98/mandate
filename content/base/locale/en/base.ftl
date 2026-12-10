@@ -475,6 +475,12 @@ ui-funded = { $pct }% funded
 ui-progress = Implementation { $pct }%
 ui-next-vote = { $stage } on { $date }
 ui-whip = Expected yes { $yes } of { $seats } (needs { $needed })
+# The chance it passes its next vote as things stand (each member's chance
+# above, tallied as the vote tallies them).
+ui-pass-chance = { $pct }% chance it passes as things stand
+ui-pass-chance-about = About a { $pct }% chance it passes as things stand
+# The player's bill, tabled before play began by the politician they took over.
+ui-bill-before-play = You tabled this before play began: it is on your record, but you did not draft it.
 # Who signs a bill ($office: the office's label) and how they lean.
 ui-signer-lean = { $office }: { $lean }
 ui-support = Expected public support
@@ -568,6 +574,30 @@ whip-why-you-owe = you owe them { $n ->
 }
 whip-why-opinion = { $band }
 whip-why-lobbied = you talked this week
+# Their own view of the bill: their values and their own quirks on it
+# ($way `for` or `against`; $issue, from `issue_key`, the issue it rests on).
+whip-why-own = their own views on { $issue }: { $way ->
+    [against] against it
+   *[for] for it
+} ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
+whip-why-own-plain = their own views: { $way ->
+    [against] against it
+   *[for] for it
+} ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
+# The lobbying they have had on it so far, anyone's ($way `for` or `against`).
+whip-why-swayed = lobbied { $way ->
+    [against] against it
+   *[for] for it
+} ({ $dir ->
+    [down] −
+   *[up] +
+}{ $points } points)
 # What a member's district stands to gain or lose from the bill by their next
 # election (DEC-111 decision 8): $district (from `district_key`) names the
 # district (a seat's, or the whole jurisdiction's), $outcome (from
@@ -810,6 +840,11 @@ factor-issues = Issues and positions
 factor-party = Party loyalty
 factor-valence = Candidate quality
 factor-record = Record in office
+# Whose record weighed in the player's race (the record of work counts only
+# where they hold the seat).
+factor-record-yours = Your record in office
+factor-record-party = Your party's record in charge
+factor-record-in_charge = The record of those in charge
 factor-campaign = Campaigning
 factor-change = Time for a change
 factor-shock = Late swing and luck
@@ -1197,6 +1232,11 @@ crisis-trend-steady = steady
 ui-crisis-since = since { $month }/{ $year }
 ui-power-broker-line = Power broker
 ui-rival-line = Your rival
+# Why someone is the player's rival (`characters::town::RivalWhy`).
+rival-why-race = the strongest opponent in your race
+rival-why-holder = holds the seat you want
+rival-why-runner_up = came second for your seat last time
+rival-why-ambition = the most ambitious member of another party
 ui-priorities = Local priorities
 ui-nobody = —
 ## Run export and import (DEC-082)

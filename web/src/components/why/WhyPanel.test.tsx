@@ -110,7 +110,7 @@ describe("the Why control and its panel", () => {
     request.mockImplementation(() => answer(lawFixture()));
     render(
       <>
-        <WhyButton event={40} factors={{ factors: [{ factor: "campaign", margin: 0.04 }, { factor: "shock", margin: -0.01 }], sign: 1 }} />
+        <WhyButton event={40} factors={{ factors: [{ factor: "campaign", key: "factor-campaign", margin: 0.04 }, { factor: "shock", key: "factor-shock", margin: -0.01 }], sign: 1 }} />
         <WhyPanel />
       </>,
     );

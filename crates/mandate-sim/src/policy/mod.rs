@@ -853,6 +853,17 @@ pub struct LeanParts {
     /// The district's gain and the term that weighs most (the reason's
     /// facts), whether or not it is weighed.
     pub gain: district::DistrictGain,
+    /// Their own view of the bill: their values as they weigh them
+    /// (`own_values` × (1 − pragmatism) × alignment) and their idiosyncrasy
+    /// on it (the keyed noise). Playtest 2026-12-09: members voted against
+    /// their party's line for reasons the whip never named.
+    pub own: f64,
+    /// The attitude their values and the bill meet on most (a registry
+    /// index; the reason's issue), when their values weigh at all.
+    pub own_issue: Option<usize>,
+    /// Lobbying on the bill so far (anyone's, the player's included) and a
+    /// goal of theirs leaning on the player's bills (`VoteInputs::sway`).
+    pub sway: f64,
 }
 
 pub fn vote_parts(
@@ -908,8 +919,9 @@ pub fn vote_parts(
     } else {
         0.0
     };
+    let values = k.own_values * (1.0 - prag) * own;
     LeanParts {
-        lean: k.own_values * (1.0 - prag) * own
+        lean: values
             + ward
             + k.executive * v.signer_lean
             + v.sway
@@ -925,7 +937,26 @@ pub fn vote_parts(
         broker: v.broker,
         district,
         gain: v.district,
+        own: values + v.noise,
+        // The issue is named only where their values, not their quirks,
+        // carry the term's way.
+        own_issue: main_issue(&v.template.signature_weights, &p.attitudes)
+            .filter(|_| values * (values + v.noise) > 0.0),
+        sway: v.sway,
     }
+}
+
+/// The attitude where a member's values and a bill weigh most (largest
+/// product of the two), if any does.
+fn main_issue(signature: &[f64], attitudes: &[f32]) -> Option<usize> {
+    let mut best: Option<(usize, f64)> = None;
+    for (i, (s, a)) in signature.iter().zip(attitudes).enumerate() {
+        let w = (s * f64::from(*a)).abs();
+        if w > 1e-9 && best.is_none_or(|(_, b)| w > b + 1e-12) {
+            best = Some((i, w));
+        }
+    }
+    best.map(|(i, _)| i)
 }
 
 /// A member's opinion of a bill's sponsor when the sponsor is the player.
@@ -1261,12 +1292,25 @@ pub fn yes_probability(k: &LegislatureParams, lean: f64) -> f64 {
     sigmoid(lean * k.vote_sharpness)
 }
 
+/// The word for a chance of a yes (`yes`, `lean_yes`, `undecided`,
+/// `lean_no`, `no`): the whip count's band, and a lobbying outcome's.
+pub fn lean_word(p: f64) -> &'static str {
+    match p {
+        x if x >= 0.85 => "yes",
+        x if x >= 0.6 => "lean_yes",
+        x if x > 0.4 => "undecided",
+        x if x > 0.15 => "lean_no",
+        _ => "no",
+    }
+}
+
 /// Probability that the mayor signs a bill, given their lean.
 pub fn sign_probability(k: &LegislatureParams, lean: f64) -> f64 {
     yes_probability(k, lean + k.sign_bias)
 }
 
-fn passes(rule: DecisionRule, yes: u32, total: u32) -> bool {
+/// Whether `yes` of `total` passes a vote under `rule`.
+pub fn passes(rule: DecisionRule, yes: u32, total: u32) -> bool {
     match rule {
         DecisionRule::Majority => yes * 2 > total,
         DecisionRule::Supermajority { num, den } => {
@@ -1492,13 +1536,17 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.estimate = frozen;
             p.awareness =
                 (p.awareness + r.content.legislature.enactment_awareness as f32).pmin(1.0);
+            // The tally it passed by: a signature is no tally (it records
+            // 1–0), so a law signed into force carries its body's last vote
+            // (playtest 2026-12-09: "passed 1–0" on a fifteen-seat council).
+            let (yes, no) = passed_by(&p.votes, &proc_def.stages);
             let ev = out.events.record(
                 r.date,
                 EventKind::PolicyEnacted {
                     policy: p.id.0,
                     municipality: p.jurisdiction,
-                    yes: record.yes,
-                    no: record.no,
+                    yes,
+                    no,
                     overrode_veto: veto,
                 },
                 with_broker(Causes::from(Cause::Process(Process::Lawmaking)), broker)
@@ -1508,6 +1556,17 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             broker_standing(r.content, out, broker, true, ev);
         }
     }
+}
+
+/// The tally a bill passed by: its latest vote of a body (a `vote` stage,
+/// or an override of a veto), never a signature's 1–0. `(0, 0)` for a bill
+/// no body voted on.
+pub fn passed_by(votes: &[VoteRecord], stages: &[StageDef]) -> (u32, u32) {
+    votes
+        .iter()
+        .rev()
+        .find(|v| v.veto || matches!(stages.get(v.stage as usize), Some(StageDef::Vote { .. })))
+        .map_or((0, 0), |v| (v.yes, v.no))
 }
 
 /// A bill's outcome's causes, with the broker named when they leaned on

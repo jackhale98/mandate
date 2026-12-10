@@ -785,6 +785,7 @@ fn chosen(
     let done = |key: &str, args: Vec<(String, String)>| Done {
         outcome_key: key.into(),
         args,
+        reply_key: None,
     };
     let (Some((policy, argument)), Some(me), Some(target)) = (
         parse_id(&choice.id),
@@ -801,11 +802,25 @@ fn chosen(
     if let Some(o) = choice.odds {
         p.odds = o;
     }
+    // Their chance of a yes before and after (the whip's own figure): the
+    // outcome says how far they moved, never more (playtest 2026-12-09:
+    // "came round" while still leaning no; a failure that moved the count).
+    let from = yes_chance(state, content, target, policy);
     let rng = state.rng.get(Stream::Player);
     let (success, gain) = roll(rng, &p);
     apply(state, content, &p, success, gain);
+    let to = yes_chance(state, content, target, policy);
     let mut args = vec![("name".to_string(), name(state, speaker))];
     args.extend(choice.args.iter().filter(|(k, _)| k == "bill_key").cloned());
+    if let (Some(from), Some(to)) = (from, to) {
+        let pct = |x: f64| format!("{}", mandate_core::math::round_half_away(x * 100.0) as i64);
+        args.push(("from".into(), pct(from)));
+        args.push(("to".into(), pct(to)));
+        args.push((
+            "now_key".into(),
+            format!("lobby-now-{}", crate::policy::lean_word(to)),
+        ));
+    }
     let key = match (argument, success) {
         (Argument::CallIn, _) => "outcome-lobby-called-in",
         (Argument::Owe, _) => "outcome-lobby-owe",
@@ -816,7 +831,54 @@ fn chosen(
         (_, true) => "outcome-lobby-won",
         (_, false) => "outcome-lobby-lost",
     };
-    done(key, args)
+    let mut d = done(key, args);
+    // A rolled argument's answer follows the roll.
+    if argument.rolled() {
+        let w = argument.word();
+        d.reply_key = Some(format!(
+            "lobby-reply-{w}-{}",
+            if success { "won" } else { "lost" }
+        ));
+    }
+    d
+}
+
+/// A member's chance of a yes on a bill as things stand: the whip count's
+/// figure (`policy::legislature_parts`), the one the vote rolls.
+pub fn yes_chance(
+    state: &State,
+    content: &ContentBundle,
+    member: PoliticianId,
+    policy: u32,
+) -> Option<f64> {
+    let inst = state.policy.instances.get(policy as usize)?;
+    let c = content.constitutions.get(&state.meta.constitution)?;
+    let t = crate::policy::resolve(content, &state.policy, inst)?;
+    let broker = broker_pull(
+        content,
+        &state.politics,
+        &state.world,
+        &state.population,
+        &t,
+        inst,
+    );
+    let gains = crate::policy::district::gains_of(state, content, inst);
+    crate::policy::legislature_parts(
+        &content.legislature,
+        &content.politics.party_line,
+        c,
+        &state.world,
+        &state.population,
+        &state.politics,
+        state.meta.seed,
+        &t,
+        inst,
+        broker,
+        gains.as_ref(),
+    )
+    .into_iter()
+    .find(|(id, _)| *id == member)
+    .map(|(_, x)| crate::policy::yes_probability(&content.legislature, x.lean))
 }
 
 /// Apply a rolled pitch (the player's command): sway, favours, memory and

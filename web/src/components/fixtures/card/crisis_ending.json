@@ -77,10 +77,163 @@
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 140,
-  "years_tenths": 4,
+  "days_served": 126,
+  "years_tenths": 3,
   "decisions": [],
   "arcs": [
+    {
+      "title": {
+        "key": "arc-layoffs",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "17",
+          "clock_month_key": "month-10",
+          "club": "Abbey Green",
+          "crisis_key": "crisis-plant_closure",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Milltown",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Hana Petrov",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Orla Tuller",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Selbridge",
+          "weeks": "13",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-layoffs-answered",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "17",
+          "clock_month_key": "month-10",
+          "club": "Abbey Green",
+          "crisis_key": "crisis-plant_closure",
+          "crisis_told": "crisis.plant_closure",
+          "day": "1",
+          "hood": "Milltown",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Hana Petrov",
+          "owner_role_key": "occupation-business_leader",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "steward": "Orla Tuller",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Selbridge",
+          "weeks": "13",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737422,
+        "year": 2020,
+        "month": 5,
+        "day": 3
+      },
+      "under_way": false,
+      "crisis": {
+        "key": "crisis-plant_closure",
+        "args": {}
+      }
+    },
+    {
+      "title": {
+        "key": "arc-zoning",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
+          "crisis_key": "crisis-plant_closure",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "neighbour": "Senna Ormeer",
+          "neighbour_role_key": "occupation-retiree",
+          "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "17",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-zoning-chamber",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "3",
+          "clock_month_key": "month-6",
+          "crisis_key": "crisis-plant_closure",
+          "day": "4",
+          "developer": "Hana Petrov",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Eastgate",
+          "hood": "Marketvale",
+          "member": "Esme Tull",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "neighbour": "Senna Ormeer",
+          "neighbour_role_key": "occupation-retiree",
+          "office_key": "talk-office-mayor",
+          "organiser": "Amara Barrow",
+          "organiser_role_key": "occupation-teacher",
+          "place": "Selbridge",
+          "player": "Rafe Kemp",
+          "region": "Hesteland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Selbridge",
+          "weeks": "17",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737303,
+        "year": 2020,
+        "month": 1,
+        "day": 4
+      },
+      "under_way": true,
+      "crisis": null
+    },
     {
       "title": {
         "key": "arc-favour",
@@ -113,7 +266,7 @@
         }
       },
       "text": {
-        "key": "arc-favour-burned",
+        "key": "arc-favour-called-in",
         "args": {
           "chamber_key": "talk-body-council",
           "clock_day": "8",
@@ -143,163 +296,10 @@
         }
       },
       "on": {
-        "day_number": 737427,
-        "year": 2020,
-        "month": 5,
-        "day": 8
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-layoffs",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-10",
-          "club": "Abbey Green",
-          "crisis_key": "crisis-plant_closure",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Milltown",
-          "member": "Esme Tull",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-2",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Hana Petrov",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "region": "Hesteland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "steward": "Orla Tuller",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Selbridge",
-          "weeks": "15",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-layoffs-answered",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-10",
-          "club": "Abbey Green",
-          "crisis_key": "crisis-plant_closure",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Milltown",
-          "member": "Esme Tull",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-2",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Hana Petrov",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "region": "Hesteland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "steward": "Orla Tuller",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Selbridge",
-          "weeks": "15",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737436,
-        "year": 2020,
-        "month": 5,
-        "day": 17
-      },
-      "under_way": false,
-      "crisis": {
-        "key": "crisis-plant_closure",
-        "args": {}
-      }
-    },
-    {
-      "title": {
-        "key": "arc-zoning",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "3",
-          "clock_month_key": "month-6",
-          "crisis_key": "crisis-plant_closure",
-          "day": "4",
-          "developer": "Hana Petrov",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Eastgate",
-          "hood": "Marketvale",
-          "member": "Esme Tull",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "neighbour": "Neve Abbotwood",
-          "neighbour_role_key": "occupation-retiree",
-          "office_key": "talk-office-mayor",
-          "organiser": "Amara Barrow",
-          "organiser_role_key": "occupation-teacher",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "region": "Hesteland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Selbridge",
-          "weeks": "19",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-zoning-chamber",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "3",
-          "clock_month_key": "month-6",
-          "crisis_key": "crisis-plant_closure",
-          "day": "4",
-          "developer": "Hana Petrov",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Eastgate",
-          "hood": "Marketvale",
-          "member": "Esme Tull",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "neighbour": "Neve Abbotwood",
-          "neighbour_role_key": "occupation-retiree",
-          "office_key": "talk-office-mayor",
-          "organiser": "Amara Barrow",
-          "organiser_role_key": "occupation-teacher",
-          "place": "Selbridge",
-          "player": "Rafe Kemp",
-          "region": "Hesteland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Selbridge",
-          "weeks": "19",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737303,
+        "day_number": 737324,
         "year": 2020,
         "month": 1,
-        "day": 4
+        "day": 25
       },
       "under_way": true,
       "crisis": null
@@ -312,10 +312,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737440,
+      "day_number": 737426,
       "year": 2020,
       "month": 5,
-      "day": 21
+      "day": 7
     },
     "facts": [
       {
@@ -353,10 +353,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737440,
+    "day_number": 737426,
     "year": 2020,
     "month": 5,
-    "day": 21
+    "day": 7
   },
   "ended_posts": [
     {
@@ -380,6 +380,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.D.S0.-.B2GE.BR43.-.QD1FM.AHN",
-  "build": "0.1.0 · 8e6b618e"
+  "code": "M1.D.S0.-.B2GE.BR43.-.NQNSK.H3G",
+  "build": "0.1.0 · c0ff7452"
 }

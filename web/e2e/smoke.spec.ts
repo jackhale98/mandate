@@ -131,7 +131,7 @@ test("draft, introduce, lobby and resume mid-turn", async ({ page }) => {
     if ((await more.count()) > 0) await more.locator("button").click();
     else await page.waitForTimeout(300);
   }
-  await expect(talk.getByTestId("talk-outcome")).toHaveText(/came round|not persuaded/);
+  await expect(talk.getByTestId("talk-outcome")).toHaveText(/moved your way|not persuaded/);
   await talk.getByRole("button", { name: "Close" }).click();
   await expect(panel.getByTestId("slots")).toHaveText("1 slot left this turn");
 

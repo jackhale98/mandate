@@ -1208,6 +1208,29 @@ pub fn monthly(
             );
         }
     }
+    // The player's rival changed (DEC-077 §1): a fact for the log, so the
+    // change is told, with the rule that names them.
+    if let Some(m) = r.player.map(|p| p.home().index())
+        && let (Some(old), Some(new)) = (pol.characters.towns.get(m), towns.get(m))
+        && let Some(now) = new.rival
+        && old.rival != Some(now)
+    {
+        let c = r.content.constitutions.get(&r.meta.constitution);
+        if let Some((_, why)) =
+            town::rival_why(pol, r.world, c, r.player, m).filter(|(id, _)| *id == now)
+        {
+            out.events.record(
+                r.date,
+                crate::events::EventKind::RivalChanged {
+                    municipality: m as u32,
+                    rival: now.0,
+                    was: old.rival.map(|w| w.0),
+                    why: why.word().into(),
+                },
+                crate::spine::Cause::Actor(now),
+            );
+        }
+    }
     pol.characters.towns = towns;
     pol.characters.crisis_keys = r.content.crisis_keys().cloned().collect();
     goals::refresh(pol, r);
@@ -1624,16 +1647,48 @@ pub fn refresh_towns(state: &mut crate::State, content: &ContentBundle) {
     state.politics.characters.crisis_keys = content.crisis_keys().cloned().collect();
 }
 
-/// The rival of the player's town, recomputed now (the player's plans changed).
+/// The rival of the player's town, recomputed now (the player's plans
+/// changed): a new rival is a fact for the log, caused by the filing.
 pub fn refresh_rival(state: &mut crate::State, content: &ContentBundle) {
     let Some(pl) = state.player.as_ref() else {
         return;
     };
     let m = pl.home().index();
     let c = content.constitutions.get(&state.meta.constitution);
-    let rival = town::rival(&state.politics, &state.world, c, state.player.as_ref(), m);
-    if let Some(t) = state.politics.characters.towns.get_mut(m) {
-        t.rival = rival;
+    let found = town::rival_why(&state.politics, &state.world, c, state.player.as_ref(), m);
+    let Some(t) = state.politics.characters.towns.get_mut(m) else {
+        return;
+    };
+    let was = t.rival;
+    t.rival = found.map(|(id, _)| id);
+    if let Some((now, why)) = found
+        && was != Some(now)
+    {
+        let date = state.calendar.date;
+        state.events.record(
+            date,
+            crate::events::EventKind::RivalChanged {
+                municipality: m as u32,
+                rival: now.0,
+                was: was.map(|w| w.0),
+                why: why.word().into(),
+            },
+            crate::spine::Cause::Player(crate::spine::PlayerAct::File),
+        );
+    }
+}
+
+/// Every town's rival recomputed now, telling no one (the player was
+/// seated afresh: an opening's town, `player::start::seat_in`). Before,
+/// the new town kept the rival it had for its executive until the month
+/// turned, and the change then went unsaid (playtest 2026-12-09).
+pub fn reset_rivals(state: &mut crate::State, content: &ContentBundle) {
+    let c = content.constitutions.get(&state.meta.constitution);
+    let rivals: Vec<Option<CharacterId>> = (0..state.politics.characters.towns.len())
+        .map(|m| town::rival(&state.politics, &state.world, c, state.player.as_ref(), m))
+        .collect();
+    for (t, r) in state.politics.characters.towns.iter_mut().zip(rivals) {
+        t.rival = r;
     }
 }
 

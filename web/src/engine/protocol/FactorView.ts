@@ -6,6 +6,12 @@ export type FactorView = {
  */
 factor: string, 
 /**
+ * Its label's Fluent key: `factor-<factor>`, but in a race the player
+ * ran in, `record` says whose record it was ([`factor_key`]): the
+ * player's own record of work counts only where they hold the seat.
+ */
+key: string, 
+/**
  * Contribution to the winner's margin over the runner-up (share, −1..1).
  */
 margin: number, };

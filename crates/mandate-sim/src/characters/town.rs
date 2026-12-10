@@ -302,6 +302,44 @@ pub fn rival(
     player: Option<&PlayerState>,
     m: usize,
 ) -> Option<CharacterId> {
+    rival_why(pol, world, c, player, m).map(|(id, _)| id)
+}
+
+/// Why someone is a town's rival ([`rival`]'s rule, in its order).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RivalWhy {
+    /// The strongest opponent in a race for the seat now running.
+    Race,
+    /// They hold the seat.
+    Holder,
+    /// They came second for the seat last time.
+    RunnerUp,
+    /// The most ambitious officeholder of another party.
+    Ambition,
+}
+
+impl RivalWhy {
+    /// The stable word (`race`, `holder`, `runner_up`, `ambition`; Fluent
+    /// `rival-why-<word>`).
+    pub fn word(self) -> &'static str {
+        match self {
+            RivalWhy::Race => "race",
+            RivalWhy::Holder => "holder",
+            RivalWhy::RunnerUp => "runner_up",
+            RivalWhy::Ambition => "ambition",
+        }
+    }
+}
+
+/// [`rival`], with the rule that named them (playtest 2026-12-09: the
+/// rival changed twice and nothing said why).
+pub fn rival_why(
+    pol: &PoliticsState,
+    world: &World,
+    c: Option<&ConstitutionDef>,
+    player: Option<&PlayerState>,
+    m: usize,
+) -> Option<(CharacterId, RivalWhy)> {
     let _ = world;
     let (me, seat) = wanted_seat(pol, c?, player, m)?;
     let char_of = |p: PoliticianId| pol.get(p).map(|x| x.character);
@@ -331,7 +369,7 @@ pub fn rival(
             })
             .map(|(_, c)| c.politician);
         if let Some(p) = best {
-            return char_of(p);
+            return char_of(p).map(|c| (c, RivalWhy::Race));
         }
     }
     let holder = match seat {
@@ -343,7 +381,7 @@ pub fn rival(
             .map(|p| p.id),
     };
     if let Some(h) = holder.filter(not_me) {
-        return char_of(h);
+        return char_of(h).map(|c| (c, RivalWhy::Holder));
     }
     if let Some(res) = pol.elections.latest_result(seat) {
         let mut cands: Vec<_> = res
@@ -353,7 +391,7 @@ pub fn rival(
             .collect();
         cands.stable_sort_by(|a, b| b.share.pcmp(&a.share));
         if let Some(c) = cands.first() {
-            return char_of(c.politician);
+            return char_of(c.politician).map(|c| (c, RivalWhy::RunnerUp));
         }
     }
     let my_party = me.and_then(|p| pol.get(p)).and_then(|p| p.party);
@@ -362,7 +400,7 @@ pub fn rival(
         .filter(|p| p.in_office() && p.municipality() as usize == m && not_me(&p.id))
         .filter(|p| my_party.is_none() || p.party != my_party)
         .max_by(|a, b| a.ambition.pcmp(&b.ambition).then(b.id.cmp(&a.id)))
-        .map(|p| p.character)
+        .map(|p| (p.character, RivalWhy::Ambition))
 }
 
 // --- What the broker does (M6 note 27) ------------------------------------------------

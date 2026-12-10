@@ -39,6 +39,7 @@ function view(over: Partial<TalkView> = {}): TalkView {
     slots_left: 2,
     late_night: false,
     late_night_possible: false,
+    moved_on: false,
     out_of_time: false,
     topics: [
       { id: "topic.who_runs", name_key: "talk-topic-who-runs", mechanic: "inform", about_required: false, about: [], odds: null, available: true, unavailable_key: null, asked_this_week: false },
@@ -263,6 +264,14 @@ describe("dialogue mode", () => {
     // Said once, not on every line.
     expect(screen.queryAllByTestId("talk-why")).toHaveLength(0);
     expect(choice("talk-goodbye").getAttribute("aria-disabled")).toBeNull();
+  });
+
+  it("someone who went on after a talk here: says they moved on, not only where they are", () => {
+    useGame.setState({ talk: view({ here: false, moved_on: true, route: { action: "go", late_night: false, neighborhood: 1, to, here: false } }) });
+    render(<TalkSheet />);
+    const away = screen.getByTestId("talk-away").textContent ?? "";
+    expect(away).toMatch(/^You've talked\. The day moved on, and they've gone to /);
+    expect(away).not.toMatch(/\{\s*\$/);
   });
 
   it("someone elsewhere: where they are, and going there first", () => {
