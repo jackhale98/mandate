@@ -216,6 +216,13 @@ pub struct TownCharacterView {
     /// The broker's stake (the industry behind them), in detail only.
     pub broker_stake_key: Option<String>,
     pub rival: Option<PersonRefView>,
+    /// Why they are the rival (`rival-why-<word>`: `race`, `holder`,
+    /// `runner_up`, `ambition`; `characters::town::RivalWhy`), for the
+    /// player's home town: a rival who changes says why (playtest
+    /// 2026-12-09).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rival_why_key: Option<String>,
     /// What the rival is planning, as far as the player knows.
     pub rival_plan: Option<RivalPlanView>,
     /// The town's top concerns, strongest first, as known: none, the top
@@ -882,6 +889,21 @@ pub fn town_character_view(engine: &Engine, m: usize) -> Option<TownCharacterVie
             .flatten(),
         // The rival's identity is never gated (DEC-091).
         rival: t.rival.and_then(|id| person_ref(engine, id)),
+        rival_why_key: st
+            .player
+            .as_ref()
+            .filter(|pl| pl.home().index() == m)
+            .and_then(|_| {
+                mandate_sim::characters::town::rival_why(
+                    &st.politics,
+                    &st.world,
+                    content.constitutions.get(&st.meta.constitution),
+                    st.player.as_ref(),
+                    m,
+                )
+            })
+            .filter(|(id, _)| Some(*id) == t.rival)
+            .map(|(_, why)| format!("rival-why-{}", why.word())),
         rival_plan,
         priorities,
         priorities_knowledge: gate.view(&concerns_subject),

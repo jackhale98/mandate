@@ -326,6 +326,16 @@ pub enum EventKind {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         was: Option<u32>,
     },
+    /// The player's rival changed (DEC-077 §1; playtest 2026-12-09: twice,
+    /// and nothing said so): `rival` and `was` are character ids, `why`
+    /// the rule that names them (`characters::town::RivalWhy::word`).
+    RivalChanged {
+        municipality: u32,
+        rival: u32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        was: Option<u32>,
+        why: String,
+    },
     /// A politician took an opening the power broker (a character id)
     /// offers (DEC-030): `opening` is `lobby` (on `policy`), `favour`,
     /// `oppose` or `expose` (`misfired`: the story fell apart).

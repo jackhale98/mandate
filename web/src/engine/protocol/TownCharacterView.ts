@@ -23,6 +23,13 @@ broker: PersonRefView | null, broker_knowledge: KnowledgeView,
  */
 broker_stake_key: string | null, rival: PersonRefView | null, 
 /**
+ * Why they are the rival (`rival-why-<word>`: `race`, `holder`,
+ * `runner_up`, `ambition`; `characters::town::RivalWhy`), for the
+ * player's home town: a rival who changes says why (playtest
+ * 2026-12-09).
+ */
+rival_why_key?: string, 
+/**
  * What the rival is planning, as far as the player knows.
  */
 rival_plan: RivalPlanView | null, 

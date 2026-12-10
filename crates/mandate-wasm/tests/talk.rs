@@ -899,3 +899,122 @@ fn passers_by_are_met_as_the_talk_starts() {
     }
     assert!(talked > 0);
 }
+
+/// A lobbying outcome says how far the member moved, in the whip count's
+/// own figure (playtest 2026-12-09: "came round" while still leaning no; a
+/// failure that moved the forecast): their chance of a yes before and
+/// after, and the band it is in now; and the member's answer follows the
+/// roll, never one line for a won and a lost argument alike.
+#[test]
+fn lobbying_says_how_far_they_moved_and_answers_as_it_went() {
+    use mandate_sim::actions::lobbying::{self, Argument};
+    let mut base = game(43);
+    let policy = bill(&mut base);
+    let at = council_spot(&mut base);
+    go(&mut base, at);
+    let people: Vec<CharacterId> = talk::present(base.state(), base.content());
+    let pct = |x: f64| (mandate_core::math::round_half_away(x * 100.0) as i64).to_string();
+    let (mut won, mut lost) = (0, 0);
+    for (i, person) in people.iter().copied().enumerate().take(4) {
+        for shift in 0..12 {
+            let mut e = copy(&base);
+            e.setup(|st| {
+                for _ in 0..(shift + i * 13) {
+                    st.rng.get(Stream::Player).next_f64();
+                }
+            });
+            let Some(target) = e
+                .state()
+                .politics
+                .characters
+                .get(person)
+                .and_then(|c| c.politician)
+            else {
+                continue;
+            };
+            let topic = lobbying::choice_id(policy, Argument::Plain);
+            let Some(from) = lobbying::yes_chance(e.state(), e.content(), target, policy) else {
+                continue;
+            };
+            let Ok(r) = e.apply(talk_cmd(person, &topic, None, false)) else {
+                continue;
+            };
+            let x = exchange_view(&e, r.result.unwrap().created.unwrap()).unwrap();
+            let to = lobbying::yes_chance(e.state(), e.content(), target, policy).unwrap();
+            let args = &x.outcome_args;
+            assert_eq!(args.get("from"), Some(&pct(from)), "{}", x.outcome_key);
+            assert_eq!(args.get("to"), Some(&pct(to)), "{}", x.outcome_key);
+            assert_eq!(
+                args.get("now_key"),
+                Some(&format!("lobby-now-{}", mandate_sim::policy::lean_word(to))),
+            );
+            let reply = &x.parts.last().unwrap().key;
+            match x.outcome_key.as_str() {
+                "outcome-lobby-won" => {
+                    won += 1;
+                    assert_eq!(reply, "lobby-reply-plain-won");
+                }
+                "outcome-lobby-lost" => {
+                    lost += 1;
+                    assert_eq!(reply, "lobby-reply-plain-lost");
+                }
+                k => panic!("{k}"),
+            }
+        }
+    }
+    assert!(won > 0 && lost > 0, "{won} won, {lost} lost");
+}
+
+/// Someone the player talked with here this turn, and who has gone on as
+/// the day moved on, is said to have moved on: the panel never says only
+/// where they are now, as if they had never been here (playtest
+/// 2026-12-09: "They're at Thea's" beside the conversation just had).
+#[test]
+fn someone_who_went_on_after_a_talk_has_moved_on() {
+    let mut e = game(44);
+    let at = council_spot(&mut e);
+    go(&mut e, at);
+    let person = talk::present(e.state(), e.content())[0];
+    let r = e
+        .apply(talk_cmd(person, "topic.worries", None, false))
+        .unwrap();
+    let id = r.result.unwrap().created.unwrap();
+    let v = talk_view(&e, TalkTargetDto::Person { person: person.0 }, false).unwrap();
+    assert!(v.here && !v.moved_on, "still here");
+    // Someone elsewhere now, given that talk with the player here.
+    let me = {
+        let st = e.state();
+        st.politics
+            .get(st.player.as_ref().unwrap().politician)
+            .unwrap()
+            .character
+    };
+    let away = e
+        .state()
+        .politics
+        .characters
+        .people
+        .iter()
+        .map(|c| c.id)
+        .filter(|c| *c != me && *c != person)
+        .find(|c| {
+            talk_location(&e, *c).is_some_and(|l| l != at)
+                && talk_view(&e, TalkTargetDto::Person { person: c.0 }, false)
+                    .is_some_and(|v| !v.here)
+        })
+        .unwrap();
+    let before = talk_view(&e, TalkTargetDto::Person { person: away.0 }, false).unwrap();
+    assert!(!before.moved_on, "never talked with here");
+    e.setup(|st| {
+        let log = &mut st.player.as_mut().unwrap().talk.log;
+        let x = log.iter_mut().find(|x| x.id.0 == id).unwrap();
+        x.speaker = away;
+    });
+    let after = talk_view(&e, TalkTargetDto::Person { person: away.0 }, false).unwrap();
+    assert!(after.moved_on && !after.here);
+    // Elsewhere, it was not here that they talked.
+    let other = spots(&e).into_iter().find(|l| *l != at).unwrap();
+    go(&mut e, other);
+    let there = talk_view(&e, TalkTargetDto::Person { person: away.0 }, false).unwrap();
+    assert!(!there.moved_on || there.here);
+}

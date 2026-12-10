@@ -270,6 +270,9 @@ pub fn seat_in(
     .ok_or("the seat has no district")?;
     pl.knowledge.lab_omniscient = lab;
     state.player = Some(pl);
+    // The rival is the new seat's from the first day (DEC-077 §1), before
+    // the start's knowledge names them.
+    crate::characters::reset_rivals(state, content);
     super::knowledge::seed(state, content, profile.as_deref(), local)?;
     crate::policy::families::on_load(state, content);
     state.calendar.day = crate::characters::calendar::choose_day(state, content);

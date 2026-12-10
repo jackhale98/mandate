@@ -49,7 +49,9 @@ mark-works-kind-other = public works
 
 mark-by-sponsored = You brought it in: { $policy }.
 mark-by-voted = You voted for it: { $policy }.
+mark-by-counted = Your vote was counted for it when you let the decision pass: { $policy }.
 mark-by-sponsored-it = You brought it in.
 mark-by-voted-it = You voted for it.
+mark-by-counted-it = Your vote was counted for it when you let the decision pass.
 mark-by-story = You had a hand in how it ended.
 mark-by-story-law = Your law settled it: { $policy }.

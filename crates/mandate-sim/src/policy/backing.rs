@@ -75,6 +75,32 @@ pub fn backing_in(
     (pol.declared_votes.get(&(me.0, p.id.0)).copied() == Some(1)).then_some(Backing::VotedFor)
 }
 
+/// Whether the player's vote on a bill was cast by a decision they let
+/// pass: its default option voted for them (the whip's deal "counts you
+/// in"). The vote stands on the record as theirs, but they never cast it,
+/// so a view says it was counted, not that they voted (playtest
+/// 2026-12-09: "You voted for it" when the player had not voted).
+pub fn vote_let_pass(st: &State, policy: u32) -> bool {
+    st.narrative.decisions.iter().any(|d| {
+        d.resolution.as_ref().is_some_and(|r| {
+            r.by_default
+                && r.applied.iter().any(
+                    |a| matches!(a, crate::narrative::Applied::Vote { policy: p, .. } if *p == policy),
+                )
+        })
+    })
+}
+
+/// The word a view names the player's backing of a law by: `sponsored`,
+/// `voted`, or `counted` (a vote a decision let pass cast for them,
+/// [`vote_let_pass`]).
+pub fn backing_word(st: &State, p: &PolicyInstance, how: Backing) -> &'static str {
+    match how {
+        Backing::VotedFor if vote_let_pass(st, p.id.0) => "counted",
+        _ => how.key(),
+    }
+}
+
 /// Every law the player backed since they arrived, in id order: enacted,
 /// in force, or ended since.
 pub fn backed_laws<'a>(

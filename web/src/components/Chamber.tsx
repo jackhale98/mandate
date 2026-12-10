@@ -195,6 +195,11 @@ export function ChamberWhip() {
               <strong>{bill.whip_exact ? tr.t("ui-whip", { yes: formatExpected(bill.expected_yes), seats: bill.seats, needed: bill.needed }) : tr.t("ui-whip-about", { yes: bill.expected_yes, seats: bill.seats, needed: bill.needed })}</strong>
               {bill.signer && <span data-testid="signer-lean"> · {signerText(tr, bill.signer)}</span>}
             </p>
+            {bill.pass_pct !== undefined && (
+              <p className="small" data-testid="pass-chance">
+                {tr.t(bill.whip_exact ? "ui-pass-chance" : "ui-pass-chance-about", { pct: bill.pass_pct })}
+              </p>
+            )}
             <YourVote bill={bill} />
             <p className="hint">{tr.t("ui-whip-help")}</p>
             <ul className="whip-list">

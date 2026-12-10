@@ -58,4 +58,11 @@ greeting: SpokenLineView | null,
 /**
  * The speaker's voice (`talk_voices` id), when one holds.
  */
-voice: string | null, };
+voice: string | null, 
+/**
+ * They talked with the player here this turn and have gone on since,
+ * as the day moved on with the time the talk took (their routine,
+ * DEC-031): the panel says so, never only where they are now, which
+ * read as if they had never been here (playtest 2026-12-09).
+ */
+moved_on: boolean, };

@@ -1253,6 +1253,12 @@ fn choose(
     }
     // What it does: the owner's code.
     let done = (hook.chosen)(state, content, &choice, speaker, &reply);
+    // The answer once it is settled, where the owner gives one.
+    let mut part = part;
+    if let Some(k) = &done.reply_key {
+        part.key = k.clone();
+        part.line = k.clone();
+    }
     let after = characters::opinion(&state.politics, speaker, me);
     let name = characters::profile(&state.politics, &state.world, speaker)
         .map(|x| x.full_name())

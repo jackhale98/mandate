@@ -662,6 +662,7 @@ fn chosen(
     let fail = || Done {
         outcome_key: "outcome-talk".into(),
         args: Vec::new(),
+        reply_key: None,
     };
     let Some((action, late)) = action_of(&choice.id) else {
         return fail();
@@ -713,5 +714,9 @@ fn chosen(
             args.push((k, v));
         }
     }
-    Done { outcome_key, args }
+    Done {
+        outcome_key,
+        args,
+        reply_key: None,
+    }
 }

@@ -85,6 +85,10 @@ pub struct ResultCandidateView {
 pub struct FactorView {
     /// Fluent key suffix: `issues`, `party`, `valence`, `record`, `campaign`, `shock`.
     pub factor: String,
+    /// Its label's Fluent key: `factor-<factor>`, but in a race the player
+    /// ran in, `record` says whose record it was ([`factor_key`]): the
+    /// player's own record of work counts only where they hold the seat.
+    pub key: String,
     /// Contribution to the winner's margin over the runner-up (share, −1..1).
     pub margin: f64,
 }
@@ -652,6 +656,10 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
                         .decomposition
                         .iter()
                         .map(|f| FactorView {
+                            key: factor_key(
+                                &f.factor,
+                                ran.then(|| record_whose(st, r, pl.politician)),
+                            ),
                             factor: f.factor.clone(),
                             margin: f.margin as f64,
                         })
@@ -710,4 +718,42 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
         seat_outcome: seat_outcome(engine),
         refusal: current_refusal(engine),
     })
+}
+
+/// Whose record a race's `record` factor weighed for the player (the
+/// election model's retrospective term, `politics::elections`): their own
+/// when they held the seat; their party's when it held it (the nominee
+/// carries the party's time in charge); else the record of those in
+/// charge, which only the incumbent's side carries. Playtest 2026-12-09:
+/// "Record in office −11" beside a record of work at 100, in a race for
+/// an office the player did not hold.
+pub fn record_whose(
+    st: &mandate_sim::State,
+    r: &mandate_sim::politics::elections::RaceResult,
+    me: mandate_sim::politics::PoliticianId,
+) -> &'static str {
+    if r.incumbent == Some(me) {
+        return "yours";
+    }
+    let party_of = |id: mandate_sim::politics::PoliticianId| {
+        r.candidates
+            .iter()
+            .find(|c| c.politician == id)
+            .map(|c| c.party)
+            .unwrap_or_else(|| st.politics.get(id).and_then(|p| p.party))
+    };
+    let mine = party_of(me);
+    match r.incumbent.map(party_of) {
+        Some(Some(theirs)) if mine == Some(theirs) => "party",
+        _ => "in_charge",
+    }
+}
+
+/// A factor's label key: `factor-<factor>`, and for `record` in the
+/// player's race, `factor-record-<whose>` ([`record_whose`]).
+pub fn factor_key(factor: &str, whose: Option<&str>) -> String {
+    match (factor, whose) {
+        ("record", Some(w)) => format!("factor-record-{w}"),
+        _ => format!("factor-{factor}"),
+    }
 }

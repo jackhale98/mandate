@@ -346,6 +346,18 @@ pub struct BillView {
     pub expected_yes: f64,
     pub seats: u32,
     pub needed: u32,
+    /// The chance it passes its next vote as things stand, in whole
+    /// percent: the members' chances of a yes tallied as the vote tallies
+    /// them, each an independent draw ([`pass_chance`]). Exact in the
+    /// chamber, else to the nearest ten. `None` unless its next stage is a
+    /// vote.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pass_pct: Option<u32>,
+    /// The player's bill, tabled before play began by the politician they
+    /// took over: theirs on the record, never drafted in play (it counts
+    /// for nothing on the career card).
+    pub tabled_before_play: bool,
     /// Who signs or vetoes the bill (the office of its procedure's `sign`
     /// stage, DEC-098) and how they lean; `None` when no office signs.
     pub signer: Option<SignerView>,
@@ -408,6 +420,30 @@ pub struct BillView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub family: Option<crate::proposals::BillFamilyView>,
+}
+
+/// The chance a vote passes under `rule` when each member votes yes with
+/// their own chance, independently (the tally's draws): the distribution
+/// of the yes count, summed from the first count that passes.
+pub fn pass_chance(chances: &[f64], rule: mandate_content::DecisionRule) -> f64 {
+    let n = chances.len();
+    let mut dist = vec![0.0; n + 1];
+    dist[0] = 1.0;
+    for (i, p) in chances.iter().enumerate() {
+        let p = p.clamp(0.0, 1.0);
+        for k in (0..=i + 1).rev() {
+            let stay = dist[k] * (1.0 - p);
+            let up = if k > 0 { dist[k - 1] * p } else { 0.0 };
+            dist[k] = stay + up;
+        }
+    }
+    let total = n as u32;
+    dist.iter()
+        .enumerate()
+        .filter(|(yes, _)| mandate_sim::policy::passes(rule, *yes as u32, total))
+        .map(|(_, x)| x)
+        .sum::<f64>()
+        .clamp(0.0, 1.0)
 }
 
 /// A Fluent key and its arguments (a reason the engine states as a fact).
@@ -674,13 +710,7 @@ fn ward_number(st: &State, w: ConstituencyId) -> u32 {
 }
 
 fn lean_label(p: f64) -> &'static str {
-    match p {
-        x if x >= 0.85 => "yes",
-        x if x >= 0.6 => "lean_yes",
-        x if x > 0.4 => "undecided",
-        x if x > 0.15 => "lean_no",
-        _ => "no",
-    }
+    mandate_sim::policy::lean_word(p)
 }
 
 fn member_view(gate: &Gate<'_>, engine: &Engine, p: &Politician) -> MemberView {
@@ -903,6 +933,31 @@ fn whip_reasons(
     if talked > 0 {
         push("lobbied", &[("n", talked.to_string())]);
     }
+    // The terms the count left unsaid (playtest 2026-12-09: members voted
+    // against their party's line, and the count fell between turns, for
+    // reasons it never named): their own view of the bill, for a member
+    // the player knows (the issue it rests on, as their convictions are
+    // shown), and the lobbying they have had on it, anyone's.
+    let way = |x: f64| if x > 0.0 { "for" } else { "against" }.to_string();
+    if gate.person(m.character) >= Level::Known
+        && let Some([n, d]) = by(parts.own)
+    {
+        match parts.own_issue.and_then(|i| content.attitudes.get(i)) {
+            Some(a) => push(
+                "own",
+                &[
+                    ("way", way(parts.own)),
+                    n,
+                    d,
+                    ("issue_key", format!("party-issue-{}", a.key)),
+                ],
+            ),
+            None => push("own-plain", &[("way", way(parts.own)), n, d]),
+        }
+    }
+    if let Some([n, d]) = by(parts.sway) {
+        push("swayed", &[("way", way(parts.sway)), n, d]);
+    }
     // What their district stands to gain or lose by their next election
     // (DEC-111 decision 8), and the outcome that weighs most: the engine's
     // fact, for a member the player knows.
@@ -1050,6 +1105,37 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
     let seats = whip.len() as u32;
     let expected_yes: f64 = whip.iter().map(|w| w.yes_probability).sum();
     let whip_exact = mandate_sim::places::player_has_service(st, content, "whip_exact");
+    // The chance it passes its next vote as things stand: the members'
+    // chances tallied as the vote tallies them (playtest 2026-12-09: an
+    // expected 6.6 of 15 read as a near thing, and 4 votes as a betrayal).
+    let next_is_vote = constitution
+        .and_then(|c| c.tier(p.tier))
+        .and_then(|t| t.procedure("ordinance"))
+        .and_then(|proc| proc.stages.get(p.stage as usize))
+        .and_then(|s| match s {
+            mandate_content::StageDef::Vote { rule, .. } => Some(*rule),
+            mandate_content::StageDef::Sign { .. } => None,
+        });
+    let pass_pct = match (p.status == PolicyStatus::UnderConsideration, next_is_vote) {
+        (true, Some(rule)) if !whip.is_empty() => {
+            let chances: Vec<f64> = whip.iter().map(|w| w.yes_probability).collect();
+            let pct = pass_chance(&chances, rule) * 100.0;
+            // Exact in the chamber, else to the nearest ten (DEC-079 rule 4).
+            Some(if whip_exact {
+                mandate_core::math::round_half_away(pct) as u32
+            } else {
+                (mandate_core::math::round_half_away(pct / 10.0) * 10.0) as u32
+            })
+        }
+        _ => None,
+    };
+    // Tabled before play began, by the politician the player took over
+    // (`policy::backing`): the player's on the record, never drafted in
+    // play (playtest 2026-12-09).
+    let tabled_before_play = p.sponsor.is_some()
+        && p.sponsor == st.player.as_ref().map(|pl| pl.politician)
+        && p.introduced_on
+            .is_some_and(|d| d < mandate_sim::policy::backing::arrived(st, content));
     let stages = constitution
         .and_then(|c| c.tier(p.tier))
         .and_then(|t| t.procedure("ordinance"))
@@ -1253,6 +1339,8 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         },
         seats,
         needed: seats / 2 + 1,
+        pass_pct,
+        tabled_before_play,
         whip: if whip_exact { whip } else { Vec::new() },
         whip_exact,
         signer,

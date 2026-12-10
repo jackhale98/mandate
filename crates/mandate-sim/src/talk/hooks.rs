@@ -83,6 +83,11 @@ pub struct Choice {
 pub struct Done {
     pub outcome_key: String,
     pub args: Vec<(String, String)>,
+    /// What the person says once the choice is settled, in place of the
+    /// reply chosen before it was (`Choice::replies`): a rolled argument's
+    /// answer follows how it went (playtest 2026-12-09: one line served
+    /// success and failure alike).
+    pub reply_key: Option<String>,
 }
 
 /// A system's hook into conversations.

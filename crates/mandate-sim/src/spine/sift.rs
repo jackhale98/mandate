@@ -290,6 +290,7 @@ pub fn facet(e: &DomainEvent, f: EventFacet, lens: &Lens<'_>) -> Option<Bound> {
                 | K::DirectorIntervention { municipality, .. }
                 | K::ScandalBroke { municipality, .. }
                 | K::BrokerChanged { municipality, .. }
+                | K::RivalChanged { municipality, .. }
                 | K::BrokerDealt { municipality, .. }
                 | K::BrokerFundedRival { municipality, .. }
                 | K::CalendarEvent { municipality, .. } => lens.town(*municipality),

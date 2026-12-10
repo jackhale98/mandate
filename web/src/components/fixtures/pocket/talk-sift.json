@@ -23,6 +23,7 @@
   "here": true,
   "late_night": false,
   "late_night_possible": false,
+  "moved_on": false,
   "opinion_band": "neutral",
   "out_of_time": false,
   "person": {
@@ -1393,19 +1394,6 @@
         },
         {
           "about": {
-            "person": 1776,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ulla Barrowby",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1777,
             "type": "person"
           },
@@ -1497,20 +1485,7 @@
         },
         {
           "about": {
-            "person": 1944,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Tobias Tamsin",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1946,
+            "person": 1945,
             "type": "person"
           },
           "available": true,

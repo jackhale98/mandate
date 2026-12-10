@@ -215,7 +215,7 @@ export function WhyBars({ factors, sign = 1 }: { factors: FactorView[]; sign?: 1
         const pts = Math.round(sign * f.margin * 100);
         return (
           <li key={f.factor}>
-            <span>{tr.t(`factor-${f.factor}`)}</span>
+            <span>{tr.t(f.key)}</span>
             <span className="dv-track" aria-hidden="true">
               <span className={v >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"} style={v >= 0 ? { left: "50%", width: `${v * 50}%` } : { right: "50%", width: `${-v * 50}%` }} />
             </span>

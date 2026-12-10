@@ -224,7 +224,8 @@ fn law_lines(
         .unwrap_or_else(|| t.args.clone());
     args.insert("policy_key".into(), t.name_key.clone());
     args.insert("town".into(), jurisdiction_name(&st.world, at));
-    let cause = TextView::of(format!("mark-by-{}", how.key()), args.clone());
+    let word = backing::backing_word(st, p, how);
+    let cause = TextView::of(format!("mark-by-{word}"), args.clone());
     let enacted = p.enacted_on.unwrap_or(st.calendar.date);
     let in_force = p.status == PolicyStatus::InEffect;
     let line = |kind: &str, key: &str, extra: &[(&str, String)], hood, n: u32, on| {
@@ -434,7 +435,7 @@ fn law_lines(
     if out.len() == before && matches!(p.status, PolicyStatus::Enacted | PolicyStatus::InEffect) {
         let mut l = line(MARK_LINE_LAW, "mark-law", &[], None, 0, enacted);
         l.change.args.insert("desc_key".into(), t.desc_key.clone());
-        l.cause.key = format!("mark-by-{}-it", how.key());
+        l.cause.key = format!("mark-by-{word}-it");
         out.push(Ranked {
             tier: 3,
             on: enacted,

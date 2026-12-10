@@ -250,6 +250,10 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
     let date = state.calendar.date;
     let legacy = &content.act_flow.legacy;
     let cursor = state.act.cursor;
+    // A bill the politician tabled before the player took them over is not
+    // the player's (`policy::backing`): the card counts no law they never
+    // drafted (playtest 2026-12-09).
+    let arrived = crate::policy::backing::arrived(state, content);
     let mut new: Vec<LegacyEntry> = Vec::new();
     // The event being read (none for entries from memories and posts).
     let reading = std::cell::Cell::new(None);
@@ -299,7 +303,7 @@ pub fn observe(state: &mut crate::State, content: &ContentBundle) {
                 let Some(p) = state.policy.instances.get(*policy as usize) else {
                     continue;
                 };
-                if p.sponsor != Some(me) {
+                if p.sponsor != Some(me) || p.introduced_on.is_none_or(|d| d < arrived) {
                     continue;
                 }
                 let template = p.template.clone();

@@ -320,6 +320,11 @@ pub struct TalkView {
     pub greeting: Option<SpokenLineView>,
     /// The speaker's voice (`talk_voices` id), when one holds.
     pub voice: Option<String>,
+    /// They talked with the player here this turn and have gone on since,
+    /// as the day moved on with the time the talk took (their routine,
+    /// DEC-031): the panel says so, never only where they are now, which
+    /// read as if they had never been here (playtest 2026-12-09).
+    pub moved_on: bool,
 }
 
 /// The reason key for a refused conversation. The engine's checks are the
@@ -912,7 +917,25 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
         topics,
         greeting,
         voice,
+        moved_on: !here && talked_here_today(st, id),
     })
+}
+
+/// The player talked with someone this turn where the player still is.
+fn talked_here_today(st: &State, id: CharacterId) -> bool {
+    let Some(pl) = st.player.as_ref() else {
+        return false;
+    };
+    let at = match pl.location {
+        Location::Place { place } => Some(place),
+        _ => None,
+    };
+    pl.talk
+        .log
+        .iter()
+        .rev()
+        .take_while(|e| e.on == st.calendar.date)
+        .any(|e| e.speaker == id && e.place == at)
 }
 
 /// The speaker's voice (`talk::reply::voice`) in this conversation.

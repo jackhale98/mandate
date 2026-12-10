@@ -93,7 +93,7 @@ test("lobby a member from the chamber's list, by keyboard", async ({
     else await page.waitForTimeout(300);
   }
   await expect(box.getByTestId("talk-outcome")).toHaveText(
-    /came round|was not persuaded/,
+    /moved your way|was not persuaded/,
   );
   expect(await box.textContent()).not.toMatch(/⟦|\{\s*\$/);
   // Escape steps back to the topics, then leaves.

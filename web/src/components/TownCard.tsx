@@ -84,6 +84,11 @@ function Character({ c }: { c: TownCharacterView }) {
           <dt>{tr.t("ui-rival-line")}</dt>
           <dd data-testid="town-rival">
             {c.rival ? <Who p={c.rival} /> : tr.t("ui-nobody")}
+            {c.rival && c.rival_why_key && (
+              <span className="town-rival-why small muted" data-testid="town-rival-why">
+                {tr.t(c.rival_why_key)}
+              </span>
+            )}
             {c.rival_plan && (
               <span className="town-rival-plan small" data-testid="town-rival-plan">
                 {rivalPlanText(tr, c.rival_plan, c.rival)}

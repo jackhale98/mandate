@@ -980,6 +980,25 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
                 "event-broker-changed-unknown"
             }
         }
+        // The player's rival changed (DEC-077 §1): who, whom they replace,
+        // and the rule that names them.
+        EventKind::RivalChanged {
+            municipality,
+            rival,
+            was,
+            why,
+        } => {
+            put("town", muni_name(engine, *municipality));
+            put("rival", char_name(engine, *rival));
+            put("why_key", format!("rival-why-{why}"));
+            match was {
+                Some(w) => {
+                    put("was", char_name(engine, *w));
+                    "event-rival-changed"
+                }
+                None => "event-rival-named",
+            }
+        }
         EventKind::BrokerDealt {
             politician,
             broker,

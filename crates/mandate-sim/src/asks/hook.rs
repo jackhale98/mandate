@@ -163,6 +163,7 @@ fn chosen(
         return Done {
             outcome_key: "outcome-talk".into(),
             args: Vec::new(),
+            reply_key: None,
         };
     };
     let key = if reply.agrees {
@@ -181,6 +182,7 @@ fn chosen(
     Done {
         outcome_key: key.into(),
         args: vec![("asker".into(), asker)],
+        reply_key: None,
     }
 }
 
