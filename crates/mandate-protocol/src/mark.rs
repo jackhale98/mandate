@@ -124,23 +124,39 @@ struct Window {
     /// Days after this one, up to `to` (the systems' days of the turn).
     from: SimDate,
     to: SimDate,
+    /// The turn just played (a law's ledger reads as it stands now only
+    /// for it: an earlier turn's homes count only when the law passed then).
+    latest: bool,
 }
 
 impl Window {
     fn of(engine: &Engine) -> Option<Window> {
+        Window::of_turn(engine, None)
+    }
+
+    /// The turn that ended with `TurnEnded { turn }` (none: the last).
+    fn of_turn(engine: &Engine, turn: Option<u32>) -> Option<Window> {
         let st = engine.state();
         let mut ends = st
             .events
             .iter()
             .rev()
             .filter(|e| matches!(e.kind, EventKind::TurnEnded { .. }));
-        let last = ends.next()?;
+        let first = ends.next()?;
+        let latest = first.id;
+        let last = match turn {
+            Some(t) if !matches!(first.kind, EventKind::TurnEnded { turn } if turn == t) => {
+                ends.find(|e| matches!(e.kind, EventKind::TurnEnded { turn } if turn == t))?
+            }
+            _ => first,
+        };
         let prev = ends.next();
         Some(Window {
             after: prev.map(|e| e.id),
             before: last.id,
             from: prev.map_or(backing::arrived(st, engine.content()), |e| e.date),
             to: last.date,
+            latest: latest == last.id,
         })
     }
 
@@ -280,7 +296,8 @@ fn law_lines(
                 let passed = month > 0.0
                     && (before_month < 0.5
                         || (before_month / HOMES_STEP).floor() < (started / HOMES_STEP).floor());
-                let new = enacted_now || (w.is_some_and(Window::month_booked) && passed);
+                let new =
+                    enacted_now || (w.is_some_and(|w| w.latest && w.month_booked()) && passed);
                 let (key, extra, hood) = match area.split_first() {
                     Some((first, [])) => (
                         "mark-homes-district",
@@ -523,13 +540,16 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
 /// works first, then counts by size, works under way, then laws that say
 /// what they do; ties to the most recent, then the law or story id.
 fn ranked(engine: &Engine) -> Vec<Ranked> {
+    ranked_in(engine, Window::of(engine))
+}
+
+fn ranked_in(engine: &Engine, w: Option<Window>) -> Vec<Ranked> {
     let st = engine.state();
     let content = engine.content();
     let mut out = Vec::new();
     if st.player.is_none() {
         return out;
     }
-    let w = Window::of(engine);
     let enacted_now: Vec<u32> = w
         .map(|w| {
             st.events
@@ -580,6 +600,23 @@ pub fn passage_impact(engine: &Engine) -> Vec<ImpactLineView> {
         .into_iter()
         .filter(|r| r.new)
         .take(PASSAGE_LINES)
+        .map(|r| r.line)
+        .collect()
+}
+
+/// Lines the night's recap shows at most (`crate::recap`).
+pub const RECAP_LINES: usize = 5;
+
+/// What the turn that ended with `turn` changed because of the player, for
+/// the night's recap: the passage's rule, over that turn.
+pub fn turn_impact(engine: &Engine, turn: u32) -> Vec<ImpactLineView> {
+    let Some(w) = Window::of_turn(engine, Some(turn)) else {
+        return Vec::new();
+    };
+    ranked_in(engine, Some(w))
+        .into_iter()
+        .filter(|r| r.new)
+        .take(RECAP_LINES)
         .map(|r| r.line)
         .collect()
 }

@@ -112,7 +112,14 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// subject `bill_impact`, which an older build cannot read.
 /// v57: industries I4 (DEC-110 §7): a proposal's slot bound to an industry
 /// (`Bound::Industry`), which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 57;
+/// v60: the night's recap (M6 "While you were away"): the last nights'
+/// recaps (`ActState::recaps`), a snapshot's approval, record and top
+/// worry, a vote's party tallies, crossed members and the player's vote
+/// (`VoteRecord::blocs`, `crossed`, `player`), and the summary items
+/// `rival_changed`, `arc` and `plant_notice`, which an older build cannot
+/// read. (v58 and v59 are other builders' at the time of writing: until
+/// they land, the steps from v57 to v60 carry a save unchanged.)
+pub const SAVE_FORMAT_VERSION: u16 = 60;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -492,6 +499,12 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // stages). The step names no version.
         (55, impact_claims),
         (56, industry_slots),
+        // The night's recap: every new field is optional and an older save
+        // has none (the first night after loading keeps one). The steps
+        // through v59 stand in for other builders' until they land.
+        (57, night_recap),
+        (58, night_recap),
+        (59, night_recap),
     ];
     let mut value = value;
     let mut v = from;
@@ -1463,6 +1476,12 @@ fn impact_claims(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 
 /// v56 → v57 (industries I4): an industry slot is new; nothing to carry.
 fn industry_slots(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v57 → v60 (the night's recap): recaps, the snapshots' new figures and
+/// the votes' breakdowns are new and optional; nothing to carry.
+fn night_recap(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

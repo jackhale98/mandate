@@ -630,6 +630,8 @@ impl Engine {
         // A canvass under way ends with the turn (DEC-114 §3.3).
         crate::actions::close_street(&mut self.state, &self.content);
         let days = self.turn_days();
+        // The night's recap reads from here: what the turn's end does.
+        let night = crate::recap::begin(&self.state, &self.content);
         // Decisions whose deadline falls in this turn take their
         // default: the player let them pass (DEC-077 §4).
         let until = self.state.calendar.date.add_days(days);
@@ -659,6 +661,8 @@ impl Engine {
         self.update_phase();
         // The act's record and its ending (played and skipped turns alike).
         crate::act::after_turn(&mut self.state, &self.content);
+        // The night's recap (M6 "While you were away"), the act's too.
+        crate::recap::close(night, &mut self.state, &self.content);
         // The event log's bound (the causal spine), about once a month, at
         // a turn's end: a skip prunes exactly as its turns played one by
         // one would.
@@ -815,7 +819,7 @@ impl Engine {
             days += self.end_one_turn();
             ran += 1;
             run.turns += 1;
-            skip::observe(&mut run, &self.state);
+            skip::observe(&mut run, &self.state, &self.content);
             if let Some(e) = &self.state.act.ending {
                 break Some(SkipStop::ActEnded {
                     ending: e.ending.clone(),

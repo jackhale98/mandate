@@ -12,6 +12,10 @@
 //   someone walks (`powerProfile()`).
 // - Local knowledge: where "Start with local knowledge" (DEC-091) starts under
 //   "Set up your country" (off, as the owner chose, until changed here).
+// - The night's recap ("While you were away", M6): whether it opens by itself
+//   after a turn in which something happened (on by default); it is always
+//   in the newspaper and the Notebook. Browser tests get it only when they
+//   ask for it ("1"), as with the quick-mode offer.
 // - Quick mode itself stays in the game store (`quickMode`, `mandate.quickMode`);
 //   this store holds its first-run offer (DEC-088): once, on the first career
 //   started on this device.
@@ -25,6 +29,8 @@ const MOTION_KEY = "mandate.motion";
 const BATTERY_KEY = "mandate.batterySaver";
 const LOCAL_KEY = "mandate.localKnowledge";
 const QUICK_KEY = "mandate.quickMode";
+/** "1": the night's recap opens after a turn; "0": only from the paper and the Notebook. */
+export const RECAP_KEY = "mandate.recapAfterTurn";
 /** "1" once the quick-mode offer was answered; "0" asks for it (even under automation, for its own test). */
 export const OFFERED_KEY = "mandate.quickOffered";
 
@@ -66,11 +72,23 @@ function offerDue(): boolean {
   return !(typeof navigator !== "undefined" && navigator.webdriver === true);
 }
 
+/**
+ * Whether the night's recap opens after a turn: the player's choice, else on. Browser tests that do not ask for it
+ * ("1") play on without it (`navigator.webdriver`), so a turn's end leaves the screen as it was.
+ */
+function readRecap(): boolean {
+  const v = read(RECAP_KEY);
+  if (v === "1" || v === "0") return v === "1";
+  return !(typeof navigator !== "undefined" && navigator.webdriver === true);
+}
+
 interface SettingsState {
   motion: MotionPref;
   batterySaver: boolean;
   /** The default of "Start with local knowledge" (DEC-091) for a new career. */
   localKnowledge: boolean;
+  /** The night's recap opens by itself after a turn in which something happened. */
+  recapAfterTurn: boolean;
   /** The Settings screen is open. */
   open: boolean;
   /** A career start waiting for the quick-mode offer's answer (DEC-088), or null. */
@@ -78,6 +96,7 @@ interface SettingsState {
   setMotion(m: MotionPref): void;
   setBatterySaver(on: boolean): void;
   setLocalKnowledge(on: boolean): void;
+  setRecapAfterTurn(on: boolean): void;
   openSettings(open: boolean): void;
   /** Start a career: through the quick-mode offer the first time on this device, straight away after. */
   beginCareer(start: () => void): void;
@@ -89,6 +108,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   motion: readMotion(),
   batterySaver: read(BATTERY_KEY) === "1",
   localKnowledge: read(LOCAL_KEY) === "1",
+  recapAfterTurn: readRecap(),
   open: false,
   offer: null,
 
@@ -104,6 +124,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
   setLocalKnowledge(on) {
     write(LOCAL_KEY, on ? "1" : "0");
     set({ localKnowledge: on });
+  },
+  setRecapAfterTurn(on) {
+    write(RECAP_KEY, on ? "1" : "0");
+    set({ recapAfterTurn: on });
   },
   openSettings(open) {
     set({ open });

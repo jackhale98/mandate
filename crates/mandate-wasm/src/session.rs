@@ -464,6 +464,9 @@ impl Session {
                 QueryDto::SkipSummary => Ok(ResponseBody::SkipSummary(skip_summary_view(
                     self.engine_mut()?,
                 ))),
+                QueryDto::Recap { turn } => {
+                    Ok(ResponseBody::Recap(recap_view(self.engine_mut()?, turn)))
+                }
                 QueryDto::Legacy => Ok(ResponseBody::Legacy(legacy_view(self.engine_mut()?))),
                 QueryDto::Asks => Ok(ResponseBody::Asks(asks_view(self.engine_mut()?))),
                 QueryDto::Why { event, depth } => why_view(self.engine_mut()?, event, depth)

@@ -270,7 +270,7 @@ pub(crate) fn post_role_key(engine: &Engine, post: Post) -> String {
 /// A bill or law named in a line (`$policy`): its name's key and, for a
 /// family bill, the slots its name takes ("Living wage deal with
 /// { $union }"), as the record has them.
-fn policy_args(engine: &Engine, policy: u32, args: &mut BTreeMap<String, String>) {
+pub(crate) fn policy_args(engine: &Engine, policy: u32, args: &mut BTreeMap<String, String>) {
     args.insert("policy_key".into(), policy_key(engine, policy));
     if let Some(p) = engine.state().policy.instances.get(policy as usize) {
         for (k, v) in crate::proposals::family_record_args(engine, p) {
@@ -341,7 +341,7 @@ fn changes(a: &Snapshot, b: &Snapshot) -> Vec<ChangeView> {
 
 /// An ask's title and its arguments (`ask_key`); whether it lapsed
 /// unanswered.
-fn ask_args(
+pub(crate) fn ask_args(
     engine: &Engine,
     ask: u32,
     template: &str,
@@ -379,7 +379,25 @@ fn ask_args(
     })
 }
 
-fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLineView {
+pub(crate) fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLineView {
+    // A storyline's step, the rival and a closure notice read as their
+    // event does in the log, while it keeps it.
+    if matches!(
+        it,
+        SummaryItem::RivalChanged { .. }
+            | SummaryItem::Arc { .. }
+            | SummaryItem::PlantNotice { .. }
+    ) && let Some(e) = kept.and_then(|id| engine.state().events.get(id))
+    {
+        let v = crate::views::event_view(e, engine);
+        return ActLineView {
+            date: None,
+            text_key: v.text_key,
+            args: v.args,
+            decision: None,
+            event: crate::why::askable(&engine.state().events, e.id),
+        };
+    }
     let mut args = BTreeMap::new();
     let mut decision = None;
     let key = match it {
@@ -525,6 +543,16 @@ fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> ActLin
             } else {
                 "skip-item-proposal-lapsed"
             }
+        }
+        // Their events are gone from the log (above, while it keeps them).
+        SummaryItem::RivalChanged { rival, .. } => {
+            args.insert("rival".into(), person_name(engine, *rival));
+            "skip-item-rival"
+        }
+        SummaryItem::Arc { .. } => "skip-item-arc",
+        SummaryItem::PlantNotice { jobs, .. } => {
+            args.insert("jobs".into(), jobs.to_string());
+            "skip-item-plant-notice"
         }
     };
     ActLineView {

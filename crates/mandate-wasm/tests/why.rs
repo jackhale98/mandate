@@ -1357,6 +1357,15 @@ fn a_summary_line_names_its_event() {
                     "skip-item-scandal" => kind == "scandal_broke",
                     "skip-item-case" => kind == "case_opened" || kind == "case_developed",
                     k if k.starts_with("skip-item-ask-") => kind == "ask_resolved",
+                    // The night's recap's lines (M6), told in their event's own words.
+                    "event-rival-changed" | "skip-item-rival" => kind == "rival_changed",
+                    "event-plant-threatened" | "skip-item-plant-notice" => {
+                        kind == "plant_threatened"
+                    }
+                    // A storyline's step: raised, or its stage's or exit's own key.
+                    k if k == "skip-item-arc" || !k.starts_with("skip-item-") => {
+                        ["arc_raised", "arc_stage", "arc_ended"].contains(&kind)
+                    }
                     _ => false,
                 };
                 assert!(fits, "{} names a {kind}", line.text_key);

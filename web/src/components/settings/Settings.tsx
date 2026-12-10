@@ -84,6 +84,8 @@ export function SettingsDialog() {
   const setSaver = useSettings((s) => s.setBatterySaver);
   const local = useSettings((s) => s.localKnowledge);
   const setLocal = useSettings((s) => s.setLocalKnowledge);
+  const recap = useSettings((s) => s.recapAfterTurn);
+  const setRecap = useSettings((s) => s.setRecapAfterTurn);
   const id = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -118,6 +120,8 @@ export function SettingsDialog() {
           <Choice name={`${id}-mode`} checked={!quick} onChange={() => setQuickMode(false)} label={tr.t("ui-settings-walk")} help={tr.t("ui-settings-walk-help")} testId="settings-walk" />
           <Choice name={`${id}-mode`} checked={quick} onChange={() => setQuickMode(true)} label={tr.t("ui-settings-quick")} help={tr.t("ui-settings-quick-help")} testId="settings-quick" />
         </fieldset>
+        {/* The night's recap (M6 "While you were away"): after a turn, or only in the paper and the Notebook. */}
+        <Toggle checked={recap} onChange={setRecap} label={tr.t("ui-recap-setting")} help={tr.t("ui-recap-setting-hint")} testId="settings-recap" />
         <Toggle checked={saver} onChange={setSaver} label={tr.t("ui-settings-battery")} help={tr.t("ui-settings-battery-help")} testId="settings-battery" />
         <fieldset className="field settings-group" data-testid="settings-motion" aria-describedby={`${id}-motion-help`}>
           <legend>{tr.t("ui-settings-motion")}</legend>
