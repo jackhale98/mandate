@@ -423,6 +423,9 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .route { margin: 0; color: var(--muted); }
 .route::before { content: "→ "; content: "→ " / ""; }
 .action-form { display: flex; flex-direction: column; gap: 4px; }
+/* An action's outcome in the sheet it was done from (playtest fixes 1). */
+.action-result { color: var(--text); margin: 6px 0; }
+.action-result p { margin: 0 0 2px; }
 .quotes li { font-style: italic; margin: 4px 0; }
 .table-scroll { overflow-x: auto; }
 .table-scroll:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }

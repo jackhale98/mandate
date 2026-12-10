@@ -16,7 +16,7 @@ import type { SpotView } from "../../engine/protocol/SpotView";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { useGame } from "../../state/gameStore";
 import { Notebook, NotebookTabs } from "./Notebook";
-import { stanceText } from "./People";
+import { reasonText, stanceText } from "./People";
 
 const dir = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -157,9 +157,15 @@ describe("the Notebook", () => {
       expect(first.textContent).toContain(
         stanceText(englishTranslator(), rows[0]),
       );
+    // The reason is the engine's first, soonest first (a decision due this
+    // turn comes before an ask due in nine days), in its short line.
     expect(first.textContent).toMatch(
-      /Has asked you for something|An ask needs a word with them/,
+      /Has asked you for something|An ask needs a word with them|In a decision waiting on you/,
     );
+    if (rows[0]?.now[0])
+      expect(first.textContent).toContain(
+        reasonText(englishTranslator(), rows[0].now[0]),
+      );
     // Folded sections: a count, never a share.
     for (const [id, group] of [
       ["notebook-key-figures", "office"],

@@ -299,8 +299,11 @@ ui-decision-count = { $n ->
    *[other] { $n } decisions
 }
 ui-decide-by = Decide by { $date }
+# A decision settled as this turn ends (0 days left): no date, which would be
+# the bar's own.
+ui-decide-this-turn = Decide this turn
 ui-decide-days = { $n ->
-    [0] decide today
+    [0] decide this turn
     [1] 1 day left
    *[other] { $n } days left
 }
@@ -324,6 +327,9 @@ ui-decision-kind-request = Request
 ui-waiting-here = Waiting for you here
 ui-costs = Costs
 ui-gains = Gains
+# A dilemma option's line that both gains and costs (a vote, an
+# inspection): listed once, under this heading.
+ui-cuts-both-ways = Cuts both ways
 ui-not-enough-time = Needs more time than you have left this turn
 ui-not-enough-money = Needs more money than you have
 alert-decisions = Decisions waiting for you: { $n }.

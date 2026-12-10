@@ -99,12 +99,12 @@
           {
             "factor": "party",
             "key": "factor-party",
-            "margin_pm": 225
+            "margin_pm": 226
           },
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 149
+            "margin_pm": 148
           },
           {
             "factor": "campaign",
@@ -700,6 +700,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.3PJA5.V5G",
-  "build": "0.1.0 · fd7d3c04"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.QD1FM.CUR",
+  "build": "0.1.0 · 8e6b618e"
 }

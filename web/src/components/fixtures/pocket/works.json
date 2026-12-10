@@ -5,6 +5,8 @@
     "text": {
       "key": "event-works-opened",
       "args": {
+        "builders": "Rolf Norther",
+        "hazard_key": "hazard-text-storm",
         "hood": "Bridgeside",
         "kind_key": "mark-works-kind-flood-wall",
         "place": "Vellenbridge",

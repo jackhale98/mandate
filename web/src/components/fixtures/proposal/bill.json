@@ -633,6 +633,10 @@
   },
   "ledger": [],
   "my_vote": null,
+  "name_args": {
+    "business": "Wilma Hale",
+    "union": "Cosmo Stone"
+  },
   "name_key": "family-living-wage",
   "needed": 4,
   "next_stage_key": null,

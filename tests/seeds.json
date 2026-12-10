@@ -43,6 +43,10 @@
     "seed": 2026,
     "needs": "a small world where the explorer legislator's own bill is enacted within 72 months"
   },
+  "family_bill_with_slots": {
+    "seed": 1,
+    "needs": "a small world with local knowledge where, within four turns, the player at the town hall may draft a family proposal whose name takes arguments (\"Clean air at { $plant }\")"
+  },
   "fault_seen_open_repairing_and_fixed": {
     "seed": 4,
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"

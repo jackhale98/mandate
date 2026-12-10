@@ -15,6 +15,13 @@ import type { WhipView } from "./WhipView";
 
 export type BillView = { id: number, template: string, name_key: string, 
 /**
+ * The name's arguments: a bill drafted from a family proposal is
+ * named by it ("Clean air at { $plant }"), with its slots' names as the
+ * player knows them (`family.args`); empty for a standard bill. Every
+ * line that names the bill renders `name_key` with these.
+ */
+name_args: { [key in string]: string }, 
+/**
  * `draft` | `under_consideration` | `enacted` | `in_effect` | `ended`
  */
 status: string, 

@@ -6,6 +6,8 @@ import { routeFor } from "../state/routing";
 import { formatMoney } from "../i18n/format";
 import { placeName } from "../places/labels";
 import { WorryPicker, useCanvassPreview } from "./talk/WorryPicker";
+import { ActionResult, useActionResult } from "./ActionResult";
+import { billName } from "./BillCard";
 
 // Lobbying is a conversation (M6 note 29): talk to the member (the whip's list, their sheet), not a form.
 // So are fundraising, the press, the bribe and the leak (DEC-114, B5): ./talk/VerbTalk.
@@ -27,6 +29,8 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
   // Canvassing on a worry (DEC-091): the worries and their match come from the engine's preview.
   const [issue, setIssue] = useState<string | null>(null);
   const [landed, setLanded] = useState<{ fit: string; nameKey: string } | null>(null);
+  // Done: the outcome shows here and the button is spent until the choice changes.
+  const { result, run, reset } = useActionResult();
   const canvassHood = action === "canvass" ? (fixedHood ?? hoodSel ?? o?.town.neighborhoods[0]?.id ?? null) : null;
   const canvass = useCanvassPreview(canvassHood);
   if (!o || !pocket) return null;
@@ -66,7 +70,14 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       {hoodScoped && fixedHood == null && (
         <label className="field">
           <span>{tr.t("ui-neighbourhood")}</span>
-          <select className="input" value={hood} onChange={(e) => setHood(Number(e.target.value))}>
+          <select
+            className="input"
+            value={hood}
+            onChange={(e) => {
+              setHood(Number(e.target.value));
+              reset();
+            }}
+          >
             {o.town.neighborhoods.map((h) => (
               <option key={h.id} value={h.id}>
                 {h.name}
@@ -75,15 +86,31 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
           </select>
         </label>
       )}
-      {action === "canvass" && <WorryPicker view={canvass} issue={issue} onChange={setIssue} />}
+      {action === "canvass" && (
+        <WorryPicker
+          view={canvass}
+          issue={issue}
+          onChange={(i) => {
+            setIssue(i);
+            reset();
+          }}
+        />
+      )}
       {action === "town_hall" && (
         <label className="field">
           <span>{tr.t("ui-about-bill")}</span>
-          <select className="input" value={bill ?? ""} onChange={(e) => setBill(e.target.value === "" ? null : Number(e.target.value))}>
+          <select
+            className="input"
+            value={bill ?? ""}
+            onChange={(e) => {
+              setBill(e.target.value === "" ? null : Number(e.target.value));
+              reset();
+            }}
+          >
             <option value="">{tr.t("ui-none")}</option>
             {live.map((b) => (
               <option key={b.id} value={b.id}>
-                {tr.t(b.name_key)}
+                {billName(tr, b)}
               </option>
             ))}
           </select>
@@ -115,6 +142,7 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
           {route.here ? tr.t("ui-route-here") : tr.t("ui-route-to", { place: placeName(tr, route.to) })}
         </p>
       )}
+      {result && <ActionResult text={result} />}
       {landed && (
         <p className="canvass-landed" role="status" data-testid="canvass-landed">
           {tr.t(`ui-canvass-landed-${landed.fit}`, { issue: tr.t(landed.nameKey) })}
@@ -123,20 +151,25 @@ export function ActionForm({ action, hood: fixedHood, showRoute = false }: { act
       <button
         type="button"
         className="btn btn-primary btn-block"
-        disabled={busy || !enough || !cmd}
+        disabled={busy || !enough || !cmd || result !== null}
+        data-testid="action-do"
         onClick={() => {
           if (!cmd) return;
           const worry = canvass?.worries.find((w) => w.id === issue) ?? null;
           setLanded(null);
-          void perform(cmd).then(() => {
-            // How the worry went down on the doorsteps (the engine's word for it, in the outcome).
-            const t = useGame.getState().toast;
-            const fit = t?.key === "outcome-canvass" ? t.args.fit : undefined;
-            if (worry && fit) setLanded({ fit, nameKey: worry.name_key });
+          let fit: string | undefined;
+          void run(
+            perform(cmd).then(() => {
+              // How the worry went down on the doorsteps (the engine's word for it, in the outcome).
+              const t = useGame.getState().toast;
+              fit = t?.key === "outcome-canvass" ? t.args.fit : undefined;
+            }),
+          ).then((done) => {
+            if (done && worry && fit) setLanded({ fit, nameKey: worry.name_key });
           });
         }}
       >
-        {action === "advertise" ? tr.t("ui-buy-ads", { cost: formatMoney(p.ad_cost), left: p.ads_left }) : route?.here ? tr.t("ui-do-here") : tr.t("ui-do")}
+        {result !== null ? tr.t("ui-action-spent") : action === "advertise" ? tr.t("ui-buy-ads", { cost: formatMoney(p.ad_cost), left: p.ads_left }) : route?.here ? tr.t("ui-do-here") : tr.t("ui-do")}
       </button>
     </div>
   );

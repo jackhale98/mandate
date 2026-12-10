@@ -1,16 +1,14 @@
 import type { NationalView } from "../engine/protocol/NationalView";
 import { useGame } from "../state/gameStore";
 import { formatCount, formatPct } from "../i18n/format";
-import { StatTile, type Delta } from "./StatTile";
+import { StatTile, signedDelta, type Delta } from "./StatTile";
 
 /** Change over the last `n` months; `upIsGood` sets the delta colour. */
 function delta(series: number[], n: number, upIsGood: boolean | null, fmt: (v: number) => string): Delta | undefined {
   if (series.length <= n) return undefined;
   const now = series[series.length - 1] ?? 0;
   const then = series[series.length - 1 - n] ?? 0;
-  const d = now - then;
-  const sign = d > 0 ? "+" : d < 0 ? "−" : "±";
-  return { text: `${sign}${fmt(Math.abs(d))}`, good: upIsGood === null || Math.abs(d) < 1e-4 ? null : d > 0 === upIsGood };
+  return signedDelta(now - then, upIsGood, fmt);
 }
 
 export function NationalEconomy({ e }: { e: NationalView }) {

@@ -19,8 +19,8 @@ describe("lobbying in conversation (M6 note 29)", () => {
   it("groups the engine's arguments by bill, in its order, once each", () => {
     const topics = [topic("choice.lobby.3.plain", 3), topic("topic.worries"), topic("choice.lobby.1.plain", 1), topic("choice.lobby.3.owe", 3)];
     expect(lobbyBills(topics)).toEqual([
-      { bill: 3, nameKey: "policy-3" },
-      { bill: 1, nameKey: "policy-1" },
+      { bill: 3, nameKey: "policy-3", args: { bill_key: "policy-3" } },
+      { bill: 1, nameKey: "policy-1", args: { bill_key: "policy-1" } },
     ]);
   });
 

@@ -578,6 +578,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         exchange::view(st, content, arc, &bref.key())?
     };
     let today = st.calendar.date;
+    let clock = crate::calendar::TurnClock::of(engine);
     let args = scene_args(engine, run, &v);
     let text = |suffix: &str| TextView::of(format!("{}-{suffix}", v.text), args.clone());
     let keys: Vec<String> = v.groups.iter().map(|g| g.key.clone()).collect();
@@ -770,11 +771,13 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         halves: halves(v.time),
         available,
         blocked_key,
-        last_day: v.last_day.map(DateView::of),
+        // Begun on or before its last day: this turn is the last when the
+        // day after it falls in this turn (counted from the day played).
+        last_day: v.last_day.map(|d| clock.after(d).0),
         days_left: v
             .last_day
             .filter(|d| *d >= today)
-            .map(|d| today.days_until(d)),
+            .map(|d| clock.left_after(d)),
         other: v.other.and_then(|id| person_ref(engine, id)),
         chair: v.chair.and_then(|id| person_ref(engine, id)),
         second: v.second.and_then(|id| person_ref(engine, id)),

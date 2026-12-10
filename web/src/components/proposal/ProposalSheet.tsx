@@ -8,7 +8,7 @@
 // "known" it is a stub: the title, the reason, the sponsors' roles and the
 // lead (DEC-091). Nothing here computes an outcome: a choice asks the engine
 // again, and the command is the engine's to accept.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { AxisPreviewView } from "../../engine/protocol/AxisPreviewView";
 import type { BillView } from "../../engine/protocol/BillView";
 import type { FamilyPreviewView } from "../../engine/protocol/FamilyPreviewView";
@@ -21,10 +21,11 @@ import type { SupportView } from "../../engine/protocol/SupportView";
 import type { Translator } from "../../i18n/fluent";
 import { formatMoney } from "../../i18n/format";
 import { useGame } from "../../state/gameStore";
-import { ImpactLines, SupportBars, impactLine } from "../BillCard";
+import { ImpactLines, SupportBars, billName, impactLine } from "../BillCard";
+import { ActionResult, useActionResult } from "../ActionResult";
 import { capital } from "../DecisionSheet";
 import { personName } from "../Knowing";
-import { ParamSliders } from "../ParamSliders";
+import { ParamSliders, valueText } from "../ParamSliders";
 import { TradeOffs } from "../TradeOffs";
 import { Lead } from "../notebook/Leads";
 import { postTitle } from "../posts";
@@ -39,10 +40,7 @@ export function proposalTitle(tr: Tr, p: Pick<ProposalView, "name_key" | "args">
   return capital(tr.event(p.name_key, p.args));
 }
 
-/** A bill's name: a family bill's key takes its proposal's arguments. */
-export function billName(tr: Tr, b: Pick<BillView, "name_key" | "family">): string {
-  return b.family ? capital(tr.event(b.name_key, b.family.args)) : tr.t(b.name_key);
-}
+export { billName } from "../BillCard";
 
 /** Support in a word, with the engine's figure where the player knows it. */
 export function supportText(tr: Tr, s: SupportView | null | undefined): string {
@@ -92,7 +90,7 @@ function termsText(tr: Tr, fam: FamilyPreviewView, s: SponsorTermsView): string 
   });
   const sliders = s.params.map((v) => {
     const d = fam.param_defs.find((x) => x.id === v.id);
-    return d ? `${tr.t(d.name_key)} ${v.value} ${tr.t(d.unit_key)}` : "";
+    return d ? `${tr.t(d.name_key)} ${valueText(tr, d, String(v.value))}` : "";
   });
   return [...opts, ...sliders].filter(Boolean).join(" · ");
 }
@@ -277,14 +275,49 @@ function DraftedBills({ p, onAmend }: { p: ProposalView; onAmend: (b: BillView) 
 }
 
 /** Drafting or amending, as the engine allows: why not, who could, and the command. */
+/**
+ * Drafting or amending, and once done the result in its place (playtest
+ * fixes 1, bug 3): the engine's outcome, the bill, and the next step
+ * (introducing a draft), with the button spent until the package changes.
+ */
 function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | null }) {
   const tr = useGame((s) => s.tr);
   const gameBusy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);
+  const office = useGame((s) => s.office);
   const o = useProposal((s) => s.open);
   const markDone = useProposal((s) => s.markDone);
+  const { result, run } = useActionResult();
   const fam = v.family;
   if (!fam || !o) return null;
+  if (o.done) {
+    const done = o.done;
+    const bill = office?.bills.find((b) => b.id === done.bill) ?? null;
+    const note = done.kind === "drafted" ? "ui-proposal-done" : done.kind === "amended" ? "ui-proposal-amended" : "ui-proposal-introduced";
+    return (
+      <section className="pp-sec pp-act" data-testid="proposal-result" data-kind={done.kind}>
+        <ActionResult text={result ?? tr.t(note)}>
+          {bill && <p className="small">{billName(tr, bill)}</p>}
+          {result !== null && <p className="small">{tr.t(note)}</p>}
+        </ActionResult>
+        {done.kind === "drafted" && bill?.status === "draft" && (
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            disabled={gameBusy}
+            data-testid="proposal-introduce"
+            onClick={() => {
+              void run(perform({ type: "introduce_policy", policy: done.bill })).then((t) => {
+                if (t !== null) markDone("introduced", done.bill);
+              });
+            }}
+          >
+            {tr.t("ui-introduce")}
+          </button>
+        )}
+      </section>
+    );
+  }
   const p = fam.proposal;
   const sponsor = fam.sponsors.find((s) => s.matches_current) ?? null;
   const unavailable = fam.unavailable_key ? tr.event(fam.unavailable_key, fam.unavailable_args) : null;
@@ -304,8 +337,8 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
           data-testid="proposal-amend"
           onClick={() => {
             useGame.setState({ error: null });
-            void perform({ type: "amend_policy", policy: amending.id, params, clauses: amending.clauses, choices }).then(() => {
-              if (useGame.getState().error === null) markDone("amended", amending.id);
+            void run(perform({ type: "amend_policy", policy: amending.id, params, clauses: amending.clauses, choices })).then((t) => {
+              if (t !== null) markDone("amended", amending.id);
             });
           }}
         >
@@ -333,7 +366,12 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
         disabled={disabled}
         data-testid="proposal-draft"
         onClick={() => {
-          void perform({ type: "draft_family", proposal: p.id, choices, params, sponsor: sponsor?.id ?? null }).then((id) => {
+          let id: number | null = null;
+          void run(
+            perform({ type: "draft_family", proposal: p.id, choices, params, sponsor: sponsor?.id ?? null }).then((x) => {
+              id = x;
+            }),
+          ).then(() => {
             if (id !== null) markDone("drafted", id);
           });
         }}
@@ -383,11 +421,6 @@ function Body({ v }: { v: PolicyPreviewView }) {
     );
   }
   const amending = o.bill !== null ? (office?.bills.find((b) => b.id === o.bill) ?? null) : null;
-  const done: ReactNode = o.done ? (
-    <p className="note pp-done" role="status" data-testid="proposal-result" data-kind={o.done.kind}>
-      {tr.t(o.done.kind === "drafted" ? "ui-proposal-done" : "ui-proposal-amended")}
-    </p>
-  ) : null;
   return (
     <>
       {amending && (
@@ -416,7 +449,6 @@ function Body({ v }: { v: PolicyPreviewView }) {
       )}
       <Sponsors fam={fam} amending={amending} />
       <Effects v={v} stale={o.busy} />
-      {done}
       <Command v={v} amending={amending} />
       <DraftedBills
         p={p}

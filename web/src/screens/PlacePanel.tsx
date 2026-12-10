@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import type { TownDataView } from "../engine/protocol/TownDataView";
 import type { BudgetPapersView } from "../engine/protocol/BudgetPapersView";
 import type { InternalPollView } from "../engine/protocol/InternalPollView";
@@ -8,12 +8,14 @@ import type { PlantView } from "../engine/protocol/PlantView";
 import { useGame } from "../state/gameStore";
 import { formatCount, formatMoney, formatPct } from "../i18n/format";
 import { actionKey, placeIcon, placeName } from "../places/labels";
-import { StatTile } from "../components/StatTile";
+import { StatTile, signedDelta } from "../components/StatTile";
 import { ActionForm, type FormAction } from "../components/ActionForm";
 import { TALK_VERBS, VerbTalk } from "../components/talk/VerbTalk";
 import { ChamberWhip } from "../components/Chamber";
 import { Catalog, MyBills, RecentActions, TownOpinion } from "../components/Desk";
 import { useSheetClose } from "../components/useSheetClose";
+import { ActionResult, useActionResult } from "../components/ActionResult";
+import { billName } from "../components/BillCard";
 import { Calendar, CampaignHub } from "../components/CampaignCards";
 import { PartyChip } from "../components/ElectionCharts";
 import { roleText } from "../components/CharacterSheet";
@@ -106,7 +108,7 @@ function TownData({ d }: { d: TownDataView }) {
         <StatTile
           label={tr.t("ui-unemployment")}
           value={formatPct(d.unemployment, 1)}
-          delta={delta === undefined ? undefined : { text: `${delta >= 0 ? "+" : "−"}${formatPct(Math.abs(delta), 1)}`, good: Math.abs(delta) < 1e-4 ? null : delta < 0 }}
+          delta={delta === undefined ? undefined : signedDelta(delta, false, (v) => formatPct(v, 1))}
           trend={hist}
           formatPoint={(v, ago) => `${formatPct(v, 1)} · ${tr.t("ui-months-ago", { n: ago })}`}
           trendLabel={tr.t("ui-trend-12m", { what: tr.t("ui-unemployment") })}
@@ -195,7 +197,7 @@ function Budget({ b }: { b: BudgetPapersView }) {
           <ul className="region-list">
             {b.programmes.map((p) => (
               <li key={p.id}>
-                <span>{tr.t(p.name_key)}</span>
+                <span>{billName(tr, p)}</span>
                 <span className="num small">
                   {formatMoney(p.est_annual_cost)} · {tr.t("ui-funded", { pct: Math.round(p.funded_pct) })}
                 </span>
@@ -338,6 +340,9 @@ export function Verbs({ v }: { v: Pick<PlacePanelView, "verbs"> }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);
+  // Done: the outcome shows under the verb, whose button is spent (playtest fixes 1, bug 3).
+  const { result, run } = useActionResult();
+  const [doneVerb, setDoneVerb] = useState<string | null>(null);
   if (v.verbs.length === 0) return null;
   return (
     <section className="card" data-testid="place-verbs">
@@ -350,13 +355,17 @@ export function Verbs({ v }: { v: Pick<PlacePanelView, "verbs"> }) {
               {x.risk !== null && <strong> {tr.t("ui-verb-risk", { pct: Math.round(x.risk * 100) })}</strong>}
               {x.blocked_key && <span className="muted"> {tr.t(x.blocked_key)}</span>}
             </p>
+            {result !== null && doneVerb === x.verb && <ActionResult text={result} />}
             <button
               type="button"
               className="btn btn-primary btn-block"
-              disabled={busy || !x.available}
-              onClick={() => void perform({ type: "act", action: { type: "visit", verb: x.verb }, late_night: false })}
+              disabled={busy || !x.available || (result !== null && doneVerb === x.verb)}
+              onClick={() => {
+                setDoneVerb(x.verb);
+                void run(perform({ type: "act", action: { type: "visit", verb: x.verb }, late_night: false }));
+              }}
             >
-              {tr.t("ui-verb-done")}
+              {tr.t(result !== null && doneVerb === x.verb ? "ui-action-spent" : "ui-verb-done")}
             </button>
           </li>
         ))}

@@ -128,7 +128,8 @@ function Agenda({ p }: { p: PocketView }) {
 /** "5 days" over "by 14 Mar". */
 function dueWhen(tr: ReturnType<typeof useGame.getState>["tr"], days: number | null, due: PocketView["date"] | null): ReactNode {
   if (days === null || due === null) return null;
-  return <When top={tr.t("ui-days-left", { n: days })} under={tr.t("ui-by-date", { date: shortDate(tr, due) })} />;
+  // Settled as this turn ends: "This turn", no date (it is the bar's).
+  return <When top={tr.t("ui-days-left", { n: days })} under={days === 0 ? null : tr.t("ui-by-date", { date: shortDate(tr, due) })} />;
 }
 
 const NEED_MARK: Record<string, string> = { decision: "❗", ask_offer: "🤝", ask_due: "📌", vote: "🗳️", beat: "⏳", scene: "🎤" };

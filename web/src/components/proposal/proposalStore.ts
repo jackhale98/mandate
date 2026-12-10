@@ -37,7 +37,7 @@ export interface ProposalOpen {
   /** The engine has no sheet for it (never heard of, or gone). */
   gone: boolean;
   /** The bill drafted or amended from the sheet, once the command was done. */
-  done: { kind: "drafted" | "amended"; bill: number } | null;
+  done: { kind: "drafted" | "amended" | "introduced"; bill: number } | null;
 }
 
 interface ProposalState {
@@ -53,7 +53,7 @@ interface ProposalState {
   /** Ask again (after a command changed the world). */
   refresh(): Promise<void>;
   /** A draft or an amendment went through. */
-  markDone(kind: "drafted" | "amended", bill: number): void;
+  markDone(kind: "drafted" | "amended" | "introduced", bill: number): void;
   /** Back from a bill to its proposal (drafting again). */
   leaveBill(): Promise<void>;
   close(): void;

@@ -1,6 +1,15 @@
 import type { ParamValue } from "../engine/protocol/ParamValue";
 import type { ParamView } from "../engine/protocol/ParamView";
+import type { Translator } from "../i18n/fluent";
 import { useGame } from "../state/gameStore";
+
+/** Units that are a scale: the value reads against its top ("2 of 5"), not with the unit's word ("2 level"). */
+const SCALES = new Set(["unit-level"]);
+
+/** A parameter's value with its unit ("2 of 5", "300 homes / year"). */
+export function valueText(tr: Translator, d: Pick<ParamView, "unit_key" | "max">, value: string): string {
+  return SCALES.has(d.unit_key) ? tr.t("ui-param-scale", { value, max: d.max }) : `${value} ${tr.t(d.unit_key)}`;
+}
 
 function decimals(step: number): number {
   const s = String(step);
@@ -21,7 +30,13 @@ export function ParamSliders({ defs, values, onChange }: { defs: ParamView[]; va
             <span className="param-head">
               <span>{tr.t(d.name_key)}</span>
               <span className="num">
-                {v.toFixed(decimals(d.step))} <span className="muted">{tr.t(d.unit_key)}</span>
+                {SCALES.has(d.unit_key) ? (
+                  valueText(tr, d, v.toFixed(decimals(d.step)))
+                ) : (
+                  <>
+                    {v.toFixed(decimals(d.step))} <span className="muted">{tr.t(d.unit_key)}</span>
+                  </>
+                )}
               </span>
             </span>
             <input

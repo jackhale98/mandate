@@ -35,6 +35,9 @@ export class EngineClient {
   readonly ready: Promise<void>;
   private fatal: Error | null = null;
   private progressListeners = new Set<(stage: string, fraction: number) => void>();
+  /** Requests other than idle work still open, and when one was last sent or answered (`performance.now()`). */
+  private others = new Set<number>();
+  private lastActive = 0;
 
   /** Subscribe to progress events; returns an unsubscribe function. */
   onProgress(f: (stage: string, fraction: number) => void): () => void {
@@ -94,6 +97,7 @@ export class EngineClient {
   }
 
   private settle(id: number, f: () => { ok: unknown } | { err: Error }) {
+    if (this.others.delete(id)) this.lastActive = performance.now();
     const p = this.pending.get(id);
     if (!p) return;
     this.pending.delete(id);
@@ -102,8 +106,21 @@ export class EngineClient {
     else p.reject(r.err);
   }
 
-  private track<T>(id: number): Promise<T> {
+  /**
+   * Whether nothing but idle work has been asked of the engine for `ms`: idle work (a play of a
+   * race's rating, about half a second) waits for such a moment, so the player's requests never
+   * queue behind one play after another.
+   */
+  quietFor(ms: number): boolean {
+    return this.others.size === 0 && performance.now() - this.lastActive >= ms;
+  }
+
+  private track<T>(id: number, idle = false): Promise<T> {
     if (this.fatal) return Promise.reject(this.fatal);
+    if (!idle) {
+      this.others.add(id);
+      this.lastActive = performance.now();
+    }
     return new Promise<T>((resolve, reject) => {
       this.pending.set(id, { resolve: resolve as (v: never) => void, reject });
     });
@@ -112,7 +129,7 @@ export class EngineClient {
   request(body: RequestBody): Promise<ResponseBody> {
     const id = this.nextId++;
     const req: Request = { protocol_version: PROTOCOL_VERSION, request_id: id, body };
-    const p = this.track<ResponseBody>(id);
+    const p = this.track<ResponseBody>(id, body.kind === "query" && body.payload.type === "idle_work");
     this.worker.postMessage({ type: "request", json: JSON.stringify(req) });
     return p;
   }

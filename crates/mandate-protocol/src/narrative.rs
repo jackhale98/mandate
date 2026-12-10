@@ -36,6 +36,10 @@ pub struct DecisionOptionView {
     pub default: bool,
     pub costs: Vec<EffectLineView>,
     pub gains: Vec<EffectLineView>,
+    /// What cuts both ways (a vote that wins some and loses others): shown
+    /// once, under its own heading, never under both gains and costs.
+    #[serde(default)]
+    pub mixed: Vec<EffectLineView>,
     /// Why it cannot be chosen now (Fluent key), if it cannot.
     pub unavailable_key: Option<String>,
     /// What the bill it drafts, votes on or amends would probably do
@@ -265,6 +269,10 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
                     .and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
                 {
                     put(&mut a, &format!("{}_key", e.role), t.name_key.clone());
+                    // A family bill's name takes its slots ("$plant").
+                    for (k, v) in bill_args(engine, Some(id)) {
+                        a.entry(k).or_insert(v);
+                    }
                 }
             }
         }
@@ -322,10 +330,13 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
     }
     put(&mut args, "history", a.history.key().into());
     let until = if a.offered() { a.respond_by } else { a.due };
+    // Counted from the day played; 0: it falls due as this turn ends.
     put(
         &mut args,
         "days",
-        st.calendar.date.days_until(until).to_string(),
+        crate::calendar::TurnClock::of(engine)
+            .left_after(until)
+            .to_string(),
     );
     // The crisis mid-sentence: `ask-crisis-<kind>` ("the job losses").
     if let Some(k) = args.get("crisis_key").cloned() {
@@ -478,6 +489,26 @@ fn approval_line(
     )
 }
 
+/// A line that names a bill (`bill_key`) with the bill's own arguments: a
+/// family bill is named by its proposal ("Clean air at { $plant }"), so its
+/// slots' names come too, the record's (`proposals::family_record_args`: a
+/// decision or an ask is aimed at the player and never gated). The line's
+/// own arguments win a clash.
+fn with_bill(mut l: EffectLineView, engine: &Engine, policy: Option<u32>) -> EffectLineView {
+    for (k, v) in bill_args(engine, policy) {
+        l.args.entry(k).or_insert(v);
+    }
+    l
+}
+
+/// A family bill's slots' arguments (empty for a standard bill).
+fn bill_args(engine: &Engine, policy: Option<u32>) -> BTreeMap<String, String> {
+    policy
+        .and_then(|id| engine.state().policy.instances.get(id as usize))
+        .map(|p| crate::proposals::family_record_args(engine, p))
+        .unwrap_or_default()
+}
+
 /// The policy name key of a bill or law.
 fn bill_key(engine: &Engine, id: u32) -> String {
     engine
@@ -606,16 +637,11 @@ fn preview(engine: &Engine, d: &Decision, e: &EffectDef) -> EffectLineView {
             "mixed",
         ),
         EffectDef::Vote { role, vote } => {
-            let bill = match mandate_sim::narrative::actor_of(&d.cast, role) {
-                Some(Actor::Policy { id }) => st
-                    .policy
-                    .instances
-                    .get(id as usize)
-                    .and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
-                    .map(|t| t.name_key.clone())
-                    .unwrap_or_default(),
-                _ => String::new(),
+            let id = match mandate_sim::narrative::actor_of(&d.cast, role) {
+                Some(Actor::Policy { id }) => Some(id),
+                _ => None,
             };
+            let bill = id.map(|id| bill_key(engine, id)).unwrap_or_default();
             let v = match vote {
                 VoteChoice::Yes => "vote-yes",
                 VoteChoice::No => "vote-no",
@@ -623,10 +649,14 @@ fn preview(engine: &Engine, d: &Decision, e: &EffectDef) -> EffectLineView {
                 VoteChoice::WithParty => "vote-with-party",
                 VoteChoice::WithWard => "vote-with-ward",
             };
-            line(
-                "effect-vote",
-                vec![("bill_key", bill), ("vote_key", v.into())],
-                "mixed",
+            with_bill(
+                line(
+                    "effect-vote",
+                    vec![("bill_key", bill), ("vote_key", v.into())],
+                    "mixed",
+                ),
+                engine,
+                id,
             )
         }
         EffectDef::Rider {
@@ -634,15 +664,16 @@ fn preview(engine: &Engine, d: &Decision, e: &EffectDef) -> EffectLineView {
             rider,
             ward_of,
         } => {
-            let bill = match mandate_sim::narrative::actor_of(&d.cast, role) {
-                Some(Actor::Policy { id }) => bill_key(engine, id),
-                _ => String::new(),
+            let id = match mandate_sim::narrative::actor_of(&d.cast, role) {
+                Some(Actor::Policy { id }) => Some(id),
+                _ => None,
             };
+            let bill = id.map(|id| bill_key(engine, id)).unwrap_or_default();
             let whose = ward_of
                 .as_deref()
                 .and_then(person)
                 .map(|p| name_of(engine, p));
-            match (rider, whose) {
+            let l = match (rider, whose) {
                 (mandate_content::RiderKind::WardProject, Some(name)) => line(
                     "effect-rider-ward-project-for",
                     vec![("bill_key", bill), ("name", name)],
@@ -656,23 +687,29 @@ fn preview(engine: &Engine, d: &Decision, e: &EffectDef) -> EffectLineView {
                 (mandate_content::RiderKind::Sunset, _) => {
                     line("effect-rider-sunset", vec![("bill_key", bill)], "mixed")
                 }
-            }
+            };
+            with_bill(l, engine, id)
         }
         EffectDef::CallIn { role, bill } => {
-            let bill = match mandate_sim::narrative::actor_of(&d.cast, bill) {
-                Some(Actor::Policy { id }) => bill_key(engine, id),
-                _ => String::new(),
+            let id = match mandate_sim::narrative::actor_of(&d.cast, bill) {
+                Some(Actor::Policy { id }) => Some(id),
+                _ => None,
             };
-            line(
-                "effect-call-in",
-                vec![
-                    (
-                        "name",
-                        person(role).map(|p| name_of(engine, p)).unwrap_or_default(),
-                    ),
-                    ("bill_key", bill),
-                ],
-                "mixed",
+            let bill = id.map(|id| bill_key(engine, id)).unwrap_or_default();
+            with_bill(
+                line(
+                    "effect-call-in",
+                    vec![
+                        (
+                            "name",
+                            person(role).map(|p| name_of(engine, p)).unwrap_or_default(),
+                        ),
+                        ("bill_key", bill),
+                    ],
+                    "mixed",
+                ),
+                engine,
+                id,
             )
         }
         EffectDef::Draft { template, .. } => {
@@ -861,47 +898,47 @@ fn applied_line(engine: &Engine, a: &Applied) -> EffectLineView {
             vec![("name", name_of(engine, *person))],
             "mixed",
         ),
-        Applied::Vote { policy, vote } => line(
-            "effect-vote",
-            vec![
-                (
-                    "bill_key",
-                    st.policy
-                        .instances
-                        .get(*policy as usize)
-                        .and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
-                        .map(|t| t.name_key.clone())
-                        .unwrap_or_default(),
-                ),
-                ("vote_key", format!("vote-{vote}")),
-            ],
-            "mixed",
+        Applied::Vote { policy, vote } => with_bill(
+            line(
+                "effect-vote",
+                vec![
+                    ("bill_key", bill_key(engine, *policy)),
+                    ("vote_key", format!("vote-{vote}")),
+                ],
+                "mixed",
+            ),
+            engine,
+            Some(*policy),
         ),
-        Applied::Rider { policy, rider } => line(
-            &format!("effect-rider-{}", rider.replace('_', "-")),
-            vec![("bill_key", bill_key(engine, *policy))],
-            "mixed",
+        Applied::Rider { policy, rider } => with_bill(
+            line(
+                &format!("effect-rider-{}", rider.replace('_', "-")),
+                vec![("bill_key", bill_key(engine, *policy))],
+                "mixed",
+            ),
+            engine,
+            Some(*policy),
         ),
-        Applied::CalledIn { person, policy } => line(
-            "effect-call-in",
-            vec![
-                ("name", name_of(engine, *person)),
-                ("bill_key", bill_key(engine, *policy)),
-            ],
-            "mixed",
+        Applied::CalledIn { person, policy } => with_bill(
+            line(
+                "effect-call-in",
+                vec![
+                    ("name", name_of(engine, *person)),
+                    ("bill_key", bill_key(engine, *policy)),
+                ],
+                "mixed",
+            ),
+            engine,
+            Some(*policy),
         ),
-        Applied::Drafted { policy } => line(
-            "effect-draft",
-            vec![(
-                "bill_key",
-                st.policy
-                    .instances
-                    .get(*policy as usize)
-                    .and_then(|p| mandate_sim::policy::resolve(content, &st.policy, p))
-                    .map(|t| t.name_key.clone())
-                    .unwrap_or_default(),
-            )],
-            "gain",
+        Applied::Drafted { policy } => with_bill(
+            line(
+                "effect-draft",
+                vec![("bill_key", bill_key(engine, *policy))],
+                "gain",
+            ),
+            engine,
+            Some(*policy),
         ),
         Applied::Hidden { risk, .. } => line(
             "effect-hidden-done",
@@ -1121,7 +1158,7 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
         .options
         .iter()
         .map(|o| {
-            let (mut costs, mut gains) = (Vec::new(), Vec::new());
+            let (mut costs, mut gains, mut mixed) = (Vec::new(), Vec::new(), Vec::new());
             for e in &o.effects {
                 // A response to a story or a case: what it buys and what it risks.
                 let response = match e {
@@ -1143,10 +1180,12 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
                 match e.valence() {
                     (true, false) => costs.push(l),
                     (false, true) => gains.push(l),
-                    _ => {
-                        costs.push(l.clone());
-                        gains.push(l);
-                    }
+                    // Either way: where its sign puts it, or once as mixed.
+                    _ => match l.tone.as_str() {
+                        "gain" => gains.push(l),
+                        "cost" => costs.push(l),
+                        _ => mixed.push(l),
+                    },
                 }
             }
             // The tone of a one-sided effect follows its sign.
@@ -1158,6 +1197,7 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
                 default: o.default,
                 costs,
                 gains,
+                mixed,
                 unavailable_key: if pending && !o.default {
                     unavailable(st, &o.effects)
                 } else {
@@ -1225,6 +1265,7 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
         }
     }
     let storyline = storyline_of(engine, d).map(|(_, k, a)| (k, a));
+    let clock = crate::calendar::TurnClock::of(engine);
     Some(DecisionView {
         id: d.id.0,
         template: d.template.clone(),
@@ -1234,8 +1275,10 @@ pub fn decision_view(engine: &Engine, d: &Decision) -> Option<DecisionView> {
         args,
         people,
         opened: DateView::of(d.opened),
-        deadline: DateView::of(d.deadline),
-        days_left: st.calendar.date.days_until(d.deadline),
+        // Defaults are taken as the turn whose span holds the deadline ends
+        // (`resolve_due`: `deadline <= until`).
+        deadline: clock.on(d.deadline).0,
+        days_left: clock.left_on(d.deadline),
         status: status_key(d.status).into(),
         options,
         default_option: def

@@ -50,5 +50,7 @@ ui-proposal-amending = You are changing your bill: { $name }.
 ui-proposal-amend-save = Save changes
 ui-proposal-amend-help = Changing a draft is free, at the town hall.
 ui-proposal-amended = Your bill is changed.
+# Introduced from the sheet's result (playtest fixes 1).
+ui-proposal-introduced = Your bill is before the council.
 ui-proposal-back = Back to the proposal
 ui-proposal-why-help = Who backs it as you have it, and what it costs people.

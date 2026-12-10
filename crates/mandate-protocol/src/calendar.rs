@@ -9,6 +9,7 @@
 use crate::places::{LocationView, location_view};
 use crate::pocket::TextView;
 use crate::views::{DateView, EventView, event_view, weekday};
+use mandate_core::SimDate;
 use mandate_sim::Engine;
 use mandate_sim::characters::calendar::{self, Held};
 use mandate_sim::events::EventKind;
@@ -104,6 +105,72 @@ pub fn next_expected(engine: &Engine) -> Option<CalendarEventView> {
         v.attended = false;
         v
     })
+}
+
+/// The turn's clock as the player reads it (DEC-114, playtest fixes 1): one
+/// date, the day played, which the bar shows and every countdown counts
+/// from. A turn spans days (`turn_days`) and the day played is one of them,
+/// so a deadline that falls anywhere before the next turn begins is
+/// settled as this turn ends: it reads "this turn" (0 days left) and is
+/// shown on the day played, never on a date the bar has already passed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TurnClock {
+    /// The day played.
+    pub today: SimDate,
+    /// The first day of the next turn.
+    pub next: SimDate,
+}
+
+impl TurnClock {
+    pub fn of(engine: &Engine) -> Self {
+        let st = engine.state();
+        TurnClock {
+            today: calendar::play_day(st, engine.content()),
+            next: st.calendar.date.add_days(engine.turn_days()),
+        }
+    }
+
+    /// Days left to a deadline the engine settles once its day has passed
+    /// (`date > due`: an ask's answer and its due date): 0 when that
+    /// happens as this turn ends.
+    pub fn left_after(self, due: SimDate) -> u32 {
+        if due < self.next {
+            0
+        } else {
+            self.today.days_until(due)
+        }
+    }
+
+    /// Days left to a date the engine acts on when its day comes
+    /// (`due <= date`: a decision's deadline, an arc's clock, a vote, an
+    /// election): 0 when it falls in this turn.
+    pub fn left_on(self, due: SimDate) -> u32 {
+        if due <= self.next {
+            0
+        } else {
+            self.today.days_until(due)
+        }
+    }
+
+    /// A date as the player is shown it: the day played when it falls due
+    /// this turn (`left` is 0), else its own.
+    pub fn shown(self, due: SimDate, left: u32) -> DateView {
+        DateView::of(if left == 0 { self.today } else { due })
+    }
+
+    /// A deadline settled once its day has passed: its date as shown, and
+    /// the days left.
+    pub fn after(self, due: SimDate) -> (DateView, u32) {
+        let left = self.left_after(due);
+        (self.shown(due, left), left)
+    }
+
+    /// A date acted on when its day comes: its date as shown, and the days
+    /// left.
+    pub fn on(self, due: SimDate) -> (DateView, u32) {
+        let left = self.left_on(due);
+        (self.shown(due, left), left)
+    }
 }
 
 /// The day played, as the bar shows it: its date and weekday key.

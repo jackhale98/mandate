@@ -60,7 +60,9 @@ test("asks: accept one, decline one, keep one and see it kept", async ({ page },
   await openRow(meeting);
   await openRow(other);
   await expect(meeting.getByRole("button", { name: /^Accept: / })).toBeVisible();
-  await expect(meeting).toContainText(/Answer by .* left/);
+  // The countdown from the day the bar shows: a date and the days left, or,
+  // when it lapses as this turn ends, "Answer this turn" (playtest fixes 1).
+  await expect(meeting).toContainText(/Answer by .* left|Answer this turn/);
   await shot(block, "today-asks", info.project.name);
 
   // Decline one: it is answered at once.
@@ -78,7 +80,7 @@ test("asks: accept one, decline one, keep one and see it kept", async ({ page },
   const accepted = pocket.getByTestId(meetingId);
   await expect(accepted).toHaveAttribute("data-status", "accepted");
   await expect(accepted.getByTestId("ask-need")).toContainText("Next: Hold a town hall in");
-  await expect(accepted).toContainText(/Due .* left/);
+  await expect(accepted).toContainText(/Due .* left|Due this turn/);
   await openFold(pocket.locator('[data-fold="today-settled"]'));
   await expect(pocket.getByTestId("asks-recent").getByTestId(otherId)).toHaveAttribute("data-status", "declined");
 

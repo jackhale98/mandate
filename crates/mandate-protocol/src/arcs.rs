@@ -25,6 +25,7 @@
 //! the cast by role and the arc's readings as arguments; the clock and the
 //! lead are engine lines (`now-clock-*`, `know-arc-lead`).
 
+use crate::calendar::TurnClock;
 use crate::characters::{PersonRefView, person_ref};
 use crate::knowledge::KnowledgeLevelDto;
 use crate::places::{LocationView, RouteView, location_view};
@@ -182,6 +183,9 @@ pub struct ArcMoveTargetView {
     pub name: String,
     /// A bill's template name (a Fluent key).
     pub name_key: Option<String>,
+    /// A family bill's slots, for its name ("Clean air at { $plant }").
+    #[serde(default)]
+    pub name_args: BTreeMap<String, String>,
     pub person: Option<PersonRefView>,
     /// A bill (`QueryDto::Bill`).
     pub policy: Option<u32>,
@@ -409,6 +413,20 @@ pub(crate) fn text_args(
     for (k, v) in crate::narrative::cast_args(engine, &people_of(c)) {
         args.insert(k, v);
     }
+    // A works cast as a place names its plant (`$plant`), as the template's
+    // plant fact does while the run is live: a past run has no facts, and
+    // its storyline ("the brook below { $plant }") still needs the name.
+    for e in c {
+        if let ArcActor::Place { id } = e.actor
+            && let Some(plant) = mandate_sim::economy::plants::at_place(&st.economy, id)
+        {
+            for (k, v) in
+                mandate_sim::economy::plants::text_args(&st.economy, engine.content(), plant.id)
+            {
+                args.entry(k.to_string()).or_insert(v);
+            }
+        }
+    }
     args
 }
 
@@ -450,11 +468,14 @@ pub(crate) fn beat_label(
     Some(TextView::of(key, run_args(engine, run, def)))
 }
 
-fn clock_view(today: SimDate, due: SimDate) -> ArcClockView {
+/// An arc's clock runs out on its day (`step`: `clock == date`): counted
+/// from the day played, and "this turn" when it falls in this turn.
+fn clock_view(clock: TurnClock, due: SimDate) -> ArcClockView {
+    let (date, left) = clock.on(due);
     ArcClockView {
-        text: clock_text(today, due),
-        due: DateView::of(due),
-        days_left: today.days_until(due),
+        text: clock_text(left),
+        due: date,
+        days_left: left,
     }
 }
 
@@ -588,7 +609,7 @@ fn halves(t: VisitTime) -> u32 {
 fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
     let st = engine.state();
     let content = engine.content();
-    let today = st.calendar.date;
+    let clock = TurnClock::of(engine);
     let args = run_args(engine, run, def);
     let mut out: Vec<(u32, usize, ArcBeatView)> = Vec::new();
     for (i, o) in beats::offers(st, content)
@@ -617,8 +638,8 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
             ask: None,
             available: true,
             blocked_key: None,
-            due: run.clock.map(DateView::of),
-            days_left: run.clock.map(|c| today.days_until(c)),
+            due: run.clock.map(|c| clock.on(c).0),
+            days_left: run.clock.map(|c| clock.left_on(c)),
         };
         let mut own_due = None;
         match (&o.action, &beat.kind) {
@@ -707,8 +728,11 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
             _ => continue,
         }
         if let Some(d) = own_due {
-            v.due = Some(DateView::of(d));
-            v.days_left = Some(today.days_until(d));
+            // The last day a scene can be begun: this turn is the last
+            // when the day after it falls in this turn.
+            let (date, left) = clock.after(d);
+            v.due = Some(date);
+            v.days_left = Some(left);
         }
         let day = v.due.as_ref().map_or(u32::MAX, |d| d.day_number);
         out.push((day, i, v));
@@ -823,6 +847,7 @@ pub fn next_move_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Option<Arc
             kind: "player".into(),
             name: String::new(),
             name_key: None,
+            name_args: BTreeMap::new(),
             person: None,
             policy: None,
         },
@@ -835,6 +860,12 @@ pub fn next_move_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Option<Arc
                 .get(policy as usize)
                 .and_then(|p| mandate_sim::policy::resolve(engine.content(), &st.policy, p))
                 .map(|r| r.template().name_key.clone()),
+            name_args: st
+                .policy
+                .instances
+                .get(policy as usize)
+                .map(|p| crate::office::bill_name_args(engine, p))
+                .unwrap_or_default(),
             person: None,
             policy: Some(policy),
         },
@@ -844,6 +875,7 @@ pub fn next_move_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Option<Arc
                 kind: "person".into(),
                 name: person.as_ref().map(|p| p.name.clone()).unwrap_or_default(),
                 name_key: None,
+                name_args: BTreeMap::new(),
                 person,
                 policy: None,
             }
@@ -895,7 +927,7 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
     let st = engine.state();
     let content = engine.content();
     st.player.as_ref()?;
-    let today = st.calendar.date;
+    let today = TurnClock::of(engine).today;
     let id = ArcId(id);
     if let Some(run) = st.arcs.run(id) {
         let def = content.arc(&run.template)?;
@@ -919,7 +951,7 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
             since: DateView::of(run.since),
             event: stage_event(engine, id, &s.id),
         });
-        v.clock = run.clock.map(|c| clock_view(today, c));
+        v.clock = run.clock.map(|c| clock_view(TurnClock::of(engine), c));
         v.turn = turn_view(run, def);
         v.cast = cast_view(engine, &run.cast);
         v.beats = beats_view(engine, run, def);
@@ -970,7 +1002,7 @@ pub fn arc_summaries(engine: &Engine) -> Vec<ArcSummaryView> {
     if st.player.is_none() || st.arcs.runs.is_empty() {
         return Vec::new();
     }
-    let today = st.calendar.date;
+    let clock = TurnClock::of(engine);
     let offers = beats::offers(st, content);
     let mut out: Vec<(u32, u32, ArcSummaryView)> = Vec::new();
     for run in &st.arcs.runs {
@@ -994,7 +1026,7 @@ pub fn arc_summaries(engine: &Engine) -> Vec<ArcSummaryView> {
                 args,
                 place: cast::jurisdiction_name(&st.world, run.at),
                 at: jurisdiction_dto(&st.world, run.at),
-                clock: run.clock.map(|c| clock_view(today, c)),
+                clock: run.clock.map(|c| clock_view(clock, c)),
                 open_beats: offers.iter().filter(|o| o.run == run.id).count() as u32,
             },
         ));
@@ -1066,8 +1098,22 @@ mod tests {
 
     #[test]
     fn a_clock_is_a_sentence_and_a_date() {
-        let c = clock_view(SimDate(10), SimDate(19));
+        // Played on day 10 of a turn that ends as day 14 begins.
+        let turn = TurnClock {
+            today: SimDate(10),
+            next: SimDate(14),
+        };
+        let c = clock_view(turn, SimDate(19));
         assert_eq!((c.days_left, c.due.day_number), (9, 19));
         assert_eq!(c.text.key, "now-clock-days");
+        // A clock in this turn, before the day played or after it, runs
+        // out this turn, and is shown on the day played (never a date the
+        // bar has passed); one on the next turn's first day does too.
+        for due in [5, 12, 14] {
+            let c = clock_view(turn, SimDate(due));
+            assert_eq!((c.days_left, c.due.day_number), (0, 10), "{due}");
+            assert_eq!(c.text.key, "now-clock-today");
+        }
+        assert_eq!(clock_view(turn, SimDate(15)).days_left, 5);
     }
 }

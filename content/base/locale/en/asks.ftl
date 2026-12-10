@@ -58,7 +58,11 @@ ask-party-budget-broken = You told { $asker } you would vote with the party on t
 ## A colleague's event
 ask-colleague-event = A colleague in a close race
 ask-colleague-event-detail = { $asker } ({ $asker_role }) says { $ally } ({ $ally_role }) is in a close race and would value being seen with you on the doorsteps where they live.
-ask-colleague-event-need = Canvass with { $ally } within { $days } days
+ask-colleague-event-need = Canvass with { $ally } { $days ->
+    [0] this turn
+    [one] within a day
+   *[other] within { $days } days
+}
 ask-colleague-event-kept = You knocked on doors with { $ally }. The party was grateful.
 ask-colleague-event-broken = You never turned up for { $ally }. The party noticed.
 
@@ -139,7 +143,11 @@ ask-meet-the-newcomer-broken = You never met { $newcomer }. { $asker } had vouch
 ## Keep it quiet (from the second year)
 ask-keep-it-quiet = Leave it alone
 ask-keep-it-quiet-detail = { $asker } ({ $asker_role }) has heard you have been asking about them, and asks you, quietly, to leave it alone.
-ask-keep-it-quiet-need = Leak nothing about { $asker } for { $days } days
+ask-keep-it-quiet-need = Leak nothing about { $asker } { $days ->
+    [0] this turn
+    [one] for a day
+   *[other] for { $days } days
+}
 ask-keep-it-quiet-kept = You left it alone. { $asker } owes you for your silence.
 ask-keep-it-quiet-broken = You went to the press about { $asker } after all. They will not forgive it.
 
@@ -273,15 +281,15 @@ ui-ask-count = { $n ->
 }
 ui-ask-from = From { $who }
 ui-ask-asker-party = { $party }, through { $name }
-ui-ask-respond-by = Answer by { $date } · { $n ->
-    [0] today
-    [one] 1 day left
-   *[other] { $n } days left
+ui-ask-respond-by = { $n ->
+    [0] Answer this turn
+    [one] Answer by { $date } · 1 day left
+   *[other] Answer by { $date } · { $n } days left
 }
-ui-ask-due = Due { $date } · { $n ->
-    [0] today
-    [one] 1 day left
-   *[other] { $n } days left
+ui-ask-due = { $n ->
+    [0] Due this turn
+    [one] Due { $date } · 1 day left
+   *[other] Due { $date } · { $n } days left
 }
 ui-ask-next = Next: { $need }
 ui-ask-progress = { $done } of { $total } done

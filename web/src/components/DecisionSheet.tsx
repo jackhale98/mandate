@@ -29,8 +29,10 @@ export function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/** The deadline, in days, with the date. */
+/** The deadline, in days, with the date; one settled as this turn ends
+ * (0 days left) reads "Decide this turn", with no date before the bar's. */
 export function deadlineText(tr: Translator, d: DecisionView): string {
+  if (d.days_left === 0) return tr.t("ui-decide-this-turn");
   return `${tr.t("ui-decide-by", { date: formatDate(tr, d.deadline) })} · ${tr.t("ui-decide-days", { n: d.days_left })}`;
 }
 
@@ -102,7 +104,7 @@ export function DecisionSheet() {
               <p>
                 <strong>{d.aftermath.by_default ? tr.t("ui-aftermath-default") : tr.event(d.aftermath.label_key, d.args)}</strong>
               </p>
-              <p>{tr.event(d.aftermath.key, d.args)}</p>
+              <p>{capital(tr.event(d.aftermath.key, d.args))}</p>
               {d.aftermath.lines.length > 0 && (
                 <ul className="plain effect-list">
                   {d.aftermath.lines.map((l, i) => (
@@ -113,7 +115,8 @@ export function DecisionSheet() {
             </section>
           )}
           <section className="card">
-            <p data-testid="decision-situation">{tr.event(d.situation_key, d.args)}</p>
+            {/* A sentence starts with a capital, even when it starts with a name ("the Kesbridge smelter"). */}
+            <p data-testid="decision-situation">{capital(tr.event(d.situation_key, d.args))}</p>
             {d.people.length > 0 && (
               <>
                 <h3 className="sub">{tr.t("ui-who-involved")}</h3>
@@ -192,6 +195,17 @@ export function DecisionSheet() {
                           <h4 className="sub small">{tr.t("ui-costs")}</h4>
                           <ul className="plain effect-list">
                             {o.costs.map((l, i) => (
+                              <Line key={i} l={l} />
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {/* What cuts both ways: once, under its own heading. */}
+                      {o.mixed.length > 0 && (
+                        <div data-testid={`option-${o.id}-mixed`}>
+                          <h4 className="sub small">{tr.t("ui-cuts-both-ways")}</h4>
+                          <ul className="plain effect-list">
+                            {o.mixed.map((l, i) => (
                               <Line key={i} l={l} />
                             ))}
                           </ul>

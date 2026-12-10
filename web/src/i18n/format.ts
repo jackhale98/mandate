@@ -20,6 +20,11 @@ export function formatWhole(n: number): string {
   return new Intl.NumberFormat("en", { maximumFractionDigits: 0 }).format(n);
 }
 
+/** An expected count (a sum of chances): one decimal, none when whole ("15 of 15", "6.6 of 15"). */
+export function formatExpected(n: number): string {
+  return new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(n);
+}
+
 export function formatPct(v: number, digits = 1): string {
   return new Intl.NumberFormat("en", { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 }

@@ -436,11 +436,11 @@
               "args": {},
               "ask": null,
               "bill": null,
-              "days_left": 10,
+              "days_left": 0,
               "decision": 0,
               "due": {
-                "day": 22,
-                "day_number": 737352,
+                "day": 16,
+                "day_number": 737346,
                 "month": 2,
                 "year": 2020
               },
@@ -748,7 +748,7 @@
               "args": {},
               "ask": null,
               "bill": null,
-              "days_left": 20,
+              "days_left": 16,
               "decision": null,
               "due": {
                 "day": 4,
