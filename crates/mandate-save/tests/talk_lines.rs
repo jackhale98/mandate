@@ -797,7 +797,7 @@ fn unnamed_places_are_named_by_their_kind() {
     assert_eq!(a.get("here_key"), Some(&key));
     assert_eq!(a.get("about_key"), Some(&key));
     let text = ftl.message("talk-open-guarded-here", &a);
-    assert!(text.contains(" round the "), "{text}");
+    assert!(text.contains(" around the "), "{text}");
     assert!(!text.contains("<missing"), "{text}");
     // A named place keeps its name.
     let (named, name) = e

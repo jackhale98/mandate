@@ -76,7 +76,7 @@ test("the town: landmarks, headings, the bar's date, the pocket by heading, a co
   await expect(page.getByRole("application", { name: /Places tab/ })).toBeVisible();
   const bar = page.getByRole("navigation", { name: "Game" });
   // The day is read in full on a phone too (it is shown short there).
-  expect(await bar.ariaSnapshot()).toMatch(/\d{1,2} [A-Z][a-z]+ \d{4}/);
+  expect(await bar.ariaSnapshot()).toMatch(/[A-Z][a-z]+ \d{1,2}, \d{4}/);
   await expect(bar.getByRole("button", { name: "End turn" })).toBeVisible();
   await expect(bar.getByRole("img", { name: /slots? left/ })).toBeVisible();
 

@@ -75,7 +75,7 @@ async function expectReadable(panel: Locator, steps: number) {
   const text = (await panel.innerText()).trim();
   expect(text).not.toMatch(RAW);
   for (const row of await rows.all()) {
-    await expect(row.locator("time")).toHaveText(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
+    await expect(row.locator("time")).toHaveText(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
     await expect(row.locator(".why-text")).toHaveText(/\S.*[.!?)]$/);
   }
   // Every step but the first says how it led on.
