@@ -90,7 +90,7 @@ recap-why-record-strong = A new month: your party rewards a strong record of wor
 ## The sheet
 ui-recap-title = While you were away
 ui-recap-edition = { $outlet }, morning edition
-ui-recap-span = The night of { $from } to { $to }
+ui-recap-span = What the turn held, { $from } to { $to }
 ui-recap-quiet = A quiet night: nothing happened that needs you.
 ui-recap-more = { $n ->
     [one] One more

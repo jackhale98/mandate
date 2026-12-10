@@ -215,6 +215,9 @@ fn digests(
 /// states both moved. Recorded on the tree with both play note 19 and fix
 /// 1: the event streams equal fix 1's own; the states of the four games
 /// whose bot talks differ from fix 1's own, as they did with note 19.
+/// The state digests of all sixteen pins were re-recorded with the night's
+/// recap (save v60): the state keeps the last nights (`act.recaps`) and a
+/// watched vote's count by party; the event streams did not move.
 ///
 /// **Staged arcs (A1, DEC-109) moved the two seed-31 games, and only
 /// those.** A flood strikes the player's town in seed 31 (October of the
@@ -272,31 +275,31 @@ fn digests(
 /// without. The kind-by-kind counts above are from the recording before
 /// that merge.
 const PINS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "607f080904e7535a", "b4907e3c70a37dd2"), // 3176 events
-    (2026, "mixed", 96, "458aebcf44768011", "f6dff56e40becb18"), // 4865 events
-    (7, "idle", 96, "29cba0ea6907f57e", "4f85931dfb188c69"),    // 3216 events
-    (7, "corrupt", 96, "0fed850ecd72680a", "159c1500deb21d1c"), // 4100 events
-    (31, "idle", 96, "e3246e4767d4f312", "a21dba56ba94ae92"),   // 3453 events
+    (2026, "idle", 96, "607f080904e7535a", "094afe03585a71df"), // 3176 events
+    (2026, "mixed", 96, "458aebcf44768011", "dcaad14cfca2ebc8"), // 4865 events
+    (7, "idle", 96, "29cba0ea6907f57e", "66f2df0785855b28"),    // 3216 events
+    (7, "corrupt", 96, "0fed850ecd72680a", "13f51519d5875b3e"), // 4100 events
+    (31, "idle", 96, "e3246e4767d4f312", "e70348d4f0872f7c"),   // 3453 events
     (
         31,
         "explorer_legislator",
         96,
         "03a54378c2547bcd",
-        "384f9261180ca4a7",
+        "53f4fcbea80959f9",
     ), // 5096 events
     (
         2026,
         "mixed+prison",
         96,
         "8e6402d5c1b93753",
-        "883185d06d02524f",
+        "7f85f2fa716fce88",
     ), // 3924 events
     (
         2026,
         "idle+six_years",
         120,
         "915cf4189dc5f943",
-        "a3d4473cd6a31ef1",
+        "c5202fdf97279353",
     ), // 3815 events
 ];
 
@@ -370,31 +373,31 @@ fn the_spine_changes_no_outcome() {
 /// `SPINE_PROOF_NO_ARCS=all` plays and checks all eight, `=print` prints
 /// them.
 const BEFORE_ARCS: [(u64, &str, u32, &str, &str); 8] = [
-    (2026, "idle", 96, "fa27a008f823a1cc", "9ee6b868700d19a5"), // 2918 events
-    (2026, "mixed", 96, "dacf9d7ab9d14407", "d7686787ba3f7c61"), // 4558 events
-    (7, "idle", 96, "58af5ec4c63bfe09", "16504e876bd88920"),    // 2898 events
-    (7, "corrupt", 96, "170e95ea86b0f058", "90e12c08d96125eb"), // 3887 events
-    (31, "idle", 96, "7f553cd9b954f52a", "536927195a76a280"),   // 3128 events
+    (2026, "idle", 96, "fa27a008f823a1cc", "34d5a3b631b73403"), // 2918 events
+    (2026, "mixed", 96, "dacf9d7ab9d14407", "9c53ee83cc056350"), // 4558 events
+    (7, "idle", 96, "58af5ec4c63bfe09", "1cf487082f56c972"),    // 2898 events
+    (7, "corrupt", 96, "170e95ea86b0f058", "8fd70de82a2b5e86"), // 3887 events
+    (31, "idle", 96, "7f553cd9b954f52a", "3518ca55b6a60cc5"),   // 3128 events
     (
         31,
         "explorer_legislator",
         96,
         "774e17f37c8f8909",
-        "eed632d401cbfcb3",
+        "6c59ebdb7e5e64bb",
     ), // 4738 events
     (
         2026,
         "mixed+prison",
         96,
         "ffac9e4206232b84",
-        "a315996a17554389",
+        "7f485abdf3d112d1",
     ), // 3586 events
     (
         2026,
         "idle+six_years",
         120,
         "29c674057f87f63b",
-        "64ca845e5eaa32bc",
+        "e62be848a5d0ca65",
     ), // 3509 events
 ];
 

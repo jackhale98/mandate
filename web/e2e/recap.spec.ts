@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { devices, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { expect, test } from "./csp";
-import { openPocket, quickMode, showPlaces } from "./pocket";
+import { openPocket, pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 
 // The night's recap, "While you were away" (M6 checklist): after the night's
@@ -89,16 +89,17 @@ test("the night of the player's vote: the recap names the count by party, why, a
   test.setTimeout(600_000);
   const page = await pageFor(browser, first, info);
   await recapAfterTurn(page);
+  await quickMode(page);
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   const shot = (name: string) => (SHOTS ? page.screenshot({ path: `${SHOTS}/${info.project.name}-${name}.png` }) : Promise.resolve(Buffer.alloc(0)));
   await begin(page, seedFor("player_homes_bill_builds_early"));
 
-  // Draft the affordable housing programme at its defaults and introduce it (walking to the town hall).
+  // Draft the affordable housing programme at its defaults and introduce it (in quick mode, from the town hall's panel).
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").click();
   const panel = page.getByTestId("place-panel");
   const catalog = panel.getByTestId("catalog");
-  await catalog.getByRole("button", { name: /Affordable housing/ }).first().click({ timeout: 60_000 });
+  await catalog.getByRole("button", { name: /Affordable housing/ }).first().click();
   await catalog.getByRole("button", { name: "Create draft" }).click();
   await expect(page.getByTestId("toast")).toHaveText(/Draft created/);
   await panel.getByTestId("bills").getByRole("button", { name: "Introduce to council" }).click();
@@ -124,7 +125,7 @@ test("the night of the player's vote: the recap names the count by party, why, a
   // The vote leads, with its count, by party, and why.
   const groups = sheet.locator("[data-testid^='recap-group-']");
   await expect(groups.first()).toHaveAttribute("data-testid", /recap-group-(you|vote)/);
-  const item = sheet.getByTestId("recap-item").filter({ has: vote }).first();
+  const item = sheet.getByTestId("recap-item").filter({ has: page.getByTestId("recap-vote") }).first();
   await expect(item).toContainText("Affordable housing programme");
   await expect(item).toContainText(/\d+ to \d+/);
   await expect(item.getByTestId("recap-blocs").locator("li").first()).toBeVisible();
@@ -132,10 +133,23 @@ test("the night of the player's vote: the recap names the count by party, why, a
   await expect(item.getByTestId("recap-why")).toContainText(/decided it|free vote|votes? (to spare|short)|exactly the votes/);
   await shot("busy");
 
-  // Tapping it goes to where it is voted on (walked there, by default): the town hall's panel.
-  await item.getByTestId("recap-go").click();
+  await sheet.getByTestId("recap-close").click();
   await expect(sheet).toHaveCount(0);
-  await expect(page.getByTestId("place-panel")).toBeVisible({ timeout: 60_000 });
+
+  // Back in the default mode (walking first), the Notebook's Town tab opens the same night again, and
+  // tapping the vote walks the player to where it is voted on: into the chamber's room, or its panel.
+  const menu = await pocketMenu(page);
+  await expect(menu.getByTestId("quick-mode")).toHaveAttribute("aria-pressed", "true");
+  await menu.getByTestId("quick-mode").click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("mandate.quickMode"))).toBe("0");
+  const pocket = await openPocket(page, "town");
+  await pocket.getByTestId("notebook-recap").click();
+  await readable(page);
+  const again = sheet.getByTestId("recap-item").filter({ has: page.getByTestId("recap-vote") }).first();
+  await expect(again).toContainText("Affordable housing programme");
+  await again.getByTestId("recap-go").click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.locator("[data-testid='interior'][data-ready='1'], [data-testid='place-panel']").first()).toBeVisible({ timeout: 60_000 });
 });
 
 test("an ordinary night: the recap is in the newspaper and the Notebook", async ({ browser, page: first }, info) => {
