@@ -268,10 +268,13 @@ test("walk up to someone in the street and talk (a tap on them; Enter beside the
   await expect(page.getByTestId("talk-bubble").locator(".dlg-untyped")).toHaveCount(0);
   await shot(page, "street-reply", isMobile);
   await readReply(page);
-  // Met now: the box names them; what was learned (meeting them) is noted; where to look next is a lead.
+  // Met now: the box names them; what was learned (meeting them) is noted.
+  // Where to look next is a lead only when they deflect: since fallible
+  // answers (DEC-117, 2026-12-10) a passer-by may say who they believe runs
+  // things, a claim in the notebook and no lead; the count is a number either way.
   await expect(page.getByRole("dialog", { name: /^Talking with (?!someone)/ })).toBeVisible();
   await expect(page.getByTestId("talk-noted")).toHaveText(/Noted: /);
-  expect(Number(await dlg.getAttribute("data-leads"))).toBeGreaterThan(0);
+  expect(Number.isInteger(Number(await dlg.getAttribute("data-leads")))).toBe(true);
   await shot(page, "street-noted", isMobile);
   // Cheap while it lasts: the townsfolk stand still, so once the light has eased nothing is drawn.
   await page.waitForTimeout(2500);

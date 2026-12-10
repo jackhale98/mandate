@@ -99,7 +99,7 @@ test("the default mode: a street walked to from the Places tab opens its list th
   // On the streets: their List, in place (as a room's).
   const list = page.getByTestId("town-street-list");
   await expect(list).toBeVisible();
-  await expect(list).toHaveAccessibleName(/^What you can do on /);
+  await expect(list).toHaveAccessibleName(/^List what you can do on /);
   await list.click();
   await expect(panel.getByTestId("you-are-here-panel")).toBeVisible();
   await expect(panel.locator("#place-title")).toContainText(title);
