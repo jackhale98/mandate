@@ -24,7 +24,7 @@
 use super::attacks;
 use super::audience;
 use super::landing::{self, Known, LineIn, RoundIn};
-use super::state::{ArcExchangeState, Group, Subject, What};
+use super::state::{ArcExchangeState, Group, GroupLean, Subject, What};
 use crate::arcs::ArcRun;
 use crate::characters::CharacterId;
 use crate::narrative::cast::View;
@@ -195,6 +195,111 @@ fn concern_key(content: &ContentBundle, id: &str) -> String {
         .unwrap_or_default()
 }
 
+/// How far some attitudes lean the way a worry's worried voters do, −1..1
+/// (`concerns::ranked`'s lean, for one person).
+fn alignment(content: &ContentBundle, concern: &str, attitudes: &[f32]) -> f64 {
+    let Some(c) = content.concerns.iter().find(|c| c.id == concern) else {
+        return 0.0;
+    };
+    let norm: f64 = c.attitude_weights.iter().map(|w| w.abs()).sum();
+    if norm <= 0.0 {
+        return 0.0;
+    }
+    (c.attitude_weights
+        .iter()
+        .zip(attitudes)
+        .map(|(w, a)| w * f64::from(*a))
+        .sum::<f64>()
+        / norm)
+        .clamp(-1.0, 1.0)
+}
+
+/// The audience's neighbourhoods, once each.
+fn room_hoods(v: &View<'_>, groups: &[GroupLean]) -> Vec<usize> {
+    let mut hoods: Vec<usize> = groups
+        .iter()
+        .flat_map(|g| audience::hoods_of(v.r.world, &g.group))
+        .collect();
+    hoods.stable_sort();
+    hoods.dedup();
+    hoods
+}
+
+/// A worry's level in some neighbourhoods: (measured, felt), as a
+/// statistic shows it and as the residents feel it (`concerns::ranked`).
+fn level_in(v: &View<'_>, hoods: &[usize], concern: &str) -> Option<(f64, f64)> {
+    if hoods.is_empty() {
+        return None;
+    }
+    let content = v.content();
+    let i = content.concerns.iter().position(|c| c.id == concern)?;
+    let scope = crate::concerns::Scope::District(hoods);
+    let pop = v.r.population();
+    let at = |by| {
+        crate::concerns::ranked(pop, content, v.r.world, scope, by)
+            .into_iter()
+            .find(|(ci, _)| *ci == i)
+            .map_or(0.0, |(_, w)| w)
+    };
+    Some((
+        at(mandate_content::condition::Worry::Measured),
+        at(mandate_content::condition::Worry::Felt),
+    ))
+}
+
+/// The room's worries as its residents feel them, strongest first, by
+/// content id.
+fn room_worries(v: &View<'_>, hoods: &[usize]) -> Vec<String> {
+    if hoods.is_empty() {
+        return Vec::new();
+    }
+    let ranking = crate::concerns::ranked(
+        v.r.population(),
+        v.content(),
+        v.r.world,
+        crate::concerns::Scope::District(hoods),
+        mandate_content::condition::Worry::Felt,
+    );
+    crate::concerns::top(&ranking, usize::MAX)
+        .filter_map(|(i, _)| v.content().concerns.get(i).map(|c| c.id.clone()))
+        .collect()
+}
+
+/// The player's record against a worry they would speak for: each vote
+/// they declared against a bill on it, and each public promise on it they
+/// broke.
+fn contrary(v: &View<'_>, p: &ExchangeParams, concern: &str) -> u32 {
+    let (Some(pl), content) = (v.player(), v.content()) else {
+        return 0;
+    };
+    let votes = attacks::declared(v, pl.politician)
+        .into_iter()
+        .filter(|(_, vote)| *vote < 0)
+        .filter(|(policy, _)| {
+            v.r.policy()
+                .instances
+                .get(*policy as usize)
+                .and_then(|i| attacks::worry_of(v, p, i))
+                .as_deref()
+                == Some(concern)
+        })
+        .count();
+    let broken =
+        v.r.asks()
+            .asks
+            .iter()
+            .filter(|a| a.promise || a.public)
+            .filter(|a| matches!(a.status, crate::asks::AskStatus::Broken { .. }))
+            .filter(|a| {
+                content.promise(&a.template).is_some_and(|t| {
+                    matches!(&t.answers,
+                    mandate_content::asks::PromiseAnswers::Concern { concern: c } if c == concern)
+                })
+            })
+            .count();
+    u32::try_from(votes + broken).unwrap_or(u32::MAX)
+}
+
 /// The share of the holders of a power at a jurisdiction (the player
 /// aside) who would back them: of their party, thinking well of them, or
 /// owing them a favour (the reading the `body_support` condition takes).
@@ -335,6 +440,29 @@ pub fn options(
             answer_seen: AnswerSeen::Never,
             off_topic: false,
         };
+        // A record line's chance where the record is thin (§17.3).
+        let doubt = |o: &mut Opt, delivered: f64| {
+            let x =
+                (1.0 - p.lines.record_doubt * (1.0 - delivered.clamp(0.0, 1.0))).clamp(0.0, 1.0);
+            if x < 1.0 {
+                o.line.p *= x;
+                o.notes.push(note("exchange-risk-record", &[]));
+            }
+        };
+        // The room, and the worry a line of the player's own speaks to: the
+        // round's, else the room's strongest.
+        let hoods = room_hoods(v, groups);
+        let worries = room_worries(v, &hoods);
+        let theme = topic.clone().or_else(|| worries.first().cloned());
+        let mine: Vec<f32> = v
+            .pol
+            .get(pl.politician)
+            .map(|x| x.attitudes.clone())
+            .unwrap_or_default();
+        let integrity = v
+            .pol
+            .get(pl.politician)
+            .map_or(0.5, |x| f64::from(x.integrity).clamp(0.0, 1.0));
         for kind in MoveKind::ALL {
             if !def.moves.contains(&kind) {
                 continue;
@@ -350,6 +478,9 @@ pub fn options(
                             subject,
                             s * repeat(kind),
                         );
+                        // A thin record may not hold (§17.3): as far as the
+                        // ledger falls short.
+                        doubt(&mut o, s);
                         // A law's own area decides whom it reaches.
                         if let Some(area) = inst.and_then(|i| i.area()) {
                             for (gi, g) in groups.iter().enumerate() {
@@ -408,6 +539,7 @@ pub fn options(
                             Subject::of(What::Bill { policy }, concern.clone()),
                             with * p.public_share * repeat(kind),
                         );
+                        doubt(&mut o, with);
                         o.args = vec![
                             (
                                 "record".into(),
@@ -527,11 +659,17 @@ pub fn options(
                         let presence =
                             (visits / p.visits_full.pmax(1e-6)).clamp(p.heard_floor, 1.0);
                         let key = g.group.key();
+                        // Better the better the player knows it (§17.3).
+                        let depth = match level {
+                            Level::Unknown | Level::Heard => p.lines.heard_depth.heard,
+                            Level::Known => p.lines.heard_depth.known,
+                            Level::Detailed => p.lines.heard_depth.detailed,
+                        };
                         let mut o = blank(
                             format!("heard:{key}"),
                             kind,
                             Subject::of(What::Group { key }, Some(concern.clone())),
-                            felt * presence * repeat(kind),
+                            felt * presence * depth * repeat(kind),
                         );
                         o.target = Some(gi);
                         o.line.reach = (0..n)
@@ -553,6 +691,114 @@ pub fn options(
                             ),
                             ("worry_key".into(), concern_key(content, &concern)),
                         ];
+                        // One class of a place says whom it heard: two
+                        // classes of one neighborhood never read alike.
+                        if let Group::Area { class: Some(c), .. } = g.group {
+                            o.args.push(("part".into(), "class".into()));
+                            o.args
+                                .push(("class_key".into(), format!("exchange-class-{c}")));
+                        }
+                        push(o, false);
+                    }
+                }
+                MoveKind::Stance => {
+                    // Where the player stands (§17.3): their own values on
+                    // the worry. Only a worry they lean toward; the record
+                    // checks it.
+                    let Some(concern) = theme.clone() else {
+                        continue;
+                    };
+                    let align = alignment(content, &concern, &mine);
+                    if align <= 0.0 {
+                        continue;
+                    }
+                    let full = p.lines.stance_full.pmax(1e-6);
+                    let mut o = blank(
+                        format!("stance:{concern}"),
+                        kind,
+                        Subject::of(What::Worry, Some(concern.clone())),
+                        p.lines.stance_base * (align / full).pmin(1.0) * repeat(kind),
+                    );
+                    // Believed as far as the player's name for integrity
+                    // goes, less for each time their record says otherwise.
+                    let doubt = p.lines.stance_doubt.clamp(0.0, 1.0);
+                    let n = contrary(v, p, &concern);
+                    o.line.p = mandate_core::math::pow(1.0 - doubt, f64::from(n))
+                        * (1.0 - doubt * (1.0 - integrity));
+                    if n > 0 {
+                        o.notes
+                            .push(note("exchange-risk-stance", &[("n", n.to_string())]));
+                    } else if o.line.p < 1.0 {
+                        o.notes.push(note("exchange-risk-word", &[]));
+                    }
+                    o.args = vec![("worry_key".into(), concern_key(content, &concern))];
+                    push(o, false);
+                }
+                MoveKind::Figures => {
+                    // The town's own figures (§17.3): where the worry is
+                    // measured worst. A room of one place's classes or
+                    // communities hears its own figure; a room of places,
+                    // the worst of them named.
+                    let Some(concern) = theme.clone() else {
+                        continue;
+                    };
+                    let whole: Vec<usize> = (0..n)
+                        .filter(|gi| {
+                            matches!(
+                                groups[*gi].group,
+                                Group::Area {
+                                    class: None,
+                                    community: None,
+                                    ..
+                                }
+                            )
+                        })
+                        .collect();
+                    let mut places: Vec<(Option<usize>, Vec<usize>)> = whole
+                        .iter()
+                        .map(|gi| (Some(*gi), audience::hoods_of(v.r.world, &groups[*gi].group)))
+                        .collect();
+                    if places.is_empty() && !hoods.is_empty() {
+                        places.push((None, hoods.clone()));
+                    }
+                    for (gi, hs) in places {
+                        let Some((measured, felt)) = level_in(v, &hs, &concern) else {
+                            continue;
+                        };
+                        if measured <= 0.01 {
+                            continue;
+                        }
+                        let id = match gi {
+                            Some(gi) => format!("figures:{}", groups[gi].group.key()),
+                            None => "figures:room".into(),
+                        };
+                        let mut o = blank(
+                            id,
+                            kind,
+                            Subject::of(What::Worry, Some(concern.clone())),
+                            p.lines.figures_base * measured.clamp(0.0, 1.0) * repeat(kind),
+                        );
+                        // The figures stand as far as people feel them.
+                        let x = (felt / measured).clamp(p.lines.figures_floor, 1.0);
+                        if x < 1.0 {
+                            o.line.p = x;
+                            o.notes.push(note("exchange-risk-figures", &[]));
+                        }
+                        o.args = vec![("worry_key".into(), concern_key(content, &concern))];
+                        match gi {
+                            Some(gi) => {
+                                o.target = Some(gi);
+                                o.line.reach = (0..n)
+                                    .map(|i| if i == gi { 1.0 } else { p.spill })
+                                    .collect();
+                                o.args.push(("where".into(), "hood".into()));
+                                o.args.push((
+                                    "group".into(),
+                                    audience::name(v, &groups[gi].group).unwrap_or_default(),
+                                ));
+                            }
+                            None => o.args.push(("where".into(), "room".into())),
+                        }
                         push(o, false);
                     }
                 }
@@ -642,6 +888,25 @@ pub fn options(
                         }
                     }
                     for (id, subject, strength, chance, hidden) in faults {
+                        // What the fault is, for its label (two faults never
+                        // read alike): their vote on a bill, a story, what
+                        // the player holds, their thin record.
+                        let fault = match &subject.what {
+                            What::Bill { .. } => "vote",
+                            What::Scandal { .. } => "story",
+                            What::Hidden { .. } => "secret",
+                            _ => "record",
+                        };
+                        let law_key = match &subject.what {
+                            What::Bill { policy } => {
+                                v.r.policy()
+                                    .instances
+                                    .get(*policy as usize)
+                                    .and_then(|i| content.policies.get(&i.template))
+                                    .map(|t| t.name_key.clone())
+                            }
+                            _ => None,
+                        };
                         let mut o = blank(id, kind, subject, strength * repeat(kind));
                         o.line.p = chance;
                         o.deeds.push(Deed::Pressed { person: other });
@@ -655,6 +920,7 @@ pub fn options(
                         }
                         o.args = vec![
                             ("other".into(), name.clone()),
+                            ("fault".into(), fault.into()),
                             (
                                 "worry_key".into(),
                                 o.subject
@@ -664,6 +930,9 @@ pub fn options(
                                     .unwrap_or_default(),
                             ),
                         ];
+                        if let Some(k) = law_key {
+                            o.args.push(("law_key".into(), k));
+                        }
                         push(o, false);
                     }
                 }
@@ -708,8 +977,10 @@ pub fn options(
                                 ("of", rules.max_per_campaign.to_string()),
                             ],
                         ));
+                        // The same promise by two answers reads as two lines.
                         if let Some(t) = m.answer.as_deref().and_then(|a| content.policies.get(a)) {
                             o.args.push(("answer_key".into(), t.name_key.clone()));
+                            o.args.push(("answered".into(), "yes".into()));
                         }
                         o.args.extend([
                             (
@@ -933,6 +1204,41 @@ pub fn options(
                         push(o, false);
                     }
                 }
+                MoveKind::Pivot => {
+                    // A deflection (§17.3): back to another worry the room
+                    // feels, the one of its three strongest the player's
+                    // own values lean toward most. Covers a little; a sharp
+                    // questioner may call it a dodge.
+                    let pick = worries
+                        .iter()
+                        .take(3)
+                        .filter(|c| Some(*c) != topic.as_ref())
+                        .filter(|c| !xs.used.contains(&format!("pivot:{c}")))
+                        .map(|c| (c, alignment(content, c, &mine)))
+                        .fold(None::<(&String, f64)>, |best, (c, a)| match best {
+                            Some((_, b)) if b >= a => best,
+                            _ => Some((c, a)),
+                        });
+                    let Some((concern, _)) = pick else {
+                        continue;
+                    };
+                    let mut o = blank(
+                        format!("pivot:{concern}"),
+                        kind,
+                        Subject::of(What::Worry, Some(concern.clone())),
+                        p.lines.pivot_base * repeat(kind),
+                    );
+                    if let Some(other) = opp.id {
+                        o.line.p = (1.0 - p.lines.pivot_caught * opp.skill).clamp(0.0, 1.0);
+                        let name = crate::characters::profile(v.pol, v.r.world, other)
+                            .map(|x| x.full_name())
+                            .unwrap_or_default();
+                        o.notes
+                            .push(note("exchange-risk-dodge", &[("other", name)]));
+                    }
+                    o.args = vec![("worry_key".into(), concern_key(content, concern))];
+                    push(o, false);
+                }
                 MoveKind::Pass => {
                     push(blank("pass".into(), kind, Subject::default(), 0.0), false);
                 }
@@ -961,10 +1267,40 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
     order.stable_sort_by(|a, b| scores[*b].pcmp(&scores[*a]).then(a.cmp(b)));
     let max = usize::from(p.list_max);
     let mut picked: Vec<usize> = Vec::new();
+    // No two lines read alike (§17.3): one place (or one class of a place)
+    // named once, one `figures`, and where the scene caps them, `heard_max`
+    // doorsteps.
+    let group_of = |i: usize| {
+        let a = |k: &str| {
+            opts[i]
+                .args
+                .iter()
+                .find(|(x, _)| x == k)
+                .map(|(_, v)| v.as_str())
+        };
+        a("group")
+            .filter(|v| !v.is_empty())
+            .map(|g| (g, a("class_key")))
+    };
+    let fits = |i: usize, picked: &[usize]| {
+        let o = &opts[i];
+        let count = |k: MoveKind| picked.iter().filter(|j| opts[**j].kind == k).count();
+        let named_again =
+            group_of(i).is_some_and(|g| picked.iter().any(|j| group_of(*j) == Some(g)));
+        let capped = match o.kind {
+            MoveKind::Heard => {
+                p.lines.heard_max > 0 && count(o.kind) >= usize::from(p.lines.heard_max)
+            }
+            MoveKind::Figures => count(o.kind) >= 1,
+            _ => false,
+        };
+        !named_again && !capped
+    };
     let take = |i: Option<usize>, picked: &mut Vec<usize>| {
         if let Some(i) = i
             && !picked.contains(&i)
             && picked.len() < max
+            && fits(i, picked)
         {
             picked.push(i);
         }
@@ -988,7 +1324,7 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
         order
             .iter()
             .copied()
-            .find(|i| !picked.contains(i) && f(&opts[*i]))
+            .find(|i| !picked.contains(i) && f(&opts[*i]) && fits(*i, picked))
     };
     let i = first(&|o| o.line.answers && o.kind != MoveKind::Pass, &picked);
     take(i, &mut picked);
@@ -996,6 +1332,17 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
     take(i, &mut picked);
     let i = first(&|o| o.line.p < 1.0, &picked);
     take(i, &mut picked);
+    // Where the scene asks for variety (§17.3), a kind not shown yet comes
+    // before a second line of one that is.
+    if p.lines.vary > 0 {
+        while picked.len() < max {
+            let kinds: Vec<MoveKind> = picked.iter().map(|j| opts[*j].kind).collect();
+            let Some(i) = first(&|o| !kinds.contains(&o.kind), &picked) else {
+                break;
+            };
+            take(Some(i), &mut picked);
+        }
+    }
     while picked.len() < max {
         let Some(i) = first(&|_| true, &picked) else {
             break;
@@ -1074,7 +1421,13 @@ pub fn locked(
                 MoveKind::Act => ("act", Vec::new()),
                 MoveKind::Second => ("second", Vec::new()),
                 MoveKind::Proof => ("proof", Vec::new()),
-                MoveKind::Own | MoveKind::Deny | MoveKind::Offer | MoveKind::Pass => continue,
+                MoveKind::Own
+                | MoveKind::Deny
+                | MoveKind::Offer
+                | MoveKind::Pass
+                | MoveKind::Stance
+                | MoveKind::Figures
+                | MoveKind::Pivot => continue,
             };
             routes.push(Locked {
                 kind: *kind,

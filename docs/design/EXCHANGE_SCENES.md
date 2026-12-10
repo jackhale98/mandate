@@ -1216,3 +1216,23 @@ The owner: "For speaking or interviews with newspapers shouldn't we use the infr
 1. **§3.3, the pick:** an off-topic line (a subject with a worry other than the prompt's, when the line does not answer) is not built into the list at all, so a round may show fewer than five lines. The playtest's rent round was answered with pollution. A line that answers the prompt, or has no worry of its own (`own`, `deny`, `pass`), is still offered.
 2. **No hostile-crowd roll at the meeting:** how the room takes the answers is the scene's; the old one-action town hall's hostile roll stays for the automated players.
 3. **Works opened** speak through the laws that opened them (the Legacy's works categories); a plant opened by the world is not the player's deed.
+
+### 17.3 Answers that differ (owner playtest, 2026-12-10)
+
+The playtest's interview offered "What you heard in …" again and again at one chance (the slip): a `heard` line per neighborhood the player had walked, and at the meeting one per income class of the same neighborhood, so three lines read alike. A verb's scene now offers answers from different sources, each with its own odds and its own effect (`docs/development/progress/2026-12-10-interview-variety.md`). Every number is a placeholder (`exchange.jsonc`, `lines`; the verb scenes' `params`).
+
+| Kind | Source | Strength | Chance (× the slip in an interview) | Reach |
+|---|---|---|---|---|
+| `record` | laws, votes cast the room's way, promises kept, crises met (§17.1) | as before | `1 − record_doubt × (1 − d)`: a law's delivery, a vote's lean; a thin record may not hold (`exchange-risk-record`) | as before |
+| `heard` | the ledger: a group's worries at heard, known or detailed | as before × `heard_depth[level]` | as before (`hold` at heard) | the group named |
+| `stance` (new) | the player's own attitudes against the worry's (`Politician::attitudes`, `ConcernDef::attitude_weights`); only a worry they lean toward | `stance_base × min(1, alignment ÷ stance_full)` | `1 − stance_doubt × (1 − integrity)`, × `1 − stance_doubt` for each vote they declared against a bill on the worry and each public promise on it broken (`exchange-risk-word`, `exchange-risk-stance`) | the room |
+| `figures` (new) | the town's own figures by neighborhood (`concerns::ranked`, measured): the audience's neighborhood where the worry is worst, or the room's own figure in a room of one neighborhood's classes | `figures_base × measured level` | `felt ÷ measured` there, at least `figures_floor`: the figures against what residents feel (`exchange-risk-figures`) | that neighborhood (others `spill`), or the room |
+| `pivot` (new) | a deflection to another of the room's three strongest worries, the one the player's values lean toward most | `pivot_base` | `1 − pivot_caught × the questioner's skill` (`exchange-risk-dodge`); none without a questioner | the room; it covers `cover.pivot` of any prompt, as `pass` covers its share; once per worry a scene |
+| `pass` | no comment | none | 1 | covers `cover.pass` |
+
+Departures from §3.3, set by the verb scenes' `params` (the shared block leaves them off, so the debate and the arc scenes pick as before):
+
+1. **At most `lines.heard_max` (1) doorsteps a set.**
+2. **`lines.vary`:** after the safe move, preparation and the three picks, a kind not shown yet comes before a second line of a kind that is.
+
+For every scene (a correction, not a choice): a `heard` line on one income class of a place names the class ("What you heard from lower incomes in …"), **no place, or class of a place, is named by two lines in a set**, at most one `figures` line, and the labels of `turn` (`$fault`: their vote on a law, a story, a secret, their thin record) and of a promise with an answer (`$answered`) say which one they are, so two lines never read the same.

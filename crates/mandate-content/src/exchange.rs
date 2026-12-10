@@ -320,6 +320,10 @@ impl SourceKind {
 pub enum MoveKind {
     Record,
     Heard,
+    /// Where the player stands on the worry: their own values (§17.3).
+    Stance,
+    /// The town's own figures: where the worry is worst (§17.3).
+    Figures,
     Turn,
     Promise,
     Act,
@@ -328,13 +332,18 @@ pub enum MoveKind {
     Offer,
     Second,
     Proof,
+    /// Bring it back to a worry of the player's choosing: a deflection
+    /// (§17.3).
+    Pivot,
     Pass,
 }
 
 impl MoveKind {
-    pub const ALL: [MoveKind; 11] = [
+    pub const ALL: [MoveKind; 14] = [
         MoveKind::Record,
         MoveKind::Heard,
+        MoveKind::Stance,
+        MoveKind::Figures,
         MoveKind::Turn,
         MoveKind::Promise,
         MoveKind::Act,
@@ -343,6 +352,7 @@ impl MoveKind {
         MoveKind::Offer,
         MoveKind::Second,
         MoveKind::Proof,
+        MoveKind::Pivot,
         MoveKind::Pass,
     ];
 
@@ -350,6 +360,8 @@ impl MoveKind {
         match self {
             MoveKind::Record => "record",
             MoveKind::Heard => "heard",
+            MoveKind::Stance => "stance",
+            MoveKind::Figures => "figures",
             MoveKind::Turn => "turn",
             MoveKind::Promise => "promise",
             MoveKind::Act => "act",
@@ -358,6 +370,7 @@ impl MoveKind {
             MoveKind::Offer => "offer",
             MoveKind::Second => "second",
             MoveKind::Proof => "proof",
+            MoveKind::Pivot => "pivot",
             MoveKind::Pass => "pass",
         }
     }
@@ -373,6 +386,8 @@ impl MoveKind {
         Some(match self {
             MoveKind::Record => "a law in force the player sponsored or declared for",
             MoveKind::Heard => "a group's worries in the ledger",
+            MoveKind::Stance => "a worry the player's own values lean toward",
+            MoveKind::Figures => "a worry the audience's figures show",
             MoveKind::Turn => "a fault of the other side, and the other side known",
             MoveKind::Promise => "a promise on the campaign's menu",
             MoveKind::Act => "a power to draft and a template that answers the subject",
@@ -381,6 +396,7 @@ impl MoveKind {
             MoveKind::Offer => "something real to give",
             MoveKind::Second => "a backer who agreed to speak",
             MoveKind::Proof => "something found",
+            MoveKind::Pivot => "another worry the room feels",
             MoveKind::Pass => return None,
         })
     }
@@ -397,9 +413,13 @@ impl MoveKind {
         )
     }
 
-    /// It answers any prompt it is allowed on, whatever its subject.
+    /// It answers any prompt it is allowed on, whatever its subject (a
+    /// deflection covers a little of any prompt, as `pass` does).
     pub fn always_answers(self) -> bool {
-        matches!(self, MoveKind::Own | MoveKind::Deny | MoveKind::Pass)
+        matches!(
+            self,
+            MoveKind::Own | MoveKind::Deny | MoveKind::Pivot | MoveKind::Pass
+        )
     }
 
     /// The mark a line of this kind leaves on the run (§5.5).
@@ -686,6 +706,76 @@ pub struct FitParams {
 /// A number for each kind of line that has one (missing: 0).
 pub type ByKind = BTreeMap<MoveKind, f64>;
 
+/// What makes a verb's scene's lines differ from one another (§17.3):
+/// where each comes from, its odds and its size. A scene that sets none of
+/// the shared ones (`heard_max`, `vary`, `heard_depth`, `record_doubt`)
+/// plays as before; the three new kinds (`stance`, `figures`, `pivot`) are
+/// offered only where a scene lists them. Placeholders until the end-of-M6
+/// tuning pass.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct LineParams {
+    /// At most this many `heard` lines in one set (0: no cap).
+    #[serde(default)]
+    pub heard_max: u8,
+    /// 1: the list is filled with a kind not shown yet before a second line
+    /// of a kind already shown (0: §3.3's order alone).
+    #[serde(default)]
+    pub vary: u8,
+    /// A `heard` line's strength by how well the player knows the group's
+    /// worries: what they were told, what they know, what they have read.
+    #[serde(default = "full_hold")]
+    pub heard_depth: HoldParams,
+    /// A `record` line stands with chance `1 − record_doubt × (1 − d)`,
+    /// where `d` is how far the record delivers (a law's ledger, the room's
+    /// lean with a vote): a thin record may not hold.
+    #[serde(default)]
+    pub record_doubt: f64,
+    /// `stance`: strength `stance_base × min(1, alignment ÷ stance_full)`,
+    /// the alignment of the player's own attitudes with the worry's. It
+    /// stands with chance `1 − stance_doubt × (1 − integrity)` (the
+    /// player's word), × `1 − stance_doubt` for each vote cast against a
+    /// bill on the worry and each public promise on it broken.
+    pub stance_base: f64,
+    pub stance_full: f64,
+    pub stance_doubt: f64,
+    /// `figures`: strength `figures_base × the measured level` where it is
+    /// worst; it stands with chance `felt ÷ measured` there (the figures
+    /// against what residents feel), at least `figures_floor`.
+    pub figures_base: f64,
+    pub figures_floor: f64,
+    /// `pivot`: strength `pivot_base`; caught as a dodge with chance
+    /// `pivot_caught × the other side's skill`.
+    pub pivot_base: f64,
+    pub pivot_caught: f64,
+}
+
+fn full_hold() -> HoldParams {
+    HoldParams {
+        heard: 1.0,
+        known: 1.0,
+        detailed: 1.0,
+    }
+}
+
+impl Default for LineParams {
+    fn default() -> Self {
+        LineParams {
+            heard_max: 0,
+            vary: 0,
+            heard_depth: full_hold(),
+            record_doubt: 0.0,
+            stance_base: 0.4,
+            stance_full: 0.5,
+            stance_doubt: 0.3,
+            figures_base: 1.0,
+            figures_floor: 0.3,
+            pivot_base: 0.2,
+            pivot_caught: 0.3,
+        }
+    }
+}
+
 /// The chance a claim stands up, by how well it is known.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -924,6 +1014,9 @@ pub struct ExchangeParams {
     /// starting lean (`readers`).
     #[serde(default = "fifth")]
     pub readers_lean: f64,
+    /// What makes a verb's scene's lines differ (§17.3).
+    #[serde(default)]
+    pub lines: LineParams,
     /// Overrides by tier (DEC-098): dotted paths, as a scene's `params`.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub tiers: BTreeMap<TierKey, BTreeMap<String, f64>>,
@@ -982,12 +1075,18 @@ impl Default for ExchangeParams {
                 (MoveKind::Pass, 0.2),
                 (MoveKind::Deny, 1.0),
                 (MoveKind::Offer, 0.4),
+                (MoveKind::Stance, 0.5),
+                (MoveKind::Figures, 0.5),
+                (MoveKind::Pivot, 0.35),
             ]),
             backfire: by(&[
                 (MoveKind::Turn, 0.25),
                 (MoveKind::Proof, 0.15),
                 (MoveKind::Deny, 0.25),
                 (MoveKind::Heard, 0.10),
+                (MoveKind::Stance, 0.10),
+                (MoveKind::Figures, 0.08),
+                (MoveKind::Pivot, 0.10),
             ]),
             hold: HoldParams {
                 heard: 0.4,
@@ -1060,6 +1159,7 @@ impl Default for ExchangeParams {
             worries: Vec::new(),
             worry_match: 0.3,
             readers_lean: 0.2,
+            lines: LineParams::default(),
             tiers: BTreeMap::new(),
         }
     }

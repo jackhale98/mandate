@@ -371,7 +371,8 @@ fn say(
     if !xs.retired.contains(&akey) {
         xs.retired.push(akey);
     }
-    if !o.kind.always_answers() {
+    // A deflection is used too: the same worry is not turned to twice.
+    if !o.kind.always_answers() || o.kind == MoveKind::Pivot {
         xs.used.push(o.id.clone());
     }
     xs.rounds.push(RoundPlayed {
