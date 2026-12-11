@@ -337,9 +337,16 @@ impl Rules {
 }
 
 /// The month's rise in rent the market asks at a vacancy gap (target less
-/// vacancy) and inflation.
-fn rent_growth(gap: f64, inflation: f64, e: &EconomyParams) -> f64 {
-    gap * e.housing.rent_response + inflation / 12.0
+/// vacancy) and inflation. Above target, homes beyond need lower rents
+/// less (`economy.returns.oversupply_damping`, §2.22).
+pub fn rent_growth(gap: f64, inflation: f64, e: &EconomyParams) -> f64 {
+    let fall = if gap < 0.0 {
+        e.returns
+            .rent_fall(e.target_vacancy - gap, e.target_vacancy)
+    } else {
+        1.0
+    };
+    gap * e.housing.rent_response * fall + inflation / 12.0
 }
 
 /// A cap of `cap` a year holds a month's rise of `growth`.

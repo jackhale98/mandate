@@ -139,7 +139,7 @@ fn whip_reasons(c: Arc<ContentBundle>) -> Seen {
         &c.politics.party_line,
         constitution,
         &st.world,
-        &st.population,
+        &mandate_sim::policy::need_in(st, &c, t.template(), Some(inst), inst.at()),
         &st.politics,
         st.meta.seed,
         t.template(),

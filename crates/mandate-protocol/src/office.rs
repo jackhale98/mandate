@@ -2,7 +2,7 @@
 //! the policy catalogue, and town opinion. Estimates shown here are what the
 //! player can know (whip counts are probabilities, REQ-013).
 
-use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_support, gate_ward_support};
+use crate::knowledge::{Gate, KnowledgeLevelDto, gate_concerns, gate_ward_support};
 use crate::views::DateView;
 use mandate_content::{ParamDef, TierKey};
 use mandate_core::CollectBTree;
@@ -12,7 +12,7 @@ use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::policy::{
     Clause, LeanParts, PolicyInstance, PolicyStatus, executive_lean, legislature_parts,
-    public_support, sign_probability, support_by_class, yes_probability,
+    public_support, sign_probability, yes_probability,
 };
 use mandate_sim::politics::Politician;
 use mandate_sim::world::{ConstituencyId, MunicipalityId};
@@ -179,6 +179,34 @@ pub struct SupportView {
     pub band: String,
     /// What the player knows of this policy's support.
     pub level: crate::knowledge::KnowledgeLevelDto,
+    /// How much the place needs what it answers, the part of the support
+    /// that is need (§2.22): from `known`; `None` for a policy that names
+    /// no worry.
+    #[serde(default)]
+    pub need: Option<SupportNeedView>,
+}
+
+/// The need part of a policy's support (M6_ENGINE_CONTRACTS §2.22): how
+/// much the neighbourhoods weighed need what it answers, in a line.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct SupportNeedView {
+    /// `low` | `some` | `pressing`.
+    pub band: String,
+    /// The line's Fluent key (`need-low`, `need-low-waste`, `need-some`,
+    /// `need-pressing`, `need-hazard-low`, …); it takes `$concern`.
+    pub key: String,
+    /// The worry it answers that weighs most there (its `talk_key`, a
+    /// noun phrase), for `$concern`.
+    pub concern_key: Option<String>,
+    /// The need is the hazard's risk more than any worry.
+    pub hazard: bool,
+    /// Those who mind the tax call it a waste here.
+    pub waste: bool,
+    /// The residents' mean need (0..1) and what it multiplies their values'
+    /// support by: at `detailed` only.
+    pub level: Option<f64>,
+    pub factor: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -764,19 +792,21 @@ fn member_view(gate: &Gate<'_>, engine: &Engine, p: &Politician) -> MemberView {
     }
 }
 
-/// A template's support in a town, as the player knows it (DEC-091).
+/// A policy's support in its jurisdiction, as the player knows it
+/// (DEC-091), with the need part (§2.22): a bill or law `p`, else the
+/// template at its defaults in `town`.
 fn support_view(
     gate: &Gate<'_>,
+    content: &mandate_content::ContentBundle,
     t: &mandate_content::PolicyTemplate,
     st: &State,
     town: MunicipalityId,
+    p: Option<&PolicyInstance>,
     hoods: &[usize],
 ) -> SupportView {
-    gate_support(
-        gate.support(town, &t.id),
-        support_by_class(t, &st.population, hoods),
-        public_support(t, &st.population, hoods),
-    )
+    let at = p.map_or(mandate_sim::world::Jurisdiction::town(town), |p| p.at());
+    let need = mandate_sim::policy::need_in(st, content, t, p, at);
+    crate::knowledge::support_with_need(gate.support(town, &t.id), content, t, &need, hoods)
 }
 
 /// A member's commitment on a bill, if they have made one.
@@ -879,8 +909,8 @@ fn whip_reasons(
             }) >= Level::Known
         });
         if known {
-            let (lean, _, _, _) =
-                ward_words(Level::Known, public_support(t, &st.population, &hoods));
+            let need = mandate_sim::policy::need_in(st, content, t, Some(p), p.at());
+            let (lean, _, _, _) = ward_words(Level::Known, public_support(t, &need, &hoods));
             if let Some([n, d]) = by(parts.ward) {
                 push("ward", &[("lean_key", format!("ward-lean-{lean}")), n, d]);
             }
@@ -1056,7 +1086,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             &content.politics.party_line,
             c,
             &st.world,
-            &st.population,
+            &mandate_sim::policy::need_in(st, content, t, Some(p), p.at()),
             &st.politics,
             st.meta.seed,
             t,
@@ -1168,7 +1198,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                         &content.politics.party_line,
                         c,
                         &st.world,
-                        &st.population,
+                        &mandate_sim::policy::need_in(st, content, t, Some(p), p.at()),
                         &st.politics,
                         st.meta.seed,
                         t,
@@ -1224,7 +1254,8 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                 Some(district) => mandate_sim::policy::ward_hoods(&st.world, district),
                 None => hoods.clone(),
             };
-            gate_ward_support(support_level, public_support(t, &st.population, &mine))
+            let need = mandate_sim::policy::need_in(st, content, t, Some(p), p.at());
+            gate_ward_support(support_level, public_support(t, &need, &mine))
         })
         .unwrap_or(0.0);
     let owe_sponsor = p.sponsor.and_then(|s| st.politics.get(s)).is_some_and(|s| {
@@ -1370,7 +1401,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                 value: *v,
             })
             .collect(),
-        support: support_view(&gate, t, st, town, &hoods),
+        support: support_view(&gate, content, t, st, town, Some(p), &hoods),
     })
 }
 
@@ -1443,7 +1474,7 @@ pub fn policy_preview(
         est_annual_cost: cost,
         budget_share: if budget > 0.0 { cost / budget } else { 0.0 },
         side_effects: side_effects_view(t, &probe),
-        support: support_view(&gate, t, st, m, &hoods),
+        support: support_view(&gate, content, t, st, m, Some(&probe), &hoods),
         available: mandate_sim::policy::unlocked(st, content, t, m.0),
     })
 }
@@ -1509,7 +1540,7 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
                 },
                 implementation_months: t.implementation_months as u32,
                 secondary_keys: t.secondary_keys.clone(),
-                support: support_view(&gate, t, st, m, &hoods),
+                support: support_view(&gate, content, t, st, m, Some(&probe), &hoods),
                 est_cost_default: if stub {
                     0.0
                 } else {

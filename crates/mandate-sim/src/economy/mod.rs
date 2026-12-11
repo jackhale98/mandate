@@ -976,6 +976,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 ulc,
                 price: nat.price_level,
                 tight,
+                unemployment: mu.unemployment,
                 local_wage: local_wage_factor(class),
                 local_consumption: (mu.consumption
                     / price
@@ -1031,10 +1032,15 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .filter(|s| s.sector == def.id)
                 .map(|s| s.factor)
                 .product();
-            // Policy: wage subsidies add jobs; a wage floor costs some low-paid jobs.
+            // Policy: wage subsidies add jobs, as far as spare labour and
+            // the sector's room allow (§2.22); a wage floor costs some
+            // low-paid jobs.
             let subsidy = 1.0
-                + mods.subsidy_elasticity.get(k).copied().unwrap_or(0.0)
-                    * mods.subsidy.get(k).copied().unwrap_or(0.0);
+                + content.economy.returns.subsidy(
+                    mods.subsidy_elasticity.get(k).copied().unwrap_or(0.0)
+                        * mods.subsidy.get(k).copied().unwrap_or(0.0),
+                    mu.unemployment,
+                );
             let floor_cost = match def.driver {
                 SectorDriver::LocalServices | SectorDriver::Visitor | SectorDriver::LandBased => {
                     1.0 - 0.4 * mods.wage_floor

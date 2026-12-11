@@ -1636,6 +1636,7 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         career.awareness_keep
     };
     let op = &r.content.opinion;
+    let tax_attitude = r.content.attitude_index(&op.need.waste.attitude);
     let habit = &params.turnout;
     // Party attachment moves slowly: once a year is enough (and cheap).
     let january = r.date.calendar().month == 1;
@@ -1718,10 +1719,16 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             -x.rent_growth * rent_growth + x.services * services + x.service_budget * budget
                 - x.disruption * mods.disruption;
         // Reactions to laws and bills, pre-summed into one weighted signature
-        // per town (linear in attitudes, so each cohort needs one dot product).
+        // per neighbourhood (linear in attitudes, so each cohort needs one
+        // dot product): each law's scaled by how much the neighbourhood
+        // needs what it answers, with the waste the tax-averse see in it
+        // where it does not (§2.22, `policy::need`).
         let na = pop.attitude_count();
-        let mut gov_vec = vec![0.0f64; na];
-        let mut player_vec = vec![0.0f64; na];
+        let nh = mu.neighborhoods.len();
+        let mut gov_vec = vec![vec![0.0f64; na]; nh];
+        let mut player_vec = vec![vec![0.0f64; na]; nh];
+        let mut gov_waste = vec![0.0f64; nh];
+        let mut player_waste = vec![0.0f64; nh];
         let mut n_gov = 0usize;
         let mut grievance = [[0.0f64; CLASSES]; AGE_BANDS];
         let mut player_grievance = [[0.0f64; CLASSES]; AGE_BANDS];
@@ -1749,12 +1756,26 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 .sponsor
                 .and_then(|s| pol.get(s))
                 .is_some_and(|s| s.is_player);
-            for k in 0..na.min(sig.len()) {
-                if p.status != PolicyStatus::UnderConsideration {
-                    gov_vec[k] += w * sig[k];
+            let gov = p.status != PolicyStatus::UnderConsideration;
+            let need = crate::policy::need_of(r, pop, &t, Some(p), p.at());
+            for (hi, h) in mu.neighborhoods.iter().enumerate() {
+                let f = need.factor(h.index());
+                // Alignment is twice the signature's dot product per unit
+                // of its norm: waste is stated in alignment's units.
+                let waste = op.policy_reaction * p.awareness as f64 * need.waste_unit(h.index()) / 2.0;
+                for k in 0..na.min(sig.len()) {
+                    if gov {
+                        gov_vec[hi][k] += w * f * sig[k];
+                    }
+                    if mine {
+                        player_vec[hi][k] += w * f * sig[k];
+                    }
+                }
+                if gov {
+                    gov_waste[hi] += waste;
                 }
                 if mine {
-                    player_vec[k] += w * sig[k];
+                    player_waste[hi] += waste;
                 }
             }
             if p.status != PolicyStatus::UnderConsideration {
@@ -1820,11 +1841,14 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 let experienced = experienced
                     + credit.felt(a, class)
                     + credit_here.map_or(0.0, |x| x.felt(a, class));
-                let mut gov_react = 0.0;
-                let mut player_react = 0.0;
+                let aversion = tax_attitude
+                    .and_then(|i| c.attitudes.get(i))
+                    .map_or(0.0, |a| (-f64::from(*a)).pmax(0.0));
+                let mut gov_react = -gov_waste[hi] * aversion;
+                let mut player_react = -player_waste[hi] * aversion;
                 for (k, a) in c.attitudes.iter().enumerate().take(na) {
-                    gov_react += gov_vec[k] * *a as f64;
-                    player_react += player_vec[k] * *a as f64;
+                    gov_react += gov_vec[hi][k] * *a as f64;
+                    player_react += player_vec[hi][k] * *a as f64;
                 }
                 let (g, pg) = match here {
                     Some((g, pg)) => (

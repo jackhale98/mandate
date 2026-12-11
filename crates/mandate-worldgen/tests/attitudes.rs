@@ -120,7 +120,9 @@ fn an_expansion_attitude_generates_simulates_and_stays_deterministic() {
     let rural = hoods_of(&[NeighborhoodKind::Rural]);
     let urban = hoods_of(&[NeighborhoodKind::Core, NeighborhoodKind::Inner]);
     assert!(!rural.is_empty() && !urban.is_empty());
-    let support = |h: &[usize]| mandate_sim::policy::public_support(t, &s.population, h);
+    // Value alignment alone (the need term is §2.22's, tested there).
+    let blind = mandate_sim::policy::need::Need::blind(&c.opinion.need, &s.population);
+    let support = |h: &[usize]| mandate_sim::policy::public_support(t, &blind, h);
     let (r, u) = (support(&rural), support(&urban));
     assert!(r > 0.2, "rural support {r}");
     assert!(u < 0.0, "urban support {u}");

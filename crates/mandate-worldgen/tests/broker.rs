@@ -123,7 +123,7 @@ fn the_broker_leans_on_bills_in_their_interest_and_not_on_others() {
             &c.politics.party_line,
             constitution,
             &st.world,
-            &st.population,
+            &mandate_sim::policy::need_in(st, &c, t, Some(&inst), inst.at()),
             &st.politics,
             st.meta.seed,
             t,

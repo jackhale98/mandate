@@ -52,7 +52,7 @@
       "base": 0.4,
       "weight": 1.8,
       "hazard": 1.5,
-      "waste": { "attitude": "tax_tolerance", "weight": 0.25, "per_head": 150.0, "below": 0.3 },
+      "waste": { "attitude": "tax_tolerance", "weight": 0.25, "per_head": 150.0, "below": 0.3, "shown": 0.05 },
       "low": 0.15,
       "high": 0.5,
     },

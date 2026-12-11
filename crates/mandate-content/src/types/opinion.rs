@@ -86,6 +86,9 @@ pub struct WasteParams {
     pub per_head: f64,
     /// The need at which waste is no longer felt.
     pub below: f64,
+    /// The waste (per unit of aversion) from which views say the
+    /// tax-minded call it a waste.
+    pub shown: f64,
 }
 
 impl Default for WasteParams {
@@ -95,6 +98,7 @@ impl Default for WasteParams {
             weight: 0.0,
             per_head: 100.0,
             below: 0.3,
+            shown: 0.05,
         }
     }
 }

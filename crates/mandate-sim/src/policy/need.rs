@@ -297,6 +297,7 @@ mod tests {
                 weight: 0.25,
                 per_head: 150.0,
                 below: 0.3,
+                shown: 0.05,
             },
             low: 0.15,
             high: 0.5,

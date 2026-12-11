@@ -748,6 +748,10 @@ pub fn mods_for(
             }
         }
     }
+    // Services saturate: each unit on a line adds less (§2.22).
+    for v in out.services.iter_mut() {
+        *v = content.economy.returns.service(*v);
+    }
     out.flood_protection = out.flood_protection.pmin(0.9);
     out.storm_protection = out.storm_protection.pmin(0.9);
     out.wildfire_protection = out.wildfire_protection.pmin(0.9);
@@ -1832,6 +1836,8 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                             econ.national.inflation,
                         )
                     }),
+                    returns: &r.content.economy.returns,
+                    unemployment: e.map_or(0.0, |x| x.unemployment),
                 };
                 // One place books a month (`impact::book`): the estimate
                 // before the vote runs the same arithmetic forward.
