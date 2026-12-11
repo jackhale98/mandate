@@ -2026,7 +2026,9 @@ impl<'a> Knowing<'a> {
         };
         let t = self.content.policies.get(template)?;
         let hoods: Vec<usize> = self.state.world.hoods_of(town).collect();
-        let v = crate::policy::public_support(t, &self.state.population, &hoods);
+        let at = crate::world::Jurisdiction::town(town);
+        let need = crate::policy::need_in(self.state, self.content, t, None, at);
+        let v = crate::policy::public_support(t, &need, &hoods);
         Some(if level >= Level::Detailed {
             v
         } else {
@@ -2048,7 +2050,9 @@ impl<'a> Knowing<'a> {
             policy: policy.clone(),
         });
         let hoods = crate::policy::ward_hoods(&self.state.world, pl.district());
-        let v = crate::policy::public_support(t, &self.state.population, &hoods);
+        let at = crate::world::Jurisdiction::town(pl.home());
+        let need = crate::policy::need_in(self.state, self.content, t, None, at);
+        let v = crate::policy::public_support(t, &need, &hoods);
         let coarse = |step: f64| (v / step).round() * step;
         Some(match level {
             Level::Unknown | Level::Heard => coarse(0.25),

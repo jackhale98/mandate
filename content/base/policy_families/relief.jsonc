@@ -36,6 +36,7 @@
         "mechanisms": [ { "type": "transfer", "class": "low", "param": "relief" } ],
         "implementation_months": 2,
         "signature": { "redistribution": 0.8, "tax_tolerance": 0.2, "social_liberalism": 0.2, "localism": 0.1, "tradition": -0.1, "reform_appetite": 0.3 },
+        "addresses": [ { "concern": "concern.housing", "weight": 1.0 }, { "concern": "concern.cost_of_living", "weight": 0.5 } ],
         "secondary_keys": ["secondary-rent-relief"],
         "side_effects": [ { "type": "grievance", "class": "middle", "per_unit": 0.00002, "param": "relief" } ],
       },
@@ -113,6 +114,7 @@
         "mechanisms": [ { "type": "local_tax_rate", "param": "points" } ],
         "implementation_months": 1,
         "signature": { "redistribution": 0.3, "tax_tolerance": 0.7, "law_and_order": 0.1, "tradition": 0.1 },
+        "addresses": [ { "concern": "concern.services", "weight": 1.0 } ],
         "secondary_keys": ["secondary-bridge-temporary"],
         // The levy falls on those who own.
         "side_effects": [ { "type": "grievance", "class": "middle", "min_age_band": 1, "per_unit": 0.4, "param": "points" } ],

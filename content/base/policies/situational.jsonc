@@ -38,6 +38,7 @@
       ],
       "implementation_months": 2,
       "signature": { "redistribution": 0.6, "tax_tolerance": 0.2, "localism": 0.3, "tradition": 0.1, "reform_appetite": 0.2 },
+      "addresses": [ { "concern": "concern.jobs", "weight": 1.0 }, { "concern": "concern.cost_of_living", "weight": 0.3 } ],
       "secondary_keys": ["secondary-closure-retraining", "secondary-closure-subsidy"],
       "secondary_backing": { "secondary-closure-retraining": "labour_supply", "secondary-closure-subsidy": "sector_subsidy" },
       "side_effects": [
@@ -65,6 +66,7 @@
       ],
       "implementation_months": 9,
       "signature": { "redistribution": 0.3, "tax_tolerance": 0.3, "environment": 0.2, "law_and_order": 0.2, "localism": 0.3 },
+      "addresses": [ { "concern": "concern.recovery", "weight": 1.0 }, { "concern": "concern.housing", "weight": 0.5 } ],
       "secondary_keys": ["secondary-rebuild-standard", "secondary-rebuild-wait"],
       "secondary_backing": { "secondary-rebuild-standard": "hazard_protection", "secondary-rebuild-wait": "measured:jobs_knowledge_pct" },
       "side_effects": [
@@ -97,6 +99,7 @@
       ],
       "implementation_months": 2,
       "signature": { "redistribution": 0.8, "tax_tolerance": 0.2, "social_liberalism": 0.2, "localism": 0.1, "tradition": -0.1, "reform_appetite": 0.3 },
+      "addresses": [ { "concern": "concern.housing", "weight": 1.0 }, { "concern": "concern.cost_of_living", "weight": 0.5 } ],
       "secondary_keys": ["secondary-rent-relief", "secondary-rent-supply"],
       "secondary_backing": { "secondary-rent-relief": "transfer", "secondary-rent-supply": "rent_cap" },
       "side_effects": [

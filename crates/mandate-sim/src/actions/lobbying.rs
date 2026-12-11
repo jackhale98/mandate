@@ -330,7 +330,7 @@ fn ward_support(
     }
     Some(crate::policy::public_support(
         t.template(),
-        &state.population,
+        &crate::policy::need_in(state, content, t.template(), Some(inst), inst.at()),
         &hoods,
     ))
 }
@@ -553,7 +553,7 @@ pub fn pitch(
                 &content.politics.party_line,
                 c,
                 &state.world,
-                &state.population,
+                &crate::policy::need_in(state, content, t.template(), Some(inst), inst.at()),
                 &state.politics,
                 state.meta.seed,
                 t.template(),
@@ -871,7 +871,7 @@ pub fn yes_chance(
         &content.politics.party_line,
         c,
         &state.world,
-        &state.population,
+        &crate::policy::need_in(state, content, &t, Some(inst), inst.at()),
         &state.politics,
         state.meta.seed,
         &t,

@@ -396,7 +396,9 @@ impl Ctx<'_> {
                 if let Some(t) = self.content.policies.get(template) {
                     args.insert("policy_key".into(), t.name_key.clone());
                     let hoods: Vec<usize> = st.world.hoods_of(*town).collect();
-                    let v = crate::policy::public_support(t, &st.population, &hoods);
+                    let at = crate::world::Jurisdiction::town(*town);
+                    let need = crate::policy::need_in(st, self.content, t, None, at);
+                    let v = crate::policy::public_support(t, &need, &hoods);
                     let band = if v > 0.15 {
                         "talk-support-for"
                     } else if v < -0.15 {

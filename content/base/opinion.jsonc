@@ -38,6 +38,24 @@
       "record": 1.0,
       "scandal": 0.3,
     },
+    // Need-aware reactions (M6_ENGINE_CONTRACTS §2.22, DEC-092 addendum): a
+    // group's reaction to a policy = alignment × (base + weight × need) −
+    // waste, where need (0..1) is its neighbourhood's level of the worries
+    // the policy `addresses` (hazard protection also counts the
+    // neighbourhood's risk: its town's hazard index × its exposure ×
+    // `hazard`). Waste ("why spend on this?") = waste.weight × the group's
+    // aversion to tax (the negative side of waste.attitude) × the yearly
+    // cost per resident ÷ waste.per_head ÷ (1 + need), fading out as need
+    // reaches waste.below. `low` and `high` are the words "Why?" uses.
+    // Placeholders until the M6 tuning pass (TUNING_QUEUE).
+    "need": {
+      "base": 0.4,
+      "weight": 1.8,
+      "hazard": 1.5,
+      "waste": { "attitude": "tax_tolerance", "weight": 0.25, "per_head": 150.0, "below": 0.3 },
+      "low": 0.15,
+      "high": 0.5,
+    },
 
     // Neighbourhood concerns: each district feels its town's indicators
     // through its own residents, homes and surroundings (concerns.jsonc reads

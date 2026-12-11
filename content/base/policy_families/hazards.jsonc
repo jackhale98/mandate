@@ -37,6 +37,7 @@
         "mechanisms": [ { "type": "hazard_protection", "hazard": "@hazard", "param": "height", "per_unit": 0.25 } ],
         "implementation_months": 18,
         "signature": { "environment": 0.2, "law_and_order": 0.2, "localism": 0.2, "tax_tolerance": 0.1 },
+        "addresses": [ { "concern": "concern.recovery", "weight": 1.0 } ],
         "secondary_keys": ["secondary-wall-river-view"],
         "side_effects": [ { "type": "disruption", "per_unit": 0.04, "param": "height" } ],
         "works": { "kind": "flood_wall", "at": "hood", "contractor_risk": 0.02 },
@@ -122,6 +123,7 @@
         "mechanisms": [ { "type": "housing_supply", "param": "homes" } ],
         "implementation_months": 9,
         "signature": { "redistribution": 0.3, "tax_tolerance": 0.3, "environment": 0.2, "law_and_order": 0.2, "localism": 0.3 },
+        "addresses": [ { "concern": "concern.recovery", "weight": 1.0 }, { "concern": "concern.housing", "weight": 0.5 } ],
         "secondary_keys": ["secondary-rebuild-wait"],
         "side_effects": [
           { "type": "disruption", "per_unit": 0.0003, "param": "homes" },
@@ -198,6 +200,7 @@
         "mechanisms": [ { "type": "sector_subsidy", "sector": "@sector", "param": "aid", "elasticity": 1.2 } ],
         "implementation_months": 6,
         "signature": { "localism": 0.3, "tradition": 0.3, "environment": 0.1, "redistribution": 0.1 },
+        "addresses": [ { "concern": "concern.jobs", "weight": 0.5 }, { "concern": "concern.recovery", "weight": 0.5 } ],
         "secondary_keys": ["secondary-farm-water-town"],
         "side_effects": [ { "type": "grievance", "class": "middle", "per_unit": 0.004, "param": "aid" } ],
       },

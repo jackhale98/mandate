@@ -147,7 +147,9 @@ impl<'a> View<'a> {
             return 0.0;
         };
         let hoods = crate::policy::ward_hoods(self.r.world, pl.district());
-        crate::policy::public_support(&t, self.r.population(), &hoods)
+        let need =
+            crate::policy::need_of(&self.r, self.r.population(), &t, Some(inst), inst.at());
+        crate::policy::public_support(&t, &need, &hoods)
     }
 
     /// The player can still declare a vote on the bill.

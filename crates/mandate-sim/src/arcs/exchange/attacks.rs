@@ -246,6 +246,7 @@ pub fn against_lean(
     let inst = v.r.policy().instances.get(policy as usize)?;
     let t = v.content().policies.get(&inst.template)?;
     let pop = v.r.population();
+    let need = crate::policy::need_of(&v.r, pop, t, Some(inst), inst.at());
     let mut best: Option<(usize, f64)> = None;
     for (gi, g) in groups.iter().enumerate() {
         if !g.group.crowd() {
@@ -258,7 +259,7 @@ pub fn against_lean(
         if hoods.is_empty() {
             continue;
         }
-        let against = -f64::from(vote) * crate::policy::public_support(t, pop, &hoods);
+        let against = -f64::from(vote) * crate::policy::public_support(t, &need, &hoods);
         if against > 0.0 && best.is_none_or(|b| against > b.1) {
             best = Some((gi, against));
         }

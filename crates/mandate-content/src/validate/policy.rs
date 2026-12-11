@@ -20,6 +20,18 @@ pub(super) fn validate_policies(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 ));
             }
         }
+        // The worries it answers (§2.22): known concerns, positive weights,
+        // and at least one for a live policy outside administration.
+        crate::validate::policy::addresses(b, &p.id, &p.addresses, issues);
+        if p.addresses.is_empty()
+            && !p.retired
+            && p.category != crate::types::BudgetCategory::Administration
+        {
+            issues.push(Issue::error(
+                &p.id,
+                "a policy outside administration names the worries it answers (`addresses`)",
+            ));
+        }
         let has = |id: &str| p.params.iter().any(|x| x.id == id);
         for prm in &p.params {
             if !(prm.min <= prm.default && prm.default <= prm.max && prm.step > 0.0) {
@@ -186,4 +198,27 @@ pub fn check_situation(
         crate::condition::Site::new(owner, crate::condition::ConditionUse::PolicyUnlock, &[])
             .tier(tier);
     crate::condition::check_all(b, &site, &u.any, issues);
+}
+
+/// `addresses` name known concerns with positive, finite weights (§2.22).
+pub(crate) fn addresses(
+    b: &ContentBundle,
+    owner: &str,
+    list: &[crate::types::AddressDef],
+    issues: &mut Vec<Issue>,
+) {
+    for a in list {
+        if b.concern_index(&a.concern).is_none() {
+            issues.push(Issue::error(
+                owner,
+                &format!("addresses unknown concern `{}`", a.concern),
+            ));
+        }
+        if !(a.weight.is_finite() && a.weight > 0.0) {
+            issues.push(Issue::error(
+                owner,
+                &format!("address weight for `{}` must be positive", a.concern),
+            ));
+        }
+    }
 }

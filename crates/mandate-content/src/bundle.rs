@@ -1104,6 +1104,10 @@ fn assemble(
             m.fill_sector(&sector_of);
         }
     }
+    // The worries each policy answers, as concern-registry indices (§2.22).
+    for p in policies.values_mut() {
+        p.address_weights = crate::address_weights(&p.addresses, &concerns);
+    }
     // Likewise concern weights.
     for c in concerns.iter_mut() {
         c.attitude_weights = attitudes

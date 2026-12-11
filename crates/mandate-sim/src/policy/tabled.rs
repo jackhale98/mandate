@@ -128,7 +128,8 @@ fn table(
         if want <= 0.0 {
             continue;
         }
-        let seat = super::public_support(t, r.population(), &hoods) < -0.02;
+        let need = super::need_of(r, r.population(), t, None, at);
+        let seat = super::public_support(t, &need, &hoods) < -0.02;
         let line = crate::politics::party_line::member_stance(
             &content.politics.party_line,
             pol,

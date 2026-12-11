@@ -117,7 +117,7 @@ fn legislature_leans(
         &content.politics.party_line,
         c,
         &state.world,
-        &state.population,
+        &crate::policy::need_in(state, content, t, Some(inst), inst.at()),
         &state.politics,
         state.meta.seed,
         t,
@@ -366,7 +366,11 @@ fn inputs_memo(
                 let public = *memo
                     .support
                     .entry((key, t.id.clone()))
-                    .or_insert_with(|| crate::policy::public_support(t, &state.population, &hoods));
+                    .or_insert_with(|| {
+                        let at = crate::world::Jurisdiction::town(MunicipalityId(m));
+                        let need = crate::policy::need_in(state, content, t, None, at);
+                        crate::policy::public_support(t, &need, &hoods)
+                    });
                 let prag = me.pragmatism as f64;
                 let agenda = *memo
                     .agenda
@@ -497,7 +501,8 @@ fn family_idea(
             continue;
         };
         let own = alignment(&t.signature_weights, &me.attitudes);
-        let public = crate::policy::public_support(&t, &state.population, hoods);
+        let need = crate::policy::need_in(state, content, &t, None, at);
+        let public = crate::policy::public_support(&t, &need, hoods);
         let agenda = agenda_bonus_in(state, content, m, hoods, &t);
         let prag = me.pragmatism as f64;
         let score = (1.0 - prag) * own + prag * public;

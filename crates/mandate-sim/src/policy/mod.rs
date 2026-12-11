@@ -8,7 +8,7 @@ use crate::politics::{PoliticianId, PoliticsState, alignment, mean_attitudes};
 use crate::population::PopulationState;
 use crate::scheduler::{Outs, Reads};
 use crate::spine::{Cause, Causes, Link, Process};
-use crate::world::{ConstituencyId, World};
+use crate::world::{ConstituencyId, Jurisdiction, World};
 use mandate_content::{
     BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, DecisionRule, HazardKey,
     LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, StageDef, TierKey,
@@ -25,6 +25,7 @@ pub mod district;
 pub mod drafting;
 pub mod families;
 pub mod impact;
+pub mod need;
 pub mod resolve;
 pub mod tabled;
 pub mod works;
@@ -849,14 +850,18 @@ pub fn probe(t: &PolicyTemplate, m: u32, params: &BTreeMap<String, f64>) -> Poli
 // --- Support and voting --------------------------------------------------------------------
 
 /// Anticipated support (−1..1) among the voters of some neighbourhoods
-/// (DEC-025 anticipated channel: value alignment, turnout-weighted).
-pub fn public_support(t: &PolicyTemplate, pop: &PopulationState, hoods: &[usize]) -> f64 {
+/// (DEC-025 anticipated channel: value alignment scaled by need and less
+/// the waste seen, §2.22 [`need`]; turnout-weighted).
+pub fn public_support(t: &PolicyTemplate, need: &need::Need<'_>, hoods: &[usize]) -> f64 {
+    let pop = need.pop();
     let mut acc = 0.0;
     let mut w = 0.0;
     for &h in hoods {
-        for c in &pop.hoods[h].cohorts {
+        let Some(hp) = pop.hoods.get(h) else { continue };
+        for c in &hp.cohorts {
             let weight = c.count as f64 * c.turnout as f64;
-            acc += alignment(&t.signature_weights, &c.attitudes) * weight;
+            let a = alignment(&t.signature_weights, &c.attitudes);
+            acc += need.react(a, h, &c.attitudes) * weight;
             w += weight;
         }
     }
@@ -864,18 +869,60 @@ pub fn public_support(t: &PolicyTemplate, pop: &PopulationState, hoods: &[usize]
 }
 
 /// Support broken down by class (low, middle, high) for "Why?" views.
-pub fn support_by_class(t: &PolicyTemplate, pop: &PopulationState, hoods: &[usize]) -> [f64; 3] {
+pub fn support_by_class(t: &PolicyTemplate, need: &need::Need<'_>, hoods: &[usize]) -> [f64; 3] {
+    let pop = need.pop();
     let mut acc = [0.0; 3];
     let mut w = [0.0; 3];
     for &h in hoods {
-        for (k, c) in pop.hoods[h].cohorts.iter().enumerate() {
+        let Some(hp) = pop.hoods.get(h) else { continue };
+        for (k, c) in hp.cohorts.iter().enumerate() {
             let class = crate::population::class_of(k);
             let weight = c.count as f64 * c.turnout as f64;
-            acc[class] += alignment(&t.signature_weights, &c.attitudes) * weight;
+            let a = alignment(&t.signature_weights, &c.attitudes);
+            acc[class] += need.react(a, h, &c.attitudes) * weight;
             w[class] += weight;
         }
     }
     std::array::from_fn(|i| if w[i] > 0.0 { acc[i] / w[i] } else { 0.0 })
+}
+
+/// The need of a bill or law (or a template at its defaults) in
+/// jurisdiction `at`, from the state ([`need::Need::of`]).
+pub fn need_in<'a>(
+    state: &'a crate::state::State,
+    content: &'a ContentBundle,
+    t: &PolicyTemplate,
+    p: Option<&PolicyInstance>,
+    at: Jurisdiction,
+) -> need::Need<'a> {
+    need::Need::of(
+        content,
+        &state.world,
+        &state.environment.exposure,
+        &state.population,
+        t,
+        p,
+        at,
+    )
+}
+
+/// [`need_in`] from a system's reads, with its population.
+pub fn need_of<'a>(
+    r: &Reads<'a>,
+    pop: &'a PopulationState,
+    t: &PolicyTemplate,
+    p: Option<&PolicyInstance>,
+    at: Jurisdiction,
+) -> need::Need<'a> {
+    need::Need::of(
+        r.content,
+        r.world,
+        &r.environment().exposure,
+        pop,
+        t,
+        p,
+        at,
+    )
 }
 
 /// Net inclination of a politician toward a policy (positive = yes).
@@ -1081,7 +1128,7 @@ pub fn member_leans(
     k: &LegislatureParams,
     pl: &PartyLineParams,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1092,7 +1139,7 @@ pub fn member_leans(
     gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, f64)> {
     member_parts(
-        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker, gains,
+        k, pl, r_world, need, pol, seed, t, inst, members, signer, broker, gains,
     )
     .into_iter()
     .map(|(id, x)| (id, x.lean))
@@ -1105,7 +1152,7 @@ pub fn member_parts(
     k: &LegislatureParams,
     pl: &PartyLineParams,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1120,7 +1167,7 @@ pub fn member_parts(
         .and_then(|m| pol.get(m))
         .map(|m| {
             alignment(&t.signature_weights, &m.attitudes) * k.executive_own
-                + public_support(t, pop, &all) * k.executive_public
+                + public_support(t, need, &all) * k.executive_public
         })
         .unwrap_or(0.0);
     let sponsor_is_player = inst
@@ -1142,9 +1189,9 @@ pub fn member_parts(
                         .get(ward.index())
                         .map(|c| c.neighborhoods.iter().map(|h| h.index()).collect())
                         .unwrap_or_default();
-                    public_support(t, pop, &hoods)
+                    public_support(t, need, &hoods)
                 }
-                None => public_support(t, pop, &all),
+                None => public_support(t, need, &all),
             };
             let lean = if inst.sponsor == Some(p.id) {
                 LeanParts {
@@ -1200,7 +1247,7 @@ pub fn legislature_leans(
     pl: &PartyLineParams,
     c: &ConstitutionDef,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1208,7 +1255,7 @@ pub fn legislature_leans(
     broker: Option<crate::characters::town::BrokerPull>,
     gains: Option<&district::Gains>,
 ) -> Vec<(PoliticianId, f64)> {
-    legislature_parts(k, pl, c, r_world, pop, pol, seed, t, inst, broker, gains)
+    legislature_parts(k, pl, c, r_world, need, pol, seed, t, inst, broker, gains)
         .into_iter()
         .map(|(id, x)| (id, x.lean))
         .collect()
@@ -1221,7 +1268,7 @@ pub fn legislature_parts(
     pl: &PartyLineParams,
     c: &ConstitutionDef,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1233,7 +1280,7 @@ pub fn legislature_parts(
     let members = crate::politics::legislature_of(pol, c, at);
     let signer = crate::politics::executive_of(pol, c, at);
     member_parts(
-        k, pl, r_world, pop, pol, seed, t, inst, members, signer, broker, gains,
+        k, pl, r_world, need, pol, seed, t, inst, members, signer, broker, gains,
     )
 }
 
@@ -1243,7 +1290,7 @@ pub fn signer_lean(
     k: &LegislatureParams,
     pl: &PartyLineParams,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1268,7 +1315,7 @@ pub fn signer_lean(
         &VoteInputs {
             template: t,
             instance: inst,
-            ward_support: public_support(t, pop, &all),
+            ward_support: public_support(t, need, &all),
             signer_lean: 0.0,
             sway: pol.sway(m.id, inst.id.0) as f64,
             sponsor_is_player,
@@ -1299,7 +1346,7 @@ pub fn executive_lean(
     pl: &PartyLineParams,
     c: &ConstitutionDef,
     r_world: &World,
-    pop: &PopulationState,
+    need: &need::Need<'_>,
     pol: &PoliticsState,
     seed: u64,
     t: &PolicyTemplate,
@@ -1307,7 +1354,7 @@ pub fn executive_lean(
     gains: Option<&district::Gains>,
 ) -> f64 {
     let signer = crate::politics::executive_of(pol, c, inst.at());
-    signer_lean(k, pl, r_world, pop, pol, seed, t, inst, signer, gains)
+    signer_lean(k, pl, r_world, need, pol, seed, t, inst, signer, gains)
 }
 
 /// The leans of a body's members on a bill as a vote of its procedure
@@ -1343,11 +1390,12 @@ pub fn body_parts(
         });
     let broker = crate::characters::town::broker_pull(r.content, pol, r.world, pop, &t, inst);
     let gains = district::gains(r, policy, inst);
+    let need = need_of(r, pop, &t, Some(inst), at);
     member_parts(
         &r.content.legislature,
         &r.content.politics.party_line,
         r.world,
-        pop,
+        &need,
         pol,
         r.meta.seed,
         &t,
@@ -1504,11 +1552,12 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 override_rule,
             } => {
                 let holder = crate::politics::holder_of(pol, office, at);
+                let need = need_of(r, pop, &t, Some(&inst), at);
                 let lean = signer_lean(
                     k,
                     pl,
                     r.world,
-                    pop,
+                    &need,
                     pol,
                     seed,
                     &t,

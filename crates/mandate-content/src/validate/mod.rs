@@ -11,7 +11,7 @@ mod constitution;
 mod economy;
 mod fluent;
 mod places;
-mod policy;
+pub(crate) mod policy;
 mod scenarios;
 mod tuning;
 
