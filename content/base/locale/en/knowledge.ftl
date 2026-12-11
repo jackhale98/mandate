@@ -29,6 +29,18 @@ support-band-popular = Popular
 support-band-divisive = Divisive
 support-band-unpopular = Unpopular
 
+# The need part of a policy's support (M6_ENGINE_CONTRACTS §2.22): how much
+# the place needs what it answers. $concern is the worry's talk phrase.
+need-low = Few here worry about { $concern }; few see the point.
+need-low-waste = Few here worry about { $concern }; those who mind the tax call it a waste.
+need-some = Some here worry about { $concern }.
+need-pressing = Many here worry about { $concern }; they see the point.
+need-hazard-low = There is little risk here of what it guards against; few see the point.
+need-hazard-low-waste = There is little risk here of what it guards against; those who mind the tax call it a waste.
+need-hazard-some = There is some risk here of what it guards against.
+need-hazard-pressing = The risk here is real; people see the point.
+ui-need-figure = Need { $level } of 100: values count ×{ $factor }.
+
 # What the rival is planning ($rival: their name).
 rival-plan-something = { $rival } is planning something.
 rival-plan-seat = { $rival } means to run for { $seat }.
