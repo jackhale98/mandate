@@ -34,6 +34,7 @@ use crate::{DateView, TextView};
 use mandate_content::condition::NpcDeedKind;
 use mandate_content::{DecisionRule, StageDef};
 use mandate_core::StableSort;
+use mandate_core::math::PortableFloat;
 use mandate_core::time::Cadence;
 use mandate_sim::Engine;
 use mandate_sim::events::{EventId, EventKind};

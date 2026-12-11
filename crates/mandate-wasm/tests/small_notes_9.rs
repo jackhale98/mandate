@@ -14,6 +14,7 @@
 
 use mandate_content::act::SkipTargetKind;
 use mandate_content::condition::NpcDeedKind;
+use mandate_core::math::PortableFloat;
 use mandate_protocol::*;
 use mandate_sim::actions::PlayerCommand;
 use mandate_sim::player::knowledge::{Level, Source, Subject};
@@ -354,7 +355,7 @@ fn the_town_s_stories_are_the_heaviest_about_others_at_home() {
                 .filter(|s| s.date > night.start.date && s.date <= night.end.date)
                 .filter(|s| s.town == home && s.subject != Some(me))
                 .collect();
-            expect.sort_by(|a, b| b.score.total_cmp(&a.score));
+            expect.sort_by(|a, b| b.score.pcmp(&a.score));
             let want: Vec<String> = expect
                 .iter()
                 .filter_map(|s| crate_article_key(&e, s))
