@@ -106,7 +106,9 @@ pub struct RefutedView {
     pub on: DateView,
     /// Fluent key `refuted-<what>`: `refuted-broker-lobby`,
     /// `refuted-broker-favour`, `refuted-broker-oppose`,
-    /// `refuted-broker-expose`, `refuted-filed`, else `refuted-other`.
+    /// `refuted-broker-expose`, `refuted-filed`, `refuted-gossip` (word got
+    /// back and they denied it), `refuted-lobby-broker` (naming them to a
+    /// member moved nobody), else `refuted-other`.
     pub key: String,
 }
 
@@ -253,7 +255,8 @@ fn source_view(gate: &Gate<'_>, s: &Subject, cs: &ClaimSource) -> ClaimSourceVie
 fn refuted_view(r: &Refuted) -> RefutedView {
     let key = match &r.source {
         Source::Action { action, .. } => match action.as_str() {
-            "broker.lobby" | "broker.favour" | "broker.oppose" | "broker.expose" | "filed" => {
+            "broker.lobby" | "broker.favour" | "broker.oppose" | "broker.expose" | "filed"
+            | "gossip" | "lobby.broker" => {
                 format!("refuted-{}", action.replace(['.', '_'], "-"))
             }
             _ => "refuted-other".into(),

@@ -20,6 +20,7 @@ use std::collections::BTreeMap;
 mod act;
 pub mod broker;
 mod checks;
+pub mod gossip;
 mod ground;
 mod legislation;
 pub mod lobbying;

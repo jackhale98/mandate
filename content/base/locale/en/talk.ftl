@@ -351,16 +351,24 @@ talk-mind-worry-heard = "Honestly? It's { $concern_talk }, same as most people a
 talk-mind-worry = "It's { $concern_talk }. I think about it more than I'd like, and so does everyone I know in { $hood }."
 talk-mind-worry-detailed = "I'll tell you what keeps me awake: { $concern_talk }. In { $hood } I can count the households it's hit on both hands and start again."
 talk-mind-gossip-heard = "I could tell you a thing or two about { $person }. Not today, though."
-talk-mind-gossip = "Since you ask: { $person }. I've known them a while. I'd get to know them before you need them."
-talk-mind-gossip-crooked = "Keep this to yourself: I don't trust { $person }. Nothing I could prove. I've just learned to count my change."
-talk-mind-gossip-ambitious = "It's { $person } I keep thinking about. They want something bigger than what they've got, and they're not patient about it."
-talk-mind-gossip-grudge = "A word about { $person }: they're still angry about something, and they don't let go. I'd find out what before you need them."
+talk-mind-gossip = "Since you ask: { $person }. I've known them a while. { $gossip } I'd get to know them before you need them."
+talk-mind-gossip-crooked = "Keep this to yourself: I don't trust { $person }. { $gossip } Nothing I could prove. I've just learned to count my change."
+talk-mind-gossip-ambitious = "It's { $person } I keep thinking about. They want something bigger than what they've got, and they're not patient about it. { $gossip }"
+talk-mind-gossip-grudge = "A word about { $person }: they're still angry about something, and they don't let go. { $gossip } I'd find out what before you need them."
 talk-mind-gossip-former = { $former_years ->
-    [0] "Did you know { $person } was { $former_post } once? Not for long. They still talk as if they were."
-    [one] "Did you know { $person } was { $former_post } once? For a year. They still talk as if they were."
-   *[other] "Did you know { $person } was { $former_post } once? For { $former_years } years. They still talk as if they were."
+    [0] "Did you know { $person } was { $former_post } once? Not for long. They still talk as if they were. { $gossip }"
+    [one] "Did you know { $person } was { $former_post } once? For a year. They still talk as if they were. { $gossip }"
+   *[other] "Did you know { $person } was { $former_post } once? For { $former_years } years. They still talk as if they were. { $gossip }"
 }
-talk-mind-gossip-warm = "I've been meaning to say: { $person } is one of the good ones. If you need a kindness done quietly, start there."
+talk-mind-gossip-warm = "I've been meaning to say: { $person } is one of the good ones. { $gossip } If you need a kindness done quietly, start there."
+# What a gossip line claims (FALLIBLE_ANSWERS §2), said in the line as
+# `$gossip`: the person it is about was just named; `$gossip_other` is whom
+# they are close to or owe. `nothing`: the speaker has nothing of the kind
+# to say of them (no claim).
+talk-gossip-close-to = They're thick with { $gossip_other }, if you ask me.
+talk-gossip-owes = They owe { $gossip_other } a favor, and everyone knows it.
+talk-gossip-hides = They've got something they'd rather nobody found out.
+talk-gossip-nothing = That's all I'd say for certain.
 
 ## Who really runs things.
 
@@ -804,6 +812,8 @@ lobby-reply-word-won = "You did keep your word. I'll give you this one."
 lobby-reply-word-lost = "You kept your word, I grant you. It doesn't buy my vote."
 lobby-reply-broker-won = "Does { $broker } now. That changes things."
 lobby-reply-broker-lost = "{ $broker } doesn't vote in this chamber. I do."
+# The broker named holds none of the town's power (FALLIBLE_ANSWERS §5).
+lobby-reply-broker-wrong = "{ $broker }? They don't run anything I answer to. You've been listening to the wrong people."
 lobby-reply-rally-won = "I can make a few calls. Leave it with me."
 lobby-reply-rally-lost = "I'm not spending my friends on this one."
 lobby-reply-after-hours-won = "All right. Not here, though. Tonight, then."
@@ -814,12 +824,19 @@ lobby-cost-legal = legal risk +{ $legal }
 lobby-cost-owe = you will owe { $name } a favor
 lobby-cost-call-in = spends the favor { $name } owes you
 lobby-cost-fail = if it fails, { $name } thinks less of you
+# How sure the player is that the person they name runs things.
+lobby-cost-belief = { $confidence ->
+    [seen] you have seen that { $broker } runs things
+    [people_agree] people agree { $broker } runs things
+   *[one_says] only one person says { $broker } runs things
+}
 # $from and $to: their chance of a yes before and after, whole percent;
 # $now (from `now_key`): where that leaves them.
 outcome-lobby-won = { $name } moved your way on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
 outcome-lobby-lost = { $name } was not persuaded on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
 outcome-lobby-called-in = { $name } paid back the favor on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }.
 outcome-lobby-owe = { $name } will move on { $bill }: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favor.
+outcome-lobby-broker-wrong = { $name } did not move on { $bill }: { $broker } has no pull with them. Whoever runs things, it isn't { $broker }.
 outcome-lobby-rallied = { $name } moved your way on { $bill } and will work on { $members } others: { $from }% to { $to }% likely to vote yes, { $now }. You owe them a favor.
 lobby-now-yes = a yes now
 lobby-now-lean_yes = leaning yes
@@ -1010,3 +1027,28 @@ talk-favour-did-vote-mine = { $vote ->
         [no] "You voted against my bill, and now you want a favor?"
        *[other] "You sat out the vote on my bill. Now you want a favor?"
     }
+
+## Passing on gossip (FALLIBLE_ANSWERS §5): what the player heard of someone,
+## repeated to someone else.
+ui-dlg-gossip = Pass on what you heard…
+ui-dlg-gossip-hint = What you pass on can get back to the person it's about.
+gossip-choice = { $about } { $fact }
+gossip-fact-close-to = is close to { $other }
+gossip-fact-owes = owes { $other } a favor
+gossip-fact-hides = has something to hide
+gossip-say = "Between you and me, I hear { $about } { $fact }."
+gossip-reply = "Is that so."
+gossip-reply-taken = "Is that so. I'll remember that."
+gossip-reply-known = "I'd heard the same."
+gossip-reply-doubted = "That's not what I know of { $about }. I'd want to hear it from someone else."
+gossip-cost-belief = { $confidence ->
+    [seen] you have seen it
+    [people_agree] people agree
+   *[one_says] only one person says so
+}
+gossip-cost-heard = { $pct }% chance { $about } hears it came from you
+outcome-gossip-taken = { $name } believed you and will pass it on.
+outcome-gossip-known = { $name } had heard it already.
+outcome-gossip-doubted = { $name } did not believe it.
+outcome-gossip-heard = Word got back to { $about }. They know it came from you, and from { $source } before you.
+outcome-gossip-wrong = Word got back to { $about }, who says it isn't true. They won't forget it came from you, or from { $source }.

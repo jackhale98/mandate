@@ -43,6 +43,7 @@ fn memory_kind(key: &str) -> Option<MemoryKind> {
         StoodAgainstMe,
         IgnoredMe,
         BlamedMe,
+        GossipedAboutMe,
     ]
     .into_iter()
     .find(|k| k.key() == key)

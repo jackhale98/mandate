@@ -363,6 +363,36 @@ describe("dialogue mode", () => {
     expect(screen.getByTestId("talk-layer").textContent).not.toMatch(/\b(talk|ui|press|why|verb)-[a-z-]+\b/);
   });
 
+  it("gossip to pass on (FALLIBLE_ANSWERS §5) waits behind one choice, each piece with how sure you are and the chance it gets back", () => {
+    const piece = {
+      id: "choice.gossip.12",
+      name_key: "gossip-choice",
+      mechanic: "choice",
+      about_required: false,
+      about: [],
+      odds: null,
+      available: true,
+      unavailable_key: null,
+      asked_this_week: false,
+      name_args: { speaker: "Dana Price", about: "Ada Hale", fact_key: "gossip-fact-owes", other: "Rob Vance" },
+      say_key: "gossip-say",
+      costs: [
+        { key: "gossip-cost-belief", args: { confidence: "one_says" } },
+        { key: "gossip-cost-heard", args: { about: "Ada Hale", pct: "25" } },
+      ],
+    };
+    useGame.setState({ talk: view({ topics: [...view().topics, piece] }) });
+    render(<TalkSheet />);
+    expect(screen.queryByTestId("talk-topic-choice.gossip.12")).toBeNull();
+    fireEvent.click(choice("talk-gossip-open"));
+    const list = screen.getByTestId("talk-gossip");
+    const row = within(list).getByTestId("talk-gossip-piece");
+    expect(row.querySelector(".dlg-choice-label")?.textContent).toBe("Ada Hale owes Rob Vance a favor");
+    expect(within(row).getByTestId("talk-costs").textContent).toBe("only one person says so · 25% chance Ada Hale hears it came from you");
+    expect(within(row).queryByTestId("talk-odds")).toBeNull();
+    expect(screen.getByTestId("talk-layer").textContent).not.toMatch(/\b(talk|ui|gossip)-[a-z-]+\b|\{\s*\$/);
+  });
+
   it("the typewriter reveals a page; a tap shows it all, the next tap turns it", () => {
     reduceMotion(false);
     vi.useFakeTimers();

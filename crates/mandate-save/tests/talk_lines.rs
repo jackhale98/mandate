@@ -443,6 +443,8 @@ fn every_picked_line_renders() {
                                     .map(|p| {
                                         let mut a = base.clone();
                                         a.extend(p.args.clone());
+                                        // What it claims, in its words.
+                                        let _ = talk::claim_of(&ctx, p.line, &mut a);
                                         (p.line.key.clone(), a)
                                     })
                                     .collect();
@@ -761,6 +763,7 @@ fn openers_follow_the_chosen_voice() {
                 .map(|p| {
                     let mut a = base.clone();
                     a.extend(p.args.clone());
+                    let _ = talk::claim_of(&ctx, p.line, &mut a);
                     (p.line.key.clone(), a)
                 })
                 .collect();

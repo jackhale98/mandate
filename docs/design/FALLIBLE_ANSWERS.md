@@ -67,6 +67,14 @@ Every action that uses a belief acts on what the player believes, shows the conf
 
 The outcome tells the player the claim was wrong. The ledger marks that claim **refuted** with the date and the action. It does not reveal the true answer; the player now knows who it is not. This keeps DEC-091's principle: knowledge changes decisions, and not looking is still a workable path (a player who never asks simply does not have the broker options; they still have lobbying member by member).
 
+**The broker argument in lobbying (built 2026-12-11).** A member's pitch offers "the broker wants it" when the player believes someone runs things (the subject known, a person believed) and that person's public stake leans the bill's way. Offer, odds and the confidence word all read the belief; a right and a wrong belief look the same. When it is wrong the first row holds: the time is spent, nobody moves, the member says they cannot help, and the claim is refuted (`refuted-lobby-broker`).
+
+**Repeating gossip (built 2026-12-11).** The smallest design that reads on a phone: in a conversation, one row, "Pass on what you heard…", opens at most `gossip_offers` pieces the player believes, newest first. Each piece names the person and the fact ("Ada Hale owes Rob Vance a favor") and shows how sure the player is and the chance the person hears it came from the player; never the truth. A piece is offered only where the listener would know of the person, is not its subject or named in it, did not tell it to the player, and has not had it from them before.
+
+- The listener holds it as a claim with the player as source, by §3–§4's rules: a listener who already says it, or who moves in the circle of whoever told the player, had heard it; one who believes otherwise and stands close to the person (`gossip_doubt`) doubts it; anyone else takes it up and says it when asked. Hearing it back from them is not a second independent source.
+- One keyed draw (`gossip_heard_base`, plus `gossip_heard_tie` when the listener has dealings with the person) says whether the person hears of it. If they do, they resent the player and whoever told the player (a `gossiped_about_me` memory). If the gossip was wrong they deny it: the outcome says so and the claim is refuted (`refuted-gossip`), the truth still hidden.
+- True gossip the listener takes up or knew is good information: they warm to the player a little (`gossip_true_opinion`).
+
 ## 6. What changes in DEC-091's ledger
 
 **Today.** `KnowledgeLedger.entries: BTreeMap<Subject, Entry>`. An `Entry` has a `level`, the first time each level was reached with its `Source`, an optional dated `Reading`, and the level the notebook has shown. `Subject::Broker { town }` holds no person. Every view reads who the broker is from live state (`Knowing::broker()`), so the ledger cannot hold a wrong belief at all.

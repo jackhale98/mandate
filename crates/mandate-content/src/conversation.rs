@@ -532,6 +532,20 @@ pub struct FallibleParams {
     pub gossip_wrong_opinion: f64,
     pub gossip_listener_opinion: f64,
     pub gossip_source_opinion: f64,
+    /// The chance the person gossiped about hears who said it: `heard_base`,
+    /// plus `heard_tie` when the listener has a relationship with them
+    /// (either way), at most 1. Shown before it is passed on; one keyed draw.
+    pub gossip_heard_base: f64,
+    pub gossip_heard_tie: f64,
+    /// A listener who believes otherwise and stands at least this close to
+    /// the person (closeness, 0..1, as for a speaker's own belief) doubts it.
+    pub gossip_doubt: f64,
+    /// Gossip that is true, taken up or already known: the listener's
+    /// opinion of the player (good information).
+    pub gossip_true_opinion: f64,
+    /// At most this many pieces of gossip are offered in one conversation
+    /// (the newest heard first).
+    pub gossip_offers: u32,
 }
 
 impl Default for FallibleParams {
@@ -551,6 +565,11 @@ impl Default for FallibleParams {
             gossip_wrong_opinion: 0.0,
             gossip_listener_opinion: 0.0,
             gossip_source_opinion: 0.0,
+            gossip_heard_base: 0.0,
+            gossip_heard_tie: 0.0,
+            gossip_doubt: 1.0,
+            gossip_true_opinion: 0.0,
+            gossip_offers: 0,
         }
     }
 }
@@ -1725,6 +1744,14 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             provided.extend(condition_args(c));
         }
         provided.extend(role_fact_args(b, &l.when));
+        // A line that claims gossip about a person says the fact
+        // (`gossip_key`, a line of its own with `$gossip_other`).
+        if l.claim
+            .as_ref()
+            .is_some_and(|c| matches!(c.subject, SubjectRef::Person { .. }))
+        {
+            provided.insert("gossip_key".into());
+        }
         for a in withheld_args(l) {
             provided.remove(&a);
         }

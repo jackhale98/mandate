@@ -83,6 +83,10 @@
     "seed": 62,
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
+  "gossip_to_pass_on": {
+    "seed": 2,
+    "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)"
+  },
   "grants_law_mark_at_home_early": {
     "seed": 75,
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"

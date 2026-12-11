@@ -108,7 +108,12 @@
     // or an organisation they lead, `works_with` for working at a holder's
     // place, `tie` for any relationship with a holder. Below `resent_below`
     // they resent someone. The `wrong_*` and `gossip_*` numbers are what
-    // acting on a belief costs beyond the action's own price.
+    // acting on a belief costs beyond the action's own price. Passing on
+    // gossip: the person it is about hears who said it with chance
+    // `gossip_heard_base` (+ `gossip_heard_tie` when the listener has dealings
+    // with them); a listener at least `gossip_doubt` close to them who
+    // believes otherwise doubts it; true gossip believed or known warms the
+    // listener by `gossip_true_opinion`; at most `gossip_offers` a conversation.
     "fallible": {
       "base": 0.35, "slope": 0.6, "min": 0.15, "max": 0.95,
       "level": 0.5, "post": 0.2, "works_with": 0.25, "tie": 0.2,
@@ -116,6 +121,8 @@
       "wrong_oppose_opinion": -4.0,
       "gossip_opinion": -6.0, "gossip_wrong_opinion": -12.0,
       "gossip_listener_opinion": -5.0, "gossip_source_opinion": -10.0,
+      "gossip_heard_base": 0.25, "gossip_heard_tie": 0.35,
+      "gossip_doubt": 0.5, "gossip_true_opinion": 3.0, "gossip_offers": 3,
     },
   },
 }

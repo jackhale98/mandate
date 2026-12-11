@@ -114,11 +114,19 @@ function Conversation() {
 // under it (`bill`), with each one's chance and cost shown before it is made.
 // An interview on a bill (DEC-114, B5): the press's choices on bills wait
 // behind "Talk about a bill…" (`group`), the general one stays in the list.
-type Step = { kind: "topics" } | { kind: "subjects"; topic: string; more: boolean } | { kind: "bill"; bill: number } | { kind: "group" };
+// Gossip the player could pass on (FALLIBLE_ANSWERS §5) waits behind "Pass on
+// what you heard…" (`gossip`), each piece with how sure the player is and the
+// chance it gets back.
+type Step = { kind: "topics" } | { kind: "subjects"; topic: string; more: boolean } | { kind: "bill"; bill: number } | { kind: "group" } | { kind: "gossip" };
 
 /** A choice listed behind "Talk about a bill…": the press on a bill (presentation only). */
 export function onBillChoice(t: TopicView): boolean {
   return t.mechanic === "choice" && t.id.startsWith("choice.press.") && t.name_args?.bill_key !== undefined;
+}
+
+/** A choice listed behind "Pass on what you heard…": a piece of gossip (presentation only). */
+export function gossipChoice(t: TopicView): boolean {
+  return t.mechanic === "choice" && t.id.startsWith("choice.gossip.");
 }
 
 /** A choice's costs as one line (the engine's keys), or null. */
@@ -268,8 +276,8 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
       setStep({ kind: "topics" });
       return;
     }
-    if (step.kind === "group") {
-      focus("group");
+    if (step.kind === "group" || step.kind === "gossip") {
+      focus(step.kind);
       setStep({ kind: "topics" });
       return;
     }
@@ -532,7 +540,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
         },
       });
     }),
-    ...v.topics.filter((t) => t.bill === undefined && !onBillChoice(t)).map((t) => {
+    ...v.topics.filter((t) => t.bill === undefined && !onBillChoice(t) && !gossipChoice(t)).map((t) => {
       const r = topicRow(t);
       const why = r.why && !shared.has(r.why) ? r.why : null;
       return choice(`topic-${t.id}`, {
@@ -562,7 +570,58 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
           }),
         ]
       : []),
+    ...(v.topics.some(gossipChoice)
+      ? [
+          choice("gossip", {
+            label: tr.t("ui-dlg-gossip"),
+            disabled: !v.topics.some((t) => gossipChoice(t) && t.available),
+            opens: true,
+            testId: "talk-gossip-open",
+            onChoose: () => {
+              setStep({ kind: "gossip" });
+              focus("first");
+            },
+          }),
+        ]
+      : []),
   ];
+
+  /** Gossip the player could pass on (FALLIBLE_ANSWERS §5): each with how sure they are and the chance it gets back, before it is said. */
+  const gossipStep = () => (
+    <>
+      <div className="dlg-step-head">
+        <button type="button" className="dlg-back" onClick={back} data-testid="talk-back">
+          <span aria-hidden="true">‹ </span>
+          {tr.t("ui-dlg-back")}
+        </button>
+        <h3 className="dlg-step-title" id="dlg-step-title">
+          {tr.t("ui-dlg-gossip")}
+        </h3>
+      </div>
+      <p className="dlg-hint">{tr.t("ui-dlg-gossip-hint")}</p>
+      <ul className="dlg-choices" aria-labelledby="dlg-step-title" data-testid="talk-gossip">
+        {page &&
+          more &&
+          choice("continue", {
+            label: tr.t("ui-dlg-continue", { n: shown.page + 1, total: pages.length }),
+            kind: "continue",
+            testId: "talk-continue",
+            onChoose: advance,
+          })}
+        {v.topics.filter(gossipChoice).map((t) =>
+          choice(`topic-${t.id}`, {
+            label: topicLabel(tr, t),
+            disabled: !t.available,
+            why: t.available || shared.has(t.unavailable_key ?? "") ? null : t.unavailable_key,
+            describedBy: !t.available ? statusId : undefined,
+            costs: costLine(tr, t),
+            testId: "talk-gossip-piece",
+            onChoose: () => ask(t, null),
+          }),
+        )}
+      </ul>
+    </>
+  );
 
   /** The press on a bill (DEC-114, B5): each with its chance and what it costs, before it is chosen. */
   const groupStep = () => {
@@ -838,6 +897,8 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
               billStep(onBill)
             ) : step.kind === "group" && !farOff && v.topics.some(onBillChoice) ? (
               groupStep()
+            ) : step.kind === "gossip" && !farOff && v.topics.some(gossipChoice) ? (
+              gossipStep()
             ) : step.kind === "subjects" && !farOff && topic ? (
               subjects()
             ) : (

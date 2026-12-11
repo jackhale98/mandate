@@ -277,7 +277,11 @@ fn state_shape_matches_format_version() {
     // the skip snapshot's approval, record and worry. All optional;
     // migration `night_recap` (nothing to carry). The fingerprint did not
     // move.
-    const EXPECTED: (u16, &str) = (63, "d857c4ae4fbd416a");
+    // v63 -> v64: passing on
+    // gossip (FALLIBLE_ANSWERS §5): `MemoryKind::GossipedAboutMe` and
+    // `CharactersState::passed` (absent while empty). Migration
+    // `gossip_passed` (nothing to carry).
+    const EXPECTED: (u16, &str) = (65, "d857c4ae4fbd416a");
     let c = content();
     let mut e = generate(
         &WorldConfig {

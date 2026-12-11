@@ -91,6 +91,11 @@ pub const ALL: &[Requirement] = &[
         holds: notebook_talk_reply_has_an_outcome,
     },
     Requirement {
+        name: "gossip_to_pass_on",
+        needs: GOSSIP_NEEDS,
+        holds: gossip_to_pass_on,
+    },
+    Requirement {
         name: "plant_closure_crisis_starts_clean",
         needs: "a town with an industry and no closure crisis at the start, one after a shock and none three years on",
         holds: plant_closure_crisis_starts_clean,
@@ -1541,6 +1546,35 @@ fn notebook_talk_reply_has_an_outcome(seed: u64) -> bool {
         return false;
     };
     say(&mut e, figure, "topic.who_runs").is_some_and(|x| !x.parts.is_empty())
+}
+
+const GOSSIP_NEEDS: &str = "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)";
+
+/// [`GOSSIP_NEEDS`]: the key figures as the Notebook lists them at the
+/// start (People, "In office", by character id), and the index of the one
+/// first offered gossip.
+pub fn gossip_to_pass_on_at(seed: u64) -> Option<(Engine, Vec<CharacterId>, usize)> {
+    let mut e = small(seed);
+    let figures: Vec<CharacterId> = mandate_protocol::people_view(&e)?
+        .rows
+        .iter()
+        .filter(|r| r.group == mandate_protocol::PersonGroup::Office)
+        .map(|r| CharacterId(r.id))
+        .collect();
+    for i in 0..figures.len().min(4).saturating_sub(1) {
+        // Asked twice: a worry or an ask of theirs comes first.
+        say(&mut e, figures[i], "topic.open")?;
+        say(&mut e, figures[i], "topic.open")?;
+        let next = figures[i + 1];
+        if !mandate_sim::actions::gossip::pieces(e.state(), e.content(), next).is_empty() {
+            return Some((e, figures, i + 1));
+        }
+    }
+    None
+}
+
+fn gossip_to_pass_on(seed: u64) -> bool {
+    gossip_to_pass_on_at(seed).is_some()
 }
 
 fn set_traits(e: &mut Engine, who: CharacterId, traits: &[&str], boldness: f32, warmth: f32) {
