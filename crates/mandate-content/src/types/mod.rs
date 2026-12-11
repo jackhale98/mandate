@@ -168,6 +168,15 @@ pub enum ContentFile {
     SiftPatterns {
         items: Vec<crate::sift::SiftPatternDef>,
     },
+    /// The fact-kinds registry (DEC-098 §4, E9): every kind of fact done
+    /// out of sight that can become a scandal or a secret.
+    FactKinds {
+        items: Vec<crate::secrets::FactKindDef>,
+    },
+    /// Secrets (E9): the rules and the kinds.
+    Secrets {
+        value: Box<crate::secrets::SecretsDef>,
+    },
     /// Upkeep made visible (DEC-114): the rules and the fault kinds.
     Faults {
         value: Box<crate::faults::UpkeepDef>,

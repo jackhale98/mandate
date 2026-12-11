@@ -59,7 +59,13 @@
       "sides": { "ally": "steward", "opponent": "owner" },
       "heat": { "start": 0.15, "floor": { "indicator": "job_loss", "scale": 4.0 } },
       // The draft: the seat the player arrives in, and its line (A8).
-      "frame": { "picture": { "role": "site", "caption_key": "pitch-plant-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-plant", "standfirst_key": "pitch-plant-standfirst" },
+      // The frame's secret (E9): what head office plans, which whoever runs
+      // the works knows and the steward half knows. The player arrives
+      // having heard of it, so a works only on short time (the hidden
+      // `short_time` stage) can be drafted, its front page the secret's.
+      "frame": { "picture": { "role": "site", "caption_key": "pitch-plant-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-plant", "standfirst_key": "pitch-plant-standfirst",
+                 "secret": { "kind": "secret.planned_closure", "cast": { "subject": "owner", "steward": "steward" },
+                             "pitch_key": "pitch-plant-secret", "standfirst_key": "pitch-plant-secret-standfirst" } },
       "answers": ["policy.closure_response", "family.closure_response", "family.plant_rescue", "policy.hardship_fund", "policy.small_business_grants"],
       "stages": [
         // Signs: the hours are cut, and nobody has said why. Asking now is

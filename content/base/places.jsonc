@@ -51,7 +51,8 @@
       // The clerk's office, the mayor's office, the statistics desk, and the
       // services desk where casework is sorted out (DEC-097 §2).
       "id": "place.town_hall", "key": "town_hall", "name_key": "place-town_hall",
-      "actions": ["draft", "file", "withdraw", "casework"],
+      // The records room, where a secret can be dug into (E9).
+      "actions": ["draft", "file", "withdraw", "casework", "investigate"],
       "services": ["town_data_detailed", "budget_papers"],
       "layout": { "slot": "square", "footprint": [[7, 4], [9, 5]], "place": ["on_square"], "signature": "clock_tower", "with": ["flag"], "landmark": true, "art": { "kit": "kit.town_hall", "family": "civic" } },
       "interior": "interior.town_hall",
@@ -67,7 +68,8 @@
     {
       // Small towns without a paper: the press room at the town hall.
       "id": "place.news_office", "key": "news_office", "name_key": "place-news_office",
-      "actions": ["press", "advertise", "leak_file"],
+      // The files (dig into a secret) and a reporter to tip off (E9).
+      "actions": ["press", "advertise", "leak_file", "investigate", "tip_press"],
       "services": ["newspaper"],
       "fallback": "town_hall",
       "layout": { "slot": "commercial", "footprint": [[4, 3], [4, 4]], "place": ["near_square", "central"], "landmark": false, "art": { "kit": "kit.office", "family": "commercial" } },
@@ -101,7 +103,8 @@
     },
     {
       "id": "place.union_hall", "key": "union_hall", "name_key": "place-union_hall",
-      "actions": ["lobby", "trade_favor"],
+      // The old union archive: a works' plans are dug into here (E9).
+      "actions": ["lobby", "trade_favor", "investigate"],
       "services": ["overheard"],
       "layout": { "slot": "community", "footprint": [[4, 3], [5, 4]], "place": ["near_place:factory", "near_place:mine", "central"], "landmark": false, "art": { "kit": "kit.hall", "family": "civic" } },
       "interior": "interior.union_hall",

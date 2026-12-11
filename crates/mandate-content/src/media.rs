@@ -683,7 +683,9 @@ fn check_spec(owner: &str, s: &HiddenSpec, issues: &mut Vec<Issue>) {
     }
 }
 
-/// The hidden-fact kinds content names (each needs `fact-<kind>` in English).
+/// The hidden-fact kinds content leaves (each a registered fact kind,
+/// `fact_kinds.jsonc`, with its name in English): the shady and NPC acts,
+/// dilemma options and the secret kinds.
 pub fn hidden_kinds(b: &ContentBundle) -> Vec<String> {
     let m = &b.media;
     let mut v: Vec<String> = m
@@ -703,6 +705,12 @@ pub fn hidden_kinds(b: &ContentBundle) -> Vec<String> {
                     v.push(kind.clone());
                 }
             }
+        }
+    }
+    for k in &b.secrets.kinds {
+        v.push(k.fact.clone());
+        if let crate::secrets::SecretSeed::Adopt { facts } = &k.seed {
+            v.extend(facts.iter().cloned());
         }
     }
     v.stable_sort();
@@ -818,7 +826,7 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         keys.push((o.id.clone(), o.name_key.clone()));
     }
     for k in hidden_kinds(b) {
-        keys.push(("media".into(), format!("fact-{}", k.replace('_', "-"))));
+        keys.push(("media".into(), b.fact_key(&k)));
     }
     for (owner, key) in keys {
         if !en.contains(key.as_str()) {

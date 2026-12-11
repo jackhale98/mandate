@@ -1,0 +1,35 @@
+// The fact-kinds registry (DEC-098 §4; ENGAGEMENT §5.5, E9): every kind of
+// thing done out of sight that can become a scandal or a secret. Whatever
+// leaves a hidden fact names one of these by `id` (the shady and NPC acts
+// in media.jsonc, a dilemma's or an arc's `hidden` effect, a secret kind in
+// secrets.jsonc); validation refuses a kind not listed here. `name_key` is
+// how the fact is worded (a noun phrase: headlines and memories quote it).
+// `severity` is the kind's gravity when it is a misdeed: ethics, misconduct
+// or crime. A kind without one is a private matter: no legal path, though
+// it can still be news. Mods add misdeeds as data.
+{
+  "kind": "fact_kinds",
+  "items": [
+    // The player's shady acts and NPCs' own (media.jsonc).
+    { "id": "bribe", "name_key": "fact-bribe", "severity": "crime" },
+    { "id": "campaign_funds", "name_key": "fact-campaign-funds", "severity": "misconduct" },
+    { "id": "leaked_file", "name_key": "fact-leaked-file", "severity": "misconduct" },
+    { "id": "donor_deal", "name_key": "fact-donor-deal", "severity": "misconduct" },
+    { "id": "theft", "name_key": "fact-theft", "severity": "crime" },
+    { "id": "back_room_deal", "name_key": "fact-back-room-deal", "severity": "ethics" },
+    { "id": "late_night_money", "name_key": "fact-late-night-money", "severity": "ethics" },
+    // Decisions' options and arcs.
+    { "id": "buried_report", "name_key": "fact-buried-report", "severity": "misconduct" },
+    { "id": "donation", "name_key": "fact-donation", "severity": "ethics" },
+    { "id": "smear", "name_key": "fact-smear", "severity": "misconduct" },
+    { "id": "consultancy_fee", "name_key": "fact-consultancy-fee", "severity": "crime" },
+    { "id": "covered_up", "name_key": "fact-covered-up", "severity": "misconduct" },
+    { "id": "steered_contract", "name_key": "fact-steered-contract", "severity": "misconduct" },
+    { "id": "paid_crowd", "name_key": "fact-paid-crowd", "severity": "ethics" },
+    { "id": "job_for_vote", "name_key": "fact-job-for-vote", "severity": "misconduct" },
+    { "id": "paid_trip", "name_key": "fact-paid-trip", "severity": "ethics" },
+    // Private matters (secrets.jsonc): no severity.
+    { "id": "debts", "name_key": "fact-debts" },
+    { "id": "planned_closure", "name_key": "fact-planned-closure" },
+  ],
+}

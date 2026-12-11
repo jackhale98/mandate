@@ -145,6 +145,12 @@ pub struct ContentBundle {
     /// Upkeep and its fault kinds (DEC-114); empty without a `faults` file.
     #[serde(default)]
     pub upkeep: crate::faults::UpkeepDef,
+    /// The fact-kinds registry (DEC-098 §4, E9), in load order.
+    #[serde(default)]
+    pub fact_kinds: Vec<crate::secrets::FactKindDef>,
+    /// Secrets (E9): the rules and the kinds; none without a `secrets` file.
+    #[serde(default)]
+    pub secrets: crate::secrets::SecretsDef,
     /// Conversation topics (DEC-093), in load order.
     #[serde(default)]
     pub talk_topics: Vec<crate::conversation::TopicDef>,
@@ -512,6 +518,8 @@ fn assemble(
     let mut calendar: Vec<crate::calendar::CalendarEventDef> = Vec::new();
     let mut sift_patterns: Vec<crate::sift::SiftPatternDef> = Vec::new();
     let mut upkeep: Option<(crate::faults::UpkeepDef, String)> = None;
+    let mut fact_kinds: Vec<crate::secrets::FactKindDef> = Vec::new();
+    let mut secrets: Option<(crate::secrets::SecretsDef, String)> = None;
     let mut talk_topics: Vec<crate::conversation::TopicDef> = Vec::new();
     let mut talk_lines: Vec<crate::conversation::TalkLineDef> = Vec::new();
     let mut talk_voices: Vec<crate::conversation::VoiceDef> = Vec::new();
@@ -881,6 +889,10 @@ fn assemble(
             ContentFile::Faults { value } => {
                 once(&mut upkeep, *value, "faults", &src.path, &mut issues)
             }
+            ContentFile::FactKinds { items } => fact_kinds.extend(items),
+            ContentFile::Secrets { value } => {
+                once(&mut secrets, *value, "secrets", &src.path, &mut issues)
+            }
             ContentFile::Calendar { items } => {
                 for x in items {
                     if claim(&x.id, &mut issues) {
@@ -1218,6 +1230,8 @@ fn assemble(
         calendar,
         sift_patterns,
         upkeep: upkeep.map(|(v, _)| v).unwrap_or_default(),
+        fact_kinds,
+        secrets: secrets.map(|(v, _)| v).unwrap_or_default(),
         talk_topics,
         talk_lines,
         talk_voices,

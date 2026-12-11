@@ -235,6 +235,26 @@ pub struct FrameDef {
     /// among the three or to be chosen outright.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub challenger: bool,
+    /// A hidden fact to uncover (E9; DEC-101 §2): a secret about the run's
+    /// cast, seeded on arrival if it is not there already, which the
+    /// player has heard of (`heard`, with its leads). A run that opens in a
+    /// hidden stage is drafted on it, and the front page runs its line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub secret: Option<FrameSecret>,
+}
+
+/// A frame's secret: a secret kind (`secrets.jsonc`), who in the run's
+/// cast plays each of its roles (`subject` at least: secret role → arc
+/// role, people), and the front page while the run is in a hidden stage
+/// (`pitch-*`, with the line's arguments).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FrameSecret {
+    pub kind: String,
+    pub cast: BTreeMap<String, String>,
+    pub pitch_key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub standfirst_key: Option<String>,
 }
 
 /// The arguments a challenger's front page has beside its run's
@@ -2533,6 +2553,33 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             }
             if let Some(p) = &f.post {
                 ck.role("frame", &p.seat_for, RoleKind::Area, issues);
+            }
+            if let Some(x) = &f.secret {
+                match b.secrets.kind(&x.kind) {
+                    None => err(issues, format!("frame secret: no secret kind `{}`", x.kind)),
+                    Some(k) => {
+                        for role in x.cast.keys() {
+                            if !k.seed.roles().contains(&role.as_str()) {
+                                err(
+                                    issues,
+                                    format!("frame secret: `{}` casts no `{role}`", x.kind),
+                                );
+                            }
+                        }
+                    }
+                }
+                if !x.cast.contains_key("subject") {
+                    err(issues, "frame secret: cast its `subject`".into());
+                }
+                for role in x.cast.values() {
+                    ck.role("frame secret", role, RoleKind::Person, issues);
+                }
+                for k in std::iter::once(&x.pitch_key).chain(x.standfirst_key.as_ref()) {
+                    if !k.starts_with("pitch-") {
+                        err(issues, "a frame secret's lines are `pitch-*` keys".into());
+                    }
+                    ck.key(k, extra, issues);
+                }
             }
             // A challenger stands for the seat the start rule picks, in a
             // campaign: the run is a standing arc of the campaign's.

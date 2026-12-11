@@ -133,6 +133,7 @@ pub fn validate_bundle(b: &ContentBundle) -> Vec<Issue> {
     crate::calendar::validate(b, &mut issues);
     crate::power_shapes::validate(b, &mut issues);
     crate::sift::validate(b, &mut issues);
+    crate::secrets::validate(b, &mut issues);
     crate::faults::validate(b, &mut issues);
     validate_communities(b, &mut issues);
     validate_scenarios(b, &mut issues);

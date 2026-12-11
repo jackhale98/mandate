@@ -21,6 +21,7 @@ pub mod overrides;
 pub mod policy_family;
 pub mod power_shapes;
 pub mod routines;
+pub mod secrets;
 pub mod sift;
 pub mod town_map_layers;
 pub mod types;
