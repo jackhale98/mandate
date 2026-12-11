@@ -78,6 +78,22 @@ pub(super) fn validate_param_bounds(b: &ContentBundle, issues: &mut Vec<Issue>) 
             "npc.bill_sunset_years must be [min, max] with min >= 1",
         ));
     }
+    let need = &b.opinion.need;
+    if need.low > need.high {
+        issues.push(Issue::error(
+            "opinion",
+            "opinion.need.low must not exceed opinion.need.high",
+        ));
+    }
+    if need.waste.weight > 0.0 && b.attitude_index(&need.waste.attitude).is_none() {
+        issues.push(Issue::error(
+            "opinion",
+            &format!(
+                "opinion.need.waste.attitude `{}` is not an attitude",
+                need.waste.attitude
+            ),
+        ));
+    }
     if b.actions.town_hall.risk_min > b.actions.town_hall.risk_max
         || b.actions.press.gaffe_min > b.actions.press.gaffe_max
         || b.legislature.lobby.odds_min > b.legislature.lobby.odds_max
@@ -238,6 +254,37 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
     }
     r("opinion.trust.record", tr.record, 0.0, 10.0);
     r("opinion.trust.scandal", tr.scandal, 0.0, 10.0);
+    // F7 (§2.22): the need term, waste and diminishing returns.
+    let n = &o.need;
+    r("opinion.need.base", n.base, 0.0, 2.0);
+    r("opinion.need.weight", n.weight, 0.0, 10.0);
+    r("opinion.need.hazard", n.hazard, 0.0, 10.0);
+    r("opinion.need.low", n.low, 0.0, 1.0);
+    r("opinion.need.high", n.high, 0.0, 1.0);
+    r("opinion.need.waste.weight", n.waste.weight, 0.0, 2.0);
+    r(
+        "opinion.need.waste.per_head",
+        n.waste.per_head,
+        1.0,
+        100_000.0,
+    );
+    r("opinion.need.waste.below", n.waste.below, 0.0, 1.0);
+    r("opinion.need.waste.shown", n.waste.shown, 0.0, 1.0);
+    let rt = &b.economy.returns;
+    r("economy.returns.service_cap", rt.service_cap, 0.0, 1.0);
+    r(
+        "economy.returns.subsidy_full_unemployment",
+        rt.subsidy_full_unemployment,
+        0.0,
+        0.5,
+    );
+    r("economy.returns.subsidy_room", rt.subsidy_room, 0.0, 1.0);
+    r(
+        "economy.returns.oversupply_damping",
+        rt.oversupply_damping,
+        0.0,
+        20.0,
+    );
     let e = &o.experience;
     r(
         "opinion.experience.unemployment",

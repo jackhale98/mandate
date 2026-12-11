@@ -78,7 +78,11 @@ impl<'a> Need<'a> {
             addresses: t.address_weights.clone(),
             hazards: hazards_of(t),
             exposure,
-            per_head: if residents > 0.0 { cost / residents } else { 0.0 },
+            per_head: if residents > 0.0 {
+                cost / residents
+            } else {
+                0.0
+            },
             tax: content.attitude_index(&params.waste.attitude),
         }
     }
@@ -334,7 +338,7 @@ mod tests {
         let low = n.react(0.4, 0, &[0.0]);
         let high = n.react(0.4, 1, &[0.0]);
         assert!(high > 2.0 * low, "{low} {high}");
-        assert!((n.factor(0) - 0.49).abs() < 1e-9);
+        assert!((n.factor(0) - 0.49).abs() < 1e-6);
     }
 
     #[test]

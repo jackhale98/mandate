@@ -1134,7 +1134,8 @@ fn run(cli: Cli) -> Result<(), String> {
             };
             let (v, failing) = responsiveness::run(&content, &cfg)?;
             if text {
-                print!("{}", responsiveness::text(&v));
+                let mut s = std::io::stdout().lock();
+                let _ = write!(s, "{}", responsiveness::text(&v));
             } else {
                 out(v);
             }

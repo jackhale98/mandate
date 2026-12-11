@@ -77,7 +77,7 @@ pub enum ContentFile {
     /// Parties, elections, polls, campaigns, and NPC AI (DEC-027 to DEC-030, DEC-071).
     Politics { value: Box<PoliticsParams> },
     /// Opinion dynamics: how conditions and laws move approval (DEC-025, DEC-078).
-    Opinion { value: OpinionParams },
+    Opinion { value: Box<OpinionParams> },
     /// Player action effects and risks (DEC-073, DEC-078).
     Actions { value: Box<ActionParams> },
     /// How a legislature's members lean, how the signing office signs, and

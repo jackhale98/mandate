@@ -413,7 +413,11 @@ pub fn need_view(
         "need-{}{}{}",
         if s.hazard { "hazard-" } else { "" },
         s.band,
-        if waste && s.band == "low" { "-waste" } else { "" }
+        if waste && s.band == "low" {
+            "-waste"
+        } else {
+            ""
+        }
     );
     let detailed = level >= Level::Detailed;
     Some(crate::office::SupportNeedView {

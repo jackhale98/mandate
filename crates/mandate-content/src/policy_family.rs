@@ -977,8 +977,7 @@ fn family(
         }
     }
     let every_version = !f.base.addresses.is_empty()
-        || f
-            .axes
+        || f.axes
             .iter()
             .any(|a| !a.options.is_empty() && a.options.iter().all(|o| !o.addresses.is_empty()));
     if !every_version && f.category != crate::types::BudgetCategory::Administration {

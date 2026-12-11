@@ -1762,7 +1762,8 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 let f = need.factor(h.index());
                 // Alignment is twice the signature's dot product per unit
                 // of its norm: waste is stated in alignment's units.
-                let waste = op.policy_reaction * p.awareness as f64 * need.waste_unit(h.index()) / 2.0;
+                let waste =
+                    op.policy_reaction * p.awareness as f64 * need.waste_unit(h.index()) / 2.0;
                 for k in 0..na.min(sig.len()) {
                     if gov {
                         gov_vec[hi][k] += w * f * sig[k];

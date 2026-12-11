@@ -147,8 +147,7 @@ impl<'a> View<'a> {
             return 0.0;
         };
         let hoods = crate::policy::ward_hoods(self.r.world, pl.district());
-        let need =
-            crate::policy::need_of(&self.r, self.r.population(), &t, Some(inst), inst.at());
+        let need = crate::policy::need_of(self.r, self.r.population(), &t, Some(inst), inst.at());
         crate::policy::public_support(&t, &need, &hoods)
     }
 

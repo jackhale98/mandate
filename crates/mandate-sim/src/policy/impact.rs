@@ -174,7 +174,9 @@ pub fn book(
             // Saturating (§2.22): what it adds on its own.
             ledger.insert(
                 "service_gain_pct".into(),
-                b.returns.service(linear(*per_unit, level(params, param), k)) * 100.0,
+                b.returns
+                    .service(linear(*per_unit, level(params, param), k))
+                    * 100.0,
             );
         }
         MechanismDef::Zoning { param, per_unit } => {

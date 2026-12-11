@@ -28,6 +28,7 @@
       },
       "expiry": { "grace_months": 6, "cooldown_months": 12 },
       "base": {
+        "addresses": [ { "concern": "concern.recovery" } ],
         "params": [ { "id": "height", "name_key": "param-test-wall-height", "min": 1, "max": 3, "default": 2, "step": 1, "unit_key": "unit-test-level" } ],
         "cost": { "per_capita_per_unit": 110, "param": "height" },
         "mechanisms": [ { "type": "hazard_protection", "hazard": "@hazard", "param": "height", "per_unit": 0.25 } ],
@@ -96,6 +97,7 @@
         "grace_months": 3, "max_months": 24, "cooldown_months": 24,
       },
       "base": {
+        "addresses": [ { "concern": "concern.jobs" } ],
         "params": [ { "id": "aid", "name_key": "param-test-wage-aid", "min": 2, "max": 12, "default": 5, "step": 1, "unit_key": "unit-test-percent" } ],
         "cost": { "per_capita_per_unit": 8, "param": "aid" },
         "mechanisms": [ { "type": "sector_subsidy", "sector": "@sector", "param": "aid", "elasticity": 1.4 } ],
@@ -159,6 +161,7 @@
       ],
       "trigger": { "any": [ { "type": "months_in_play", "min": 0 } ], "reason_key": "reason-test-market" },
       "base": {
+        "addresses": [ { "concern": "concern.cost_of_living" } ],
         "params": [ { "id": "stalls", "name_key": "param-test-stalls", "min": 0, "max": 120, "default": 30, "step": 10, "unit_key": "unit-test-stalls" } ],
         "cost": { "per_unit": 150, "param": "stalls" },
         "mechanisms": [ { "type": "sector_capacity", "sector": "sector.retail", "param": "stalls", "per_unit": 1.5 } ],

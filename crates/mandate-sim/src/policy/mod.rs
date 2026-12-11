@@ -918,15 +918,7 @@ pub fn need_of<'a>(
     p: Option<&PolicyInstance>,
     at: Jurisdiction,
 ) -> need::Need<'a> {
-    need::Need::of(
-        r.content,
-        r.world,
-        &r.environment().exposure,
-        pop,
-        t,
-        p,
-        at,
-    )
+    need::Need::of(r.content, r.world, &r.environment().exposure, pop, t, p, at)
 }
 
 /// Net inclination of a politician toward a policy (positive = yes).

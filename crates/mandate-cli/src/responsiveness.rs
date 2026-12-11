@@ -109,7 +109,12 @@ struct Reading {
     blind: f64,
 }
 
-fn reading(content: &ContentBundle, st: &mandate_sim::State, t: &PolicyTemplate, town: u32) -> Reading {
+fn reading(
+    content: &ContentBundle,
+    st: &mandate_sim::State,
+    t: &PolicyTemplate,
+    town: u32,
+) -> Reading {
     let at = Jurisdiction::town(MunicipalityId(town));
     let hoods: Vec<usize> = st.world.hoods_of(MunicipalityId(town)).collect();
     let need = mandate_sim::policy::need_in(st, content, t, None, at);
@@ -130,7 +135,11 @@ fn world(content: &Arc<ContentBundle>, cfg: &Config, seed: u64) -> Result<Vec<Va
     let towns: Vec<u32> = {
         let st = g.e.state();
         (0..st.world.municipalities.len() as u32)
-            .filter(|m| st.population.municipality_total(&st.world, MunicipalityId(*m)) > 0)
+            .filter(|m| {
+                st.population
+                    .municipality_total(&st.world, MunicipalityId(*m))
+                    > 0
+            })
             .collect()
     };
     if towns.len() < 2 {
@@ -248,9 +257,18 @@ pub fn run(content: &Arc<ContentBundle>, cfg: &Config) -> Result<(Value, Vec<Str
                 .collect()
         };
         let side = |s: &str, k: &str| -> f64 {
-            mean(&mine.iter().map(|r| r[s][k].as_f64().unwrap_or(0.0)).collect::<Vec<_>>())
+            mean(
+                &mine
+                    .iter()
+                    .map(|r| r[s][k].as_f64().unwrap_or(0.0))
+                    .collect::<Vec<_>>(),
+            )
         };
-        let (sp, ap, rl) = (diff("support_part"), diff("approval_pts"), diff("relief_pts"));
+        let (sp, ap, rl) = (
+            diff("support_part"),
+            diff("approval_pts"),
+            diff("relief_pts"),
+        );
         // The support part is reported, not gated: its sign follows the
         // town's values (need amplifies a reaction either way), so "higher
         // where needed" holds only for a policy the town likes.
@@ -316,7 +334,15 @@ pub fn text(v: &Value) -> String {
     let mut s = format!(
         "policy responsiveness: {} worlds from seed {}, {} months\n\
          {:<28} {:>3} {:>6} | {:>17} | {:>17} | {:>17} | verdict\n",
-        v["seeds"], v["first_seed"], v["months"], "policy", "n", "need", "support hi/lo", "approval hi/lo", "relief hi/lo"
+        v["seeds"],
+        v["first_seed"],
+        v["months"],
+        "policy",
+        "n",
+        "need",
+        "support hi/lo",
+        "approval hi/lo",
+        "relief hi/lo"
     );
     for p in v["policies"].as_array().into_iter().flatten() {
         let f = |side: &str, k: &str| p[side][k].as_f64().unwrap_or(0.0);
@@ -369,7 +395,10 @@ mod tests {
         let rows = a["rows"].as_array().expect("rows");
         assert_eq!(rows.len(), 1);
         let r = &rows[0];
-        assert!(r["high"]["need"].as_f64() >= r["low"]["need"].as_f64(), "{r}");
+        assert!(
+            r["high"]["need"].as_f64() >= r["low"]["need"].as_f64(),
+            "{r}"
+        );
         assert!(!text(&a).is_empty());
     }
 }

@@ -363,14 +363,11 @@ fn inputs_memo(
                     continue;
                 }
                 let own = alignment(&t.signature_weights, &me.attitudes);
-                let public = *memo
-                    .support
-                    .entry((key, t.id.clone()))
-                    .or_insert_with(|| {
-                        let at = crate::world::Jurisdiction::town(MunicipalityId(m));
-                        let need = crate::policy::need_in(state, content, t, None, at);
-                        crate::policy::public_support(t, &need, &hoods)
-                    });
+                let public = *memo.support.entry((key, t.id.clone())).or_insert_with(|| {
+                    let at = crate::world::Jurisdiction::town(MunicipalityId(m));
+                    let need = crate::policy::need_in(state, content, t, None, at);
+                    crate::policy::public_support(t, &need, &hoods)
+                });
                 let prag = me.pragmatism as f64;
                 let agenda = *memo
                     .agenda

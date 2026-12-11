@@ -1,0 +1,63 @@
+# F7: need-aware reactions
+
+**Date:** 2026-12-11
+**Status:** done, with the responsiveness gate report-only (rule 11). A law now lands harder where the worries it answers are pressing and is called a waste where they are not; services, subsidies and building into empty homes give diminishing returns; the bill card, the Desk's template list and the proposal sheet say how much the place needs it. M6 checklist, "Policy and politics depth": F7 marked done.
+
+Built on 9cfcbcb. **No save change** (still v63): every new field is content, defaulted, or derived on load. Spec: `docs/design/research/M6_ENGINE_CONTRACTS.md` §2.22 and the F7 row of §4; DEC-092 (its voting half was built before).
+
+## What existed before
+
+- No `addresses` anywhere on policies (only place kinds in `places.jsonc` name the worries they answer).
+- `public_support`, law reactions in `population::opinion`, and every member's lean were pure value alignment: the same in a town that needs a law and one that does not.
+- No waste term and no diminishing returns: a service budget line added services linearly, a subsidy bought jobs whatever the unemployment, rents fell as fast into empty homes as into full ones.
+- `audit policy` has a "policy responsiveness" topic (twins, report-only); it asks whether a law moves anything, not whether it moves more where needed. No F7 gate.
+- The client already boards plots by vacancy, so empty homes show as blight in the street (dress only).
+
+## Content
+
+- **`addresses`** (`AddressDef { concern, weight = 1 }`) on policy templates, family bases and family options (an option's are added to the base's when a bill is composed, `policy::resolve`). Validation: known concerns, positive weights; a live template outside the administration budget line needs one; a family needs them on its base or on every option of one axis. Every base template but `property_tax` and `fiscal_bridge` (administration) and all 19 families have them. The normalized weights are derived on load (`address_weights`), not stored.
+- **`opinion.need`** (`base` 0.4, `weight` 1.8, `hazard` 1.5; `waste`: `attitude` tax_tolerance, `weight` 0.25, `per_head` 150, `below` 0.3, `shown` 0.05; the words' `low` 0.15, `high` 0.5). Defaults are neutral (base 1, weight 0, no waste), so a pack without the block plays as before.
+- **`economy.returns`** (`service_cap` 0.15, `subsidy_full_unemployment` 0.06, `subsidy_room` 0.15, `oversupply_damping` 3.0); neutral at 0.
+- Ranges for all of these in `validate/tuning.rs`; `--set opinion.need.*` and `--set economy.returns.*` reach them.
+
+## Engine (`mandate-sim`)
+
+- **`policy::need`** (new): `Need::of(content, world, exposure, pop, template, instance, at)` reads each neighbourhood's level of the addressed worries (residents' concern levels, weighted) or, for a hazard law, its risk (exposure × `hazard`, the larger wins). `react(alignment, hood, attitudes)` = alignment × (base + weight × level) − waste, clamped to −1..1. Waste = `waste.weight` × aversion (the negative side of tax tolerance) × the law's yearly cost per resident ÷ `per_head` ÷ (1 + need), fading to nothing as need reaches `below`. A law with no addresses is need-blind (`Need::blind`).
+- **Who reads it:** `public_support` and `support_by_class`; every member's, signer's and executive's lean (`member_leans`, `legislature_parts`, `signer_lean`, `executive_lean`), so the council weighs need through its wards' residents; law reactions in `population::opinion` (the government's and the player's credit per neighbourhood scaled by need, plus the waste term by cohort); NPC agendas, lobbying, the broker, attacks, casting and talk through `need_in` / `need_of`.
+- **Diminishing returns:** a service budget line saturates (`cap × (1 − e^(−x/cap))`) in `mods_for`, the books and the estimate; a subsidy is scaled by labour slack (unemployment ÷ `subsidy_full_unemployment`, capped at 1 + `subsidy_room`) in the economy, its industries, the books and the estimate; rents fall more slowly above target vacancy (`housing::rent_growth`, shared by the estimate's rent market); hazard protection is worth nothing to opinion where there is no exposure. The estimate and the economy use the same functions, so the bill card's numbers stay the economy's.
+
+## Views
+
+- `SupportView.need: Option<SupportNeedView>` (band, a `need-*` key taking `$concern`, the worry's talk key, hazard, waste; level and factor at `detailed` only). From `known` (it is part of the support the player knows); `None` for a need-blind law or below `known`.
+- Web: `NeedLine` under the support bars (`BillCard.tsx`), so the bill card's "Why?", the Desk's template list and the proposal sheet all show it. Keys in `locale/en/knowledge.ftl`.
+
+![The need line on a bill's support (390 px)](img/f7-need.png)
+
+## The gate: `mandate-cli responsiveness`
+
+For each live local template with addresses, in each of `--seeds` small worlds: the town that needs it most and the one that needs it least (month 1), the law enacted at its defaults in both towns of one fork against an untouched fork, `--months` 24. Approval (points) and relief (how far the addressed worries fell, points) must be higher where the need is, by a margin (0.25 each); the support part (with the need term against alignment alone) is reported. Report-only in CI (`--report-only`) until the tuning pass.
+
+16 seeds (approval and relief, high / low need):
+
+| policy | approval | relief | verdict |
+|---|---|---|---|
+| hardship_fund | 0.74 / −0.10 | 1.57 / 1.08 | pass |
+| small_business_grants | 4.41 / 0.45 | 8.08 / 0.47 | pass |
+| transit_frequency | 0.74 / 0.38 | 3.69 / 2.19 | pass |
+| affordable_housing | 2.38 / 5.77 | 0.59 / 0.46 | fails both |
+| police_staffing | 0.42 / 0.31 | 9.48 / 6.16 | fails approval |
+| parks | 1.03 / 0.75 | 0 / 0 | fails relief |
+| upzoning | 2.53 / 1.52 | 0.30 / 0.19 | fails relief |
+
+With every F7 number neutral, the high-need town gained less approval than the low-need one for 5 of 7 laws (housing 1.75 / 10.77, hardship 0.47 / 0.92); F7 turns 5 of the 7 the right way. What fails and why is in `TUNING_QUEUE.md`: credit for homes delivered is counted per home stock (small, low-need towns credit more; need-aware credit is V1's), parks answer a worry that follows pollution, and two years of homes barely move the housing worry.
+
+## Not built
+
+- Upkeep of empty public homes as a budget line, and blight in the engine (the client's boarded plots stand in).
+- A subsidy capped by the sector's own spare capacity (it is capped by the town's labour slack).
+- Need-aware credit for delivered laws: V1.
+- The gate covers standard templates; families bind to a town and share the need code, but are not enacted by the lab.
+
+## Checks
+
+RESULTS

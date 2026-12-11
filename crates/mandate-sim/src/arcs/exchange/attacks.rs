@@ -246,7 +246,7 @@ pub fn against_lean(
     let inst = v.r.policy().instances.get(policy as usize)?;
     let t = v.content().policies.get(&inst.template)?;
     let pop = v.r.population();
-    let need = crate::policy::need_of(&v.r, pop, t, Some(inst), inst.at());
+    let need = crate::policy::need_of(v.r, pop, t, Some(inst), inst.at());
     let mut best: Option<(usize, f64)> = None;
     for (gi, g) in groups.iter().enumerate() {
         if !g.group.crowd() {

@@ -602,7 +602,7 @@ fn assemble(
         }
         match file {
             ContentFile::Opinion { value } => {
-                once(&mut opinion, value, "opinion", &src.path, &mut issues)
+                once(&mut opinion, *value, "opinion", &src.path, &mut issues)
             }
             ContentFile::Actions { value } => {
                 once(&mut actions, *value, "actions", &src.path, &mut issues)

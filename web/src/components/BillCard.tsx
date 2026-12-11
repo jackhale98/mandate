@@ -46,28 +46,28 @@ export function SupportBars({ s }: { s: SupportView }) {
   ).filter((r): r is [string, number] => r[1] !== null);
   return (
     <>
-    <ul className="diverge">
-      {rows.map(([k, v]) => {
-        const pct = Math.round(v * 100);
-        return (
-          <li key={k}>
-            <span>{tr.t(k)}</span>
-            <span className="dv-track" aria-hidden="true">
-              <span
-                className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"}
-                style={
-                  pct >= 0
-                    ? { left: "50%", width: `${pct / 2}%` }
-                    : { right: "50%", width: `${-pct / 2}%` }
-                }
-              />
-            </span>
-            <span className="num">{pct > 0 ? `+${pct}` : pct}</span>
-          </li>
-        );
-      })}
-    </ul>
-    <NeedLine n={s.need} />
+      <ul className="diverge">
+        {rows.map(([k, v]) => {
+          const pct = Math.round(v * 100);
+          return (
+            <li key={k}>
+              <span>{tr.t(k)}</span>
+              <span className="dv-track" aria-hidden="true">
+                <span
+                  className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"}
+                  style={
+                    pct >= 0
+                      ? { left: "50%", width: `${pct / 2}%` }
+                      : { right: "50%", width: `${-pct / 2}%` }
+                  }
+                />
+              </span>
+              <span className="num">{pct > 0 ? `+${pct}` : pct}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <NeedLine n={s.need} />
     </>
   );
 }
