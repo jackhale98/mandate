@@ -50,13 +50,13 @@
         "framing": "straight",
         "hood": "Green Hill",
         "industry_key": "industry-metals",
-        "name": "Xan Sallow",
+        "name": "Mina Cobbley",
         "no": "2",
-        "owner": "Keir Brook",
-        "plant_key": "plant-name-place",
+        "owner": "Cass Sallowley",
+        "plant_key": "plant-name-word",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
-        "stem": "Talholm",
+        "stem": "Anchor",
         "town": "Talholm",
         "works_key": "works-smelter",
         "yes": "5"
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3598
+      "event": 3670
     }
   ]
 }

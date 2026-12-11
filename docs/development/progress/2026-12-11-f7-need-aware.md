@@ -3,7 +3,7 @@
 **Date:** 2026-12-11
 **Status:** done, with the responsiveness gate report-only (rule 11). A law now lands harder where the worries it answers are pressing and is called a waste where they are not; services, subsidies and building into empty homes give diminishing returns; the bill card, the Desk's template list and the proposal sheet say how much the place needs it. M6 checklist, "Policy and politics depth": F7 marked done.
 
-Built on 9cfcbcb. **No save change** (still v63): every new field is content, defaulted, or derived on load. Spec: `docs/design/research/M6_ENGINE_CONTRACTS.md` §2.22 and the F7 row of §4; DEC-092 (its voting half was built before).
+Built on 9cfcbcb. **No save change** (still v63): every new field is content, defaulted, or derived on load. WASM 8,617,521 bytes raw, 2,684,789 gzipped (budget 9,961,472). Spec: `docs/design/research/M6_ENGINE_CONTRACTS.md` §2.22 and the F7 row of §4; DEC-092 (its voting half was built before).
 
 ## What existed before
 
@@ -58,6 +58,16 @@ With every F7 number neutral, the high-need town gained less approval than the l
 - Need-aware credit for delivered laws: V1.
 - The gate covers standard templates; families bind to a town and share the need code, but are not enacted by the lab.
 
+## Re-recorded
+
+`scripts/repin.sh`: the spine proof's pins, the state-shape fingerprint (no version: the sample game's history moved), the town geography pin (a572d890 → c568f14b), the v18 and asks fixtures, nine test seeds. Two works seeds had no qualifying world in the refresh's 64-seed window (works are rare: a probe of seeds 300–419 found 2 flood-wall sites and 3 openings with F7, 3 and 4 with every F7 number neutral), so they were set by hand to probed worlds: `works_opened_at_home_early` 301, `works_site_at_home_early` 404. Seed 401 also qualifies for the engine, but in the browser its wall is reported on the bank and the street lays no site for it (`works-sites.spec.ts` times out at turn 7): a street-layout case for whoever owns the works kit.
+
 ## Checks
 
-RESULTS
+- `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`: clean.
+- `cargo test --workspace --no-fail-fast` (`MANDATE_WRITE_FIXTURES=1`): WORKSPACE.
+- `content validate`: ok (5 warnings, as before). `seeds check`, `determinism --seed 2026 --turns 80`, `sweep --seeds 8 --years 20`: pass.
+- `bots --seeds 16`: every enforced gate passes (best win rate 0.875; mixed 0.81 wins, share 0.691; corrupt −0.06 against the best honest; directed 0.54 against informed 0.70). Report-only as before: `ladder_learned` (+0.0096 against a 0.01 margin), `knowledge_matters` (+0.008), `skill_gap` (shares +0.018). `good_styles_vary` passes.
+- `policies --coverage --seeds 16` and `policies --check`: pass.
+- `responsiveness --seeds 16 --report-only`: the table above.
+- Web: typecheck, lint, vitest (731 passed), build; e2e `need-line`, `proposals`, `impact`, `works-news`, `works-sites`, `plant-opening` (both projects where they have two).

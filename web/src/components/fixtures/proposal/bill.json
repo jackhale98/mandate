@@ -3,13 +3,13 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1748956.8937693278,
+  "est_annual_cost": 1736418.0718702148,
   "expected_yes": 6.0,
   "family": {
     "area": [],
     "args": {
-      "business": "Wilma Hale",
-      "union": "Cosmo Stone"
+      "business": "Rolf Norther",
+      "union": "Farah Ferrantewell"
     },
     "choices": [
       {
@@ -21,23 +21,23 @@
         "option": "at_once"
       }
     ],
-    "proposal": 0,
+    "proposal": 1,
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 569,
+  "id": 645,
   "impact": {
     "at": {
-      "id": 8,
+      "id": 6,
       "kind": "municipality",
-      "name": "Mireenwick",
+      "name": "Vellenbridge",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
     "claims": [],
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.42,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -45,17 +45,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1748956.8937693278,
+        "funded": 1736418.0718702148,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1748956.8937693278,
+        "needs": 1736418.0718702148,
         "paid_by": null,
-        "room": 31793883.519423947,
+        "room": 11461603.635870244,
         "unfunded": 0.0
       },
-      "yearly": 1748956.8937693278
+      "yearly": 1736418.0718702148
     },
     "groups": [
       {
@@ -625,7 +625,7 @@
       },
       {
         "args": {
-          "n": "7"
+          "n": "8"
         },
         "key": "impact-when-full"
       }
@@ -634,8 +634,8 @@
   "ledger": [],
   "my_vote": null,
   "name_args": {
-    "business": "Wilma Hale",
-    "union": "Cosmo Stone"
+    "business": "Rolf Norther",
+    "union": "Farah Ferrantewell"
   },
   "name_key": "family-living-wage",
   "needed": 4,
@@ -669,12 +669,12 @@
     }
   ],
   "signer": {
-    "lean": "lean_sign",
+    "lean": "sign",
     "office": {
       "at": {
-        "id": 8,
+        "id": 6,
         "kind": "municipality",
-        "name": "Mireenwick",
+        "name": "Vellenbridge",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -686,24 +686,25 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Xan Sallow",
+  "sponsor_name": "Hugo Ibarrafield",
   "status": "draft",
   "support": {
-    "band": "popular",
+    "band": "divisive",
     "high": null,
     "level": "unknown",
     "low": null,
     "middle": null,
+    "need": null,
     "overall": null
   },
   "tabled_before_play": false,
   "template": "family.living_wage_deal",
   "votes": [],
-  "ward_against_pct": 35,
+  "ward_against_pct": 50,
   "ward_certainty": "rough",
-  "ward_for_pct": 65,
-  "ward_lean": "leans_for",
-  "ward_support": 0.25,
+  "ward_for_pct": 50,
+  "ward_lean": "split",
+  "ward_support": 0.0,
   "whip": [],
   "whip_exact": false
 }

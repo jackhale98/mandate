@@ -108,8 +108,9 @@
     // e^(−sum ÷ service_cap))); wage subsidies need spare labour (× the
     // town's unemployment ÷ subsidy_full_unemployment, at most 1) and room
     // (at most subsidy_room of a sector's jobs); homes beyond need lower
-    // rents less (the market's fall in rent ÷ (1 + oversupply_damping ×
-    // (vacancy − target) ÷ target) while vacancy is above target).
+    // rents less (above target vacancy, each further empty home lowers rent
+    // ÷ (1 + oversupply_damping × (vacancy − target) ÷ target) as much as
+    // the first: the fall slows but a glut still lowers rents).
     // Placeholders until the M6 tuning pass (TUNING_QUEUE).
     "returns": {
       "service_cap": 0.15,

@@ -20,7 +20,7 @@
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,
-      "risk": 0.12446050498861552,
+      "risk": 0.18268745048073362,
       "shady": null,
       "slots": 1
     }
@@ -148,7 +148,7 @@
         "last": null,
         "number": 13,
         "poster": false,
-        "vacant": false
+        "vacant": true
       },
       {
         "door": 13,
@@ -587,6 +587,14 @@
       {
         "fit": null,
         "fit_band": null,
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
+        "source": "town",
+        "top": false
+      },
+      {
+        "fit": null,
+        "fit_band": null,
         "id": "concern.recovery",
         "name_key": "concern-recovery",
         "source": "town",
@@ -595,16 +603,8 @@
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.development",
-        "name_key": "concern-development",
-        "source": "town",
-        "top": false
-      },
-      {
-        "fit": null,
-        "fit_band": null,
-        "id": "concern.housing",
-        "name_key": "concern-housing",
+        "id": "concern.upkeep",
+        "name_key": "concern-upkeep",
         "source": "town",
         "top": false
       }
@@ -617,7 +617,7 @@
       },
       "asset": "play_area",
       "cue": "swing_new",
-      "event": 3662,
+      "event": 3649,
       "fixed_on": {
         "day": 7,
         "day_number": 737487,
@@ -661,7 +661,7 @@
       },
       "asset": "drain",
       "cue": "drain_flooded",
-      "event": 3690,
+      "event": 3678,
       "here": false,
       "id": 3,
       "kind": "fault.drain",
@@ -699,7 +699,7 @@
       },
       "asset": "road",
       "cue": "pothole",
-      "event": 3691,
+      "event": 3679,
       "here": false,
       "id": 4,
       "kind": "fault.pothole",

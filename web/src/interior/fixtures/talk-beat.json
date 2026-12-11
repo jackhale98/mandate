@@ -1,5 +1,5 @@
 {
-  "person": 1729,
+  "person": 1723,
   "label": {
     "key": "talk-arc-plant-short",
     "args": {
@@ -12,7 +12,7 @@
       "hall": "Castle Green",
       "hood": "Castle Green",
       "industry_key": "industry-metals",
-      "jobs": "1317",
+      "jobs": "1289",
       "month_key": "month-3",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
@@ -31,7 +31,7 @@
       "steward": "Keir Wexler",
       "steward_role_key": "occupation-shop_steward",
       "town": "Belenwick",
-      "weeks": "31",
+      "weeks": "34",
       "works_key": "works-steelworks",
       "year": "2020"
     }

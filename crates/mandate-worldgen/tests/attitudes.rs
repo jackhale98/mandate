@@ -39,6 +39,7 @@ fn content_with_land_rights() -> Arc<ContentBundle> {
               "mechanisms": [ { "type": "service", "category": "environment", "param": "level", "per_unit": 0.01 } ],
               "implementation_months": 6,
               "signature": { "land_rights": 0.8, "localism": 0.2 },
+              "addresses": [ { "concern": "concern.environment" } ],
               "secondary_keys": ["secondary-parks-upkeep"],
               "secondary_backing": { "secondary-parks-upkeep": "cost" },
               "side_effects": [ { "type": "disruption", "per_unit": 0.01, "param": "level" } ],

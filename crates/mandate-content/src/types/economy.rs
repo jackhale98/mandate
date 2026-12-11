@@ -301,8 +301,10 @@ pub struct ReturnsParams {
     /// jobs. 0: no cap.
     pub subsidy_room: f64,
     /// Homes beyond need lower rents less: while vacancy is above target,
-    /// the market's fall in rent ÷ (1 + this × (vacancy − target) ÷
-    /// target). 0: linear.
+    /// each further empty home lowers the market's rent ÷ (1 + this ×
+    /// (vacancy − target) ÷ target) as much as the first (the fall grows
+    /// as ln(1 + z) ÷ z of the linear one, z = this × excess ÷ target:
+    /// slower, never bounded, so a glut still lowers rents). 0: linear.
     pub oversupply_damping: f64,
 }
 
@@ -352,7 +354,8 @@ impl ReturnsParams {
     /// `target` (1 at or below target).
     pub fn rent_fall(&self, vacancy: f64, target: f64) -> f64 {
         if self.oversupply_damping > 0.0 && vacancy > target && target > 0.0 {
-            1.0 / (1.0 + self.oversupply_damping * (vacancy - target) / target)
+            let z = self.oversupply_damping * (vacancy - target) / target;
+            mandate_core::math::ln(1.0 + z) / z
         } else {
             1.0
         }

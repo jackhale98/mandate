@@ -200,7 +200,10 @@ pub fn check_situation(
     crate::condition::check_all(b, &site, &u.any, issues);
 }
 
-/// `addresses` name known concerns with positive, finite weights (§2.22).
+/// `addresses` name concerns with positive, finite weights (§2.22). A
+/// concern the content does not have is a warning, as a fault's `feeds` is:
+/// a pack that removes a concern still loads, and the policy answers the
+/// worries that remain (need-blind if none).
 pub(crate) fn addresses(
     b: &ContentBundle,
     owner: &str,
@@ -209,9 +212,12 @@ pub(crate) fn addresses(
 ) {
     for a in list {
         if b.concern_index(&a.concern).is_none() {
-            issues.push(Issue::error(
+            issues.push(Issue::warning(
                 owner,
-                &format!("addresses unknown concern `{}`", a.concern),
+                &format!(
+                    "addresses unknown concern `{}`: it answers no worry",
+                    a.concern
+                ),
             ));
         }
         if !(a.weight.is_finite() && a.weight > 0.0) {

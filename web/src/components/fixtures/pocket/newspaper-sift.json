@@ -3,755 +3,637 @@
     {
       "about_you": true,
       "args": {
-        "asker": "Pia Reed",
+        "asker": "Mateo Wexlerer",
         "framing": "sympathetic",
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 15,
+        "day_number": 737618,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 4860,
+      "event": 4088,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 614,
+      "id": 99,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
+      },
+      "text_key": "story-sift-promise-reelected"
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement",
+      "id": 98,
+      "outlet": {
+        "credibility": "high",
+        "id": 6,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Vellenbridge Gazette"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "asker": "Gabe Beck",
+        "framing": "sympathetic",
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 4026,
+      "framing": "sympathetic",
+      "headline_key": "headline-sift-promise-reelected",
+      "id": 97,
+      "outlet": {
+        "credibility": "high",
+        "id": 6,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Vellenbridge Gazette"
       },
       "text_key": "story-sift-promise-reelected"
     },
     {
       "about_you": false,
       "args": {
-        "name": "Flora Thornewood",
-        "town": "Mireenwick"
+        "name": "Bianca Novaker",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6010,
+      "event": 4445,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 608,
+      "id": 93,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "name": "Pia Reed",
-        "town": "Mireenwick"
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6009,
+      "event": 4444,
       "framing": "straight",
-      "headline_key": "headline-councillor-elected",
-      "id": 607,
+      "headline_key": "headline-player-elected",
+      "id": 92,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "name": "Cora Esker",
-        "town": "Mireenwick"
+        "name": "Hal Pike",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6008,
+      "event": 4443,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 606,
+      "id": 91,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": true,
       "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 21,
-        "day_number": 739053,
-        "month": 10,
-        "year": 2024
+        "day": 1,
+        "day_number": 737604,
+        "month": 11,
+        "year": 2020
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 593,
+      "id": 87,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": true,
       "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
+        "name": "Hugo Ibarrafield",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 14,
-        "day_number": 739046,
+        "day": 18,
+        "day_number": 737590,
         "month": 10,
-        "year": 2024
+        "year": 2020
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 592,
+      "id": 84,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": true,
       "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
+        "ask_key": "promise-town-halls",
+        "chamber_key": "talk-body-council",
+        "constituency_key": "ask-constituency",
+        "days": "162",
+        "framing": "sympathetic",
+        "history": "none",
+        "name": "Hugo Ibarrafield",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "number": "1",
+        "office_key": "talk-office-mayor",
+        "outcome": "kept",
+        "player": "Hugo Ibarrafield",
+        "region": "Loroward",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Vellenbridge"
       },
       "date": {
-        "day": 30,
-        "day_number": 739032,
+        "day": 18,
+        "day_number": 737590,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 4405,
+      "framing": "sympathetic",
+      "headline_key": "headline-work-promise-kept",
+      "id": 83,
+      "outlet": {
+        "credibility": "high",
+        "id": 6,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Vellenbridge Gazette"
+      },
+      "text_key": "story-work-promise-kept"
+    },
+    {
+      "about_you": false,
+      "args": {
+        "ally": "Noor Elm",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Orla Petrov",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-head_teacher",
+        "chair": "Thea Petrovwell",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "day": "13",
+        "hall": "Orchard Green",
+        "headline_key": "headline-arc-rival-challenge",
+        "month_key": "month-9",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "paper": "The Vellenbridge Gazette",
+        "paper_cast": "yes",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "region": "Loroward",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "rival": "Odile Langson",
+        "rival_role_key": "occupation-teacher",
+        "town": "Vellenbridge",
+        "ward": "Crosslands",
+        "ward_cast": "yes",
+        "weeks": "2",
+        "year": "2020"
+      },
+      "date": {
+        "day": 27,
+        "day_number": 737569,
         "month": 9,
-        "year": 2024
+        "year": 2020
       },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 587,
+      "event": 4354,
+      "framing": "straight",
+      "headline_key": "headline-arc-rival-challenge",
+      "id": 78,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "ally": "Bea Kemp",
+        "ally": "Noor Elm",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-retiree",
-        "backer": "Cosmo Stone",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Orla Petrov",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Mara Ibarra",
+        "backer_role_key": "occupation-head_teacher",
+        "chair": "Thea Petrovwell",
         "chair_cast": "yes",
-        "chair_role_key": "occupation-editor",
+        "chair_role_key": "occupation-journalist",
         "chamber_key": "talk-body-council",
-        "day": "30",
-        "hall": "Harbourgate",
+        "day": "13",
+        "hall": "Orchard Green",
         "headline_key": "headline-arc-rival-statement",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "ok": "yes",
-        "paper": "The Mireenwick Chronicle",
+        "paper": "The Vellenbridge Gazette",
         "paper_cast": "yes",
-        "place": "Mireenwick",
-        "player": "Xan Sallow",
-        "region": "Ferrimark",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Silas Vargaer",
+        "rival": "Odile Langson",
         "rival_role_key": "occupation-teacher",
-        "town": "Mireenwick",
-        "ward": "Market Hill",
+        "town": "Vellenbridge",
+        "ward": "Crosslands",
         "ward_cast": "yes",
         "weeks": "0",
-        "year": "2024"
+        "year": "2020"
       },
       "date": {
-        "day": 30,
-        "day_number": 739032,
+        "day": 13,
+        "day_number": 737555,
         "month": 9,
-        "year": 2024
+        "year": 2020
       },
-      "event": 5912,
+      "event": 4314,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
-      "id": 586,
+      "id": 72,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 23,
-        "day_number": 739025,
-        "month": 9,
-        "year": 2024
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 584,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "against": "Xan Sallow",
-        "broker": "Wilma Hale",
-        "name": "Silas Vargaer",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 9,
-        "day_number": 739011,
-        "month": 9,
-        "year": 2024
-      },
-      "event": 5865,
-      "framing": "straight",
-      "headline_key": "headline-broker-funded-rival",
-      "id": 580,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Xan Sallow",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 2,
-        "day_number": 739004,
-        "month": 9,
-        "year": 2024
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 573,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "5",
-        "books": "level",
+        "backers": "6",
+        "books": "over",
         "chamber_key": "talk-body-council",
-        "clock_day": "19",
+        "clock_day": "22",
         "clock_month_key": "month-8",
-        "day": "29",
-        "gap": "0",
-        "hall": "Mireenwick",
-        "hood": "Castlelands",
-        "member": "Lorcan Iron",
+        "day": "21",
+        "gap": "5",
+        "hall": "Vellenbridge",
+        "hood": "Southend",
+        "member": "Elsa Alderer",
         "member_role_key": "role-councillor",
         "members": "6",
-        "month_key": "month-4",
+        "month_key": "month-6",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "place": "Mireenwick",
-        "player": "Xan Sallow",
-        "proposer": "Cora Esker",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "proposer": "Hal Pike",
         "proposer_role_key": "role-mayor",
-        "region": "Ferrimark",
+        "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "weeks": "16",
-        "year": "2024"
+        "town": "Vellenbridge",
+        "weeks": "8",
+        "year": "2020"
       },
       "date": {
-        "day": 19,
-        "day_number": 738990,
+        "day": 23,
+        "day_number": 737534,
         "month": 8,
-        "year": 2024
+        "year": 2020
       },
-      "event": 5826,
+      "event": 4278,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
-      "id": 564,
+      "id": 64,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
+        "backers": "6",
+        "books": "over",
         "chamber_key": "talk-body-council",
-        "closes_day": "1",
-        "closes_month_key": "month-1",
-        "closes_year": "2025",
-        "day": "1",
-        "founded": "1954",
-        "hall": "Quarryrow",
-        "headline_key": "headline-arc-plant-notice",
-        "hood": "Quarryrow",
-        "industry_key": "industry-metals",
-        "jobs": "300",
+        "clock_day": "22",
+        "clock_month_key": "month-8",
+        "day": "21",
+        "gap": "5",
+        "hall": "Vellenbridge",
+        "headline_key": "headline-arc-budget-estimates",
+        "hood": "Southend",
+        "member": "Elsa Alderer",
+        "member_role_key": "role-councillor",
+        "members": "6",
         "month_key": "month-6",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "ok": "yes",
-        "owner": "Jasper Garrow",
-        "owner_role_key": "occupation-plant_manager",
-        "place": "Mireenwick",
-        "plant_key": "plant-name-place",
-        "player": "Xan Sallow",
-        "product_key": "product-steel",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "site": "Quarryrow",
-        "stem": "Mireenwick",
-        "steward": "Goran Kader",
-        "steward_role_key": "occupation-shop_steward",
-        "town": "Mireenwick",
-        "weeks": "5",
-        "works_key": "works-steelworks",
-        "year": "2024"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 738948,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5770,
-      "framing": "straight",
-      "headline_key": "headline-arc-plant-notice",
-      "id": 545,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "factor": "world",
-        "industry_key": "industry-metals",
-        "jobs": "304",
-        "month_key": "month-1",
-        "plant_key": "plant-name-place",
-        "product_key": "product-steel",
-        "stem": "Mireenwick",
-        "town": "Mireenwick",
-        "works_key": "works-steelworks",
-        "year": "2025"
-      },
-      "date": {
-        "day": 3,
-        "day_number": 738913,
-        "month": 6,
-        "year": 2024
-      },
-      "event": 5729,
-      "framing": "straight",
-      "headline_key": "headline-plant-threatened",
-      "id": 531,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "5",
-        "books": "level",
-        "chamber_key": "talk-body-council",
-        "clock_day": "19",
-        "clock_month_key": "month-8",
-        "day": "29",
-        "gap": "0",
-        "hall": "Mireenwick",
-        "headline_key": "headline-arc-budget-estimates",
-        "hood": "Castlelands",
-        "member": "Lorcan Iron",
-        "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-4",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "ok": "yes",
-        "place": "Mireenwick",
-        "player": "Xan Sallow",
-        "proposer": "Cora Esker",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "proposer": "Hal Pike",
         "proposer_role_key": "role-mayor",
-        "region": "Ferrimark",
+        "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
+        "town": "Vellenbridge",
         "weeks": "0",
-        "year": "2024"
+        "year": "2020"
       },
       "date": {
-        "day": 29,
-        "day_number": 738878,
-        "month": 4,
-        "year": 2024
+        "day": 21,
+        "day_number": 737471,
+        "month": 6,
+        "year": 2020
       },
-      "event": 5668,
+      "event": 4190,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
-      "id": 516,
+      "id": 46,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "backers": "5",
+        "no": "6",
+        "policy_key": "policy-hardship",
+        "town": "Vellenbridge",
+        "yes": "1"
+      },
+      "date": {
+        "day": 17,
+        "day_number": 737436,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 4146,
+      "framing": "straight",
+      "headline_key": "headline-policy-defeated",
+      "id": 35,
+      "outlet": {
+        "credibility": "high",
+        "id": 6,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Vellenbridge Gazette"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
         "chamber_key": "talk-body-council",
-        "clock_day": "17",
-        "clock_month_key": "month-3",
+        "clock_day": "26",
+        "clock_month_key": "month-5",
         "day": "4",
-        "hood": "Market Hill",
-        "member": "Ida Reedwell",
+        "developer": "Rolf Norther",
+        "developer_role_key": "occupation-business_leader",
+        "hall": "Orchard Green",
+        "hood": "Bridgeside",
+        "member": "Vic Langwood",
         "member_cast": "yes",
         "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-2",
+        "month_key": "month-1",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
+        "neighbour": "Gabe Beck",
+        "neighbour_role_key": "occupation-retiree",
         "office_key": "talk-office-mayor",
-        "organiser": "Lena Janssen",
-        "organiser_role_key": "occupation-resident",
-        "place": "Mireenwick",
-        "player": "Xan Sallow",
-        "proposer": "Cora Esker",
-        "proposer_cast": "yes",
-        "proposer_role_key": "role-mayor",
-        "region": "Ferrimark",
+        "organiser": "Mateo Wexlerer",
+        "organiser_role_key": "occupation-teacher",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "site": "Harbourgate",
-        "town": "Mireenwick",
-        "weeks": "5",
-        "year": "2024"
+        "town": "Vellenbridge",
+        "weeks": "18",
+        "year": "2020"
       },
       "date": {
-        "day": 11,
-        "day_number": 738829,
-        "month": 3,
-        "year": 2024
+        "day": 10,
+        "day_number": 737429,
+        "month": 5,
+        "year": 2020
       },
-      "event": 5599,
+      "event": 4144,
       "framing": "straight",
-      "headline_key": "arc-streets-funded",
-      "id": 486,
+      "headline_key": "arc-zoning-voted-down",
+      "id": 34,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "no": "6",
+        "policy_key": "policy-upzoning",
+        "town": "Vellenbridge",
+        "yes": "1"
       },
       "date": {
         "day": 19,
-        "day_number": 738717,
-        "month": 11,
-        "year": 2023
+        "day_number": 737408,
+        "month": 4,
+        "year": 2020
       },
-      "event": 5438,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 460,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 19,
-        "day_number": 738717,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5438,
+      "event": 4113,
       "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 456,
+      "headline_key": "headline-policy-defeated",
+      "id": 32,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "no": "1",
+        "policy_key": "policy-parks",
+        "town": "Vellenbridge",
+        "yes": "6"
       },
       "date": {
-        "day": 12,
-        "day_number": 738710,
-        "month": 11,
-        "year": 2023
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
       },
-      "event": 5438,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 455,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 12,
-        "day_number": 738710,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5438,
+      "event": 3985,
       "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 450,
+      "headline_key": "headline-policy-enacted",
+      "id": 7,
       "outlet": {
         "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
+        "place": "The Vellenbridge Gazette"
       }
     },
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "chamber_key": "talk-body-council",
+        "clock_day": "2",
+        "clock_month_key": "month-2",
+        "day": "4",
+        "developer": "Rolf Norther",
+        "developer_role_key": "occupation-business_leader",
+        "hall": "Orchard Green",
+        "headline_key": "headline-arc-zoning-plans",
+        "hood": "Bridgeside",
+        "member": "Vic Langwood",
+        "member_cast": "yes",
+        "member_role_key": "role-councillor",
+        "month_key": "month-1",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "neighbour": "Gabe Beck",
+        "neighbour_role_key": "occupation-retiree",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "organiser": "Mateo Wexlerer",
+        "organiser_role_key": "occupation-teacher",
+        "place": "Vellenbridge",
+        "player": "Hugo Ibarrafield",
+        "region": "Loroward",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Vellenbridge",
+        "weeks": "0",
+        "year": "2020"
       },
       "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
+        "day": 4,
+        "day_number": 737303,
+        "month": 1,
+        "year": 2020
       },
-      "event": 5438,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 449,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5438,
+      "event": 3954,
       "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 448,
+      "headline_key": "headline-arc-zoning-plans",
+      "id": 0,
       "outlet": {
         "credibility": "high",
-        "id": 26,
-        "kind": "region",
-        "name_key": "outlet-regional_paper",
-        "place": "Ferrimark"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5438,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 447,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
+        "id": 6,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 29,
-        "day_number": 738696,
-        "month": 10,
-        "year": 2023
-      },
-      "event": 5438,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 445,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
+        "place": "The Vellenbridge Gazette"
       }
     }
   ],
   "outlets": [
     {
       "credibility": "high",
-      "id": 8,
+      "id": 6,
       "kind": "town",
       "name_key": "outlet-local_paper",
-      "place": "The Mireenwick Chronicle"
+      "place": "The Vellenbridge Gazette"
     },
     {
       "credibility": "high",
-      "id": 26,
+      "id": 31,
       "kind": "region",
       "name_key": "outlet-regional_paper",
-      "place": "Ferrimark"
+      "place": "Loroward"
     },
     {
       "credibility": "high",

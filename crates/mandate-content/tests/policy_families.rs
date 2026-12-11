@@ -181,8 +181,10 @@ fn f7_addresses_name_known_worries() {
         f["base"].as_object_mut().unwrap().remove("addresses");
     });
     assert!(has(&e, "names the worries"), "{e:#?}");
+    // An unknown worry is a warning (a pack may remove a concern): the
+    // family loads, answering none.
     let e = edited(|f| f["base"]["addresses"][0]["concern"] = "concern.zz_none".into());
-    assert!(has(&e, "unknown concern"), "{e:#?}");
+    assert!(!has(&e, "unknown concern"), "{e:#?}");
     let e = edited(|f| f["base"]["addresses"][0]["weight"] = (-1.0).into());
     assert!(has(&e, "must be positive"), "{e:#?}");
 }

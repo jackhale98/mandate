@@ -180,6 +180,61 @@
     },
     {
       "args": {
+        "hood": "Westend"
+      },
+      "lead": {
+        "args": {
+          "hood": "Westend",
+          "to_hood": "Westend"
+        },
+        "key": "lead-notebook-canvass",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 101,
+          "to": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 101,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Westend"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737300,
+          "month": 1,
+          "year": 2020
+        },
+        "subject": {
+          "hood": 101,
+          "type": "hood_concerns"
+        },
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 101,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Westend"
+        }
+      },
+      "section": "neighbourhoods",
+      "subject": {
+        "hood": 101,
+        "type": "hood_concerns"
+      },
+      "title_key": "notebook-hood-concerns"
+    },
+    {
+      "args": {
         "hood": "Marketheath"
       },
       "lead": {
@@ -287,61 +342,6 @@
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
-    },
-    {
-      "args": {
-        "hood": "Market Hill"
-      },
-      "lead": {
-        "args": {
-          "hood": "Market Hill",
-          "to_hood": "Market Hill"
-        },
-        "key": "lead-notebook-canvass",
-        "level": "known",
-        "route": {
-          "action": "go",
-          "here": false,
-          "late_night": false,
-          "neighborhood": 104,
-          "to": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 104,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 104,
-            "neighborhood_name": "Market Hill"
-          }
-        },
-        "since": {
-          "day": 1,
-          "day_number": 737300,
-          "month": 1,
-          "year": 2020
-        },
-        "subject": {
-          "hood": 104,
-          "type": "hood_concerns"
-        },
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 104,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Market Hill"
-        }
-      },
-      "section": "neighbourhoods",
-      "subject": {
-        "hood": 104,
-        "type": "hood_concerns"
-      },
-      "title_key": "notebook-hood-concerns"
     }
   ],
   "leads": [],
@@ -377,7 +377,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1296,
+            "person": 1281,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -410,7 +410,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1297,
+            "person": 1282,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -443,7 +443,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1298,
+            "person": 1283,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -473,7 +473,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1300,
+                  "id": 1285,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -502,7 +502,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -546,7 +546,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1297,
+                      "id": 1282,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -597,7 +597,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1299,
+            "person": 1284,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -609,8 +609,8 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-housing",
-            "concern3_key": "concern-development",
+            "concern2_key": "concern-young-leaving",
+            "concern3_key": "concern-housing",
             "concern_key": "concern-environment",
             "town": "Mireenwick"
           },
@@ -657,10 +657,10 @@
         },
         {
           "args": {
-            "concern2_key": "concern-young-leaving",
-            "concern3_key": "concern-development",
-            "concern_key": "concern-environment",
-            "hood": "Westend"
+            "concern2_key": "concern-environment",
+            "concern3_key": "concern-upkeep",
+            "concern_key": "concern-young-leaving",
+            "hood": "Market Hill"
           },
           "as_of": null,
           "history": [
@@ -698,7 +698,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "hood": 101,
+            "hood": 104,
             "type": "hood_concerns"
           },
           "title_key": "notebook-hood-concerns"
@@ -734,7 +734,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1302,
+                  "id": 1287,
                   "level": "unknown",
                   "name": "Wilma Hale",
                   "role_key": "occupation-business_leader",
@@ -763,7 +763,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1298,
+                      "id": 1283,
                       "level": "heard",
                       "name": "Jonah Ash",
                       "role_key": "occupation-shopkeeper",
@@ -790,7 +790,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1297,
+                      "id": 1282,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -817,7 +817,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1299,
+                  "id": 1284,
                   "level": "known",
                   "name": "Ivo Tamsin",
                   "role_key": "occupation-teacher",
@@ -846,7 +846,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -873,7 +873,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1300,
+                  "id": 1285,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -910,7 +910,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -973,16 +973,17 @@
       "entries": [
         {
           "args": {
-            "not_standing": "true",
-            "rival": "Aurel Barrowwood",
-            "town": "Mireenwick"
+            "rival": "Amos Lark",
+            "seat_key": "rival-seat-ward",
+            "town": "Mireenwick",
+            "ward": "3"
           },
           "as_of": null,
           "belief": {
             "claims": [
               {
                 "args": {},
-                "believed": true,
+                "believed": false,
                 "confidence": "one_says",
                 "heard": {
                   "day": 1,
@@ -1014,7 +1015,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -1023,10 +1024,70 @@
                     }
                   }
                 ]
+              },
+              {
+                "args": {
+                  "seat_key": "rival-seat-ward",
+                  "ward": "3"
+                },
+                "believed": true,
+                "confidence": "one_says",
+                "heard": {
+                  "day": 1,
+                  "day_number": 737300,
+                  "month": 1,
+                  "year": 2020
+                },
+                "key": "claim-stands",
+                "person": null,
+                "post": {
+                  "at": {
+                    "id": 8,
+                    "kind": "municipality",
+                    "name": "Mireenwick",
+                    "name_key": "jurisdiction-municipality",
+                    "tier": "local"
+                  },
+                  "constituency_number": 3,
+                  "id": "council",
+                  "kind": "seat",
+                  "label_key": "body-council",
+                  "role_key": "role-councillor"
+                },
+                "refuted": null,
+                "sources": [
+                  {
+                    "args": {
+                      "person": "Hana Kaderson",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "has_news": false,
+                      "id": 1282,
+                      "level": "heard",
+                      "name": "Hana Kaderson",
+                      "role_key": "occupation-diner_owner",
+                      "rumoured": false,
+                      "tier": "named"
+                    }
+                  }
+                ]
               }
             ],
             "confidence": "one_says",
-            "disagree": false
+            "disagree": true
           },
           "history": [
             {
@@ -1128,9 +1189,9 @@
         },
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-hardship",
-            "support": "20"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -1181,7 +1242,7 @@
           "args": {
             "band_key": "support-band-popular",
             "policy_key": "policy-parks",
-            "support": "20"
+            "support": "30"
           },
           "as_of": null,
           "history": [
@@ -1230,9 +1291,9 @@
         },
         {
           "args": {
-            "band_key": "support-band-unpopular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-police",
-            "support": "-20"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
