@@ -281,7 +281,7 @@ fn state_shape_matches_format_version() {
     // gossip (FALLIBLE_ANSWERS §5): `MemoryKind::GossipedAboutMe` and
     // `CharactersState::passed` (absent while empty). Migration
     // `gossip_passed` (nothing to carry).
-    const EXPECTED: (u16, &str) = (65, "d857c4ae4fbd416a");
+    const EXPECTED: (u16, &str) = (64, "d857c4ae4fbd416a");
     let c = content();
     let mut e = generate(
         &WorldConfig {
