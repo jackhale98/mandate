@@ -1271,5 +1271,7 @@
       "event": 4095
     }
   ],
-  "result": null
+  "result": null,
+  "table": null,
+  "count": null
 }

@@ -1577,10 +1577,10 @@ impl Checker<'_> {
 
 /// Arguments an exchange's sentences may use beside the arc's own: the
 /// thing a prompt or a line names, as names and keys (facts, never prose).
-pub const EXCHANGE_ARGS: [&str; 22] = [
+pub const EXCHANGE_ARGS: [&str; 25] = [
     "answer", "group", "worry", "law", "promise", "fact", "other", "second", "size", "n", "of",
     "round", "outcome", "last_day", "record", "crisis", "outlet", "pct", "matter", "where",
-    "fault", "answered",
+    "fault", "answered", "offer", "on_table", "bind",
 ];
 
 /// The sentences every scene shares (`locale/en/exchange.ftl`): labels,
@@ -1616,6 +1616,8 @@ pub fn exchange_shared_keys() -> Vec<String> {
         "cost-slot",
         "cost-second",
         "cost-public",
+        "cost-table",
+        "cost-vote",
         "risk-secondhand",
         "risk-slip",
         "risk-record",
@@ -1930,6 +1932,60 @@ impl Checker<'_> {
                     .into(),
             );
         }
+        // The table (§2.4): what is wanted, and what may be put on it.
+        if let Some(t) = &x.table {
+            use crate::exchange::{TableOfferKind, TableWant};
+            let mut votes = false;
+            for w in &t.wants {
+                match w {
+                    TableWant::Vote { role, .. } => {
+                        self.role(at, role, RoleKind::Person, issues);
+                        votes = true;
+                    }
+                    TableWant::Relief { place } => {
+                        self.role(at, place, RoleKind::Place, issues);
+                    }
+                }
+            }
+            if t.wants.is_empty() {
+                err(issues, "a `table` names what is wanted (`wants`)".into());
+            }
+            if !has(MoveKind::Offer) || t.offers.is_empty() {
+                err(
+                    issues,
+                    "a `table` has `offers` and the `offer` move (exchange-table-empty)".into(),
+                );
+            }
+            let mut ids: Vec<&str> = Vec::new();
+            for o in &t.offers {
+                if o.id.is_empty() || ids.contains(&o.id.as_str()) {
+                    err(issues, format!("offer `{}`: ids are unique", o.id));
+                }
+                ids.push(o.id.as_str());
+                if !(0.0..=1.0).contains(&o.worth) {
+                    err(issues, format!("offer `{}`: `worth` is 0..1", o.id));
+                }
+                if o.kind == TableOfferKind::Vote && !votes {
+                    err(
+                        issues,
+                        format!("offer `{}` is a vote, and nothing wants one", o.id),
+                    );
+                }
+                self.conditions(ConditionUse::ArcGate, &self.roles, &o.when, issues);
+                marks_read(&o.when, marks_seen);
+                self.effects(at, &o.effects, issues);
+                for g in &o.effects {
+                    marks_read(&g.when, marks_seen);
+                    marks_read(&g.unless, marks_seen);
+                }
+                marks_set.extend(o.sets.as_deref());
+            }
+            if let Some(wt) = &t.watchers
+                && (wt.from != AudienceFrom::Members || wt.power.is_none())
+            {
+                err(issues, "watchers are `members` with a `power`".into());
+            }
+        }
         // The audience.
         if x.audience.is_empty() || x.audience.len() > 5 {
             err(issues, "an audience is one to five sources".into());
@@ -2081,6 +2137,18 @@ impl Checker<'_> {
         key(format!("{t}-open"), issues);
         key(format!("{t}-left"), issues);
         key(format!("{t}-offer"), issues);
+        if let Some(table) = &x.table {
+            for o in &table.offers {
+                key(format!("{t}-offer-{}", o.id), issues);
+            }
+            for w in &table.wants {
+                let kind = match w {
+                    crate::exchange::TableWant::Vote { .. } => "vote",
+                    crate::exchange::TableWant::Relief { .. } => "relief",
+                };
+                key(format!("{t}-want-{kind}"), issues);
+            }
+        }
     }
 }
 

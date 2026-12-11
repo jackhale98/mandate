@@ -44,6 +44,15 @@
       // does; a crisis met with a law of the player's, or let pass.
       "kept": 0.5,
       "crisis": 0.5,
+      // The table and the hearing (§6.2, §6.3), placeholders all: the
+      // other side's demand (a vote; a plant's gap to its reprieve line ×
+      // `relief_scale`), a word broken to them, what a yes would cost the
+      // player, and a denial on the record the story contradicts.
+      "demand": 0.8,
+      "relief_scale": 5.0,
+      "debt_record": 0.5,
+      "bind": 0.5,
+      "contradiction": 0.7,
     },
     "public_share": 0.6,
     "voted_share": 0.5,
@@ -117,6 +126,9 @@
       "opinion": 20.0, "memory_at": 0.15,
       "own_standing": -1.0, "second_lost": -5.0, "pressed": -4.0,
       "story_weight": 0.5,
+      // Watchers of a table (§2.4): their opinion when it ends in a deal,
+      // and when it ends in none.
+      "watch_paid": 2.0, "watch_burned": -2.0,
     },
     // How a law's ledger speaks to each worry (§3.1, `record`): its reading
     // ÷ the amount that is a full answer (for every thousand residents of

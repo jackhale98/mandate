@@ -603,6 +603,14 @@ know-arc-lead = Something is going on in { $where }. People there would know mor
 ## $group is a group's name; $pct a whole percentage; $n and $of a round.
 ui-need-scene = Your turn to speak
 ui-scene-audience = Who is listening
+## A negotiation's table (EXCHANGE_SCENES §6.2) and a members' count (§6.3).
+ui-scene-table-theirs = { $name } wants:
+ui-scene-table-yours = On the table from you:
+ui-scene-table-empty = nothing yet
+ui-scene-count = { $with } with you, { $against } against{ $unknown ->
+        [0] {""}
+       *[other] , { $unknown } you cannot read
+    }. You need { $needs } of { $of }.
 ui-scene-choices = What you say
 ui-scene-n-choices = { $n ->
     [one] One choice.

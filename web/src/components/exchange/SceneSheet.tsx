@@ -30,6 +30,8 @@ import type { ArcSceneView } from "../../engine/protocol/ArcSceneView";
 import type { SceneLeanView } from "../../engine/protocol/SceneLeanView";
 import type { SceneOptionView } from "../../engine/protocol/SceneOptionView";
 import type { SceneRoundView } from "../../engine/protocol/SceneRoundView";
+import type { SceneTableView } from "../../engine/protocol/SceneTableView";
+import type { SceneCountView } from "../../engine/protocol/SceneCountView";
 import { formatDate } from "../../i18n/format";
 import type { Translator } from "../../i18n/fluent";
 import { placeName } from "../../places/labels";
@@ -74,6 +76,33 @@ function leanCell(tr: Translator, lean: SceneLeanView | null): ReactNode {
       </span>
       <span className="visually-hidden">{leanText(tr, lean)}</span>
     </>
+  );
+}
+
+/** A negotiation (EXCHANGE_SCENES §6.2): what they want, and what the player has put on the table (the engine's lists). */
+function TableBox({ table, other }: { table: SceneTableView; other: string }) {
+  const tr = useGame((s) => s.tr);
+  const wants = table.wants.map((t) => say(tr, t)).join("; ");
+  const offered = table.offered.length > 0 ? table.offered.map((t) => say(tr, t)).join("; ") : tr.t("ui-scene-table-empty");
+  return (
+    <div className="scn-table-box" data-testid="scene-table">
+      <p className="scn-table-side" data-testid="scene-table-theirs">
+        <b>{tr.t("ui-scene-table-theirs", { name: other })}</b> {wants}
+      </p>
+      <p className="scn-table-side" data-testid="scene-table-yours">
+        <b>{tr.t("ui-scene-table-yours")}</b> {offered}
+      </p>
+    </div>
+  );
+}
+
+/** A count of heads (§6.3): the engine's tally of the members the player can read. */
+function CountLine({ count: c }: { count: SceneCountView }) {
+  const tr = useGame((s) => s.tr);
+  return (
+    <p className="scn-count" data-testid="scene-count">
+      {tr.t("ui-scene-count", { with: c.with, against: c.against, unknown: c.unknown, needs: c.needs, of: c.of })}
+    </p>
   );
 }
 
@@ -245,6 +274,9 @@ function Scene({ v }: { v: ArcSceneView }) {
       ))}
     </ul>
   );
+
+  const tableBox = v.table && <TableBox table={v.table} other={other} />;
+  const countLine = v.count && <CountLine count={v.count} />;
 
   // A line's tags: its chance and its cost first (always exact, never cut off a narrow row), then whom it lands with.
   const tagsOf = (o: SceneOptionView, spelled: boolean): ReactNode[] => {
@@ -570,6 +602,8 @@ function Scene({ v }: { v: ArcSceneView }) {
           <div className="scn-plain-body">
             <h3 className="scn-label">{tr.t("ui-scene-audience")}</h3>
             {strip}
+            {countLine}
+            {tableBox}
             {shown.length > 0 && v.played.at(-1) && (
               <div className="scn-plain-said" data-testid="scene-said">
                 {(() => {
@@ -656,6 +690,8 @@ function Scene({ v }: { v: ArcSceneView }) {
           {head}
           {livePara}
           {strip}
+          {countLine}
+          {tableBox}
           {v.phase === "under_way" && !reacting && v.prompt && (
             <p className="visually-hidden" data-testid="scene-prompt">
               {other}: {prompt}

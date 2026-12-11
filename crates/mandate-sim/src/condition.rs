@@ -410,7 +410,7 @@ pub fn costly_bill(v: &View<'_>, p: CharacterId, taken_up: bool) -> Option<(u32,
 /// What a yes on the bill would cost the player, if anything: their ward
 /// leans against it (`seat`), their party's line is against it (`party`),
 /// or a promise they hold forbids it (`promise`); the first that holds.
-fn bind_of(v: &View<'_>, bill: u32) -> Option<&'static str> {
+pub fn bind_of(v: &View<'_>, bill: u32) -> Option<&'static str> {
     if v.ward_lean(bill) < -0.02 {
         return Some("seat");
     }

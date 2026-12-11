@@ -362,5 +362,7 @@
   "options": [],
   "locked": null,
   "played": [],
-  "result": null
+  "result": null,
+  "table": null,
+  "count": null
 }

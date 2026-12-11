@@ -362,11 +362,17 @@ fn a_skip_is_called_back_for_the_campaign() {
     assert!(e.state().policy.instances.len() >= npc_bills);
     assert_eq!(s.end.date, e.state().calendar.date);
     // Skipping on to the campaign: interrupted along the way (the player's
-    // own bills coming to a vote, decisions), it gets there in the end, or
-    // stops for the campaign the player stands in.
+    // own bills coming to a vote, decisions, a scene opening), it gets there
+    // in the end (on the turn it gets there, a scene that opens is still
+    // the stop it shows), or stops for the campaign the player stands in.
     let mut f = game(&c, 24);
     let mut stops = Vec::new();
+    let mut there = false;
     for _ in 0..40 {
+        let until = mandate_sim::skip::targets(f.state(), f.content())
+            .into_iter()
+            .find(|t| t.target == SkipTargetKind::Campaign)
+            .map(|t| t.until);
         if f.apply(Command::Skip {
             target: SkipTargetKind::Campaign,
             limit: None,
@@ -377,17 +383,15 @@ fn a_skip_is_called_back_for_the_campaign() {
         }
         let stop = f.state().act.last_skip.clone().unwrap().stop;
         let done = matches!(&stop, SkipStop::Reached)
-            || matches!(&stop, SkipStop::Interrupted { interrupt, .. } if interrupt == "interrupt.election");
+            || matches!(&stop, SkipStop::Interrupted { interrupt, .. } if interrupt == "interrupt.election")
+            || until.is_some_and(|u| f.state().calendar.date >= u);
+        there |= done;
         stops.push(stop);
         if done {
             break;
         }
     }
-    assert!(
-        stops.iter().any(|s| matches!(s, SkipStop::Reached)
-            || matches!(s, SkipStop::Interrupted { interrupt, .. } if interrupt == "interrupt.election")),
-        "{stops:?}"
-    );
+    assert!(there, "{stops:?}");
     // Its campaign has opened (the player is a candidate) or its date passed.
     let me = f.state().player.as_ref().map(|p| p.politician);
     assert!(

@@ -318,6 +318,31 @@ pub struct SceneResultView {
     pub event: u32,
 }
 
+/// What is on a negotiation's table (EXCHANGE_SCENES §2.4, §6.2): what
+/// the other side wants (`<text>-want-<kind>`), and the terms the player
+/// has put on it (`<text>-offer-<id>`), which take effect only if a deal
+/// is struck.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct SceneTableView {
+    pub wants: Vec<TextView>,
+    pub offered: Vec<TextView>,
+}
+
+/// The heads a members' scene is counted on (§2.4, `count`), as far as
+/// the player can read them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct SceneCountView {
+    pub with: u8,
+    pub against: u8,
+    /// Members whose lean the player cannot read.
+    pub unknown: u8,
+    /// How many it needs.
+    pub needs: u8,
+    pub of: u8,
+}
+
 /// A scene (`QueryDto::ArcExchange`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -368,6 +393,10 @@ pub struct ArcSceneView {
     /// The rounds played so far, in order.
     pub played: Vec<SceneRoundView>,
     pub result: Option<SceneResultView>,
+    /// A negotiation's table (layout `table`).
+    pub table: Option<SceneTableView>,
+    /// A members' scene's count (layout `members`).
+    pub count: Option<SceneCountView>,
 }
 
 /// The most faces a crowd's room shows.
@@ -671,6 +700,13 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
     let bref = exchange::beat_ref(run, beat);
     let sc = exchange::scene(content, run, &bref)?;
     let margin = sc.params.group_margin;
+    // A counted room (a hearing) reads a member as with the player from the
+    // line the count uses, so the faces and the count agree.
+    let lean_margin = if sc.def.count.is_some() {
+        sc.params.member_line
+    } else {
+        margin
+    };
     let v = if known {
         exchange::view_known(st, content, arc, &bref.key())?
     } else {
@@ -678,7 +714,12 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
     };
     let today = st.calendar.date;
     let clock = crate::calendar::TurnClock::of(engine);
-    let args = scene_args(engine, run, &v);
+    let mut args = scene_args(engine, run, &v);
+    // A table's bill, named in every line of the scene (its want, its
+    // offers, the result and the paper).
+    if let Some(t) = &v.table {
+        args.extend(args_of(&t.args));
+    }
     let text = |suffix: &str| TextView::of(format!("{}-{suffix}", v.text), args.clone());
     let keys: Vec<String> = v.groups.iter().map(|g| g.key.clone()).collect();
     let knows: Vec<bool> = v.groups.iter().map(|g| g.lean.is_some()).collect();
@@ -688,7 +729,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         .iter()
         .map(|g| {
             let (label, short) = group_names(engine, g);
-            let lean = g.lean.map(|l| lean_view(f64::from(l), margin));
+            let lean = g.lean.map(|l| lean_view(f64::from(l), lean_margin));
             SceneGroupView {
                 key: g.key.clone(),
                 label,
@@ -829,8 +870,8 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                     let s = steps(d, margin);
                     SceneResultGroupView {
                         group: key.clone(),
-                        before: k.then(|| lean_view(f64::from(*before), margin)),
-                        after: k.then(|| lean_view(f64::from(*after), margin)),
+                        before: k.then(|| lean_view(f64::from(*before), lean_margin)),
+                        after: k.then(|| lean_view(f64::from(*after), lean_margin)),
                         steps: s,
                         points: k.then(|| points(d)),
                         moved_key: moved_key(s),
@@ -893,6 +934,28 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         locked,
         played,
         result,
+        table: v.table.as_ref().map(|t| {
+            let said = |list: &[(String, Vec<(String, String)>)]| -> Vec<TextView> {
+                list.iter()
+                    .map(|(k, a)| {
+                        let mut x = args.clone();
+                        x.extend(args_of(a));
+                        TextView::of(k.clone(), x)
+                    })
+                    .collect()
+            };
+            SceneTableView {
+                wants: said(&t.wants),
+                offered: said(&t.offered),
+            }
+        }),
+        count: v.count.map(|c| SceneCountView {
+            with: c.with,
+            against: c.against,
+            unknown: c.unknown,
+            needs: c.needs,
+            of: c.of,
+        }),
         args,
     })
 }

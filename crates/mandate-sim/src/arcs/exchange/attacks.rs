@@ -288,11 +288,13 @@ pub fn holds_on(p: &ExchangeParams, evidence: f64) -> f64 {
 
 /// Everything one source gives about the player now.
 #[allow(clippy::too_many_lines)]
+#[allow(clippy::too_many_arguments)]
 pub fn attacks(
     v: &View<'_>,
     log: &EventLog,
     p: &ExchangeParams,
     run: &ArcRun,
+    def: &ArcExchangeDef,
     groups: &[GroupLean],
     opp: &Opponent,
     source: SourceKind,
@@ -533,9 +535,94 @@ pub fn attacks(
                 ..flat(source, What::None, p.size.crisis * c.recency, None)
             })
             .collect(),
+        // The hearing's file (§6.3): the story itself, sized by how grave
+        // it is and how much of it is in the open.
+        SourceKind::TheFact => {
+            v.r.media()
+                .running_about(me)
+                .map(|s| Attack {
+                    p: 1.0,
+                    ..flat(
+                        source,
+                        What::Scandal { id: s.id },
+                        gravity(p, s.severity) * (0.5 + 0.5 * f64::from(s.evidence)),
+                        kept(log, log.head(Thread::Scandal(s.id))),
+                    )
+                })
+                .collect()
+        }
+        // What the player said themselves: a denial on the record of a
+        // story still running.
+        SourceKind::Contradiction => {
+            v.r.media()
+                .running_about(me)
+                .filter(|s| s.response == Some(mandate_content::ScandalResponseKind::Deny))
+                .map(|s| {
+                    flat(
+                        source,
+                        What::Scandal { id: s.id },
+                        p.size.contradiction,
+                        kept(log, log.head(Thread::Scandal(s.id))),
+                    )
+                })
+                .collect()
+        }
+        // More than the paper printed: what the speaker holds on the
+        // story's hidden fact, standing up by its evidence.
+        SourceKind::EvidenceHeld => {
+            let Some(speaker) = opp.id else {
+                return Vec::new();
+            };
+            let media = v.r.media();
+            media
+                .running_about(me)
+                .filter_map(|s| {
+                    let held = media
+                        .knowledge
+                        .iter()
+                        .filter(|k| {
+                            k.hidden == s.hidden
+                                && k.knower == crate::media::Knower::Person { id: speaker }
+                        })
+                        .map(|k| f64::from(k.evidence))
+                        .fold(None, |a: Option<f64>, e| Some(a.map_or(e, |x| x.pmax(e))))?;
+                    Some(Attack {
+                        p: holds_on(p, held) as f32,
+                        ..flat(
+                            source,
+                            What::Scandal { id: s.id },
+                            gravity(p, s.severity) * held,
+                            kept(log, log.head(Thread::Scandal(s.id))),
+                        )
+                    })
+                })
+                .collect()
+        }
+        // The table's (§2.4).
+        SourceKind::Demand | SourceKind::DebtRecord | SourceKind::Bind => {
+            super::table::attacks(v, log, p, run, def, opp, source)
+        }
         // Not built yet (`SourceKind::built`): an arc that lists one is
-        // never raised.
+        // never raised. The rest are always there (`draw`).
         _ => Vec::new(),
+    }
+}
+
+/// The hearing's last question (§6.3, `fitness`): why the body should
+/// keep its confidence, the harder the thinner the player's record. Not
+/// an attack; it always exists, and the record answers it.
+pub fn fitness(v: &View<'_>, p: &ExchangeParams) -> Attack {
+    let record = v
+        .player()
+        .and_then(|pl| v.pol.get(pl.politician))
+        .map_or(0.0, |x| f64::from(x.record));
+    Attack {
+        source: SourceKind::Fitness,
+        subject: Subject::of(What::Record, None),
+        size: (p.size.question * (1.5 - record)).clamp(0.0, 1.0) as f32,
+        anchor: None,
+        p: 1.0,
+        group: None,
     }
 }
 
@@ -645,6 +732,18 @@ fn ask(
         .iter()
         .flat_map(|g| audience::hoods_of(v.r.world, &g.group))
         .collect();
+    if hoods.is_empty() {
+        // A room of members or people (a hearing, a table): the worries of
+        // the towns they sit for.
+        for g in groups {
+            if let Group::Member { id } | Group::Person { id } = g.group
+                && let Some(m) =
+                    characters::profile(v.pol, v.r.world, id).and_then(|x| x.municipality)
+            {
+                hoods.extend(v.r.world.hoods_of(crate::world::MunicipalityId(m)));
+            }
+        }
+    }
     hoods.stable_sort();
     hoods.dedup();
     let concern = (!hoods.is_empty())
@@ -771,7 +870,7 @@ pub fn deck(
     let mut all: Vec<(f64, Attack)> = listed(def)
         .into_iter()
         .filter(|s| !s.always() && !bars.contains(s))
-        .flat_map(|s| attacks(v, log, p, run, groups, opp, s))
+        .flat_map(|s| attacks(v, log, p, run, def, groups, opp, s))
         .filter(|a| a.size > 0.0)
         .map(|a| (weighted_bite(v, p, run, groups, opp, &a), a))
         .collect();
@@ -880,7 +979,7 @@ pub fn answers(
                     SourceKind::Scandal,
                 ]
                 .into_iter()
-                .any(|s| !attacks(v, log, p, run, groups, opp, s).is_empty());
+                .any(|s| !attacks(v, log, p, run, def, groups, opp, s).is_empty());
                 if same {
                     out.push(held(*kind, None));
                 }
@@ -948,10 +1047,12 @@ pub fn draw(
             continue;
         }
         if s.always() {
-            attack = Some(if *s == SourceKind::TheMatter {
-                matter(v, p, run, groups, retired)
-            } else {
-                question(v, p, groups, retired)
+            attack = Some(match s {
+                SourceKind::TheMatter => matter(v, p, run, groups, retired),
+                SourceKind::Terms => super::table::terms(v, p, run, def)
+                    .unwrap_or_else(|| question(v, p, groups, retired)),
+                SourceKind::Fitness => fitness(v, p),
+                _ => question(v, p, groups, retired),
             });
             break;
         }

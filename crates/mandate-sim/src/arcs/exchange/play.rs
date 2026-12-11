@@ -351,6 +351,11 @@ fn say(
                 run.set_mark("aired");
             }
             Deed::Slot => slot = true,
+            Deed::Table { id } => {
+                if stood && !xs.table.contains(id) {
+                    xs.table.push(id.clone());
+                }
+            }
             Deed::Retire => {}
             Deed::Cool { by } => {
                 if stood {
@@ -622,7 +627,12 @@ pub(crate) fn close(
         })
         .collect();
     let (scored, result) = landing::outcome(p, &ended, sc.def.count.as_ref().map(|c| c.needs));
-    let outcome = if absent { Outcome::Absent } else { scored };
+    // Across a table the other side's lean decides (§2.4).
+    let outcome = match super::table::outcome(p, run, sc.def, xs, absent) {
+        Some(o) => o,
+        None if absent => Outcome::Absent,
+        None => scored,
+    };
     let me = v.me();
     let mut requests: Vec<Effect> = Vec::new();
     for g in &xs.groups {
@@ -681,6 +691,12 @@ pub(crate) fn close(
             memory: None,
         });
     }
+    // A deal: the terms on the table take effect, before the outcome's
+    // own effects (which may read their marks); the watchers hear of it.
+    if outcome == Outcome::Won {
+        requests.extend(super::table::struck(v, run, sc.def, xs));
+    }
+    requests.extend(super::table::watchers(v, p, run, sc.def, outcome));
     // The outcome's own marks, heat and gated effects, then the beat's.
     let own = sc
         .def
@@ -802,9 +818,20 @@ fn finish(
     absent: bool,
 ) {
     let date = state.calendar.date;
+    let tabled = xs.table.clone();
     let planned = crate::condition::on_state(state, content, |v| {
         plan(v, &state.events, sc, &mut run, &mut xs, absent)
     });
+    // A deal with a vote on the table: the vote is declared with the
+    // command that exists, by its own rules (a yes on a bill a favour was
+    // called in on repays it).
+    let vote = (planned.closed.outcome == Outcome::Won)
+        .then(|| {
+            crate::condition::on_state(state, content, |v| {
+                super::table::vote_struck(v, &run, sc.def, &tabled)
+            })
+        })
+        .flatten();
     let (requests, ev) = commit(planned, sc, &mut run, xs, date, &mut |kind, causes| {
         state.events.record(date, kind, causes)
     });
@@ -812,4 +839,12 @@ fn finish(
         *r = run;
     }
     crate::arcs::effects::apply_now(state, content, requests, Cause::caused_by(ev));
+    if let Some((policy, v)) = vote {
+        let vote = match v {
+            mandate_content::exchange::TableVote::Yes => crate::politics::Vote::Yes,
+            mandate_content::exchange::TableVote::No => crate::politics::Vote::No,
+        };
+        state.events.note_effect(&Cause::caused_by(ev));
+        let _ = crate::actions::declare_vote(state, content, &policy, &vote);
+    }
 }

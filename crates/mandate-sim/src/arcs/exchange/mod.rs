@@ -23,6 +23,7 @@
 //! - [`attacks`]: the other side: sources, the deck, the round's draw.
 //! - [`moves`]: the player's lines, the ones shown, the locked one.
 //! - [`landing`]: the formula.
+//! - [`table`]: a negotiation: what is wanted, the offers, the deal.
 //! - [`play`]: the command (begin, say, leave), the empty chair, the end.
 //! - [`view`]: what a player sees before choosing, as far as they know it.
 //!
@@ -36,6 +37,7 @@ pub mod landing;
 pub mod moves;
 pub mod play;
 pub mod state;
+pub mod table;
 pub mod verbs;
 pub mod view;
 
@@ -125,11 +127,17 @@ pub fn staging(runs: &[ArcRun], content: &ContentBundle, chapter: Option<&Chapte
     let Some(ch) = chapter else {
         return Staging::Any;
     };
-    if runs
+    // The arc that held this chapter's scene may hold its next turn's
+    // (a plant's works after its hall, §10.3's second turn); no other.
+    let held: Vec<ArcId> = runs
         .iter()
-        .any(|r| r.played.iter().any(|p| p.on >= ch.start))
-    {
-        return Staging::Nobody;
+        .filter(|r| r.played.iter().any(|p| p.on >= ch.start))
+        .map(|r| r.id)
+        .collect();
+    match held.as_slice() {
+        [] => {}
+        [one] => return Staging::Only(*one),
+        _ => return Staging::Nobody,
     }
     let lead = ch
         .lead

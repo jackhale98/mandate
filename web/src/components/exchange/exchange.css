@@ -125,6 +125,21 @@
 .scn-title { margin: 0 40px 2px 0; font-size: 1.05rem; overflow-wrap: anywhere; }
 .scn-plain-body { display: flex; flex-direction: column; gap: 4px; }
 .scn-strip-plain { flex-direction: column; gap: 0; margin: 0; min-height: 0; }
+/* A negotiation's table and a members' count (EXCHANGE_SCENES §6.2, §6.3). */
+.scn-table-box {
+  margin: 2px 4px 4px;
+  padding: 4px 6px;
+  border: 1px dotted color-mix(in srgb, var(--dlg-muted) 60%, transparent);
+  font-size: 0.85em;
+}
+.scn-table-side {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.scn-count {
+  margin: 2px 4px;
+  font-size: 0.85em;
+}
 .scn-strip-plain .scn-chip { flex: none; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; border: 0; border-bottom: 1px dotted color-mix(in srgb, var(--dlg-muted) 45%, transparent); background: transparent; padding: 4px 0; }
 .scn-strip-plain .scn-chip-name { font-size: 0.85rem; white-space: normal; }
 .scn-chip-lean { font-size: 0.85rem; }

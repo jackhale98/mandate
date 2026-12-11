@@ -130,6 +130,32 @@ pub struct ResultView {
     pub event: EventId,
 }
 
+/// What is on a table (§2.4, §6.2): what the other side wants, and the
+/// terms the player has put on it (each a key with its arguments).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct TableView {
+    /// `<text>-want-<vote|relief>`.
+    pub wants: Vec<(String, Vec<(String, String)>)>,
+    /// `<text>-offer-<id>`, in the order put.
+    pub offered: Vec<(String, Vec<(String, String)>)>,
+    /// What every line of the scene may name (`law_key`: the bill wanted,
+    /// as it was asked for once the scene is over and the vote is cast).
+    pub args: Vec<(String, String)>,
+}
+
+/// The heads a members' scene is counted on (§2.4, `count`), as far as
+/// the player can read them: a member whose lean they cannot read is
+/// `unknown`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CountView {
+    pub with: u8,
+    pub against: u8,
+    pub unknown: u8,
+    /// How many it needs.
+    pub needs: u8,
+    pub of: u8,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct SceneView {
     pub run: ArcId,
@@ -157,6 +183,10 @@ pub struct SceneView {
     /// The same rounds as keys, in order.
     pub notes: Vec<RoundNote>,
     pub result: Option<ResultView>,
+    /// A negotiation's table.
+    pub table: Option<TableView>,
+    /// A members' scene's count.
+    pub count: Option<CountView>,
 }
 
 /// Whether a scene can be begun now: its stage is current, it is not
@@ -284,6 +314,8 @@ fn build(
             .unwrap_or_default(),
         notes: Vec::new(),
         result: done.map(|d| result_of(&sc, d)),
+        table: None,
+        count: None,
     };
     // The audience: as it stands in a scene under way, as it ended in one
     // that is over, as it would bind now in one still ahead.
@@ -351,7 +383,96 @@ fn build(
                 moved: last.as_ref().and_then(|d| d.get(gi).copied()),
             });
         }
+        out.table = sc.def.table.as_ref().map(|t| {
+            let now = super::table::wanted(v, run, sc.def);
+            // The bill asked for: read now, else the one the rounds were
+            // about (a deal casts the vote, and the favour is then paid).
+            let bill = now
+                .iter()
+                .find_map(|w| match w {
+                    super::table::Wanted::Vote { policy, .. } => Some(*policy),
+                    super::table::Wanted::Relief { .. } => None,
+                })
+                .or_else(|| {
+                    out.played
+                        .iter()
+                        .find_map(|r| match r.prompt.attack.subject.what {
+                            What::Bill { policy } => Some(policy),
+                            _ => None,
+                        })
+                });
+            let mut wants: Vec<(String, Vec<(String, String)>)> = now
+                .iter()
+                .map(|w| {
+                    let mut args: Vec<(String, String)> = Vec::new();
+                    if let super::table::Wanted::Vote { policy, .. } = w
+                        && let Some(b) = super::table::bind(v, *policy)
+                    {
+                        args.push(("bind".into(), b.into()));
+                    }
+                    (format!("{}-want-{}", sc.def.text, w.key()), args)
+                })
+                .collect();
+            let voted = now
+                .iter()
+                .any(|w| matches!(w, super::table::Wanted::Vote { .. }));
+            if !voted
+                && bill.is_some()
+                && t.wants
+                    .iter()
+                    .any(|w| matches!(w, mandate_content::exchange::TableWant::Vote { .. }))
+            {
+                wants.insert(0, (format!("{}-want-vote", sc.def.text), Vec::new()));
+            }
+            let args = bill
+                .map(|b| prompt_law(state, content, b))
+                .unwrap_or_default();
+            let tabled = xs
+                .map(|x| x.table.clone())
+                .or_else(|| {
+                    // Over: what was struck, from the lines said.
+                    done.map(|d| {
+                        d.rounds
+                            .iter()
+                            .filter_map(|r| r.option.strip_prefix("offer:"))
+                            .filter(|id| t.offer(id).is_some())
+                            .map(str::to_string)
+                            .collect()
+                    })
+                })
+                .unwrap_or_default();
+            TableView {
+                wants,
+                offered: tabled
+                    .iter()
+                    .map(|id| (format!("{}-offer-{id}", sc.def.text), Vec::new()))
+                    .collect(),
+                args,
+            }
+        });
     });
+    // A count of heads: those the player can read, with them or not.
+    if let Some(c) = &sc.def.count {
+        let heads: Vec<&GroupView> = out.groups.iter().filter(|g| !g.group.crowd()).collect();
+        let of = heads.len();
+        let with = heads
+            .iter()
+            .filter(|g| g.lean.is_some_and(|l| f64::from(l) >= p.member_line))
+            .count();
+        let against = heads
+            .iter()
+            .filter(|g| g.lean.is_some_and(|l| f64::from(l) <= -p.member_line))
+            .count();
+        let unknown = heads.iter().filter(|g| g.lean.is_none()).count();
+        let needs = (0..=of).find(|n| c.needs.met(*n, of)).unwrap_or(of);
+        out.count = Some(CountView {
+            with: with as u8,
+            against: against as u8,
+            unknown: unknown as u8,
+            needs: needs as u8,
+            of: of as u8,
+        });
+    }
     let Some(xs) = xs else {
         return Some(out);
     };
@@ -469,6 +590,16 @@ fn prompt_args(
         What::Law { policy } => {
             out.push(("law_key".into(), law_key(*policy)));
         }
+        // What a yes would cost (`bind`): the seat, the party, a promise.
+        What::Bill { policy } if a.source == SourceKind::Bind => {
+            out.push(("law_key".into(), law_key(*policy)));
+            out.push(("matter".into(), "bill".into()));
+            if let Some(b) =
+                crate::condition::on_state(state, content, |v| super::table::bind(v, *policy))
+            {
+                out.push(("bind".into(), b.into()));
+            }
+        }
         // The matter a scene is about: a bill, else a worry (`$matter`).
         What::Bill { policy } => {
             out.push(("law_key".into(), law_key(*policy)));
@@ -530,6 +661,17 @@ fn prompt_args(
         format!("{}", (f64::from(a.size) * 100.0).round() as i64),
     ));
     out
+}
+
+/// A bill's name, as its arguments.
+fn prompt_law(state: &State, content: &ContentBundle, policy: u32) -> Vec<(String, String)> {
+    state
+        .policy
+        .instances
+        .get(policy as usize)
+        .and_then(|i| content.policies.get(&i.template))
+        .map(|t| vec![("law_key".to_string(), t.name_key.clone())])
+        .unwrap_or_default()
 }
 
 /// The title of an ended arc, as a Fluent key.
