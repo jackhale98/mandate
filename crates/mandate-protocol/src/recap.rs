@@ -997,7 +997,7 @@ fn town_press(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
         .rev()
         .filter(|s| s.town == home && s.subject != Some(me) && in_night(r, s.date))
         .collect();
-    top.stable_sort_by(|a, b| b.score.total_cmp(&a.score));
+    top.stable_sort_by(|a, b| b.score.pcmp(&a.score));
     out.extend(
         top.into_iter()
             .filter_map(|s| press_line(engine, s))

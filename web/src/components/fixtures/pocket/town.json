@@ -63,6 +63,7 @@
     "rival_plan": null,
     "rival_why_key": "rival-why-runner_up"
   },
+  "found": [],
   "hidden": [
     {
       "kind_key": "back_room",
@@ -551,6 +552,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Yates",
+              "works_key": "works-steelworks"
+            },
+            "name_key": "place-plant-family",
             "neighborhood": 102,
             "neighborhood_name": "Abbey Green"
           },
@@ -574,6 +580,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Halobridge",
+              "works_key": "works-creamery"
+            },
+            "name_key": "place-plant-place",
             "neighborhood": 102,
             "neighborhood_name": "Abbey Green"
           },
@@ -658,6 +669,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Halobridge",
+              "works_key": "works-brickworks"
+            },
+            "name_key": "place-plant-place",
             "neighborhood": 103,
             "neighborhood_name": "Wharfvale"
           },

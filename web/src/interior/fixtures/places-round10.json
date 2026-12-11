@@ -2286,6 +2286,11 @@
       },
       "kind_key": "factory",
       "name": "",
+      "name_key": "place-plant-place",
+      "name_args": {
+        "stem": "Mireenwick",
+        "works_key": "works-steelworks"
+      },
       "neighborhood": 99,
       "neighborhood_name": "Quarryrow"
     },
