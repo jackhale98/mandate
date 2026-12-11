@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 462
+          "margin_pm": 446
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -444
+          "margin_pm": -442
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 84
+          "margin_pm": 82
         }
       ]
     }
@@ -255,6 +255,7 @@
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
+          "table": "Noroton",
           "town": "Noroton",
           "weeks": "12",
           "year": "2020"
@@ -282,6 +283,7 @@
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
+          "table": "Noroton",
           "town": "Noroton",
           "weeks": "12",
           "year": "2020"
@@ -372,6 +374,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.G.S0.-.B2GE.BR43.-.EOEKV.PQO",
-  "build": "0.1.0 · 1e082d3c"
+  "code": "M1.G.S0.-.B2GE.BR43.-.2O3QB.ZXA",
+  "build": "0.1.0 · cd39c8e7"
 }

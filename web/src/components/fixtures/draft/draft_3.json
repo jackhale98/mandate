@@ -1,6 +1,96 @@
 {
   "openings": [
     {
+      "town": 18,
+      "town_name": "Gariwick",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "2",
+        "chair": "Odile Rookson",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1820",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Nadia Grayley",
+        "member_cast": "yes",
+        "members": "4",
+        "month_key": "month-1",
+        "other": "Garton",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 18,
+          "name": "Gariwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-team",
+      "standfirst_key": "pitch-team-standfirst",
+      "paper": {
+        "id": 18,
+        "name_key": "outlet-local_paper",
+        "place": "The Gariwick Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "fan",
+          "id": 1414,
+          "name": "Selma Ever",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "chair",
+          "id": 1420,
+          "name": "Odile Rookson",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "member",
+          "id": 653,
+          "name": "Nadia Grayley",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.team",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 293
+      },
+      "picture_caption_key": "pitch-team-picture"
+    },
+    {
       "town": 5,
       "town_name": "Rosiridge",
       "town_class": "city",
@@ -187,105 +277,6 @@
         "id": 115
       },
       "picture_caption_key": "pitch-water-picture"
-    },
-    {
-      "town": 5,
-      "town_name": "Rosiridge",
-      "town_class": "city",
-      "template": "arc.rival",
-      "title_key": "arc-rival",
-      "args": {
-        "ally": "Dov Harrowson",
-        "ally_cast": "yes",
-        "backer": "Thea Haddadwell",
-        "backer_cast": "yes",
-        "chair": "Gabe Lang",
-        "chair_cast": "yes",
-        "day": "9",
-        "hall": "Westend",
-        "holder_stands": "yes",
-        "margin": "0",
-        "month_key": "month-9",
-        "paper": "The Rosiridge Ledger",
-        "paper_cast": "yes",
-        "place": "Rosiridge",
-        "race_day": "3",
-        "race_month_key": "month-11",
-        "rival": "Dal Petrov",
-        "town": "Rosiridge",
-        "ward": "Rosiridge",
-        "ward_cast": "yes",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 5,
-          "name": "Rosiridge",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 6,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": true,
-      "opens": {
-        "day_number": 737551,
-        "year": 2020,
-        "month": 9,
-        "day": 9
-      },
-      "pitch_key": "pitch-rival",
-      "standfirst_key": "pitch-rival-standfirst",
-      "paper": {
-        "id": 5,
-        "name_key": "outlet-local_paper",
-        "place": "The Rosiridge Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "rival",
-          "id": 576,
-          "name": "Dal Petrov",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "chair",
-          "id": 1273,
-          "name": "Gabe Lang",
-          "role_key": "occupation-editor"
-        },
-        {
-          "role": "backer",
-          "id": 1276,
-          "name": "Thea Haddadwell",
-          "role_key": "occupation-union_steward"
-        },
-        {
-          "role": "ally",
-          "id": 1270,
-          "name": "Dov Harrowson",
-          "role_key": "occupation-teacher"
-        }
-      ],
-      "tag": {
-        "template": "arc.rival",
-        "matter": "sector.manufacturing",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 94
-      },
-      "picture_caption_key": "pitch-rival-picture"
     }
   ],
   "challenger": {
