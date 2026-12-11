@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -482
+          "margin_pm": -500
         },
         {
           "factor": "issues",
           "key": "factor-issues",
-          "margin_pm": -67
+          "margin_pm": -64
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 43
+          "margin_pm": 47
         }
       ]
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.U3ZVW.TYI",
-  "build": "0.1.0 · dd73d3e1"
+  "code": "M1.3.S0.-.B2GE.BR43.-.T4D0I.B3K",
+  "build": "0.1.0 · 8f8afb76"
 }

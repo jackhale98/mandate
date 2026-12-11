@@ -187,6 +187,7 @@ arc-plant = the plant
 arc-plant-short-time = Short weeks at { $plant } since { $month } { $year }, and nobody has said for how long.
 arc-plant-notice = A closure notice is up at { $plant }: it shuts on { $closes_month } { $closes_day }, { $closes_year } unless orders come back.
 arc-plant-hall = { $steward } has called the members of { $plant } to { $hall }. The notice runs out on { $closes_month } { $closes_day }.
+arc-plant-works = { $owner } will sit down at { $plant } before the notice runs out on { $closes_month } { $closes_day }. Head office wants the gap closed.
 arc-plant-eve = The last weeks of the notice at { $plant }. It shuts on { $closes_month } { $closes_day } unless orders come back.
 arc-plant-reprieved = The notice at { $plant } has been lifted. { $jobs } jobs stay, on short weeks for now.
 arc-plant-scare = Full weeks are back at { $plant }. The short time ended before any notice went up.
@@ -1627,3 +1628,20 @@ talk-arc-broker-scheme-tip = Tell { $reporter } what { $broker } has been doing
 talk-arc-broker-scheme-tip-say = "You'll want to look at who { $broker } has been paying, and who owes them."
 talk-arc-broker-scheme-tip-yes = "Give me the names. I'll see what holds up."
 talk-arc-broker-scheme-tip-no = "I'd need more than that before I'd go near { $broker }."
+
+## The hearing (arc.hearing; EXCHANGE_SCENES §6.3): the members question the
+## player over a story about them. `$questioner`, `$ally`, `$chamber`,
+## `$fact`, `$subject`.
+arc-hearing = the motion over { $fact }
+arc-hearing-motion = { $questioner } has moved a motion over { $fact }. The members will question you at { $chamber } by { $clock_month } { $clock_day }.
+arc-hearing-cleared = The members kept their confidence in you over { $fact }.
+arc-hearing-warned = The members split over { $fact }. You keep your seat, with a warning.
+arc-hearing-censured = The members censured you over { $fact }.
+talk-arc-hearing-ally = Ask { $ally } to speak for you at the hearing
+talk-arc-hearing-ally-say = "The members will question me over { $fact }. Would you say a word for me?"
+talk-arc-hearing-ally-yes = "I will. Keep your answers short, and let me finish mine."
+talk-arc-hearing-ally-no = "Not on this one. Ask me about something else."
+talk-arc-hearing-brief = Ask { $questioner } what they mean to ask
+talk-arc-hearing-brief-say = "If you are going to question me, tell me what about."
+talk-arc-hearing-brief-cold = "You will hear it with everyone else."
+talk-arc-hearing-brief-yes = "The story first. Then what you told the paper. Then whether we should trust you."

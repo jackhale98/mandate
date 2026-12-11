@@ -204,7 +204,7 @@ fn filing_against_the_party_s_own_holder_leaves_the_player_their_seat() {
             assert_eq!(r.nominee, holder.map(|h| h.0));
             assert_eq!(r.instead, Some(seat));
             // Standing as the campaign opened (it moves a little within a turn).
-            assert!(r.standing.abs_diff(60) <= 2);
+            assert!(r.standing.abs_diff(60) <= 2, "seed {seed}: {}", r.standing);
         } else {
             nominated += 1;
             assert_eq!(standing_for(&e), Some(exec), "seed {seed}");

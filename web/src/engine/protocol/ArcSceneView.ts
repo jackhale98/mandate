@@ -3,12 +3,14 @@ import type { DateView } from "./DateView";
 import type { LocationView } from "./LocationView";
 import type { PersonRefView } from "./PersonRefView";
 import type { RouteView } from "./RouteView";
+import type { SceneCountView } from "./SceneCountView";
 import type { SceneGroupView } from "./SceneGroupView";
 import type { SceneLockedView } from "./SceneLockedView";
 import type { SceneOptionView } from "./SceneOptionView";
 import type { ScenePromptView } from "./ScenePromptView";
 import type { SceneResultView } from "./SceneResultView";
 import type { SceneRoundView } from "./SceneRoundView";
+import type { SceneTableView } from "./SceneTableView";
 import type { TextView } from "./TextView";
 
 /**
@@ -75,4 +77,12 @@ locked: SceneLockedView | null,
 /**
  * The rounds played so far, in order.
  */
-played: Array<SceneRoundView>, result: SceneResultView | null, };
+played: Array<SceneRoundView>, result: SceneResultView | null, 
+/**
+ * A negotiation's table (layout `table`).
+ */
+table: SceneTableView | null, 
+/**
+ * A members' scene's count (layout `members`).
+ */
+count: SceneCountView | null, };

@@ -33,7 +33,8 @@
 // stood at the notice), `conceded` (the steward carries short time),
 // `offered` (the manager makes the case), `balloted` (the line stopped);
 // from the meeting `tabled` and its ends `meeting_won`, `meeting_split`,
-// `meeting_lost`, `stayed_away`.
+// `meeting_lost`, `stayed_away`; from the works' table (its second turn)
+// `works_dealt` and `works_away`.
 //
 // A run of the arc as it was before (stages `layoffs`, `walkout`,
 // `organising`) ends where it stands when a save loads: its stages are gone.
@@ -207,6 +208,67 @@
             { "to": "answered", "when": [ { "type": "plant", "slot": "site", "status": ["closed"] },
                 { "type": "law_in_force", "templates": ["policy.closure_response", "family.closure_response", "policy.hardship_fund"] } ] },
             { "to": "closed", "when": [ { "type": "plant", "slot": "site", "status": ["closed"] } ] },
+            { "to": "works", "clock_within_days": 0 } ] },
+
+        // The second turn (EXCHANGE_SCENES §10.3, *table*): a negotiation
+        // at the works, the manager across the table for the parent firm.
+        // They want the gap closed (the plant's demand against the line it
+        // is reprieved at); what the player can put on the table is real:
+        // short time the steward will carry (for someone who was at the
+        // gate, carried the hall, or whom the steward thinks well of), a
+        // law for the plant in force, and their own word for the works.
+        // Nothing put there happens unless a deal is struck; then each is
+        // relief on the plant's margin, and the economy's review decides.
+        // The hall's scene was this chapter's: the same arc may hold its
+        // next turn's.
+        { "id": "works", "key": "arc-plant-works", "climax": true, "rise": 0.02,
+          "clock": { "days": [14, 21] },
+          "beats": [
+            { "id": "table", "type": "exchange", "once": true,
+              "at": "site", "time": "half",
+              "sides": { "other": "owner" },
+              "layout": "table",
+              "audience": [ { "from": "person", "role": "owner", "start": "demand" } ],
+              "rounds": 3,
+              "prompts": [
+                { "round": 1, "from": ["demand", "terms"] },
+                { "round": 2, "from": ["debt_record", "terms"] },
+                { "round": 3, "from": ["terms"] } ],
+              "moves": ["offer", "own", "turn", "pass"],
+              "table": {
+                "wants": [ { "type": "relief", "place": "site" } ],
+                "offers": [
+                  { "id": "short_time", "worth": 0.6, "sets": "conceded",
+                    "when": [ { "type": "arc_mark", "mark": "conceded", "is": false },
+                      { "type": "any", "of": [
+                        { "type": "arc_mark", "mark": "at_gate" },
+                        { "type": "arc_mark", "mark": "meeting_won" },
+                        { "type": "opinion", "slot": "steward", "min": 15 } ] } ],
+                    "effects": [ { "type": "plant_relief", "place": "site", "relief": 0.08, "months": 12 } ] },
+                  { "id": "law", "worth": 0.6, "sets": "offered",
+                    "when": [ { "type": "arc_mark", "mark": "offered", "is": false },
+                      { "type": "law_in_force", "templates": ["policy.closure_response", "family.closure_response", "policy.small_business_grants"] } ],
+                    "effects": [ { "type": "plant_relief", "place": "site", "relief": 0.08, "months": 12 } ] },
+                  { "id": "word", "worth": 0.3,
+                    "effects": [ { "type": "plant_relief", "place": "site", "relief": 0.02, "months": 6 } ] } ] },
+              // Across a table an offer moves the other side by its worth
+              // (placeholder: tuning waits for the end of M6).
+              "params": { "gain": 1.6 },
+              "outcome": {
+                // A deal goes to head office with the manager behind it.
+                "won": { "sets": "works_dealt", "heat": -0.15,
+                  "effects": [ { "type": "plant_relief", "place": "site", "relief": 0.04, "months": 12 } ] },
+                "lost": { "heat": 0.10,
+                  "effects": [ { "type": "opinion", "role": "owner", "delta": -3 } ] },
+                "absent": { "sets": "works_away", "heat": 0.10,
+                  "effects": [ { "type": "opinion", "role": "owner", "delta": -4, "memory": "ignored_me" } ] } },
+              "text": "exchange-works" },
+          ],
+          "next": [
+            { "to": "reprieved", "when": [ { "type": "plant", "slot": "site", "status": ["short_time", "running"] } ] },
+            { "to": "answered", "when": [ { "type": "plant", "slot": "site", "status": ["closed"] },
+                { "type": "law_in_force", "templates": ["policy.closure_response", "family.closure_response", "policy.hardship_fund"] } ] },
+            { "to": "closed", "when": [ { "type": "plant", "slot": "site", "status": ["closed"] } ] },
             { "to": "eve", "clock_within_days": 0 } ] },
 
         // The last weeks of the notice: the economy decides.
@@ -234,7 +296,9 @@
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "conceded" }, { "type": "arc_mark", "mark": "offered" } ] } ],
               "type": "record", "delta": 0.04 },
             { "when": [ { "type": "arc_mark", "mark": "offered" } ], "type": "favour", "role": "owner", "owed_to_player": true },
-            { "when": [ { "type": "arc_mark", "mark": "conceded" } ], "type": "opinion", "role": "steward", "delta": 6 } ] } },
+            { "when": [ { "type": "arc_mark", "mark": "conceded" } ], "type": "opinion", "role": "steward", "delta": 6 },
+            // A deal struck at the works is the manager's win too.
+            { "when": [ { "type": "arc_mark", "mark": "works_dealt" } ], "type": "opinion", "role": "owner", "delta": 4 } ] } },
         // Hours came back before any notice: nobody was told how close it was.
         { "id": "scare", "key": "arc-plant-scare",
           "exit": { "effects": [
@@ -260,6 +324,8 @@
             { "when": [ { "type": "arc_mark", "mark": "with_owner" } ], "type": "opinion", "role": "owner", "delta": 4 },
             { "when": [ { "type": "arc_mark", "mark": "balloted" } ], "type": "opinion", "role": "owner", "delta": -4 },
             { "when": [ { "type": "arc_mark", "mark": "meeting_lost" } ], "type": "opinion", "role": "steward", "delta": -4 },
+            // Nobody came to the works' table.
+            { "when": [ { "type": "arc_mark", "mark": "works_away" } ], "type": "approval", "area": "hood", "delta": -0.01, "classes": [0] },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "meeting_won" }, { "type": "arc_mark", "mark": "meeting_split" } ] } ],
               "type": "record", "delta": 0.01 },
             { "when": [ { "type": "arc_mark", "mark": "stayed_away" } ], "type": "approval", "area": "hood", "delta": -0.02, "classes": [0] } ] } },

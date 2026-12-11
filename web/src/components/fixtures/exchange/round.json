@@ -1190,5 +1190,7 @@
     }
   },
   "played": [],
-  "result": null
+  "result": null,
+  "table": null,
+  "count": null
 }

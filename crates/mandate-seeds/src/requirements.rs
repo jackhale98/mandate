@@ -276,6 +276,21 @@ pub const ALL: &[Requirement] = &[
         holds: favour_called_on_a_bill_taken_up,
     },
     Requirement {
+        name: "favour_table_opens_idle",
+        needs: "a small idle world where, within 12 turns, the first scene on offer is a favour's table at home (EXCHANGE_SCENES §6.2: a called favour, the negotiation table)",
+        holds: favour_table_opens_idle,
+    },
+    Requirement {
+        name: "works_table_opens_idle",
+        needs: "a small idle world where, within 12 turns, the plant's works table opens at home after its hall meeting (EXCHANGE_SCENES §10.3: the plant's second turn)",
+        holds: works_table_opens_idle,
+    },
+    Requirement {
+        name: "hearing_after_an_envelope",
+        needs: "a small world where the player takes the envelope on the first turn and, ending turns, the first scene on offer within 16 turns is the hearing (EXCHANGE_SCENES §6.3)",
+        holds: hearing_after_an_envelope,
+    },
+    Requirement {
         name: "union_hall_shows_the_works_yard",
         needs: "a small world whose home town has a union hall and a hidden works yard (G2: the hall's introduction shows the yard)",
         holds: union_hall_shows_the_works_yard,
@@ -285,6 +300,64 @@ pub const ALL: &[Requirement] = &[
 fn union_hall_shows_the_works_yard(seed: u64) -> bool {
     let e = small(seed);
     place_in(&e, PlaceKind::UnionHall) && place_in(&e, PlaceKind::WorksYard)
+}
+
+// --- The negotiation table and the hearing (EXCHANGE_SCENES §6.2, §6.3, §10.3) -------------
+
+/// The arc template and the beat key of the first scene on offer, if any.
+fn first_scene(e: &Engine) -> Option<(String, String)> {
+    let (run, beat, _) = mandate_sim::arcs::exchange::view::open_scenes(e.state(), e.content())
+        .into_iter()
+        .next()?;
+    let r = e.state().arcs.run(run)?;
+    Some((r.template.clone(), beat.key()))
+}
+
+/// End turns (at most `turns`) until a scene is on offer: whether the first
+/// is `template`'s `beat`. The browser spec does the same and opens it.
+fn first_scene_is(e: &mut Engine, turns: u32, template: &str, beat: &str) -> bool {
+    for _ in 0..turns {
+        if !end_turn(e) {
+            return false;
+        }
+        if let Some((t, b)) = first_scene(e) {
+            return t == template && b == beat;
+        }
+    }
+    false
+}
+
+fn favour_table_opens_idle(seed: u64) -> bool {
+    let mut e = small(seed);
+    first_scene_is(&mut e, 12, "arc.favour_debt", "called_in.table")
+}
+
+fn works_table_opens_idle(seed: u64) -> bool {
+    let mut e = small(seed);
+    for _ in 0..12 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+        if first_scene(&e).is_some_and(|(t, b)| t == "arc.plant_closure" && b == "works.table") {
+            return true;
+        }
+    }
+    false
+}
+
+/// The envelope as the agenda's talk takes it (the routed `Act` is that
+/// conversation, `actions::verbs`).
+fn hearing_after_an_envelope(seed: u64) -> bool {
+    use mandate_sim::actions::Action;
+    let mut e = small(seed);
+    let take = e.route(PlayerCommand::Act {
+        action: Action::TakeBribe,
+        late_night: true,
+    });
+    if e.apply(take).is_err() {
+        return false;
+    }
+    first_scene_is(&mut e, 16, "arc.hearing", "motion.hearing")
 }
 
 // --- A favour called in (story gaps) ------------------------------------------------------

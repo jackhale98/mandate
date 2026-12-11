@@ -23317,9 +23317,33 @@
           "format": "double",
           "type": "number"
         },
+        "bind": {
+          "default": 0.5,
+          "description": "What a yes would cost the player (`bind`): their seat, their\nparty's line, a promise.",
+          "format": "double",
+          "type": "number"
+        },
+        "contradiction": {
+          "default": 0.7,
+          "description": "A denial on the record that the story contradicts.",
+          "format": "double",
+          "type": "number"
+        },
         "crisis": {
           "default": 0.5,
           "description": "A crisis let pass with no answer of the player's (`crisis_record`),\nand one answered with a law of theirs (`record`).",
+          "format": "double",
+          "type": "number"
+        },
+        "debt_record": {
+          "default": 0.5,
+          "description": "A word broken to them, or a call let pass (`debt_record`).",
+          "format": "double",
+          "type": "number"
+        },
+        "demand": {
+          "default": 0.8,
+          "description": "What the other side asks for across a table (`demand`): a vote.",
           "format": "double",
           "type": "number"
         },
@@ -23372,6 +23396,12 @@
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
+        },
+        "relief_scale": {
+          "default": 5.0,
+          "description": "A plant's demand: its gap to its reprieve line, × this.",
+          "format": "double",
+          "type": "number"
         },
         "thin_line": {
           "description": "The record under which \"thin\" is an attack.",
@@ -24404,8 +24434,14 @@
     },
     "TableDef": {
       "additionalProperties": false,
-      "description": "Offers wait on the table and take effect only if a deal is struck\n(§2.4). **Not built yet** (the negotiation arrives with the favour's\narc): parsed and validated, and an arc that uses it is never raised.",
+      "description": "Offers wait on the table and take effect only if a deal is struck\n(§2.4): the other side's lean ends at or over 0 with something on the\ntable and every round answered. Under `walk_away` there is no deal.",
       "properties": {
+        "offers": {
+          "items": {
+            "$ref": "#/$defs/TableOfferDef"
+          },
+          "type": "array"
+        },
         "wants": {
           "items": {
             "$ref": "#/$defs/TableWant"
@@ -24425,6 +24461,64 @@
       },
       "type": "object"
     },
+    "TableOfferDef": {
+      "additionalProperties": false,
+      "description": "Something the player may put on the table (§2.4, §6.2): a line of\nkind `offer` while its conditions hold. Nothing it does happens unless\na deal is struck; then its mark is set and its effects requested.",
+      "properties": {
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/GatedEffect"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "`offer:<id>`; its words are `<text>-offer-<id>`.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/TableOfferKind",
+          "default": "term"
+        },
+        "sets": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "when": {
+          "description": "Conditions on the run's cast (an arc gate).",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "type": "array"
+        },
+        "worth": {
+          "description": "What it is worth to the other side: the line's strength (0..1).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "worth"
+      ],
+      "type": "object"
+    },
+    "TableOfferKind": {
+      "description": "What an offer is.",
+      "oneOf": [
+        {
+          "const": "vote",
+          "description": "The vote a `vote` want asks for: declared, by the vote's own\nrules, when the deal is struck.",
+          "type": "string"
+        },
+        {
+          "const": "term",
+          "description": "A term: its mark and its effects, when the deal is struck.",
+          "type": "string"
+        }
+      ]
+    },
     "TableVote": {
       "enum": [
         "yes",
@@ -24433,11 +24527,11 @@
       "type": "string"
     },
     "TableWant": {
-      "description": "Something the other side asks for across a table.",
+      "description": "Something the other side asks for across a table (§2.4): what their\n`demand` prompt names and what the offers answer.",
       "oneOf": [
         {
           "additionalProperties": false,
-          "description": "The player's vote on the bill cast in a role.",
+          "description": "The player's vote on the bill a person in a role wants: the one\nthey called a favour in on, else the one a yes would cost the\nplayer (`bill_costs`, taken up).",
           "properties": {
             "role": {
               "type": "string"
@@ -24454,6 +24548,24 @@
             "type",
             "role",
             "vote"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Relief for the plant at a place role: the gap between its demand\nand the line it is reprieved at.",
+          "properties": {
+            "place": {
+              "type": "string"
+            },
+            "type": {
+              "const": "relief",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "place"
           ],
           "type": "object"
         }
@@ -27384,6 +27496,17 @@
         },
         "story_weight": {
           "description": "The paper's story: its weight in the media's own perception rule\nwhen the result is at a threshold (`win`, `lose`), less under it.",
+          "format": "double",
+          "type": "number"
+        },
+        "watch_burned": {
+          "default": -2.0,
+          "format": "double",
+          "type": "number"
+        },
+        "watch_paid": {
+          "default": 2.0,
+          "description": "A watcher's opinion when a table ends in a deal, and when it ends\nin none (`table.watchers`).",
           "format": "double",
           "type": "number"
         }

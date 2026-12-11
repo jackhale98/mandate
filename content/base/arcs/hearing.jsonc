@@ -1,0 +1,120 @@
+// The hearing (EXCHANGE_SCENES §6.3): the mirror of the party row, with the
+// player as the one accused. A story is running about the player and the
+// body they sit on wants answers: a member has moved a motion, and the
+// player is questioned in the chamber before the members vote on it.
+//
+// Raised by the facts as they are: a scandal running in the town about the
+// player (DEC-034; the media's own rules broke it) while the player holds a
+// vote in the body (`holds_power`, read through the constitution). Nothing
+// here names an office or a body: the members are the holders of the power
+// where the run is.
+//
+// The turn is played (DEC-112): a scene of three rounds with the members as
+// heads, one each, each starting where the simulation has them (opinion,
+// party, favours: `support`); the player needs a majority. The questioner
+// draws from one file: the fact itself, then what the player said to the
+// paper if it was a denial (`contradiction`) or what the questioner holds
+// beyond the story (`evidence_held`), then whether the body should keep its
+// confidence (`fitness`), which the player's record answers. Lying is
+// possible, priced and shown: a denial unravels with the evidence that
+// exists.
+//
+// Preparation is real: a colleague who agrees to speak (`endorsed`, the
+// `second` line) and a word with the questioner beforehand (`briefed`: the
+// first round is not cold).
+//
+// Transitions read; beats write. The edges read the scene's marks and the
+// clock. Marks: `endorsed`, `briefed`; from the scene `cleared`, `warned`,
+// `censured` and `stayed_away`.
+//
+// Not built: a motion's own vote as a bill, a story about the result (the
+// outcome's standing and record are what the body's verdict costs).
+{
+  "kind": "arcs",
+  "items": [
+    {
+      "id": "arc.hearing", "title_key": "arc-hearing", "kind": "politics", "themes": ["scheme"],
+      "tiers": ["local"], "cooldown_days": 365,
+      "raise": [
+        { "type": "scandal", "about": "player" },
+        { "type": "holds_power", "power": "approve_ordinance" } ],
+      "roles": [
+        { "id": "questioner", "cast": { "type": "post", "power": "approve_ordinance" } },
+        { "id": "ally", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "same" } },
+        { "id": "chamber", "cast": { "type": "workplace", "of": "questioner" } },
+      ],
+      "facts": [ { "type": "scandal", "about": "player" } ],
+      "sides": { "ally": "ally", "opponent": "questioner" },
+      "heat": { "start": 0.2 },
+      "stages": [
+        // The motion: the members will hear the player before they vote.
+        { "id": "motion", "key": "arc-hearing-motion", "climax": true, "rise": 0.02,
+          "clock": { "days": [14, 21] },
+          "beats": [
+            // A colleague agrees to speak for the player.
+            { "id": "ally", "type": "talk", "with": "ally",
+              "choice": { "label_key": "talk-arc-hearing-ally", "say_key": "talk-arc-hearing-ally-say",
+                "replies": [
+                  { "key": "talk-arc-hearing-ally-yes", "agrees": true, "sets": "endorsed",
+                    "when": [ { "type": "any", "of": [
+                      { "type": "opinion", "slot": "speaker", "min": 10 },
+                      { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ] },
+                  { "key": "talk-arc-hearing-ally-no" } ] } },
+            // A word with the questioner: what they mean to ask.
+            { "id": "brief", "type": "talk", "with": "questioner", "sets": "briefed",
+              "effects": [ { "type": "learn", "role": "questioner", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-hearing-brief", "say_key": "talk-arc-hearing-brief-say",
+                "replies": [
+                  { "key": "talk-arc-hearing-brief-cold", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "max": -20 } ] },
+                  { "key": "talk-arc-hearing-brief-yes", "agrees": true } ] } },
+            { "id": "hearing", "type": "exchange", "once": true,
+              "at": "chamber", "time": "slot",
+              "sides": { "other": "questioner", "second": "ally" },
+              "layout": "members",
+              "audience": [ { "from": "members", "power": "approve_ordinance", "max": 5, "start": "support" } ],
+              "count": { "needs": "majority" },
+              "rounds": 3,
+              "prompts": [
+                { "round": 1, "from": ["the_fact", "top_worry"] },
+                { "round": 2, "from": ["contradiction", "evidence_held", "top_worry"] },
+                { "round": 3, "from": ["fitness"] } ],
+              "moves": ["record", "own", "deny", "turn", "second", "pass"],
+              "prep": [
+                { "mark": "endorsed", "adds": "second" },
+                { "mark": "briefed", "removes": "cold" } ],
+              "outcome": {
+                "won": { "sets": "cleared", "heat": -0.2 },
+                "split": { "sets": "warned" },
+                "lost": { "sets": "censured", "heat": 0.1 },
+                "absent": { "sets": "stayed_away", "heat": 0.1 } },
+              "text": "exchange-hearing" },
+          ],
+          "next": [
+            { "to": "cleared", "when": [ { "type": "arc_mark", "mark": "cleared" } ] },
+            { "to": "warned", "when": [ { "type": "arc_mark", "mark": "warned" } ] },
+            { "to": "censured", "when": [ { "type": "arc_mark", "mark": "censured" } ] },
+            { "to": "censured", "when": [ { "type": "arc_mark", "mark": "stayed_away" } ] },
+            { "to": "censured", "clock_within_days": 0 } ] },
+
+        // The members voted to keep their confidence.
+        { "id": "cleared", "key": "arc-hearing-cleared",
+          "exit": { "effects": [
+            { "type": "standing", "delta": 1 },
+            { "type": "opinion", "role": "questioner", "delta": -3 },
+            { "when": [ { "type": "arc_mark", "mark": "endorsed" } ], "type": "opinion", "role": "ally", "delta": 2 } ] } },
+        // A warning: no censure, and no confidence either.
+        { "id": "warned", "key": "arc-hearing-warned",
+          "exit": { "effects": [
+            { "type": "standing", "delta": -1 } ] } },
+        // Censured, or the chair stood empty.
+        { "id": "censured", "key": "arc-hearing-censured",
+          "exit": { "effects": [
+            { "type": "standing", "delta": -3 },
+            { "type": "record", "delta": -0.02 },
+            { "when": [ { "type": "arc_mark", "mark": "stayed_away" } ], "type": "standing", "delta": -1 },
+            { "when": [ { "type": "arc_mark", "mark": "endorsed" } ], "type": "opinion", "role": "ally", "delta": -3 } ] } },
+      ],
+    },
+  ],
+}

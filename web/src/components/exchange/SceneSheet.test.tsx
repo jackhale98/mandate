@@ -148,6 +148,34 @@ describe("the scene's screen", () => {
     expect(c.close).toHaveBeenCalled();
   });
 
+  it("a negotiation shows what they want and what is on the table; a hearing, the count (EXCHANGE_SCENES §6.2, §6.3)", () => {
+    const v = load("round");
+    expect(screen.queryByTestId("scene-table")).toBeNull();
+    const want = { key: "exchange-table-want-vote", args: { ...v.args, law_key: "policy-property-tax" } };
+    const put = { key: "exchange-table-offer-vote", args: { ...v.args, law_key: "policy-property-tax" } };
+    for (const plain of [false, true]) {
+      setup({ ...v, layout: "table", table: { wants: [want], offered: [] }, count: null }, plain);
+      let scene = screen.getByTestId("scene");
+      expect(scene.dataset.layout).toBe("table");
+      clean(scene);
+      expect(screen.getByTestId("scene-table-theirs").textContent).toMatch(/Your vote for/);
+      expect(screen.getByTestId("scene-table-yours").textContent).toMatch(/nothing yet/);
+      expect(screen.queryByTestId("scene-count")).toBeNull();
+      cleanup();
+      setup({ ...v, layout: "table", table: { wants: [want], offered: [put] }, count: null }, plain);
+      expect(screen.getByTestId("scene-table-yours").textContent).toMatch(/your vote for/);
+      cleanup();
+      setup({ ...v, layout: "members", table: null, count: { with: 2, against: 1, unknown: 1, needs: 3, of: 5 } }, plain);
+      scene = screen.getByTestId("scene");
+      clean(scene);
+      expect(screen.getByTestId("scene-count").textContent).toBe("2 with you, 1 against, 1 you cannot read. You need 3 of 5.");
+      expect(screen.queryByTestId("scene-table")).toBeNull();
+      cleanup();
+    }
+    setup({ ...v, layout: "members", table: null, count: { with: 3, against: 0, unknown: 0, needs: 3, of: 5 } });
+    expect(screen.getByTestId("scene-count").textContent).toBe("3 with you, 0 against. You need 3 of 5.");
+  });
+
   it("in quick mode, is the same choices as a plain list", () => {
     const v = load("round");
     setup(v, true);

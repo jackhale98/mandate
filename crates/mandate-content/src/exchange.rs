@@ -255,7 +255,10 @@ impl SourceKind {
     /// It always gives a prompt (a round that ends in one never falls
     /// silent): the room's question, the matter itself.
     pub fn always(self) -> bool {
-        matches!(self, SourceKind::TopWorry | SourceKind::TheMatter)
+        matches!(
+            self,
+            SourceKind::TopWorry | SourceKind::TheMatter | SourceKind::Terms | SourceKind::Fitness
+        )
     }
 
     /// A fault of the player's own: the `own` line answers it.
@@ -272,6 +275,9 @@ impl SourceKind {
                 | SourceKind::TheFact
                 | SourceKind::Contradiction
                 | SourceKind::CrisisRecord
+                | SourceKind::Demand
+                | SourceKind::DebtRecord
+                | SourceKind::EvidenceHeld
         )
     }
 
@@ -279,7 +285,10 @@ impl SourceKind {
     pub fn deniable(self) -> bool {
         matches!(
             self,
-            SourceKind::Scandal | SourceKind::HiddenFact | SourceKind::TheFact
+            SourceKind::Scandal
+                | SourceKind::HiddenFact
+                | SourceKind::TheFact
+                | SourceKind::EvidenceHeld
         )
     }
 
@@ -292,8 +301,9 @@ impl SourceKind {
     }
 
     /// The engine builds it (the debate's nine, the matter a verb's scene
-    /// is about, a crisis let pass). A scene that lists another is parsed
-    /// and validated, and its arc is never raised.
+    /// is about, a crisis let pass, the table's four and the hearing's
+    /// four). A scene that lists another (`who_else`, `who_pays`) is
+    /// parsed and validated, and its arc is never raised.
     pub fn built(self) -> bool {
         matches!(
             self,
@@ -308,6 +318,14 @@ impl SourceKind {
                 | SourceKind::HiddenFact
                 | SourceKind::GoverningRecord
                 | SourceKind::TopWorry
+                | SourceKind::Demand
+                | SourceKind::DebtRecord
+                | SourceKind::Bind
+                | SourceKind::Terms
+                | SourceKind::TheFact
+                | SourceKind::Contradiction
+                | SourceKind::EvidenceHeld
+                | SourceKind::Fitness
         )
     }
 }
@@ -508,14 +526,20 @@ pub struct CountDef {
     pub needs: CountNeeds,
 }
 
-/// Something the other side asks for across a table.
+/// Something the other side asks for across a table (§2.4): what their
+/// `demand` prompt names and what the offers answer.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(remote = "Self")]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 #[schemars(tag = "type", !remote)]
 pub enum TableWant {
-    /// The player's vote on the bill cast in a role.
+    /// The player's vote on the bill a person in a role wants: the one
+    /// they called a favour in on, else the one a yes would cost the
+    /// player (`bill_costs`, taken up).
     Vote { role: String, vote: TableVote },
+    /// Relief for the plant at a place role: the gap between its demand
+    /// and the line it is reprieved at.
+    Relief { place: String },
 }
 mandate_core::internally_tagged!(TableWant, "type");
 
@@ -538,16 +562,57 @@ pub struct WatchersDef {
     pub who: Option<String>,
 }
 
+/// What an offer is.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum TableOfferKind {
+    /// The vote a `vote` want asks for: declared, by the vote's own
+    /// rules, when the deal is struck.
+    Vote,
+    /// A term: its mark and its effects, when the deal is struck.
+    #[default]
+    Term,
+}
+
+/// Something the player may put on the table (§2.4, §6.2): a line of
+/// kind `offer` while its conditions hold. Nothing it does happens unless
+/// a deal is struck; then its mark is set and its effects requested.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct TableOfferDef {
+    /// `offer:<id>`; its words are `<text>-offer-<id>`.
+    pub id: String,
+    #[serde(default)]
+    pub kind: TableOfferKind,
+    /// What it is worth to the other side: the line's strength (0..1).
+    pub worth: f64,
+    /// Conditions on the run's cast (an arc gate).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub when: Vec<crate::condition::Condition>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sets: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<crate::arcs::GatedEffect>,
+}
+
 /// Offers wait on the table and take effect only if a deal is struck
-/// (§2.4). **Not built yet** (the negotiation arrives with the favour's
-/// arc): parsed and validated, and an arc that uses it is never raised.
+/// (§2.4): the other side's lean ends at or over 0 with something on the
+/// table and every round answered. Under `walk_away` there is no deal.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TableDef {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub wants: Vec<TableWant>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub offers: Vec<TableOfferDef>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub watchers: Option<WatchersDef>,
+}
+
+impl TableDef {
+    pub fn offer(&self, id: &str) -> Option<&TableOfferDef> {
+        self.offers.iter().find(|o| o.id == id)
+    }
 }
 
 /// How a scene ends.
@@ -649,11 +714,6 @@ impl ArcExchangeDef {
     /// The parts the engine does not do yet (the arc is never raised).
     pub fn not_yet(&self) -> Vec<String> {
         let mut out = Vec::new();
-        if self.table.is_some() {
-            out.push(
-                "a `table` (the negotiation's conditional offers: with the favour's arc)".into(),
-            );
-        }
         for r in &self.prompts {
             for s in &r.from {
                 if !s.built() {
@@ -727,6 +787,34 @@ pub struct SizeParams {
     /// and one answered with a law of theirs (`record`).
     #[serde(default = "half")]
     pub crisis: f64,
+    /// What the other side asks for across a table (`demand`): a vote.
+    #[serde(default = "demand")]
+    pub demand: f64,
+    /// A plant's demand: its gap to its reprieve line, × this.
+    #[serde(default = "relief_scale")]
+    pub relief_scale: f64,
+    /// A word broken to them, or a call let pass (`debt_record`).
+    #[serde(default = "half")]
+    pub debt_record: f64,
+    /// What a yes would cost the player (`bind`): their seat, their
+    /// party's line, a promise.
+    #[serde(default = "half")]
+    pub bind: f64,
+    /// A denial on the record that the story contradicts.
+    #[serde(default = "contradiction")]
+    pub contradiction: f64,
+}
+
+fn demand() -> f64 {
+    0.8
+}
+
+fn relief_scale() -> f64 {
+    5.0
+}
+
+fn contradiction() -> f64 {
+    0.7
 }
 
 fn half() -> f64 {
@@ -855,6 +943,20 @@ pub struct WorldParams {
     /// The paper's story: its weight in the media's own perception rule
     /// when the result is at a threshold (`win`, `lose`), less under it.
     pub story_weight: f64,
+    /// A watcher's opinion when a table ends in a deal, and when it ends
+    /// in none (`table.watchers`).
+    #[serde(default = "watch_paid")]
+    pub watch_paid: f64,
+    #[serde(default = "watch_burned")]
+    pub watch_burned: f64,
+}
+
+fn watch_paid() -> f64 {
+    2.0
+}
+
+fn watch_burned() -> f64 {
+    -2.0
 }
 
 /// Every constant of the exchange (§5.6). Placeholders, all of them.
@@ -960,6 +1062,11 @@ impl Default for ExchangeParams {
                 gravity_crime: 1.0,
                 kept: 0.5,
                 crisis: 0.5,
+                demand: 0.8,
+                relief_scale: 5.0,
+                debt_record: 0.5,
+                bind: 0.5,
+                contradiction: 0.7,
             },
             public_share: 0.6,
             voted_share: 0.5,
@@ -1056,6 +1163,8 @@ impl Default for ExchangeParams {
                 second_lost: -5.0,
                 pressed: -4.0,
                 story_weight: 0.5,
+                watch_paid: 2.0,
+                watch_burned: -2.0,
             },
             worries: Vec::new(),
             worry_match: 0.3,

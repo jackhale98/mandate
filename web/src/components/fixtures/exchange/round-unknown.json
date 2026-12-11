@@ -1263,5 +1263,7 @@
       "event": 4065
     }
   ],
-  "result": null
+  "result": null,
+  "table": null,
+  "count": null
 }

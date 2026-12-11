@@ -32,7 +32,9 @@ use crate::player::knowledge::{self, Subject as Learned};
 use crate::state::State;
 use crate::world::{Jurisdiction, NeighborhoodId};
 use mandate_content::ContentBundle;
-use mandate_content::exchange::{ArcExchangeDef, ExchangeParams, MoveKind, PrepRemoves};
+use mandate_content::exchange::{
+    ArcExchangeDef, ExchangeParams, MoveKind, PrepRemoves, SourceKind, TableOfferKind,
+};
 use mandate_content::knowledge::Level;
 use mandate_core::StableSort;
 use mandate_core::math::PortableFloat;
@@ -78,6 +80,9 @@ pub enum Deed {
     Retire,
     /// The room's temper falls.
     Cool { by: f64 },
+    /// A term goes on the table (`offer:<id>`): it takes effect only if a
+    /// deal is struck.
+    Table { id: String },
 }
 
 /// What the player can know of the other side's answer to a line.
@@ -300,7 +305,15 @@ pub fn options(
             o.line.answers = o.kind.always_answers()
                 || o.subject.same(&prompt.attack.subject)
                 || (o.kind == MoveKind::Proof
-                    && (prompt.attack.source.fault() || prompt.attack.source.deniable()));
+                    && (prompt.attack.source.fault() || prompt.attack.source.deniable()))
+                // A term on the table answers what is asked for (§2.4);
+                // the record answers whether the player is fit (§6.3).
+                || (o.deeds.iter().any(|d| matches!(d, Deed::Table { .. }))
+                    && matches!(
+                        prompt.attack.source,
+                        SourceKind::Demand | SourceKind::Terms | SourceKind::Bind
+                    ))
+                || (o.kind == MoveKind::Record && prompt.attack.source == SourceKind::Fitness);
             o.off_topic = !o.line.answers
                 && topic.is_some()
                 && o.subject.concern.is_some()
@@ -862,9 +875,62 @@ pub fn options(
                     o.notes.push(note("exchange-cost-denial", &[]));
                     push(o, false);
                 }
+                MoveKind::Offer if def.table.is_some() => {
+                    // Across a table: a term, worth what it is to the other
+                    // side, that takes effect only if a deal is struck.
+                    let Some(t) = &def.table else {
+                        continue;
+                    };
+                    let wanted = super::table::wanted(v, run, def);
+                    let people = run.narrative_cast();
+                    let about = wanted.first().map(|w| w.subject(v, p)).unwrap_or_default();
+                    for off in &t.offers {
+                        if xs.table.contains(&off.id)
+                            || !crate::arcs::step::holds(v, run, &people, &off.when)
+                        {
+                            continue;
+                        }
+                        let mut args: Vec<(String, String)> = vec![
+                            ("on_table".into(), "yes".into()),
+                            ("offer_key".into(), format!("{}-offer-{}", def.text, off.id)),
+                        ];
+                        let mut notes = vec![note("exchange-cost-table", &[])];
+                        let subject = match off.kind {
+                            TableOfferKind::Vote => {
+                                let Some((policy, w)) = wanted.iter().find_map(|w| match w {
+                                    super::table::Wanted::Vote { policy, .. } => Some((*policy, w)),
+                                    super::table::Wanted::Relief { .. } => None,
+                                }) else {
+                                    continue;
+                                };
+                                if !v.can_vote(policy) {
+                                    continue;
+                                }
+                                let law_key =
+                                    v.r.policy()
+                                        .instances
+                                        .get(policy as usize)
+                                        .and_then(|i| content.policies.get(&i.template))
+                                        .map(|t| t.name_key.clone())
+                                        .unwrap_or_default();
+                                args.push(("law_key".into(), law_key));
+                                if let Some(b) = super::table::bind(v, policy) {
+                                    notes.push(note("exchange-cost-vote", &[("bind", b.into())]));
+                                }
+                                w.subject(v, p)
+                            }
+                            TableOfferKind::Term => about.clone(),
+                        };
+                        let mut o = blank(format!("offer:{}", off.id), kind, subject, off.worth);
+                        o.deeds.push(Deed::Table { id: off.id.clone() });
+                        o.notes = notes;
+                        o.args = args;
+                        push(o, false);
+                    }
+                }
                 MoveKind::Offer => {
                     // Without a table: time. Stay for every question.
-                    if def.table.is_some() || pl.slots_left() == 0 {
+                    if pl.slots_left() == 0 {
                         continue;
                     }
                     let mut o = blank(

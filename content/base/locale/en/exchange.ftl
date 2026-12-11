@@ -37,7 +37,10 @@ exchange-label-promise = Promise it now: { $promise }
 exchange-label-act = Say you will introduce it: { $law }
 exchange-label-own = Own it
 exchange-label-deny = Deny it
-exchange-label-offer = Stay for every question
+exchange-label-offer = { $on_table ->
+        [yes] Put it on the table: { $offer }
+       *[other] Stay for every question
+    }
 exchange-label-second = Let { $second } speak for you
 exchange-label-proof = Show them
 exchange-label-pass = Move on
@@ -64,6 +67,12 @@ exchange-cost-denial = A denial on the record. If it comes apart, it comes apart
 exchange-cost-slot = Costs a second slot tonight.
 exchange-cost-second = { $second } spends their name on you, and will mind if you lose.
 exchange-cost-public = What you show is public from now on.
+exchange-cost-table = Only if you shake on it. Nothing happens unless a deal is struck.
+exchange-cost-vote = { $bind ->
+        [seat] Your seat leans against this bill. Declaring for it costs approval there.
+        [party] Your party's line is against this bill. Voting for it costs Standing.
+       *[promise] A promise you made forbids this vote. Casting it breaks the promise.
+    }
 exchange-risk-secondhand = You have this second-hand. It may not stand up.
 exchange-risk-slip = On the record: a { $pct }% chance it comes out wrong.
 exchange-note-votes = You have the votes for it.
@@ -233,6 +242,12 @@ exchange-cost-denial-short = On the record
 exchange-cost-slot-short = Second slot
 exchange-cost-second-short = Spends their name
 exchange-cost-public-short = Goes public
+exchange-cost-table-short = Only with a deal
+exchange-cost-vote-short = { $bind ->
+        [seat] Costs your seat
+        [party] Against your party
+       *[promise] Breaks a promise
+    }
 exchange-risk-secondhand-short = Second-hand
 exchange-risk-slip-short = { $pct }% slip
 
@@ -660,3 +675,146 @@ exchange-speech-headline-won = Crowd in { $hood } cheers the candidate
 exchange-speech-headline-split = Mixed reception for the candidate in { $hood }
 exchange-speech-headline-lost = Hecklers drown out the candidate in { $hood }
 exchange-speech-headline-absent = Candidate does not show for the crowd in { $hood }
+
+## The favor's table (arc.favour_debt, the call; EXCHANGE_SCENES §6.2).
+## Private: nobody else is in the room. `$creditor`, `$table` (the place),
+## `$law` (the bill they want), `$bind` (seat, party or promise).
+exchange-table-title = Across the table from { $creditor }
+exchange-table-offer = { $creditor } will sit down with you at { $table } before { $clock_month } { $clock_day }. Nothing you offer counts unless you shake on it.
+exchange-table-open = { $creditor } is already at a table in { $table }, with two coffees and no small talk.
+exchange-table-left = You got up from the table at { $table } before anything was agreed.
+exchange-table-want-vote = Your vote for { $law }
+exchange-table-offer-vote = your vote for { $law }
+exchange-table-offer-statement = a word for the bill in public
+exchange-table-offer-next = your vote on their next bill
+exchange-table-prompt-demand-1 = "{ $law } comes to a vote soon. I need you on it, and you know why I can ask."
+exchange-table-prompt-demand-2 = "You owe me one. I am calling it in on { $law }."
+exchange-table-prompt-demand-3 = "I backed you when it counted. Now it is { $law }, and I need your vote."
+exchange-table-prompt-terms-1 = "So what are you putting on the table? Say it plainly."
+exchange-table-prompt-terms-2 = "Words are cheap. What do I get, and when?"
+exchange-table-prompt-terms-3 = "What do I tell the others when they ask what you gave?"
+exchange-table-prompt-debt_record-1 = "Last time you gave me your word, I waited for nothing. Why is this time different?"
+exchange-table-prompt-debt_record-2 = "I have asked you before and been left standing. I remember that."
+exchange-table-prompt-debt_record-3 = "Your word has not been worth much to me so far."
+exchange-table-prompt-bind-1 = { $bind ->
+        [seat] "Your seat does not like { $law }. I know. That is what a favor is for."
+        [party] "Your party is against { $law }. I am not asking your party."
+       *[promise] "You promised people you would vote against bills like { $law }. I was there first."
+    }
+exchange-table-prompt-bind-2 = { $bind ->
+        [seat] "So your voters will grumble about { $law }. They will forget by spring."
+        [party] "Your whips can count without you this once."
+       *[promise] "A promise to a crowd, and a debt to me. Which one keeps you in office?"
+    }
+exchange-table-prompt-bind-3 = "I know what a yes on { $law } costs you. I know what I paid for you, too."
+exchange-table-say-offer-1 = "Here is what I can do, and I will put it in writing if you want."
+exchange-table-say-offer-2 = "Put this down as mine. If we shake on it, it happens."
+exchange-table-say-own-1 = "I owe you. I am not disputing that."
+exchange-table-say-own-2 = "You are right. I let you down, and I know it."
+exchange-table-say-turn-1 = "You are not asking for nothing either. Your own record is not clean."
+exchange-table-say-turn-2 = "Let us both be honest about what the other has done."
+exchange-table-say-pass-1 = "I hear you. Let us leave that where it is for now."
+exchange-table-say-pass-2 = "That is your side of it. I have nothing to add."
+exchange-table-reply-turn = "We are not here about me. We are here about what you owe."
+exchange-table-result-won = You shook on it with { $creditor } at { $table }. What you put on the table now takes effect.
+exchange-table-result-split = You and { $creditor } got up from { $table } with nothing agreed. The debt still stands.
+exchange-table-result-lost = { $creditor } walked away from the table at { $table }. There is no deal, and the debt still stands.
+exchange-table-result-absent = { $creditor } waited at { $table }, and you did not come.
+exchange-table-headline-won = A deal is struck over { $law }
+exchange-table-headline-split = No agreement yet over { $law }
+exchange-table-headline-lost = Talks over { $law } break down
+exchange-table-headline-absent = An empty chair at talks over { $law }
+
+## The works' table (arc.plant_closure, the second turn; §10.3). Private:
+## the manager across it for the parent firm. `$owner`, `$plant`, `$site`.
+exchange-works-title = Across the table from { $owner } at { $plant }
+exchange-works-offer = { $owner } will sit down with you at { $plant } before { $clock_month } { $clock_day }. Head office wants the gap closed.
+exchange-works-open = { $owner } has the figures spread over the desk in the works office. The line is quiet behind the glass.
+exchange-works-left = You left the works office before anything was agreed.
+exchange-works-want-relief = The gap between what { $plant } earns and what head office will accept
+exchange-works-offer-short_time = short time the members will carry
+exchange-works-offer-law = the law in force for the plant
+exchange-works-offer-word = your word for the works in public
+exchange-works-prompt-demand-1 = "Head office has the numbers. We are short, and nobody in the town has closed the gap."
+exchange-works-prompt-demand-2 = "I can keep this line open if the figures move. Right now they do not."
+exchange-works-prompt-demand-3 = "The parent firm wants a reason to stay. Give me one I can send upstairs."
+exchange-works-prompt-terms-1 = "So what can you put on this desk that head office will believe?"
+exchange-works-prompt-terms-2 = "I need something I can write down. What is it?"
+exchange-works-prompt-terms-3 = "What do I tell head office on Monday?"
+exchange-works-prompt-debt_record-1 = "Last time you said you would help, I heard nothing back."
+exchange-works-prompt-debt_record-2 = "You have let me down before. Head office remembers it as well as I do."
+exchange-works-prompt-debt_record-3 = "I asked for your help once already. Why should I believe you now?"
+exchange-works-say-offer-1 = "Here is what I can bring. If we agree, it is yours."
+exchange-works-say-offer-2 = "Put this in front of head office. It is real, and it is on the table."
+exchange-works-say-own-1 = "I should have been here sooner. That is fair."
+exchange-works-say-own-2 = "You are right, and I am not going to argue it."
+exchange-works-say-turn-1 = "The firm took the town's help for years. That counts for something."
+exchange-works-say-turn-2 = "Your side has not kept every promise either."
+exchange-works-say-pass-1 = "Let us look at the rest before we argue that."
+exchange-works-say-pass-2 = "I take the point. Go on."
+exchange-works-reply-turn = "The firm's past is not what head office is reading this week."
+exchange-works-result-won = You and { $owner } agreed terms at { $plant }. The case goes to head office with your terms in it.
+exchange-works-result-split = You and { $owner } left the desk at { $plant } with nothing agreed.
+exchange-works-result-lost = { $owner } closed the folder. There is no deal at { $plant }.
+exchange-works-result-absent = { $owner } waited at { $plant }, and you did not come.
+exchange-works-headline-won = Terms agreed to keep { $plant } open
+exchange-works-headline-split = No agreement yet at { $plant }
+exchange-works-headline-lost = Talks to save { $plant } break down
+exchange-works-headline-absent = An empty chair at talks over { $plant }
+
+## The hearing (arc.hearing; §6.3). The members question the player over a
+## story. `$questioner`, `$ally`, `$chamber`, `$fact`.
+exchange-hearing-title = The members' questions at { $chamber }
+exchange-hearing-offer = { $questioner } has moved a motion over { $fact }. The members will hear you at { $chamber } on { $clock_month } { $clock_day }.
+exchange-hearing-open = You take the chair at { $chamber }. The members sit in a row, and { $questioner } has a folder open.
+exchange-hearing-left = You left { $chamber } before the members had finished their questions.
+exchange-hearing-prompt-the_fact-1 = "The paper says { $fact }. Is it true?"
+exchange-hearing-prompt-the_fact-2 = "We have all read about { $fact }. I would like your answer on the record."
+exchange-hearing-prompt-the_fact-3 = "Tell the members, in your own words, what happened with { $fact }."
+exchange-hearing-prompt-contradiction-1 = "You told the paper it never happened. The story says otherwise. Which is it?"
+exchange-hearing-prompt-contradiction-2 = "Last week you denied it. Do you still deny it today?"
+exchange-hearing-prompt-contradiction-3 = "Your denial is on the record. So is the story. They cannot both be right."
+exchange-hearing-prompt-evidence_held-1 = "I have seen more than the paper printed about { $fact }. Would you like to start again?"
+exchange-hearing-prompt-evidence_held-2 = "I have a note here about { $fact }. It does not match what you have said."
+exchange-hearing-prompt-evidence_held-3 = "There is more to { $fact } than the paper knows. I know some of it."
+exchange-hearing-prompt-top_worry-1 = "People in this town are worried about { $worry }. What have you been doing about it?"
+exchange-hearing-prompt-top_worry-2 = "While this story runs, { $worry } goes unanswered. Why?"
+exchange-hearing-prompt-top_worry-3 = "Tell the members what you have done on { $worry }."
+exchange-hearing-prompt-fitness-1 = "Why should the members keep their confidence in you?"
+exchange-hearing-prompt-fitness-2 = "Give us one reason to trust you with this seat."
+exchange-hearing-prompt-fitness-3 = "What have you done here that outweighs this?"
+exchange-hearing-say-record-1 = { $record ->
+        [vote_for] "Look at how I voted on { $law }. That is the work I do here."
+        [vote_against] "I stood against { $law } when it was hard. Judge me on that."
+        [kept] "I promised { $promise }, and I kept it. Judge me on that."
+        [crisis] "When { $crisis } came, I answered it. Judge me on that."
+       *[other] "{ $law } is mine, and it works. That is my record."
+    }
+exchange-hearing-say-record-2 = { $record ->
+        [vote_for] "My vote for { $law } is on the record. So is the rest of my work."
+        [vote_against] "My vote against { $law } is on the record. I would cast it again."
+        [kept] "I said { $promise }, and it was done."
+        [crisis] "Ask anyone what I did when { $crisis } hit."
+       *[other] "I wrote { $law }. Ask the people it helped."
+    }
+exchange-hearing-say-own-1 = "It is true. I should not have done it, and I am sorry."
+exchange-hearing-say-own-2 = "I will not hide behind anything. I was wrong."
+exchange-hearing-say-deny-1 = "It did not happen. I have said so, and I say so again."
+exchange-hearing-say-deny-2 = "That is not true, and I will not accept it on the record."
+exchange-hearing-say-turn-1 = "{ $other } is in no position to lecture anyone on this."
+exchange-hearing-say-turn-2 = "Before the members judge me, they might look at { $other }'s own record."
+exchange-hearing-say-second-1 = "I asked { $second } to speak. They know my work better than the paper does."
+exchange-hearing-say-second-2 = "{ $second } would like a word, if the members will hear it."
+exchange-hearing-say-pass-1 = "I will not answer that here."
+exchange-hearing-say-pass-2 = "I have nothing more to say on that."
+exchange-hearing-reply-record = "Your record is not what this motion is about."
+exchange-hearing-reply-turn = "We are not here to talk about me."
+exchange-hearing-reply-second = "{ $second } is a friend of yours. We expected nothing else."
+exchange-hearing-result-won = The members at { $chamber } kept their confidence in you. { $questioner } let the motion fall.
+exchange-hearing-result-split = The members at { $chamber } split. The motion did not carry, and nobody is satisfied.
+exchange-hearing-result-lost = The members at { $chamber } carried the motion against you.
+exchange-hearing-result-absent = The members at { $chamber } heard the motion with your chair empty, and carried it.
+exchange-hearing-headline-won = Members reject the motion over { $fact }
+exchange-hearing-headline-split = A split vote over { $fact }
+exchange-hearing-headline-lost = Members censure their colleague over { $fact }
+exchange-hearing-headline-absent = Empty chair as members censure a colleague over { $fact }

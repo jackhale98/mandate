@@ -29,15 +29,21 @@
 // for if they think well enough of the player), find another vote (a
 // colleague who gives the creditor theirs, and is owed for it), ask for
 // time, say what the vote would cost, or cast the vote with the command
-// that exists. The negotiation table of EXCHANGE_SCENES §2.4 (conditional
-// offers struck as a deal, watchers who hear of it) is not built; these
-// beats are its parts as the game has them today.
+// that exists. Or sit down with them (EXCHANGE_SCENES §2.4, §6.2): a
+// negotiation at a table, the creditor across it, where the player puts
+// terms on the table (the vote, a word for the bill in public, the next
+// vote) and nothing put there happens unless a deal is struck. A deal
+// declares the vote with the vote's own command and pays the debt in the
+// coin agreed; the members who owe the player, or are owed, hear of it.
+// The other beats stay: a debt can be paid without sitting down.
 //
 // Transitions read; beats write. The edges read the debt (`favour`), the
 // bind (`bill_costs`), the clock and the run's marks. Marks: `stated`
 // (paid with a statement), `covered`
 // (another vote found), `waited` (they agreed to wait), `explained` (the
-// player said what it would cost).
+// player said what it would cost); from the table, `dealt` (a deal),
+// `part_paid` (nothing agreed, nothing broken), `no_deal` (they walked
+// away) and `stayed_away` (the player never came).
 //
 // What other members learn: the two colleagues cast (one of the player's
 // party, one of another) think better of a debt paid and worse of one
@@ -62,6 +68,8 @@
         { "id": "creditor", "cast": { "type": "creditor" } },
         { "id": "colleague", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "same" } },
         { "id": "other", "optional": true, "cast": { "type": "post", "power": "approve_ordinance", "party": "other" } },
+        // Where they sit down: somewhere quiet, else the hall.
+        { "id": "table", "cast": { "type": "place", "kinds": ["back_room", "diner", "town_hall"] } },
       ],
       "given": [ { "type": "favour", "slot": "creditor" } ],
       "facts": [ { "type": "bill_costs", "slot": "creditor", "taken_up": true } ],
@@ -157,6 +165,45 @@
                       { "type": "trust", "slot": "speaker", "min": 0.6 },
                       { "type": "remembers", "slot": "speaker", "kinds": ["kept_promise"] } ] } ] },
                   { "key": "talk-arc-favour-time-no" } ] } },
+            // The table (EXCHANGE_SCENES §6.2): the creditor across it,
+            // alone. They want the vote; the player may put on the table
+            // the vote, a word for the bill in public, or their vote on
+            // the next bill (for a creditor who trusts them), each worth
+            // what it is to the creditor. Struck, the terms take effect:
+            // the vote is declared (a yes on the bill repays the debt),
+            // the statement pays it in that coin, the next vote is a wait.
+            { "id": "table", "type": "exchange", "once": true,
+              "at": "table", "time": "half",
+              "sides": { "other": "creditor" },
+              "layout": "table",
+              "audience": [ { "from": "person", "role": "creditor", "start": "demand" } ],
+              "rounds": 3,
+              "prompts": [
+                { "round": 1, "from": ["demand", "terms"] },
+                { "round": 2, "from": ["debt_record", "bind", "terms"] },
+                { "round": 3, "from": ["terms"] } ],
+              "moves": ["offer", "own", "turn", "pass"],
+              "table": {
+                "wants": [ { "type": "vote", "role": "creditor", "vote": "yes" } ],
+                "offers": [
+                  { "id": "vote", "kind": "vote", "worth": 1.0 },
+                  { "id": "statement", "worth": 0.4, "sets": "stated",
+                    "effects": [ { "type": "repay", "role": "creditor" } ] },
+                  { "id": "next", "worth": 0.5, "sets": "waited",
+                    "when": [ { "type": "trust", "slot": "creditor", "min": 0.4 } ] } ],
+                "watchers": { "from": "members", "power": "approve_ordinance", "who": "owed_or_owing" } },
+              // Across a table an offer moves the other side by its worth
+              // (placeholder: tuning waits for the end of M6).
+              "params": { "gain": 1.6 },
+              "outcome": {
+                "won": { "sets": "dealt", "heat": -0.1,
+                  "effects": [ { "type": "opinion", "role": "creditor", "delta": 4 } ] },
+                "split": { "sets": "part_paid" },
+                "lost": { "sets": "no_deal", "heat": 0.1,
+                  "effects": [ { "type": "opinion", "role": "creditor", "delta": -4 } ] },
+                "absent": { "sets": "stayed_away", "heat": 0.1,
+                  "effects": [ { "type": "opinion", "role": "creditor", "delta": -3, "memory": "ignored_me" } ] } },
+              "text": "exchange-table" },
             // Say what the vote would cost: it does not pay the debt, and
             // it softens a refusal.
             { "id": "cost", "type": "talk", "with": "creditor", "sets": "explained",
@@ -170,6 +217,8 @@
             // Paid, in whatever coin: a yes on their bill repays it.
             { "to": "repaid", "when": [ { "type": "favour", "slot": "creditor", "is": false } ] },
             { "to": "deferred", "when": [ { "type": "arc_mark", "mark": "waited" } ], "clock_within_days": 0 },
+            // Sat down, nothing agreed and nothing broken: it waits.
+            { "to": "deferred", "when": [ { "type": "arc_mark", "mark": "part_paid" } ], "clock_within_days": 0 },
             { "to": "burned", "clock_within_days": 0 } ] },
 
         // Paid back: with the vote, or in the coin agreed.
@@ -180,6 +229,8 @@
             // A word in public is visible work; a colleague who stood in
             // for the player is closer for it.
             { "when": [ { "type": "arc_mark", "mark": "stated" } ], "type": "record", "delta": 0.01 },
+            // Paid across a table: the creditor will sit down again.
+            { "when": [ { "type": "arc_mark", "mark": "dealt" } ], "type": "opinion", "role": "creditor", "delta": 2 },
             { "when": [ { "type": "arc_mark", "mark": "covered" } ], "type": "opinion", "role": "colleague", "delta": 2 },
             { "type": "opinion", "role": "colleague", "delta": 3 },
             { "type": "opinion", "role": "other", "delta": 3 } ] } },
@@ -194,6 +245,9 @@
             { "unless": [ { "type": "arc_mark", "mark": "explained" } ], "type": "opinion", "role": "creditor", "delta": -10, "memory": "broke_promise" },
             { "when": [ { "type": "arc_mark", "mark": "explained" } ], "type": "opinion", "role": "creditor", "delta": -5 },
             { "type": "opinion", "role": "colleague", "delta": -4 },
+            // They walked away from the table, or the player never came:
+            // the colleague hears how.
+            { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "no_deal" }, { "type": "arc_mark", "mark": "stayed_away" } ] } ], "type": "opinion", "role": "colleague", "delta": -2 },
             { "type": "opinion", "role": "other", "delta": -4 },
             { "type": "standing", "delta": -1 } ] } },
         // The call never came, or the debt went another way.

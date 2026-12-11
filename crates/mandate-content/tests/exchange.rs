@@ -252,15 +252,15 @@ fn an_audience_that_cannot_bind_is_refused() {
 }
 
 #[test]
-fn a_private_table_airs_no_secret_and_is_not_built_yet() {
+fn a_private_table_airs_no_secret_and_names_its_wants_and_offers() {
     refused(
         RIVAL,
         DEBATE,
         r#"{ "id": "debate", "type": "exchange", "once": true, "table": {},"#,
         "exchange-private-secret",
     );
-    // Without the secret it loads, and the engine never raises it: the
-    // negotiation's offers arrive with the favour's arc.
+    // Without the secret, a table (built with the negotiation, §18) still
+    // needs what is wanted and what can be offered.
     let mut src = edited(
         RIVAL,
         DEBATE,
@@ -279,25 +279,32 @@ fn a_private_table_airs_no_secret_and_is_not_built_yet() {
             r#"{ "mark": "pact", "bars": ["scandal"] } ],"#,
             1,
         );
-    let (b, _) = load(&src).unwrap();
-    let n = not_yet(b.arc("arc.rival").unwrap());
-    assert!(n.iter().any(|x| x.contains("a `table`")), "{n:?}");
+    let e = load(&src).map(|_| ()).unwrap_err();
+    let said: Vec<String> = e.iter().map(|x| x.to_string()).collect();
+    assert!(
+        said.iter().any(|x| x.contains("names what is wanted")),
+        "{said:?}"
+    );
+    assert!(
+        said.iter().any(|x| x.contains("exchange-table-empty")),
+        "{said:?}"
+    );
     // A source the engine does not build yet does the same.
     let src = edited(
         RIVAL,
         r#""from": ["scandal", "hidden_fact", "absent","#,
-        r#""from": ["the_fact", "scandal", "hidden_fact", "absent","#,
+        r#""from": ["who_else", "scandal", "hidden_fact", "absent","#,
     );
     match load(&src) {
         // Its sentences are not written either.
         Err(e) => assert!(
             e.iter()
-                .any(|x| x.to_string().contains("exchange-debate-prompt-the_fact-1")),
+                .any(|x| x.to_string().contains("exchange-debate-prompt-who_else-1")),
             "{e:#?}"
         ),
         Ok((b, _)) => assert!(!not_yet(b.arc("arc.rival").unwrap()).is_empty()),
     }
-    assert!(!SourceKind::TheFact.built());
+    assert!(!SourceKind::WhoElse.built());
 }
 
 #[test]

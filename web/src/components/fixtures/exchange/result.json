@@ -608,5 +608,7 @@
       }
     ],
     "event": 4069
-  }
+  },
+  "table": null,
+  "count": null
 }
