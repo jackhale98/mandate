@@ -278,7 +278,7 @@ const PINS: [(u64, &str, u32, &str, &str); 8] = [
     (2026, "idle", 96, "5e38421a379bd7c9", "d4e2daf9ef425ee4"), // 3283 events
     (2026, "mixed", 96, "c2ddea79a9b00cdb", "f785a2e6167ecd36"), // 4937 events
     (7, "idle", 96, "506147bb4e1cdc6c", "36f801ee1e00b91f"),    // 3248 events
-    (7, "corrupt", 96, "a741526c07b13ba8", "ae821664c53b3df2"), // 4154 events
+    (7, "corrupt", 96, "fdea9b8fe2fe7bb5", "ae821664c53b3df2"), // 4154 events
     (31, "idle", 96, "7a47cffed1aab677", "a51c3f6d70c9313d"),   // 3502 events
     (
         31,

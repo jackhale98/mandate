@@ -11871,9 +11871,29 @@
           "format": "double",
           "type": "number"
         },
+        "gossip_doubt": {
+          "description": "A listener who believes otherwise and stands at least this close to\nthe person (closeness, 0..1, as for a speaker's own belief) doubts it.",
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_heard_base": {
+          "description": "The chance the person gossiped about hears who said it: `heard_base`,\nplus `heard_tie` when the listener has a relationship with them\n(either way), at most 1. Shown before it is passed on; one keyed draw.",
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_heard_tie": {
+          "format": "double",
+          "type": "number"
+        },
         "gossip_listener_opinion": {
           "format": "double",
           "type": "number"
+        },
+        "gossip_offers": {
+          "description": "At most this many pieces of gossip are offered in one conversation\n(the newest heard first).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
         },
         "gossip_opinion": {
           "description": "Repeating gossip about someone: their opinion of the player, more\nwhen the gossip is wrong; the listener's opinion of them when it is\nbelieved; and the gossiped-about's opinion of whoever told the player.",
@@ -11881,6 +11901,11 @@
           "type": "number"
         },
         "gossip_source_opinion": {
+          "format": "double",
+          "type": "number"
+        },
+        "gossip_true_opinion": {
+          "description": "Gossip that is true, taken up or already known: the listener's\nopinion of the player (good information).",
           "format": "double",
           "type": "number"
         },
@@ -11942,7 +11967,12 @@
         "gossip_opinion",
         "gossip_wrong_opinion",
         "gossip_listener_opinion",
-        "gossip_source_opinion"
+        "gossip_source_opinion",
+        "gossip_heard_base",
+        "gossip_heard_tie",
+        "gossip_doubt",
+        "gossip_true_opinion",
+        "gossip_offers"
       ],
       "type": "object"
     },
@@ -24668,9 +24698,14 @@
           "$ref": "#/$defs/FallibleParams",
           "default": {
             "base": 1.0,
+            "gossip_doubt": 1.0,
+            "gossip_heard_base": 0.0,
+            "gossip_heard_tie": 0.0,
             "gossip_listener_opinion": 0.0,
+            "gossip_offers": 0,
             "gossip_opinion": 0.0,
             "gossip_source_opinion": 0.0,
+            "gossip_true_opinion": 0.0,
             "gossip_wrong_opinion": 0.0,
             "level": 0.0,
             "max": 1.0,

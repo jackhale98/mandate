@@ -134,6 +134,9 @@ pub enum MemoryKind {
     IgnoredMe,
     /// The player pinned their own wrongdoing on them (a betrayal).
     BlamedMe,
+    /// They passed on gossip about them, or told the player it (word got
+    /// back; FALLIBLE_ANSWERS §5).
+    GossipedAboutMe,
 }
 
 impl MemoryKind {
@@ -158,11 +161,12 @@ impl MemoryKind {
             MemoryKind::StoodAgainstMe => "stood_against_me",
             MemoryKind::IgnoredMe => "ignored_me",
             MemoryKind::BlamedMe => "blamed_me",
+            MemoryKind::GossipedAboutMe => "gossiped_about_me",
         }
     }
 
     /// Every kind, in declaration order.
-    pub const ALL: [MemoryKind; 18] = [
+    pub const ALL: [MemoryKind; 19] = [
         MemoryKind::BackedMyBill,
         MemoryKind::OpposedMyBill,
         MemoryKind::PromisedFavour,
@@ -181,6 +185,7 @@ impl MemoryKind {
         MemoryKind::StoodAgainstMe,
         MemoryKind::IgnoredMe,
         MemoryKind::BlamedMe,
+        MemoryKind::GossipedAboutMe,
     ];
 
     /// The kind with this content key (`broke_promise`).
@@ -350,9 +355,45 @@ pub struct CharactersState {
     /// Absent while nobody has any.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub standing: BTreeMap<u32, f32>,
+    /// Gossip the player passed on (FALLIBLE_ANSWERS §5): who heard it,
+    /// of whom, what, and whether they took it up. Oldest first, at most
+    /// [`PASSED_CAP`]. Absent while empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub passed: Vec<PassedGossip>,
+}
+
+/// The most passed-on gossip kept (oldest dropped first).
+pub const PASSED_CAP: usize = 64;
+
+/// One piece of gossip the player passed on to someone: the listener holds
+/// it as a claim with the player as its source, and with whom the player
+/// had it from (`source`, for independence and for whom the person it is
+/// about blames).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PassedGossip {
+    pub listener: CharacterId,
+    pub about: CharacterId,
+    pub fact: crate::player::knowledge::GossipFact,
+    /// Who told the player (the claim's latest source in talk).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<CharacterId>,
+    pub on: SimDate,
+    /// They believed it (else they doubted it or had heard it already):
+    /// what they now say of the person when asked.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub taken: bool,
 }
 
 impl CharactersState {
+    /// The gossip about `about` a listener took up from the player, newest
+    /// first.
+    pub fn passed_to(&self, listener: CharacterId, about: CharacterId) -> Option<&PassedGossip> {
+        self.passed
+            .iter()
+            .rev()
+            .find(|g| g.taken && g.listener == listener && g.about == about)
+    }
+
     pub fn get(&self, id: CharacterId) -> Option<&Character> {
         self.people.get(id.index())
     }

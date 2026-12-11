@@ -802,12 +802,7 @@ fn prepare(
         // no name (nothing the player was not told is in an exchange).
         let withheld = mandate_content::conversation::withheld_args(c.line);
         args.retain(|k, _| !withheld.contains(k));
-        if let Some(cl) = &c.line.claim
-            && let Some(s) = ctx.subject(&cl.subject)
-            && let Some(claim) = line_claim(&ctx, &s, cl.says)
-        {
-            claims.push(claim);
-        }
+        claims.extend(claim_of(&ctx, c.line, &mut args));
         parts.push(SpokenLine {
             part: c.part,
             line: c.line.id.clone(),
@@ -864,6 +859,45 @@ fn prepare(
         miss,
         odds: odds(state, content, speaker, &topic.id, about, late_night),
     })
+}
+
+/// What a line claims, if anything (FALLIBLE_ANSWERS §3), and the words it
+/// says it in: a gossip line says the fact it claims (`$gossip`, a line of
+/// its own, with `$gossip_other`; [`gossip_args`]); with nothing to say of
+/// the person, it says so ([`GOSSIP_NOTHING`]) and claims nothing.
+pub fn claim_of(
+    ctx: &Ctx<'_>,
+    line: &mandate_content::conversation::TalkLineDef,
+    args: &mut Args,
+) -> Option<(Subject, knowledge::ClaimValue, bool)> {
+    let cl = line.claim.as_ref()?;
+    let s = ctx.subject(&cl.subject)?;
+    let claim = line_claim(ctx, &s, cl.says);
+    match claim.as_ref().map(|c| &c.1) {
+        Some(knowledge::ClaimValue::Gossip { fact }) => gossip_args(ctx, fact, args),
+        None if matches!(s, Subject::Person { .. }) => {
+            args.insert("gossip_key".into(), GOSSIP_NOTHING.into());
+        }
+        _ => {}
+    }
+    claim
+}
+
+/// What a gossip line says when the speaker has nothing to claim of the
+/// person (no gossip about them to be right or wrong about).
+pub const GOSSIP_NOTHING: &str = "talk-gossip-nothing";
+
+/// The words for a gossip fact a line claims: `gossip_key`
+/// (`talk-gossip-close-to`, `talk-gossip-owes`, `talk-gossip-hides`) and,
+/// naming someone, `gossip_other`.
+pub fn gossip_args(ctx: &Ctx<'_>, fact: &knowledge::GossipFact, args: &mut Args) {
+    args.insert(
+        "gossip_key".into(),
+        format!("talk-gossip-{}", fact.key().replace('_', "-")),
+    );
+    if let knowledge::GossipFact::CloseTo { other } | knowledge::GossipFact::Owes { other } = fact {
+        args.insert("gossip_other".into(), ctx.name_of(*other));
+    }
 }
 
 /// What a line claims on a fallible subject (FALLIBLE_ANSWERS §3): the
@@ -1052,6 +1086,14 @@ fn talk_to(
     // What it teaches and where it points: the player's ledger.
     let mut learned = Vec::new();
     let mut leads = Vec::new();
+    // Gossip the player passed on to them, heard back, keeps the circle of
+    // whoever first told the player (FALLIBLE_ANSWERS §4).
+    let own = knowledge::circle_of(&state.politics, speaker);
+    let circles: Vec<knowledge::Circle> = p
+        .claims
+        .iter()
+        .map(|(s, v, _)| knows::echo_circle(state, speaker, s, v).unwrap_or(own))
+        .collect();
     if let Some(pl) = state.player.as_mut() {
         let source = Source::Talk {
             person: speaker,
@@ -1059,8 +1101,7 @@ fn talk_to(
         };
         // What they claimed is noted whatever it teaches (a safe answer
         // naming the visible power is a claim too).
-        let circle = knowledge::circle_of(&state.politics, speaker);
-        for (subject, value, first_hand) in &p.claims {
+        for ((subject, value, first_hand), circle) in p.claims.iter().zip(circles) {
             pl.knowledge.claim(
                 subject.clone(),
                 value.clone(),

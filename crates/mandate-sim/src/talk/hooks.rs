@@ -106,6 +106,7 @@ pub const HOOKS: &[Hook] = &[
     crate::arcs::beats::HOOK,
     crate::actions::broker::HOOK,
     crate::actions::lobbying::HOOK,
+    crate::actions::gossip::HOOK,
     // Fundraising, the press, the bribe and the leak (DEC-114, B5).
     crate::actions::verbs::PRESS,
     crate::actions::verbs::FUNDRAISE,

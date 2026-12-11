@@ -116,6 +116,8 @@ dilemma-legal-response-wait-after = You waited. The investigation went on withou
 ## Memory.
 memory-blamed-me = You blamed them for your own wrongdoing ({ $year }).
 scene-quote-blamed-me = You put your own mess on my doorstep, back in { $year }.
+memory-gossiped-about-me = Word got back that you talked about them behind their back ({ $year }).
+scene-quote-gossiped-about-me = I heard what you've been saying about me, back in { $year }.
 
 ## Shady actions (DEC-034, DEC-073): the risk is shown before acting.
 action-take-bribe = Take an envelope

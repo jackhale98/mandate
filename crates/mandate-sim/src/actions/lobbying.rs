@@ -15,8 +15,14 @@
 //!   side of it: it works on loyal members.
 //! - **Your word,** when the player kept something the member asked of
 //!   them: it works by trust.
-//! - **The broker,** once the player knows who the broker is and the broker
-//!   wants what the player wants: it works on those who go along with them.
+//! - **The broker,** once the player knows who they believe runs the town
+//!   (right or wrong, FALLIBLE_ANSWERS §5) and that person would want what
+//!   the player wants, as far as public facts show (the way the bill
+//!   touches their stake): it works on those who go along with them. The
+//!   choice shows how sure the player is. When the person holds none of the
+//!   town's power the time is spent, the member does not move, says so,
+//!   and the claim acted on is refuted (only that one; the truth is not
+//!   revealed).
 //! - **A favour:** called in (certain; it is spent) or offered (certain; the
 //!   player owes them).
 //! - **Meet after hours:** the plain pitch in the late slot, with the
@@ -155,6 +161,9 @@ pub struct Pitch {
     /// the yes votes the whip expects that to add.
     pub others: Vec<(PoliticianId, f64)>,
     pub votes: f64,
+    /// The broker argument names someone who holds none of the town's
+    /// power (FALLIBLE_ANSWERS §5): it cannot work. Never shown.
+    pub wrong: bool,
 }
 
 /// The member a character is, if they hold a post.
@@ -356,32 +365,49 @@ fn knows_ward(state: &State, target: PoliticianId) -> bool {
         })
 }
 
-/// The holder the player believes runs the bill's jurisdiction and their
-/// pull on it, when the player knows who that is (`known` or better) and
-/// the belief names someone with pull (the leading holder or the rival
-/// camp; FALLIBLE_ANSWERS §5).
-fn known_pull(state: &State, content: &ContentBundle, policy: u32) -> Option<(CharacterId, f64)> {
+/// Whom the player believes runs the bill's jurisdiction (`known` or better,
+/// and a person; FALLIBLE_ANSWERS §5), right or wrong.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BelievedBroker {
+    pub town: MunicipalityId,
+    pub person: CharacterId,
+    /// How sure the player is.
+    pub confidence: knowledge::Confidence,
+    /// Which way the player takes the bill to touch their stake (+1, −1 or
+    /// 0), read from public facts only (their organisation, else the town's
+    /// industry and crisis; `town::interest`), never from whether they
+    /// really hold power: the same for a right and a wrong belief.
+    pub wants: f64,
+    /// They hold none of the town's power: the belief is wrong.
+    pub wrong: bool,
+}
+
+/// The broker the player believes in for a bill, if any (see
+/// [`BelievedBroker`]). No view or offer reads the truth through it but
+/// `wrong`, which only the outcome acts on.
+pub fn believed_broker(
+    state: &State,
+    content: &ContentBundle,
+    policy: u32,
+) -> Option<BelievedBroker> {
     let inst = state.policy.instances.get(policy as usize)?;
     let t = crate::policy::resolve(content, &state.policy, inst)?;
-    let pull = broker_pull(
-        content,
-        &state.politics,
-        &state.world,
-        &state.population,
-        t.template(),
-        inst,
-    )?;
     let m = town::leading_town(&state.world, &state.population, inst.at())?;
     let s = knowledge::Subject::Broker { town: m };
     if knowledge::knows(state, &s) < Level::Known {
         return None;
     }
-    let b = knowledge::believed(state, &s)?.0.person()?;
-    if b == pull.broker {
-        Some((b, pull.pull))
-    } else {
-        pull.rival.filter(|r| r.0 == b)
-    }
+    let (value, confidence) = knowledge::believed(state, &s)?;
+    let person = value.person()?;
+    let tc = state.politics.characters.towns.get(m.index())?;
+    let stake = town::stake_of(content, &state.politics, tc, person);
+    Some(BelievedBroker {
+        town: m,
+        person,
+        confidence,
+        wants: town::interest(content, t.template(), inst, &stake),
+        wrong: !super::broker::holds_power(state, inst.at(), person),
+    })
 }
 
 /// Whether the target brings others: an ally of the actor, or the whip of
@@ -451,6 +477,7 @@ pub fn pitch(
         calls_in: false,
         others: Vec::new(),
         votes: 0.0,
+        wrong: false,
     };
     let ties = ties(state, content, actor, target);
     let odds = |term: f64, late: bool| odds_with(state, content, actor, target, term, late);
@@ -506,15 +533,21 @@ pub fn pitch(
             p.odds = odds(args.word * (2.0 * trust - 1.0), false);
         }
         Argument::Broker => {
-            let pull = if me.is_player {
-                known_pull(state, content, policy)?
+            // On the player's belief: offered alike whether it is right or
+            // wrong, and shown with the odds it would have were it right.
+            let b = if me.is_player {
+                believed_broker(state, content, policy)?
             } else {
                 return None;
             };
-            if pull.0 == tc || pull.1 * side <= 0.0 {
+            if b.person == tc || b.wants * side <= 0.0 {
                 return None;
             }
-            p.odds = odds(args.broker * compliance(&state.politics, tc, pull.0), false);
+            p.odds = odds(
+                args.broker * compliance(&state.politics, tc, b.person),
+                false,
+            );
+            p.wrong = b.wrong;
         }
         Argument::CallIn => {
             if !me.is_player || characters::favours_owed(&state.politics, tc, ac) == 0 {
@@ -668,6 +701,19 @@ fn costs(state: &State, p: &Pitch, speaker: CharacterId) -> Vec<(String, Vec<(St
     out
 }
 
+/// How sure the player is of whom they name as the broker, shown beside the
+/// price (FALLIBLE_ANSWERS §5, DEC-073): `lobby-cost-belief` with `$broker`
+/// and `$confidence` (`one_says`, `people_agree`, `seen`).
+fn belief_cost(state: &State, b: &BelievedBroker) -> (String, Vec<(String, String)>) {
+    (
+        "lobby-cost-belief".into(),
+        vec![
+            ("broker".into(), name(state, b.person)),
+            ("confidence".into(), b.confidence.key().into()),
+        ],
+    )
+}
+
 /// The label's arguments.
 fn args(
     state: &State,
@@ -689,9 +735,9 @@ fn args(
         if p.side < 0.0 { "against" } else { "for" }.into(),
     ));
     if p.argument == Argument::Broker
-        && let Some(b) = known_pull(state, content, p.policy)
+        && let Some(b) = believed_broker(state, content, p.policy)
     {
-        a.push(("broker".into(), name(state, b.0)));
+        a.push(("broker".into(), name(state, b.person)));
     }
     if p.argument == Argument::Rally {
         a.push(("members".into(), p.others.len().to_string()));
@@ -718,7 +764,15 @@ fn choice(state: &State, content: &ContentBundle, p: &Pitch, speaker: CharacterI
             ChoiceCost::Day
         },
         odds: p.argument.rolled().then_some(p.odds),
-        costs: costs(state, p, speaker),
+        costs: {
+            let mut c = costs(state, p, speaker);
+            if p.argument == Argument::Broker
+                && let Some(b) = believed_broker(state, content, p.policy)
+            {
+                c.push(belief_cost(state, &b));
+            }
+            c
+        },
         remote: true,
         bill: Some(p.policy),
     }
@@ -809,9 +863,33 @@ fn chosen(
     // outcome says how far they moved, never more (playtest 2026-12-09:
     // "came round" while still leaning no; a failure that moved the count).
     let from = yes_chance(state, content, target, policy);
-    let rng = state.rng.get(Stream::Player);
-    let (success, gain) = roll(rng, &p);
+    // Naming someone who holds no power (FALLIBLE_ANSWERS §5): nothing to
+    // roll; the time is spent, the member does not move, and the claim is
+    // refuted (only that one).
+    let wrong = argument == Argument::Broker && p.wrong;
+    let (success, gain) = if wrong {
+        (false, 0.0)
+    } else {
+        let rng = state.rng.get(Stream::Player);
+        roll(rng, &p)
+    };
     apply(state, content, &p, success, gain);
+    let believed = if wrong {
+        believed_broker(state, content, policy)
+    } else {
+        None
+    };
+    if let Some(b) = believed {
+        knowledge::refute(
+            state,
+            &knowledge::Subject::Broker { town: b.town },
+            &knowledge::ClaimValue::Person { person: b.person },
+            knowledge::Source::Action {
+                action: "lobby.broker".into(),
+                place: None,
+            },
+        );
+    }
     let to = yes_chance(state, content, target, policy);
     let mut args = vec![("name".to_string(), name(state, speaker))];
     args.extend(choice.args.iter().filter(|(k, _)| k == "bill_key").cloned());
@@ -823,6 +901,14 @@ fn chosen(
             "now_key".into(),
             format!("lobby-now-{}", crate::policy::lean_word(to)),
         ));
+    }
+    if let Some(b) = believed {
+        args.push(("broker".into(), name(state, b.person)));
+        return Done {
+            outcome_key: "outcome-lobby-broker-wrong".into(),
+            args,
+            reply_key: Some("lobby-reply-broker-wrong".into()),
+        };
     }
     let key = match (argument, success) {
         (Argument::CallIn, _) => "outcome-lobby-called-in",

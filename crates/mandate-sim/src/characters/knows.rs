@@ -666,6 +666,11 @@ pub fn belief(
             Some(wrong_plans(state, content, rival, &truth))
         }
         Subject::Person { person } => {
+            // Gossip the player passed on to them and they took up is what
+            // they now say (FALLIBLE_ANSWERS §5).
+            if let Some(g) = pol.characters.passed_to(speaker, *person) {
+                return Some(ClaimValue::Gossip { fact: g.fact });
+            }
             let truth = gossip_truth(state, *person)?;
             if is_right(state, content, speaker, s) {
                 return Some(ClaimValue::Gossip { fact: truth });
@@ -676,6 +681,32 @@ pub fn belief(
         }
         _ => None,
     }
+}
+
+/// Whom a speaker's claim really comes from, for independence (§4): when
+/// what they say of a person is gossip the player passed on to them, the
+/// circle of whoever told the player it (hearing it back is no second
+/// source); `None`: their own.
+pub fn echo_circle(
+    state: &State,
+    speaker: CharacterId,
+    s: &Subject,
+    value: &ClaimValue,
+) -> Option<knowledge::Circle> {
+    let (Subject::Person { person }, ClaimValue::Gossip { fact }) = (s, value) else {
+        return None;
+    };
+    let pol = &state.politics;
+    let g = pol.characters.passed_to(speaker, *person)?;
+    if g.fact != *fact {
+        return None;
+    }
+    Some(match g.source {
+        Some(src) => knowledge::circle_of(pol, src),
+        None => super::player_character(state)
+            .map(|me| knowledge::circle_of(pol, me))
+            .unwrap_or_default(),
+    })
 }
 
 /// The holder of a town's executive office, as a person (not the player).
