@@ -48,8 +48,9 @@ use ts_rs::TS;
 pub const PRESS_LINES: usize = 3;
 /// The town's own top stories (about others) it names at most.
 pub const TOWN_PRESS_LINES: usize = 2;
-/// Lobbying lines (one per lobbyist, bill and side) it names at most.
-pub const LOBBY_LINES: usize = 3;
+/// Lobbying lines (one per bill and side: who led it, how many others
+/// joined, how many members they worked on) it names at most.
+pub const LOBBY_LINES: usize = 2;
 /// Crossed members named on a vote at most.
 pub const CROSSED_NAMED: usize = 6;
 
@@ -852,16 +853,21 @@ fn votes_on(engine: &Engine, p: &mandate_sim::policy::PolicyInstance) -> bool {
 /// bill, the side, and the members they worked on.
 struct Lobbying {
     mine: bool,
-    by: u32,
     policy: u32,
     pro: bool,
+    /// The lobbyists, each with the members they worked on, in the order
+    /// they first lobbied.
+    by: Vec<(u32, Vec<u32>)>,
+    /// The members worked on, by anyone (each once).
     members: Vec<u32>,
 }
 
 /// Others' lobbying in the turn that ended (the NPCs' deeds): on the
 /// player's own bills, then on the bills before a body the player sits in.
-/// One line per lobbyist, bill and side, with the members they worked on;
-/// the player's bills first, at most [`LOBBY_LINES`].
+/// One line per bill and side, naming who led it (the one who worked on the
+/// most members, the first on a tie), how many others joined and how many
+/// members were worked on; the player's bills first, at most
+/// [`LOBBY_LINES`].
 fn lobbying(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
     let st = engine.state();
     let Some(pl) = st.player.as_ref() else {
@@ -891,34 +897,55 @@ fn lobbying(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
         if !mine && !votes_on(engine, p) {
             continue;
         }
-        match lines
+        let l = match lines
             .iter_mut()
-            .find(|l| l.by == d.by.0 && l.policy == policy && l.pro == pro)
+            .position(|l| l.policy == policy && l.pro == pro)
         {
-            Some(l) => {
-                if !l.members.contains(&member.0) {
-                    l.members.push(member.0);
+            Some(i) => &mut lines[i],
+            None => {
+                lines.push(Lobbying {
+                    mine,
+                    policy,
+                    pro,
+                    by: Vec::new(),
+                    members: Vec::new(),
+                });
+                let i = lines.len() - 1;
+                &mut lines[i]
+            }
+        };
+        if !l.members.contains(&member.0) {
+            l.members.push(member.0);
+        }
+        match l.by.iter_mut().find(|(b, _)| *b == d.by.0) {
+            Some((_, worked)) => {
+                if !worked.contains(&member.0) {
+                    worked.push(member.0);
                 }
             }
-            None => lines.push(Lobbying {
-                mine,
-                by: d.by.0,
-                policy,
-                pro,
-                members: vec![member.0],
-            }),
+            None => l.by.push((d.by.0, vec![member.0])),
         }
     }
     lines.stable_sort_by_key(|l| !l.mine);
     for l in lines.into_iter().take(LOBBY_LINES) {
+        // The lead: the most members worked on, the first to lobby on a tie.
+        let Some(lead) =
+            l.by.iter()
+                .enumerate()
+                .max_by_key(|(i, (_, worked))| (worked.len(), std::cmp::Reverse(*i)))
+                .map(|(_, (b, _))| *b)
+        else {
+            continue;
+        };
         let mut args = BTreeMap::new();
         policy_args(engine, l.policy, &mut args);
         args.insert(
             "name".into(),
-            crate::person_ref(engine, mandate_sim::characters::CharacterId(l.by))
+            crate::person_ref(engine, mandate_sim::characters::CharacterId(lead))
                 .map(|p| p.name)
                 .unwrap_or_default(),
         );
+        args.insert("more".into(), (l.by.len() - 1).to_string());
         args.insert("n".into(), l.members.len().to_string());
         let key = match (l.mine, l.pro) {
             (true, true) => "recap-lobby-mine-for",
@@ -928,7 +955,7 @@ fn lobbying(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
         };
         let group = if l.mine { "lobby_mine" } else { "lobby" };
         let mut it = item(group, TextView::of(key, args));
-        it.item.to = Some(RecapTargetDto::Person { character: l.by });
+        it.item.to = Some(RecapTargetDto::Person { character: lead });
         out.push(it);
     }
 }

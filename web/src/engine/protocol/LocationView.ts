@@ -16,7 +16,7 @@ kind_key: string,
 name: string, 
 /**
  * Without a proper name, the place's own name as a Fluent key and its
- * arguments, where it has one (a plant: `plant-name-<form>` with
+ * arguments, where it has one (a plant: `place-plant-<form>` with
  * `stem` and `works_key`); else none, and the kind names it.
  */
 name_key?: string, name_args?: { [key in string]: string }, neighborhood: number | null, neighborhood_name: string, 

@@ -70,9 +70,10 @@ export interface TownState {
   /** Places a club plays at (`TownStateView.places[].pitch`): each has a pitch beside it. */
   pitches?: number[];
   /**
-   * Hidden places the player has not found (G2, `TownPlacesView.hidden`): their plots stand as
-   * the ordinary building each looks like, unnamed and with no door to the place, until found.
-   * The plan is the same either way, so finding one moves nothing.
+   * Hidden places (G2, `TownPlacesView.hidden` and `found`): their plots stand as the ordinary
+   * building each looks like, unnamed and with no door to the place, until found; once found,
+   * the same building with the place behind its door and its sign up. The plan is the same
+   * either way, so finding one moves nothing.
    */
   hidden?: HiddenLot[];
 }
@@ -164,12 +165,14 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     }
   }
 
-  // Paint what stands. A hidden place not found yet is an ordinary building (G2).
-  const hidden = new Map((state.hidden ?? []).map((h) => [h.place, h.looksLike]));
+  // Paint what stands. A hidden place not found yet is an ordinary building (G2); found, the same walls with its sign.
+  const hidden = new Map((state.hidden ?? []).filter((h) => !h.found).map((h) => [h.place, h.looksLike]));
+  const found = new Map((state.hidden ?? []).filter((h) => h.found).map((h) => [h.place, h.looksLike]));
   const buildings: TownBuilding[] = plan.plots.map((p: PlanPlot, i) => {
     const st = states[i] as PlotState;
     const home = i === homePlot;
     const looks = p.place !== null ? hidden.get(p.place) : undefined;
+    const look = p.place !== null ? found.get(p.place) : undefined;
     for (let y = p.y; y < p.y + p.h; y++) for (let x = p.x; x < p.x + p.w; x++) terrain[y * W + x] = st === "reserved" ? p.ground : Terrain.Building;
     if (st !== "reserved") terrain[(p.y + p.h - 1) * W + p.doorX] = Terrain.Door;
     return {
@@ -183,6 +186,7 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
       front: p.front,
       place: looks !== undefined ? null : p.place,
       kind: home ? "home" : (looks ?? p.kind),
+      ...(look !== undefined ? { look } : {}),
       name: looks !== undefined ? "" : p.name,
       district: p.district,
       home,

@@ -53,7 +53,13 @@ fn label(l: &LocationView) -> String {
 fn two_works_of_one_kind_read_by_their_own_names() {
     let c = content();
     let mut twins = 0;
-    for seed in [mandate_seeds::seed("union_hall_shows_the_works_yard"), 2, 3, 4, 5] {
+    for seed in [
+        mandate_seeds::seed("union_hall_shows_the_works_yard"),
+        2,
+        3,
+        4,
+        5,
+    ] {
         let e = engine(&c, seed);
         let v = town_places_view(&e).unwrap();
         let spots: Vec<&LocationView> = v
@@ -70,9 +76,15 @@ fn two_works_of_one_kind_read_by_their_own_names() {
             let plant = mandate_sim::economy::plants::at_place(&st.economy, PlaceId(place));
             if plant.is_some() && l.name.is_empty() {
                 let key = l.name_key.as_deref().unwrap_or_default();
-                assert!(key.starts_with("plant-"), "a plant is named by its name: {l:?}");
+                assert!(
+                    key.starts_with("place-plant-"),
+                    "a plant is named by its name: {l:?}"
+                );
                 let args = l.name_args.as_ref().unwrap();
-                assert!(args.contains_key("stem") && args.contains_key("works_key"), "{args:?}");
+                assert!(
+                    args.contains_key("stem") && args.contains_key("works_key"),
+                    "{args:?}"
+                );
             } else {
                 assert_eq!(l.name_key, None, "only a plant has a name key: {l:?}");
             }
@@ -105,18 +117,37 @@ fn a_hidden_place_found_is_drawn_as_it_stood() {
         .map(|p| p.id)
         .expect("a works yard");
     let before = town_places_view(&e).unwrap();
-    let lot = before.hidden.iter().find(|h| h.place == yard.0).cloned().unwrap();
+    let lot = before
+        .hidden
+        .iter()
+        .find(|h| h.place == yard.0)
+        .cloned()
+        .unwrap();
     assert!(before.found.is_empty());
     e.setup(|st| {
         let on = st.calendar.date;
         let k = &mut st.player.as_mut().unwrap().knowledge;
-        k.learn(Subject::Place { place: yard }, Level::Known, on, Source::Lab);
+        k.learn(
+            Subject::Place { place: yard },
+            Level::Known,
+            on,
+            Source::Lab,
+        );
     });
     let after = town_places_view(&e).unwrap();
     assert!(after.hidden.iter().all(|h| h.place != yard.0));
-    assert_eq!(after.found, vec![lot.clone()], "found, and still a {}", lot.looks_like);
+    assert_eq!(
+        after.found,
+        vec![lot.clone()],
+        "found, and still a {}",
+        lot.looks_like
+    );
     let map = municipality_view(&e, town.0).unwrap();
-    assert!(map.found.iter().any(|h| h.place == yard.0 && h.looks_like == lot.looks_like));
+    assert!(
+        map.found
+            .iter()
+            .any(|h| h.place == yard.0 && h.looks_like == lot.looks_like)
+    );
 }
 
 // --- One calendar ----------------------------------------------------------------------
@@ -141,10 +172,17 @@ fn the_recap_s_night_runs_between_the_days_the_bar_shows() {
             let after = bar(&e);
             assert!(after > before, "the bar moves on: {before} -> {after}");
             let r = recap_view(&e, None).unwrap();
-            assert_eq!((r.from.day_number, r.to.day_number), (before, after), "seed {seed}");
+            assert_eq!(
+                (r.from.day_number, r.to.day_number),
+                (before, after),
+                "seed {seed}"
+            );
         }
     }
-    assert!(floated, "some turn's day played is not its first day (else nothing is tested)");
+    assert!(
+        floated,
+        "some turn's day played is not its first day (else nothing is tested)"
+    );
 }
 
 /// A skip names the days the bar showed before it and shows after it, and
@@ -237,19 +275,37 @@ fn the_recap_names_others_lobbying_and_the_town_s_stories() {
                     panic!("a lobbying line goes to the lobbyist: {l:?}")
                 };
                 assert_ne!(character, my_char.0, "never the player's own lobbying");
-                // It happened: the lobbyist's deeds that turn, that side.
+                // It happened: on a bill the lead lobbied that turn, that side, the
+                // others' deeds worked on `n` members, by `more` + 1 lobbyists.
                 let pro = key.ends_with("-for");
-                let did = deeds
+                let more: usize = l.text.args["more"].parse().unwrap();
+                let side: Vec<_> = deeds
                     .iter()
-                    .filter(|d| d.by.0 == character)
-                    .filter(|d| (d.deed == NpcDeedKind::LobbyFor) == pro)
-                    .count();
-                assert!(did >= n, "{key}: {n} members, {did} deeds");
+                    .filter(|d| (d.deed == NpcDeedKind::LobbyFor) == pro && d.by != my_char)
+                    .collect();
+                let fits = side.iter().filter(|d| d.by.0 == character).any(|lead| {
+                    let on: Vec<_> = side.iter().filter(|d| d.policy == lead.policy).collect();
+                    let mut members: Vec<u32> =
+                        on.iter().filter_map(|d| d.person.map(|p| p.0)).collect();
+                    members.sort_unstable();
+                    members.dedup();
+                    let mut by: Vec<u32> = on.iter().map(|d| d.by.0).collect();
+                    by.sort_unstable();
+                    by.dedup();
+                    members.len() == n && by.len() == more + 1
+                });
+                assert!(
+                    fits,
+                    "{key}: {n} members by {} lobbyists: {side:?}",
+                    more + 1
+                );
                 assert!(l.text.args.contains_key("policy_key"), "{l:?}");
                 if key.contains("-mine-") {
                     mine += 1;
                     assert!(
-                        deeds.iter().any(|d| d.by.0 == character && d.policy == Some(bill)),
+                        deeds
+                            .iter()
+                            .any(|d| d.by.0 == character && d.policy == Some(bill)),
                         "{l:?}"
                     );
                 }
@@ -347,11 +403,11 @@ fn the_new_keys_render() {
         "recap-lobby-for",
         "recap-lobby-against",
     ] {
-        has(k, &["name", "n", "policy"]);
+        has(k, &["name", "more", "n", "policy"]);
     }
     has("recap-others-lobbied", &["for", "against"]);
     has("ui-recap-group-lobby", &[]);
-    // A plant's name: `plant-name-<form>` takes the stem and the works.
+    // A plant's name as a label: `place-plant-<form>` takes the stem and the works.
     let e = engine(&c, mandate_seeds::seed("union_hall_shows_the_works_yard"));
     let v = town_places_view(&e).unwrap();
     let named: Vec<_> = v

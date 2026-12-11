@@ -479,6 +479,8 @@ const PLACE_LOOKS: Record<string, Look> = {
 
 function lookOf(b: TownBuilding): Look {
   if (b.home) return LOOKS.home as Look;
+  // A hidden place found keeps the walls it stood in (G2).
+  if (b.look) return LOOKS[b.look] ?? (LOOKS.shop as Look);
   if (b.place !== null) return PLACE_LOOKS[b.kind] ?? (LOOKS.shop as Look);
   return LOOKS[b.kind] ?? (LOOKS.house as Look);
 }

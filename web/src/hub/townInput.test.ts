@@ -24,6 +24,7 @@ describe("adapters from the protocol views", () => {
         { id: 2, name: "Leafy", kind: "suburb", is_home: true, in_ward: true, ward_number: 1, top_concern_key: null, concern_knowledge: { level: "unknown", as_of: null, stale: false, lead: null }, spots: [loc({ type: "home" }, "home", "", 2), loc({ type: "place", place: 9 }, "diner", "Vera's", 2)] },
       ],
       hidden: [],
+      found: [],
     };
     const input = townInputFromView(view);
     expect(input).toEqual({
@@ -83,11 +84,13 @@ describe("adapters from the protocol views", () => {
       ...base,
       neighborhoods: [{ ...hood, spots: [loc({ type: "street", neighborhood: 1 }, "streets", 1), loc({ type: "place", place: 7 }, "town_hall", 1)] }],
       hidden: [{ place: 30, neighborhood: 1, kind_key: "back_room", looks_like: "shop" }],
+      found: [],
     };
     const after: TownPlacesView = {
       ...base,
       neighborhoods: [{ ...hood, spots: [...(before.neighborhoods[0]?.spots ?? []), loc({ type: "place", place: 30 }, "back_room", 1)] }],
       hidden: [],
+      found: [],
     };
     const a = townInputFromView(before);
     const b = townInputFromView(after);
@@ -106,5 +109,14 @@ describe("adapters from the protocol views", () => {
     // Every other building is the same.
     const others = (m: typeof foundMap.map) => m.buildings.filter((x) => x.x !== found?.x || x.y !== found?.y);
     expect(others(hiddenMap.map)).toEqual(others(foundMap.map));
+
+    // Found, the engine sends it in `found` too: the same walls, with the place behind its door.
+    const known: TownPlacesView = { ...after, found: [{ place: 30, neighborhood: 1, kind_key: "back_room", looks_like: "shop" }] };
+    const c = townInputFromView(known);
+    expect(c.places).toEqual(a.places);
+    expect(c.hidden).toEqual([{ place: 30, looksLike: "shop", found: true }]);
+    const knownMap = layoutTownV2(c, geo, 3, { home: null, location: c.location, hidden: c.hidden ?? [] });
+    expect(buildingOfPlace(knownMap.map, 30)).toMatchObject({ place: 30, kind: "back_room", look: "shop", x: found?.x, y: found?.y });
+    expect(others(knownMap.map)).toEqual(others(foundMap.map));
   });
 });

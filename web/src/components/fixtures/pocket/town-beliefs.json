@@ -349,6 +349,7 @@
     },
     "rival_why_key": "rival-why-runner_up"
   },
+  "found": [],
   "hidden": [
     {
       "kind_key": "back_room",
@@ -758,6 +759,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Mireenwick",
+              "works_key": "works-steelworks"
+            },
+            "name_key": "place-plant-place",
             "neighborhood": 99,
             "neighborhood_name": "Quarryrow"
           },
@@ -781,6 +787,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Pioneer",
+              "works_key": "works-creamery"
+            },
+            "name_key": "place-plant-word",
             "neighborhood": 99,
             "neighborhood_name": "Quarryrow"
           },
@@ -961,6 +972,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Westend",
+              "works_key": "works-ore_mine"
+            },
+            "name_key": "place-plant-hood",
             "neighborhood": 101,
             "neighborhood_name": "Westend"
           },
@@ -984,6 +1000,11 @@
               "type": "place"
             },
             "name": "",
+            "name_args": {
+              "stem": "Mireenwick",
+              "works_key": "works-sawmill"
+            },
+            "name_key": "place-plant-place",
             "neighborhood": 101,
             "neighborhood_name": "Westend"
           },

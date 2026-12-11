@@ -431,6 +431,9 @@ ui-street-list = List
 ui-street-list-label = List what you can do on { $place }
 ui-walk-to = Go to { $place }
 ui-walk-to-label = Go to { $place } and { $what } there
+# What a bill's own button does where it is done (its "Go to …" label's `what`).
+ui-introduce-there = introduce the bill
+ui-withdraw-there = withdraw the bill
 ui-route-go = Done at { $place }: go there and do it there.
 ui-place-go-first = You are not here. Go here to do what is done here.
 ui-ask-go-to-sort = Go to { $place } to sort it out: { $ask } ({ $pct }% chance)

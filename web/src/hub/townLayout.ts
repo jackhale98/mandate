@@ -118,6 +118,8 @@ export interface TownBuilding {
   place: number | null;
   /** A place-registry key for places, else a filler kind. */
   kind: string;
+  /** The ordinary building it is drawn as, in place of its kind: a hidden place found (G2) keeps the walls it stood in. */
+  look?: string;
   /** The place's generated proper name, or "". */
   name: string;
   /** Index into `TownMap.districts`. */

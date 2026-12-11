@@ -140,6 +140,12 @@ plant-name-family = { $stem }’s { $works }
 plant-name-word = the { $stem } { $works }
 plant-name-hood = the { $stem } { $works }
 plant-old = the old { $works }
+# A plant's name as a label (a sign, a list's row, "Go to …"), with no article.
+place-plant-place = { $stem } { $works }
+place-plant-family = { $stem }’s { $works }
+place-plant-word = { $stem } { $works }
+place-plant-hood = { $stem } { $works }
+place-plant-old = Old { $works }
 plant-small-firms = Smaller firms
 
 # Labels on a place's sheet and in the town summary.

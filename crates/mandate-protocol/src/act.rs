@@ -168,18 +168,14 @@ pub fn term_review_view(engine: &Engine) -> TermReviewView {
             date: DateView::of(t.until),
         })
         .collect();
-    let skipping = st
-        .act
-        .skip
-        .as_ref()
-        .map(|r| {
-            SkipProgressView::of(&SkipProgress::of(
-                r,
-                st.calendar.date,
-                mandate_sim::characters::calendar::play_day(st, content),
-                false,
-            ))
-        });
+    let skipping = st.act.skip.as_ref().map(|r| {
+        SkipProgressView::of(&SkipProgress::of(
+            r,
+            st.calendar.date,
+            mandate_sim::characters::calendar::play_day(st, content),
+            false,
+        ))
+    });
     TermReviewView {
         directives,
         targets,

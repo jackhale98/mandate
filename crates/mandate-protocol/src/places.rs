@@ -69,7 +69,7 @@ pub struct LocationView {
     /// A generated proper name (e.g. "The Ashford Herald"), or empty.
     pub name: String,
     /// Without a proper name, the place's own name as a Fluent key and its
-    /// arguments, where it has one (a plant: `plant-name-<form>` with
+    /// arguments, where it has one (a plant: `place-plant-<form>` with
     /// `stem` and `works_key`); else none, and the kind names it.
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -752,9 +752,10 @@ pub fn location_view(engine: &Engine, loc: Location) -> LocationView {
 }
 
 /// A place's own name as parts (DEC-054), where it has one but no
-/// generated proper name: a plant is named as its sheet names it
-/// (`plant-name-<form>` with `stem` and `works_key`, or `plant-old` once
-/// shut), so two works of one kind in a town never read alike.
+/// generated proper name: a plant is named as its sheet names it, as a
+/// label (`place-plant-<form>` with `stem` and `works_key`, or
+/// `place-plant-old` once shut), so two works of one kind in a town never
+/// read alike.
 fn place_name_key(engine: &Engine, loc: Location) -> Option<(String, BTreeMap<String, String>)> {
     let Location::Place { place } = loc else {
         return None;
@@ -773,7 +774,13 @@ fn place_name_key(engine: &Engine, loc: Location) -> Option<(String, BTreeMap<St
     let mut args = BTreeMap::new();
     args.insert("stem".to_string(), v.stem);
     args.insert("works_key".to_string(), v.works_key);
-    Some((v.name_key, args))
+    // As a label (a sign, a list's row, "Go to …"): no article, as the
+    // kinds read ("Kesbridge smelter", "Hartley’s cannery", "Old smelter").
+    let key = match v.name_key.strip_prefix("plant-name-") {
+        Some(form) => format!("place-plant-{form}"),
+        None => "place-plant-old".to_string(),
+    };
+    Some((key, args))
 }
 
 fn weighted<F: Fn(&mandate_sim::population::Cohort) -> f64>(

@@ -52,19 +52,35 @@ recap-others-lobbied = Others had lobbied { $for ->
     } against it.
 
 ## Others' lobbying (the turn that ended)
-recap-lobby-mine-for = { $name } lobbied { $n ->
+recap-lobby-mine-for = { $more ->
+        [0] { $name }
+        [one] { $name } and one other
+       *[other] { $name } and { $more } others
+    } lobbied { $n ->
         [one] a member
        *[other] { $n } members
     } for your bill, { $policy }.
-recap-lobby-mine-against = { $name } lobbied { $n ->
+recap-lobby-mine-against = { $more ->
+        [0] { $name }
+        [one] { $name } and one other
+       *[other] { $name } and { $more } others
+    } lobbied { $n ->
         [one] a member
        *[other] { $n } members
     } against your bill, { $policy }.
-recap-lobby-for = { $name } lobbied { $n ->
+recap-lobby-for = { $more ->
+        [0] { $name }
+        [one] { $name } and one other
+       *[other] { $name } and { $more } others
+    } lobbied { $n ->
         [one] a member
        *[other] { $n } members
     } for { $policy }, which comes to your vote.
-recap-lobby-against = { $name } lobbied { $n ->
+recap-lobby-against = { $more ->
+        [0] { $name }
+        [one] { $name } and one other
+       *[other] { $name } and { $more } others
+    } lobbied { $n ->
         [one] a member
        *[other] { $n } members
     } against { $policy }, which comes to your vote.

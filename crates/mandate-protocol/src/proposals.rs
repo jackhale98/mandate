@@ -430,7 +430,6 @@ fn binding_view(
     level: Level,
     args: &BTreeMap<String, String>,
 ) -> Option<BindingView> {
-
     let kind = mandate_sim::policy::families::slot_kind(f, &b.slot)
         .map(|k| k.label().to_string())
         .unwrap_or_default();

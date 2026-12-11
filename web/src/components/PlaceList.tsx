@@ -28,7 +28,7 @@ export function Spot({ s, oneLine = false }: { s: SpotView; oneLine?: boolean })
   const busy = useGame((st) => st.busy);
   const goInto = useGame((st) => st.goInto);
   const name = placeName(tr, s.location);
-  const kind = s.location.name && s.location.kind_key !== "streets" ? tr.t(`place-${s.location.kind_key}`) : null;
+  const kind = (s.location.name || s.location.name_key) && s.location.kind_key !== "streets" ? tr.t(`place-${s.location.kind_key}`) : null;
   // A short summary of what you can do and learn here (withdrawing a bill is a footnote).
   const what = [...s.actions.filter((a) => a !== "withdraw").map((a) => tr.t(`short-${a}`)), ...s.verbs.map((k) => tr.t(k)), ...s.services.map((x) => tr.t(`short-${x}`))];
   const reason = s.now?.find((r) => r.kind !== "here");

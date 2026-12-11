@@ -27,7 +27,7 @@ import { LIGHT_EASE_MS, PASSAGE_EASE_MS, shownMinutes } from "../hub/turnClock";
 import { artPack } from "../hub/townWorkerClient";
 import { Loader } from "./Brand";
 import { districtLabel } from "./posts";
-import { hoodLabel, placeName } from "../places/labels";
+import { hoodLabel, placeName, signName } from "../places/labels";
 import { useGame } from "../state/gameStore";
 import { sameLocation } from "../state/routing";
 import { useSheetsCover } from "./sheetCover";
@@ -71,7 +71,6 @@ declare global {
   }
 }
 
-
 export default function TownStreet({ town, map, plan }: TownStreetProps) {
   const tr = useGame((s) => s.tr);
   const pocket = useGame((s) => s.pocket);
@@ -113,6 +112,11 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
 
   // The latest values the view's callbacks read (it is made once per map).
   const latest = useRef({ minutes, here, busy, walking: walking !== null && walking !== undefined });
+  // The town's places as the engine names them (a sign reads the place's own name, as the list and the map do).
+  const spots = useRef(town);
+  useEffect(() => {
+    spots.current = town;
+  }, [town]);
   // A move to a neighbourhood's streets that the street itself asks the engine for (a walk by the keys come to rest
   // away from the engine's location, a tap on open ground, a knock): the player walked there, so the engine's answer
   // must not stand them anywhere. On a slow machine the answer can come after they have walked on, and it put them
@@ -184,7 +188,7 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
       // As on the map and in the list: a place with nothing to do yet says so.
       const spot = town.neighborhoods.flatMap((h) => h.spots).find((s) => loc && sameLocation(s.location.location, loc));
       if (spot && spot.actions.length + spot.services.length + spot.verbs.length === 0) {
-        setStatus(tr.t("ui-town-map-quiet", { place: spot.location.name || tr.t(`place-${spot.location.kind_key}`) }));
+        setStatus(tr.t("ui-town-map-quiet", { place: placeName(tr, spot.location) }));
         return;
       }
       setStatus(null);
@@ -209,7 +213,7 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
         const art = new PixelkitArt(pack, { night: "moods" });
         art.setClock(m);
         if (!document.getElementById("hub-icon-sprite")) document.body.insertAdjacentHTML("afterbegin", art.iconSprite().replace("<svg ", '<svg id="hub-icon-sprite" '));
-        const name = (b: TownBuilding) => (b.home ? tr.t("place-home") : b.place !== null ? b.name || tr.t(`place-${b.kind}`) : null);
+        const name = (b: TownBuilding) => (b.home ? tr.t("place-home") : b.place !== null ? signName(tr, spots.current, b) : null);
         const enter = (b: TownBuilding) => {
           const spot = viewRef.current?.scene.doors.get(b.index);
           if (spot) return tr.t("ui-door-hint", { number: spot.door + 1 });

@@ -23,7 +23,7 @@ import { formatMoney } from "../../i18n/format";
 import { useGame } from "../../state/gameStore";
 import { ImpactLines, SupportBars, billName, impactLine } from "../BillCard";
 import { ActionResult, useActionResult } from "../ActionResult";
-import { findRoute } from "../../state/routing";
+import { findRoute, goFirst } from "../../state/routing";
 import { placeName } from "../../places/labels";
 import type { CommandDto } from "../../engine/protocol/CommandDto";
 import { capital } from "../DecisionSheet";
@@ -300,13 +300,28 @@ function Command({ v, amending }: { v: PolicyPreviewView; amending: BillView | n
     const done = o.done;
     const bill = office?.bills.find((b) => b.id === done.bill) ?? null;
     const note = done.kind === "drafted" ? "ui-proposal-done" : done.kind === "amended" ? "ui-proposal-amended" : "ui-proposal-introduced";
+    const floor = goFirst(pocket, office, quick, { type: "introduce_policy", policy: done.bill });
     return (
       <section className="pp-sec pp-act" data-testid="proposal-result" data-kind={done.kind}>
         <ActionResult text={result ?? tr.t(note)}>
           {bill && <p className="small">{billName(tr, bill)}</p>}
           {result !== null && <p className="small">{tr.t(note)}</p>}
         </ActionResult>
-        {done.kind === "drafted" && bill?.status === "draft" && (
+        {done.kind === "drafted" && bill?.status === "draft" && floor && (
+          // Walking first: introduced on the floor; away, the default mode goes there (the sheet stays open over the room).
+          <button
+            type="button"
+            className="btn btn-primary btn-block"
+            disabled={gameBusy}
+            data-testid="proposal-introduce-go-to"
+            aria-label={tr.t("ui-walk-to-label", { place: placeName(tr, floor), what: tr.t("ui-introduce-there") })}
+            onClick={() => void visit(floor.location)}
+          >
+            <span aria-hidden="true">🚶 </span>
+            {tr.t("ui-walk-to", { place: placeName(tr, floor) })}
+          </button>
+        )}
+        {done.kind === "drafted" && bill?.status === "draft" && !floor && (
           <button
             type="button"
             className="btn btn-primary btn-block"
