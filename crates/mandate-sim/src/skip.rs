@@ -140,6 +140,19 @@ pub struct Snapshot {
     pub record: f32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub worry: Option<String>,
+    /// The day played then (DEC-114): the date the bar showed, which the
+    /// summary's and the recap's span name (`date` is the turn's first day,
+    /// which the night's events are counted from). Absent before v63: the
+    /// turn's first day stands in ([`Snapshot::shown`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub day: Option<SimDate>,
+}
+
+impl Snapshot {
+    /// The date the player was shown at this point: the day played.
+    pub fn shown(&self) -> SimDate {
+        self.day.unwrap_or(self.date)
+    }
 }
 
 /// Something that happened during a skip.
@@ -356,6 +369,10 @@ pub struct SkipProgress {
     pub target: SkipTargetKind,
     pub from: SimDate,
     pub date: SimDate,
+    /// The days the bar shows (DEC-114): the day played when the skip
+    /// began, and now.
+    pub from_day: SimDate,
+    pub day: SimDate,
     pub until: SimDate,
     pub turns: u32,
     /// The skip is over (the summary is `State::act.last_skip`).
@@ -363,11 +380,13 @@ pub struct SkipProgress {
 }
 
 impl SkipProgress {
-    pub fn of(run: &SkipRun, date: SimDate, done: bool) -> Self {
+    pub fn of(run: &SkipRun, date: SimDate, day: SimDate, done: bool) -> Self {
         SkipProgress {
             target: run.target,
             from: run.start.date,
             date,
+            from_day: run.start.shown(),
+            day,
             until: run.until,
             turns: run.turns,
             done,
@@ -533,6 +552,7 @@ pub fn snapshot(state: &crate::State, content: &ContentBundle) -> Snapshot {
         worry: pl
             .and_then(|p| p.focus().first().copied())
             .and_then(|j| top_worry(state, content, j)),
+        day: Some(crate::characters::calendar::play_day(state, content)),
     }
 }
 

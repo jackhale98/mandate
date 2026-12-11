@@ -1080,7 +1080,7 @@ fn weight_key(w: Weight, c: DilemmaCategory) -> &'static str {
 fn scene_view(engine: &Engine, d: &Decision) -> SceneView {
     let st = engine.state();
     let content = engine.content();
-    let place = d.place.map(|l| location_view(st, l));
+    let place = d.place.map(|l| location_view(engine, l));
     let here = d.place.is_some() && st.player.as_ref().map(|p| p.location) == d.place;
     let mut beats = Vec::new();
     let me = characters::player_character(st);

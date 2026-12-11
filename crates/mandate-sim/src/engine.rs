@@ -661,15 +661,16 @@ impl Engine {
         self.update_phase();
         // The act's record and its ending (played and skipped turns alike).
         crate::act::after_turn(&mut self.state, &self.content);
+        // The next turn's day played (DEC-114), once its phase is known
+        // (before the recap, whose morning is that day).
+        self.state.calendar.day =
+            crate::characters::calendar::choose_day(&self.state, &self.content);
         // The night's recap (M6 "While you were away"), the act's too.
         crate::recap::close(night, &mut self.state, &self.content);
         // The event log's bound (the causal spine), about once a month, at
         // a turn's end: a skip prunes exactly as its turns played one by
         // one would.
         crate::spine::prune::due(&mut self.state);
-        // The next turn's day played (DEC-114), once its phase is known.
-        self.state.calendar.day =
-            crate::characters::calendar::choose_day(&self.state, &self.content);
         days
     }
 
@@ -762,6 +763,7 @@ impl Engine {
             if !progress(&skip::SkipProgress::of(
                 &run,
                 self.state.calendar.date,
+                self.state.calendar.day,
                 false,
             )) {
                 stopped_early = true;
@@ -830,7 +832,8 @@ impl Engine {
             }
         };
         let date = self.state.calendar.date;
-        let progress = skip::SkipProgress::of(&run, date, stop.is_some());
+        let day = self.state.calendar.day;
+        let progress = skip::SkipProgress::of(&run, date, day, stop.is_some());
         match stop {
             Some(s) => {
                 let summary = skip::finish(run, &self.state, &self.content, s);

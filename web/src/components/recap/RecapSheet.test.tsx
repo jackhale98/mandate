@@ -133,6 +133,21 @@ describe("the night's recap (M6 'While you were away')", () => {
     expect(screen.queryByTestId("recap-more")).toBeNull();
   });
 
+  it("names others' lobbying of the player's bill and the town's own stories in their groups (small notes 9)", () => {
+    const items: RecapItemView[] = [
+      { group: "lobby", text: { key: "recap-lobby-mine-against", args: { name: "Ada Brook", more: "0", n: "2", policy: "Bus lanes" } }, why: [], to: { type: "person", character: 12 } },
+      { group: "lobby", text: { key: "recap-lobby-for", args: { name: "Tom Vale", more: "1", n: "3", policy: "Park fees" } }, why: [], to: { type: "person", character: 14 } },
+      { group: "press", text: { key: "headline-arc-flood-wall", args: { hood: "Quarryrow" } }, why: [], to: null },
+    ] as unknown as RecapItemView[];
+    useGame.setState({ recap: { ...busy(), items, changes: [] } });
+    render(<RecapSheet />);
+    const sheet = screen.getByTestId("recap");
+    expect(within(sheet).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Lobbying", "In the papers"]);
+    expect(within(screen.getByTestId("recap-group-lobby")).getByText("Ada Brook lobbied 2 members against your bill, Bus lanes.")).toBeInTheDocument();
+    expect(within(screen.getByTestId("recap-group-lobby")).getByText("Tom Vale and one other lobbied 3 members for Park fees, which comes to your vote.")).toBeInTheDocument();
+    expect(within(screen.getByTestId("recap-group-press")).getByText("Flood wall for Quarryrow voted through")).toBeInTheDocument();
+  });
+
   it("groups by first appearance without reordering within a group", () => {
     const a = ask(1);
     const v = busy().items[0] as RecapItemView;

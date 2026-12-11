@@ -455,7 +455,7 @@ export function PlacePanel() {
           {chamber && v.here && <ChamberWhip />}
           {chamber && !v.here && <p className="note">{tr.t("ui-whip-in-chamber")}</p>}
           {offers("amend") && v.here && <MyBills statuses={["under_consideration"]} testId="chamber-bills" />}
-          {/* Drafts are introduced on the floor (walking first: from the desk, "Introduce" walks here); the list has them too (DEC-051). */}
+          {/* Drafts are introduced on the floor (walking first: from the desk, "Introduce" reads "Go to …" and walks here); the list has them too (DEC-051). */}
           {offers("introduce") && !offers("draft") && v.here && <MyBills statuses={["draft"]} testId="chamber-drafts" />}
           {offers("draft") && acts && (
             <>

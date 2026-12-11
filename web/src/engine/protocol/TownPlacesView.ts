@@ -17,4 +17,9 @@ character: TownCharacterView | null,
  * Hidden places not found yet (G2), for the town layout only: never
  * listed, named or routed to (`HiddenLotView`).
  */
-hidden: Array<HiddenLotView>, };
+hidden: Array<HiddenLotView>, 
+/**
+ * Hidden places found: listed with the others, and drawn still as the
+ * building they stand in (`HiddenLotView::looks_like`).
+ */
+found: Array<HiddenLotView>, };

@@ -120,7 +120,7 @@ export function dressStateOf(v: TownStateView, home: number | null, hidden: Hidd
 
 /** A key for what the dress reads (the same key: the same map). */
 export function dressKey(s: TownState): string {
-  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue]), s.disasters, s.laws, s.pitches, s.hidden?.map((h) => h.place)]);
+  return JSON.stringify([s.home, s.hoods, s.vacancy, s.unemployment, s.housingPm, s.pipelinePm, s.closedPlaces, s.faults?.map((f) => [f.id, f.hood, f.spot.kind, f.spot.slot, f.spot.slots, f.status, f.cue]), s.disasters, s.laws, s.pitches, s.hidden?.map((h) => (h.found ? [h.place, 1] : h.place))]);
 }
 
 const dressed = new WeakMap<TownPlan, { key: string; map: TownMap }>();

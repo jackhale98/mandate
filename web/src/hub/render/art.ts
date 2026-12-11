@@ -379,7 +379,8 @@ export function buildingSpec(map: TownMap, b: TownBuilding): BuildingSpec {
   if (hit) return hit;
   const leftB = ix.byRightEdge.get(b.x * 65536 + (b.y + b.h));
   const spec: BuildingSpec = {
-    kind: b.home ? "home" : b.kind,
+    // A hidden place found is drawn in the building it stands in (G2).
+    kind: b.home ? "home" : (b.look ?? b.kind),
     hood: map.districts[b.district]?.kind ?? "inner",
     w: b.w,
     h: b.h,

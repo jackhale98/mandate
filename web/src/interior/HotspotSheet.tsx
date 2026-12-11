@@ -24,7 +24,7 @@ import { ActionForm, type FormAction } from "../components/ActionForm";
 import { capital } from "../components/DecisionSheet";
 import { useSheetClose } from "../components/useSheetClose";
 import { Verbs, WaitingHere } from "../screens/PlacePanel";
-import { actionKey } from "../places/labels";
+import { actionKey, placeName } from "../places/labels";
 import { streetPeople } from "../components/talk/streetPeople";
 import { FORM_ACTIONS, hotspotOffers, TALK_VERBS, TALKED, type HotspotContext, type TalkOffer } from "./offers";
 
@@ -151,7 +151,7 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
         <div className="sheet-head">
           <div>
             <h2 id="hotspot-title">{tr.t(`interior-hotspot-${hotspot.id}`)}</h2>
-            <p className="muted small">{view.location.name || tr.t(`place-${view.location.kind_key}`)}</p>
+            <p className="muted small">{placeName(tr, view.location)}</p>
           </div>
           <div className="sheet-tools">
             <button type="button" className="btn btn-ghost" onClick={requestClose} aria-label={tr.t("ui-close")}>

@@ -68,6 +68,15 @@ pub struct LocationView {
     pub kind_key: String,
     /// A generated proper name (e.g. "The Ashford Herald"), or empty.
     pub name: String,
+    /// Without a proper name, the place's own name as a Fluent key and its
+    /// arguments, where it has one (a plant: `place-plant-<form>` with
+    /// `stem` and `works_key`); else none, and the kind names it.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_key: Option<String>,
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name_args: Option<BTreeMap<String, String>>,
     pub neighborhood: Option<u32>,
     pub neighborhood_name: String,
     /// For the centre (a neighbourhood with its town's name): the Fluent key
@@ -319,6 +328,10 @@ pub struct TownPlacesView {
     /// Hidden places not found yet (G2), for the town layout only: never
     /// listed, named or routed to (`HiddenLotView`).
     pub hidden: Vec<crate::knowledge::HiddenLotView>,
+    /// Hidden places found: listed with the others, and drawn still as the
+    /// building they stand in (`HiddenLotView::looks_like`).
+    #[serde(default)]
+    pub found: Vec<crate::knowledge::HiddenLotView>,
 }
 
 /// A verb of the visit action offered at a place (places with purpose):
@@ -706,9 +719,14 @@ fn talks_here(engine: &Engine, people: &[crate::characters::PersonRefView]) -> V
     out
 }
 
-pub fn location_view(st: &State, loc: Location) -> LocationView {
+pub fn location_view(engine: &Engine, loc: Location) -> LocationView {
+    let st = engine.state();
     let hood = places::hood_of(st, loc);
     let centre = hood.and_then(|h| crate::talk::hood_centre_label(st, h));
+    let (name_key, name_args) = match place_name_key(engine, loc) {
+        Some((k, a)) => (Some(k), Some(a)),
+        None => (None, None),
+    };
     LocationView {
         location: LocationDto::of(loc),
         kind_key: places::kind_key(st, loc).into(),
@@ -721,6 +739,8 @@ pub fn location_view(st: &State, loc: Location) -> LocationView {
                 .unwrap_or_default(),
             _ => String::new(),
         },
+        name_key,
+        name_args,
         neighborhood: hood.map(|h| h.0),
         neighborhood_name: hood
             .and_then(|h| st.world.neighborhoods.get(h.index()))
@@ -729,6 +749,38 @@ pub fn location_view(st: &State, loc: Location) -> LocationView {
         neighborhood_key: centre.as_ref().map(|(k, _)| k.clone()),
         neighborhood_args: centre.map(|(_, a)| a),
     }
+}
+
+/// A place's own name as parts (DEC-054), where it has one but no
+/// generated proper name: a plant is named as its sheet names it, as a
+/// label (`place-plant-<form>` with `stem` and `works_key`, or
+/// `place-plant-old` once shut), so two works of one kind in a town never
+/// read alike.
+fn place_name_key(engine: &Engine, loc: Location) -> Option<(String, BTreeMap<String, String>)> {
+    let Location::Place { place } = loc else {
+        return None;
+    };
+    let st = engine.state();
+    if st
+        .world
+        .places
+        .get(place.index())
+        .is_some_and(|p| !p.name.is_empty())
+    {
+        return None;
+    }
+    let plant = mandate_sim::economy::plants::at_place(&st.economy, place)?;
+    let v = plant_view(engine, plant.id)?;
+    let mut args = BTreeMap::new();
+    args.insert("stem".to_string(), v.stem);
+    args.insert("works_key".to_string(), v.works_key);
+    // As a label (a sign, a list's row, "Go to …"): no article, as the
+    // kinds read ("Kesbridge smelter", "Hartley’s cannery", "Old smelter").
+    let key = match v.name_key.strip_prefix("plant-name-") {
+        Some(form) => format!("place-plant-{form}"),
+        None => "place-plant-old".to_string(),
+    };
+    Some((key, args))
 }
 
 fn weighted<F: Fn(&mandate_sim::population::Cohort) -> f64>(
@@ -795,7 +847,7 @@ pub fn verb_talks(engine: &Engine) -> Vec<VerbTalkView> {
                 action: verb.key().into(),
                 late_night: *late,
                 person: crate::characters::person_ref_known(engine, &gate, who)?,
-                to: location_view(st, at),
+                to: location_view(engine, at),
                 here: at == here,
                 topic: verbs::listed_choice_for(a, *late)?,
             })
@@ -832,7 +884,7 @@ pub fn routes(engine: &Engine) -> Vec<RouteView> {
                     late_night,
                     neighborhood: *hood,
                     here: to == Some(pl.location),
-                    to: to.map(|l| location_view(st, l)),
+                    to: to.map(|l| location_view(engine, l)),
                 });
             }
         }
@@ -994,7 +1046,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
             top_concern_keys: concerns.into_iter().map(|c| c.name_key).collect(),
             concerns_knowledge: gate.view(&concerns_subject),
         },
-        location: location_view(st, pl.location),
+        location: location_view(engine, pl.location),
         routes: routes(engine),
         verb_talks: verb_talks(engine),
         news: crate::media::newspaper_view(engine, 3)
@@ -1021,7 +1073,7 @@ fn spot(engine: &Engine, loc: Location) -> SpotView {
     let content = engine.content();
     let acts = places::actions_at(st, content, loc);
     SpotView {
-        location: location_view(st, loc),
+        location: location_view(engine, loc),
         actions: acts
             .iter()
             .filter(|(_, late)| !late)
@@ -1194,6 +1246,7 @@ pub fn town_places_view(engine: &Engine) -> Option<TownPlacesView> {
         neighborhoods,
         character: crate::characters::town_character_view(engine, pl.home().index()),
         hidden: crate::knowledge::hidden_lots(&gate, pl.home()),
+        found: crate::knowledge::found_lots(&gate, pl.home()),
     })
 }
 
@@ -1524,7 +1577,7 @@ pub fn place_panel_view(engine: &Engine, loc: LocationDto) -> Option<PlacePanelV
     let people = crate::characters::people_at(engine, loc);
     let talks = talks_here(engine, &people);
     Some(PlacePanelView {
-        location: location_view(st, loc),
+        location: location_view(engine, loc),
         here,
         plant: match loc {
             Location::Place { place } => mandate_sim::economy::plants::at_place(&st.economy, place)

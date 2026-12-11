@@ -41,6 +41,9 @@ export interface MapHotspot {
   kindKey: string;
   /** The place's generated proper name, or "". */
   name: string;
+  /** Without one, the place's own name as the engine keys it (a plant: `place-plant-<form>`), or none. */
+  nameKey?: string | undefined;
+  nameArgs?: Record<string, string> | undefined;
   /** Neighbourhood id and name (the list's section). */
   neighborhood: number;
   neighborhoodName: string;
@@ -88,7 +91,7 @@ export function mapHotspots(map: TownMap, view: TownPlacesView): MapHotspot[] {
       const key = l.type === "home" ? "home" : l.type === "street" ? `streets:${l.neighborhood}` : `place:${l.place}`;
       if (seen.has(key)) continue;
       const active = s.actions.length + s.services.length + s.verbs.length > 0;
-      const base = { key, location: l, kindKey: s.location.kind_key, name: s.location.name, neighborhood: h.id, neighborhoodName: h.name, neighborhoodKey: s.location.neighborhood_key, neighborhoodArgs: s.location.neighborhood_args, active, order: out.length };
+      const base = { key, location: l, kindKey: s.location.kind_key, name: s.location.name, nameKey: s.location.name_key, nameArgs: s.location.name_args, neighborhood: h.id, neighborhoodName: h.name, neighborhoodKey: s.location.neighborhood_key, neighborhoodArgs: s.location.neighborhood_args, active, order: out.length };
       if (l.type === "street") {
         const d = map.districts[district];
         if (!d || d.street < 0) continue;
@@ -484,7 +487,8 @@ export function alongRoute(points: readonly Point[], distance: number): Point {
 
 /** A `TownPlacesView` for a bare town input (measurements of other towns; every place counts as active). */
 export function viewForInput(input: TownInput): TownPlacesView {
-  const lots = new Map((input.hidden ?? []).map((l) => [l.place, l.looksLike]));
+  const lots = new Map((input.hidden ?? []).filter((l) => !l.found).map((l) => [l.place, l.looksLike]));
+  const found = new Map((input.hidden ?? []).filter((l) => l.found).map((l) => [l.place, l.looksLike]));
   return {
     municipality: input.municipality,
     location: input.location,
@@ -512,6 +516,9 @@ export function viewForInput(input: TownInput): TownPlacesView {
     hidden: input.places
       .filter((p) => lots.has(p.id))
       .map((p) => ({ place: p.id, neighborhood: p.neighborhood, kind_key: p.kind, looks_like: lots.get(p.id) ?? "shed" })),
+    found: input.places
+      .filter((p) => found.has(p.id))
+      .map((p) => ({ place: p.id, neighborhood: p.neighborhood, kind_key: p.kind, looks_like: found.get(p.id) ?? "shed" })),
   };
 }
 

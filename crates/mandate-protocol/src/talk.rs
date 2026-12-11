@@ -699,7 +699,7 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
             action: "go".into(),
             late_night: false,
             neighborhood: places::hood_of(st, loc).map(|h| h.0),
-            to: Some(location_view(st, loc)),
+            to: Some(location_view(engine, loc)),
             here: false,
         })
     };
@@ -1113,7 +1113,7 @@ fn exchange_view_of(engine: &Engine, e: &Exchange) -> Option<ExchangeView> {
         date: DateView::of(e.on),
         place: e
             .place
-            .map(|place| location_view(st, Location::Place { place })),
+            .map(|place| location_view(engine, Location::Place { place })),
         speaker,
         topic: e.topic.clone(),
         topic_key,

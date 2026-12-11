@@ -674,7 +674,7 @@ pub fn character_view(engine: &Engine, id: u32) -> Option<CharacterView> {
         place: p
             .place
             .filter(|_| level >= Level::Heard)
-            .map(|place| location_view(st, Location::Place { place })),
+            .map(|place| location_view(engine, Location::Place { place })),
         personality,
         traits,
         expertise_key,

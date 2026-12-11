@@ -19,7 +19,12 @@ places: Array<PlaceView>,
 /**
  * Those hidden places, for the town layout only (`HiddenLotView`).
  */
-hidden: Array<HiddenLotView>, economy: MuniEconomyView | null, 
+hidden: Array<HiddenLotView>, 
+/**
+ * The hidden places found (listed in `places`), drawn still as the
+ * building they stand in.
+ */
+found: Array<HiddenLotView>, economy: MuniEconomyView | null, 
 /**
  * Communities with adults here, in registry order (DEC-075). The base
  * game has one, which the UI does not show.

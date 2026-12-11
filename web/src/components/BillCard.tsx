@@ -19,6 +19,9 @@ import { signerText } from "./posts";
 import { WhyButton } from "./why/WhyButton";
 import { useProposal } from "./proposal/proposalStore";
 import { useImpactSheet } from "./impact/impactSheetStore";
+import type { CommandDto } from "../engine/protocol/CommandDto";
+import { goFirst } from "../state/routing";
+import { placeName } from "../places/labels";
 
 /** Signed −1..1 score shown as −100..+100 with a text label (never colour alone, DEC-051). */
 export function SupportBars({ s }: { s: SupportView }) {
@@ -235,6 +238,41 @@ export function ImpactLines({
   );
 }
 
+/**
+ * A bill's own act (introduce, withdraw). Walking first (DEC-088, amended 2026-12-09): away from where it is done,
+ * the default mode reads "Go to …" and walks there, as the other walk-first buttons do; in quick mode, or there
+ * already, it reads its plain label and acts.
+ */
+function BillAct({ cmd, label, className, testid }: { cmd: CommandDto; label: string; className: string; testid: string }) {
+  const tr = useGame((s) => s.tr);
+  const busy = useGame((s) => s.busy);
+  const perform = useGame((s) => s.perform);
+  const visit = useGame((s) => s.visit);
+  const quick = useGame((s) => s.quickMode);
+  const pocket = useGame((s) => s.pocket);
+  const office = useGame((s) => s.office);
+  const there = goFirst(pocket, office, quick, cmd);
+  if (there)
+    return (
+      <button
+        type="button"
+        className={className}
+        disabled={busy}
+        data-testid={`${testid}-go-to`}
+        aria-label={tr.t("ui-walk-to-label", { place: placeName(tr, there), what: tr.t(`${label}-there`) })}
+        onClick={() => void visit(there.location)}
+      >
+        <span aria-hidden="true">🚶 </span>
+        {tr.t("ui-walk-to", { place: placeName(tr, there) })}
+      </button>
+    );
+  return (
+    <button type="button" className={className} disabled={busy} data-testid={testid} onClick={() => void perform(cmd)}>
+      {tr.t(label)}
+    </button>
+  );
+}
+
 function clauseLabel(
   tr: ReturnType<typeof useGame.getState>["tr"],
   c: ClauseDto,
@@ -426,28 +464,20 @@ export function BillCard({
           </button>
         )}
         {mine && bill.status === "draft" && (
-          <button
-            type="button"
+          <BillAct
+            cmd={{ type: "introduce_policy", policy: bill.id }}
+            label="ui-introduce"
             className="btn btn-sm btn-primary"
-            disabled={busy}
-            onClick={() =>
-              void perform({ type: "introduce_policy", policy: bill.id })
-            }
-          >
-            {tr.t("ui-introduce")}
-          </button>
+            testid="bill-introduce"
+          />
         )}
         {editable && (
-          <button
-            type="button"
+          <BillAct
+            cmd={{ type: "withdraw_policy", policy: bill.id }}
+            label="ui-withdraw"
             className="btn btn-sm btn-ghost"
-            disabled={busy}
-            onClick={() =>
-              void perform({ type: "withdraw_policy", policy: bill.id })
-            }
-          >
-            {tr.t("ui-withdraw")}
-          </button>
+            testid="bill-withdraw"
+          />
         )}
       </div>
 

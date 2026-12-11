@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findRoute, routeKey, sameLocation } from "./routing";
+import { findRoute, goFirst, routeKey, sameLocation } from "./routing";
 import type { PocketView } from "../engine/protocol/PocketView";
 
 describe("auto-routing", () => {
@@ -17,6 +17,19 @@ describe("auto-routing", () => {
     const pocket = { routes: [{ action: "rest", late_night: false, neighborhood: null, to, here: false }] } as unknown as PocketView;
     expect(findRoute(pocket, null, { type: "act", action: { type: "rest" }, late_night: false })?.to).toBe(to);
     expect(findRoute(pocket, null, { type: "act", action: { type: "dip_funds" }, late_night: false })).toBeUndefined();
+  });
+
+  it("says where a bill's introduce and withdraw walk first: the floor in the default mode, none in quick mode or there", () => {
+    const floor = { location: { type: "place" as const, place: 2 }, kind_key: "council_chamber", name: "", neighborhood: 1, neighborhood_name: "Old Town" };
+    const away = { routes: [{ action: "introduce", late_night: false, neighborhood: null, to: floor, here: false }, { action: "withdraw", late_night: false, neighborhood: null, to: floor, here: false }] } as unknown as PocketView;
+    const there = { routes: [{ action: "introduce", late_night: false, neighborhood: null, to: floor, here: true }] } as unknown as PocketView;
+    const introduce = { type: "introduce_policy" as const, policy: 4 };
+    const withdraw = { type: "withdraw_policy" as const, policy: 4 };
+    expect(goFirst(away, null, false, introduce)).toBe(floor);
+    expect(goFirst(away, null, false, withdraw)).toBe(floor);
+    expect(goFirst(away, null, true, introduce)).toBeNull();
+    expect(goFirst(there, null, false, introduce)).toBeNull();
+    expect(goFirst(null, null, false, introduce)).toBeNull();
   });
 
   it("compares locations", () => {

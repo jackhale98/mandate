@@ -430,7 +430,6 @@ fn binding_view(
     level: Level,
     args: &BTreeMap<String, String>,
 ) -> Option<BindingView> {
-    let st = engine.state();
     let kind = mandate_sim::policy::families::slot_kind(f, &b.slot)
         .map(|k| k.label().to_string())
         .unwrap_or_default();
@@ -447,12 +446,12 @@ fn binding_view(
         Bound::Place { place } => {
             v.name = args.get(&b.slot).cloned().unwrap_or_default();
             v.name_key = key;
-            v.location = Some(location_view(st, Location::Place { place: *place }));
+            v.location = Some(location_view(engine, Location::Place { place: *place }));
         }
         Bound::Neighborhood { hood } => {
             v.name = args.get(&b.slot).cloned().unwrap_or_default();
             v.location = Some(location_view(
-                st,
+                engine,
                 Location::Street {
                     neighborhood: *hood,
                 },

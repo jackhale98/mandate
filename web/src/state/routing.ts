@@ -3,6 +3,7 @@
 // every command; this only maps a command to its action key.
 import type { CommandDto } from "../engine/protocol/CommandDto";
 import type { LocationDto } from "../engine/protocol/LocationDto";
+import type { LocationView } from "../engine/protocol/LocationView";
 import type { OfficeView } from "../engine/protocol/OfficeView";
 import type { PocketView } from "../engine/protocol/PocketView";
 import type { RouteView } from "../engine/protocol/RouteView";
@@ -81,6 +82,17 @@ export function routeFor(pocket: PocketView | null, key: RouteKey): RouteView | 
 export function findRoute(pocket: PocketView | null, office: OfficeView | null, cmd: CommandDto): RouteView | undefined {
   const key = routeKey(cmd, office);
   return key ? routeFor(pocket, key) : undefined;
+}
+
+/**
+ * Where a button for `cmd` walks first (DEC-088, amended 2026-12-09): in the default mode, away from where it is
+ * done, the place it reads "Go to …"; null in quick mode, here already, or where no route is known (it reads as
+ * its own action then).
+ */
+export function goFirst(pocket: PocketView | null, office: OfficeView | null, quick: boolean, cmd: CommandDto): LocationView | null {
+  if (quick) return null;
+  const route = findRoute(pocket, office, cmd);
+  return route?.to && !route.here ? route.to : null;
 }
 
 export function sameLocation(a: LocationDto, b: LocationDto): boolean {

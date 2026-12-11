@@ -60,7 +60,7 @@ function townKey(town: TownPlacesView): string {
   const parts = [town.municipality, town.home_neighborhood ?? "-"];
   for (const h of town.neighborhoods) {
     parts.push(`${h.id}:${h.kind}:${h.name}`);
-    for (const s of h.spots) parts.push(`${JSON.stringify(s.location.location)}${s.location.kind_key}${s.location.name}${s.actions.length + s.services.length + s.verbs.length > 0 ? "+" : "-"}`);
+    for (const s of h.spots) parts.push(`${JSON.stringify(s.location.location)}${s.location.kind_key}${s.location.name}${s.location.name_key ?? ""}${JSON.stringify(s.location.name_args ?? {})}${s.actions.length + s.services.length + s.verbs.length > 0 ? "+" : "-"}`);
   }
   return parts.join("|");
 }
@@ -151,7 +151,7 @@ function waitingText(tr: Translator, w: Waiting | undefined): string | null {
 function hotspotName(tr: Translator, h: MapHotspot): string {
   if (h.kind === "streets") return tr.t("ui-streets-of", { hood: hotspotHood(tr, h) });
   if (h.kind === "home") return tr.t("place-home");
-  return placeName(tr, { location: h.location, kind_key: h.kindKey, name: h.name, neighborhood: h.neighborhood, neighborhood_name: h.neighborhoodName, ...(h.neighborhoodKey ? { neighborhood_key: h.neighborhoodKey, neighborhood_args: h.neighborhoodArgs ?? {} } : {}) });
+  return placeName(tr, { kind_key: h.kindKey, name: h.name, ...(h.nameKey ? { name_key: h.nameKey, name_args: h.nameArgs ?? {} } : {}), neighborhood_name: h.neighborhoodName, ...(h.neighborhoodKey ? { neighborhood_key: h.neighborhoodKey, neighborhood_args: h.neighborhoodArgs ?? {} } : {}) });
 }
 
 /** The hotspot's neighbourhood as the Places tab names it (the centre reads as the town centre). */
@@ -455,7 +455,7 @@ export function TownMap({ town, map, onPick }: TownMapProps) {
             const name = hotspotName(tr, h);
             const isHere = h.key === here;
             const w = waitingText(tr, waiting.get(h.key));
-            const kind = h.kind === "place" && h.name ? tr.t(`place-${h.kindKey}`) : null;
+            const kind = h.kind === "place" && (h.name || h.nameKey) ? tr.t(`place-${h.kindKey}`) : null;
             const marks = h.kind === "streets" ? (laws.get(h.neighborhood) ?? []) : [];
             const lawText = marks.length ? tr.t("ui-town-map-laws", { list: marks.map((m) => lawLabel(tr, m)).join("; ") }) : null;
             const hurt = h.kind === "streets" ? (disasters.get(h.neighborhood) ?? []) : [];

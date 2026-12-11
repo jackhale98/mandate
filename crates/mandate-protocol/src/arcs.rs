@@ -580,7 +580,7 @@ fn cast_view(engine: &Engine, c: &[ArcCastEntry]) -> Vec<ArcCastView> {
                 person,
                 at: at
                     .filter(|l| mandate_sim::places::validate_move(st, *l).is_ok())
-                    .map(|l| location_view(st, l)),
+                    .map(|l| location_view(engine, l)),
             }
         })
         .collect()
@@ -645,7 +645,7 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
         match (&o.action, &beat.kind) {
             (BeatAction::Visit { verb, location }, BeatKind::Visit { verb_key, time, .. }) => {
                 v.label = TextView::of(verb_key.clone(), args.clone());
-                v.needs.place = Some(location_view(st, *location));
+                v.needs.place = Some(location_view(engine, *location));
                 v.needs.halves = halves(*time);
                 v.route = route_to(engine, "visit", *location);
                 v.verb = Some(verb.clone());
@@ -663,7 +663,7 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
                 v.needs.halves = 1;
                 v.topic = Some(topic.clone());
                 let to = crate::talk::talk_location(engine, *person);
-                v.needs.place = to.map(|l| location_view(st, l));
+                v.needs.place = to.map(|l| location_view(engine, l));
                 v.route = to.and_then(|l| route_to(engine, "talk", l));
                 if v.route.is_none() {
                     v.available = false;
@@ -684,7 +684,7 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
                     .narrative
                     .decision(mandate_sim::narrative::DecisionId(*decision))
                     .and_then(|x| x.place)
-                    .map(|l| location_view(st, l));
+                    .map(|l| location_view(engine, l));
             }
             (BeatAction::Ask { ask }, _) => {
                 let Some(a) = st.asks.open().find(|a| a.id.0 == *ask) else {
@@ -717,7 +717,7 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
                     continue;
                 };
                 v.label = scene.title.clone();
-                v.needs.place = Some(location_view(st, *location));
+                v.needs.place = Some(location_view(engine, *location));
                 v.needs.person = scene.other.clone();
                 v.needs.halves = halves(x.time);
                 v.route = scene.route.clone();

@@ -470,7 +470,7 @@ fn route(
         late_night: false,
         neighborhood: hood,
         here: to == Some(pl.location),
-        to: to.map(|l| location_view(st, l)),
+        to: to.map(|l| location_view(engine, l)),
     })
 }
 
@@ -509,7 +509,7 @@ fn need_route(engine: &Engine, a: &Ask, n: &Need) -> Option<RouteView> {
                 late_night: false,
                 neighborhood: to.and_then(|l| places::hood_of(st, l)).map(|h| h.0),
                 here: mandate_sim::talk::can_talk(st, engine.content(), *person),
-                to: to.map(|l| location_view(st, l)),
+                to: to.map(|l| location_view(engine, l)),
             })
         }
         // Kept by not acting: time passing (`end_turn`) keeps it.
