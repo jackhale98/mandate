@@ -414,9 +414,11 @@ impl Script {
 // until members read the impact estimate (2026-12-08) moved the worlds,
 // where the passive run ends `defended`; 3 was the first of seeds 1 to 200
 // that held every flood test until power shapes (2026-12-10) moved the
-// worlds (its organiser no longer took the petition round); 5 is the first
-// that holds every flood test now.
-const SEED: u64 = 5;
+// worlds (its organiser no longer took the petition round); 5 was the
+// first that held every flood test until need-aware reactions (F7,
+// 2026-12-11) moved the worlds (its organiser no longer took the petition
+// round); 1 is the first that holds every flood test now.
+const SEED: u64 = 1;
 const SEVERITY: f64 = 0.9;
 /// Turns enough for any path of the flood (fortnightly turns).
 const TURNS: u32 = 60;

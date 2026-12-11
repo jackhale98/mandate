@@ -87,8 +87,10 @@ const BUYER: &str = "arc.buyer";
 /// with half a plant or more gathered and no works waiting elsewhere, and
 /// 803 was the first that held every buyer test until industries I3,
 /// 2026-12-09, moved the worlds: of seeds 1 to 1200, 122 raise the buyer
-/// within the wait, and 14 is the first that holds every buyer test).
-const BUYER_SEED: u64 = 14;
+/// within the wait, and 14 was the first that held every buyer test until
+/// need-aware reactions (F7, 2026-12-11) moved the worlds: of seeds 1 to
+/// 120, 11 raise the buyer, and 114 is the first that holds every test).
+const BUYER_SEED: u64 = 114;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {

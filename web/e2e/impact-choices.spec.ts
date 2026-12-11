@@ -75,10 +75,10 @@ test("a family option and an arc option carry the estimate of the bill they make
   await sheet.getByRole("button", { name: "Close" }).first().click();
   await expect(sheet).toHaveCount(0);
 
-  // An arc's decision in a played world (seed 31, small, local knowledge: the plant layoffs arc asks on turn 2;
+  // An arc's decision in a played world (seed 11, small, local knowledge: the plant layoffs arc asks on turn 2;
   // crates/mandate-wasm/tests/impact_knowledge.rs plays the same): the option that backs the workers with a bill
   // shows that bill's estimate, and the other options none.
-  await startRun(page, "31");
+  await startRun(page, "11");
   await playTo(page, 2);
   const needs = (await openPocket(page)).getByTestId("pocket-needs");
   await expect(needs).toBeVisible();
