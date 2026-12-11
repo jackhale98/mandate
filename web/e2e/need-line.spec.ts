@@ -31,7 +31,8 @@ test("a law's support says how much the town needs it", async ({ page }) => {
   const fits = await need.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= window.innerWidth + 0.5);
   expect(fits).toBe(true);
   if (process.env.NEED_SHOT) {
-    await need.evaluate((el) => el.closest(".template")?.scrollIntoView({ block: "start" }));
+    await need.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
     await page.screenshot({ path: process.env.NEED_SHOT });
   }
 });
