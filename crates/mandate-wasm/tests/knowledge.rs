@@ -633,6 +633,10 @@ fn never_gated_with_an_empty_ledger() {
         .places
         .retain(|p| wiped_town.places.iter().any(|w| w.id == p.id));
     wiped_town.hidden.clear();
+    // Found hidden places (small notes 9): the lab has found every one, an
+    // empty ledger none.
+    assert!(wiped_town.found.is_empty());
+    omni_town.found.clear();
     assert_eq!(wiped_town, omni_town);
 }
 
