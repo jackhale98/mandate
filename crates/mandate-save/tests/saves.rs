@@ -277,7 +277,10 @@ fn state_shape_matches_format_version() {
     // the skip snapshot's approval, record and worry. All optional;
     // migration `night_recap` (nothing to carry). The fingerprint did not
     // move.
-    const EXPECTED: (u16, &str) = (63, "d857c4ae4fbd416a");
+    // (F7, need-aware reactions, moved the fingerprint without a version:
+    // its fields are content or derived on load; the sample game's
+    // history changed.)
+    const EXPECTED: (u16, &str) = (63, "831a84be2fe01706");
     let c = content();
     let mut e = generate(
         &WorldConfig {
