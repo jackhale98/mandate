@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 487
+          "margin_pm": -127
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 55
+          "margin_pm": 100
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": 14
+          "margin_pm": 90
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": 364
-          },
-          {
-            "factor": "campaign",
-            "key": "factor-campaign",
-            "margin_pm": 291
+            "margin_pm": -192
           },
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 78
+            "margin_pm": 161
+          },
+          {
+            "factor": "party",
+            "key": "factor-party",
+            "margin_pm": 83
           }
         ]
       },
@@ -137,23 +137,111 @@
   "arcs": [
     {
       "title": {
+        "key": "arc-strike",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "8",
+          "clock_month_key": "month-3",
+          "day": "1",
+          "founded": "1910",
+          "hall": "Crossside",
+          "hood": "Crossside",
+          "industry_key": "industry-food_processing",
+          "jobs": "2861",
+          "manager": "Arlo Marshfield",
+          "manager_role_key": "occupation-business_leader",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "official": "Halle Reedwood",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
+          "place": "Norton",
+          "plant_key": "plant-name-place",
+          "player": "Saul Raskuwell",
+          "product_key": "product-canned_fish",
+          "region": "Alevale",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "stem": "Norton",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Norton",
+          "union_share": "55",
+          "weeks": "79",
+          "works": "Crossside",
+          "works_key": "works-cannery",
+          "year": "2018"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-strike-won",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "8",
+          "clock_month_key": "month-3",
+          "day": "1",
+          "founded": "1910",
+          "hall": "Crossside",
+          "hood": "Crossside",
+          "industry_key": "industry-food_processing",
+          "jobs": "2861",
+          "manager": "Arlo Marshfield",
+          "manager_role_key": "occupation-business_leader",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "official": "Halle Reedwood",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
+          "place": "Norton",
+          "plant_key": "plant-name-place",
+          "player": "Saul Raskuwell",
+          "product_key": "product-canned_fish",
+          "region": "Alevale",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "stem": "Norton",
+          "steward": "Teo Uedason",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Norton",
+          "union_share": "55",
+          "weeks": "79",
+          "works": "Crossside",
+          "works_key": "works-cannery",
+          "year": "2018"
+        }
+      },
+      "on": {
+        "day_number": 737366,
+        "year": 2020,
+        "month": 3,
+        "day": 8
+      },
+      "under_way": false,
+      "crisis": null
+    },
+    {
+      "title": {
         "key": "arc-streets",
         "args": {
           "backers": "6",
           "chamber_key": "talk-body-council",
-          "clock_day": "2",
-          "clock_month_key": "month-4",
-          "day": "15",
+          "clock_day": "11",
+          "clock_month_key": "month-6",
+          "day": "19",
           "hood": "Oldfield",
           "member": "Bodil Eskerfield",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-2",
+          "month_key": "month-4",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "organiser": "Dal Pryce",
+          "organiser": "Kalinda Daceley",
           "organiser_role_key": "occupation-resident",
           "place": "Norton",
           "player": "Saul Raskuwell",
@@ -165,7 +253,7 @@
           "region_office_key": "talk-office-governor",
           "site": "Churchwood",
           "town": "Norton",
-          "weeks": "6",
+          "weeks": "7",
           "year": "2020"
         }
       },
@@ -174,19 +262,19 @@
         "args": {
           "backers": "6",
           "chamber_key": "talk-body-council",
-          "clock_day": "2",
-          "clock_month_key": "month-4",
-          "day": "15",
+          "clock_day": "11",
+          "clock_month_key": "month-6",
+          "day": "19",
           "hood": "Oldfield",
           "member": "Bodil Eskerfield",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-2",
+          "month_key": "month-4",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "organiser": "Dal Pryce",
+          "organiser": "Kalinda Daceley",
           "organiser_role_key": "occupation-resident",
           "place": "Norton",
           "player": "Saul Raskuwell",
@@ -198,15 +286,15 @@
           "region_office_key": "talk-office-governor",
           "site": "Churchwood",
           "town": "Norton",
-          "weeks": "6",
+          "weeks": "7",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737391,
+        "day_number": 737461,
         "year": 2020,
-        "month": 4,
-        "day": 2
+        "month": 6,
+        "day": 11
       },
       "under_way": false,
       "crisis": null
@@ -218,16 +306,16 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "day": "17",
-          "gap": "5",
+          "clock_day": "11",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "2",
           "hall": "Norton",
-          "hood": "Oldfield",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -239,7 +327,7 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "weeks": "8",
+          "weeks": "9",
           "year": "2020"
         }
       },
@@ -249,16 +337,16 @@
           "backers": "6",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "day": "17",
-          "gap": "5",
+          "clock_day": "11",
+          "clock_month_key": "month-8",
+          "day": "7",
+          "gap": "2",
           "hall": "Norton",
-          "hood": "Oldfield",
+          "hood": "Norton",
           "member": "Karim Wareley",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-5",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
@@ -270,15 +358,15 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "weeks": "8",
+          "weeks": "9",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737497,
+        "day_number": 737522,
         "year": 2020,
-        "month": 7,
-        "day": 17
+        "month": 8,
+        "day": 11
       },
       "under_way": false,
       "crisis": null
@@ -288,7 +376,7 @@
         "key": "arc-heatwave",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -296,13 +384,13 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32969",
-          "hood": "Foundryside",
+          "heat_old": "32885",
+          "hood": "Foundrytown",
           "month_key": "month-8",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "nurse": "Elio Whiter",
-          "nurse_role_key": "occupation-nurse",
+          "nurse": "Marek Orme",
+          "nurse_role_key": "occupation-gp",
           "office_key": "talk-office-mayor",
           "official": "Halle Reedwood",
           "official_cast": "yes",
@@ -313,10 +401,10 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "volunteer": "Silas Vaneley",
+          "volunteer": "Perrin Achter",
           "volunteer_cast": "yes",
           "volunteer_role_key": "occupation-retiree",
-          "weeks": "5",
+          "weeks": "6",
           "year": "2020"
         }
       },
@@ -324,7 +412,7 @@
         "key": "arc-heatwave-toll",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "13",
           "clock_month_key": "month-9",
           "day": "1",
           "hall": "Churchwood",
@@ -332,13 +420,13 @@
           "heat_days": "12",
           "heat_deaths": "0",
           "heat_month_key": "month-9",
-          "heat_old": "32969",
-          "hood": "Foundryside",
+          "heat_old": "32885",
+          "hood": "Foundrytown",
           "month_key": "month-8",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "nurse": "Elio Whiter",
-          "nurse_role_key": "occupation-nurse",
+          "nurse": "Marek Orme",
+          "nurse_role_key": "occupation-gp",
           "office_key": "talk-office-mayor",
           "official": "Halle Reedwood",
           "official_cast": "yes",
@@ -349,18 +437,18 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Norton",
-          "volunteer": "Silas Vaneley",
+          "volunteer": "Perrin Achter",
           "volunteer_cast": "yes",
           "volunteer_role_key": "occupation-retiree",
-          "weeks": "5",
+          "weeks": "6",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737549,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 7
+        "day": 13
       },
       "under_way": false,
       "crisis": null
@@ -369,7 +457,7 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -379,7 +467,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -397,7 +485,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -406,7 +494,7 @@
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -416,7 +504,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -434,7 +522,7 @@
           "rival": "Rolf Wareer",
           "rival_role_key": "role-candidate",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -525,6 +613,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39U.S0.-.B2GE.BR43.-.LYF7R.MTV",
-  "build": "0.1.0 · 13d28d30"
+  "code": "M1.39U.S0.-.B2GE.BR43.-.WRIV6.DM4",
+  "build": "0.1.0 · b4c4db2b"
 }

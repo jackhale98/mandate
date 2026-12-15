@@ -97,6 +97,11 @@ const WEB_ARGS: &[(&str, &[&str])] = &[
         &["funded", "part", "amount", "paid_by", "later", "gap"],
     ),
     ("impact-claim", &["who", "line"]),
+    // A memory's or favour's subject (`CharacterSheet.tsx`, `subjectText`:
+    // `$post` from the post's `label_key`). Seen since the law-impact
+    // tuning (2026-12-15): this seed's world now holds a memory about a
+    // post that is not a ward.
+    ("subject-office", &["post"]),
 ];
 
 /// Number fields that are ids, never a line's argument.

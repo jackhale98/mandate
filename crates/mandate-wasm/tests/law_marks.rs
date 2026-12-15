@@ -312,6 +312,25 @@ fn a_homes_programme_with_an_area_builds_there_and_shows_there() {
     // The economy's own delivery (DEC-116): the programme's homes start in
     // its area and nowhere else, and its sites stand where they start.
     let mut e = game();
+    // Since the law-impact tuning (2026-12-15) this town's council passes
+    // a town-wide homes programme before play begins; it is repealed, so
+    // the starts measured are this programme's alone.
+    let town = kit::home(&e);
+    let before: Vec<PolicyInstanceId> = e
+        .state()
+        .policy
+        .instances
+        .iter()
+        .filter(|p| {
+            p.jurisdiction == town.0
+                && p.template == "policy.affordable_housing"
+                && matches!(p.status, PolicyStatus::Enacted | PolicyStatus::InEffect)
+        })
+        .map(|p| p.id)
+        .collect();
+    for old in before {
+        repeal(&mut e, old);
+    }
     let here = hood_of(&e, &[NeighborhoodKind::Suburb, NeighborhoodKind::Inner]);
     let id = law(
         &mut e,

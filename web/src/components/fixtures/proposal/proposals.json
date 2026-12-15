@@ -76,7 +76,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1312,
+          "id": 1303,
           "level": "unknown",
           "name": "",
           "role_key": "occupation-business_leader",
@@ -100,7 +100,7 @@
       "tier": "local"
     },
     "bills": [
-      630
+      631
     ],
     "bindings": [
       {
@@ -112,7 +112,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1636,
+          "id": 1628,
           "level": "unknown",
           "name": "Farah Ferrantewell",
           "role_key": "occupation-shop_steward",
@@ -130,7 +130,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1312,
+          "id": 1303,
           "level": "unknown",
           "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
@@ -144,7 +144,7 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 427147.64119942614,
+    "est_annual_cost": 430410.8257656041,
     "family": "family.living_wage_deal",
     "id": 1,
     "knowledge": {
@@ -203,7 +203,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1636,
+          "id": 1628,
           "level": "unknown",
           "name": "Farah Ferrantewell",
           "role_key": "occupation-shop_steward",
@@ -218,7 +218,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1312,
+          "id": 1303,
           "level": "unknown",
           "name": "Rolf Norther",
           "role_key": "occupation-business_leader",

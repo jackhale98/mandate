@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Sabine Tamsin",
-  "party": "Heritage Alliance",
+  "name": "Elsa Okafor",
+  "party": "New Dawn League",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,7 +28,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,7 +45,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 3,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -59,7 +59,7 @@
       "change": {
         "key": "mark-homes-district",
         "args": {
-          "count": "5",
+          "count": "9",
           "district": "Old Hill",
           "policy_key": "policy-affordable-housing",
           "town": "Belenmouth"
@@ -72,10 +72,10 @@
           "town": "Belenmouth"
         }
       },
-      "law": 594,
+      "law": 602,
       "arc": null,
       "hood": 102,
-      "count": 5,
+      "count": 9,
       "on": {
         "day_number": 737300,
         "year": 2020,
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -159,5 +159,5 @@
     "over_pm": 0
   },
   "code": null,
-  "build": "0.1.0 · 13d28d30"
+  "build": "0.1.0 · b4c4db2b"
 }

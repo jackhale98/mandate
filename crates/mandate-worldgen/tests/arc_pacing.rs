@@ -30,8 +30,10 @@ use std::sync::Arc;
 /// developer, until audit fixes 4 and 7 moved its elections, 2026-12-02;
 /// seed 2 until power shapes, 2026-12-10, moved the worlds: seed 3 is the
 /// first whose draft offered it until need-aware reactions (F7, 2026-12-11)
-/// moved the worlds: 10 is the first whose draft offers it and holds).
-const SEED: u64 = 10;
+/// moved the worlds: 10 is the first whose draft offers it and holds,
+/// until the law-impact tuning, 2026-12-15, moved the worlds: of 11 and
+/// 12, 12 is the first that holds).
+const SEED: u64 = 12;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
 /// towns; 27 until arc reach, 2026-12-02, read the shortage in the tightest

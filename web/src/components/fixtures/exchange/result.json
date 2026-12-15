@@ -1,12 +1,12 @@
 {
-  "arc": 3,
+  "arc": 5,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -36,7 +36,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -55,7 +55,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -75,7 +75,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -94,7 +94,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -114,14 +114,14 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Nell Haddad",
+    "ally": "Sunniva Dornefield",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -131,7 +131,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "25",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -151,7 +151,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -186,14 +186,14 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737596,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 24
   },
-  "days_left": 9,
+  "days_left": 10,
   "other": {
-    "id": 759,
+    "id": 748,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -204,7 +204,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1249,
+    "id": 1263,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -215,7 +215,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1265,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -243,7 +243,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -10,
+        "points": -12,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -267,7 +267,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -10,
+        "points": -12,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -290,18 +290,18 @@
       "person": null,
       "size": 2,
       "lean": {
-        "step": 0,
-        "points": -5,
-        "key": "exchange-lean-even"
+        "step": -1,
+        "points": -6,
+        "key": "exchange-lean-against-1"
       },
-      "lean_key": "exchange-lean-even",
+      "lean_key": "exchange-lean-against-1",
       "moved_steps": -1,
       "moved_points": -4
     }
   ],
   "room": [
     {
-      "id": 1247,
+      "id": 1261,
       "ambient_slot": null,
       "name": "Bettina Birchfield",
       "role_key": "occupation-organiser",
@@ -312,31 +312,20 @@
       "has_news": false
     },
     {
-      "id": 1712,
+      "id": 1262,
       "ambient_slot": null,
-      "name": "Olek Kemper",
-      "role_key": "occupation-resident",
+      "name": "Benno Dornefield",
+      "role_key": "occupation-clergy",
       "tier": "named",
       "level": "heard",
       "rumoured": false,
-      "can_talk": false,
+      "can_talk": true,
       "has_news": false
     },
     {
-      "id": 1713,
+      "id": 1716,
       "ambient_slot": null,
-      "name": "Silas Vaneley",
-      "role_key": "occupation-retiree",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1731,
-      "ambient_slot": null,
-      "name": "Silas Haddad",
+      "name": "Kalinda Daceley",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -345,10 +334,21 @@
       "has_news": false
     },
     {
-      "id": 1733,
+      "id": 1717,
       "ambient_slot": null,
-      "name": "Linus Moss",
+      "name": "Vic Nash",
       "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1732,
+      "ambient_slot": null,
+      "name": "Lars Orme",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -364,8 +364,8 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-2",
-      "said_key": "exchange-debate-say-promise-2",
+      "prompt_key": "exchange-debate-prompt-thin_record-3",
+      "said_key": "exchange-debate-say-promise-1",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
@@ -388,11 +388,11 @@
           "points": -4
         }
       ],
-      "event": 4060
+      "event": 4214
     },
     {
       "round": 2,
-      "prompt_key": "exchange-debate-prompt-top_worry-3",
+      "prompt_key": "exchange-debate-prompt-top_worry-2",
       "said_key": "exchange-debate-say-heard-2",
       "option": "heard:hood.100.c2",
       "kind": "heard",
@@ -403,25 +403,25 @@
         {
           "group": "hood.100.c0",
           "steps": -1,
-          "points": -6
+          "points": -5
         },
         {
           "group": "hood.100.c1",
           "steps": -1,
-          "points": -6
+          "points": -5
         },
         {
           "group": "hood.100.c2",
           "steps": 0,
-          "points": 0
+          "points": 1
         }
       ],
-      "event": 4062
+      "event": 4216
     },
     {
       "round": 3,
       "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-pass-2",
+      "said_key": "exchange-debate-say-pass-1",
       "option": "pass",
       "kind": "pass",
       "reply_key": null,
@@ -444,7 +444,7 @@
           "points": -4
         }
       ],
-      "event": 4063
+      "event": 4217
     }
   ],
   "result": {
@@ -453,7 +453,7 @@
     "text": {
       "key": "exchange-debate-result-lost",
       "args": {
-        "ally": "Nell Haddad",
+        "ally": "Sunniva Dornefield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -463,7 +463,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "25",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -483,7 +483,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -492,7 +492,7 @@
     "headline": {
       "key": "exchange-debate-headline-lost",
       "args": {
-        "ally": "Nell Haddad",
+        "ally": "Sunniva Dornefield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -502,7 +502,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "25",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -522,7 +522,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -533,54 +533,54 @@
         "group": "hood.100.c0",
         "before": {
           "step": 0,
-          "points": 4,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": -1,
-          "points": -10,
+          "points": -12,
           "key": "exchange-lean-against-1"
         },
         "steps": -2,
-        "points": -14,
+        "points": -13,
         "moved_key": "exchange-moved-against-much"
       },
       {
         "group": "hood.100.c1",
         "before": {
           "step": 0,
-          "points": 4,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "after": {
           "step": -1,
-          "points": -10,
+          "points": -12,
           "key": "exchange-lean-against-1"
         },
         "steps": -2,
-        "points": -14,
+        "points": -13,
         "moved_key": "exchange-moved-against-much"
       },
       {
         "group": "hood.100.c2",
         "before": {
           "step": 0,
-          "points": 4,
+          "points": 1,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": 0,
-          "points": -5,
-          "key": "exchange-lean-even"
+          "step": -1,
+          "points": -6,
+          "key": "exchange-lean-against-1"
         },
         "steps": -1,
-        "points": -9,
+        "points": -7,
         "moved_key": "exchange-moved-against"
       }
     ],
     "promises": [
       {
-        "ask": 11,
+        "ask": 10,
         "title": {
           "key": "promise-clean-politics",
           "args": {
@@ -607,7 +607,7 @@
         }
       }
     ],
-    "event": 4064
+    "event": 4218
   },
   "table": null,
   "count": null

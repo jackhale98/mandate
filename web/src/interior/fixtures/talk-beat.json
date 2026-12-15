@@ -1,5 +1,5 @@
 {
-  "person": 1721,
+  "person": 1728,
   "label": {
     "key": "talk-arc-plant-short",
     "args": {
@@ -12,7 +12,7 @@
       "hall": "Castle Green",
       "hood": "Castle Green",
       "industry_key": "industry-metals",
-      "jobs": "1302",
+      "jobs": "1184",
       "month_key": "month-3",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
@@ -21,7 +21,7 @@
       "owner_role_key": "occupation-business_leader",
       "place": "Belenwick",
       "plant_key": "plant-name-place",
-      "player": "Ada Dell",
+      "player": "Ilse Brackenson",
       "product_key": "product-steel",
       "region": "Ferreland",
       "region_chamber_key": "talk-body-regional-assembly",

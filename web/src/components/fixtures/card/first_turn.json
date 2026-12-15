@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Sabine Tamsin",
-  "party": "Heritage Alliance",
+  "name": "Elsa Okafor",
+  "party": "New Dawn League",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 2,
-      "win_pm": 500,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": 388
-        },
-        {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -330
+          "margin_pm": 239
         },
         {
           "factor": "issues",
           "key": "factor-issues",
-          "margin_pm": -35
+          "margin_pm": 30
+        },
+        {
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": -29
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 3,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -145,7 +145,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.LYF7R.9G0",
-  "build": "0.1.0 · 13d28d30"
+  "code": "M1.3.S0.-.B2GE.BR43.-.WRIV6.LI0",
+  "build": "0.1.0 · b4c4db2b"
 }

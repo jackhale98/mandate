@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.0010292735922519175,
-  "est_annual_cost": 427147.64119942614,
+  "budget_share": 0.0010577154996844495,
+  "est_annual_cost": 430410.8257656041,
   "family": {
     "axes": [
       {
@@ -11,10 +11,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0010292735922519175,
+            "budget_share": 0.0010577154996844495,
             "chosen": true,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 427147.64119942614,
+            "est_annual_cost": 430410.8257656041,
             "id": "everyone",
             "impact": {
               "at": {
@@ -35,17 +35,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 427147.64119942614,
+                  "funded": 430410.8257656041,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 427147.64119942614,
+                  "needs": 430410.8257656041,
                   "paid_by": null,
-                  "room": 11003744.164104447,
+                  "room": 16895178.415217634,
                   "unfunded": 0.0
                 },
-                "yearly": 427147.64119942614
+                "yearly": 430410.8257656041
               },
               "groups": [
                 {
@@ -91,12 +91,12 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 1200.0,
+                  "hi": 1300.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": true,
-                  "lo": 730.0,
+                  "lo": 750.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -654,10 +654,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.00411709436900767,
+            "budget_share": 0.004230861998737798,
             "chosen": false,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1708590.5647977046,
+            "est_annual_cost": 1721643.3030624164,
             "id": "council",
             "impact": {
               "at": {
@@ -670,7 +670,7 @@
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.41000000000000003,
+                "budget_pct": 0.42,
                 "funded_first_pct": 100,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -678,17 +678,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 1708590.5647977046,
+                  "funded": 1721643.3030624164,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 1708590.5647977046,
+                  "needs": 1721643.3030624164,
                   "paid_by": null,
-                  "room": 11003744.164104447,
+                  "room": 16895178.415217634,
                   "unfunded": 0.0
                 },
-                "yearly": 1708590.5647977046
+                "yearly": 1721643.3030624164
               },
               "groups": [
                 {
@@ -734,12 +734,12 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 660.0,
+                  "hi": 670.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": true,
-                  "lo": 230.0,
+                  "lo": 240.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -1297,10 +1297,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0010292735922519175,
+            "budget_share": 0.0010577154996844495,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 427147.64119942614,
+            "est_annual_cost": 430410.8257656041,
             "id": "at_once",
             "impact": {
               "at": {
@@ -1321,17 +1321,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 427147.64119942614,
+                  "funded": 430410.8257656041,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 427147.64119942614,
+                  "needs": 430410.8257656041,
                   "paid_by": null,
-                  "room": 11003744.164104447,
+                  "room": 16895178.415217634,
                   "unfunded": 0.0
                 },
-                "yearly": 427147.64119942614
+                "yearly": 430410.8257656041
               },
               "groups": [
                 {
@@ -1377,12 +1377,12 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 1200.0,
+                  "hi": 1300.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": true,
-                  "lo": 730.0,
+                  "lo": 750.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -1940,10 +1940,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.0010292735922519175,
+            "budget_share": 0.0010577154996844495,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 427147.64119942614,
+            "est_annual_cost": 430410.8257656041,
             "id": "phased",
             "impact": {
               "at": {
@@ -1964,17 +1964,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 427147.64119942614,
+                  "funded": 430410.8257656041,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 427147.64119942614,
+                  "needs": 430410.8257656041,
                   "paid_by": null,
-                  "room": 11003744.164104447,
+                  "room": 16895178.415217634,
                   "unfunded": 0.0
                 },
-                "yearly": 427147.64119942614
+                "yearly": 430410.8257656041
               },
               "groups": [
                 {
@@ -2020,12 +2020,12 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 850.0,
+                  "hi": 860.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": true,
-                  "lo": 410.0,
+                  "lo": 420.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -2612,7 +2612,7 @@
         "tier": "local"
       },
       "bills": [
-        630
+        631
       ],
       "bindings": [
         {
@@ -2624,7 +2624,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1636,
+            "id": 1628,
             "level": "unknown",
             "name": "Farah Ferrantewell",
             "role_key": "occupation-shop_steward",
@@ -2642,7 +2642,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1312,
+            "id": 1303,
             "level": "unknown",
             "name": "Rolf Norther",
             "role_key": "occupation-business_leader",
@@ -2656,7 +2656,7 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 427147.64119942614,
+      "est_annual_cost": 430410.8257656041,
       "family": "family.living_wage_deal",
       "id": 1,
       "knowledge": {
@@ -2715,7 +2715,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1636,
+            "id": 1628,
             "level": "unknown",
             "name": "Farah Ferrantewell",
             "role_key": "occupation-shop_steward",
@@ -2730,7 +2730,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1312,
+            "id": 1303,
             "level": "unknown",
             "name": "Rolf Norther",
             "role_key": "occupation-business_leader",
@@ -2756,7 +2756,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1636,
+          "id": 1628,
           "level": "unknown",
           "name": "Farah Ferrantewell",
           "role_key": "occupation-shop_steward",
@@ -2799,7 +2799,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1312,
+          "id": 1303,
           "level": "unknown",
           "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
@@ -2851,17 +2851,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 427147.64119942614,
+        "funded": 430410.8257656041,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 427147.64119942614,
+        "needs": 430410.8257656041,
         "paid_by": null,
-        "room": 11003744.164104447,
+        "room": 16895178.415217634,
         "unfunded": 0.0
       },
-      "yearly": 427147.64119942614
+      "yearly": 430410.8257656041
     },
     "groups": [
       {
@@ -2907,12 +2907,12 @@
         },
         "direction": "down",
         "form": "range",
-        "hi": 1200.0,
+        "hi": 1300.0,
         "horizon_months": 12,
         "in_time": false,
         "key": "impact-jobs-down",
         "lead": true,
-        "lo": 730.0,
+        "lo": 750.0,
         "outcome": "jobs",
         "tradeoff": true,
         "unit": "count"

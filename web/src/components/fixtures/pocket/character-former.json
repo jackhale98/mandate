@@ -1,20 +1,19 @@
 {
-  "id": 97,
-  "name": "Ursel Galloway",
+  "id": 96,
+  "name": "Cosmo Thatch",
   "role_key": "occupation-teacher",
   "ward_number": null,
   "party": 1,
   "tier": "named",
-  "age": 72,
-  "home_neighborhood": "Lowerwood",
+  "age": 75,
+  "home_neighborhood": "Castlelands",
   "place": null,
   "personality": [
-    "personality-ambition-high",
-    "personality-boldness-high",
+    "personality-integrity-high",
+    "personality-warmth-high",
     "personality-loyalty-high"
   ],
   "traits": [
-    "trait-reformer",
     "trait-charmer"
   ],
   "expertise_key": "issue-social_liberalism",
@@ -30,68 +29,7 @@
   "is_rival": false,
   "is_broker": false,
   "goals": [],
-  "favours_with_others": [
-    {
-      "counterpart": {
-        "id": 96,
-        "ambient_slot": null,
-        "name": "Cosmo Thatch",
-        "role_key": "role-councillor",
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 98,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shopkeeper",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 101,
-        "ambient_slot": null,
-        "name": "Ysolde Whitley",
-        "role_key": "role-councillor",
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 2
-    },
-    {
-      "counterpart": {
-        "id": 366,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-clergy",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 2
-    }
-  ],
+  "favours_with_others": [],
   "knowledge": {
     "level": "detailed",
     "as_of": null,
@@ -109,7 +47,7 @@
         "name": "Pellmoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
