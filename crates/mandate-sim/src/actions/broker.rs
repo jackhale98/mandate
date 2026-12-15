@@ -1057,6 +1057,8 @@ pub fn rumour_turn(state: &mut State, content: &ContentBundle, at: Jurisdiction,
             town: at.municipality().map(|m| m.0),
             fate: None,
             cause: Some(cause),
+            secret: None,
+            cast: Vec::new(),
         }),
     };
     crate::media::leak(state, target, hidden, cause);

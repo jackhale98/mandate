@@ -83,6 +83,19 @@ pub(super) fn perform(
         Action::Visit { verb } => {
             res = crate::visits::visit(state, content, verb, *late_night)?;
         }
+        Action::Investigate { hidden } => {
+            // Checked before the slot is spent; the roll is the secret's.
+            if !crate::narrative::secrets::diggable(state).contains(hidden) {
+                return Err(bad("there is nothing to dig into there"));
+            }
+            spend(state, content, "investigate", false)?;
+            res = super::secrets::investigate(state, content, *hidden);
+        }
+        Action::TipPress { .. } => {
+            return Err(bad(
+                "a tip is given by talking to a reporter at the paper: talk to them",
+            ));
+        }
         Action::Casework { ask } => {
             // Checked before the slot is spent; the roll is the asks'.
             if !crate::asks::can_casework(state, *ask) {

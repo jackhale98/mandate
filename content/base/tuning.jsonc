@@ -21,6 +21,9 @@
       "take_bribe": { "slots": 0 },             // late at night only
       "dip_funds": { "slots": 0 },              // money, not time
       "leak_file": { "slots": 1 },
+      // Secrets (E9): digging into one, tipping off the press about one.
+      "investigate": { "slots": 1, "health": 1 },
+      "tip_press": { "slots": 1 },
     },
     "turn_days": {                // DEC-012
       "campaign": 7,

@@ -24,6 +24,7 @@ use crate::views::DateView;
 use mandate_core::math::PortableFloat;
 use mandate_sim::characters::routines::DayPart;
 use mandate_sim::characters::{self, CharacterId};
+use mandate_sim::narrative::secrets;
 use mandate_sim::places::{self, Location};
 use mandate_sim::player::knowledge::{
     self as k, Lead, LeadTarget, Learned, Level, PolicyRef, Reading, Sighting, Source, Subject,
@@ -601,6 +602,9 @@ fn person_name(gate: &Gate<'_>, id: CharacterId) -> String {
     gate.name(id, name)
 }
 
+/// The key of a secret's lead to a person (`narrative::secrets::teach`).
+const SECRET_PERSON_LEAD: &str = "lead-secret-person";
+
 pub(crate) fn lead_view(gate: &Gate<'_>, l: &Lead) -> LeadView {
     let st = gate.st();
     // What the lead is about, as far as the player knows it (at most a name
@@ -630,9 +634,18 @@ pub(crate) fn lead_view(gate: &Gate<'_>, l: &Lead) -> LeadView {
     let loc =
         target_location(gate.engine, &l.to).filter(|loc| places::validate_move(st, *loc).is_ok());
     let here = st.player.as_ref().map(|p| p.location);
+    // A secret's lead can point at someone the player has never heard of
+    // (E9): they are named by their role until the player knows them.
+    let unnamed = matches!(l.to, LeadTarget::Person { .. })
+        && l.key == SECRET_PERSON_LEAD
+        && args.get("to_person").is_some_and(|n| n.is_empty());
     LeadView {
         subject: SubjectDto::of(&l.subject),
-        key: l.key.clone(),
+        key: if unnamed {
+            format!("{SECRET_PERSON_LEAD}-unnamed")
+        } else {
+            l.key.clone()
+        },
         args,
         level: l.level.into(),
         to: loc.map(|loc| location_view(gate.engine, loc)),
@@ -948,6 +961,71 @@ pub struct NotebookEntryView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub belief: Option<crate::beliefs::BeliefView>,
+    /// A secret (E9): what the player can do with it now.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub secret: Option<SecretEntryView>,
+}
+
+/// What the player can do with a secret they hold (E9): dig into it (the
+/// chance shown is the chance rolled, DEC-073) and tip off the press.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct SecretEntryView {
+    pub hidden: u32,
+    /// It is out: a story broke it, its window passed, or it is moot.
+    pub out: bool,
+    /// "Dig into it" (`Action::Investigate`), percent, while a dig could
+    /// raise it.
+    pub dig: Option<u32>,
+    /// "Tip off the press" (`Action::TipPress`): the chance, percent, that
+    /// its subject learns who it was, while it can be tipped.
+    pub tip: Option<u32>,
+    /// Whom a tip is given to and where (a reporter at the paper), with the
+    /// conversation's choice (`choice.tip.<hidden>`): "Talk to them" opens
+    /// it there. With `tip` only.
+    pub tip_talk: Option<crate::places::VerbTalkView>,
+}
+
+/// A secret entry's view, for one the player holds.
+fn secret_entry(engine: &Engine, hidden: u32) -> SecretEntryView {
+    let st = engine.state();
+    let content = engine.content();
+    let out = !st
+        .narrative
+        .hidden
+        .iter()
+        .any(|h| h.id == hidden && secrets::live(h, &st.media));
+    let pct = |x: f64| (x * 100.0).round() as u32;
+    let tippable = secrets::tippable(st).contains(&hidden);
+    SecretEntryView {
+        hidden,
+        out,
+        dig: secrets::diggable(st)
+            .contains(&hidden)
+            .then(|| pct(secrets::dig_odds(st, content, hidden))),
+        tip: tippable.then(|| pct(content.secrets.source_exposed)),
+        tip_talk: tippable.then(|| tip_talk(engine, hidden)).flatten(),
+    }
+}
+
+/// Whom a tip is given to and where (`SecretEntryView::tip_talk`).
+fn tip_talk(engine: &Engine, hidden: u32) -> Option<crate::places::VerbTalkView> {
+    use mandate_sim::actions::{secrets as tips, verbs};
+    let st = engine.state();
+    let content = engine.content();
+    let here = st.player.as_ref()?.location;
+    let at = *verbs::places_for(st, content, tips::TIP_KEY, false).first()?;
+    let who = verbs::partner_at(st, content, verbs::Verb::Press, at)?;
+    let gate = Gate::of(engine);
+    Some(crate::places::VerbTalkView {
+        action: tips::TIP_KEY.into(),
+        late_night: false,
+        person: crate::characters::person_ref_known(engine, &gate, who)?,
+        to: location_view(engine, at),
+        here: at == here,
+        topic: tips::tip_id(hidden),
+    })
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -1269,7 +1347,37 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
             put!("layer", layer.clone());
             put!("town", town_name(st, *town));
         }
-        Subject::Secret { hidden } => put!("hidden", hidden.to_string()),
+        // A secret (E9): its line (`secret_key`) with whose it is and, as
+        // far as the level reveals, the rest of its cast and what is known
+        // (`detail_key`).
+        Subject::Secret { hidden } => {
+            put!("hidden", hidden.to_string());
+            let h = st.narrative.hidden.iter().find(|h| h.id == *hidden);
+            match h.and_then(|h| secrets::kind(content, h).map(|k| (h, k))) {
+                Some((h, k)) => {
+                    put!("secret_key", k.name_key.clone());
+                    put!("fact_key", content.fact_key(&h.kind));
+                    if level >= Level::Known {
+                        put!("detail_key", format!("{}-{}", k.name_key, level.key()));
+                    }
+                    for c in &h.cast {
+                        if let mandate_sim::narrative::Actor::Person { id } = c.actor
+                            && (c.role == secrets::SUBJECT || level >= Level::Known)
+                        {
+                            put!(c.role.clone(), person_name(gate, id));
+                        }
+                    }
+                    // A works' plan names the works (its subject's workplace).
+                    if let Some(p) = secrets::person(h, secrets::SUBJECT)
+                        .and_then(|c| st.politics.characters.get(c))
+                        .and_then(|c| c.named.as_deref()?.place)
+                    {
+                        put!("site", place_name(st, p));
+                    }
+                }
+                None => put!("secret_key", "notebook-secret-gossip".to_string()),
+            }
+        }
         // Places with purpose (PL1): what a visit taught, in bands.
         Subject::Sector { town, sector } => {
             put!("town", town_name(st, *town));
@@ -1363,6 +1471,11 @@ pub(crate) fn source_args(gate: &Gate<'_>, src: &Source) -> BTreeMap<String, Str
     match src {
         Source::Start { profile } => put!("profile", profile.clone()),
         Source::LocalOption | Source::Migrated | Source::Lab => {}
+        Source::Frame { template } => {
+            if let Some(a) = engine.content().arc(template) {
+                put!("title_key", a.title_key.clone());
+            }
+        }
         Source::Primer { party } => {
             if let Some(p) = party {
                 put!("party", p.0.to_string());
@@ -1518,6 +1631,10 @@ pub fn notebook_view(engine: &Engine) -> Option<NotebookView> {
                 },
                 note: notes.entry(s, e),
                 belief: crate::beliefs::belief_view(engine, s),
+                secret: match s {
+                    Subject::Secret { hidden } => Some(secret_entry(engine, *hidden)),
+                    _ => None,
+                },
             });
     }
     Some(NotebookView {

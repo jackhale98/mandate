@@ -1434,6 +1434,8 @@ fn hidden(
         town: None,
         fate: None,
         cause: Some(Cause::Lab),
+        secret: None,
+        cast: Vec::new(),
     }
 }
 

@@ -107,6 +107,9 @@ pub const HOOKS: &[Hook] = &[
     crate::actions::broker::HOOK,
     crate::actions::lobbying::HOOK,
     crate::actions::gossip::HOOK,
+    // Secrets (E9): asking around, and a tip to the press.
+    crate::actions::secrets::ASK,
+    crate::actions::secrets::TIP,
     // Fundraising, the press, the bribe and the leak (DEC-114, B5).
     crate::actions::verbs::PRESS,
     crate::actions::verbs::FUNDRAISE,

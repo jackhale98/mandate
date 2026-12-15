@@ -231,6 +231,8 @@ pub fn detail(kind: &EventKind) -> Option<Cow<'_, str>> {
                 D::Introduce { .. } => "introduce",
                 D::Casework { .. } => "casework",
                 D::Leak { .. } => "leak",
+                D::Investigate { .. } => "investigate",
+                D::TipPress { .. } => "tip_press",
             })
         }
         K::AskResolved { outcome, .. } | K::ArcExchangeEnded { outcome, .. } => s(outcome),

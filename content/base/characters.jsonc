@@ -33,6 +33,8 @@
       "ignored_me":      { "sentiment": -0.4, "magnitude": 0.35, "decay": 0.5,  "opinion": 0.0,   "trust": -0.03, "tags": ["decision"] },
       // The player pinned their own wrongdoing on them (DEC-006 legal responses): a betrayal.
       "blamed_me":       { "sentiment": -1.0, "magnitude": 1.0,  "decay": 0.03, "opinion": -30.0, "trust": -0.4,  "tags": ["betrayal", "scandal"] },
+      // The player took their secret to the press and word got back (E9).
+      "exposed_me":      { "sentiment": -0.8, "magnitude": 0.6,  "decay": 0.3,  "opinion": -20.0, "trust": -0.2,  "tags": ["scandal"] },
       // Word got back that they passed on gossip about them (FALLIBLE_ANSWERS
       // §5); the gossip's own opinion change is `talk_params.fallible.gossip_*`.
       "gossiped_about_me": { "sentiment": -0.5, "magnitude": 0.4, "decay": 0.4, "opinion": 0.0,  "trust": -0.05, "tags": ["gossip"] },

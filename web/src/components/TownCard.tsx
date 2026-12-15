@@ -6,6 +6,7 @@
 // shows on the thing it is about, and those picked up in conversation are
 // together under "Loose ends". The neighbourhoods are rows in Places. The UI
 // never decides what is known.
+import { useState } from "react";
 import type { ArcLeadView } from "../engine/protocol/ArcLeadView";
 import type { LeadView } from "../engine/protocol/LeadView";
 import type { PersonRefView } from "../engine/protocol/PersonRefView";
@@ -25,6 +26,7 @@ import { Fold, Row, RowList } from "./notebook/rows";
 import { ArcLead, Lead } from "./notebook/Leads";
 import { BeliefList, ConfidenceWord } from "./notebook/Beliefs";
 import { itemFacts, itemTitle, type NotebookItem } from "./notebook/notebookModel";
+import { SecretActions } from "./notebook/Secrets";
 
 /** Someone in a list: their name as known (a role for a stranger), opening their sheet. */
 export function Who({ p }: { p: PersonRefView }) {
@@ -181,16 +183,37 @@ function Figures({ p }: { p: PocketView }) {
   );
 }
 
-/** Gossip and other things known about the town that the card does not already say. */
+/** Gossip and other things known about the town that the card does not already say; a secret opens to what can be
+ *  done with it (dig, tip off the press), as the engine offers it (E9). */
 function Talk({ items }: { items: NotebookItem[] }) {
   const tr = useGame((s) => s.tr);
+  const [open, setOpen] = useState<string | null>(null);
   if (items.length === 0) return null;
   return (
     <Fold id="town-talk" title={tr.t("ui-town-talk")} count={items.length} testId="notebook-town-talk">
       <RowList className="nb-entry-list">
-        {items.map((i) => (
-          <Row key={i.key} title={itemTitle(tr, i)} sub={itemFacts(tr, i).join(" · ") || null} li={{ "data-testid": "notebook-entry", "data-subject": i.subject.type, "data-new": i.isNew ? "true" : undefined }} />
-        ))}
+        {items.map((i) => {
+          const s = i.entry?.secret;
+          const li = { "data-testid": "notebook-entry", "data-subject": i.subject.type, "data-new": i.isNew ? "true" : undefined };
+          if (!s) return <Row key={i.key} title={itemTitle(tr, i)} sub={itemFacts(tr, i).join(" · ") || null} li={li} />;
+          return (
+            <Row
+              key={i.key}
+              title={itemTitle(tr, i)}
+              sub={itemFacts(tr, i).join(" · ") || null}
+              reason={s.out ? tr.t("ui-secret-out") : null}
+              li={li}
+              open={open === i.key}
+              onToggle={() => setOpen(open === i.key ? null : i.key)}
+              mainTestId={`secret-row-${s.hidden}`}
+            >
+              <div className="rw-pad">
+                {i.lead && <Lead lead={i.lead} />}
+                <SecretActions s={s} subject={i.args.subject ?? ""} />
+              </div>
+            </Row>
+          );
+        })}
       </RowList>
     </Fold>
   );

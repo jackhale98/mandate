@@ -384,6 +384,17 @@ pub enum ActionDto {
     Casework {
         ask: u32,
     },
+    /// "Dig into it" (E9): a slot where `investigate` is offered, at the
+    /// odds `SecretEntryView.dig` shows.
+    Investigate {
+        hidden: u32,
+    },
+    /// "Tip off the press" (E9): had as a conversation with a reporter at
+    /// the paper (routed); `SecretEntryView.tip` is the chance the subject
+    /// learns who it was.
+    TipPress {
+        hidden: u32,
+    },
 }
 mandate_core::internally_tagged!(ActionDto, "type");
 

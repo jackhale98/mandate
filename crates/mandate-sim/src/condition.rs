@@ -2620,8 +2620,8 @@ fn deed_kind(d: &crate::asks::Deed) -> Option<mandate_content::condition::DeedKi
         Deed::Talk { .. } => K::Talk,
         Deed::Introduce { .. } => K::Introduce,
         Deed::Casework { .. } => K::Casework,
-        // A file slipped to a reporter is nobody's to remark on.
-        Deed::Leak { .. } => return None,
+        // A file slipped to a reporter, a dig, a tip: nobody's to remark on.
+        Deed::Leak { .. } | Deed::Investigate { .. } | Deed::TipPress { .. } => return None,
     })
 }
 

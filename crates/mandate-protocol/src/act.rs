@@ -441,7 +441,7 @@ pub(crate) fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>
             "skip-item-defaulted"
         }
         SummaryItem::Scandal { kind, .. } => {
-            args.insert("kind_key".into(), format!("fact-{kind}"));
+            args.insert("kind_key".into(), engine.content().fact_key(kind));
             "skip-item-scandal"
         }
         SummaryItem::Chapter { index, kind } => {
@@ -858,7 +858,7 @@ pub(crate) fn entry_line(
             }
         }
         LegacyKind::Scandal { kind, .. } => {
-            args.insert("kind_key".into(), format!("fact-{kind}"));
+            args.insert("kind_key".into(), engine.content().fact_key(kind));
             "legacy-scandal"
         }
         LegacyKind::Case { stage, .. } => {

@@ -76,11 +76,15 @@ pub fn play_turn_from(e: &mut Engine, content: &ContentBundle, strategy: &str, s
     if strategy == "corrupt" {
         shady_actions(e, camp);
     }
+    // Every way into a secret first (E9): ask around, dig, tip the press.
+    if strategy == "secret_hunter" {
+        super::secrets::hunt(e);
+    }
     // Money, not time: ads take no slot.
     if camp
         && matches!(
             strategy,
-            "media" | "mixed" | "corrupt" | "explorer" | "explorer_campaigner"
+            "media" | "mixed" | "corrupt" | "secret_hunter" | "explorer" | "explorer_campaigner"
         )
     {
         buy_ads(e, 3);
@@ -129,7 +133,7 @@ pub fn play_turn_from(e: &mut Engine, content: &ContentBundle, strategy: &str, s
                     )
                 })
             }
-            "mixed" | "corrupt" | "explorer" => {
+            "mixed" | "corrupt" | "secret_hunter" | "explorer" => {
                 if tired(e) {
                     act(e, Action::Rest)
                 } else if camp {

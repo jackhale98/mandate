@@ -1110,7 +1110,7 @@ fn every_cause_and_link_has_a_line() {
         every!(PlayerAct: Start, Vote, File, Draft, Amend, Introduce, Withdraw, Move, Meet,
             Answer, LetPass, Talk, RespondAsk, Promise, Lobby, TradeFavor, TownHall, Press,
             Canvass, Fundraise, Rest, Advertise, TakeBribe, DipFunds, LeakFile, Visit, Casework,
-            Exchange),
+            Exchange, Investigate, TipPress),
     );
     family(
         "why-process",

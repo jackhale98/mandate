@@ -196,6 +196,11 @@ pub enum Source {
         proposal: FamilyInstanceId,
     },
     Lab,
+    /// What brought the player to the opening they chose (E9: the frame's
+    /// secret, DEC-101 §2).
+    Frame {
+        template: ContentKey,
+    },
 }
 mandate_core::internally_tagged!(Source, "type");
 
@@ -219,6 +224,7 @@ impl Source {
             Source::Talk { .. } => "talk",
             Source::Proposal { .. } => "proposal",
             Source::Lab => "lab",
+            Source::Frame { .. } => "frame",
         }
     }
 }

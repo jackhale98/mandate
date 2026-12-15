@@ -96,6 +96,11 @@ pub const ALL: &[Requirement] = &[
         holds: gossip_to_pass_on,
     },
     Requirement {
+        name: "secret_told_at_the_diner",
+        needs: "a small idle world where, after five turns, the first person the first diner's panel lists to talk to would tell the player a secret when asked what they've heard (E9)",
+        holds: secret_told_at_the_diner,
+    },
+    Requirement {
         name: "plant_closure_crisis_starts_clean",
         needs: "a town with an industry and no closure crisis at the start, one after a shock and none three years on",
         holds: plant_closure_crisis_starts_clean,
@@ -1732,6 +1737,30 @@ fn first_to_talk_at(e: &mut Engine, kind: &str) -> Option<TalkTarget> {
         (None, Some(slot)) if v.here => Some(TalkTarget::Ambient { slot }),
         _ => None,
     })
+}
+
+/// E9: five turns idle, then the first diner's first person to talk to,
+/// asked what they've heard, tells a secret.
+fn secret_told_at_the_diner(seed: u64) -> bool {
+    let mut e = small(seed);
+    for _ in 0..5 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    let Some(TalkTarget::Person { person }) = first_to_talk_at(&mut e, "diner") else {
+        return false;
+    };
+    if mandate_sim::actions::secrets::would_tell(e.state(), e.content(), person).is_none() {
+        return false;
+    }
+    e.apply(Command::Player(PlayerCommand::Talk {
+        to: TalkTarget::Person { person },
+        topic: mandate_sim::actions::secrets::ask_id(),
+        about: None,
+        late_night: false,
+    }))
+    .is_ok()
 }
 
 fn worries_noted_at_a_place(seed: u64) -> bool {

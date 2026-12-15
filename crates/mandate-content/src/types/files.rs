@@ -207,6 +207,14 @@ pub(crate) fn parse_content_file(json: &str) -> Result<ContentFile, serde_json::
                 serde_json::from_str::<ValueFile<crate::faults::UpkeepDef>>(json)?.value,
             ),
         },
+        "fact_kinds" => ContentFile::FactKinds {
+            items: serde_json::from_str::<ItemsFile<crate::secrets::FactKindDef>>(json)?.items,
+        },
+        "secrets" => ContentFile::Secrets {
+            value: Box::new(
+                serde_json::from_str::<ValueFile<crate::secrets::SecretsDef>>(json)?.value,
+            ),
+        },
         "sift_patterns" => ContentFile::SiftPatterns {
             items: serde_json::from_str::<ItemsFile<crate::sift::SiftPatternDef>>(json)?.items,
         },

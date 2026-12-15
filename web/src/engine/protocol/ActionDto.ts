@@ -7,4 +7,4 @@ export type ActionDto = { "type": "town_hall", neighborhood: number, policy: num
  * neighbourhood's real top worry works better, one it barely feels
  * worse. Omitted: a general canvass.
  */
-issue?: string, } | { "type": "doorstep", neighborhood: number, door: number, choice: DoorChoiceDto, } | { "type": "rest" } | { "type": "advertise" } | { "type": "dip_funds" } | { "type": "visit", verb: string, } | { "type": "casework", ask: number, };
+issue?: string, } | { "type": "doorstep", neighborhood: number, door: number, choice: DoorChoiceDto, } | { "type": "rest" } | { "type": "advertise" } | { "type": "dip_funds" } | { "type": "visit", verb: string, } | { "type": "casework", ask: number, } | { "type": "investigate", hidden: number, } | { "type": "tip_press", hidden: number, };

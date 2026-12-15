@@ -620,12 +620,12 @@ fn prompt_args(
         }
         What::Scandal { id } => {
             if let Some(s) = state.media.scandal(*id) {
-                out.push(("fact_key".into(), format!("fact-{}", s.kind)));
+                out.push(("fact_key".into(), content.fact_key(&s.kind)));
             }
         }
         What::Hidden { id } => {
             if let Some(h) = state.narrative.hidden.iter().find(|h| h.id == *id) {
-                out.push(("fact_key".into(), format!("fact-{}", h.kind)));
+                out.push(("fact_key".into(), content.fact_key(&h.kind)));
             }
         }
         What::Crisis { arc } => {

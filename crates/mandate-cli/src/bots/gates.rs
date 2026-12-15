@@ -14,7 +14,7 @@ pub const SKILL_WIN_MARGIN: f64 = 0.10;
 pub const IDLE_CAP: f64 = 0.15;
 
 /// The gate ladder (ENGAGEMENT §7.2), every rung, reported in this order.
-pub const GATES: [&str; 10] = [
+pub const GATES: [&str; 11] = [
     "idle_cap",
     "effort_matters",
     "exploring_alone_never_wins",
@@ -25,6 +25,7 @@ pub const GATES: [&str; 10] = [
     "good_styles_vary",
     "corrupt_not_dominant",
     "proxy_not_optimal",
+    "secrets_not_decisive",
 ];
 
 /// The gates `bots` fails on (the ladder's "Enforced" column, ENGAGEMENT
@@ -81,6 +82,11 @@ pub const EXPLORE_ONLY_OVER_IDLE: f64 = 0.05;
 /// "Corrupt not dominant": the corrupt routine's win rate is at most this
 /// much above the best honest strategy's.
 pub const CORRUPT_MARGIN: f64 = 0.1;
+
+/// "Secrets not decisive" (ENGAGEMENT §5.4, E9): `secret_hunter` (the blind
+/// mix plus every ask, dig and tip) gains at most this much mean vote share
+/// over `mixed`. A secret helps; it never decides a race alone.
+pub const SECRETS_MARGIN: f64 = 0.01;
 
 /// The enforced gates a report fails, by name. Under the lab switch
 /// (`--omniscient`, a baseline) knowledge is free, so `ladder_learned` is

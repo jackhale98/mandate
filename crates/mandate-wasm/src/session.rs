@@ -1334,6 +1334,8 @@ fn player_command(
                 ActionDto::DipFunds => Action::DipFunds,
                 ActionDto::Visit { verb } => Action::Visit { verb },
                 ActionDto::Casework { ask } => Action::Casework { ask },
+                ActionDto::Investigate { hidden } => Action::Investigate { hidden },
+                ActionDto::TipPress { hidden } => Action::TipPress { hidden },
             },
         },
         // EndTurn and AdvanceDays are handled before this conversion; they

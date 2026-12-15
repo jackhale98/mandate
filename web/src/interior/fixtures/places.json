@@ -982,6 +982,22 @@
           "has_news": false
         },
         "topic": "choice.leak.file"
+      },
+      {
+        "action": "investigate",
+        "late_night": false,
+        "slots": 1,
+        "health": 1.0,
+        "risk": null,
+        "shady": null
+      },
+      {
+        "action": "tip_press",
+        "late_night": false,
+        "slots": 1,
+        "health": 0.0,
+        "risk": null,
+        "shady": null
       }
     ],
     "services": [
@@ -2515,6 +2531,14 @@
         "late_night": false,
         "slots": 1,
         "health": 0.0,
+        "risk": null,
+        "shady": null
+      },
+      {
+        "action": "investigate",
+        "late_night": false,
+        "slots": 1,
+        "health": 1.0,
         "risk": null,
         "shady": null
       }

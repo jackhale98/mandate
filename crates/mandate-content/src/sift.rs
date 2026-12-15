@@ -333,6 +333,8 @@ pub const EVENT_KINDS: &[(&str, Detail)] = &[
             "introduce",
             "casework",
             "leak",
+            "investigate",
+            "tip_press",
         ]),
     ),
     ("ask_offered", Detail::Open),
@@ -408,6 +410,8 @@ pub const PLAYER_ACTS: &[&str] = &[
     "visit",
     "casework",
     "exchange",
+    "investigate",
+    "tip_press",
 ];
 
 /// Shape and reference rules the schema cannot express: steps and roles,

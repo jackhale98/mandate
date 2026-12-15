@@ -25,6 +25,7 @@ pub mod director;
 pub mod learn;
 pub mod offered;
 pub mod resolve;
+pub mod secrets;
 
 use crate::characters::CharacterId;
 use crate::places::Location;
@@ -635,6 +636,14 @@ pub struct HiddenFact {
     /// someone else's. Absent in a fact from before the spine.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cause: Option<crate::spine::Cause>,
+    /// The secret kind it is (E9, `secrets.jsonc`): a fact the player can
+    /// find out ([`secrets`]). Absent: a hidden fact nobody asks about.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub secret: Option<ContentKey>,
+    /// Who plays each of the secret kind's roles (`subject`, `creditor`,
+    /// `steward`). Absent while empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cast: Vec<CastEntry>,
 }
 
 /// What a raised decision answers (DEC-034, DEC-006).

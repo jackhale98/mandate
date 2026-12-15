@@ -229,6 +229,14 @@ pub fn default_systems() -> Vec<SystemDef> {
             cadence: Monthly,
             run: SystemFn::Policy(policy::families::monthly),
         },
+        // Secrets (E9): seeded in the player's focus, before the director
+        // times them; a works' plan put away once it is out.
+        SystemDef {
+            name: "narrative.secrets",
+            phase: P::Director,
+            cadence: Monthly,
+            run: SystemFn::Narrative(crate::narrative::secrets::monthly),
+        },
         // Hidden facts other domains asked for (a theft from the
         // accounts), before the director times them.
         SystemDef {

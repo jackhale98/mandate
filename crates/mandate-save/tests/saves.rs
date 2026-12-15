@@ -284,7 +284,11 @@ fn state_shape_matches_format_version() {
     // (F7, need-aware reactions, moved the fingerprint without a version:
     // its fields are content or derived on load; the sample game's
     // history changed.)
-    const EXPECTED: (u16, &str) = (64, "ace14f9a97c8ab46");
+    // v64 -> v65: secrets (E9). `HiddenFact::secret` and
+    // `cast` (absent when none), `MemoryKind::ExposedMe`, `Source::Frame`,
+    // the acts `investigate` and `tip_press`. Migration `secrets` (nothing
+    // to carry).
+    const EXPECTED: (u16, &str) = (65, "155420029a2a9914");
     let c = content();
     let mut e = generate(
         &WorldConfig {

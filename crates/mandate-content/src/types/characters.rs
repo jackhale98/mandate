@@ -19,7 +19,7 @@ pub const COMPETENCIES: [&str; 5] = [
 /// The kinds of memory the engine records (DEC-031). Each has a parameter
 /// row in `characters.memories` and a Fluent key `memory-<kind>`. New kinds
 /// are a code extension point: the engine must record them somewhere.
-pub const MEMORY_KINDS: [&str; 19] = [
+pub const MEMORY_KINDS: [&str; 20] = [
     "backed_my_bill",
     "opposed_my_bill",
     "promised_favour",
@@ -39,6 +39,7 @@ pub const MEMORY_KINDS: [&str; 19] = [
     "ignored_me",
     "blamed_me",
     "gossiped_about_me",
+    "exposed_me",
 ];
 
 /// A multiplier pair for good and bad news.

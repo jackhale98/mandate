@@ -29,6 +29,7 @@ mod movement;
 mod powers;
 mod publicity;
 mod scenes;
+pub mod secrets;
 pub mod verbs;
 
 use act::*;
@@ -106,6 +107,20 @@ pub enum Action {
     Casework {
         ask: u32,
     },
+    /// "Dig into it" (E9): one slot where `investigate` is offered (the
+    /// town hall's records, the paper's files, the union hall's archive),
+    /// on a secret the player has heard of. The chance is shown first
+    /// (`narrative::secrets::dig_odds`); it raises what the player knows
+    /// one level, or finds nothing new.
+    Investigate {
+        hidden: u32,
+    },
+    /// Tip off the press about a secret the player knows (E9): had as a
+    /// conversation with a reporter at the paper (`choice.tip.<hidden>`),
+    /// one slot. Routing makes it that conversation.
+    TipPress {
+        hidden: u32,
+    },
 }
 mandate_core::internally_tagged!(Action, "type");
 
@@ -126,6 +141,8 @@ impl Action {
             Action::LeakFile => "leak_file",
             Action::Visit { .. } => "visit",
             Action::Casework { .. } => "casework",
+            Action::Investigate { .. } => "investigate",
+            Action::TipPress { .. } => "tip_press",
         }
     }
 }

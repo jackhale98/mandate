@@ -137,6 +137,8 @@ pub enum MemoryKind {
     /// They passed on gossip about them, or told the player it (word got
     /// back; FALLIBLE_ANSWERS §5).
     GossipedAboutMe,
+    /// They took their secret to the press (E9; word got back).
+    ExposedMe,
 }
 
 impl MemoryKind {
@@ -162,11 +164,12 @@ impl MemoryKind {
             MemoryKind::IgnoredMe => "ignored_me",
             MemoryKind::BlamedMe => "blamed_me",
             MemoryKind::GossipedAboutMe => "gossiped_about_me",
+            MemoryKind::ExposedMe => "exposed_me",
         }
     }
 
     /// Every kind, in declaration order.
-    pub const ALL: [MemoryKind; 19] = [
+    pub const ALL: [MemoryKind; 20] = [
         MemoryKind::BackedMyBill,
         MemoryKind::OpposedMyBill,
         MemoryKind::PromisedFavour,
@@ -186,6 +189,7 @@ impl MemoryKind {
         MemoryKind::IgnoredMe,
         MemoryKind::BlamedMe,
         MemoryKind::GossipedAboutMe,
+        MemoryKind::ExposedMe,
     ];
 
     /// The kind with this content key (`broke_promise`).

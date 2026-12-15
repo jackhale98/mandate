@@ -193,6 +193,9 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         .content()
         .arc(&c.template)
         .and_then(|d| d.frame.as_ref());
+    let secret_line = frame
+        .and_then(|f| f.secret.as_ref())
+        .filter(|_| a.arrival.hidden);
     OpeningView {
         town: c.town.0,
         town_name: m.map(|m| m.name.clone()).unwrap_or_default(),
@@ -204,8 +207,16 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         post: a.arrival.post.or(c.post).map(|p| post_dto(engine, p)),
         stands: a.arrival.stands,
         opens: DateView::of(a.arrival.opens),
-        pitch_key: frame.map(|f| f.pitch_key.clone()),
-        standfirst_key: frame.and_then(|f| f.standfirst_key.clone()),
+        // A run that opens before anything is public runs its frame's
+        // secret's line (E9).
+        pitch_key: match secret_line {
+            Some(x) => Some(x.pitch_key.clone()),
+            None => frame.map(|f| f.pitch_key.clone()),
+        },
+        standfirst_key: match secret_line {
+            Some(x) => x.standfirst_key.clone(),
+            None => frame.and_then(|f| f.standfirst_key.clone()),
+        },
         paper: paper_of(engine, c.town.0),
         cast: a
             .arrival

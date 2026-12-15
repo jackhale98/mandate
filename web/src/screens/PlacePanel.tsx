@@ -24,6 +24,7 @@ import { capital } from "../components/DecisionSheet";
 import { Newspaper } from "../components/Newspaper";
 import { TalkButton } from "../components/talk/TalkButton";
 import { CaseworkHere } from "../components/asks/Asks";
+import { DigHere } from "../components/notebook/Secrets";
 import { FaultsHere } from "../components/faults/Faults";
 import { DoorsHere } from "../components/doors/Doors";
 import { DeskProposals, ProposalsHere } from "../components/proposal/ProposalList";
@@ -466,6 +467,7 @@ export function PlacePanel() {
           )}
           {offers("file") && c && acts && <Calendar c={c} />}
           {offers("casework") && acts && <CaseworkHere />}
+          {offers("investigate") && acts && <DigHere />}
           {v.plant && <PlantCard p={v.plant} />}
           {v.town_data && <TownData d={v.town_data} />}
           {has("town_data_detailed") && o && v.here && <TownOpinion o={o} />}
