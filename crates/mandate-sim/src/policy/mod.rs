@@ -11,7 +11,7 @@ use crate::spine::{Cause, Causes, Link, Process};
 use crate::world::{ConstituencyId, World};
 use mandate_content::{
     BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, DecisionRule, HazardKey,
-    LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, StageDef, TierKey,
+    LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, RuleBase, StageDef, TierKey,
 };
 use mandate_core::CollectBTree;
 use mandate_core::math::{clamp, sigmoid};
@@ -95,6 +95,13 @@ pub struct VoteRecord {
     /// How the player voted, when they sat in the body (kept as `blocs`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub player: Option<bool>,
+    /// The player sat in the body and cast no ballot ([`Ballot`]): absent,
+    /// having declared no vote, or abstaining as they declared (owner,
+    /// 2026-12-15: "If you don't vote you should just be absent"). Counted
+    /// neither yes nor no: `yes + no` are the ballots cast. Kept for every
+    /// vote; false before.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub absent: bool,
 }
 
 /// One party's votes in a tally (`VoteRecord::blocs`).
@@ -117,6 +124,52 @@ fn is_zero(x: &i8) -> bool {
 /// A vote's tally member by member, in seat order: (member, voted yes,
 /// their party's pull on the bill, the lean units of `LeanParts::party`).
 type Ballots = Vec<(PoliticianId, bool, f64)>;
+
+/// Whether a member casts a ballot in a vote of a body on a bill (owner,
+/// 2026-12-15: "If you don't vote you should just be absent"). Every
+/// member does, drawn from their lean, but the player: their seat votes
+/// only as they declared (`politics.declared_votes`). Undeclared, they are
+/// absent; a declared abstention casts no ballot either. Their own bill
+/// they vote for (sponsors vote for their own bills). The tally, the whip's
+/// forecast and the record all read this.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Ballot {
+    /// The model's draw from the member's lean.
+    Drawn,
+    /// The player's declared yes (`true`) or no.
+    Declared(bool),
+    /// The player, who has declared no vote: absent.
+    Absent,
+    /// The player, who declared an abstention.
+    Abstains,
+}
+
+impl Ballot {
+    /// Whether the member casts a ballot at all.
+    pub fn cast(self) -> bool {
+        matches!(self, Ballot::Drawn | Ballot::Declared(_))
+    }
+}
+
+/// A member's [`Ballot`] on a bill.
+pub fn ballot_of(pol: &PoliticsState, member: PoliticianId, inst: &PolicyInstance) -> Ballot {
+    if inst.sponsor == Some(member) || !pol.get(member).is_some_and(|p| p.is_player) {
+        return Ballot::Drawn;
+    }
+    match pol.declared_votes.get(&(member.0, inst.id.0)).copied() {
+        None => Ballot::Absent,
+        Some(0) => Ballot::Abstains,
+        Some(d) => Ballot::Declared(d > 0),
+    }
+}
+
+/// What a body's decision rules are taken of (`BodyDef.counts`, by the
+/// body's id in the bill's tier; DEC-098): its seats or the ballots cast.
+pub fn rule_base(c: &ConstitutionDef, tier: TierKey, body: &str) -> RuleBase {
+    c.tier(tier)
+        .and_then(|t| t.body(body))
+        .map_or(RuleBase::Seats, |b| b.counts)
+}
 
 /// The party tallies, the members who crossed their party's line and the
 /// player's vote (`VoteRecord::blocs`, `crossed`, `player`).
@@ -1394,6 +1447,18 @@ pub fn passes(rule: DecisionRule, yes: u32, total: u32) -> bool {
 
 // --- Systems ---------------------------------------------------------------------------------
 
+/// The day a stage due on `due` is held, stepping on from `today`: the
+/// first day after `today`, on or after `due`, that [`procedures`] runs
+/// (its cadence, weekly). End turn's note on a vote the player would miss
+/// reads it, so it names only votes held before the next turn.
+pub fn held_on(due: SimDate, today: SimDate) -> SimDate {
+    let mut d = if due > today { due } else { today.add_days(1) };
+    while !mandate_core::time::Cadence::Weekly.hits(d) {
+        d = d.add_days(1);
+    }
+    d
+}
+
 /// Weekly: run due procedure stages (votes, signatures, overrides).
 pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     // Bills brought for someone (`Effect::Table`): before the week's
@@ -1456,21 +1521,39 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .map(|(id, x)| (id, x.lean, x.party))
                 .collect()
         };
-        // Each member's vote, drawn in seat order (one draw each, as ever).
-        let tally =
-            |rng: &mut mandate_core::SimRng, leans: &[(PoliticianId, f64, f64)]| -> Ballots {
-                leans
-                    .iter()
-                    .map(|(id, l, pull)| (*id, rng.chance(yes_probability(k, *l)), *pull))
-                    .collect()
-            };
+        // Each member's vote, drawn in seat order (one draw each, as ever,
+        // so the stream stays in step whoever is absent). The player's seat
+        // votes only as they declared: undeclared, they are absent, and an
+        // abstention casts no ballot (owner, 2026-12-15). Also whether the
+        // player sat in the body and cast none.
+        let tally = |rng: &mut mandate_core::SimRng,
+                     leans: &[(PoliticianId, f64, f64)]|
+         -> (Ballots, bool) {
+            let mut ballots = Ballots::new();
+            let mut sat_out = false;
+            for (id, l, pull) in leans {
+                let drawn = rng.chance(yes_probability(k, *l));
+                match ballot_of(pol, *id, &inst) {
+                    Ballot::Drawn => ballots.push((*id, drawn, *pull)),
+                    Ballot::Declared(yes) => ballots.push((*id, yes, *pull)),
+                    Ballot::Absent | Ballot::Abstains => sat_out = true,
+                }
+            }
+            (ballots, sat_out)
+        };
+        // The count the body's rule is taken of: its seats, or the ballots
+        // cast (`BodyDef.counts`).
+        let total_of = |body: Option<&str>, seats: usize, ballots: &Ballots| -> u32 {
+            body.map_or(RuleBase::Seats, |b| rule_base(constitution, inst.tier, b))
+                .total(seats as u32, ballots.len() as u32)
+        };
         // The recap's breakdown, kept where the player is looking (or on
         // their bill) so the state stays small.
         let player = r.player.map(|p| p.politician);
         let watched = r
             .player
             .is_some_and(|p| p.focus().contains(&at) || inst.sponsor == Some(p.politician));
-        let record_of = |ballots: &Ballots, ok: bool, veto: bool| -> VoteRecord {
+        let record_of = |ballots: &Ballots, sat_out: bool, ok: bool, veto: bool| -> VoteRecord {
             let yes = ballots.iter().filter(|b| b.1).count() as u32;
             let (blocs, crossed, mine) = if watched {
                 breakdown(pol, ballots, player)
@@ -1487,16 +1570,17 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 blocs,
                 crossed,
                 player: mine,
+                absent: sat_out,
             }
         };
         let count = |b: &Ballots| b.iter().filter(|x| x.1).count() as u32;
         let (passed, record) = match stage {
             StageDef::Vote { body, rule } => {
                 let leans = leans_of(Some(body));
-                let total = leans.len() as u32;
-                let ballots = tally(rng, &leans);
+                let (ballots, sat_out) = tally(rng, &leans);
+                let total = total_of(Some(body), leans.len(), &ballots);
                 let ok = passes(*rule, count(&ballots), total);
-                (ok, record_of(&ballots, ok, false))
+                (ok, record_of(&ballots, sat_out, ok, false))
             }
             StageDef::Sign {
                 office,
@@ -1527,15 +1611,17 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                     blocs: Vec::new(),
                     crossed: Vec::new(),
                     player: None,
+                    absent: false,
                 };
                 if rng.chance(sign_probability(k, lean)) {
                     (true, signed(true))
                 } else if let Some(rule) = override_rule {
-                    let leans = leans_of(override_body.as_deref().or(first_body));
-                    let total = leans.len() as u32;
-                    let ballots = tally(rng, &leans);
+                    let body = override_body.as_deref().or(first_body);
+                    let leans = leans_of(body);
+                    let (ballots, sat_out) = tally(rng, &leans);
+                    let total = total_of(body, leans.len(), &ballots);
                     let ok = passes(*rule, count(&ballots), total);
-                    (ok, record_of(&ballots, ok, true))
+                    (ok, record_of(&ballots, sat_out, ok, true))
                 } else {
                     (false, signed(false))
                 }

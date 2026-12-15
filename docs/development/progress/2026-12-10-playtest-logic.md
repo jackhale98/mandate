@@ -81,5 +81,5 @@ Outcomes moved on purpose (a new log event shifts later event ids; the rival is 
 
 ## Follow-up
 
-- The player's own seat, until they declare a vote, is voted by the model as if they were any member; the whip shows it as "You". A design question for the owner.
+- ~~The player's own seat, until they declare a vote, is voted by the model as if they were any member; the whip shows it as "You". A design question for the owner.~~ Decided (owner, 2026-12-15: "If you don't vote you should just be absent") and done: an undeclared player is absent from the vote (`docs/development/progress/2026-12-15-absent-vote.md`, `docs/design/UI.md` §5).
 - Members weigh no budget-cost term: a costly bill reads as free to a fiscally careful member unless its signature says otherwise. End-of-M6 tuning.

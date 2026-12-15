@@ -11,8 +11,8 @@ use mandate_core::math::PortableFloat;
 use mandate_sim::actions::{lobbying, player_powers};
 use mandate_sim::player::knowledge::{Level, Subject};
 use mandate_sim::policy::{
-    Clause, LeanParts, PolicyInstance, PolicyStatus, executive_lean, legislature_parts,
-    public_support, sign_probability, support_by_class, yes_probability,
+    Ballot, Clause, LeanParts, PolicyInstance, PolicyStatus, ballot_of, executive_lean,
+    legislature_parts, public_support, sign_probability, support_by_class, yes_probability,
 };
 use mandate_sim::politics::Politician;
 use mandate_sim::world::{ConstituencyId, MunicipalityId};
@@ -259,7 +259,9 @@ pub struct WhipView {
     /// Their character: "Talk to them" opens the conversation on the bill
     /// (M6 note 29), without a walk (DEC-051).
     pub character: u32,
-    /// Committed, so lobbying is over: `sponsor` | `yes` | `no` | `abstain`.
+    /// Committed, so lobbying is over: `sponsor` | `yes` | `no` |
+    /// `abstain`; for the player's own seat before they declare, `absent`
+    /// (owner, 2026-12-15: it casts no ballot).
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub settled: Option<String>,
@@ -282,6 +284,11 @@ pub struct VoteView {
     pub no: u32,
     pub passed: bool,
     pub veto: bool,
+    /// The player sat in the body and cast no ballot (absent, or
+    /// abstaining as declared): `VoteRecord::absent`.
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub absent: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -354,6 +361,16 @@ pub struct BillView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pass_pct: Option<u32>,
+    /// The player sits in the body and has declared no vote, so the
+    /// forecast (`expected_yes`, `needed`, `pass_pct`) counts their seat
+    /// absent, as the vote will (owner, 2026-12-15).
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub player_absent: bool,
+    /// What the body's rule is taken of (`BodyDef.counts`): `seats` (an
+    /// absent member counts against it as a no would) | `cast` (an absent
+    /// member counts neither way).
+    pub counts: String,
     /// The player's bill, tabled before play began by the politician they
     /// took over: theirs on the record, never drafted in play (it counts
     /// for nothing on the career card).
@@ -422,10 +439,18 @@ pub struct BillView {
     pub family: Option<crate::proposals::BillFamilyView>,
 }
 
-/// The chance a vote passes under `rule` when each member votes yes with
-/// their own chance, independently (the tally's draws): the distribution
-/// of the yes count, summed from the first count that passes.
-pub fn pass_chance(chances: &[f64], rule: mandate_content::DecisionRule) -> f64 {
+/// The chance a vote passes under `rule` when each member who casts a
+/// ballot votes yes with their own chance, independently (the tally's
+/// draws): the distribution of the yes count, summed from the first count
+/// that passes. `chances` are the ballots cast; the rule is taken of
+/// `base` (`RuleBase::Seats`: all `seats`, the absent included; `Cast`:
+/// the ballots).
+pub fn pass_chance(
+    chances: &[f64],
+    rule: mandate_content::DecisionRule,
+    base: mandate_content::RuleBase,
+    seats: u32,
+) -> f64 {
     let n = chances.len();
     let mut dist = vec![0.0; n + 1];
     dist[0] = 1.0;
@@ -437,7 +462,7 @@ pub fn pass_chance(chances: &[f64], rule: mandate_content::DecisionRule) -> f64 
             dist[k] = stay + up;
         }
     }
-    let total = n as u32;
+    let total = base.total(seats, n as u32);
     dist.iter()
         .enumerate()
         .filter(|(yes, _)| mandate_sim::policy::passes(rule, *yes as u32, total))
@@ -1066,11 +1091,23 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         ),
         _ => Vec::new(),
     };
+    // The player's seat casts no ballot until they declare (owner,
+    // 2026-12-15): the forecast counts it absent, as the vote will
+    // (`policy::ballot_of`), and a declared vote at its word.
+    let ballots: Vec<Ballot> = leans
+        .iter()
+        .map(|(id, _)| ballot_of(&st.politics, *id, p))
+        .collect();
     let whip: Vec<WhipView> = leans
         .iter()
-        .filter_map(|(id, parts)| {
+        .zip(&ballots)
+        .filter_map(|((id, parts), ballot)| {
             let m = st.politics.get(*id)?;
-            let prob = yes_probability(&content.legislature, parts.lean);
+            let prob = match ballot {
+                Ballot::Drawn => yes_probability(&content.legislature, parts.lean),
+                Ballot::Declared(yes) => f64::from(u8::from(*yes)),
+                Ballot::Absent | Ballot::Abstains => 0.0,
+            };
             Some(WhipView {
                 politician: id.0,
                 name: gate.name(m.character, full_name(m)),
@@ -1081,11 +1118,20 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                     .constituency()
                     .map(|w| ward_number(st, w))
                     .unwrap_or(0),
-                lean: lean_label(prob).into(),
+                lean: match ballot {
+                    Ballot::Absent => "absent",
+                    Ballot::Abstains => "abstain",
+                    Ballot::Drawn | Ballot::Declared(_) => lean_label(prob),
+                }
+                .into(),
                 yes_probability: prob,
                 is_player: m.is_player,
                 character: m.character.0,
-                settled: settled_word(st, m, p),
+                settled: if *ballot == Ballot::Absent {
+                    Some("absent".into())
+                } else {
+                    settled_word(st, m, p)
+                },
                 exchanges_left: if m.is_player {
                     0
                 } else {
@@ -1110,22 +1156,52 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         .collect();
     let seats = whip.len() as u32;
     let expected_yes: f64 = whip.iter().map(|w| w.yes_probability).sum();
+    let player_absent = p.status == PolicyStatus::UnderConsideration
+        && whip
+            .iter()
+            .zip(&ballots)
+            .any(|(w, b)| w.is_player && *b == Ballot::Absent);
+    // The chances of the members who cast a ballot (the tally's draws).
+    let cast: Vec<f64> = whip
+        .iter()
+        .zip(&ballots)
+        .filter(|(_, b)| b.cast())
+        .map(|(w, _)| w.yes_probability)
+        .collect();
+    let stages_of = constitution
+        .and_then(|c| c.tier(p.tier))
+        .and_then(|t| t.procedure("ordinance"))
+        .map(|proc| proc.stages.as_slice())
+        .unwrap_or_default();
+    // The legislature's vote (the whip's body): its rule and what the rule
+    // is taken of, for `needed`.
+    let first_vote = stages_of.iter().find_map(|s| match s {
+        mandate_content::StageDef::Vote { body, rule } => Some((body.as_str(), *rule)),
+        mandate_content::StageDef::Sign { .. } => None,
+    });
+    let base_of = |body: &str| {
+        constitution.map_or(mandate_content::RuleBase::Seats, |c| {
+            mandate_sim::policy::rule_base(c, p.tier, body)
+        })
+    };
+    let first_base = first_vote.map_or(mandate_content::RuleBase::Seats, |(b, _)| base_of(b));
+    let needed = first_vote.map_or(seats / 2 + 1, |(_, rule)| {
+        let total = first_base.total(seats, cast.len() as u32);
+        (0..=total)
+            .find(|y| mandate_sim::policy::passes(rule, *y, total))
+            .unwrap_or(total + 1)
+    });
     let whip_exact = mandate_sim::places::player_has_service(st, content, "whip_exact");
     // The chance it passes its next vote as things stand: the members'
     // chances tallied as the vote tallies them (playtest 2026-12-09: an
     // expected 6.6 of 15 read as a near thing, and 4 votes as a betrayal).
-    let next_is_vote = constitution
-        .and_then(|c| c.tier(p.tier))
-        .and_then(|t| t.procedure("ordinance"))
-        .and_then(|proc| proc.stages.get(p.stage as usize))
-        .and_then(|s| match s {
-            mandate_content::StageDef::Vote { rule, .. } => Some(*rule),
-            mandate_content::StageDef::Sign { .. } => None,
-        });
+    let next_is_vote = stages_of.get(p.stage as usize).and_then(|s| match s {
+        mandate_content::StageDef::Vote { body, rule } => Some((base_of(body), *rule)),
+        mandate_content::StageDef::Sign { .. } => None,
+    });
     let pass_pct = match (p.status == PolicyStatus::UnderConsideration, next_is_vote) {
-        (true, Some(rule)) if !whip.is_empty() => {
-            let chances: Vec<f64> = whip.iter().map(|w| w.yes_probability).collect();
-            let pct = pass_chance(&chances, rule) * 100.0;
+        (true, Some((base, rule))) if !whip.is_empty() => {
+            let pct = pass_chance(&cast, rule, base, seats) * 100.0;
             // Exact in the chamber, else to the nearest ten (DEC-079 rule 4).
             Some(if whip_exact {
                 mandate_core::math::round_half_away(pct) as u32
@@ -1344,8 +1420,14 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             expected_yes.round()
         },
         seats,
-        needed: seats / 2 + 1,
+        needed,
         pass_pct,
+        player_absent,
+        counts: match first_base {
+            mandate_content::RuleBase::Seats => "seats",
+            mandate_content::RuleBase::Cast => "cast",
+        }
+        .into(),
         tabled_before_play,
         whip: if whip_exact { whip } else { Vec::new() },
         whip_exact,
@@ -1360,6 +1442,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                 no: v.no,
                 passed: v.passed,
                 veto: v.veto,
+                absent: v.absent,
             })
             .collect(),
         ledger: p

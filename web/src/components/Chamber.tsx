@@ -4,7 +4,7 @@ import type { BillView } from "../engine/protocol/BillView";
 import type { VoteDto } from "../engine/protocol/VoteDto";
 import { useGame } from "../state/gameStore";
 import { formatDate, formatExpected } from "../i18n/format";
-import { ImpactLines, billName } from "./BillCard";
+import { ForecastAbsent, ImpactLines, billName } from "./BillCard";
 import { personName } from "./Knowing";
 import { legislature, signerText } from "./posts";
 import { useTalkFocus } from "./talk/focus";
@@ -200,17 +200,21 @@ export function ChamberWhip() {
                 {tr.t(bill.whip_exact ? "ui-pass-chance" : "ui-pass-chance-about", { pct: bill.pass_pct })}
               </p>
             )}
+            <ForecastAbsent bill={bill} />
             <YourVote bill={bill} />
             <p className="hint">{tr.t("ui-whip-help")}</p>
             <ul className="whip-list">
               {bill.whip.map((w) => {
                 const who = personName(tr, w.name);
+                // The player's seat casts no ballot until they declare (owner, 2026-12-15): no chance of a yes to show.
+                const noBallot = w.is_player && (w.settled === "absent" || w.settled === "abstain");
                 return (
                   <li key={w.politician} className="whip-row" data-lean={w.lean} data-settled={w.settled ? "true" : undefined} data-testid="whip-row">
                     <div className="whip-who">
                       <strong>{who}</strong>
                       <span className="muted small">
-                        {tr.t("ui-ward", { n: w.ward_number })} · <span className={`lean lean-${w.lean}`}>{tr.t(`lean-${w.lean}`)}</span> · {tr.t("ui-yes-chance", { pct: Math.round(w.yes_probability * 100) })}
+                        {tr.t("ui-ward", { n: w.ward_number })} · <span className={`lean lean-${w.lean}`}>{tr.t(`lean-${w.lean}`)}</span>
+                        {!noBallot && <> · {tr.t("ui-yes-chance", { pct: Math.round(w.yes_probability * 100) })}</>}
                       </span>
                       {w.reasons.length > 0 && (
                         <span className="small whip-why" data-testid="whip-why">
@@ -219,7 +223,9 @@ export function ChamberWhip() {
                       )}
                     </div>
                     {w.is_player ? (
-                      <span className="chip chip-muted">{tr.t("ui-you")}</span>
+                      <span className="chip chip-muted" data-testid={w.settled === "absent" ? "whip-absent" : undefined}>
+                        {w.settled === "absent" ? `${tr.t("ui-you")} · ${tr.t("ui-whip-absent")}` : tr.t("ui-you")}
+                      </span>
                     ) : w.settled ? (
                       <span className="chip chip-muted" data-testid="whip-settled">
                         {tr.t("ui-whip-settled")}

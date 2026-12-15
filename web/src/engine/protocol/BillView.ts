@@ -52,6 +52,18 @@ whip: Array<WhipView>, whip_exact: boolean, expected_yes: number, seats: number,
  */
 pass_pct?: number, 
 /**
+ * The player sits in the body and has declared no vote, so the
+ * forecast (`expected_yes`, `needed`, `pass_pct`) counts their seat
+ * absent, as the vote will (owner, 2026-12-15).
+ */
+player_absent?: boolean, 
+/**
+ * What the body's rule is taken of (`BodyDef.counts`): `seats` (an
+ * absent member counts against it as a no would) | `cast` (an absent
+ * member counts neither way).
+ */
+counts: string, 
+/**
  * The player's bill, tabled before play began by the politician they
  * took over: theirs on the record, never drafted in play (it counts
  * for nothing on the career card).

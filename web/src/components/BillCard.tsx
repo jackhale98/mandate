@@ -23,6 +23,20 @@ import type { CommandDto } from "../engine/protocol/CommandDto";
 import { goFirst } from "../state/routing";
 import { placeName } from "../places/labels";
 
+/**
+ * The forecast counts the player's seat absent until they declare a vote (owner, 2026-12-15), and says so, with what
+ * the body's rule is taken of (the engine's `counts`: the votes cast, or all its seats).
+ */
+export function ForecastAbsent({ bill }: { bill: BillView }) {
+  const tr = useGame((s) => s.tr);
+  if (!bill.player_absent) return null;
+  return (
+    <p className="hint" data-testid="forecast-absent">
+      {tr.t(`ui-forecast-absent-${bill.counts}`, { needed: bill.needed, seats: bill.seats })}
+    </p>
+  );
+}
+
 /** Signed −1..1 score shown as −100..+100 with a text label (never colour alone, DEC-051). */
 export function SupportBars({ s }: { s: SupportView }) {
   const tr = useGame((st) => st.tr);
@@ -388,6 +402,7 @@ export function BillCard({
           )}
         </p>
       )}
+      {pending && <ForecastAbsent bill={bill} />}
       {bill.tabled_before_play && (
         <p className="small muted" data-testid="bill-before-play">
           {tr.t("ui-bill-before-play")}
@@ -682,6 +697,7 @@ export function BillCard({
                             : "ui-failed",
                       ),
                     })}
+                    {v.absent && <span className="muted"> {tr.t("ui-vote-record-you-absent")}</span>}
                   </li>
                 ))}
               </ul>

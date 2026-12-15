@@ -190,15 +190,23 @@ fn a_bill_tabled_before_play_is_marked_and_not_on_the_career_card() {
 #[test]
 fn the_chance_a_bill_passes_is_its_tallys() {
     use mandate_content::DecisionRule::Majority;
-    assert_eq!(pass_chance(&[1.0, 1.0, 0.0], Majority), 1.0);
-    assert_eq!(pass_chance(&[0.0, 0.0, 1.0], Majority), 0.0);
-    assert!((pass_chance(&[0.5; 3], Majority) - 0.5).abs() < 1e-12);
+    use mandate_content::RuleBase::{Cast, Seats};
+    // Every seat voting: the rule's base makes no difference.
+    let all = |c: &[f64]| pass_chance(c, Majority, Cast, c.len() as u32);
+    assert_eq!(all(&[1.0, 1.0, 0.0]), 1.0);
+    assert_eq!(all(&[0.0, 0.0, 1.0]), 0.0);
+    assert!((all(&[0.5; 3]) - 0.5).abs() < 1e-12);
+    assert_eq!(pass_chance(&[0.5; 3], Majority, Seats, 3), all(&[0.5; 3]));
     // Two of three: .9·.9 + 2·(.9·.1)·.1 = .828.
-    assert!((pass_chance(&[0.9, 0.9, 0.1], Majority) - 0.828).abs() < 1e-12);
+    assert!((all(&[0.9, 0.9, 0.1]) - 0.828).abs() < 1e-12);
     // An expected 6.6 yes of 15 still passes now and then: the count is a
     // chance, not a promise of 6 or 7.
-    let p = pass_chance(&[0.44; 15], Majority);
+    let p = all(&[0.44; 15]);
     assert!(p > 0.2 && p < 0.4, "{p}");
+    // A fourth seat absent (owner, 2026-12-15): of the votes cast, two of
+    // three still pass it; of all four seats, two are not a majority.
+    assert!((pass_chance(&[0.9, 0.9, 0.1], Majority, Cast, 4) - 0.828).abs() < 1e-12);
+    assert!((pass_chance(&[0.9, 0.9, 0.1], Majority, Seats, 4) - 0.081).abs() < 1e-12);
 
     // The card gives it, from the chances the vote rolls: exact in the
     // chamber, to the nearest ten elsewhere; none once it is decided.
@@ -222,7 +230,11 @@ fn the_chance_a_bill_passes_is_its_tallys() {
     let near = card(&e);
     assert!(near.whip_exact);
     let chances: Vec<f64> = near.whip.iter().map(|w| w.yes_probability).collect();
-    let exact = mandate_core::math::round_half_away(pass_chance(&chances, Majority) * 100.0) as u32;
+    // The player tabled it, so their seat votes: every seat casts.
+    assert!(!near.player_absent);
+    let exact = mandate_core::math::round_half_away(
+        pass_chance(&chances, Majority, Cast, chances.len() as u32) * 100.0,
+    ) as u32;
     assert_eq!(near.pass_pct, Some(exact));
     assert!(rough.abs_diff(exact) <= 5, "{rough} near {exact}");
     until_decided(&mut e, bill);

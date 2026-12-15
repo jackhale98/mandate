@@ -6,6 +6,10 @@
 // `works_at` is a place kind. The `ordinance` and `budget` procedures are a
 // contract with the engine: law-making runs `ordinance`, whose first `vote`
 // stage is the tier's legislature and whose `sign` stage is its executive.
+// A body's `counts` says what its rules are taken of (its standing orders):
+// `cast`, a majority of those voting, so a member who casts no ballot (the
+// player, until they declare a vote; owner, 2026-12-15) is absent and counts
+// neither way; `seats` (the default), a majority of the whole body.
 {
   "kind": "constitution",
   "value": {
@@ -28,7 +32,7 @@
           {
             "id": "council", "name_key": "body-council", "member_key": "councillor", "works_at": "council_chamber",
             "selection": { "type": "election", "rule": "plurality", "constituency": "ward" },
-            "term_years": 4, "decision": { "type": "majority" },
+            "term_years": 4, "decision": { "type": "majority" }, "counts": "cast",
             "powers": ["propose_ordinance", "approve_ordinance", "override", "approve_budget", "set_local_taxes"],
           },
         ],
@@ -68,7 +72,7 @@
           {
             "id": "assembly", "name_key": "body-regional-assembly", "member_key": "assembly_member", "works_at": "regional_assembly",
             "selection": { "type": "election", "rule": "plurality", "constituency": "ward" },
-            "term_years": 4, "decision": { "type": "majority" },
+            "term_years": 4, "decision": { "type": "majority" }, "counts": "cast",
             "powers": ["propose_ordinance", "approve_ordinance", "override", "approve_budget"],
           },
         ],
@@ -107,13 +111,13 @@
           {
             "id": "house", "name_key": "body-house", "member_key": "representative", "works_at": "parliament",
             "selection": { "type": "election", "rule": "plurality", "constituency": "ward" },
-            "term_years": 2, "decision": { "type": "majority" },
+            "term_years": 2, "decision": { "type": "majority" }, "counts": "cast",
             "powers": ["propose_ordinance", "approve_ordinance", "override", "approve_budget"],
           },
           {
             "id": "senate", "name_key": "body-senate", "member_key": "senator", "works_at": "parliament", "seats": 30,
             "selection": { "type": "election", "rule": "plurality", "constituency": "at_large" },
-            "term_years": 6, "decision": { "type": "majority" },
+            "term_years": 6, "decision": { "type": "majority" }, "counts": "cast",
             "powers": ["approve_ordinance", "override", "approve_budget"],
           },
         ],

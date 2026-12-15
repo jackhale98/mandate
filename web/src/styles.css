@@ -554,6 +554,13 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .run-banner p { margin: 0; }
 .run-banner h2 { margin: 0 0 4px; }
 .run-ended { border-width: 2px; }
+/* Beside End turn (owner, 2026-12-15): a vote of the player's body is due and they have not voted, so they will be
+   absent. One slim line in the flow above the bar; it never blocks End turn. */
+.absent-note {
+  flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 6px 12px;
+  background: var(--surface-2); border-top: 1px solid var(--border);
+}
+.absent-note span { flex: 1 1 12em; min-width: 0; }
 /* Sheet heads stay flush with the top of the sheet's scroll area, so nothing
    scrolls into view above them. A sticky box is pinned inside its scroller's
    padding, so sheets have no top padding (the head carries it). Sheets stand

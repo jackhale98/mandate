@@ -2765,6 +2765,10 @@
           ],
           "description": "Its own election calendar (a chamber elected off the tier's cycle);\ndefault: the tier's."
         },
+        "counts": {
+          "$ref": "#/$defs/RuleBase",
+          "description": "What its decision rules count ([`RuleBase`]): its seats (default),\nor the ballots cast."
+        },
         "decision": {
           "$ref": "#/$defs/DecisionRule"
         },
@@ -22041,6 +22045,21 @@
         "to"
       ],
       "type": "object"
+    },
+    "RuleBase": {
+      "description": "What a body's decision rules are taken of (its standing orders): a vote\nof the body, and a veto override by it. Owner, 2026-12-15: \"If you\ndon't vote you should just be absent.\" A member who casts no ballot (the\nplayer, until they declare a vote, or after declaring an abstention) is\nabsent: counted neither yes nor no.",
+      "oneOf": [
+        {
+          "const": "seats",
+          "description": "Every seat: an absent member counts against a bill as a no would\n(a majority of the whole body).",
+          "type": "string"
+        },
+        {
+          "const": "cast",
+          "description": "The ballots cast: an absent member counts neither way (a majority\nof those voting).",
+          "type": "string"
+        }
+      ]
     },
     "RumourParams": {
       "additionalProperties": false,

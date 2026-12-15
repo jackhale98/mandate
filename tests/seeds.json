@@ -1,4 +1,8 @@
 {
+  "absent_from_a_vote_early": {
+    "seed": 1,
+    "needs": "a small idle world where, within six turns, End turn names a vote of the player's body held before the next turn that they have declared no vote on, and the night's recap after it says they were absent (owner, 2026-12-15)"
+  },
   "act_skip_spans_two_turns": {
     "seed": 23,
     "needs": "the first NextSession skip, one turn in, spans at least two turns"
@@ -120,7 +124,7 @@
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry raise it and a passive player ends it `answered` (help for those laid off is law)"
   },
   "layoffs_lean_or_retrained": {
-    "seed": 8,
+    "seed": 11,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry (a quarter left for ten months) raise it: a passive player ends it `lean`, an engaged one `retrained`"
   },
   "layoffs_recovered_or_retrained": {

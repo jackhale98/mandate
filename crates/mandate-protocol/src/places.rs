@@ -238,6 +238,13 @@ pub struct PocketView {
     #[serde(default)]
     #[ts(as = "Option<Vec<crate::pocket::WorksNewsView>>", optional)]
     pub works: Vec<crate::pocket::WorksNewsView>,
+    /// Votes held before the next turn in a body the player sits in, on
+    /// bills they have declared no vote on: End turn notes they will be
+    /// absent (owner, 2026-12-15). (Optional in the generated type, as
+    /// `works`.)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[ts(as = "Option<Vec<crate::pocket::AbsentVoteView>>", optional)]
+    pub absent_votes: Vec<crate::pocket::AbsentVoteView>,
 }
 
 /// One location on the town schematic, with what it offers.
@@ -1065,6 +1072,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
         fortnight: crate::calendar::fortnight(engine),
         next_expected: crate::calendar::next_expected(engine),
         works: crate::pocket::works_news(engine),
+        absent_votes: crate::pocket::absent_votes(engine),
     })
 }
 
