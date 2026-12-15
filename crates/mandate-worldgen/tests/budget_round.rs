@@ -521,14 +521,11 @@ fn passive_and_engaged_scripts_reach_different_exits() {
     assert_eq!(differ, 8, "the engaged script ends elsewhere in every seed");
     // (Measured: carried 6, a budget changed 5, a favour owed 3; before
     // audit fixes 3, 5 and 8 were merged, 7, 7 and 6.)
-    // Report-only for carried and spent since F7 (2026-12-15, AGENT_CONTEXT
-    // rule 11): need-aware support makes the engaged script's budget lose
-    // more votes; measured carried 3 (bar 4), a budget changed 2 (bar 3),
-    // a favour owed 6. Back to enforced at the M6 tuning pass
-    // (TUNING_QUEUE, F7 rows).
-    if carried < 4 || spent < 3 {
-        println!("REPORT-ONLY (F7): carried {carried} (bar 4), spent {spent} (bar 3)");
-    }
+    // Enforced again after the law-impact tuning (2026-12-15,
+    // progress/2026-12-15-law-impact-tuning.md): measured carried 7, a
+    // budget changed 5, a favour owed 7 (under F7 before it: 3, 2, 6).
+    assert!(carried >= 4, "carried in {carried} of 8");
+    assert!(spent >= 3, "a budget changed in {spent} of 8");
     assert!(owing >= 2);
 }
 

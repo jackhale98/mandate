@@ -20,11 +20,11 @@
       "delivered": {
         "jobs": 8.0,           // per unit of jobs added over the labour force (working ages)
         "income": 10.0,        // per unit of income paid or raised over the class's income
-        "homes": 120.0,        // per unit of homes added in a year over the stock (low and middle classes)
+        "homes": 60.0,         // per unit of homes added in a year over the stock (low and middle classes)
       },
     },
     "policy_reaction": 2.0,        // a bill or law's anticipated reaction per unit of awareness
-    "law_reaction_weight": 0.6,    // laws beside experience in government approval
+    "law_reaction_weight": 2.0,    // laws beside experience in government approval (0.6 before 2026-12-15)
     "gov_approval_rate": 0.08,     // monthly pull of government approval toward its target
     "player_approval_rate": 0.1,   // monthly pull of approval of the player toward reactions to their bills
     "player_reaction_scale": 1.5,
@@ -47,12 +47,14 @@
     // aversion to tax (the negative side of waste.attitude) × the yearly
     // cost per resident ÷ waste.per_head ÷ (1 + need), fading out as need
     // reaches waste.below. `low` and `high` are the words "Why?" uses.
-    // Placeholders until the M6 tuning pass (TUNING_QUEUE).
+    // Tuned 2026-12-15 against `mandate-cli responsiveness` (base, weight,
+    // waste; progress/2026-12-15-law-impact-tuning.md); hazard and the
+    // words are first guesses still (TUNING_QUEUE).
     "need": {
-      "base": 0.4,
-      "weight": 1.8,
+      "base": 0.1,
+      "weight": 2.5,
       "hazard": 1.5,
-      "waste": { "attitude": "tax_tolerance", "weight": 0.25, "per_head": 150.0, "below": 0.3, "shown": 0.05 },
+      "waste": { "attitude": "tax_tolerance", "weight": 2.0, "per_head": 100.0, "below": 0.35, "shown": 0.05 },
       "low": 0.15,
       "high": 0.5,
     },

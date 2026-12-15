@@ -49,22 +49,22 @@
       "args": {
         "framing": "straight",
         "hood": "Green Hill",
-        "industry_key": "industry-metals",
-        "name": "Wilma Fair",
+        "industry_key": "industry-vehicles",
+        "name": "Kasia Elm",
         "no": "2",
-        "owner": "Sabine Ashson",
-        "plant_key": "plant-name-word",
+        "owner": "Farah Nash",
+        "plant_key": "plant-name-place",
         "policy_key": "family-clean-air",
-        "product_key": "product-metal",
-        "stem": "Anchor",
+        "product_key": "product-rail_wagons",
+        "stem": "Talholm",
         "town": "Talholm",
-        "works_key": "works-smelter",
+        "works_key": "works-wagon_works",
         "yes": "5"
       },
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3637
+      "event": 3610
     }
   ]
 }

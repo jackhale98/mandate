@@ -1,12 +1,12 @@
 {
-  "arc": 3,
+  "arc": 5,
   "beat": "showdown.debate",
   "phase": "under_way",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -36,7 +36,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -55,7 +55,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -75,7 +75,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -94,7 +94,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -114,14 +114,14 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Nell Haddad",
+    "ally": "Sunniva Dornefield",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -131,7 +131,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "25",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -151,7 +151,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -186,14 +186,14 @@
   "available": false,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737596,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 24
   },
-  "days_left": 9,
+  "days_left": 10,
   "other": {
-    "id": 759,
+    "id": 748,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -204,7 +204,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1249,
+    "id": 1263,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -215,7 +215,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1265,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -243,7 +243,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -267,7 +267,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -291,7 +291,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -301,7 +301,7 @@
   ],
   "room": [
     {
-      "id": 1247,
+      "id": 1261,
       "ambient_slot": null,
       "name": "Bettina Birchfield",
       "role_key": "occupation-organiser",
@@ -312,31 +312,20 @@
       "has_news": false
     },
     {
-      "id": 1712,
+      "id": 1262,
       "ambient_slot": null,
-      "name": "Olek Kemper",
-      "role_key": "occupation-resident",
+      "name": "Benno Dornefield",
+      "role_key": "occupation-clergy",
       "tier": "named",
       "level": "heard",
       "rumoured": false,
-      "can_talk": false,
+      "can_talk": true,
       "has_news": false
     },
     {
-      "id": 1713,
+      "id": 1716,
       "ambient_slot": null,
-      "name": "Silas Vaneley",
-      "role_key": "occupation-retiree",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1731,
-      "ambient_slot": null,
-      "name": "Silas Haddad",
+      "name": "Kalinda Daceley",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -345,10 +334,21 @@
       "has_news": false
     },
     {
-      "id": 1733,
+      "id": 1717,
       "ambient_slot": null,
-      "name": "Linus Moss",
+      "name": "Vic Nash",
       "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1732,
+      "ambient_slot": null,
+      "name": "Lars Orme",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -360,7 +360,7 @@
   "rounds": 3,
   "prompt": {
     "speaker": {
-      "id": 759,
+      "id": 748,
       "ambient_slot": null,
       "name": "Rolf Wareer",
       "role_key": "role-candidate",
@@ -373,9 +373,9 @@
     "by": "other",
     "source": "thin_record",
     "text": {
-      "key": "exchange-debate-prompt-thin_record-2",
+      "key": "exchange-debate-prompt-thin_record-3",
       "args": {
-        "ally": "Nell Haddad",
+        "ally": "Sunniva Dornefield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -385,7 +385,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "25",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -406,7 +406,7 @@
         "second": "Ilse Leach",
         "size": "88",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -448,7 +448,7 @@
       "label": {
         "key": "exchange-label-heard",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -459,7 +459,7 @@
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
           "class_key": "exchange-class-1",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "group": "Foundrytown",
@@ -481,10 +481,10 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
-          "worry_key": "talk-concern-young-leaving",
+          "worry_key": "talk-concern-upkeep",
           "year": "2020"
         }
       },
@@ -492,7 +492,7 @@
         "class_key": "exchange-class-1",
         "group": "Foundrytown",
         "part": "class",
-        "worry_key": "talk-concern-young-leaving"
+        "worry_key": "talk-concern-upkeep"
       },
       "answers": false,
       "safe": false,
@@ -510,8 +510,8 @@
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -12,
+          "lo": -10,
+          "hi": -10,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -545,8 +545,8 @@
         },
         {
           "group": "hood.100.c1",
-          "lo": -12,
-          "hi": -12,
+          "lo": -10,
+          "hi": -10,
           "exact": true,
           "lo_steps": -2,
           "hi_steps": -2
@@ -562,7 +562,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -572,7 +572,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -593,7 +593,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -666,7 +666,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Nell Haddad",
+            "ally": "Sunniva Dornefield",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -676,7 +676,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "25",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -698,7 +698,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Oldfield",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -714,7 +714,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -724,7 +724,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -745,7 +745,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -818,7 +818,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Nell Haddad",
+            "ally": "Sunniva Dornefield",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -828,7 +828,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "25",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -850,7 +850,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Oldfield",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -866,7 +866,7 @@
       "label": {
         "key": "exchange-label-own",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -876,7 +876,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -896,7 +896,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -965,7 +965,7 @@
         {
           "key": "exchange-cost-retires",
           "args": {
-            "ally": "Nell Haddad",
+            "ally": "Sunniva Dornefield",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -975,7 +975,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "25",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -995,7 +995,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Oldfield",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -1004,7 +1004,7 @@
         {
           "key": "exchange-cost-standing",
           "args": {
-            "ally": "Nell Haddad",
+            "ally": "Sunniva Dornefield",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -1014,7 +1014,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-editor",
             "chamber_key": "talk-body-council",
-            "clock_day": "24",
+            "clock_day": "25",
             "clock_month_key": "month-10",
             "day": "20",
             "hall": "Churchwood",
@@ -1035,7 +1035,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ilse Leach",
             "town": "Norton",
-            "ward": "Foundryside",
+            "ward": "Oldfield",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -1051,7 +1051,7 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Nell Haddad",
+          "ally": "Sunniva Dornefield",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -1061,7 +1061,7 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "25",
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Churchwood",
@@ -1081,7 +1081,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ilse Leach",
           "town": "Norton",
-          "ward": "Foundryside",
+          "ward": "Oldfield",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -1156,7 +1156,7 @@
     "text": {
       "key": "exchange-locked-record",
       "args": {
-        "ally": "Nell Haddad",
+        "ally": "Sunniva Dornefield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -1166,7 +1166,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "25",
         "clock_month_key": "month-10",
         "day": "20",
         "hall": "Churchwood",
@@ -1186,7 +1186,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ilse Leach",
         "town": "Norton",
-        "ward": "Foundryside",
+        "ward": "Oldfield",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"

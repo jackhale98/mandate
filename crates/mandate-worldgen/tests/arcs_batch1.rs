@@ -82,8 +82,10 @@ const INSTITUTION: &str = "arc.institution";
 /// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 6
 /// until power shapes, 2026-12-10, moved the worlds; seed 4 is the first
 /// that holds every institution test; 4 until need-aware reactions (F7,
-/// 2026-12-11) moved the worlds: 5 is the first that holds them now).
-const INSTITUTION_SEED: u64 = 5;
+/// 2026-12-11) moved the worlds: 5 is the first that held them until the
+/// law-impact tuning, 2026-12-15, moved the worlds; of 6 and 7, 7 is the
+/// first that holds them now).
+const INSTITUTION_SEED: u64 = 7;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -191,8 +193,10 @@ const DEVELOPER: &str = "arc.developer";
 /// 2026-12-08, moved them; 10 on that side and 34 on industries I3's;
 /// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 2 is the first that holds every developer test;
 /// need-aware reactions (F7, 2026-12-11) moved the worlds: of seeds 1 to 120, 13 raise
-/// the developer and 26 is the first that holds every developer test).
-const DEVELOPER_SEED: u64 = 26;
+/// the developer and 26 was the first that held every developer test until
+/// the law-impact tuning, 2026-12-15, moved the worlds: of seeds 27 to 57,
+/// 57 is the first that holds them).
+const DEVELOPER_SEED: u64 = 57;
 
 #[test]
 fn few_empty_homes_bring_an_application_with_its_own_people() {

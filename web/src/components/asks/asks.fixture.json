@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 15,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -19,7 +19,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Dita Kader",
+        "player": "Hugo Ibarrafield",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -28,7 +28,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1304,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -162,7 +162,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Dita Kader",
+        "player": "Hugo Ibarrafield",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -171,7 +171,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1304,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -275,7 +275,7 @@
   ],
   "asks_recent": [
     {
-      "id": 13,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -293,7 +293,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Dita Kader",
+        "player": "Hugo Ibarrafield",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -302,7 +302,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1304,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -409,7 +409,7 @@
           "nation_office_key": "talk-office-president",
           "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Dita Kader",
+          "player": "Hugo Ibarrafield",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -459,7 +459,7 @@
           "nation_office_key": "talk-office-president",
           "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Dita Kader",
+          "player": "Hugo Ibarrafield",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -510,7 +510,7 @@
       "nation_office_key": "talk-office-president",
       "number": "1",
       "office_key": "talk-office-mayor",
-      "player": "Dita Kader",
+      "player": "Hugo Ibarrafield",
       "region": "Loroward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -520,7 +520,7 @@
   "asks": {
     "open": [
       {
-        "id": 15,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -538,7 +538,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Dita Kader",
+          "player": "Hugo Ibarrafield",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -547,7 +547,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1304,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -663,7 +663,7 @@
         ]
       },
       {
-        "id": 14,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -681,7 +681,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Dita Kader",
+          "player": "Hugo Ibarrafield",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -690,7 +690,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1304,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -794,7 +794,7 @@
     ],
     "recent": [
       {
-        "id": 13,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -812,7 +812,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Dita Kader",
+          "player": "Hugo Ibarrafield",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -821,7 +821,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1304,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -911,13 +911,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 13,
+      "offered": 10,
       "accepted": 0,
-      "declined": 10,
-      "lapsed": 10,
+      "declined": 9,
+      "lapsed": 9,
       "kept": 0,
       "broken": 0,
-      "void": 2,
+      "void": 1,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

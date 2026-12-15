@@ -1,12 +1,12 @@
 {
-  "arc": 3,
+  "arc": 5,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -16,7 +16,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -36,7 +36,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -55,7 +55,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -75,7 +75,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Sunniva Dornefield",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -94,7 +94,7 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
       "hall": "Churchwood",
@@ -114,14 +114,14 @@
       "rival_role_key": "role-candidate",
       "second": "Ilse Leach",
       "town": "Norton",
-      "ward": "Foundryside",
+      "ward": "Oldfield",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Nell Haddad",
+    "ally": "Sunniva Dornefield",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -131,7 +131,7 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "25",
     "clock_month_key": "month-10",
     "day": "20",
     "hall": "Churchwood",
@@ -151,7 +151,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ilse Leach",
     "town": "Norton",
-    "ward": "Foundryside",
+    "ward": "Oldfield",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -186,14 +186,14 @@
   "available": true,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737596,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 24
   },
-  "days_left": 9,
+  "days_left": 10,
   "other": {
-    "id": 759,
+    "id": 748,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -204,7 +204,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1249,
+    "id": 1263,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -215,7 +215,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1265,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -243,7 +243,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -267,7 +267,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -291,7 +291,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 1,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -301,7 +301,18 @@
   ],
   "room": [
     {
-      "id": 1248,
+      "id": 1261,
+      "ambient_slot": null,
+      "name": "Bettina Birchfield",
+      "role_key": "occupation-organiser",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1262,
       "ambient_slot": null,
       "name": "Benno Dornefield",
       "role_key": "occupation-clergy",
@@ -312,31 +323,9 @@
       "has_news": false
     },
     {
-      "id": 1712,
+      "id": 1716,
       "ambient_slot": null,
-      "name": "Olek Kemper",
-      "role_key": "occupation-resident",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1713,
-      "ambient_slot": null,
-      "name": "Silas Vaneley",
-      "role_key": "occupation-retiree",
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1731,
-      "ambient_slot": null,
-      "name": "Silas Haddad",
+      "name": "Kalinda Daceley",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -345,10 +334,21 @@
       "has_news": false
     },
     {
-      "id": 1733,
+      "id": 1717,
       "ambient_slot": null,
-      "name": "Linus Moss",
+      "name": "Vic Nash",
       "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1732,
+      "ambient_slot": null,
+      "name": "Lars Orme",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,

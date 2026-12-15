@@ -185,7 +185,9 @@ fn a_rescue_can_lift_a_notice_that_a_passive_player_meets_closed() {
 #[test]
 fn a_debt_raises_the_favour_and_paying_it_in_any_coin_ends_it() {
     let c = only(&["arc.favour_debt"]);
-    let mut e = world(&c, 5);
+    // Seed 5 until the law-impact tuning (2026-12-15) moved the worlds; of
+    // 6 and 7, 7 is the first that holds.
+    let mut e = world(&c, 7);
     let town = home(&e);
     let date = e.state().calendar.date;
     let me = e

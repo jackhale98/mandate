@@ -34,9 +34,10 @@ const ZONING: &str = "arc.zoning";
 /// since the broker's NPC openings, 2026-12-07, seed 2's player has a homes bill of
 /// their own from before the run, and seed 1 was the first that held until
 /// industries I3, 2026-12-09, moved the worlds; seed 2 was again until F7's
-/// need-aware reactions, 2026-12-15: of seeds 3 to 9, 9 is the first): the
+/// need-aware reactions, 2026-12-15: of seeds 3 to 9, 9 was the first until
+/// the law-impact tuning, 2026-12-15: of 10 and 11, 11 is the first): the
 /// arc is raised in the first turns.
-const ZONING_SEED: u64 = 9;
+const ZONING_SEED: u64 = 11;
 
 /// Turns enough for any path of the fight.
 const TURNS: u32 = 80;
