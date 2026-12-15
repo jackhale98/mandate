@@ -136,8 +136,15 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
         let mut gain = 0.0;
         let mut total = 0.0;
         let mut mix: BTreeMap<&'static str, u32> = BTreeMap::new();
+        let mut probe = [0.0f64; 6];
         for seed in 1..=seeds {
             if let Some(p) = results.get(&(s, seed, false)) {
+                probe[0] += p.probe.record_open;
+                probe[1] += p.probe.record;
+                probe[2] += f64::from(p.probe.laws);
+                probe[3] += p.probe.rival_quality;
+                probe[4] += p.probe.margin;
+                probe[5] += f64::from(u8::from(p.probe.incumbent));
                 let (won, share) = (p.won, p.share);
                 shares.entry(seed).or_default().insert(s, share);
                 situations.insert(seed, (p.crisis.clone(), p.industry.clone()));
@@ -169,6 +176,14 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
                 "mean_share_gain_vs_idle": gain / n.max(1) as f64,
                 "mix": shares_of,
                 "verbs_per_career": per_career,
+                "probe": {
+                    "record_at_campaign": probe[0] / n.max(1) as f64,
+                    "record_on_the_day": probe[1] / n.max(1) as f64,
+                    "laws_enacted": probe[2] / n.max(1) as f64,
+                    "best_rival_valence": probe[3] / n.max(1) as f64,
+                    "margin": probe[4] / n.max(1) as f64,
+                    "defended_a_seat": probe[5] / n.max(1) as f64,
+                },
             }),
         );
     }
@@ -216,6 +231,27 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
         .collect();
     let omni_mean =
         (!omni.is_empty()).then(|| omni.iter().map(|p| p.share).sum::<f64>() / omni.len() as f64);
+    // What knowing everything changed in the blind mix's play (reported):
+    // its verbs and its race, beside `mixed`'s own row.
+    let omniscient_mixed = {
+        let n = omni.len().max(1) as f64;
+        let mut mix: BTreeMap<&'static str, u32> = BTreeMap::new();
+        for p in &omni {
+            for (k, v) in &p.mix {
+                *mix.entry(k).or_default() += v;
+            }
+        }
+        json!({
+            "games": omni.len(),
+            "win_rate": omni.iter().filter(|p| p.won).count() as f64 / n,
+            "verbs_per_career": mix.iter().map(|(k, v)| (*k, f64::from(*v) / n)).collect::<BTreeMap<_, _>>(),
+            "probe": {
+                "record_on_the_day": omni.iter().map(|p| p.probe.record).sum::<f64>() / n,
+                "laws_enacted": omni.iter().map(|p| f64::from(p.probe.laws)).sum::<f64>() / n,
+                "margin": omni.iter().map(|p| p.probe.margin).sum::<f64>() / n,
+            },
+        })
+    };
     let knowledge_matters = omni_mean.map(|m| m >= mixed_mean + KNOWLEDGE_MARGIN);
     // Rung 3: informed play beats rote play by a clear margin, in several styles.
     let (best_informed_mean, best_rote_mean) = (max_of(&informed, &mean), max_of(&rote, &mean));
@@ -278,6 +314,31 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
         })
         .unwrap_or("explorer");
     let skips = super::skips::rows(content, seeds, &rows, best_informed);
+    // A credible challenger (reported): the best opponent's valence where
+    // the player came to the campaign with a thin record, and a sound one.
+    let challenger = {
+        let line = content.politics.vote.record_baseline;
+        let (mut thin, mut sound) = (Vec::new(), Vec::new());
+        for ((s, _, omni), p) in &results {
+            if *omni || (is_probe(s) && *s != "idle") || !p.probe.incumbent {
+                continue;
+            }
+            if p.probe.record_open < line {
+                thin.push(p.probe.rival_quality);
+            } else {
+                sound.push(p.probe.rival_quality);
+            }
+        }
+        let mean = |v: &[f64]| (!v.is_empty()).then(|| v.iter().sum::<f64>() / v.len() as f64);
+        json!({
+            "record_line": line,
+            "thin_record_races": thin.len(),
+            "thin_record_best_rival_valence": mean(&thin),
+            "sound_record_races": sound.len(),
+            "sound_record_best_rival_valence": mean(&sound),
+        })
+    };
+    let record_twins = super::record::report(content, seeds, &["mixed"]);
     let enforced = |g: &str| ENFORCED.contains(&g);
     let rung = |r: u8, g: &str, pass: serde_json::Value, detail: serde_json::Value| json!({ "rung": r, "gate": g, "pass": pass, "enforced": enforced(g), "detail": detail });
     let ladder = vec![
@@ -375,5 +436,8 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
         "best_win_rate_strategy": top_by(&rate),
         "best_mean_share_strategy": top_by(&mean),
         "skips": skips,
+        "challenger": challenger,
+        "omniscient_mixed": omniscient_mixed,
+        "record_twins": record_twins,
     })
 }

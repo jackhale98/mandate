@@ -109,6 +109,14 @@ fn style(name: &str) -> Result<(Driver, Option<Cause>), String> {
             },
             None,
         ),
+        // A stand-in with a play style for scenes (`engaged/absent`: the
+        // engaged stand-in leaving every scene to an empty chair).
+        s if mandate_sim::standin::parse_styled(s).is_some() => (
+            Driver::StandIn {
+                kind: s.to_string(),
+            },
+            None,
+        ),
         s => {
             return Err(format!("unknown style `{s}`: {}", STYLES.join(", ")));
         }
@@ -547,6 +555,9 @@ pub struct Term {
     /// Turns that ended with no story running in the home town and no
     /// story's event in it during the turn.
     pub quiet_turns: Vec<u32>,
+    /// Exchange scenes of the home town that ended in the term: (played,
+    /// left to an empty chair).
+    pub scenes: (u32, u32),
     pub state_hash: String,
 }
 
@@ -687,6 +698,7 @@ fn play(
     let limit = turns.unwrap_or(u32::MAX);
     let mut tries = BTreeMap::new();
     let (mut turn, mut over, mut quiet) = (0u32, None, Vec::new());
+    let mut scenes = (0u32, 0u32);
     while g.e.state().calendar.date < end && turn < limit {
         if let Some(c) = cause {
             advocate(&mut g.e, c, &mut tries);
@@ -725,9 +737,15 @@ fn play(
                         s.ended = Some(turn);
                     }
                 }
-                EventKind::ArcStage { at: a, .. }
-                | EventKind::ArcBeat { at: a, .. }
-                | EventKind::ArcExchangeEnded { at: a, .. }
+                EventKind::ArcExchangeEnded { at: a, outcome, .. } if *a == at => {
+                    touched = true;
+                    if outcome == "absent" {
+                        scenes.1 += 1;
+                    } else {
+                        scenes.0 += 1;
+                    }
+                }
+                EventKind::ArcStage { at: a, .. } | EventKind::ArcBeat { at: a, .. }
                     if *a == at =>
                 {
                     touched = true;
@@ -794,6 +812,7 @@ fn play(
         races,
         stories: stories.into_iter().map(|x| x.1).collect(),
         quiet_turns: quiet,
+        scenes,
         state_hash: g.e.state_hash(),
         end: endr,
     })
@@ -1290,6 +1309,15 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
                 .then(|| r3(median(&decisions_s) / median(&variety))),
         },
         "against_passive": against,
+        // Each world's term in each style, in brief: twin styles (a
+        // stand-in and the same with `/absent`) compared world by world.
+        "terms": terms.iter().map(|t| json!({
+            "seed": t.seed, "size": t.size, "style": t.style,
+            "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin])).collect::<Vec<_>>(),
+            "in_office_at_end": t.end.power.player_post.is_some(),
+            "career_over": t.career_over,
+            "scenes_played": t.scenes.0, "scenes_absent": t.scenes.1,
+        })).collect::<Vec<_>>(),
         "by_style": styles,
         "pairs": pairs,
         "calendar": calendar(&a.styles, &terms, opened.len()),

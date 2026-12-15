@@ -94,7 +94,7 @@
     "support": {
       "base": -0.5, "per_opinion": 2.0, "per_trust": 1.5, "min": 0.05, "max": 0.9,
       "sway": 0.2,                 // a politician who agrees backs the bill
-      "endorse_approval": 0.02,    // a public endorsement, among their neighbours
+      "endorse_approval": 0.03,    // a public endorsement, among their neighbours (0.02 → 0.03, tuning pass 2026-12-15)
       "bill_awareness": 0.05,
       "favour_below": 30.0,        // below this opinion they ask a favour in return
       "refused_opinion": -1.0,

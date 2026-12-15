@@ -197,6 +197,60 @@ pub struct Played {
     /// Bills the player drafted from policy-family proposals (DEC-092), by
     /// family: what the variety check counts.
     pub families: BTreeMap<String, u32>,
+    /// What the race came to beyond the result (the tuning pass's probe,
+    /// 2026-12-15; reported, never enforced).
+    pub probe: Probe,
+}
+
+/// The first race seen from inside: the player's record and laws, and
+/// the field they met.
+#[derive(Clone, Debug, Default)]
+pub struct Probe {
+    /// The player's record when the campaign opened (what nominations
+    /// read) and on election day.
+    pub record_open: f64,
+    pub record: f64,
+    /// Laws the player sponsored that were enacted before election day.
+    pub laws: u32,
+    /// The player defended a seat they held.
+    pub incumbent: bool,
+    /// The strongest opponent's valence when the campaign opened: the
+    /// mean of oratory and integrity (0.5 is an ordinary candidate).
+    pub rival_quality: f64,
+    /// The player's share less the best other candidate's.
+    pub margin: f64,
+}
+
+/// The player's own race, if a campaign is open: (record, incumbent, the
+/// best opponent's valence).
+pub(super) fn race_probe(e: &Engine) -> Option<(f64, bool, f64)> {
+    let st = e.state();
+    let me = st.player.as_ref()?.politician;
+    let race = st
+        .politics
+        .elections
+        .races
+        .iter()
+        .find(|r| r.candidates.iter().any(|c| c.politician == me))?;
+    let rival = race
+        .candidates
+        .iter()
+        .filter(|c| c.politician != me)
+        .filter_map(|c| st.politics.get(c.politician))
+        .map(|p| f64::from(p.oratory + p.integrity) / 2.0)
+        .fold(0.0, f64::max);
+    let record = st.politics.get(me).map(|p| f64::from(p.record))?;
+    Some((record, race.incumbent == Some(me), rival))
+}
+
+/// Laws a politician sponsored that are on the books (or were, and lapsed).
+pub(super) fn laws_enacted(e: &Engine, me: mandate_sim::politics::PoliticianId) -> u32 {
+    e.state()
+        .policy
+        .instances
+        .iter()
+        .filter(|p| p.sponsor == Some(me) && p.enacted_on.is_some())
+        .count() as u32
 }
 
 /// The policy families of the bills a politician sponsored, counted.
@@ -248,17 +302,12 @@ pub fn play_full_with(
     let mut e = new_game_with(content, seed, omniscient)?;
     take_mix();
     let (crisis, industry) = situation(&e);
-    let lost = |crisis: String, industry: String, families| Played {
-        won: false,
-        share: 0.0,
-        crisis,
-        industry,
-        mix: take_mix(),
-        families,
-    };
     let me = e.state().player.as_ref()?.politician;
     let start = e.state().calendar.date;
     let start_turn = e.state().calendar.turn;
+    let mut probe = Probe::default();
+    let mut opened = false;
+    let mut ended = false;
     for _ in 0..80 {
         if e.state()
             .politics
@@ -268,10 +317,37 @@ pub fn play_full_with(
         {
             break;
         }
+        if !opened && let Some((record, incumbent, rival)) = race_probe(&e) {
+            opened = true;
+            probe.record_open = record;
+            probe.incumbent = incumbent;
+            probe.rival_quality = rival;
+        }
         if turn(&mut e, content, strategy, start_turn).is_err() {
             // The career ended (DEC-006): the election is lost.
-            return Some(lost(crisis, industry, drafted_families(&e, me)));
+            ended = true;
+            break;
         }
+    }
+    probe.record = e
+        .state()
+        .politics
+        .get(me)
+        .map(|p| f64::from(p.record))
+        .unwrap_or(0.0);
+    probe.laws = laws_enacted(&e, me);
+    let families = drafted_families(&e, me);
+    let lost = |probe: Probe, families| Played {
+        won: false,
+        share: 0.0,
+        crisis: crisis.clone(),
+        industry: industry.clone(),
+        mix: take_mix(),
+        families,
+        probe,
+    };
+    if ended {
+        return Some(lost(probe, families));
     }
     let st = e.state();
     let date = st.politics.elections.last_election?;
@@ -283,15 +359,22 @@ pub fn play_full_with(
         .find(|r| r.date == date && r.candidates.iter().any(|c| c.politician == me))
     else {
         // Not on the ballot (in prison, or deselected): a loss.
-        return Some(lost(crisis, industry, drafted_families(&e, me)));
+        return Some(lost(probe, families));
     };
     let share = r.candidates.iter().find(|c| c.politician == me)?.share as f64;
+    probe.margin = share
+        - r.candidates
+            .iter()
+            .filter(|c| c.politician != me)
+            .map(|c| c.share as f64)
+            .fold(0.0, f64::max);
     Some(Played {
         won: r.winner == me,
         share,
         crisis,
         industry,
         mix: take_mix(),
-        families: drafted_families(&e, me),
+        families,
+        probe,
     })
 }
