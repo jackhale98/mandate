@@ -6,6 +6,7 @@ import type { CostView } from "../engine/protocol/CostView";
 import type { ImpactLine } from "../engine/protocol/ImpactLine";
 import type { ImpactView } from "../engine/protocol/ImpactView";
 import type { ParamValue } from "../engine/protocol/ParamValue";
+import type { SupportNeedView } from "../engine/protocol/SupportNeedView";
 import type { SupportView } from "../engine/protocol/SupportView";
 import type { TemplateView } from "../engine/protocol/TemplateView";
 import type { TownView } from "../engine/protocol/TownView";
@@ -44,27 +45,48 @@ export function SupportBars({ s }: { s: SupportView }) {
     ] as [string, number | null][]
   ).filter((r): r is [string, number] => r[1] !== null);
   return (
-    <ul className="diverge">
-      {rows.map(([k, v]) => {
-        const pct = Math.round(v * 100);
-        return (
-          <li key={k}>
-            <span>{tr.t(k)}</span>
-            <span className="dv-track" aria-hidden="true">
-              <span
-                className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"}
-                style={
-                  pct >= 0
-                    ? { left: "50%", width: `${pct / 2}%` }
-                    : { right: "50%", width: `${-pct / 2}%` }
-                }
-              />
-            </span>
-            <span className="num">{pct > 0 ? `+${pct}` : pct}</span>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="diverge">
+        {rows.map(([k, v]) => {
+          const pct = Math.round(v * 100);
+          return (
+            <li key={k}>
+              <span>{tr.t(k)}</span>
+              <span className="dv-track" aria-hidden="true">
+                <span
+                  className={pct >= 0 ? "dv-fill dv-pos" : "dv-fill dv-neg"}
+                  style={
+                    pct >= 0
+                      ? { left: "50%", width: `${pct / 2}%` }
+                      : { right: "50%", width: `${-pct / 2}%` }
+                  }
+                />
+              </span>
+              <span className="num">{pct > 0 ? `+${pct}` : pct}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <NeedLine n={s.need} />
+    </>
+  );
+}
+
+/**
+ * The need part of support (M6_ENGINE_CONTRACTS §2.22): how much the place needs what the policy answers, in the
+ * engine's line; its figures only where the player knows the support in detail.
+ */
+export function NeedLine({ n }: { n: SupportNeedView | null | undefined }) {
+  const tr = useGame((st) => st.tr);
+  if (!n) return null;
+  const concern = n.concern_key ? tr.t(n.concern_key) : "";
+  return (
+    <p className={`small need need-${n.band}`} data-testid="support-need" data-band={n.band} data-waste={n.waste ? "true" : "false"}>
+      {tr.t(n.key, { concern })}
+      {n.level !== null && n.factor !== null && (
+        <span className="muted"> {tr.t("ui-need-figure", { level: Math.round(n.level * 100), factor: n.factor.toFixed(2) })}</span>
+      )}
+    </p>
   );
 }
 

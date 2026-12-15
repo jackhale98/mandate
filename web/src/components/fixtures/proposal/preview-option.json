@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.004214805036434255,
-  "est_annual_cost": 1748956.8937693278,
+  "budget_share": 0.00411709436900767,
+  "est_annual_cost": 1708590.5647977046,
   "family": {
     "axes": [
       {
@@ -11,16 +11,16 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0010537012591085638,
+            "budget_share": 0.0010292735922519175,
             "chosen": false,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 437239.22344233195,
+            "est_annual_cost": 427147.64119942614,
             "id": "everyone",
             "impact": {
               "at": {
-                "id": 8,
+                "id": 6,
                 "kind": "municipality",
-                "name": "Mireenwick",
+                "name": "Vellenbridge",
                 "name_key": "jurisdiction-municipality",
                 "tier": "local"
               },
@@ -35,17 +35,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 437239.22344233195,
+                  "funded": 427147.64119942614,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 437239.22344233195,
+                  "needs": 427147.64119942614,
                   "paid_by": null,
-                  "room": 31793883.519423947,
+                  "room": 11003744.164104447,
                   "unfunded": 0.0
                 },
-                "yearly": 437239.22344233195
+                "yearly": 427147.64119942614
               },
               "groups": [
                 {
@@ -91,12 +91,12 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 900.0,
+                  "hi": 910.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": true,
-                  "lo": 460.0,
+                  "lo": 470.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -203,7 +203,7 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 10.0,
+                  "hi": 11.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-approval-up",
@@ -615,7 +615,7 @@
                 },
                 {
                   "args": {
-                    "n": "7"
+                    "n": "8"
                   },
                   "key": "impact-when-full"
                 }
@@ -641,11 +641,12 @@
               }
             ],
             "support": {
-              "band": "popular",
+              "band": "divisive",
               "high": null,
               "level": "unknown",
               "low": null,
               "middle": null,
+              "need": null,
               "overall": null
             },
             "unavailable_args": {},
@@ -653,23 +654,23 @@
           },
           {
             "available": true,
-            "budget_share": 0.004214805036434255,
+            "budget_share": 0.00411709436900767,
             "chosen": true,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1748956.8937693278,
+            "est_annual_cost": 1708590.5647977046,
             "id": "council",
             "impact": {
               "at": {
-                "id": 8,
+                "id": 6,
                 "kind": "municipality",
-                "name": "Mireenwick",
+                "name": "Vellenbridge",
                 "name_key": "jurisdiction-municipality",
                 "tier": "local"
               },
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.42,
+                "budget_pct": 0.41000000000000003,
                 "funded_first_pct": 100,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -677,17 +678,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 1748956.8937693278,
+                  "funded": 1708590.5647977046,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 1748956.8937693278,
+                  "needs": 1708590.5647977046,
                   "paid_by": null,
-                  "room": 31793883.519423947,
+                  "room": 11003744.164104447,
                   "unfunded": 0.0
                 },
-                "yearly": 1748956.8937693278
+                "yearly": 1708590.5647977046
               },
               "groups": [
                 {
@@ -1257,7 +1258,7 @@
                 },
                 {
                   "args": {
-                    "n": "7"
+                    "n": "8"
                   },
                   "key": "impact-when-full"
                 }
@@ -1276,11 +1277,12 @@
               }
             ],
             "support": {
-              "band": "popular",
+              "band": "divisive",
               "high": null,
               "level": "unknown",
               "low": null,
               "middle": null,
+              "need": null,
               "overall": null
             },
             "unavailable_args": {},
@@ -1295,23 +1297,23 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.004214805036434255,
+            "budget_share": 0.00411709436900767,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 1748956.8937693278,
+            "est_annual_cost": 1708590.5647977046,
             "id": "at_once",
             "impact": {
               "at": {
-                "id": 8,
+                "id": 6,
                 "kind": "municipality",
-                "name": "Mireenwick",
+                "name": "Vellenbridge",
                 "name_key": "jurisdiction-municipality",
                 "tier": "local"
               },
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.42,
+                "budget_pct": 0.41000000000000003,
                 "funded_first_pct": 100,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -1319,17 +1321,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 1748956.8937693278,
+                  "funded": 1708590.5647977046,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 1748956.8937693278,
+                  "needs": 1708590.5647977046,
                   "paid_by": null,
-                  "room": 31793883.519423947,
+                  "room": 11003744.164104447,
                   "unfunded": 0.0
                 },
-                "yearly": 1748956.8937693278
+                "yearly": 1708590.5647977046
               },
               "groups": [
                 {
@@ -1899,7 +1901,7 @@
                 },
                 {
                   "args": {
-                    "n": "7"
+                    "n": "8"
                   },
                   "key": "impact-when-full"
                 }
@@ -1918,11 +1920,12 @@
               }
             ],
             "support": {
-              "band": "popular",
+              "band": "divisive",
               "high": null,
               "level": "unknown",
               "low": null,
               "middle": null,
+              "need": null,
               "overall": null
             },
             "unavailable_args": {},
@@ -1930,23 +1933,23 @@
           },
           {
             "available": true,
-            "budget_share": 0.004214805036434255,
+            "budget_share": 0.00411709436900767,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 1748956.8937693278,
+            "est_annual_cost": 1708590.5647977046,
             "id": "phased",
             "impact": {
               "at": {
-                "id": 8,
+                "id": 6,
                 "kind": "municipality",
-                "name": "Mireenwick",
+                "name": "Vellenbridge",
                 "name_key": "jurisdiction-municipality",
                 "tier": "local"
               },
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.42,
+                "budget_pct": 0.41000000000000003,
                 "funded_first_pct": 100,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -1954,25 +1957,19 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 1748956.8937693278,
+                  "funded": 1708590.5647977046,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 1748956.8937693278,
+                  "needs": 1708590.5647977046,
                   "paid_by": null,
-                  "room": 31793883.519423947,
+                  "room": 11003744.164104447,
                   "unfunded": 0.0
                 },
-                "yearly": 1748956.8937693278
+                "yearly": 1708590.5647977046
               },
-              "groups": [
-                {
-                  "gains": false,
-                  "group": "middle",
-                  "key": "impact-loses-middle"
-                }
-              ],
+              "groups": [],
               "horizon_key": "impact-horizon-y1",
               "horizon_months": 12,
               "in_time": false,
@@ -1989,7 +1986,7 @@
                   "in_time": false,
                   "key": "impact-target-wage-uplift",
                   "lead": true,
-                  "lo": 2.2,
+                  "lo": 2.0,
                   "outcome": "target",
                   "tradeoff": false,
                   "unit": "percent"
@@ -2032,12 +2029,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 2.3000000000000003,
+                  "hi": 2.2,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": true,
-                  "lo": 1.4000000000000001,
+                  "lo": 1.2000000000000002,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -2126,16 +2123,16 @@
                   "args": {
                     "group": "middle"
                   },
-                  "direction": "down",
+                  "direction": "flat",
                   "form": "words",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
-                  "key": "impact-approval-down",
+                  "key": "impact-approval-flat",
                   "lead": false,
                   "lo": null,
                   "outcome": "approval_middle",
-                  "tradeoff": true,
+                  "tradeoff": false,
                   "unit": "points"
                 },
                 {
@@ -2524,7 +2521,7 @@
                 },
                 {
                   "args": {
-                    "n": "18"
+                    "n": "20"
                   },
                   "key": "impact-when-full"
                 }
@@ -2535,11 +2532,12 @@
             "name_key": "opt-wage-phased",
             "side_effects": [],
             "support": {
-              "band": "popular",
+              "band": "divisive",
               "high": null,
               "level": "unknown",
               "low": null,
               "middle": null,
+              "need": null,
               "overall": null
             },
             "unavailable_args": {},
@@ -2572,50 +2570,50 @@
     ],
     "proposal": {
       "args": {
-        "business": "Wilma Hale",
-        "union": "Cosmo Stone"
+        "business": "Rolf Norther",
+        "union": "Farah Ferrantewell"
       },
       "at": {
-        "id": 8,
+        "id": 6,
         "kind": "municipality",
-        "name": "Mireenwick",
+        "name": "Vellenbridge",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
       "bills": [
-        569
+        630
       ],
       "bindings": [
         {
           "kind": "person",
           "location": null,
-          "name": "Cosmo Stone",
+          "name": "Farah Ferrantewell",
           "name_key": null,
           "person": {
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1303,
+            "id": 1636,
             "level": "unknown",
-            "name": "Cosmo Stone",
-            "role_key": "occupation-union_steward",
+            "name": "Farah Ferrantewell",
+            "role_key": "occupation-shop_steward",
             "rumoured": false,
-            "tier": "principal"
+            "tier": "named"
           },
           "slot": "union"
         },
         {
           "kind": "person",
           "location": null,
-          "name": "Wilma Hale",
+          "name": "Rolf Norther",
           "name_key": null,
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1302,
-            "level": "heard",
-            "name": "Wilma Hale",
+            "has_news": true,
+            "id": 1312,
+            "level": "unknown",
+            "name": "Rolf Norther",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
@@ -2627,9 +2625,9 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 437239.22344233195,
+      "est_annual_cost": 427147.64119942614,
       "family": "family.living_wage_deal",
-      "id": 0,
+      "id": 1,
       "knowledge": {
         "as_of": null,
         "lead": null,
@@ -2649,9 +2647,9 @@
       "proposers": [
         {
           "at": {
-            "id": 8,
+            "id": 6,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Vellenbridge",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -2663,9 +2661,9 @@
         },
         {
           "at": {
-            "id": 8,
+            "id": 6,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Vellenbridge",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -2686,12 +2684,12 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1303,
+            "id": 1636,
             "level": "unknown",
-            "name": "Cosmo Stone",
-            "role_key": "occupation-union_steward",
+            "name": "Farah Ferrantewell",
+            "role_key": "occupation-shop_steward",
             "rumoured": false,
-            "tier": "principal"
+            "tier": "named"
           }
         },
         {
@@ -2700,10 +2698,10 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1302,
-            "level": "heard",
-            "name": "Wilma Hale",
+            "has_news": true,
+            "id": 1312,
+            "level": "unknown",
+            "name": "Rolf Norther",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
@@ -2727,12 +2725,12 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1303,
+          "id": 1636,
           "level": "unknown",
-          "name": "Cosmo Stone",
-          "role_key": "occupation-union_steward",
+          "name": "Farah Ferrantewell",
+          "role_key": "occupation-shop_steward",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         },
         "preset": [
           {
@@ -2769,10 +2767,10 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1302,
-          "level": "heard",
-          "name": "Wilma Hale",
+          "has_news": true,
+          "id": 1312,
+          "level": "unknown",
+          "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -2805,16 +2803,16 @@
   },
   "impact": {
     "at": {
-      "id": 8,
+      "id": 6,
       "kind": "municipality",
-      "name": "Mireenwick",
+      "name": "Vellenbridge",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
     "claims": [],
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.42,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -2822,17 +2820,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1748956.8937693278,
+        "funded": 1708590.5647977046,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1748956.8937693278,
+        "needs": 1708590.5647977046,
         "paid_by": null,
-        "room": 31793883.519423947,
+        "room": 11003744.164104447,
         "unfunded": 0.0
       },
-      "yearly": 1748956.8937693278
+      "yearly": 1708590.5647977046
     },
     "groups": [
       {
@@ -3402,7 +3400,7 @@
       },
       {
         "args": {
-          "n": "7"
+          "n": "8"
         },
         "key": "impact-when-full"
       }
@@ -3424,11 +3422,12 @@
     }
   ],
   "support": {
-    "band": "popular",
+    "band": "divisive",
     "high": null,
     "level": "unknown",
     "low": null,
     "middle": null,
+    "need": null,
     "overall": null
   },
   "template": "family.living_wage_deal"

@@ -70,7 +70,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 **Policy and politics depth**
 - **Vote on impact, rest (note 10), medium each** (`docs/design/IMPACT_ESTIMATE.md` §10): task 4 knowledge, claims and the ward view: **done 2026-12-09** (`progress/2026-12-09-impact-4-8.md`; not built: the per-area gate of the map layer, claimants' memories); task 5 the full sheet and the bill-impact map layer: **done 2026-12-09** (`progress/2026-12-09-impact-sheet.md`); task 7 members read the estimate (outcomes move): **done 2026-12-08** (`progress/2026-12-08-vote-on-impact.md`); task 8 families, arcs, works and "Why?": **done 2026-12-09** (same entry; works have no decision to estimate yet, so a works is covered by its law's account in "Why?").
 - **Town map layers, rest (note 11), medium:** **done 2026-12-09**. A bill's impact (`progress/2026-12-09-impact-sheet.md`), gated per neighbourhood, and asks and upkeep (`progress/2026-12-09-map-layers.md`; `content/base/town_map_layers.jsonc`, `web/src/components/townmap`).
-- **F7 need-aware reactions** with the policy responsiveness gate, large (`mandate-sim/src/policy`, population, economy).
+- **F7 need-aware reactions** with the policy responsiveness gate, large: **done 2026-12-11** (`progress/2026-12-11-f7-need-aware.md`; the gate report-only, 3 of 7 laws pass).
 - **V1 credit and blame**, large, after F7 *(may slip)*.
 - **V2 endorsements**, large; **A1 no decorative attributes** with its lab gate, medium to large; **L1 the odds calibration gate**, medium (a new `mandate-cli` command).
 
@@ -242,7 +242,7 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **F4:** the first pack of 15–20 families. **Done 2026-11-26** (`progress/2026-11-26-m6-f4-f5-the-first-pack-of-policy-families.md`; 18 families in `content/base/policy_families`).
 - **F5:** lab and coverage. **Done 2026-11-26** (same entry; `crates/mandate-cli/src/policies.rs`, the coverage gate in CI).
 - **F6:** the proposal sheet (web). **Done 2026-11-26** (`progress/2026-11-26-m6-f6-the-proposal-sheet-in.md`; `web/src/components/proposal`, `web/e2e/proposals.spec.ts`).
-- **F7:** need-aware reactions. **Open:** no `addresses` on templates or options, no responsiveness gate (large).
+- **F7:** need-aware reactions. **Done 2026-12-11** (`progress/2026-12-11-f7-need-aware.md`; `mandate-sim/src/policy/need.rs`, `mandate-cli responsiveness`, report-only in CI until the tuning pass). Not built: upkeep and blight of empty public homes in the engine, a subsidy capped by its sector's spare capacity; need-aware credit is V1's.
 - **Works you can see (after F3):** the dress pass, the street, Today items and "See it". **Partly done:** the dress pass (B4, `progress/2026-11-26-street-dressing-with-faults.md`), works and laws in the street (`progress/2026-12-02-laws-in-street.md`, `progress/2026-12-02-works-visible.md`; `web/e2e/law-marks.spec.ts`), law badges on the town map. Today items and "See it" for works, kit sites for a park, a reservoir and berths, lit and moving sites and a flood wall where the flood reaches: **done 2026-12-08** (`progress/2026-12-08-works-you-can-see-rest.md`).
 
 ## Politics depth

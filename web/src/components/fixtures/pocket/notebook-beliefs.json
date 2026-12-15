@@ -377,7 +377,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1296,
+            "person": 1280,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -410,7 +410,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1297,
+            "person": 1281,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -443,7 +443,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1298,
+            "person": 1282,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -473,7 +473,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1300,
+                  "id": 1284,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -502,7 +502,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1280,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -546,7 +546,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1297,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -597,7 +597,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1299,
+            "person": 1283,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -609,7 +609,7 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-housing",
+            "concern2_key": "concern-young-leaving",
             "concern3_key": "concern-development",
             "concern_key": "concern-environment",
             "town": "Mireenwick"
@@ -734,7 +734,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1302,
+                  "id": 1286,
                   "level": "unknown",
                   "name": "Wilma Hale",
                   "role_key": "occupation-business_leader",
@@ -763,7 +763,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1298,
+                      "id": 1282,
                       "level": "heard",
                       "name": "Jonah Ash",
                       "role_key": "occupation-shopkeeper",
@@ -790,7 +790,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1297,
+                      "id": 1281,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -817,7 +817,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1299,
+                  "id": 1283,
                   "level": "known",
                   "name": "Ivo Tamsin",
                   "role_key": "occupation-teacher",
@@ -846,7 +846,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1280,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -873,7 +873,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1300,
+                  "id": 1284,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -910,7 +910,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1280,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -974,7 +974,7 @@
         {
           "args": {
             "not_standing": "true",
-            "rival": "Aurel Barrowwood",
+            "rival": "Fen Dellson",
             "town": "Mireenwick"
           },
           "as_of": null,
@@ -1014,7 +1014,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1280,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -1128,9 +1128,9 @@
         },
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-hardship",
-            "support": "20"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -1181,7 +1181,7 @@
           "args": {
             "band_key": "support-band-popular",
             "policy_key": "policy-parks",
-            "support": "20"
+            "support": "30"
           },
           "as_of": null,
           "history": [
@@ -1230,9 +1230,9 @@
         },
         {
           "args": {
-            "band_key": "support-band-unpopular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-police",
-            "support": "-20"
+            "support": "-10"
           },
           "as_of": null,
           "history": [

@@ -115,7 +115,7 @@ pub(crate) fn parse_content_file(json: &str) -> Result<ContentFile, serde_json::
             items: serde_json::from_str::<ItemsFile<PolicyTemplate>>(json)?.items,
         },
         "opinion" => ContentFile::Opinion {
-            value: serde_json::from_str::<ValueFile<OpinionParams>>(json)?.value,
+            value: Box::new(serde_json::from_str::<ValueFile<OpinionParams>>(json)?.value),
         },
         "actions" => ContentFile::Actions {
             value: Box::new(serde_json::from_str::<ValueFile<ActionParams>>(json)?.value),

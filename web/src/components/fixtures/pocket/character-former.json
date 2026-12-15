@@ -33,6 +33,21 @@
   "favours_with_others": [
     {
       "counterpart": {
+        "id": 96,
+        "ambient_slot": null,
+        "name": "Cosmo Thatch",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
         "id": 98,
         "ambient_slot": null,
         "name": "",

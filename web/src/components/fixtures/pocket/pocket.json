@@ -4,14 +4,14 @@
     {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -60,14 +60,14 @@
       "stage": {
         "args": {
           "above": "Loreshire",
-          "away": "375",
+          "away": "374",
           "chamber_key": "talk-body-council",
           "clock_day": "4",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
           "hall": "Bridgegate",
-          "homes": "270",
+          "homes": "277",
           "hood": "Orchardfield",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
@@ -120,7 +120,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1424,
+          "id": 1420,
           "level": "heard",
           "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
@@ -220,7 +220,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1041,
+        "id": 1033,
         "level": "known",
         "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
@@ -269,7 +269,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1428,
+          "id": 1424,
           "level": "known",
           "name": "Imre Rasku",
           "role_key": "occupation-journalist",
@@ -307,7 +307,7 @@
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3528,
+      "event": 3503,
       "history": "none",
       "how": null,
       "id": 1,
@@ -364,16 +364,19 @@
     },
     {
       "args": {
-        "asker": "Delphine Harrow",
-        "asker_hood": "Churchfield",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Goran Brackenwood",
+        "asker_hood": "Bridgegate",
+        "asker_occupation": "business_leader",
+        "asker_role_key": "occupation-business_leader",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "15",
+        "days": "0",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
+        "newcomer": "Neve Wren",
+        "newcomer_occupation": "plant_manager",
+        "newcomer_role_key": "occupation-plant_manager",
         "office_key": "talk-office-mayor",
         "player": "Selma Rookley",
         "region": "Loreshire",
@@ -384,14 +387,14 @@
       "asker": {
         "person": {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": false,
-          "id": 1426,
+          "id": 1425,
           "level": "detailed",
-          "name": "Delphine Harrow",
-          "role_key": "occupation-organiser",
+          "name": "Goran Brackenwood",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
-          "tier": "named"
+          "tier": "principal"
         },
         "type": "person"
       },
@@ -399,57 +402,49 @@
       "break_lines": [
         {
           "args": {
-            "delta": "−10",
-            "name": "Delphine Harrow"
+            "delta": "−8",
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
-          "tone": "cost"
-        },
-        {
-          "args": {
-            "delta": "−0.6",
-            "hood": "Churchfield"
-          },
-          "key": "effect-approval-hood",
           "tone": "cost"
         }
       ],
       "days_left": 0,
       "decline_lines": [],
-      "detail_key": "ask-town-hall-here-detail",
+      "detail_key": "ask-meet-the-newcomer-detail",
       "due": {
-        "day": 3,
-        "day_number": 737361,
-        "month": 3,
+        "day": 24,
+        "day_number": 737354,
+        "month": 2,
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3527,
+      "event": 3502,
       "history": "none",
       "how": null,
       "id": 0,
       "keep_lines": [
         {
           "args": {
-            "delta": "+8",
-            "name": "Delphine Harrow"
+            "delta": "+6",
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
           "tone": "gain"
         },
         {
           "args": {
-            "delta": "+1",
-            "hood": "Churchfield"
+            "delta": "+5",
+            "name": "Neve Wren"
           },
-          "key": "effect-approval-hood",
+          "key": "effect-opinion",
           "tone": "gain"
         }
       ],
-      "need_key": "ask-town-hall-here-need",
+      "need_key": "ask-meet-the-newcomer-need",
       "needs": [
         {
-          "kind": "town_hall",
+          "kind": "talk",
           "progress": null,
           "state": "current",
           "watch": false
@@ -466,7 +461,7 @@
       "person": null,
       "progress": null,
       "promise": false,
-      "public": true,
+      "public": false,
       "resolved_on": {
         "day": 9,
         "day_number": 737339,
@@ -475,8 +470,8 @@
       },
       "respond_by": null,
       "status": "declined",
-      "template": "ask.town_hall_here",
-      "title_key": "ask-town-hall-here",
+      "template": "ask.meet_the_newcomer",
+      "title_key": "ask-meet-the-newcomer",
       "unanswered": true
     }
   ],
@@ -634,7 +629,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1424,
+          "id": 1420,
           "level": "heard",
           "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
@@ -645,7 +640,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1041,
+          "id": 1033,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -662,14 +657,14 @@
         {
           "args": {
             "above": "Loreshire",
-            "away": "375",
+            "away": "374",
             "chamber_key": "talk-body-council",
             "clock_day": "4",
             "clock_month_key": "month-3",
             "crisis_key": "crisis-disaster_recovery",
             "day": "1",
             "hall": "Bridgegate",
-            "homes": "270",
+            "homes": "277",
             "hood": "Orchardfield",
             "month_key": "month-2",
             "nation_chamber_key": "talk-body-house",
@@ -713,14 +708,14 @@
       "status": "pending",
       "storyline_args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -797,13 +792,13 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.65,
-    "monthly_rent": 1130.0,
+    "gov_approval": 0.5,
+    "monthly_rent": 1030.0,
     "top_concern_keys": [
       "concern-recovery",
-      "concern-development"
+      "concern-jobs"
     ],
-    "unemployment": 0.04
+    "unemployment": 0.07
   },
   "in_campaign": false,
   "late_night_available": true,
@@ -829,7 +824,7 @@
     "neighborhood": 104,
     "neighborhood_name": "Bridgegate"
   },
-  "mandate": 55.134002685546875,
+  "mandate": 60.7568244934082,
   "money": 5000.0,
   "needs_count": 2,
   "needs_you": [
@@ -908,7 +903,7 @@
       "about_you": false,
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -916,7 +911,7 @@
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -944,42 +939,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3523,
+      "event": 3498,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 22,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Halobridge Herald"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "factor": "world",
-        "industry_key": "industry-metals",
-        "jobs": "1577",
-        "month_key": "month-9",
-        "plant_key": "plant-name-family",
-        "product_key": "product-steel",
-        "stem": "Yates",
-        "town": "Halobridge",
-        "works_key": "works-steelworks",
-        "year": "2020"
-      },
-      "date": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "event": 3503,
-      "framing": "straight",
-      "headline_key": "headline-plant-threatened",
-      "id": 10,
+      "id": 16,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -1001,10 +964,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3497,
+      "event": 3480,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 9,
+      "id": 6,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -1038,14 +1001,14 @@
     "title": {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -1069,7 +1032,7 @@
       "key": "arc-flood"
     }
   },
-  "notebook_new": 65,
+  "notebook_new": 66,
   "record": 27.60000228881836,
   "renomination_standing": 25.0,
   "routes": [
@@ -1777,7 +1740,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.33556365966797
+    "viability": 60.3393440246582
   },
   "turn": 3,
   "turn_days": 14,
@@ -1790,7 +1753,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1427,
+        "id": 1423,
         "level": "heard",
         "name": "Felix Hollisley",
         "role_key": "occupation-editor",
@@ -1821,7 +1784,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1422,
+        "id": 1418,
         "level": "known",
         "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
@@ -1852,7 +1815,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1422,
+        "id": 1418,
         "level": "known",
         "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
@@ -1883,7 +1846,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1429,
+        "id": 1425,
         "level": "detailed",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -1914,7 +1877,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1427,
+        "id": 1423,
         "level": "heard",
         "name": "Felix Hollisley",
         "role_key": "occupation-editor",

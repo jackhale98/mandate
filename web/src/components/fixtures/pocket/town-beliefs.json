@@ -4,7 +4,7 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1302,
+      "id": 1286,
       "level": "unknown",
       "name": "Wilma Hale",
       "role_key": "occupation-business_leader",
@@ -44,7 +44,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1302,
+              "id": 1286,
               "level": "unknown",
               "name": "Wilma Hale",
               "role_key": "occupation-business_leader",
@@ -73,7 +73,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1298,
+                  "id": 1282,
                   "level": "heard",
                   "name": "Jonah Ash",
                   "role_key": "occupation-shopkeeper",
@@ -100,7 +100,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1297,
+                  "id": 1281,
                   "level": "heard",
                   "name": "Hana Kaderson",
                   "role_key": "occupation-diner_owner",
@@ -127,7 +127,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1299,
+              "id": 1283,
               "level": "known",
               "name": "Ivo Tamsin",
               "role_key": "occupation-teacher",
@@ -156,7 +156,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1296,
+                  "id": 1280,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -183,7 +183,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1300,
+              "id": 1284,
               "level": "unknown",
               "name": "Bodil Alderwell",
               "role_key": "occupation-organiser",
@@ -220,7 +220,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1296,
+                  "id": 1280,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -241,7 +241,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1302,
+          "id": 1286,
           "level": "unknown",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
@@ -259,14 +259,14 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.housing",
-        "name_key": "concern-housing",
-        "weight": 0.4
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
+        "weight": 0.5
       },
       {
         "id": "concern.development",
         "name_key": "concern-development",
-        "weight": 0.30000000000000004
+        "weight": 0.4
       }
     ],
     "priorities_knowledge": {
@@ -279,10 +279,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 337,
+      "id": 1096,
       "level": "unknown",
-      "name": "Aurel Barrowwood",
-      "role_key": "occupation-park_keeper",
+      "name": "Fen Dellson",
+      "role_key": "occupation-teacher",
       "rumoured": false,
       "tier": "named"
     },
@@ -323,7 +323,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1296,
+                  "id": 1280,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -783,15 +783,15 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 563,
+              "place": 558,
               "type": "place"
             },
             "name": "",
             "name_args": {
-              "stem": "Pioneer",
+              "stem": "Mireenwick",
               "works_key": "works-creamery"
             },
-            "name_key": "place-plant-word",
+            "name_key": "place-plant-place",
             "neighborhood": 99,
             "neighborhood_name": "Quarryrow"
           },

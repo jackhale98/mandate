@@ -310,6 +310,47 @@ pub struct CostDef {
     pub param: Option<String>,
 }
 
+/// A worry a policy answers (M6_ENGINE_CONTRACTS §2.22, DEC-092 need-aware
+/// reactions): a concern id from `concerns.jsonc` and how much of the
+/// policy's purpose it is. A group's reaction to the policy scales with how
+/// bad these worries are where it lives (`opinion.need`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AddressDef {
+    pub concern: ContentKey,
+    /// Its share of the policy's purpose (> 0; weights are normalised).
+    #[serde(default = "one")]
+    pub weight: f64,
+}
+
+fn one() -> f64 {
+    1.0
+}
+
+/// Concern registry indices and normalised weights of `addresses`
+/// (resolved at load; unknown concerns are dropped and reported by
+/// validation). Weights sum to 1 when any are given.
+pub fn address_weights(addresses: &[AddressDef], concerns: &[ConcernDef]) -> Vec<(usize, f64)> {
+    let mut v: Vec<(usize, f64)> = Vec::new();
+    for a in addresses {
+        if let Some(i) = concerns.iter().position(|c| c.id == a.concern)
+            && a.weight > 0.0
+        {
+            match v.iter_mut().find(|(j, _)| *j == i) {
+                Some(x) => x.1 += a.weight,
+                None => v.push((i, a.weight)),
+            }
+        }
+    }
+    let total: f64 = v.iter().map(|(_, w)| w).sum();
+    if total > 0.0 {
+        for x in v.iter_mut() {
+            x.1 /= total;
+        }
+    }
+    v
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct PolicyTemplate {
@@ -330,6 +371,16 @@ pub struct PolicyTemplate {
     #[serde(skip)]
     #[schemars(skip)]
     pub signature_weights: Vec<f64>,
+    /// The worries it answers (§2.22): a group's reaction scales with how
+    /// bad they are where it lives. Every policy outside `administration`
+    /// names at least one (validation).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub addresses: Vec<AddressDef>,
+    /// `addresses` resolved to concern-registry indices with normalised
+    /// weights at load. Not part of the content format.
+    #[serde(skip)]
+    #[schemars(skip)]
+    pub address_weights: Vec<(usize, f64)>,
     /// Fluent keys for at least one secondary effect (REQ-006).
     pub secondary_keys: Vec<String>,
     /// What backs each secondary line (audit fix 8): a mechanism or side

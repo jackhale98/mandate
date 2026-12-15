@@ -297,7 +297,9 @@ fn about_truth(st: &State, content: &ContentBundle, a: &mandate_sim::talk::About
         let t = content.policies.get(template)?;
         let m = mandate_sim::player::home(st)?;
         let hoods: Vec<usize> = st.world.hoods_of(m).collect();
-        let v = mandate_sim::policy::public_support(t, &st.population, &hoods);
+        let at = mandate_sim::world::Jurisdiction::town(m);
+        let need = mandate_sim::policy::need_in(st, content, t, None, at);
+        let v = mandate_sim::policy::public_support(t, &need, &hoods);
         Some((v * 100.0).round() / 100.0)
     };
     match a {

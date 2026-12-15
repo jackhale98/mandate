@@ -205,7 +205,8 @@ pub(super) fn known_proposals(e: &Engine, content: &ContentBundle) -> Vec<(f64, 
         else {
             continue;
         };
-        let v = mandate_sim::policy::public_support(&t, &st.population, &hoods);
+        let need = mandate_sim::policy::need_in(st, content, &t, None, inst.at);
+        let v = mandate_sim::policy::public_support(&t, &need, &hoods);
         let support = |policy: PolicyRef| {
             k.level(&Subject::PolicySupport {
                 town: pl.home(),

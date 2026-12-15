@@ -1138,6 +1138,9 @@ pub(super) struct TownIn<'a> {
     pub price: f64,
     /// Local labour-market tightness (as wages read it).
     pub tight: f64,
+    /// The town's unemployment last month (the spare labour a wage
+    /// subsidy draws on, §2.22).
+    pub unemployment: f64,
     pub local_wage: f64,
     /// The town's own home-demand indices: local consumption, building,
     /// public spending (each 1 at the start).
@@ -1255,10 +1258,14 @@ pub(super) fn step_town(
         let driver = demand * nat[2] * nat[3] * stock.1 * water * nat[4] * labour * sup;
         // A law on its sector, and one on this industry alone (DEC-110 §7).
         let at = |v: &[f64], i: usize| v.get(i).copied().unwrap_or(0.0);
+        // As far as spare labour and the room allow (§2.22).
         let support = 1.0
-            + at(&t.mods.subsidy_elasticity, def.sector_index)
-                * at(&t.mods.subsidy, def.sector_index)
-            + at(&t.mods.industry_elasticity, k) * at(&t.mods.industry_subsidy, k);
+            + t.content.economy.returns.subsidy(
+                at(&t.mods.subsidy_elasticity, def.sector_index)
+                    * at(&t.mods.subsidy, def.sector_index)
+                    + at(&t.mods.industry_elasticity, k) * at(&t.mods.industry_subsidy, k),
+                t.unemployment,
+            );
         let floor = 1.0 - 0.4 * e.low_pay * t.mods.wage_floor;
         // What the closure rule reads: demand as policy leaves it. A
         // disruption (a hazard's shock) stays out, so a flooded works is

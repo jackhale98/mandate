@@ -103,6 +103,21 @@
       "jobs_net": 0.8,                      // sector jobs added per job supported
       "wage_floor_net": 0.65,               // low incomes' rise per unit of wage-floor uplift
     },
+    // Diminishing returns of laws (M6_ENGINE_CONTRACTS §2.22): services
+    // saturate (a line's gains from laws add up to service_cap × (1 −
+    // e^(−sum ÷ service_cap))); wage subsidies need spare labour (× the
+    // town's unemployment ÷ subsidy_full_unemployment, at most 1) and room
+    // (at most subsidy_room of a sector's jobs); homes beyond need lower
+    // rents less (above target vacancy, each further empty home lowers rent
+    // ÷ (1 + oversupply_damping × (vacancy − target) ÷ target) as much as
+    // the first: the fall slows but a glut still lowers rents).
+    // Placeholders until the M6 tuning pass (TUNING_QUEUE).
+    "returns": {
+      "service_cap": 0.15,
+      "subsidy_full_unemployment": 0.06,
+      "subsidy_room": 0.15,
+      "oversupply_damping": 3.0,
+    },
     "taxes": {
       "property": 0.009,
       "sales": 0.06,

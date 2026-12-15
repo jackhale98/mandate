@@ -281,6 +281,9 @@ fn state_shape_matches_format_version() {
     // gossip (FALLIBLE_ANSWERS §5): `MemoryKind::GossipedAboutMe` and
     // `CharactersState::passed` (absent while empty). Migration
     // `gossip_passed` (nothing to carry).
+    // (F7, need-aware reactions, moved the fingerprint without a version:
+    // its fields are content or derived on load; the sample game's
+    // history changed.)
     const EXPECTED: (u16, &str) = (64, "d857c4ae4fbd416a");
     let c = content();
     let mut e = generate(

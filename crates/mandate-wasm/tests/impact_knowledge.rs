@@ -497,14 +497,15 @@ fn an_arc_option_and_a_family_option_carry_an_estimate() {
     );
 }
 
-/// A played world, not an injected beat: seed 31 (small, the whole pack,
+/// A played world, not an injected beat: seed 11 (small, the whole pack,
 /// local knowledge) raises the plant layoffs arc, whose decision on turn 2
 /// offers to back the workers with a bill (`web/e2e/impact-choices.spec.ts`
-/// plays the same).
+/// plays the same). Seed 31 until need-aware reactions (F7, 2026-12-11)
+/// moved the worlds; 11 is the first that does now.
 #[test]
 fn a_played_arc_decision_carries_its_bill_estimate() {
     let c = std::sync::Arc::new(kit::pack());
-    let mut e = world(&c, 31);
+    let mut e = world(&c, 11);
     e.set_knowledge_start(None, true).unwrap();
     kit::end_turn(&mut e);
     let d = e

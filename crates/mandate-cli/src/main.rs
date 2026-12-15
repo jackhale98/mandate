@@ -11,6 +11,7 @@ mod mapimg;
 mod png;
 mod policies;
 mod replay;
+mod responsiveness;
 mod routines;
 mod seeds;
 mod story;
@@ -319,6 +320,37 @@ enum Cmd {
         #[arg(long)]
         check: bool,
         /// Print coverage or the check without failing.
+        #[arg(long)]
+        report_only: bool,
+        #[command(flatten)]
+        lab: LabArgs,
+    },
+    /// The policy responsiveness gate (M6_ENGINE_CONTRACTS §2.22, F7):
+    /// each standard policy enacted in the town of each world that needs it
+    /// most and the one that needs it least; the high-need town's support
+    /// part, approval change and worry relief must beat the low-need
+    /// town's by the margins. Fails naming the policies that do not.
+    Responsiveness {
+        #[arg(long, default_value_t = 8)]
+        seeds: u64,
+        #[arg(long, default_value_t = 1)]
+        first_seed: u64,
+        /// Months the law runs before the towns are compared.
+        #[arg(long, default_value_t = 24)]
+        months: u32,
+        #[arg(long, default_value_t = 0.05)]
+        margin_support: f64,
+        #[arg(long, default_value_t = 0.25)]
+        margin_approval: f64,
+        #[arg(long, default_value_t = 0.25)]
+        margin_relief: f64,
+        /// Only this template (repeatable).
+        #[arg(long)]
+        policy: Vec<String>,
+        /// A table instead of JSON.
+        #[arg(long)]
+        text: bool,
+        /// Print the verdicts without failing.
         #[arg(long)]
         report_only: bool,
         #[command(flatten)]
@@ -1072,6 +1104,48 @@ fn run(cli: Cli) -> Result<(), String> {
                     failures.join(", ")
                 ))
             }
+        }
+        Cmd::Responsiveness {
+            seeds,
+            first_seed,
+            months,
+            margin_support,
+            margin_approval,
+            margin_relief,
+            policy,
+            text,
+            report_only,
+            lab,
+        } => {
+            if !lab.grid.is_empty() {
+                return Err("responsiveness takes --set, not --grid".into());
+            }
+            let content = lab::load(&cli.content, &lab::parse_sets(&lab.set)?)?;
+            lab::runner::set_content_root(&cli.content);
+            let cfg = responsiveness::Config {
+                seeds,
+                first_seed,
+                months,
+                margin_support,
+                margin_approval,
+                margin_relief,
+                only: policy,
+                ..responsiveness::Config::default()
+            };
+            let (v, failing) = responsiveness::run(&content, &cfg)?;
+            if text {
+                let mut s = std::io::stdout().lock();
+                let _ = write!(s, "{}", responsiveness::text(&v));
+            } else {
+                out(v);
+            }
+            if !failing.is_empty() && !report_only {
+                return Err(format!(
+                    "policy responsiveness: {} do not respond to need by the margins",
+                    failing.join(", ")
+                ));
+            }
+            Ok(())
         }
         Cmd::Policies {
             seed,

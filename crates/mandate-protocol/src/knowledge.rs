@@ -375,7 +375,63 @@ pub fn gate_support(level: Level, by_class: [f64; 3], overall: f64) -> SupportVi
         overall: f(overall),
         band: support_band(overall).into(),
         level: level.into(),
+        need: None,
     }
+}
+
+/// A policy's support over some neighbourhoods as known, with its need
+/// part (§2.22): what every support view of a policy shows.
+pub fn support_with_need(
+    level: Level,
+    content: &mandate_content::ContentBundle,
+    t: &mandate_content::PolicyTemplate,
+    need: &mandate_sim::policy::need::Need<'_>,
+    hoods: &[usize],
+) -> SupportView {
+    let mut v = gate_support(
+        level,
+        mandate_sim::policy::support_by_class(t, need, hoods),
+        mandate_sim::policy::public_support(t, need, hoods),
+    );
+    v.need = need_view(level, content, need, hoods);
+    v
+}
+
+/// The need part of a support view, from `known`.
+pub fn need_view(
+    level: Level,
+    content: &mandate_content::ContentBundle,
+    need: &mandate_sim::policy::need::Need<'_>,
+    hoods: &[usize],
+) -> Option<crate::office::SupportNeedView> {
+    if level < Level::Known {
+        return None;
+    }
+    let s = need.summary(hoods)?;
+    let waste = s.band != "pressing" && s.waste >= need.params.waste.shown;
+    let key = format!(
+        "need-{}{}{}",
+        if s.hazard { "hazard-" } else { "" },
+        s.band,
+        if waste && s.band == "low" {
+            "-waste"
+        } else {
+            ""
+        }
+    );
+    let detailed = level >= Level::Detailed;
+    Some(crate::office::SupportNeedView {
+        band: s.band.into(),
+        key,
+        concern_key: s
+            .concern
+            .and_then(|i| content.concerns.get(i))
+            .and_then(|c| c.talk_key.clone()),
+        hazard: s.hazard,
+        waste,
+        level: detailed.then_some(s.level),
+        factor: detailed.then_some(s.factor),
+    })
 }
 
 /// A bill's support in the player's ward: to 0.25 below `known`, 0.1 at
@@ -1151,7 +1207,9 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
             {
                 put!("policy_key", t.name_key.clone());
                 let hoods: Vec<usize> = st.world.hoods_of(*town).collect();
-                let overall = mandate_sim::policy::public_support(t, &st.population, &hoods);
+                let at = mandate_sim::world::Jurisdiction::town(*town);
+                let need = mandate_sim::policy::need_in(st, content, t, None, at);
+                let overall = mandate_sim::policy::public_support(t, &need, &hoods);
                 put!(
                     "band_key",
                     format!("support-band-{}", support_band(overall))

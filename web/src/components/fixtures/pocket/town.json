@@ -33,8 +33,8 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.development",
-        "name_key": "concern-development",
+        "id": "concern.jobs",
+        "name_key": "concern-jobs",
         "weight": 0.5
       },
       {
@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1046,
+      "id": 1038,
       "level": "detailed",
       "name": "Oona Harrow",
-      "role_key": "occupation-teacher",
+      "role_key": "occupation-shop_steward",
       "rumoured": false,
       "tier": "named"
     },
@@ -576,15 +576,15 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 542,
+              "place": 551,
               "type": "place"
             },
             "name": "",
             "name_args": {
-              "stem": "Halobridge",
+              "stem": "Ash",
               "works_key": "works-creamery"
             },
-            "name_key": "place-plant-place",
+            "name_key": "place-plant-family",
             "neighborhood": 102,
             "neighborhood_name": "Abbey Green"
           },
@@ -687,7 +687,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-environment",
+      "top_concern_key": "concern-upkeep",
       "ward_number": 6
     },
     {
@@ -783,14 +783,14 @@
               "title": {
                 "args": {
                   "above": "Loreshire",
-                  "away": "375",
+                  "away": "374",
                   "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
                   "hall": "Bridgegate",
-                  "homes": "270",
+                  "homes": "277",
                   "hood": "Orchardfield",
                   "month_key": "month-2",
                   "nation_chamber_key": "talk-body-house",
@@ -834,7 +834,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-development",
+      "top_concern_key": "concern-jobs",
       "ward_number": 2
     },
     {

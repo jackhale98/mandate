@@ -314,7 +314,7 @@ pub fn preview_by(
                 &content.politics.party_line,
                 c,
                 &state.world,
-                &state.population,
+                &crate::policy::need_in(state, content, t, Some(inst), inst.at()),
                 &state.politics,
                 state.meta.seed,
                 t,

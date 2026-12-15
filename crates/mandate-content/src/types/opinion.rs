@@ -30,6 +30,77 @@ pub struct OpinionParams {
     pub local_concerns: LocalConcernParams,
     /// Trust in the town hall (audit fix 7).
     pub trust: TrustParams,
+    /// Need-aware reactions (M6_ENGINE_CONTRACTS §2.22): how much a
+    /// group's reaction to a policy depends on how bad the worries it
+    /// answers are where the group lives. Neutral when left out.
+    #[serde(default)]
+    pub need: NeedParams,
+}
+
+/// Need-aware reactions (§2.22, DEC-092 addendum). A cohort's reaction to a
+/// policy = alignment × (`base` + `weight` × need) − waste, where need is
+/// its neighbourhood's level (0..1) of the worries the policy `addresses`
+/// (weighted; hazard protection also counts the neighbourhood's risk of
+/// the hazard). Waste ("why spend on this?") = `waste.weight` × the
+/// cohort's aversion to tax (the negative side of `waste.attitude`) × the
+/// policy's yearly cost per resident ÷ `waste.per_head` ÷ (1 + need),
+/// fading to nothing as need reaches `waste.below`. A policy that names no
+/// worries reacts as alignment alone. Placeholders until the M6 tuning
+/// pass (owner, 2026-11-25).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct NeedParams {
+    pub base: f64,
+    pub weight: f64,
+    /// Hazard protection's need: the neighbourhood's risk (its town's hazard
+    /// index × its exposure, 0..1) × this, as a worry level (0..1).
+    pub hazard: f64,
+    pub waste: WasteParams,
+    /// The words "Why?" and previews use: need below `low` is low (few see
+    /// the point), above `high` pressing.
+    pub low: f64,
+    pub high: f64,
+}
+
+impl Default for NeedParams {
+    fn default() -> Self {
+        NeedParams {
+            base: 1.0,
+            weight: 0.0,
+            hazard: 0.0,
+            waste: WasteParams::default(),
+            low: 0.15,
+            high: 0.5,
+        }
+    }
+}
+
+/// The waste term of need-aware reactions ([`NeedParams`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WasteParams {
+    /// The attitude whose negative side is aversion to tax.
+    pub attitude: String,
+    pub weight: f64,
+    /// Yearly cost per resident (price level 1) that counts as one unit.
+    pub per_head: f64,
+    /// The need at which waste is no longer felt.
+    pub below: f64,
+    /// The waste (per unit of aversion) from which views say the
+    /// tax-minded call it a waste.
+    pub shown: f64,
+}
+
+impl Default for WasteParams {
+    fn default() -> Self {
+        WasteParams {
+            attitude: "tax_tolerance".into(),
+            weight: 0.0,
+            per_head: 100.0,
+            below: 0.3,
+            shown: 0.05,
+        }
+    }
 }
 
 /// A cohort's trust in the town hall (0..1; audit fix 7) moves each month

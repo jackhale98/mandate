@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
-import { ImpactLines } from "./BillCard";
+import { ImpactLines, NeedLine } from "./BillCard";
 import { useGame } from "../state/gameStore";
 import { englishTranslator } from "../i18n/englishLocale";
 import type { ImpactLine } from "../engine/protocol/ImpactLine";
 import type { ImpactView } from "../engine/protocol/ImpactView";
+import type { SupportNeedView } from "../engine/protocol/SupportNeedView";
 
 // What a bill does (DEC-111): the engine's estimate, rendered with the real
 // English locale. The engine chooses the lines, the horizon and the rounding;
@@ -335,6 +336,45 @@ describe("ImpactLines", () => {
 
   it("shows nothing for a bill the engine gave no estimate (a law in effect, a tier the table does not cover)", () => {
     const { container } = render(<ImpactLines impact={undefined} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+// F7 (M6_ENGINE_CONTRACTS §2.22): the need part of support is the engine's line
+// and, at `detailed`, its figures; the card renders, it computes nothing.
+describe("NeedLine", () => {
+  beforeEach(() => {
+    useGame.setState({ tr: englishTranslator() });
+  });
+
+  const need = (over: Partial<SupportNeedView>): SupportNeedView => ({
+    band: "pressing",
+    key: "need-pressing",
+    concern_key: "talk-concern-housing",
+    hazard: false,
+    waste: false,
+    level: null,
+    factor: null,
+    ...over,
+  });
+
+  it("names the worry in the engine's words, with no figures below detailed", () => {
+    render(<NeedLine n={need({})} />);
+    const p = screen.getByTestId("support-need");
+    expect(p).toHaveAttribute("data-band", "pressing");
+    expect(p.textContent).toMatch(/^Many here worry about .+; they see the point\.$/);
+    expect(p.textContent).not.toMatch(/⟦|\{\s*\$|need-|talk-/);
+  });
+
+  it("says when those who mind the tax call it a waste, and shows the figures at detailed", () => {
+    render(<NeedLine n={need({ band: "low", key: "need-low-waste", waste: true, level: 0.08, factor: 0.54 })} />);
+    const p = screen.getByTestId("support-need");
+    expect(p).toHaveAttribute("data-waste", "true");
+    expect(p.textContent).toMatch(/call it a waste\. Need 8 of 100: values count ×0\.54\.$/);
+  });
+
+  it("renders nothing when the engine sent no need part", () => {
+    const { container } = render(<NeedLine n={null} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

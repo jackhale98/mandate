@@ -93,7 +93,7 @@ pub fn tax_delta(points: f64, pilot: f64) -> f64 {
 /// against.
 pub fn rent_market(e: &mandate_content::EconomyParams, vacancy: f64, inflation: f64) -> (f64, f64) {
     let infl = inflation / 12.0;
-    let market = (e.target_vacancy - vacancy) * e.housing.rent_response + infl;
+    let market = crate::economy::housing::rent_growth(e.target_vacancy - vacancy, inflation, e);
     (market, infl)
 }
 
@@ -117,6 +117,10 @@ pub struct Books<'a> {
     pub private_starts: Option<f64>,
     /// [`rent_market`], where the town's economy is known.
     pub rent_market: Option<(f64, f64)>,
+    /// Diminishing returns (§2.22), and the town's unemployment (the spare
+    /// labour a wage subsidy draws on).
+    pub returns: &'a mandate_content::ReturnsParams,
+    pub unemployment: f64,
 }
 
 /// One mechanism's month in a law's ledger (audit fix 5): direct counts,
@@ -150,7 +154,12 @@ pub fn book(
             elasticity,
         } => {
             let of = industry.as_deref().unwrap_or(sector);
-            let supported = jobs_supported((b.capacity)(of), *elasticity, level(params, param), k);
+            // As far as spare labour and the sector's room allow (§2.22).
+            let supported = (b.capacity)(of)
+                * b.returns.subsidy(
+                    jobs_supported(1.0, *elasticity, level(params, param), k),
+                    b.unemployment,
+                );
             let s = super::sector_key(sector);
             ledger.insert(format!("jobs_supported_{s}"), supported);
             ledger.insert(format!("jobs_added_{s}"), supported * b.net.jobs_net);
@@ -162,9 +171,12 @@ pub fn book(
         MechanismDef::Service {
             param, per_unit, ..
         } => {
+            // Saturating (§2.22): what it adds on its own.
             ledger.insert(
                 "service_gain_pct".into(),
-                linear(*per_unit, level(params, param), k) * 100.0,
+                b.returns
+                    .service(linear(*per_unit, level(params, param), k))
+                    * 100.0,
             );
         }
         MechanismDef::Zoning { param, per_unit } => {
@@ -278,6 +290,8 @@ pub struct ImpactInputs {
     pub jobs: f64,
     /// The labour force (what jobs added are felt against).
     pub labour_force: f64,
+    /// The unemployment rate (a share).
+    pub unemployment: f64,
     /// Jobs by sector content key; capacity by sector or industry key.
     pub sector_jobs: BTreeMap<String, f64>,
     pub sector_capacity: BTreeMap<String, f64>,
@@ -362,6 +376,7 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
         hood_residents,
         jobs: e.total_jobs(),
         labour_force: e.labour_force,
+        unemployment: e.unemployment,
         sector_jobs: by_sector(&|s| s.jobs),
         sector_capacity: {
             let mut c = by_sector(&|s| s.capacity);
@@ -706,6 +721,8 @@ pub fn project(
             capacity: &capacity,
             private_starts: Some(x.private_starts * (1.0 + extra).pmax(0.0)),
             rent_market: Some(market),
+            returns: &e.returns,
+            unemployment: x.unemployment,
         };
         for (j, mech) in t.mechanisms.iter().enumerate() {
             book(&mut ledger, mech, &law.params, &books);
@@ -1086,7 +1103,13 @@ pub fn estimate(
                 ..line(
                     "service_level",
                     Some("service_gain_pct".into()),
-                    std::array::from_fn(|h| linear(*per_unit, p.param(param), pr.k[h]) * 100.0),
+                    std::array::from_fn(|h| {
+                        content
+                            .economy
+                            .returns
+                            .service(linear(*per_unit, p.param(param), pr.k[h]))
+                            * 100.0
+                    }),
                 )
             }),
             MechanismDef::LocalTaxRate { .. } => direct.push(line(

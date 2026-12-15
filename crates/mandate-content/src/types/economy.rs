@@ -1,6 +1,7 @@
 //! Economy and population seeding: sectors, attitudes, communities, economy, hazard and tax parameters, name pools.
 
 use super::*;
+use mandate_core::math::PortableFloat;
 
 #[derive(
     Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
@@ -278,6 +279,87 @@ pub struct EconomyParams {
     /// for every template).
     #[serde(default)]
     pub attribution: AttributionParams,
+    /// Diminishing returns of laws (M6_ENGINE_CONTRACTS §2.22): where more
+    /// of a programme does less. Neutral when left out.
+    #[serde(default)]
+    pub returns: ReturnsParams,
+}
+
+/// Diminishing returns of laws (§2.22). Placeholders until the M6 tuning
+/// pass (owner, 2026-11-25).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ReturnsParams {
+    /// Services saturate: laws' gains on one budget line add up to
+    /// `service_cap` × (1 − e^(−sum ÷ service_cap)), so each unit adds
+    /// less. 0: linear.
+    pub service_cap: f64,
+    /// Wage subsidies need spare labour: their uplift × min(1, the town's
+    /// unemployment ÷ `subsidy_full_unemployment`). 0: always in full.
+    pub subsidy_full_unemployment: f64,
+    /// And the sector's room: the uplift is at most this share of its
+    /// jobs. 0: no cap.
+    pub subsidy_room: f64,
+    /// Homes beyond need lower rents less: while vacancy is above target,
+    /// each further empty home lowers the market's rent ÷ (1 + this ×
+    /// (vacancy − target) ÷ target) as much as the first (the fall grows
+    /// as ln(1 + z) ÷ z of the linear one, z = this × excess ÷ target:
+    /// slower, never bounded, so a glut still lowers rents). 0: linear.
+    pub oversupply_damping: f64,
+}
+
+impl Default for ReturnsParams {
+    fn default() -> Self {
+        ReturnsParams {
+            service_cap: 0.0,
+            subsidy_full_unemployment: 0.0,
+            subsidy_room: 0.0,
+            oversupply_damping: 0.0,
+        }
+    }
+}
+
+impl ReturnsParams {
+    /// A line's service gain from laws summing to `raw`, saturated.
+    pub fn service(&self, raw: f64) -> f64 {
+        if self.service_cap > 0.0 && raw > 0.0 {
+            self.service_cap * (1.0 - mandate_core::math::exp(-raw / self.service_cap))
+        } else {
+            raw
+        }
+    }
+
+    /// The share of a wage subsidy's uplift spare labour allows at
+    /// `unemployment` (a share).
+    pub fn labour_slack(&self, unemployment: f64) -> f64 {
+        if self.subsidy_full_unemployment > 0.0 {
+            (unemployment.pmax(0.0) / self.subsidy_full_unemployment).pmin(1.0)
+        } else {
+            1.0
+        }
+    }
+
+    /// A subsidy's uplift (a share of a sector's jobs) after spare labour
+    /// and the sector's room.
+    pub fn subsidy(&self, uplift: f64, unemployment: f64) -> f64 {
+        let u = uplift * self.labour_slack(unemployment);
+        if self.subsidy_room > 0.0 && u > self.subsidy_room {
+            self.subsidy_room
+        } else {
+            u
+        }
+    }
+
+    /// The factor on the market's fall in rent at `vacancy` against
+    /// `target` (1 at or below target).
+    pub fn rent_fall(&self, vacancy: f64, target: f64) -> f64 {
+        if self.oversupply_damping > 0.0 && vacancy > target && target > 0.0 {
+            let z = self.oversupply_damping * (vacancy - target) / target;
+            mandate_core::math::ln(1.0 + z) / z
+        } else {
+            1.0
+        }
+    }
 }
 
 /// Borrowing costs (`finance::accrue`): spread = the tier's spread +

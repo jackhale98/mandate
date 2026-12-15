@@ -602,7 +602,7 @@ fn assemble(
         }
         match file {
             ContentFile::Opinion { value } => {
-                once(&mut opinion, value, "opinion", &src.path, &mut issues)
+                once(&mut opinion, *value, "opinion", &src.path, &mut issues)
             }
             ContentFile::Actions { value } => {
                 once(&mut actions, *value, "actions", &src.path, &mut issues)
@@ -1103,6 +1103,10 @@ fn assemble(
         for m in p.mechanisms.iter_mut() {
             m.fill_sector(&sector_of);
         }
+    }
+    // The worries each policy answers, as concern-registry indices (§2.22).
+    for p in policies.values_mut() {
+        p.address_weights = crate::address_weights(&p.addresses, &concerns);
     }
     // Likewise concern weights.
     for c in concerns.iter_mut() {

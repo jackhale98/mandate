@@ -18,7 +18,7 @@
       "kind": "talk",
       "label": {
         "args": {
-          "ally": "Nils Teagueer",
+          "ally": "Maud Ueda",
           "ally_cast": "yes",
           "ally_role_key": "role-councillor",
           "broker": "Goran Brackenwood",
@@ -49,9 +49,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1044,
+          "id": 95,
           "level": "known",
-          "name": "Nils Teagueer",
+          "name": "Maud Ueda",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
@@ -59,12 +59,16 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 100,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         },
         "power": null
       },
@@ -72,20 +76,24 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 101,
+        "neighborhood": 100,
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 100,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "stage": "dealing",
-      "topic": "choice.arc.5.dealing.ask",
+      "topic": "choice.arc.6.dealing.ask",
       "verb": null
     }
   ],
@@ -104,7 +112,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1429,
+        "id": 1425,
         "level": "heard",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -116,14 +124,14 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Nils Teagueer",
+      "name": "Maud Ueda",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1044,
+        "id": 95,
         "level": "known",
-        "name": "Nils Teagueer",
+        "name": "Maud Ueda",
         "role_key": "role-councillor",
         "rumoured": false,
         "tier": "principal"
@@ -138,7 +146,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1428,
+        "id": 1424,
         "level": "unknown",
         "name": "Imre Rasku",
         "role_key": "occupation-journalist",
@@ -153,7 +161,7 @@
   "ended": null,
   "headline": null,
   "history": [],
-  "id": 5,
+  "id": 6,
   "lead": null,
   "level": "known",
   "next": {
@@ -168,7 +176,7 @@
     "target": null,
     "text": {
       "args": {
-        "ally": "Nils Teagueer",
+        "ally": "Maud Ueda",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -201,7 +209,7 @@
     }
   },
   "stage": {
-    "event": 3815,
+    "event": 3803,
     "id": "dealing",
     "since": {
       "day": 1,
@@ -211,7 +219,7 @@
     },
     "text": {
       "args": {
-        "ally": "Nils Teagueer",
+        "ally": "Maud Ueda",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -239,7 +247,7 @@
   },
   "title": {
     "args": {
-      "ally": "Nils Teagueer",
+      "ally": "Maud Ueda",
       "ally_cast": "yes",
       "ally_role_key": "role-councillor",
       "broker": "Goran Brackenwood",

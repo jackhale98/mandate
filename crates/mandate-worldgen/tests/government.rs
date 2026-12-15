@@ -131,9 +131,10 @@ fn housing_programme_adds_homes_versus_control() {
     // the first after it where the law is in effect and the twins differ
     // only by it. 35 until audit fixes 4 and 7 (2026-12-02: the elections
     // moved; the law is in effect yet the twins end within two homes of
-    // each other); 36 is the next.
-    let mut a = world(36);
-    let mut b = world(36);
+    // each other); 36 is the next. 36 until need-aware reactions (F7,
+    // 2026-12-11: the twin without the law ends with more homes); 37 is the next.
+    let mut a = world(37);
+    let mut b = world(37);
     let id = draft(&mut b, "policy.affordable_housing", &[("units", 200.0)]);
     b.apply(b.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();

@@ -250,7 +250,7 @@ fn the_recap_names_others_lobbying_and_the_town_s_stories() {
     let (mut lobby, mut mine, mut counted) = (0, 0, 0);
     for seed in [31, 1, 5] {
         let mut e = engine(&c, seed);
-        let bill = table(&mut e);
+        table(&mut e);
         let me = e.state().player.as_ref().unwrap().politician;
         let my_char = e.state().politics.get(me).unwrap().character;
         for _ in 0..16 {
@@ -303,10 +303,18 @@ fn the_recap_names_others_lobbying_and_the_town_s_stories() {
                 assert!(l.text.args.contains_key("policy_key"), "{l:?}");
                 if key.contains("-mine-") {
                     mine += 1;
+                    // A bill the player sponsored: the one tabled here, or
+                    // one the player's office put forward (F7, 2026-12-15:
+                    // a world moved, and a property tax bill of the player's
+                    // came up beside the parks bill).
+                    let sponsored = |p: Option<u32>| {
+                        p.and_then(|p| e.state().policy.instances.get(p as usize))
+                            .is_some_and(|i| i.sponsor == Some(me))
+                    };
                     assert!(
                         deeds
                             .iter()
-                            .any(|d| d.by.0 == character && d.policy == Some(bill)),
+                            .any(|d| d.by.0 == character && sponsored(d.policy)),
                         "{l:?}"
                     );
                 }

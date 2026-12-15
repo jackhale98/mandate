@@ -109,6 +109,7 @@ pub fn compose<'a>(
     let mut side_effects = b.side_effects.clone();
     let mut signature = b.signature.clone();
     let mut secondary_keys = b.secondary_keys.clone();
+    let mut addresses = b.addresses.clone();
     for (_, o) in &picked {
         params.extend(o.params.iter().cloned());
         for (k, v) in &o.fixed {
@@ -136,6 +137,7 @@ pub fn compose<'a>(
             *e = (*e + v).clamp(-1.0, 1.0);
         }
         secondary_keys.extend(o.secondary_keys.iter().cloned());
+        addresses.extend(o.addresses.iter().cloned());
     }
     cost.per_capita *= cost_factor;
     cost.per_capita_per_unit *= cost_factor;
@@ -162,6 +164,8 @@ pub fn compose<'a>(
         implementation_months: months.max(1) as u16,
         signature,
         signature_weights,
+        address_weights: mandate_content::address_weights(&addresses, &content.concerns),
+        addresses,
         secondary_keys,
         // A family's lines are validated with the family (policy_family).
         secondary_backing: Default::default(),

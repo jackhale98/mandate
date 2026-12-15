@@ -682,10 +682,12 @@ fn package(
         cost,
         budget_share: if budget > 0.0 { cost / budget } else { 0.0 },
         months: t.implementation_months as u32,
-        support: gate_support(
+        support: crate::knowledge::support_with_need(
             support_level,
-            mandate_sim::policy::support_by_class(&t, &st.population, hoods),
-            mandate_sim::policy::public_support(&t, &st.population, hoods),
+            content,
+            &t,
+            &mandate_sim::policy::need_in(st, content, &t, Some(bill), bill.at()),
+            hoods,
         ),
         side_effects: side_effects_view(&t, bill),
         impact: impact_of(engine, bill),
@@ -1026,10 +1028,12 @@ pub fn family_preview(
             .or_else(|| {
                 let (_, b) = probe(st, content, inst, &BTreeMap::new(), &BTreeMap::new()).ok()?;
                 let t = mandate_sim::policy::resolve(content, &st.policy, &b)?;
-                Some(gate_support(
+                Some(crate::knowledge::support_with_need(
                     support_level,
-                    mandate_sim::policy::support_by_class(&t, &st.population, &hoods),
-                    mandate_sim::policy::public_support(&t, &st.population, &hoods),
+                    content,
+                    &t,
+                    &mandate_sim::policy::need_in(st, content, &t, Some(&b), b.at()),
+                    &hoods,
                 ))
             })
             .unwrap_or_else(|| gate_support(Level::Unknown, [0.0; 3], 0.0)),

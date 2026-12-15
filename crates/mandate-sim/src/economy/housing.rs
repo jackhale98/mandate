@@ -337,9 +337,16 @@ impl Rules {
 }
 
 /// The month's rise in rent the market asks at a vacancy gap (target less
-/// vacancy) and inflation.
-fn rent_growth(gap: f64, inflation: f64, e: &EconomyParams) -> f64 {
-    gap * e.housing.rent_response + inflation / 12.0
+/// vacancy) and inflation. Above target, homes beyond need lower rents
+/// less (`economy.returns.oversupply_damping`, §2.22).
+pub fn rent_growth(gap: f64, inflation: f64, e: &EconomyParams) -> f64 {
+    let fall = if gap < 0.0 {
+        e.returns
+            .rent_fall(e.target_vacancy - gap, e.target_vacancy)
+    } else {
+        1.0
+    };
+    gap * e.housing.rent_response * fall + inflation / 12.0
 }
 
 /// A cap of `cap` a year holds a month's rise of `growth`.
@@ -616,6 +623,27 @@ mod tests {
             a.last_starts
         );
         assert!(b.stock < a.stock);
+    }
+
+    /// F7 (§2.22): above target vacancy each further empty home lowers rent
+    /// less than the one before, but a glut still lowers it against
+    /// inflation; at or below target the market is as before.
+    #[test]
+    fn homes_beyond_need_lower_rents_less_but_still_lower_them() {
+        let e = params();
+        assert!(e.returns.oversupply_damping > 0.0);
+        let t = e.target_vacancy;
+        let infl = e.inflation_target;
+        let g = |v: f64| rent_growth(t - v, infl, &e);
+        let mut linear = e.clone();
+        linear.returns.oversupply_damping = 0.0;
+        assert_eq!(g(t * 0.5), rent_growth(t * 0.5, infl, &linear));
+        let step = 0.02;
+        let first = g(t) - g(t + step);
+        let later = g(t + 0.2) - g(t + 0.2 + step);
+        assert!(first > later && later > 0.0, "{first} {later}");
+        assert!(g(0.3) < 0.0, "a glut still lowers rents: {}", g(0.3));
+        assert!(g(0.3) > rent_growth(t - 0.3, infl, &linear));
     }
 
     /// A rent cap holds rent growth to the cap while demand presses (the

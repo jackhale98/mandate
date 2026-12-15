@@ -39,6 +39,7 @@ fn content_with_land_rights() -> Arc<ContentBundle> {
               "mechanisms": [ { "type": "service", "category": "environment", "param": "level", "per_unit": 0.01 } ],
               "implementation_months": 6,
               "signature": { "land_rights": 0.8, "localism": 0.2 },
+              "addresses": [ { "concern": "concern.environment" } ],
               "secondary_keys": ["secondary-parks-upkeep"],
               "secondary_backing": { "secondary-parks-upkeep": "cost" },
               "side_effects": [ { "type": "disruption", "per_unit": 0.01, "param": "level" } ],
@@ -120,7 +121,9 @@ fn an_expansion_attitude_generates_simulates_and_stays_deterministic() {
     let rural = hoods_of(&[NeighborhoodKind::Rural]);
     let urban = hoods_of(&[NeighborhoodKind::Core, NeighborhoodKind::Inner]);
     assert!(!rural.is_empty() && !urban.is_empty());
-    let support = |h: &[usize]| mandate_sim::policy::public_support(t, &s.population, h);
+    // Value alignment alone (the need term is §2.22's, tested there).
+    let blind = mandate_sim::policy::need::Need::blind(&c.opinion.need, &s.population);
+    let support = |h: &[usize]| mandate_sim::policy::public_support(t, &blind, h);
     let (r, u) = (support(&rural), support(&urban));
     assert!(r > 0.2, "rural support {r}");
     assert!(u < 0.0, "urban support {u}");

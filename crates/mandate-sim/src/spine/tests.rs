@@ -507,7 +507,12 @@ fn events_leave_by_age_and_salience() {
     let after = |days: u32| {
         let mut l = log.clone();
         prune::prune(&mut l, day(days), &none);
-        all.map(|id| kept(&l, id))
+        let left = all.map(|id| kept(&l, id));
+        // `young` is the age rule alone, read on the unpruned log: what a
+        // reader that forgets with the log asks (F7: the spine proof).
+        let young = all.map(|id| log.get(id).is_some_and(|e| prune::young(e, day(days))));
+        assert_eq!(left, young, "young agrees with the prune at {days} days");
+        left
     };
     assert_eq!(after(prune::TRACE_DAYS), [true; 5]);
     assert_eq!(

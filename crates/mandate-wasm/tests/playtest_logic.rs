@@ -250,7 +250,7 @@ fn whip_parts(e: &Engine, bill: u32) -> Vec<(PoliticianId, LeanParts)> {
         &c.politics.party_line,
         c.constitutions.get(&st.meta.constitution).unwrap(),
         &st.world,
-        &st.population,
+        &mandate_sim::policy::need_in(st, &c, t.template(), Some(inst), inst.at()),
         &st.politics,
         st.meta.seed,
         t.template(),

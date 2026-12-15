@@ -21,7 +21,9 @@ use std::sync::Arc;
 /// work and the exchange scenes merged: the burn-in's history changed.
 /// Re-pinned (fe9d87bb -> a572d890) when towns took power shapes whose vote
 /// term differs (FA1–FA3 with PS1–PS3): the burn-in's history changed.
-const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "a572d890");
+/// Re-pinned (a572d890 -> c568f14b) when reactions to laws began to weigh
+/// need and returns to diminish (F7): the burn-in's history changed.
+const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "fb9d4123");
 
 fn fnv1a(s: &str) -> String {
     let mut h: u32 = 0x811c_9dc5;

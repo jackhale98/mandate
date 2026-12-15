@@ -38,7 +38,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1424,
+        "id": 1420,
         "level": "heard",
         "name": "Sana Vargawell",
         "role_key": "occupation-shopkeeper",
@@ -71,7 +71,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1041,
+        "id": 1033,
         "level": "known",
         "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
@@ -100,7 +100,7 @@
     "text": {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "139",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
@@ -108,7 +108,7 @@
         "crisis_told": "crisis.disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -124,7 +124,7 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "repaired": "90",
+        "repaired": "92",
         "town": "Halobridge",
         "weeks": "20",
         "year": "2020"
@@ -135,7 +135,7 @@
   "headline": {
     "args": {
       "above": "Loreshire",
-      "away": "233",
+      "away": "232",
       "chamber_key": "talk-body-council",
       "clock_day": "4",
       "clock_month_key": "month-3",
@@ -143,7 +143,7 @@
       "day": "1",
       "hall": "Bridgegate",
       "headline_key": "headline-arc-flood-weeks",
-      "homes": "270",
+      "homes": "277",
       "hood": "Orchardfield",
       "month_key": "month-2",
       "nation_chamber_key": "talk-body-house",
@@ -160,7 +160,7 @@
       "region": "Loreshire",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "repaired": "49",
+      "repaired": "50",
       "town": "Halobridge",
       "weeks": "10",
       "year": "2020"
@@ -171,14 +171,14 @@
       "month": 4,
       "year": 2020
     },
-    "id": 3599,
+    "id": 3564,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "139",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
@@ -186,7 +186,7 @@
         "crisis_told": "crisis.disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -202,7 +202,7 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "repaired": "90",
+        "repaired": "92",
         "town": "Halobridge",
         "weeks": "20",
         "year": "2020"
@@ -213,20 +213,20 @@
         "month": 6,
         "year": 2020
       },
-      "id": 3643,
+      "id": 3607,
       "text_key": "arc-flood-hollowed"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "233",
+        "away": "232",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -242,7 +242,7 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "repaired": "49",
+        "repaired": "50",
         "town": "Halobridge",
         "weeks": "11",
         "year": "2020"
@@ -253,13 +253,13 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3600,
+      "id": 3565,
       "text_key": "arc-flood-meeting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "233",
+        "away": "232",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -267,7 +267,7 @@
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-weeks",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -284,7 +284,7 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "repaired": "49",
+        "repaired": "50",
         "town": "Halobridge",
         "weeks": "10",
         "year": "2020"
@@ -295,20 +295,20 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3599,
+      "id": 3564,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "233",
+        "away": "232",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -325,7 +325,7 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "repaired": "49",
+        "repaired": "50",
         "town": "Halobridge",
         "weeks": "9",
         "year": "2020"
@@ -336,20 +336,20 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3596,
+      "id": 3561,
       "text_key": "skip-item-arc-flood-petition"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "297",
+        "away": "295",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -376,20 +376,20 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3569,
+      "id": 3538,
       "text_key": "arc-flood-counting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -417,20 +417,20 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3560,
+      "id": 3531,
       "text_key": "event-arc-ask"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -458,13 +458,13 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3531,
+      "id": 3506,
       "text_key": "event-arc-decision"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -472,7 +472,7 @@
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -500,20 +500,20 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3523,
+      "id": 3498,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "375",
+        "away": "374",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "270",
+        "homes": "277",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -540,7 +540,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3522,
+      "id": 3497,
       "text_key": "arc-flood-struck"
     }
   ],

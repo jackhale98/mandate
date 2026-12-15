@@ -189,6 +189,25 @@
       ],
       "type": "object"
     },
+    "AddressDef": {
+      "additionalProperties": false,
+      "description": "A worry a policy answers (M6_ENGINE_CONTRACTS §2.22, DEC-092 need-aware\nreactions): a concern id from `concerns.jsonc` and how much of the\npolicy's purpose it is. A group's reaction to the policy scales with how\nbad these worries are where it lives (`opinion.need`).",
+      "properties": {
+        "concern": {
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "description": "Its share of the policy's purpose (> 0; weights are normalised).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "concern"
+      ],
+      "type": "object"
+    },
     "AiAction": {
       "oneOf": [
         {
@@ -10158,6 +10177,16 @@
           "minItems": 2,
           "type": "array"
         },
+        "returns": {
+          "$ref": "#/$defs/ReturnsParams",
+          "default": {
+            "oversupply_damping": 0.0,
+            "service_cap": 0.0,
+            "subsidy_full_unemployment": 0.0,
+            "subsidy_room": 0.0
+          },
+          "description": "Diminishing returns of laws (M6_ENGINE_CONTRACTS §2.22): where more\nof a programme does less. Neutral when left out."
+        },
         "target_vacancy": {
           "format": "double",
           "type": "number"
@@ -12079,6 +12108,13 @@
       "additionalProperties": false,
       "description": "What every version of a family has, as in a policy template.",
       "properties": {
+        "addresses": {
+          "description": "The worries every version answers (§2.22); options add their own.",
+          "items": {
+            "$ref": "#/$defs/AddressDef"
+          },
+          "type": "array"
+        },
         "cost": {
           "$ref": "#/$defs/CostDef"
         },
@@ -12186,6 +12222,13 @@
       "additionalProperties": false,
       "description": "One option of an axis (§2.5).",
       "properties": {
+        "addresses": {
+          "description": "Worries this option answers, beside the base's (§2.22).",
+          "items": {
+            "$ref": "#/$defs/AddressDef"
+          },
+          "type": "array"
+        },
         "area": {
           "anyOf": [
             {
@@ -18776,6 +18819,46 @@
         }
       ]
     },
+    "NeedParams": {
+      "additionalProperties": false,
+      "description": "Need-aware reactions (§2.22, DEC-092 addendum). A cohort's reaction to a\npolicy = alignment × (`base` + `weight` × need) − waste, where need is\nits neighbourhood's level (0..1) of the worries the policy `addresses`\n(weighted; hazard protection also counts the neighbourhood's risk of\nthe hazard). Waste (\"why spend on this?\") = `waste.weight` × the\ncohort's aversion to tax (the negative side of `waste.attitude`) × the\npolicy's yearly cost per resident ÷ `waste.per_head` ÷ (1 + need),\nfading to nothing as need reaches `waste.below`. A policy that names no\nworries reacts as alignment alone. Placeholders until the M6 tuning\npass (owner, 2026-11-25).",
+      "properties": {
+        "base": {
+          "format": "double",
+          "type": "number"
+        },
+        "hazard": {
+          "description": "Hazard protection's need: the neighbourhood's risk (its town's hazard\nindex × its exposure, 0..1) × this, as a worry level (0..1).",
+          "format": "double",
+          "type": "number"
+        },
+        "high": {
+          "format": "double",
+          "type": "number"
+        },
+        "low": {
+          "description": "The words \"Why?\" and previews use: need below `low` is low (few see\nthe point), above `high` pressing.",
+          "format": "double",
+          "type": "number"
+        },
+        "waste": {
+          "$ref": "#/$defs/WasteParams"
+        },
+        "weight": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "base",
+        "weight",
+        "hazard",
+        "waste",
+        "low",
+        "high"
+      ],
+      "type": "object"
+    },
     "NeedVote": {
       "description": "How the player must vote.",
       "oneOf": [
@@ -19298,6 +19381,24 @@
         "local_concerns": {
           "$ref": "#/$defs/LocalConcernParams",
           "description": "How a neighbourhood's own conditions turn its town's indicators into\nits own concern levels."
+        },
+        "need": {
+          "$ref": "#/$defs/NeedParams",
+          "default": {
+            "base": 1.0,
+            "hazard": 0.0,
+            "high": 0.5,
+            "low": 0.15,
+            "waste": {
+              "attitude": "tax_tolerance",
+              "below": 0.3,
+              "per_head": 100.0,
+              "shown": 0.05,
+              "weight": 0.0
+            },
+            "weight": 0.0
+          },
+          "description": "Need-aware reactions (M6_ENGINE_CONTRACTS §2.22): how much a\ngroup's reaction to a policy depends on how bad the worries it\nanswers are where the group lives. Neutral when left out."
         },
         "player_approval_rate": {
           "description": "Monthly pull of approval of the player toward reactions to their bills.",
@@ -20614,6 +20715,13 @@
     "PolicyTemplate": {
       "additionalProperties": false,
       "properties": {
+        "addresses": {
+          "description": "The worries it answers (§2.22): a group's reaction scales with how\nbad they are where it lives. Every policy outside `administration`\nnames at least one (validation).",
+          "items": {
+            "$ref": "#/$defs/AddressDef"
+          },
+          "type": "array"
+        },
         "category": {
           "$ref": "#/$defs/BudgetCategory"
         },
@@ -21755,6 +21863,39 @@
         "counter_hostility",
         "statement_heat",
         "ad_heat"
+      ],
+      "type": "object"
+    },
+    "ReturnsParams": {
+      "additionalProperties": false,
+      "description": "Diminishing returns of laws (§2.22). Placeholders until the M6 tuning\npass (owner, 2026-11-25).",
+      "properties": {
+        "oversupply_damping": {
+          "description": "Homes beyond need lower rents less: while vacancy is above target,\nthe market's fall in rent ÷ (1 + this × (vacancy − target) ÷\ntarget). 0: linear.",
+          "format": "double",
+          "type": "number"
+        },
+        "service_cap": {
+          "description": "Services saturate: laws' gains on one budget line add up to\n`service_cap` × (1 − e^(−sum ÷ service_cap)), so each unit adds\nless. 0: linear.",
+          "format": "double",
+          "type": "number"
+        },
+        "subsidy_full_unemployment": {
+          "description": "Wage subsidies need spare labour: their uplift × min(1, the town's\nunemployment ÷ `subsidy_full_unemployment`). 0: always in full.",
+          "format": "double",
+          "type": "number"
+        },
+        "subsidy_room": {
+          "description": "And the sector's room: the uplift is at most this share of its\njobs. 0: no cap.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "service_cap",
+        "subsidy_full_unemployment",
+        "subsidy_room",
+        "oversupply_damping"
       ],
       "type": "object"
     },
@@ -27097,6 +27238,43 @@
         "id",
         "upper",
         "trim"
+      ],
+      "type": "object"
+    },
+    "WasteParams": {
+      "additionalProperties": false,
+      "description": "The waste term of need-aware reactions ([`NeedParams`]).",
+      "properties": {
+        "attitude": {
+          "description": "The attitude whose negative side is aversion to tax.",
+          "type": "string"
+        },
+        "below": {
+          "description": "The need at which waste is no longer felt.",
+          "format": "double",
+          "type": "number"
+        },
+        "per_head": {
+          "description": "Yearly cost per resident (price level 1) that counts as one unit.",
+          "format": "double",
+          "type": "number"
+        },
+        "shown": {
+          "description": "The waste (per unit of aversion) from which views say the\ntax-minded call it a waste.",
+          "format": "double",
+          "type": "number"
+        },
+        "weight": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "attitude",
+        "weight",
+        "per_head",
+        "below",
+        "shown"
       ],
       "type": "object"
     },

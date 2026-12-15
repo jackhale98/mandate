@@ -417,6 +417,9 @@ pub struct FamilyBaseDef {
     pub mechanisms: Vec<MechanismDef>,
     pub implementation_months: u16,
     pub signature: BTreeMap<String, f64>,
+    /// The worries every version answers (§2.22); options add their own.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub addresses: Vec<crate::AddressDef>,
     pub secondary_keys: Vec<String>,
     #[serde(default)]
     pub side_effects: Vec<SideEffectDef>,
@@ -484,6 +487,9 @@ pub struct FamilyOptionDef {
     /// Added to the base signature per attitude (clamped to −1..1).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub signature: BTreeMap<String, f64>,
+    /// Worries this option answers, beside the base's (§2.22).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub addresses: Vec<crate::AddressDef>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub secondary_keys: Vec<String>,
     /// Options it cannot be combined with (`"axis.option"`).
@@ -961,6 +967,26 @@ fn family(
 ) {
     let owner = f.id.as_str();
     let err = |issues: &mut Vec<Issue>, m: String| issues.push(Issue::error(owner, &m));
+    // The worries it answers (§2.22): known concerns, and outside
+    // administration every version names one (the base does, or every
+    // option of some axis does).
+    crate::validate::policy::addresses(b, owner, &f.base.addresses, issues);
+    for a in &f.axes {
+        for o in &a.options {
+            crate::validate::policy::addresses(b, owner, &o.addresses, issues);
+        }
+    }
+    let every_version = !f.base.addresses.is_empty()
+        || f.axes
+            .iter()
+            .any(|a| !a.options.is_empty() && a.options.iter().all(|o| !o.addresses.is_empty()));
+    if !every_version && f.category != crate::types::BudgetCategory::Administration {
+        err(
+            issues,
+            "a family outside administration names the worries every version answers (`addresses`)"
+                .into(),
+        );
+    }
     // 1. Ids.
     let name = f.id.strip_prefix("family.");
     if !name.is_some_and(|n| !n.is_empty() && crate::validate::valid_key(&f.id)) {
