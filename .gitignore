@@ -15,3 +15,6 @@ node_modules/
 
 # Per-agent build directories (CARGO_TARGET_DIR=target-<name>)
 target-*/
+
+# Screenshots the e2e specs save beside the worktree (law-marks, visible-disasters, works-news).
+/shots/
