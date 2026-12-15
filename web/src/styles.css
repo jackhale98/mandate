@@ -866,3 +866,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 [data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open) .rw-l2 { -webkit-line-clamp: 1; line-clamp: 1; }
 [data-testid="pocket-needs-list"] .rw-l1 { align-items: flex-start; }
 [data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open):has(.rw-l3) .rw-title { -webkit-line-clamp: 1; line-clamp: 1; }
+
+/* A sheet opened from a place's window takes its place on a phone, not a layer over it (playtest 2026-12-15). */
+.under-sheet { display: contents; }
+@media (max-width: 899px) { .under-sheet[data-under="true"] { display: none; } }
