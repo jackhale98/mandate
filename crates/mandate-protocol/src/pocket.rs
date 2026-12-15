@@ -631,6 +631,82 @@ pub struct NeedView {
     pub arc: Option<u32>,
 }
 
+/// A vote of a body the player sits in, held before the next turn, on a
+/// bill they have declared no vote on: they will be absent (owner,
+/// 2026-12-15: "If you don't vote you should just be absent"). End turn
+/// says so, and "Vote now" goes to where they vote.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct AbsentVoteView {
+    pub policy: u32,
+    /// The bill's name (`BillView.name_key`, `name_args`).
+    pub title_key: String,
+    pub args: BTreeMap<String, String>,
+    /// The stage, `stage-vote-<body>` (the constitution's body id).
+    pub stage_key: String,
+}
+
+/// The votes held before the next turn that the player sits in and has
+/// declared no vote on ([`AbsentVoteView`]), soonest first: the same
+/// bills, by the same rule, as the vote counts absent
+/// (`policy::ballot_of`).
+pub fn absent_votes(engine: &Engine) -> Vec<AbsentVoteView> {
+    let st = engine.state();
+    let content = engine.content();
+    let Some(pl) = st.player.as_ref() else {
+        return Vec::new();
+    };
+    let Some(c) = content.constitutions.get(&st.meta.constitution) else {
+        return Vec::new();
+    };
+    let clock = TurnClock::of(engine);
+    let mut out: Vec<(SimDate, u32, AbsentVoteView)> = Vec::new();
+    for p in &st.policy.instances {
+        // Held as this turn ends: on a day the turn steps through (up to
+        // the first day of the next).
+        let Some(due) = p.next_stage_on.filter(|d| {
+            p.status == PolicyStatus::UnderConsideration
+                && mandate_sim::policy::held_on(*d, st.calendar.date) <= clock.next
+        }) else {
+            continue;
+        };
+        // The next stage is a vote of a body the player has a seat in.
+        let Some(body) = c
+            .tier(p.tier)
+            .and_then(|t| t.procedure("ordinance"))
+            .and_then(|x| x.stages.get(p.stage as usize))
+            .and_then(|s| match s {
+                mandate_content::StageDef::Vote { body, .. } => Some(body),
+                mandate_content::StageDef::Sign { .. } => None,
+            })
+        else {
+            continue;
+        };
+        if !mandate_sim::politics::members_of(&st.politics, body, p.at()).contains(&pl.politician)
+            || mandate_sim::policy::ballot_of(&st.politics, pl.politician, p)
+                != mandate_sim::policy::Ballot::Absent
+        {
+            continue;
+        }
+        let Some(b) = crate::office::bill_view(engine, p) else {
+            continue;
+        };
+        let title = crate::office::bill_title(&b);
+        out.push((
+            due,
+            p.id.0,
+            AbsentVoteView {
+                policy: p.id.0,
+                title_key: title.key,
+                args: title.args,
+                stage_key: format!("stage-vote-{body}"),
+            },
+        ));
+    }
+    out.stable_sort_by_key(|x| (x.0, x.1));
+    out.into_iter().map(|x| x.2).collect()
+}
+
 /// What waits on the player, soonest first: decisions, asks to answer,
 /// votes to cast, accepted asks due within the turn, and the beats of a
 /// known arc in their last turn. Its length is the bar's count.

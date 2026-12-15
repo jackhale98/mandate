@@ -29,9 +29,15 @@ blocs: Array<RecapBlocView>,
  */
 crossed: Array<RecapMemberView>, 
 /**
- * The player's own vote (`yes`, `no`), when they sat in the body.
+ * The player's own vote (`yes`, `no`), when they sat in the body; or
+ * none cast: `absent` (they had declared no vote) or `abstain` (owner,
+ * 2026-12-15: an undeclared player is absent).
  */
-my_vote: string | null, sponsor_is_player: boolean, 
+my_vote: string | null, 
+/**
+ * The player cast no ballot, and one either way would have turned it.
+ */
+absent_turns?: boolean, sponsor_is_player: boolean, 
 /**
  * Members of the body the player lobbied on the bill.
  */
@@ -45,5 +51,7 @@ others_for: number, others_against: number,
  * How it was decided: `yours` (the player's vote turned it), `crossed`
  * (members who crossed their line turned it), `whip` (the parties'
  * lines held it), `free` (no party whipped it), `signed`, `vetoed`.
+ * Whatever decided it, a player who cast no ballot where one would
+ * have turned it is told so (`recap-absent-would-turn`).
  */
 how: string, };

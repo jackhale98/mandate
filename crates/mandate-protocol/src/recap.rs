@@ -142,8 +142,14 @@ pub struct RecapVoteView {
     pub blocs: Vec<RecapBlocView>,
     /// Members who voted against their party's line.
     pub crossed: Vec<RecapMemberView>,
-    /// The player's own vote (`yes`, `no`), when they sat in the body.
+    /// The player's own vote (`yes`, `no`), when they sat in the body; or
+    /// none cast: `absent` (they had declared no vote) or `abstain` (owner,
+    /// 2026-12-15: an undeclared player is absent).
     pub my_vote: Option<String>,
+    /// The player cast no ballot, and one either way would have turned it.
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub absent_turns: bool,
     pub sponsor_is_player: bool,
     /// Members of the body the player lobbied on the bill.
     pub lobbied: u32,
@@ -154,6 +160,8 @@ pub struct RecapVoteView {
     /// How it was decided: `yours` (the player's vote turned it), `crossed`
     /// (members who crossed their line turned it), `whip` (the parties'
     /// lines held it), `free` (no party whipped it), `signed`, `vetoed`.
+    /// Whatever decided it, a player who cast no ballot where one would
+    /// have turned it is told so (`recap-absent-would-turn`).
     pub how: String,
 }
 
@@ -356,7 +364,8 @@ fn votes(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
             let Some(stage) = stages.get(v.stage as usize) else {
                 continue;
             };
-            let voted = v.player.is_some();
+            // Theirs when they voted, or sat in the body and cast none.
+            let voted = v.player.is_some() || v.absent;
             let group = if mine || voted { "vote_mine" } else { "vote" };
             let mut it = item(group, TextView::new(""));
             let view = vote_view(engine, p, v, stage, my_char, mine);
@@ -414,7 +423,10 @@ fn vote_view(
 ) -> RecapVoteView {
     let st = engine.state();
     let at = p.at();
+    // The ballots cast; the seats are those and the player's, when they
+    // sat in the body and cast none (`VoteRecord::absent`).
     let total = v.yes + v.no;
+    let seats = total + u32::from(v.absent);
     let (stage_key, rule, body) = match stage {
         StageDef::Vote { body, rule } => (format!("stage-vote-{body}"), Some(*rule), Some(body)),
         StageDef::Sign {
@@ -526,11 +538,31 @@ fn vote_view(
             side.push(m);
         }
     }
-    let need = rule.map(|r| needed(r, total));
+    // What the body's rule is taken of (`BodyDef.counts`): its seats, or
+    // the ballots cast.
+    let base = body
+        .and_then(|b| {
+            engine
+                .content()
+                .constitutions
+                .get(&st.meta.constitution)
+                .map(|c| mandate_sim::policy::rule_base(c, p.tier, b))
+        })
+        .unwrap_or_default();
+    let of = base.total(seats, total);
+    let need = rule.map(|r| needed(r, of));
+    // A ballot the player did not cast would have turned it: one more yes,
+    // or one more no, taken of the seats or of the ballots with theirs.
+    let absent_turns = v.absent
+        && rule.is_some_and(|rule| {
+            let with = base.total(seats, total + 1);
+            mandate_sim::policy::passes(rule, v.yes + 1, with) != v.passed
+                || mandate_sim::policy::passes(rule, v.yes, with) != v.passed
+        });
     let how = match rule {
         None => if v.passed { "signed" } else { "vetoed" }.to_string(),
         Some(rule) => {
-            let flips = |yes: u32| mandate_sim::policy::passes(rule, yes, total) != v.passed;
+            let flips = |yes: u32| mandate_sim::policy::passes(rule, yes, of) != v.passed;
             let yours = v.player.is_some_and(|y| {
                 let without = if y { v.yes - 1 } else { v.yes + 1 };
                 flips(without.min(total))
@@ -561,7 +593,23 @@ fn vote_view(
         needed: need,
         blocs,
         crossed,
-        my_vote: v.player.map(|y| if y { "yes" } else { "no" }.to_string()),
+        my_vote: match (v.player, v.absent) {
+            (Some(y), _) => Some(if y { "yes" } else { "no" }.to_string()),
+            (None, true) => Some(
+                // An abstention was declared; else they were absent.
+                match st
+                    .player
+                    .as_ref()
+                    .and_then(|pl| st.politics.declared_votes.get(&(pl.politician.0, p.id.0)))
+                {
+                    Some(0) => "abstain",
+                    _ => "absent",
+                }
+                .to_string(),
+            ),
+            (None, false) => None,
+        },
+        absent_turns,
         sponsor_is_player: mine,
         lobbied,
         others_for: others_for.len() as u32,
@@ -592,8 +640,14 @@ fn vote_why(v: &RecapVoteView) -> Vec<TextView> {
     if v.sponsor_is_player {
         out.push(TextView::new("recap-you-sponsored"));
     }
-    if let Some(m) = &v.my_vote {
-        out.push(TextView::new("recap-you-voted").with("vote", m.clone()));
+    match v.my_vote.as_deref() {
+        Some("absent") => out.push(TextView::new("recap-you-absent")),
+        Some("abstain") => out.push(TextView::new("recap-you-abstained")),
+        Some(m) => out.push(TextView::new("recap-you-voted").with("vote", m.to_string())),
+        None => {}
+    }
+    if v.absent_turns {
+        out.push(TextView::new("recap-absent-would-turn"));
     }
     if v.lobbied > 0 {
         out.push(TextView::new("recap-you-lobbied").with("n", v.lobbied.to_string()));

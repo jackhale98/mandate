@@ -17,7 +17,9 @@ level: KnowledgeLevelDto,
  */
 character: number, 
 /**
- * Committed, so lobbying is over: `sponsor` | `yes` | `no` | `abstain`.
+ * Committed, so lobbying is over: `sponsor` | `yes` | `no` |
+ * `abstain`; for the player's own seat before they declare, `absent`
+ * (owner, 2026-12-15: it casts no ballot).
  */
 settled?: string, 
 /**

@@ -216,6 +216,11 @@ pub const ALL: &[Requirement] = &[
         holds: fiscal_arc_early,
     },
     Requirement {
+        name: "absent_from_a_vote_early",
+        needs: "a small idle world where, within six turns, End turn names a vote of the player's body held before the next turn that they have declared no vote on, and the night's recap after it says they were absent (owner, 2026-12-15)",
+        holds: absent_from_a_vote_early,
+    },
+    Requirement {
         name: "player_homes_bill_builds_early",
         needs: PLAYER_BILL_NEEDS,
         holds: player_homes_bill_builds_early,
@@ -693,6 +698,31 @@ pub fn player_homes_bill_homes(seed: u64, turns: usize) -> Option<(Engine, u32, 
         }
     }
     None
+}
+
+/// The browser spec ends turns until End turn's note names a vote, then
+/// ends that turn and reads the recap.
+fn absent_from_a_vote_early(seed: u64) -> bool {
+    let mut e = small(seed);
+    for _ in 0..6 {
+        let due: Vec<u32> = pocket_view(&e)
+            .map(|p| p.absent_votes.iter().map(|v| v.policy).collect())
+            .unwrap_or_default();
+        if !end_turn(&mut e) {
+            return false;
+        }
+        if due.is_empty() {
+            continue;
+        }
+        return mandate_protocol::recap_view(&e, None).is_some_and(|r| {
+            r.items.iter().any(|i| {
+                i.vote.as_ref().is_some_and(|v| {
+                    due.contains(&v.policy) && v.my_vote.as_deref() == Some("absent")
+                })
+            })
+        });
+    }
+    false
 }
 
 fn player_homes_bill_builds_early(seed: u64) -> bool {

@@ -487,6 +487,11 @@ ui-whip = Expected yes { $yes } of { $seats } (needs { $needed })
 # above, tallied as the vote tallies them).
 ui-pass-chance = { $pct }% chance it passes as things stand
 ui-pass-chance-about = About a { $pct }% chance it passes as things stand
+# The player's seat casts no ballot until they declare a vote (owner,
+# 2026-12-15), and the forecast counts it absent. By what the body's rule is
+# taken of (the constitution's `counts`): the votes cast, or all its seats.
+ui-forecast-absent-cast = Until you vote, you are counted absent: an absent member counts neither way.
+ui-forecast-absent-seats = Until you vote, you are counted absent: it needs { $needed } of all { $seats } seats, so an absent seat counts against it.
 # The player's bill, tabled before play began by the politician they took over.
 ui-bill-before-play = You introduced this before play began: it is on your record, but you did not draft it.
 # Who signs a bill ($office: the office's label) and how they lean.
@@ -500,6 +505,8 @@ ui-secondary = Side effects
 ui-ledger = What it has done
 ui-votes = Votes
 ui-vote-record = { $yes }–{ $no } { $result }
+# A vote of a body the player sat in without casting a ballot (absent, or abstaining).
+ui-vote-record-you-absent = (you cast no vote)
 ui-passed = passed
 ui-failed = failed
 ui-vetoed = vetoed
@@ -668,6 +675,8 @@ lean-lean_yes = Leaning yes
 lean-undecided = Undecided
 lean-lean_no = Leaning no
 lean-no = No
+lean-absent = Absent
+lean-abstain = Abstaining
 signer-sign = will sign
 signer-lean_sign = leaning to sign
 signer-undecided = undecided
@@ -928,6 +937,16 @@ ui-vote-help = Your vote is public and final. Defying the party costs Standing.
 ui-voted-yes = You voted yes
 ui-voted-no = You voted no
 ui-voted-abstain = You abstained
+# The player's own row on the whip before they declare (owner, 2026-12-15).
+ui-whip-absent = Absent until you vote
+# End turn, with a vote of the player's body due before the next turn and no
+# vote declared: they will be absent (owner, 2026-12-15).
+ui-absent-note = { $more ->
+    [0] You'll be absent from the vote on { $bill }.
+    [one] You'll be absent from the vote on { $bill } and one other.
+   *[other] You'll be absent from the vote on { $bill } and { $more } others.
+}
+ui-absent-vote-now = Vote now
 outcome-vote-yes = You declared your vote: yes.
 outcome-vote-no = You declared your vote: no.
 outcome-vote-abstain = You declared you will abstain.

@@ -37,6 +37,10 @@ recap-you-voted = You voted { $vote ->
     [yes] yes
    *[no] no
 }.
+# The player's seat casts no ballot until they declare a vote (owner, 2026-12-15).
+recap-you-absent = You were absent: you had not declared a vote.
+recap-you-abstained = You abstained.
+recap-absent-would-turn = One vote either way would have turned it.
 recap-you-lobbied = { $n ->
     [one] You had lobbied one member on it.
    *[other] You had lobbied { $n } members on it.

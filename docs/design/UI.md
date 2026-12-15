@@ -92,6 +92,9 @@ Title ── Runs (concurrent run slots, DEC-008) ── Hall of Legacies (DEC-0
               │
               ▼
         Turn flow: Briefing (start of turn) → actions → End Turn → Developments summary
+                  (beside End Turn, a slim note when a vote of a body the player sits in is held
+                  before the next turn and they have not voted: "You'll be absent from the vote
+                  on X" with "Vote now"; it never blocks End Turn. §5)
         Chapter flow: chapter resolution (election night, session record, budget passed)
         Act flow: act epilogue → Term in review (directives, time skip, interrupts, DEC-012)
                   → Homecoming / new hub (DEC-009 addendum)
@@ -150,3 +153,14 @@ Title ── Runs (concurrent run slots, DEC-008) ── Hall of Legacies (DEC-0
 - **Hotspots.** Each offered hotspot has a small label (the clerk's windows, the notice board, the lectern, a booth). A tap walks to the tile in front of it and opens its sheet: the place panel's forms for what the recipe puts there, filtered by what the place view offers now (the back booth's envelope only late at night); services open the place panel where their figures are. With the keyboard, Enter at the hotspot's tile opens it.
 - **Leaving.** The door (a tap, its "Out" label, Down or Enter on the door tile, or Escape) or the Leave button: back in the street at the place's door. Going somewhere else (an action routed elsewhere, the Places tab) leaves the room too.
 - **Battery (DEC-080).** Nothing in a room moves by itself: it draws only while the player walks or the light changes, and not at all behind a sheet or while the page is hidden.
+
+## 5. The player's vote (owner, 2026-12-15)
+
+**Owner's decision, 2026-12-15:** "If you don't vote you should just be absent." Until then the player's own seat, before they declared a vote, was voted by the model as if they were any member (playtest 2026-12-09: "You voted for it" when the player never voted).
+
+- **The vote.** The player's seat casts a ballot only as they declared it (`actions::declare_vote`, `politics.declared_votes`). Undeclared, they are absent; a declared abstention casts no ballot either. An absent member is counted neither yes nor no (`policy::ballot_of`). Their own bill they vote for, as before (a sponsor cannot declare).
+- **The rule.** What a body's decision rule is taken of is the constitution's, per body (`BodyDef.counts`): `cast`, a majority (or two thirds, or all) of the ballots cast; or `seats`, of every seat, where an absent seat counts against a bill as a no would. The base constitution's bodies take theirs of the ballots cast, so absence is neutral. Every NPC member votes, so this changes nothing but the player's own absences.
+- **What reads it.** The tally and its event (`PolicyEnacted`, `PolicyFailed`, `passed_by`) count only ballots cast; the vote's record keeps `absent` (the player sat in the body and cast none); the whip's forecast (`BillView.pass_pct`, `expected_yes`, `needed`) counts the undeclared seat absent and says so (`player_absent`, `ui-forecast-absent-<counts>`); the player's row on the whip reads "You · Absent until you vote"; the night's recap says "You were absent" (or "You abstained"), and when one vote either way would have turned it, says that; a law's backing, the career card, the works news and a debate's `vote_against_lean` read declared votes only, as before.
+- **Party and ward.** Not voting is not a defection: no Standing, ward or sponsor consequence follows an absence (none existed for the model's vote; a declared abstention keeps its own costs, `actions.vote.standing_abstain` and `ward_abstain`). A signature (an office's sign or veto) is not a vote and is unchanged: a player in a signing office who declares nothing is still signed for by the model (a follow-up for the owner).
+- **End turn.** When such a vote is held before the next turn (`PocketView.absent_votes`), a slim, non-blocking note above the bar names it with "Vote now", which goes where the player votes.
+

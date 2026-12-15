@@ -15,6 +15,7 @@ import { DecisionSheet } from "../components/DecisionSheet";
 import { StorySheet } from "../components/StorySheet";
 import { ArcSheet } from "../components/ArcSheet";
 import { RunBanner } from "../components/Newspaper";
+import { AbsentNote } from "../components/AbsentNote";
 import { TalkSheet } from "../components/talk/TalkSheet";
 import { DoorSheet } from "../components/doors/DoorSheet";
 import { TermReview } from "../components/act/TermReview";
@@ -193,6 +194,7 @@ export function Game() {
       {selected !== null && <MunicipalityPanel id={selected} onClose={() => setSelected(null)} />}
 
       {pocket?.legal && <RunBanner l={pocket.legal} />}
+      <AbsentNote />
 
       <nav className="gamebar" aria-label={tr.t("ui-game-bar")} data-testid="gamebar">
         <button

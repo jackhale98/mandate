@@ -41,6 +41,33 @@ pub enum DecisionRule {
 }
 mandate_core::internally_tagged!(DecisionRule, "type");
 
+/// What a body's decision rules are taken of (its standing orders): a vote
+/// of the body, and a veto override by it. Owner, 2026-12-15: "If you
+/// don't vote you should just be absent." A member who casts no ballot (the
+/// player, until they declare a vote, or after declaring an abstention) is
+/// absent: counted neither yes nor no.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum RuleBase {
+    /// Every seat: an absent member counts against a bill as a no would
+    /// (a majority of the whole body).
+    #[default]
+    Seats,
+    /// The ballots cast: an absent member counts neither way (a majority
+    /// of those voting).
+    Cast,
+}
+
+impl RuleBase {
+    /// The count the rule is taken of: `seats`, or the ballots `cast`.
+    pub fn total(self, seats: u32, cast: u32) -> u32 {
+        match self {
+            RuleBase::Seats => seats,
+            RuleBase::Cast => cast,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum VotingRule {
@@ -101,9 +128,17 @@ pub struct BodyDef {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub calendar: Option<ElectionCalendarDef>,
     pub decision: DecisionRule,
+    /// What its decision rules count ([`RuleBase`]): its seats (default),
+    /// or the ballots cast.
+    #[serde(default, skip_serializing_if = "is_seats")]
+    pub counts: RuleBase,
     pub powers: Vec<Power>,
     /// Where members work: a place kind (`places.jsonc` `key`).
     pub works_at: String,
+}
+
+fn is_seats(b: &RuleBase) -> bool {
+    *b == RuleBase::Seats
 }
 
 /// A single-holder office (DEC-017). Its id is also its role word (`mayor`):

@@ -2,6 +2,7 @@
   "awareness": 0.0,
   "can_vote": false,
   "clauses": [],
+  "counts": "cast",
   "end_reason": null,
   "est_annual_cost": 1708590.5647977046,
   "expected_yes": 2.0,
