@@ -210,9 +210,26 @@ pub fn opponent(v: &View<'_>, p: &ExchangeParams, run: &ArcRun, def: &ArcExchang
     }
 }
 
-/// An event the log still keeps.
+/// An event the log still keeps (live state holds the thread).
 fn kept(log: &EventLog, id: Option<crate::events::EventId>) -> Option<crate::events::EventId> {
     id.filter(|e| log.get(*e).is_some())
+}
+
+/// An event the town still remembers: kept, and either `live` (state
+/// holds its thread) or young by the prune's age rule
+/// (`spine::prune::young`). Not merely whether the log still has it, which
+/// depends on when it last pruned: the prompt must not (the spine changes
+/// no outcome).
+fn remembered(
+    log: &EventLog,
+    today: mandate_core::SimDate,
+    live: bool,
+    id: Option<crate::events::EventId>,
+) -> Option<crate::events::EventId> {
+    id.filter(|e| {
+        log.get(*e)
+            .is_some_and(|ev| live || crate::spine::prune::young(ev, today))
+    })
 }
 
 /// The laws and bills the player sponsored.
@@ -323,7 +340,7 @@ pub fn attacks(
                         return None;
                     };
                     // The town forgets it when the log does.
-                    let anchor = kept(log, log.head(Thread::Ask(a.id.0)))?;
+                    let anchor = remembered(log, today, false, log.head(Thread::Ask(a.id.0)))?;
                     let days = f64::from(on.days_until(today.max(on)));
                     let recency =
                         mandate_core::math::pow(0.5, days / f64::from(p.size.recency_days.max(1)));
@@ -343,12 +360,13 @@ pub fn attacks(
         SourceKind::VoteAgainstLean => declared(v, me)
             .into_iter()
             .filter_map(|(policy, vote)| {
-                let anchor = kept(log, log.head(Thread::Bill(policy)))?;
+                let inst = v.r.policy().instances.get(policy as usize)?;
+                let live = inst.status != PolicyStatus::Ended;
+                let anchor = remembered(log, today, live, log.head(Thread::Bill(policy)))?;
                 let (gi, against) = against_lean(v, groups, policy, vote)?;
                 if against < p.size.lean_line {
                     return None;
                 }
-                let inst = v.r.policy().instances.get(policy as usize)?;
                 Some(Attack {
                     subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst)),
                     group: Some(groups[gi].group.key()),
@@ -372,7 +390,8 @@ pub fn attacks(
                     }
                     _ => return None,
                 };
-                let anchor = kept(log, log.head(Thread::Bill(i.id.0)))?;
+                let live = i.status != PolicyStatus::Ended;
+                let anchor = remembered(log, today, live, log.head(Thread::Bill(i.id.0)))?;
                 Some(Attack {
                     subject: Subject::of(What::Law { policy: i.id.0 }, worry_of(v, p, i)),
                     ..flat(source, What::None, size, Some(anchor))

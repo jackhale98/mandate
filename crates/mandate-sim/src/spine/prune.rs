@@ -265,6 +265,14 @@ pub fn kept_as(retention: Retention, kind: &EventKind) -> Salience {
     }
 }
 
+/// Whether the age rule (1) still keeps an event on `today`, whatever
+/// else holds it. A reader that forgets with the log asks this, not
+/// whether the log still has the event: monthly pruning, live holds and
+/// the lab's keep-everything switch then change nothing it decides.
+pub fn young(e: &crate::events::DomainEvent, today: SimDate) -> bool {
+    horizon(kept_as(e.retention, &e.kind)).is_none_or(|days| e.date.days_until(today) <= days)
+}
+
 const DROP: u8 = 0;
 /// Kept by its age.
 const KEPT: u8 = 1;
@@ -285,9 +293,8 @@ pub fn prune(log: &mut EventLog, today: SimDate, holds: &Holds) -> Pruned {
     let mut sal = Vec::with_capacity(n);
     // 1 and 3. Age by salience; nothing unread; towns in crisis.
     for (i, e) in log.events.iter().enumerate() {
-        let s = kept_as(e.retention, &e.kind);
-        sal.push(s);
-        if horizon(s).is_none_or(|days| e.date.days_until(today) <= days) {
+        sal.push(kept_as(e.retention, &e.kind));
+        if young(e, today) {
             keep[i] = KEPT;
         }
         if holds.floor.is_some_and(|f| e.id >= f) {
