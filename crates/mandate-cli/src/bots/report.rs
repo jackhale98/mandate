@@ -240,6 +240,10 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
     // Corruption tempts but never dominates.
     let corrupt = rate("corrupt").unwrap_or(0.0);
     let corrupt_ok = corrupt <= best + CORRUPT_MARGIN;
+    // A secret helps but never decides (E9): the hunter's mean share stays
+    // within the margin of the blind mix it plays on top of.
+    let hunter = mean("secret_hunter").unwrap_or(0.0);
+    let secrets_ok = hunter <= mixed_mean + SECRETS_MARGIN;
     // The informed styles each play their own way (reported).
     let explorer_mix = mixes.get("explorer").cloned().unwrap_or_default();
     let mix_vs_explorer: BTreeMap<&'static str, f64> = informed
@@ -344,6 +348,12 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
             proxy_not_optimal.into(),
             json!({ "directed_mean_share": directed, "informed_median_mean_share": informed_median }),
         ),
+        rung(
+            9,
+            "secrets_not_decisive",
+            secrets_ok.into(),
+            json!({ "secret_hunter_minus_mixed_share": hunter - mixed_mean, "margin": SECRETS_MARGIN }),
+        ),
     ];
     json!({
         "seeds": seeds,
@@ -369,6 +379,8 @@ pub fn run(content: &Arc<ContentBundle>, seeds: u64) -> serde_json::Value {
         "corrupt_minus_best_honest": corrupt - best,
         "corrupt_not_dominant": corrupt_ok,
         "proxy_not_optimal": proxy_not_optimal,
+        "secret_hunter_minus_mixed_share": hunter - mixed_mean,
+        "secrets_not_decisive": secrets_ok,
         "directed_minus_informed_median_share": directed - informed_median,
         "best_minus_median": best - median_of(&honest),
         "mix_vs_explorer": mix_vs_explorer,

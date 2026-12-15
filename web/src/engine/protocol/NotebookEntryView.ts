@@ -4,6 +4,7 @@ import type { DateView } from "./DateView";
 import type { KnowledgeLevelDto } from "./KnowledgeLevelDto";
 import type { LeadView } from "./LeadView";
 import type { LearnedView } from "./LearnedView";
+import type { SecretEntryView } from "./SecretEntryView";
 import type { SeenView } from "./SeenView";
 import type { SubjectDto } from "./SubjectDto";
 import type { TextView } from "./TextView";
@@ -45,4 +46,8 @@ note?: TextView,
  * with the confidence word, and every claim heard with its sources,
  * refuted ones marked (FALLIBLE_ANSWERS §6.5).
  */
-belief?: BeliefView, };
+belief?: BeliefView, 
+/**
+ * A secret (E9): what the player can do with it now.
+ */
+secret?: SecretEntryView, };

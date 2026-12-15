@@ -43,6 +43,8 @@ why-player-leak_file = You leaked a file.
 why-player-visit = You paid a visit.
 why-player-casework = You took up someone's problem.
 why-player-exchange = You took the floor.
+why-player-investigate = You dug into a secret.
+why-player-tip_press = You tipped off the press.
 
 ## Someone else's own choice (`$name` as the player knows them).
 why-actor = { $name }'s own choice.

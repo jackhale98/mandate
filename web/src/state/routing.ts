@@ -47,6 +47,8 @@ export function routeKey(cmd: CommandDto, office: OfficeView | null): RouteKey |
           return k(a.type);
         case "casework": // the services desk (DEC-097 §2)
           return k("casework");
+        case "investigate": // the records, the paper's files, the union hall's archive (E9)
+          return k("investigate");
       }
       return null;
     }

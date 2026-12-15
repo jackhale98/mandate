@@ -40,6 +40,8 @@ const PERFORMS = new Set([
   "components/ActionForm.tsx",
   "components/proposal/ProposalSheet.tsx",
   "components/asks/Asks.tsx",
+  // A secret's dig (E9): gated in the notebook, and at the place in its panel's "Dig into what you've heard".
+  "components/notebook/Secrets.tsx",
 ]);
 
 describe("walking first: lists go through the store", () => {

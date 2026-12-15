@@ -8836,6 +8836,35 @@
       ],
       "type": "object"
     },
+    "DigParams": {
+      "additionalProperties": false,
+      "description": "Digging into a secret: the chance is `base + intrigue × the player's\nintrigue (0..1) + known` (when it is held at `known` already), at most\n`max`. Shown before it is rolled (DEC-073).",
+      "properties": {
+        "base": {
+          "format": "double",
+          "type": "number"
+        },
+        "intrigue": {
+          "format": "double",
+          "type": "number"
+        },
+        "known": {
+          "format": "double",
+          "type": "number"
+        },
+        "max": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "base",
+        "intrigue",
+        "known",
+        "max"
+      ],
+      "type": "object"
+    },
     "DilemmaCategory": {
       "description": "The weight of a decision in the director's budgets.",
       "oneOf": [
@@ -11812,6 +11841,36 @@
       ],
       "type": "string"
     },
+    "FactKindDef": {
+      "additionalProperties": false,
+      "description": "A kind of fact done out of sight (`fact_kinds.jsonc`).",
+      "properties": {
+        "id": {
+          "description": "The kind, lower-case with `_` (`bribe`, `planned_closure`): what a\nhidden fact's `kind` holds.",
+          "type": "string"
+        },
+        "name_key": {
+          "description": "Fluent: the fact as a noun phrase (`fact-*`).",
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gravity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How grave it is when it is a misdeed. None: a private matter, with\nno legal path (it can still be news)."
+        }
+      },
+      "required": [
+        "id",
+        "name_key"
+      ],
+      "type": "object"
+    },
     "FairnessParams": {
       "additionalProperties": false,
       "description": "Fairness (DEC-006): a warning before any terminal ending. A track at or\npast its threshold is warned about (pinned event, the pocket's alerts).",
@@ -12900,6 +12959,17 @@
           ],
           "description": "Which seat of the entry post the player takes."
         },
+        "secret": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FrameSecret"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A hidden fact to uncover (E9; DEC-101 §2): a secret about the run's\ncast, seeded on arrival if it is not there already, which the\nplayer has heard of (`heard`, with its leads). A run that opens in a\nhidden stage is drafted on it, and the front page runs its line."
+        },
         "standfirst_key": {
           "description": "The paragraph under the headline (`pitch-*`), with the same\narguments as the line.",
           "type": [
@@ -12945,6 +13015,36 @@
       },
       "required": [
         "seat_for"
+      ],
+      "type": "object"
+    },
+    "FrameSecret": {
+      "additionalProperties": false,
+      "description": "A frame's secret: a secret kind (`secrets.jsonc`), who in the run's\ncast plays each of its roles (`subject` at least: secret role → arc\nrole, people), and the front page while the run is in a hidden stage\n(`pitch-*`, with the line's arguments).",
+      "properties": {
+        "cast": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "pitch_key": {
+          "type": "string"
+        },
+        "standfirst_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "cast",
+        "pitch_key"
       ],
       "type": "object"
     },
@@ -22472,6 +22572,302 @@
         }
       ]
     },
+    "SecretKindDef": {
+      "additionalProperties": false,
+      "description": "A kind of secret.",
+      "properties": {
+        "fact": {
+          "description": "The fact kind it is (`fact_kinds.jsonc`).",
+          "type": "string"
+        },
+        "id": {
+          "description": "`secret.<name>`.",
+          "type": "string"
+        },
+        "knows": {
+          "default": [],
+          "description": "Who knows it, for conversations.",
+          "items": {
+            "$ref": "#/$defs/SecretKnows"
+          },
+          "type": "array"
+        },
+        "leads": {
+          "description": "Where it leads: whom to ask, where to dig. At least one.",
+          "items": {
+            "$ref": "#/$defs/SecretLead"
+          },
+          "type": "array"
+        },
+        "name_key": {
+          "description": "Fluent (`secret-*`): the notebook's line, with the cast's names\n(`subject`, and each other role) as arguments; what is known of it\nat `known` and at `detailed` is `<name_key>-known` and\n`<name_key>-detailed`, with the same arguments.",
+          "type": "string"
+        },
+        "seed": {
+          "$ref": "#/$defs/SecretSeed"
+        }
+      },
+      "required": [
+        "id",
+        "fact",
+        "name_key",
+        "seed",
+        "leads"
+      ],
+      "type": "object"
+    },
+    "SecretKnows": {
+      "description": "Who knows a secret, and up to what level.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The person cast in `role`, up to `level`; with `workplace`, also\neveryone whose own place is where they work, who have `heard`.",
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/Level"
+            },
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "role",
+              "type": "string"
+            },
+            "workplace": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "role",
+            "level"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The Named people of the town with one of these occupations (the\ndiner's owner hears everything), up to `level`.",
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/Level"
+            },
+            "occupations": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "occupation",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "occupations",
+            "level"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SecretLead": {
+      "description": "Where a secret leads.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Ask the person cast in `role`.",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "type": {
+              "const": "person",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Dig at a place of this kind in the town (a place kind's `key`; it\noffers `investigate`).",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "type": {
+              "const": "place",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SecretSeed": {
+      "description": "How secrets of a kind come to be.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Hidden facts of these kinds, whoever leaves them (an NPC's own act,\na dilemma's option, an arc), are this secret. Casts `subject`.",
+          "properties": {
+            "facts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "adopt",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "facts"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Monthly, a holder of a post in the focus (by `officials_at`, never\nan office's word) with integrity at most `max_integrity` and\nambition at least `min_ambition` is in debt, with chance `chance`\n(keyed per person and month). Casts `subject` and `creditor` (a\nNamed person of one of `creditors`' occupations in the town).",
+          "properties": {
+            "chance": {
+              "format": "double",
+              "type": "number"
+            },
+            "creditors": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "max_integrity": {
+              "format": "double",
+              "type": "number"
+            },
+            "min_ambition": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "holder",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "max_integrity",
+            "min_ambition",
+            "chance",
+            "creditors"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A works of the focus in one of `status`: whoever runs it (one of\n`managers`' occupations working there) has a plan for it. Casts\n`subject` and, where one works there, `steward` (one of\n`stewards`'). Out once the works is no longer in that state.",
+          "properties": {
+            "managers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "status": {
+              "items": {
+                "$ref": "#/$defs/PlantState"
+              },
+              "type": "array"
+            },
+            "stewards": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "plant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "status",
+            "managers"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SecretsDef": {
+      "additionalProperties": false,
+      "description": "The secrets block (`secrets.jsonc`): the rules and the kinds.",
+      "properties": {
+        "dig": {
+          "$ref": "#/$defs/DigParams",
+          "description": "Digging into a secret (`Action::Investigate`)."
+        },
+        "evidence": {
+          "description": "The evidence a seeded secret leaves (0..1): what the media's odds\nof finding it read, as an act's does.",
+          "format": "double",
+          "type": "number"
+        },
+        "kinds": {
+          "description": "The kinds, in order.",
+          "items": {
+            "$ref": "#/$defs/SecretKindDef"
+          },
+          "type": "array"
+        },
+        "max_live_per_jurisdiction": {
+          "description": "At most this many secrets not yet out per jurisdiction: seeding\nstops there.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_exposed": {
+          "description": "The chance the subject learns who tipped off the press (rolled as\nshown; they remember it, `exposed_me`).",
+          "format": "double",
+          "type": "number"
+        },
+        "tell": {
+          "$ref": "#/$defs/TellParams",
+          "description": "What someone who knows tells the player who asks."
+        },
+        "window_days": {
+          "description": "A seeded secret's evidence window, in days from the day it is\nseeded: when it can come out (the director times it inside).",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "max_live_per_jurisdiction",
+        "window_days",
+        "evidence",
+        "dig",
+        "tell",
+        "source_exposed",
+        "kinds"
+      ],
+      "type": "object"
+    },
     "SectorClass": {
       "enum": [
         "primary",
@@ -25058,6 +25454,25 @@
       "required": [
         "subject",
         "level"
+      ],
+      "type": "object"
+    },
+    "TellParams": {
+      "additionalProperties": false,
+      "description": "How far someone who knows a secret goes with the player: cool or\nneutral, a rumour (`heard`); warm (their opinion of the player at least\n`known_opinion`), what they know up to `known`; trusting (trust at least\n`detailed_trust`), all they know. Never past the kind's `knows` level.",
+      "properties": {
+        "detailed_trust": {
+          "format": "double",
+          "type": "number"
+        },
+        "known_opinion": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "known_opinion",
+        "detailed_trust"
       ],
       "type": "object"
     },
@@ -28463,6 +28878,45 @@
       "required": [
         "kind",
         "items"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The fact-kinds registry (DEC-098 §4, E9): every kind of fact done\nout of sight that can become a scandal or a secret.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/FactKindDef"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "fact_kinds",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Secrets (E9): the rules and the kinds.",
+      "properties": {
+        "kind": {
+          "const": "secrets",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/SecretsDef"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
       ],
       "type": "object"
     },

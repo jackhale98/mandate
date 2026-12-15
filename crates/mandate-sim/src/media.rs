@@ -806,6 +806,19 @@ pub fn fact(
         u -= p;
     }
     let town = Some(town_of(pol, subject));
+    // A fact of a kind a secret adopts is that secret (E9), unless it is
+    // the player's own: nobody hunts their own secret.
+    let secret = content
+        .secrets
+        .adopting(&spec.kind)
+        .filter(|_| pol.get(subject).is_some_and(|p| !p.is_player));
+    let cast = match (secret, pol.get(subject)) {
+        (Some(_), Some(p)) => vec![crate::narrative::CastEntry {
+            role: crate::narrative::secrets::SUBJECT.into(),
+            actor: Actor::Person { id: p.character },
+        }],
+        _ => Vec::new(),
+    };
     HiddenFact {
         id,
         kind: spec.kind.clone(),
@@ -825,6 +838,8 @@ pub fn fact(
             who: by.1,
         }),
         cause: Some(cause),
+        secret: secret.map(|k| k.id.clone()),
+        cast,
     }
 }
 
@@ -2001,6 +2016,40 @@ pub fn surface(
     by: Option<CharacterId>,
     cause: Cause,
 ) -> Option<u32> {
+    bring_out(state, hidden, Discoverer::Rival, by, true, cause)
+}
+
+/// A secret the player tipped to a reporter (E9, ENGAGEMENT §5.4): its
+/// fate is now to be found, by the journalist, and their paper runs it
+/// this week; coverage, perception and the legal path follow the
+/// existing rules. Nothing when it is out already or is about nobody who
+/// holds a post.
+pub fn tip(state: &mut State, hidden: u32, journalist: CharacterId, cause: Cause) -> Option<u32> {
+    if let Some(h) = state.narrative.hidden.iter_mut().find(|h| h.id == hidden)
+        && let Some(f) = h.fate.as_mut()
+    {
+        f.discovered = true;
+        f.by = Discoverer::Journalist;
+        f.who = Some(journalist);
+    }
+    bring_out(
+        state,
+        hidden,
+        Discoverer::Journalist,
+        Some(journalist),
+        false,
+        cause,
+    )
+}
+
+fn bring_out(
+    state: &mut State,
+    hidden: u32,
+    discoverer: Discoverer,
+    by: Option<CharacterId>,
+    leaked: bool,
+    cause: Cause,
+) -> Option<u32> {
     let date = state.calendar.date;
     let h = state
         .narrative
@@ -2014,10 +2063,10 @@ pub fn surface(
         &state.politics,
         &state.world,
         &h,
-        Discoverer::Rival,
+        discoverer,
         by,
         date,
-        true,
+        leaked,
     )?;
     // Whoever aired it brought it out (and the subject's own act, which
     // the airing only exposed).

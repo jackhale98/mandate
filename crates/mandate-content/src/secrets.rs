@@ -52,6 +52,9 @@ pub struct SecretsDef {
     /// A seeded secret's evidence window, in days from the day it is
     /// seeded: when it can come out (the director times it inside).
     pub window_days: [u32; 2],
+    /// The evidence a seeded secret leaves (0..1): what the media's odds
+    /// of finding it read, as an act's does.
+    pub evidence: f64,
     /// Digging into a secret (`Action::Investigate`).
     pub dig: DigParams,
     /// What someone who knows tells the player who asks.
@@ -68,6 +71,7 @@ impl Default for SecretsDef {
         SecretsDef {
             max_live_per_jurisdiction: 0,
             window_days: [90, 365],
+            evidence: 0.0,
             dig: DigParams {
                 base: 0.0,
                 intrigue: 0.0,
@@ -255,13 +259,22 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
     let mut err = |owner: &str, m: String| issues.push(Issue::error(owner, &m));
     for (i, k) in b.fact_kinds.iter().enumerate() {
         if !kind_ok(&k.id) {
-            err("fact_kinds", format!("fact kind `{}` is lower-case letters and `_`", k.id));
+            err(
+                "fact_kinds",
+                format!("fact kind `{}` is lower-case letters and `_`", k.id),
+            );
         }
         if b.fact_kinds[..i].iter().any(|x| x.id == k.id) {
-            err("fact_kinds", format!("fact kind `{}` is registered twice", k.id));
+            err(
+                "fact_kinds",
+                format!("fact kind `{}` is registered twice", k.id),
+            );
         }
         if !k.name_key.starts_with("fact-") {
-            err("fact_kinds", format!("`{}`: a fact's name is a `fact-*` key", k.id));
+            err(
+                "fact_kinds",
+                format!("`{}`: a fact's name is a `fact-*` key", k.id),
+            );
         }
         if !en.contains(k.name_key.as_str()) {
             err(
@@ -285,10 +298,16 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         err("secrets", "window_days is [first, last] in 1..=3650".into());
     }
     if !(pct(s.dig.base) && pct(s.dig.intrigue) && pct(s.dig.known) && pct(s.dig.max)) {
-        err("secrets", "dig: base, intrigue, known and max are in [0, 1]".into());
+        err(
+            "secrets",
+            "dig: base, intrigue, known and max are in [0, 1]".into(),
+        );
     }
-    if !pct(s.source_exposed) || !pct(s.tell.detailed_trust) {
-        err("secrets", "source_exposed and tell.detailed_trust are in [0, 1]".into());
+    if !pct(s.source_exposed) || !pct(s.tell.detailed_trust) || !pct(s.evidence) {
+        err(
+            "secrets",
+            "source_exposed, evidence and tell.detailed_trust are in [0, 1]".into(),
+        );
     }
     if !(-100.0..=100.0).contains(&s.tell.known_opinion) {
         err("secrets", "tell.known_opinion is in [-100, 100]".into());
@@ -303,7 +322,10 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             err(owner, "a secret kind is defined twice".into());
         }
         if b.fact_kind(&k.fact).is_none() {
-            err(owner, format!("fact `{}` is not a registered fact kind", k.fact));
+            err(
+                owner,
+                format!("fact `{}` is not a registered fact kind", k.fact),
+            );
         }
         if !k.name_key.starts_with("secret-") {
             err(owner, "a secret's line is a `secret-*` key".into());
@@ -319,7 +341,10 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         }
         // Every find leads somewhere (ENGAGEMENT §5.2).
         if k.leads.is_empty() {
-            err(owner, "a secret kind leads somewhere: give it at least one lead".into());
+            err(
+                owner,
+                "a secret kind leads somewhere: give it at least one lead".into(),
+            );
         }
         let roles = k.seed.roles();
         let role_ok = |r: &str| roles.contains(&r);

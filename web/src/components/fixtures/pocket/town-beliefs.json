@@ -426,7 +426,8 @@
             "draft",
             "file",
             "withdraw",
-            "casework"
+            "casework",
+            "investigate"
           ],
           "here": false,
           "late_night": [],
@@ -631,7 +632,9 @@
           "actions": [
             "press",
             "advertise",
-            "leak_file"
+            "leak_file",
+            "investigate",
+            "tip_press"
           ],
           "here": false,
           "late_night": [],
@@ -727,7 +730,8 @@
         {
           "actions": [
             "lobby",
-            "trade_favor"
+            "trade_favor",
+            "investigate"
           ],
           "here": false,
           "late_night": [],

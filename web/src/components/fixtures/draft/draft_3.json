@@ -91,6 +91,100 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
+      "town": 24,
+      "town_name": "Quarroport",
+      "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
+      "args": {
+        "clock_day": "11",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Kerstin Stoneer",
+        "hall": "Quarroport",
+        "hood": "Quarroport",
+        "member": "Oona Hartwell",
+        "member_cast": "yes",
+        "month_key": "month-1",
+        "neighbour": "Tariq Quint",
+        "organiser": "Saul Iron",
+        "place": "Quarroport",
+        "town": "Quarroport",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 24,
+          "name": "Quarroport",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 24,
+        "name_key": "outlet-local_paper",
+        "place": "The Quarroport Courier",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1488,
+          "name": "Kerstin Stoneer",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "organiser",
+          "id": 1486,
+          "name": "Saul Iron",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1484,
+          "name": "Tariq Quint",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 856,
+          "name": "Oona Hartwell",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.zoning",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 188
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
       "town": 5,
       "town_name": "Rosiridge",
       "town_class": "city",
@@ -183,100 +277,6 @@
         "id": 94
       },
       "picture_caption_key": "pitch-institution-picture"
-    },
-    {
-      "town": 6,
-      "town_name": "Elderford",
-      "town_class": "city",
-      "template": "arc.water",
-      "title_key": "arc-water",
-      "args": {
-        "clock_day": "8",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
-        "industry_key": "industry-food_processing",
-        "jobs": "4248",
-        "manager": "Juno Fenn",
-        "month_key": "month-10",
-        "place": "Elderford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
-        "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "65",
-        "works_key": "works-flour_mill",
-        "year": "2018"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 6,
-          "name": "Elderford",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 9,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-water",
-      "standfirst_key": "pitch-water-standfirst",
-      "paper": {
-        "id": 6,
-        "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "doctor",
-          "id": 1609,
-          "name": "Pavel Farrow",
-          "role_key": "occupation-gp"
-        },
-        {
-          "role": "manager",
-          "id": 1287,
-          "name": "Juno Fenn",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "steward",
-          "id": 1611,
-          "name": "Jasper Wren",
-          "role_key": "occupation-shop_steward"
-        }
-      ],
-      "tag": {
-        "template": "arc.water",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 115
-      },
-      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "challenger": {

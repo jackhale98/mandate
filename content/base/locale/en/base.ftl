@@ -1069,6 +1069,8 @@ short-internal_polls = Internal polls
 short-overheard = Overheard talk
 short-casework = Casework
 short-newspaper = Today's paper
+short-investigate = Dig into rumors
+short-tip_press = Tip off the press
 
 # Characters (DEC-031): traits, occupations, and memories.
 trait-grudge_holder = Holds grudges

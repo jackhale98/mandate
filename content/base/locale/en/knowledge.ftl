@@ -44,7 +44,7 @@ notebook-section-proposals = Proposals
 notebook-section-places = Places
 notebook-section-rival = The rival
 notebook-section-support = Support for policies
-notebook-section-secrets = Gossip
+notebook-section-secrets = Secrets
 notebook-town-concerns = What { $town } worries about
 notebook-hood-concerns = What { $hood } worries about
 notebook-broker = Who really runs { $town }
@@ -56,7 +56,8 @@ notebook-proposal = A proposal
 notebook-situational = { $policy }
 notebook-place = { $place }, { $hood }
 notebook-layer = A map of { $town }
-notebook-secret = Gossip about someone
+notebook-secret = { $secret }
+notebook-secret-gossip = Gossip about someone
 
 # How something was learned.
 learned-start = What you knew from the start

@@ -15,7 +15,7 @@ pub(super) enum AskStyle {
 pub(super) fn ask_style(strategy: &str) -> Option<AskStyle> {
     match strategy {
         "asks_only" => Some(AskStyle::All),
-        "mixed" => Some(AskStyle::Meetable),
+        "mixed" | "secret_hunter" => Some(AskStyle::Meetable),
         s if is_informed(s) => Some(AskStyle::Meetable),
         _ => None,
     }

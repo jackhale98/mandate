@@ -22,6 +22,7 @@ mod learn;
 mod moves;
 mod play;
 mod report;
+mod secrets;
 pub mod skips;
 mod taste;
 #[cfg(test)]
@@ -77,7 +78,7 @@ fn new_game_with(content: &Arc<ContentBundle>, seed: u64, omniscient: bool) -> O
     Some(e)
 }
 
-pub const STRATEGIES: [&str; 14] = [
+pub const STRATEGIES: [&str; 15] = [
     "idle",
     "canvass",
     "media",
@@ -92,6 +93,7 @@ pub const STRATEGIES: [&str; 14] = [
     "explorer_campaigner",
     "explore_only",
     "directed",
+    "secret_hunter",
 ];
 
 /// The strategy classes the gate ladder compares (ENGAGEMENT §2.4).
@@ -105,7 +107,8 @@ pub enum Class {
     /// and its three variants.
     Informed,
     /// Compared only by their own gates: `idle`, `explore_only`, `corrupt`,
-    /// `directed` (the time-skip proxy alone, by default directives).
+    /// `directed` (the time-skip proxy alone, by default directives),
+    /// `secret_hunter` (the blind mix, plus every way into a secret, E9).
     Probe,
 }
 

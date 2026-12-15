@@ -61,7 +61,7 @@ pub(super) fn taste(strategy: &str) -> Taste {
             approval: 40.0,
             ..base
         },
-        "mixed" => Taste {
+        "mixed" | "secret_hunter" => Taste {
             approval: 80.0,
             opinion: 0.08,
             standing: 0.5,

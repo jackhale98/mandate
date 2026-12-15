@@ -1767,6 +1767,46 @@
         "neighborhood_key": "ui-hood-centre",
         "neighborhood_name": "Halobridge"
       }
+    },
+    {
+      "action": "investigate",
+      "here": false,
+      "late_night": false,
+      "neighborhood": null,
+      "to": {
+        "kind_key": "town_hall",
+        "location": {
+          "place": 132,
+          "type": "place"
+        },
+        "name": "",
+        "neighborhood": 100,
+        "neighborhood_args": {
+          "centre_town": "Halobridge"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Halobridge"
+      }
+    },
+    {
+      "action": "tip_press",
+      "here": false,
+      "late_night": false,
+      "neighborhood": null,
+      "to": {
+        "kind_key": "news_office",
+        "location": {
+          "place": 141,
+          "type": "place"
+        },
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
+        "neighborhood_args": {
+          "centre_town": "Halobridge"
+        },
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Halobridge"
+      }
     }
   ],
   "slot_cap": 3,

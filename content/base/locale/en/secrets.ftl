@@ -20,6 +20,7 @@ secret-planned-closure-detailed = { $subject } has the date head office means to
 
 ## Leads: whom to ask, where to dig.
 lead-secret-person = { $to_person } knows more than they say.
+lead-secret-person-unnamed = Someone knows more than they say ({ $to_role_key }).
 lead-secret-place = The files at the { $to_kind_key } might show more.
 
 ## How a secret was learned.
@@ -29,11 +30,13 @@ learned-frame = What brought you here
 talk-secret-ask = Ask what they've heard
 talk-secret-ask-say = Heard anything going around I should know about?
 talk-secret-ask-reply = Maybe. Depends who's asking.
-talk-secret-told-heard = Only talk. { $line }. Don't say you heard it from me.
-talk-secret-told-known = Between us: { $line }. { $detail }
-talk-secret-told-detailed = I'll tell you because it's you. { $detail }
+talk-secret-told-heard = It's only talk, and you didn't hear it from me.
+talk-secret-told-known = Between us? I know it for a fact.
+talk-secret-told-detailed = I'll tell you all of it, because it's you.
 talk-secret-told-nothing = Nothing worth repeating.
-outcome-secret-told = { $name } told you something: { $line }.
+outcome-secret-told-heard = A rumor from { $name }: { $line }.
+outcome-secret-told-known = { $name } told you: { $line }. { $detail }
+outcome-secret-told-detailed = { $name } told you all of it. { $detail }
 outcome-secret-nothing = { $name } had nothing to tell you.
 
 ## Digging into it (one slot, at the town hall's records, the newspaper's
@@ -44,7 +47,10 @@ ui-secret-dig-title = Dig into it: a slot at the records, files or archive. { $o
 ui-secret-tip = Tip off the press
 ui-secret-tip-title = Tell a reporter at the paper (a slot). { $exposed }% chance { $subject } learns it was you.
 ui-secret-out = It's out
-outcome-investigate-found = You dug into it and found more: { $line }.
+ui-secret-dig-here = Dig into what you've heard
+ui-secret-dig-help = A slot here can turn up more about something you've heard. The chance shown is the chance it works.
+ui-secret-dig-none = You haven't heard anything worth digging into.
+outcome-investigate-found = You dug into it and found more. { $detail }
 outcome-investigate-nothing = You dug for hours and found nothing new. ({ $odds }% chance each try.)
 
 ## Tipping off the press (a talk choice with a reporter at the paper).

@@ -1800,6 +1800,8 @@ mod tests {
                 args: Args::new(),
                 cast: Vec::new(),
                 picture: None,
+                secret: None,
+                hidden: false,
             },
             forks,
             score: Some(s),

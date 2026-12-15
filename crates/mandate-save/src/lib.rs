@@ -136,7 +136,13 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// passed on (FALLIBLE_ANSWERS §5): the gossip the player passed on and
 /// who took it up (`CharactersState::passed`, absent while empty) and the
 /// memory `gossiped_about_me`, which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 64;
+/// v65: kept for F7 (need-aware reactions), merged beside E9.
+/// v66: secrets (E9): a hidden fact's secret kind and cast
+/// (`HiddenFact::secret`, `cast`, absent when none), the memory
+/// `exposed_me`, the learned source `frame`, the actions, deeds and
+/// player acts `investigate` and `tip_press`, which an older build cannot
+/// read.
+pub const SAVE_FORMAT_VERSION: u16 = 66;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -538,6 +544,12 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // memory `gossiped_about_me` are new and optional; an older save
         // has none.
         (63, gossip_passed),
+        // F7's step until the merge renumbers (here nothing to carry).
+        (64, secrets),
+        // Secrets (E9): a hidden fact's kind and cast, the memory
+        // `exposed_me` and the new acts are new and optional; an older save
+        // has none.
+        (65, secrets),
     ];
     let mut value = value;
     let mut v = from;
@@ -1543,6 +1555,14 @@ fn worries_named(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// v63 → v64 (gossip passed on): `CharactersState::passed` and the memory
 /// `gossiped_about_me` are new and optional; nothing to carry.
 fn gossip_passed(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v65 → v66 (secrets, E9): `HiddenFact::secret` and `cast`, the memory
+/// `exposed_me`, `Source::Frame` and the acts `investigate` and
+/// `tip_press` are new and optional; nothing to carry (an older save's
+/// hidden facts are nobody's secret, and the next month seeds some).
+fn secrets(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

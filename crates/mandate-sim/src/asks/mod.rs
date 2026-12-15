@@ -468,6 +468,14 @@ pub enum Deed {
     Leak {
         politician: u32,
     },
+    /// Dug into a secret (E9, `Action::Investigate`).
+    Investigate {
+        hidden: u32,
+    },
+    /// Tipped off the press about a secret (E9).
+    TipPress {
+        hidden: u32,
+    },
 }
 mandate_core::internally_tagged!(Deed, "type");
 
@@ -485,6 +493,8 @@ impl Deed {
             Deed::Introduce { .. } => A::Introduce,
             Deed::Casework { .. } => A::Casework,
             Deed::Leak { .. } => A::LeakFile,
+            Deed::Investigate { .. } => A::Investigate,
+            Deed::TipPress { .. } => A::TipPress,
         }
     }
 }

@@ -54,8 +54,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3800,
-      "id": 42,
+      "event": 3803,
+      "id": 44,
       "text_key": "event-polls-published"
     },
     {
@@ -68,8 +68,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3802,
-      "id": 41,
+      "event": 3805,
+      "id": 43,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -82,8 +82,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3794,
-      "id": 40,
+      "event": 3796,
+      "id": 42,
       "text_key": "event-polls-published"
     },
     {
@@ -284,7 +284,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3802,
+        "event": 3805,
         "key": "dilemma-works-lorries-out-after",
         "label_key": "dilemma-works-lorries-out",
         "lines": [
@@ -1436,8 +1436,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3815,
-          "id": 3815,
+          "event": 3818,
+          "id": 3818,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -1809,8 +1809,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3797,
-          "id": 3797,
+          "event": 3800,
+          "id": 3800,
           "text_key": "arc-zoning-meeting"
         },
         {
@@ -1849,8 +1849,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3813,
-          "id": 3813,
+          "event": 3816,
+          "id": 3816,
           "text_key": "arc-zoning-chamber"
         }
       ],

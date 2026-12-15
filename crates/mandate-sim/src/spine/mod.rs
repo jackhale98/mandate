@@ -91,6 +91,10 @@ pub enum PlayerAct {
     Casework,
     /// Took part in an exchange scene (began it, said a line, left).
     Exchange,
+    /// Dug into a secret (E9).
+    Investigate,
+    /// Tipped off the press about a secret (E9).
+    TipPress,
 }
 
 impl PlayerAct {
@@ -126,6 +130,8 @@ impl PlayerAct {
             PlayerAct::Visit => "visit",
             PlayerAct::Casework => "casework",
             PlayerAct::Exchange => "exchange",
+            PlayerAct::Investigate => "investigate",
+            PlayerAct::TipPress => "tip_press",
         }
     }
 
@@ -144,6 +150,8 @@ impl PlayerAct {
             Action::LeakFile => PlayerAct::LeakFile,
             Action::Visit { .. } => PlayerAct::Visit,
             Action::Casework { .. } => PlayerAct::Casework,
+            Action::Investigate { .. } => PlayerAct::Investigate,
+            Action::TipPress { .. } => PlayerAct::TipPress,
         }
     }
 

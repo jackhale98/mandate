@@ -72,6 +72,12 @@ pub struct Arrival {
     /// What the front page pictures: the frame's `picture` role as cast
     /// (a place or a neighbourhood). None: the town's centre.
     pub picture: Option<Picture>,
+    /// The frame's secret, which the player has heard of (E9), when the
+    /// frame has one.
+    pub secret: Option<u32>,
+    /// The run opened in a hidden stage: nothing of it is public yet, and
+    /// the front page runs the frame's secret's line.
+    pub hidden: bool,
 }
 
 /// The front page's picture: somewhere in the town.
@@ -268,6 +274,19 @@ pub fn arrive(
         crate::legacy::begin(s, &content);
         s.calendar.day = crate::characters::calendar::choose_day(s, &content);
     });
+    // The frame's secret (E9): seeded unless it is there, and heard of.
+    let mut secret = None;
+    let raised = engine
+        .state()
+        .arcs
+        .at(at)
+        .find(|r| r.template == def.id)
+        .cloned();
+    if let Some(x) = def.frame.as_ref().and_then(|f| f.secret.as_ref())
+        && let Some(run) = raised
+    {
+        engine.setup(|s| secret = crate::narrative::secrets::frame(s, &content, &run, x));
+    }
     let st = engine.state();
     let run = st.arcs.at(at).find(|r| r.template == def.id);
     let held = crate::player::posts(st).first().cloned();
@@ -281,6 +300,8 @@ pub fn arrive(
         stands: held.is_none() && filed.is_some(),
         opens: st.calendar.date,
         first_beat: run.is_some_and(|r| first_beat(st, &content, r)),
+        secret,
+        hidden: run.is_some_and(|r| def.stage(&r.stage).is_some_and(|s| s.hidden)),
         args: run
             .map(|r| {
                 let mut a = pitch_args(st, &content, def, r);
@@ -386,14 +407,21 @@ fn forget_elsewhere(s: &mut State) {
 }
 
 /// Whether a beat of the run is on offer now, and the player knows of it:
-/// its stage is in the open (the break never is hidden), or a decision or
-/// an ask of it is put to the player (the pocket's rule for a Today item).
+/// its stage is in the open (the break never is hidden), a decision or an
+/// ask of it is put to the player (the pocket's rule for a Today item), or
+/// the player has heard of the frame's secret (E9: a hidden stage with a
+/// way in).
 pub fn first_beat(state: &State, content: &ContentBundle, run: &ArcRun) -> bool {
-    let known = content
-        .arc(&run.template)
+    let def = content.arc(&run.template);
+    let known = def
         .and_then(|d| d.stage(&run.stage))
         .is_some_and(|s| !s.hidden)
-        || !run.open.is_empty();
+        || !run.open.is_empty()
+        // A hidden stage the player has a way into: the frame's secret,
+        // heard of (E9), with its leads.
+        || def
+            .and_then(|d| d.frame.as_ref()?.secret.as_ref())
+            .is_some_and(|x| crate::narrative::secrets::held_for(state, content, run, x).is_some());
     known
         && beats::offers(state, content)
             .iter()

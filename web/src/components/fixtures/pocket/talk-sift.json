@@ -45,6 +45,19 @@
       "about_required": false,
       "asked_this_week": false,
       "available": true,
+      "id": "choice.secrets.ask",
+      "mechanic": "choice",
+      "name_args": {},
+      "name_key": "talk-secret-ask",
+      "odds": null,
+      "say_key": "talk-secret-ask-say",
+      "unavailable_key": null
+    },
+    {
+      "about": [],
+      "about_required": false,
+      "asked_this_week": false,
+      "available": true,
       "id": "topic.open",
       "mechanic": "open",
       "name_key": "talk-topic-open",
@@ -680,20 +693,7 @@
         },
         {
           "about": {
-            "policy": 616,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 626,
+            "policy": 625,
             "type": "bill"
           },
           "available": true,
@@ -706,7 +706,7 @@
         },
         {
           "about": {
-            "policy": 629,
+            "policy": 628,
             "type": "bill"
           },
           "available": true,
@@ -719,7 +719,7 @@
         },
         {
           "about": {
-            "policy": 630,
+            "policy": 629,
             "type": "bill"
           },
           "available": true,
@@ -1482,19 +1482,6 @@
         },
         {
           "about": {
-            "person": 1770,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Rolf Tull",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1771,
             "type": "person"
           },
@@ -1630,7 +1617,20 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Rania Varga",
+          "label": "Vic Garrower",
+          "label_key": "occupation-retiree",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1937,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Ewan Castell",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1643,8 +1643,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Lena Janssen",
-          "label_key": "occupation-resident",
+          "label": "Mags Lang",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1656,28 +1656,15 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Bea Kemp",
-          "label_key": "occupation-retiree",
+          "label": "Amos Dunmorewood",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1940,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ada Vargaby",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1942,
+            "person": 1941,
             "type": "person"
           },
           "available": true,
@@ -1845,20 +1832,7 @@
         },
         {
           "about": {
-            "policy": 616,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 626,
+            "policy": 625,
             "type": "bill"
           },
           "available": true,
@@ -1871,7 +1845,7 @@
         },
         {
           "about": {
-            "policy": 629,
+            "policy": 628,
             "type": "bill"
           },
           "available": true,
@@ -1884,7 +1858,7 @@
         },
         {
           "about": {
-            "policy": 630,
+            "policy": 629,
             "type": "bill"
           },
           "available": true,
@@ -2062,20 +2036,7 @@
         },
         {
           "about": {
-            "policy": 616,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": 0.3553127726037092,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 626,
+            "policy": 625,
             "type": "bill"
           },
           "available": true,
@@ -2088,7 +2049,7 @@
         },
         {
           "about": {
-            "policy": 629,
+            "policy": 628,
             "type": "bill"
           },
           "available": true,
@@ -2101,7 +2062,7 @@
         },
         {
           "about": {
-            "policy": 630,
+            "policy": 629,
             "type": "bill"
           },
           "available": true,
@@ -2175,20 +2136,7 @@
         },
         {
           "about": {
-            "policy": 616,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 626,
+            "policy": 625,
             "type": "bill"
           },
           "available": true,
@@ -2201,7 +2149,7 @@
         },
         {
           "about": {
-            "policy": 629,
+            "policy": 628,
             "type": "bill"
           },
           "available": true,
@@ -2214,7 +2162,7 @@
         },
         {
           "about": {
-            "policy": 630,
+            "policy": 629,
             "type": "bill"
           },
           "available": true,

@@ -155,6 +155,10 @@ export function itemFacts(tr: Translator, i: NotebookItem): string[] {
     case "situational":
       if (a.reason_key) out.push(tr.t("ui-notebook-proposal-reason", { reason: k(a.reason_key) }));
       break;
+    case "secret":
+      // What is known of it (`known` and up): the engine leaves it out below that.
+      if (a.detail_key) out.push(tr.t(a.detail_key, a));
+      break;
     default:
       break;
   }

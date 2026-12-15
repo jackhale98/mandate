@@ -57,8 +57,11 @@ const SEED: u64 = 3;
 /// 33 and 601 to 627 seed 626 alone looks ahead (two months on). Since
 /// power shapes (2026-12-10: the burn-in's votes moved) seed 626 drafts as
 /// play begins there; of seeds 627 to 780 seed 686 is the first to look
-/// ahead (two months on).
-const AHEAD: u64 = 686;
+/// ahead (two months on). Since secrets (E9, 2026-12-11: a frame's secret
+/// lets a plant on short time be drafted, and secrets are seeded monthly)
+/// seed 686 drafts as play begins there; of seeds 687 to 797 seed 797 is
+/// the first to look ahead (four months on).
+const AHEAD: u64 = 797;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

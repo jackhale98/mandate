@@ -252,6 +252,8 @@ pub fn action_of(state: &State, cmd: &PlayerCommand) -> Option<(&'static str, bo
             // Verbs are offered by id (`offer_of`), not by action key.
             Action::Visit { .. } => ("visit", *late_night, None),
             Action::Casework { .. } => ("casework", false, None),
+            Action::Investigate { .. } => ("investigate", false, None),
+            Action::TipPress { .. } => ("tip_press", false, None),
         },
     })
 }
@@ -311,6 +313,10 @@ pub fn routed(state: &State, content: &ContentBundle, cmd: PlayerCommand) -> Pla
     // Fundraising, the press, the bribe and the leak are conversations
     // (DEC-114, B5): the action is had with someone where it is done.
     if let Some(talk) = crate::actions::verbs::as_talk(state, content, &cmd) {
+        return talk;
+    }
+    // A tip to the press is a conversation with a reporter (E9).
+    if let Some(talk) = crate::actions::secrets::as_talk(state, content, &cmd) {
         return talk;
     }
     let here = state.player.as_ref().map(|p| p.location);

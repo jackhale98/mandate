@@ -281,7 +281,11 @@ fn state_shape_matches_format_version() {
     // gossip (FALLIBLE_ANSWERS §5): `MemoryKind::GossipedAboutMe` and
     // `CharactersState::passed` (absent while empty). Migration
     // `gossip_passed` (nothing to carry).
-    const EXPECTED: (u16, &str) = (65, "d857c4ae4fbd416a");
+    // v64 -> v66 (v65 kept for F7): secrets (E9). `HiddenFact::secret` and
+    // `cast` (absent when none), `MemoryKind::ExposedMe`, `Source::Frame`,
+    // the acts `investigate` and `tip_press`. Migration `secrets` (nothing
+    // to carry).
+    const EXPECTED: (u16, &str) = (66, "155420029a2a9914");
     let c = content();
     let mut e = generate(
         &WorldConfig {
