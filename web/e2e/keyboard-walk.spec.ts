@@ -63,8 +63,8 @@ const tabToStreet = async (page: Page) => {
 
 /** A border between two neighbourhoods on an open row: two cells of one (`from`, from `at`), then two of the other (`to`).
  *  `awayFromHome`: one whose far side is not home's neighbourhood. */
-const findBorder = async (page: Page, awayFromHome = false) => {
-  const border = await page.evaluate((away) => {
+const findBorder = async (page: Page, awayFromHome = false, notFrom: number | null = null) => {
+  const border = await page.evaluate(([away, skip]) => {
     const v = (window as unknown as Probes).__townStreet?.view;
     if (!v) return null;
     const { width: W, district, districts } = v.map;
@@ -78,10 +78,11 @@ const findBorder = async (page: Page, awayFromHome = false) => {
       const a = hood(i);
       const b = hood(i + 2);
       if (away && b === homeHood) continue;
+      if (skip !== null && a === skip) continue;
       if (a !== null && b !== null && a !== b && hood(i + 1) === a && hood(i + 3) === b) return { at: i, from: a, to: b };
     }
     return null;
-  }, awayFromHome);
+  }, [awayFromHome, notFrom] as const);
   expect(border).not.toBeNull();
   return border as { at: number; from: number; to: number };
 };
@@ -196,7 +197,10 @@ test("held arrows walk the player; the camera follows and the zone label changes
 test("walking on before the engine answers a walk come to rest: the player stays where they walked", async ({ page }) => {
   await start(page, "4242");
   await tabToStreet(page);
-  const border = await findBorder(page);
+  // Not a border out of the neighborhood the engine has the player in: resting there is no move (since the
+  // law-impact and elections tuning, 2026-12-15, seed 4242 starts on the first border's near side).
+  const engineHood = Number(await page.getByTestId("where-zone").getAttribute("data-hood"));
+  const border = await findBorder(page, false, engineHood);
   // Stood on one side as if walked there by the keys: at rest, the street sends the engine there.
   await page.evaluate((c) => {
     const v = (window as unknown as Probes).__townStreet?.view;

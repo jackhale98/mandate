@@ -225,7 +225,9 @@ test("the proposal sheet", async ({ page }, info) => {
 
 test("a debate (an exchange scene)", async ({ page }, info) => {
   test.setTimeout(300_000);
-  await startRun(page, "4242", false);
+  // 4242 until the law-impact and elections tuning (2026-12-15): a favor debt
+  // leads its campaign chapter and holds its one scene; 4243 debates on turn 22.
+  await startRun(page, "4243", false);
   await playTo(page, 22);
   const pocket = await openPocket(page, "today");
   const row = pocket.locator("[data-need='scene']").first();
