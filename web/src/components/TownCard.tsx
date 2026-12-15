@@ -21,6 +21,7 @@ import { roleText } from "./CharacterSheet";
 import { LeadLine, personName } from "./Knowing";
 import { Headlines } from "./Newspaper";
 import { RecapLink } from "./recap/RecapSheet";
+import { RaceStanding } from "./CampaignCards";
 import { StatTile } from "./StatTile";
 import { Fold, Row, RowList } from "./notebook/rows";
 import { ArcLead, Lead } from "./notebook/Leads";
@@ -158,6 +159,8 @@ function Character({ c }: { c: TownCharacterView }) {
           </div>
         )}
       </dl>
+      {/* The race the player stands in, beside the rival: the named opponents in the polls. */}
+      <RaceStanding />
     </section>
   );
 }

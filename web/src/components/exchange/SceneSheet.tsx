@@ -429,7 +429,7 @@ function Scene({ v }: { v: ArcSceneView }) {
             <th scope="col">{tr.t("ui-scene-group")}</th>
             <th scope="col">{tr.t("ui-scene-before")}</th>
             <th scope="col">{tr.t("ui-scene-after")}</th>
-            <th scope="col">{tr.t("ui-scene-change")}</th>
+            <th scope="col">{tr.t("ui-scene-lean-col")}</th>
           </tr>
         </thead>
         <tbody>
@@ -446,6 +446,12 @@ function Scene({ v }: { v: ArcSceneView }) {
           ))}
         </tbody>
       </table>
+      {/* The table is lean; approval is the Notebook's net points, said apart (playtest of 2026-12-15: mixed scales). */}
+      {v.result.approval !== null && v.result.approval !== undefined && (
+        <p className="small" data-testid="scene-approval">
+          {tr.t("ui-scene-approval", { pts: v.result.approval > 0 ? `+${v.result.approval}` : String(v.result.approval) })}
+        </p>
+      )}
       <p className="scn-paper" data-testid="scene-paper">
         <span className="scn-label">{tr.t("ui-scene-paper")}</span> “{say(tr, v.result.headline)}”
       </p>

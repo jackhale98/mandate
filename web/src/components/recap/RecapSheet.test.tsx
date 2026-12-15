@@ -63,8 +63,8 @@ function busy(): RecapView {
       ask(6),
     ],
     changes: [
-      { figure: "approval", label_key: "recap-figure-approval", before: 10, after: 14, reasons: [{ key: "recap-why-press-kind", args: { n: "1" } }] },
-      { figure: "record", label_key: "recap-figure-record", before: 30, after: 30, reasons: [] },
+      { figure: "approval", label_key: "recap-figure-approval", scale_key: "recap-scale-approval", before: 10, after: 14, reasons: [{ key: "recap-why-press-kind", args: { n: "1" } }] },
+      { figure: "record", label_key: "recap-figure-record", scale_key: "recap-scale-record", before: 30, after: 30, reasons: [] },
     ],
   } as unknown as RecapView;
 }
@@ -107,6 +107,9 @@ describe("the night's recap (M6 'While you were away')", () => {
     const changes = within(screen.getByTestId("recap-changes")).getAllByTestId("recap-change");
     expect(changes.map((c) => c.getAttribute("data-figure"))).toEqual(["approval"]);
     expect(changes[0]?.textContent).toContain("A sympathetic story ran about you.");
+    // One labeled scale per figure, approval signed (playtest of 2026-12-15: mixed scales).
+    expect(changes[0]?.textContent).toContain("+10 → +14");
+    expect(changes[0]?.textContent).toContain("(net points, −100 to 100)");
   });
 
   it("goes to the person or walks to the place an item names", () => {

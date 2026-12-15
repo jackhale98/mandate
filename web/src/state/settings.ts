@@ -73,13 +73,12 @@ function offerDue(): boolean {
 }
 
 /**
- * Whether the night's recap opens after a turn: the player's choice, else on. Browser tests that do not ask for it
- * ("1") play on without it (`navigator.webdriver`), so a turn's end leaves the screen as it was.
+ * Whether the night's recap opens after a turn: the player's choice, else on, everywhere (playtest of 2026-12-15: it
+ * was off in an automated browser, so a player driving one never saw it). Browser tests that play on through turns
+ * turn it off in the suite's config (`playwright.config.ts`, "0").
  */
 function readRecap(): boolean {
-  const v = read(RECAP_KEY);
-  if (v === "1" || v === "0") return v === "1";
-  return !(typeof navigator !== "undefined" && navigator.webdriver === true);
+  return read(RECAP_KEY) !== "0";
 }
 
 interface SettingsState {
@@ -87,7 +86,7 @@ interface SettingsState {
   batterySaver: boolean;
   /** The default of "Start with local knowledge" (DEC-091) for a new career. */
   localKnowledge: boolean;
-  /** The night's recap opens by itself after a turn in which something happened. */
+  /** The night's recap opens by itself after every turn. */
   recapAfterTurn: boolean;
   /** The Settings screen is open. */
   open: boolean;

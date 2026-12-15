@@ -133,8 +133,11 @@
     // once: Skip again lets it pass (the player's choice, made knowing).
     // Election night stops it every time: a skip never plays it. With
     // `upkeep_only` the skip's proxy answers no decision and drafts no bill.
+    // Offers are not handed back: one comes almost every turn and lapses
+    // within it (DEC-102: a small offer lapses by design), so a stop for
+    // each would leave no skip; the summary lists the offers that lapsed.
     "hand_back": {
-      "election_night": true, "decisions": true, "promises": true, "offers": true,
+      "election_night": true, "decisions": true, "promises": true, "offers": false,
       "own_votes": true, "upkeep_only": true,
     },
     "legacy": {

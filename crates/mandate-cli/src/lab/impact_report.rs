@@ -530,6 +530,11 @@ pub struct Race {
     pub post: String,
     pub won: bool,
     pub margin: f64,
+    /// The engine's decomposition of the margin (election night's "Why it
+    /// went this way"), in points, signed for the player: what each factor
+    /// gave the player over the other side (clarity pass, 2026-12-15:
+    /// how much of a race is party loyalty against the campaign).
+    pub factors: BTreeMap<String, f64>,
 }
 
 /// One style's term in one world.
@@ -794,6 +799,11 @@ fn play(
             post: r.post.clone(),
             won: r.player_won,
             margin: r3(r.margin),
+            factors: r
+                .decomposition
+                .iter()
+                .map(|(k, m)| (k.clone(), r3(if r.player_won { *m } else { -*m } * 100.0)))
+                .collect(),
         })
         .collect();
     let sp = &w.start.power;
@@ -1223,6 +1233,21 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
                 "worlds_with_a_law_passed": share(ts.iter().filter(|t| !t.player_passed.is_empty()).count(), n),
                 "races": races.len(),
                 "races_won": races.iter().filter(|r| r.won).count(),
+                // Each factor's mean and mean size in the player's races, in
+                // points signed for the player.
+                "race_factors": {
+                    let mut f: BTreeMap<String, (f64, f64)> = BTreeMap::new();
+                    for r in &races {
+                        for (k, m) in &r.factors {
+                            let e = f.entry(k.clone()).or_default();
+                            e.0 += m / races.len() as f64;
+                            e.1 += m.abs() / races.len() as f64;
+                        }
+                    }
+                    f.into_iter()
+                        .map(|(k, (m, a))| (k, json!({ "mean": r3(m), "mean_size": r3(a) })))
+                        .collect::<serde_json::Map<_, _>>()
+                },
                 "in_office_at_end": share(ts.iter().filter(|t| t.end.power.player_post.is_some()).count(), n),
                 "executive_party_changed": share(ts.iter().filter(|t| t.executive_party_changed).count(), n),
                 "largest_party_changed": share(ts.iter().filter(|t| t.largest_party_changed).count(), n),
@@ -1313,7 +1338,7 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
         // stand-in and the same with `/absent`) compared world by world.
         "terms": terms.iter().map(|t| json!({
             "seed": t.seed, "size": t.size, "style": t.style,
-            "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin])).collect::<Vec<_>>(),
+            "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin, r.factors])).collect::<Vec<_>>(),
             "in_office_at_end": t.end.power.player_post.is_some(),
             "career_over": t.career_over,
             "scenes_played": t.scenes.0, "scenes_absent": t.scenes.1,

@@ -496,7 +496,8 @@ pub fn targets(state: &crate::State, content: &ContentBundle) -> Vec<Target> {
                 .map(|(d, w)| SimDate(d.0.saturating_sub(w))),
             // The eve of the final week: the player plays election week.
             SkipTargetKind::Election => election.map(|(d, _)| SimDate(d.0.saturating_sub(7))),
-            // Through the vote to its result.
+            // Up to the vote: election night is handed back, never played
+            // by a skip (`hand_back`, the playtest of 2026-12-15).
             SkipTargetKind::EndOfTerm => election.map(|(d, _)| d),
         };
         if let Some(until) = until.filter(|u| *u > today) {
