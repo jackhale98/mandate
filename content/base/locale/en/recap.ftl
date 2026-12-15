@@ -104,7 +104,8 @@ recap-worry-first = Top worry in { $place }: { $now }.
 recap-press-by = { $outlet }, { $framing }.
 
 ## The player's figures
-recap-figure-approval = Approval
+recap-figure-approval_home = Net approval in your ward
+recap-figure-approval = Net approval, town-wide
 recap-figure-standing = Standing
 recap-figure-record = Record of work
 recap-figure-mandate = Mandate
@@ -131,6 +132,7 @@ recap-why-election-won = You won your election.
 recap-why-election-lost = You lost your election.
 recap-why-month-mandate = A new month: your Mandate follows your own voters' approval.
 recap-why-month-viability = A new month: your Viability follows your Mandate and Standing.
+recap-why-record-fade = A new month: a record of work fades unless you add to it.
 recap-why-record-thin = A new month: your party marks down a thin record of work.
 recap-why-record-strong = A new month: your party rewards a strong record of work.
 

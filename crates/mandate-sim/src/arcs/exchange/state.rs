@@ -273,6 +273,10 @@ pub struct RoundPlayed {
     /// The change in each group's lean.
     pub deltas: Vec<f32>,
     pub event: EventId,
+    /// The line's strength as said (0 when forfeited): what "Why?" calls
+    /// a weak or a strong answer (save v66).
+    #[serde(default)]
+    pub strength: f32,
 }
 
 /// A scene begun and not finished. It never spans a turn.

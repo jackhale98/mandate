@@ -21,7 +21,7 @@
 use super::attacks::{self, KEY_LINE_HOLDS, KEY_SAY, Opponent};
 use super::landing::{self, Ended, RoundIn};
 use super::moves::{self, Deed, Opt};
-use super::state::{ArcExchangeState, ExchangePlayed, PromptNow, RoundPlayed, What};
+use super::state::{ArcExchangeState, ExchangePlayed, GroupLean, PromptNow, RoundPlayed, What};
 use super::{Scene, audience};
 use crate::actions::ActionResult;
 use crate::arcs::{ArcId, ArcRun, cast, step};
@@ -33,7 +33,7 @@ use crate::scheduler::Effect;
 use crate::spine::{Cause, Causes, Link, PlayerAct, Process};
 use crate::state::State;
 use mandate_content::ContentBundle;
-use mandate_content::exchange::{MoveKind, Outcome, SourceKind};
+use mandate_content::exchange::{ExchangeParams, MoveKind, Outcome, SourceKind};
 use serde::{Deserialize, Serialize};
 
 /// What the player does with a scene.
@@ -230,12 +230,54 @@ fn round_causes(log: &EventLog, xs: &ArcExchangeState, prompt: &PromptNow, said:
         .and_event(anchor, Link::Prompted)
 }
 
+/// How a round's room took a line (the result card's `exchange-room-*`
+/// rule): the weighted change in lean against the scene's margin.
+pub(crate) fn room_key(p: &ExchangeParams, groups: &[GroupLean], deltas: &[f32], stood: bool) -> &'static str {
+    let moved: f64 = deltas
+        .iter()
+        .zip(groups)
+        .map(|(d, g)| f64::from(*d) * f64::from(g.weight))
+        .sum();
+    if !stood {
+        "failed"
+    } else if moved >= p.group_margin {
+        "well"
+    } else if moved > 0.0 {
+        "some"
+    } else if moved > -p.group_margin {
+        "flat"
+    } else {
+        "badly"
+    }
+}
+
+/// A line's strength in words: under a third weak, from two thirds strong.
+pub(crate) fn strength_key(strength: f64) -> &'static str {
+    if strength < 1.0 / 3.0 {
+        "weak"
+    } else if strength >= 2.0 / 3.0 {
+        "strong"
+    } else {
+        "fair"
+    }
+}
+
+/// What a round said, for its event: the line (none when forfeited),
+/// whether it stood, how the room took it, and whether the other side had
+/// an answer.
+pub(crate) struct Said<'a> {
+    pub opt: &'a Opt,
+    pub stood: bool,
+    pub room: &'static str,
+    pub answered: bool,
+}
+
 fn round_event(
     run: &ArcRun,
     sc: &Scene<'_>,
     round: u8,
     prompt: &PromptNow,
-    o: Option<(&Opt, bool)>,
+    o: Option<&Said<'_>>,
 ) -> EventKind {
     EventKind::ArcExchange {
         arc: run.id.0,
@@ -245,9 +287,86 @@ fn round_event(
         at: run.at,
         round,
         source: prompt.attack.source.key().to_string(),
-        option: o.map(|x| x.0.id.clone()).unwrap_or_default(),
-        stood: o.is_some_and(|x| x.1),
+        option: o.map(|x| x.opt.id.clone()).unwrap_or_default(),
+        stood: o.is_some_and(|x| x.stood),
+        room: o.map(|x| x.room.to_string()).unwrap_or_default(),
+        strength: o
+            .map(|x| strength_key(x.opt.line.strength).to_string())
+            .unwrap_or_default(),
+        answered: o.is_some_and(|x| x.answered),
     }
+}
+
+/// What decided a scene (the playtest of 2026-12-15: a lost debate's
+/// "Why?" said only "you said your piece, and it stood"), most telling
+/// first, each with its count where it has one: the preparation the scene
+/// allowed and the player did or did not do, how strong their lines were,
+/// the other side's answers, lines that did not stand up, rounds left
+/// unanswered, and which way the room went.
+pub(crate) fn decided(
+    sc: &Scene<'_>,
+    run: &ArcRun,
+    xs: &ArcExchangeState,
+    outcome: Outcome,
+    result: f64,
+) -> Vec<(String, i32)> {
+    let mut out: Vec<(String, i32)> = Vec::new();
+    let said: Vec<&super::state::RoundPlayed> =
+        xs.rounds.iter().filter(|r| r.kind.is_some()).collect();
+    let won = outcome == Outcome::Won;
+    if !sc.def.prep.is_empty() {
+        let done = sc.def.prep.iter().filter(|x| run.has_mark(&x.mark)).count() as i32;
+        if done == 0 && !won {
+            out.push(("unprepared".into(), 0));
+        } else if done > 0 && won {
+            out.push(("prepared".into(), done));
+        }
+    }
+    let n = said.len().max(1) as f64;
+    let mean = said.iter().map(|r| f64::from(r.strength)).sum::<f64>() / n;
+    let weak = said.iter().filter(|r| f64::from(r.strength) < 1.0 / 3.0).count() as i32;
+    if !said.is_empty() && !won && weak * 2 >= said.len() as i32 {
+        out.push(("weak_lines".into(), weak));
+    } else if !said.is_empty() && won && mean >= 2.0 / 3.0 {
+        out.push(("strong_lines".into(), said.len() as i32));
+    }
+    let answered = said.iter().filter(|r| r.answered).count() as i32;
+    if answered > 0 {
+        out.push(("answered".into(), answered));
+    }
+    let fell = said.iter().filter(|r| !r.stood).count() as i32;
+    if fell > 0 {
+        out.push(("fell".into(), fell));
+    }
+    let left = xs.rounds.iter().filter(|r| r.kind.is_none()).count() as i32;
+    if left > 0 {
+        out.push(("unanswered".into(), left));
+    }
+    let key = if result > 0.0 {
+        "room_with"
+    } else if result < 0.0 {
+        "room_against"
+    } else {
+        "room_still"
+    };
+    out.push((key.into(), 0));
+    // What it did to the crowd's approval of the player, in net points
+    // (the Notebook's scale; `world.approve` × the crowd's change in lean).
+    let (moved, weight) = xs
+        .groups
+        .iter()
+        .filter(|g| g.group.crowd())
+        .fold((0.0, 0.0), |(m, w), g| {
+            (
+                m + f64::from(g.weight) * f64::from(g.lean - g.start),
+                w + f64::from(g.weight),
+            )
+        });
+    if weight > 0.0 {
+        let pts = (sc.params.world.approve * moved / weight * 100.0).round() as i32;
+        out.push(("approval".into(), pts));
+    }
+    out
 }
 
 fn say(
@@ -306,9 +425,15 @@ fn say(
     let variant =
         attacks::keyed(seed, KEY_SAY, &run, &sc.bref, xs.round, key).range_i64(1, variants) as u8;
     let causes = round_causes(&state.events, &xs, &prompt, true);
+    let said = Said {
+        opt: &o,
+        stood,
+        room: room_key(p, &xs.groups, &deltas, stood),
+        answered,
+    };
     let ev = state.events.record(
         date,
-        round_event(&run, sc, xs.round, &prompt, Some((&o, stood))),
+        round_event(&run, sc, xs.round, &prompt, Some(&said)),
         causes,
     );
     // The line's own deeds: the run's, then requests to the owners.
@@ -389,6 +514,7 @@ fn say(
         answered,
         deltas,
         event: ev,
+        strength: o.line.strength as f32,
     });
     let last = xs.round >= sc.def.rounds(p);
     let round = xs.round;
@@ -714,6 +840,7 @@ pub(crate) fn close(
         outcome: outcome.key().to_string(),
         result_pm: (result * 1000.0).round() as i32,
         facts: cast::facts(v, sc.arc, run),
+        decided: decided(sc, run, xs, outcome, result),
     };
     Closed {
         outcome,
@@ -745,7 +872,17 @@ pub(crate) fn plan(
     for u in &mut left {
         u.prompt.attack.anchor = u.prompt.attack.anchor.filter(|e| log.get(*e).is_some());
     }
-    let closed = close(v, sc, run, xs, absent);
+    let mut closed = close(v, sc, run, xs, absent);
+    // The rounds about to be forfeited count among what decided it.
+    if !left.is_empty()
+        && let EventKind::ArcExchangeEnded { decided, .. } = &mut closed.event
+    {
+        let at = decided
+            .iter()
+            .position(|(k, _)| k.starts_with("room_"))
+            .unwrap_or(decided.len());
+        decided.insert(at, ("unanswered".into(), left.len() as i32));
+    }
     Plan { left, closed }
 }
 
@@ -779,6 +916,7 @@ pub(crate) fn commit(
             answered: false,
             deltas: u.deltas,
             event: ev,
+            strength: 0.0,
         });
     }
     let said = xs.rounds.iter().any(|r| r.kind.is_some());

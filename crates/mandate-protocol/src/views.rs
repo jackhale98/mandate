@@ -341,10 +341,18 @@ fn arc_event(e: &DomainEvent, engine: &Engine) -> Option<(String, BTreeMap<Strin
             round,
             option,
             stood,
+            room,
+            strength,
+            answered,
             ..
         } => {
             args.insert("round".into(), round.to_string());
             args.insert("stood".into(), if *stood { "yes" } else { "no" }.into());
+            // How it landed (playtest 2026-12-15: a lost debate's rounds
+            // all read "it stood").
+            args.insert("room".into(), room.clone());
+            args.insert("strength".into(), strength.clone());
+            args.insert("answered".into(), if *answered { "yes" } else { "no" }.into());
             let key = if option.is_empty() {
                 "event-arc-exchange-unanswered"
             } else {

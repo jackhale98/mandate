@@ -587,8 +587,19 @@ fn prompt_args(
             .unwrap_or_default()
     };
     match &a.subject.what {
+        // Whether the law is still in force (`law_state`): an attack on one
+        // that is does not say people are waiting for it to start.
         What::Law { policy } => {
             out.push(("law_key".into(), law_key(*policy)));
+            let live = state
+                .policy
+                .instances
+                .get(*policy as usize)
+                .is_some_and(|i| i.active());
+            out.push((
+                "law_state".into(),
+                if live { "in_force" } else { "ended" }.into(),
+            ));
         }
         // What a yes would cost (`bind`): the seat, the party, a promise.
         What::Bill { policy } if a.source == SourceKind::Bind => {

@@ -145,6 +145,51 @@ pub fn delivery(v: &View<'_>, p: &ExchangeParams, inst: &PolicyInstance) -> Opti
     best
 }
 
+/// What a law has done on a worry, in its own measure (the playtest of
+/// 2026-12-15: a record line names the law's real effect): the reading of
+/// its ledger that answers the worry most, as (the reading's key, without
+/// a prefix's `_`; the amount). `None` when its ledger shows nothing there.
+pub fn delivered_reading(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    inst: &PolicyInstance,
+    concern: &str,
+) -> Option<(String, f64)> {
+    let w = p.worries.iter().find(|w| w.concern == concern)?;
+    let world = v.r.world;
+    let residents: f64 = inst
+        .at()
+        .hoods(world)
+        .iter()
+        .map(|h| v.r.population().hood_total(*h) as f64)
+        .sum();
+    let mut best: Option<(f64, String, f64)> = None;
+    for r in &w.readings {
+        let read: f64 = if r.key.ends_with('_') {
+            inst.ledger
+                .iter()
+                .filter(|(k, _)| k.starts_with(&r.key))
+                .map(|(_, x)| *x)
+                .sum()
+        } else {
+            inst.ledger.get(&r.key).copied().unwrap_or(0.0)
+        };
+        let full = if r.per_thousand {
+            r.full * (residents / 1000.0).pmax(1.0)
+        } else {
+            r.full
+        };
+        if full <= 0.0 || read <= 0.0 {
+            continue;
+        }
+        let share = read / full;
+        if best.as_ref().is_none_or(|b| share > b.0) {
+            best = Some((share, r.key.trim_end_matches('_').to_string(), read));
+        }
+    }
+    best.map(|(_, k, x)| (k, x))
+}
+
 /// Who is across from the player, as the deck reads them.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Opponent {

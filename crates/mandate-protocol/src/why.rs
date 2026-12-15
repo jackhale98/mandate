@@ -171,6 +171,81 @@ pub struct WhyView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account: Option<crate::impact::AccountView>,
+    /// A race's result: how much each factor added to (or took from) the
+    /// winner's lead, as election night shows it (the playtest of
+    /// 2026-12-15: after a skip, "You won" cited only the calendar and the
+    /// part nobody controls).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub race: Option<WhyRaceView>,
+    /// A scene's result: what decided it, most telling first (a lost
+    /// debate said only "you said your piece, and it stood").
+    #[ts(as = "Option<Vec<crate::pocket::TextView>>", optional)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub decided: Vec<crate::pocket::TextView>,
+}
+
+/// The factors of a race the event decided ([`WhyView::race`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct WhyRaceView {
+    pub factors: Vec<crate::campaign::FactorView>,
+    /// From the player's side when they lost (what cost them): the client
+    /// shows each factor's margin times this.
+    pub sign: i8,
+}
+
+/// A race's factors for its result event ([`WhyView::race`]).
+fn race_of(engine: &Engine, e: &DomainEvent) -> Option<WhyRaceView> {
+    let EventKind::RaceDecided {
+        winner,
+        post: Some(post),
+        player_ran,
+        player_won,
+        ..
+    } = &e.kind
+    else {
+        return None;
+    };
+    let st = engine.state();
+    let me = st.player.as_ref()?.politician;
+    let r = st
+        .politics
+        .elections
+        .results
+        .iter()
+        .find(|r| r.date == e.date && r.seat == *post && r.winner.0 == *winner)?;
+    let whose = (*player_ran).then(|| crate::campaign::record_whose(st, r, me));
+    Some(WhyRaceView {
+        factors: r
+            .decomposition
+            .iter()
+            .map(|f| crate::campaign::FactorView {
+                key: crate::campaign::factor_key(&f.factor, whose),
+                factor: f.factor.clone(),
+                margin: f64::from(f.margin),
+            })
+            .collect(),
+        sign: if *player_ran && !*player_won { -1 } else { 1 },
+    })
+}
+
+/// What decided a scene, as lines ([`WhyView::decided`]).
+fn decided_of(e: &DomainEvent) -> Vec<crate::pocket::TextView> {
+    let EventKind::ArcExchangeEnded { decided, .. } = &e.kind else {
+        return Vec::new();
+    };
+    decided
+        .iter()
+        .map(|(k, n)| {
+            let t = crate::pocket::TextView::new(format!("exchange-decided-{k}"));
+            if k == "approval" {
+                t.with("pts", if *n > 0 { format!("+{n}") } else { n.to_string() })
+            } else {
+                t.with("n", n.to_string())
+            }
+        })
+        .collect()
 }
 
 /// The law an event is a step of, or a works of (DEC-111 §6).
@@ -547,5 +622,7 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
         depth: max,
         max_depth: WHY_MAX_DEPTH,
         account,
+        race: race_of(engine, start),
+        decided: decided_of(start),
     })
 }

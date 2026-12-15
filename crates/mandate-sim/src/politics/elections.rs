@@ -284,7 +284,9 @@ pub fn daily(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             campaign_week(st, r, out);
             broker_backing(st, r, out);
         }
-        if since.is_multiple_of(params.polls.every_days.max(1) as u32) && since > 0 {
+        // From the day the campaign opens (playtest 2026-12-15: the race
+        // had no poll to show until its third week).
+        if since.is_multiple_of(params.polls.every_days.max(1) as u32) {
             publish_polls(st, r, out, day);
         }
     }

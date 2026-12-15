@@ -196,10 +196,16 @@ pub struct RecapMemberView {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct RecapChangeView {
-    /// `approval` (points, −100..100), `standing`, `record`, `mandate`,
+    /// `approval_home` (net points, −100..100, in the player's own
+    /// district: the Notebook's "You, in your ward"), `approval` (the
+    /// same, town-wide), `standing`, `record`, `mandate`,
     /// `viability`, `legal_jeopardy`, `health` (0..100).
     pub figure: String,
     pub label_key: String,
+    /// The figure's scale, said once (`recap-scale-approval`: net points,
+    /// −100 to 100, as the Notebook shows them; `-track`, `-record`: out
+    /// of 100).
+    pub scale_key: String,
     #[ts(type = "number")]
     pub before: i64,
     #[ts(type = "number")]
@@ -1092,6 +1098,11 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
     let rd = |x: f32| x.round() as i64;
     let (a, b) = (&r.start, &r.end);
     let figures = [
+        (
+            "approval_home",
+            rd(a.approval_home * 100.0),
+            rd(b.approval_home * 100.0),
+        ),
         ("approval", rd(a.approval * 100.0), rd(b.approval * 100.0)),
         ("standing", rd(a.standing), rd(b.standing)),
         ("record", rd(a.record * 100.0), rd(b.record * 100.0)),
@@ -1100,13 +1111,16 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
         ("legal_jeopardy", rd(a.legal_jeopardy), rd(b.legal_jeopardy)),
         ("health", rd(a.health), rd(b.health)),
     ];
-    // What the night's events say moved each figure.
-    let mut why: BTreeMap<&str, Vec<TextView>> = BTreeMap::new();
-    let mut add = |f: &'static [&'static str], t: TextView| {
-        for x in f {
+    // What the night's events say moved each figure, with the way each
+    // pushes it (+1 up, −1 down, 0 either): a reason is given only for a
+    // move its way (playtest 2026-12-15: "Record of work 84 → 77: Your
+    // bill became law").
+    let mut why: BTreeMap<&str, Vec<(i8, TextView)>> = BTreeMap::new();
+    let mut add = |f: &'static [(&'static str, i8)], t: TextView| {
+        for (x, sign) in f {
             let v = why.entry(x).or_default();
-            if !v.contains(&t) {
-                v.push(t.clone());
+            if !v.iter().any(|(_, u)| *u == t) {
+                v.push((*sign, t.clone()));
             }
         }
     };
@@ -1137,29 +1151,35 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
     }
     if hostile > 0 {
         add(
-            &["approval"],
+            &[("approval", -1), ("approval_home", -1)],
             TextView::new("recap-why-press-hostile").with("n", hostile.to_string()),
         );
     }
     if kind > 0 {
         add(
-            &["approval"],
+            &[("approval", 1), ("approval_home", 1)],
             TextView::new("recap-why-press-kind").with("n", kind.to_string()),
         );
     }
     for e in night_events(engine, r) {
         match &e.kind {
             EventKind::ScandalBroke { politician, .. } if *politician == me.0 => add(
-                &["standing", "approval"],
+                &[("standing", -1), ("approval", -1), ("approval_home", -1)],
                 TextView::new("recap-why-scandal"),
             ),
             EventKind::PolicyEnacted { policy, .. } if my_bill(*policy) => add(
-                &["record", "standing", "approval"],
+                &[
+                    ("record", 1),
+                    ("standing", 1),
+                    ("approval", 1),
+                    ("approval_home", 1),
+                ],
                 policy_text("recap-why-law-mine", *policy),
             ),
-            EventKind::PolicyFailed { policy, .. } if my_bill(*policy) => {
-                add(&["standing"], policy_text("recap-why-bill-failed", *policy))
-            }
+            EventKind::PolicyFailed { policy, .. } if my_bill(*policy) => add(
+                &[("standing", -1)],
+                policy_text("recap-why-bill-failed", *policy),
+            ),
             EventKind::AskResolved {
                 ask,
                 template,
@@ -1170,9 +1190,9 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
                 ask_args(engine, *ask, template, &mut args);
                 add(
                     if outcome == "kept" {
-                        &["standing", "record"]
+                        &[("standing", 1), ("record", 1)]
                     } else {
-                        &["standing"]
+                        &[("standing", -1)]
                     },
                     TextView::of(format!("recap-why-ask-{outcome}"), args),
                 );
@@ -1182,7 +1202,7 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
                 if *politician == me.0 =>
             {
                 add(
-                    &["standing", "legal_jeopardy"],
+                    &[("standing", -1), ("legal_jeopardy", 1)],
                     TextView::new("recap-why-case"),
                 )
             }
@@ -1191,7 +1211,11 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
                 player_won,
                 ..
             } => add(
-                &["mandate", "standing", "viability"],
+                if *player_won {
+                    &[("mandate", 1), ("standing", 1), ("viability", 1)]
+                } else {
+                    &[("mandate", -1), ("standing", -1), ("viability", -1)]
+                },
                 TextView::new(if *player_won {
                     "recap-why-election-won"
                 } else {
@@ -1203,25 +1227,42 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
     }
     // The month's own rules (`player::monthly`).
     if month {
-        add(&["mandate"], TextView::new("recap-why-month-mandate"));
-        add(&["viability"], TextView::new("recap-why-month-viability"));
+        add(&[("mandate", 0)], TextView::new("recap-why-month-mandate"));
+        add(&[("viability", 0)], TextView::new("recap-why-month-viability"));
+        // Records fade each month (`career.record_fade`) unless renewed.
+        add(&[("record", -1)], TextView::new("recap-why-record-fade"));
         let k = &content.career;
         let rec = a.record as f64;
         if rec < k.thin_record {
-            add(&["standing"], TextView::new("recap-why-record-thin"));
+            add(&[("standing", -1)], TextView::new("recap-why-record-thin"));
         } else if rec > k.strong_record {
-            add(&["standing"], TextView::new("recap-why-record-strong"));
+            add(&[("standing", 1)], TextView::new("recap-why-record-strong"));
         }
     }
     figures
         .into_iter()
         .filter(|(_, x, y)| x != y)
-        .map(|(f, x, y)| RecapChangeView {
-            figure: f.into(),
-            label_key: format!("recap-figure-{f}"),
-            before: x,
-            after: y,
-            reasons: why.remove(f).unwrap_or_default(),
+        .map(|(f, x, y)| {
+            let way = (y - x).signum() as i8;
+            RecapChangeView {
+                figure: f.into(),
+                label_key: format!("recap-figure-{f}"),
+                scale_key: match f {
+                    "approval" | "approval_home" => "recap-scale-approval",
+                    "record" => "recap-scale-record",
+                    _ => "recap-scale-track",
+                }
+                .into(),
+                before: x,
+                after: y,
+                reasons: why
+                    .remove(f)
+                    .unwrap_or_default()
+                    .into_iter()
+                    .filter(|(sign, _)| *sign == 0 || *sign == way)
+                    .map(|(_, t)| t)
+                    .collect(),
+            }
         })
         .collect()
 }

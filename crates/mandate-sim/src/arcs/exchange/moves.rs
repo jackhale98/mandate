@@ -525,6 +525,19 @@ pub fn options(
                             ("law_key".into(), law_key),
                             ("worry_key".into(), concern_key(content, &concern)),
                         ];
+                        // What it has done, in its own measure (playtest
+                        // 2026-12-15: the record names the law's effect).
+                        if let Some((reading, amount)) =
+                            inst.and_then(|i| attacks::delivered_reading(v, p, i, &concern))
+                        {
+                            let n = amount.round() as i64;
+                            o.notes.push(note(
+                                "exchange-note-record-effect",
+                                &[("effect", reading.clone()), ("amount", n.to_string())],
+                            ));
+                            o.args.push(("effect".into(), reading));
+                            o.args.push(("amount".into(), n.to_string()));
+                        }
                         push(o, false);
                     }
                     // The rest of the record speaks too (§17): a vote cast
@@ -1392,6 +1405,11 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
             .copied()
             .find(|i| !picked.contains(i) && f(&opts[*i]) && fits(*i, picked))
     };
+    // The record speaks where the round touches it (playtest 2026-12-15:
+    // five laws passed and never one offered): the best line from the
+    // player's record that answers the prompt is always offered.
+    let i = first(&|o| o.kind == MoveKind::Record && o.line.answers, &picked);
+    take(i, &mut picked);
     let i = first(&|o| o.line.answers && o.kind != MoveKind::Pass, &picked);
     take(i, &mut picked);
     let i = first(&|o| !o.line.answers, &picked);

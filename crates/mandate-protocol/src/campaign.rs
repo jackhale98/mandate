@@ -138,6 +138,127 @@ pub struct CampaignView {
     /// Why the player is not on the ballot they filed for this campaign
     /// (`EventKind::NominationRefused`): a Fluent key with its arguments.
     pub refusal: Option<RefusalView>,
+    /// Where the player stands in their race, from the published polls
+    /// (Today and the Notebook; the playtest of 2026-12-15: no poll or
+    /// head-to-head before the vote). `None` when they are on no ballot.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub standing: Option<RaceStandingView>,
+}
+
+/// One candidate in the player's race, as the polls have them.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct StandingRowView {
+    pub politician: u32,
+    pub name: String,
+    pub party: Option<u32>,
+    pub is_player: bool,
+    pub is_incumbent: bool,
+    /// Share in the poll average (0..1), once a poll is out.
+    pub share: Option<f64>,
+    /// Points gained (or lost) since the polls before the latest one.
+    pub change: Option<i32>,
+}
+
+/// Where the player stands in their race (the published polls only, never
+/// the model's truth, DEC-029: the same polls the party office shows).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct RaceStandingView {
+    pub post: PostDto,
+    /// The player first, then the others by their share.
+    pub rows: Vec<StandingRowView>,
+    /// The latest poll's day, and how many are out.
+    pub polled: Option<DateView>,
+    pub polls: u32,
+    /// The player's lead over the strongest other candidate, in points
+    /// (negative: behind), in the poll average.
+    pub lead: Option<i32>,
+    /// `race-standing-ahead`, `-behind`, `-close` (within the polls'
+    /// margin), or `-unpolled` (no poll yet).
+    pub status_key: String,
+}
+
+/// The player's race, as the polls stand (see [`RaceStandingView`]).
+pub fn race_standing(engine: &Engine) -> Option<RaceStandingView> {
+    let st = engine.state();
+    let me = st.player.as_ref()?.politician;
+    let el = &st.politics.elections;
+    let (ri, race) = el
+        .races
+        .iter()
+        .enumerate()
+        .find(|(_, r)| r.candidates.iter().any(|c| c.politician == me))?;
+    let mine: Vec<&mandate_sim::politics::elections::Poll> =
+        el.polls.iter().filter(|p| p.race as usize == ri).collect();
+    let avg = elections::poll_average(el, ri);
+    // The average as it stood before the latest poll day: its trend.
+    let before = mine.last().and_then(|last| {
+        let earlier = mandate_sim::politics::elections::ElectionState {
+            polls: el
+                .polls
+                .iter()
+                .filter(|p| p.race as usize == ri && p.date < last.date)
+                .cloned()
+                .collect(),
+            ..Default::default()
+        };
+        elections::poll_average(&earlier, ri)
+    });
+    let pts = |x: f32| (x * 100.0).round() as i32;
+    let mut rows: Vec<StandingRowView> = race
+        .candidates
+        .iter()
+        .enumerate()
+        .map(|(ci, c)| StandingRowView {
+            politician: c.politician.0,
+            name: name_of(engine, c.politician),
+            party: c.party.map(|p| p.0),
+            is_player: c.politician == me,
+            is_incumbent: race.incumbent == Some(c.politician),
+            share: avg.as_ref().and_then(|a| a.get(ci)).map(|x| f64::from(*x)),
+            change: match (&avg, &before) {
+                (Some(a), Some(b)) => a
+                    .get(ci)
+                    .zip(b.get(ci))
+                    .map(|(x, y)| pts(*x) - pts(*y)),
+                _ => None,
+            },
+        })
+        .collect();
+    rows.stable_sort_by(|a, b| {
+        b.is_player
+            .cmp(&a.is_player)
+            .then(b.share.unwrap_or(0.0).pcmp(&a.share.unwrap_or(0.0)))
+    });
+    let me_share = rows.first().and_then(|r| r.share);
+    let best_other = rows
+        .iter()
+        .skip(1)
+        .filter_map(|r| r.share)
+        .fold(None::<f64>, |m, x| Some(m.map_or(x, |m| m.pmax(x))));
+    let lead = me_share
+        .zip(best_other)
+        .map(|(a, b)| ((a - b) * 100.0).round() as i32);
+    // Within the polls' own error (two standard errors of a lead in a
+    // sample of the pollsters' size): too close to call.
+    let n = f64::from(engine.content().politics.polls.sample_size.max(1));
+    let margin = (2.0 * mandate_core::math::sqrt(0.5 / n) * 100.0).round() as i32;
+    let status = match lead {
+        None => "unpolled",
+        Some(l) if l.abs() <= margin => "close",
+        Some(l) if l > 0 => "ahead",
+        Some(_) => "behind",
+    };
+    Some(RaceStandingView {
+        post: post_dto(engine, race.seat),
+        rows,
+        polled: mine.last().map(|p| DateView::of(p.date)),
+        polls: mine.len() as u32,
+        lead,
+        status_key: format!("race-standing-{status}"),
+    })
 }
 
 /// What became of the player's post at the latest election.
@@ -717,6 +838,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
         last_election: last.map(DateView::of),
         seat_outcome: seat_outcome(engine),
         refusal: current_refusal(engine),
+        standing: race_standing(engine),
     })
 }
 

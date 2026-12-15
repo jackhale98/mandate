@@ -146,6 +146,11 @@ pub struct Snapshot {
     /// turn's first day stands in ([`Snapshot::shown`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub day: Option<SimDate>,
+    /// The player's approval in their own district (−1..1, residents
+    /// weighted): the Notebook's "You, in your ward", on the same scale as
+    /// `approval` (save v66; absent before).
+    #[serde(default)]
+    pub approval_home: f32,
 }
 
 impl Snapshot {
@@ -546,6 +551,9 @@ pub fn snapshot(state: &crate::State, content: &ContentBundle) -> Snapshot {
         executive,
         laws,
         approval: pl.map_or(0.0, |p| focus_approval(state, &p.focus())),
+        approval_home: pl.map_or(0.0, |p| {
+            hoods_approval(state, crate::policy::ward_hoods(&state.world, p.district()))
+        }),
         record: pl
             .and_then(|p| state.politics.get(p.politician))
             .map_or(0.0, |p| p.record),
@@ -562,6 +570,11 @@ fn focus_approval(state: &crate::State, focus: &[crate::world::Jurisdiction]) ->
     let mut hoods: Vec<usize> = focus.iter().flat_map(|j| j.hoods(&state.world)).collect();
     hoods.stable_sort();
     hoods.dedup();
+    hoods_approval(state, hoods)
+}
+
+/// The player's approval across neighbourhoods (−1..1), residents weighted.
+fn hoods_approval(state: &crate::State, hoods: Vec<usize>) -> f32 {
     let (mut acc, mut w) = (0.0f64, 0.0f64);
     for h in hoods {
         for c in state
@@ -994,6 +1007,127 @@ pub fn check_interrupts(
         }
     }
     fired
+}
+
+/// One of the player's choices that the coming turn would settle without
+/// them (`act_flow.hand_back`): its kind (`election_night`, `decision`,
+/// `promise`, `offer`, `own_vote`), a key naming it with its date, and the
+/// arguments its message reads.
+#[derive(Clone, Debug, PartialEq)]
+pub struct HandBack {
+    pub kind: &'static str,
+    pub key: String,
+    pub args: Vec<(String, String)>,
+}
+
+/// What a skip hands back before it plays a turn (DEC-102 clause 7; the
+/// 2026-12-15 playtest): what the turn about to be played would settle
+/// without the player, in the order a stop names them. Election night
+/// first: a skip never plays it.
+pub fn hand_back(state: &crate::State, content: &ContentBundle) -> Vec<HandBack> {
+    let rules = &content.act_flow.hand_back;
+    let Some(pl) = state.player.as_ref() else {
+        return Vec::new();
+    };
+    let me = pl.politician;
+    let today = state.calendar.date;
+    // The last day the coming turn plays (`Engine::end_one_turn`).
+    let until = today.add_days(crate::characters::routines::turn_days(state, content));
+    let mut out = Vec::new();
+    if rules.election_night {
+        let focus = pl.focus();
+        if let Some(r) = state
+            .politics
+            .elections
+            .races
+            .iter()
+            .filter(|r| r.election_day <= until)
+            .filter(|r| {
+                r.candidates.iter().any(|c| c.politician == me) || focus.contains(&r.seat.at())
+            })
+            .min_by_key(|r| r.election_day)
+        {
+            out.push(HandBack {
+                kind: "election_night",
+                key: format!("election:{}", r.election_day.0),
+                args: vec![("days".into(), today.days_until(r.election_day).to_string())],
+            });
+        }
+    }
+    if rules.decisions {
+        for d in state.narrative.pending().filter(|d| d.deadline <= until) {
+            out.push(HandBack {
+                kind: "decision",
+                key: format!("decision:{}", d.id.0),
+                args: vec![
+                    ("decision".into(), d.id.0.to_string()),
+                    ("template".into(), d.template.clone()),
+                ],
+            });
+        }
+    }
+    if rules.promises || rules.offers {
+        for a in state.asks.open().filter(|a| a.next_date().is_some_and(|d| d <= until)) {
+            let kind = if a.offered() { "offer" } else { "promise" };
+            if (kind == "offer" && !rules.offers) || (kind == "promise" && !rules.promises) {
+                continue;
+            }
+            out.push(HandBack {
+                kind,
+                key: format!("{kind}:{}", a.id.0),
+                args: vec![
+                    ("ask".into(), a.id.0.to_string()),
+                    ("template".into(), a.template.clone()),
+                ],
+            });
+        }
+    }
+    if rules.own_votes {
+        for p in state.policy.instances.iter().filter(|p| {
+            p.sponsor == Some(me)
+                && p.status == crate::policy::PolicyStatus::UnderConsideration
+                && p.next_stage_on.is_some_and(|d| d <= until)
+                && !state.politics.declared_votes.contains_key(&(me.0, p.id.0))
+        }) {
+            out.push(HandBack {
+                kind: "own_vote",
+                key: format!("own_vote:{}:{}", p.id.0, p.stage),
+                args: vec![("policy".into(), p.id.0.to_string())],
+            });
+        }
+    }
+    out
+}
+
+/// The stop for what a skip hands back before its next turn, if any:
+/// election night always; anything else the first time (`handed`: the
+/// keys handed back by earlier stops, kept on the act; what is no longer
+/// due is dropped from it, what this stop hands back is added).
+pub fn hand_back_stop(
+    state: &crate::State,
+    content: &ContentBundle,
+    handed: &mut Vec<String>,
+) -> Option<SkipStop> {
+    let now = hand_back(state, content);
+    handed.retain(|k| now.iter().any(|h| &h.key == k));
+    let first = now
+        .iter()
+        .find(|h| h.kind == "election_night" || !handed.contains(&h.key))?
+        .clone();
+    let more = now.len().saturating_sub(1);
+    for h in &now {
+        if h.kind != "election_night" && !handed.contains(&h.key) {
+            handed.push(h.key.clone());
+        }
+    }
+    handed.stable_sort();
+    let mut args = first.args;
+    args.push(("more".into(), more.to_string()));
+    Some(SkipStop::Interrupted {
+        interrupt: format!("hand_back.{}", first.kind),
+        key: format!("skip-hand-back-{}", first.kind.replace('_', "-")),
+        args,
+    })
 }
 
 /// A run that reads one turn's end (the night's recap, `crate::recap`):

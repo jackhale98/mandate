@@ -67,11 +67,18 @@ pub struct ProxyTurn {
     done: bool,
     /// A bill drafted this turn, to introduce next.
     drafted: Option<u32>,
+    /// Upkeep only (a time skip, `act_flow.hand_back.upkeep_only`): it
+    /// answers no decision and drafts no bill; those are the player's.
+    upkeep: bool,
 }
 
 impl ProxyTurn {
+    /// The proxy of a time skip: the player's standing directives, and
+    /// upkeep only where the content says so (DEC-102 clause 7).
     pub fn new(state: &crate::State, content: &ContentBundle) -> Self {
-        Self::with(crate::skip::settings(&state.act.directives, content))
+        let mut t = Self::with(crate::skip::settings(&state.act.directives, content));
+        t.upkeep = content.act_flow.hand_back.upkeep_only;
+        t
     }
 
     /// A turn by a directive set of the caller's (the stand-in players,
@@ -91,6 +98,7 @@ impl ProxyTurn {
             commands: 0,
             done: false,
             drafted: None,
+            upkeep: false,
         }
     }
 
@@ -237,6 +245,9 @@ impl ProxyTurn {
     }
 
     fn answer(&mut self, st: &crate::State, content: &ContentBundle) -> Option<PlayerCommand> {
+        if self.upkeep {
+            return None;
+        }
         let pending: Vec<&crate::narrative::Decision> = st
             .narrative
             .pending()
@@ -333,6 +344,8 @@ impl ProxyTurn {
                         policy: Some(bill),
                     }))
                 }
+                // A new bill is the player's to draft (upkeep only).
+                None if self.upkeep => None,
                 None => {
                     let t = best_template(st, content)?;
                     self.last = Some(Pending::Draft);
