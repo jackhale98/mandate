@@ -62,7 +62,8 @@ describe("the career card", () => {
     render(<CareerCard />);
     const walked = screen.getByTestId("card-races").querySelector('[data-outcome="walked_away"]');
     expect(walked?.textContent).toContain("walked away from");
-    expect(walked?.textContent).toMatch(/rated \d+%/);
+    // In plain words (playtest 2026-12-15: "rated 100% (4 of 4 plays won)").
+    expect(walked?.textContent).toMatch(/\d+ of \d+ trial runs from here were won \(\d+%\)/);
     expect(screen.getByTestId("card-arcs").textContent).toContain("still underway");
     expect(screen.getByTestId("career-card").textContent).not.toMatch(unfilled);
   });

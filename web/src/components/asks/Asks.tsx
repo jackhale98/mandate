@@ -101,11 +101,12 @@ function NextStep({ a }: { a: AskView }) {
                 className="btn btn-sm btn-primary"
                 disabled={busy}
                 aria-label={tr.t("ui-ask-go-to-sort", { place: placeName(tr, desk), ask: title, pct: Math.round(a.odds * 100) })}
-                onClick={() => void visit(desk.location)}
+                // One tap: walk to the desk, and sort it out there (playtest 2026-12-15: arriving needed the pocket again).
+                onClick={() => void visit(desk.location, () => casework(a.id))}
                 data-testid={`ask-go-${a.id}`}
               >
                 <span aria-hidden="true">{placeIcon(desk.kind_key)} </span>
-                {tr.t("ui-walk-to", { place: placeName(tr, desk) })}
+                {tr.t("ui-ask-sort-at", { place: placeName(tr, desk) })}
               </button>
             ) : (
               <button

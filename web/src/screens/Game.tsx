@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useGame } from "../state/gameStore";
-import { formatCount, formatDate, formatDay } from "../i18n/format";
+import { formatCount, formatDate, formatDay, slotMarks } from "../i18n/format";
 import { MunicipalityPanel } from "../components/MunicipalityPanel";
 import { NationalEconomy } from "../components/NationalEconomy";
 import { ElectionNight } from "../components/CampaignCards";
@@ -233,9 +233,8 @@ export function Game() {
                 {/* The separator belongs to the dots: when the line wraps they go down together, never "Turn 0 ·" on its own. */}
                 <span className="gamebar-more">
                   {"· "}
-                  <span className="gamebar-slots" data-testid="hud-slots" role="img" aria-label={tr.t("ui-slots", { left: pocket.slots_left })}>
-                    {"●".repeat(pocket.slots_left)}
-                    {"○".repeat(Math.max(0, pocket.slots_total - pocket.slots_left))}
+                  <span className="gamebar-slots" data-testid="hud-slots" role="img" aria-label={tr.t("ui-slots", { left: pocket.slots_left, half: pocket.half_slot_left ? "yes" : "no" })}>
+                    {slotMarks(pocket.slots_left, pocket.half_slot_left, pocket.slot_cap)}
                     {pocket.late_night_available ? " ☾" : ""}
                   </span>
                 </span>

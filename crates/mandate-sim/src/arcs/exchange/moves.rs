@@ -605,6 +605,9 @@ pub fn options(
                         o.args = vec![
                             ("record".into(), "kept".into()),
                             ("promise_key".into(), name_key),
+                            // The ask, whose own arguments its name takes
+                            // ("A meeting in { $asker_hood }").
+                            ("ask".into(), a.id.0.to_string()),
                             (
                                 "worry_key".into(),
                                 concern

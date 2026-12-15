@@ -1,9 +1,12 @@
 //! Simulation calendar (DEC-042 §4.1). The base unit is the day.
 //!
 //! The fictional calendar uses 12 months of fixed length (365 days, no leap
-//! years) so date arithmetic is trivially deterministic. Day 0 is Monday,
-//! 1 January of year 0 of the simulation epoch; worlds start at a configured
-//! year offset.
+//! years) so date arithmetic is trivially deterministic. Day 0 is 1 January
+//! of year 0 of the simulation epoch; worlds start at a configured year
+//! offset. A date's weekday is the one that date has in the real
+//! (Gregorian) calendar, so "Sunday, January 12, 2020" reads true
+//! (playtest 2026-12-15); the week skips a day after February 28 of a
+//! leap year, the day the calendar does not have.
 
 use serde::{Deserialize, Serialize};
 
@@ -25,7 +28,7 @@ pub struct CalendarDate {
     pub day: u32,
 }
 
-/// Day of week. The epoch day is a Monday.
+/// Day of week, as the real calendar names the date.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub enum Weekday {
     Mon,
@@ -63,8 +66,19 @@ impl SimDate {
         }
     }
 
+    /// The weekday this date has in the real (Gregorian) calendar
+    /// (Sakamoto's method; integer arithmetic only).
     pub fn weekday(self) -> Weekday {
-        match self.0 % 7 {
+        const T: [u32; 12] = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+        let c = self.calendar();
+        let y = if c.month < 3 {
+            c.year + 399
+        } else {
+            c.year + 400
+        };
+        // 0 = Sunday.
+        let sun0 = (y + y / 4 - y / 100 + y / 400 + T[(c.month - 1) as usize] + c.day) % 7;
+        match (sun0 + 6) % 7 {
             0 => Weekday::Mon,
             1 => Weekday::Tue,
             2 => Weekday::Wed,
@@ -93,7 +107,7 @@ impl SimDate {
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Serialize, Deserialize)]
 pub enum Cadence {
     Daily,
-    /// Mondays.
+    /// Every seventh day from the epoch.
     Weekly,
     /// First of each month.
     Monthly,
@@ -145,7 +159,37 @@ mod tests {
                 day: 3
             }
         );
-        assert_eq!(SimDate(0).weekday(), Weekday::Mon);
+    }
+
+    #[test]
+    fn weekdays_are_the_real_calendars() {
+        // Playtest 2026-12-15: these read Tue, Thu, Fri, Thu, Fri.
+        for (y, m, d, w) in [
+            (2020, 1, 12, Weekday::Sun),
+            (2020, 9, 16, Weekday::Wed),
+            (2020, 9, 24, Weekday::Thu),
+            (2020, 10, 28, Weekday::Wed),
+            (2020, 1, 15, Weekday::Wed),
+            (2020, 11, 3, Weekday::Tue),
+            (2031, 7, 14, Weekday::Mon),
+            (2000, 3, 1, Weekday::Wed),
+            (2100, 3, 1, Weekday::Mon),
+        ] {
+            assert_eq!(SimDate::from_ymd(y, m, d).weekday(), w, "{y}-{m}-{d}");
+        }
+    }
+
+    proptest! {
+        #[test]
+        fn the_week_runs_on_but_after_a_leap_february(days in 0u32..2_000_000) {
+            let (a, b) = (SimDate(days), SimDate(days + 1));
+            let step = (b.weekday() as u32 + 7 - a.weekday() as u32) % 7;
+            let c = a.calendar();
+            let y = c.year;
+            let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+            let skip = leap && c.month == 2 && c.day == 28;
+            prop_assert_eq!(step, if skip { 2 } else { 1 });
+        }
     }
 
     #[test]

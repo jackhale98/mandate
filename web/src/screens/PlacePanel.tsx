@@ -386,6 +386,7 @@ export function PlacePanel() {
   // Walking first (DEC-088, amended 2026-12-09): away from a place, the default mode offers going there, not its forms; quick mode keeps them.
   const quick = useGame((s) => s.quickMode);
   const o = useGame((s) => s.office);
+  const pocket = useGame((s) => s.pocket);
   const c = useGame((s) => s.campaign);
   const sheet = useRef<HTMLElement>(null);
   const [closing, requestClose, sheetRef] = useSheetClose(() => void close(null), sheet);
@@ -429,7 +430,7 @@ export function PlacePanel() {
         <div className="sheet-tools">
           {o && (
             <span className="chip" data-testid="slots">
-              {tr.t("ui-slots", { left: o.player.slots_left })}
+              {tr.t("ui-slots", { left: pocket?.slots_left ?? o.player.slots_left, half: pocket?.half_slot_left ? "yes" : "no" })}
             </span>
           )}
           <button type="button" className="btn btn-ghost" onClick={requestClose} aria-label={tr.t("ui-close")}>

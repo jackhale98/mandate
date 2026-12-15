@@ -506,6 +506,7 @@ fn build(
     let speaker = match prompt.by {
         Speaker::Chair => out.chair,
         Speaker::Other => out.other,
+        Speaker::Crowd => None,
     };
     let mut pargs: Vec<(String, String)> = super::play::text_args(state, content, run);
     pargs.extend(prompt_args(state, content, &prompt.attack));
@@ -617,6 +618,8 @@ fn prompt_args(
                 })
                 .unwrap_or_default();
             out.push(("promise_key".into(), key));
+            // Its name takes the ask's own arguments ("{ $asker_hood }").
+            out.push(("ask".into(), ask.to_string()));
         }
         What::Scandal { id } => {
             if let Some(s) = state.media.scandal(*id) {

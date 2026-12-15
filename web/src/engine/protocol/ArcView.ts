@@ -31,7 +31,9 @@ lead: ArcLeadView | null, title: TextView | null,
  */
 at: JurisdictionDto | null, 
 /**
- * When the matter began, and for how many days it has run.
+ * When the matter began; for how many days it has run as a matter of
+ * the player's (from the day it was raised; 0: new this turn), or, once
+ * ended, ran from when it began.
  */
 began: DateView | null, days: number | null, stage: ArcStageView | null, clock: ArcClockView | null, turn: ArcTurnView | null, cast: Array<ArcCastView>, 
 /**

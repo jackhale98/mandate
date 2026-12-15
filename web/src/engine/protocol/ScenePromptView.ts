@@ -8,11 +8,12 @@ import type { TextView } from "./TextView";
  */
 export type ScenePromptView = { 
 /**
- * Who puts it: the other side, or the chair.
+ * Who puts it: the other side, or the chair; none when someone in the
+ * crowd does (the prompt's words name them).
  */
 speaker: PersonRefView | null, 
 /**
- * `other` | `chair`.
+ * `other` | `chair` | `crowd`.
  */
 by: string, 
 /**

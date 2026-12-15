@@ -98,12 +98,23 @@ pub fn daily(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     if !active(a, r) || Cadence::Weekly.hits(r.date) {
         return;
     }
+    // The voters decided yesterday (elections are counted after the arcs'
+    // step of the day): every run reads its edges now, so one the race
+    // ends ("the rival": won or lost) ends the morning after, not at the
+    // week's step, past the turn the player reads it in (playtest
+    // 2026-12-15: the rival stayed "underway" after election night).
+    let decided = r
+        .politics()
+        .elections
+        .last_election
+        .is_some_and(|d| d.add_days(1) == r.date);
     // A clock that runs out today; a scene left open as the turn ended.
-    if a.runs
-        .iter()
-        .any(|x| x.clock == Some(r.date) || x.exchange.is_some())
+    if decided
+        || a.runs
+            .iter()
+            .any(|x| x.clock == Some(r.date) || x.exchange.is_some())
     {
-        run_all(a, r, out, false);
+        run_all(a, r, out, false, decided);
     }
 }
 
@@ -154,7 +165,7 @@ pub fn weekly(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     if !active(a, r) {
         return;
     }
-    run_all(a, r, out, true);
+    run_all(a, r, out, true, false);
     let pol = r.politics();
     let mut v = View::new(r, pol);
     v.recent = recent(a, r);
@@ -162,12 +173,14 @@ pub fn weekly(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>) {
     a.cooldowns.retain(|c| c.until > r.date);
 }
 
-fn run_all(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>, weekly: bool) {
+/// `every`: each run reads its edges, whatever its clock (the morning
+/// after a vote).
+fn run_all(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>, weekly: bool, every: bool) {
     let pol = r.politics();
     let v = View::new(r, pol);
     let mut ended: Vec<(usize, String)> = Vec::new();
     for i in 0..a.runs.len() {
-        if !weekly && a.runs[i].clock != Some(r.date) && a.runs[i].exchange.is_none() {
+        if !weekly && !every && a.runs[i].clock != Some(r.date) && a.runs[i].exchange.is_none() {
             continue;
         }
         // Whose scene this chapter's is (DEC-112): read as each run's turn
@@ -802,7 +815,8 @@ pub(crate) fn roles_cast(run: &ArcRun, beat: &ArcBeat) -> bool {
 }
 
 /// A beat is on offer: of the current stage, not done (unless it repeats),
-/// its roles cast and its conditions holding.
+/// its roles cast and its conditions holding, and not readying the player
+/// for a scene of the stage that is already over.
 pub(crate) fn available(
     v: &View<'_>,
     run: &ArcRun,
@@ -813,8 +827,24 @@ pub(crate) fn available(
     let b = BeatRef::new(&stage.id, &beat.id);
     run.stage == stage.id
         && !(beat.once && run.is_done(&b))
+        && !prepares_for_past_scene(run, stage, beat)
         && roles_cast(run, beat)
         && holds(v, run, people, &beat.when)
+}
+
+/// The beat sets only a `prep` mark of a scene in its stage, and that scene
+/// is over (played, or its day passed with the player away): there is
+/// nothing left to get ready for, so it leaves Needs you.
+fn prepares_for_past_scene(run: &ArcRun, stage: &StageDef, beat: &ArcBeat) -> bool {
+    let Some(mark) = beat.sets.as_deref() else {
+        return false;
+    };
+    stage.beats.iter().any(|x| match &x.kind {
+        BeatKind::Exchange(def) => {
+            def.prep.iter().any(|p| p.mark == mark) && run.is_done(&BeatRef::new(&stage.id, &x.id))
+        }
+        _ => false,
+    })
 }
 
 /// The chance a cast person makes their move this week: the beat's weight,

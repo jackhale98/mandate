@@ -64,6 +64,23 @@ function otherName(tr: Translator, v: ArcSceneView): string {
   return o.name || tr.t(o.role_key);
 }
 
+/**
+ * Who puts the prompt on the table, as the engine names them (`prompt.by`, `prompt.speaker`): the chair in the
+ * chair's round, the other side otherwise; nobody of the cast when someone in the crowd asks (their words name them).
+ */
+function askerOf(tr: Translator, v: ArcSceneView): { name: string; id: number | null } | null {
+  const p = v.prompt;
+  if (p?.by === "crowd") return null;
+  const who = p?.speaker ?? v.other;
+  if (!who) return null;
+  return { name: who.name || tr.t(who.role_key), id: who.id ?? null };
+}
+
+/** The prompt as a line said: "Name: words", or the words alone when they name their speaker. */
+export function promptLine(tr: Translator, asker: { name: string } | null, prompt: string): string {
+  return asker?.name ? tr.t("ui-dlg-says", { name: asker.name, line: prompt }) : prompt;
+}
+
 const MARKS = ["◀◀", "◀", "◆", "▶", "▶▶"];
 
 /** A lean in a result's cell: its mark and points for the eyes, its words for a screen reader. */
@@ -153,6 +170,9 @@ function Scene({ v }: { v: ArcSceneView }) {
   }, [typing, prompt.length]);
 
   const other = otherName(tr, v);
+  // The prompt's speaker (the chair puts the last question; a crowd's voice names itself), not always the other side.
+  const asker = askerOf(tr, v);
+  const askerName = asker?.name ?? "";
   const title = say(tr, v.title);
   const words = last ? roundWords(tr, v, last, said[last.round]) : null;
 
@@ -554,11 +574,11 @@ function Scene({ v }: { v: ArcSceneView }) {
   const live = useMemo(() => {
     if (showResult && v.result) return `${tr.t(v.result.outcome_key)}. ${say(tr, v.result.text)}`;
     if (reacting && words) return [words.room, words.reply ? tr.t("ui-dlg-says", { name: other, line: words.reply }) : null].filter(Boolean).join(" ");
-    if (v.phase === "under_way" && v.prompt && step.kind === "list") return `${tr.t("ui-dlg-says", { name: other, line: prompt })} ${tr.t("ui-scene-n-choices", { n: v.options.length })}`;
+    if (v.phase === "under_way" && v.prompt && step.kind === "list") return `${promptLine(tr, asker, prompt)} ${tr.t("ui-scene-n-choices", { n: v.options.length })}`;
     return "";
-  }, [showResult, reacting, words, v, step.kind, tr, other, prompt]);
+  }, [showResult, reacting, words, v, step.kind, tr, other, prompt, asker]);
 
-  const roundLine = v.phase === "under_way" ? tr.t("ui-scene-round", { n: reacting && last ? last.round : v.round, of: v.rounds }) : v.phase === "done" ? tr.t(v.result?.outcome_key ?? "exchange-outcome-split") : v.last_day ? tr.t("ui-scene-on", { date: formatDate(tr, v.last_day) }) : "";
+  const roundLine = v.phase === "under_way" ? tr.t("ui-scene-round", { n: reacting && last ? last.round : v.round, of: v.rounds }) : v.phase === "done" ? tr.t(v.result?.outcome_key ?? "exchange-outcome-split") : v.before ? (v.days_left === 0 ? tr.t("ui-scene-on-now") : tr.t("ui-scene-on", { date: formatDate(tr, v.before) })) : "";
 
   const head = (
     <header className="dlg-head scn-head">
@@ -623,7 +643,7 @@ function Scene({ v }: { v: ArcSceneView }) {
             )}
             {v.phase === "under_way" && v.prompt && (
               <p className="scn-plain-prompt" data-testid="scene-prompt">
-                <b>{other}:</b> {prompt}
+                {askerName && <b>{askerName}:</b>} {prompt}
                 <WhyButton event={v.prompt.event} inline about={prompt} />
               </p>
             )}
@@ -637,6 +657,10 @@ function Scene({ v }: { v: ArcSceneView }) {
   // The staged scene: the other side and their bubble above the box.
   const bubble = reacting && words ? words.reply : v.phase === "under_way" ? prompt : v.phase === "open" ? null : null;
   const shownText = !reacting && v.phase === "under_way" ? prompt.slice(0, typed) : bubble;
+  // Who is shown speaking: the asker while a prompt is up, the other side when they answer back.
+  const asking = !reacting && v.phase === "under_way" && v.prompt !== null;
+  const face = asking ? (asker?.id ?? null) : (v.other?.id ?? null);
+  const plate = asking ? askerName || title : other || title;
   return (
     <div className="scn-layer dlg-layer dlg-portrait" {...common}>
       <div
@@ -655,7 +679,7 @@ function Scene({ v }: { v: ArcSceneView }) {
           </div>
         )}
         <div className="scn-stage-row">
-          <Portrait variant={v.other?.id != null ? lookVariant(`c${v.other.id}`) : 100} className="dlg-face scn-face" />
+          <Portrait variant={face != null ? lookVariant(`c${face}`) : 100} className="dlg-face scn-face" />
           <div className="scn-bubbles">
             {shownText && (
               <div className="dlg-bubble dlg-bubble-person dlg-bubble-side scn-bubble" data-testid="scene-bubble">
@@ -682,8 +706,8 @@ function Scene({ v }: { v: ArcSceneView }) {
       </div>
       <div className="scn-box-wrap">
         <div className="dlg-plate dlg-frame">
-          <h2 className="dlg-name" id="scn-title">
-            {other || title}
+          <h2 className="dlg-name" id="scn-title" data-testid="scene-speaker">
+            {plate}
           </h2>
         </div>
         <section ref={boxRef} className="dlg-box dlg-frame scn-box" role="dialog" aria-label={title} aria-busy={busy || undefined}>
@@ -694,7 +718,7 @@ function Scene({ v }: { v: ArcSceneView }) {
           {tableBox}
           {v.phase === "under_way" && !reacting && v.prompt && (
             <p className="visually-hidden" data-testid="scene-prompt">
-              {other}: {prompt}
+              {promptLine(tr, asker, prompt)}
             </p>
           )}
           <div className="dlg-body scn-body">

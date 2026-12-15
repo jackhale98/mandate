@@ -17,7 +17,20 @@ use mandate_wasm::session::Session;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
-type Placeholders = BTreeMap<String, BTreeSet<String>>;
+/// Each message's pattern: its variables and its selects.
+type Placeholders = BTreeMap<String, Vec<Part>>;
+
+/// A piece of a message that can leave a raw `{ $x }`.
+#[derive(Debug)]
+enum Part {
+    Var(String),
+    /// `{ $on -> [a] … *[b] … }`: the variants by name, and the default.
+    Select {
+        on: String,
+        variants: Vec<(String, Vec<Part>)>,
+        default: usize,
+    },
+}
 
 fn req(id: u32, body: RequestBody) -> String {
     serde_json::to_string(&Request {
@@ -36,8 +49,10 @@ fn send(s: &mut Session, body: RequestBody) -> Option<ResponseBody> {
     }
 }
 
-/// What `key` with `args` leaves unrendered: its variables with no
-/// argument (an `x_key` argument fills `$x` with its own line).
+/// What `key` with `args` leaves unrendered: the variables of the variants
+/// those arguments choose (Fluent's choice: the variant named by the
+/// value, a number's plural category, else the default) with no argument;
+/// an `x_key` argument fills `$x` with its own line.
 fn unrendered(ph: &Placeholders, key: &str, args: &BTreeMap<String, String>) -> Vec<String> {
     let mut out = Vec::new();
     let mut todo = vec![key.to_string()];
@@ -46,18 +61,58 @@ fn unrendered(ph: &Placeholders, key: &str, args: &BTreeMap<String, String>) -> 
         if !seen.insert(k.clone()) {
             continue;
         }
-        let Some(vars) = ph.get(&k) else {
+        let Some(parts) = ph.get(&k) else {
             continue;
         };
+        let mut vars = BTreeSet::new();
+        shown(parts, args, &mut vars);
         for v in vars {
             if let Some(sub) = args.get(&format!("{v}_key")) {
                 todo.push(sub.clone());
-            } else if !args.contains_key(v) {
+            } else if !args.contains_key(&v) {
                 out.push(format!("`{k}` has no `${v}`"));
             }
         }
     }
     out
+}
+
+/// The variables a pattern shows with these arguments.
+fn shown(parts: &[Part], args: &BTreeMap<String, String>, vars: &mut BTreeSet<String>) {
+    for p in parts {
+        match p {
+            Part::Var(v) => {
+                vars.insert(v.clone());
+            }
+            Part::Select {
+                on,
+                variants,
+                default,
+            } => {
+                let named = |n: &str| variants.iter().position(|(x, _)| x == n);
+                let chosen = args
+                    .get(on)
+                    .and_then(|v| {
+                        named(v).or_else(|| {
+                            v.parse::<f64>().ok()?;
+                            named(if v == "1" { "one" } else { "other" })
+                        })
+                    })
+                    .unwrap_or(*default);
+                if let Some((_, pat)) = variants.get(chosen) {
+                    shown(pat, args, vars);
+                }
+            }
+        }
+    }
+}
+
+/// Whether a message takes any argument at all.
+fn has_vars(parts: &[Part]) -> bool {
+    parts.iter().any(|p| match p {
+        Part::Var(_) => true,
+        Part::Select { variants, .. } => variants.iter().any(|(_, v)| has_vars(v)),
+    })
 }
 
 fn args_of(v: Option<&Value>) -> BTreeMap<String, String> {
@@ -118,17 +173,20 @@ const IDS: &[&str] = &[
     "place",
 ];
 
-/// The variables each message always renders: those outside any select
-/// expression. A select's selector falls back to its default variant, and
-/// a variant renders only when chosen, so neither can leave a raw `{$x}`
-/// that the arguments a line always has would not (a family bill's name,
-/// "Clean air at { $plant }", is outside any select).
+/// Every message's pattern, parsed as far as a raw `{ $x }` goes: its
+/// variables, and its selects with their variants (only the variant the
+/// arguments choose renders, so a line's arguments are checked against
+/// it: "I said I would: { $promise }" is the `[kept]` record's).
 fn always_rendered(ftl: &str) -> Placeholders {
     let mut out = Placeholders::new();
     let mut cur: Option<(String, String)> = None;
     let mut flush = |cur: &mut Option<(String, String)>| {
         if let Some((k, body)) = cur.take() {
-            out.insert(k, top_level_vars(&body));
+            let mut p = Parser {
+                s: body.as_bytes(),
+                i: 0,
+            };
+            out.insert(k, p.pattern(false));
         }
     };
     for line in ftl.lines() {
@@ -151,33 +209,141 @@ fn always_rendered(ftl: &str) -> Placeholders {
     out
 }
 
-/// The `{ $x }` placeables of a message body that sit in no select.
-fn top_level_vars(body: &str) -> BTreeSet<String> {
-    let mut out = BTreeSet::new();
-    // For each open placeable: whether it is a select.
-    let mut open: Vec<bool> = Vec::new();
-    for (i, c) in body.char_indices() {
-        match c {
-            '{' => {
-                let rest = &body[i + 1..];
-                let end = rest.find(['{', '}']).unwrap_or(rest.len());
-                let expr = &rest[..end];
-                let select = expr.contains("->");
-                if !select
-                    && !open.iter().any(|s| *s)
-                    && let Some(v) = expr.trim().strip_prefix('$')
-                {
-                    out.insert(v.trim().to_string());
-                }
-                open.push(select);
-            }
-            '}' => {
-                open.pop();
-            }
-            _ => {}
+/// A small reader of Fluent patterns: text, `{ $x }`, `{ "literal" }`,
+/// `{ FUNC($x) }`, `{ other-message }` and selects.
+struct Parser<'a> {
+    s: &'a [u8],
+    i: usize,
+}
+
+impl Parser<'_> {
+    fn at(&self) -> Option<u8> {
+        self.s.get(self.i).copied()
+    }
+
+    fn blank(&mut self) {
+        while matches!(self.at(), Some(b' ' | b'\t' | b'\n' | b'\r')) {
+            self.i += 1;
         }
     }
-    out
+
+    fn ident(&mut self) -> String {
+        let from = self.i;
+        while matches!(self.at(), Some(c) if c.is_ascii_alphanumeric() || c == b'_' || c == b'-') {
+            self.i += 1;
+        }
+        String::from_utf8_lossy(&self.s[from..self.i]).into_owned()
+    }
+
+    /// Text and placeables, to the end; in a variant, to the line that
+    /// starts the next variant or closes the select.
+    fn pattern(&mut self, variant: bool) -> Vec<Part> {
+        let mut out = Vec::new();
+        while let Some(c) = self.at() {
+            if c == b'{' {
+                self.i += 1;
+                self.placeable(&mut out);
+                continue;
+            }
+            if variant && c == b'\n' {
+                let mut j = self.i + 1;
+                while matches!(self.s.get(j), Some(b' ' | b'\t')) {
+                    j += 1;
+                }
+                if matches!(self.s.get(j), Some(b'[' | b'*' | b'}')) {
+                    self.i = j;
+                    return out;
+                }
+            }
+            self.i += 1;
+        }
+        out
+    }
+
+    /// After a `{`: its expression, and a select's variants.
+    fn placeable(&mut self, out: &mut Vec<Part>) {
+        self.blank();
+        let mut var = None;
+        match self.at() {
+            Some(b'$') => {
+                self.i += 1;
+                var = Some(self.ident());
+            }
+            Some(b'"') => {
+                self.i += 1;
+                while !matches!(self.at(), Some(b'"') | None) {
+                    self.i += 1;
+                }
+                self.i += 1;
+            }
+            Some(b'{') => {
+                self.i += 1;
+                self.placeable(out);
+            }
+            _ => {
+                self.ident();
+                if self.at() == Some(b'(') {
+                    // A function's arguments: its variables render.
+                    while !matches!(self.at(), Some(b')') | None) {
+                        if self.at() == Some(b'$') {
+                            self.i += 1;
+                            var = Some(self.ident());
+                        } else {
+                            self.i += 1;
+                        }
+                    }
+                    self.i += 1;
+                }
+            }
+        }
+        self.blank();
+        if self.s[self.i.min(self.s.len())..].starts_with(b"->") {
+            self.i += 2;
+            let mut variants = Vec::new();
+            let mut default = 0;
+            loop {
+                self.blank();
+                match self.at() {
+                    Some(b'}') => {
+                        self.i += 1;
+                        break;
+                    }
+                    None => break,
+                    Some(b'*') => {
+                        default = variants.len();
+                        self.i += 1;
+                    }
+                    _ => {}
+                }
+                if self.at() != Some(b'[') {
+                    self.i += 1;
+                    continue;
+                }
+                self.i += 1;
+                self.blank();
+                let name = self.ident();
+                while !matches!(self.at(), Some(b']') | None) {
+                    self.i += 1;
+                }
+                self.i += 1;
+                let pat = self.pattern(true);
+                variants.push((name, pat));
+            }
+            out.push(Part::Select {
+                on: var.unwrap_or_default(),
+                variants,
+                default,
+            });
+        } else {
+            if let Some(v) = var {
+                out.push(Part::Var(v));
+            }
+            while !matches!(self.at(), Some(b'}') | None) {
+                self.i += 1;
+            }
+            self.i += 1;
+        }
+    }
 }
 
 /// Every key in `v` that renders with a raw variable, with where it is;
@@ -220,9 +386,16 @@ fn walk(
                 if k == "args" || k.ends_with("_args") {
                     continue;
                 }
+                // A scene's rounds played are shown in the words of the
+                // line as it was said (`SceneSheet.tsx`, `roundWords`: the
+                // option's arguments, kept by the screen; without them
+                // only the room's reaction), and their prompts not at all.
+                let as_said = path.ends_with(".played[]")
+                    && matches!(k.as_str(), "prompt_key" | "said_key" | "reply_key");
                 if let Value::String(s) = x
+                    && !as_said
                     && (k == "key" || k.ends_with("_key"))
-                    && ph.get(s).is_some_and(|vars| !vars.is_empty())
+                    && ph.get(s).is_some_and(|parts| has_vars(parts))
                     && !web_supplied(s)
                 {
                     let mut args = here.clone();
@@ -301,6 +474,26 @@ fn every_view(s: &mut Session, ph: &Placeholders, out: &mut BTreeSet<String>) {
         .map(|m| m.character)
         .collect();
     people.extend(office.executive.as_ref().map(|m| m.character));
+    // The brokers, whose lobbying names a bill ("Ask them to bring the
+    // members around on A park for { $hood }", playtest 2), and everyone
+    // an arc has cast.
+    people.extend(
+        st.politics
+            .characters
+            .towns
+            .iter()
+            .filter_map(|t| t.broker.map(|b| b.0)),
+    );
+    people.extend(
+        st.arcs
+            .runs
+            .iter()
+            .flat_map(|r| &r.cast)
+            .filter_map(|c| match c.actor {
+                mandate_sim::arcs::ArcActor::Person { id } => Some(id.0),
+                _ => None,
+            }),
+    );
     let places: Vec<LocationDto> = town_places_view(e)
         .map(|t| {
             t.neighborhoods
@@ -381,7 +574,7 @@ fn draft_all(s: &mut Session, ph: &Placeholders) -> usize {
             o.proposals
                 .iter()
                 .filter(|p| p.can_draft && p.bills.is_empty())
-                .filter(|p| ph.get(&p.name_key).is_some_and(|v| !v.is_empty()))
+                .filter(|p| ph.get(&p.name_key).is_some_and(|v| has_vars(v)))
                 .map(|p| p.id)
                 .collect()
         })
@@ -434,7 +627,23 @@ fn no_view_shows_a_raw_variable() {
         unrendered(&ph, "family-clean-air", &none),
         vec!["`family-clean-air` has no `$plant`".to_string()]
     );
-    assert!(unrendered(&ph, "ui-ask-respond-by", &none).is_empty());
+    // A select renders the variant its argument names (or its plural
+    // category), else its default.
+    let n = |n: &str| BTreeMap::from([("n".to_string(), n.to_string())]);
+    assert!(unrendered(&ph, "ui-ask-respond-by", &n("0")).is_empty());
+    assert_eq!(
+        unrendered(&ph, "ui-ask-respond-by", &n("1")),
+        vec!["`ui-ask-respond-by` has no `$date`".to_string()]
+    );
+    assert_eq!(
+        unrendered(&ph, "ui-ask-respond-by", &n("3")),
+        vec!["`ui-ask-respond-by` has no `$date`".to_string()]
+    );
+    let kept = BTreeMap::from([("record".to_string(), "kept".to_string())]);
+    assert_eq!(
+        unrendered(&ph, "exchange-debate-say-record-1", &kept),
+        vec!["`exchange-debate-say-record-1` has no `$promise`".to_string()]
+    );
     let mut out = BTreeSet::new();
     let mut drafted = 0;
     for turn in 0..10 {
@@ -447,6 +656,280 @@ fn no_view_shows_a_raw_variable() {
     }
     every_view(&mut s, &ph, &mut out);
     assert!(drafted > 0, "a family bill with slots was drafted");
+    assert!(
+        out.is_empty(),
+        "{} keys render a raw variable:\n{}",
+        out.len(),
+        out.iter().cloned().collect::<Vec<_>>().join("\n")
+    );
+}
+
+/// A small world begun on the challenger's start: campaigning from turn 1,
+/// with a rival, asks and promises, and scenes to play.
+fn challenger(seed: u64) -> Session {
+    let mut s = Session::new().unwrap();
+    send(
+        &mut s,
+        RequestBody::NewGame(NewGameParams {
+            seed,
+            size: WorldSizeDto::Small,
+            scenario: None,
+            storyteller: None,
+            local_knowledge: false,
+            recent_openings: Vec::new(),
+        }),
+    )
+    .unwrap();
+    send(&mut s, RequestBody::Query(QueryDto::Draft)).unwrap();
+    send(&mut s, RequestBody::ChooseChallenger).unwrap();
+    s
+}
+
+/// Accept every ask on offer and make the promises the menu allows: what
+/// the scenes later hold up ("A meeting in { $asker_hood }").
+fn take_on_everything(s: &mut Session) {
+    if let Some(ResponseBody::Asks(Some(a))) = send(s, RequestBody::Query(QueryDto::Asks)) {
+        for ask in a.open.iter().filter(|x| x.status == "offered") {
+            send(
+                s,
+                RequestBody::Command(CommandDto::RespondAsk {
+                    ask: ask.id,
+                    accept: true,
+                }),
+            );
+        }
+    }
+    if let Some(ResponseBody::PromiseMenu(m)) = send(s, RequestBody::Query(QueryDto::PromiseMenu)) {
+        for o in m.options.iter().take(m.max.saturating_sub(m.made) as usize) {
+            send(
+                s,
+                RequestBody::Command(CommandDto::Promise {
+                    template: o.template.clone(),
+                    answer: o.answer.clone(),
+                }),
+            );
+        }
+    }
+}
+
+/// Play a scene to its end, walking its view each round; the line said is
+/// a promise or record kept where there is one (they name an ask), else
+/// each kind in turn. Whether a line named a promise.
+fn play(
+    s: &mut Session,
+    arc: u32,
+    beat: &str,
+    ph: &Placeholders,
+    out: &mut BTreeSet<String>,
+) -> bool {
+    let mut named = false;
+    for step in 0..10 {
+        let q = QueryDto::ArcExchange {
+            arc,
+            beat: beat.to_string(),
+        };
+        let Some(ResponseBody::ArcExchange(v)) = send(s, RequestBody::Query(q.clone())) else {
+            return named;
+        };
+        check(s, q, ph, out);
+        named |= serde_json::to_string(&v)
+            .unwrap()
+            .contains("\"promise_key\":\"ask-");
+        if v.phase == "open" && step == 0 {
+            let Some(to) = v.route.as_ref().and_then(|r| r.to.clone()) else {
+                return named;
+            };
+            send(
+                s,
+                RequestBody::Command(CommandDto::Go {
+                    location: to.location,
+                    then: Some(Box::new(CommandDto::ArcExchange {
+                        arc,
+                        beat: beat.to_string(),
+                        act: SceneActDto::Begin,
+                    })),
+                }),
+            );
+            continue;
+        }
+        if v.phase != "under_way" || v.options.is_empty() {
+            return named;
+        }
+        let o = v
+            .options
+            .iter()
+            .find(|o| o.args.contains_key("promise_key") || o.kind == "promise")
+            .unwrap_or(&v.options[step % v.options.len()]);
+        send(
+            s,
+            RequestBody::Command(CommandDto::ArcExchange {
+                arc,
+                beat: beat.to_string(),
+                act: SceneActDto::Say {
+                    option: o.id.clone(),
+                },
+            }),
+        );
+    }
+    named
+}
+
+/// The game as it stands, in a new session, with every ask the player took
+/// on made public and settled, kept or broken in turn: what a scene holds
+/// up ("You kept your word: A meeting in { $asker_hood }"), which the
+/// weeks of a short test seldom bring.
+fn settled(s: &Session) -> Session {
+    let e = s.engine().unwrap();
+    let mut st = e.state().clone();
+    let today = st.calendar.date;
+    for (i, a) in st
+        .asks
+        .asks
+        .iter_mut()
+        .filter(|a| matches!(a.status, mandate_sim::asks::AskStatus::Accepted { .. }))
+        .enumerate()
+    {
+        a.public = true;
+        a.status = if i % 2 == 0 {
+            mandate_sim::asks::AskStatus::Kept { on: today }
+        } else {
+            mandate_sim::asks::AskStatus::Broken { on: today }
+        };
+    }
+    let req = mandate_save::SaveRequest {
+        run_id: "ab".repeat(16),
+        revision: 1,
+        parent_revision: None,
+        device_id: "d".into(),
+        saved_at: "2026-12-15T00:00:00Z".into(),
+        protocol_version: PROTOCOL_VERSION,
+        run_mode: mandate_save::RunMode::Ironman,
+    };
+    let (bytes, _) = mandate_save::encode(&st, &req).unwrap();
+    let mut t = Session::new().unwrap();
+    t.import_save(&bytes).unwrap();
+    t
+}
+
+/// A scene verb where the player can make it (EXCHANGE_SCENES §17): the
+/// run and beat of the scene it opens.
+fn open_verb(s: &mut Session, turn: u32) -> Option<(u32, String)> {
+    let e = s.engine().unwrap();
+    let st = e.state();
+    let me = st.player.as_ref()?.politician;
+    let hood = st
+        .politics
+        .elections
+        .races
+        .iter()
+        .find(|r| r.candidates.iter().any(|c| c.politician == me))
+        .and_then(|r| r.hoods.get(turn as usize % r.hoods.len().max(1)).copied())?;
+    let (key, verb) = match turn % 3 {
+        0 => ("speech", SceneVerbDto::Speech { neighborhood: hood }),
+        1 => (
+            "town_hall",
+            SceneVerbDto::TownHall {
+                neighborhood: hood,
+                policy: None,
+            },
+        ),
+        _ => (
+            "interview",
+            SceneVerbDto::Interview {
+                with: None,
+                policy: None,
+            },
+        ),
+    };
+    // The press is met anywhere it is; a meeting and a speech in the hood.
+    let hood = (!matches!(verb, SceneVerbDto::Interview { .. })).then_some(hood);
+    let at = mandate_sim::places::best_for(st, e.content(), key, false, hood)?;
+    let Some(ResponseBody::CommandApplied(a)) = send(
+        s,
+        RequestBody::Command(CommandDto::Go {
+            location: LocationDto::of(at),
+            then: Some(Box::new(CommandDto::Scene { verb })),
+        }),
+    ) else {
+        return None;
+    };
+    let r = a.result?;
+    let beat = r.args.iter().find(|(k, _)| *k == "beat")?.1.clone();
+    Some((r.created?, beat))
+}
+
+/// Playtest 2 (2026-12-15): "A meeting in { $asker_hood }" in a town hall's
+/// lines, and "A park for { $hood }" on a broker's ask. The first guard
+/// never played a scene, held a promise or talked to anyone outside the
+/// council: here a challenger takes on every ask and promise, makes a
+/// speech, a town hall or an interview each turn, plays every scene that
+/// needs them, and asks everyone an arc has cast what there is to say.
+#[test]
+fn no_scene_or_arc_talk_shows_a_raw_variable() {
+    let mut out = BTreeSet::new();
+    let (mut scenes, mut promises, mut talks) = (0, 0, 0);
+    for seed in [3u64, 4] {
+        let mut s = challenger(seed);
+        let ph = always_rendered(&s.content().locale_text("en"));
+        for turn in 0..12u32 {
+            take_on_everything(&mut s);
+            check(&mut s, QueryDto::Pocket, &ph, &mut out);
+            check(&mut s, QueryDto::Asks, &ph, &mut out);
+            check(&mut s, QueryDto::PromiseMenu, &ph, &mut out);
+            if let Some((arc, beat)) = open_verb(&mut s, turn) {
+                scenes += 1;
+                promises += usize::from(play(&mut s, arc, &beat, &ph, &mut out));
+            }
+            // The same verb where every ask taken on is settled in public.
+            let mut t = settled(&s);
+            if let Some((arc, beat)) = open_verb(&mut t, turn + 1) {
+                scenes += 1;
+                promises += usize::from(play(&mut t, arc, &beat, &ph, &mut out));
+            }
+            let needs = mandate_protocol::pocket::needs_you(s.engine().unwrap());
+            for n in needs {
+                if let NeedTargetDto::Scene { arc, beat, .. } = n.target {
+                    scenes += 1;
+                    promises += usize::from(play(&mut s, arc, &beat, &ph, &mut out));
+                }
+            }
+            let e = s.engine().unwrap();
+            let runs: Vec<u32> = e.state().arcs.runs.iter().map(|r| r.id.0).collect();
+            let cast: BTreeSet<u32> = e
+                .state()
+                .arcs
+                .runs
+                .iter()
+                .flat_map(|r| &r.cast)
+                .filter_map(|c| match c.actor {
+                    mandate_sim::arcs::ArcActor::Person { id } => Some(id.0),
+                    _ => None,
+                })
+                .collect();
+            for id in runs {
+                check(&mut s, QueryDto::Arc { id }, &ph, &mut out);
+            }
+            for person in cast {
+                talks += 1;
+                check(
+                    &mut s,
+                    QueryDto::Talk {
+                        to: TalkTargetDto::Person { person },
+                        late_night: false,
+                    },
+                    &ph,
+                    &mut out,
+                );
+            }
+            if send(&mut s, RequestBody::Command(CommandDto::EndTurn)).is_none() {
+                break;
+            }
+        }
+    }
+    assert!(scenes > 0, "a scene was played");
+    assert!(talks > 0, "someone an arc cast was talked to");
+    assert!(promises > 0, "a scene's line named an ask taken on");
+    eprintln!("scenes {scenes}, lines naming a promise {promises}, talks {talks}");
     assert!(
         out.is_empty(),
         "{} keys render a raw variable:\n{}",

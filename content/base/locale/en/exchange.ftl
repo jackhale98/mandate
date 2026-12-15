@@ -131,7 +131,7 @@ event-arc-exchange-round = { $stood ->
 event-arc-exchange-unanswered = Round { $round } went unanswered.
 
 ## The debate (arc.rival, the showdown).
-exchange-debate-offer = { $rival } has called a debate at { $hall } on { $clock_month } { $clock_day }. If you are not there, your chair stays empty.
+exchange-debate-offer = { $rival } has called a debate at { $hall }, to be held before { $clock_month } { $clock_day }. If you have not come by then, your chair stays empty.
 exchange-debate-open = You take your place at { $hall }. { $rival } is across from you, and the room is full.
 exchange-debate-left = You walked out of { $hall } before it was over.
 
@@ -281,7 +281,7 @@ exchange-risk-dodge-short = May read as a dodge
 ## The meeting after the water (arc.flood, the meeting): the floor, in the
 ## organizer's voice. Arguments beside the shared set: `$organiser`, `$hall`,
 ## `$hood`.
-exchange-flood-offer = { $organiser } has called a meeting at { $hall } on { $clock_month } { $clock_day }. People from { $hood } will be there, with or without you.
+exchange-flood-offer = { $organiser } has called a meeting at { $hall }, to be held before { $clock_month } { $clock_day }. People from { $hood } will be there, with or without you.
 exchange-flood-open = You come into { $hall }. Every chair is taken, people are standing at the back, and { $organiser } has the floor.
 exchange-flood-left = You left { $hall } with hands still up.
 exchange-flood-prompt-absent-1 = "We asked for help these last weeks, and some of it never came. Where were you?"
@@ -339,7 +339,7 @@ exchange-flood-headline-absent = Empty chair at { $hall } as { $hood } asks for 
 ## The members' meeting (arc.plant_closure, the hall): the floor, in the
 ## steward's voice. Arguments beside the shared set: `$steward`, `$owner`,
 ## `$hall`, `$hood`.
-exchange-plant-offer = { $steward } has called the members to { $hall } on { $clock_month } { $clock_day }. If you are not there, they will notice.
+exchange-plant-offer = { $steward } has called the members to { $hall }, to meet before { $clock_month } { $clock_day }. If you have not come by then, they will notice.
 exchange-plant-open = You come into { $hall }. The members fill the chairs in their work clothes, and { $steward } has the floor.
 exchange-plant-left = You left { $hall } before the members had finished with you.
 exchange-plant-prompt-absent-1 = "We asked you to stand with us these last weeks. We looked for you, and you were not there."
@@ -397,7 +397,7 @@ exchange-plant-headline-absent = Empty chair at { $hall } as the members meet ov
 ## The meeting at the hall (arc.zoning's turn): the neighbor who called it
 ## has the floor; the organizer may speak for the player.
 exchange-zoning-title = The meeting about { $hood } at { $hall }
-exchange-zoning-offer ={ $neighbour } has called a meeting at { $hall } about the plans for { $hood }, on { $clock_month } { $clock_day }. The street will be there.
+exchange-zoning-offer = { $neighbour } has called a meeting at { $hall } about the plans for { $hood }, to be held before { $clock_month } { $clock_day }. The street will be there.
 exchange-zoning-open = You come into { $hall }. The drawings are pinned to a board at the front, the chairs are four deep, and { $neighbour } has the floor.
 exchange-zoning-left = You left { $hall } with the drawings still on the board and hands still up.
 exchange-zoning-prompt-absent-1 = "We wrote to you about these plans. We are still waiting for a reply."
@@ -610,7 +610,7 @@ exchange-townhall-say-record-2 = { $record ->
        [works] "You can see { $law } from your windows. I opened it."
        *[law] "Look at { $law }. That is my answer, and it is already working."
     }
-exchange-townhall-say-heard-1 = "I have knocked on doors in { $group }. { $worry } is what I heard, and I came back."
+exchange-townhall-say-heard-1 = "I have knocked on doors in { $group }. What I heard was { $worry }, and I came back."
 exchange-townhall-say-heard-2 = "You are not the first to tell me about { $worry }. { $group } told me too, and I listened."
 exchange-townhall-say-stance-1 = "I will tell you where I stand on { $worry }: with this room. I always have."
 exchange-townhall-say-stance-2 = "You want to know where I stand on { $worry }? Right here, with you."
@@ -678,7 +678,7 @@ exchange-speech-prompt-thin_record-2 = Someone shouts: "Name one thing! Just one
 exchange-speech-prompt-thin_record-3 = A heckler: "All talk! Where is your record?"
 exchange-speech-prompt-top_worry-1 = A woman near the front: "What about { $worry }? That is what we care about here."
 exchange-speech-prompt-top_worry-2 = A man by the curb: "Never mind all that. What will you do about { $worry }?"
-exchange-speech-prompt-top_worry-3 = Someone in the crowd: "{ $worry }! Talk about { $worry }!"
+exchange-speech-prompt-top_worry-3 = Someone in the crowd: "What about { $worry }? Talk about { $worry }!"
 
 exchange-speech-say-record-1 = { $record ->
         [vote_for] "I voted for { $law }, and I would do it again for every one of you."
@@ -697,7 +697,7 @@ exchange-speech-say-record-2 = { $record ->
        *[law] "You want a record? { $law }. That is my record."
     }
 exchange-speech-say-heard-1 = "I have been to { $group }. I know about { $worry }, because you told me."
-exchange-speech-say-heard-2 = "{ $worry }: I heard it on every doorstep in { $group }, and I have not forgotten it."
+exchange-speech-say-heard-2 = "On every doorstep in { $group }, I heard about { $worry }, and I have not forgotten it."
 exchange-speech-say-stance-1 = "Where do I stand on { $worry }? Right here, with you!"
 exchange-speech-say-stance-2 = "I cared about { $worry } long before anyone asked me to run!"
 exchange-speech-say-figures-1 = { $where ->
@@ -828,7 +828,7 @@ exchange-works-headline-absent = An empty chair at talks over { $plant }
 ## The hearing (arc.hearing; §6.3). The members question the player over a
 ## story. `$questioner`, `$ally`, `$chamber`, `$fact`.
 exchange-hearing-title = The members' questions at { $chamber }
-exchange-hearing-offer = { $questioner } has moved a motion over { $fact }. The members will hear you at { $chamber } on { $clock_month } { $clock_day }.
+exchange-hearing-offer = { $questioner } has moved a motion over { $fact }. The members will hear you at { $chamber } before { $clock_month } { $clock_day }.
 exchange-hearing-open = You take the chair at { $chamber }. The members sit in a row, and { $questioner } has a folder open.
 exchange-hearing-left = You left { $chamber } before the members had finished their questions.
 exchange-hearing-prompt-the_fact-1 = "The paper says { $fact }. Is it true?"

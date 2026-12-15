@@ -106,6 +106,14 @@ export function readingOrder(chain: readonly WhyStepView[]): WhyStepView[] {
   return out;
 }
 
+/**
+ * A step's sentence as it is quoted (`ui-why-branch`: And “…”): its own quotation marks become single ones, so a
+ * quote inside reads as one (playtest 2026-12-15: “The paper ran the story: “…”.”).
+ */
+export function quotedInside(text: string | null): string | null {
+  return text === null ? null : text.replace(/“/g, "‘").replace(/”/g, "’");
+}
+
 /** The view as rows to read, with the line about the player's own act. */
 export function layoutWhy(tr: Translator, view: WhyView): WhyLayout {
   const texts = new Map<number, string>();
@@ -124,7 +132,7 @@ export function layoutWhy(tr: Translator, view: WhyView): WhyLayout {
       date: formatDate(tr, s.date),
       text: texts.get(s.id) ?? "",
       join: s.led_to ? tr.t(`why-link-${s.led_to.link}`) : null,
-      from: s.led_to && above && above.id !== s.led_to.event ? (texts.get(s.led_to.event) ?? null) : null,
+      from: s.led_to && above && above.id !== s.led_to.event ? quotedInside(texts.get(s.led_to.event) ?? null) : null,
       roots,
     };
   });

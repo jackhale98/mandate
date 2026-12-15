@@ -166,7 +166,12 @@ pub struct PocketView {
     pub date: DateView,
     pub turn: u32,
     pub turn_days: u32,
+    /// Whole slots left this turn.
     pub slots_left: u32,
+    /// Half of a slot is left too (a conversation or a short visit took
+    /// the other half): the time left is `slots_left` and a half. One
+    /// model for every counter (the bar, Today, a conversation).
+    pub half_slot_left: bool,
     pub slots_total: u32,
     pub slot_cap: u32,
     pub late_night_available: bool,
@@ -1023,6 +1028,7 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
         turn: st.calendar.turn,
         turn_days: engine.turn_days(),
         slots_left: pl.slots_left() as u32,
+        half_slot_left: pl.talk.half_slot == Some(st.calendar.turn),
         slots_total: pl.standard_slots as u32,
         slot_cap: pl.slot_cap() as u32,
         late_night_available: !pl.late_night_used,

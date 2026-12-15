@@ -24025,11 +24025,20 @@
     },
     "Speaker": {
       "description": "Who puts a round's prompt.",
-      "enum": [
-        "other",
-        "chair"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "enum": [
+            "other",
+            "chair"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "crowd",
+          "description": "Someone in the crowd, whom the prompt's own words name (\"A man by\nthe curb: …\"): no one of the cast speaks it.",
+          "type": "string"
+        }
+      ]
     },
     "SponsorDef": {
       "additionalProperties": false,

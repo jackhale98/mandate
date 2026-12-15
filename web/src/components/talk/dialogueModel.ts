@@ -10,6 +10,7 @@ import type { SpokenLineView } from "../../engine/protocol/SpokenLineView";
 import type { TalkView } from "../../engine/protocol/TalkView";
 import type { TopicView } from "../../engine/protocol/TopicView";
 import type { Translator } from "../../i18n/fluent";
+import { timeLeft } from "../../i18n/format";
 import { personName } from "../Knowing";
 import { aboutText } from "./talkText";
 import { topicSay } from "../asks/choiceText";
@@ -66,7 +67,7 @@ export function costText(tr: Translator, v: TalkView): { short: string; long: st
   if (v.out_of_time) return null;
   if (v.late_night) return { short: tr.t("ui-dlg-cost-late"), long: tr.t("ui-talk-cost-late") };
   // Whole slots left, and the half left over from the last conversation ("2½").
-  const left = v.half_slot_left ? (v.slots_left > 0 ? `${v.slots_left}½` : "½") : String(v.slots_left);
+  const left = timeLeft(v.slots_left, v.half_slot_left);
   const half = v.cost_halves <= 1;
   return {
     short: tr.t(half ? "ui-dlg-cost-half" : "ui-dlg-cost-slot", { left }),

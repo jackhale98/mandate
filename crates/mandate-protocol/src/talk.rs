@@ -282,6 +282,12 @@ pub struct TopicView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remote: Option<bool>,
+    /// Where it is done, when that is somewhere else (`unavailable_key`
+    /// `talk-why-verb-place`): the refusal names it, and "Go" goes there
+    /// (playtest 2026-12-15: "That is done somewhere else" did not say where).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub go: Option<crate::places::LocationView>,
 }
 
 /// The talk panel for someone (§3.9): who they are, whether they are here
@@ -829,6 +835,7 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
                     costs: None,
                     bill: None,
                     remote: None,
+                    go: None,
                 });
                 continue;
             }
@@ -848,6 +855,7 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
             costs: None,
             bill: None,
             remote: None,
+            go: None,
         });
     }
     // Systems' own choices (talk hooks, S4) come first: an ask's "Put in a
@@ -881,7 +889,10 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
                 // whose name is "Clean air at { $plant }").
                 name_args: Some({
                     let mut a: BTreeMap<String, String> = c.args.iter().cloned().collect();
-                    if let Some(p) = c.bill.and_then(|b| st.policy.instances.get(b as usize)) {
+                    // A broker asked to bring the members round names its
+                    // bill by id, not by `bill` (it is not grouped under it).
+                    let bill = c.bill.or_else(|| crate::proposals::choice_bill(&c.id));
+                    if let Some(p) = bill.and_then(|b| st.policy.instances.get(b as usize)) {
                         for (k, v) in crate::office::bill_name_args(engine, p) {
                             a.entry(k).or_insert(v);
                         }
@@ -900,6 +911,15 @@ fn person_talk_view(engine: &Engine, person: u32, late_night: bool) -> Option<Ta
                 }),
                 bill: c.bill,
                 remote: c.remote.then_some(true),
+                go: match (reason, &c.cost) {
+                    (
+                        Some("talk-why-verb-place"),
+                        mandate_sim::talk::hooks::ChoiceCost::Verb { key, late },
+                    ) => mandate_sim::actions::verbs::places_for(st, content, key, *late)
+                        .first()
+                        .map(|l| crate::places::location_view(engine, *l)),
+                    _ => None,
+                },
             }
         })
         .collect();

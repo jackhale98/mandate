@@ -1058,6 +1058,7 @@ pub fn draw(
     let chair = def.sides.chair.as_deref().and_then(|r| run.person(r));
     let by = match rdef.map(|r| r.by) {
         Some(Speaker::Chair) if chair.is_some() => Speaker::Chair,
+        Some(Speaker::Crowd) => Speaker::Crowd,
         _ => Speaker::Other,
     };
     let bars = barred(run, def);

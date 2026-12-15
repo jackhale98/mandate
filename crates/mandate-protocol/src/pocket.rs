@@ -727,7 +727,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
                     target: NeedTargetDto,
                     arc: Option<u32>| {
         let shown = due.map(|d| match kind {
-            NeedKind::AskOffer | NeedKind::AskDue | NeedKind::Scene => clock.after(d),
+            NeedKind::AskOffer | NeedKind::AskDue => clock.after(d),
             _ => clock.on(d),
         });
         out.push((

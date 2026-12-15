@@ -21,7 +21,7 @@ function lines(tr: Translator, c: CareerCardView): Line[] {
   const body = (t: string, colour = INK) => out.push({ text: t, size: 32, colour });
   out.push({ text: tr.t(c.unfinished ? "ui-card-text-title-unfinished" : "ui-card-text-title"), size: 30, weight: 700, colour: ACCENT });
   out.push({ text: c.name, size: 60, weight: 700, gap: 16 });
-  body(whoText(tr, c), MUTED);
+  body(whoText(tr, c, false), MUTED);
   body(worldText(tr, c), MUTED);
   head(tr.t("ui-card-opening"));
   body(openingPlace(tr, c));

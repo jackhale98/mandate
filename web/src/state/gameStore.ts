@@ -57,6 +57,11 @@ import type { RequestBody } from "../engine/protocol/RequestBody";
 import type { CareerCardView } from "../engine/protocol/CareerCardView";
 import type { WorldCodeCheckView } from "../engine/protocol/WorldCodeCheckView";
 import { sceneView, useScene } from "../components/exchange/sceneStore";
+import { useDoor } from "../components/doors/doorStore";
+import { useWhy } from "../components/why/whyStore";
+import { useImpactSheet } from "../components/impact/impactSheetStore";
+import { useProposal } from "../components/proposal/proposalStore";
+import { clearAnnouncer } from "../components/Announcer";
 
 export type { MapScope, NotebookTab, PocketSide, PocketTab } from "./devicePrefs";
 
@@ -471,6 +476,23 @@ let passageCount = 0;
 const IDLE_QUIET_MS = 800;
 let interiorCount = 0;
 
+/**
+ * What a run puts on the screen for a moment (a toast, the night's passage, election night, a skip's progress), reset
+ * whenever a run is left or another begins (playtest 2026-12-15: "4 days later. Tuesday, October 19" outlived its run,
+ * the career card and the title screen, into a new game).
+ */
+const RUN_MOMENT_RESET = { toast: null, passage: null, afterPassage: { electionNight: false }, electionNight: false, walking: null, skipProgress: null, skipCancel: false } as const;
+
+/** The sheets kept in their own stores (a door, a scene, a Why?, a bill's impact, a proposal) and the live region's words: closed and emptied with the run. */
+function clearRunSheets() {
+  useDoor.getState().close();
+  useScene.getState().close();
+  useWhy.getState().close();
+  useImpactSheet.getState().close();
+  useProposal.getState().close();
+  clearAnnouncer();
+}
+
 export const useGame = create<GameState>((set, get) => {
   /**
    * Work the engine keeps off the start of a game (the rating of a race open as play begins, for the career
@@ -706,7 +728,8 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const body = await engine().request({ kind: "new_game", payload: { seed: seed ?? randomSeed(), size, scenario, storyteller: storyteller ?? null, local_knowledge: localKnowledge ?? false, recent_openings: [] } });
         const overview = expectKind(body, "game_started");
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
+        clearRunSheets();
+        set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
         await persist();
         await get().refreshDesk();
         idleWork();
@@ -785,7 +808,8 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const overview = expectKind(await engine().request(request), "game_started");
         rememberOpening(chosen.tag);
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
+        clearRunSheets();
+        set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
         await persist();
         await get().refreshDesk();
         idleWork();
@@ -1321,7 +1345,8 @@ export const useGame = create<GameState>((set, get) => {
       const off = engine().onProgress((stage, fraction) => set({ progress: { stage, fraction } }));
       try {
         const overview = expectKind(await engine().request({ kind: "start_from_code", payload: { code } }), "game_started");
-        set({ overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
+        clearRunSheets();
+        set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
         await persist();
         await get().refreshDesk();
       } catch (e) {
@@ -1564,6 +1589,8 @@ export const useGame = create<GameState>((set, get) => {
         if (waited.electionNight || waited.recap) return;
       }
       if (get().busy) return;
+      // A door left open belongs to the day that ends (playtest 2: the door sheet survived End turn).
+      useDoor.getState().close();
       const from = get().overview;
       set({
         busy: true,
@@ -1615,7 +1642,8 @@ export const useGame = create<GameState>((set, get) => {
       set({ busy: true });
       try {
         await persist();
-        set({ screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null });
+        clearRunSheets();
+        set({ ...RUN_MOMENT_RESET, screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null });
         await get().refreshRuns();
       } catch (e) {
         set({ error: errText(e) });
@@ -1630,7 +1658,8 @@ export const useGame = create<GameState>((set, get) => {
         const rec = await saveStore().getRun(runId);
         if (!rec) throw new Error("Save not found");
         const overview = await engine().importSave(rec.bytes);
-        set({ overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
+        clearRunSheets();
+        set({ ...RUN_MOMENT_RESET, overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
         await get().refreshDesk();
         idleWork();
       } catch (e) {

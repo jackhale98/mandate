@@ -563,7 +563,8 @@ fn tone_key(t: EndingTone) -> &'static str {
 
 /// Close the current act's record with an ending.
 pub fn close(state: &mut crate::State, _content: &ContentBundle, e: &EndingDef) {
-    let date = state.calendar.date;
+    // A step away closes it on the day it was taken (the day played).
+    let date = state.act.stepped_away.unwrap_or(state.calendar.date);
     let Some(rec) = state.act.records.last() else {
         return;
     };

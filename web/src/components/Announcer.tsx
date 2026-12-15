@@ -20,6 +20,14 @@ export function announce(text: string) {
   }, 60);
 }
 
+/** Empty the region (a run left: what was told of it is not read, or shown, in the next). */
+export function clearAnnouncer() {
+  window.clearTimeout(timer);
+  if (typeof document === "undefined") return;
+  const el = document.getElementById("a11y-announcer");
+  if (el) el.textContent = "";
+}
+
 export function Announcer() {
   return <div id="a11y-announcer" className="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-testid="announcer" />;
 }

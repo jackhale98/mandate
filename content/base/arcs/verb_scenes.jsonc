@@ -102,9 +102,11 @@
               "layout": "crowd",
               "audience": [ { "from": "classes", "of": "hood", "start": "approval" } ],
               "rounds": 2,
+              // The crowd asks: each prompt names its own voice ("A man by
+              // the curb: …"), the rival's people among them.
               "prompts": [
-                { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] },
-                { "round": 2, "by": "other", "from": ["top_worry"] } ],
+                { "round": 1, "by": "crowd", "from": ["broken_promise", "vote_against_lean", "failed_law", "crisis_record", "thin_record", "top_worry"] },
+                { "round": 2, "by": "crowd", "from": ["top_worry"] } ],
               "moves": ["record", "heard", "stance", "figures", "turn", "promise", "own", "pivot", "pass"],
               "params": { "lines.heard_max": 1, "lines.vary": 1,
                           "lines.heard_depth.heard": 0.5, "lines.heard_depth.known": 0.8,

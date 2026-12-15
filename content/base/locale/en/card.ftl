@@ -4,10 +4,16 @@
 
 ## Stepping away: the ending (endings.jsonc) and the Legacy record's lines.
 ending-stepped_away = Stepped away
-ending-stepped_away-text = You stepped away from politics after { $years ->
-    [0] less than a year
-    [one] a year
-   *[other] { $years } years
+ending-stepped_away-text = You stepped away from politics after { $span ->
+    [months] { $months ->
+        [0] less than a month
+        [one] a month
+       *[other] { $months } months
+    }
+   *[years] { $years ->
+        [one] a year
+       *[other] { $years } years
+    }
 }. Nobody made you go. The record stops here, unfinished.
 legacy-stepped_away = Stepped away from politics.
 legacy-stepped_away-race = Stepped away from politics, walking away from the race for { $post }.
@@ -30,7 +36,11 @@ ui-card-unfinished = Unfinished
 ui-card-loading = Making your career card…
 ui-card-who = { $name } · { $party } · { $town }
 ui-card-who-independent = { $name } · independent · { $town }
+# Under the name in large type: the rest, without the name again.
+ui-card-who-rest = { $party } · { $town }
+ui-card-who-rest-independent = Independent · { $town }
 ui-card-world = A { $size } world · { $scenario } · { $constitution }
+ui-card-world-plain = A { $size } world · { $constitution }
 ui-card-world-random = a random country
 ui-card-size-small = small
 ui-card-size-medium = medium
@@ -43,7 +53,8 @@ ui-card-opening-ahead = { $n ->
     [one] a month on
    *[other] { $n } months on
 }
-ui-card-rating = rated { $pct } ({ $wins } of { $plays } plays won)
+# How the start was rated: the stand-ins played it from here, and won so many times.
+ui-card-rating = { $wins } of { $plays } trial runs from here were won ({ $pct })
 ui-card-rating-none = not rated
 ui-card-fact = { $factor } { $margin }
 ui-card-races = Races
@@ -70,8 +81,15 @@ ui-card-arc-crisis = { $crisis }: { $line }
 ui-card-ended = How it ended
 ui-card-ended-as = { $date }, as { $post }
 ui-card-ended-out = { $date }, out of office
-ui-card-figure = Wins over expected
-ui-card-figure-value = { $over } ({ $wins } won of { $rated } rated; { $expected } expected)
+ui-card-figure = Against the odds
+ui-card-figure-value = You won { $wins } of { $rated } { $rated ->
+    [one] race
+   *[other] races
+}, where trial runs expected { $expected }. { $how ->
+    [better] Better than expected, by { $over }.
+    [worse] Worse than expected, by { $over }.
+   *[same] Just as expected.
+}
 ui-card-figure-none = No rated race was decided.
 ui-card-code = World code
 ui-card-code-none = This run cannot be played again from a code.

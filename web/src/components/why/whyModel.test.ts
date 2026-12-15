@@ -1,7 +1,7 @@
 import type { CauseView } from "../../engine/protocol/CauseView";
 import { englishTranslator } from "../../i18n/englishLocale";
 import { LINKS, PLAYER_ACTS, PRESSURES, PROCESSES, SHOCKS, closureFixture, everythingFixture, lawFixture, person } from "./fixture";
-import { layoutWhy, placeWhy, readingOrder, rootOf, stepText, type RootKind } from "./whyModel";
+import { layoutWhy, placeWhy, quotedInside, readingOrder, rootOf, stepText, type RootKind } from "./whyModel";
 
 const tr = englishTranslator();
 
@@ -31,6 +31,13 @@ describe("the Why panel's layout", () => {
     ]);
     expect(l.more).toBe(false);
     expect(l.further).toBe(false);
+  });
+
+  it("quotes a step that holds a quote with single marks inside", () => {
+    const step = tr.t("event-arc-press", { headline: "Hale calls for a public debate" });
+    expect(step).toContain("“");
+    const quoted = tr.t("ui-why-branch", { step: quotedInside(step) ?? "" });
+    expect(quoted).toBe("And “The paper ran the story: ‘Hale calls for a public debate’.”");
   });
 
   it("says the player's act is behind it, the nearest one, with the day of the step that names it", () => {
