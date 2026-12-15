@@ -33,13 +33,13 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.development",
-        "name_key": "concern-development",
+        "id": "concern.jobs",
+        "name_key": "concern-jobs",
         "weight": 0.5
       },
       {
-        "id": "concern.jobs",
-        "name_key": "concern-jobs",
+        "id": "concern.housing",
+        "name_key": "concern-housing",
         "weight": 0.5
       }
     ],
@@ -576,15 +576,15 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 554,
+              "place": 551,
               "type": "place"
             },
             "name": "",
             "name_args": {
-              "stem": "Phoenix",
+              "stem": "Ash",
               "works_key": "works-creamery"
             },
-            "name_key": "place-plant-word",
+            "name_key": "place-plant-family",
             "neighborhood": 102,
             "neighborhood_name": "Abbey Green"
           },
@@ -834,7 +834,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-development",
+      "top_concern_key": "concern-jobs",
       "ward_number": 2
     },
     {

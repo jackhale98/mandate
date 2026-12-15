@@ -6,7 +6,7 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Maud Marshson",
+      "ally": "Nell Haddad",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -45,7 +45,7 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Maud Marshson",
+      "ally": "Nell Haddad",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -84,7 +84,7 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Maud Marshson",
+      "ally": "Nell Haddad",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
       "backer": "Ilse Leach",
@@ -121,7 +121,7 @@
     }
   },
   "args": {
-    "ally": "Maud Marshson",
+    "ally": "Nell Haddad",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
     "backer": "Ilse Leach",
@@ -204,7 +204,7 @@
     "has_news": true
   },
   "chair": {
-    "id": 1248,
+    "id": 1249,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
@@ -215,7 +215,7 @@
     "has_news": true
   },
   "second": {
-    "id": 1250,
+    "id": 1251,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
@@ -301,9 +301,20 @@
   ],
   "room": [
     {
-      "id": 1717,
+      "id": 1247,
       "ambient_slot": null,
-      "name": "Veda Farrow",
+      "name": "Bettina Birchfield",
+      "role_key": "occupation-organiser",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1712,
+      "ambient_slot": null,
+      "name": "Olek Kemper",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "heard",
@@ -312,9 +323,9 @@
       "has_news": false
     },
     {
-      "id": 1718,
+      "id": 1713,
       "ambient_slot": null,
-      "name": "Rafe Achter",
+      "name": "Silas Vaneley",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "heard",
@@ -323,9 +334,9 @@
       "has_news": false
     },
     {
-      "id": 1741,
+      "id": 1731,
       "ambient_slot": null,
-      "name": "Leda Janssenfield",
+      "name": "Silas Haddad",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -334,9 +345,9 @@
       "has_news": false
     },
     {
-      "id": 1743,
+      "id": 1733,
       "ambient_slot": null,
-      "name": "Una Elm",
+      "name": "Linus Moss",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",
@@ -364,7 +375,7 @@
     "text": {
       "key": "exchange-debate-prompt-thin_record-2",
       "args": {
-        "ally": "Maud Marshson",
+        "ally": "Nell Haddad",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",
@@ -437,7 +448,7 @@
       "label": {
         "key": "exchange-label-heard",
         "args": {
-          "ally": "Maud Marshson",
+          "ally": "Nell Haddad",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -551,7 +562,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Maud Marshson",
+          "ally": "Nell Haddad",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -655,7 +666,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Maud Marshson",
+            "ally": "Nell Haddad",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -703,7 +714,7 @@
       "label": {
         "key": "exchange-label-promise",
         "args": {
-          "ally": "Maud Marshson",
+          "ally": "Nell Haddad",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -807,7 +818,7 @@
         {
           "key": "exchange-cost-promise",
           "args": {
-            "ally": "Maud Marshson",
+            "ally": "Nell Haddad",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -855,7 +866,7 @@
       "label": {
         "key": "exchange-label-own",
         "args": {
-          "ally": "Maud Marshson",
+          "ally": "Nell Haddad",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -954,7 +965,7 @@
         {
           "key": "exchange-cost-retires",
           "args": {
-            "ally": "Maud Marshson",
+            "ally": "Nell Haddad",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -993,7 +1004,7 @@
         {
           "key": "exchange-cost-standing",
           "args": {
-            "ally": "Maud Marshson",
+            "ally": "Nell Haddad",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Ilse Leach",
@@ -1040,7 +1051,7 @@
       "label": {
         "key": "exchange-label-pass",
         "args": {
-          "ally": "Maud Marshson",
+          "ally": "Nell Haddad",
           "ally_cast": "yes",
           "ally_role_key": "occupation-retiree",
           "backer": "Ilse Leach",
@@ -1145,7 +1156,7 @@
     "text": {
       "key": "exchange-locked-record",
       "args": {
-        "ally": "Maud Marshson",
+        "ally": "Nell Haddad",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Ilse Leach",

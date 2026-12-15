@@ -38,7 +38,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1415,
+        "id": 1420,
         "level": "heard",
         "name": "Sana Vargawell",
         "role_key": "occupation-shopkeeper",
@@ -171,7 +171,7 @@
       "month": 4,
       "year": 2020
     },
-    "id": 3584,
+    "id": 3564,
     "text_key": "event-arc-press"
   },
   "history": [
@@ -213,7 +213,7 @@
         "month": 6,
         "year": 2020
       },
-      "id": 3630,
+      "id": 3607,
       "text_key": "arc-flood-hollowed"
     },
     {
@@ -253,7 +253,7 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3585,
+      "id": 3565,
       "text_key": "arc-flood-meeting"
     },
     {
@@ -295,7 +295,7 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3584,
+      "id": 3564,
       "text_key": "event-arc-press"
     },
     {
@@ -336,7 +336,7 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3581,
+      "id": 3561,
       "text_key": "skip-item-arc-flood-petition"
     },
     {
@@ -376,7 +376,7 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3555,
+      "id": 3538,
       "text_key": "arc-flood-counting"
     },
     {
@@ -417,7 +417,7 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3546,
+      "id": 3531,
       "text_key": "event-arc-ask"
     },
     {
@@ -458,7 +458,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3526,
+      "id": 3506,
       "text_key": "event-arc-decision"
     },
     {
@@ -500,7 +500,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3518,
+      "id": 3498,
       "text_key": "event-arc-press"
     },
     {
@@ -540,7 +540,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3517,
+      "id": 3497,
       "text_key": "arc-flood-struck"
     }
   ],

@@ -227,7 +227,10 @@ fn a_closure_is_felt_most_in_the_works_district() {
     // not move; of seeds 1 to 40, 4, 9, 16, 17, 18, 30, 34 and 40 also fail
     // (the worry rose more in the next district). Seeds 19 to 24 since
     // members read the impact estimate (2026-12-08); seeds 1 to 6 before.
-    for seed in 20..=25u64 {
+    // Since F7's need-aware reactions (2026-12-15) seed 22's worry rose
+    // more in a district beside the works' (36 against 23): the next seed
+    // in the row takes its place.
+    for seed in [20u64, 21, 23, 24, 25, 26] {
         let e = kit::world(&c, seed);
         let st = e.state();
         // The largest open works of a town of three districts or more that

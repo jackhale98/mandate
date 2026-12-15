@@ -2,7 +2,7 @@
   {
     "args": {
       "hood": "Bridgeside",
-      "landlords": "Rolf Norther"
+      "landlords": ""
     },
     "at": {
       "id": 6,
@@ -76,9 +76,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1324,
-          "level": "heard",
-          "name": "Rolf Norther",
+          "id": 1312,
+          "level": "unknown",
+          "name": "",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -100,7 +100,7 @@
       "tier": "local"
     },
     "bills": [
-      645
+      630
     ],
     "bindings": [
       {
@@ -112,7 +112,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1648,
+          "id": 1636,
           "level": "unknown",
           "name": "Farah Ferrantewell",
           "role_key": "occupation-shop_steward",
@@ -130,8 +130,8 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1324,
-          "level": "heard",
+          "id": 1312,
+          "level": "unknown",
           "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
           "rumoured": false,
@@ -144,7 +144,7 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 434104.5179675537,
+    "est_annual_cost": 427147.64119942614,
     "family": "family.living_wage_deal",
     "id": 1,
     "knowledge": {
@@ -203,7 +203,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1648,
+          "id": 1636,
           "level": "unknown",
           "name": "Farah Ferrantewell",
           "role_key": "occupation-shop_steward",
@@ -218,8 +218,8 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1324,
-          "level": "heard",
+          "id": 1312,
+          "level": "unknown",
           "name": "Rolf Norther",
           "role_key": "occupation-business_leader",
           "rumoured": false,

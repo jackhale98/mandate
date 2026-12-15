@@ -1179,7 +1179,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1417,
+            "person": 1422,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1191,7 +1191,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-development",
+            "concern_key": "concern-jobs",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1214,7 +1214,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-development",
+              "concern_key": "concern-jobs",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },

@@ -3,8 +3,8 @@
   "can_vote": false,
   "clauses": [],
   "end_reason": null,
-  "est_annual_cost": 1736418.0718702148,
-  "expected_yes": 6.0,
+  "est_annual_cost": 1708590.5647977046,
+  "expected_yes": 2.0,
   "family": {
     "area": [],
     "args": {
@@ -25,7 +25,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 645,
+  "id": 630,
   "impact": {
     "at": {
       "id": 6,
@@ -45,17 +45,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1736418.0718702148,
+        "funded": 1708590.5647977046,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1736418.0718702148,
+        "needs": 1708590.5647977046,
         "paid_by": null,
-        "room": 11461603.635870244,
+        "room": 11003744.164104447,
         "unfunded": 0.0
       },
-      "yearly": 1736418.0718702148
+      "yearly": 1708590.5647977046
     },
     "groups": [
       {
@@ -669,7 +669,7 @@
     }
   ],
   "signer": {
-    "lean": "sign",
+    "lean": "lean_veto",
     "office": {
       "at": {
         "id": 6,
@@ -686,7 +686,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Hugo Ibarrafield",
+  "sponsor_name": "Dita Kader",
   "status": "draft",
   "support": {
     "band": "divisive",

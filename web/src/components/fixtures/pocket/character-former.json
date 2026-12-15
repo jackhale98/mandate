@@ -44,7 +44,7 @@
         "has_news": false
       },
       "they_owe": true,
-      "count": 2
+      "count": 1
     },
     {
       "counterpart": {
@@ -69,6 +69,21 @@
         "role_key": "role-councillor",
         "tier": "principal",
         "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 366,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-clergy",
+        "tier": "named",
+        "level": "unknown",
         "rumoured": false,
         "can_talk": false,
         "has_news": false

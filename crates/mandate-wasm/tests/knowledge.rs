@@ -580,7 +580,9 @@ fn never_gated_with_an_empty_ledger() {
     // plant closure's hidden first stage (learned, so gated) entered its
     // story. Of seeds 19 to 34, 29 is the first whose story has no hidden
     // stage after 14 turns and whose decisions cite no learned source.
-    let mut e = game(29);
+    // Since F7's need-aware reactions (2026-12-15) seed 29's story has one
+    // again (a works' hidden stage); of seeds 30 to 34, 34 is the first.
+    let mut e = game(34);
     for _ in 0..14 {
         e.apply(Command::EndTurn).unwrap();
     }

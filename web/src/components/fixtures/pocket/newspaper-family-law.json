@@ -50,9 +50,9 @@
         "framing": "straight",
         "hood": "Green Hill",
         "industry_key": "industry-metals",
-        "name": "Mina Cobbley",
+        "name": "Wilma Fair",
         "no": "2",
-        "owner": "Cass Sallowley",
+        "owner": "Sabine Ashson",
         "plant_key": "plant-name-word",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3670
+      "event": 3637
     }
   ]
 }

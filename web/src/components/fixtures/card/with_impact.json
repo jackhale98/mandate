@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Lio Flint",
-  "party": "New Dawn League",
+  "name": "Sabine Tamsin",
+  "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,7 +28,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,7 +45,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 5,
+    "constituency_number": 3,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -72,7 +72,7 @@
           "town": "Belenmouth"
         }
       },
-      "law": 581,
+      "law": 594,
       "arc": null,
       "hood": 102,
       "count": 5,
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }

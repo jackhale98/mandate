@@ -66,6 +66,10 @@ The spine proof (pruning the log changes no state) failed on seed 31, idle, at m
 
 `scripts/repin.sh`: the spine proof's pins, the state-shape fingerprint (no version: the sample game's history moved), the town geography pin (a572d890 → c568f14b), the v18 and asks fixtures, nine test seeds. Two works seeds had no qualifying world in the refresh's 64-seed window (works are rare: a probe of seeds 300–419 found 2 flood-wall sites and 3 openings with F7, 3 and 4 with every F7 number neutral), so they were set by hand to probed worlds: `works_opened_at_home_early` 301, `works_site_at_home_early` 404. Seed 401 also qualifies for the engine, but in the browser its wall is reported on the bank and the street lays no site for it (`works-sites.spec.ts` times out at turn 7): a street-layout case for whoever owns the works kit.
 
+Test worlds re-picked, each with a dated comment (F7 moved them; the property each test checks is unchanged): `arcs_batch1` institution 5 and developer 26, `arcs_batch2` buyer 114, `arc_pacing` 10 and developer 9, `arcs` 1, `arcs_batch4` strike 5, `arcs_zoning` 9, `government` world 37, `industries_2` the closure row without seed 22 (20, 21, 23–26), `knowledge` never-gated 34, `draft` look-ahead 731, `impact_knowledge` and `impact-choices.spec.ts` 11. `small_notes_9`'s recap test checked that a "mine" lobbying line is on the bill it tabled; the recap's own rule is any bill the player sponsored (a property tax bill of the player's came up in one world), and the test now checks that.
+
+**Report-only (rule 11):** `budget_round::passive_and_engaged_scripts_reach_different_exits` keeps "exits differ in all 8" and "a favour owed in 2 or more" enforced; carried (3, bar 4) and a budget changed (2, bar 3) print instead, back at the tuning pass. Need-aware support makes the engaged script's budget lose more votes.
+
 ## Checks
 
 - `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`: clean.

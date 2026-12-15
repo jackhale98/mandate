@@ -23,7 +23,7 @@
     "proposal": {
       "args": {
         "hood": "Bridgeside",
-        "landlords": "Rolf Norther"
+        "landlords": ""
       },
       "at": {
         "id": 6,
@@ -97,9 +97,9 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1324,
-            "level": "heard",
-            "name": "Rolf Norther",
+            "id": 1312,
+            "level": "unknown",
+            "name": "",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"

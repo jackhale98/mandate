@@ -31,7 +31,7 @@
       },
       "index": 1,
       "kind": "session",
-      "minor": 2,
+      "minor": 1,
       "peak_tension": 0.47049999237060547,
       "progress": 1.0,
       "significant": 4,
@@ -54,13 +54,13 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3806,
-      "id": 45,
+      "event": 3786,
+      "id": 46,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "title_key": "dilemma-works-lorries"
+        "title_key": "dilemma-worn-pavements"
       },
       "date": {
         "day": 22,
@@ -68,8 +68,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3808,
-      "id": 44,
+      "event": 3788,
+      "id": 45,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -82,8 +82,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3801,
-      "id": 43,
+      "event": 3781,
+      "id": 44,
       "text_key": "event-polls-published"
     },
     {
@@ -98,8 +98,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3792,
-      "id": 40,
+      "event": 3772,
+      "id": 42,
       "text_key": "event-broker-dealt-favour"
     },
     {
@@ -112,13 +112,13 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3765,
-      "id": 37,
+      "event": 3748,
+      "id": 39,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "title_key": "dilemma-works-lorries"
+        "title_key": "dilemma-worn-pavements"
       },
       "date": {
         "day": 27,
@@ -126,8 +126,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3778,
-      "id": 36,
+      "event": 3759,
+      "id": 38,
       "text_key": "event-decision-opened"
     },
     {
@@ -142,8 +142,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3763,
-      "id": 27,
+      "event": 3746,
+      "id": 29,
       "text_key": "event-broker-dealt-favour"
     },
     {
@@ -158,7 +158,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3730,
+      "event": 3709,
       "id": 16,
       "text_key": "event-campaign-opened"
     },
@@ -172,31 +172,16 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3750,
+      "event": 3733,
       "id": 14,
       "text_key": "event-chapter-began"
     },
     {
       "args": {
-        "no": "3",
-        "policy_key": "policy-small-business",
+        "business": "Goran Brackenwood",
+        "policy_key": "family-fiscal-bridge",
         "town": "Halobridge",
-        "yes": "3"
-      },
-      "date": {
-        "day": 6,
-        "day_number": 737548,
-        "month": 9,
-        "year": 2020
-      },
-      "event": 3726,
-      "id": 13,
-      "text_key": "event-policy-defeated"
-    },
-    {
-      "args": {
-        "policy_key": "policy-small-business",
-        "town": "Halobridge"
+        "union": "Anouk Wadewood"
       },
       "date": {
         "day": 13,
@@ -204,8 +189,8 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3689,
-      "id": 12,
+      "event": 3668,
+      "id": 13,
       "text_key": "event-policy-introduced"
     },
     {
@@ -218,8 +203,8 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3688,
-      "id": 11,
+      "event": 3667,
+      "id": 12,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -232,7 +217,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3685,
+      "event": 3663,
       "id": 10,
       "text_key": "event-decision-opened"
     },
@@ -246,7 +231,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3661,
+      "event": 3639,
       "id": 9,
       "text_key": "event-decision-defaulted"
     },
@@ -260,7 +245,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3652,
+      "event": 3630,
       "id": 8,
       "text_key": "event-decision-opened"
     },
@@ -274,7 +259,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3642,
+      "event": 3619,
       "id": 7,
       "text_key": "event-decision-defaulted"
     },
@@ -288,7 +273,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3625,
+      "event": 3601,
       "id": 5,
       "text_key": "event-decision-opened"
     },
@@ -297,12 +282,12 @@
         "title_key": "dilemma-water-inspection"
       },
       "date": {
-        "day": 4,
-        "day_number": 737454,
-        "month": 6,
+        "day": 21,
+        "day_number": 737440,
+        "month": 5,
         "year": 2020
       },
-      "event": 3618,
+      "event": 3582,
       "id": 4,
       "text_key": "event-decision-defaulted"
     },
@@ -311,12 +296,12 @@
         "title_key": "dilemma-water-inspection"
       },
       "date": {
-        "day": 16,
-        "day_number": 737435,
+        "day": 2,
+        "day_number": 737421,
         "month": 5,
         "year": 2020
       },
-      "event": 3599,
+      "event": 3574,
       "id": 3,
       "text_key": "event-decision-opened"
     },
@@ -330,7 +315,7 @@
         "month": 3,
         "year": 2020
       },
-      "event": 3551,
+      "event": 3535,
       "id": 2,
       "text_key": "event-decision-defaulted"
     },
@@ -344,7 +329,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3525,
+      "event": 3505,
       "id": 1,
       "text_key": "event-decision-opened"
     },
@@ -358,7 +343,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3462,
+      "event": 3450,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -373,14 +358,14 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3808,
-        "key": "dilemma-works-lorries-out-after",
-        "label_key": "dilemma-works-lorries-out",
+        "event": 3788,
+        "key": "dilemma-worn-pavements-no-after",
+        "label_key": "dilemma-worn-pavements-no",
         "lines": [
           {
             "args": {
-              "delta": "−6",
-              "name": "Maeve Kell"
+              "delta": "−8",
+              "name": "Reuben Kaderley"
             },
             "key": "effect-opinion",
             "tone": "cost"
@@ -395,38 +380,29 @@
           },
           {
             "args": {
-              "delta": "0"
+              "delta": "+1"
             },
-            "key": "effect-health",
+            "key": "effect-standing",
             "tone": "gain"
           }
         ],
-        "option": "stay_out"
+        "option": "budget_says_no"
       },
       "args": {
         "chamber_key": "talk-body-council",
         "concern_key": "concern-upkeep",
         "concern_talk_key": "talk-concern-upkeep",
-        "founded": "1955",
         "hood": "Wharfvale",
-        "industry_key": "industry-quarrying",
-        "jobs": "356",
-        "manager": "Liv Gallowaywell",
-        "manager_role_key": "occupation-plant_manager",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "neighbour": "Maeve Kell",
-        "neighbour_role_key": "occupation-resident",
+        "neighbour": "Reuben Kaderley",
+        "neighbour_role_key": "occupation-retiree",
         "office_key": "talk-office-mayor",
-        "plant_key": "plant-name-place",
         "player": "Selma Rookley",
-        "product_key": "product-bricks",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "stem": "Halobridge",
-        "town": "Halobridge",
-        "works_key": "works-brickworks"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
@@ -435,7 +411,7 @@
         "month": 11,
         "year": 2020
       },
-      "default_option": "stay_out",
+      "default_option": "budget_says_no",
       "id": 5,
       "kind": "significant",
       "opened": {
@@ -445,91 +421,6 @@
         "year": 2020
       },
       "options": [
-        {
-          "costs": [
-            {
-              "args": {
-                "delta": "−10",
-                "name": "Maeve Kell"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−2",
-                "hood": "Wharfvale"
-              },
-              "key": "effect-approval-hood",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+10",
-                "name": "Liv Gallowaywell"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+1"
-              },
-              "key": "effect-standing",
-              "tone": "gain"
-            }
-          ],
-          "id": "back_night_run",
-          "label_key": "dilemma-works-lorries-night",
-          "mixed": [],
-          "unavailable_key": null
-        },
-        {
-          "costs": [
-            {
-              "args": {
-                "delta": "−8",
-                "name": "Liv Gallowaywell"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−0.5",
-                "who_key": "effect-who-class-2"
-              },
-              "key": "effect-approval",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+10",
-                "name": "Maeve Kell"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+2",
-                "hood": "Wharfvale"
-              },
-              "key": "effect-approval-hood",
-              "tone": "gain"
-            }
-          ],
-          "id": "days_only",
-          "label_key": "dilemma-works-lorries-days",
-          "mixed": [],
-          "unavailable_key": null
-        },
         {
           "costs": [
             {
@@ -551,30 +442,30 @@
           "gains": [
             {
               "args": {
-                "delta": "+4",
-                "name": "Liv Gallowaywell"
+                "delta": "+8",
+                "name": "Reuben Kaderley"
               },
               "key": "effect-opinion",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+4",
-                "name": "Maeve Kell"
+                "delta": "+2",
+                "hood": "Wharfvale"
               },
-              "key": "effect-opinion",
+              "key": "effect-approval-hood",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+2"
+                "delta": "+1"
               },
               "key": "effect-record",
               "tone": "gain"
             }
           ],
-          "id": "walk_the_route",
-          "label_key": "dilemma-works-lorries-walk",
+          "id": "press_officers",
+          "label_key": "dilemma-worn-pavements-press",
           "mixed": [],
           "unavailable_key": null
         },
@@ -582,15 +473,56 @@
           "costs": [
             {
               "args": {
-                "delta": "−6",
-                "name": "Maeve Kell"
+                "delta": "−400"
+              },
+              "key": "effect-money",
+              "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+5",
+                "name": "Reuben Kaderley"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "delta": "+2",
+                "who_key": "effect-who-ward"
+              },
+              "key": "effect-awareness",
+              "tone": "gain"
+            },
+            {
+              "args": {
+                "what_key": "knows-hood-concerns"
+              },
+              "key": "effect-learn",
+              "tone": "gain"
+            }
+          ],
+          "id": "walk_with_them",
+          "label_key": "dilemma-worn-pavements-walk",
+          "mixed": [],
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−8",
+                "name": "Reuben Kaderley"
               },
               "key": "effect-opinion",
               "tone": "cost"
             },
             {
               "args": {
-                "delta": "−1",
+                "delta": "−2",
                 "hood": "Wharfvale"
               },
               "key": "effect-approval-hood",
@@ -603,12 +535,12 @@
               "args": {
                 "delta": "+1"
               },
-              "key": "effect-health",
+              "key": "effect-standing",
               "tone": "gain"
             }
           ],
-          "id": "stay_out",
-          "label_key": "dilemma-works-lorries-out",
+          "id": "budget_says_no",
+          "label_key": "dilemma-worn-pavements-no",
           "mixed": [],
           "unavailable_key": null
         }
@@ -618,26 +550,22 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1664,
+          "id": 1883,
           "level": "heard",
-          "name": "Liv Gallowaywell",
-          "role_key": "occupation-plant_manager",
-          "rumoured": false,
-          "tier": "principal"
-        },
-        {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": false,
-          "id": 1894,
-          "level": "heard",
-          "name": "Maeve Kell",
-          "role_key": "occupation-resident",
+          "name": "Reuben Kaderley",
+          "role_key": "occupation-retiree",
           "rumoured": false,
           "tier": "named"
         }
       ],
       "reasons": [
+        {
+          "args": {
+            "concern_key": "concern-upkeep"
+          },
+          "key": "why-concern",
+          "tone": "mixed"
+        },
         {
           "args": {},
           "key": "why-ward",
@@ -649,12 +577,12 @@
         "here": false,
         "place": null
       },
-      "situation_key": "dilemma-works-lorries-situation",
+      "situation_key": "dilemma-worn-pavements-situation",
       "status": "defaulted",
       "storyline_args": {},
       "storyline_key": null,
-      "template": "dilemma.works_lorries",
-      "title_key": "dilemma-works-lorries"
+      "template": "dilemma.worn_pavements",
+      "title_key": "dilemma-worn-pavements"
     },
     {
       "aftermath": {
@@ -665,7 +593,7 @@
           "month": 8,
           "year": 2020
         },
-        "event": 3688,
+        "event": 3667,
         "key": "dilemma-budget-hole-leave-after",
         "label_key": "dilemma-budget-hole-leave",
         "lines": [
@@ -931,7 +859,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3661,
+        "event": 3639,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -1188,7 +1116,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3642,
+        "event": 3619,
         "key": "dilemma-donor-offer-lapse-after",
         "label_key": "dilemma-donor-offer-lapse",
         "lines": [
@@ -1361,7 +1289,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1414,
+          "id": 1419,
           "level": "heard",
           "name": "Oona Thatchwood",
           "role_key": "occupation-diner_owner",
@@ -1405,12 +1333,12 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 4,
-          "day_number": 737454,
-          "month": 6,
+          "day": 21,
+          "day_number": 737440,
+          "month": 5,
           "year": 2020
         },
-        "event": 3618,
+        "event": 3582,
         "key": "dilemma-water-inspection-lapse-after",
         "label_key": "dilemma-water-inspection-lapse",
         "lines": [
@@ -1462,8 +1390,8 @@
       "id": 1,
       "kind": "significant",
       "opened": {
-        "day": 16,
-        "day_number": 737435,
+        "day": 2,
+        "day_number": 737421,
         "month": 5,
         "year": 2020
       },
@@ -1591,7 +1519,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1729,
+          "id": 1733,
           "level": "heard",
           "name": "Frida Alder",
           "role_key": "occupation-gp",
@@ -1602,7 +1530,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1422,
+          "id": 1427,
           "level": "heard",
           "name": "Anders Nashwell",
           "role_key": "occupation-plant_manager",
@@ -1613,7 +1541,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1731,
+          "id": 1735,
           "level": "heard",
           "name": "Alba Hartfield",
           "role_key": "occupation-shop_steward",
@@ -1718,7 +1646,7 @@
           "month": 3,
           "year": 2020
         },
-        "event": 3551,
+        "event": 3535,
         "key": "dilemma-strike-offer-lapse-after",
         "label_key": "dilemma-strike-offer-lapse",
         "lines": [
@@ -1902,7 +1830,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1732,
+          "id": 1736,
           "level": "heard",
           "name": "Bram Garrow",
           "role_key": "occupation-shop_steward",
@@ -1913,7 +1841,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1423,
+          "id": 1428,
           "level": "heard",
           "name": "Pavel Dacewell",
           "role_key": "occupation-plant_manager",
@@ -2029,7 +1957,7 @@
     {
       "arc": 6,
       "args": {
-        "ally": "Nils Teagueer",
+        "ally": "Maud Ueda",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -2065,7 +1993,7 @@
         "target": null,
         "text": {
           "args": {
-            "ally": "Nils Teagueer",
+            "ally": "Maud Ueda",
             "ally_cast": "yes",
             "ally_role_key": "role-councillor",
             "broker": "Goran Brackenwood",
@@ -2100,7 +2028,7 @@
       "stages": [
         {
           "args": {
-            "ally": "Nils Teagueer",
+            "ally": "Maud Ueda",
             "ally_cast": "yes",
             "ally_role_key": "role-councillor",
             "broker": "Goran Brackenwood",
@@ -2129,8 +2057,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3821,
-          "id": 3821,
+          "event": 3803,
+          "id": 3803,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -2139,7 +2067,7 @@
     {
       "arc": 5,
       "args": {
-        "ally": "Ilse Brookson",
+        "ally": "Tam Ibarra",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Goran Brackenwood",
@@ -2165,7 +2093,7 @@
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "rival": "Oona Harrow",
-        "rival_role_key": "role-councillor",
+        "rival_role_key": "occupation-shop_steward",
         "town": "Halobridge",
         "ward": "Abbey Green",
         "ward_cast": "yes",
@@ -2177,7 +2105,7 @@
       "stages": [
         {
           "args": {
-            "ally": "Ilse Brookson",
+            "ally": "Tam Ibarra",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2201,7 +2129,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "role-councillor",
+            "rival_role_key": "occupation-shop_steward",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2214,13 +2142,13 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3775,
-          "id": 3775,
+          "event": 3756,
+          "id": 3756,
           "text_key": "arc-rival-shadow"
         },
         {
           "args": {
-            "ally": "Ilse Brookson",
+            "ally": "Tam Ibarra",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2244,7 +2172,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "role-councillor",
+            "rival_role_key": "occupation-shop_steward",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2257,13 +2185,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3793,
-          "id": 3793,
+          "event": 3773,
+          "id": 3773,
           "text_key": "arc-rival-offer"
         },
         {
           "args": {
-            "ally": "Ilse Brookson",
+            "ally": "Tam Ibarra",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2287,7 +2215,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "role-councillor",
+            "rival_role_key": "occupation-shop_steward",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2300,13 +2228,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3794,
-          "id": 3794,
+          "event": 3774,
+          "id": 3774,
           "text_key": "arc-rival-lead-up"
         },
         {
           "args": {
-            "ally": "Ilse Brookson",
+            "ally": "Tam Ibarra",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2332,7 +2260,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "role-councillor",
+            "rival_role_key": "occupation-shop_steward",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2345,8 +2273,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3795,
-          "id": 3795,
+          "event": 3775,
+          "id": 3775,
           "text_key": "arc-rival-showdown"
         }
       ],
@@ -2420,8 +2348,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3631,
-          "id": 3631,
+          "event": 3609,
+          "id": 3609,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -2459,8 +2387,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3650,
-          "id": 3650,
+          "event": 3629,
+          "id": 3629,
           "text_key": "arc-budget-line"
         },
         {
@@ -2498,8 +2426,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3684,
-          "id": 3684,
+          "event": 3662,
+          "id": 3662,
           "text_key": "arc-budget-turn-hole"
         },
         {
@@ -2537,8 +2465,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3706,
-          "id": 3706,
+          "event": 3688,
+          "id": 3688,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2548,15 +2476,15 @@
       "arc": 2,
       "args": {
         "chamber_key": "talk-body-council",
-        "clock_day": "3",
-        "clock_month_key": "month-7",
+        "clock_day": "19",
+        "clock_month_key": "month-6",
         "day": "1",
         "doctor": "Frida Alder",
         "doctor_role_key": "occupation-gp",
         "founded": "1907",
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
-        "jobs": "1654",
+        "jobs": "1661",
         "manager": "Anders Nashwell",
         "manager_role_key": "occupation-plant_manager",
         "month_key": "month-4",
@@ -2576,7 +2504,7 @@
         "steward_cast": "yes",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge",
-        "weeks": "62",
+        "weeks": "59",
         "works_key": "works-steelworks",
         "year": "2019"
       },
@@ -2586,7 +2514,7 @@
         {
           "args": {
             "chamber_key": "talk-body-council",
-            "clock_day": "16",
+            "clock_day": "2",
             "clock_month_key": "month-5",
             "day": "1",
             "doctor": "Frida Alder",
@@ -2594,7 +2522,7 @@
             "founded": "1907",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1652",
+            "jobs": "1648",
             "manager": "Anders Nashwell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2614,32 +2542,32 @@
             "steward_cast": "yes",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "weeks": "52",
+            "weeks": "50",
             "works_key": "works-steelworks",
             "year": "2019"
           },
           "date": {
-            "day": 5,
-            "day_number": 737394,
-            "month": 4,
+            "day": 22,
+            "day_number": 737380,
+            "month": 3,
             "year": 2020
           },
-          "event": 3578,
-          "id": 3578,
+          "event": 3539,
+          "id": 3539,
           "text_key": "arc-water-colour"
         },
         {
           "args": {
             "chamber_key": "talk-body-council",
-            "clock_day": "3",
-            "clock_month_key": "month-7",
+            "clock_day": "19",
+            "clock_month_key": "month-6",
             "day": "1",
             "doctor": "Frida Alder",
             "doctor_role_key": "occupation-gp",
             "founded": "1907",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1655",
+            "jobs": "1661",
             "manager": "Anders Nashwell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2659,32 +2587,32 @@
             "steward_cast": "yes",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "weeks": "58",
+            "weeks": "56",
             "works_key": "works-steelworks",
             "year": "2019"
           },
           "date": {
-            "day": 16,
-            "day_number": 737435,
+            "day": 2,
+            "day_number": 737421,
             "month": 5,
             "year": 2020
           },
-          "event": 3598,
-          "id": 3598,
+          "event": 3573,
+          "id": 3573,
           "text_key": "arc-water-report"
         },
         {
           "args": {
             "chamber_key": "talk-body-council",
-            "clock_day": "3",
-            "clock_month_key": "month-7",
+            "clock_day": "19",
+            "clock_month_key": "month-6",
             "day": "1",
             "doctor": "Frida Alder",
             "doctor_role_key": "occupation-gp",
             "founded": "1907",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1654",
+            "jobs": "1661",
             "manager": "Anders Nashwell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2704,18 +2632,18 @@
             "steward_cast": "yes",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "weeks": "62",
+            "weeks": "59",
             "works_key": "works-steelworks",
             "year": "2019"
           },
           "date": {
-            "day": 14,
-            "day_number": 737464,
-            "month": 6,
+            "day": 24,
+            "day_number": 737443,
+            "month": 5,
             "year": 2020
           },
-          "event": 3624,
-          "id": 3624,
+          "event": 3585,
+          "id": 3585,
           "text_key": "arc-water-exposed"
         }
       ],
@@ -2730,7 +2658,7 @@
         "hall": "Abbey Green",
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
-        "jobs": "1652",
+        "jobs": "1658",
         "month_key": "month-4",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -2764,7 +2692,7 @@
             "hall": "Abbey Green",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1652",
+            "jobs": "1658",
             "month_key": "month-4",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -2793,8 +2721,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3576,
-          "id": 3576,
+          "event": 3561,
+          "id": 3561,
           "text_key": "arc-plant-scare"
         }
       ],
@@ -2811,7 +2739,7 @@
         "hall": "Abbey Green",
         "hood": "Wharfvale",
         "industry_key": "industry-quarrying",
-        "jobs": "339",
+        "jobs": "331",
         "manager": "Pavel Dacewell",
         "manager_role_key": "occupation-plant_manager",
         "month_key": "month-4",
@@ -2851,7 +2779,7 @@
             "hall": "Abbey Green",
             "hood": "Wharfvale",
             "industry_key": "industry-quarrying",
-            "jobs": "356",
+            "jobs": "349",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2884,8 +2812,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3460,
-          "id": 3460,
+          "event": 3448,
+          "id": 3448,
           "text_key": "arc-strike-claim"
         },
         {
@@ -2898,7 +2826,7 @@
             "hall": "Abbey Green",
             "hood": "Wharfvale",
             "industry_key": "industry-quarrying",
-            "jobs": "356",
+            "jobs": "349",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2931,8 +2859,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3466,
-          "id": 3466,
+          "event": 3454,
+          "id": 3454,
           "text_key": "arc-strike-walkout"
         },
         {
@@ -2945,7 +2873,7 @@
             "hall": "Abbey Green",
             "hood": "Wharfvale",
             "industry_key": "industry-quarrying",
-            "jobs": "336",
+            "jobs": "329",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -2978,8 +2906,8 @@
             "month": 2,
             "year": 2020
           },
-          "event": 3524,
-          "id": 3524,
+          "event": 3504,
+          "id": 3504,
           "text_key": "arc-strike-table"
         },
         {
@@ -2992,7 +2920,7 @@
             "hall": "Abbey Green",
             "hood": "Wharfvale",
             "industry_key": "industry-quarrying",
-            "jobs": "339",
+            "jobs": "331",
             "manager": "Pavel Dacewell",
             "manager_role_key": "occupation-plant_manager",
             "month_key": "month-4",
@@ -3025,8 +2953,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3553,
-          "id": 3553,
+          "event": 3537,
+          "id": 3537,
           "text_key": "arc-strike-won"
         }
       ],

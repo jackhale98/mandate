@@ -11,7 +11,7 @@
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1830",
+        "crowd": "1840",
         "crowd_share": "3",
         "day": "2",
         "fan": "Selma Ever",
@@ -20,7 +20,7 @@
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Garton",
+        "other": "Fenimoor",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -61,13 +61,13 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1418,
+          "id": 1413,
           "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1424,
+          "id": 1419,
           "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
@@ -91,100 +91,6 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 4,
-      "town_name": "Fenaton",
-      "town_class": "city",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
-      "args": {
-        "clock_day": "11",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Wilma Moreauwell",
-        "hall": "Southtown",
-        "hood": "Westvale",
-        "member": "Mateo Dellwell",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Bea Ardenson",
-        "organiser": "Valen Janssenson",
-        "place": "Fenaton",
-        "town": "Fenaton",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 4,
-          "name": "Fenaton",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 1,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
-      "paper": {
-        "id": 4,
-        "name_key": "outlet-local_paper",
-        "place": "The Fenaton Courier",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1267,
-          "name": "Wilma Moreauwell",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "organiser",
-          "id": 1263,
-          "name": "Valen Janssenson",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "neighbour",
-          "id": 1264,
-          "name": "Bea Ardenson",
-          "role_key": "occupation-clergy"
-        },
-        {
-          "role": "member",
-          "id": 752,
-          "name": "Mateo Dellwell",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.zoning",
-        "matter": "sector.knowledge",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "hood",
-        "id": 67
-      },
-      "picture_caption_key": "pitch-zoning-picture"
-    },
-    {
       "town": 6,
       "town_name": "Elderford",
       "town_class": "city",
@@ -200,9 +106,9 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4240",
+        "jobs": "4186",
         "manager": "Juno Fenn",
-        "month_key": "month-10",
+        "month_key": "month-9",
         "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
@@ -211,7 +117,7 @@
         "steward": "Jasper Wren",
         "steward_cast": "yes",
         "town": "Elderford",
-        "weeks": "65",
+        "weeks": "69",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -249,19 +155,19 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1611,
+          "id": 1607,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1291,
+          "id": 1286,
           "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1613,
+          "id": 1609,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
@@ -277,34 +183,133 @@
         "id": 115
       },
       "picture_caption_key": "pitch-water-picture"
+    },
+    {
+      "town": 12,
+      "town_name": "Stratherwick",
+      "town_class": "town",
+      "template": "arc.rival",
+      "title_key": "arc-rival",
+      "args": {
+        "ally": "Valen Brookwell",
+        "ally_cast": "yes",
+        "backer": "Maeve Pryce",
+        "backer_cast": "yes",
+        "chair": "Ysolde Quarryson",
+        "chair_cast": "yes",
+        "day": "9",
+        "hall": "Eastend",
+        "holder_stands": "yes",
+        "margin": "0",
+        "month_key": "month-9",
+        "paper": "The Stratherwick Ledger",
+        "paper_cast": "yes",
+        "place": "Stratherwick",
+        "race_day": "3",
+        "race_month_key": "month-11",
+        "rival": "Yusuf Pryce",
+        "town": "Stratherwick",
+        "ward": "Stratherwick",
+        "ward_cast": "yes",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 12,
+          "name": "Stratherwick",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 3,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": true,
+      "opens": {
+        "day_number": 737551,
+        "year": 2020,
+        "month": 9,
+        "day": 9
+      },
+      "pitch_key": "pitch-rival",
+      "standfirst_key": "pitch-rival-standfirst",
+      "paper": {
+        "id": 12,
+        "name_key": "outlet-local_paper",
+        "place": "The Stratherwick Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "rival",
+          "id": 972,
+          "name": "Yusuf Pryce",
+          "role_key": "role-councillor"
+        },
+        {
+          "role": "chair",
+          "id": 1353,
+          "name": "Ysolde Quarryson",
+          "role_key": "occupation-journalist"
+        },
+        {
+          "role": "backer",
+          "id": 1351,
+          "name": "Maeve Pryce",
+          "role_key": "occupation-clergy"
+        },
+        {
+          "role": "ally",
+          "id": 1350,
+          "name": "Valen Brookwell",
+          "role_key": "occupation-organiser"
+        }
+      ],
+      "tag": {
+        "template": "arc.rival",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 201
+      },
+      "picture_caption_key": "pitch-rival-picture"
     }
   ],
   "challenger": {
-    "town": 15,
-    "town_name": "Bramerport",
+    "town": 12,
+    "town_name": "Stratherwick",
     "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Arlo Kell",
+      "ally": "Valen Brookwell",
       "ally_cast": "yes",
-      "backer": "Sofi Okaforfield",
+      "backer": "Maeve Pryce",
       "backer_cast": "yes",
-      "chair": "Yara Leachfield",
+      "chair": "Ysolde Quarryson",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Churchtown",
+      "hall": "Eastend",
       "holder_stands": "yes",
-      "margin": "1",
+      "margin": "0",
       "month_key": "month-9",
-      "paper": "The Bramerport Gazette",
+      "paper": "The Stratherwick Ledger",
       "paper_cast": "yes",
-      "place": "Bramerport",
+      "place": "Stratherwick",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Keir Esker",
-      "town": "Bramerport",
-      "ward": "Bramerport",
+      "rival": "Yusuf Pryce",
+      "town": "Stratherwick",
+      "ward": "Stratherwick",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -316,11 +321,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 15,
-        "name": "Bramerport",
+        "id": 12,
+        "name": "Stratherwick",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -334,47 +339,47 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 15,
+      "id": 12,
       "name_key": "outlet-local_paper",
-      "place": "The Bramerport Gazette",
+      "place": "The Stratherwick Ledger",
       "kind": "town",
       "credibility": "medium"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 643,
-        "name": "Keir Esker",
+        "id": 972,
+        "name": "Yusuf Pryce",
         "role_key": "role-councillor"
       },
       {
         "role": "chair",
-        "id": 1395,
-        "name": "Yara Leachfield",
+        "id": 1353,
+        "name": "Ysolde Quarryson",
         "role_key": "occupation-journalist"
       },
       {
         "role": "backer",
-        "id": 1393,
-        "name": "Sofi Okaforfield",
+        "id": 1351,
+        "name": "Maeve Pryce",
         "role_key": "occupation-clergy"
       },
       {
         "role": "ally",
-        "id": 1390,
-        "name": "Arlo Kell",
-        "role_key": "occupation-teacher"
+        "id": 1350,
+        "name": "Valen Brookwell",
+        "role_key": "occupation-organiser"
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.manufacturing",
+      "matter": "sector.retail",
       "post": "councillor",
       "town_class": "town"
     },
     "picture": {
       "kind": "place",
-      "id": 248
+      "id": 201
     },
     "picture_caption_key": "pitch-rival-picture"
   },
