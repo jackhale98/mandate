@@ -54,7 +54,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3786,
+      "event": 3787,
       "id": 46,
       "text_key": "event-polls-published"
     },
@@ -68,7 +68,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3788,
+      "event": 3789,
       "id": 45,
       "text_key": "event-decision-defaulted"
     },
@@ -82,7 +82,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3781,
+      "event": 3782,
       "id": 44,
       "text_key": "event-polls-published"
     },
@@ -98,7 +98,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3772,
+      "event": 3771,
       "id": 42,
       "text_key": "event-broker-dealt-favour"
     },
@@ -112,8 +112,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3748,
-      "id": 39,
+      "event": 3747,
+      "id": 38,
       "text_key": "event-polls-published"
     },
     {
@@ -126,8 +126,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3759,
-      "id": 38,
+      "event": 3758,
+      "id": 37,
       "text_key": "event-decision-opened"
     },
     {
@@ -142,8 +142,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3746,
-      "id": 29,
+      "event": 3745,
+      "id": 28,
       "text_key": "event-broker-dealt-favour"
     },
     {
@@ -159,7 +159,7 @@
         "year": 2020
       },
       "event": 3709,
-      "id": 16,
+      "id": 15,
       "text_key": "event-campaign-opened"
     },
     {
@@ -245,7 +245,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3630,
+      "event": 3631,
       "id": 8,
       "text_key": "event-decision-opened"
     },
@@ -358,7 +358,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3788,
+        "event": 3789,
         "key": "dilemma-worn-pavements-no-after",
         "label_key": "dilemma-worn-pavements-no",
         "lines": [
@@ -2057,8 +2057,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3803,
-          "id": 3803,
+          "event": 3804,
+          "id": 3804,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -2142,9 +2142,52 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3756,
-          "id": 3756,
+          "event": 3755,
+          "id": 3755,
           "text_key": "arc-rival-shadow"
+        },
+        {
+          "args": {
+            "ally": "Tam Ibarra",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-journalist",
+            "chamber_key": "talk-body-council",
+            "day": "27",
+            "hall": "Bridgegate",
+            "month_key": "month-9",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "paper": "The Halobridge Herald",
+            "paper_cast": "yes",
+            "place": "Halobridge",
+            "player": "Selma Rookley",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "rival": "Oona Harrow",
+            "rival_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "ward": "Abbey Green",
+            "ward_cast": "yes",
+            "weeks": "1",
+            "year": "2020"
+          },
+          "date": {
+            "day": 4,
+            "day_number": 737576,
+            "month": 10,
+            "year": 2020
+          },
+          "event": 3772,
+          "id": 3772,
+          "text_key": "arc-rival-offer"
         },
         {
           "args": {
@@ -2187,49 +2230,6 @@
           },
           "event": 3773,
           "id": 3773,
-          "text_key": "arc-rival-offer"
-        },
-        {
-          "args": {
-            "ally": "Tam Ibarra",
-            "ally_cast": "yes",
-            "ally_role_key": "occupation-retiree",
-            "backer": "Goran Brackenwood",
-            "backer_cast": "yes",
-            "backer_role_key": "occupation-business_leader",
-            "chair": "Imre Rasku",
-            "chair_cast": "yes",
-            "chair_role_key": "occupation-journalist",
-            "chamber_key": "talk-body-council",
-            "day": "27",
-            "hall": "Bridgegate",
-            "month_key": "month-9",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "office_key": "talk-office-mayor",
-            "paper": "The Halobridge Herald",
-            "paper_cast": "yes",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
-            "rival_role_key": "occupation-shop_steward",
-            "town": "Halobridge",
-            "ward": "Abbey Green",
-            "ward_cast": "yes",
-            "weeks": "1",
-            "year": "2020"
-          },
-          "date": {
-            "day": 4,
-            "day_number": 737576,
-            "month": 10,
-            "year": 2020
-          },
-          "event": 3774,
-          "id": 3774,
           "text_key": "arc-rival-lead-up"
         },
         {
@@ -2273,8 +2273,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3775,
-          "id": 3775,
+          "event": 3774,
+          "id": 3774,
           "text_key": "arc-rival-showdown"
         }
       ],
@@ -2348,8 +2348,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3609,
-          "id": 3609,
+          "event": 3611,
+          "id": 3611,
           "text_key": "arc-budget-estimates"
         },
         {

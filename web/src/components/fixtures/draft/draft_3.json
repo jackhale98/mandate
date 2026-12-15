@@ -190,8 +190,8 @@
       "picture_caption_key": "pitch-rival-picture"
     },
     {
-      "town": 6,
-      "town_name": "Elderford",
+      "town": 7,
+      "town_name": "Yarby",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -201,24 +201,24 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
-        "industry_key": "industry-food_processing",
-        "jobs": "4186",
-        "manager": "Juno Fenn",
-        "month_key": "month-9",
-        "place": "Elderford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
+        "doctor": "Abel Ever",
+        "founded": "2014",
+        "hood": "Bridge Cross",
+        "industry_key": "industry-metals",
+        "jobs": "126",
+        "manager": "Ewan Dace",
+        "month_key": "month-2",
+        "place": "Yarby",
+        "plant_key": "plant-name-family",
+        "product_key": "product-steel",
+        "site": "Bridge Cross",
+        "stem": "Quill",
+        "steward": "Oona Ever",
         "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "69",
-        "works_key": "works-flour_mill",
-        "year": "2018"
+        "town": "Yarby",
+        "weeks": "47",
+        "works_key": "works-steelworks",
+        "year": "2019"
       },
       "live": false,
       "post": {
@@ -227,11 +227,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 6,
-          "name": "Elderford",
+          "id": 7,
+          "name": "Yarby",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 9,
+        "constituency_number": 8,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -245,41 +245,41 @@
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 6,
+        "id": 7,
         "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
+        "place": "The Yarby Ledger",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1607,
-          "name": "Pavel Farrow",
-          "role_key": "occupation-gp"
+          "id": 1292,
+          "name": "Abel Ever",
+          "role_key": "occupation-nurse"
         },
         {
           "role": "manager",
-          "id": 1286,
-          "name": "Juno Fenn",
+          "id": 1297,
+          "name": "Ewan Dace",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1609,
-          "name": "Jasper Wren",
+          "id": 1616,
+          "name": "Oona Ever",
           "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.retail",
+        "matter": "sector.knowledge",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 115
+        "id": 131
       },
       "picture_caption_key": "pitch-water-picture"
     }

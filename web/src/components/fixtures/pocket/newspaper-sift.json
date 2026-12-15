@@ -12,10 +12,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4124,
+      "event": 4127,
       "framing": "straight",
       "headline_key": "headline-rumour",
-      "id": 101,
+      "id": 108,
       "outlet": {
         "credibility": "low",
         "id": 33,
@@ -38,7 +38,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 100,
+      "id": 107,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -64,7 +64,7 @@
       "event": 3828,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 99,
+      "id": 105,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -86,10 +86,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4124,
+      "event": 4127,
       "framing": "straight",
       "headline_key": "headline-rumour",
-      "id": 98,
+      "id": 103,
       "outlet": {
         "credibility": "low",
         "id": 33,
@@ -110,10 +110,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4103,
+      "event": 4106,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 92,
+      "id": 97,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -134,10 +134,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4102,
+      "event": 4105,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 91,
+      "id": 96,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -158,10 +158,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4101,
+      "event": 4104,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 90,
+      "id": 95,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -184,10 +184,10 @@
         "month": 10,
         "year": 2020
       },
-      "event": 4067,
+      "event": 4068,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
-      "id": 82,
+      "id": 83,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -223,7 +223,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 4061,
+      "event": 4062,
       "framing": "sympathetic",
       "headline_key": "headline-work-promise-kept",
       "id": 78,
@@ -280,7 +280,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 4056,
+      "event": 4057,
       "framing": "sympathetic",
       "headline_key": "exchange-debate-headline-won",
       "id": 77,
@@ -334,7 +334,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 4005,
+      "event": 4006,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
       "id": 65,
@@ -387,7 +387,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3949,
+      "event": 3950,
       "framing": "straight",
       "headline_key": "arc-heatwave-toll",
       "id": 58,
@@ -412,7 +412,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3928,
+      "event": 3929,
       "framing": "straight",
       "headline_key": "headline-disaster",
       "id": 46,
@@ -460,7 +460,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3915,
+      "event": 3916,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
       "id": 44,
@@ -515,7 +515,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3893,
+      "event": 3894,
       "framing": "straight",
       "headline_key": "headline-arc-heatwave-forecast",
       "id": 41,

@@ -319,6 +319,19 @@ pub fn arc_level(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Level {
     if def.stage(&run.stage).is_some_and(|s| !s.hidden) {
         level = Level::Known;
     }
+    // A hidden stage whose frame's secret the player has heard of (E9): the
+    // draft's way in (`opening::first_beat`), so the run they arrived for
+    // is on Today.
+    if def
+        .frame
+        .as_ref()
+        .and_then(|f| f.secret.as_ref())
+        .is_some_and(|x| {
+            mandate_sim::narrative::secrets::held_for(st, engine.content(), run, x).is_some()
+        })
+    {
+        level = level.max(Level::Known);
+    }
     // Aimed at the player: never gated.
     let mine = |a: &Option<mandate_sim::arcs::ArcRef>| a.as_ref().is_some_and(|x| x.run == run.id);
     if st.narrative.pending().any(|d| mine(&d.arc)) || st.asks.open().any(|a| mine(&a.arc)) {

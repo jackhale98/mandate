@@ -60,8 +60,8 @@ const SEED: u64 = 3;
 /// ahead (two months on). Since F7's need-aware reactions and secrets
 /// (E9, 2026-12-15: a frame's secret lets a plant on short time be
 /// drafted, and secrets are seeded monthly) seed 686 drafts as play begins
-/// there; seed 797 is the first after it to look ahead (four months on).
-const AHEAD: u64 = 797;
+/// there; seed 1001 is the first after 797 to look ahead (two months on).
+const AHEAD: u64 = 1001;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.
