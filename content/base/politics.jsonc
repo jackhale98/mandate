@@ -60,13 +60,17 @@
       "home_ward_bonus": 0.25,
       "partisan_discount": 0.4,
       "incumbent_awareness": 0.45,
-      "challenger_awareness": 0.12,
+      // Tuning pass, 2026-12-15: 0.12 → 0.25, a challenger is a name the ward
+      // has heard (progress/2026-12-15-elections-endings-tuning.md).
+      "challenger_awareness": 0.25,
       "race_shock_sd": 0.12,
       "national_swing_sd": 0.15,
       "strategic_weight": 1.6,
       "minor_party_threshold": 0.16,
       "record_penalty": 5.0,
-      "record_bonus": 0.0,
+      // Tuning pass, 2026-12-15: 0.0 → 0.5, a record above the baseline
+      // counts with voters who know the incumbent (it was worth nothing).
+      "record_bonus": 0.5,
       "record_baseline": 0.35,
       "renomination_standing": 25.0,
       "salience_base": 1.5,             // issue salience: base + concern levels, scaled to mean 1 (DEC-078)
@@ -107,6 +111,10 @@
         "per_term": 0.15,              // weakness per term held beyond the grace
         "member_runs": 0.5,            // an ambitious member's chance to run, at no weakness
         "quality": 0.5,                // a recruit's oratory and integrity: this × weakness of the way to 1
+        // A seat's sitting member is weak by their own record: this × (record_baseline − record)
+        // (tuning pass, 2026-12-15: a sitting member with no record draws known names and
+        // better recruits, as a weak governing party does for an office).
+        "seat_record_scale": 4.0,
       },
     },
     "turnout": {

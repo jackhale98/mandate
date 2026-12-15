@@ -22,7 +22,10 @@ use std::sync::Arc;
 /// record and nothing else under review: the largest of the first world
 /// that has one (no arcs, so nothing pushes on its margin).
 fn quiet_plant(c: &Arc<ContentBundle>) -> (Engine, Plant) {
-    for seed in 1..=12u64 {
+    // From seed 3 since the elections tuning pass (2026-12-15) moved the
+    // worlds: the quiet plants of seeds 1 and 2 now change capacity while on
+    // short time, so a review's cut cannot be read on them.
+    for seed in 3..=14u64 {
         let e = kit::world(c, seed);
         let st = e.state();
         let pick = st

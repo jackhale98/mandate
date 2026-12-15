@@ -186,6 +186,12 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("challenger.per_term", v.challenger.per_term, 0.0, 1.0),
         ("challenger.member_runs", v.challenger.member_runs, 0.0, 1.0),
         ("challenger.quality", v.challenger.quality, 0.0, 1.0),
+        (
+            "challenger.seat_record_scale",
+            v.challenger.seat_record_scale,
+            0.0,
+            50.0,
+        ),
     ] {
         r(&format!("politics.vote.{name}"), x, lo, hi);
     }

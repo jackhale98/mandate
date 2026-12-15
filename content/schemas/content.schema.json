@@ -4137,7 +4137,7 @@
     },
     "ChallengerParams": {
       "additionalProperties": false,
-      "description": "A credible challenger appears when the governing party is weak (audit\nfix 4). Its weakness `w` (0..1) = `record_scale` × (the nation's\napproval of local government − the jurisdiction's) + `per_term` × its\nconsecutive terms beyond `change_grace_terms`, clamped. Then an\nambitious member of another party runs for the office with chance\n`member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and\na fresh recruit's oratory and integrity move `quality` × w of the way to 1.",
+      "description": "A credible challenger appears when the governing party is weak (audit\nfix 4). Its weakness `w` (0..1) = `record_scale` × (the nation's\napproval of local government − the jurisdiction's) + `per_term` × its\nconsecutive terms beyond `change_grace_terms`, clamped. Then an\nambitious member of another party runs for the office with chance\n`member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and\na fresh recruit's oratory and integrity move `quality` × w of the way to 1.\n\nA seat's sitting member is weak by their own record (tuning pass,\n2026-12-15): w = `seat_record_scale` × (`record_baseline` − record),\nclamped. Each other party then brings back a former officeholder (a\nknown name) with chance 0.6 + 0.4 × w, and a recruit moves `quality` × w\nof the way to 1, as for an office.",
       "properties": {
         "member_runs": {
           "format": "double",
@@ -4154,13 +4154,18 @@
         "record_scale": {
           "format": "double",
           "type": "number"
+        },
+        "seat_record_scale": {
+          "format": "double",
+          "type": "number"
         }
       },
       "required": [
         "record_scale",
         "per_term",
         "member_runs",
-        "quality"
+        "quality",
+        "seat_record_scale"
       ],
       "type": "object"
     },

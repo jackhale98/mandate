@@ -660,6 +660,21 @@ fn open_campaign(
                     });
                     let gate = nomination_open(r.content, c, post, standing);
                     let strength = party_strength(pop, &hoods, np);
+                    // A credible challenger for a seat (tuning pass,
+                    // 2026-12-15): a sitting member who stands again on a
+                    // thin record of their own draws known names and
+                    // better recruits from the other parties.
+                    let ch = &params.vote.challenger;
+                    let sitting_party = sitting.and_then(|id| st.get(id)).and_then(|p| p.party);
+                    let weakness = match sitting.and_then(|id| st.get(id)) {
+                        Some(p) if runs => clamp(
+                            ch.seat_record_scale
+                                * (params.vote.record_baseline - f64::from(p.record)),
+                            0.0,
+                            1.0,
+                        ),
+                        _ => 0.0,
+                    };
                     let mut cands = Vec::new();
                     for pi in 0..np {
                         let pid = PartyId(pi as u32);
@@ -705,12 +720,27 @@ fn open_campaign(
                             })
                             .map(|p| p.id)
                             .find(|id| !office_candidates.contains(id));
+                        let w = if Some(pid) == sitting_party {
+                            0.0
+                        } else {
+                            weakness
+                        };
                         let id = match former {
-                            Some(id) if rng.chance(0.6) => id,
-                            _ => recruit(
-                                st, &mut rng, &given, &family, world, pop, &hoods, pid, year,
-                                r.content, seed,
-                            ),
+                            Some(id) if rng.chance(0.6 + 0.4 * w) => id,
+                            _ => {
+                                let id = recruit(
+                                    st, &mut rng, &given, &family, world, pop, &hoods, pid, year,
+                                    r.content, seed,
+                                );
+                                if w > 0.0
+                                    && let Some(p) = st.get_mut(id)
+                                {
+                                    let k = (ch.quality * w) as f32;
+                                    p.oratory += k * (1.0 - p.oratory);
+                                    p.integrity += k * (1.0 - p.integrity);
+                                }
+                                id
+                            }
                         };
                         cands.push(id);
                     }
@@ -1665,13 +1695,17 @@ impl RaceCtx<'_> {
                     * (v.valence_oratory * (p.oratory as f64 - 0.5)
                         + v.valence_integrity * (p.integrity as f64 - 0.5)
                         - p.scandal as f64)
-                    + if p.home == h { v.home_ward_bonus } else { 0.0 }
-                    // An incumbent's good record helps with voters who know them.
-                    + if Some(cand.politician) == self.race.incumbent {
-                        v.record_bonus * (p.record as f64 - v.record_baseline).pmax(0.0)
-                    } else {
-                        0.0
-                    };
+                    + if p.home == h { v.home_ward_bonus } else { 0.0 };
+                // An incumbent's good record of their own helps with voters
+                // who know them. It is part of the record on election night
+                // (the player's "Your record in office"), beside the record
+                // of those in charge (tuning pass, 2026-12-15: it was counted
+                // as valence, so a strong record never showed there).
+                let own_record = if Some(cand.politician) == self.race.incumbent {
+                    v.record_bonus * (p.record as f64 - v.record_baseline).pmax(0.0)
+                } else {
+                    0.0
+                };
                 // A thin record is attacked in the campaign: every voter hears.
                 let absentee = if Some(cand.politician) == self.race.incumbent {
                     v.record_penalty * (p.record as f64 - v.record_baseline).pmin(0.0)
@@ -1709,6 +1743,7 @@ impl RaceCtx<'_> {
                 if record < 0.0 && self.race.partisan {
                     record *= 1.0 - v.partisan_discount * pid_share / 0.7;
                 }
+                record += own_record;
                 if Some(cand.politician) == self.player {
                     record += c.player_approval as f64 * v.player_approval_weight;
                 }

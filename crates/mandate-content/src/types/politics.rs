@@ -295,6 +295,12 @@ pub struct VoteParams {
 /// ambitious member of another party runs for the office with chance
 /// `member_runs` + (1 − `member_runs`) × w (instead of `member_runs`), and
 /// a fresh recruit's oratory and integrity move `quality` × w of the way to 1.
+///
+/// A seat's sitting member is weak by their own record (tuning pass,
+/// 2026-12-15): w = `seat_record_scale` × (`record_baseline` − record),
+/// clamped. Each other party then brings back a former officeholder (a
+/// known name) with chance 0.6 + 0.4 × w, and a recruit moves `quality` × w
+/// of the way to 1, as for an office.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ChallengerParams {
@@ -302,6 +308,7 @@ pub struct ChallengerParams {
     pub per_term: f64,
     pub member_runs: f64,
     pub quality: f64,
+    pub seat_record_scale: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]

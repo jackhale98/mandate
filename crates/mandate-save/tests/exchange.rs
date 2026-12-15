@@ -897,7 +897,9 @@ fn second_hand_knowledge_gives_the_line_with_its_risk_shown() {
     let hold = c.exchange.hold.heard;
     // Seed 99 until power shapes (2026-12-10) moved the worlds: its debate
     // no longer has a group whose failing band sits below its standing one.
-    for seed in [1, 3] {
+    // Seeds 1 and 3 until the elections tuning pass (2026-12-15) moved the
+    // worlds the same way; of seeds 1 to 16, 4 and 5 are the first that hold.
+    for seed in [4, 5] {
         let (mut e, d) = at_debate(seed);
         begin(&mut e, &d);
         // (Walking to the hall is being in its neighbourhood, which

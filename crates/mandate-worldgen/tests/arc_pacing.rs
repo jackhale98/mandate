@@ -45,8 +45,9 @@ const SEED: u64 = 12;
 /// works on new plots moved the worlds; 1 until the I3 merge; re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed
 /// 20 until the challenger start, 2026-12-10, moved the drafts; 21, the first
 /// that did until need-aware reactions (F7, 2026-12-11) moved the drafts;
-/// 9, the first that does now).
-const DEVELOPER_SEED: u64 = 9;
+/// 9, the first that did until the elections tuning pass, 2026-12-15, moved
+/// the drafts; 7, the first that does now).
+const DEVELOPER_SEED: u64 = 7;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

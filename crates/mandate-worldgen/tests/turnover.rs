@@ -336,6 +336,107 @@ fn a_weak_governing_party_draws_a_credible_challenger() {
     assert!(recruits.iter().all(|o| *o >= 0.999), "{recruits:?}");
 }
 
+/// The other parties' candidates for the player's own seat in the first
+/// campaign of play, the player's record held at `record` until then: how
+/// many were names already known (a politician from before the campaign
+/// opened), and each fresh recruit's oratory and integrity (one made when
+/// it opened: ids are never reused). Several worlds. With `fresh`, nobody
+/// out of office is ambitious enough to stand again, so every other party
+/// recruits.
+fn seat_challengers(
+    content: Arc<ContentBundle>,
+    record: f32,
+    fresh: bool,
+) -> (usize, Vec<(f32, f32)>) {
+    let (mut known, mut recruits) = (0, Vec::new());
+    for seed in [2026, 7, 31] {
+        let mut e = world(seed, content.clone());
+        let me = e.state().player.as_ref().unwrap().politician;
+        let mut turns = 0;
+        let mut newest = 0;
+        while e.state().calendar.phase != GamePhase::Campaign {
+            newest = e
+                .state()
+                .politics
+                .politicians
+                .iter()
+                .map(|p| p.id.0)
+                .max()
+                .unwrap_or(0);
+            e.setup(|s| {
+                s.politics.get_mut(me).unwrap().record = record;
+                if fresh {
+                    for p in s.politics.politicians.iter_mut() {
+                        if !p.in_office() {
+                            p.ambition = 0.0;
+                        }
+                    }
+                }
+            });
+            e.apply(Command::EndTurn).unwrap();
+            turns += 1;
+            assert!(turns < 120);
+        }
+        let st = e.state();
+        let race = st
+            .politics
+            .elections
+            .races
+            .iter()
+            .find(|r| r.incumbent == Some(me))
+            .expect("the player defends their seat");
+        let party = st.politics.get(me).and_then(|p| p.party);
+        for cd in race.candidates.iter().filter(|c| c.party != party) {
+            let p = st.politics.get(cd.politician).unwrap();
+            if p.id.0 <= newest {
+                known += 1;
+            } else {
+                recruits.push((p.oratory, p.integrity));
+            }
+        }
+    }
+    (known, recruits)
+}
+
+#[test]
+fn a_seat_held_on_a_thin_record_draws_a_credible_challenger() {
+    // Tuning pass, 2026-12-15: a sitting member's own record is their
+    // weakness (`challenger.seat_record_scale`). Made weak (no record), the
+    // other parties field a known name where they have one and recruits at
+    // full quality where they do not.
+    let content = with(|c| {
+        c.politics.vote.challenger.seat_record_scale = 10.0;
+        c.politics.vote.challenger.quality = 1.0;
+    });
+    let (known, recruits) = seat_challengers(content.clone(), 0.0, false);
+    println!("thin record: known names {known}, recruits {recruits:?}");
+    assert!(known > 0 && recruits.is_empty(), "{known} {recruits:?}");
+    let (_, recruits) = seat_challengers(content.clone(), 0.0, true);
+    println!("thin record, nobody known: recruits {recruits:?}");
+    assert!(!recruits.is_empty());
+    assert!(
+        recruits.iter().all(|(o, i)| *o >= 0.999 && *i >= 0.999),
+        "{recruits:?}"
+    );
+    // A sound record draws ordinary recruits.
+    let (_, recruits) = seat_challengers(content, 1.0, true);
+    println!("sound record: recruits {recruits:?}");
+    assert!(
+        recruits.iter().any(|(o, i)| *o < 0.999 || *i < 0.999),
+        "{recruits:?}"
+    );
+    // And with the scale at 0, a thin record draws them too.
+    let off = with(|c| {
+        c.politics.vote.challenger.seat_record_scale = 0.0;
+        c.politics.vote.challenger.quality = 1.0;
+    });
+    let (_, recruits) = seat_challengers(off, 0.0, true);
+    assert!(
+        recruits.iter().any(|(o, i)| *o < 0.999 || *i < 0.999),
+        "{recruits:?}"
+    );
+}
+
 #[test]
 fn the_players_coattails_carry_their_partys_nominee() {
     let c = base();

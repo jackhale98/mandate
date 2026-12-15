@@ -21,6 +21,7 @@ mod informed;
 mod learn;
 mod moves;
 mod play;
+mod record;
 mod report;
 mod secrets;
 pub mod skips;
