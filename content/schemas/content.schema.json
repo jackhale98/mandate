@@ -21875,7 +21875,7 @@
       "description": "Diminishing returns of laws (§2.22). Placeholders until the M6 tuning\npass (owner, 2026-11-25).",
       "properties": {
         "oversupply_damping": {
-          "description": "Homes beyond need lower rents less: while vacancy is above target,\nthe market's fall in rent ÷ (1 + this × (vacancy − target) ÷\ntarget). 0: linear.",
+          "description": "Homes beyond need lower rents less: while vacancy is above target,\neach further empty home lowers the market's rent ÷ (1 + this ×\n(vacancy − target) ÷ target) as much as the first (the fall grows\nas ln(1 + z) ÷ z of the linear one, z = this × excess ÷ target:\nslower, never bounded, so a glut still lowers rents). 0: linear.",
           "format": "double",
           "type": "number"
         },

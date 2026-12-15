@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Keir Quarryson",
+  "name": "Sabine Tamsin",
   "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
@@ -28,7 +28,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,7 +45,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 7,
+    "constituency_number": 3,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -72,7 +72,7 @@
           "town": "Belenmouth"
         }
       },
-      "law": 575,
+      "law": 594,
       "arc": null,
       "hood": 102,
       "count": 5,
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -159,5 +159,5 @@
     "over_pm": 0
   },
   "code": null,
-  "build": "0.1.0 · 49f1a818"
+  "build": "0.1.0 · 13d28d30"
 }

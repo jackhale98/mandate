@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Halle Sedge",
-  "party": "New Dawn Front",
+  "name": "Xan Arden",
+  "party": "Family Movement",
   "town": "Noroton",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Noroton",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 3,
-      "win_pm": 750,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 446
+          "margin_pm": 394
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -442
+          "margin_pm": 97
         },
         {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 82
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 18
         }
       ]
     }
@@ -73,12 +73,12 @@
       "name": "Noroton",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 4,
+    "constituency_number": 1,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 126,
-  "years_tenths": 3,
+  "days_served": 84,
+  "years_tenths": 2,
   "decisions": [],
   "arcs": [
     {
@@ -100,7 +100,7 @@
           "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
           "plant_key": "plant-name-place",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "product_key": "product-livestock",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -133,7 +133,7 @@
           "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
           "plant_key": "plant-name-place",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "product_key": "product-livestock",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -171,22 +171,22 @@
           "member": "Stellan Castell",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-3",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "owner": "Leda Alder",
           "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "steward": "Effie Fenn",
           "steward_role_key": "occupation-organiser",
           "town": "Noroton",
-          "weeks": "61",
-          "year": "2019"
+          "weeks": "93",
+          "year": "2018"
         }
       },
       "text": {
@@ -202,29 +202,29 @@
           "member": "Stellan Castell",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-3",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "owner": "Leda Alder",
           "owner_role_key": "occupation-business_leader",
           "place": "Noroton",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "steward": "Effie Fenn",
           "steward_role_key": "occupation-organiser",
           "town": "Noroton",
-          "weeks": "61",
-          "year": "2019"
+          "weeks": "93",
+          "year": "2018"
         }
       },
       "on": {
-        "day_number": 737422,
+        "day_number": 737377,
         "year": 2020,
-        "month": 5,
-        "day": 3
+        "month": 3,
+        "day": 19
       },
       "under_way": false,
       "crisis": {
@@ -234,65 +234,73 @@
     },
     {
       "title": {
-        "key": "arc-favour",
+        "key": "arc-zoning",
         "args": {
           "chamber_key": "talk-body-council",
-          "colleague": "Xan Arden",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Elio Rowewood",
-          "creditor_role_key": "occupation-farmhand",
+          "clock_day": "6",
+          "clock_month_key": "month-4",
           "day": "8",
-          "month_key": "month-2",
+          "developer": "Leda Alder",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Noroton",
+          "hood": "Noroton",
+          "member": "Stellan Castell",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-3",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
+          "neighbour": "Dal Teaguewood",
+          "neighbour_role_key": "occupation-resident",
           "office_key": "talk-office-mayor",
-          "other": "Stellan Castell",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
+          "organiser": "Effie Fenn",
+          "organiser_role_key": "occupation-organiser",
           "place": "Noroton",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "table": "Noroton",
           "town": "Noroton",
-          "weeks": "12",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-favour-reminder",
+        "key": "arc-zoning-plans",
         "args": {
           "chamber_key": "talk-body-council",
-          "colleague": "Xan Arden",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Elio Rowewood",
-          "creditor_role_key": "occupation-farmhand",
+          "clock_day": "6",
+          "clock_month_key": "month-4",
           "day": "8",
-          "month_key": "month-2",
+          "developer": "Leda Alder",
+          "developer_role_key": "occupation-business_leader",
+          "hall": "Noroton",
+          "hood": "Noroton",
+          "member": "Stellan Castell",
+          "member_cast": "yes",
+          "member_role_key": "role-councillor",
+          "month_key": "month-3",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
+          "neighbour": "Dal Teaguewood",
+          "neighbour_role_key": "occupation-resident",
           "office_key": "talk-office-mayor",
-          "other": "Stellan Castell",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
+          "organiser": "Effie Fenn",
+          "organiser_role_key": "occupation-organiser",
           "place": "Noroton",
-          "player": "Halle Sedge",
+          "player": "Xan Arden",
           "region": "Aliward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "table": "Noroton",
           "town": "Noroton",
-          "weeks": "12",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737338,
+        "day_number": 737366,
         "year": 2020,
-        "month": 2,
+        "month": 3,
         "day": 8
       },
       "under_way": true,
@@ -306,10 +314,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737426,
+      "day_number": 737384,
       "year": 2020,
-      "month": 5,
-      "day": 7
+      "month": 3,
+      "day": 26
     },
     "facts": [
       {
@@ -347,10 +355,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737426,
+    "day_number": 737384,
     "year": 2020,
-    "month": 5,
-    "day": 7
+    "month": 3,
+    "day": 26
   },
   "ended_posts": [
     {
@@ -363,7 +371,7 @@
         "name": "Noroton",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -374,6 +382,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.G.S0.-.B2GE.BR43.-.GLPPU.ZRN",
-  "build": "0.1.0 · 49f1a818"
+  "code": "M1.G.S0.-.B2GE.BR43.-.LYF7R.TCL",
+  "build": "0.1.0 · 13d28d30"
 }

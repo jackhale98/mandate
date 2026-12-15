@@ -11,7 +11,7 @@
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1820",
+        "crowd": "1840",
         "crowd_share": "3",
         "day": "2",
         "fan": "Selma Ever",
@@ -20,7 +20,7 @@
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Garton",
+        "other": "Fenimoor",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -61,13 +61,13 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1414,
+          "id": 1413,
           "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1420,
+          "id": 1419,
           "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
@@ -91,33 +91,32 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 5,
-      "town_name": "Rosiridge",
-      "town_class": "city",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
+      "town": 12,
+      "town_name": "Stratherwick",
+      "town_class": "town",
+      "template": "arc.rival",
+      "title_key": "arc-rival",
       "args": {
-        "backers": "7",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "0",
-        "day": "1",
-        "debt": "0",
-        "hood": "Westend",
-        "laws": "3",
-        "member": "Ursel Yates",
-        "member_cast": "yes",
-        "members": "8",
-        "month_key": "month-1",
-        "place": "Rosiridge",
-        "proposer": "Liv Quarryer",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Dov Harrowson",
-        "site": "Westend",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Rosiridge",
+        "ally": "Valen Brookwell",
+        "ally_cast": "yes",
+        "backer": "Maeve Pryce",
+        "backer_cast": "yes",
+        "chair": "Ysolde Quarryson",
+        "chair_cast": "yes",
+        "day": "9",
+        "hall": "Eastend",
+        "holder_stands": "yes",
+        "margin": "0",
+        "month_key": "month-9",
+        "paper": "The Stratherwick Ledger",
+        "paper_cast": "yes",
+        "place": "Stratherwick",
+        "race_day": "3",
+        "race_month_key": "month-11",
+        "rival": "Yusuf Pryce",
+        "town": "Stratherwick",
+        "ward": "Stratherwick",
+        "ward_cast": "yes",
         "weeks": "0",
         "year": "2020"
       },
@@ -128,61 +127,67 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 5,
-          "name": "Rosiridge",
+          "id": 12,
+          "name": "Stratherwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 3,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "stands": false,
+      "stands": true,
       "opens": {
-        "day_number": 737301,
+        "day_number": 737551,
         "year": 2020,
-        "month": 1,
-        "day": 2
+        "month": 9,
+        "day": 9
       },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
+      "pitch_key": "pitch-rival",
+      "standfirst_key": "pitch-rival-standfirst",
       "paper": {
-        "id": 5,
+        "id": 12,
         "name_key": "outlet-local_paper",
-        "place": "The Rosiridge Ledger",
+        "place": "The Stratherwick Ledger",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "regular",
-          "id": 1270,
-          "name": "Dov Harrowson",
-          "role_key": "occupation-teacher"
-        },
-        {
-          "role": "member",
-          "id": 573,
-          "name": "Ursel Yates",
+          "role": "rival",
+          "id": 972,
+          "name": "Yusuf Pryce",
           "role_key": "role-councillor"
         },
         {
-          "role": "proposer",
-          "id": 1085,
-          "name": "Liv Quarryer",
-          "role_key": "role-mayor"
+          "role": "chair",
+          "id": 1353,
+          "name": "Ysolde Quarryson",
+          "role_key": "occupation-journalist"
+        },
+        {
+          "role": "backer",
+          "id": 1351,
+          "name": "Maeve Pryce",
+          "role_key": "occupation-clergy"
+        },
+        {
+          "role": "ally",
+          "id": 1350,
+          "name": "Valen Brookwell",
+          "role_key": "occupation-organiser"
         }
       ],
       "tag": {
-        "template": "arc.institution",
-        "matter": "sector.manufacturing",
+        "template": "arc.rival",
+        "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 94
+        "id": 201
       },
-      "picture_caption_key": "pitch-institution-picture"
+      "picture_caption_key": "pitch-rival-picture"
     },
     {
       "town": 6,
@@ -200,9 +205,9 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4248",
+        "jobs": "4186",
         "manager": "Juno Fenn",
-        "month_key": "month-10",
+        "month_key": "month-9",
         "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
@@ -211,7 +216,7 @@
         "steward": "Jasper Wren",
         "steward_cast": "yes",
         "town": "Elderford",
-        "weeks": "65",
+        "weeks": "69",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -249,19 +254,19 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1609,
+          "id": 1607,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1287,
+          "id": 1286,
           "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1611,
+          "id": 1609,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
@@ -280,31 +285,31 @@
     }
   ],
   "challenger": {
-    "town": 5,
-    "town_name": "Rosiridge",
-    "town_class": "city",
+    "town": 12,
+    "town_name": "Stratherwick",
+    "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Dov Harrowson",
+      "ally": "Valen Brookwell",
       "ally_cast": "yes",
-      "backer": "Thea Haddadwell",
+      "backer": "Maeve Pryce",
       "backer_cast": "yes",
-      "chair": "Gabe Lang",
+      "chair": "Ysolde Quarryson",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Westend",
+      "hall": "Eastend",
       "holder_stands": "yes",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Rosiridge Ledger",
+      "paper": "The Stratherwick Ledger",
       "paper_cast": "yes",
-      "place": "Rosiridge",
+      "place": "Stratherwick",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Dal Petrov",
-      "town": "Rosiridge",
-      "ward": "Rosiridge",
+      "rival": "Yusuf Pryce",
+      "town": "Stratherwick",
+      "ward": "Stratherwick",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -316,11 +321,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 5,
-        "name": "Rosiridge",
+        "id": 12,
+        "name": "Stratherwick",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 6,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -334,47 +339,47 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 5,
+      "id": 12,
       "name_key": "outlet-local_paper",
-      "place": "The Rosiridge Ledger",
+      "place": "The Stratherwick Ledger",
       "kind": "town",
       "credibility": "medium"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 576,
-        "name": "Dal Petrov",
+        "id": 972,
+        "name": "Yusuf Pryce",
         "role_key": "role-councillor"
       },
       {
         "role": "chair",
-        "id": 1273,
-        "name": "Gabe Lang",
-        "role_key": "occupation-editor"
+        "id": 1353,
+        "name": "Ysolde Quarryson",
+        "role_key": "occupation-journalist"
       },
       {
         "role": "backer",
-        "id": 1276,
-        "name": "Thea Haddadwell",
-        "role_key": "occupation-union_steward"
+        "id": 1351,
+        "name": "Maeve Pryce",
+        "role_key": "occupation-clergy"
       },
       {
         "role": "ally",
-        "id": 1270,
-        "name": "Dov Harrowson",
-        "role_key": "occupation-teacher"
+        "id": 1350,
+        "name": "Valen Brookwell",
+        "role_key": "occupation-organiser"
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.manufacturing",
+      "matter": "sector.retail",
       "post": "councillor",
-      "town_class": "city"
+      "town_class": "town"
     },
     "picture": {
       "kind": "place",
-      "id": 94
+      "id": 201
     },
     "picture_caption_key": "pitch-rival-picture"
   },

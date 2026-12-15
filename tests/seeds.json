@@ -32,15 +32,15 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_challenger_outright": {
-    "seed": 3,
+    "seed": 5,
     "needs": "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them"
   },
   "draft_offers_the_challenger": {
-    "seed": 5,
+    "seed": 7,
     "needs": "a small world whose opening draft (no recent openings) offers the challenger's start (no seat, running for one) as one of its front pages"
   },
   "draft_paper_with_five_people": {
-    "seed": 224,
+    "seed": 244,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "drought_hard_or_carried": {
@@ -68,7 +68,7 @@
     "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "favour_table_opens_idle": {
-    "seed": 9,
+    "seed": 10,
     "needs": "a small idle world where, within 12 turns, the first scene on offer is a favour's table at home (EXCHANGE_SCENES §6.2: a called favour, the negotiation table)"
   },
   "fiscal_arc_early": {
@@ -88,7 +88,7 @@
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "gossip_to_pass_on": {
-    "seed": 2,
+    "seed": 19,
     "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)"
   },
   "grants_law_mark_at_home_early": {
@@ -96,7 +96,7 @@
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
   },
   "hearing_after_an_envelope": {
-    "seed": 9,
+    "seed": 13,
     "needs": "a small world where the player takes the envelope on the first turn and, ending turns, the first scene on offer within 16 turns is the hearing (EXCHANGE_SCENES §6.3)"
   },
   "homes_law_mark_at_home_early": {
@@ -216,7 +216,7 @@
     "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over"
   },
   "works_table_opens_idle": {
-    "seed": 25,
+    "seed": 89,
     "needs": "a small idle world where, within 12 turns, the plant's works table opens at home after its hall meeting (EXCHANGE_SCENES §10.3: the plant's second turn)"
   },
   "worries_noted_at_a_place": {

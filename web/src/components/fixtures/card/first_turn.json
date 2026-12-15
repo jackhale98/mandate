@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Keir Quarryson",
+  "name": "Sabine Tamsin",
   "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
@@ -28,14 +28,14 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 0,
-      "win_pm": 0,
+      "wins": 2,
+      "win_pm": 500,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": 388
+        },
+        {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -490
+          "margin_pm": -330
         },
         {
           "factor": "issues",
           "key": "factor-issues",
-          "margin_pm": -65
-        },
-        {
-          "factor": "shock",
-          "key": "factor-shock",
-          "margin_pm": 54
+          "margin_pm": -35
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 7,
+    "constituency_number": 3,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -145,7 +145,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -156,6 +156,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.GLPPU.Z9J",
-  "build": "0.1.0 · 49f1a818"
+  "code": "M1.3.S0.-.B2GE.BR43.-.LYF7R.9G0",
+  "build": "0.1.0 · 13d28d30"
 }
