@@ -132,7 +132,7 @@ function Option({ o, axis, args, name, busy, onPick }: { o: OptionPreviewView; a
               {impactLine(tr, lead)}
             </span>
           )}
-          <span className="pp-opt-desc small muted">{tr.t(o.desc_key)}</span>
+          <span className="pp-opt-desc small muted">{tr.event(o.desc_key, args)}</span>
           {why && (
             <span className="pp-opt-why small" data-testid="option-unavailable">
               {why}

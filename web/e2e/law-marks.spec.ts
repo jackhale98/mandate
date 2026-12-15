@@ -265,9 +265,12 @@ for (const [kind, REQ, what] of [
       const sites = await p.evaluate((hood) => {
         const map = (window as unknown as { __townStreet?: { view: { map: { districts: { id: number; index: number }[]; buildings: { district: number; state?: string }[] } } } }).__townStreet?.view.map;
         const d = map?.districts.find((x) => x.id === hood);
-        return map && d ? map.buildings.filter((b) => b.district === d.index && b.state === "construction").length : 0;
+        if (!map || !d) return { sites: 0, plain: 0 };
+        const mine = map.buildings.filter((b) => b.district === d.index);
+        return { sites: mine.filter((b) => b.state === "construction").length, plain: mine.length };
       }, s.hood);
-      expect(sites).toBeGreaterThan(0);
+      // A district with no buildings of its own (its ground all places) has no land to build on: the board alone, on its kerb.
+      if (sites.plain > 0) expect(sites.sites).toBeGreaterThan(0);
     }
     await walkTo(p, info, s.hood);
     const shot = s.props[0] as Prop;

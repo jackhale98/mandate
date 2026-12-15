@@ -653,6 +653,11 @@ export function placeLawMarks(plan: TownPlan, marks: readonly DressLawMark[], ta
       for (const i of land) sites.set(i, "construction");
       const first = land[0] ?? homesOf(plan, d.index)[0];
       if (first !== undefined) at((plan.plots[first] as PlanPlot).front, m.cue, m);
+      else {
+        // A neighbourhood whose ground is all places (a works quarter): the board on its kerb, no sites.
+        const cell = spotCells(plan, d.index, "stop", 1)[0];
+        if (cell !== undefined) at(cell, m.cue, m);
+      }
     } else if (m.kind === "rent") {
       fronts(plotsNearStreet(plan, d.index, (p) => HOMES.has(p.kind)), n, m);
     } else if (m.kind === "grants") {

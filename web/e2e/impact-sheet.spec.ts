@@ -166,7 +166,13 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   expect(await hoods.count()).toBeGreaterThan(1);
   const known = page.locator("[data-testid=town-map-hood][data-known=true]");
   expect(await known.count(), "the player has heard of a neighbourhood").toBeGreaterThan(0);
-  await known.first().focus();
+  // Labels give way to larger neighbourhoods' at the opening zoom; zoom in until one the player knows is shown.
+  const knownShown = page.locator("[data-testid=town-map-hood][data-known=true][data-shown=\"1\"]");
+  for (let i = 0; i < 4 && (await knownShown.count()) === 0; i++) {
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    await page.waitForTimeout(300);
+  }
+  await knownShown.first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("town-map-readout-value")).toHaveText(/^Affordable housing.*: (Gains a lot|Gains|Little change|Loses|Loses a lot|(Gains|Loses) \(how much, not known\))$/);
   // One never heard of is not placed: striped, and said so.
