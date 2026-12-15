@@ -23,7 +23,10 @@ use std::sync::Arc;
 /// term differs (FA1–FA3 with PS1–PS3): the burn-in's history changed.
 /// Re-pinned (a572d890 -> c568f14b) when reactions to laws began to weigh
 /// need and returns to diminish (F7): the burn-in's history changed.
-const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "fb9d4123");
+/// Re-pinned (fb9d4123 -> 9d5590bf) by the elections tuning pass
+/// (2026-12-15): a seat's challengers and the vote's record term moved the
+/// burn-in's elections.
+const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "9d5590bf");
 
 fn fnv1a(s: &str) -> String {
     let mut h: u32 = 0x811c_9dc5;

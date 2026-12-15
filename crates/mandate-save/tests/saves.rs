@@ -284,7 +284,10 @@ fn state_shape_matches_format_version() {
     // (F7, need-aware reactions, moved the fingerprint without a version:
     // its fields are content or derived on load; the sample game's
     // history changed.)
-    const EXPECTED: (u16, &str) = (64, "ace14f9a97c8ab46");
+    // (2026-12-15, the elections tuning pass: ace14f9a97c8ab46 ->
+    // 7fd3f787a2aa2459 without a version. No serialized struct changed; a
+    // seat's challengers and the vote's record term moved the sample game.)
+    const EXPECTED: (u16, &str) = (64, "7fd3f787a2aa2459");
     let c = content();
     let mut e = generate(
         &WorldConfig {

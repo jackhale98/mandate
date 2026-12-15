@@ -40,15 +40,36 @@ Tried and not kept: `challenger_awareness` 0.4 (the idle player wins more, 3 of 
 
 ## After
 
-RESULTS_TABLE
+`bots`, base content (fc2a96e's numbers) against this pass, at 16 and 32 seeds:
+
+| Measure | 16: before | 16: after | 32: before | 32: after |
+|---|---|---|---|---|
+| `idle_cap` (idle wins, ≤ 0.15) | 0.25 ✗ | **0.125** ✓ | 0.156 ✗ | **0.125** ✓ |
+| `mixed` wins / share | 0.938 / 0.736 | 0.875 / 0.785 | 0.875 / 0.660 | 0.812 / 0.711 |
+| `knowledge_matters` (omniscient less blind `mixed`, ≥ 3.0 points) | +0.6 ✗ | +1.1 ✗ | +1.0 ✗ | +1.0 ✗ |
+| `skill_gap` share / wins | +1.3 / +0.00 ✗ | +4.0 / +0.125 ✓ | +2.4 / −0.03 ✗ | +5.0 / +0.06 ✗ |
+| `ladder_learned` (explorer less mixed, ≥ 0.01) | 0.0077 ✗ | 0.0117 ✓ | 0.0146 ✓ | 0.00998 ✗ |
+| `good_styles_vary` a / b / c | ✓ ✗ ✓ | ✗ ✓ ✓ | ✓ ✓ ✓ | ✗ ✗ ✗ |
+| `corrupt_not_dominant`, `proxy_not_optimal`, `effort_matters`, `exploring_alone_never_wins`, `ladder_rote` | ✓ | ✓ | ✓ | ✓ |
+| The record: `record_twins` (`mixed` kept on 0.9 / 0.1) | 0.94 / 0.63 | 0.88 / 0.63 | 0.84 / 0.44 | 0.81 / 0.56 |
+| The challenger: best rival's valence, thin / sound record | 0.532 / 0.545 | 0.685 / 0.643 | 0.573 / 0.577 | 0.644 / 0.616 |
+| Real records and wins: idle (record 0.12 on the day) / busy styles (0.90–0.92) | 0.25 / 0.94 (every one) | 0.125 / 0.81–1.0 | 0.156 / 0.81–0.88 | 0.125 / 0.78–0.88 |
+
+What a record does now: a thin one costs the seat (idle wins one race in eight) and draws a better opponent (+0.07 to +0.15 valence against a thin record; before, the same opponent whatever the record); a strong one is worth up to 0.275 utility with voters who know the incumbent, and election night shows it as "Your record in office". The twins understate it: they fork a week before the vote, after the challengers are drawn, so they hold the opponent fixed; and with endorsements and scenes worth more, the busy `mixed` player keeps more seats on a poor record too (0.44 → 0.56 at 32), so the twin gap narrows (0.41 → 0.25). Busy styles' margins grew (mixed +0.36 → +0.44 at 32): every busy record saturates near 0.92, so the record separates idle from busy play, not good from merely busy play (below).
+
+Scenes (`lab impact-report --small 48 --medium 0`, one term, styles `engaged` and `engaged/absent`, the same stand-in with every scene left to an empty chair): 52 scenes in 38 worlds before, 33 after; the player's race goes the other way in 2 of 48 before and 4 after, and so does being in office at the term's end (the career's ending at a term: lost the seat or kept it); the mean signed margin in worlds with a scene +3.3 → +16.6 points. At `world.approve` 1.0: 5 of 24 and +21.9 (one scene deciding a race in five is too much for a single room).
 
 ## Not passed by tuning: `knowledge_matters`
 
-KNOWLEDGE_TEXT
+Measured: omniscient `mixed` less blind `mixed` +0.6 → +1.1 points (16), +1.0 → +1.0 (32); the bar is +3.0. Every change above lifted both alike.
+
+Why tuning cannot pass it: the blind `mixed` routine learns what it needs by its own legwork. It holds 18 town halls and 7 canvasses in a career, and each teaches it its ward's worries and leanings (DEC-091: the blind player learns by playing), so by the campaign it knows what the omniscient one knows. The omniscient player makes the same choices: per career town halls 18.4 / 18.4, canvasses 6.8 / 7.2, asks for support 5.6 / 5.9, lobbying 35.3 / 35.4. Where it does choose differently (which bill to sponsor, whose vote to lobby) it passes more laws (4.8 against 4.0), but laws reach the ballot through the record, and presence (town halls 0.06, lobbying 0.03, votes 0.04 a time) already holds every busy player's record near 0.92 of 1.0. Raising what knowledge-reading choices are worth at the ballot (endorsements 0.05–0.06, record_bonus 1.5) lifted blind and omniscient alike and made one style dominant.
+
+What is missing (a mechanism, not a number): either a choice in the blind routine that reads something busy play does not teach (a colleague's goals, the broker's terms, the rival's plans) and that changes the ballot; or a record weighted by delivery (laws enacted and promises kept) more than presence. The second touches the party's standing (`thin_record`, `strong_record`), scenes' `thin_line` and the record meter, so it is a design decision, proposed for the owner, not made here. `skill_gap` and `ladder_learned` read the same gap and pass at 16 seeds, not at 32.
 
 ## Gates
 
-GATES_TEXT
+`bots --seeds 16` and `--seeds 32` on this pass: `idle_cap` passes at both and is enforced again (dated note in `crates/mandate-cli/src/bots/gates.rs`); `ladder_learned`, `skill_gap` and `good_styles_vary_b` pass at 16 and fail at 32, so they stay reported, as `knowledge_matters` does. Every enforced gate (`idle_cap`, `effort_matters`, `exploring_alone_never_wins`, `ladder_rote`, `corrupt_not_dominant`, `proxy_not_optimal`) passes at 16 and 32.
 
 ## Pins
 
