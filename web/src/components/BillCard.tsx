@@ -10,6 +10,7 @@ import type { SupportNeedView } from "../engine/protocol/SupportNeedView";
 import type { SupportView } from "../engine/protocol/SupportView";
 import type { TemplateView } from "../engine/protocol/TemplateView";
 import type { TownView } from "../engine/protocol/TownView";
+import type { PlaceRef } from "../engine/protocol/PlaceRef";
 import { useGame } from "../state/gameStore";
 import type { Translator } from "../i18n/fluent";
 import { formatDate, formatExpected, formatMoney, formatWhole } from "../i18n/format";
@@ -309,6 +310,13 @@ function BillAct({ cmd, label, className, testid }: { cmd: CommandDto; label: st
   );
 }
 
+/** A ward's project rider, by the neighbourhoods it covers, not only "Ward 3" (playtest 2026-12-15). */
+export function wardProject(tr: Translator, w: PlaceRef | undefined): string {
+  if (!w) return tr.t("ui-earmark", { n: "?" });
+  const hoods = w.within ?? [];
+  return hoods.length > 0 ? tr.t("ui-earmark-in", { n: w.name, hoods: hoods.join(", ") }) : tr.t("ui-earmark", { n: w.name });
+}
+
 function clauseLabel(
   tr: ReturnType<typeof useGame.getState>["tr"],
   c: ClauseDto,
@@ -316,9 +324,7 @@ function clauseLabel(
 ): string {
   switch (c.type) {
     case "earmark":
-      return tr.t("ui-earmark", {
-        n: town.wards.find((w) => w.id === c.ward)?.name ?? "?",
-      });
+      return wardProject(tr, town.wards.find((w) => w.id === c.ward));
     case "sunset":
       return tr.t("ui-sunset", { years: c.years });
     case "pilot":
@@ -546,7 +552,7 @@ export function BillCard({
                   >
                     {town.wards.map((w) => (
                       <option key={w.id} value={w.id}>
-                        {tr.t("ui-ward", { n: w.name })}
+                        {wardProject(tr, w)}
                       </option>
                     ))}
                   </select>
@@ -674,7 +680,9 @@ export function BillCard({
           <h4 className="sub">{tr.t("ui-support")}</h4>
           <SupportBars s={bill.support} />
           <TradeOffs effects={bill.side_effects} />
-          {template && template.secondary_keys.length > 0 && (
+          {/* What the template's authors expect only where there is no estimate: the card reads from one (playtest
+              2026-12-15: "Rents ease" under an estimate that says "Rents end higher"). */}
+          {template && !bill.impact && template.secondary_keys.length > 0 && (
             <>
               <h4 className="sub">{tr.t("ui-secondary")}</h4>
               <ul className="plain">

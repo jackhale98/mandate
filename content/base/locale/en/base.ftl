@@ -507,6 +507,8 @@ ui-support-low = Low income
 ui-support-middle = Middle income
 ui-support-high = High income
 ui-support-overall = Voters overall
+# A policy idea's support among voters, net of those against, from −100 to +100.
+ui-support-net = { $n } net support
 ui-secondary = Side effects
 ui-ledger = What it has done
 ui-votes = Votes
@@ -518,6 +520,7 @@ ui-failed = failed
 ui-vetoed = vetoed
 ui-clauses = Riders
 ui-earmark = Project in ward { $n }
+ui-earmark-in = Project in ward { $n }: { $hoods }
 ui-add-earmark = Add a project for a ward
 ui-sunset = Expires after { $years } years
 ui-add-sunset = Add an expiry date

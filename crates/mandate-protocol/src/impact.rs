@@ -426,8 +426,28 @@ pub fn impact_view(
     others.truncate(2);
     // The direct count the card leads with: the first, and a programme's
     // protection (which has no outcome of its own without its hazard).
+    //
+    // A count whose result on the card reads "no clear change" does not
+    // lead: the card reads from one estimate (playtest 2026-12-15:
+    // "Private builders may start 50% more homes" over "No clear change
+    // in the number of homes"). It stays on the full sheet.
+    let result_of = |kind: &str| match kind {
+        "homes_started" | "extra_building" => Some("homes"),
+        "jobs_supported" | "jobs_created" => Some("sector_jobs"),
+        _ => None,
+    };
+    let flat_on_card = |kind: &str| {
+        result_of(kind).is_some_and(|r| {
+            e.outcomes
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| Some(*i) == lead_outcome || others.contains(i))
+                .any(|(_, o)| o.outcome.key() == r && o.at[f].direction() == "flat")
+        })
+    };
     let lead_direct = |i: usize, d: &DirectLine| {
-        i == 0 || (d.kind == "protection" && lead_outcome.is_none() && i < 2)
+        (i == 0 || (d.kind == "protection" && lead_outcome.is_none() && i < 2))
+            && !flat_on_card(d.kind)
     };
     let mut lines: Vec<ImpactLine> = Vec::new();
     for h in 0..HORIZONS.len() {
