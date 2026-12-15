@@ -3,7 +3,7 @@
 **Date:** 2026-12-11
 **Status:** done, with the responsiveness gate report-only (rule 11). A law now lands harder where the worries it answers are pressing and is called a waste where they are not; services, subsidies and building into empty homes give diminishing returns; the bill card, the Desk's template list and the proposal sheet say how much the place needs it. M6 checklist, "Policy and politics depth": F7 marked done.
 
-Built on 9cfcbcb. **No save change** (still v63): every new field is content, defaulted, or derived on load. WASM 8,617,521 bytes raw, 2,684,789 gzipped (budget 9,961,472). Spec: `docs/design/research/M6_ENGINE_CONTRACTS.md` §2.22 and the F7 row of §4; DEC-092 (its voting half was built before).
+Built on 9cfcbcb. **No save change** (still v63): every new field is content, defaulted, or derived on load. WASM 8,617,959 bytes raw, 2,685,433 gzipped (budget 9,961,472). Spec: `docs/design/research/M6_ENGINE_CONTRACTS.md` §2.22 and the F7 row of §4; DEC-092 (its voting half was built before).
 
 ## What existed before
 
@@ -37,19 +37,19 @@ Built on 9cfcbcb. **No save change** (still v63): every new field is content, de
 
 For each live local template with addresses, in each of `--seeds` small worlds: the town that needs it most and the one that needs it least (month 1), the law enacted at its defaults in both towns of one fork against an untouched fork, `--months` 24. Approval (points) and relief (how far the addressed worries fell, points) must be higher where the need is, by a margin (0.25 each); the support part (with the need term against alignment alone) is reported. Report-only in CI (`--report-only`) until the tuning pass.
 
-16 seeds (approval and relief, high / low need):
+16 seeds (approval and relief, high / low need; figures of 2026-12-15, after the rent damping and the spine fix):
 
 | policy | approval | relief | verdict |
 |---|---|---|---|
-| hardship_fund | 0.74 / −0.10 | 1.57 / 1.08 | pass |
-| small_business_grants | 4.41 / 0.45 | 8.08 / 0.47 | pass |
-| transit_frequency | 0.74 / 0.38 | 3.69 / 2.19 | pass |
-| affordable_housing | 2.38 / 5.77 | 0.59 / 0.46 | fails both |
-| police_staffing | 0.42 / 0.31 | 9.48 / 6.16 | fails approval |
-| parks | 1.03 / 0.75 | 0 / 0 | fails relief |
-| upzoning | 2.53 / 1.52 | 0.30 / 0.19 | fails relief |
+| small_business_grants | 3.31 / 0.97 | 6.56 / 1.63 | pass |
+| upzoning | 3.15 / 1.29 | 0.43 / 0.15 | pass |
+| police_staffing | 0.59 / 0.37 | 6.90 / 6.17 | fails approval |
+| transit_frequency | 0.30 / 0.47 | 3.81 / 0.79 | fails approval |
+| parks | 1.27 / 0.99 | 0 / 0 | fails relief |
+| hardship_fund | 0.50 / 1.11 | 0.84 / 2.99 | fails both |
+| affordable_housing | 3.04 / 6.03 | 0.60 / 0.59 | fails both |
 
-With every F7 number neutral, the high-need town gained less approval than the low-need one for 5 of 7 laws (housing 1.75 / 10.77, hardship 0.47 / 0.92); F7 turns 5 of the 7 the right way. What fails and why is in `TUNING_QUEUE.md`: credit for homes delivered is counted per home stock (small, low-need towns credit more; need-aware credit is V1's), parks answer a worry that follows pollution, and two years of homes barely move the housing worry.
+The support part (need term against alignment alone) is higher where the need is for 6 of 7 laws. An earlier run of this branch, before the rent damping became logarithmic, had hardship and transit passing (0.74 / −0.10 and 0.74 / 0.38): the gate is sensitive to the economy around it, which is what the tuning pass is for. With every F7 number neutral, the high-need town gained less approval than the low-need one for 5 of 7 laws (housing 1.75 / 10.77, hardship 0.47 / 0.92); F7 turned 5 of the 7 the right way in that earlier run; 4 of 7 now (grants, upzoning, parks, police). What fails and why is in `TUNING_QUEUE.md`: credit for homes delivered is counted per home stock (small, low-need towns credit more; need-aware credit is V1's), parks answer a worry that follows pollution, and two years of homes barely move the housing worry.
 
 ## A spine fix the new worlds exposed
 
@@ -72,10 +72,13 @@ Test worlds re-picked, each with a dated comment (F7 moved them; the property ea
 
 ## Checks
 
+Run on the final tree (after the rent damping and the spine fix):
+
 - `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`: clean.
-- `cargo test --workspace --no-fail-fast` (`MANDATE_WRITE_FIXTURES=1`): WORKSPACE.
+- `cargo test --workspace --no-fail-fast` (`MANDATE_WRITE_FIXTURES=1`): seven targets failed on moved worlds (`draft`, `knowledge`, `small_notes_9`, `arcs_batch4`, `arcs_zoning`, `budget_round`, `industries_2`); after the re-picks above each passes on its own, and the rest of the workspace passed.
+- `scripts/repin.sh`: every stage and every confirm passes.
 - `content validate`: ok (5 warnings, as before). `seeds check`, `determinism --seed 2026 --turns 80`, `sweep --seeds 8 --years 20`: pass.
-- `bots --seeds 16`: every enforced gate passes (best win rate 0.875; mixed 0.81 wins, share 0.691; corrupt −0.06 against the best honest; directed 0.54 against informed 0.70). Report-only as before: `ladder_learned` (+0.0096 against a 0.01 margin), `knowledge_matters` (+0.008), `skill_gap` (shares +0.018). `good_styles_vary` passes.
 - `policies --coverage --seeds 16` and `policies --check`: pass.
+- `bots --seeds 16`: every enforced gate passes (best win rate 0.9375; mixed 0.94 wins, share 0.733; corrupt 0.0 against the best honest; directed 0.595 against informed 0.742). Report-only: `idle_cap` (idle win rate 0.25), `ladder_learned` (+0.0079 against a 0.01 margin), `knowledge_matters` (0.733 against 0.741 omniscient), `skill_gap` (share +0.014, win rate 0), `good_styles_vary` (b fails; it passed in the earlier run).
 - `responsiveness --seeds 16 --report-only`: the table above.
-- Web: typecheck, lint, vitest (731 passed), build; e2e `need-line`, `proposals`, `impact`, `works-news`, `works-sites`, `plant-opening` (both projects where they have two).
+- Web: typecheck, lint, vitest (731 passed), build; e2e `need-line`, `impact-choices`, `impact`, `proposals`, `plant-opening`, `works-news`, `works-sites`, desktop and phone (14 passed).

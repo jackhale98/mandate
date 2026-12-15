@@ -214,11 +214,12 @@ jobs:
         run: |
           cargo run -q --release -p mandate-cli -- policies --coverage --seeds 16 > policies.json || (jq '.never_bind' policies.json; exit 1)
           cargo run -q --release -p mandate-cli -- policies --check > policies-check.json || (jq '.never_bind' policies-check.json; exit 1)
-      # F7 (2026-12-11): a law lands harder where its need is pressing. Report-only
-      # until the tuning pass (AGENT_CONTEXT rule 11): at 16 seeds, 3 of 7 laws pass
-      # both bars; affordable_housing approval 2.38 (high need) vs 5.77 (low),
-      # police_staffing approval 0.42 vs 0.31, parks and upzoning relief under 0.25
-      # points apart (TUNING_QUEUE.md). Drop --report-only once they pass.
+      # F7 (2026-12-11, figures of 2026-12-15): a law lands harder where its need is
+      # pressing. Report-only until the tuning pass (AGENT_CONTEXT rule 11): at 16
+      # seeds, 2 of 7 laws pass both bars (grants, upzoning); affordable_housing
+      # approval 3.04 (high need) vs 6.03 (low), hardship 0.50 vs 1.11, transit 0.30
+      # vs 0.47, police 0.59 vs 0.37, parks relief 0 (TUNING_QUEUE.md). Drop
+      # --report-only once they pass.
       - name: Policy responsiveness (F7, report only)
         run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --report-only --text
       # TODO(content workbench): make this blocking (add --strict, drop
