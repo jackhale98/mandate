@@ -1,42 +1,43 @@
 {
-  "arc": 5,
+  "arc": 3,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Sunniva Dornefield",
+      "ally": "Arlo Teagueer",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Ewan Novakley",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ulric Dunmoreby",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
-      "hall": "Churchwood",
+      "hall": "Hillwood",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Rolf Wareer",
-      "paper": "The Norton Herald",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
       "paper_cast": "yes",
-      "place": "Norton",
-      "player": "Saul Raskuwell",
-      "region": "Alevale",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Rolf Wareer",
+      "rival": "Leif Haddadley",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
-      "town": "Norton",
-      "ward": "Oldfield",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,37 +46,38 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Sunniva Dornefield",
+      "ally": "Arlo Teagueer",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Ewan Novakley",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ulric Dunmoreby",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
-      "hall": "Churchwood",
+      "hall": "Hillwood",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Rolf Wareer",
-      "paper": "The Norton Herald",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
       "paper_cast": "yes",
-      "place": "Norton",
-      "player": "Saul Raskuwell",
-      "region": "Alevale",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Rolf Wareer",
+      "rival": "Leif Haddadley",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
-      "town": "Norton",
-      "ward": "Oldfield",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,74 +86,76 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Sunniva Dornefield",
+      "ally": "Arlo Teagueer",
       "ally_cast": "yes",
       "ally_role_key": "occupation-retiree",
-      "backer": "Ilse Leach",
+      "backer": "Ewan Novakley",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ulric Dunmoreby",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
-      "hall": "Churchwood",
+      "hall": "Hillwood",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Rolf Wareer",
-      "paper": "The Norton Herald",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
       "paper_cast": "yes",
-      "place": "Norton",
-      "player": "Saul Raskuwell",
-      "region": "Alevale",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Rolf Wareer",
+      "rival": "Leif Haddadley",
       "rival_role_key": "role-candidate",
-      "second": "Ilse Leach",
-      "town": "Norton",
-      "ward": "Oldfield",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Sunniva Dornefield",
+    "ally": "Arlo Teagueer",
     "ally_cast": "yes",
     "ally_role_key": "occupation-retiree",
-    "backer": "Ilse Leach",
+    "backer": "Ewan Novakley",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
-    "chair": "Ulric Dunmoreby",
+    "backer_role_key": "occupation-business_leader",
+    "chair": "Mirela Blackley",
     "chair_cast": "yes",
-    "chair_role_key": "occupation-editor",
+    "chair_role_key": "occupation-journalist",
     "chamber_key": "talk-body-council",
-    "clock_day": "25",
+    "clock_day": "20",
     "clock_month_key": "month-10",
+    "crisis_key": "crisis-plant_closure",
     "day": "20",
-    "hall": "Churchwood",
+    "hall": "Hillwood",
     "month_key": "month-9",
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Rolf Wareer",
-    "paper": "The Norton Herald",
+    "other": "Leif Haddadley",
+    "paper": "The Calenstead Gazette",
     "paper_cast": "yes",
-    "place": "Norton",
-    "player": "Saul Raskuwell",
-    "region": "Alevale",
+    "place": "Calenstead",
+    "player": "Wim Garrow",
+    "region": "Dorland",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Rolf Wareer",
+    "rival": "Leif Haddadley",
     "rival_role_key": "role-candidate",
-    "second": "Ilse Leach",
-    "town": "Norton",
-    "ward": "Oldfield",
+    "second": "Ewan Novakley",
+    "town": "Calenstead",
+    "ward": "Calenstead",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -159,26 +163,26 @@
   "place": {
     "location": {
       "type": "place",
-      "place": 138
+      "place": 124
     },
     "kind_key": "community_centre",
     "name": "",
-    "neighborhood": 98,
-    "neighborhood_name": "Churchwood"
+    "neighborhood": 94,
+    "neighborhood_name": "Hillwood"
   },
   "route": {
     "action": "visit",
     "late_night": false,
-    "neighborhood": 98,
+    "neighborhood": 94,
     "to": {
       "location": {
         "type": "place",
-        "place": 138
+        "place": 124
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 98,
-      "neighborhood_name": "Churchwood"
+      "neighborhood": 94,
+      "neighborhood_name": "Hillwood"
     },
     "here": false
   },
@@ -186,16 +190,16 @@
   "available": true,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737596,
+    "day_number": 737591,
     "year": 2020,
     "month": 10,
-    "day": 24
+    "day": 19
   },
-  "days_left": 10,
+  "days_left": 5,
   "other": {
-    "id": 748,
+    "id": 342,
     "ambient_slot": null,
-    "name": "Rolf Wareer",
+    "name": "Leif Haddadley",
     "role_key": "role-candidate",
     "tier": "principal",
     "level": "unknown",
@@ -204,35 +208,35 @@
     "has_news": true
   },
   "chair": {
-    "id": 1263,
+    "id": 1303,
     "ambient_slot": null,
-    "name": "Ulric Dunmoreby",
-    "role_key": "occupation-editor",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Mirela Blackley",
+    "role_key": "occupation-journalist",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1265,
+    "id": 1304,
     "ambient_slot": null,
-    "name": "Ilse Leach",
-    "role_key": "occupation-union_steward",
+    "name": "Ewan Novakley",
+    "role_key": "occupation-business_leader",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "groups": [
     {
-      "key": "hood.100.c0",
+      "key": "hood.94.c0",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Foundrytown"
+          "name": "Hillwood"
         }
       },
       "short": {
@@ -240,10 +244,10 @@
         "args": {}
       },
       "person": null,
-      "size": 3,
+      "size": 2,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -251,12 +255,12 @@
       "moved_points": null
     },
     {
-      "key": "hood.100.c1",
+      "key": "hood.94.c1",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Foundrytown"
+          "name": "Hillwood"
         }
       },
       "short": {
@@ -267,7 +271,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -275,12 +279,12 @@
       "moved_points": null
     },
     {
-      "key": "hood.100.c2",
+      "key": "hood.94.c2",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Foundrytown"
+          "name": "Hillwood"
         }
       },
       "short": {
@@ -288,10 +292,10 @@
         "args": {}
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
         "step": 0,
-        "points": 1,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -301,9 +305,9 @@
   ],
   "room": [
     {
-      "id": 1261,
+      "id": 1300,
       "ambient_slot": null,
-      "name": "Bettina Birchfield",
+      "name": "Leif Quillwell",
       "role_key": "occupation-organiser",
       "tier": "named",
       "level": "heard",
@@ -312,9 +316,9 @@
       "has_news": false
     },
     {
-      "id": 1262,
+      "id": 1301,
       "ambient_slot": null,
-      "name": "Benno Dornefield",
+      "name": "Tariq Wren",
       "role_key": "occupation-clergy",
       "tier": "named",
       "level": "heard",
@@ -323,9 +327,9 @@
       "has_news": false
     },
     {
-      "id": 1716,
+      "id": 1753,
       "ambient_slot": null,
-      "name": "Kalinda Daceley",
+      "name": "Agnes Moreauwood",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -334,21 +338,10 @@
       "has_news": false
     },
     {
-      "id": 1717,
+      "id": 1754,
       "ambient_slot": null,
-      "name": "Vic Nash",
+      "name": "Aldo Vaneby",
       "role_key": "occupation-retiree",
-      "tier": "named",
-      "level": "unknown",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1732,
-      "ambient_slot": null,
-      "name": "Lars Orme",
-      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,

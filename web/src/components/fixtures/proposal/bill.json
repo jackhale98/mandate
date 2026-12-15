@@ -4,13 +4,13 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1721643.3030624164,
+  "est_annual_cost": 1789011.6140886506,
   "expected_yes": 5.0,
   "family": {
     "area": [],
     "args": {
-      "business": "Rolf Norther",
-      "union": "Farah Ferrantewell"
+      "business": "Wilma Hale",
+      "union": "Cosmo Stone"
     },
     "choices": [
       {
@@ -22,16 +22,16 @@
         "option": "at_once"
       }
     ],
-    "proposal": 1,
+    "proposal": 0,
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 631,
+  "id": 573,
   "impact": {
     "at": {
-      "id": 6,
+      "id": 8,
       "kind": "municipality",
-      "name": "Vellenbridge",
+      "name": "Mireenwick",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
@@ -46,17 +46,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1721643.3030624164,
+        "funded": 1789011.6140886506,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1721643.3030624164,
+        "needs": 1789011.6140886506,
         "paid_by": null,
-        "room": 16895178.415217634,
+        "room": 41995701.45394902,
         "unfunded": 0.0
       },
-      "yearly": 1721643.3030624164
+      "yearly": 1789011.6140886506
     },
     "groups": [
       {
@@ -626,7 +626,7 @@
       },
       {
         "args": {
-          "n": "8"
+          "n": "7"
         },
         "key": "impact-when-full"
       }
@@ -635,8 +635,8 @@
   "ledger": [],
   "my_vote": null,
   "name_args": {
-    "business": "Rolf Norther",
-    "union": "Farah Ferrantewell"
+    "business": "Wilma Hale",
+    "union": "Cosmo Stone"
   },
   "name_key": "family-living-wage",
   "needed": 4,
@@ -670,12 +670,12 @@
     }
   ],
   "signer": {
-    "lean": "lean_sign",
+    "lean": "sign",
     "office": {
       "at": {
-        "id": 6,
+        "id": 8,
         "kind": "municipality",
-        "name": "Vellenbridge",
+        "name": "Mireenwick",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -687,7 +687,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Hugo Ibarrafield",
+  "sponsor_name": "Wilma Fair",
   "status": "draft",
   "support": {
     "band": "divisive",

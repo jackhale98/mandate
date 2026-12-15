@@ -21,7 +21,9 @@ import { useWideFont } from "./wide-font";
 //     without scrolling; at 320 nothing runs off the side; 1280 too.
 //   - No raw key or id is ever on screen; the structure a screen reader
 //     needs is there (the accessibility check below).
-const SEED = "4242";
+// 4242 until the law-impact and elections tuning (2026-12-15) moved the
+// worlds: a favour debt leads its campaign chapter and holds its one scene.
+const SEED = "4243";
 const TURN = 22;
 
 /** Nothing raw on screen: no unresolved Fluent key, no engine id. */

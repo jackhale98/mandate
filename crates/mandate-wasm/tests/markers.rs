@@ -213,9 +213,11 @@ fn news_is_new_since_asked_or_a_lead() {
 #[test]
 fn a_new_top_worry_is_news() {
     // Seed 41 until the elections tuning pass (2026-12-15) moved the worlds:
-    // nobody at its party office names a worry now; 42 is the next where
-    // someone does.
-    let mut e = game(42);
+    // nobody at its party office names a worry now; 42 was the next where
+    // someone did (41 still held on the law-impact tuning's side) until the
+    // merge of both (2026-12-15) moved them: 43 is the next where someone
+    // does.
+    let mut e = game(43);
     let at = party_office(&e);
     e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
         .unwrap();

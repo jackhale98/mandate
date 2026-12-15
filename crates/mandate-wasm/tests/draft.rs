@@ -61,7 +61,11 @@ const SEED: u64 = 3;
 /// (E9, 2026-12-15: a frame's secret lets a plant on short time be
 /// drafted, and secrets are seeded monthly) seed 686 drafts as play begins
 /// there; seed 1001 is the first after 797 to look ahead (two months on).
-const AHEAD: u64 = 1001;
+/// Since the law-impact and elections tuning (2026-12-15: 1001 on the
+/// law-impact side, 731 on the elections side) seed 1001 drafts as play
+/// begins there; seed 1242 is the first after it to look ahead (six months
+/// on).
+const AHEAD: u64 = 1242;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

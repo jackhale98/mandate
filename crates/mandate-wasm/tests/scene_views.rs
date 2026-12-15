@@ -133,8 +133,12 @@ fn say(s: &mut Session, v: &ArcSceneView, option: &str) {
     );
 }
 
-/// The seed the browser test plays (`web/e2e/exchange.spec.ts`).
-const SEED: u64 = 4242;
+/// The seed the browser test plays (`web/e2e/exchange.spec.ts`). Seed 4242
+/// until the law-impact and elections tuning (2026-12-15) moved the worlds:
+/// a favour debt now leads its campaign chapter, and a chapter holds only
+/// its lead's scene (DEC-112), so the debate is never on offer; 4243 is
+/// the next, its debate on turn 22 as before.
+const SEED: u64 = 4243;
 
 /// Every key a scene view names, with the keys its arguments name.
 fn keys(v: &ArcSceneView) -> BTreeSet<String> {

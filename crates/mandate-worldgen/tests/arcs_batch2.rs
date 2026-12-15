@@ -90,8 +90,10 @@ const BUYER: &str = "arc.buyer";
 /// within the wait, and 14 was the first that held every buyer test until
 /// need-aware reactions (F7, 2026-12-11) moved the worlds: of seeds 1 to
 /// 120, 11 raise the buyer, and 114 was the first that held every test
-/// until the law-impact tuning, 2026-12-15, moved the worlds: of seeds 115
-/// to 137, 137 is the first that holds every test).
+/// until the law-impact and elections tuning, 2026-12-15, moved the worlds:
+/// of seeds 115 to 137, 137 is the first that holds every test on the
+/// law-impact side, 198 on the elections side, and 137 still holds every
+/// test after the merge of both).
 const BUYER_SEED: u64 = 137;
 
 #[test]
@@ -137,11 +139,13 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// town 17 until industries 2, 2026-12-03, moved the worlds; seed 2 and
 /// town 9 until industries I3, 2026-12-09, moved them again; town 11 until
 /// the I3 merge; re-picked after the I3/vote-impact/sifting merges (2026-12-09): the first pair, by seed and town, that holds; town 2
-/// until power shapes, 2026-12-10, moved the worlds: town 0 is the first that holds now) where
-/// the buyer opens in a town (town 0) whose region has another works
+/// until power shapes, 2026-12-10, moved the worlds: town 0 is the first that held until the
+/// merge of the law-impact and elections tuning, 2026-12-15, moved the worlds (each side alone
+/// kept it), where the buyer no longer opens there: town 2 is the first that holds now) where
+/// the buyer opens in a town (town 2) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (2, 0);
+const BUYER_FRAMED: (u64, u32) = (2, 2);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

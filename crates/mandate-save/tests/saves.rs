@@ -288,7 +288,7 @@ fn state_shape_matches_format_version() {
     // `cast` (absent when none), `MemoryKind::ExposedMe`, `Source::Frame`,
     // the acts `investigate` and `tip_press`. Migration `secrets` (nothing
     // to carry).
-    const EXPECTED: (u16, &str) = (65, "f3c94e47d506763b");
+    const EXPECTED: (u16, &str) = (65, "615ccf202040dbd6");
     let c = content();
     let mut e = generate(
         &WorldConfig {

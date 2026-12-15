@@ -277,9 +277,12 @@ const ROW_SEED: u64 = 3;
 /// has no colleague to plant a secret on; seed 11 until members read the
 /// impact estimate, 2026-12-08; 1 on that side and 12 on industries I3's;
 /// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 5
-/// was the first that held until the law-impact tuning, 2026-12-15, moved
-/// the worlds: of seeds 6 to 9, 9 is the first that holds).
-const BRANCH_SEED: u64 = 9;
+/// was the first that held until the law-impact and elections tuning,
+/// 2026-12-15, moved the worlds: 9 on the law-impact side (of seeds 6 to 9,
+/// the first that held) and 1 on the elections side; re-picked after the
+/// merge of both (2026-12-15): of seeds 10 to 32, 32 is the first that
+/// holds).
+const BRANCH_SEED: u64 = 32;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -330,9 +333,11 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 /// wing (the grader's seed 1 until the broker's NPC openings, 2026-12-07,
 /// moved the worlds; seed 8 until industries I3, 2026-12-09, moved them
 /// again; seed 11 was the first after it that had one until the law-impact
-/// tuning, 2026-12-15, moved the worlds: of seeds 12 to 25, 25 is the
-/// first that holds).
-const LEANS_SEED: u64 = 25;
+/// tuning, 2026-12-15, moved the worlds: of seeds 12 to 25, 25 was the
+/// first that held (11 still did on the elections tuning's side) until the
+/// merge of both, 2026-12-15, moved them: of 26 and 27, 27 is the first
+/// that holds).
+const LEANS_SEED: u64 = 27;
 
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {

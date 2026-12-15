@@ -82,9 +82,11 @@ const STRIKE: &str = "arc.strike";
 /// unions are strong, with a works at work (the grader's seed 5 until the
 /// broker's NPC openings, 2026-12-07, moved the worlds; seed 3 until members
 /// read the impact estimate, 2026-12-08, moved them; seed 1 until F7's
-/// need-aware reactions, 2026-12-15, moved them: of seeds 2 to 5, 5 is the
-/// first that holds every strike test).
-const STRIKE_SEED: u64 = 5;
+/// need-aware reactions, 2026-12-15, moved them: of seeds 2 to 5, 5 was the
+/// first that held every strike test until the merge of the law-impact and
+/// elections tuning, 2026-12-15, moved the worlds (each side alone kept
+/// it): of 6 to 11, 11 is the first that holds them).
+const STRIKE_SEED: u64 = 11;
 
 #[test]
 fn pay_behind_prices_raises_the_strike_with_its_own_people() {

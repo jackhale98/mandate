@@ -3,68 +3,21 @@
     {
       "about_you": true,
       "args": {
-        "name": "Wilma Fair",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 737618,
-        "month": 11,
-        "year": 2020
-      },
-      "event": 4127,
-      "framing": "straight",
-      "headline_key": "headline-rumour",
-      "id": 108,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Wilma Fair",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 737618,
-        "month": 11,
-        "year": 2020
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 107,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "asker": "Mina Cobbley",
+        "asker": "Saul Stonewood",
         "framing": "sympathetic",
         "name": "Wilma Fair",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 8,
-        "day_number": 737611,
+        "day": 4,
+        "day_number": 739067,
         "month": 11,
-        "year": 2020
+        "year": 2024
       },
-      "event": 3828,
+      "event": 4516,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 105,
+      "id": 654,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -75,21 +28,186 @@
       "text_key": "story-sift-promise-reelected"
     },
     {
+      "about_you": false,
+      "args": {
+        "name": "Juno Tallisfield",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 739067,
+        "month": 11,
+        "year": 2024
+      },
+      "event": 6326,
+      "framing": "straight",
+      "headline_key": "headline-councillor-elected",
+      "id": 651,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "name": "Pia Reed",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 739067,
+        "month": 11,
+        "year": 2024
+      },
+      "event": 6325,
+      "framing": "straight",
+      "headline_key": "headline-councillor-elected",
+      "id": 650,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "name": "Cora Esker",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 739067,
+        "month": 11,
+        "year": 2024
+      },
+      "event": 6324,
+      "framing": "straight",
+      "headline_key": "headline-mayor-elected",
+      "id": 649,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
       "about_you": true,
       "args": {
         "name": "Wilma Fair",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 8,
-        "day_number": 737611,
-        "month": 11,
-        "year": 2020
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
       },
-      "event": 4127,
       "framing": "straight",
       "headline_key": "headline-rumour",
-      "id": 103,
+      "id": 640,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Wilma Fair",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6280,
+      "framing": "sympathetic",
+      "headline_key": "headline-correction",
+      "id": 639,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Wilma Fair",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement",
+      "id": 638,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Wilma Fair",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 21,
+        "day_number": 739053,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6280,
+      "framing": "sympathetic",
+      "headline_key": "headline-correction",
+      "id": 637,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "name": "Wilma Fair",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 14,
+        "day_number": 739046,
+        "month": 10,
+        "year": 2024
+      },
+      "framing": "straight",
+      "headline_key": "headline-rumour",
+      "id": 636,
       "outlet": {
         "credibility": "low",
         "id": 33,
@@ -101,189 +219,27 @@
     {
       "about_you": false,
       "args": {
-        "name": "Amara Carr",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 737611,
-        "month": 11,
-        "year": 2020
-      },
-      "event": 4106,
-      "framing": "straight",
-      "headline_key": "headline-councillor-elected",
-      "id": 97,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "name": "Hedda Hollis",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 737611,
-        "month": 11,
-        "year": 2020
-      },
-      "event": 4105,
-      "framing": "straight",
-      "headline_key": "headline-councillor-elected",
-      "id": 96,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "name": "Cosmo Blackby",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 737611,
-        "month": 11,
-        "year": 2020
-      },
-      "event": 4104,
-      "framing": "straight",
-      "headline_key": "headline-mayor-elected",
-      "id": 95,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "against": "Wilma Fair",
-        "broker": "Wilma Hale",
-        "name": "Rosa Ardener",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 25,
-        "day_number": 737597,
-        "month": 10,
-        "year": 2020
-      },
-      "event": 4068,
-      "framing": "straight",
-      "headline_key": "headline-broker-funded-rival",
-      "id": 83,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "ask_key": "promise-town-halls",
-        "chamber_key": "talk-body-council",
-        "constituency_key": "ask-constituency",
-        "days": "151",
-        "framing": "sympathetic",
-        "history": "none",
-        "name": "Wilma Fair",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "number": "7",
-        "office_key": "talk-office-mayor",
-        "outcome": "kept",
-        "player": "Wilma Fair",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 18,
-        "day_number": 737590,
-        "month": 10,
-        "year": 2020
-      },
-      "event": 4062,
-      "framing": "sympathetic",
-      "headline_key": "headline-work-promise-kept",
-      "id": 78,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      },
-      "text_key": "story-work-promise-kept"
-    },
-    {
-      "about_you": true,
-      "args": {
-        "ally": "Cyril Petrovwood",
-        "ally_cast": "yes",
-        "ally_role_key": "occupation-retiree",
-        "backer": "Cosmo Stone",
-        "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Mara Cobbley",
-        "chair_cast": "yes",
-        "chair_role_key": "occupation-editor",
-        "chamber_key": "talk-body-council",
-        "clock_day": "18",
-        "clock_month_key": "month-10",
-        "day": "27",
-        "hall": "Harbourgate",
-        "month_key": "month-9",
-        "name": "Wilma Fair",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "outcome": "won",
-        "paper": "The Mireenwick Chronicle",
-        "paper_cast": "yes",
-        "place": "Mireenwick",
-        "player": "Wilma Fair",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "rival": "Rosa Ardener",
-        "rival_role_key": "occupation-shopkeeper",
+        "factor": "world",
+        "industry_key": "industry-metals",
+        "jobs": "295",
+        "month_key": "month-6",
+        "plant_key": "plant-name-place",
+        "product_key": "product-steel",
+        "stem": "Mireenwick",
         "town": "Mireenwick",
-        "ward": "Marketheath",
-        "ward_cast": "yes",
-        "weeks": "2",
-        "year": "2020"
+        "works_key": "works-steelworks",
+        "year": "2025"
       },
       "date": {
-        "day": 18,
-        "day_number": 737590,
+        "day": 7,
+        "day_number": 739039,
         "month": 10,
-        "year": 2020
+        "year": 2024
       },
-      "event": 4057,
-      "framing": "sympathetic",
-      "headline_key": "exchange-debate-headline-won",
-      "id": 77,
+      "event": 6222,
+      "framing": "straight",
+      "headline_key": "headline-plant-threatened",
+      "id": 630,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -295,17 +251,17 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Cyril Petrovwood",
+        "ally": "Zora Thornefield",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Cosmo Stone",
         "backer_cast": "yes",
         "backer_role_key": "occupation-union_steward",
-        "chair": "Mara Cobbley",
+        "chair": "Mara Ibarra",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "day": "27",
+        "day": "30",
         "hall": "Harbourgate",
         "headline_key": "headline-arc-rival-statement",
         "month_key": "month-9",
@@ -320,102 +276,24 @@
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Rosa Ardener",
-        "rival_role_key": "occupation-shopkeeper",
+        "rival": "Leif Ibarra",
+        "rival_role_key": "occupation-teacher",
         "town": "Mireenwick",
-        "ward": "Marketheath",
+        "ward": "Castlelands",
         "ward_cast": "yes",
         "weeks": "0",
-        "year": "2020"
-      },
-      "date": {
-        "day": 27,
-        "day_number": 737569,
-        "month": 9,
-        "year": 2020
-      },
-      "event": 4006,
-      "framing": "straight",
-      "headline_key": "headline-arc-rival-statement",
-      "id": 65,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "chamber_key": "talk-body-council",
-        "clock_day": "10",
-        "clock_month_key": "month-9",
-        "day": "1",
-        "hall": "Harbourgate",
-        "heat_day": "30",
-        "heat_days": "12",
-        "heat_deaths": "0",
-        "heat_month_key": "month-8",
-        "heat_old": "30436",
-        "hood": "Westend",
-        "month_key": "month-8",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "nurse": "Nell Yates",
-        "nurse_role_key": "occupation-gp",
-        "office_key": "talk-office-mayor",
-        "official": "Cora Esker",
-        "official_cast": "yes",
-        "official_role_key": "occupation-park_keeper",
-        "place": "Mireenwick",
-        "player": "Wilma Fair",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "volunteer": "Cass Dellley",
-        "volunteer_cast": "yes",
-        "volunteer_role_key": "occupation-retiree",
-        "weeks": "5",
-        "year": "2020"
-      },
-      "date": {
-        "day": 13,
-        "day_number": 737555,
-        "month": 9,
-        "year": 2020
-      },
-      "event": 3950,
-      "framing": "straight",
-      "headline_key": "arc-heatwave-toll",
-      "id": 58,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "hazard_key": "hazard-heatwave",
-        "severity": "52",
-        "town": "Mireenwick"
+        "year": "2024"
       },
       "date": {
         "day": 30,
-        "day_number": 737541,
-        "month": 8,
-        "year": 2020
+        "day_number": 739032,
+        "month": 9,
+        "year": 2024
       },
-      "event": 3929,
+      "event": 6204,
       "framing": "straight",
-      "headline_key": "headline-disaster",
-      "id": 46,
+      "headline_key": "headline-arc-rival-statement",
+      "id": 627,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -427,98 +305,21 @@
     {
       "about_you": false,
       "args": {
-        "backers": "5",
-        "books": "level",
-        "chamber_key": "talk-body-council",
-        "clock_day": "20",
-        "clock_month_key": "month-8",
-        "day": "24",
-        "gap": "0",
-        "hall": "Mireenwick",
-        "hood": "Castlelands",
-        "member": "Mina Cobbley",
-        "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-5",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "place": "Mireenwick",
-        "player": "Wilma Fair",
-        "proposer": "Cora Esker",
-        "proposer_role_key": "occupation-park_keeper",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "weeks": "12",
-        "year": "2020"
+        "against": "Wilma Fair",
+        "broker": "Wilma Hale",
+        "name": "Leif Ibarra",
+        "town": "Mireenwick"
       },
       "date": {
-        "day": 23,
-        "day_number": 737534,
-        "month": 8,
-        "year": 2020
+        "day": 9,
+        "day_number": 739011,
+        "month": 9,
+        "year": 2024
       },
-      "event": 3916,
+      "event": 6153,
       "framing": "straight",
-      "headline_key": "arc-budget-carried",
-      "id": 44,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "chamber_key": "talk-body-council",
-        "clock_day": "7",
-        "clock_month_key": "month-8",
-        "day": "1",
-        "hall": "Harbourgate",
-        "headline_key": "headline-arc-heatwave-forecast",
-        "heat_day": "30",
-        "heat_days": "12",
-        "heat_deaths": "0",
-        "heat_month_key": "month-8",
-        "heat_old": "30436",
-        "hood": "Westend",
-        "month_key": "month-8",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "nurse": "Nell Yates",
-        "nurse_role_key": "occupation-gp",
-        "office_key": "talk-office-mayor",
-        "official": "Cora Esker",
-        "official_cast": "yes",
-        "official_role_key": "occupation-park_keeper",
-        "ok": "yes",
-        "place": "Mireenwick",
-        "player": "Wilma Fair",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "volunteer": "Cass Dellley",
-        "volunteer_cast": "yes",
-        "volunteer_role_key": "occupation-retiree",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "date": {
-        "day": 2,
-        "day_number": 737513,
-        "month": 8,
-        "year": 2020
-      },
-      "event": 3894,
-      "framing": "straight",
-      "headline_key": "headline-arc-heatwave-forecast",
-      "id": 41,
+      "headline_key": "headline-broker-funded-rival",
+      "id": 622,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -531,19 +332,67 @@
       "about_you": false,
       "args": {
         "backers": "4",
-        "books": "level",
+        "books": "short",
         "chamber_key": "talk-body-council",
-        "clock_day": "20",
-        "clock_month_key": "month-8",
-        "day": "24",
-        "gap": "0",
+        "clock_day": "2",
+        "clock_month_key": "month-9",
+        "day": "8",
+        "gap": "3",
+        "hall": "Mireenwick",
+        "hood": "Castlelands",
+        "member": "Lorcan Iron",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-7",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "player": "Wilma Fair",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "role-mayor",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Mireenwick",
+        "weeks": "8",
+        "year": "2024"
+      },
+      "date": {
+        "day": 2,
+        "day_number": 739004,
+        "month": 9,
+        "year": 2024
+      },
+      "event": 6143,
+      "framing": "straight",
+      "headline_key": "arc-budget-passed",
+      "id": 612,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "backers": "4",
+        "books": "short",
+        "chamber_key": "talk-body-council",
+        "clock_day": "2",
+        "clock_month_key": "month-9",
+        "day": "8",
+        "gap": "3",
         "hall": "Mireenwick",
         "headline_key": "headline-arc-budget-estimates",
         "hood": "Castlelands",
-        "member": "Mina Cobbley",
+        "member": "Lorcan Iron",
         "member_role_key": "role-councillor",
         "members": "6",
-        "month_key": "month-5",
+        "month_key": "month-7",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
@@ -551,24 +400,24 @@
         "place": "Mireenwick",
         "player": "Wilma Fair",
         "proposer": "Cora Esker",
-        "proposer_role_key": "occupation-park_keeper",
+        "proposer_role_key": "role-mayor",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Mireenwick",
         "weeks": "0",
-        "year": "2020"
+        "year": "2024"
       },
       "date": {
-        "day": 24,
-        "day_number": 737443,
-        "month": 5,
-        "year": 2020
+        "day": 8,
+        "day_number": 738948,
+        "month": 7,
+        "year": 2024
       },
-      "event": 3798,
+      "event": 6044,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
-      "id": 26,
+      "id": 589,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -580,49 +429,47 @@
     {
       "about_you": false,
       "args": {
-        "chamber_key": "talk-body-council",
-        "clock_day": "21",
-        "clock_month_key": "month-3",
-        "day": "1",
-        "doctor": "Nell Yates",
-        "doctor_role_key": "occupation-gp",
-        "founded": "1954",
-        "hood": "Quarryrow",
-        "industry_key": "industry-metals",
-        "jobs": "394",
-        "manager": "Jasper Garrow",
-        "manager_role_key": "occupation-plant_manager",
-        "month_key": "month-12",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "place": "Mireenwick",
-        "plant_key": "plant-name-place",
-        "player": "Wilma Fair",
-        "product_key": "product-steel",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "site": "Quarryrow",
-        "stem": "Mireenwick",
-        "steward": "Goran Kader",
-        "steward_cast": "yes",
-        "steward_role_key": "occupation-shop_steward",
-        "town": "Mireenwick",
-        "weeks": "10",
-        "works_key": "works-steelworks",
-        "year": "2019"
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
       },
       "date": {
-        "day": 15,
-        "day_number": 737345,
-        "month": 2,
-        "year": 2020
+        "day": 19,
+        "day_number": 738717,
+        "month": 11,
+        "year": 2023
       },
-      "event": 3704,
+      "event": 5678,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 517,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 19,
+        "day_number": 738717,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5678,
       "framing": "straight",
-      "headline_key": "arc-water-cleaner",
-      "id": 10,
+      "headline_key": "headline-scandal",
+      "id": 516,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -634,57 +481,231 @@
     {
       "about_you": false,
       "args": {
-        "chamber_key": "talk-body-council",
-        "clock_day": "10",
-        "clock_month_key": "month-2",
-        "day": "1",
-        "doctor": "Nell Yates",
-        "doctor_role_key": "occupation-gp",
-        "founded": "1954",
-        "headline_key": "headline-arc-water-colour",
-        "hood": "Quarryrow",
-        "industry_key": "industry-metals",
-        "jobs": "397",
-        "manager": "Jasper Garrow",
-        "manager_role_key": "occupation-plant_manager",
-        "month_key": "month-12",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "ok": "yes",
-        "place": "Mireenwick",
-        "plant_key": "plant-name-place",
-        "player": "Wilma Fair",
-        "product_key": "product-steel",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "site": "Quarryrow",
-        "stem": "Mireenwick",
-        "steward": "Goran Kader",
-        "steward_cast": "yes",
-        "steward_role_key": "occupation-shop_steward",
-        "town": "Mireenwick",
-        "weeks": "4",
-        "works_key": "works-steelworks",
-        "year": "2019"
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
       },
       "date": {
-        "day": 4,
-        "day_number": 737303,
-        "month": 1,
-        "year": 2020
+        "day": 12,
+        "day_number": 738710,
+        "month": 11,
+        "year": 2023
       },
-      "event": 3640,
+      "event": 5678,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 515,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 12,
+        "day_number": 738710,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5678,
       "framing": "straight",
-      "headline_key": "headline-arc-water-colour",
-      "id": 0,
+      "headline_key": "headline-scandal",
+      "id": 514,
       "outlet": {
         "credibility": "high",
         "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
         "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 5,
+        "day_number": 738703,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5678,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 513,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 5,
+        "day_number": 738703,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5678,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 512,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "backers": "4",
+        "books": "level",
+        "chamber_key": "talk-body-council",
+        "clock_day": "3",
+        "clock_month_key": "month-11",
+        "day": "18",
+        "gap": "1",
+        "hall": "Mireenwick",
+        "hood": "Castlelands",
+        "member": "Petra Bakr",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-6",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "player": "Wilma Fair",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "role-mayor",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Mireenwick",
+        "weeks": "19",
+        "year": "2023"
+      },
+      "date": {
+        "day": 5,
+        "day_number": 738703,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5703,
+      "framing": "straight",
+      "headline_key": "arc-budget-carried",
+      "id": 511,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 5,
+        "day_number": 738703,
+        "month": 11,
+        "year": 2023
+      },
+      "event": 5678,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 510,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 29,
+        "day_number": 738696,
+        "month": 10,
+        "year": 2023
+      },
+      "event": 5678,
+      "framing": "hostile",
+      "headline_key": "headline-scandal",
+      "id": 509,
+      "outlet": {
+        "credibility": "low",
+        "id": 33,
+        "kind": "social",
+        "name_key": "outlet-social",
+        "place": ""
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "fact_key": "fact-theft",
+        "name": "Cora Esker",
+        "severity_key": "severity-crime",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 29,
+        "day_number": 738696,
+        "month": 10,
+        "year": 2023
+      },
+      "event": 5678,
+      "framing": "straight",
+      "headline_key": "headline-scandal",
+      "id": 508,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
       }
     }
   ],

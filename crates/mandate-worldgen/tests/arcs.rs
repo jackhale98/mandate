@@ -419,7 +419,8 @@ impl Script {
 // 2026-12-11) moved the worlds (its organiser no longer took the petition
 // round); 1 was the first that held every flood test until the
 // law-impact tuning (2026-12-15) moved the worlds; of 2 and 3, 3 is the
-// first that holds them now.
+// first that holds them now (1 still held on the elections tuning's side,
+// and 3 still holds after the merge of both).
 const SEED: u64 = 3;
 const SEVERITY: f64 = 0.9;
 /// Turns enough for any path of the flood (fortnightly turns).

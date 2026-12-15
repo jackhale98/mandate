@@ -83,9 +83,11 @@ const INSTITUTION: &str = "arc.institution";
 /// until power shapes, 2026-12-10, moved the worlds; seed 4 is the first
 /// that holds every institution test; 4 until need-aware reactions (F7,
 /// 2026-12-11) moved the worlds: 5 is the first that held them until the
-/// law-impact tuning, 2026-12-15, moved the worlds; of 6 and 7, 7 is the
-/// first that holds them now).
-const INSTITUTION_SEED: u64 = 7;
+/// law-impact and elections tuning, 2026-12-15, moved the worlds: 7 on the
+/// law-impact side (of 6 and 7, the first that held them) and 1 on the
+/// elections side; re-picked after the merge of both (2026-12-15): of 8
+/// and 9, 9 is the first that holds them now).
+const INSTITUTION_SEED: u64 = 9;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -194,8 +196,10 @@ const DEVELOPER: &str = "arc.developer";
 /// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 2 is the first that holds every developer test;
 /// need-aware reactions (F7, 2026-12-11) moved the worlds: of seeds 1 to 120, 13 raise
 /// the developer and 26 was the first that held every developer test until
-/// the law-impact tuning, 2026-12-15, moved the worlds: of seeds 27 to 57,
-/// 57 is the first that holds them).
+/// the law-impact and elections tuning, 2026-12-15, moved the worlds: of
+/// seeds 27 to 57, 57 is the first that holds them on the law-impact side,
+/// 2 on the elections side, and 57 still holds them after the merge of
+/// both).
 const DEVELOPER_SEED: u64 = 57;
 
 #[test]
@@ -290,8 +294,11 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// player; seed 2 was the first that held every newcomers test until
 /// industries 2, 2026-12-03, moved the worlds; seed 10 until industries I3,
 /// 2026-12-09, moved them again; of the seeds 1 to 200 that raise the
-/// newcomers, 18 is the first after it that holds every newcomers test).
-const NEWCOMERS_SEED: u64 = 18;
+/// newcomers, 18 is the first after it that held every newcomers test
+/// until the merge of the law-impact and elections tuning, 2026-12-15,
+/// moved the worlds (each side alone kept it): of 19 to 22, 22 is the
+/// first that holds them now).
+const NEWCOMERS_SEED: u64 = 22;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

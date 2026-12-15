@@ -57,14 +57,19 @@ async function noRaw(l: Locator) {
 
 /** Open a conversation with someone the Notebook lists (by id), going to them first if they are elsewhere. */
 async function talkTo(page: Page, id: string) {
-  const pocket = await openPocket(page, "people");
-  for (const fold of await pocket.locator(".rw-fold").all()) {
-    if ((await fold.locator(":scope > h3 > button.rw-fold-head").count()) > 0) await openFold(fold);
-  }
-  const row = pocket.locator(`[data-testid='notebook-person'][data-person='${id}']`).first();
-  await row.scrollIntoViewIfNeeded();
-  await openRow(row);
-  await row.getByTestId("talk-button").first().click();
+  // After a conversation the Notebook marks what was learned as seen: Talk is
+  // briefly busy and the lists re-sort (who matters now, who is here), so the
+  // row can be replaced under the click. Open and click again until it lands.
+  await expect(async () => {
+    const pocket = await openPocket(page, "people");
+    for (const fold of await pocket.locator(".rw-fold").all()) {
+      if ((await fold.locator(":scope > h3 > button.rw-fold-head").count()) > 0) await openFold(fold);
+    }
+    const row = pocket.locator(`[data-testid='notebook-person'][data-person='${id}']`).first();
+    await row.scrollIntoViewIfNeeded();
+    await openRow(row);
+    await row.getByTestId("talk-button").first().click({ timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
   const dlg = box(page);
   await expect(dlg).toBeVisible();
   const go = dlg.getByTestId("talk-go");

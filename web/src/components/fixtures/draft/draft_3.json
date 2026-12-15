@@ -1,29 +1,29 @@
 {
   "openings": [
     {
-      "town": 18,
-      "town_name": "Gariwick",
-      "town_class": "town",
+      "town": 6,
+      "town_name": "Elderford",
+      "town_class": "city",
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "2",
-        "chair": "Odile Rookson",
+        "backers": "8",
+        "chair": "Marek Dunmorewood",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1840",
+        "crowd": "5110",
         "crowd_share": "3",
         "day": "2",
-        "fan": "Selma Ever",
-        "hood": "Gariwick",
-        "member": "Nadia Grayley",
+        "fan": "Silas Wexlerson",
+        "hood": "Southwood",
+        "member": "Felix Ash",
         "member_cast": "yes",
-        "members": "4",
+        "members": "8",
         "month_key": "month-1",
-        "other": "Fenimoor",
-        "pitch": "Gariwick",
-        "place": "Gariwick",
-        "town": "Gariwick",
+        "other": "Halerton",
+        "pitch": "Southwood",
+        "place": "Elderford",
+        "town": "Elderford",
         "weeks": "0",
         "year": "2020"
       },
@@ -34,11 +34,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
+          "id": 6,
+          "name": "Elderford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 1,
+        "constituency_number": 6,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -52,29 +52,29 @@
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 18,
+        "id": 6,
         "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
+        "place": "The Elderford Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "fan",
-          "id": 1413,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
+          "id": 1599,
+          "name": "Silas Wexlerson",
+          "role_key": "occupation-shop_steward"
         },
         {
           "role": "chair",
-          "id": 1419,
-          "name": "Odile Rookson",
+          "id": 1270,
+          "name": "Marek Dunmorewood",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 653,
-          "name": "Nadia Grayley",
+          "id": 931,
+          "name": "Felix Ash",
           "role_key": "role-councillor"
         }
       ],
@@ -82,40 +82,132 @@
         "template": "arc.team",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 293
+        "id": 111
       },
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 12,
-      "town_name": "Stratherwick",
+      "town": 23,
+      "town_name": "Ashgate",
       "town_class": "town",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
+      "args": {
+        "clock_day": "11",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Stellan Mercerwell",
+        "hall": "Ashgate",
+        "hood": "Ashgate",
+        "member": "Ines Harrowley",
+        "member_cast": "yes",
+        "month_key": "month-1",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
+        "place": "Ashgate",
+        "town": "Ashgate",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 23,
+          "name": "Ashgate",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 2,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 23,
+        "name_key": "outlet-local_paper",
+        "place": "The Ashgate Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1700,
+          "name": "Stellan Mercerwell",
+          "role_key": "occupation-hotel_manager"
+        },
+        {
+          "role": "organiser",
+          "id": 1460,
+          "name": "Elan Janssen",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1457,
+          "name": "Bram Holliser",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 1168,
+          "name": "Ines Harrowley",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.zoning",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 184
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
+      "town": 26,
+      "town_name": "Vellhaven",
+      "town_class": "rural",
       "template": "arc.rival",
       "title_key": "arc-rival",
       "args": {
-        "ally": "Valen Brookwell",
+        "ally": "Ilse Abbotson",
         "ally_cast": "yes",
-        "backer": "Maeve Pryce",
+        "backer": "Edda Vane",
         "backer_cast": "yes",
-        "chair": "Ysolde Quarryson",
-        "chair_cast": "yes",
+        "chair_cast": "no",
         "day": "9",
-        "hall": "Eastend",
+        "hall": "Vellhaven",
         "holder_stands": "yes",
         "margin": "0",
         "month_key": "month-9",
-        "paper": "The Stratherwick Ledger",
-        "paper_cast": "yes",
-        "place": "Stratherwick",
+        "paper_cast": "no",
+        "place": "Vellhaven",
         "race_day": "3",
         "race_month_key": "month-11",
-        "rival": "Yusuf Pryce",
-        "town": "Stratherwick",
-        "ward": "Stratherwick",
+        "rival": "Keir Haddadson",
+        "town": "Vellhaven",
+        "ward": "Vellhaven",
         "ward_cast": "yes",
         "weeks": "0",
         "year": "2020"
@@ -127,11 +219,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 12,
-          "name": "Stratherwick",
+          "id": 26,
+          "name": "Vellhaven",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 3,
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -145,171 +237,69 @@
       "pitch_key": "pitch-rival",
       "standfirst_key": "pitch-rival-standfirst",
       "paper": {
-        "id": 12,
-        "name_key": "outlet-local_paper",
-        "place": "The Stratherwick Ledger",
-        "kind": "town",
-        "credibility": "medium"
+        "id": 31,
+        "name_key": "outlet-regional_paper",
+        "place": "Esteremere",
+        "kind": "region",
+        "credibility": "high"
       },
       "cast": [
         {
           "role": "rival",
-          "id": 972,
-          "name": "Yusuf Pryce",
+          "id": 861,
+          "name": "Keir Haddadson",
           "role_key": "role-councillor"
         },
         {
-          "role": "chair",
-          "id": 1353,
-          "name": "Ysolde Quarryson",
-          "role_key": "occupation-journalist"
-        },
-        {
           "role": "backer",
-          "id": 1351,
-          "name": "Maeve Pryce",
+          "id": 1495,
+          "name": "Edda Vane",
           "role_key": "occupation-clergy"
         },
         {
           "role": "ally",
-          "id": 1350,
-          "name": "Valen Brookwell",
-          "role_key": "occupation-organiser"
+          "id": 1492,
+          "name": "Ilse Abbotson",
+          "role_key": "occupation-teacher"
         }
       ],
       "tag": {
         "template": "arc.rival",
         "matter": "sector.retail",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "rural"
       },
       "picture": {
         "kind": "place",
-        "id": 201
+        "id": 411
       },
       "picture_caption_key": "pitch-rival-picture"
-    },
-    {
-      "town": 7,
-      "town_name": "Yarby",
-      "town_class": "city",
-      "template": "arc.water",
-      "title_key": "arc-water",
-      "args": {
-        "clock_day": "8",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "day": "1",
-        "doctor": "Abel Ever",
-        "founded": "2014",
-        "hood": "Bridge Cross",
-        "industry_key": "industry-metals",
-        "jobs": "126",
-        "manager": "Ewan Dace",
-        "month_key": "month-2",
-        "place": "Yarby",
-        "plant_key": "plant-name-family",
-        "product_key": "product-steel",
-        "site": "Bridge Cross",
-        "stem": "Quill",
-        "steward": "Oona Ever",
-        "steward_cast": "yes",
-        "town": "Yarby",
-        "weeks": "47",
-        "works_key": "works-steelworks",
-        "year": "2019"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 7,
-          "name": "Yarby",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 8,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-water",
-      "standfirst_key": "pitch-water-standfirst",
-      "paper": {
-        "id": 7,
-        "name_key": "outlet-local_paper",
-        "place": "The Yarby Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "doctor",
-          "id": 1292,
-          "name": "Abel Ever",
-          "role_key": "occupation-nurse"
-        },
-        {
-          "role": "manager",
-          "id": 1297,
-          "name": "Ewan Dace",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "steward",
-          "id": 1616,
-          "name": "Oona Ever",
-          "role_key": "occupation-shop_steward"
-        }
-      ],
-      "tag": {
-        "template": "arc.water",
-        "matter": "sector.knowledge",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 131
-      },
-      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "challenger": {
-    "town": 12,
-    "town_name": "Stratherwick",
-    "town_class": "town",
+    "town": 26,
+    "town_name": "Vellhaven",
+    "town_class": "rural",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Valen Brookwell",
+      "ally": "Ilse Abbotson",
       "ally_cast": "yes",
-      "backer": "Maeve Pryce",
+      "backer": "Edda Vane",
       "backer_cast": "yes",
-      "chair": "Ysolde Quarryson",
-      "chair_cast": "yes",
+      "chair_cast": "no",
       "day": "9",
-      "hall": "Eastend",
+      "hall": "Vellhaven",
       "holder_stands": "yes",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Stratherwick Ledger",
-      "paper_cast": "yes",
-      "place": "Stratherwick",
+      "paper_cast": "no",
+      "place": "Vellhaven",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Yusuf Pryce",
-      "town": "Stratherwick",
-      "ward": "Stratherwick",
+      "rival": "Keir Haddadson",
+      "town": "Vellhaven",
+      "ward": "Vellhaven",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -321,11 +311,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 12,
-        "name": "Stratherwick",
+        "id": 26,
+        "name": "Vellhaven",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 2,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -339,47 +329,41 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 12,
-      "name_key": "outlet-local_paper",
-      "place": "The Stratherwick Ledger",
-      "kind": "town",
-      "credibility": "medium"
+      "id": 31,
+      "name_key": "outlet-regional_paper",
+      "place": "Esteremere",
+      "kind": "region",
+      "credibility": "high"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 972,
-        "name": "Yusuf Pryce",
+        "id": 861,
+        "name": "Keir Haddadson",
         "role_key": "role-councillor"
       },
       {
-        "role": "chair",
-        "id": 1353,
-        "name": "Ysolde Quarryson",
-        "role_key": "occupation-journalist"
-      },
-      {
         "role": "backer",
-        "id": 1351,
-        "name": "Maeve Pryce",
+        "id": 1495,
+        "name": "Edda Vane",
         "role_key": "occupation-clergy"
       },
       {
         "role": "ally",
-        "id": 1350,
-        "name": "Valen Brookwell",
-        "role_key": "occupation-organiser"
+        "id": 1492,
+        "name": "Ilse Abbotson",
+        "role_key": "occupation-teacher"
       }
     ],
     "tag": {
       "template": "arc.rival",
       "matter": "sector.retail",
       "post": "councillor",
-      "town_class": "town"
+      "town_class": "rural"
     },
     "picture": {
       "kind": "place",
-      "id": 201
+      "id": 411
     },
     "picture_caption_key": "pitch-rival-picture"
   },

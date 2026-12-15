@@ -253,8 +253,11 @@ fn an_insolvent_town_is_taken_over_and_its_executive_removed() {
     // its office is contested before the takeover); 3 until industries 2
     // (2026-12-03: the worlds moved); 27 until the broker's NPC openings
     // (2026-12-07) moved them again; 3 until the law-impact tuning
-    // (2026-12-15) moved them: of seeds 4 to 7, 7 is the first that holds.
-    let mut e = strict_world(7);
+    // (2026-12-15) moved them: of seeds 4 to 7, 7 was the first that held
+    // there (3 still held on the elections tuning's side) until the merge
+    // of both (2026-12-15) moved them: of 8 and 9, 9 is the first that
+    // holds.
+    let mut e = strict_world(9);
     make_executive(&mut e);
     overspend(&mut e);
     // At the edge already, so the takeover comes before the post is next

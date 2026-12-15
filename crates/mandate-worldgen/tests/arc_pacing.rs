@@ -32,7 +32,8 @@ use std::sync::Arc;
 /// first whose draft offered it until need-aware reactions (F7, 2026-12-11)
 /// moved the worlds: 10 is the first whose draft offers it and holds,
 /// until the law-impact tuning, 2026-12-15, moved the worlds: of 11 and
-/// 12, 12 is the first that holds).
+/// 12, 12 is the first that holds; 10 still held on the elections tuning's
+/// side, and 12 still holds after the merge of both).
 const SEED: u64 = 12;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
@@ -46,8 +47,10 @@ const SEED: u64 = 12;
 /// 20 until the challenger start, 2026-12-10, moved the drafts; 21, the first
 /// that did until need-aware reactions (F7, 2026-12-11) moved the drafts;
 /// 9, the first that did until the elections tuning pass, 2026-12-15, moved
-/// the drafts; 7, the first that does now).
-const DEVELOPER_SEED: u64 = 7;
+/// the drafts (9 still did on the law-impact tuning's side); 7 on the
+/// elections side until the merge of both, 2026-12-15, moved the drafts: of
+/// 8 to 14, 14 is the first that does now).
+const DEVELOPER_SEED: u64 = 14;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

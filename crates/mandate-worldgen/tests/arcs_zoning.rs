@@ -35,7 +35,9 @@ const ZONING: &str = "arc.zoning";
 /// their own from before the run, and seed 1 was the first that held until
 /// industries I3, 2026-12-09, moved the worlds; seed 2 was again until F7's
 /// need-aware reactions, 2026-12-15: of seeds 3 to 9, 9 was the first until
-/// the law-impact tuning, 2026-12-15: of 10 and 11, 11 is the first): the
+/// the law-impact tuning, 2026-12-15: of 10 and 11, 11 is the first; 9 still
+/// was on the elections tuning's side, and 11 still is after the merge of
+/// both): the
 /// arc is raised in the first turns.
 const ZONING_SEED: u64 = 11;
 

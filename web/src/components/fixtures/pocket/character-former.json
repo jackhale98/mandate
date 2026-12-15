@@ -29,7 +29,23 @@
   "is_rival": false,
   "is_broker": false,
   "goals": [],
-  "favours_with_others": [],
+  "favours_with_others": [
+    {
+      "counterpart": {
+        "id": 102,
+        "ambient_slot": null,
+        "name": "Celia Kell",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    }
+  ],
   "knowledge": {
     "level": "detailed",
     "as_of": null,

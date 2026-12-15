@@ -11,7 +11,11 @@ use mandate_sim::events::EventKind;
 /// and 7 (2026-12-02): its home town now starts with a fiscal hole and a
 /// plant closure, two crises holding the places a flood would take
 /// (`arcs::step::held` = `Full`, the cap working); seed 32 is the next.
-const SEEDS: [u64; 8] = [1, 2, 3, 7, 32, 99, 777, 2026];
+/// Seed 2026 was one until the law-impact and elections tuning
+/// (2026-12-15) moved the worlds: its home town now holds a layoffs meeting
+/// and a plant on short time when the flood strikes, two crises holding
+/// both places (`Full` again); seed 2027 is the next.
+const SEEDS: [u64; 8] = [1, 2, 3, 7, 32, 99, 777, 2027];
 
 use super::seed_reqs::{flooded, flooded_in};
 

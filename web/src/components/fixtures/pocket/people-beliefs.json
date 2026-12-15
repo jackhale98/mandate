@@ -16,12 +16,12 @@
         "late_night": false,
         "neighborhood": 98,
         "to": {
-          "kind_key": "diner",
+          "kind_key": "party_office",
           "location": {
-            "place": 139,
+            "place": 138,
             "type": "place"
           },
-          "name": "Fen's",
+          "name": "",
           "neighborhood": 98,
           "neighborhood_args": {
             "centre_town": "Mireenwick"
@@ -32,7 +32,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1294,
+      "id": 1288,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -79,7 +79,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1295,
+      "id": 1289,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -126,7 +126,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1296,
+      "id": 1290,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -169,7 +169,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1297,
+      "id": 1291,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
