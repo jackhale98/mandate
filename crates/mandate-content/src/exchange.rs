@@ -1254,7 +1254,10 @@ impl Default for ExchangeParams {
                 cool_heard: 0.05,
             },
             world: WorldParams {
-                approve: 0.08,
+                // 0.08 → 0.5 in the elections tuning pass (2026-12-15): at
+                // 0.08 a won room moved its approval by under a point and a
+                // scene decided one race in 24.
+                approve: 0.5,
                 aware: 0.04,
                 opinion: 20.0,
                 memory_at: 0.15,

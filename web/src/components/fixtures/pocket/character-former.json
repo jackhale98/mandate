@@ -80,16 +80,16 @@
       "counterpart": {
         "id": 366,
         "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-clergy",
-        "tier": "named",
-        "level": "unknown",
+        "name": "Thea Quarryfield",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "heard",
         "rumoured": false,
         "can_talk": false,
-        "has_news": false
+        "has_news": true
       },
       "they_owe": true,
-      "count": 2
+      "count": 1
     }
   ],
   "knowledge": {

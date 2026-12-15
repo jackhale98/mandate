@@ -72,8 +72,8 @@ pub const GATES: [&str; 10] = [
 /// `idle_cap` is back in this list at its full threshold (idle wins 0.25
 /// → 0.125 at 16 seeds, 0.156 → 0.125 at 32). `ladder_learned`,
 /// `skill_gap` and `good_styles_vary_b` passed at 16 seeds but not at 32
-/// (explorer less mixed +0.00998 against + 0.01; informed less rote
-/// + 0.0625 in wins; clause (b) fails), so they stay reported;
+/// (explorer less mixed 0.00998 against a margin of 0.01; informed less
+/// rote 0.0625 in wins; clause (b) fails), so they stay reported;
 /// `knowledge_matters` is not passed by tuning (the note says why).
 pub const ENFORCED: [&str; 6] = [
     "idle_cap",

@@ -276,8 +276,10 @@ const ROW_SEED: u64 = 3;
 /// until the broker's NPC openings, 2026-12-07, moved the worlds, where it
 /// has no colleague to plant a secret on; seed 11 until members read the
 /// impact estimate, 2026-12-08; 1 on that side and 12 on industries I3's;
-/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 5 is the first that holds).
-const BRANCH_SEED: u64 = 5;
+/// re-picked after the I3/vote-impact/sifting merges (2026-12-09): seed 5
+/// until the elections tuning pass, 2026-12-15, moved the worlds; 1 is the
+/// first that holds now).
+const BRANCH_SEED: u64 = 1;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.

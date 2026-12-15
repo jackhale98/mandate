@@ -7,7 +7,7 @@
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "2",
+        "backers": "3",
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
@@ -16,11 +16,11 @@
         "day": "2",
         "fan": "Selma Ever",
         "hood": "Gariwick",
-        "member": "Nadia Grayley",
+        "member": "Bram Abbotson",
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Fenimoor",
+        "other": "Garton",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -61,20 +61,20 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1413,
+          "id": 1417,
           "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1419,
+          "id": 1423,
           "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 653,
-          "name": "Nadia Grayley",
+          "id": 1006,
+          "name": "Bram Abbotson",
           "role_key": "role-councillor"
         }
       ],
@@ -91,31 +91,31 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 12,
-      "town_name": "Stratherwick",
+      "town": 19,
+      "town_name": "Wexfield",
       "town_class": "town",
       "template": "arc.rival",
       "title_key": "arc-rival",
       "args": {
-        "ally": "Valen Brookwell",
+        "ally": "Mags Ferrante",
         "ally_cast": "yes",
-        "backer": "Maeve Pryce",
+        "backer": "Reuben Lindqvistley",
         "backer_cast": "yes",
-        "chair": "Ysolde Quarryson",
+        "chair": "Farah Ironson",
         "chair_cast": "yes",
         "day": "9",
-        "hall": "Eastend",
+        "hall": "Harbourwood",
         "holder_stands": "yes",
         "margin": "0",
         "month_key": "month-9",
-        "paper": "The Stratherwick Ledger",
+        "paper": "The Wexfield Gazette",
         "paper_cast": "yes",
-        "place": "Stratherwick",
+        "place": "Wexfield",
         "race_day": "3",
         "race_month_key": "month-11",
-        "rival": "Yusuf Pryce",
-        "town": "Stratherwick",
-        "ward": "Stratherwick",
+        "rival": "Cass Novak",
+        "town": "Wexfield",
+        "ward": "Wexfield",
         "ward_cast": "yes",
         "weeks": "0",
         "year": "2020"
@@ -127,11 +127,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 12,
-          "name": "Stratherwick",
+          "id": 19,
+          "name": "Wexfield",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 3,
+        "constituency_number": 4,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -145,36 +145,36 @@
       "pitch_key": "pitch-rival",
       "standfirst_key": "pitch-rival-standfirst",
       "paper": {
-        "id": 12,
+        "id": 19,
         "name_key": "outlet-local_paper",
-        "place": "The Stratherwick Ledger",
+        "place": "The Wexfield Gazette",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
           "role": "rival",
-          "id": 972,
-          "name": "Yusuf Pryce",
+          "id": 1168,
+          "name": "Cass Novak",
           "role_key": "role-councillor"
         },
         {
           "role": "chair",
-          "id": 1353,
-          "name": "Ysolde Quarryson",
-          "role_key": "occupation-journalist"
+          "id": 1434,
+          "name": "Farah Ironson",
+          "role_key": "occupation-editor"
         },
         {
           "role": "backer",
-          "id": 1351,
-          "name": "Maeve Pryce",
+          "id": 1433,
+          "name": "Reuben Lindqvistley",
           "role_key": "occupation-clergy"
         },
         {
           "role": "ally",
-          "id": 1350,
-          "name": "Valen Brookwell",
-          "role_key": "occupation-organiser"
+          "id": 1430,
+          "name": "Mags Ferrante",
+          "role_key": "occupation-teacher"
         }
       ],
       "tag": {
@@ -185,7 +185,7 @@
       },
       "picture": {
         "kind": "place",
-        "id": 201
+        "id": 307
       },
       "picture_caption_key": "pitch-rival-picture"
     },
@@ -205,9 +205,9 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4186",
+        "jobs": "4249",
         "manager": "Juno Fenn",
-        "month_key": "month-9",
+        "month_key": "month-10",
         "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
@@ -216,7 +216,7 @@
         "steward": "Jasper Wren",
         "steward_cast": "yes",
         "town": "Elderford",
-        "weeks": "69",
+        "weeks": "65",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -254,19 +254,19 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1607,
+          "id": 1611,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
         {
           "role": "manager",
-          "id": 1286,
+          "id": 1290,
           "name": "Juno Fenn",
           "role_key": "occupation-plant_manager"
         },
         {
           "role": "steward",
-          "id": 1609,
+          "id": 1613,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
@@ -285,31 +285,31 @@
     }
   ],
   "challenger": {
-    "town": 12,
-    "town_name": "Stratherwick",
+    "town": 19,
+    "town_name": "Wexfield",
     "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Valen Brookwell",
+      "ally": "Mags Ferrante",
       "ally_cast": "yes",
-      "backer": "Maeve Pryce",
+      "backer": "Reuben Lindqvistley",
       "backer_cast": "yes",
-      "chair": "Ysolde Quarryson",
+      "chair": "Farah Ironson",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Eastend",
+      "hall": "Harbourwood",
       "holder_stands": "yes",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Stratherwick Ledger",
+      "paper": "The Wexfield Gazette",
       "paper_cast": "yes",
-      "place": "Stratherwick",
+      "place": "Wexfield",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Yusuf Pryce",
-      "town": "Stratherwick",
-      "ward": "Stratherwick",
+      "rival": "Cass Novak",
+      "town": "Wexfield",
+      "ward": "Wexfield",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -321,11 +321,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 12,
-        "name": "Stratherwick",
+        "id": 19,
+        "name": "Wexfield",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 4,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -339,36 +339,36 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 12,
+      "id": 19,
       "name_key": "outlet-local_paper",
-      "place": "The Stratherwick Ledger",
+      "place": "The Wexfield Gazette",
       "kind": "town",
       "credibility": "medium"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 972,
-        "name": "Yusuf Pryce",
+        "id": 1168,
+        "name": "Cass Novak",
         "role_key": "role-councillor"
       },
       {
         "role": "chair",
-        "id": 1353,
-        "name": "Ysolde Quarryson",
-        "role_key": "occupation-journalist"
+        "id": 1434,
+        "name": "Farah Ironson",
+        "role_key": "occupation-editor"
       },
       {
         "role": "backer",
-        "id": 1351,
-        "name": "Maeve Pryce",
+        "id": 1433,
+        "name": "Reuben Lindqvistley",
         "role_key": "occupation-clergy"
       },
       {
         "role": "ally",
-        "id": 1350,
-        "name": "Valen Brookwell",
-        "role_key": "occupation-organiser"
+        "id": 1430,
+        "name": "Mags Ferrante",
+        "role_key": "occupation-teacher"
       }
     ],
     "tag": {
@@ -379,7 +379,7 @@
     },
     "picture": {
       "kind": "place",
-      "id": 201
+      "id": 307
     },
     "picture_caption_key": "pitch-rival-picture"
   },

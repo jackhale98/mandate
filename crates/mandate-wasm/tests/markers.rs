@@ -212,7 +212,10 @@ fn news_is_new_since_asked_or_a_lead() {
 /// already holds, until the player hears it named again (from anyone).
 #[test]
 fn a_new_top_worry_is_news() {
-    let mut e = game(41);
+    // Seed 41 until the elections tuning pass (2026-12-15) moved the worlds:
+    // nobody at its party office names a worry now; 42 is the next where
+    // someone does.
+    let mut e = game(42);
     let at = party_office(&e);
     e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
         .unwrap();

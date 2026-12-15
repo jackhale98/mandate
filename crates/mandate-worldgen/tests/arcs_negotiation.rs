@@ -155,6 +155,15 @@ fn called(seed: u64) -> Option<Called> {
         return None;
     }
     let (run, beat, at) = open(&e, FAVOUR)?;
+    // The creditor is the one the arc tells: a player who already owed a
+    // member a favour may see that one called in first (seed 1 since the
+    // elections tuning pass, 2026-12-15).
+    let creditor = e
+        .state()
+        .arcs
+        .run(run)
+        .and_then(|r| r.person("creditor"))
+        .unwrap_or(creditor);
     Some(Called {
         e,
         creditor,

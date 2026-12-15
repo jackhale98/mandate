@@ -1,14 +1,14 @@
 {
-  "arc": 3,
+  "arc": 6,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Kalinda Kemp",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-retiree",
+      "ally_role_key": "occupation-party_chair",
       "backer": "Ilse Leach",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
@@ -16,8 +16,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
@@ -28,7 +29,7 @@
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Saul Raskuwell",
+      "player": "Lio Daceson",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -45,9 +46,9 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Kalinda Kemp",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-retiree",
+      "ally_role_key": "occupation-party_chair",
       "backer": "Ilse Leach",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
@@ -55,8 +56,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
@@ -67,7 +69,7 @@
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Saul Raskuwell",
+      "player": "Lio Daceson",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -84,9 +86,9 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Nell Haddad",
+      "ally": "Kalinda Kemp",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-retiree",
+      "ally_role_key": "occupation-party_chair",
       "backer": "Ilse Leach",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
@@ -94,8 +96,9 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "20",
       "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
       "day": "20",
       "hall": "Churchwood",
       "month_key": "month-9",
@@ -106,7 +109,7 @@
       "paper": "The Norton Herald",
       "paper_cast": "yes",
       "place": "Norton",
-      "player": "Saul Raskuwell",
+      "player": "Lio Daceson",
       "region": "Alevale",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -121,9 +124,9 @@
     }
   },
   "args": {
-    "ally": "Nell Haddad",
+    "ally": "Kalinda Kemp",
     "ally_cast": "yes",
-    "ally_role_key": "occupation-retiree",
+    "ally_role_key": "occupation-party_chair",
     "backer": "Ilse Leach",
     "backer_cast": "yes",
     "backer_role_key": "occupation-union_steward",
@@ -131,8 +134,9 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "20",
     "clock_month_key": "month-10",
+    "crisis_key": "crisis-plant_closure",
     "day": "20",
     "hall": "Churchwood",
     "month_key": "month-9",
@@ -143,7 +147,7 @@
     "paper": "The Norton Herald",
     "paper_cast": "yes",
     "place": "Norton",
-    "player": "Saul Raskuwell",
+    "player": "Lio Daceson",
     "region": "Alevale",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
@@ -186,14 +190,14 @@
   "available": true,
   "blocked_key": null,
   "last_day": {
-    "day_number": 737595,
+    "day_number": 737591,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 19
   },
-  "days_left": 9,
+  "days_left": 5,
   "other": {
-    "id": 759,
+    "id": 754,
     "ambient_slot": null,
     "name": "Rolf Wareer",
     "role_key": "role-candidate",
@@ -204,23 +208,23 @@
     "has_news": true
   },
   "chair": {
-    "id": 1249,
+    "id": 1259,
     "ambient_slot": null,
     "name": "Ulric Dunmoreby",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1251,
+    "id": 1261,
     "ambient_slot": null,
     "name": "Ilse Leach",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
@@ -301,7 +305,18 @@
   ],
   "room": [
     {
-      "id": 1248,
+      "id": 1257,
+      "ambient_slot": null,
+      "name": "Bettina Birchfield",
+      "role_key": "occupation-organiser",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": true
+    },
+    {
+      "id": 1258,
       "ambient_slot": null,
       "name": "Benno Dornefield",
       "role_key": "occupation-clergy",
@@ -312,9 +327,9 @@
       "has_news": false
     },
     {
-      "id": 1712,
+      "id": 1716,
       "ambient_slot": null,
-      "name": "Olek Kemper",
+      "name": "Birgit Brackenby",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "heard",
@@ -323,9 +338,9 @@
       "has_news": false
     },
     {
-      "id": 1713,
+      "id": 1717,
       "ambient_slot": null,
-      "name": "Silas Vaneley",
+      "name": "Elio Achter",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "heard",
@@ -334,9 +349,9 @@
       "has_news": false
     },
     {
-      "id": 1731,
+      "id": 1729,
       "ambient_slot": null,
-      "name": "Silas Haddad",
+      "name": "Celia Rook",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -345,9 +360,9 @@
       "has_news": false
     },
     {
-      "id": 1733,
+      "id": 1730,
       "ambient_slot": null,
-      "name": "Linus Moss",
+      "name": "Ines Elmer",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",
