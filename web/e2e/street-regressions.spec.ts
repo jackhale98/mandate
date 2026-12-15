@@ -88,6 +88,22 @@ test("a tap on open ground in your neighbourhood: you stay where you walked to (
   if (!goal) return;
   expect(goal.cell).not.toBe(goal.street);
   const zoneBefore = ((await page.getByTestId("where-zone").textContent()) ?? "").trim();
+  // What stands the player anywhere after the tap (CI-only failures since E9: they ended on the
+  // neighbourhood's street cell): each placement and walk, with its caller, for the failure message.
+  await page.evaluate(() => {
+    const w = window as unknown as { __townStreet: { view: { scene: Record<string, unknown> } & Record<string, unknown> }; __placed: unknown[] };
+    w.__placed = [];
+    const wrap = (o: Record<string, unknown>, name: string) => {
+      const f = o[name] as (...a: unknown[]) => unknown;
+      o[name] = function (this: unknown, ...a: unknown[]) {
+        w.__placed.push({ name, args: JSON.stringify(a).slice(0, 120), stack: (new Error().stack ?? "").split("\n").slice(2, 7).join(" | ") });
+        return f.apply(this, a);
+      };
+    };
+    wrap(w.__townStreet.view.scene, "placePlayer");
+    wrap(w.__townStreet.view, "goToLocation");
+    wrap(w.__townStreet.view, "goToWorks");
+  });
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box) throw new Error("no street");
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + goal.at.x, box.y + goal.at.y);
@@ -96,7 +112,8 @@ test("a tap on open ground in your neighbourhood: you stay where you walked to (
   await expect.poll(() => probe(page, (s) => s.arrivals), { timeout: 15_000 }).toBeGreaterThan(0);
   await expect(page.getByTestId("where-place")).toHaveCount(0, { timeout: 10_000 });
   await page.waitForTimeout(800);
-  expect(await probe(page, (s) => s.view.scene.playerCell)).toBe(goal.cell);
+  const placed = await page.evaluate(() => JSON.stringify((window as unknown as { __placed: unknown[] }).__placed));
+  expect(await probe(page, (s) => s.view.scene.playerCell), placed).toBe(goal.cell);
   expect(await probe(page, (s) => s.view.scene.playerMoving)).toBe(false);
   await expect(page.getByTestId("where-zone")).toHaveText(zoneBefore);
 });
