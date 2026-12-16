@@ -102,7 +102,7 @@ export function YourVote({ bill }: { bill: BillView }) {
       <h4 className="sub">{tr.t(signs ? "ui-your-signature" : "ui-your-vote")}</h4>
       <ul className="plain small">
         <li>
-          {tr.t(`ui-party-line-${bill.party_line}`)}
+          {signs ? tr.t(`ui-sign-party-line-${bill.party_line}`) : tr.t(`ui-party-line-${bill.party_line}`)}
           {bill.party_line_reason && (
             <span className="hint" data-testid="party-line-reason">
               {" "}

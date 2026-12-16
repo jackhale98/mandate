@@ -921,6 +921,10 @@ ui-your-vote = Your vote
 ui-party-line-yes = Your party expects you to vote yes.
 ui-party-line-no = Your party expects you to vote no.
 ui-party-line-free = A free vote: your party has no line.
+# Holding the office that signs the bill (owner, 2026-12-16).
+ui-sign-party-line-yes = Your party expects you to sign it.
+ui-sign-party-line-no = Your party expects you to veto it.
+ui-sign-party-line-free = Your party has no line on it.
 ui-ward-view = Your ward's view: { $lean }. { $for }% for, { $against }% against ({ $certainty }).
 ward-lean-strongly_against = strongly against
 ward-lean-against = against

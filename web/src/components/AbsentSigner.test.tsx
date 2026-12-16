@@ -40,6 +40,7 @@ describe("a silent signer is absent", () => {
     useGame.setState({ perform: perform as never });
     render(<YourVote bill={bill({ status: "under_consideration", can_vote: true, my_vote: null, player_signs: true, signer_absent: "becomes_law" })} />);
     expect(screen.getByText("Your signature")).toBeInTheDocument();
+    expect(screen.getByTestId("your-vote")).not.toHaveTextContent(/to vote/);
     for (const label of ["Sign it", "Veto it", "Leave it unsigned"]) expect(screen.getByRole("button", { name: label })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Veto it" }));
     expect(perform).toHaveBeenCalledWith({ type: "cast_vote", policy: engineBill.id, vote: "no" });
