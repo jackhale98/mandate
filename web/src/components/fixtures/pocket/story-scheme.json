@@ -9,7 +9,7 @@
     },
     "index": 2,
     "kind": "campaign",
-    "minor": 6,
+    "minor": 8,
     "peak_tension": 0.5730980634689331,
     "progress": 1.0,
     "significant": 2,
@@ -49,13 +49,27 @@
         "count": "36"
       },
       "date": {
+        "day": 27,
+        "day_number": 737599,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3801,
+      "id": 52,
+      "text_key": "event-polls-published"
+    },
+    {
+      "args": {
+        "count": "36"
+      },
+      "date": {
         "day": 20,
         "day_number": 737592,
         "month": 10,
         "year": 2020
       },
-      "event": 3784,
-      "id": 47,
+      "event": 3789,
+      "id": 51,
       "text_key": "event-polls-published"
     },
     {
@@ -68,9 +82,23 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3794,
-      "id": 46,
+      "event": 3799,
+      "id": 50,
       "text_key": "event-decision-opened"
+    },
+    {
+      "args": {
+        "count": "36"
+      },
+      "date": {
+        "day": 13,
+        "day_number": 737585,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3784,
+      "id": 48,
+      "text_key": "event-polls-published"
     },
     {
       "args": {
@@ -82,8 +110,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3777,
-      "id": 44,
+      "event": 3780,
+      "id": 47,
       "text_key": "event-polls-published"
     },
     {
@@ -96,25 +124,23 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3779,
-      "id": 43,
+      "event": 3782,
+      "id": 46,
       "text_key": "event-decision-defaulted"
     },
     {
       "args": {
-        "broker": "Goran Brackenwood",
-        "name": "Maud Ueda",
-        "town": "Halobridge"
+        "count": "36"
       },
       "date": {
-        "day": 1,
-        "day_number": 737573,
-        "month": 10,
+        "day": 29,
+        "day_number": 737571,
+        "month": 9,
         "year": 2020
       },
-      "event": 3768,
-      "id": 42,
-      "text_key": "event-broker-dealt-favour"
+      "event": 3765,
+      "id": 44,
+      "text_key": "event-polls-published"
     },
     {
       "args": {
@@ -126,31 +152,27 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3749,
-      "id": 37,
+      "event": 3751,
+      "id": 39,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "broker": "Goran Brackenwood",
-        "name": "Oona Harrow",
-        "town": "Halobridge"
+        "count": "36"
       },
       "date": {
-        "day": 17,
-        "day_number": 737559,
+        "day": 15,
+        "day_number": 737557,
         "month": 9,
         "year": 2020
       },
-      "event": 3747,
-      "id": 26,
-      "text_key": "event-broker-dealt-favour"
+      "event": 3737,
+      "id": 27,
+      "text_key": "event-polls-published"
     },
     {
       "args": {
-        "day": "3",
-        "month_key": "month-11",
-        "year": "2020"
+        "count": "36"
       },
       "date": {
         "day": 8,
@@ -158,9 +180,9 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3713,
+      "event": 3714,
       "id": 16,
-      "text_key": "event-campaign-opened"
+      "text_key": "event-polls-published"
     },
     {
       "args": {
@@ -172,7 +194,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3733,
+      "event": 3734,
       "id": 15,
       "text_key": "event-decision-opened"
     },
@@ -186,7 +208,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3732,
+      "event": 3733,
       "id": 14,
       "text_key": "event-chapter-began"
     },
@@ -376,7 +398,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3779,
+        "event": 3782,
         "key": "dilemma-works-lorries-out-after",
         "label_key": "dilemma-works-lorries-out",
         "lines": [
@@ -1860,8 +1882,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3798,
-          "id": 3798,
+          "event": 3804,
+          "id": 3804,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -1945,8 +1967,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3758,
-          "id": 3758,
+          "event": 3760,
+          "id": 3760,
           "text_key": "arc-rival-shadow"
         },
         {
@@ -1988,8 +2010,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3769,
-          "id": 3769,
+          "event": 3772,
+          "id": 3772,
           "text_key": "arc-rival-offer"
         },
         {
@@ -2031,8 +2053,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3770,
-          "id": 3770,
+          "event": 3773,
+          "id": 3773,
           "text_key": "arc-rival-lead-up"
         },
         {
@@ -2076,8 +2098,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3771,
-          "id": 3771,
+          "event": 3774,
+          "id": 3774,
           "text_key": "arc-rival-showdown"
         }
       ],

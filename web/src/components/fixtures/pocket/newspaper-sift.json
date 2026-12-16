@@ -14,7 +14,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 4516,
+      "event": 4523,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
       "id": 654,
@@ -39,7 +39,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6326,
+      "event": 6327,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 651,
@@ -63,7 +63,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6325,
+      "event": 6326,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 650,
@@ -87,7 +87,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6324,
+      "event": 6325,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
       "id": 649,
@@ -134,7 +134,7 @@
         "month": 10,
         "year": 2024
       },
-      "event": 6280,
+      "event": 6286,
       "framing": "sympathetic",
       "headline_key": "headline-correction",
       "id": 639,
@@ -181,7 +181,7 @@
         "month": 10,
         "year": 2024
       },
-      "event": 6280,
+      "event": 6286,
       "framing": "sympathetic",
       "headline_key": "headline-correction",
       "id": 637,
@@ -236,7 +236,7 @@
         "month": 10,
         "year": 2024
       },
-      "event": 6222,
+      "event": 6231,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
       "id": 630,
@@ -251,7 +251,7 @@
     {
       "about_you": false,
       "args": {
-        "ally": "Zora Thornefield",
+        "ally": "Reuben Moss",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Cosmo Stone",
@@ -290,7 +290,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6204,
+      "event": 6213,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
       "id": 627,
@@ -316,7 +316,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6153,
+      "event": 6158,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
       "id": 622,
@@ -364,7 +364,7 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6143,
+      "event": 6148,
       "framing": "straight",
       "headline_key": "arc-budget-passed",
       "id": 612,
@@ -414,7 +414,7 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6044,
+      "event": 6048,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
       "id": 589,
@@ -440,7 +440,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 517,
@@ -466,7 +466,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 516,
@@ -492,7 +492,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 515,
@@ -518,7 +518,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 514,
@@ -544,7 +544,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 513,
@@ -570,7 +570,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 512,
@@ -618,7 +618,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5703,
+      "event": 5711,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
       "id": 511,
@@ -644,7 +644,7 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 510,
@@ -670,7 +670,7 @@
         "month": 10,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "hostile",
       "headline_key": "headline-scandal",
       "id": 509,
@@ -696,7 +696,7 @@
         "month": 10,
         "year": 2023
       },
-      "event": 5678,
+      "event": 5687,
       "framing": "straight",
       "headline_key": "headline-scandal",
       "id": 508,

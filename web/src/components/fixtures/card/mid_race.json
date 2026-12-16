@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -318
+          "margin_pm": -310
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -96
+          "margin_pm": -97
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 42
+          "margin_pm": 44
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": -267
+            "margin_pm": -274
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": -145
+            "margin_pm": -149
           },
           {
             "factor": "party",
             "key": "factor-party",
-            "margin_pm": -99
+            "margin_pm": -97
           }
         ]
       },
@@ -538,6 +538,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39V.S0.-.B2GE.BR43.-.Y8SS3.LA5",
-  "build": "0.1.0 · 68cdd21a"
+  "code": "M1.39V.S0.-.B2GE.BR43.-.KIIIT.1HP",
+  "build": "0.1.0 · 6605aaaa"
 }

@@ -1498,12 +1498,12 @@
         },
         {
           "about": {
-            "person": 1935,
+            "person": 1936,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Mara Varga",
+          "label": "Kalinda Langby",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1511,13 +1511,13 @@
         },
         {
           "about": {
-            "person": 1936,
+            "person": 1937,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Kit Ironfield",
-          "label_key": "occupation-resident",
+          "label": "Reuben Moss",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
