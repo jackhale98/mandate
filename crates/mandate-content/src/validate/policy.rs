@@ -32,6 +32,17 @@ pub(super) fn validate_policies(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 "a policy outside administration names the worries it answers (`addresses`)",
             ));
         }
+        // Need's own support (DEC-092, amended 2026-12-16): only for a
+        // policy that names the worries it answers.
+        if !(p.need_support.is_finite() && (0.0..=2.0).contains(&p.need_support)) {
+            issues.push(Issue::error(&p.id, "need_support must be in [0, 2]"));
+        }
+        if p.need_support > 0.0 && p.addresses.is_empty() {
+            issues.push(Issue::error(
+                &p.id,
+                "need_support needs the worries it answers (`addresses`)",
+            ));
+        }
         let has = |id: &str| p.params.iter().any(|x| x.id == id);
         for prm in &p.params {
             if !(prm.min <= prm.default && prm.default <= prm.max && prm.step > 0.0) {

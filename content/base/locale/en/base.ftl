@@ -507,6 +507,11 @@ ui-pass-chance-about = About a { $pct }% chance it passes as things stand
 # taken of (the constitution's `counts`): the votes cast, or all its seats.
 ui-forecast-absent-cast = Until you vote, you are counted absent: an absent member counts neither way.
 ui-forecast-absent-seats = Until you vote, you are counted absent: it needs { $needed } of all { $seats } seats, so an absent seat counts against it.
+# The player holds the office that signs the bill and has neither signed nor
+# vetoed it (owner, 2026-12-16): by the day, it goes on by the constitution's
+# rule for an unsigned bill (`BillView.signer_absent`).
+ui-signer-absent-becomes_law = Until you sign or veto it, you are absent: left unsigned by the day, it becomes law without your signature.
+ui-signer-absent-pocket_veto = Until you sign or veto it, you are absent: left unsigned by the day, it dies (a pocket veto).
 # The player's bill, tabled before play began by the politician they took over.
 ui-bill-before-play = You introduced this before play began: it is on your record, but you did not draft it.
 # Who signs a bill ($office: the office's label) and how they lean.
@@ -524,6 +529,10 @@ ui-votes = Votes
 ui-vote-record = { $yes }–{ $no } { $result }
 # A vote of a body the player sat in without casting a ballot (absent, or abstaining).
 ui-vote-record-you-absent = (you cast no vote)
+# A signature the player, holding the office, neither gave nor refused by
+# the day (owner, 2026-12-16).
+ui-vote-record-unsigned-law = Not signed: it became law without your signature (you were absent)
+ui-vote-record-unsigned-veto = Not signed: it died unsigned, a pocket veto (you were absent)
 ui-passed = passed
 ui-failed = failed
 ui-vetoed = vetoed
@@ -700,6 +709,7 @@ signer-lean_sign = leaning to sign
 signer-undecided = undecided
 signer-lean_veto = leaning to veto
 signer-veto = will veto
+signer-absent = absent until you sign or veto it
 ## A law's ledger (audit fix 5): counts the law made itself are exact
 ## ("started", "supported", "created", "paid"); what it added to the town,
 ## net of what it displaced, is an estimate and says so.
@@ -944,6 +954,10 @@ ui-your-vote = Your vote
 ui-party-line-yes = Your party expects you to vote yes.
 ui-party-line-no = Your party expects you to vote no.
 ui-party-line-free = A free vote: your party has no line.
+# Holding the office that signs the bill (owner, 2026-12-16).
+ui-sign-party-line-yes = Your party expects you to sign it.
+ui-sign-party-line-no = Your party expects you to veto it.
+ui-sign-party-line-free = Your party has no line on it.
 ui-ward-view = Your ward's view: { $lean }. { $for }% for, { $against }% against ({ $certainty }).
 ward-lean-strongly_against = strongly against
 ward-lean-against = against
@@ -979,6 +993,15 @@ ui-vote-help = Your vote is public and final. Defying the party costs Standing.
 ui-voted-yes = You voted yes
 ui-voted-no = You voted no
 ui-voted-abstain = You abstained
+# The player holds the office that signs the bill (`BillView.player_signs`).
+ui-your-signature = Your signature
+ui-sign-yes = Sign it
+ui-sign-no = Veto it
+ui-sign-abstain = Leave it unsigned
+ui-sign-help = Your signature or veto is public and final. Left unsigned by the day, it goes on without you.
+ui-signed-yes = You will sign it
+ui-signed-no = You will veto it
+ui-signed-abstain = You will leave it unsigned
 # The player's own row on the whip before they declare (owner, 2026-12-15).
 ui-whip-absent = Absent until you vote
 # End turn, with a vote of the player's body due before the next turn and no
@@ -1240,6 +1263,8 @@ subject-office = the post of { $post }
 subject-ward = Ward { $n }
 favour-bill = Support on { $subject }
 favour-support = Backing you asked for
+# A favor between someone and whoever runs things (actions/broker.rs), with or without a bill.
+favour-broker = A word from the one who runs things
 personality-ambition-high = Ambitious
 personality-ambition-low = Content where they are
 personality-integrity-high = Principled

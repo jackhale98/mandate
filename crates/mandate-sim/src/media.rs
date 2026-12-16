@@ -1696,7 +1696,14 @@ fn cover(m: &mut MediaState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 }
             }
             StorySource::Correction { rumour } => {
-                if let Some(u) = m.rumours.iter_mut().find(|u| u.id == *rumour) {
+                // Corrected once: a second paper running the correction the
+                // same week records no second correction and gives no harm
+                // back twice (the overview listed it twice, 2026-12-16).
+                if let Some(u) = m
+                    .rumours
+                    .iter_mut()
+                    .find(|u| u.id == *rumour && u.corrected.is_none())
+                {
                     u.corrected = Some(date);
                     let back = u.harm as f64 * content.media.rumours.correction_share;
                     let ev = out.events.record(

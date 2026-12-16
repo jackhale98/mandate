@@ -159,7 +159,10 @@ pub struct RecapVoteView {
     pub others_against: u32,
     /// How it was decided: `yours` (the player's vote turned it), `crossed`
     /// (members who crossed their line turned it), `whip` (the parties'
-    /// lines held it), `free` (no party whipped it), `signed`, `vetoed`.
+    /// lines held it), `free` (no party whipped it), `signed`, `vetoed`,
+    /// `unsigned` (the player held the signing office and neither signed
+    /// nor vetoed it: the constitution's rule for an unsigned bill decided
+    /// it; owner, 2026-12-16).
     /// Whatever decided it, a player who cast no ballot where one would
     /// have turned it is told so (`recap-absent-would-turn`).
     pub how: String,
@@ -388,6 +391,11 @@ fn votes(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
                         .unwrap_or_default();
                     args.insert("name".into(), name);
                     match (v.passed, v.yes + v.no > 1) {
+                        // The player held the office and neither signed nor
+                        // vetoed it (owner, 2026-12-16): the constitution's
+                        // rule for an unsigned bill decided it.
+                        (true, false) if v.absent && v.yes + v.no == 0 => "recap-vote-unsigned",
+                        (false, false) if v.absent && v.yes + v.no == 0 => "recap-vote-pocket-veto",
                         (true, false) => "recap-vote-signed",
                         (false, false) => "recap-vote-vetoed",
                         (true, true) => "recap-vote-overridden",
@@ -439,6 +447,7 @@ fn vote_view(
             office,
             override_body,
             override_rule,
+            ..
         } => {
             // A tally on a signature stage is the override's.
             let first = engine
@@ -566,6 +575,8 @@ fn vote_view(
                 || mandate_sim::policy::passes(rule, v.yes, with) != v.passed
         });
     let how = match rule {
+        // No signature: the signer was absent (owner, 2026-12-16).
+        None if v.absent && total == 0 => "unsigned".to_string(),
         None => if v.passed { "signed" } else { "vetoed" }.to_string(),
         Some(rule) => {
             let flips = |yes: u32| mandate_sim::policy::passes(rule, yes, of) != v.passed;
@@ -628,7 +639,7 @@ fn vote_view(
 fn vote_why(v: &RecapVoteView) -> Vec<TextView> {
     let mut out = Vec::new();
     let crossed = v.crossed.len().to_string();
-    if v.how != "signed" && v.how != "vetoed" {
+    if !matches!(v.how.as_str(), "signed" | "vetoed" | "unsigned") {
         out.push(TextView::new(format!("recap-how-{}", v.how)).with("n", crossed.clone()));
     }
     if v.how == "yours" && !v.crossed.is_empty() {
@@ -647,6 +658,8 @@ fn vote_why(v: &RecapVoteView) -> Vec<TextView> {
         out.push(TextView::new("recap-you-sponsored"));
     }
     match v.my_vote.as_deref() {
+        // The signer who neither signed nor vetoed (owner, 2026-12-16).
+        Some("absent") if v.how == "unsigned" => out.push(TextView::new("recap-you-absent-signer")),
         Some("absent") => out.push(TextView::new("recap-you-absent")),
         Some("abstain") => out.push(TextView::new("recap-you-abstained")),
         Some(m) => out.push(TextView::new("recap-you-voted").with("vote", m.to_string())),

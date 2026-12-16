@@ -682,6 +682,53 @@ fn media_play_is_deterministic_through_saves() {
     assert_eq!(a.state_hash(), h.state_hash());
 }
 
+/// A rumour is corrected once (2026-12-16: two papers ran the correction
+/// the same week, and the overview listed it twice): however many papers
+/// run the correction, one correction is recorded and the harm is given
+/// back once.
+#[test]
+fn a_rumour_is_corrected_once_however_many_papers_run_it() {
+    use mandate_sim::events::EventKind;
+    // Every credible paper corrects a rumour each week it can.
+    let c = with(&[(
+        "media",
+        "/rumours/correction_chance",
+        serde_json::json!(1.0),
+    )]);
+    let mut twice = 0;
+    for seed in 1..=8 {
+        let mut e = engine(&c, seed);
+        for _ in 0..8 {
+            let _ = e.apply(Command::EndTurn);
+        }
+        let st = e.state();
+        let mut corrected: Vec<u32> = Vec::new();
+        for ev in st.events.iter() {
+            if let EventKind::RumourCorrected { rumour, .. } = ev.kind {
+                assert!(
+                    !corrected.contains(&rumour),
+                    "seed {seed}: rumour {rumour} corrected twice"
+                );
+                corrected.push(rumour);
+            }
+        }
+        for r in &st.media.rumours {
+            let ran = st
+                .media
+                .stories
+                .iter()
+                .filter(
+                    |x| matches!(x.source, StorySource::Correction { rumour } if rumour == r.id),
+                )
+                .count();
+            if ran > 1 {
+                twice += 1;
+            }
+        }
+    }
+    assert!(twice > 0, "no rumour was corrected by two papers");
+}
+
 /// The members of a town's bodies (the base constitution's council; DEC-098).
 fn council_members(st: &mandate_sim::State, m: usize) -> Vec<mandate_sim::politics::PoliticianId> {
     let at = mandate_sim::world::Jurisdiction::town(mandate_sim::world::MunicipalityId(m as u32));

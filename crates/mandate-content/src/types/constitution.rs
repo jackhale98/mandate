@@ -205,9 +205,37 @@ pub enum StageDef {
         office: String,
         override_body: Option<String>,
         override_rule: Option<DecisionRule>,
+        /// What becomes of a bill its signer neither signs nor vetoes by
+        /// the stage's day ([`Unsigned`]; default: it becomes law).
+        #[serde(default)]
+        unsigned: Unsigned,
     },
 }
 mandate_core::internally_tagged!(StageDef, "type");
+
+/// What becomes of a bill the signing office's holder neither signs nor
+/// vetoes by the stage's day (owner, 2026-12-16: a player who holds the
+/// office and declares nothing is absent, as with votes; the bill goes on
+/// by the constitution's rule for an unsigned bill).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Unsigned {
+    /// It becomes law without the signature.
+    #[default]
+    BecomesLaw,
+    /// It dies (a pocket veto), and no override is possible.
+    PocketVeto,
+}
+
+impl Unsigned {
+    /// Its word (`becomes_law` | `pocket_veto`), for views and Fluent keys.
+    pub fn key(self) -> &'static str {
+        match self {
+            Unsigned::BecomesLaw => "becomes_law",
+            Unsigned::PocketVeto => "pocket_veto",
+        }
+    }
+}
 
 /// The procedure ids the engine runs: every tier defines both (a contract
 /// with the engine, DEC-098). Law-making follows `ordinance`; its first

@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 12,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -28,7 +28,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1286,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -171,7 +171,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1286,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -275,7 +275,7 @@
   ],
   "asks_recent": [
     {
-      "id": 10,
+      "id": 9,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -302,7 +302,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1286,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -570,7 +570,7 @@
   "asks": {
     "open": [
       {
-        "id": 12,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -597,7 +597,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1286,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -713,7 +713,7 @@
         ]
       },
       {
-        "id": 11,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -740,7 +740,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1286,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -844,7 +844,7 @@
     ],
     "recent": [
       {
-        "id": 10,
+        "id": 9,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -871,7 +871,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1286,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -961,13 +961,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 10,
+      "offered": 9,
       "accepted": 0,
-      "declined": 9,
-      "lapsed": 9,
+      "declined": 8,
+      "lapsed": 8,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 0,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

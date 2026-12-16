@@ -17,22 +17,139 @@
     "trait-charmer"
   ],
   "expertise_key": "issue-social_liberalism",
-  "opinion_band": "neutral",
-  "trust_band": "some",
+  "opinion_band": "cool",
+  "trust_band": "low",
   "familiar_key": null,
   "bonds": [],
   "owes_you": 0,
-  "you_owe": 0,
-  "favours": [],
-  "memories": [],
+  "you_owe": 1,
+  "favours": [
+    {
+      "you_owe": true,
+      "count": 1,
+      "context_key": "favour-broker",
+      "subject": {
+        "key": "policy-affordable-housing",
+        "n": null,
+        "post": null
+      },
+      "since_year": 2019
+    }
+  ],
+  "memories": [
+    {
+      "key": "memory-broke-promise",
+      "subject": null,
+      "year": 2020,
+      "tone": "bad"
+    },
+    {
+      "key": "memory-ignored-me",
+      "subject": null,
+      "year": 2020,
+      "tone": "bad"
+    }
+  ],
   "is_player": false,
   "is_rival": false,
   "is_broker": false,
-  "goals": [],
+  "goals": [
+    "goal-oppose-player"
+  ],
   "favours_with_others": [
     {
       "counterpart": {
-        "id": 1425,
+        "id": 97,
+        "ambient_slot": null,
+        "name": "Ursel Galloway",
+        "role_key": "occupation-teacher",
+        "tier": "named",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 100,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-park_keeper",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 362,
+        "ambient_slot": null,
+        "name": "Arlo Petrovley",
+        "role_key": "role-mayor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 868,
+        "ambient_slot": null,
+        "name": "Lucan Lang",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 1069,
+        "ambient_slot": null,
+        "name": "Ilka Shaw",
+        "role_key": "occupation-park_keeper",
+        "tier": "named",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 1237,
+        "ambient_slot": null,
+        "name": "Hana Wadeby",
+        "role_key": "occupation-teacher",
+        "tier": "named",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 1434,
         "ambient_slot": null,
         "name": "Agnes Novak",
         "role_key": "occupation-business_leader",

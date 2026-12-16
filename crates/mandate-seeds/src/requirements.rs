@@ -41,6 +41,11 @@ pub const ALL: &[Requirement] = &[
         holds: act_skip_spans_two_turns,
     },
     Requirement {
+        name: "first_skip_plays_a_turn_medium",
+        needs: "a medium world (the title screen's default) where the first NextSession skip, one turn in, plays at least one turn before it stops (nothing is handed back at once)",
+        holds: first_skip_plays_a_turn_medium,
+    },
+    Requirement {
         name: "councillor_and_regular_at_a_place",
         needs: "a non-player councillor, and a regular whose own place is one in the town, there at the start",
         holds: councillor_and_regular_at_a_place,
@@ -1252,6 +1257,21 @@ fn act_skip_spans_two_turns(seed: u64) -> bool {
         .is_some_and(|s| s.turns >= 2)
 }
 
+/// The time-skip spec's world: Skip, one turn in, plays on (since the
+/// skip hands back the player's choices, 2026-12-15, a world with one due
+/// in the first turn stops before it plays any).
+fn first_skip_plays_a_turn_medium(seed: u64) -> bool {
+    let mut e = world(seed, WorldSize::Medium);
+    if !(end_turn(&mut e) && skip_next_session(&mut e)) {
+        return false;
+    }
+    e.state()
+        .act
+        .last_skip
+        .as_ref()
+        .is_some_and(|s| s.turns >= 1)
+}
+
 fn councillor_and_regular_at_a_place(seed: u64) -> bool {
     let e = small(seed);
     let st = e.state();
@@ -1640,7 +1660,7 @@ fn notebook_talk_reply_has_an_outcome(seed: u64) -> bool {
     say(&mut e, figure, "topic.who_runs").is_some_and(|x| !x.parts.is_empty())
 }
 
-const GOSSIP_NEEDS: &str = "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)";
+const GOSSIP_NEEDS: &str = "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four), with time left to talk to them where they are";
 
 /// [`GOSSIP_NEEDS`]: the key figures as the Notebook lists them at the
 /// start (People, "In office", by character id), and the index of the one
@@ -1659,7 +1679,11 @@ pub fn gossip_to_pass_on_at(seed: u64) -> Option<(Engine, Vec<CharacterId>, usiz
         say(&mut e, figures[i], "topic.open")?;
         let next = figures[i + 1];
         if !mandate_sim::actions::gossip::pieces(e.state(), e.content(), next).is_empty() {
-            return Some((e, figures, i + 1));
+            // Gone to them, the player still has the time to talk (the
+            // browser walks there; 2026-12-16, seed 36 ran out of time).
+            find(&mut e, next);
+            let open = talk::check(e.state(), e.content(), next, "topic.open", None, false);
+            return open.is_ok().then_some((e, figures, i + 1));
         }
     }
     None

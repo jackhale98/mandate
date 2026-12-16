@@ -50,7 +50,10 @@ others_for: number, others_against: number,
 /**
  * How it was decided: `yours` (the player's vote turned it), `crossed`
  * (members who crossed their line turned it), `whip` (the parties'
- * lines held it), `free` (no party whipped it), `signed`, `vetoed`.
+ * lines held it), `free` (no party whipped it), `signed`, `vetoed`,
+ * `unsigned` (the player held the signing office and neither signed
+ * nor vetoed it: the constitution's rule for an unsigned bill decided
+ * it; owner, 2026-12-16).
  * Whatever decided it, a player who cast no ballot where one would
  * have turned it is told so (`recap-absent-would-turn`).
  */

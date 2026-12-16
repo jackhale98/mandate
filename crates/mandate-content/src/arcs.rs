@@ -2179,6 +2179,8 @@ impl Checker<'_> {
             key(format!("{t}-result-{}", o.key()), issues);
             key(format!("{t}-headline-{}", o.key()), issues);
         }
+        // The scene's name on Today and on the arc's sheet.
+        key(format!("{t}-title"), issues);
         key(format!("{t}-open"), issues);
         key(format!("{t}-left"), issues);
         key(format!("{t}-offer"), issues);

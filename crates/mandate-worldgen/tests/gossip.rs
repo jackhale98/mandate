@@ -418,7 +418,10 @@ fn broker_offered(e: &Engine, member: CharacterId, bill: u32) -> Option<lobbying
 }
 
 fn broker_world() -> BrokerWorld {
-    for seed in 1..=40u64 {
+    // Seeds 1 to 40 until the clarity and owner decisions merge, 2026-12-16,
+    // moved the worlds (owner decisions 1, 2 and 5; a rumour corrected
+    // once): none of 1 to 85 offers it now, and 86 is the first that does.
+    for seed in 86..=125u64 {
         let e0 = engine(seed);
         let st = e0.state();
         let t = &st.politics.characters.towns[home(st).index()];
@@ -458,7 +461,7 @@ fn broker_world() -> BrokerWorld {
             }
         }
     }
-    panic!("no small world in 1..=40 offers the broker argument on a wrong belief");
+    panic!("no small world in 86..=125 offers the broker argument on a wrong belief");
 }
 
 #[test]

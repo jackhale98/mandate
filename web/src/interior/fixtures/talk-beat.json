@@ -1,5 +1,5 @@
 {
-  "person": 1733,
+  "person": 1741,
   "label": {
     "key": "talk-arc-plant-short",
     "args": {
@@ -21,7 +21,7 @@
       "owner_role_key": "occupation-business_leader",
       "place": "Belenwick",
       "plant_key": "plant-name-place",
-      "player": "Cosmo Moreau",
+      "player": "Ilse Brackenson",
       "product_key": "product-steel",
       "region": "Ferreland",
       "region_chamber_key": "talk-body-regional-assembly",

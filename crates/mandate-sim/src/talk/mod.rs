@@ -1413,6 +1413,13 @@ fn choose(
     if let Some(k) = &done.reply_key {
         part.key = k.clone();
         part.line = k.clone();
+        // The words the settled answer says, where the owner gives more
+        // (gossip passed on when asked around names whom and what).
+        for (name, value) in &done.args {
+            if !part.args.iter().any(|(n, _)| n == name) {
+                part.args.push((name.clone(), value.clone()));
+            }
+        }
     }
     let after = characters::opinion(&state.politics, speaker, me);
     let name = characters::profile(&state.politics, &state.world, speaker)

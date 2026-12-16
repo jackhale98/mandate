@@ -6,4 +6,11 @@ export type VoteView = { date: DateView, stage: number, yes: number, no: number,
  * The player sat in the body and cast no ballot (absent, or
  * abstaining as declared): `VoteRecord::absent`.
  */
-absent?: boolean, };
+absent?: boolean, 
+/**
+ * A signature stage the player, holding the signing office, neither
+ * signed nor vetoed by the day (owner, 2026-12-16): the constitution's
+ * rule for an unsigned bill decided it (`passed`: it became law; else
+ * a pocket veto). `absent` is set too.
+ */
+unsigned?: boolean, };

@@ -83,6 +83,19 @@ my_vote: string | null,
  */
 can_vote: boolean, 
 /**
+ * The player holds the office that signs this bill (not its
+ * sponsor): their declared vote is a signature (`yes`) or a veto
+ * (`no`), and an abstention leaves it unsigned.
+ */
+player_signs?: boolean, 
+/**
+ * Pending, and the player who signs it has neither signed nor vetoed:
+ * they are absent, and by the day it goes on by the constitution's
+ * rule for an unsigned bill (owner, 2026-12-16): `becomes_law` |
+ * `pocket_veto`.
+ */
+signer_absent?: string, 
+/**
  * The party line for the player: `yes` | `no` | `free`.
  */
 party_line: string, 
