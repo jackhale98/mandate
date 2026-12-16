@@ -156,7 +156,7 @@
     "needs": "a medium world with a bill before the player's body at the start that the executive must sign, where filing for the executive office puts the player in its race within 30 turns"
   },
   "promises_reachable_by_skipping": {
-    "seed": 45,
+    "seed": 50,
     "needs": "a small world where the campaign promise picker opens within six rounds of skips"
   },
   "proposal_at_the_desk_and_the_mine": {

@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Amos Nashson",
+  "name": "Birgit Yates",
   "party": "New Dawn League",
   "town": "Belenmouth",
   "world": {
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 713
+          "margin_pm": 440
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -148
+          "margin_pm": -184
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 50
+          "margin_pm": 51
         }
       ]
     }
@@ -158,6 +158,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.6GZ78.66U",
-  "build": "0.1.0 · 35ae9280"
+  "code": "M1.3.S0.-.B2GE.BR43.-.8V4UA.2V4",
+  "build": "0.1.0 · 0d954584"
 }

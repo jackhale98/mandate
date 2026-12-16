@@ -1,15 +1,15 @@
 {
   "unfinished": true,
-  "name": "Wim Garrow",
-  "party": "Heritage League",
-  "town": "Calenstead",
+  "name": "Amara Okafor",
+  "party": "Family League",
+  "town": "Garenford",
   "world": {
     "size": "small",
     "scenario_key": null,
     "constitution_key": "constitution-federal_presidential"
   },
   "opening": {
-    "town": "Calenstead",
+    "town": "Garenford",
     "arc": null,
     "months_ahead": 0,
     "began": {
@@ -25,17 +25,17 @@
         "kind": "municipality",
         "tier": "local",
         "id": 7,
-        "name": "Calenstead",
+        "name": "Garenford",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 0,
-      "win_pm": 0,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -324
-        },
-        {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": -96
+          "margin_pm": 204
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 43
+          "margin_pm": 131
+        },
+        {
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -79
         }
       ]
     }
@@ -71,10 +71,10 @@
           "kind": "municipality",
           "tier": "local",
           "id": 7,
-          "name": "Calenstead",
+          "name": "Garenford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 2,
+        "constituency_number": 5,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -86,8 +86,8 @@
       },
       "rating": {
         "plays": 4,
-        "wins": 0,
-        "win_pm": 0,
+        "wins": 4,
+        "win_pm": 1000,
         "on_ballot": 4,
         "rated_on": {
           "day_number": 737552,
@@ -97,19 +97,19 @@
         },
         "facts": [
           {
-            "factor": "record",
-            "key": "factor-record",
-            "margin_pm": -282
+            "factor": "shock",
+            "key": "factor-shock",
+            "margin_pm": 248
           },
           {
-            "factor": "campaign",
-            "key": "factor-campaign",
-            "margin_pm": -155
+            "factor": "valence",
+            "key": "factor-valence",
+            "margin_pm": 135
           },
           {
-            "factor": "party",
-            "key": "factor-party",
-            "margin_pm": -95
+            "factor": "issues",
+            "key": "factor-issues",
+            "margin_pm": -70
           }
         ]
       },
@@ -124,340 +124,243 @@
       "kind": "municipality",
       "tier": "local",
       "id": 7,
-      "name": "Calenstead",
+      "name": "Garenford",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 2,
+    "constituency_number": 5,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 286,
+  "days_served": 284,
   "years_tenths": 8,
   "decisions": [],
   "arcs": [
     {
       "title": {
-        "key": "arc-layoffs",
+        "key": "arc-favour",
         "args": {
+          "bind": "seat",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "club": "Calenstead",
-          "crisis_key": "crisis-plant_closure",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Calenstead",
-          "member": "Fen Sallow",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-7",
+          "clock_day": "9",
+          "clock_month_key": "month-5",
+          "colleague": "Zeno Marsh",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Amara Westley",
+          "creditor_role_key": "occupation-park_keeper",
+          "day": "25",
+          "law_key": "policy-property-tax",
+          "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Ewan Novakley",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "region": "Dorland",
+          "other": "Bea Brook",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Elsa Graywell",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Calenstead",
-          "weeks": "37",
-          "year": "2019"
+          "table": "Garenford",
+          "town": "Garenford",
+          "weeks": "14",
+          "year": "2020"
         }
       },
       "text": {
-        "key": "legacy-arc-layoffs-answered",
+        "key": "arc-favour-burned",
         "args": {
+          "bind": "seat",
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "club": "Calenstead",
-          "crisis_key": "crisis-plant_closure",
-          "crisis_told": "crisis.plant_closure",
-          "day": "1",
-          "hood": "Calenstead",
-          "member": "Fen Sallow",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-7",
+          "clock_day": "9",
+          "clock_month_key": "month-5",
+          "colleague": "Zeno Marsh",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Amara Westley",
+          "creditor_role_key": "occupation-park_keeper",
+          "day": "25",
+          "law_key": "policy-property-tax",
+          "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Ewan Novakley",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "region": "Dorland",
+          "other": "Bea Brook",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Elsa Graywell",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Calenstead",
-          "weeks": "37",
-          "year": "2019"
+          "table": "Garenford",
+          "town": "Garenford",
+          "weeks": "14",
+          "year": "2020"
         }
       },
       "on": {
-        "day_number": 737377,
+        "day_number": 737428,
         "year": 2020,
-        "month": 3,
-        "day": 19
+        "month": 5,
+        "day": 9
       },
       "under_way": false,
-      "crisis": {
-        "key": "crisis-plant_closure",
-        "args": {}
-      }
+      "crisis": null
     },
     {
       "title": {
         "key": "arc-budget",
         "args": {
-          "backers": "4",
-          "books": "short",
+          "backers": "6",
+          "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "crisis_key": "crisis-plant_closure",
+          "clock_day": "14",
+          "clock_month_key": "month-8",
           "day": "3",
-          "gap": "10",
-          "hall": "Calenstead",
-          "hood": "Calenstead",
-          "member": "Fen Sallow",
+          "gap": "2",
+          "hall": "Garenford",
+          "hood": "Marketvale",
+          "member": "Bea Brook",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-5",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "proposer": "Alba West",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "proposer": "Fiora Garrow",
           "proposer_role_key": "role-mayor",
-          "region": "Dorland",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Calenstead",
-          "weeks": "10",
+          "town": "Garenford",
+          "weeks": "14",
           "year": "2020"
         }
       },
       "text": {
         "key": "arc-budget-passed",
         "args": {
-          "backers": "4",
-          "books": "short",
+          "backers": "6",
+          "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "17",
-          "clock_month_key": "month-7",
-          "crisis_key": "crisis-plant_closure",
+          "clock_day": "14",
+          "clock_month_key": "month-8",
           "day": "3",
-          "gap": "10",
-          "hall": "Calenstead",
-          "hood": "Calenstead",
-          "member": "Fen Sallow",
+          "gap": "2",
+          "hall": "Garenford",
+          "hood": "Marketvale",
+          "member": "Bea Brook",
           "member_role_key": "role-councillor",
           "members": "6",
           "month_key": "month-5",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "proposer": "Alba West",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "proposer": "Fiora Garrow",
           "proposer_role_key": "role-mayor",
-          "region": "Dorland",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Calenstead",
-          "weeks": "10",
+          "town": "Garenford",
+          "weeks": "14",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737497,
+        "day_number": 737525,
         "year": 2020,
-        "month": 7,
-        "day": 17
+        "month": 8,
+        "day": 14
       },
       "under_way": false,
       "crisis": null
     },
     {
       "title": {
-        "key": "arc-institution",
-        "args": {
-          "backers": "4",
-          "chamber_key": "talk-body-council",
-          "clock_day": "20",
-          "clock_month_key": "month-10",
-          "crisis_key": "crisis-plant_closure",
-          "cut": "5",
-          "day": "1",
-          "debt": "0",
-          "hood": "Hillwood",
-          "laws": "3",
-          "member": "Marek Abbot",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "proposer": "Alba West",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Dorland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Arlo Teagueer",
-          "regular_role_key": "occupation-retiree",
-          "site": "Hillwood",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Calenstead",
-          "weeks": "40",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-institution-list",
-        "args": {
-          "backers": "4",
-          "chamber_key": "talk-body-council",
-          "clock_day": "20",
-          "clock_month_key": "month-10",
-          "crisis_key": "crisis-plant_closure",
-          "cut": "5",
-          "day": "1",
-          "debt": "0",
-          "hood": "Hillwood",
-          "laws": "3",
-          "member": "Marek Abbot",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "proposer": "Alba West",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "rate": "3",
-          "region": "Dorland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "regular": "Arlo Teagueer",
-          "regular_role_key": "occupation-retiree",
-          "site": "Hillwood",
-          "spread": "0",
-          "step": "services_cut",
-          "town": "Calenstead",
-          "weeks": "40",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737541,
-        "year": 2020,
-        "month": 8,
-        "day": 30
-      },
-      "under_way": true,
-      "crisis": null
-    },
-    {
-      "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Arlo Teagueer",
+          "ally": "Petra Tamsin",
           "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Ewan Novakley",
+          "ally_role_key": "occupation-teacher",
+          "backer": "Kit Cobb",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-business_leader",
-          "chair": "Mirela Blackley",
+          "backer_role_key": "occupation-union_steward",
+          "chair": "Ilka Hale",
           "chair_cast": "yes",
-          "chair_role_key": "occupation-journalist",
+          "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "20",
+          "clock_day": "24",
           "clock_month_key": "month-10",
-          "crisis_key": "crisis-plant_closure",
-          "day": "20",
-          "hall": "Hillwood",
+          "day": "13",
+          "hall": "Bridgeheath",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "paper": "The Calenstead Gazette",
+          "paper": "The Garenford Post",
           "paper_cast": "yes",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "region": "Dorland",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Leif Haddadley",
+          "rival": "Jonah Tamsin",
           "rival_role_key": "role-candidate",
-          "town": "Calenstead",
-          "ward": "Calenstead",
+          "town": "Garenford",
+          "ward": "Marketvale",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Arlo Teagueer",
+          "ally": "Petra Tamsin",
           "ally_cast": "yes",
-          "ally_role_key": "occupation-retiree",
-          "backer": "Ewan Novakley",
+          "ally_role_key": "occupation-teacher",
+          "backer": "Kit Cobb",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-business_leader",
-          "chair": "Mirela Blackley",
+          "backer_role_key": "occupation-union_steward",
+          "chair": "Ilka Hale",
           "chair_cast": "yes",
-          "chair_role_key": "occupation-journalist",
+          "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "20",
+          "clock_day": "24",
           "clock_month_key": "month-10",
-          "crisis_key": "crisis-plant_closure",
-          "day": "20",
-          "hall": "Hillwood",
+          "day": "13",
+          "hall": "Bridgeheath",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "paper": "The Calenstead Gazette",
+          "paper": "The Garenford Post",
           "paper_cast": "yes",
-          "place": "Calenstead",
-          "player": "Wim Garrow",
-          "region": "Dorland",
+          "place": "Garenford",
+          "player": "Amara Okafor",
+          "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Leif Haddadley",
+          "rival": "Jonah Tamsin",
           "rival_role_key": "role-candidate",
-          "town": "Calenstead",
-          "ward": "Calenstead",
+          "town": "Garenford",
+          "ward": "Marketvale",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737562,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 20
+        "day": 13
       },
       "under_way": true,
       "crisis": null
@@ -470,10 +373,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737586,
+      "day_number": 737584,
       "year": 2020,
       "month": 10,
-      "day": 14
+      "day": 12
     },
     "facts": [
       {
@@ -513,10 +416,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737586,
+    "day_number": 737584,
     "year": 2020,
     "month": 10,
-    "day": 14
+    "day": 12
   },
   "ended_posts": [
     {
@@ -526,10 +429,10 @@
         "kind": "municipality",
         "tier": "local",
         "id": 7,
-        "name": "Calenstead",
+        "name": "Garenford",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -540,6 +443,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39V.S0.-.B2GE.BR43.-.6GZ78.T8Z",
-  "build": "0.1.0 · 35ae9280"
+  "code": "M1.39X.S0.-.B2GE.BR43.-.8V4UA.6IT",
+  "build": "0.1.0 · 0d954584"
 }
