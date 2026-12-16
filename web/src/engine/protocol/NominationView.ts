@@ -63,8 +63,9 @@ standing: number,
 warning_key: string | null, 
 /**
  * A challenge to the party's own holder (DEC-015; owner, 2026-12-16):
- * present when the holder is of the player's party and the office
- * declares how a party chooses its candidate. Filing for the post is
- * the challenge, decided as the campaign opens.
+ * present when the holder is of the player's party, usually stands
+ * again, and the office declares how a party chooses its candidate.
+ * Filing for the post is the challenge, decided as the campaign opens
+ * (none once it has).
  */
 primary: PrimaryView | null, };

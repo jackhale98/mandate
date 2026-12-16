@@ -196,8 +196,14 @@ describe("the Notebook", () => {
       awayRow.now.length,
     );
     const tr = englishTranslator();
+    // Favours either way follow, when there are any (the recorded world's
+    // first person away has some since 2026-12-16).
+    const favours = [
+      ...(awayRow.owes_you > 0 ? [tr.t("ui-owes-you", { n: awayRow.owes_you })] : []),
+      ...(awayRow.you_owe > 0 ? [tr.t("ui-you-owe-them", { n: awayRow.you_owe })] : []),
+    ];
     expect(within(opened).getByTestId("notebook-standing").textContent).toBe(
-      `${tr.t(`opinion-${awayRow.opinion_band}`)} · ${tr.t(`trust-${awayRow.trust_band}`)}`,
+      [tr.t(`opinion-${awayRow.opinion_band}`), tr.t(`trust-${awayRow.trust_band}`), ...favours].join(" · "),
     );
     // Go to them (DEC-088, amended 2026-12-09): walked to and talked to there; quick mode opens their place's panel.
     fireEvent.click(

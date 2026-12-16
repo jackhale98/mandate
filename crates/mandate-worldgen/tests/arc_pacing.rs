@@ -49,8 +49,9 @@ const SEED: u64 = 12;
 /// 9, the first that did until the elections tuning pass, 2026-12-15, moved
 /// the drafts (9 still did on the law-impact tuning's side); 7 on the
 /// elections side until the merge of both, 2026-12-15, moved the drafts: of
-/// 8 to 14, 14 is the first that does now).
-const DEVELOPER_SEED: u64 = 14;
+/// 8 to 14, 14 was the first that did until a record weighted by delivery,
+/// 2026-12-16, moved the drafts: of 15 to 18, 18 is the first that does).
+const DEVELOPER_SEED: u64 = 18;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

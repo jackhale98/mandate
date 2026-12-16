@@ -141,11 +141,13 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// the I3 merge; re-picked after the I3/vote-impact/sifting merges (2026-12-09): the first pair, by seed and town, that holds; town 2
 /// until power shapes, 2026-12-10, moved the worlds: town 0 is the first that held until the
 /// merge of the law-impact and elections tuning, 2026-12-15, moved the worlds (each side alone
-/// kept it), where the buyer no longer opens there: town 2 is the first that holds now) where
-/// the buyer opens in a town (town 2) whose region has another works
+/// kept it), where the buyer no longer opens there: town 2 was the first that held until a
+/// record weighted by delivery, 2026-12-16, moved the worlds: no seed from 1 to 24 holds
+/// with town 2, and seed 6 with town 1 is the first that does) where
+/// the buyer opens in a town (town 1) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (2, 2);
+const BUYER_FRAMED: (u64, u32) = (6, 1);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

@@ -332,9 +332,10 @@ pub struct NominationView {
     /// `-none` when the office takes a challenge (`primary`).
     pub warning_key: Option<String>,
     /// A challenge to the party's own holder (DEC-015; owner, 2026-12-16):
-    /// present when the holder is of the player's party and the office
-    /// declares how a party chooses its candidate. Filing for the post is
-    /// the challenge, decided as the campaign opens.
+    /// present when the holder is of the player's party, usually stands
+    /// again, and the office declares how a party chooses its candidate.
+    /// Filing for the post is the challenge, decided as the campaign opens
+    /// (none once it has).
     pub primary: Option<PrimaryView>,
 }
 
@@ -492,10 +493,18 @@ fn nominations(engine: &Engine) -> Vec<NominationView> {
                 Some(Filing::Retire) => false,
                 None => is_held,
             };
-            // A challenge to the party's own holder, by the office's
-            // candidate selection (DEC-015); its odds as rolled today.
+            // A challenge to the party's own holder who usually stands again
+            // (one at their term limit or of age to retire leaves the
+            // nomination open), by the office's candidate selection
+            // (DEC-015); its odds as rolled today, until the campaign opens
+            // and the primary is decided.
             let primary = holder
-                .filter(|_| !is_held && same_party)
+                .filter(|_| {
+                    !is_held
+                        && same_party
+                        && outlook == Some(elections::Outlook::Usually)
+                        && st.politics.elections.races.is_empty()
+                })
                 .and_then(|h| {
                     mandate_sim::politics::primary::odds(
                         content,

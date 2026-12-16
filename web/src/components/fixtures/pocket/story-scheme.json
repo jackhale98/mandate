@@ -31,8 +31,8 @@
       },
       "index": 1,
       "kind": "session",
-      "minor": 3,
-      "peak_tension": 0.44351527094841003,
+      "minor": 1,
+      "peak_tension": 0.4435080587863922,
       "progress": 1.0,
       "significant": 3,
       "start": {
@@ -54,8 +54,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3801,
-      "id": 52,
+      "event": 3789,
+      "id": 48,
       "text_key": "event-polls-published"
     },
     {
@@ -68,13 +68,13 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3789,
-      "id": 51,
+      "event": 3778,
+      "id": 47,
       "text_key": "event-polls-published"
     },
     {
       "args": {
-        "title_key": "dilemma-building-protest"
+        "title_key": "dilemma-attack-ad"
       },
       "date": {
         "day": 25,
@@ -82,8 +82,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3799,
-      "id": 50,
+      "event": 3787,
+      "id": 46,
       "text_key": "event-decision-opened"
     },
     {
@@ -96,8 +96,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3784,
-      "id": 48,
+      "event": 3774,
+      "id": 45,
       "text_key": "event-polls-published"
     },
     {
@@ -110,8 +110,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3780,
-      "id": 47,
+      "event": 3769,
+      "id": 44,
       "text_key": "event-polls-published"
     },
     {
@@ -124,8 +124,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3782,
-      "id": 46,
+      "event": 3772,
+      "id": 43,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -138,8 +138,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3765,
-      "id": 44,
+      "event": 3753,
+      "id": 41,
       "text_key": "event-polls-published"
     },
     {
@@ -152,8 +152,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3751,
-      "id": 39,
+      "event": 3739,
+      "id": 37,
       "text_key": "event-polls-published"
     },
     {
@@ -166,8 +166,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3737,
-      "id": 27,
+      "event": 3724,
+      "id": 25,
       "text_key": "event-polls-published"
     },
     {
@@ -180,8 +180,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3715,
-      "id": 16,
+      "event": 3702,
+      "id": 14,
       "text_key": "event-polls-published"
     },
     {
@@ -194,8 +194,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3734,
-      "id": 15,
+      "event": 3722,
+      "id": 13,
       "text_key": "event-decision-opened"
     },
     {
@@ -208,41 +208,9 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3733,
-      "id": 14,
-      "text_key": "event-chapter-began"
-    },
-    {
-      "args": {
-        "no": "4",
-        "policy_key": "policy-small-business",
-        "town": "Halobridge",
-        "yes": "1"
-      },
-      "date": {
-        "day": 6,
-        "day_number": 737548,
-        "month": 9,
-        "year": 2020
-      },
-      "event": 3711,
-      "id": 13,
-      "text_key": "event-policy-defeated"
-    },
-    {
-      "args": {
-        "policy_key": "policy-small-business",
-        "town": "Halobridge"
-      },
-      "date": {
-        "day": 13,
-        "day_number": 737524,
-        "month": 8,
-        "year": 2020
-      },
-      "event": 3681,
+      "event": 3721,
       "id": 12,
-      "text_key": "event-policy-introduced"
+      "text_key": "event-chapter-began"
     },
     {
       "args": {
@@ -254,7 +222,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3640,
+      "event": 3633,
       "id": 10,
       "text_key": "event-decision-defaulted"
     },
@@ -268,7 +236,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3635,
+      "event": 3628,
       "id": 9,
       "text_key": "event-decision-opened"
     },
@@ -282,8 +250,8 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3616,
-      "id": 8,
+      "event": 3608,
+      "id": 7,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -296,8 +264,8 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3615,
-      "id": 7,
+      "event": 3607,
+      "id": 6,
       "text_key": "event-decision-defaulted"
     },
     {
@@ -310,7 +278,7 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3610,
+      "event": 3603,
       "id": 5,
       "text_key": "event-decision-opened"
     },
@@ -324,7 +292,7 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3599,
+      "event": 3593,
       "id": 4,
       "text_key": "event-decision-opened"
     },
@@ -338,7 +306,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3535,
+      "event": 3528,
       "id": 3,
       "text_key": "event-decision-defaulted"
     },
@@ -352,7 +320,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3530,
+      "event": 3523,
       "id": 2,
       "text_key": "event-decision-opened"
     },
@@ -369,7 +337,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3480,
+      "event": 3487,
       "id": 1,
       "text_key": "event-policy-enacted"
     },
@@ -383,7 +351,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3472,
+      "event": 3475,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -398,14 +366,14 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3782,
+        "event": 3772,
         "key": "dilemma-works-lorries-out-after",
         "label_key": "dilemma-works-lorries-out",
         "lines": [
           {
             "args": {
               "delta": "−6",
-              "name": "Selma Shaw"
+              "name": "Kasia Sotoson"
             },
             "key": "effect-opinion",
             "tone": "cost"
@@ -435,12 +403,12 @@
         "founded": "1955",
         "hood": "Wharfvale",
         "industry_key": "industry-quarrying",
-        "jobs": "371",
+        "jobs": "372",
         "manager": "Goran Brackenwood",
         "manager_role_key": "occupation-business_leader",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "neighbour": "Selma Shaw",
+        "neighbour": "Kasia Sotoson",
         "neighbour_role_key": "occupation-retiree",
         "office_key": "talk-office-mayor",
         "plant_key": "plant-name-place",
@@ -475,7 +443,7 @@
             {
               "args": {
                 "delta": "−10",
-                "name": "Selma Shaw"
+                "name": "Kasia Sotoson"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -536,7 +504,7 @@
             {
               "args": {
                 "delta": "+10",
-                "name": "Selma Shaw"
+                "name": "Kasia Sotoson"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -585,7 +553,7 @@
             {
               "args": {
                 "delta": "+4",
-                "name": "Selma Shaw"
+                "name": "Kasia Sotoson"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -608,7 +576,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Selma Shaw"
+                "name": "Kasia Sotoson"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -643,7 +611,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1409,
+          "id": 1399,
           "level": "heard",
           "name": "Goran Brackenwood",
           "role_key": "occupation-business_leader",
@@ -654,9 +622,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1873,
+          "id": 1863,
           "level": "heard",
-          "name": "Selma Shaw",
+          "name": "Kasia Sotoson",
           "role_key": "occupation-retiree",
           "rumoured": false,
           "tier": "named"
@@ -697,21 +665,21 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3640,
+        "event": 3633,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
           {
             "args": {
               "delta": "−3",
-              "name": "Maud Pryce"
+              "name": "Linus Tallis"
             },
             "key": "effect-opinion",
             "tone": "cost"
           },
           {
             "args": {
-              "delta": "−3",
+              "delta": "−4",
               "name": "Nadia Gallowaywood"
             },
             "key": "effect-opinion",
@@ -730,7 +698,7 @@
       "args": {
         "chamber_key": "talk-body-council",
         "hood": "Abbey Green",
-        "member": "Maud Pryce",
+        "member": "Linus Tallis",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -776,7 +744,7 @@
             {
               "args": {
                 "delta": "+10",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -800,7 +768,7 @@
             {
               "args": {
                 "delta": "−8",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -842,7 +810,7 @@
             {
               "args": {
                 "delta": "−3",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -877,7 +845,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1031,
+          "id": 1030,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -888,9 +856,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 823,
+          "id": 368,
           "level": "known",
-          "name": "Maud Pryce",
+          "name": "Linus Tallis",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
@@ -907,7 +875,7 @@
             "chamber_key": "talk-body-council",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -950,7 +918,7 @@
         "chamber_key": "talk-body-council",
         "hall": "Halobridge",
         "hood": "Abbey Green",
-        "member": "Maud Pryce",
+        "member": "Linus Tallis",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -977,14 +945,14 @@
           "month": 6,
           "year": 2020
         },
-        "event": 3616,
+        "event": 3608,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
           {
             "args": {
               "delta": "−3",
-              "name": "Maud Pryce"
+              "name": "Linus Tallis"
             },
             "key": "effect-opinion",
             "tone": "cost"
@@ -1002,7 +970,7 @@
       "args": {
         "chamber_key": "talk-body-council",
         "hood": "Abbey Green",
-        "member": "Maud Pryce",
+        "member": "Linus Tallis",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -1056,7 +1024,7 @@
             {
               "args": {
                 "delta": "+4",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -1072,7 +1040,7 @@
             {
               "args": {
                 "delta": "−4",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1107,7 +1075,7 @@
             {
               "args": {
                 "delta": "−3",
-                "name": "Maud Pryce"
+                "name": "Linus Tallis"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1134,7 +1102,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1031,
+          "id": 1030,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -1145,22 +1113,15 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 823,
+          "id": 368,
           "level": "known",
-          "name": "Maud Pryce",
+          "name": "Linus Tallis",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
         }
       ],
       "reasons": [
-        {
-          "args": {
-            "name": "Maud Pryce"
-          },
-          "key": "why-memory",
-          "tone": "mixed"
-        },
         {
           "args": {},
           "key": "why-ward",
@@ -1171,7 +1132,7 @@
             "chamber_key": "talk-body-council",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -1214,7 +1175,7 @@
         "chamber_key": "talk-body-council",
         "hall": "Halobridge",
         "hood": "Abbey Green",
-        "member": "Maud Pryce",
+        "member": "Linus Tallis",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -1241,7 +1202,7 @@
           "month": 6,
           "year": 2020
         },
-        "event": 3615,
+        "event": 3607,
         "key": "dilemma-consultancy-fee-lapse-after",
         "label_key": "dilemma-consultancy-fee-lapse",
         "lines": [
@@ -1434,7 +1395,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1409,
+          "id": 1399,
           "level": "heard",
           "name": "Goran Brackenwood",
           "role_key": "occupation-business_leader",
@@ -1477,7 +1438,7 @@
           "month": 2,
           "year": 2020
         },
-        "event": 3535,
+        "event": 3528,
         "key": "dilemma-water-inspection-lapse-after",
         "label_key": "dilemma-water-inspection-lapse",
         "lines": [
@@ -1658,7 +1619,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1405,
+          "id": 1395,
           "level": "heard",
           "name": "Basil Teagueer",
           "role_key": "occupation-nurse",
@@ -1669,7 +1630,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1411,
+          "id": 1401,
           "level": "heard",
           "name": "Anders Nashwell",
           "role_key": "occupation-plant_manager",
@@ -1680,7 +1641,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1717,
+          "id": 1707,
           "level": "heard",
           "name": "Alba Hartfield",
           "role_key": "occupation-shop_steward",
@@ -1882,8 +1843,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3804,
-          "id": 3804,
+          "event": 3792,
+          "id": 3792,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -1892,7 +1853,7 @@
     {
       "arc": 4,
       "args": {
-        "ally": "Dita Tamsin",
+        "ally": "Ruth Bakr",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Goran Brackenwood",
@@ -1918,7 +1879,7 @@
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "rival": "Oona Harrow",
-        "rival_role_key": "occupation-teacher",
+        "rival_role_key": "role-councillor",
         "town": "Halobridge",
         "ward": "Abbey Green",
         "ward_cast": "yes",
@@ -1930,7 +1891,7 @@
       "stages": [
         {
           "args": {
-            "ally": "Dita Tamsin",
+            "ally": "Ruth Bakr",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1954,7 +1915,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "occupation-teacher",
+            "rival_role_key": "role-councillor",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -1967,13 +1928,13 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3760,
-          "id": 3760,
+          "event": 3748,
+          "id": 3748,
           "text_key": "arc-rival-shadow"
         },
         {
           "args": {
-            "ally": "Dita Tamsin",
+            "ally": "Ruth Bakr",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1997,7 +1958,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "occupation-teacher",
+            "rival_role_key": "role-councillor",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2010,13 +1971,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3772,
-          "id": 3772,
+          "event": 3763,
+          "id": 3763,
           "text_key": "arc-rival-offer"
         },
         {
           "args": {
-            "ally": "Dita Tamsin",
+            "ally": "Ruth Bakr",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2040,7 +2001,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "occupation-teacher",
+            "rival_role_key": "role-councillor",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2053,13 +2014,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3773,
-          "id": 3773,
+          "event": 3764,
+          "id": 3764,
           "text_key": "arc-rival-lead-up"
         },
         {
           "args": {
-            "ally": "Dita Tamsin",
+            "ally": "Ruth Bakr",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2085,7 +2046,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "occupation-teacher",
+            "rival_role_key": "role-councillor",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2098,13 +2059,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3774,
-          "id": 3774,
+          "event": 3765,
+          "id": 3765,
           "text_key": "arc-rival-showdown"
         },
         {
           "args": {
-            "ally": "Dita Tamsin",
+            "ally": "Ruth Bakr",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2130,7 +2091,7 @@
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "rival": "Oona Harrow",
-            "rival_role_key": "occupation-teacher",
+            "rival_role_key": "role-councillor",
             "town": "Halobridge",
             "ward": "Abbey Green",
             "ward_cast": "yes",
@@ -2143,9 +2104,9 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3821,
-          "id": 3821,
-          "text_key": "arc-rival-won"
+          "event": 3810,
+          "id": 3810,
+          "text_key": "arc-rival-lost"
         }
       ],
       "title_key": "arc-rival"
@@ -2153,7 +2114,7 @@
     {
       "arc": 2,
       "args": {
-        "backers": "1",
+        "backers": "0",
         "books": "over",
         "chamber_key": "talk-body-council",
         "clock_day": "28",
@@ -2162,7 +2123,7 @@
         "gap": "2",
         "hall": "Halobridge",
         "hood": "Abbey Green",
-        "member": "Maud Pryce",
+        "member": "Linus Tallis",
         "member_role_key": "role-councillor",
         "members": "5",
         "month_key": "month-5",
@@ -2185,7 +2146,7 @@
       "stages": [
         {
           "args": {
-            "backers": "1",
+            "backers": "0",
             "books": "over",
             "chamber_key": "talk-body-council",
             "clock_day": "28",
@@ -2194,7 +2155,7 @@
             "gap": "2",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "members": "5",
             "month_key": "month-5",
@@ -2218,13 +2179,13 @@
             "month": 5,
             "year": 2020
           },
-          "event": 3592,
-          "id": 3592,
+          "event": 3585,
+          "id": 3585,
           "text_key": "arc-budget-estimates"
         },
         {
           "args": {
-            "backers": "1",
+            "backers": "0",
             "books": "over",
             "chamber_key": "talk-body-council",
             "clock_day": "28",
@@ -2233,7 +2194,7 @@
             "gap": "2",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "members": "5",
             "month_key": "month-5",
@@ -2257,13 +2218,13 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3609,
-          "id": 3609,
+          "event": 3602,
+          "id": 3602,
           "text_key": "arc-budget-line"
         },
         {
           "args": {
-            "backers": "1",
+            "backers": "0",
             "books": "over",
             "chamber_key": "talk-body-council",
             "clock_day": "28",
@@ -2272,7 +2233,7 @@
             "gap": "2",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "members": "5",
             "month_key": "month-5",
@@ -2296,13 +2257,13 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3633,
-          "id": 3633,
+          "event": 3626,
+          "id": 3626,
           "text_key": "arc-budget-turn-line"
         },
         {
           "args": {
-            "backers": "1",
+            "backers": "0",
             "books": "over",
             "chamber_key": "talk-body-council",
             "clock_day": "28",
@@ -2311,7 +2272,7 @@
             "gap": "2",
             "hall": "Halobridge",
             "hood": "Abbey Green",
-            "member": "Maud Pryce",
+            "member": "Linus Tallis",
             "member_role_key": "role-councillor",
             "members": "5",
             "month_key": "month-5",
@@ -2335,8 +2296,8 @@
             "month": 7,
             "year": 2020
           },
-          "event": 3651,
-          "id": 3651,
+          "event": 3642,
+          "id": 3642,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2351,7 +2312,7 @@
         "hall": "Abbey Green",
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
-        "jobs": "1654",
+        "jobs": "1653",
         "month_key": "month-4",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -2385,7 +2346,7 @@
             "hall": "Abbey Green",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1654",
+            "jobs": "1653",
             "month_key": "month-4",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -2414,8 +2375,8 @@
             "month": 4,
             "year": 2020
           },
-          "event": 3578,
-          "id": 3578,
+          "event": 3567,
+          "id": 3567,
           "text_key": "arc-plant-scare"
         }
       ],
@@ -2501,8 +2462,8 @@
             "month": 1,
             "year": 2020
           },
-          "event": 3470,
-          "id": 3470,
+          "event": 3473,
+          "id": 3473,
           "text_key": "arc-water-colour"
         },
         {
@@ -2546,8 +2507,8 @@
             "month": 2,
             "year": 2020
           },
-          "event": 3529,
-          "id": 3529,
+          "event": 3522,
+          "id": 3522,
           "text_key": "arc-water-report"
         },
         {
@@ -2591,8 +2552,8 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3556,
-          "id": 3556,
+          "event": 3550,
+          "id": 3550,
           "text_key": "arc-water-exposed"
         }
       ],

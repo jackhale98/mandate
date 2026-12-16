@@ -10,8 +10,9 @@ export type RecordLawView = { id: number, name_key: string, name_args: { [key in
  */
 running: number, 
 /**
- * The need it answers where it applies, in words:
- * `ui-record-need-high`, `-some`, `-low`, or `-none` (it names no worry).
+ * How well it fit what the town needed when it passed, in words:
+ * `ui-record-need-high` (among the most pressing worries), `-some`,
+ * `-low`, or `-none` (it names no worry).
  */
 need_key: string, 
 /**

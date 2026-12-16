@@ -30,16 +30,16 @@
       {
         "id": "concern.recovery",
         "name_key": "concern-recovery",
+        "weight": 0.7000000000000001
+      },
+      {
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.environment",
-        "name_key": "concern-environment",
-        "weight": 0.5
-      },
-      {
-        "id": "concern.housing",
-        "name_key": "concern-housing",
+        "id": "concern.development",
+        "name_key": "concern-development",
         "weight": 0.5
       }
     ],
@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1036,
-      "level": "detailed",
-      "name": "Oona Harrow",
-      "role_key": "occupation-teacher",
+      "id": 1223,
+      "level": "known",
+      "name": "Imre Garrower",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -68,28 +68,34 @@
     {
       "kind_key": "back_room",
       "looks_like": "shop",
-      "neighborhood": 100,
-      "place": 474
+      "neighborhood": 90,
+      "place": 473
     },
     {
       "kind_key": "works_yard",
       "looks_like": "warehouse",
-      "neighborhood": 102,
-      "place": 475
+      "neighborhood": 92,
+      "place": 474
     },
     {
       "kind_key": "allotments",
       "looks_like": "shed",
-      "neighborhood": 104,
+      "neighborhood": 94,
+      "place": 475
+    },
+    {
+      "kind_key": "lookout",
+      "looks_like": "shed",
+      "neighborhood": 93,
       "place": 476
     }
   ],
-  "home_neighborhood": 103,
+  "home_neighborhood": 94,
   "location": {
-    "place": 139,
+    "place": 128,
     "type": "place"
   },
-  "municipality": "Halobridge",
+  "municipality": "Belenwick",
   "neighborhoods": [
     {
       "concern_knowledge": {
@@ -99,13 +105,13 @@
         "stale": false
       },
       "doors": 60,
-      "id": 100,
+      "id": 90,
       "in_ward": false,
       "is_home": false,
       "kind": "core",
-      "name": "Halobridge",
+      "name": "Belenwick",
       "name_args": {
-        "centre_town": "Halobridge"
+        "centre_town": "Belenwick"
       },
       "name_key": "ui-hood-centre",
       "spots": [
@@ -120,16 +126,16 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 100,
+              "neighborhood": 90,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 2,
@@ -149,16 +155,16 @@
           "location": {
             "kind_key": "town_hall",
             "location": {
-              "place": 132,
+              "place": 121,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 3,
@@ -182,16 +188,16 @@
           "location": {
             "kind_key": "council_chamber",
             "location": {
-              "place": 133,
+              "place": 122,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 4,
@@ -212,16 +218,16 @@
           "location": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 123,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 5,
@@ -244,16 +250,16 @@
           "location": {
             "kind_key": "diner",
             "location": {
-              "place": 135,
+              "place": 124,
               "type": "place"
             },
-            "name": "Rolf's",
-            "neighborhood": 100,
+            "name": "Aldo's",
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 6,
@@ -272,16 +278,16 @@
           "location": {
             "kind_key": "market",
             "location": {
-              "place": 136,
+              "place": 125,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 7,
@@ -299,16 +305,16 @@
           "location": {
             "kind_key": "clinic",
             "location": {
-              "place": 138,
+              "place": 127,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 8,
@@ -325,16 +331,16 @@
           "location": {
             "kind_key": "park",
             "location": {
-              "place": 140,
+              "place": 129,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 9,
@@ -356,16 +362,16 @@
           "location": {
             "kind_key": "news_office",
             "location": {
-              "place": 141,
+              "place": 130,
               "type": "place"
             },
-            "name": "The Halobridge Herald",
-            "neighborhood": 100,
+            "name": "The Belenwick Herald",
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 10,
@@ -385,16 +391,16 @@
           "location": {
             "kind_key": "business_association",
             "location": {
-              "place": 142,
+              "place": 131,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 100,
+            "neighborhood": 90,
             "neighborhood_args": {
-              "centre_town": "Halobridge"
+              "centre_town": "Belenwick"
             },
             "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Halobridge"
+            "neighborhood_name": "Belenwick"
           },
           "now": [],
           "rank": 11,
@@ -403,7 +409,7 @@
         }
       ],
       "top_concern_key": null,
-      "ward_number": 1
+      "ward_number": 5
     },
     {
       "concern_knowledge": {
@@ -413,11 +419,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 101,
+      "id": 91,
       "in_ward": false,
       "is_home": false,
       "kind": "waterfront",
-      "name": "Orchardfield",
+      "name": "East Hill",
       "spots": [
         {
           "actions": [
@@ -430,12 +436,12 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 101,
+              "neighborhood": 91,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 101,
-            "neighborhood_name": "Orchardfield"
+            "neighborhood": 91,
+            "neighborhood_name": "East Hill"
           },
           "now": [
             {
@@ -446,8 +452,8 @@
               "days_left": 0,
               "decision": 0,
               "due": {
-                "day": 14,
-                "day_number": 737344,
+                "day": 25,
+                "day_number": 737355,
                 "month": 2,
                 "year": 2020
               },
@@ -457,19 +463,19 @@
                 "args": {
                   "chamber_key": "talk-body-council",
                   "crisis_key": "crisis-disaster_recovery",
-                  "hood": "Orchardfield",
+                  "hood": "East Hill",
                   "nation_chamber_key": "talk-body-house",
                   "nation_office_key": "talk-office-president",
                   "office_key": "talk-office-mayor",
-                  "official": "Nadia Gallowaywood",
+                  "official": "Jory Ormeley",
                   "official_role_key": "role-mayor",
-                  "organiser": "Sana Vargawell",
+                  "organiser": "Hedda Brackenson",
                   "organiser_role_key": "occupation-shopkeeper",
-                  "player": "Selma Rookley",
-                  "region": "Loreshire",
+                  "player": "Cosmo Moreau",
+                  "region": "Ferreland",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
-                  "town": "Halobridge"
+                  "town": "Belenwick"
                 },
                 "key": "dilemma-flood-money"
               }
@@ -481,7 +487,7 @@
         }
       ],
       "top_concern_key": null,
-      "ward_number": 4
+      "ward_number": 2
     },
     {
       "concern_knowledge": {
@@ -491,11 +497,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 102,
+      "id": 92,
       "in_ward": false,
       "is_home": false,
       "kind": "industrial",
-      "name": "Abbey Green",
+      "name": "Castle Green",
       "spots": [
         {
           "actions": [
@@ -508,12 +514,12 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 102,
+              "neighborhood": 92,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 102,
-            "neighborhood_name": "Abbey Green"
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
           },
           "now": [],
           "rank": 12,
@@ -531,12 +537,12 @@
           "location": {
             "kind_key": "union_hall",
             "location": {
-              "place": 143,
+              "place": 132,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 102,
-            "neighborhood_name": "Abbey Green"
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
           },
           "now": [],
           "rank": 13,
@@ -552,17 +558,17 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 144,
+              "place": 133,
               "type": "place"
             },
             "name": "",
             "name_args": {
-              "stem": "Yates",
+              "stem": "Belenwick",
               "works_key": "works-steelworks"
             },
-            "name_key": "place-plant-family",
-            "neighborhood": 102,
-            "neighborhood_name": "Abbey Green"
+            "name_key": "place-plant-place",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
           },
           "now": [],
           "rank": 14,
@@ -572,10 +578,79 @@
             "verb-listen_at_gate",
             "verb-photo_op_gate"
           ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 546,
+              "type": "place"
+            },
+            "name": "",
+            "name_args": {
+              "stem": "Pioneer",
+              "works_key": "works-creamery"
+            },
+            "name_key": "place-plant-word",
+            "neighborhood": 92,
+            "neighborhood_name": "Castle Green"
+          },
+          "now": [],
+          "rank": 15,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
         }
       ],
       "top_concern_key": null,
-      "ward_number": 5
+      "ward_number": 6
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 93,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Westwood",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 93,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 93,
+            "neighborhood_name": "Westwood"
+          },
+          "now": [],
+          "rank": 16,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 3
     },
     {
       "concern_knowledge": {
@@ -584,12 +659,12 @@
         "level": "known",
         "stale": false
       },
-      "doors": 50,
-      "id": 103,
+      "doors": 60,
+      "id": 94,
       "in_ward": true,
       "is_home": true,
-      "kind": "rural",
-      "name": "Wharfvale",
+      "kind": "suburb",
+      "name": "Queens Cross",
       "spots": [
         {
           "actions": [
@@ -603,83 +678,14 @@
               "type": "home"
             },
             "name": "",
-            "neighborhood": 103,
-            "neighborhood_name": "Wharfvale"
-          },
-          "now": [],
-          "rank": 15,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "canvass",
-            "speech",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 103,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 103,
-            "neighborhood_name": "Wharfvale"
-          },
-          "now": [],
-          "rank": 16,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "mine",
-            "location": {
-              "place": 145,
-              "type": "place"
-            },
-            "name": "",
-            "name_args": {
-              "stem": "Halobridge",
-              "works_key": "works-brickworks"
-            },
-            "name_key": "place-plant-place",
-            "neighborhood": 103,
-            "neighborhood_name": "Wharfvale"
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
           },
           "now": [],
           "rank": 17,
           "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": "concern-environment",
-      "ward_number": 6
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "heard",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 104,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Bridgegate",
-      "spots": [
+          "verbs": []
+        },
         {
           "actions": [
             "canvass",
@@ -690,12 +696,12 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 104,
+              "neighborhood": 94,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 104,
-            "neighborhood_name": "Bridgegate"
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
           },
           "now": [],
           "rank": 18,
@@ -709,12 +715,12 @@
           "location": {
             "kind_key": "school",
             "location": {
-              "place": 137,
+              "place": 126,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 104,
-            "neighborhood_name": "Bridgegate"
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
           },
           "now": [],
           "rank": 19,
@@ -733,12 +739,12 @@
           "location": {
             "kind_key": "community_centre",
             "location": {
-              "place": 139,
+              "place": 128,
               "type": "place"
             },
             "name": "",
-            "neighborhood": 104,
-            "neighborhood_name": "Bridgegate"
+            "neighborhood": 94,
+            "neighborhood_name": "Queens Cross"
           },
           "now": [
             {
@@ -746,11 +752,11 @@
               "args": {},
               "ask": null,
               "bill": null,
-              "days_left": 18,
+              "days_left": 8,
               "decision": null,
               "due": {
-                "day": 4,
-                "day_number": 737362,
+                "day": 5,
+                "day_number": 737363,
                 "month": 3,
                 "year": 2020
               },
@@ -758,32 +764,32 @@
               "kind": "arc",
               "title": {
                 "args": {
-                  "above": "Loreshire",
-                  "away": "376",
+                  "above": "Ferreland",
+                  "away": "327",
                   "chamber_key": "talk-body-council",
-                  "clock_day": "4",
+                  "clock_day": "5",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
-                  "hall": "Bridgegate",
-                  "homes": "277",
-                  "hood": "Orchardfield",
+                  "hall": "Queens Cross",
+                  "homes": "262",
+                  "hood": "East Hill",
                   "month_key": "month-2",
                   "nation_chamber_key": "talk-body-house",
                   "nation_office_key": "talk-office-president",
                   "office_key": "talk-office-mayor",
-                  "official": "Nadia Gallowaywood",
+                  "official": "Jory Ormeley",
                   "official_cast": "yes",
                   "official_role_key": "role-mayor",
-                  "organiser": "Sana Vargawell",
+                  "organiser": "Hedda Brackenson",
                   "organiser_role_key": "occupation-shopkeeper",
-                  "place": "Halobridge",
-                  "player": "Selma Rookley",
-                  "region": "Loreshire",
+                  "place": "Belenwick",
+                  "player": "Cosmo Moreau",
+                  "region": "Ferreland",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
                   "repaired": "0",
-                  "town": "Halobridge",
+                  "town": "Belenwick",
                   "weeks": "1",
                   "year": "2020"
                 },
@@ -810,8 +816,8 @@
           ]
         }
       ],
-      "top_concern_key": "concern-housing",
-      "ward_number": 2
+      "top_concern_key": "concern-young-leaving",
+      "ward_number": 4
     },
     {
       "concern_knowledge": {
@@ -821,11 +827,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 105,
+      "id": 95,
       "in_ward": false,
       "is_home": false,
       "kind": "suburb",
-      "name": "Churchfield",
+      "name": "Orchardrow",
       "spots": [
         {
           "actions": [
@@ -838,12 +844,12 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 105,
+              "neighborhood": 95,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 105,
-            "neighborhood_name": "Churchfield"
+            "neighborhood": 95,
+            "neighborhood_name": "Orchardrow"
           },
           "now": [],
           "rank": 20,
@@ -852,7 +858,48 @@
         }
       ],
       "top_concern_key": null,
-      "ward_number": 3
+      "ward_number": 1
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 96,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Greentown",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 96,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 96,
+            "neighborhood_name": "Greentown"
+          },
+          "now": [],
+          "rank": 21,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 7
     }
   ]
 }

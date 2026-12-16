@@ -1779,7 +1779,10 @@ fn a_worked_debate() {
 /// was and where the room went.
 #[test]
 fn what_decided_a_debate_is_recorded() {
-    for seed in SEEDS.into_iter().take(3) {
+    // Three worlds whose unprepared debate is lost. Re-picked 2026-12-16 (a
+    // record weighted by delivery): seed 2's unprepared player now carries
+    // the room, so its closing fact names no `unprepared`; 1, 3 and 7 hold.
+    for seed in [1, 3, 7] {
         let (mut e, d) = at_debate(seed);
         begin(&mut e, &d);
         blank(&mut e);

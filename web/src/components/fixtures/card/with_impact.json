@@ -72,7 +72,7 @@
           "town": "Belenmouth"
         }
       },
-      "law": 596,
+      "law": 595,
       "arc": null,
       "hood": 102,
       "count": 9,
@@ -161,5 +161,5 @@
     "over_pm": 0
   },
   "code": null,
-  "build": "0.1.0 · 35ae9280"
+  "build": "0.1.0 · 14fbcb38"
 }

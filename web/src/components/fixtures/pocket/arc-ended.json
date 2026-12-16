@@ -38,7 +38,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1404,
+        "id": 1394,
         "level": "heard",
         "name": "Sana Vargawell",
         "role_key": "occupation-shopkeeper",
@@ -71,7 +71,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1031,
+        "id": 1030,
         "level": "known",
         "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
@@ -100,7 +100,7 @@
     "text": {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "140",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
@@ -135,7 +135,7 @@
   "headline": {
     "args": {
       "above": "Loreshire",
-      "away": "234",
+      "away": "233",
       "chamber_key": "talk-body-council",
       "clock_day": "4",
       "clock_month_key": "month-3",
@@ -171,14 +171,14 @@
       "month": 4,
       "year": 2020
     },
-    "id": 3589,
+    "id": 3578,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
         "above": "Loreshire",
-        "away": "141",
+        "away": "140",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
@@ -213,13 +213,13 @@
         "month": 6,
         "year": 2020
       },
-      "id": 3627,
+      "id": 3617,
       "text_key": "arc-flood-hollowed"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "234",
+        "away": "233",
         "chamber_key": "talk-body-council",
         "clock_day": "3",
         "clock_month_key": "month-5",
@@ -253,13 +253,13 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3590,
+      "id": 3579,
       "text_key": "arc-flood-meeting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "234",
+        "away": "233",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -295,13 +295,13 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3589,
+      "id": 3578,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "234",
+        "away": "233",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -336,13 +336,13 @@
         "month": 4,
         "year": 2020
       },
-      "id": 3586,
+      "id": 3575,
       "text_key": "skip-item-arc-flood-petition"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "297",
+        "away": "296",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -376,13 +376,13 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3560,
+      "id": 3554,
       "text_key": "arc-flood-counting"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -417,13 +417,13 @@
         "month": 3,
         "year": 2020
       },
-      "id": 3555,
+      "id": 3547,
       "text_key": "event-arc-ask"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -458,13 +458,13 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3536,
+      "id": 3529,
       "text_key": "event-arc-decision"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -500,13 +500,13 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3528,
+      "id": 3521,
       "text_key": "event-arc-press"
     },
     {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -540,7 +540,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3527,
+      "id": 3520,
       "text_key": "arc-flood-struck"
     }
   ],

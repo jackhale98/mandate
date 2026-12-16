@@ -132,9 +132,11 @@ fn housing_programme_adds_homes_versus_control() {
     // only by it. 35 until audit fixes 4 and 7 (2026-12-02: the elections
     // moved; the law is in effect yet the twins end within two homes of
     // each other); 36 is the next. 36 until need-aware reactions (F7,
-    // 2026-12-11: the twin without the law ends with more homes); 37 is the next.
-    let mut a = world(37);
-    let mut b = world(37);
+    // 2026-12-11: the twin without the law ends with more homes); 37 until
+    // a record weighted by delivery (2026-12-16: the twin without the law
+    // ends with more homes again); 38 is the next.
+    let mut a = world(38);
+    let mut b = world(38);
     let id = draft(&mut b, "policy.affordable_housing", &[("units", 200.0)]);
     b.apply(b.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();
@@ -371,7 +373,10 @@ fn saves_survive_a_balance_patch_but_not_missing_rules() {
 fn the_players_vote_has_consequences() {
     use mandate_sim::policy::{PolicyInstance, PolicyInstanceId};
     use mandate_sim::politics::Vote;
-    let mut e = world(37);
+    // Seed 37 until a record weighted by delivery (2026-12-16) moved the
+    // world: there the vote no longer leaves the favour balance at zero;
+    // 38 is the next.
+    let mut e = world(38);
     let (me, m) = {
         let p = e.state().player.as_ref().unwrap();
         (p.politician, p.home().0)

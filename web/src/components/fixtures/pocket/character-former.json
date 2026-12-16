@@ -32,12 +32,12 @@
   "favours_with_others": [
     {
       "counterpart": {
-        "id": 102,
+        "id": 1425,
         "ambient_slot": null,
-        "name": "Celia Kell",
-        "role_key": "role-councillor",
+        "name": "Agnes Novak",
+        "role_key": "occupation-business_leader",
         "tier": "principal",
-        "level": "known",
+        "level": "heard",
         "rumoured": false,
         "can_talk": false,
         "has_news": false

@@ -5,6 +5,8 @@ import { seedFor } from "./seeds";
 
 // This spec opens places' panels (the Places tab): quick mode (otherwise a place with a room is walked into, M6 note 6).
 test.beforeEach(async ({ page }) => quickMode(page));
+// An iPhone-size page at device scale 2 on either project; screenshots on the phone project.
+test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 
 // Owner decisions of 2026-12-16. Decision 4: when the player's own party
 // holds the top job, the filing form offers a challenge through the office's
@@ -20,7 +22,6 @@ const shot = (name: string, out: (n: string) => string) => (process.env.PRIMARY_
 
 test("challenge the party's own mayor in a primary", async ({ page }, info) => {
   test.setTimeout(300_000);
-  if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
   await startRun(page, seedFor("primary_for_the_executive_within_30_turns"), false);
 
   await showPlaces(page);
@@ -32,7 +33,7 @@ test("challenge the party's own mayor in a primary", async ({ page }, info) => {
   await expect(primary).toContainText("Decided by an open primary of your party's voters the day the campaign opens.");
   await expect(primary.getByTestId("primary-odds")).toHaveText(/^Your chance against .+ today: \d+%$/);
   await expect(primary).toContainText(/Losing costs you \d+ Standing with your party\./);
-  await expect(cal.getByTestId("nomination-notes").filter({ has: primary })).toContainText("you face them for your party's nomination");
+  await expect(cal.getByTestId("nomination-notes").filter({ has: page.getByTestId("primary") })).toContainText("you face them for your party's nomination");
   await cal.getByText("Challenge for Mayor").click();
   await expect(cal.getByRole("radio", { name: "Challenge for Mayor" })).toBeChecked();
   if (info.project.name === "phone") {
@@ -51,17 +52,21 @@ test("challenge the party's own mayor in a primary", async ({ page }, info) => {
   await showPlaces(page);
   await page.getByTestId("spot-town_hall").first().click();
   await expect(cal).toBeVisible({ timeout: 30_000 });
+  // Decided: the odds are no longer shown.
+  await expect(cal.getByTestId("primary")).toHaveCount(0);
   if (won) {
     await expect(cal.getByTestId("nomination-refused")).toHaveCount(0);
   } else {
     await expect(cal.getByTestId("nomination-refused")).toContainText(/beat you for your party's nomination for Mayor\. You are running for your seat in Ward \d+\./);
   }
-  if (info.project.name === "phone") await page.screenshot({ path: shot(won ? "primary-won.png" : "primary-lost.png", (n) => info.outputPath(n)) });
+  if (info.project.name === "phone") {
+    await (won ? cal : cal.getByTestId("nomination-refused")).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: shot(won ? "primary-won.png" : "primary-lost.png", (n) => info.outputPath(n)) });
+  }
 });
 
 test("Today lists the player's laws on their record of work", async ({ page }, info) => {
   test.setTimeout(300_000);
-  if (info.project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
   await startRun(page, seedFor("own_law_on_the_record_within_16_turns"), false);
   const laws = page.getByTestId("record-laws");
   for (let i = 0; i < 16; i++) {

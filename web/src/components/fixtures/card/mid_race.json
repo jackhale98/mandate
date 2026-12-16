@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -324
+          "margin_pm": -425
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -96
+          "margin_pm": -83
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 43
+          "margin_pm": 38
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": -282
+            "margin_pm": -356
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": -155
+            "margin_pm": -194
           },
           {
             "factor": "party",
             "key": "factor-party",
-            "margin_pm": -95
+            "margin_pm": -78
           }
         ]
       },
@@ -140,13 +140,13 @@
         "key": "arc-layoffs",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "club": "Calenstead",
+          "clock_day": "20",
+          "clock_month_key": "month-8",
+          "club": "Hillwood",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Calenstead",
+          "hood": "South Quarter",
           "member": "Fen Sallow",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
@@ -164,7 +164,7 @@
           "steward": "Elsa Graywell",
           "steward_role_key": "occupation-shop_steward",
           "town": "Calenstead",
-          "weeks": "37",
+          "weeks": "47",
           "year": "2019"
         }
       },
@@ -172,13 +172,13 @@
         "key": "legacy-arc-layoffs-answered",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "19",
-          "clock_month_key": "month-3",
-          "club": "Calenstead",
+          "clock_day": "20",
+          "clock_month_key": "month-8",
+          "club": "Hillwood",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
-          "hood": "Calenstead",
+          "hood": "South Quarter",
           "member": "Fen Sallow",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
@@ -196,15 +196,15 @@
           "steward": "Elsa Graywell",
           "steward_role_key": "occupation-shop_steward",
           "town": "Calenstead",
-          "weeks": "37",
+          "weeks": "47",
           "year": "2019"
         }
       },
       "on": {
-        "day_number": 737377,
+        "day_number": 737450,
         "year": 2020,
-        "month": 3,
-        "day": 19
+        "month": 5,
+        "day": 31
       },
       "under_way": false,
       "crisis": {
@@ -222,10 +222,10 @@
           "clock_day": "17",
           "clock_month_key": "month-7",
           "crisis_key": "crisis-plant_closure",
-          "day": "3",
-          "gap": "10",
+          "day": "10",
+          "gap": "11",
           "hall": "Calenstead",
-          "hood": "Calenstead",
+          "hood": "South Quarter",
           "member": "Fen Sallow",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -241,7 +241,7 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Calenstead",
-          "weeks": "10",
+          "weeks": "9",
           "year": "2020"
         }
       },
@@ -254,10 +254,10 @@
           "clock_day": "17",
           "clock_month_key": "month-7",
           "crisis_key": "crisis-plant_closure",
-          "day": "3",
-          "gap": "10",
+          "day": "10",
+          "gap": "11",
           "hall": "Calenstead",
-          "hood": "Calenstead",
+          "hood": "South Quarter",
           "member": "Fen Sallow",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -273,7 +273,7 @@
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Calenstead",
-          "weeks": "10",
+          "weeks": "9",
           "year": "2020"
         }
       },
@@ -409,7 +409,7 @@
           "rival": "Leif Haddadley",
           "rival_role_key": "role-candidate",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -447,7 +447,7 @@
           "rival": "Leif Haddadley",
           "rival_role_key": "role-candidate",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -540,6 +540,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39V.S0.-.B2GE.BR43.-.6GZ78.T8Z",
-  "build": "0.1.0 · 35ae9280"
+  "code": "M1.39V.S0.-.B2GE.BR43.-.8FGM5.SFB",
+  "build": "0.1.0 · 14fbcb38"
 }

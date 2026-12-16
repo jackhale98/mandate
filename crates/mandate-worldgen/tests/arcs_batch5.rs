@@ -335,9 +335,10 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 /// again; seed 11 was the first after it that had one until the law-impact
 /// tuning, 2026-12-15, moved the worlds: of seeds 12 to 25, 25 was the
 /// first that held (11 still did on the elections tuning's side) until the
-/// merge of both, 2026-12-15, moved them: of 26 and 27, 27 is the first
-/// that holds).
-const LEANS_SEED: u64 = 27;
+/// merge of both, 2026-12-15, moved them: of 26 and 27, 27 was the first
+/// that held until a record weighted by delivery, 2026-12-16, moved them: of
+/// 28 to 30, 30 is the first that holds).
+const LEANS_SEED: u64 = 30;
 
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {

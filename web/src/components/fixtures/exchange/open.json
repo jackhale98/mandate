@@ -37,7 +37,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -77,7 +77,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -117,7 +117,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -155,7 +155,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ewan Novakley",
     "town": "Calenstead",
-    "ward": "Calenstead",
+    "ward": "South Quarter",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -247,7 +247,7 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -271,7 +271,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -295,7 +295,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": 4,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -327,10 +327,21 @@
       "has_news": false
     },
     {
-      "id": 1753,
+      "id": 1765,
       "ambient_slot": null,
-      "name": "Agnes Moreauwood",
+      "name": "Una Leachby",
       "role_key": "occupation-resident",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1766,
+      "ambient_slot": null,
+      "name": "Dagny Ferrante",
+      "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -338,10 +349,10 @@
       "has_news": false
     },
     {
-      "id": 1754,
+      "id": 1767,
       "ambient_slot": null,
-      "name": "Aldo Vaneby",
-      "role_key": "occupation-retiree",
+      "name": "Rune Teague",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,

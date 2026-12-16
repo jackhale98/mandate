@@ -37,7 +37,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -77,7 +77,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -117,7 +117,7 @@
       "rival_role_key": "role-candidate",
       "second": "Ewan Novakley",
       "town": "Calenstead",
-      "ward": "Calenstead",
+      "ward": "South Quarter",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -155,7 +155,7 @@
     "rival_role_key": "role-candidate",
     "second": "Ewan Novakley",
     "town": "Calenstead",
-    "ward": "Calenstead",
+    "ward": "South Quarter",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -247,7 +247,7 @@
       "size": 2,
       "lean": {
         "step": -1,
-        "points": -7,
+        "points": -5,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -271,7 +271,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -7,
+        "points": -5,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -295,7 +295,7 @@
       "size": 3,
       "lean": {
         "step": -1,
-        "points": -7,
+        "points": -5,
         "key": "exchange-lean-against-1"
       },
       "lean_key": "exchange-lean-against-1",
@@ -327,10 +327,21 @@
       "has_news": false
     },
     {
-      "id": 1753,
+      "id": 1765,
       "ambient_slot": null,
-      "name": "Agnes Moreauwood",
+      "name": "Una Leachby",
       "role_key": "occupation-resident",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1766,
+      "ambient_slot": null,
+      "name": "Dagny Ferrante",
+      "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -338,10 +349,10 @@
       "has_news": false
     },
     {
-      "id": 1754,
+      "id": 1767,
       "ambient_slot": null,
-      "name": "Aldo Vaneby",
-      "role_key": "occupation-retiree",
+      "name": "Rune Teague",
+      "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
@@ -400,7 +411,7 @@
         "second": "Ewan Novakley",
         "size": "30",
         "town": "Calenstead",
-        "ward": "Calenstead",
+        "ward": "South Quarter",
         "ward_cast": "yes",
         "weeks": "2",
         "worry_key": "talk-concern-cost-of-living",
@@ -438,7 +449,7 @@
   },
   "options": [
     {
-      "id": "record:law.672",
+      "id": "record:law.667",
       "kind": "record",
       "label": {
         "key": "exchange-label-record",
@@ -478,7 +489,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ewan Novakley",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "talk-concern-cost-of-living",
@@ -587,7 +598,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ewan Novakley",
             "town": "Calenstead",
-            "ward": "Calenstead",
+            "ward": "South Quarter",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -637,7 +648,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ewan Novakley",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "talk-concern-cost-of-living",
@@ -742,7 +753,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ewan Novakley",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -848,7 +859,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ewan Novakley",
             "town": "Calenstead",
-            "ward": "Calenstead",
+            "ward": "South Quarter",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -896,7 +907,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ewan Novakley",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "worry_key": "",
@@ -1002,7 +1013,7 @@
             "rival_role_key": "role-candidate",
             "second": "Ewan Novakley",
             "town": "Calenstead",
-            "ward": "Calenstead",
+            "ward": "South Quarter",
             "ward_cast": "yes",
             "weeks": "2",
             "year": "2020"
@@ -1049,7 +1060,7 @@
           "rival_role_key": "role-candidate",
           "second": "Ewan Novakley",
           "town": "Calenstead",
-          "ward": "Calenstead",
+          "ward": "South Quarter",
           "ward_cast": "yes",
           "weeks": "2",
           "year": "2020"
@@ -1155,7 +1166,7 @@
         "rival_role_key": "role-candidate",
         "second": "Ewan Novakley",
         "town": "Calenstead",
-        "ward": "Calenstead",
+        "ward": "South Quarter",
         "ward_cast": "yes",
         "weeks": "2",
         "year": "2020"
@@ -1189,7 +1200,7 @@
           "points": -9
         }
       ],
-      "event": 3946
+      "event": 3966
     }
   ],
   "result": null,

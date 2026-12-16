@@ -276,7 +276,23 @@ fn a_delivered_law_answers_with_its_effect() {
         let me = st.player.as_ref().unwrap().politician;
         let home = st.player.as_ref().unwrap().home();
         let date = st.calendar.date;
-        let Some(mut law) = st.policy.in_municipality(home.0).next().cloned() else {
+        // A town law none of the player's own laws shares a name with: a
+        // prompt names a law by its name, so the copy below must be the only
+        // law of the player's by that name (2026-12-16: on seed 7, once
+        // records weigh delivery, the room attacks the player's own law of
+        // that name from before play, which has not delivered).
+        let mine = |t: &mandate_content::ContentKey| {
+            st.policy
+                .instances
+                .iter()
+                .any(|i| i.sponsor == Some(me) && &i.template == t)
+        };
+        let Some(mut law) = st
+            .policy
+            .in_municipality(home.0)
+            .find(|i| !mine(&i.template))
+            .cloned()
+        else {
             continue;
         };
         law.id = mandate_sim::policy::PolicyInstanceId(st.policy.instances.len() as u32);

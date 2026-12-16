@@ -300,17 +300,18 @@ fn probe_pick(e: &Engine, content: &ContentBundle, pick: Pick) -> Option<String>
 
 pub(super) fn legislate(e: &mut Engine, content: &ContentBundle) {
     let pick = PICK.with(|p| p.get());
-    if pick != Pick::Known && own_bill(e).is_none() {
-        if let Some(template) = probe_pick(e, content, pick) {
-            let cmd = e.route(PlayerCommand::DraftPolicy {
-                template,
-                params: BTreeMap::new(),
-            });
-            let r = apply(e, cmd);
-            if let Some(id) = r.ok().and_then(|r| r.result).and_then(|x| x.created) {
-                let cmd = e.route(PlayerCommand::IntroducePolicy { policy: id });
-                let _ = apply(e, cmd);
-            }
+    if pick != Pick::Known
+        && own_bill(e).is_none()
+        && let Some(template) = probe_pick(e, content, pick)
+    {
+        let cmd = e.route(PlayerCommand::DraftPolicy {
+            template,
+            params: BTreeMap::new(),
+        });
+        let r = apply(e, cmd);
+        if let Some(id) = r.ok().and_then(|r| r.result).and_then(|x| x.created) {
+            let cmd = e.route(PlayerCommand::IntroducePolicy { policy: id });
+            let _ = apply(e, cmd);
         }
     }
     if own_bill(e).is_none() {

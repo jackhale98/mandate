@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.15827463357890934,
+        "risk": 0.1649861883838323,
         "shady": null
       }
     ],
@@ -31,7 +31,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1347,
+        "id": 1352,
         "ambient_slot": null,
         "name": "Odile Zellerfield",
         "role_key": "occupation-organiser",
@@ -42,7 +42,7 @@
         "has_news": false
       },
       {
-        "id": 1348,
+        "id": 1353,
         "ambient_slot": null,
         "name": "Halle Harrow",
         "role_key": "occupation-clergy",
@@ -948,7 +948,7 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1349,
+          "id": 1354,
           "ambient_slot": null,
           "name": "Tess Holliswell",
           "role_key": "occupation-editor",
@@ -983,7 +983,7 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1349,
+          "id": 1354,
           "ambient_slot": null,
           "name": "Tess Holliswell",
           "role_key": "occupation-editor",
@@ -1055,7 +1055,7 @@
     },
     "people": [
       {
-        "id": 1349,
+        "id": 1354,
         "ambient_slot": null,
         "name": "Tess Holliswell",
         "role_key": "occupation-editor",
@@ -1066,7 +1066,7 @@
         "has_news": false
       },
       {
-        "id": 1350,
+        "id": 1355,
         "ambient_slot": null,
         "name": "Felix Grayer",
         "role_key": "occupation-journalist",
@@ -1769,7 +1769,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1343,
+          "id": 1348,
           "ambient_slot": null,
           "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
@@ -1789,7 +1789,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1343,
+          "id": 1348,
           "ambient_slot": null,
           "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
@@ -1833,7 +1833,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1343,
+        "id": 1348,
         "ambient_slot": null,
         "name": "Nico Leachson",
         "role_key": "occupation-party_chair",
@@ -1844,7 +1844,7 @@
         "has_news": false
       },
       {
-        "id": 1351,
+        "id": 1356,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1855,7 +1855,7 @@
         "has_news": false
       },
       {
-        "id": 1353,
+        "id": 1358,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1866,7 +1866,7 @@
         "has_news": false
       },
       {
-        "id": 1589,
+        "id": 1594,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1877,7 +1877,7 @@
         "has_news": false
       },
       {
-        "id": 1593,
+        "id": 1598,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1888,7 +1888,7 @@
         "has_news": false
       },
       {
-        "id": 1675,
+        "id": 1680,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-hotel_manager",
@@ -2595,7 +2595,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1352,
+        "id": 1357,
         "ambient_slot": null,
         "name": "Keir Quinter",
         "role_key": "occupation-union_steward",
@@ -2606,7 +2606,7 @@
         "has_news": false
       },
       {
-        "id": 1674,
+        "id": 1679,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -2617,7 +2617,7 @@
         "has_news": false
       },
       {
-        "id": 1813,
+        "id": 1818,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",

@@ -28,6 +28,21 @@ fn game(seed: u64, size: WorldSize) -> Engine {
     generate(&WorldConfig::new(seed, size), content()).unwrap()
 }
 
+/// The base content with no office's candidate selection: the party backs
+/// its holder and takes no challenge (play note 20, before the owner's
+/// decision 4 of 2026-12-16 gave the base constitution open primaries).
+fn game_without_primaries(seed: u64, size: WorldSize) -> Engine {
+    let mut c = (*content()).clone();
+    for k in c.constitutions.values_mut() {
+        for t in k.tiers.iter_mut() {
+            for o in t.offices.iter_mut() {
+                o.candidate_selection = None;
+            }
+        }
+    }
+    generate(&WorldConfig::new(seed, size), Arc::new(c)).unwrap()
+}
+
 fn executive(e: &Engine) -> (Post, PoliticianId) {
     let Some(Filing::Stand { post }) = executive_filing(e.state(), e.content()) else {
         panic!("no executive");
@@ -97,8 +112,24 @@ fn the_filing_view_names_the_holder_the_rule_and_the_gate() {
     );
     assert_eq!(n.gate_standing, Some(40.0));
     assert_eq!(n.standing, standing);
-    // A councillor whom the party renominates keeps their seat.
-    assert_eq!(n.warning_key.as_deref(), Some("ui-nomination-warn-seat"));
+    // The office holds open primaries (the base constitution, 2026-12-16):
+    // filing challenges the holder, and a councillor who loses keeps their
+    // seat to run for.
+    assert_eq!(
+        n.warning_key.as_deref(),
+        Some("ui-nomination-warn-primary-seat")
+    );
+    let pr = n.primary.as_ref().expect("a challenge is offered");
+    assert_eq!(pr.method_key, "primary-method-open_primary");
+    assert!((0.0..=1.0).contains(&pr.odds));
+    assert!(pr.loss_standing > 0.0);
+    // Without a candidate selection the party backs its holder: a
+    // councillor whom the party renominates keeps their seat.
+    let mut plain = game_without_primaries(1, WorldSize::Small);
+    set_holder(&mut plain, true, 45, 0);
+    let pn = office_nomination(&plain);
+    assert_eq!(pn.primary, None);
+    assert_eq!(pn.warning_key.as_deref(), Some("ui-nomination-warn-seat"));
     // The seat held: no holder but the player, no gate, no warning.
     let seat = campaign_view(&e)
         .unwrap()
@@ -114,18 +145,23 @@ fn the_filing_view_names_the_holder_the_rule_and_the_gate() {
     let n = office_nomination(&e);
     assert_eq!(n.holder_outlook_key.as_deref(), Some("ui-holder-retiring"));
     assert_eq!(n.warning_key, None);
-    // Another party's holder: the party backs the player, no warning.
+    // Another party's holder: the party backs the player, no warning and no
+    // primary.
     set_holder(&mut e, false, 45, 0);
     let n = office_nomination(&e);
     assert!(!n.holder_same_party);
     assert_eq!(n.warning_key, None);
+    assert_eq!(n.primary, None);
 }
 
 #[test]
 fn a_refused_nomination_is_in_the_campaign_view_the_alerts_and_the_log() {
     let mut told = 0;
+    // Without primaries (2026-12-16: the base constitution's offices hold
+    // them, and a challenger who loses one is refused with
+    // `nomination-why-primary`, `crates/mandate-worldgen/tests/primary.rs`).
     for seed in 1..=10u64 {
-        let mut e = game(seed, WorldSize::Small);
+        let mut e = game_without_primaries(seed, WorldSize::Small);
         if !e.state().politics.elections.races.is_empty() {
             continue;
         }
