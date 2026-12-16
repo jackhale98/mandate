@@ -212,7 +212,7 @@
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
   },
   "works_opened_at_home_early": {
-    "seed": 553,
+    "seed": 668,
     "needs": "a small idle world where, within 40 turns, a works opens on a new plot in the player's town (`PlantOpened`, not reopened), the town's places view lists its place, and the town's paper prints its opening within 3 turns more"
   },
   "works_site_at_home_early": {
