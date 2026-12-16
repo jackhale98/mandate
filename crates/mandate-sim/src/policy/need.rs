@@ -3,9 +3,9 @@
 //! answers are where the group lives, and a policy aimed at a need its
 //! neighbourhood does not have reads as waste to those who mind the tax.
 //!
-//! A cohort's reaction = alignment × (`need.base` + `need.weight` × need)
-//! + support × need − waste, clamped to −1..1, where need (0..1) is its neighbourhood's
-//! level of the concerns the policy `addresses` (weighted; for hazard
+//! A cohort's reaction = alignment × (`need.base` + `need.weight` × need) +
+//! support × need − waste, clamped to −1..1, where need (0..1) is its
+//! neighbourhood's level of the concerns the policy `addresses` (weighted; for hazard
 //! protection, at least the neighbourhood's risk of the hazard: its
 //! exposure × `need.hazard`). Waste = `waste.weight` × aversion to tax ×
 //! yearly cost per resident ÷ `waste.per_head` ÷ (1 + need), fading to
