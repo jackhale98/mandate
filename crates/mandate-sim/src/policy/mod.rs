@@ -258,13 +258,13 @@ pub struct PolicyInstance {
     /// reaches the claim's horizon. `None` until tabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub claims: Option<Vec<claims::Claim>>,
-    /// The need it answered as it passed (0..1; owner, 2026-12-16): the
-    /// level of the worries it addresses where it applies, weighted by
-    /// residents ([`need::Need::answered`]); what its delivery is weighed
-    /// by in its sponsor's record. `None` for a law that names no worry, a
-    /// bill not yet passed, or a law passed before save v67 (read as now).
+    /// How well it fit what its town needed as it passed (0..1; owner,
+    /// 2026-12-16): where the need it answers stood among the worries where
+    /// it applies ([`need::Need::fit`]); what its delivery is weighed by in
+    /// its sponsor's record. `None` for a law that names no worry, a bill
+    /// not yet passed, or a law passed before save v67 (read as now).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub need: Option<f32>,
+    pub fit: Option<f32>,
 }
 
 impl PolicyInstance {
@@ -909,7 +909,7 @@ pub fn probe(t: &PolicyTemplate, m: u32, params: &BTreeMap<String, f64>) -> Poli
         family: None,
         estimate: None,
         claims: None,
-        need: None,
+        fit: None,
     }
 }
 
@@ -1712,11 +1712,11 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         } else {
             None
         };
-        // And the need it answers as it passes (owner, 2026-12-16): what its
-        // delivery is weighed by in its sponsor's record.
-        let answered = if enacting {
+        // And how well it fits what the town needs as it passes (owner,
+        // 2026-12-16): what its delivery is weighed by in its sponsor's record.
+        let fit = if enacting {
             need_of(r, pop, &t, Some(&inst), at)
-                .answered(&law_hoods(r.world, &inst))
+                .fit(&law_hoods(r.world, &inst))
                 .map(|n| n as f32)
         } else {
             None
@@ -1755,7 +1755,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.next_stage_on = None;
             p.enacted_on = Some(r.date);
             p.estimate = frozen;
-            p.need = answered;
+            p.fit = fit;
             p.awareness =
                 (p.awareness + r.content.legislature.enactment_awareness as f32).pmin(1.0);
             // The tally it passed by: a signature is no tally (it records

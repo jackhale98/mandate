@@ -227,10 +227,10 @@ pub struct Probe {
     /// The player's share less the best other candidate's.
     pub margin: f64,
     /// What the player's laws in effect add to their record a month on
-    /// election day (0..1 scale; `policy::delivery`), and the mean need
-    /// they answer (0..1; 2026-12-16).
+    /// election day (0..1 scale; `policy::delivery`), and how well they
+    /// fit the town's needs, on the mean (0..1; 2026-12-16).
     pub delivery: f64,
-    pub law_need: f64,
+    pub law_fit: f64,
 }
 
 /// The player's own race, if a campaign is open: (record, incumbent, the
@@ -352,7 +352,7 @@ pub fn play_full_with(
         let laws = mandate_sim::policy::delivery::Books::of(e.state(), content).sponsor(me);
         probe.delivery = laws.iter().map(|d| d.gain).sum();
         if !laws.is_empty() {
-            probe.law_need = laws.iter().map(|d| d.need).sum::<f64>() / laws.len() as f64;
+            probe.law_fit = laws.iter().map(|d| d.fit).sum::<f64>() / laws.len() as f64;
         }
     }
     let families = drafted_families(&e, me);

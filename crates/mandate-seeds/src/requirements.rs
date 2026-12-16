@@ -111,6 +111,16 @@ pub const ALL: &[Requirement] = &[
         holds: player_race_for_the_executive_within_30_turns,
     },
     Requirement {
+        name: "primary_for_the_executive_within_30_turns",
+        needs: "a small world where the player's own party holds the executive office, the filing form offers a challenge to its holder by the office's candidate selection, and filing for it holds that primary within 30 turns",
+        holds: primary_for_the_executive_within_30_turns,
+    },
+    Requirement {
+        name: "own_law_on_the_record_within_16_turns",
+        needs: "a small idle world where, within 16 turns, a law of the player's own is in force and Today lists it on their record of work with what it adds a month",
+        holds: own_law_on_the_record_within_16_turns,
+    },
+    Requirement {
         name: "promises_reachable_by_skipping",
         needs: "a small world where the campaign promise picker opens within six rounds of skips",
         holds: promises_reachable_by_skipping,
@@ -1535,6 +1545,51 @@ fn player_race_for_the_executive_within_30_turns(seed: u64) -> bool {
             return true;
         }
         if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    false
+}
+
+fn own_law_on_the_record_within_16_turns(seed: u64) -> bool {
+    let mut e = small(seed);
+    for _ in 0..16 {
+        if pocket_view(&e).is_some_and(|p| p.record_laws.iter().any(|l| l.per_month > 0.0)) {
+            return true;
+        }
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    false
+}
+
+fn primary_for_the_executive_within_30_turns(seed: u64) -> bool {
+    let mut e = small(seed);
+    let Some(cv) = campaign_view(&e) else {
+        return false;
+    };
+    let Some(post) = cv
+        .nominations
+        .iter()
+        .find(|n| n.post.kind == PostKindDto::Office && n.open && n.primary.is_some())
+        .and_then(|n| campaign::fileable(&e, &n.post))
+    else {
+        return false;
+    };
+    let cmd = e.route(PlayerCommand::File {
+        filing: Filing::Stand { post },
+    });
+    if e.apply(cmd).is_err() {
+        return false;
+    }
+    for _ in 0..30 {
+        if e.state().events.iter().any(|ev| {
+            matches!(ev.kind, mandate_sim::events::EventKind::PrimaryHeld { .. })
+        }) {
+            return true;
+        }
+        if !e.state().politics.elections.races.is_empty() || !end_turn(&mut e) {
             return false;
         }
     }

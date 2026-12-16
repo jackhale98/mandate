@@ -1074,7 +1074,7 @@ fn act(
                 family: None,
                 estimate: None,
                 claims: None,
-                need: None,
+                fit: None,
             });
             deed(state, id, NpcDeedKind::File, None, |d| d.policy(pid.0));
         }

@@ -178,17 +178,18 @@ pub struct RecordGains {
 /// town pays at the ballot box"). Each month, each of the player's own laws
 /// in effect adds `per_month` × its delivery to their record, where
 /// delivery (0..1) = how far it runs (progress × funding × pilot × the
-/// option's effect, `policy::impact::scale`) × the need it answered where
-/// it applies (the worries it addresses, as its neighbourhoods felt them
-/// when it passed, weighted by residents; `policy::need`). A law that
-/// names no worry counts `blind_need`. Presence (bills introduced, votes,
+/// option's effect, `policy::impact::scale`) × how well it fit what the
+/// town needed when it passed (where the need it answers stood among the
+/// worries where it applies, from the least felt, 0, to the most pressing,
+/// 1; `policy::need::Need::fit`). A law that names no worry counts
+/// `blind_fit`. Presence (bills introduced, votes,
 /// meetings, the press: `record_gain` but the asks') lifts a record no
 /// higher than `presence_ceiling`; delivery and kept word fill the rest.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct DeliveryParams {
     pub per_month: f64,
-    pub blind_need: f64,
+    pub blind_fit: f64,
     pub presence_ceiling: f64,
 }
 

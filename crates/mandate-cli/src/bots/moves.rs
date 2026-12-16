@@ -234,8 +234,8 @@ pub(super) fn known_proposals(e: &Engine, content: &ContentBundle) -> Vec<(f64, 
 pub(super) enum Pick {
     /// By the ward support the player knows (every style).
     Known,
-    /// The standard bill answering the most need where it would apply (the
-    /// truth: a probe of what delivery is worth, not a way of playing).
+    /// The standard bill that best fits what the town needs (the truth: a
+    /// probe of what delivery is worth, not a way of playing).
     Need,
     /// A standard bill regardless of need: the first in an order keyed by
     /// the seed and the template.
@@ -270,7 +270,7 @@ fn probe_pick(e: &Engine, content: &ContentBundle, pick: Pick) -> Option<String>
         .filter(|p| !matches!(p.status, PolicyStatus::Ended))
         .map(|p| p.template.as_str())
         .collect();
-    let blind = content.career.delivery.blind_need;
+    let blind = content.career.delivery.blind_fit;
     content
         .policies
         .values()
@@ -283,7 +283,7 @@ fn probe_pick(e: &Engine, content: &ContentBundle, pick: Pick) -> Option<String>
         .map(|t| {
             let score = match pick {
                 Pick::Need => mandate_sim::policy::need_in(st, content, t, None, at)
-                    .answered(&hoods)
+                    .fit(&hoods)
                     .unwrap_or(blind),
                 _ => {
                     let h = t.id.bytes().fold(st.meta.seed ^ 0x9e37_79b9, |a, b| {

@@ -463,7 +463,7 @@ pub(crate) fn draft(
         family: None,
         estimate: None,
         claims: None,
-        need: None,
+        fit: None,
     });
     Ok(id.0)
 }

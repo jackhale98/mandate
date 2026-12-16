@@ -199,7 +199,7 @@ fn table(
         family: None,
         estimate: None,
         claims: None,
-        need: None,
+        fit: None,
     });
     debug_assert!(resolve(content, st, &st.instances[st.instances.len() - 1]).is_some());
 }

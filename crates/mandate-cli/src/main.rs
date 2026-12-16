@@ -924,7 +924,7 @@ fn run(cli: Cli) -> Result<(), String> {
                                     "record_open": p.probe.record_open,
                                     "laws": p.probe.laws,
                                     "delivery": p.probe.delivery,
-                                    "law_need": p.probe.law_need,
+                                    "law_fit": p.probe.law_fit,
                                 }),
                                 None => serde_json::Value::Null,
                             },

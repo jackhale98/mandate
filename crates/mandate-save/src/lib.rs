@@ -146,7 +146,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// approval (`Snapshot::approval_home`), a scene round's strength
 /// (`RoundPlayed::strength`) and what decided a scene
 /// (`ArcExchangeEnded::decided`, absent while empty).
-pub const SAVE_FORMAT_VERSION: u16 = 66;
+/// v67: owner decisions of 2026-12-16: a law's fit to its town's needs as
+/// it passed (`PolicyInstance::fit`, absent when none) and the event
+/// `primary_held`, which an older build cannot read.
+pub const SAVE_FORMAT_VERSION: u16 = 67;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -553,6 +556,9 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // has none.
         (64, secrets),
         (65, clarity),
+        // Owner decisions of 2026-12-16: a law's fit is new and optional (an
+        // older law's is read as now); no primary was held before.
+        (66, clarity),
     ];
     let mut value = value;
     let mut v = from;

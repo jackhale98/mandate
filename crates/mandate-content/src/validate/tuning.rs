@@ -585,7 +585,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
     }
     for (name, x) in [
         ("per_month", ca.delivery.per_month),
-        ("blind_need", ca.delivery.blind_need),
+        ("blind_fit", ca.delivery.blind_fit),
         ("presence_ceiling", ca.delivery.presence_ceiling),
     ] {
         r(&format!("career.delivery.{name}"), x, 0.0, 1.0);

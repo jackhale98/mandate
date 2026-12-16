@@ -21,12 +21,13 @@
     },
     // A record weighted by delivery (owner, 2026-12-16, decision 3): each month
     // each of the player's laws in effect adds per_month × how far it runs ×
-    // the need it answered where it applies (as its neighbourhoods felt it
-    // when it passed; blind_need for a law that names no worry). Presence (the
-    // gains above but the asks') lifts the record no higher than
+    // how well it fit what the town needed when it passed (where the need it
+    // answers stood among the worries where it applies, from the least felt,
+    // 0, to the most pressing, 1; blind_fit for a law that names no worry).
+    // Presence (the gains above but the asks') lifts the record no higher than
     // presence_ceiling; delivery and kept word fill the rest
-    // (balance/2026-12-16-delivery-weighted-record.md).
-    "delivery": { "per_month": 0.03, "blind_need": 0.25, "presence_ceiling": 0.6 },
+    // (balance/2026-12-16-a-delivery-weighted-record.md).
+    "delivery": { "per_month": 0.03, "blind_fit": 0.25, "presence_ceiling": 0.6 },
     "record_fade": 0.08,           // monthly
     "npc_diligence_rate": 0.08,    // NPC officeholders drift toward their diligence
     "diligence_integrity": 0.5,

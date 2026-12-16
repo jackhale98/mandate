@@ -249,7 +249,7 @@ fn an_edge_that_reads_a_law_names_its_enactment() {
             family: None,
             estimate: None,
             claims: None,
-            need: None,
+            fit: None,
         });
         enacted = Some(ev);
     });

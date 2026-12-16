@@ -150,8 +150,9 @@ pub struct RecordLawView {
     pub name_args: BTreeMap<String, String>,
     /// How far it runs (progress, funding, size), in per cent.
     pub running: u32,
-    /// The need it answers where it applies, in words:
-    /// `ui-record-need-high`, `-some`, `-low`, or `-none` (it names no worry).
+    /// How well it fit what the town needed when it passed, in words:
+    /// `ui-record-need-high` (among the most pressing worries), `-some`,
+    /// `-low`, or `-none` (it names no worry).
     pub need_key: String,
     /// Record of work it adds a month, on the 0–100 scale (one decimal).
     pub per_month: f64,
@@ -174,9 +175,9 @@ pub fn record_laws(engine: &Engine) -> Vec<RecordLawView> {
             let t = mandate_sim::policy::resolve(content, &st.policy, p)?;
             let need = if d.blind {
                 "none"
-            } else if d.need >= 0.5 {
+            } else if d.fit >= 0.6 {
                 "high"
-            } else if d.need >= 0.25 {
+            } else if d.fit >= 0.3 {
                 "some"
             } else {
                 "low"
