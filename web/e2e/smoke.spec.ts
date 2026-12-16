@@ -139,7 +139,7 @@ test("draft, introduce, lobby and resume mid-turn", async ({ page }) => {
   const hash = await stateHash(page);
   await page.reload();
   await page.getByRole("button", { name: "Continue" }).first().click();
-  await expect(page.getByTestId("hud-slots")).toHaveAttribute("aria-label", "1 slot left this turn");
+  await expect(page.getByTestId("hud-slots")).toHaveAttribute("aria-label", "1½ slots left this turn");
   await expect(page.getByTestId("where-place")).toHaveText("Council chamber");
   expect(await stateHash(page)).toBe(hash);
 });
