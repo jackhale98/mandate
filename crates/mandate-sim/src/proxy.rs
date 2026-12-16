@@ -15,6 +15,12 @@
 //!   leaves climaxes and anything about a story or a case to the player.
 //!   Skipping is a convenience, not the best way to play (`bots`' `directed`
 //!   probe checks it stays below the informed styles).
+//! - **Upkeep only, in a skip** (`act_flow.hand_back.upkeep_only`, the
+//!   playtest of 2026-12-15): a skip's proxy answers no decision and drafts
+//!   no bill; it canvasses, raises funds, talks to the press and votes by
+//!   the directive. What would settle a choice of the player's stops the
+//!   skip first (`skip::hand_back`). The stand-ins (`ProxyTurn::with`) play
+//!   as before.
 //!
 //! Use: make a `ProxyTurn` at the start of a turn; ask `next` for a command,
 //! apply it, report with `result`; stop at `None`.

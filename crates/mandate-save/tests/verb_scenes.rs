@@ -285,7 +285,11 @@ fn a_delivered_law_answers_with_its_effect() {
         law.enacted_on = Some(mandate_core::SimDate(date.0.saturating_sub(200)));
         law.progress = 1.0;
         let pid = law.id.0;
-        let law_key = c.policies.get(&law.template).map(|t| t.name_key.clone()).unwrap();
+        let law_key = c
+            .policies
+            .get(&law.template)
+            .map(|t| t.name_key.clone())
+            .unwrap();
         let h = hood(&e);
         let s = open(
             &mut e,
@@ -321,7 +325,8 @@ fn a_delivered_law_answers_with_its_effect() {
             // No prompt says this law has not delivered.
             if let Some(pr) = &v.prompt {
                 assert!(
-                    !(pr.key.contains("failed_law") && arg(&pr.args, "law_key") == Some(law_key.as_str())),
+                    !(pr.key.contains("failed_law")
+                        && arg(&pr.args, "law_key") == Some(law_key.as_str())),
                     "seed {seed}: `{}` attacks a law that delivered",
                     pr.key
                 );
@@ -331,10 +336,20 @@ fn a_delivered_law_answers_with_its_effect() {
                     .options
                     .iter()
                     .find(|o| o.id == format!("record:law.{pid}"))
-                    .unwrap_or_else(|| panic!("seed {seed}: the law that answers `{reading}` is not offered"));
+                    .unwrap_or_else(|| {
+                        panic!("seed {seed}: the law that answers `{reading}` is not offered")
+                    });
                 assert_eq!(line.kind, MoveKind::Record);
-                assert_eq!(arg(&line.args, "effect"), Some(reading.as_str()), "seed {seed}");
-                assert!(line.notes.iter().any(|n| n.key == "exchange-note-record-effect"));
+                assert_eq!(
+                    arg(&line.args, "effect"),
+                    Some(reading.as_str()),
+                    "seed {seed}"
+                );
+                assert!(
+                    line.notes
+                        .iter()
+                        .any(|n| n.key == "exchange-note-record-effect")
+                );
                 found += 1;
             }
             let o = v.options[0].id.clone();

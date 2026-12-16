@@ -357,14 +357,19 @@ fn a_skip_hands_back_the_players_choices() {
     let base = e.state().clone();
     // What is already due is handed back already.
     let mut handed: Vec<String> = hand_back(&base, &c).into_iter().map(|h| h.key).collect();
-    let stop = |s: &mandate_sim::State, handed: &mut Vec<String>| match hand_back_stop(s, &c, handed) {
-        Some(SkipStop::Interrupted { interrupt, key, args }) => {
-            assert!(args.iter().any(|(k, _)| k == "more"), "{key}: {args:?}");
-            Some(interrupt)
-        }
-        None => None,
-        other => panic!("{other:?}"),
-    };
+    let stop =
+        |s: &mandate_sim::State, handed: &mut Vec<String>| match hand_back_stop(s, &c, handed) {
+            Some(SkipStop::Interrupted {
+                interrupt,
+                key,
+                args,
+            }) => {
+                assert!(args.iter().any(|(k, _)| k == "more"), "{key}: {args:?}");
+                Some(interrupt)
+            }
+            None => None,
+            other => panic!("{other:?}"),
+        };
     let decision = |days: u32| {
         let v = serde_json::json!({
             "id": 900, "template": "dilemma.x", "weight": "minor", "cast": [], "reasons": [],
@@ -393,9 +398,16 @@ fn a_skip_hands_back_the_players_choices() {
     p.next_stage_on = Some(date.add_days(5));
     let pid = p.id.0;
     s.policy.instances.push(p);
-    assert_eq!(stop(&s, &mut handed.clone()).as_deref(), Some("hand_back.own_vote"));
+    assert_eq!(
+        stop(&s, &mut handed.clone()).as_deref(),
+        Some("hand_back.own_vote")
+    );
     s.politics.declared_votes.insert((me.0, pid), 1);
-    assert_eq!(stop(&s, &mut handed.clone()), None, "declared: nothing to hand back");
+    assert_eq!(
+        stop(&s, &mut handed.clone()),
+        None,
+        "declared: nothing to hand back"
+    );
     // Election night in the coming turn: every time, before anything else.
     let mut s = base.clone();
     let post = mandate_sim::player::posts(&s)[0];
@@ -405,17 +417,25 @@ fn a_skip_hands_back_the_players_choices() {
         "candidates": [{ "politician": me.0, "party": null, "awareness": [],
             "awareness_start": [], "persuasion": [], "mobilisation": [], "contacts": [], "spent": 0.0 }]
     });
-    s.politics.elections.races.push(serde_json::from_value(v).unwrap());
+    s.politics
+        .elections
+        .races
+        .push(serde_json::from_value(v).unwrap());
     s.narrative.decisions.push(decision(3));
     for _ in 0..2 {
-        assert_eq!(stop(&s, &mut handed).as_deref(), Some("hand_back.election_night"));
+        assert_eq!(
+            stop(&s, &mut handed).as_deref(),
+            Some("hand_back.election_night")
+        );
     }
     // A content switch turns a kind off.
     let mut off = (*c).clone();
     off.act_flow.hand_back.election_night = false;
     let mut h = Vec::new();
     match hand_back_stop(&s, &off, &mut h) {
-        Some(SkipStop::Interrupted { interrupt, .. }) => assert_ne!(interrupt, "hand_back.election_night"),
+        Some(SkipStop::Interrupted { interrupt, .. }) => {
+            assert_ne!(interrupt, "hand_back.election_night")
+        }
         other => panic!("{other:?}"),
     }
 }
@@ -435,8 +455,9 @@ fn the_rival_is_from_the_race_the_player_stands_in() {
     let cons = c.constitutions.get(&s.meta.constitution).unwrap();
     let at = Jurisdiction::town(home);
     let mayor = mandate_sim::politics::executive_post(cons, at).unwrap();
-    let ward = mandate_sim::politics::legislature_seat(cons, at, s.player.as_ref().unwrap().district())
-        .unwrap();
+    let ward =
+        mandate_sim::politics::legislature_seat(cons, at, s.player.as_ref().unwrap().district())
+            .unwrap();
     let other = s
         .politics
         .politicians
@@ -455,8 +476,17 @@ fn the_rival_is_from_the_race_the_player_stands_in() {
         "incumbent": null, "partisan": true, "shock": [], "poll_bias_z": [],
         "candidates": [cand(me.0), cand(other.0.0)]
     });
-    s.politics.elections.races.push(serde_json::from_value(v).unwrap());
-    let got = rival_why(&s.politics, &s.world, Some(cons), s.player.as_ref(), home.index());
+    s.politics
+        .elections
+        .races
+        .push(serde_json::from_value(v).unwrap());
+    let got = rival_why(
+        &s.politics,
+        &s.world,
+        Some(cons),
+        s.player.as_ref(),
+        home.index(),
+    );
     assert_eq!(got, Some((other.1, RivalWhy::Race)));
 }
 
@@ -510,15 +540,29 @@ fn a_skip_to_the_end_of_term_stops_before_election_night() {
     let day = mandate_sim::skip::hand_back(e.state(), e.content())
         .into_iter()
         .find(|h| h.kind == "election_night")
-        .and_then(|h| h.key.strip_prefix("election:").and_then(|d| d.parse::<u32>().ok()))
+        .and_then(|h| {
+            h.key
+                .strip_prefix("election:")
+                .and_then(|d| d.parse::<u32>().ok())
+        })
         .expect("election night handed back");
     assert!(
-        e.state().politics.elections.results.iter().all(|r| r.date.0 != day),
+        e.state()
+            .politics
+            .elections
+            .results
+            .iter()
+            .all(|r| r.date.0 != day),
         "not held yet"
     );
     e.apply(Command::EndTurn).unwrap();
     assert!(
-        e.state().politics.elections.results.iter().any(|r| r.date.0 == day),
+        e.state()
+            .politics
+            .elections
+            .results
+            .iter()
+            .any(|r| r.date.0 == day),
         "election night was the player's turn"
     );
 }
@@ -976,4 +1020,3 @@ fn the_legacy_record_survives_save_load_and_migration() {
     assert_eq!(rec.act, "act.local");
     assert!(!rec.start_posts.is_empty());
 }
-

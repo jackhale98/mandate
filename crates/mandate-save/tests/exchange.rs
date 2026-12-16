@@ -1793,7 +1793,10 @@ fn what_decided_a_debate_is_recorded() {
         };
         let keys: Vec<&str> = decided.iter().map(|(k, _)| k.as_str()).collect();
         assert!(keys.contains(&"unprepared"), "seed {seed}: {keys:?}");
-        assert!(keys.iter().any(|k| k.starts_with("room_")), "seed {seed}: {keys:?}");
+        assert!(
+            keys.iter().any(|k| k.starts_with("room_")),
+            "seed {seed}: {keys:?}"
+        );
         assert!(keys.contains(&"approval"), "seed {seed}: {keys:?}");
         for r in &done.rounds {
             let round = e.state().events.get(r.event).expect("the round's fact");

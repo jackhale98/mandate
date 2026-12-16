@@ -1228,7 +1228,10 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
     // The month's own rules (`player::monthly`).
     if month {
         add(&[("mandate", 0)], TextView::new("recap-why-month-mandate"));
-        add(&[("viability", 0)], TextView::new("recap-why-month-viability"));
+        add(
+            &[("viability", 0)],
+            TextView::new("recap-why-month-viability"),
+        );
         // Records fade each month (`career.record_fade`) unless renewed.
         add(&[("record", -1)], TextView::new("recap-why-record-fade"));
         let k = &content.career;

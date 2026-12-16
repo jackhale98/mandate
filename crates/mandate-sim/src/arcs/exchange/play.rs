@@ -232,7 +232,12 @@ fn round_causes(log: &EventLog, xs: &ArcExchangeState, prompt: &PromptNow, said:
 
 /// How a round's room took a line (the result card's `exchange-room-*`
 /// rule): the weighted change in lean against the scene's margin.
-pub(crate) fn room_key(p: &ExchangeParams, groups: &[GroupLean], deltas: &[f32], stood: bool) -> &'static str {
+pub(crate) fn room_key(
+    p: &ExchangeParams,
+    groups: &[GroupLean],
+    deltas: &[f32],
+    stood: bool,
+) -> &'static str {
     let moved: f64 = deltas
         .iter()
         .zip(groups)
@@ -324,7 +329,10 @@ pub(crate) fn decided(
     }
     let n = said.len().max(1) as f64;
     let mean = said.iter().map(|r| f64::from(r.strength)).sum::<f64>() / n;
-    let weak = said.iter().filter(|r| f64::from(r.strength) < 1.0 / 3.0).count() as i32;
+    let weak = said
+        .iter()
+        .filter(|r| f64::from(r.strength) < 1.0 / 3.0)
+        .count() as i32;
     if !said.is_empty() && !won && weak * 2 >= said.len() as i32 {
         out.push(("weak_lines".into(), weak));
     } else if !said.is_empty() && won && mean >= 2.0 / 3.0 {
@@ -352,16 +360,16 @@ pub(crate) fn decided(
     out.push((key.into(), 0));
     // What it did to the crowd's approval of the player, in net points
     // (the Notebook's scale; `world.approve` × the crowd's change in lean).
-    let (moved, weight) = xs
-        .groups
-        .iter()
-        .filter(|g| g.group.crowd())
-        .fold((0.0, 0.0), |(m, w), g| {
-            (
-                m + f64::from(g.weight) * f64::from(g.lean - g.start),
-                w + f64::from(g.weight),
-            )
-        });
+    let (moved, weight) =
+        xs.groups
+            .iter()
+            .filter(|g| g.group.crowd())
+            .fold((0.0, 0.0), |(m, w), g| {
+                (
+                    m + f64::from(g.weight) * f64::from(g.lean - g.start),
+                    w + f64::from(g.weight),
+                )
+            });
     if weight > 0.0 {
         let pts = (sc.params.world.approve * moved / weight * 100.0).round() as i32;
         out.push(("approval".into(), pts));

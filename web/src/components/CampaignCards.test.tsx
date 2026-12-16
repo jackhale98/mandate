@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { Calendar, ElectionNight, RaceCard } from "./CampaignCards";
+import { Calendar, ElectionNight, RaceCard, RaceStanding } from "./CampaignCards";
 import { postTitle, signerText } from "./posts";
 import { useGame } from "../state/gameStore";
 import { Translator } from "../i18n/fluent";
@@ -156,5 +156,45 @@ describe("filing and races follow the constitution's posts", () => {
 
   it("names the signer by the office's label", () => {
     expect(signerText(tr, { office, lean: "lean_veto" })).toBe("Reeve: leaning to veto");
+  });
+});
+
+describe("the race as the polls stand (playtest of 2026-12-15)", () => {
+  it("shows the player against each named opponent, the lead and the polls it reads", () => {
+    setup();
+    useGame.setState({
+      campaign: campaign({
+        in_campaign: true,
+        parties,
+        standing: {
+          post: seat,
+          rows: [
+            { politician: 1, name: "Ada Brook", party: 0, is_player: true, is_incumbent: true, share: 0.44, change: -3 },
+            { politician: 2, name: "Hal Moss", party: 1, is_player: false, is_incumbent: false, share: 0.51, change: 2 },
+          ],
+          polled: { day_number: 10, year: 2031, month: 3, day: 5 },
+          polls: 2,
+          lead: -7,
+          status_key: "race-standing-behind",
+        },
+      }),
+    });
+    render(<RaceStanding />);
+    const card = screen.getByTestId("race-standing");
+    expect(card).toHaveTextContent("You trail by 7 points in the polls.");
+    const rows = within(card).getAllByTestId("race-standing-row");
+    expect(rows[0]).toHaveAttribute("data-player", "1");
+    expect(rows[0]).toHaveTextContent("Ada Brook (you)");
+    expect(rows[0]).toHaveTextContent("44%");
+    expect(rows[1]).toHaveTextContent("Hal Moss");
+    expect(rows[1]).toHaveTextContent("+2 since the last poll");
+    expect(card).not.toHaveTextContent(/⟦|\{\s*\$/);
+  });
+
+  it("shows nothing when the player is on no ballot", () => {
+    setup();
+    useGame.setState({ campaign: campaign() });
+    const { container } = render(<RaceStanding />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

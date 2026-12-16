@@ -1068,7 +1068,11 @@ pub fn hand_back(state: &crate::State, content: &ContentBundle) -> Vec<HandBack>
         }
     }
     if rules.promises || rules.offers {
-        for a in state.asks.open().filter(|a| a.next_date().is_some_and(|d| d <= until)) {
+        for a in state
+            .asks
+            .open()
+            .filter(|a| a.next_date().is_some_and(|d| d <= until))
+        {
             let kind = if a.offered() { "offer" } else { "promise" };
             if (kind == "offer" && !rules.offers) || (kind == "promise" && !rules.promises) {
                 continue;

@@ -42,7 +42,7 @@ export function SkipSummary() {
           </button>
         </div>
         <div className="sheet-body">
-          <section className="card" data-testid="skip-stop" data-stop={s.stop.kind}>
+          <section className="card" data-testid="skip-stop" data-stop={s.stop.kind} data-interrupt={s.stop.interrupt ?? undefined}>
             <p>
               <strong>{tr.t(s.stop.text_key, actArgs(tr, s.stop.args))}</strong>
             </p>

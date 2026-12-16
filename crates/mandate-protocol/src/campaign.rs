@@ -219,10 +219,7 @@ pub fn race_standing(engine: &Engine) -> Option<RaceStandingView> {
             is_incumbent: race.incumbent == Some(c.politician),
             share: avg.as_ref().and_then(|a| a.get(ci)).map(|x| f64::from(*x)),
             change: match (&avg, &before) {
-                (Some(a), Some(b)) => a
-                    .get(ci)
-                    .zip(b.get(ci))
-                    .map(|(x, y)| pts(*x) - pts(*y)),
+                (Some(a), Some(b)) => a.get(ci).zip(b.get(ci)).map(|(x, y)| pts(*x) - pts(*y)),
                 _ => None,
             },
         })

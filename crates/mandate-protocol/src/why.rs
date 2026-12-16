@@ -240,7 +240,14 @@ fn decided_of(e: &DomainEvent) -> Vec<crate::pocket::TextView> {
         .map(|(k, n)| {
             let t = crate::pocket::TextView::new(format!("exchange-decided-{k}"));
             if k == "approval" {
-                t.with("pts", if *n > 0 { format!("+{n}") } else { n.to_string() })
+                t.with(
+                    "pts",
+                    if *n > 0 {
+                        format!("+{n}")
+                    } else {
+                        n.to_string()
+                    },
+                )
             } else {
                 t.with("n", n.to_string())
             }

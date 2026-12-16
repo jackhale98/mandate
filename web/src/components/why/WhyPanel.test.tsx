@@ -122,6 +122,36 @@ describe("the Why control and its panel", () => {
     expect(factors).toHaveTextContent("Late swing and luck");
   });
 
+  it("shows the engine's race factors when asked from elsewhere, and what decided a scene (playtest of 2026-12-15)", async () => {
+    request.mockImplementation(() =>
+      answer({
+        ...lawFixture(),
+        race: { factors: [{ factor: "party", key: "factor-party", margin: 0.12 }, { factor: "record", key: "factor-record-yours", margin: -0.05 }], sign: -1 },
+        decided: [
+          { key: "exchange-decided-unprepared", args: { n: "0" } },
+          { key: "exchange-decided-room_against", args: { n: "0" } },
+          { key: "exchange-decided-approval", args: { pts: "-3" } },
+        ],
+      }),
+    );
+    render(
+      <>
+        <WhyButton event={40} />
+        <WhyPanel />
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Why?" }));
+    const factors = await screen.findByTestId("why-factors");
+    // From the loser's side: what cost the player.
+    expect(factors).toHaveTextContent("-12");
+    expect(factors).toHaveTextContent("+5");
+    const decided = screen.getByTestId("why-decided");
+    expect(decided).toHaveTextContent("What decided it");
+    expect(decided).toHaveTextContent("You came unprepared");
+    expect(decided).toHaveTextContent("The other side won the room.");
+    expect(decided).not.toHaveTextContent(/⟦|\{\s*\$/);
+  });
+
   it("says so when the record no longer keeps the event, and shows no control where a view names none", async () => {
     request.mockImplementation(() => Promise.reject(new Error("no such event")));
     const { container } = render(

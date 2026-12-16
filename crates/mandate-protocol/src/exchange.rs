@@ -885,13 +885,17 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                 .collect(),
             promises: promises(engine, &rounds),
             event: r.event.0,
-            approval: engine.state().events.get(r.event).and_then(|e| match &e.kind {
-                mandate_sim::events::EventKind::ArcExchangeEnded { decided, .. } => decided
-                    .iter()
-                    .find(|(k, _)| k == "approval")
-                    .map(|(_, n)| *n),
-                _ => None,
-            }),
+            approval: engine
+                .state()
+                .events
+                .get(r.event)
+                .and_then(|e| match &e.kind {
+                    mandate_sim::events::EventKind::ArcExchangeEnded { decided, .. } => decided
+                        .iter()
+                        .find(|(k, _)| k == "approval")
+                        .map(|(_, n)| *n),
+                    _ => None,
+                }),
         }
     });
 

@@ -352,7 +352,10 @@ fn arc_event(e: &DomainEvent, engine: &Engine) -> Option<(String, BTreeMap<Strin
             // all read "it stood").
             args.insert("room".into(), room.clone());
             args.insert("strength".into(), strength.clone());
-            args.insert("answered".into(), if *answered { "yes" } else { "no" }.into());
+            args.insert(
+                "answered".into(),
+                if *answered { "yes" } else { "no" }.into(),
+            );
             let key = if option.is_empty() {
                 "event-arc-exchange-unanswered"
             } else {
