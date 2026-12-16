@@ -28,6 +28,7 @@ const nomination = (post: PostDto, over: Partial<NominationView> = {}): Nominati
   gate_standing: null,
   standing: 55,
   warning_key: null,
+  primary: null,
   ...over,
 });
 const parties = [
@@ -101,6 +102,41 @@ describe("filing and races follow the constitution's posts", () => {
     expect(within(notes).getByText("Your party backs its own holder when they run again.")).toBeTruthy();
     expect(within(notes).getByText("If Ann Kerr runs again, the party nominates them and you run for your seat instead.")).toBeTruthy();
     expect(within(notes).getByText("Your party asks Standing of 40 for this. Yours is 55.")).toBeTruthy();
+  });
+
+  it("offers a challenge to the party's own holder with the engine's odds, method and cost (owner, 2026-12-16)", () => {
+    const perform = setup();
+    const held = nomination(office, {
+      holder: "Ann Kerr",
+      holder_party: 0,
+      holder_same_party: true,
+      holder_outlook_key: "ui-holder-usually-stands",
+      gate_standing: 40,
+      warning_key: "ui-nomination-warn-primary-seat",
+      primary: { method_key: "primary-method-party_members", odds: 0.374, part_keys: ["primary-part-record-up", "primary-part-standing-down"], loss_standing: 10 },
+    });
+    render(<Calendar c={campaign({ parties, player_party: 0, nominations: [nomination(seat, { held: true, chosen: true }), held] })} />);
+    const p = screen.getByTestId("primary");
+    expect(p.textContent).toContain("Decided by a vote of your party's members the day the campaign opens.");
+    expect(within(p).getByTestId("primary-odds").textContent).toBe("Your chance against Ann Kerr today: 37%");
+    expect(p.textContent).toContain("Your record of work is stronger than theirs.");
+    expect(p.textContent).toContain("Your Standing with your party is low.");
+    expect(p.textContent).toContain("Losing costs you 10 Standing with your party.");
+    // The party's rule for its own holder gives way to the challenge.
+    expect(screen.queryByText("Your party backs its own holder when they run again.")).toBeNull();
+    expect(screen.getByText("If Ann Kerr runs again, you face them for your party's nomination. Lose, and you run for your seat instead.")).toBeTruthy();
+    fireEvent.click(screen.getByLabelText("Challenge for Reeve"));
+    expect(perform).toHaveBeenCalledWith({ type: "file", post: office, retire: false });
+  });
+
+  it("tells a lost primary once the campaign opens", () => {
+    setup();
+    const refusal = {
+      key: "nomination-refused",
+      args: { why_key: "nomination-why-primary", then_key: "nomination-then-seat", holder: "Ann Kerr", post_key: "office-reeve", district_key: "ui-post-seat", tier: "local", n: "3", standing: "45", min: "40" },
+    };
+    render(<Calendar c={campaign({ in_campaign: true, refusal })} />);
+    expect(screen.getByTestId("nomination-refused").textContent).toBe("Ann Kerr beat you for your party's nomination for Reeve. You are running for your seat in Ward 3.");
   });
 
   it("says an open post is open, and shows the party's refusal once the campaign opens", () => {

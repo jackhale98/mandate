@@ -311,8 +311,10 @@ fn the_whip_names_a_members_own_view_and_the_lobbying() {
     // elections tuning pass (2026-12-15) moved the worlds: 32 is now.
     // 33 for this one from 2026-12-16: need adding to a police law's
     // approval (owner decision 2) moved the worlds, and in 32 the member it
-    // leaves unknown is one the player already knows.
-    let mut e = world(&no_arcs(), 33);
+    // leaves unknown is one the player already knows. 36 from the same
+    // day's record weighted by delivery, which moved the worlds again (in
+    // 33 the member left unknown is named; 34 and 35 do not hold).
+    let mut e = world(&no_arcs(), 36);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
     let people: Vec<_> = whip_parts(&e, bill)

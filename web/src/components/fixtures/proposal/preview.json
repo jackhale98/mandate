@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.0010444236293270855,
-  "est_annual_cost": 433893.6313575033,
+  "budget_share": 0.0010482096857403346,
+  "est_annual_cost": 434827.0136775357,
   "family": {
     "axes": [
       {
@@ -11,10 +11,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0010444236293270855,
+            "budget_share": 0.0010482096857403346,
             "chosen": true,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 433893.6313575033,
+            "est_annual_cost": 434827.0136775357,
             "id": "everyone",
             "impact": {
               "at": {
@@ -35,17 +35,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 433893.6313575033,
+                  "funded": 434827.0136775357,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 433893.6313575033,
+                  "needs": 434827.0136775357,
                   "paid_by": null,
-                  "room": 52484116.15731248,
+                  "room": 44874907.85702517,
                   "unfunded": 0.0
                 },
-                "yearly": 433893.6313575033
+                "yearly": 434827.0136775357
               },
               "groups": [
                 {
@@ -91,7 +91,7 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 910.0,
+                  "hi": 900.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
@@ -654,10 +654,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.004177694517308342,
+            "budget_share": 0.004192838742961338,
             "chosen": false,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1735574.5254300132,
+            "est_annual_cost": 1739308.0547101428,
             "id": "council",
             "impact": {
               "at": {
@@ -678,17 +678,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 1735574.5254300132,
+                  "funded": 1739308.0547101428,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 1735574.5254300132,
+                  "needs": 1739308.0547101428,
                   "paid_by": null,
-                  "room": 52484116.15731248,
+                  "room": 44874907.85702517,
                   "unfunded": 0.0
                 },
-                "yearly": 1735574.5254300132
+                "yearly": 1739308.0547101428
               },
               "groups": [
                 {
@@ -1297,10 +1297,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0010444236293270855,
+            "budget_share": 0.0010482096857403346,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 433893.6313575033,
+            "est_annual_cost": 434827.0136775357,
             "id": "at_once",
             "impact": {
               "at": {
@@ -1321,17 +1321,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 433893.6313575033,
+                  "funded": 434827.0136775357,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 433893.6313575033,
+                  "needs": 434827.0136775357,
                   "paid_by": null,
-                  "room": 52484116.15731248,
+                  "room": 44874907.85702517,
                   "unfunded": 0.0
                 },
-                "yearly": 433893.6313575033
+                "yearly": 434827.0136775357
               },
               "groups": [
                 {
@@ -1377,7 +1377,7 @@
                   },
                   "direction": "down",
                   "form": "range",
-                  "hi": 910.0,
+                  "hi": 900.0,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-jobs-down",
@@ -1940,10 +1940,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.0010444236293270855,
+            "budget_share": 0.0010482096857403346,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 433893.6313575033,
+            "est_annual_cost": 434827.0136775357,
             "id": "phased",
             "impact": {
               "at": {
@@ -1964,17 +1964,17 @@
                 "paid_key": "impact-paid-rates",
                 "raised": 0.0,
                 "room": {
-                  "funded": 433893.6313575033,
+                  "funded": 434827.0136775357,
                   "funded_pct": 100,
                   "gap_key": null,
                   "key": "impact-room",
                   "later_pct": 100,
-                  "needs": 433893.6313575033,
+                  "needs": 434827.0136775357,
                   "paid_by": null,
-                  "room": 52484116.15731248,
+                  "room": 44874907.85702517,
                   "unfunded": 0.0
                 },
-                "yearly": 433893.6313575033
+                "yearly": 434827.0136775357
               },
               "groups": [
                 {
@@ -2624,7 +2624,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1311,
+            "id": 1312,
             "level": "unknown",
             "name": "Cosmo Stone",
             "role_key": "occupation-union_steward",
@@ -2641,8 +2641,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1310,
+            "has_news": true,
+            "id": 1311,
             "level": "heard",
             "name": "Wilma Hale",
             "role_key": "occupation-business_leader",
@@ -2656,7 +2656,7 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 433893.6313575033,
+      "est_annual_cost": 434827.0136775357,
       "family": "family.living_wage_deal",
       "id": 0,
       "knowledge": {
@@ -2715,7 +2715,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": false,
-            "id": 1311,
+            "id": 1312,
             "level": "unknown",
             "name": "Cosmo Stone",
             "role_key": "occupation-union_steward",
@@ -2729,8 +2729,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1310,
+            "has_news": true,
+            "id": 1311,
             "level": "heard",
             "name": "Wilma Hale",
             "role_key": "occupation-business_leader",
@@ -2756,7 +2756,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1311,
+          "id": 1312,
           "level": "unknown",
           "name": "Cosmo Stone",
           "role_key": "occupation-union_steward",
@@ -2798,8 +2798,8 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1310,
+          "has_news": true,
+          "id": 1311,
           "level": "heard",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
@@ -2851,17 +2851,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 433893.6313575033,
+        "funded": 434827.0136775357,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 433893.6313575033,
+        "needs": 434827.0136775357,
         "paid_by": null,
-        "room": 52484116.15731248,
+        "room": 44874907.85702517,
         "unfunded": 0.0
       },
-      "yearly": 433893.6313575033
+      "yearly": 434827.0136775357
     },
     "groups": [
       {
@@ -2907,7 +2907,7 @@
         },
         "direction": "down",
         "form": "range",
-        "hi": 910.0,
+        "hi": 900.0,
         "horizon_months": 12,
         "in_time": false,
         "key": "impact-jobs-down",

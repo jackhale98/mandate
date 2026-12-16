@@ -157,9 +157,40 @@ pub struct OfficeDef {
     /// default: the tier's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub calendar: Option<ElectionCalendarDef>,
+    /// How a party chooses its candidate for the office (DEC-015): who
+    /// decides when a member challenges the party's sitting holder. None:
+    /// the party backs its holder and takes no challenge.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub candidate_selection: Option<CandidateSelection>,
     pub powers: Vec<Power>,
     /// Where the holder works: a place kind (`places.jsonc` `key`).
     pub works_at: String,
+}
+
+/// Candidate selection (DEC-015): who chooses a party's candidate when a
+/// member challenges its sitting holder (owner, 2026-12-16, decision 4).
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum CandidateSelection {
+    /// The party's voters in the jurisdiction, at the ballot box.
+    OpenPrimary,
+    /// The party's members.
+    PartyMembers,
+    /// The party's leadership.
+    PartyLeadership,
+}
+
+impl CandidateSelection {
+    /// Its word in content and Fluent keys (`primary-method-<word>`).
+    pub fn word(self) -> &'static str {
+        match self {
+            CandidateSelection::OpenPrimary => "open_primary",
+            CandidateSelection::PartyMembers => "party_members",
+            CandidateSelection::PartyLeadership => "party_leadership",
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -459,6 +490,14 @@ impl<'a> PostRef<'a> {
         match self {
             PostRef::Body(_) => None,
             PostRef::Office(o) => o.term_limit,
+        }
+    }
+    /// How a party chooses its candidate for it, when a member challenges
+    /// the holder (DEC-015): offices only.
+    pub fn candidate_selection(self) -> Option<CandidateSelection> {
+        match self {
+            PostRef::Body(_) => None,
+            PostRef::Office(o) => o.candidate_selection,
         }
     }
     /// The post's own election calendar, if it has one.

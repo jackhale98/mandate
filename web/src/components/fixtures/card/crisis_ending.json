@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Jonah Lindqvistby",
-  "party": "Liberty Front",
+  "name": "Pavel Sedgeley",
+  "party": "Family Alliance",
   "town": "Oakermoor",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 1,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 1,
-      "win_pm": 250,
+      "wins": 0,
+      "win_pm": 0,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -322
+          "margin_pm": -468
         },
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": 102
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": -73
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 90
+          "margin_pm": 57
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Oakermoor",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 1,
+    "constituency_number": 5,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -81,6 +81,84 @@
   "years_tenths": 2,
   "decisions": [],
   "arcs": [
+    {
+      "title": {
+        "key": "arc-plant",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-plant_closure",
+          "day": "1",
+          "founded": "1916",
+          "hall": "Parkgate",
+          "hood": "Parkgate",
+          "industry_key": "industry-metals",
+          "jobs": "1681",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Halle Nash",
+          "owner_role_key": "occupation-plant_manager",
+          "place": "Oakermoor",
+          "plant_key": "plant-name-family",
+          "player": "Pavel Sedgeley",
+          "product_key": "product-steel",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "site": "Parkgate",
+          "stem": "Thorne",
+          "steward": "Flora Crane",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Oakermoor",
+          "weeks": "9",
+          "works_key": "works-steelworks",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-plant-reprieved",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-plant_closure",
+          "day": "1",
+          "founded": "1916",
+          "hall": "Parkgate",
+          "hood": "Parkgate",
+          "industry_key": "industry-metals",
+          "jobs": "1681",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Halle Nash",
+          "owner_role_key": "occupation-plant_manager",
+          "place": "Oakermoor",
+          "plant_key": "plant-name-family",
+          "player": "Pavel Sedgeley",
+          "product_key": "product-steel",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "site": "Parkgate",
+          "stem": "Thorne",
+          "steward": "Flora Crane",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Oakermoor",
+          "weeks": "9",
+          "works_key": "works-steelworks",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737366,
+        "year": 2020,
+        "month": 3,
+        "day": 8
+      },
+      "under_way": false,
+      "crisis": null
+    },
     {
       "title": {
         "key": "arc-layoffs",
@@ -93,24 +171,24 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Ida Lark",
+          "member": "Cora Wareson",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-11",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Enzo Halewood",
-          "owner_role_key": "occupation-business_leader",
+          "owner": "Edda Stoneley",
+          "owner_role_key": "occupation-plant_manager",
           "place": "Oakermoor",
-          "player": "Jonah Lindqvistby",
+          "player": "Pavel Sedgeley",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Nell Bracken",
-          "steward_role_key": "occupation-union_steward",
+          "steward": "Dagny Goldwell",
+          "steward_role_key": "occupation-shop_steward",
           "town": "Oakermoor",
-          "weeks": "20",
+          "weeks": "42",
           "year": "2019"
         }
       },
@@ -125,24 +203,24 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Ida Lark",
+          "member": "Cora Wareson",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-11",
+          "month_key": "month-6",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Enzo Halewood",
-          "owner_role_key": "occupation-business_leader",
+          "owner": "Edda Stoneley",
+          "owner_role_key": "occupation-plant_manager",
           "place": "Oakermoor",
-          "player": "Jonah Lindqvistby",
+          "player": "Pavel Sedgeley",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Nell Bracken",
-          "steward_role_key": "occupation-union_steward",
+          "steward": "Dagny Goldwell",
+          "steward_role_key": "occupation-shop_steward",
           "town": "Oakermoor",
-          "weeks": "20",
+          "weeks": "42",
           "year": "2019"
         }
       },
@@ -160,88 +238,68 @@
     },
     {
       "title": {
-        "key": "arc-plant",
+        "key": "arc-favour",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-4",
-          "closes_day": "1",
-          "closes_month_key": "month-5",
-          "closes_year": "2020",
+          "colleague": "Abel Wadewell",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Bea Ibarra",
+          "creditor_role_key": "role-councillor",
           "crisis_key": "crisis-plant_closure",
-          "day": "1",
-          "founded": "1916",
-          "hall": "Parkgate",
-          "hood": "Parkgate",
-          "industry_key": "industry-metals",
-          "jobs": "1641",
-          "month_key": "month-1",
+          "day": "8",
+          "month_key": "month-3",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Halle Nash",
-          "owner_role_key": "occupation-plant_manager",
+          "other": "Cora Wareson",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
           "place": "Oakermoor",
-          "plant_key": "plant-name-family",
-          "player": "Jonah Lindqvistby",
-          "product_key": "product-steel",
+          "player": "Pavel Sedgeley",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "site": "Parkgate",
-          "stem": "Thorne",
-          "steward": "Flora Crane",
-          "steward_role_key": "occupation-shop_steward",
+          "table": "Oakermoor",
           "town": "Oakermoor",
-          "weeks": "12",
-          "works_key": "works-steelworks",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "text": {
-        "key": "arc-plant-hall",
+        "key": "arc-favour-debt",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-4",
-          "closes_day": "1",
-          "closes_month_key": "month-5",
-          "closes_year": "2020",
+          "colleague": "Abel Wadewell",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Bea Ibarra",
+          "creditor_role_key": "role-councillor",
           "crisis_key": "crisis-plant_closure",
-          "day": "1",
-          "founded": "1916",
-          "hall": "Parkgate",
-          "hood": "Parkgate",
-          "industry_key": "industry-metals",
-          "jobs": "1641",
-          "month_key": "month-1",
+          "day": "8",
+          "month_key": "month-3",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Halle Nash",
-          "owner_role_key": "occupation-plant_manager",
+          "other": "Cora Wareson",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
           "place": "Oakermoor",
-          "plant_key": "plant-name-family",
-          "player": "Jonah Lindqvistby",
-          "product_key": "product-steel",
+          "player": "Pavel Sedgeley",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "site": "Parkgate",
-          "stem": "Thorne",
-          "steward": "Flora Crane",
-          "steward_role_key": "occupation-shop_steward",
+          "table": "Oakermoor",
           "town": "Oakermoor",
-          "weeks": "12",
-          "works_key": "works-steelworks",
+          "weeks": "2",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737303,
+        "day_number": 737366,
         "year": 2020,
-        "month": 1,
-        "day": 4
+        "month": 3,
+        "day": 8
       },
       "under_way": true,
       "crisis": null
@@ -313,7 +371,7 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 1,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -324,6 +382,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.U.S0.-.B2GE.BR43.-.U59KZ.XOW",
-  "build": "0.1.0 · 9993e011"
+  "code": "M1.U.S0.-.B2GE.BR43.-.JFX3J.5L6",
+  "build": "0.1.0 · 628a23b9"
 }

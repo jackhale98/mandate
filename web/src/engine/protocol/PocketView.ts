@@ -13,6 +13,7 @@ import type { LocationView } from "./LocationView";
 import type { NeedView } from "./NeedView";
 import type { NextUpView } from "./NextUpView";
 import type { PocketBillView } from "./PocketBillView";
+import type { RecordLawView } from "./RecordLawView";
 import type { RouteView } from "./RouteView";
 import type { TracksView } from "./TracksView";
 import type { VerbTalkView } from "./VerbTalkView";
@@ -35,7 +36,17 @@ half_slot_left: boolean, slots_total: number, slot_cap: number, late_night_avail
 /**
  * Visible work in office (0..100), DEC-076.
  */
-record: number, renomination_standing: number, alerts: Array<AlertView>, 
+record: number, 
+/**
+ * The player's laws in effect, each with what it adds to their record
+ * a month (owner, 2026-12-16: the record counts what the laws deliver).
+ */
+record_laws: Array<RecordLawView>, 
+/**
+ * Presence alone (bills, votes, meetings) lifts the record no higher
+ * than this (0..100; `career.delivery.presence_ceiling`).
+ */
+record_presence_ceiling: number, renomination_standing: number, alerts: Array<AlertView>, 
 /**
  * The player's live bills, then bills awaiting the player's vote.
  */

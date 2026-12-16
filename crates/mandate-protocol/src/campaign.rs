@@ -328,8 +328,33 @@ pub struct NominationView {
     /// What filing for it most likely means, when the party will most
     /// likely back its sitting holder instead: `ui-nomination-warn-seat`
     /// (the player will stand for their seat) or `ui-nomination-warn-none`
-    /// (they will be on no ballot).
+    /// (they will be on no ballot); `ui-nomination-warn-primary-seat` or
+    /// `-none` when the office takes a challenge (`primary`).
     pub warning_key: Option<String>,
+    /// A challenge to the party's own holder (DEC-015; owner, 2026-12-16):
+    /// present when the holder is of the player's party, usually stands
+    /// again, and the office declares how a party chooses its candidate.
+    /// Filing for the post is the challenge, decided as the campaign opens
+    /// (none once it has).
+    pub primary: Option<PrimaryView>,
+}
+
+/// A challenge to the party's holder of an office (`politics::primary`):
+/// who chooses, and the player's chance of the nomination as the engine
+/// would roll it today (shown = rolled; it moves until the campaign opens).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct PrimaryView {
+    /// `primary-method-<how>` (`open_primary`, `party_members`,
+    /// `party_leadership`).
+    pub method_key: String,
+    /// The player's chance (0..1).
+    pub odds: f64,
+    /// What moves it, the largest first: `primary-part-<part>-up` (helps)
+    /// or `-down` (hurts); parts too small to matter are left out.
+    pub part_keys: Vec<String>,
+    /// The Standing a lost challenge costs (positive).
+    pub loss_standing: f64,
 }
 
 /// The posts the player may file for (DEC-098 §1; audit §7.4): the elected
@@ -468,6 +493,43 @@ fn nominations(engine: &Engine) -> Vec<NominationView> {
                 Some(Filing::Retire) => false,
                 None => is_held,
             };
+            // A challenge to the party's own holder who usually stands again
+            // (one at their term limit or of age to retire leaves the
+            // nomination open), by the office's candidate selection
+            // (DEC-015); its odds as rolled today, until the campaign opens
+            // and the primary is decided.
+            let primary = holder
+                .filter(|_| {
+                    !is_held
+                        && same_party
+                        && outlook == Some(elections::Outlook::Usually)
+                        && st.politics.elections.races.is_empty()
+                })
+                .and_then(|h| {
+                    mandate_sim::politics::primary::odds(
+                        content,
+                        c,
+                        &st.politics,
+                        &st.population,
+                        &st.world,
+                        post,
+                        pl.politician,
+                        standing,
+                        h,
+                    )
+                })
+                .map(|o| primary_view(o, content));
+            let warning_key = match (&primary, warning_key) {
+                (Some(_), Some(_)) => Some(
+                    if keeps_seat {
+                        "ui-nomination-warn-primary-seat"
+                    } else {
+                        "ui-nomination-warn-primary-none"
+                    }
+                    .to_string(),
+                ),
+                (_, w) => w,
+            };
             NominationView {
                 post: post_dto(engine, post),
                 held: is_held,
@@ -489,9 +551,37 @@ fn nominations(engine: &Engine) -> Vec<NominationView> {
                 gate_standing: if is_held { None } else { gate },
                 standing,
                 warning_key,
+                primary,
             }
         })
         .collect()
+}
+
+/// A challenge's odds as the nomination card shows them: the method, the
+/// chance, and its parts that move it by a tenth of a logit or more, the
+/// largest first.
+fn primary_view(
+    o: mandate_sim::politics::primary::PrimaryOdds,
+    content: &mandate_content::ContentBundle,
+) -> PrimaryView {
+    let mut parts: Vec<(f64, &str)> = o
+        .parts
+        .iter()
+        .zip(mandate_sim::politics::primary::PARTS)
+        .skip(1)
+        .filter(|(v, _)| v.abs() >= 0.1)
+        .map(|(v, k)| (*v, k))
+        .collect();
+    parts.stable_sort_by(|a, b| b.0.abs().pcmp(&a.0.abs()));
+    PrimaryView {
+        method_key: format!("primary-method-{}", o.how.word()),
+        odds: o.odds,
+        part_keys: parts
+            .into_iter()
+            .map(|(v, k)| format!("primary-part-{k}-{}", if v > 0.0 { "up" } else { "down" }))
+            .collect(),
+        loss_standing: -content.politics.vote.primary.loss_standing,
+    }
 }
 
 /// Who sits in a post now: an office's holder, or a seat's member.
@@ -528,7 +618,7 @@ pub fn refusal_args(
     put("standing", standing.to_string());
     put("min", min_standing.unwrap_or(0).to_string());
     let why = match reason {
-        "holder" | "standing" | "party" => reason,
+        "holder" | "standing" | "party" | "primary" => reason,
         _ => "other",
     };
     put("why_key", format!("nomination-why-{why}"));
@@ -619,7 +709,7 @@ fn seat_outcome(engine: &Engine) -> Option<SeatOutcomeView> {
         })
 }
 
-fn name_of(engine: &Engine, id: PoliticianId) -> String {
+pub(crate) fn name_of(engine: &Engine, id: PoliticianId) -> String {
     engine
         .state()
         .politics

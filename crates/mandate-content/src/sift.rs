@@ -372,6 +372,8 @@ pub const EVENT_KINDS: &[(&str, Detail)] = &[
     ),
     ("fiscal", Detail::Open),
     ("rival_changed", Detail::None),
+    // A challenge to the party's holder (owner, 2026-12-16): the player's side.
+    ("primary_held", Detail::Words(&["won", "lost"])),
 ];
 
 /// The detail rule of an event kind (`None`: no such kind).

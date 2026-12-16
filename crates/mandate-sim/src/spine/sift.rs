@@ -202,6 +202,7 @@ pub fn detail(kind: &EventKind) -> Option<Cow<'_, str>> {
         }),
         K::Recount { stage, .. } => s(stage),
         K::NominationRefused { reason, .. } => s(reason),
+        K::PrimaryHeld { won, .. } => b(if *won { "won" } else { "lost" }),
         K::DecisionOpened { template, .. }
         | K::DecisionResolved { template, .. }
         | K::DecisionLapsed { template, .. }
@@ -594,7 +595,8 @@ impl<'a> Sifter<'a> {
                     let post = match &e.kind {
                         EventKind::RaceDecided { post, .. } => *post,
                         EventKind::Recount { post, .. }
-                        | EventKind::NominationRefused { post, .. } => Some(*post),
+                        | EventKind::NominationRefused { post, .. }
+                        | EventKind::PrimaryHeld { post, .. } => Some(*post),
                         _ => None,
                     };
                     self.lens.term_days(post, n)

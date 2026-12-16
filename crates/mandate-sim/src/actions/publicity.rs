@@ -39,7 +39,8 @@ pub(super) fn press(
     }
     let risk = press_gaffe_risk(state, content);
     spend(state, content, "press", false)?;
-    crate::politics::add_record(
+    crate::politics::add_presence(
+        content,
         &mut state.politics,
         pl.politician,
         content.career.record_gain.press as f32,

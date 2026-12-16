@@ -84,6 +84,8 @@ pub struct LobbyParams {
 pub struct CareerParams {
     /// Record gained per piece of visible work (the player and NPCs).
     pub record_gain: RecordGains,
+    /// The player's laws, by what they deliver (owner, 2026-12-16).
+    pub delivery: DeliveryParams,
     /// Share of every record lost each month.
     pub record_fade: f64,
     /// NPC officeholders' monthly record gain per unit of diligence, and the
@@ -164,12 +166,31 @@ pub struct RecordGains {
     pub canvass: f64,
     pub press: f64,
     /// Delivery (ENGAGEMENT §2.2): an ask kept, a campaign promise kept and
-    /// an ask broken (negative), read by the asks domain (E6); the player's
-    /// own bill becoming law, credited with V1.
+    /// an ask broken (negative), read by the asks domain (E6). The player's
+    /// own laws count by what they deliver ([`DeliveryParams`]).
     pub ask_kept: f64,
     pub promise_kept: f64,
     pub ask_broken: f64,
-    pub law_enacted: f64,
+}
+
+/// A record weighted by delivery (owner, 2026-12-16, decision 3: "the
+/// record of work counts what the player's laws delivered, so knowing the
+/// town pays at the ballot box"). Each month, each of the player's own laws
+/// in effect adds `per_month` × its delivery to their record, where
+/// delivery (0..1) = how far it runs (progress × funding × pilot × the
+/// option's effect, `policy::impact::scale`) × how well it fit what the
+/// town needed when it passed (where the need it answers stood among the
+/// worries where it applies, from the least felt, 0, to the most pressing,
+/// 1; `policy::need::Need::fit`). A law that names no worry counts
+/// `blind_fit`. Presence (bills introduced, votes,
+/// meetings, the press: `record_gain` but the asks') lifts a record no
+/// higher than `presence_ceiling`; delivery and kept word fill the rest.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct DeliveryParams {
+    pub per_month: f64,
+    pub blind_fit: f64,
+    pub presence_ceiling: f64,
 }
 
 /// NPC AI balance numbers (DEC-030). Scores and curves are in `politics.ai`.

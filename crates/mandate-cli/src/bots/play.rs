@@ -42,6 +42,9 @@ pub fn turn(
 /// (`directed` here is the proxy's commands alone, without a skip's
 /// limits: the tournament plays it through [`turn`].)
 pub fn play_turn_from(e: &mut Engine, content: &ContentBundle, strategy: &str, start_turn: u32) {
+    // The delivery probes (2026-12-16): `mixed` with the bill chosen by
+    // the need it answers, or regardless of need (`moves::Pick`).
+    let strategy = set_pick(strategy);
     if strategy == "directed" {
         directed_turn(e);
         return;
@@ -223,6 +226,11 @@ pub struct Probe {
     pub rival_quality: f64,
     /// The player's share less the best other candidate's.
     pub margin: f64,
+    /// What the player's laws in effect add to their record a month on
+    /// election day (0..1 scale; `policy::delivery`), and how well they
+    /// fit the town's needs, on the mean (0..1; 2026-12-16).
+    pub delivery: f64,
+    pub law_fit: f64,
 }
 
 /// The player's own race, if a campaign is open: (record, incumbent, the
@@ -340,6 +348,13 @@ pub fn play_full_with(
         .map(|p| f64::from(p.record))
         .unwrap_or(0.0);
     probe.laws = laws_enacted(&e, me);
+    {
+        let laws = mandate_sim::policy::delivery::Books::of(e.state(), content).sponsor(me);
+        probe.delivery = laws.iter().map(|d| d.gain).sum();
+        if !laws.is_empty() {
+            probe.law_fit = laws.iter().map(|d| d.fit).sum::<f64>() / laws.len() as f64;
+        }
+    }
     let families = drafted_families(&e, me);
     let lost = |probe: Probe, families| Played {
         won: false,

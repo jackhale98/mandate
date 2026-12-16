@@ -22,6 +22,7 @@ use std::collections::BTreeMap;
 
 pub mod backing;
 pub mod claims;
+pub mod delivery;
 pub mod district;
 pub mod drafting;
 pub mod families;
@@ -263,6 +264,13 @@ pub struct PolicyInstance {
     /// reaches the claim's horizon. `None` until tabled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub claims: Option<Vec<claims::Claim>>,
+    /// How well it fit what its town needed as it passed (0..1; owner,
+    /// 2026-12-16): where the need it answers stood among the worries where
+    /// it applies ([`need::Need::fit`]); what its delivery is weighed by in
+    /// its sponsor's record. `None` for a law that names no worry, a bill
+    /// not yet passed, or a law passed before save v67 (read as now).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fit: Option<f32>,
 }
 
 impl PolicyInstance {
@@ -907,6 +915,7 @@ pub fn probe(t: &PolicyTemplate, m: u32, params: &BTreeMap<String, f64>) -> Poli
         family: None,
         estimate: None,
         claims: None,
+        fit: None,
     }
 }
 
@@ -1739,6 +1748,15 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         } else {
             None
         };
+        // And how well it fits what the town needs as it passes (owner,
+        // 2026-12-16): what its delivery is weighed by in its sponsor's record.
+        let fit = if enacting {
+            need_of(r, pop, &t, Some(&inst), at)
+                .fit(&law_hoods(r.world, &inst))
+                .map(|n| n as f32)
+        } else {
+            None
+        };
         let p = &mut st.instances[i];
         let veto = record.veto;
         p.votes.push(record.clone());
@@ -1773,6 +1791,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.next_stage_on = None;
             p.enacted_on = Some(r.date);
             p.estimate = frozen;
+            p.fit = fit;
             p.awareness =
                 (p.awareness + r.content.legislature.enactment_awareness as f32).pmin(1.0);
             // The tally it passed by: a signature is no tally (it records
@@ -1794,6 +1813,15 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             p.cause = Some(ev);
             broker_standing(r.content, out, broker, true, ev);
         }
+    }
+}
+
+/// The neighbourhoods a bill or law applies to: its `area` clause's, else
+/// its jurisdiction's.
+pub fn law_hoods(world: &World, p: &PolicyInstance) -> Vec<usize> {
+    match p.area().filter(|a| !a.is_empty()) {
+        Some(a) => a.iter().map(|h| h.index()).collect(),
+        None => p.at().hoods(world),
     }
 }
 

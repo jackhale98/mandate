@@ -123,6 +123,7 @@ fn law(
             family: None,
             estimate: None,
             claims: None,
+            fit: None,
         });
     });
     id

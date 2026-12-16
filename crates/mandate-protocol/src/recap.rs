@@ -1247,6 +1247,14 @@ fn changes(engine: &Engine, r: &Recap) -> Vec<RecapChangeView> {
         );
         // Records fade each month (`career.record_fade`) unless renewed.
         add(&[("record", -1)], TextView::new("recap-why-record-fade"));
+        // The player's laws in force add what they deliver (owner,
+        // 2026-12-16; `policy::delivery`).
+        if !crate::places::record_laws(engine).is_empty() {
+            add(
+                &[("record", 1)],
+                TextView::new("recap-why-record-delivered"),
+            );
+        }
         let k = &content.career;
         let rec = a.record as f64;
         if rec < k.thin_record {

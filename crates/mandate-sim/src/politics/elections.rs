@@ -497,6 +497,39 @@ fn open_campaign(
                     outlook(st, id, year, term_limit, OFFICE_RETIRE_AGE) == Outlook::Usually
                         && rng.chance(OFFICE_STANDS_AGAIN)
                 });
+                // A challenge to the party's own holder (DEC-015; owner,
+                // 2026-12-16, decision 4): the player filed for the office
+                // their party holds, its holder stands again, and the office
+                // declares how a party chooses its candidate. Decided now, by
+                // the odds the nomination card shows; the winner is the
+                // party's nominee. Its own keyed draw: the jurisdiction's
+                // stream does not move.
+                let mut lost_primary = false;
+                let holder_runs = match (holder, player) {
+                    (Some(h), Some(me))
+                        if holder_runs
+                            && h != me
+                            && sought == Some(post)
+                            && gate
+                            && st.get(h).and_then(|p| p.party).is_some()
+                            && st.get(me).is_some_and(|p| {
+                                p.party == st.get(h).and_then(|x| x.party) && lives_in(world, p, at)
+                            }) =>
+                    {
+                        match super::primary::odds(
+                            r.content, c, st, pop, world, post, me, standing, h,
+                        ) {
+                            Some(o) => {
+                                let (won, share) = super::primary::roll(seed, day, post, o.odds);
+                                primary_held(st, r, out, post, &o, me, won, share);
+                                lost_primary = !won;
+                                !won
+                            }
+                            None => holder_runs,
+                        }
+                    }
+                    _ => holder_runs,
+                };
                 let strength = party_strength(pop, &all_hoods, np);
                 // A credible challenger (audit fix 4): the weaker the
                 // party holding the office (its approval against the
@@ -608,6 +641,9 @@ fn open_campaign(
                         gate,
                         nomination_min(r.content, c, post),
                     ));
+                    if lost_primary && let Some(x) = refused.as_mut() {
+                        x.reason = "primary";
+                    }
                 }
                 if !cands.is_empty() {
                     races.push(new_race(
@@ -836,6 +872,62 @@ fn open_campaign(
                 instead,
             },
             [Cause::Process(Process::Parties), behind],
+        );
+    }
+}
+
+/// A challenge decided (`primary`): the fact, what the holder remembers
+/// (beaten by the player, or stood against), and a lost challenge's cost
+/// with the party (`vote.primary.loss_standing`, applied by the player).
+#[allow(clippy::too_many_arguments)]
+fn primary_held(
+    st: &mut PoliticsState,
+    r: &Reads<'_>,
+    out: &mut Outs<'_>,
+    post: Post,
+    o: &super::primary::PrimaryOdds,
+    me: PoliticianId,
+    won: bool,
+    share: f64,
+) {
+    use crate::characters::{MemoryKind, remember};
+    let pct = |x: f64| clamp((x * 100.0).round(), 0.0, 100.0) as u32;
+    let holder_char = st.get(o.holder).map(|p| p.character);
+    let my_char = st.get(me).map(|p| p.character);
+    let mut causes = Causes::from(Cause::Process(Process::Parties));
+    if let Some(hc) = holder_char {
+        causes = causes.and(Cause::Actor(hc));
+    }
+    out.events.record(
+        r.date,
+        EventKind::PrimaryHeld {
+            post,
+            how: o.how.word().into(),
+            holder: o.holder.0,
+            won,
+            odds: pct(o.odds),
+            share: pct(share),
+        },
+        causes,
+    );
+    if let (Some(hc), Some(mc)) = (holder_char, my_char) {
+        let kind = if won {
+            MemoryKind::DefeatedMe
+        } else {
+            MemoryKind::StoodAgainstMe
+        };
+        let subject = Some(crate::characters::Subject::Seat { seat: post });
+        remember(st, r.content, r.date, hc, mc, kind, subject, None);
+    }
+    if !won {
+        out.effects.push(
+            crate::scheduler::Effect::PlayerTrack {
+                standing: r.content.politics.vote.primary.loss_standing as f32,
+                viability: 0.0,
+                money: 0.0,
+                legal_floor: None,
+            },
+            Cause::Process(Process::Parties),
         );
     }
 }
@@ -1518,7 +1610,7 @@ fn polarisation(pop: &PopulationState, hoods: &[u32], mean: &[f32]) -> f64 {
 
 /// Approval of local government among a constituency's residents (½ when
 /// nobody lives there).
-fn approval_in(pop: &PopulationState, hoods: &[u32]) -> f64 {
+pub(crate) fn approval_in(pop: &PopulationState, hoods: &[u32]) -> f64 {
     let (mut s, mut n) = (0.0, 0.0);
     for &h in hoods {
         for c in &pop.hoods[h as usize].cohorts {
@@ -2324,7 +2416,8 @@ pub(super) fn set_role(st: &mut PoliticsState, id: PoliticianId, role: Role) {
 
 /// Monthly: records fade (`career.record_fade`), and NPC officeholders'
 /// records drift toward their own diligence. The player has no baseline:
-/// their record is earned.
+/// their record is earned, and their laws in effect add what they deliver
+/// (owner, 2026-12-16; `policy::delivery`).
 pub fn monthly(st: &mut PoliticsState, r: &Reads<'_>, _out: &mut Outs<'_>) {
     let c = &r.content.career;
     let keep = (1.0 - c.record_fade) as f32;
@@ -2334,6 +2427,21 @@ pub fn monthly(st: &mut PoliticsState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             let diligence = c.diligence_integrity as f32 * p.integrity
                 + c.diligence_ambition as f32 * p.ambition;
             p.record = (p.record + c.npc_diligence_rate as f32 * diligence).pmin(1.0);
+        }
+    }
+    if let Some(me) = r.player.map(|p| p.politician) {
+        let books = crate::policy::delivery::Books {
+            content: r.content,
+            world: r.world,
+            exposure: &r.environment().exposure,
+            pop: r.population(),
+            policy: r.policy(),
+            finance: r.finance(),
+            since: crate::policy::delivery::play_began(r.meta, r.content),
+        };
+        let gain: f64 = books.sponsor(me).iter().map(|d| d.gain).sum();
+        if gain > 0.0 {
+            super::add_record(st, me, gain as f32);
         }
     }
 }

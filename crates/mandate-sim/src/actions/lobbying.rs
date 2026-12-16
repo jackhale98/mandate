@@ -1011,7 +1011,8 @@ fn apply(state: &mut State, content: &ContentBundle, p: &Pitch, success: bool, g
         subject,
         (opinion != 0.0).then_some(opinion),
     );
-    crate::politics::add_record(
+    crate::politics::add_presence(
+        content,
         &mut state.politics,
         p.actor,
         content.career.record_gain.lobby as f32,

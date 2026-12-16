@@ -731,6 +731,7 @@ pub fn salience(kind: &EventKind) -> Salience {
         }
         | K::PlayerDeselected
         | K::NominationRefused { .. }
+        | K::PrimaryHeld { .. }
         | K::PlayerImprisoned { .. }
         | K::PlayerReleased
         | K::CareerEnded { .. }
@@ -781,6 +782,7 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::ElectionHeld { .. } => "election_held",
         K::PlayerDeselected => "player_deselected",
         K::NominationRefused { .. } => "nomination_refused",
+        K::PrimaryHeld { .. } => "primary_held",
         K::DecisionOpened { .. } => "decision_opened",
         K::DecisionResolved { .. } => "decision_resolved",
         K::DecisionLapsed { .. } => "decision_lapsed",

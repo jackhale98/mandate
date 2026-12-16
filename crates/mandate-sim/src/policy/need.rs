@@ -28,6 +28,10 @@ use mandate_content::{ContentBundle, HazardKey, MechanismDef, NeedParams, Policy
 use mandate_core::math::{PortableFloat, clamp};
 use std::collections::BTreeMap;
 
+/// The narrowest spread of worries [`Need::fit`] divides by (a town whose
+/// worries are all alike reads its laws' fit on this span, not on noise).
+const FIT_SPAN: f64 = 0.05;
+
 /// A policy's need, as each neighbourhood feels it, and what it costs a
 /// resident: what turns value alignment into a reaction.
 #[derive(Clone, Debug)]
@@ -134,6 +138,57 @@ impl<'a> Need<'a> {
         // any disaster raises the worry.
         let risk = self.risk(hood);
         Some(clamp(need.pmax(risk), 0.0, 1.0))
+    }
+
+    /// The need a law answers where it applies (0..1; owner, 2026-12-16):
+    /// its worries' level in each of `hoods`, weighted by residents. `None`
+    /// for a policy that names no worry.
+    pub fn answered(&self, hoods: &[usize]) -> Option<f64> {
+        if !self.applies() {
+            return None;
+        }
+        let (mut acc, mut w) = (0.0, 0.0);
+        for &h in hoods {
+            let n = self.pop.hood_total(h) as f64;
+            acc += n * self.level(h).unwrap_or(0.0);
+            w += n;
+        }
+        Some(if w > 0.0 { acc / w } else { 0.0 })
+    }
+
+    /// How well a law fits what `hoods` need (0..1; owner, 2026-12-16):
+    /// where the need it answers ([`Need::answered`]) stands among their
+    /// worries, each weighted by residents, from the least felt (0) to the
+    /// most pressing (1). A law on the town's top worry fits it fully; one
+    /// on a worry nobody there has, not at all. `None` for a policy that
+    /// names no worry.
+    pub fn fit(&self, hoods: &[usize]) -> Option<f64> {
+        let answered = self.answered(hoods)?;
+        let mut levels: Vec<f64> = Vec::new();
+        let mut w = 0.0;
+        for &h in hoods {
+            let n = self.pop.hood_total(h) as f64;
+            let Some(c) = self.pop.hood_concerns.get(h) else {
+                continue;
+            };
+            if levels.len() < c.levels.len() {
+                levels.resize(c.levels.len(), 0.0);
+            }
+            for (acc, l) in levels.iter_mut().zip(&c.levels) {
+                *acc += n * f64::from(*l);
+            }
+            w += n;
+        }
+        if w <= 0.0 || levels.is_empty() {
+            return Some(0.0);
+        }
+        let low = levels.iter().fold(f64::INFINITY, |a, b| a.pmin(*b)) / w;
+        let top = levels.iter().fold(0.0, |a: f64, b| a.pmax(*b)) / w;
+        Some(clamp(
+            (answered - low) / (top - low).pmax(FIT_SPAN),
+            0.0,
+            1.0,
+        ))
     }
 
     /// The neighbourhood's risk of the hazards the policy protects

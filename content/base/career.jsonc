@@ -13,12 +13,21 @@
       "town_hall": 0.06,
       "canvass": 0.0,              // presence, not delivery (DEC-097 §1): door-knocking alone builds no record (audit fix 1)
       "press": 0.03,
-      // Delivery (ENGAGEMENT §2.2): asks (E6) and the player's own laws (V1).
+      // Delivery (ENGAGEMENT §2.2): asks (E6); the player's own laws count by
+      // what they deliver (`delivery`, below).
       "ask_kept": 0.05,
       "promise_kept": 0.08,        // a campaign promise
       "ask_broken": -0.04,
-      "law_enacted": 0.08,
     },
+    // A record weighted by delivery (owner, 2026-12-16, decision 3): each month
+    // each of the player's laws in effect adds per_month × how far it runs ×
+    // how well it fit what the town needed when it passed (where the need it
+    // answers stood among the worries where it applies, from the least felt,
+    // 0, to the most pressing, 1; blind_fit for a law that names no worry).
+    // Presence (the gains above but the asks') lifts the record no higher than
+    // presence_ceiling; delivery and kept word fill the rest
+    // (balance/2026-12-16-a-delivery-weighted-record.md).
+    "delivery": { "per_month": 0.03, "blind_fit": 0.25, "presence_ceiling": 0.6 },
     "record_fade": 0.08,           // monthly
     "npc_diligence_rate": 0.08,    // NPC officeholders drift toward their diligence
     "diligence_integrity": 0.5,

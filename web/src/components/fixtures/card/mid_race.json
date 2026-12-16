@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 204
+          "margin_pm": 151
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 131
+          "margin_pm": 137
         },
         {
           "factor": "issues",
           "key": "factor-issues",
-          "margin_pm": -79
+          "margin_pm": -81
         }
       ]
     }
@@ -99,17 +99,17 @@
           {
             "factor": "shock",
             "key": "factor-shock",
-            "margin_pm": 248
+            "margin_pm": 249
           },
           {
             "factor": "valence",
             "key": "factor-valence",
-            "margin_pm": 135
+            "margin_pm": 136
           },
           {
             "factor": "issues",
             "key": "factor-issues",
-            "margin_pm": -70
+            "margin_pm": -71
           }
         ]
       },
@@ -443,6 +443,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39X.S0.-.B2GE.BR43.-.U59KZ.19X",
-  "build": "0.1.0 · 9993e011"
+  "code": "M1.39X.S0.-.B2GE.BR43.-.JFX3J.7T2",
+  "build": "0.1.0 · 628a23b9"
 }

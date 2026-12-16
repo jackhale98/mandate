@@ -228,6 +228,19 @@ pub enum EventKind {
         min_standing: Option<u32>,
         instead: Option<crate::politics::Post>,
     },
+    /// The player challenged their own party's holder of an office (DEC-015;
+    /// owner, 2026-12-16): `how` the office's candidate selection
+    /// (`open_primary`, `party_members`, `party_leadership`), the holder,
+    /// whether the player won the nomination, the chance shown and rolled
+    /// and the share of the selectorate won, in per cent.
+    PrimaryHeld {
+        post: crate::politics::Post,
+        how: String,
+        holder: u32,
+        won: bool,
+        odds: u32,
+        share: u32,
+    },
     /// The director spotlighted a decision (DEC-033, DEC-077 §4).
     DecisionOpened {
         decision: u32,

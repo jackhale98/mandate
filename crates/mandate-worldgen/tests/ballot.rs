@@ -26,6 +26,20 @@ fn world(seed: u64) -> Engine {
     generate(&WorldConfig::new(seed, WorldSize::Small), content()).unwrap()
 }
 
+/// A world whose offices declare no candidate selection: the party backs
+/// its own holder and takes no challenge (a primary is `primary.rs`'s).
+fn world_without_primaries(seed: u64) -> Engine {
+    let mut c = (*content()).clone();
+    for k in c.constitutions.values_mut() {
+        for t in k.tiers.iter_mut() {
+            for o in t.offices.iter_mut() {
+                o.candidate_selection = None;
+            }
+        }
+    }
+    generate(&WorldConfig::new(seed, WorldSize::Small), Arc::new(c)).unwrap()
+}
+
 fn post_of(f: Option<Filing>) -> Post {
     match f {
         Some(Filing::Stand { post }) => post,
@@ -160,8 +174,10 @@ fn filing_against_the_party_s_own_holder_leaves_the_player_their_seat() {
     // The holder's draw (they usually stand again) decides; over seeds both
     // outcomes occur, and each is the rule.
     let (mut fell_back, mut nominated) = (0, 0);
+    // Offices that take no challenge (2026-12-16: the base constitution's
+    // hold open primaries, `primary.rs`).
     for seed in 1..=12u64 {
-        let mut e = world(seed);
+        let mut e = world_without_primaries(seed);
         let Some(seat) = seat_filing(e.state(), e.content()).map(|f| post_of(Some(f))) else {
             continue;
         };
@@ -177,7 +193,7 @@ fn filing_against_the_party_s_own_holder_leaves_the_player_their_seat() {
         }
         set_holder(&mut e, true);
         let (exec, holder) = executive(&e);
-        let mut twin = world(seed);
+        let mut twin = world_without_primaries(seed);
         set_holder(&mut twin, true);
         let filed = Some(Filing::Stand { post: exec });
         if !open_campaign(&mut e, filed, 60.0) || !open_campaign(&mut twin, None, 60.0) {

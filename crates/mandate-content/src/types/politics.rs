@@ -286,6 +286,49 @@ pub struct VoteParams {
     pub coattail_weight: f64,
     /// Who stands against a party that holds an office (audit fix 4).
     pub challenger: ChallengerParams,
+    /// A member's challenge to their own party's holder (DEC-015; owner,
+    /// 2026-12-16, decision 4).
+    pub primary: PrimaryParams,
+}
+
+/// A challenge to the party's sitting holder for an office, decided by the
+/// office's candidate selection (DEC-015, `OfficeDef::candidate_selection`)
+/// the day the campaign opens. The challenger's chance is the logistic of
+/// `edge` + `record` × (their record − the holder's) + `standing` ×
+/// (their Standing − 50) ÷ 100 + `discontent` × (the nation's approval of
+/// local government − the jurisdiction's) + `scandal` × (the holder's
+/// scandal − theirs): the odds shown are the odds rolled. A challenger who
+/// loses pays `loss_standing` with the party.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PrimaryParams {
+    pub open_primary: PrimaryWeights,
+    pub party_members: PrimaryWeights,
+    pub party_leadership: PrimaryWeights,
+    pub loss_standing: f64,
+}
+
+/// What one selectorate weighs in a challenge ([`PrimaryParams`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PrimaryWeights {
+    /// The holder's edge (negative: the challenger starts behind).
+    pub edge: f64,
+    pub record: f64,
+    pub standing: f64,
+    pub discontent: f64,
+    pub scandal: f64,
+}
+
+impl PrimaryParams {
+    /// The weights of a selection method.
+    pub fn weights(&self, how: CandidateSelection) -> &PrimaryWeights {
+        match how {
+            CandidateSelection::OpenPrimary => &self.open_primary,
+            CandidateSelection::PartyMembers => &self.party_members,
+            CandidateSelection::PartyLeadership => &self.party_leadership,
+        }
+    }
 }
 
 /// A credible challenger appears when the governing party is weak (audit

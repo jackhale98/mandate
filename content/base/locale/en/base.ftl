@@ -399,6 +399,15 @@ ui-late-night-used = Late night used
 ui-tracks = Pressure tracks
 track-viability = Viability
 track-record = Record of work
+# The player's laws in force and what each adds to the record of work a
+# month (owner, 2026-12-16: the record counts what the laws deliver).
+ui-record-laws-title = Your laws on your record
+ui-record-law = { $name }: +{ $pts } a month ({ $need }, { $running }% under way)
+ui-record-need-high = answers a pressing need
+ui-record-need-some = answers a real need
+ui-record-need-low = answers little need
+ui-record-need-none = names no worry
+ui-record-laws-help = Each month the laws you have passed since you began, once in force, add to your record of work by what they deliver: how far they are carried out, times how well they answered what the town needed most when they passed. Bills, votes and meetings alone lift it to { $ceiling } at most.
 track-standing = Standing
 track-legal_jeopardy = Legal jeopardy
 track-threat = Threat
@@ -836,6 +845,29 @@ ui-nomination-backs-holder = Your party backs its own holder when they run again
 ui-nomination-warn-seat = If { $holder } runs again, the party nominates them and you run for your seat instead.
 ui-nomination-warn-none = If { $holder } runs again, the party nominates them and you will not be on the ballot.
 ui-nomination-gate = Your party asks Standing of { $min } for this. Yours is { $standing }.
+# A challenge to the party's own holder of an office (DEC-015; owner,
+# 2026-12-16): the office's candidate selection decides it the day the
+# campaign opens, at the odds shown.
+ui-file-challenge = Challenge for { $post }
+ui-nomination-warn-primary-seat = If { $holder } runs again, you face them for your party's nomination. Lose, and you run for your seat instead.
+ui-nomination-warn-primary-none = If { $holder } runs again, you face them for your party's nomination. Lose, and you will not be on the ballot.
+ui-primary-title = The party's nomination
+ui-primary-how = Decided by { $how } the day the campaign opens.
+ui-primary-odds = Your chance against { $holder } today: { $odds }%
+ui-primary-loss = Losing costs you { $n } Standing with your party.
+primary-method-open_primary = an open primary of your party's voters
+primary-method-party_members = a vote of your party's members
+primary-method-party_leadership = your party's leadership
+primary-part-record-up = Your record of work is stronger than theirs.
+primary-part-record-down = Their record of work is stronger than yours.
+primary-part-standing-up = Your party thinks well of you.
+primary-part-standing-down = Your Standing with your party is low.
+primary-part-discontent-up = The town is less happy than the country with how it is run.
+primary-part-discontent-down = The town is happier than the country with how it is run.
+primary-part-scandal-up = A scandal hangs over them.
+primary-part-scandal-down = A scandal hangs over you.
+event-primary-won = You beat { $holder } for your party's nomination for { $post } in { $how }, with { $share }% (your chance was { $odds }%).
+event-primary-lost = { $holder } beat you for your party's nomination for { $post } in { $how }. You took { $share }% (your chance was { $odds }%).
 # A nomination the party refused when the campaign opened (play note 20):
 # the reason, then what the player stands for now.
 nomination-refused = { $why } { $then }
@@ -843,6 +875,7 @@ nomination-why-holder = Your party has nominated { $holder } again for { $post }
 nomination-why-standing = Your party will not back you for { $post } with Standing of { $standing }. It asks { $min }.
 nomination-why-party = Your party is putting no one up for { $post } this time.
 nomination-why-other = Your party did not nominate you for { $post }.
+nomination-why-primary = { $holder } beat you for your party's nomination for { $post }.
 nomination-then-seat = You are running for your seat in { $district }.
 nomination-then-post = You are running for { $instead } again.
 nomination-then-none = You are not on the ballot.

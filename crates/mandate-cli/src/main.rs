@@ -916,10 +916,16 @@ fn run(cli: Cli) -> Result<(), String> {
                     for s in &detail {
                         row.insert(
                             s.clone(),
-                            match bots::play(&content, seed, s) {
-                                Some((won, share)) => {
-                                    serde_json::json!({ "won": won, "share": share })
-                                }
+                            match bots::play_full(&content, seed, s) {
+                                Some(p) => serde_json::json!({
+                                    "won": p.won,
+                                    "share": p.share,
+                                    "record": p.probe.record,
+                                    "record_open": p.probe.record_open,
+                                    "laws": p.probe.laws,
+                                    "delivery": p.probe.delivery,
+                                    "law_fit": p.probe.law_fit,
+                                }),
                                 None => serde_json::Value::Null,
                             },
                         );

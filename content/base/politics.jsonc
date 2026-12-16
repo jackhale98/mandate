@@ -116,6 +116,20 @@
         // better recruits, as a weak governing party does for an office).
         "seat_record_scale": 4.0,
       },
+      // A member's challenge to their own party's holder of an office, by the
+      // office's candidate selection (DEC-015; owner, 2026-12-16, decision 4),
+      // decided as the campaign opens: logistic of edge + record × (record −
+      // the holder's) + standing × (Standing − 50) ÷ 100 + discontent × (the
+      // nation's approval of local government − the jurisdiction's) + scandal
+      // × (the holder's scandal − the challenger's). The voters weigh the
+      // record and the town's mood; members the record and the party; the
+      // leadership the party above all. A loss costs Standing.
+      "primary": {
+        "open_primary": { "edge": -0.6, "record": 3.0, "standing": 1.0, "discontent": 6.0, "scandal": 2.0 },
+        "party_members": { "edge": -0.8, "record": 2.0, "standing": 3.0, "discontent": 3.0, "scandal": 2.0 },
+        "party_leadership": { "edge": -1.2, "record": 1.0, "standing": 5.0, "discontent": 1.0, "scandal": 3.0 },
+        "loss_standing": -10.0,
+      },
     },
     "turnout": {
       "standalone": 0.55,
