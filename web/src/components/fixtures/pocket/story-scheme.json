@@ -158,7 +158,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3713,
+      "event": 3714,
       "id": 16,
       "text_key": "event-campaign-opened"
     },
@@ -203,7 +203,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3710,
+      "event": 3711,
       "id": 13,
       "text_key": "event-policy-defeated"
     },
@@ -433,8 +433,8 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 15,
-        "day_number": 737618,
+        "day": 13,
+        "day_number": 737616,
         "month": 11,
         "year": 2020
       },
@@ -723,8 +723,8 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 15,
-        "day_number": 737618,
+        "day": 13,
+        "day_number": 737616,
         "month": 11,
         "year": 2020
       },
@@ -995,8 +995,8 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 15,
-        "day_number": 737618,
+        "day": 13,
+        "day_number": 737616,
         "month": 11,
         "year": 2020
       },
@@ -1256,8 +1256,8 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 15,
-        "day_number": 737618,
+        "day": 13,
+        "day_number": 737616,
         "month": 11,
         "year": 2020
       },
@@ -1498,8 +1498,8 @@
       },
       "days_left": 0,
       "deadline": {
-        "day": 15,
-        "day_number": 737618,
+        "day": 13,
+        "day_number": 737616,
         "month": 11,
         "year": 2020
       },
@@ -1900,10 +1900,10 @@
         "town": "Halobridge",
         "ward": "Abbey Green",
         "ward_cast": "yes",
-        "weeks": "1",
+        "weeks": "5",
         "year": "2020"
       },
-      "ended": null,
+      "ended": "ended",
       "next": null,
       "stages": [
         {
@@ -2079,6 +2079,51 @@
           "event": 3771,
           "id": 3771,
           "text_key": "arc-rival-showdown"
+        },
+        {
+          "args": {
+            "ally": "Dita Tamsin",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Goran Brackenwood",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Imre Rasku",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-journalist",
+            "chamber_key": "talk-body-council",
+            "clock_day": "24",
+            "clock_month_key": "month-10",
+            "day": "27",
+            "hall": "Bridgegate",
+            "month_key": "month-9",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "paper": "The Halobridge Herald",
+            "paper_cast": "yes",
+            "place": "Halobridge",
+            "player": "Selma Rookley",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "rival": "Oona Harrow",
+            "rival_role_key": "occupation-teacher",
+            "town": "Halobridge",
+            "ward": "Abbey Green",
+            "ward_cast": "yes",
+            "weeks": "5",
+            "year": "2020"
+          },
+          "date": {
+            "day": 4,
+            "day_number": 737607,
+            "month": 11,
+            "year": 2020
+          },
+          "event": 3814,
+          "id": 3814,
+          "text_key": "arc-rival-won"
         }
       ],
       "title_key": "arc-rival"

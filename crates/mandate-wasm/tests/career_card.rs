@@ -654,3 +654,28 @@ fn the_opening_is_rated_while_the_player_plays() {
     command(&mut b, CommandDto::StepAway);
     assert_eq!(card(&mut b).map(|x| x.opening), Some(c.opening));
 }
+
+/// The ending says how long the act ran in the nearest whole month under a
+/// year: two months on, it says two months, never "a month" (playtest
+/// 2026-12-15: September 9 to November 8 read "after a month").
+#[test]
+fn stepping_away_names_the_nearest_month() {
+    let mut s = new_game(SEED);
+    let began = legacy(&mut s).began.day_number;
+    let mut turns = 0;
+    while pocket(&mut s).date.day_number < began + 55 {
+        command(&mut s, CommandDto::EndTurn);
+        turns += 1;
+        assert!(turns < 40, "the act ran fifty-five days");
+    }
+    command(&mut s, CommandDto::StepAway);
+    let l = legacy(&mut s);
+    let days = l.closed.as_ref().expect("closed").day_number - began;
+    let ending = l.ending.expect("an ending");
+    let months: u32 = ending.args["months"].parse().unwrap();
+    assert_eq!(ending.args["span"], "months");
+    // Within half a month of the days that passed.
+    let off = (months * 365).abs_diff(days * 12);
+    assert!(off <= 365 / 2, "{days} days read as {months} months");
+    assert!(months >= 2, "{days} days read as {months} months");
+}

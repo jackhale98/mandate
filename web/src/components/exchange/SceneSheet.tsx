@@ -314,6 +314,23 @@ function Scene({ v }: { v: ArcSceneView }) {
           {cost}
         </span>,
       );
+    // On the stage, a line that lands the same way with every group in the room says so once ("−− everyone"),
+    // so the row keeps to its lines on a phone (playtest 2026-12-15).
+    const t0 = o.tags[0];
+    if (
+      !spelled &&
+      t0 &&
+      v.groups.length > 1 &&
+      o.tags.length === v.groups.length &&
+      o.tags.every((t) => arrows(t) === arrows(t0) && t.exact === t0.exact)
+    ) {
+      out.push(
+        <span key="all" className="scn-tag" data-range={t0.exact ? undefined : "true"}>
+          <b aria-hidden="true">{arrows(t0)}</b> {tr.t("ui-scene-tag-all")}
+        </span>,
+      );
+      return out;
+    }
     for (const t of o.tags)
       out.push(
         spelled ? (

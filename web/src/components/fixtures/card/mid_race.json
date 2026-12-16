@@ -47,12 +47,12 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -318
+          "margin_pm": -332
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -96
+          "margin_pm": -95
         },
         {
           "factor": "valence",
@@ -99,12 +99,12 @@
           {
             "factor": "record",
             "key": "factor-record",
-            "margin_pm": -267
+            "margin_pm": -264
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": -145
+            "margin_pm": -144
           },
           {
             "factor": "party",
@@ -131,7 +131,7 @@
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 280,
+  "days_served": 286,
   "years_tenths": 8,
   "decisions": [],
   "arcs": [
@@ -470,10 +470,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737580,
+      "day_number": 737586,
       "year": 2020,
       "month": 10,
-      "day": 8
+      "day": 14
     },
     "facts": [
       {
@@ -506,15 +506,17 @@
       "decisions": "0",
       "elections_won": "0",
       "laws_passed": "0",
+      "months": "9",
       "posts_held": "1",
+      "span": "months",
       "years": "1"
     }
   },
   "ended_on": {
-    "day_number": 737580,
+    "day_number": 737586,
     "year": 2020,
     "month": 10,
-    "day": 8
+    "day": 14
   },
   "ended_posts": [
     {
@@ -538,6 +540,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39V.S0.-.B2GE.BR43.-.Y8SS3.LA5",
-  "build": "0.1.0 · 68cdd21a"
+  "code": "M1.39V.S0.-.B2GE.BR43.-.CSIDL.575",
+  "build": "0.1.0 · 35b24863"
 }

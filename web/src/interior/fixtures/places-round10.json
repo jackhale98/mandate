@@ -25,12 +25,12 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1288,
+          "id": 1294,
           "ambient_slot": null,
-          "name": "",
-          "role_key": "occupation-party_chair",
+          "name": "Wilma Hale",
+          "role_key": "occupation-business_leader",
           "tier": "principal",
-          "level": "unknown",
+          "level": "known",
           "rumoured": false,
           "can_talk": true,
           "has_news": false
@@ -63,23 +63,23 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1288,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-party_chair",
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
         "id": 1294,
         "ambient_slot": null,
         "name": "Wilma Hale",
         "role_key": "occupation-business_leader",
         "tier": "principal",
         "level": "known",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1288,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-party_chair",
+        "tier": "principal",
+        "level": "unknown",
         "rumoured": false,
         "can_talk": true,
         "has_news": false
@@ -119,8 +119,8 @@
       }
     ],
     "here_as": [
-      "visitor",
       "presiding",
+      "visitor",
       "visitor",
       "visitor",
       "visitor"

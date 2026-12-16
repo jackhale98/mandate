@@ -1,8 +1,8 @@
 {
   "at": {
-    "id": 6,
+    "id": 8,
     "kind": "municipality",
-    "name": "Pelldale",
+    "name": "Halobridge",
     "name_key": "jurisdiction-municipality",
     "tier": "local"
   },
@@ -15,8 +15,8 @@
       "days_left": 0,
       "decision": 0,
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -25,19 +25,19 @@
         "args": {
           "chamber_key": "talk-body-council",
           "crisis_key": "crisis-disaster_recovery",
-          "hood": "Pelldale",
+          "hood": "Orchardfield",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Vic Alder",
+          "official": "Nadia Gallowaywood",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Petrovley",
-          "organiser_role_key": "occupation-organiser",
-          "player": "Birgit Wexler",
-          "region": "Meravale",
+          "organiser": "Sana Vargawell",
+          "organiser_role_key": "occupation-shopkeeper",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Pelldale"
+          "town": "Halobridge"
         },
         "key": "dilemma-flood-money"
       },
@@ -47,16 +47,12 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 81,
+            "neighborhood": 101,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
         },
         "power": "office"
       },
@@ -73,18 +69,18 @@
       "days_left": 0,
       "decision": null,
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
       "kind": "ask",
       "label": {
         "args": {
-          "asker": "Neve Petrovley",
-          "asker_hood": "Pelldale",
-          "asker_occupation": "organiser",
-          "asker_role_key": "occupation-organiser",
+          "asker": "Sana Vargawell",
+          "asker_hood": "Orchardfield",
+          "asker_occupation": "shopkeeper",
+          "asker_role_key": "occupation-shopkeeper",
           "chamber_key": "talk-body-council",
           "crisis_key": "ask-crisis-disaster_recovery",
           "days": "0",
@@ -92,13 +88,13 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Vic Alder",
+          "official": "Nadia Gallowaywood",
           "official_role_key": "role-mayor",
-          "player": "Birgit Wexler",
-          "region": "Meravale",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Pelldale"
+          "town": "Halobridge"
         },
         "key": "ask-flood-shelter"
       },
@@ -106,11 +102,11 @@
         "halves": 0,
         "person": {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": true,
-          "id": 1215,
-          "level": "detailed",
-          "name": "Vic Alder",
+          "id": 1031,
+          "level": "known",
+          "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -118,37 +114,37 @@
         "place": {
           "kind_key": "town_hall",
           "location": {
-            "place": 99,
+            "place": 132,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 100,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Halobridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Halobridge"
         },
         "power": null
       },
       "route": {
         "action": "talk",
-        "here": true,
+        "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 100,
         "to": {
           "kind_key": "town_hall",
           "location": {
-            "place": 99,
+            "place": 132,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 100,
           "neighborhood_args": {
-            "centre_town": "Pelldale"
+            "centre_town": "Halobridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood_name": "Halobridge"
         }
       },
       "stage": "struck",
@@ -160,43 +156,43 @@
       "available": true,
       "beat": "box",
       "blocked_key": null,
-      "days_left": 19,
+      "days_left": 18,
       "decision": null,
       "due": {
-        "day": 7,
-        "day_number": 737365,
+        "day": 4,
+        "day_number": 737362,
         "month": 3,
         "year": 2020
       },
       "kind": "visit",
       "label": {
         "args": {
-          "above": "Meravale",
-          "away": "684",
+          "above": "Loreshire",
+          "away": "376",
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "4",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
-          "hall": "Pelldale",
-          "homes": "562",
-          "hood": "Pelldale",
+          "hall": "Bridgegate",
+          "homes": "277",
+          "hood": "Orchardfield",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Vic Alder",
+          "official": "Nadia Gallowaywood",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Petrovley",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Pelldale",
-          "player": "Birgit Wexler",
-          "region": "Meravale",
+          "organiser": "Sana Vargawell",
+          "organiser_role_key": "occupation-shopkeeper",
+          "place": "Halobridge",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "repaired": "0",
-          "town": "Pelldale",
+          "town": "Halobridge",
           "weeks": "1",
           "year": "2020"
         },
@@ -206,18 +202,14 @@
         "halves": 2,
         "person": null,
         "place": {
-          "kind_key": "town_hall",
+          "kind_key": "community_centre",
           "location": {
-            "place": 99,
+            "place": 139,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood": 104,
+          "neighborhood_name": "Bridgegate"
         },
         "power": null
       },
@@ -225,20 +217,16 @@
         "action": "visit",
         "here": true,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 104,
         "to": {
-          "kind_key": "town_hall",
+          "kind_key": "community_centre",
           "location": {
-            "place": 99,
+            "place": 139,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood": 104,
+          "neighborhood_name": "Bridgegate"
         }
       },
       "stage": "struck",
@@ -257,34 +245,30 @@
       "at": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
-        "neighborhood_args": {
-          "centre_town": "Pelldale"
-        },
-        "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       },
       "kind": "area",
-      "name": "Pelldale",
+      "name": "Orchardfield",
       "person": null,
       "role": "hood"
     },
     {
       "at": null,
       "kind": "person",
-      "name": "Neve Petrovley",
+      "name": "Sana Vargawell",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1423,
-        "level": "detailed",
-        "name": "Neve Petrovley",
-        "role_key": "occupation-organiser",
+        "id": 1404,
+        "level": "heard",
+        "name": "Sana Vargawell",
+        "role_key": "occupation-shopkeeper",
         "rumoured": false,
         "tier": "named"
       },
@@ -292,35 +276,31 @@
     },
     {
       "at": {
-        "kind_key": "town_hall",
+        "kind_key": "community_centre",
         "location": {
-          "place": 99,
+          "place": 139,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
-        "neighborhood_args": {
-          "centre_town": "Pelldale"
-        },
-        "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       },
       "kind": "place",
-      "name": "Pelldale",
+      "name": "Bridgegate",
       "person": null,
       "role": "hall"
     },
     {
       "at": null,
       "kind": "person",
-      "name": "Vic Alder",
+      "name": "Nadia Gallowaywood",
       "person": {
         "ambient_slot": null,
-        "can_talk": true,
+        "can_talk": false,
         "has_news": true,
-        "id": 1215,
-        "level": "detailed",
-        "name": "Vic Alder",
+        "id": 1031,
+        "level": "known",
+        "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -330,58 +310,58 @@
     {
       "at": null,
       "kind": "jurisdiction",
-      "name": "Meravale",
+      "name": "Loreshire",
       "person": null,
       "role": "above"
     }
   ],
   "clock": {
-    "days_left": 19,
+    "days_left": 18,
     "due": {
-      "day": 7,
-      "day_number": 737365,
+      "day": 4,
+      "day_number": 737362,
       "month": 3,
       "year": 2020
     },
     "text": {
       "args": {
-        "days": "19"
+        "days": "18"
       },
       "key": "now-clock-days"
     }
   },
-  "days": 15,
+  "days": 6,
   "ended": null,
   "headline": {
     "args": {
-      "above": "Meravale",
-      "away": "684",
+      "above": "Loreshire",
+      "away": "376",
       "chamber_key": "talk-body-council",
-      "clock_day": "7",
+      "clock_day": "4",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
-      "hall": "Pelldale",
+      "hall": "Bridgegate",
       "headline_key": "headline-arc-flood-struck",
-      "homes": "562",
-      "hood": "Pelldale",
+      "homes": "277",
+      "hood": "Orchardfield",
       "month_key": "month-2",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "official": "Vic Alder",
+      "official": "Nadia Gallowaywood",
       "official_cast": "yes",
       "official_role_key": "role-mayor",
       "ok": "yes",
-      "organiser": "Neve Petrovley",
-      "organiser_role_key": "occupation-organiser",
-      "place": "Pelldale",
-      "player": "Birgit Wexler",
-      "region": "Meravale",
+      "organiser": "Sana Vargawell",
+      "organiser_role_key": "occupation-shopkeeper",
+      "place": "Halobridge",
+      "player": "Selma Rookley",
+      "region": "Loreshire",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
       "repaired": "0",
-      "town": "Pelldale",
+      "town": "Halobridge",
       "weeks": "1",
       "year": "2020"
     },
@@ -391,40 +371,40 @@
       "month": 2,
       "year": 2020
     },
-    "id": 3856,
+    "id": 3528,
     "text_key": "event-arc-press"
   },
   "history": [
     {
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
+        "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "562",
-        "hood": "Pelldale",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -434,37 +414,37 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3856,
+      "id": 3528,
       "text_key": "event-arc-press"
     },
     {
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "562",
-        "hood": "Pelldale",
+        "hall": "Bridgegate",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -474,7 +454,7 @@
         "month": 2,
         "year": 2020
       },
-      "id": 3855,
+      "id": 3527,
       "text_key": "arc-flood-struck"
     }
   ],
@@ -483,7 +463,7 @@
   "level": "known",
   "next": null,
   "stage": {
-    "event": 3855,
+    "event": 3527,
     "id": "struck",
     "since": {
       "day": 8,
@@ -493,32 +473,32 @@
     },
     "text": {
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "562",
-        "hood": "Pelldale",
+        "hall": "Bridgegate",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -527,32 +507,32 @@
   },
   "title": {
     "args": {
-      "above": "Meravale",
-      "away": "684",
+      "above": "Loreshire",
+      "away": "376",
       "chamber_key": "talk-body-council",
-      "clock_day": "7",
+      "clock_day": "4",
       "clock_month_key": "month-3",
       "crisis_key": "crisis-disaster_recovery",
       "day": "1",
-      "hall": "Pelldale",
-      "homes": "562",
-      "hood": "Pelldale",
+      "hall": "Bridgegate",
+      "homes": "277",
+      "hood": "Orchardfield",
       "month_key": "month-2",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "official": "Vic Alder",
+      "official": "Nadia Gallowaywood",
       "official_cast": "yes",
       "official_role_key": "role-mayor",
-      "organiser": "Neve Petrovley",
-      "organiser_role_key": "occupation-organiser",
-      "place": "Pelldale",
-      "player": "Birgit Wexler",
-      "region": "Meravale",
+      "organiser": "Sana Vargawell",
+      "organiser_role_key": "occupation-shopkeeper",
+      "place": "Halobridge",
+      "player": "Selma Rookley",
+      "region": "Loreshire",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
       "repaired": "0",
-      "town": "Pelldale",
+      "town": "Halobridge",
       "weeks": "1",
       "year": "2020"
     },

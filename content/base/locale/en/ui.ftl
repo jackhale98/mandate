@@ -642,6 +642,8 @@ ui-scene-points = Points are hundredths of the room's lean, from −100 to +100.
 ui-scene-range = { $lo } to { $hi }
 ui-scene-chance = { $pct }% chance it stands up
 ui-scene-chance-short = { $pct }%
+# A line's tag on the stage when it lands the same way with every group in the room.
+ui-scene-tag-all = everyone
 ui-scene-no-cost = No cost
 ui-scene-lands-up-1 = Lands a little with { $group }
 ui-scene-lands-up-2 = Lands well with { $group }

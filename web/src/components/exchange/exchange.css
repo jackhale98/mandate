@@ -50,10 +50,10 @@
 .scn-why-prompt { margin: 0 8px 2px; text-align: right; font-size: 0.8rem; }
 
 /* The audience strip: one chip a group, its width by its weight. */
-/* Narrow screens: the chips wrap to a second row before a name is cut (playtest 2026-12-15: "Vella…"). */
-.scn-strip { list-style: none; margin: 4px 4px 2px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; min-height: 44px; }
+/* Narrow screens: a chip's name wraps inside it, never cut (playtest 2026-12-15: "Vella…"). */
+.scn-strip { flex: none; list-style: none; margin: 4px 4px 2px; padding: 0; display: flex; gap: 4px; min-height: 44px; }
 .scn-chip {
-  min-width: min(6.5rem, 100%); display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 3px 6px;
+  min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 3px 6px;
   border: 2px solid color-mix(in srgb, var(--dlg-muted) 60%, transparent); background: var(--dlg-paper-2);
 }
 .scn-size-1 { flex: 1 1 0; }
