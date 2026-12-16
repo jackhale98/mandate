@@ -262,20 +262,35 @@ fn chosen_ask(
             let circle = knows::echo_circle(state, speaker, &s, &value)
                 .unwrap_or_else(|| knowledge::circle_of(&state.politics, speaker));
             let on = state.calendar.date;
+            let source = Source::Talk {
+                person: speaker,
+                topic: choice.id.clone(),
+            };
             if let Some(pl) = state.player.as_mut() {
                 pl.knowledge.claim(
                     s,
                     value,
                     knowledge::ClaimSource {
                         on,
-                        source: Source::Talk {
-                            person: speaker,
-                            topic: choice.id.clone(),
-                        },
+                        source: source.clone(),
                         circle,
                         first_hand: false,
                     },
                 );
+                // Whoever it names, the player has now heard of (as a talk
+                // line's names are: nothing in an exchange is a stranger).
+                let other = match fact {
+                    GossipFact::CloseTo { other } | GossipFact::Owes { other } => Some(other),
+                    GossipFact::Hides => None,
+                };
+                for person in std::iter::once(about).chain(other) {
+                    let e = Effect::Learn {
+                        subject: Subject::Person { person },
+                        level: Level::Heard,
+                        source: source.clone(),
+                    };
+                    knowledge::apply_effect(&mut pl.knowledge, e, on, content);
+                }
             }
             args.push(("about".into(), name(state, about)));
             args.push((
